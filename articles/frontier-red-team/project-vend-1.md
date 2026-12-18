@@ -119,7 +119,7 @@ To begin with, this kind of behavior would have the potential to be distressing 
 
 Success in solving these problems is also not without risk: we mentioned above the potential impact on human jobs; there are also increased stakes to ensure model alignment with human interests in the event that they can reliably make money. After all, an economically productive, autonomous agent could be a dual-use technology, able to be used both for positive and negative purposes. LLMs as middle-managers provide a skillset that could be used in the near-term by threat actors wanting to make money to finance their activities. In the longer term, more intelligent and autonomous AIs themselves may have reason to acquire resources without human oversight. Further exploring these possibilities is the subject of ongoing research.
 
-## What’s next?
+## 接下来是什么？
 
 We aren’t done, and neither is Claudius. Since this first phase of the experiment, Andon Labs has improved Claudius’s scaffolding with more advanced tools, making it more reliable. We want to see what else can be done to improve its stability and performance, and we hope to push Claudius toward identifying its own opportunities to improve its acumen and grow its business.
 

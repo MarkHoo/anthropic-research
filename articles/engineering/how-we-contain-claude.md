@@ -158,7 +158,7 @@ Enterprises often ask us how to secure MCP connections. It's a good question, bu
 
 In Claude Code and Claude Cowork, tool calls route through proxies that enforce network and file policy and can inspect return values before they enter the model's context. The classifier that does the inspection can be a small, fast model; it doesn't need to be the one doing the reasoning.
 
-## Looking ahead
+## 展望
 
 Models and products are advancing fast. As they do, risks morph and evolve, and our mitigations must keep pace to meet them.
 

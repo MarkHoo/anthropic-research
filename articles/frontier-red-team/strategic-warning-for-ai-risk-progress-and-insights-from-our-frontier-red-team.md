@@ -80,7 +80,7 @@ This work — especially when done in partnership with government — leads to c
 
 Anthropic also spearheaded a [first-of-its-kind partnership](https://www.axios.com/2024/11/14/anthropic-claude-nuclear-information-safety) with the National Nuclear Security Administration (NNSA) — part of the US Department of Energy (DOE) — who are evaluating Claude in a classified environment for knowledge relevant to nuclear and radiological risk. This project involved red-teaming directly by the government because of the unique sensitivity of nuclear weapons-related information. As part of this partnership, Anthropic shared insights from our risk identification and mitigation approaches in other CBRN domains, which NNSA adapted to the nuclear domain. The success of this arrangement between public and private entities in the highly regulated nuclear domain demonstrates that similar collaboration is possible in other sensitive areas.
 
-## Looking ahead
+## 展望
 
 Our work on frontier threats has underscored the importance of internal safeguards like our [Responsible Scaling Policy](https://www.anthropic.com/rsp-updates), independent evaluation entities including the AI Safety/Security Institutes, and [appropriately targeted external oversight](https://www.anthropic.com/news/the-case-for-targeted-regulation). Moving forward, our goal is scaling up to more frequent tests with automated evaluation, elicitation, analysis, and reporting. It is true that AI capabilities are advancing rapidly, but so is our ability to run these evaluations and detect potential risks earlier and more reliably.
 

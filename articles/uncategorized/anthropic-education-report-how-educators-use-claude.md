@@ -143,7 +143,7 @@ This research comes with important caveats:
 - **Platform specificity**: This analysis focuses on Claude.ai usage and may not reflect patterns on other AI platforms;
 - **Temporal constraints**: The analysis window of May and June does not capture seasonal variations in educator AI usage throughout the academic year.
 
-## Looking ahead
+## 展望
 
 Our findings reveal a complex picture of educator AI adoption. The diversity of applications—from building interactive simulations to managing administrative tasks—shows AI's expanding presence across academic functions.
 

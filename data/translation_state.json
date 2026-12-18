@@ -17,7 +17,8 @@
   "b13a",
   "b13b",
   "b14",
-  "b15"
+  "b15",
+  "b16_all"
  ],
  "done_slugs": [
   "a-general-language-assistant-as-a-laboratory-for-alignment",
@@ -50,6 +51,7 @@
   "disempowerment-patterns",
   "distributed-representations-composition-superposition",
   "donating-open-source-petri",
+  "economic-index-data-release-december-2026",
   "economic-index-survey-announcement",
   "emergent-misalignment-reward-hacking",
   "end-subset-conversations",
@@ -68,11 +70,13 @@
   "measuring-faithfulness-in-chain-of-thought-reasoning",
   "measuring-progress-on-scalable-oversight-for-large-language-models",
   "next-generation-constitutional-classifiers",
+  "nuclear-safeguards-for-ai",
   "off-switch-dual-use",
   "open-source-circuit-tracing",
   "persona-selection-model",
   "predictability-and-surprise-in-large-generative-models",
   "privileged-bases-in-the-transformer-residual-stream",
+  "project-fetch-phase-two",
   "prompt-injection-defenses",
   "question-decomposition-improves-the-faithfulness-of-model-generated-reasoning",
   "reasoning-models-dont-say-think",
@@ -94,6 +98,6 @@
   "transformer-circuits"
  ],
  "total_segments": 12934,
- "human_segments": 933,
+ "human_segments": 1022,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }

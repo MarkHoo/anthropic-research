@@ -1,5 +1,5 @@
 ---
-title: "Developing nuclear safeguards for AI"
+title: "为 AI 制定核保障监督措施"
 lang: zh
 source: "https://www.anthropic.com/research/nuclear-safeguards-for-ai"
 published: 2025-08-21
@@ -8,73 +8,73 @@ categories: ["frontier-red-team"]
 tags: ["CBRN risks", "Safeguards", "Partnerships", "National security", "Race to the top", "Red teaming"]
 ---
 
-# Developing nuclear safeguards for AI
+# 为 AI 制定核保障监督措施
 
 > 发布时间：2025-08-21 ｜ 分类：前沿红队
 
-**摘要：** Together with the NNSA and DOE national laboratories, we have co-developed a classifier—an AI system that automatically categorizes content—that distinguishes between concerning and benign nuclear-related conversations with high accuracy in preliminary testing.
+**摘要：** 我们与 NNSA 及能源部国家实验室合作，共同开发了一款分类器——一种自动对内容分类的 AI 系统——在初步测试中，它能以高准确率区分令人担忧的与良性的核相关对话。
 
 > 原文：[https://www.anthropic.com/research/nuclear-safeguards-for-ai](https://www.anthropic.com/research/nuclear-safeguards-for-ai)
 
-Nuclear technology is inherently dual-use: the same physics principles that power nuclear reactors can be misused for weapons development. As AI models become more capable, we need to keep a close eye on whether they can provide users with dangerous technical knowledge in ways that could threaten national security.
+核技术本质上是双重用途的：驱动核反应堆的相同物理原理，可能被滥用于武器开发。随着 AI 模型变得更强，我们需要密切留意它们能否以威胁国家安全的方式，向用户提供危险的技术知识。
 
-Information relating to nuclear weapons is particularly sensitive, which makes evaluating these risks challenging for a private company acting alone. That’s why last April we [partnered](https://www.axios.com/2024/11/14/anthropic-claude-nuclear-information-safety) with the U.S. Department of Energy (DOE)’s National Nuclear Security Administration (NNSA) to assess our models for nuclear proliferation risks and continue to work with them on these evaluations.
+与核武器相关的信息尤其敏感，这使得对一家单独行动的私营公司而言，评估这些风险颇具挑战。这就是为什么去年 4 月我们[合作](https://www.axios.com/2024/11/14/anthropic-claude-nuclear-information-safety)与美国能源部（DOE）的国家核安全局（NNSA），评估我们模型的核扩散风险，并继续与他们一起开展这些评估。
 
-Now, we’re going beyond assessing risk to build the tools needed to monitor for it. **Together with the NNSA and DOE national laboratories, we have co-developed a classifier**—an AI system that automatically categorizes content—**that distinguishes between concerning and benign nuclear-related conversations with 96% accuracy in preliminary testing** (see below for details).
+现在，我们超越风险评估，去构建监测风险所需的工具。**我们与 NNSA 及能源部国家实验室共同开发了一款分类器**——一种自动对内容分类的 AI 系统——**在初步测试中，它以 96% 的准确率区分令人担忧的与良性的核相关对话**（详情见下文）。
 
-We have already deployed this classifier on Claude traffic as part of our broader system for identifying misuse of our models. Early deployment data suggests the classifier works well with real Claude conversations.
+我们已经把这款分类器部署到 Claude 流量上，作为我们识别模型滥用更广泛系统的一部分。早期部署数据表明，该分类器在真实 Claude 对话中运作良好。
 
-**We will share our approach with the** [**Frontier Model Forum**](https://www.frontiermodelforum.org/)**,** the industry body for frontier AI companies, **in hopes that this partnership can serve as a blueprint that any AI developer can use to implement similar safeguards in partnership with NNSA.**<sup>1</sup>
+**我们将把我们的方案分享给** [**前沿模型论坛**](https://www.frontiermodelforum.org/)**，即前沿 AI 公司的行业机构，希望这一合作能成为一个蓝图，任何 AI 开发者都能用它来与 NNSA 合作实施类似的保障措施。**<sup>1</sup>
 
-Along with the concrete importance of securing frontier AI models against nuclear misuse, this first-of-its-kind effort shows the power of public-private partnerships. These partnerships combine the complementary strengths of industry and government to address risks head-on, making AI models more reliable and trustworthy for all their users.
+除了保护前沿 AI 模型免受核滥用这一具体重要性之外，这项首创性努力展示了公私合作的力量。这些合作结合了产业与政府的互补优势，正面应对风险，使 AI 模型对所有用户更可靠、更值得信任。
 
-## What we built
+## 我们构建了什么
 
-In this partnership, we did not stop with identifying risks—we developed an approach for addressing them. After a year of NNSA staff red teaming Claude models in a secure environment, we began to co-develop risk mitigations.
+在这次合作中，我们没有止步于识别风险——我们开发了一套应对风险的方法。在 NNSA 工作人员于安全环境中对 Claude 模型进行了一年红队测试后，我们开始共同开发风险缓解措施。
 
-Informed by their red teaming, NNSA shared with us a carefully curated set of nuclear risk indicators designed to distinguish potentially concerning conversations about nuclear weapons development from benign discussions about nuclear energy, medicine, or policy. Crucially, this list was developed at a classification level such that it could be shared with our team, allowing us to use it to build defenses.
+在他们的红队测试启发下，NNSA 与我们分享了一套精心整理的核风险指标，旨在区分关于核武器开发的潜在令人担忧对话，与关于核能、医学或政策的良性讨论。关键是，这份清单是以可与我们团队共享的密级制定的，使我们能用它来构建防御。
 
-Our Policy and [Safeguards](https://www.anthropic.com/news/building-safeguards-for-claude) teams turned that list into a classifier that could identify concerning nuclear queries in real-time. Think of a classifier as a specialized labeller, like the one that underpins the spam filter in your email inbox. Instead of identifying junk mail, this classifier identifies conversations that are potentially harmful while allowing legitimate discussions.
+我们的政策与[保障](https://www.anthropic.com/news/building-safeguards-for-claude)团队把那份清单变成一款能实时识别令人担忧的核查询的分类器。可以把分类器想成一个专门的标注器，就像支撑你邮箱垃圾邮件过滤器的那种。这个分类器不是识别垃圾邮件，而是识别潜在有害的对话，同时允许合法的讨论。
 
-To validate the system, we generated hundreds of synthetic test prompts—some concerning, some benign—ran them through the classifier, and shared the results with the NNSA. NNSA validated that the classifier scores aligned with the expected labels (i.e., harmful or benign). We then refined the approach based on their feedback, and repeated the cycle to improve precision. Figure 1 summarizes this process.
+为验证系统，我们生成了数百条合成测试提示——有些令人担忧，有些良性——让它们通过分类器，并把结果分享给 NNSA。NNSA 验证了分类器的评分与预期标签（即有害或良性）一致。然后我们根据他们的反馈改进方法，并重复这个循环以提高精确度。图 1 总结了这一过程。
 
-![Figure 1: Classifier co-development process.](../../media/7d09b0136c2e.webp)
+![图 1：分类器共同开发流程。](../../media/7d09b0136c2e.webp)
 
-*Figure 1: Classifier co-development process.*
+*图 1：分类器共同开发流程。*
 
-The most challenging aspect of this endeavor wasn’t technical—it was bridging the gap between a national security agency and a private AI company. Both sides had to operate under information sharing constraints: the NNSA needed to keep certain information classified, and Anthropic needed to protect user data. How, then, could we validate that our classifier actually worked? Synthetic data generation was our solution: we used example prompts from NNSA to generate hundreds of test cases, creating a robust evaluation set without compromising either party’s equities.
+这项工作最具挑战性的方面并非技术性的——而是弥合国家安全机构与私营 AI 公司之间的鸿沟。双方都必须在信息共享约束下运作：NNSA 需要把某些信息保密，Anthropic 需要保护用户数据。那么，我们如何验证分类器真的有效？合成数据生成是我们的解决方案：我们用 NNSA 的示例提示生成数百个测试用例，在不损害任一方利益的前提下创建一个稳健的评估集。
 
-## Why does this matter?
+## 为什么这很重要？
 
-If an AI system is too cautious, it might refuse legitimate nuclear engineering coursework. Too permissive, and it could inadvertently assist bad actors.
+如果 AI 系统过于谨慎，它可能拒绝合法的核工程课程作业。如果过于宽松，它可能无意中助长恶意行为者。
 
-Our classifier appears to strike the right balance. In preliminary testing with synthetic data, we achieved a 94.8% detection rate for nuclear weapons queries and zero false positives (overall, 96.2% of the classifier’s labels in this test were accurate as shown in Figure 2), suggesting this system would not flag legitimate educational, medical, or research discussions as concerning. This precision matters because nuclear conversations in AI systems are rare but high-stakes—they bear directly on national security.
+我们的分类器似乎取得了适当的平衡。在用合成数据做的初步测试中，我们对核武器查询达到 94.8% 的检出率和零误报（总体上，本测试中分类器标签有 96.2% 准确，如图 2 所示），表明该系统不会把合法的教育、医学或研究讨论标记为令人担忧。这种精确性很重要，因为 AI 系统中的核对话罕见但风险极高——它们直接关系到国家安全。
 
-![Figure 2: Comparison of the classifier’s assessment of synthetic exchanges to their known status showing correct assessment of all the true negatives and almost 95% of the true positives. The overall accuracy reflects the total proportion of correctly predicted labels.](../../media/7dc656f65575.webp)
+![图 2：把分类器对合成交流的评估与其已知状态做比较，显示对所有真阴性及近 95% 的真阳性做出了正确评估。总体准确率反映了正确预测标签的总比例。](../../media/7dc656f65575.webp)
 
-*Figure 2: Comparison of the classifier’s assessment of synthetic exchanges to their known status showing correct assessment of all the true negatives and almost 95% of the true positives. The overall accuracy reflects the total proportion of correctly predicted labels.*
+*图 2：把分类器对合成交流的评估与其已知状态做比较，显示对所有真阴性及近 95% 的真阳性做出了正确评估。总体准确率反映了正确预测标签的总比例。*
 
-## Sharing with industry
+## 与行业分享
 
-We’re making these resources available so that other leading AI companies can implement similar safeguards if they choose. Beyond demonstrating how government expertise can enhance AI safety through voluntary public-private cooperation, we hope this sparks an exchange where we can learn from each other’s approaches to risk mitigation.
+我们正在提供这些资源，以便其他领先 AI 公司在愿意时能实施类似保障措施。除了展示政府专业知识如何通过自愿的公私合作提升 AI 安全之外，我们希望这能引发一种交流，让我们能相互学习各自的风险缓解方法。
 
-## What’s next?
+## 接下来是什么？
 
-As noted above, we have deployed the classifier as an experimental addition to our Safeguards framework, monitoring a percentage of Claude traffic. Its real-world performance has confirmed that the classifier works effectively beyond our testing environment. Whereas our synthetic test data provided clear examples of harmful and benign exchanges, the distribution of actual user traffic proved more complex and surprising, yet the classifier still performed well.
+如上所述，我们已经把分类器作为保障框架的一项实验性补充部署，监控一定比例的 Claude 流量。它的真实表现证实，分类器在我们的测试环境之外也有效运作。虽然我们的合成测试数据提供了有害与良性交流的清晰示例，但实际用户流量的分布更为复杂和出人意料，然而分类器仍表现良好。
 
-One example of how real-world deployment differs from testing is that the classifier flagged certain conversations about nuclear weapons that we ultimately determined to be benign. For example, recent events in the Middle East brought renewed attention to the issue of nuclear weapons. During this time, the nuclear classifier incorrectly flagged some conversations that were only related to these events, not actual misuse attempts. We found that when these exchanges went through [hierarchical summarization](https://alignment.anthropic.com/2025/summarization-for-monitoring/)—which reviews multiple flagged conversations together—they were correctly identified as harmless current events discussions because of the additional context provided by the summarization step.
+真实部署与测试不同的一个例子是，分类器标记了某些我们最终判定为良性的核武器相关对话。例如，中东近期的事件让人们重新关注核武器问题。在此期间，核分类器错误标记了一些仅与这些事件相关、而非实际滥用尝试的对话。我们发现，当这些交流经过[分层摘要](https://alignment.anthropic.com/2025/summarization-for-monitoring/)处理——它把多个被标记的对话一起审阅——由于摘要步骤提供的额外上下文，它们被正确识别为无害的时事讨论。
 
-This reveals two dynamics: first, that real-world conversations often fall into gray areas that are difficult to capture in synthetic data, and second, that combining multiple safety tools creates a more nuanced and precise system.
+这揭示了两种动态：第一，真实世界的对话常常落入合成数据难以捕捉的灰色地带；第二，组合多种安全工具能创造更细致、更精确的系统。
 
-Ultimately, the classifier proved its value by successfully catching concerning content (i.e. true positives) when deployed. For example, Anthropic red teamers who were not aware the classifier had been deployed were conducting routine adversarial testing of our systems using deliberately concerning prompts. The classifier correctly identified these test queries as potentially harmful, demonstrating its effectiveness.
+最终，分类器通过成功捕捉令人担忧的内容（即真阳性）证明了其价值。例如，不知晓分类器已部署的 Anthropic 红队成员，正在用刻意令人担忧的提示对我们的系统做常规对抗测试。分类器正确把这些测试查询识别为潜在有害，展示了它的有效性。
 
-This work leveraged each party’s strengths (i.e., government domain expertise and industry technical capabilities) and early results show it is working in practice. This demonstrates a model of public-private partnerships that can be replicated in other national security domains. It also illustrates that there are steps that industry can take now to implement meaningful safety measures.
+这项工作利用了各方的优势（即政府领域专业知识和产业技术能力），早期结果表明它在实践中有效。这展示了一种可在其他国家安全领域复制的公私合作模式。它也说明，产业界现在就能采取措施，实施有意义的安全措施。
 
-We are grateful to the team at NNSA and DOE national laboratories for their commitment to this collaboration, which demonstrates how industry and government can work together to enhance national security.
+我们感谢 NNSA 和能源部国家实验室的团队对这次合作的投入，它展示了产业与政府如何携手加强国家安全。
 
-*For more on our safety initiatives, see our* [*Responsible Scaling Policy*](https://www.anthropic.com/rsp-updates)*,* [*Frontier Red Team*](https://www.anthropic.com/news/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team)*, and* [*Safeguards*](https://www.anthropic.com/news/building-safeguards-for-claude)* work.*
+*关于我们的安全举措的更多信息，见我们的* [*责任扩展政策*](https://www.anthropic.com/rsp-updates)*、* [*前沿红队*](https://www.anthropic.com/news/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team)*，以及* [*保障措施*](https://www.anthropic.com/news/building-safeguards-for-claude)*工作。*
 ---
 
 ## 注释
 
-<sup>1</sup>We are able to share this kind of information because FMF member firms (i.e., Amazon, Anthropic, Google, Meta, Microsoft, and OpenAI) have signed a unique [agreement](https://www.frontiermodelforum.org/updates/fmf-announces-first-of-its-kind-information-sharing-agreement/) designed to facilitate information-sharing about threats, vulnerabilities, and capability advances unique to frontier AI.
+<sup>1</sup>我们能够分享这类信息，是因为 FMF 成员公司（即 Amazon、Anthropic、Google、Meta、Microsoft 和 OpenAI）签署了一项独特的[协议](https://www.frontiermodelforum.org/updates/fmf-announces-first-of-its-kind-information-sharing-agreement/)，旨在促进就前沿 AI 独有的威胁、漏洞和能力进展共享信息。

@@ -182,7 +182,7 @@ The memory loop also encoded some lessons in permanent checks. This included new
 
 *Figure 14：Memory loop. An engineer’s correction becomes three things: a rule that each new agent reads, a search for the same mistake, and a test.*
 
-## Looking ahead
+## 展望
 
 It’s increasingly feasible to migrate production systems with Claude, either for better performance or security, without taking an API offline or slowing feature development. Now that the hard part is no longer writing new code, we need to build sufficient confidence that the new system behaves like the old one.
 

@@ -79,7 +79,7 @@
   "md_en": "articles_en/uncategorized/2026-midterms.md",
   "hero": null,
   "readingTime": 23,
-  "words": 11626,
+  "words": 11615,
   "readingTime_en": 8,
   "words_en": 1702
  },
@@ -522,7 +522,7 @@
   "md_en": "articles_en/economics/anthropic-economic-index-september-2025-report.md",
   "hero": null,
   "readingTime": 174,
-  "words": 87239,
+  "words": 87228,
   "readingTime_en": 59,
   "words_en": 12915
  },
@@ -543,7 +543,7 @@
   "md_en": "articles_en/uncategorized/anthropic-education-report-how-educators-use-claude.md",
   "hero": null,
   "readingTime": 39,
-  "words": 19478,
+  "words": 19467,
   "readingTime_en": 12,
   "words_en": 2714
  },
@@ -1132,7 +1132,7 @@
   "md_en": "articles_en/economics/claude-code-expertise.md",
   "hero": null,
   "readingTime": 57,
-  "words": 28616,
+  "words": 28605,
   "readingTime_en": 20,
   "words_en": 4324
  },
@@ -1937,8 +1937,8 @@
  {
   "key": "research_economic_index_data_release_december_2026",
   "slug": "economic-index-data-release-december-2026",
-  "title": "Anthropic Economic Index data release: December 2026",
-  "summary": "We’re now publishing Anthropic Economic Index data monthly, so researchers, policymakers, and the public can track how AI use changes over time. This release covers data through October 2026.",
+  "title": "Anthropic 经济指数数据发布：2026 年 12 月",
+  "summary": "我们现在每月发布 Anthropic 经济指数数据，使研究者、政策制定者和公众能追踪 AI 使用随时间的变化。本次发布涵盖截至 2026 年 10 月的数据。",
   "title_en": "Anthropic Economic Index data release: December 2026",
   "summary_en": "We’re now publishing Anthropic Economic Index data monthly, so researchers, policymakers, and the public can track how AI use changes over time. This release covers data through October 2026.",
   "categories": [
@@ -1950,8 +1950,8 @@
   "md": "articles/economics/economic-index-data-release-december-2026.md",
   "md_en": "articles_en/economics/economic-index-data-release-december-2026.md",
   "hero": null,
-  "readingTime": 16,
-  "words": 8186,
+  "readingTime": 7,
+  "words": 3391,
   "readingTime_en": 6,
   "words_en": 1282
  },
@@ -2603,7 +2603,7 @@
   "md_en": "articles_en/frontier-red-team/glm-5-3-and-the-spread-of-advanced-cyber-capabilities.md",
   "hero": null,
   "readingTime": 33,
-  "words": 16707,
+  "words": 16694,
   "readingTime_en": 11,
   "words_en": 2409
  },
@@ -2771,7 +2771,7 @@
   "md_en": "articles_en/societal-impacts/how-people-use-claude-for-support-advice-and-companionship.md",
   "hero": null,
   "readingTime": 42,
-  "words": 21003,
+  "words": 20992,
   "readingTime_en": 12,
   "words_en": 2706
  },
@@ -2813,7 +2813,7 @@
   "md_en": "articles_en/engineering/how-we-contain-claude.md",
   "hero": null,
   "readingTime": 59,
-  "words": 29727,
+  "words": 29716,
   "readingTime_en": 20,
   "words_en": 4405
  },
@@ -2834,7 +2834,7 @@
   "md_en": "articles_en/economics/impact-software-development.md",
   "hero": null,
   "readingTime": 32,
-  "words": 16178,
+  "words": 16167,
   "readingTime_en": 10,
   "words_en": 2241
  },
@@ -3149,7 +3149,7 @@
   "md_en": "articles_en/science/making-claude-a-chemist.md",
   "hero": null,
   "readingTime": 27,
-  "words": 13688,
+  "words": 13677,
   "readingTime_en": 9,
   "words_en": 2006
  },
@@ -3233,7 +3233,7 @@
   "md_en": "articles_en/societal-impacts/measuring-agent-autonomy.md",
   "hero": null,
   "readingTime": 67,
-  "words": 33590,
+  "words": 33579,
   "readingTime_en": 22,
   "words_en": 4903
  },
@@ -3338,7 +3338,7 @@
   "md_en": "articles_en/engineering/migrating-api-to-rust.md",
   "hero": null,
   "readingTime": 61,
-  "words": 30445,
+  "words": 30434,
   "readingTime_en": 23,
   "words_en": 4989
  },
@@ -3513,8 +3513,8 @@
  {
   "key": "research_nuclear_safeguards_for_ai",
   "slug": "nuclear-safeguards-for-ai",
-  "title": "Developing nuclear safeguards for AI",
-  "summary": "Together with the NNSA and DOE national laboratories, we have co-developed a classifier—an AI system that automatically categorizes content—that distinguishes between concerning and benign nuclear-related conversations with high accuracy in preliminary testing.",
+  "title": "为 AI 制定核保障监督措施",
+  "summary": "我们与 NNSA 及能源部国家实验室合作，共同开发了一款分类器——一种自动对内容分类的 AI 系统——在初步测试中，它能以高准确率区分令人担忧的与良性的核相关对话。",
   "title_en": "Developing nuclear safeguards for AI",
   "summary_en": "Together with the NNSA and DOE national laboratories, we have co-developed a classifier—an AI system that automatically categorizes content—that distinguishes between concerning and benign nuclear-related conversations with high accuracy in preliminary testing.",
   "categories": [
@@ -3526,8 +3526,8 @@
   "md": "articles/frontier-red-team/nuclear-safeguards-for-ai.md",
   "md_en": "articles_en/frontier-red-team/nuclear-safeguards-for-ai.md",
   "hero": null,
-  "readingTime": 17,
-  "words": 8747,
+  "readingTime": 6,
+  "words": 3021,
   "readingTime_en": 5,
   "words_en": 1186
  },
@@ -3745,8 +3745,8 @@
  {
   "key": "research_project_fetch_phase_two",
   "slug": "project-fetch-phase-two",
-  "title": "Project Fetch: Phase two",
-  "summary": "We report results from our latest test of whether Claude can help Anthropic employees perform sophisticated robotics tasks. We found that Claude Opus 4.7, operating without human assistance, was about 20 times faster than the fastest human team at all tasks completed by participants less than a year ago.",
+  "title": "Fetch 项目：第二阶段",
+  "summary": "我们报告了最新测试的结果，检验 Claude 能否帮助 Anthropic 员工完成复杂的机器人任务。我们发现，Claude Opus 4.7 在无人工协助的情况下，在参与者不到一年前完成的所有任务上，比最快的人类团队快约 20 倍。",
   "title_en": "Project Fetch: Phase two",
   "summary_en": "We report results from our latest test of whether Claude can help Anthropic employees perform sophisticated robotics tasks. We found that Claude Opus 4.7, operating without human assistance, was about 20 times faster than the fastest human team at all tasks completed by participants less than a year ago.",
   "categories": [
@@ -3758,8 +3758,8 @@
   "md": "articles/frontier-red-team/project-fetch-phase-two.md",
   "md_en": "articles_en/frontier-red-team/project-fetch-phase-two.md",
   "hero": null,
-  "readingTime": 20,
-  "words": 10005,
+  "readingTime": 9,
+  "words": 4592,
   "readingTime_en": 7,
   "words_en": 1591
  },
@@ -3801,7 +3801,7 @@
   "md_en": "articles_en/frontier-red-team/project-pilot.md",
   "hero": null,
   "readingTime": 29,
-  "words": 14514,
+  "words": 14503,
   "readingTime_en": 10,
   "words_en": 2171
  },
@@ -3843,7 +3843,7 @@
   "md_en": "articles_en/frontier-red-team/project-vend-1.md",
   "hero": null,
   "readingTime": 35,
-  "words": 17592,
+  "words": 17587,
   "readingTime_en": 12,
   "words_en": 2692
  },
@@ -4347,7 +4347,7 @@
   "md_en": "articles_en/frontier-red-team/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team.md",
   "hero": null,
   "readingTime": 28,
-  "words": 13861,
+  "words": 13850,
   "readingTime_en": 9,
   "words_en": 1873
  },
@@ -4809,7 +4809,7 @@
   "md_en": "articles_en/engineering/writing-tools-for-agents.md",
   "hero": null,
   "readingTime": 47,
-  "words": 23693,
+  "words": 23682,
   "readingTime_en": 15,
   "words_en": 3350
  },
