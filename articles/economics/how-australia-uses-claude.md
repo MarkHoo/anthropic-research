@@ -1,5 +1,5 @@
 ---
-title: "How Australia uses Claude: Findings from the Anthropic Economic Index"
+title: "澳大利亚如何使用 Claude：来自 Anthropic 经济指数的发现"
 lang: zh
 source: "https://www.anthropic.com/research/how-australia-uses-claude"
 published: 2026-03-31
@@ -8,104 +8,104 @@ categories: ["economics"]
 tags: ["Economic Index", "How people use AI", "Global expansion", "Claude apps"]
 ---
 
-# How Australia uses Claude: Findings from the Anthropic Economic Index
+# 澳大利亚如何使用 Claude：来自 Anthropic 经济指数的发现
 
 > 发布时间：2026-03-31 ｜ 分类：经济学
 
-**摘要：** Anthropic is expanding to Australia. To mark the occasion, we look more closely into how Australians are using Claude.
+**摘要：** Anthropic 正在拓展到澳大利亚。借此契机，我们更细致地看看澳大利亚人如何使用 Claude。
 
 > 原文：[https://www.anthropic.com/research/how-australia-uses-claude](https://www.anthropic.com/research/how-australia-uses-claude)
 
-*Anthropic is expanding to Australia. We’re opening a **[new office](https://www.anthropic.com/news/sydney-fourth-office-asia-pacific)** in Sydney in the coming weeks, and we’ve signed a *[*Memorandum of Understanding*](https://www.anthropic.com/news/australia-MOU)* with the Australian government to cooperate on AI safety research and support the goals of Australia’s National AI Plan. To mark the occasion, we thought we’d look more closely into how Australians are using Claude.*
+*Anthropic 正在拓展到澳大利亚。未来几周我们将在悉尼开设**[新办公室](https://www.anthropic.com/news/sydney-fourth-office-asia-pacific)**，并已与澳大利亚政府签署一份*[*谅解备忘录*](https://www.anthropic.com/news/australia-MOU)*，在 AI 安全研究上开展合作、并支持澳大利亚国家 AI 计划的目标。借此契机，我们想更细致地看看澳大利亚人如何使用 Claude。*
 
-### Key Findings
+### 主要发现
 
-- Australia is among the leading adopters of Claude, accounting for 1.6% of global Claude.ai traffic. Per capita, Australians’ use of Claude is more than four times higher than expected for the size of its population.
-- Adoption within Australia is concentrated in two states: New South Wales (37% of conversations) and Victoria (31%). Per capita Claude usage is lower in every other state and territory.
-- Australia's mix of use-cases generally tracks with its Anglosphere peers: 46% of Claude conversations are for work, 7% for coursework, 47% for personal use. This is a profile typical of high-income, high-adoption economies.
-- But Australia’s mix of tasks is more diverse. Like other countries, Computer &amp; Mathematical tasks remain the single largest category in our dataset—but this category is about 8 percentage points below the global baseline. It’s offset by higher-than-average volumes of office, sales, management, and personal life tasks.
-- Users in Australia tend to prompt Claude for more complex tasks, as measured by the estimated years of schooling required to understand the prompt. At the same time, we estimate that the length of time these tasks would’ve taken *without* AI is roughly 20% less than average. In other words, relative to how the rest of the world uses Claude, Australians’ tasks are associated with a higher education level but a shorter duration.
-- Like many other high-adoption economies, Australia registers as having a relatively low “AI autonomy” score (3.38 on a 1–5 scale), which suggests that Australians use Claude in more collaborative, less delegated ways.
+- 澳大利亚是 Claude 采用率领先的国家之一，占全球 Claude.ai 流量的 1.6%。按人均计，澳大利亚人使用 Claude 的程度，比其人口规模所预期的高出四倍多。
+- 澳大利亚国内的采用集中在两个州：新南威尔士（占对话 37%）和维多利亚（31%）。其余各州与领地的人均 Claude 使用量都更低。
+- 澳大利亚的用例构成大体与其英语圈同类国家一致：46% 的 Claude 对话用于工作，7% 用于课业，47% 用于个人用途。这是高收入、高采用经济体的典型画像。
+- 但澳大利亚的任务组合更加多样。与其他国家一样，计算机与数学类任务仍是我们数据集中最大的单一类别——但这一类别比全球基线低约 8 个百分点，被高于平均量的办公室、销售、管理和个人生活类任务所抵消。
+- 澳大利亚用户倾向于向 Claude 提出更复杂的任务，以「理解该提示所需的估计受教育年限」衡量。与此同时，我们估计这些任务在*没有* AI 时本需的耗时比平均短约 20%。换句话说，相对世界其他地方使用 Claude 的方式，澳大利亚人的任务对应更高的教育水平，却对应更短的时长。
+- 与许多其他高采用经济体一样，澳大利亚的「AI 自主性」得分相对较低（1–5 量表上为 3.38），说明澳大利亚人以更协作、更少委派的方式使用 Claude。
 
-## High adoption overall, unevenly distributed across states and territories
+## 总体采用率高，但在各州与领地间分布不均
 
-Australia accounts for 1.6% of global Claude.ai traffic, ranking eleventh among all countries in our February 2026 sample (Figure 1). Its Anthropic AI Usage Index (AUI) is 4.1, which means Australians use Claude over four times more than its working-age population would predict. This places Australia among the highest per capita adopters of Claude with ranking seventh behind Singapore, Israel, Luxembourg, Switzerland, the United States, and Canada.
+澳大利亚占全球 Claude.ai 流量的 1.6%，在我们 2026 年 2 月的样本中于所有国家里排第十一（图 1）。其 Anthropic AI 使用指数（AUI）为 4.1，意味着澳大利亚人使用 Claude 的程度是其劳动年龄人口所预测的四倍多。这使澳大利亚跻身 Claude 人均采用率最高的国家之列，排第七，位于新加坡、以色列、卢森堡、瑞士、美国和加拿大之后。
 
-![**Top 20 countries by share of global Claude.ai use **Australia accounts for 1.6% of global Claude.ai consumer use at rank 11. Bars show each country’s share of the 1M conversations sampled from Claude.ai in February 2026. Australia highlighted in blue.](../../media/c4ec65fb0a68.webp)
+![**按占全球 Claude.ai 使用量份额排名的前 20 个国家 **澳大利亚占全球 Claude.ai 消费者使用量的 1.6%，排第 11。柱形显示各国在 2026 年 2 月从 Claude.ai 抽样的 100 万次对话中的份额。澳大利亚以蓝色标出。](../../media/c4ec65fb0a68.webp)
 
-*Figure 1：**Top 20 countries by share of global Claude.ai use
-**Australia accounts for 1.6% of global Claude.ai consumer use at rank 11. Bars show each country’s share of the 1M conversations sampled from Claude.ai in February 2026. Australia highlighted in blue.*
+*Figure 1：**按占全球 Claude.ai 使用量份额排名的前 20 个国家
+**澳大利亚占全球 Claude.ai 消费者使用量的 1.6%，排第 11。柱形显示各国在 2026 年 2 月从 Claude.ai 抽样的 100 万次对话中的份额。澳大利亚以蓝色标出。*
 
-Within Australia, usage is concentrated in the most populous states. New South Wales accounts for 37.2% of conversations, followed by Victoria at 30.8%, Queensland at 17.7%, and the remaining states and territories at a combined 14% (Figure 2). States and territories’ working age population size explains much of this ordering. However, adjusting for this, New South Wales has an AUI of 1.20 and Victoria an AUI of 1.19. These are the only two states with higher than expected per capita adoption; every other state or territory has an AUI below 1, with adoption lowest in Western Australia at 0.68, Tasmania at 0.32, and the Northern Territory at 0.12.
+在澳大利亚国内，使用集中在人口最多的几个州。新南威尔士占 37.2% 的对话，其次是维多利亚 30.8%、昆士兰 17.7%，其余州与领地合计 14%（图 2）。各州与领地的劳动年龄人口规模能解释这一排序的很大一部分。不过按此调整后，新南威尔士的 AUI 为 1.20，维多利亚为 1.19——这是仅有的两个人均采用高于预期的州；其余各州或领地的 AUI 均低于 1，采用率最低的是西澳 0.68、塔斯马尼亚 0.32、北领地 0.12。
 
-![**Share of Australia’s Claude.ai use by state and territory **New South Wales accounts for the largest share of Australia's Claude.ai use (37.2%), followed by Victoria (30.8%), Queensland (17.7%), Western Australia (7.6%), South Australia (4.6%), the Australian Capital Territory (1.4%), Tasmania (0.6%), and the Northern Territory (0.1%). Data from February 2026.](../../media/9379a8f4d174.webp)
+![**按州与领地划分的澳大利亚 Claude.ai 使用份额 **新南威尔士占澳大利亚 Claude.ai 使用量的最大份额（37.2%），其后为维多利亚（30.8%）、昆士兰（17.7%）、西澳（7.6%）、南澳（4.6%）、澳大利亚首都领地（1.4%）、塔斯马尼亚（0.6%）、北领地（0.1%）。2026 年 2 月数据。](../../media/9379a8f4d174.webp)
 
-*Figure 2：**Share of Australia’s Claude.ai use by state and territory
-**New South Wales accounts for the largest share of Australia's Claude.ai use (37.2%), followed by Victoria (30.8%), Queensland (17.7%), Western Australia (7.6%), South Australia (4.6%), the Australian Capital Territory (1.4%), Tasmania (0.6%), and the Northern Territory (0.1%). Data from February 2026.*
+*Figure 2：**按州与领地划分的澳大利亚 Claude.ai 使用份额
+**新南威尔士占澳大利亚 Claude.ai 使用量的最大份额（37.2%），其后为维多利亚（30.8%）、昆士兰（17.7%）、西澳（7.6%）、南澳（4.6%）、澳大利亚首都领地（1.4%）、塔斯马尼亚（0.6%）、北领地（0.1%）。2026 年 2 月数据。*
 
-In contrast to the strong association between income and Claude usage per capita we [observe across countries](https://www.anthropic.com/research/anthropic-economic-index-september-2025-report), income does not appear to predict adoption across Australian states and territories (Figure 3). That said, since we can only compare across the eight, the lack of correlation between income and usage is suggestive rather than conclusive.
+与我们[在跨国层面观察到](https://www.anthropic.com/research/anthropic-economic-index-september-2025-report)的「收入与 Claude 人均使用量强相关」不同，在澳大利亚各州与领地之间，收入似乎并不预测采用率（图 3）。不过由于只能在八个单位之间比较，收入与使用量之间缺乏相关性只是提示性的，并非定论。
 
-Local workforce composition is a likely factor for why adoption appears decoupled from income across Australian states and territories: mining-heavy Western Australia, the state with the highest GSP per capita, has low usage per capita. The Northern Territory likewise has high GSP per capita and low AUI. This likely reflects these sparsely populated states and territories having a relatively smaller share of workers in occupations where Claude tends to be adopted. The Australian Capital Territory has above average income but lower-than-expected Claude usage per capita, which may reflect barriers to adoption among its large public sector workforce. The two states with the greatest adoption, New South Wales and Victoria, have slightly below average income; high adoption in these states likely reflects the higher share of workers in finance, professional services, and tech sectors, where Claude usage tends to be higher.
+澳大利亚各州与领地之所以看似与收入脱钩，本地劳动力构成可能是个原因：以采矿为主的西澳是人均州生产总值最高的州，人均使用量却低；北领地同样人均 GSP 高而 AUI 低。这很可能反映这些地广人稀的州与领地，在 Claude 倾向于被采用的职业中从业者占比相对较小。澳大利亚首都领地收入高于平均，但 Claude 人均使用量低于预期，可能反映其庞大的公共部门劳动力存在采用障碍。采用率最高的两个州——新南威尔士和维多利亚——收入略低于平均；这两州的高采用率，很可能反映金融、专业服务与科技行业从业者占比更高，而这些领域的 Claude 使用往往更多。
 
-![**Anthropic AI Usage Index (AUI) and relative gross state product (GSP) per capita by state and territory in Australia **Each state's AUI is shown alongside its gross state product per capita, expressed relative to the Australian average ($101,438); both are indexed so that 1.0 represents parity. States and territories are ordered by AUI. Sources: Anthropic Economic Index, February 2026; ABS Estimated Resident Population, June quarter 2025; ABS Australian National Accounts: State Accounts, 2024–25.](../../media/2abae9a03acb.webp)
+![**澳大利亚各州与领地的 Anthropic AI 使用指数（AUI）与相对人均州生产总值（GSP） **每个州的 AUI 与其人均州生产总值并列展示，后者以相对澳大利亚平均值（101,438 美元）表示；两者都做了指数化，使 1.0 代表持平。各州与领地按 AUI 排序。来源：Anthropic 经济指数，2026 年 2 月；澳大利亚统计局估计常住人口，2025 年 6 月季度；澳大利亚统计局国民账户：州账户，2024–25。](../../media/2abae9a03acb.webp)
 
-*Figure 3：**Anthropic AI Usage Index (AUI) and relative gross state product (GSP) per capita by state and territory in Australia
-**Each state's AUI is shown alongside its gross state product per capita, expressed relative to the Australian average ($101,438); both are indexed so that 1.0 represents parity. States and territories are ordered by AUI. Sources: Anthropic Economic Index, February 2026; ABS Estimated Resident Population, June quarter 2025; ABS Australian National Accounts: State Accounts, 2024–25.*
+*Figure 3：**澳大利亚各州与领地的 Anthropic AI 使用指数（AUI）与相对人均州生产总值（GSP）
+**每个州的 AUI 与其人均州生产总值并列展示，后者以相对澳大利亚平均值（101,438 美元）表示；两者都做了指数化，使 1.0 代表持平。各州与领地按 AUI 排序。来源：Anthropic 经济指数，2026 年 2 月；澳大利亚统计局估计常住人口，2025 年 6 月季度；澳大利亚统计局国民账户：州账户，2024–25。*
 
-## Australia's use of Claude resembles its Anglosphere peers
+## 澳大利亚使用 Claude 的方式与其英语圈同类国家相似
 
-Our fourth [Economic Index report](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report) introduced four economic primitives: the use-case mix, the degree of autonomy afforded to Claude, task success, and task complexity. Figure 4 shows where Australia falls on each of these relative to other Anglosphere countries (in orange), other high-adoption economies (in grey), and all countries in our sample (in purple).
+我们的第四份[经济指数报告](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report)引入了四项经济原语：用例构成、赋予 Claude 的自主程度、任务成功率，以及任务复杂度。图 4 显示澳大利亚在其中每一项上，相对其他英语圈国家（橙色）、其他高采用经济体（灰色）以及样本中所有国家（紫色）所处的位置。
 
-In terms of how Claude is used, Australia is similar to its Anglosphere peers. 46% of Australian conversations are classified as work-related, close to the median and in the middle of the Anglosphere range. Coursework accounts for 7% of Australian use, which is toward the bottom of the distribution (and below the US, UK, and Canada); countries with lower per capita adoption show coursework shares two to three times as high. The share of conversations that are for personal use, at 47%, is near the top of the distribution.
+就 Claude 如何被使用而言，澳大利亚与其英语圈同类国家相似。46% 的澳大利亚对话被归类为工作相关，接近中位数、处在英语圈区间中部。课业占澳大利亚使用量的 7%，位于分布偏低处（也低于美、英、加）；人均采用率更低的国家，课业份额要高出两到三倍。个人用途对话占比 47%，接近分布顶端。
 
-This pattern for Australia is consistent with the relationship we documented in our economic primitives [report](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report) between per capita income and use cases: richer countries tend to have lower coursework shares and higher personal use shares.
+澳大利亚的这一格局，与我们在经济原语[报告](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report)中记录的人均收入与用例之间的关系一致：更富裕的国家往往课业份额更低、个人用途份额更高。
 
-![**Economic Primitives in Australia and peer countries **This figure shows the value of various economic primitives in Australia as compared to peer countries. The large blue dot represents Australia. Orange dots correspond to other Anglosphere countries (USA, UK, Canada, New Zealand, Ireland). Grey dots are countries with at least 200 sampled conversations from Claude.ai and with an Anthropic AI Usage Index (AUI) above 1. Small purple dots represent all other countries with at least 200 sampled conversations.](../../media/d7d992fb3219.webp)
+![**澳大利亚及同类国家的经济原语 **本图展示澳大利亚各项经济原语相对同类国家的取值。大蓝点代表澳大利亚。橙点对应其他英语圈国家（美国、英国、加拿大、新西兰、爱尔兰）。灰点为从 Claude.ai 抽样至少 200 次对话、且 Anthropic AI 使用指数（AUI）高于 1 的国家。小紫点代表其余所有抽样至少 200 次对话的国家。](../../media/d7d992fb3219.webp)
 
-*Figure 4：**Economic Primitives in Australia and peer countries
-**This figure shows the value of various economic primitives in Australia as compared to peer countries. The large blue dot represents Australia. Orange dots correspond to other Anglosphere countries (USA, UK, Canada, New Zealand, Ireland). Grey dots are countries with at least 200 sampled conversations from Claude.ai and with an Anthropic AI Usage Index (AUI) above 1. Small purple dots represent all other countries with at least 200 sampled conversations.*
+*Figure 4：**澳大利亚及同类国家的经济原语
+**本图展示澳大利亚各项经济原语相对同类国家的取值。大蓝点代表澳大利亚。橙点对应其他英语圈国家（美国、英国、加拿大、新西兰、爱尔兰）。灰点为从 Claude.ai 抽样至少 200 次对话、且 Anthropic AI 使用指数（AUI）高于 1 的国家。小紫点代表其余所有抽样至少 200 次对话的国家。*
 
-Australia registers toward the low end of AI autonomy, at 3.38 on a 1–5 scale, with other Anglosphere countries close by. Lower autonomy indicates that users retain more decision-making control in their conversations, rather than delegating fully to the model. This is consistent with high-adoption economies tending to use Claude in more collaborative, less directive ways.
+澳大利亚的 AI 自主性处于偏低一端，1–5 量表上为 3.38，其他英语圈国家也相近。自主性较低表示用户在对话中保留更多决策控制权，而非完全委派给模型。这与高采用经济体倾向于以更协作、少指令的方式使用 Claude 相一致。
 
-Australia sits below the median on one measure of task complexity, but toward the top on another. Australia’s average task itself is relatively less time-intensive: it would take a skilled professional an estimated 2.7 hours to complete the task without AI, compared to the cross-country average of 3.3 hours. But prompts from Australian users are estimated to require 11.9 years of schooling to understand, which is comparable to other Anglosphere countries and above the global median. Both patterns are consistent with the cross-country relationships we documented in our [January Economic Index report](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report), where the intensity of Claude adoption correlates positively with human prompt sophistication and negatively with estimates of the “no-AI” task duration.
+澳大利亚在一项任务复杂度度量上低于中位数，在另一项上却接近顶端。澳大利亚的平均任务本身相对不那么耗时：据估一位熟练专业人士在无 AI 时需 2.7 小时完成，而跨国平均为 3.3 小时。但澳大利亚用户的提示估计需要 11.9 年受教育程度才能理解，与其他英语圈国家相当、且高于全球中位数。两种格局都符合我们在[1 月经济指数报告](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report)中记录的跨国关系：Claude 采用强度与人类提示的精巧程度正相关，与「无 AI」任务时长的估计负相关。
 
-## In Australia, a broader task mix with a smaller coding share
+## 在澳大利亚，任务组合更宽、编码份额更小
 
-Australia's Claude use is more diverse than usage among peer Anglosphere countries and relative to the broader global average. Figure 5 shows the share of each geography's usage that is covered by its 100 most common tasks (where tasks are classified according to O*NET, a taxonomy of tasks that characterize jobs throughout the economy). Lower values on this figure indicate that Claude is used for a wider range of tasks, since the top 100 occupy a smaller share. Australia's top 100 tasks account for 47.3% of its usage, below the US (47.7%), the UK (48.3%), and Canada (50.2%), and five percentage points below the global figure of 52.3%.
+澳大利亚的 Claude 使用比英语圈同类国家、也比更广泛的全球平均更加多样。图 5 显示各地区使用量中被其最常见的 100 项任务所覆盖的份额（任务按 O*NET 分类，这是一套刻画整个经济中各类工作的任务分类体系）。图中数值越低，表示 Claude 被用于更广范围的任务，因为前 100 项占据的份额更小。澳大利亚前 100 项任务占其使用量的 47.3%，低于美国（47.7%）、英国（48.3%）、加拿大（50.2%），比全球数值 52.3% 低五个百分点。
 
-![**Task concentration among the top 100 O*NET tasks in Australia and peer Anglosphere countries **This figure shows how concentrated each geography's Claude.ai usage is, measured as the share of classified usage captured by that geography's 100 most-common O*NET tasks. Lower values indicate a more diverse spread of uses. Among Anglosphere countries, New Zealand and Ireland are omitted because fewer than 100 distinct tasks were observed. Source: Anthropic Economic Index, February 2026.](../../media/464205005fd8.webp)
+![**澳大利亚及英语圈同类国家前 100 项 O*NET 任务的任务集中度 **本图展示各地区 Claude.ai 使用量的集中程度，以该地区最常见的 100 项 O*NET 任务所覆盖的已分类使用量份额度量。数值越低表示用途分布越多样。英语圈国家中，新西兰和爱尔兰因观测到的不同任务不足 100 项而省略。来源：Anthropic 经济指数，2026 年 2 月。](../../media/464205005fd8.webp)
 
-*Figure 5：**Task concentration among the top 100 O*NET tasks in Australia and peer Anglosphere countries
-**This figure shows how concentrated each geography's Claude.ai usage is, measured as the share of classified usage captured by that geography's 100 most-common O*NET tasks. Lower values indicate a more diverse spread of uses. Among Anglosphere countries, New Zealand and Ireland are omitted because fewer than 100 distinct tasks were observed. Source: Anthropic Economic Index, February 2026.*
+*Figure 5：**澳大利亚及英语圈同类国家前 100 项 O*NET 任务的任务集中度
+**本图展示各地区 Claude.ai 使用量的集中程度，以该地区最常见的 100 项 O*NET 任务所覆盖的已分类使用量份额度量。数值越低表示用途分布越多样。英语圈国家中，新西兰和爱尔兰因观测到的不同任务不足 100 项而省略。来源：Anthropic 经济指数，2026 年 2 月。*
 
-The broader diversity of usage within Australia comes mostly from a lower share of coding-related tasks. Figure 6 shows how the composition of Australia's top 100 tasks differs from the global top 100 by SOC major group (broad occupation categories defined by the US Bureau of Labor Statistics). Computer and Mathematical tasks are 8.0 percentage points lower in Australia. No other category of use approaches that magnitude of difference to the global average, though education-related tasks are nearly three percentage points below global parity. The offsetting positives are spread across many groups, led by Management (+2.3pp), Office and Administrative Support (+1.3pp) and Life, Physical, and Social Science occupations (+1.3pp).
+澳大利亚国内用途更广的多样性，主要来自编码相关任务份额更低。图 6 显示澳大利亚前 100 项任务的构成，按 SOC 大类（美国劳工统计局定义的宽泛职业类别）与全球前 100 项有何不同。计算机与数学类任务在澳大利亚低 8.0 个百分点；没有其他用例类别与全球平均的差异接近这一量级，不过教育相关任务比全球持平低近三个百分点。抵消性的正向差异分散在多个组别，以管理（+2.3pp）、办公室与行政支持（+1.3pp）、生命／物理／社会科学职业（+1.3pp）领先。
 
-![**Composition of Australia's top 100 tasks relative to the global top 100, by SOC major group **Bars show the difference (in percentage points) between each SOC group's share of Australia's top 100 O*NET tasks and that group's share of the global top 100. Positive values indicate overrepresentation in Australia. Top 100 tasks cover 47% of Australia's classified usage (171 distinct tasks observed) and 52% of global classified usage (3,258 distinct tasks observed). Source: Anthropic Economic Index, February 2026.](../../media/d6f6b22d0909.webp)
+![**按 SOC 大类划分的澳大利亚前 100 项任务相对全球前 100 项的构成 **柱形显示各 SOC 组在澳大利亚前 100 项 O*NET 任务中的份额，与该组在全球前 100 项中的份额之差（以百分点计）。正值表示在澳大利亚占比偏高。前 100 项任务覆盖澳大利亚已分类使用量的 47%（观测到 171 项不同任务）与全球已分类使用量的 52%（观测到 3,258 项不同任务）。来源：Anthropic 经济指数，2026 年 2 月。](../../media/d6f6b22d0909.webp)
 
-*Figure 6：**Composition of Australia's top 100 tasks relative to the global top 100, by SOC major group
-**Bars show the difference (in percentage points) between each SOC group's share of Australia's top 100 O*NET tasks and that group's share of the global top 100. Positive values indicate overrepresentation in Australia. Top 100 tasks cover 47% of Australia's classified usage (171 distinct tasks observed) and 52% of global classified usage (3,258 distinct tasks observed). Source: Anthropic Economic Index, February 2026.*
+*Figure 6：**按 SOC 大类划分的澳大利亚前 100 项任务相对全球前 100 项的构成
+**柱形显示各 SOC 组在澳大利亚前 100 项 O*NET 任务中的份额，与该组在全球前 100 项中的份额之差（以百分点计）。正值表示在澳大利亚占比偏高。前 100 项任务覆盖澳大利亚已分类使用量的 47%（观测到 171 项不同任务）与全球已分类使用量的 52%（观测到 3,258 项不同任务）。来源：Anthropic 经济指数，2026 年 2 月。*
 
-At the level of individual request clusters—categories of what users ask Claude to do—the pattern is similar (Figure 7). The cluster that is most underrepresented in Australia relative to the global distribution is general coding assistance, at 13.5% of Australian use compared to 16.8% globally. Document translation is also underrepresented, consistent with Australia being a predominantly English-speaking market. The most overrepresented clusters are a mix of personal use (such as personal life management (+1.9pp) and health and well-being support (+1.8pp)), and non-technical professional work, including workplace correspondence (+1.7pp), business documents (+1.6pp), and financial guidance (+1.3pp).
+在单个请求簇——即用户让 Claude 做什么的类别——这一层级上，模式相似（图 7）。相对全球分布，在澳大利亚最被低估的簇是通用编码协助，占澳大利亚使用量的 13.5%，全球为 16.8%。文档翻译同样偏低，与澳大利亚是以英语为主的市场相符。占比偏高的簇混合了个人用途（如个人生活管理 +1.9pp、健康与福祉支持 +1.8pp）与非技术性专业工作，包括职场信函（+1.7pp）、商务文档（+1.6pp）和财务指导（+1.3pp）。
 
-![**Request clusters most over- and underrepresented in Australia relative to the global distribution**  Bars show the difference (in percentage points) between each cluster's share of Australian Claude.ai conversations and its share of global conversations. Values in parentheses show the Australian and global shares respectively. Source: Anthropic Economic Index, February 2026.](../../media/2fc586961e42.webp)
+![**相对全球分布，在澳大利亚最偏高与最偏低的请求簇**  柱形显示各簇在澳大利亚 Claude.ai 对话中的份额与其在全球对话中的份额之差（以百分点计）。括号内数值分别给出澳大利亚与全球的份额。来源：Anthropic 经济指数，2026 年 2 月。](../../media/2fc586961e42.webp)
 
-*Figure 7：**Request clusters most over- and underrepresented in Australia relative to the global distribution** 
-Bars show the difference (in percentage points) between each cluster's share of Australian Claude.ai conversations and its share of global conversations. Values in parentheses show the Australian and global shares respectively. Source: Anthropic Economic Index, February 2026.*
+*Figure 7：**相对全球分布，在澳大利亚最偏高与最偏低的请求簇** 
+柱形显示各簇在澳大利亚 Claude.ai 对话中的份额与其在全球对话中的份额之差（以百分点计）。括号内数值分别给出澳大利亚与全球的份额。来源：Anthropic 经济指数，2026 年 2 月。*
 
-Higher-adoption countries generally use Claude more broadly, so part of Australia's lower coding share is expected. Australia's Computer and Mathematical shortfall of 8.0pp sits right in line with the Anglosphere average of 8.9pp. Where Australia diverges from its peers is in what fills the gap: it leans further into Management (+2.3pp vs the Anglosphere's +1.2pp) and Office and Administrative Support (+1.3pp vs +0.1pp), rather than Educational Instruction (−2.7pp vs +1.6pp for peers).
+采用率较高的国家一般使用 Claude 更广，因此澳大利亚编码份额偏低有一部分在意料之中。澳大利亚计算机与数学类 8.0pp 的缺口，与英语圈平均 8.9pp 十分吻合。澳大利亚与同类国家的分歧在于「什么填上了这个缺口」：它更偏向管理（+2.3pp，英语圈为 +1.2pp）与办公室及行政支持（+1.3pp，英语圈为 +0.1pp），而非教学指导（−2.7pp，同类国家为 +1.6pp）。
 
 ## 结论
 
-Australia is among the leading per capita adopters of Claude, with usage more than four times what its working-age population would predict. The character of that usage—predominantly work and personal rather than coursework, sophisticated prompts addressing relatively short tasks, and with less delegation to Claude—closely tracks other Anglosphere economies and cross-country relationships evident within the Anthropic Economic Index.
+澳大利亚是 Claude 人均采用率领先的国家之一，使用量是其劳动年龄人口所预测的四倍多。这种使用的特征——以工作和个人用途为主而非课业、提示精巧但所处理任务相对较短、且较少向 Claude 委派——与其他英语圈经济体以及 Anthropic 经济指数中可见的跨国关系高度吻合。
 
-Where Australia is more distinctive is in the breadth of what Claude is used for. Australian usage is more diverse than the global aggregate, almost entirely because of a lower share of coding-related work; offsetting gains are spread across office, sales, management, and personal life categories rather than concentrated in any one category. As with other high adoption countries, users in Australia tend to collaborate more with Claude and delegate decision-making less often.
+澳大利亚更具特色之处在于 Claude 被使用之事的广度。澳大利亚的用途比全球总体更多样，几乎完全是因为编码相关工作份额更低；抵消性的增量分散在办公室、销售、管理和个人生活类别，而非集中在任何单一类别。与其他高采用国家一样，澳大利亚用户往往更多与 Claude 协作、较少把决策权交出去。
 
-Within Australia, adoption is concentrated in New South Wales and Victoria, and the state-level variation tracks workforce composition rather than income per capita—consistent with the pattern across US states but in contrast to the income gradient across countries.
+在澳大利亚国内，采用集中在新南威尔士和维多利亚，州际差异跟踪的是劳动力构成而非人均收入——这与美国各州间的格局一致，却与跨国层面的收入梯度形成对照。
 ---
 
 ## 致谢
 
-Keir Bradwell, Ria Strasser Galvis, Ryan Heller, Eva Lyubich, Jennifer Marintez, Maxim Massenkoff, Jared Mueller, Sarah Pollack
+Keir Bradwell、Ria Strasser Galvis、Ryan Heller、Eva Lyubich、Jennifer Marintez、Maxim Massenkoff、Jared Mueller、Sarah Pollack
 
 ## 引用
 

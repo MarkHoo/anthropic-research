@@ -2589,8 +2589,8 @@
  {
   "key": "research_glm_5_3_and_the_spread_of_advanced_cyber_capabilities",
   "slug": "glm-5-3-and-the-spread-of-advanced-cyber-capabilities",
-  "title": "GLM-5.3 and the spread of advanced cyber capabilities",
-  "summary": "Like Claude Mythos Preview, GLM-5.3 has strong capabilities for autonomously building end-to-end cyber exploits. But unlike other frontier models, GLM-5.3 has been released without meaningful safeguards to limit misuse.",
+  "title": "GLM-5.3 与高级网络能力的扩散",
+  "summary": "与 Claude Mythos Preview 一样，GLM-5.3 具备自主构建端到端网络利用程序的强大能力。但不同于其他前沿模型，它在发布时没有配上限制滥用的有效防护措施。",
   "title_en": "GLM-5.3 and the spread of advanced cyber capabilities",
   "summary_en": "Like Claude Mythos Preview, GLM-5.3 has strong capabilities for autonomously building end-to-end cyber exploits. But unlike other frontier models, GLM-5.3 has been released without meaningful safeguards to limit misuse.",
   "categories": [
@@ -2602,8 +2602,8 @@
   "md": "articles/frontier-red-team/glm-5-3-and-the-spread-of-advanced-cyber-capabilities.md",
   "md_en": "articles_en/frontier-red-team/glm-5-3-and-the-spread-of-advanced-cyber-capabilities.md",
   "hero": null,
-  "readingTime": 33,
-  "words": 16694,
+  "readingTime": 14,
+  "words": 6912,
   "readingTime_en": 11,
   "words_en": 2409
  },
@@ -2715,8 +2715,8 @@
  {
   "key": "research_how_australia_uses_claude",
   "slug": "how-australia-uses-claude",
-  "title": "How Australia uses Claude: Findings from the Anthropic Economic Index",
-  "summary": "Anthropic is expanding to Australia. To mark the occasion, we look more closely into how Australians are using Claude.",
+  "title": "澳大利亚如何使用 Claude：来自 Anthropic 经济指数的发现",
+  "summary": "Anthropic 正在拓展到澳大利亚。借此契机，我们更细致地看看澳大利亚人如何使用 Claude。",
   "title_en": "How Australia uses Claude: Findings from the Anthropic Economic Index",
   "summary_en": "Anthropic is expanding to Australia. To mark the occasion, we look more closely into how Australians are using Claude.",
   "categories": [
@@ -2728,8 +2728,8 @@
   "md": "articles/economics/how-australia-uses-claude.md",
   "md_en": "articles_en/economics/how-australia-uses-claude.md",
   "hero": null,
-  "readingTime": 35,
-  "words": 17461,
+  "readingTime": 13,
+  "words": 6720,
   "readingTime_en": 11,
   "words_en": 2511
  },
@@ -3114,8 +3114,8 @@
  {
   "key": "research_long_running_claude",
   "slug": "long-running-claude",
-  "title": "Long-running Claude for scientific computing",
-  "summary": "A practical guide to running Claude Code for multi-day scientific tasks—test oracles, persistent memory, and orchestration patterns.",
+  "title": "用于科学计算的长时运行 Claude",
+  "summary": "一份实用指南，讲如何让 Claude Code 跑数天跨度的科学任务——测试预言机、持久记忆与编排模式。",
   "title_en": "Long-running Claude for scientific computing",
   "summary_en": "A practical guide to running Claude Code for multi-day scientific tasks—test oracles, persistent memory, and orchestration patterns.",
   "categories": [
@@ -3127,8 +3127,8 @@
   "md": "articles/science/long-running-claude.md",
   "md_en": "articles_en/science/long-running-claude.md",
   "hero": null,
-  "readingTime": 26,
-  "words": 13021,
+  "readingTime": 11,
+  "words": 5304,
   "readingTime_en": 9,
   "words_en": 1931
  },

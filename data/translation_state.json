@@ -26,7 +26,8 @@
   "b21_all",
   "b22_all",
   "b23_all",
-  "b24_all"
+  "b24_all",
+  "b25_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -76,8 +77,10 @@
   "exploring-model-welfare",
   "features-as-classifiers",
   "forecasting-rare-behaviors",
+  "glm-5-3-and-the-spread-of-advanced-cyber-capabilities",
   "golden-gate-claude",
   "honeytokens",
+  "how-australia-uses-claude",
   "in-context-learning-and-induction-heads",
   "india-brief-economic-index",
   "influence-functions",
@@ -86,6 +89,7 @@
   "introducing-anthropic-science",
   "language-models-mostly-know-what-they-know",
   "launching-opt-in-vuln-finding-service-for-open-source",
+  "long-running-claude",
   "making-claude-a-chemist",
   "managed-agents",
   "many-shot-jailbreaking",
@@ -130,6 +134,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 1820,
+ "human_segments": 1931,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }
