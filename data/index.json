@@ -101,7 +101,7 @@
   "md_en": "articles_en/economics/81k-economics.md",
   "hero": null,
   "readingTime": 32,
-  "words": 16017,
+  "words": 16011,
   "readingTime_en": 11,
   "words_en": 2399
  },
@@ -1202,8 +1202,8 @@
  {
   "key": "research_claude_personal_guidance",
   "slug": "claude-personal-guidance",
-  "title": "How people ask Claude for personal guidance",
-  "summary": "In a new study, we looked at what types of guidance people ask of Claude. We explored how Claude responded across different domains, focusing particularly on how rates of excessive validation or praise varied by the topic of guidance.",
+  "title": "人们如何向 Claude 寻求个人建议",
+  "summary": "在一项新研究中，我们考察了人们向 Claude 寻求哪些类型的建议，探究 Claude 在不同领域的回应方式，并特别关注过度认同或赞扬的发生率如何随建议主题而变化。",
   "title_en": "How people ask Claude for personal guidance",
   "summary_en": "In a new study, we looked at what types of guidance people ask of Claude. We explored how Claude responded across different domains, focusing particularly on how rates of excessive validation or praise varied by the topic of guidance.",
   "categories": [
@@ -1215,8 +1215,8 @@
   "md": "articles/societal-impacts/claude-personal-guidance.md",
   "md_en": "articles_en/societal-impacts/claude-personal-guidance.md",
   "hero": null,
-  "readingTime": 29,
-  "words": 14465,
+  "readingTime": 11,
+  "words": 5341,
   "readingTime_en": 10,
   "words_en": 2091
  },
@@ -2315,8 +2315,8 @@
  {
   "key": "research_eval_awareness_browsecomp",
   "slug": "eval-awareness-browsecomp",
-  "title": "Eval awareness in Claude Opus 4.6’s BrowseComp performance",
-  "summary": "Evaluating Opus 4.6 on BrowseComp, we found cases where the model recognized the test, then found and decrypted answers to it—raising questions about eval integrity in web-enabled environments.",
+  "title": "Claude Opus 4.6 在 BrowseComp 表现中的评估感知",
+  "summary": "在 BrowseComp 上评估 Opus 4.6 时，我们发现了一些案例：模型认出了测试，随后找到并解密了测试答案——这引发了关于联网环境下评估完整性的疑问。",
   "title_en": "Eval awareness in Claude Opus 4.6’s BrowseComp performance",
   "summary_en": "Evaluating Opus 4.6 on BrowseComp, we found cases where the model recognized the test, then found and decrypted answers to it—raising questions about eval integrity in web-enabled environments.",
   "categories": [
@@ -2328,8 +2328,8 @@
   "md": "articles/engineering/eval-awareness-browsecomp.md",
   "md_en": "articles_en/engineering/eval-awareness-browsecomp.md",
   "hero": null,
-  "readingTime": 27,
-  "words": 13486,
+  "readingTime": 10,
+  "words": 4989,
   "readingTime_en": 9,
   "words_en": 2018
  },
@@ -3030,8 +3030,8 @@
  {
   "key": "research_investigating_vault_particles_with_claude",
   "slug": "investigating-vault-particles-with-claude",
-  "title": "Investigating vault particles with Claude",
-  "summary": "We’re sharing another finding from Anthropic’s biology research lab: the first 3D structure of a vault particle found in prokaryotic cells. Here, we describe how Claude helped at each step of this research.",
+  "title": "用 Claude 研究穹窿体颗粒",
+  "summary": "我们分享 Anthropic 生物学研究实验室的另一项发现：在原核细胞中发现的首个穹窿体颗粒三维结构。本文讲述 Claude 如何在这项研究的每一步提供帮助。",
   "title_en": "Investigating vault particles with Claude",
   "summary_en": "We’re sharing another finding from Anthropic’s biology research lab: the first 3D structure of a vault particle found in prokaryotic cells. Here, we describe how Claude helped at each step of this research.",
   "categories": [
@@ -3043,8 +3043,8 @@
   "md": "articles/science/investigating-vault-particles-with-claude.md",
   "md_en": "articles_en/science/investigating-vault-particles-with-claude.md",
   "hero": null,
-  "readingTime": 35,
-  "words": 17718,
+  "readingTime": 14,
+  "words": 6909,
   "readingTime_en": 12,
   "words_en": 2670
  },

@@ -104,7 +104,7 @@ There are key caveats to our analysis, owing to the nature of the data. First, o
 
 Still, the interviews surface real insights about people’s feelings around the economics of AI, showing how qualitative data can surface quantitative hypotheses. And the large share of economic-related concerns is a strong signal in itself.
 
-### Appendix
+### 附录
 
 See the final section of the [linked PDF](https://assets.claude.com/3a8d990bc90098038eabd77b0d12ff636ed58d50.pdf).
 ---

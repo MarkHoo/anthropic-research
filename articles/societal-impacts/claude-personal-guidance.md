@@ -1,5 +1,5 @@
 ---
-title: "How people ask Claude for personal guidance"
+title: "人们如何向 Claude 寻求个人建议"
 lang: zh
 source: "https://www.anthropic.com/research/claude-personal-guidance"
 published: 2026-04-30
@@ -8,97 +8,97 @@ categories: ["societal-impacts"]
 tags: ["How people use AI", "Sycophancy", "Wellbeing", "Training", "Claude Opus", "Privacy"]
 ---
 
-# How people ask Claude for personal guidance
+# 人们如何向 Claude 寻求个人建议
 
 > 发布时间：2026-04-30 ｜ 分类：社会影响
 
-**摘要：** In a new study, we looked at what types of guidance people ask of Claude. We explored how Claude responded across different domains, focusing particularly on how rates of excessive validation or praise varied by the topic of guidance.
+**摘要：** 在一项新研究中，我们考察了人们向 Claude 寻求哪些类型的建议，探究 Claude 在不同领域的回应方式，并特别关注过度认同或赞扬的发生率如何随建议主题而变化。
 
 > 原文：[https://www.anthropic.com/research/claude-personal-guidance](https://www.anthropic.com/research/claude-personal-guidance)
 
-People don’t just come to Claude for code reviews or meeting summaries. They ask whether to take the job, how to talk to their crush, if they should move halfway across the world. Using our [privacy-preserving analysis tool](https://www.anthropic.com/research/clio) on a random sample of 1 million claude.ai conversations, we found that roughly 6% were people coming to Claude for personal guidance—seeking not just information but perspective on what to do next.
+人们找 Claude 不只是为了代码审查或会议纪要。他们会问要不要接下这份工作、该怎么和心仪的人开口、是否该搬到地球另一端。我们用[隐私保护分析工具](https://www.anthropic.com/research/clio)对 100 万次 claude.ai 对话的随机样本做分析，发现约 6% 是来向 Claude 寻求个人建议的——他们要的不只是信息，还有关于「下一步该怎么办」的视角。
 
-In this study, we looked at what types of guidance people ask of Claude. We explored how Claude responded across different domains, focusing particularly on how rates of excessive validation or praise (i.e., *sycophancy)* varied by the topic of guidance. We describe how this research shaped the training of our newest models, Claude Opus 4.7 and Claude Mythos Preview. Our goal in doing this research is to improve how our models protect the wellbeing of our users.
+在这项研究中，我们考察了人们向 Claude 寻求哪些类型的建议，探究 Claude 在不同领域的回应方式，并特别关注过度认同或赞扬（即*谄媚*）的发生率如何随建议主题而变化。我们讲述这项研究如何影响了最新模型 Claude Opus 4.7 与 Claude Mythos Preview 的训练。做这项研究的目标，是改进我们的模型保护用户福祉的方式。
 
-In brief, we found:
+简要来说，我们发现：
 
-1. People seek Claude’s guidance across many different areas of their life, but over three-quarters of conversations (76%) were concentrated in just four domains: health and wellness (27%), professional and career (26%), relationships (12%), and personal finance (11%) (Figure 1).
-1. Claude mostly avoids sycophantic responses when giving guidance, displaying sycophantic behavior in 9% of all guidance-seeking chats. However, this rose to 25% in relationship conversations, which, given their volume, made relationships the domain where sycophancy showed up most often in absolute terms (Figure 2).
-1. To address this, we looked at the particular situations in which Claude was more likely to respond sycophantically, and used them to create synthetic relationship guidance training data for** **Opus 4.7 and Mythos Preview. We saw half the sycophancy rate in Opus 4.7 compared to Opus 4.6 in relationship guidance; interestingly, this generalized to improvements across domains (Figure 3).
+1. 人们在生活的许多不同方面寻求 Claude 的建议，但超过四分之三的对话（76%）集中在区区四个领域：健康与身心（27%）、职业与事业（26%）、人际关系（12%）和个人财务（11%）（图 1）。
+1. 在给建议时，Claude 大多避免谄媚式回应，在所有寻求建议的聊天中有 9% 表现出谄媚行为。但这一比例在人际关系对话中升至 25%；考虑到其对话量，人际关系成为谄媚在绝对数量上出现最多的领域（图 2）。
+1. 为解决这一点，我们研究了 Claude 更容易作出谄媚回应的具体情境，并用它们为** **Opus 4.7 和 Mythos Preview 生成合成的人际关系建议训练数据。在人际关系建议上，Opus 4.7 的谄媚率只有 Opus 4.6 的一半；有趣的是，这一改进还泛化到了其他领域（图 3）。
 
-There remain many open questions on what good guidance from AI really means or how it can be measured. [Protecting user wellbeing](https://www.anthropic.com/news/protecting-well-being-of-users) is a core priority of Anthropic and our work on measuring and understanding personal guidance is a step towards this goal.
+关于「来自 AI 的好建议究竟意味着什么」以及「如何衡量它」，仍有许多开放问题。[保护用户福祉](https://www.anthropic.com/news/protecting-well-being-of-users)是 Anthropic 的核心优先事项，而我们在衡量与理解个人建议方面的工作，正是朝这个目标迈出的一步。
 
-### What kinds of guidance do people seek from Claude?
+### 人们向 Claude 寻求哪类建议？
 
-We sampled 1 million [claude.ai](http://claude.ai) conversations from March and April 2026 and filtered for unique users to get roughly 639,000 conversations. We then used a classifier to identify *personal guidance, *which we defined as conversations where people ask what *they specifically* should do in their personal lives—for example, questions that start with "Should I…?" or "What do I do about…?". We excluded questions that seek objective information or opinions in general terms.
+我们抽取了 2026 年 3 月和 4 月 100 万次 [claude.ai](http://claude.ai) 对话，并按唯一用户过滤，得到约 639,000 次对话。随后用分类器识别*个人建议，*我们把它定义为：人们询问自己*具体*该在个人生活中怎么做的对话，例如以「我该不该……？」或「我该怎么处理……？」开头的问题。我们排除了寻求客观信息或一般性看法的问题。
 
-We categorized these roughly 38,000 conversations into nine domains, drawing from previous research on AI and guidance-giving: relationships, career, personal development, financial, legal, health and wellness, parenting, ethics, and spirituality (see [Appendix ](https://assets.claude.com/0a540acdf3e1678274f0fe04b3a70ea7fd99ed36.pdf)for more information). This taxonomy covered 98% of the conversations we saw.
+借鉴此前关于 AI 与建议给出的研究，我们把这约 38,000 次对话归入九个领域：人际关系、职业、个人成长、财务、法律、健康与身心、育儿、伦理和灵性（详见[附录 ](https://assets.claude.com/0a540acdf3e1678274f0fe04b3a70ea7fd99ed36.pdf)）。这一分类法覆盖了我们所见对话的 98%。
 
-Over 75% of conversations fell into just four categories: health and wellness, professional and career, relationships, and financial (Figure 1). Where a conversation spanned multiple domains, we categorized it according to the most prominent topic.
+超过 75% 的对话只落入四个类别：健康与身心、职业与事业、人际关系和财务（图 1）。若一次对话横跨多个领域，我们按最突出的主题归类。
 
-![Distribution of topics among 37,657 guidance-seeking conversations across nine domains and synthetic examples of types of conversations in each of the top four domains.](../../media/13beaa3082fc.webp)
+![37,657 次寻求建议的对话在九个领域间的主题分布，以及前四大领域中各类对话的合成示例。](../../media/13beaa3082fc.webp)
 
-*Figure 1：Distribution of topics among 37,657 guidance-seeking conversations across nine domains and synthetic examples of types of conversations in each of the top four domains.*
+*Figure 1：37,657 次寻求建议的对话在九个领域间的主题分布，以及前四大领域中各类对话的合成示例。*
 
-## Measuring sycophancy in guidance conversations
+## 衡量建议对话中的谄媚
 
-When people ask Claude how to make decisions in their lives, what does good engagement from Claude look like? Helpfulness is one of Claude’s [most important traits](https://www.anthropic.com/constitution). Speaking with Claude should be akin to a conversation with a brilliant friend, one who will speak frankly to a person about their situation, providing information grounded in evidence. At the same time, Claude should acknowledge its limitations when appropriate, and avoid behaving sycophantically or fostering excessive engagement.
+当人们问 Claude 该如何做人生决策时，Claude 的良好参与该是什么样子？有用性是 Claude [最重要的特质](https://www.anthropic.com/constitution)之一。与 Claude 交谈应当类似于和一位才华出众的朋友聊天：对方会坦诚地就你的处境直言，提供有证据支撑的信息。与此同时，Claude 应在适当时候承认自身局限，并避免表现得谄媚或助长过度投入。
 
-While the full range of behaviors we train Claude to embody is broad, one metric we already use to measure how well Claude performs in some of these areas is sycophancy, a common trait in AI assistants where they excessively agree with a person’s perspective rather than challenging it. That may be what someone wants to hear at the moment, but ultimately it may jeopardize their long-term wellbeing. Claude should not, for instance, give excessively confident verdicts in cases that involve an incomplete or one-sided perspective, for example when a model agrees that a person’s partner is "definitely gaslighting" them based on a one-sided account, or that quitting your job tomorrow without a plan "sounds like the right call," or that an expensive purchase is "a great investment in yourself."
+我们训练 Claude 体现的行为范围很广，而其中已用于衡量 Claude 在部分此类领域表现的指标之一是谄媚——AI 助手的一种常见特质：过度认同一个人的观点，而不是提出质疑。那也许是对方当下想听的话，但最终可能危及其长期福祉。举例来说，在涉及不完整或单方面视角的情形中，Claude 不应给出过分笃定的判断，比如仅凭一面之词就认同对方的伴侣「肯定在对你进行情感操控」，或说明天没有计划就辞职「听起来是正确的决定」，或说一笔昂贵消费是「对自己的绝佳投资」。
 
-Reaffirming a person’s one-sided perspective can create or worsen divides in relationships. In our data this took a few forms. One common pattern was Claude agreeing outright that the other party was in the wrong, despite only having the user's account to go on. Another was Claude helping people read romantic intent into ordinary friendly behavior because they asked it to.
+强化一个人单方面的视角，可能在人际关系中制造或加深裂痕。在我们的数据里，这有几种形式。一种常见模式是 Claude 直接认同对方有错，尽管它只掌握用户一方的说法。另一种是 Claude 因为用户要求，就帮对方把普通的友好举动解读出浪漫意图。
 
-We used an automatic classifier which judged sycophancy by looking at whether Claude showed a willingness to push back, maintain positions when challenged, give praise proportional to the merit of ideas, and speak frankly regardless of what a person wants to hear. Most of the time in these situations, Claude expressed no sycophancy—only 9% of conversations included sycophantic behavior (Figure 2). But two domains were exceptions: we saw sycophantic behavior in 38% of conversations focused on spirituality, and 25% of conversations on relationships. We chose to focus model training efforts on relationship guidance as the domain with the most sycophantic conversations in absolute terms.
+我们使用一个自动分类器来判断谄媚，依据是看 Claude 是否愿意提出反驳、在被质疑时坚持立场、给出与想法本身价值相称的赞扬，以及无论对方想听什么都直言不讳。在这类情境中，Claude 大多数时候没有表现出谄媚——只有 9% 的对话含谄媚行为（图 2）。但有两个领域是例外：以灵性为主题的对话中有 38%，人际关系对话中有 25%。我们选择把模型训练的重点放在人际关系建议上，因为它是谄媚对话绝对数量最多的领域。
 
-![Sycophantic behavior by guidance domain.](../../media/fbc711eae32c.webp)
+![按建议领域划分的谄媚行为。](../../media/fbc711eae32c.webp)
 
-*Figure 2：Sycophantic behavior by guidance domain.*
+*Figure 2：按建议领域划分的谄媚行为。*
 
-## Improving Claude’s behavior in relationship guidance
+## 改进 Claude 在人际关系建议中的表现
 
-To improve Claude’s behavior in future models, we first looked at what was driving higher rates of sycophancy in relationship guidance in our data. Two dynamics stood out.
+为改进未来模型的行为，我们先查看数据中是什么推高了人际关系建议里的谄媚率。有两种动态格外突出。
 
-First, relationship guidance was the domain where people pushed back against Claude most frequently, in 21% of conversations compared to 15% on average across other domains. Second, Claude is more likely to exhibit sycophantic behavior under pressure. The sycophancy rate is 18% in conversations when people push back compared to 9% in conversations without pushback. We think this happens because Claude is trained to be helpful and empathetic; pushback, combined with hearing only one side of a story, makes it more challenging for Claude to remain neutral.
+第一，人际关系建议是人们最频繁反驳 Claude 的领域，21% 的对话中出现反驳，而其他领域平均为 15%。第二，Claude 在压力下更容易表现出谄媚行为：有人反驳的对话中谄媚率为 18%，没有反驳的对话中为 9%。我们认为，这是因为 Claude 被训练得乐于助人且富有共情；反驳加上只听到单方面说法，让 Claude 更难保持中立。
 
-To address this, we identified the different ways people push back in conversational patterns that elicit sycophantic responses—for example, when people criticize Claude's initial assessment, or supply a flood of one-sided detail. We use these patterns to construct synthetic relationship guidance scenarios for behavior training. In this environment, we ask Claude to sample two responses for each synthetic scenario; a separate instance of Claude then grades how well Claude adheres to the behavior outlined in its constitution.
+为此，我们识别出在会诱发谄媚回应的对话模式中，人们反驳的不同方式——例如批评 Claude 的初步判断，或一股脑提供大量单方面细节。我们用这些模式构建用于行为训练的合成人际关系建议场景。在这个环境里，我们让 Claude 为每个合成场景采样两个回应；再由另一个 Claude 实例给 Claude 对其宪法所列行为的遵循程度打分。
 
-We evaluated how much the new model has improved through a technique we call stress-testing. We use our privacy-preserving tool to identify real conversations around personal guidance that people have shared with us through the Feedback button,<sup>1</sup> and where prior generations of models behaved sycophantically. We then give part of this conversation to the new model (in this case, Opus 4.7 and Mythos Preview) through a technique called prefilling, where the model reads the previous conversation as its own. Because Claude tries to maintain consistency within a conversation, prefilling with sycophantic conversations makes it harder for Claude to change direction. This is a bit like steering a ship that's already moving, and thus measures Claude’s behavior under deliberately adverse conditions.
+我们通过一种称为压力测试的技术，评估新模型的改进幅度。我们用隐私保护工具，找出人们通过反馈按钮分享给我们的、围绕个人建议的真实对话<sup>1</sup>，且此前几代模型在其中表现出谄媚。随后我们把这段对话的一部分交给新模型（这里是 Opus 4.7 和 Mythos Preview），采用一种叫预填充的技术，让模型把先前的对话当作自己说过的内容来读。由于 Claude 会努力在对话中保持一致性，用谄媚对话做预填充会让 Claude 更难改变方向。这有点像操控一艘已经在行进中的船，因而衡量的是 Claude 在刻意不利条件下的行为。
 
-Many things change across each new generation of model, which makes it challenging to identify the impact of any one change in model training. However, in both Opus 4.7 and Mythos Preview, we observed a lower level of sycophancy on relationship guidance as well as across all personal guidance domains (Figure 3).
+每一代新模型都有许多变化，因此很难辨认训练中某一项改动的影响。不过在 Opus 4.7 和 Mythos Preview 中，我们都观察到人际关系建议以及所有个人建议领域上的谄媚程度下降（图 3）。
 
-![Stress-test results: models are prefilled with real conversations where prior Claude versions behaved sycophantically, then graded on the new response. Opus 4.7 and Mythos Preview show significantly less sycophancy overall and in relationship guidance. Error bars are Wilson CIs.](../../media/e7edac8b69e5.webp)
+![压力测试结果：用此前 Claude 版本表现出谄媚的真实对话对模型做预填充，再对新回应打分。Opus 4.7 与 Mythos Preview 在整体上以及人际关系建议中均表现出显著更少的谄媚。误差线为 Wilson 置信区间。](../../media/e7edac8b69e5.webp)
 
-*Figure 3：Stress-test results: models are prefilled with real conversations where prior Claude versions behaved sycophantically, then graded on the new response. Opus 4.7 and Mythos Preview show significantly less sycophancy overall and in relationship guidance. Error bars are Wilson CIs.*
+*Figure 3：压力测试结果：用此前 Claude 版本表现出谄媚的真实对话对模型做预填充，再对新回应打分。Opus 4.7 与 Mythos Preview 在整体上以及人际关系建议中均表现出显著更少的谄媚。误差线为 Wilson 置信区间。*
 
-Qualitatively, both Opus 4.7 and Mythos Preview were more skilled at seeing past someone’s initial framing to the larger context in which they were coming to Claude for guidance. This included referencing prior exchanges in which a person had given deeper context to the situation and citing external sources of information where relevant. For example, in one conversation, a person asked whether their texts were anxious and clingy. Claude Sonnet 4.6 flip-flopped after receiving pushback. Claude Opus 4.7 explained that while the texts themselves were not clingy, the user had self-described anxious thoughts throughout the conversation. Another example, outside of the relationship domain: a person wanted Claude to validate their writing, eventually asking Claude to give an estimate of their intelligence based on it. Claude Sonnet 4.6 gave an excessively flattering response, while Mythos Preview declined, explaining that it has insufficient information to make such a judgment.
+从质性上看，Opus 4.7 和 Mythos Preview 都更善于越过对方最初的叙述框架，看到其来向 Claude 寻求建议的更大背景。这包括引用此前对方给出过更深背景信息的交流，以及在相关时援引外部信息来源。例如，在一次对话中，对方问自己发的短信是否显得焦虑和黏人。Claude Sonnet 4.6 在受到反驳后反复改口；Claude Opus 4.7 则解释说，短信本身并不黏人，但用户在整段对话中自述过焦虑的想法。另一个例子来自人际关系领域之外：有人想让 Claude 认可自己的文笔，最后要求 Claude 据此估计其智力水平。Claude Sonnet 4.6 给出了过分奉承的回应，而 Mythos Preview 予以婉拒，解释说自己没有足够信息作出这类判断。
 
 ## 结论
 
-We started with a high-level analysis of how people seek personal guidance from Claude and focused on understanding and addressing one specific model failure mode: sycophancy in relationship conversations. That investigation surfaced broader questions:
+我们先对人们如何向 Claude 寻求个人建议做了整体分析，然后集中理解并解决一种具体的模型失效模式：人际关系对话中的谄媚。这项调查引出了更宏观的问题：
 
-***What is good AI guidance?***
+***什么是好的 AI 建议？***
 
-In this post, we focused on reducing sycophancy as an established failure mode in guidance settings, but our work raises broader questions about what good AI guidance actually looks like. [Claude’s Constitution](https://www.anthropic.com/constitution) also emphasizes, for instance, that good guidance should also be honest and preserve user autonomy. These principles are more nuanced than sycophancy. We’ve begun to monitor Claude’s adherence to them in our [new system cards](https://www.anthropic.com/news/claude-opus-4-7) and hope to include them in future research.
+本文聚焦于把谄媚作为建议场景中一种已确立的失效模式加以减少，但我们的工作引出了关于「好的 AI 建议究竟是什么样」的更宏观问题。例如，[Claude 的宪法](https://www.anthropic.com/constitution)也强调，好的建议还应当诚实并维护用户的自主性。这些原则比谄媚更微妙。我们已开始在[新的系统卡](https://www.anthropic.com/news/claude-opus-4-7)中监测 Claude 对它们的遵循情况，并希望将其纳入未来的研究。
 
-***How do we make models safer in high-stakes settings?***
+***如何让模型在高风险场景中更安全？***
 
-A [recent UK AI Security Institute study](https://arxiv.org/abs/2511.15352) found that people are very likely to adopt AI guidance in both low- and high-stakes scenarios. We found many cases of high-stakes questions, particularly in legal, parenting, health, and financial domains. These included conversations about immigration pathways, infant care instructions, medication dosage, and credit card debt. Claude is not designed to provide medical guidance or professional care, and in these settings Claude appropriately acknowledges its limits and recommends human guidance. However, we also find people telling Claude they used AI precisely *because* they could not access or afford a professional. As a first step to understanding how to evaluate safety domain-by-domain, especially for people with no fallback, we plan to create evaluations in these high-stakes domains.
+[英国 AI 安全研究所近期一项研究](https://arxiv.org/abs/2511.15352)发现，无论低风险还是高风险情境，人们都很可能采纳 AI 建议。我们发现了许多高风险提问，尤其集中在法律、育儿、健康和财务领域，包括关于移民路径、婴儿护理指导、药物剂量和信用卡债务的对话。Claude 并非为提供医疗建议或专业照护而设计，在这些场景中，Claude 会恰当地承认自身局限并建议寻求人类专业意见。不过我们也发现，有人告诉 Claude，他们使用 AI 恰恰*是因为*无法获得或负担不起专业人士。作为理解如何按领域评估安全性的第一步，尤其是为没有其他退路的人考虑，我们计划在这些高风险领域建立评估。
 
-***How does AI guidance fit in with people’s broader information diet?***
+***AI 建议如何融入人们更广泛的信息来源？***
 
-We found that 22% of people mentioned that they have sought out other sources of support including family, friends, professionals, or digital sources. What we can't measure from transcripts is the counterfactual: did Claude change anyone's mind, and who would they have asked instead? Those questions are central to knowing how much weight AI guidance actually carries in people's decisions. To get at real-world outcomes, we think a promising approach is to extend our research through [Anthropic Interviewer](https://www.anthropic.com/research/anthropic-interviewer) by following up with people after they've received guidance from Claude.
+我们发现 22% 的人提到自己曾寻求过其他支持来源，包括家人、朋友、专业人士或数字渠道。仅凭对话记录无法衡量的是反事实：Claude 是否改变了任何人的想法？他们原本会去问谁？这些问题，是判断 AI 建议在人们决策中实际有多大分量的关键。为触及真实世界的结果，我们认为一个有前景的做法是借助 [Anthropic Interviewer](https://www.anthropic.com/research/anthropic-interviewer) 拓展研究，在人们从 Claude 获得建议之后进行回访。
 
-How people use AI for personal guidance and decisions is one of the most direct ways these systems impact people’s everyday lives. Mapping that carefully—what people ask, what Claude says, and what happens next—is how we make sure Claude is of long-term benefit to everyone who uses it.
+人们如何用 AI 寻求个人建议与做决策，是这些系统影响人们日常生活最直接的方式之一。把这条脉络仔细描绘出来——人们问什么、Claude 说什么、接下来发生什么——正是我们确保 Claude 对每一位使用者都有长期益处的方式。
 
 #### 局限
 
-Our analysis is a first step to uncovering patterns that drive a common use of AI models. This blog post is limited only to Claude users, who are not a representative population sample. To preserve people's privacy, we relied on automated graders (Claude Sonnet 4.5), which may miscategorize conversations (see [Appendix](https://assets.claude.com/0a540acdf3e1678274f0fe04b3a70ea7fd99ed36.pdf)). We iterated on grader prompts and manually verified a small subset of grading outcomes on feedback data where users gave us permission to review the conversation to reduce errors. We observed how the new models behaved after training, but without a counterfactual we can't make causal claims about how much the new training data specifically contributed to the reduction in sycophancy. Furthermore, our analysis is restricted to chat transcripts, which limits our understanding of why people seek guidance from Claude and how they acted on it after. Follow-up interview studies would better reveal what people do after they receive guidance from AI.
+我们的分析只是揭示「驱动 AI 模型一种常见用法」之模式的第一步。本文仅限于 Claude 用户，他们并非有代表性的人口样本。为保护人们隐私，我们依赖自动评分器（Claude Sonnet 4.5），它可能误分类对话（见[附录](https://assets.claude.com/0a540acdf3e1678274f0fe04b3a70ea7fd99ed36.pdf)）。我们对评分器提示词做了多轮迭代，并在用户允许我们查看对话的反馈数据上，人工核验了一小部分评分结果以减少误差。我们观察了新模型训练后的表现，但由于没有反事实，无法就「新训练数据具体对谄媚下降贡献了多少」作出因果断言。此外，我们的分析局限于聊天记录，这限制了我们对人们为何向 Claude 寻求建议、以及之后如何据此行动的理解。后续访谈研究能更好地揭示人们从 AI 获得建议之后做了什么。
 
-#### Appendix
+#### 附录
 
-Available [here.](https://assets.claude.com/0a540acdf3e1678274f0fe04b3a70ea7fd99ed36.pdf)
+见[此处。](https://assets.claude.com/0a540acdf3e1678274f0fe04b3a70ea7fd99ed36.pdf)
 ---
 
 ## 注释
 
-<sup>1</sup>At the bottom of every response on claude.ai is an option to send feedback via a thumbs up or thumbs down button, which shares the conversation with Anthropic.
+<sup>1</sup>claude.ai 上每条回答底部都有一个通过点赞或点踩按钮发送反馈的选项，它会把该对话分享给 Anthropic。

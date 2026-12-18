@@ -28,7 +28,8 @@
   "b23_all",
   "b24_all",
   "b25_all",
-  "b26_all"
+  "b26_all",
+  "b27_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -112,6 +113,9 @@
   "question-decomposition-improves-the-faithfulness-of-model-generated-reasoning",
   "reasoning-models-dont-say-think",
   "red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned",
+  "research_claude_personal_guidance",
+  "research_eval_awareness_browsecomp",
+  "research_investigating_vault_particles_with_claude",
   "reviewing-the-evidence-on-worker-retraining-programs",
   "reward-tampering",
   "riemann-zeta",
@@ -138,6 +142,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 2045,
+ "human_segments": 2163,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }
