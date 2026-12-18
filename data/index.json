@@ -396,7 +396,7 @@
   "md_en": "articles_en/economics/ai-expectations-gap.md",
   "hero": null,
   "readingTime": 55,
-  "words": 27263,
+  "words": 27257,
   "readingTime_en": 20,
   "words_en": 4493
  },
@@ -480,7 +480,7 @@
   "md_en": "articles_en/economics/anthropic-economic-index-insights-from-claude-sonnet-3-7.md",
   "hero": null,
   "readingTime": 38,
-  "words": 19070,
+  "words": 19064,
   "readingTime_en": 13,
   "words_en": 2796
  },
@@ -585,7 +585,7 @@
   "md_en": "articles_en/societal-impacts/anthropic-interviewer.md",
   "hero": null,
   "readingTime": 118,
-  "words": 58998,
+  "words": 58992,
   "readingTime_en": 37,
   "words_en": 8127
  },
@@ -859,7 +859,7 @@
   "md_en": "articles_en/engineering/building-effective-agents.md",
   "hero": null,
   "readingTime": 40,
-  "words": 19755,
+  "words": 19750,
   "readingTime_en": 13,
   "words_en": 2757
  },
@@ -1132,7 +1132,7 @@
   "md_en": "articles_en/economics/claude-code-expertise.md",
   "hero": null,
   "readingTime": 57,
-  "words": 28595,
+  "words": 28589,
   "readingTime_en": 20,
   "words_en": 4324
  },
@@ -1237,7 +1237,7 @@
   "md_en": "articles_en/frontier-red-team/claude-plays-robotics.md",
   "hero": null,
   "readingTime": 111,
-  "words": 55520,
+  "words": 55514,
   "readingTime_en": 38,
   "words_en": 8468
  },
@@ -1342,7 +1342,7 @@
   "md_en": "articles_en/societal-impacts/claude-values-models-languages.md",
   "hero": null,
   "readingTime": 56,
-  "words": 27934,
+  "words": 27928,
   "readingTime_en": 19,
   "words_en": 4072
  },
@@ -1370,7 +1370,7 @@
  {
   "key": "research_code_execution_with_mcp",
   "slug": "code-execution-with-mcp",
-  "title": "Code execution with MCP: Building more efficient agents",
+  "title": "用 MCP 实现代码执行：构建更高效的智能体",
   "summary": "",
   "title_en": "Code execution with MCP: Building more efficient agents",
   "summary_en": "",
@@ -1383,8 +1383,8 @@
   "md": "articles/engineering/code-execution-with-mcp.md",
   "md_en": "articles_en/engineering/code-execution-with-mcp.md",
   "hero": null,
-  "readingTime": 28,
-  "words": 14242,
+  "readingTime": 16,
+  "words": 8088,
   "readingTime_en": 9,
   "words_en": 1946
  },
@@ -1405,7 +1405,7 @@
   "md_en": "articles_en/economics/coding-agents-social-sciences.md",
   "hero": null,
   "readingTime": 40,
-  "words": 19785,
+  "words": 19774,
   "readingTime_en": 14,
   "words_en": 2996
  },
@@ -1782,8 +1782,8 @@
   "md": "articles/frontier-red-team/discovering-cryptographic-weaknesses.md",
   "md_en": "articles_en/frontier-red-team/discovering-cryptographic-weaknesses.md",
   "hero": null,
-  "readingTime": 49,
-  "words": 24251,
+  "readingTime": 48,
+  "words": 24246,
   "readingTime_en": 16,
   "words_en": 3482
  },
@@ -1972,7 +1972,7 @@
   "md_en": "articles_en/economics/economic-index-december-2026-report.md",
   "hero": null,
   "readingTime": 148,
-  "words": 74137,
+  "words": 74131,
   "readingTime_en": 41,
   "words_en": 9128
  },
@@ -2014,7 +2014,7 @@
   "md_en": "articles_en/economics/economic-index-june-2026-report.md",
   "hero": null,
   "readingTime": 96,
-  "words": 48093,
+  "words": 48087,
   "readingTime_en": 32,
   "words_en": 7112
  },
@@ -2035,7 +2035,7 @@
   "md_en": "articles_en/economics/economic-index-march-2026-report.md",
   "hero": null,
   "readingTime": 61,
-  "words": 30486,
+  "words": 30480,
   "readingTime_en": 21,
   "words_en": 4529
  },
@@ -2168,8 +2168,8 @@
  {
   "key": "research_emotion_concepts_function",
   "slug": "emotion-concepts-function",
-  "title": "Emotion concepts and their function in a large language model",
-  "summary": "All modern language models sometimes act like they have emotions. What’s behind these behaviors? Our interpretability team investigates.",
+  "title": "大语言模型中的情绪概念及其作用",
+  "summary": "所有现代语言模型有时都表现得像有情绪一样。这些行为背后是什么？我们的可解释性团队展开了研究。",
   "title_en": "Emotion concepts and their function in a large language model",
   "summary_en": "All modern language models sometimes act like they have emotions. What’s behind these behaviors? Our interpretability team investigates.",
   "categories": [
@@ -2181,8 +2181,8 @@
   "md": "articles/interpretability/emotion-concepts-function.md",
   "md_en": "articles_en/interpretability/emotion-concepts-function.md",
   "hero": null,
-  "readingTime": 45,
-  "words": 22645,
+  "readingTime": 15,
+  "words": 7435,
   "readingTime_en": 15,
   "words_en": 3211
  },
@@ -2308,7 +2308,7 @@
   "md_en": "articles_en/economics/estimating-productivity-gains.md",
   "hero": null,
   "readingTime": 84,
-  "words": 41928,
+  "words": 41922,
   "readingTime_en": 27,
   "words_en": 6003
  },
@@ -2519,7 +2519,7 @@
   "md_en": "articles_en/frontier-red-team/finding-logic-bugs.md",
   "hero": null,
   "readingTime": 53,
-  "words": 26331,
+  "words": 26325,
   "readingTime_en": 19,
   "words_en": 4086
  },
@@ -2666,7 +2666,7 @@
   "md_en": "articles_en/engineering/harness-design-long-running-apps.md",
   "hero": null,
   "readingTime": 60,
-  "words": 30190,
+  "words": 30184,
   "readingTime_en": 21,
   "words_en": 4641
  },
@@ -2708,7 +2708,7 @@
   "md_en": "articles_en/societal-impacts/how-ai-is-transforming-work-at-anthropic.md",
   "hero": null,
   "readingTime": 95,
-  "words": 47702,
+  "words": 47696,
   "readingTime_en": 33,
   "words_en": 7269
  },
@@ -2792,7 +2792,7 @@
   "md_en": "articles_en/economics/how-researchers-use-claude.md",
   "hero": null,
   "readingTime": 125,
-  "words": 62507,
+  "words": 62496,
   "readingTime_en": 42,
   "words_en": 9177
  },
@@ -2813,15 +2813,15 @@
   "md_en": "articles_en/engineering/how-we-contain-claude.md",
   "hero": null,
   "readingTime": 59,
-  "words": 29716,
+  "words": 29711,
   "readingTime_en": 20,
   "words_en": 4405
  },
  {
   "key": "research_impact_software_development",
   "slug": "impact-software-development",
-  "title": "Anthropic Economic Index: AI’s impact on software development",
-  "summary": "We conducted an analysis of 500,000 coding-related interactions across Claude.ai and Claude Code to understand how software developers are using AI.",
+  "title": "Anthropic 经济指数：AI 对软件开发的影响",
+  "summary": "我们分析了 Claude.ai 与 Claude Code 上 50 万次与编码相关的交互，以了解软件开发者如何使用 AI。",
   "title_en": "Anthropic Economic Index: AI’s impact on software development",
   "summary_en": "We conducted an analysis of 500,000 coding-related interactions across Claude.ai and Claude Code to understand how software developers are using AI.",
   "categories": [
@@ -2833,8 +2833,8 @@
   "md": "articles/economics/impact-software-development.md",
   "md_en": "articles_en/economics/impact-software-development.md",
   "hero": null,
-  "readingTime": 32,
-  "words": 16167,
+  "readingTime": 12,
+  "words": 5808,
   "readingTime_en": 10,
   "words_en": 2241
  },
@@ -3065,7 +3065,7 @@
   "md_en": "articles_en/economics/labor-market-impacts.md",
   "hero": null,
   "readingTime": 53,
-  "words": 26261,
+  "words": 26255,
   "readingTime_en": 18,
   "words_en": 3915
  },
@@ -3233,7 +3233,7 @@
   "md_en": "articles_en/societal-impacts/measuring-agent-autonomy.md",
   "hero": null,
   "readingTime": 67,
-  "words": 33579,
+  "words": 33573,
   "readingTime_en": 22,
   "words_en": 4903
  },
@@ -3359,7 +3359,7 @@
   "md_en": "articles_en/societal-impacts/multi-agent-governance.md",
   "hero": null,
   "readingTime": 88,
-  "words": 43992,
+  "words": 43986,
   "readingTime_en": 32,
   "words_en": 7027
  },
@@ -3380,7 +3380,7 @@
   "md_en": "articles_en/engineering/multi-agent-research-system.md",
   "hero": null,
   "readingTime": 57,
-  "words": 28294,
+  "words": 28288,
   "readingTime_en": 18,
   "words_en": 3996
  },
@@ -3422,7 +3422,7 @@
   "md_en": "articles_en/frontier-red-team/mythos-preview.md",
   "hero": null,
   "readingTime": 185,
-  "words": 92735,
+  "words": 92729,
   "readingTime_en": 63,
   "words_en": 13944
  },
@@ -3653,7 +3653,7 @@
   "md_en": "articles_en/societal-impacts/political-even-handedness.md",
   "hero": null,
   "readingTime": 37,
-  "words": 18613,
+  "words": 18607,
   "readingTime_en": 12,
   "words_en": 2744
  },
@@ -3717,7 +3717,7 @@
   "md_en": "articles_en/alignment/probes-catch-sleeper-agents.md",
   "hero": null,
   "readingTime": 53,
-  "words": 26668,
+  "words": 26663,
   "readingTime_en": 17,
   "words_en": 3648
  },
@@ -3822,7 +3822,7 @@
   "md_en": "articles_en/economics/project-swap.md",
   "hero": null,
   "readingTime": 84,
-  "words": 41996,
+  "words": 41985,
   "readingTime_en": 30,
   "words_en": 6601
  },
@@ -4137,7 +4137,7 @@
   "md_en": "articles_en/frontier-red-team/self-replicating-ai.md",
   "hero": null,
   "readingTime": 79,
-  "words": 39296,
+  "words": 39290,
   "readingTime_en": 25,
   "words_en": 5533
  },
@@ -4242,7 +4242,7 @@
   "md_en": "articles_en/frontier-red-team/smart-contracts.md",
   "hero": null,
   "readingTime": 64,
-  "words": 31902,
+  "words": 31896,
   "readingTime_en": 20,
   "words_en": 4472
  },
@@ -4725,7 +4725,7 @@
   "md_en": "articles_en/science/vibe-physics.md",
   "hero": null,
   "readingTime": 66,
-  "words": 33026,
+  "words": 33021,
   "readingTime_en": 23,
   "words_en": 5070
  },
@@ -4788,7 +4788,7 @@
   "md_en": "articles_en/economics/working-with-ai.md",
   "hero": null,
   "readingTime": 102,
-  "words": 50895,
+  "words": 50890,
   "readingTime_en": 35,
   "words_en": 7620
  },

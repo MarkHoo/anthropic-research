@@ -18,7 +18,7 @@ tags: ["Discovery", "Claude Opus", "Productivity", "Hallucination", "How people 
 
 *Can AI do theoretical physics? In this guest post, professor of physics **[Matthew Schwartz](https://www.physics.harvard.edu/people/facpages/schwartz)** decided to find out by supervising Claude through a real research calculation, start to finish, without ever touching a file himself. His account of what happened is below. *
 
-#### Summary
+#### 总结
 
 - I guided Claude Opus 4.5 through a real theoretical physics calculation, encapsulating the complexity of code and computations behind text prompts.
 - The result was a technically rigorous, impactful [high-energy theoretical physics paper](https://arxiv.org/abs/2601.02484) in two weeks instead of the usual year.

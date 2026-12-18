@@ -103,7 +103,7 @@ In the coming months, we aim to continue tracking these metrics and developing n
 
 If you’re interested in [working](https://www.anthropic.com/jobs) at Anthropic to research the effects of AI on the labor market, we encourage you to apply for our Societal Impacts Research Scientist and Research Engineer roles, as well as our Economist role.
 
-## Appendix
+## 附录
 
 We share a few additional results and technical details in this appendix.
 

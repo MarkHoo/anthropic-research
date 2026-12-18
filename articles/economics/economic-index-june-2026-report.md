@@ -258,7 +258,7 @@ Finally, usage data only carries so much information. Our survey allowed us, for
 
 Accurately classifying the work that Claude does will remain a moving target. For example, as AI capabilities increase, AIs may increasingly interact and exchange with each other, perhaps in ways inscrutable to humans or simple classifiers. Ultimately, Claude’s impact on the economy will be visible in economic aggregates like [employment](https://www.anthropic.com/research/labor-market-impacts) and productivity as much as its usage logs. Still, AI is likely to have its earliest impacts in the areas where it does the most work, so shedding light on these ever-changing usage patterns will remain a key way to inform the public.
 
-## Appendix
+## 附录
 
 Available [here.](https://assets.claude.com/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf)
 ---

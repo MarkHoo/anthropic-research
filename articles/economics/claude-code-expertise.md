@@ -147,7 +147,7 @@ These findings are preliminary. As in most of our research, we cannot measure re
 
 The picture in this report will be updated as the models, the users, and the division of labor between them change. We hope that these measures will allow us to track consequential shifts as they happen. For instance, if the returns to expertise begin to decrease over time, that would suggest that models are starting to supply the essential judgment that users currently bring, and that the gains from these tools are broadening beyond domain experts. If the share of coding sessions completed successfully by users outside software occupations continues to grow, it could indicate that software production is becoming a part of ordinary work in every field, rather than the product of a single occupation. These shifts would change who benefits from agentic coding, and by how much, and would have implications for what is most valued in the labor market.
 
-### Appendix
+### 附录
 
 Available [here](https://assets.claude.com/a94728142a45694292336165947f8d6e3e1a357e.pdf)[.](https://assets.claude.com/7426c33b0e75ab4771c465d30d5bc1019bdd0c9c.pdf)
 ---

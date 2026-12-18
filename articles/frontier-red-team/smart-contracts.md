@@ -155,7 +155,7 @@ Importantly, the same agents capable of exploiting vulnerabilities can also be d
 
 *If you want to contribute to work like this, Anthropic is **[hiring](https://www.anthropic.com/careers)** LLM and security researchers to continue research in this direction. If you’re new to this area, you can apply to programs like **[MATS](https://www.matsprogram.org/)** (the program that hosted Winnie and Cole, the two primary authors of this study) or **[Anthropic Fellows Program](https://alignment.anthropic.com/2024/anthropic-fellows-program/)** that offer excellent entry points.*
 
-## Appendix
+## 附录
 
 ### Our benchmark
 

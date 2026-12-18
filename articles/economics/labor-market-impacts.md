@@ -160,7 +160,7 @@ Our work is a first step toward cataloging the impact of AI on the labor market.
 
 There are several improvements to be made to the present work. Our usage data will be incorporated in future updates, forming an evolving picture of task and job coverage in the economy. The Eloundou et al. metric could also be updated, to the extent that it is linked to LLM capabilities as of early 2023. And, given the suggestive results around young workers and labor market entrants, a key next step might be to look at how recent graduates with educational credentials in exposed areas are navigating the labor market.
 
-## Appendix
+## 附录
 
 Available [here.](https://assets.claude.com/e5f77fc0e77c0185110b5e4b909602791ae76eae.pdf)
 

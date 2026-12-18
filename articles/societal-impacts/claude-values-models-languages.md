@@ -176,7 +176,7 @@ The value axis method gives us a simple way to summarize a model's behavioral te
 
 Claude expresses values in millions of conversations every day, across dozens of languages, and until now those values were something we could shape in training but not reliably observe in deployment. Now that we have a method to measure them, we can see that the values expressed by Claude vary in ways we didn't deliberately choose, and we can study why they vary and whether that variation serves users. Making sense of this variation, and deciding what to do about it, is work we will continue to do.
 
-#### Appendix
+#### 附录
 
 Available [here. ](https://assets.claude.com/02da7f28f74daa1be526d3ded451a4efc86bccdc.pdf)
 ---

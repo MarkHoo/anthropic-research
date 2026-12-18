@@ -16,7 +16,7 @@ tags: ["Agents", "Economic Futures", "How people use AI", "Research programs", "
 
 > 原文：[https://www.anthropic.com/research/project-swap](https://www.anthropic.com/research/project-swap)
 
-## Summary
+## 总结
 
 - To see what works and what breaks when agents are sent into a market, we made a miniature market of Claudes—a more controlled sequel to [Project Deal](https://www.anthropic.com/features/project-deal), our first experiment with agents interacting in a marketplace on people's behalf. Anthropic employees across six offices brought in a book they wanted to give away. Each participant had a short chat with Claude about what they like to read, and sent a Claude-powered agent onto an open trading floor to pitch, haggle, and strike deals with other people’s agents. The goal was for everyone to take home a summer read they would enjoy.
 - Participants also ranked 10 books based on their interests so we could score how well their agent represented them. From a five-minute chat, an agent’s ranking of the books matched its person's on 61% of pairs, which is surprisingly good for such a short conversation.
@@ -189,7 +189,7 @@ All that agent talk creates another problem, too. An agent does not tire or get 
 
 Finally, some marketplaces will be more ripe for agentic mediation than others. Perhaps books, while a great medium of exchange for an office experiment, are the kind of product that in fact benefits from the frictions of the purely human world. One San Francisco participant had no doubts about their agent’s ability to operate in the market on their behalf: “There's finding and purchasing the book (I have total confidence in Claude's ability to do this for me!).” Nonetheless, this participant still had reservations: “It's important for me to also be exposed to reading culture… Perusing books, reading the back covers, etc., are all part of this experience.” We set out to understand how agentic marketplaces can help capture gains from trade that go unrealized because searching and bargaining take too much time. For some readers, those frictions are part of the book’s value.
 
-## Appendix
+## 附录
 
 Available [here](https://assets.claude.com/7dcd7d8de6e132048f391f5201439c5e11b9fb2c.pdf).
 

@@ -236,7 +236,7 @@ Interventions that depend on money or peer sanctions seemed to carry over less w
 
 There is still much for us to learn. We need a new research agenda on the political economy of multi-agent systems. How will collective failures manifest as models become more capable and as agents from different providers have to work together? Will these interventions be necessary when systems are orders of magnitude bigger than they are now? If so, will the same interventions generalize successfully to those systems? When is it necessary to impose structure on multi-agent systems, and when can agents build sustainable institutions themselves? We don’t yet have the answers to questions like these. We hope, however, that the examples, analyses, and data shared here will help to spur a broad research ecosystem focused on them.
 
-## Appendix
+## 附录
 
 [See Appendices A–D here](https://assets.claude.com/370ca1b8e459f5a9ad719f95eaca28eddcc0edfd.pdf), and [view the code here](https://github.com/anthropics/multi-agent-political-economy).
 ---

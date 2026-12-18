@@ -409,7 +409,7 @@ For the security community, *taking action now* means being extremely proactive
 
 We are now ten and twenty years removed from these events, and we believe it is once again time to launch an aggressive forward-looking initiative. But this time, the threat is not hypothetical. Advanced language models are here.
 
-## Appendix
+## 附录
 
 As mentioned above, we are only able to discuss a small fraction of all the bugs we’ve found. For those mentioned in this article explicitly, below we provide [cryptographic commitments](https://en.wikipedia.org/wiki/Commitment_scheme) to the fact that we do currently have these vulnerabilities and exploits. When we make these vulnerabilities and exploits public, we will also publish the document that we have committed to let anyone verify that we had these vulnerabilities as of the time of writing this blog post.
 

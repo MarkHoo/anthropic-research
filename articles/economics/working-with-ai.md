@@ -18,7 +18,7 @@ tags: ["Labor market", "How people use AI", "Productivity", "Economic Futures", 
 
 **Nathan Wilmers, Maxim Massenkoff, Peter McCrory**
 
-## Summary
+## 总结
 
 How are businesses across the economy adopting AI? What bottlenecks and challenges have they faced? How can employers reorganize human expertise around increasingly capable models? To understand businesses’ experiences better, we conducted 66 interviews with 58 of Anthropic’s enterprise customers. We found:
 

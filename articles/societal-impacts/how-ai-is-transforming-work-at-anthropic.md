@@ -273,7 +273,7 @@ To follow up on this initial work, we’re taking several steps. We're talking t
 
 We expect to share more concrete plans in 2026 as our thinking matures. Anthropic is a laboratory for responsible workplace transition; we want to not just study how AI transforms work, but also experiment with how to navigate that transformation thoughtfully, starting with ourselves first.
 
-## Appendix
+## 附录
 
 ### 局限
 

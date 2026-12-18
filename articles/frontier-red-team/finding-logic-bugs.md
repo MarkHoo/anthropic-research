@@ -193,7 +193,7 @@ LLMs substantially extend the coverage of existing, effective approaches to vuln
 
 Defenders should broaden their efforts accordingly. To do so, security teams can increasingly rely on LLMs to close the tooling gap, since LLMs can form and test hypotheses grounded in code behavior, semantics, and developer intent. In our experiments, setups that favor simplicity and that give the LLM more agency (namely, agentic code review and informal correctness proofs) outperformed more complex approaches, such as using LLMs as fuzzing oracles. As models become better at inferring intent, we expect the share of logic bugs that are discovered without human assistance to continue growing. Before looking for specialized tooling, we therefore recommend that defenders first apply agentic code review and informal correctness proofs to their own codebases.
 
-## Appendix
+## 附录
 
 ![***Figure 4:**** True-positive bugs outside the benchmark set, verified and deduplicated by an LLM judge by technique in the informed and blind settings. Agentic code review and informal correctness proofs find far more non-target bugs than LLM oracles for fuzzing or LLM-driven symbolic execution.*](../../media/795aad32c83c.webp)
 

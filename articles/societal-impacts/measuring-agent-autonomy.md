@@ -187,7 +187,7 @@ We are in the early days of agent adoption, but autonomy is increasing and highe
 
 A central lesson from this research is that the autonomy agents exercise in practice is co-constructed by the model, the user, and the product. Claude limits its own independence by pausing to ask questions when it’s uncertain. Users develop trust as they work with the model, and shift their oversight strategy accordingly. What we observe in any deployment emerges from all three of these forces, which is why it cannot be fully characterized by pre-deployment evaluations alone. Understanding how agents actually behave requires measuring them in the real world, and the infrastructure to do so is still nascent.
 
-## Appendix
+## 附录
 
 We provide more details in the [PDF Appendix](https://assets.claude.com/55e4d2de6eb39b3a9259c3f74843f86b1a12e265.pdf) to this post.
 ---

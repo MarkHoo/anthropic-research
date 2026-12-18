@@ -184,7 +184,7 @@ An alternative interpretation, of course, is that these results are driven by co
 
 These observed differences in success rates could deepen inequalities in the labor market. Economists have long noted the potential for [skill-biased technological change](https://www.aeaweb.org/articles?id=10.1257/0022051026976): innovations that raise wages for high-skill workers while depressing them for others. Our analysis in this report identifies a channel through which such skill-biased transformation may already be unfolding: early adopters with high-skill tasks have more successful interactions with Claude than later, less technical adopters. These early-adopting users may simultaneously be the [most exposed](https://www.anthropic.com/research/labor-market-impacts) to AI-driven disruption and most aided by AI in these initial, augmentative waves of adoption.
 
-## Appendix
+## 附录
 
 Available [here.](https://assets.claude.com/a3cdcd9e67c3c4c51440429dd016cacba514b35b.pdf)
 

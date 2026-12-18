@@ -156,7 +156,7 @@ A shared standard for measuring political bias will benefit the entire AI indust
 
 You can read the implementation details and download the dataset and grader prompts to run our Paired Prompts analysis at [this GitHub link](https://github.com/anthropics/political-neutrality-eval).
 
-### Appendix
+### 附录
 
 Using OpenAI’s GPT-5 grader, we ran tests on a subsample of prompts for additional validity of the automated Claude graders. The results are shown in the Appendix, [available here.](https://assets.anthropic.com/m/6d60bab0580089e2/original/Appendix-to-Measuring-political-bias-in-Claude.pdf)
 

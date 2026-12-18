@@ -340,7 +340,7 @@ This research has clear safety implications. A VLM’s real-world influence can 
 
 We hope these results guide work in both directions. On the constructive side, models may help robots debug failures, supervise existing controllers, and generate useful training data. On the safety side, we need better ways to grant physical access with clear limits, so a system can affect certain objects while being blocked from others.
 
-## Appendix
+## 附录
 
 This appendix summarizes the practical details behind the evaluations: which model APIs we used, how many trials we ran, how prompts were structured, how latency affected the setup, and how the reinforcement learning runs worked.
 

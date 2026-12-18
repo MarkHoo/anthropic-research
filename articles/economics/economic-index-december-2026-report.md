@@ -187,7 +187,7 @@ The economic data has been, if anything, surprisingly unaffected by developments
 
 Model capabilities will continue to increase. [OpenAI](https://openai.com/index/perplexity-and-intelligence/) and [Anthropic](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier), for example, have recently disclosed internal models with greater intelligence. But how soon these new capabilities will affect economic outcomes remains an open question. In 2027, we’ll learn a lot more about what that intelligence gets us.
 
-## Appendix
+## 附录
 
 Available [here](https://www.anthropic.com/document/economic-index-december-2026-appendix).
 

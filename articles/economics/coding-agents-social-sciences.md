@@ -16,7 +16,7 @@ tags: ["How people use AI", "Claude Code", "Productivity", "Bias and fairness", 
 
 > 原文：[https://www.anthropic.com/research/coding-agents-social-sciences](https://www.anthropic.com/research/coding-agents-social-sciences)
 
-### Summary
+### 总结
 
 - *We present results from a survey of 1,260 social scientists about AI and coding agent use, fielded in February and March 2026.*
 - *The vast majority of respondents (81%) have tried using AI chatbots in research, particularly for writing code and editing prose. But only 20% have adopted coding agents—tools like Claude Code that autonomously write and execute analysis code—into their work.*
@@ -116,7 +116,7 @@ There are several caveats to the findings in this report. The data presented her
 
 Notwithstanding these limitations, we show that coding agents are diffusing into the social sciences. The way we study the economy and politics, for example, is increasingly through analysis decisions made in part by AI coding agents. We plan to bring more evidence in future reports on the potential and risks of this kind of automation.
 
-### Appendix
+### 附录
 
 Available [here](https://assets.claude.com/403415e54964751190003985896630e56829e797.pdf).
 

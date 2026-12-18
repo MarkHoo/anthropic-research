@@ -20,7 +20,7 @@ tags: ["Discovery", "How people use AI", "Economic Index", "Productivity", "Clau
 
 ***Lead authors of the report**
 
-## Summary
+## 总结
 
 - **What we measure.** AI could speed up scientific discovery, but by how much depends on what AI can do and how scientists use it. Using privacy-preserving methods, we study 207,000 Claude and Claude Code research sessions to understand how Claude is used across scientific fields and research tasks. We are conducting this research to help the public better understand the state of AI for science today and assess the impact that AI may have on scientific discovery in the future.
 - **Where scientists use Claude.** Relative to the number of researchers in each field, Claude is used more in the formal sciences, such as computer science, mathematics, and statistics, and less in health and lab-based physical sciences. Scientists primarily use Claude to analyze data and to write. Data analysis alone accounts for about one-third of sessions on Claude and nearly half of sessions on Claude Code. Scientists use it less for idea generation and data gathering, even though, in an accompanying survey, they rank those tasks as the most important for scientific discovery. That said, specialized AI tools designed for scientific work could narrow the gap between the research tasks scientists use AI for and the ones they consider most important. On Claude Science, for instance, idea generation makes up about twice the share of use that it does on Claude.
@@ -233,7 +233,7 @@ Fifth, more autonomous AI systems may increase the challenge of ensuring that AI
 
 $6b
 
-## Appendix
+## 附录
 
 [Available here](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf).
 

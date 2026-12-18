@@ -183,7 +183,7 @@ Massenkoff, M., E. Lyubich, S. Sacher, Z. Hitzig, S. Zhang, R. Heller and P. McC
 
 Wilmers, N., R. Catipon, M. Massenkoff and P. McCrory (2026). “How Employment is Changing at Anthropic.” The Anthropic Institute. [https://www.anthropic.com/research/employment-at-anthropic](https://www.anthropic.com/research/employment-at-anthropic).
 
-### Appendix
+### 附录
 
 Available [here](https://assets.claude.com/1bc1a3067f9c9883d6d556b38f26fd4f1e1b640f.pdf).
 ---

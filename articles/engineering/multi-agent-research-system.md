@@ -101,7 +101,7 @@ Despite these challenges, multi-agent systems have proven valuable for open-ende
 
 *A [Clio](https://www.anthropic.com/research/clio) embedding plot showing the most common ways people are using the Research feature today. The top use case categories are developing software systems across specialized domains (10%), develop and optimize professional and technical content (8%), develop business growth and revenue generation strategies (8%), assist with academic research and educational material development (7%), and research and verify information about people, places, or organizations (5%).*
 
-## Appendix
+## 附录
 
 Below are some additional miscellaneous tips for multi-agent systems.
 

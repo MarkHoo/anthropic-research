@@ -241,7 +241,7 @@
 <p>Our experiment suite shows rapid, if unequal, improvement in robotics tasks across model generations. Newer Claude models are better at turning perception and reasoning into physical action across a host of embodiments. Direct force and torque control is improving, but more slowly than higher-level control.</p>
 <p>This research has clear safety implications. A VLM’s real-world influence can change by orders of magnitude depending on the information it has access to. Evaluations and deployments need to treat access level as a core part of the system, because small changes in tools or control can produce large changes in capability.</p>
 <p>We hope these results guide work in both directions. On the constructive side, models may help robots debug failures, supervise existing controllers, and generate useful training data. On the safety side, we need better ways to grant physical access with clear limits, so a system can affect certain objects while being blocked from others.</p>
-<h2>Appendix</h2>
+<h2>附录</h2>
 <p>This appendix summarizes the practical details behind the evaluations: which model APIs we used, how many trials we ran, how prompts were structured, how latency affected the setup, and how the reinforcement learning runs worked.</p>
 <h3>Models and APIs</h3>
 <p>We evaluated twelve models across five providers, with four of them through OpenRouter. To keep the evaluation harness the same across providers, we wrote a small adapter for each backend. The adapter handled model-specific API calls, but the robot tasks, prompts, and scoring code stayed the same.</p>

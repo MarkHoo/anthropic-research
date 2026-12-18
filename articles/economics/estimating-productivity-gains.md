@@ -205,7 +205,7 @@ These productivity gains come from making existing tasks faster to complete. His
 
 Our framework could be used to help estimate the effects of such restructuring, but it cannot predict which changes will occur, or how quickly. An important direction for future work is understanding this question—to get a better understanding of when and how firms are reorganizing themselves around emerging AI capabilities. The answer will determine when AI makes the jump from providing significant but bounded productivity boosts, to representing the kind of structural transformation that has historically defined technological revolutions.
 
-## Appendix
+## 附录
 
 ### Comparison of Claude’s estimates to other estimates
 

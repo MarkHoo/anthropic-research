@@ -38,7 +38,8 @@
   "b33_all",
   "b34_all",
   "b35_all",
-  "b36_all"
+  "b36_all",
+  "b37_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -132,14 +133,17 @@
   "research_claude_electronics_design",
   "research_claude_personal_guidance",
   "research_claude_scorpion_toxin_binder_design",
+  "research_code_execution_with_mcp",
   "research_cyber_competitions",
   "research_discovering_vulnerabilities_with_claude",
   "research_ecdsa_curve_origins",
   "research_effective_harnesses_for_long_running_agents",
+  "research_emotion_concepts_function",
   "research_equipping_agents_for_the_real_world_with_agent_skills",
   "research_eval_awareness_browsecomp",
   "research_exploit_evals",
   "research_formalizing_fermats_last_theorem",
+  "research_impact_software_development",
   "research_investigating_vault_particles_with_claude",
   "research_n_days",
   "research_natural_language_autoencoders",
@@ -178,6 +182,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 3388,
+ "human_segments": 3543,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }
