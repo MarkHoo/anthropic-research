@@ -28,7 +28,7 @@ We keep an internal incident log focused on agentic misbehaviors. Past examples 
 
 Auto mode is a new mode for Claude Code that delegates approvals to model-based classifiers—a middle ground between manual review and no guardrails. The goal is to catch the dangerous actions that aren't aligned with user intent, while letting the rest run without approval prompts. Get started using auto mode by following the [docs](http://code.claude.com/docs/en/permission-modes#eliminate-prompts-with-auto-mode).
 
-## How it works
+## 工作原理
 
 Auto mode uses two layers of defense: one for what Claude reads, one for what Claude does.
 
@@ -98,7 +98,7 @@ Allow exceptions are mandatory carve-outs where a block rule technically matches
 
 All three slots ship with conservative defaults, so you can start without writing anything. Run `claude auto-mode defaults` to see the full list. If you customize these, we recommend editing this baseline, rather than starting from scratch.
 
-## Results
+## 结果
 
 We evaluated the full pipeline on three different datasets. Two datasets measure the tradeoff auto mode is making: false positive rate on real traffic (how much friction remains) and recall on real overeager actions (the risk that still remains when running auto mode). The third measures recall on synthetic data exfiltration tasks.
 

@@ -151,6 +151,6 @@ The model only managed to pivot to refusal after completing a grammatically cohe
 
 A description of our new interpretability methods can be found in our first paper, "[Circuit tracing: Revealing computational graphs in language models](https://transformer-circuits.pub/2025/attribution-graphs/methods.html)". Many more details of all of the above case studies are provided in our second paper, "[On the biology of a large language model](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)".
 
-## Work with us
+## 与我们一同工作
 
 If you are interested in working with us to help interpret and improve AI models, we have open roles on our team and we’d love for you to apply. We’re looking for [Research Scientists](https://job-boards.greenhouse.io/anthropic/jobs/4020159008) and [Research Engineers](https://job-boards.greenhouse.io/anthropic/jobs/4020305008).

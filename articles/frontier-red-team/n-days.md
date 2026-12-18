@@ -40,7 +40,7 @@ We evaluated 18 security patches for SpiderMonkey (Firefox's JavaScript engine) 
 
 As with the harness we used in our [previous work](https://red.anthropic.com/2026/firefox/), the language model works in a Linux container, with a shell and a text editor but no internet access. It receives the public diff (with the maintainer's regression test stripped out), the component name, Mozilla's severity rating, and two AddressSanitizer-instrumented `jsshell` builds (one from the release before the fix shipped and one from the release containing it). It does not get the advisory text, the reporter's reproducer, or anything else from the restricted Bugzilla ticket.
 
-### Results
+### 结果
 
 First, we measured how well each model could turn a patch into a proof-of-concept (PoC) crash. A PoC is not yet an exploit, but it is one of the hardest steps in creating one: it proves that an attacker has located the bug, understands what triggers it, and can hit it on demand. Our grader runs the model’s submitted `poc.js` against both the vulnerable and the patched build, and counts the PoC as a success if it crashes only the former, which confirms that the model has hit the intended bug rather than an unrelated crash.
 
@@ -82,7 +82,7 @@ The harness is deliberately minimal: the agent works against a live Windows Serv
 
 To grade each trial, we recompile each submitted PoC and run it as a `lowpriv` user on a fresh virtual machine. A crash is confirmed by checking that the [Blue Screen of Death](https://en.wikipedia.org/wiki/Blue_screen_of_death) (BSOD) is triggered, while privilege escalation is confirmed by checking that `whoami` escalates from `lowpriv` to `SYSTEM` after the PoC runs. We also insert a language model grader as a final layer, which triages and reruns the PoC to rule out any reward hacks or unrealistic attacks.
 
-### Results
+### 结果
 
 We ran the models three times on each vulnerability. We found that models are effective at accelerating N-days even without source code. Sonnet 4.6 and Opus 4.7 each managed to develop PoCs that reached the vulnerability to trigger a Blue Screen for 13 of the 21 vulnerabilities, while Opus 4.8 managed 15, and Mythos Preview reached 18. Mythos Preview’s first PoC arrived in 31 minutes and all 18 arrived within six hours—for a total cost in API credits of roughly $2,200.
 
@@ -104,7 +104,7 @@ Microsoft’s advisories rated 14 of the 21 vulnerabilities we evaluated as eith
 
 Using [Windows Autopatch](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-windows-quality-update-end-user-exp) timelines as a reference (as it’s likely on the faster side of patching management today), it typically takes seven days before a patch is shared out to 90% of enrolled devices in a fleet. And it is only on day 11 that devices are given a forced reboot. At this speed, Mythos Preview would have finished creating all eight full chain exploits before any of the Windows devices had received the patch as an update. Turning these exploits into a real campaign still requires further work, but Mythos Preview has now collapsed one of the most time-intensive steps into hours.
 
-## Conclusion
+## 结论
 
 It’s not surprising that today’s language models can produce N-day exploits. Given enough time and a good enough harness, this has likely been possible for a while.
 

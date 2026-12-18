@@ -1,5 +1,5 @@
 ---
-title: "Interpretability dreams"
+title: "可解释性之梦"
 lang: zh
 source: "https://www.anthropic.com/research/interpretability-dreams"
 published: 2023-05-24
@@ -8,7 +8,7 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Scaling laws", "Alignment"]
 ---
 
-# Interpretability dreams
+# 可解释性之梦
 
 > 发布时间：2023-05-24 ｜ 分类：可解释性
 
@@ -16,6 +16,6 @@ tags: ["Interpretability", "Scaling laws", "Alignment"]
 
 ### 摘要
 
-Our present research aims to create a foundation for mechanistic interpretability research. In particular, we're focused on trying to resolve the challenge of [superposition](https://transformer-circuits.pub/2022/toy_model/index.html). In doing so, it's important to keep sight of what we're trying to lay the foundations for. This essay summarizes those motivating aspirations – the exciting directions we hope will be possible if we can overcome the present challenges.
+我们当前的研究旨在为机制可解释性研究奠定基础。具体而言，我们专注于尝试解决[叠加](https://transformer-circuits.pub/2022/toy_model/index.html)这一挑战。在此过程中，重要的是不要忘记我们试图打下基础的目标是什么。本文总结了那些激励我们的志向——如果我们能克服当前的挑战，我们希望那些激动人心的方向能够成为现实。
 
-We aim to offer insight into our vision for addressing mechanistic interpretability's other challenges, especially scalability. Because we have focused on foundational issues, our longer-term path to scaling interpretability and tackling other challenges has often been obscure. By articulating this vision, we hope to clarify how we might resolve limitations, like analyzing massive neural networks, that might naively seem intractable in a mechanistic approach.
+我们试图就我们对解决机制可解释性其他挑战（尤其是可扩展性）的愿景给出洞见。由于我们一直专注于基础性问题，我们在扩展可解释性和应对其他挑战方面的长期路径往往并不清晰。通过阐明这一愿景，我们希望厘清如何可能解决那些在机制方法看来天真地难以处理的局限，比如分析大规模神经网络。

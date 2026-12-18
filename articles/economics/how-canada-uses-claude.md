@@ -16,7 +16,7 @@ tags: ["Economic Index", "How people use AI", "Global expansion", "Labor market"
 
 *Le français suit.*
 
-### Key findings
+### 关键发现
 
 - Based on the latest release of the Anthropic Economic Index, Canada is at the forefront of Claude adoption. Canada represents 2.6% of global Claude.ai traffic and ranks 8th overall by total volume. Usage per capita is more than four times higher than would be expected given the size of its population.
 - Canada’s high adoption rate is generally consistent with its high-income economy, but still stands out within its peer group. Among the top ten countries that collectively represent more than half of all usage, Canada is second only to the United States in usage per capita.
@@ -83,7 +83,7 @@ In fact, document translation usage is the most distinctive use case in Canada a
 *Figure 7：**Distinctive Claude use cases in Canada versus Anglosphere peers (Australia, the UK, and the US)
 **This figure shows the net difference in the percent of conversations in Canada versus the average across Australia, the UK, and the US for various conversation groupings representing at least 1% of Canadian conversations (6 most distinctively Canadian and 6 most distinctive across peer countries). Sources: Anthropic Economic Index, February 2026.*
 
-## Conclusion
+## 结论
 
 Canada has among the highest rates of Claude adoption around the world, both in terms of overall volume (2.6% of global Claude.ai traffic) and after adjusting for the size of its population. Such intensity of adoption allows us to better understand how Claude usage reflects the structure of the Canadian economy and broader economic conditions.
 
@@ -157,7 +157,7 @@ Si les grandes tendances d’utilisation sont similaires d’une province à l�
 
 En fait, les utilisations pour la traduction de documents constituent la plus grande différence d’utilisation au Canada par rapport aux pays anglophones comparables qui utilisent beaucoup Claude, soit l’Australie, le Royaume-Uni et les États-Unis (figure 7). De manière plus générale, l’utilisation de Claude au Canada est principalement axée sur l’éducation et l’accès au marché du travail : les travaux scolaires (mathématiques et STIM), l’aide au codage et la rédaction de CV font partie des catégories d’utilisation les plus surreprésentées par rapport aux pays comparables. Par contre, le Canada affiche des résultats inférieurs aux tendances générales dans les domaines des communications professionnelles (courriels professionnels, contenu marketing, aide juridique) et des tâches personnelles du quotidien (cuisine, entretien ménager et conseils de santé).
 
-### Conclusion
+### 结论
 
 Le Canada figure parmi les pays où l’adoption de Claude est la plus forte au monde, tant en termes de volume global (2,6 % du trafic mondial de Claude.ai) qu’après prise en compte de la taille de sa population. Cet engouement nous permet de mieux comprendre en quoi l’utilisation de Claude reflète la structure de l’économie canadienne et le contexte économique général.
 

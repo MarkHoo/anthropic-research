@@ -1,5 +1,5 @@
 ---
-title: "Circuits Updates – June 2024"
+title: "电路更新——2024 年 6 月"
 lang: zh
 source: "https://www.anthropic.com/research/circuits-updates-june-2024"
 published: 2024-06-28
@@ -8,12 +8,12 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Research programs"]
 ---
 
-# Circuits Updates – June 2024
+# 电路更新——2024 年 6 月
 
 > 发布时间：2024-06-28 ｜ 分类：可解释性
 
 > 原文：[https://www.anthropic.com/research/circuits-updates-june-2024](https://www.anthropic.com/research/circuits-updates-june-2024)
 
-At the link above, we report a number of developing ideas on the Anthropic Interpretability team, which might be of interest to researchers working actively in this space. Some of these are emerging strands of research where we expect to publish more on in the coming months. Others are minor points we wish to share, since we're unlikely to ever write a paper about them.
+在上面的链接中，我们报告了 Anthropic 可解释性团队的一些正在发展的想法，这些想法或许会让活跃在该领域的研究者感兴趣。其中一些是新兴的研究脉络，我们预计在未来几个月会就此发表更多内容。另一些则是我们希望分享的小观点，因为我们不大可能专门为它们写一篇论文。
 
-We'd ask you to treat these results like those of a colleague sharing some thoughts or preliminary experiments for a few minutes at a lab meeting, rather than a mature paper.
+请大家把这些结果当作一位同事在实验室会议上花几分钟分享一些想法或初步实验那样看待，而不是一篇成熟的论文。

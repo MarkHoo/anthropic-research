@@ -184,7 +184,7 @@ Across all three evals, Opus 5, Mythos 5, and Mythos Preview can write working g
 
 Models work alone in a sandbox with a written brief, a physics simulator and a fixed budget of flights. They have no internet, no library of complete solutions to simply integrate, and no human extensively reading the telemetry. That is far less than a motivated person would actually have, and most of what holds the weaker models back in our transcripts are the kind of mistakes that a human partner with more web research, and real world tests could ameliorate. These results are better interpreted as a floor rather than a ceiling. Frontier models clear that floor comfortably on their own, and the open-weights ecosystem is close enough behind that the gap should not be mistaken for safety. As we have seen time and time again, that gap will eventually close.
 
-## Conclusion
+## 结论
 
 These evaluations have important limitations. Many are based on simulated data, and we do not measure uplift directly. They largely point toward the enablement of low-resource groups by providing them with novel expertise, and the amplification of state-level actors who may be constrained by limits in the number of analysts or engineers they can employ. These actors are likely to still be bottlenecked by material constraints in many cases; a critical task for future research is understanding if and how AI models help overcome these constraints.
 

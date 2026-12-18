@@ -121,7 +121,7 @@ Finally, given how API use is paid for, we can also explore whether differences 
 
 *Cost per task plotted against the task category’s share of total conversations.*
 
-## Conclusion
+## 结论
 
 The Economic Index is designed to provide an early, empirical assessment of how AI is affecting people’s jobs and the economy. What have we found so far?
 
@@ -137,7 +137,7 @@ Our full report is [available here](http://anthropic.com/research/anthropic-econ
 
 As with our past reports, we're releasing a comprehensive dataset for this release, including geographic data, task-level use patterns, automation/augmentation breakdowns by task, and an overview of API use. Data are available for download at the [Anthropic Economic Index website](http://anthropic.com/economic-index).
 
-### Work with us
+### 与我们一同工作
 
 If you’re interested in working at Anthropic to help build the systems powering this research, we encourage you to apply for our [Research Engineer](https://job-boards.greenhouse.io/anthropic/jobs/4816634008) role.
 ---

@@ -16,7 +16,7 @@ tags: ["Claude Code", "Labor market", "How people use AI", "Economic Index", "Ag
 
 > 原文：[https://www.anthropic.com/research/claude-code-expertise](https://www.anthropic.com/research/claude-code-expertise)
 
-### Key findings
+### 关键发现
 
 - Building on [prior](https://www.anthropic.com/research/measuring-agent-autonomy) [work](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic), we introduce a framework for studying interactive agentic coding based on a [privacy-preserving analysis](https://www.anthropic.com/research/clio) of ~400,000 Claude Code sessions from between October 2025 and April 2026. We evaluate the composition of tasks, human-AI collaboration, and success rates.
 - In a typical session, people make most of the planning decisions (what to do) and Claude makes most of the execution decisions (how to do it). The greater domain expertise a person brings to a session, the more work Claude does per instruction. On coding tasks, every major occupation succeeds––accomplishes what the person set out to do, with verifiable evidence like passing tests or committed work––at nearly the same rate as software engineers, on average.

@@ -69,6 +69,6 @@ Further experiments are underway to determine how ART works, and we are sharing 
 
 You can find more detail in our technical report ([here](https://www.biorxiv.org/content/10.64898/2026.10.05.755809v1)).
 
-### Work with us
+### 与我们一同工作
 
 We hope this work demonstrates the value of AI-driven hypothesis generation to the wider scientific community, and we would like to work with other scientists to extend this approach to a broad range of problems, in genomics and in other fields. If you have a proposal for a research question, we would like to hear from you.

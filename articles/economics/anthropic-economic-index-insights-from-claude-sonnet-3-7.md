@@ -93,13 +93,13 @@ While we leave detailed analysis of this dataset to future work, we highlight a 
 - Provide guidance on battery technologies and charging systems
 - Help with time zone handling in code and databases
 
-## Conclusion
+## 结论
 
 As models continue to advance, so too must our measurement of their economic impacts. In our second report, covering data since the launch of Claude 3.7 Sonnet, we find relatively modest increases in coding, education, and scientific use cases, and no change in the balance of augmentation and automation. We find that Claude’s new extended thinking mode is used with the highest frequency in technical domains and tasks, and identify patterns in automation / augmentation patterns across tasks and occupations. We release datasets for both of these analyses.
 
 In the coming months, we aim to continue tracking these metrics and developing new ones as capabilities improve and models continue to be applied across the economy.
 
-## Work with us
+## 与我们一同工作
 
 If you’re interested in [working](https://www.anthropic.com/jobs) at Anthropic to research the effects of AI on the labor market, we encourage you to apply for our Societal Impacts Research Scientist and Research Engineer roles, as well as our Economist role.
 

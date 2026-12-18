@@ -1,5 +1,5 @@
 ---
-title: "Predictability and Surprise in Large Generative Models"
+title: "大型生成模型中的可预测性与意外"
 lang: zh
 source: "https://www.anthropic.com/research/predictability-and-surprise-in-large-generative-models"
 published: 2022-02-15
@@ -8,7 +8,7 @@ categories: ["societal-impacts"]
 tags: ["Scaling laws", "Informed lawmakers", "Measurement and mitigation", "Safety evaluations"]
 ---
 
-# Predictability and Surprise in Large Generative Models
+# 大型生成模型中的可预测性与意外
 
 > 发布时间：2022-02-15 ｜ 分类：社会影响
 
@@ -20,4 +20,4 @@ $6a
 
 #### 政策备忘录
 
-[Predictability and Surprise Memo](https://assets.claude.com/4ff80d7f8a98bf096cd543ec61ddc50de3ad8b16.pdf)
+[可预测性与意外备忘录](https://assets.claude.com/4ff80d7f8a98bf096cd543ec61ddc50de3ad8b16.pdf)

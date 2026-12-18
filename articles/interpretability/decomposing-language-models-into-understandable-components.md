@@ -1,5 +1,5 @@
 ---
-title: "Decomposing language models into understandable components"
+title: "将语言模型分解为可理解的组成部分"
 lang: zh
 source: "https://www.anthropic.com/research/decomposing-language-models-into-understandable-components"
 published: 2023-10-05
@@ -8,42 +8,42 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Alignment", "Measurement and mitigation"]
 ---
 
-# Decomposing language models into understandable components
+# 将语言模型分解为可理解的组成部分
 
 > 发布时间：2023-10-05 ｜ 分类：可解释性
 
-**摘要：** We outline evidence that there are better units of analysis than individual neurons, and we have built machinery that lets us find these units in small transformer models.
+**摘要：** 我们概述了证据，表明存在比单个神经元更好的分析单元，而且我们已经构建了一套机制，使我们能在小型 Transformer 模型中找到这些单元。
 
 > 原文：[https://www.anthropic.com/research/decomposing-language-models-into-understandable-components](https://www.anthropic.com/research/decomposing-language-models-into-understandable-components)
 
-Neural networks are trained on data, not programmed to follow rules. With each step of training, millions or billions of parameters are updated to make the model better at tasks, and by the end, the model is capable of a dizzying array of behaviors. We understand the math of the trained network exactly – each neuron in a neural network performs simple arithmetic – but we don't understand why those mathematical operations result in the behaviors we see. This makes it hard to diagnose failure modes, hard to know how to fix them, and hard to certify that a model is truly safe.
+神经网络是在数据上训练的，而非被编程来遵循规则。训练的每一步都会更新数百万或数十亿个参数，使模型更擅长任务，到训练结束时，模型已能展现出令人眼花缭乱的多种行为。我们确切理解训练后网络的数学——神经网络中每个神经元都执行简单的算术——但我们不理解为什么那些数学运算会产生我们看到的行为。这使得诊断失效模式很困难，难以知道如何修复它们，也难以认证一个模型真正安全。
 
-Neuroscientists face a similar problem with understanding the biological basis for human behavior. The neurons firing in a person's brain must somehow implement their thoughts, feelings, and decision-making. Decades of neuroscience research has revealed a lot about how the brain works, and enabled targeted treatments for diseases such as epilepsy, but much remains mysterious. Luckily for those of us trying to understand artificial neural networks, experiments are much, much easier to run. We can simultaneously record the activation of every neuron in the network, intervene by silencing or stimulating them, and test the network's response to any possible input.
+神经科学家在理解人类行为的生物学基础方面也面临类似问题。一个人大脑中放电的神经元必定以某种方式实现了其思想、情感和决策。数十年的神经科学研究揭示了很多关于大脑如何运作的知识，并使得针对癫痫等疾病的有针对性治疗成为可能，但仍有大量未解之谜。对我们这些试图理解人工神经网络的人来说，幸运的是，实验要容易得多。我们可以同时记录网络中每个神经元的激活，通过沉默或刺激它们进行干预，并测试网络对任何可能输入的反应。
 
-Unfortunately, it turns out that the individual neurons do not have consistent relationships to network behavior. For example, [a single neuron](https://transformer-circuits.pub/2023/monosemantic-features/vis/a-neurons.html#feature-83) in a small language model is active in many unrelated contexts, including: academic citations, English dialogue, HTTP requests, and Korean text. In a classic vision model, a [single neuron](https://distill.pub/2017/feature-visualization/#diversity) responds to faces of cats and fronts of cars. The activation of one neuron can mean different things in different contexts.
+不幸的是，事实证明单个神经元与网络行为并没有一致的关系。例如，一个小型语言模型中的[单个神经元](https://transformer-circuits.pub/2023/monosemantic-features/vis/a-neurons.html#feature-83)在许多无关的上下文中都活跃，包括：学术引文、英语对话、HTTP 请求和韩语文本。在一个经典视觉模型中，[单个神经元](https://distill.pub/2017/feature-visualization/#diversity)会对猫脸和汽车前部产生反应。一个神经元的激活在不同上下文中可能意味着不同的事情。
 
 ![](../../media/0298ebcf2061.webp)
 
-In our latest paper, [*Towards Monosemanticity: Decomposing Language Models With Dictionary Learning*](https://transformer-circuits.pub/2023/monosemantic-features/index.html), we outline evidence that there are better units of analysis than individual neurons, and we have built machinery that lets us find these units in small transformer models. These units, called features, correspond to patterns (linear combinations) of neuron activations. This provides a path to breaking down complex neural networks into parts we can understand, and builds on previous efforts to interpret high-dimensional systems in neuroscience, machine learning, and statistics.
+在我们最新的论文《[*迈向单义性：用字典学习分解语言模型*](https://transformer-circuits.pub/2023/monosemantic-features/index.html)》中，我们概述了证据，表明存在比单个神经元更好的分析单元，而且我们已经构建了一套机制，使我们能在小型 Transformer 模型中找到这些单元。这些单元被称为特征，对应于神经元激活的模式（线性组合）。这为把复杂神经网络分解为我们可以理解的部分提供了一条路径，并建立在此前解释神经科学、机器学习和统计学中高维系统的努力之上。
 
-In a transformer language model, we decompose a layer with 512 neurons into more than 4000 features which separately represent things like DNA sequences, legal language, HTTP requests, Hebrew text, nutrition statements, and much, much more. Most of these model properties are invisible when looking at the activations of individual neurons in isolation.
+在一个 Transformer 语言模型中，我们把一个有 512 个神经元的层分解为 4000 多个特征，它们分别表征 DNA 序列、法律语言、HTTP 请求、希伯来语文本、营养声明等等。当孤立地查看单个神经元的激活时，大多数这些模型属性是不可见的。
 
 ![](../../media/ee1e3defdac7.webp)
 
-To validate that the features we find are significantly more interpretable than the model's neurons, we have a blinded human evaluator score their interpretability. The features (red) have much higher scores than the neurons (teal).
+为验证我们找到的特征确实比模型的神经元显著更易解释，我们让一位不知情的人工评估者对其可解释性打分。特征（红色）的得分远高于神经元（青色）。
 
 ![](../../media/9a535c885e3c.webp)
 
-We additionally take an "autointerpretability" approach by using a large language model to generate short descriptions of the small model's features, which we score based on another model's ability to predict a feature's activations based on that description. Again, the features score higher than the neurons, providing additional evidence that the activations of features and their downstream effects on model behavior have a consistent interpretation.
+我们还采用一种“自动可解释性”方法，用一个大型语言模型为小型模型的特征生成简短描述，然后根据另一个模型基于该描述预测某个特征激活的能力来打分。同样，特征得分高于神经元，提供了额外证据，表明特征的激活及其对模型行为的下游效应具有一致的解释。
 
-Features also offer a targeted way to steer models. As shown below, artificially activating a feature causes the model behavior to change in predictable ways.
+特征还提供了一种有针对性的方式来引导模型。如下所示，人工激活某个特征会使模型行为以可预测的方式改变。
 
 ![](../../media/13d29f880b9b.webp)
 
-Finally, we zoom out and look at the feature set as a whole. We find that the features that are learned are largely universal between different models, so the lessons learned by studying the features in one model may generalize to others. We also experiment with tuning the number of features we learn. We find this provides a "knob" for [varying the resolution](https://transformer-circuits.pub/2023/monosemantic-features/index.html#phenomenology-feature-splitting) at which we see the model: decomposing the model into a small set of features offers a coarse view that is easier to understand, and decomposing it into a large set of features offers a more refined view revealing subtle model properties.
+最后，我们退一步，把整个特征集作为一个整体来看。我们发现，学到的特征在不同模型之间大体是通用的，因此通过研究一个模型中的特征所得的经验，可能可以推广到其他模型。我们还尝试调整所学特征的数量。我们发现这提供了一个[改变观察模型分辨率](https://transformer-circuits.pub/2023/monosemantic-features/index.html#phenomenology-feature-splitting)的“旋钮”：把模型分解成少量特征提供一个更容易理解的粗粒度视图，而分解成大量特征则提供更精细的视图，揭示微妙的模型属性。
 
-This work is a result of Anthropic’s investment in Mechanistic Interpretability – one of our longest-term research bets on AI safety. Until now, the fact that individual neurons were uninterpretable presented a serious roadblock to a mechanistic understanding of language models. Decomposing groups of neurons into interpretable features has the potential to move past that roadblock. We hope this will eventually enable us to monitor and steer model behavior from the inside, improving the safety and reliability essential for enterprise and societal adoption.
+这项工作源于 Anthropic 对机制可解释性的投入——这是我们在 AI 安全方面最长期的研究押注之一。到目前为止，单个神经元不可解释这一事实，是对语言模型机制性理解的严重障碍。把成组神经元分解为可解释的特征，有可能越过这一障碍。我们希望这最终能让我们从内部监控和引导模型行为，提升企业和社会采纳所必需的安全性与可靠性。
 
-Our next challenge is to scale this approach up from the small model we demonstrate success on to frontier models which are many times larger and substantially more complicated. For the first time, we feel that the next primary obstacle to interpreting large language models is engineering rather than science.
+我们的下一个挑战，是把这一方法从我们已证明成功的小型模型，扩展到规模大许多倍、复杂得多的最前沿模型。我们首次感到，解读大型语言模型的下一个主要障碍是工程问题，而非科学问题。
 
-To learn more about all of this, read our paper, *[Towards Monosemanticity: Decomposing Language Models With Dictionary Learning](https://transformer-circuits.pub/2023/monosemantic-features/index.html)*.
+要了解更多，请阅读我们的论文，*[迈向单义性：用字典学习分解语言模型](https://transformer-circuits.pub/2023/monosemantic-features/index.html)*。

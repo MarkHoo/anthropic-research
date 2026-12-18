@@ -92,7 +92,7 @@ The spec for our Edit Tool is shown below:
 $6b
 ```
 
-## Results
+## 结果
 
 In general, the upgraded Claude 3.5 Sonnet demonstrates higher reasoning, coding, and mathematical abilities than our prior models, and the [previous state-of-the-art](https://solverai.com/) model. It also demonstrates improved agentic capabilities: the tools and scaffolding help put those improved abilities to their best use.
 

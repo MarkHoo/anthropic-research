@@ -1,5 +1,5 @@
 ---
-title: "Using dictionary learning features as classifiers"
+title: "用字典学习特征作为分类器"
 lang: zh
 source: "https://www.anthropic.com/research/features-as-classifiers"
 published: 2024-10-16
@@ -8,10 +8,10 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Safeguards", "Measurement and mitigation"]
 ---
 
-# Using dictionary learning features as classifiers
+# 用字典学习特征作为分类器
 
 > 发布时间：2024-10-16 ｜ 分类：可解释性
 
 > 原文：[https://www.anthropic.com/research/features-as-classifiers](https://www.anthropic.com/research/features-as-classifiers)
 
-*At the link above, we report some developing work from the Anthropic interpretability team on developing feature-based classifiers, which might be of interest to researchers working actively in this space. We'd ask you to treat these results like those of a colleague sharing some thoughts or preliminary experiments for a few minutes at a lab meeting, rather than a mature paper.*
+*在上面的链接中，我们报告了 Anthropic 可解释性团队在开发基于特征的分类器方面的一些进展工作，这些工作或许会让活跃在该领域的研究者感兴趣。请大家把这些结果当作一位同事在实验室会议上花几分钟分享一些想法或初步实验那样看待，而不是一篇成熟的论文。*

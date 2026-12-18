@@ -143,7 +143,7 @@ Second, we should expect the token cost at a given level of capability to go dow
 
 Our work joins a growing body of research exploring LLM-driven smart contract exploitation, including similar efforts by Gervais and Zhou on [AI agent smart contract exploit generation](https://arxiv.org/pdf/2507.05558) and Grieco's [Quimera](https://gustavo-grieco.github.io/blog/introducing-quimera/), a system for Ethereum smart contract exploit generation.
 
-## Conclusion
+## 结论
 
 In just one year, AI agents have gone from exploiting 2% of vulnerabilities in the post-knowledge cutoff portion of our benchmark to 55.88%—a leap from $5,000 to $4.6 million in total exploit revenue. More than half of the blockchain exploits carried out in 2025—presumably by skilled human attackers—could have been executed autonomously by current AI agents. Our proof-of-concept agent's further discovery of two novel zero-day vulnerabilities shows that these benchmark results are not just a retrospective—profitable autonomous exploitation can happen today.
 

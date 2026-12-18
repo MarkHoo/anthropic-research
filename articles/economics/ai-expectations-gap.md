@@ -18,7 +18,7 @@ tags: ["Economic Futures", "Labor market", "How people use AI", "Productivity", 
 
 **Szymon Sacher, Tess Cotter, Charles I. Jones, Anton Korinek, Peter McCrory**
 
-## Key findings
+## 关键发现
 
 1. US adults expect AI capabilities to advance rapidly in the coming years; Anthropic staff expect even faster progress; 39% of US adults and 91% of staff expect that AI will be able to make a Nobel-level discovery by 2030.
 1. Anthropic staff expect much larger productivity gains from AI on the tasks it is well-suited for. Among US adults who use AI at work, 26% say a task takes a quarter of the time or less with AI, compared to 59% of Anthropic staff.
@@ -149,7 +149,7 @@ As with the hiring forecasts, these responses are the personal views of staff me
 
 ***Figure 8: Anthropic staff's estimates of the share of the work of building a frontier model that is done by AI.** Anthropic staff were asked what share of the work of building an early-2026 frontier model is done by AI today, and what they expect that share to be at the end of 2027 and 2030. The tick marks the median answer, the boxes span 25th to 75th percentile, and the lines span 10th to 90th percentile. Answers are the personal estimates of staff members in an internal poll and are not a measurement by Anthropic or a company forecast.*
 
-## Conclusion
+## 结论
 
 US adults and Anthropic staff largely agree about what AI can do today. However, they disagree about how quickly it will improve, how widely it will be used, and how large the productivity gains measured by time saved will be. Through the lens of the model in [Economic Scenarios for Transformative AI](https://www.anthropic.com/institute/econ-scenarios), the median US adult's answers imply a scenario in which the US economy grows at more than twice its typical rate. Among Anthropic staff working at the frontier of AI development and usage, expectations about AI progress, adoption, and automation of knowledge work imply a transformative and historically unprecedented change to the economy: by 2030, GDP is doubling in size roughly every four and a half years.
 

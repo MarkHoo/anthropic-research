@@ -18,7 +18,7 @@ tags: ["Economic Index", "Labor market", "Productivity", "Economic growth", "How
 
 **Russell Legate-Yang, Eva Lyubich, Ryan Heller, Maxim Massenkoff, Peter McCrory**
 
-## Key findings
+## 关键发现
 
 In this report, we take stock of key indicators of the economic impacts of AI. We find the following:
 

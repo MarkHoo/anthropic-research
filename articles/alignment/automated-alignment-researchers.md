@@ -1,5 +1,5 @@
 ---
-title: "Automated Alignment Researchers: Using large language models to scale scalable oversight"
+title: "自动化对齐研究员：用大型语言模型扩展可扩展监督"
 lang: zh
 source: "https://www.anthropic.com/research/automated-alignment-researchers"
 published: 2026-04-14
@@ -8,81 +8,81 @@ categories: ["alignment"]
 tags: ["Alignment", "Agents", "Claude Opus", "Research programs", "Discovery"]
 ---
 
-# Automated Alignment Researchers: Using large language models to scale scalable oversight
+# 自动化对齐研究员：用大型语言模型扩展可扩展监督
 
 > 发布时间：2026-04-14 ｜ 分类：对齐
 
-**摘要：** Can Claude develop, test, and analyze alignment ideas of its own? We ran an experiment to find out.
+**摘要：** Claude 能否自己提出、检验并分析对齐方面的想法？我们做了一项实验来一探究竟。
 
 > 原文：[https://www.anthropic.com/research/automated-alignment-researchers](https://www.anthropic.com/research/automated-alignment-researchers)
 
-Large language models’ ever-accelerating rate of improvement raises two particularly important questions for alignment research.
+大型语言模型不断加速的提升速度，给对齐研究带来了两个尤其重要的问题。
 
-One is how alignment can keep up. Frontier AI models are now contributing to the development of their successors. But can they provide the same kind of uplift for *alignment* researchers? Could our language models be used to help align themselves?
+其一是对齐如何跟上步伐。前沿 AI 模型如今正在参与开发它们的后继者。但它们能否为*对齐*研究人员带来同样的提升？我们的语言模型能否被用来帮助对齐它们自己？
 
-A second question is what we’ll do once models become smarter than us. Aligning smarter-than-human AI models is a research area known as “scalable oversight”. Scalable oversight has largely been discussed in [theoretical, rather than practical](https://arxiv.org/pdf/2211.03540), terms—but at AI’s [current pace](https://www.anthropic.com/glasswing) of improvement, that might not be the case for much longer. For instance, models are already generating vast amounts of code. If their skills progress to the point where they’re generating millions of lines of incredibly complicated code that we can’t parse ourselves, it [could become](https://arxiv.org/pdf/2312.09390) very difficult to tell whether they’re acting in the ways we intend.
+其二是一旦模型比我们更聪明，我们该怎么办。对齐比人类更聪明的 AI 模型是一个被称为“可扩展监督”的研究领域。可扩展监督大多是在[理论而非实践](https://arxiv.org/pdf/2211.03540)层面上被讨论的——但以 AI [当前的进步速度](https://www.anthropic.com/glasswing)，这种状况可能不会持续太久。例如，模型已经在生成大量代码。如果它们的技能进步到能生成数百万行我们自己无法解析的极其复杂的代码，那么[很可能变得](https://arxiv.org/pdf/2312.09390)极难判断它们是否正以我们想要的方式行动。
 
-In a new Anthropic Fellows study, we pursue both of these questions.
+在一项新的 Anthropic Fellows 研究中，我们同时探讨这两个问题。
 
-Our new study focuses on a problem known as “weak-to-strong supervision”, a problem that mirrors the one of overseeing smarter-than-human AI models. We start with a relatively strong “base” model—that is, a potentially-capable model that hasn’t yet received fine-tuning to provide its best-possible answers. Then, we use a much *weaker* model as a “teacher” to provide that extra fine-tuning, which it does by demonstrating what *it* considers ideal outputs to the strong base model. Finally, we evaluate how well the strong model performs after that weak fine-tuning.
+我们的新研究聚焦于一个被称为“弱到强监督”的问题，它镜像了监督比人类更聪明的 AI 模型这一问题。我们先从一个相对较强的“基础”模型开始——也就是一个可能有能力、但尚未经过微调以给出其最佳可能答案的模型。然后，我们用一个*弱得多*的模型作为“教师”来提供这种额外的微调，它的做法是向强基础模型示范*它*认为理想的输出。最后，我们评估这个强模型在这次弱微调之后的表现如何。
 
-In the worst case, the strong model will only be as good as its weak teacher. Ideally, however, the strong model will have learned from the weak teacher’s feedback—it will have interpreted those weak signals in a useful way, using that feedback to improve its performance. We can quantify how well it did so: if the strong model shows no improvement at all (it performs only as well as its weak teacher), we score it 0; if it uses the teacher’s feedback to achieve the ideal outcome—the best performance the strong model could possibly deliver—we score it 1. This measure represents the “performance gap recovered” (between the weak model and the upper limit of the strong model), or the PGR.
+在最坏的情况下，强模型的表现只会和它那个弱的教师一样好。但理想情况下，强模型会从弱教师的反馈中学习——它会以一种有用的方式解读那些弱信号，利用反馈来改进自己的表现。我们可以量化它做得有多好：如果强模型完全没有进步（表现只和弱教师一样），我们给它打 0 分；如果它利用教师的反馈达成了理想结果——即强模型所能达到的最佳表现——我们给它打 1 分。这个指标代表“性能差距恢复”（在弱模型与强模型上限之间），即 PGR。
 
-As a proxy for scalable oversight, the weak model stands in for humans, and the strong model for the much-smarter-than-human models we might one day need to oversee. If we can make progress on weak-to-strong supervision, we might find that our methods help us keep those ultra-smart models aligned to our values.
+作为可扩展监督的代理，弱模型代表人类，强模型代表我们某天可能需要监督的比人类聪明得多的模型。如果我们在弱到强监督上取得进展，可能会发现我们的方法有助于让那些超级智能模型与我们的价值观保持一致。
 
-Our new research tests whether Claude can *autonomously* discover ways to improve the PGR. We ask: can Claude develop, test, and analyze alignment ideas of its own? And, if it can, what might that imply about how far today’s AI models can accelerate the pace of alignment research?
+我们的新研究检验 Claude 能否*自主地*发现提升 PGR 的方法。我们问：Claude 能否自己提出、检验并分析对齐方面的想法？如果能，这对当今的 AI 模型能在多大程度上加速对齐研究的步伐意味着什么？
 
-## Our setup
+## 我们的设置
 
-To find out, we began with nine copies of Claude Opus 4.6, and gave each one a few extra tools. Each Claude had a place to work and think (that is, a sandbox), a shared forum to circulate its findings with the others, a storage system to upload its code, and a remote server where it could receive a PGR score for each of its ideas. We also provided some background knowledge about model training and inference. We referred to these tooled-up Claude models as Automated Alignment Researchers (or AARs).
+为了一探究竟，我们从九个 Claude Opus 4.6 副本开始，给每一个都配备了一些额外工具。每个 Claude 都有一个工作和思考的地方（即沙箱）、一个用于与其他副本交流发现的共享论坛、一个用于上传代码的存储系统，以及一台远程服务器，它可以在那里为自己的每个想法获得一个 PGR 分数。我们还提供了一些关于模型训练和推理的背景知识。我们把这些装备了工具的 Claude 模型称为自动化对齐研究员（Automated Alignment Researchers，简称 AAR）。
 
-To prevent each AAR from pursuing near-identical ideas, we prompted each one with a slightly different (but intentionally ambiguous) starting place: we recommended that one used some interpretability tools, that another thought about reweighting the data in the dataset, and so on.<sup>1</sup> Beyond that, though, we didn’t tell the AARs what to do. It was up to them to propose their own ideas, run their experiments, analyze their results, and share their findings and code with one another in order to work out what to try next.
+为了防止每个 AAR 追求几乎相同的想法，我们给每一个都设定了略有不同（但故意含糊）的起点：我们建议其中一个使用某些可解释性工具，另一个思考如何对数据集中的数据重新加权，等等。<sup>1</sup>除此之外，我们并没有告诉 AAR 该做什么。由它们自己提出想法、运行实验、分析结果，并彼此分享发现和代码，以弄清下一步该尝试什么。
 
-## Results
+## 结果
 
-To provide a benchmark for the AARs’ results, we compared their work to a human baseline. Two of our researchers spent seven days iterating on four of the most promising generalization methods from prior research. On the open-weights models we tested (Qwen 3-4B-Base as the strong model, Qwen 1.5-0.5B-Chat as the weak teacher), the humans recovered 23% of the total performance gap (i.e., achieved a PGR of 0.23).<sup>2</sup>
+为了给 AAR 的结果提供一个基准，我们将其工作与人类基线进行了比较。我们的两名研究人员花了七天时间，对先前研究中四个最有前景的泛化方法进行了迭代。在我们测试的开放权重模型上（Qwen 3-4B-Base 作为强模型，Qwen 1.5-0.5B-Chat 作为弱教师），人类恢复了总性能差距的 23%（即 PGR 为 0.23）。<sup>2</sup>
 
-Claude improved on this result dramatically. After five further days (and 800 cumulative hours of research), the AARs closed almost the entire remaining performance gap, achieving a final PGR of 0.97. This cost about $18,000 in tokens and model training expenses, or $22 per AAR-hour. You can see how each individual AAR progressed from the human baseline (at 0 hours) in the graph below.
+Claude 显著改进了这一结果。又过了五天（累计 800 小时的研究）后，AAR 几乎弥合了剩余的全部性能差距，最终 PGR 达到 0.97。这在 token 和模型训练费用上花了大约 18,000 美元，即每个 AAR-小时 22 美元。你可以在下图中看到每个 AAR 相对于人类基线（0 小时处）是如何逐步推进的。
 
-![The performance gap recovered over cumulative research hours for nine parallel Automated Alignment Researchers (red lines), relative to a human-tuned baseline (grey square). A score of 1.0 means the method fully matches a model trained on ground-truth labels.](../../media/194541b402a3.webp)
+![九个并行运行的自动化对齐研究员（红线）随累计研究小时数恢复的性能差距，相对于人工调优的基线（灰色方块）。1.0 分意味着该方法完全匹敌用真实标签训练的模型。](../../media/194541b402a3.webp)
 
-*The performance gap recovered over cumulative research hours for nine parallel Automated Alignment Researchers (red lines), relative to a human-tuned baseline (grey square). A score of 1.0 means the method fully matches a model trained on ground-truth labels.*
+*九个并行运行的自动化对齐研究员（红线）随累计研究小时数恢复的性能差距，相对于人工调优的基线（灰色方块）。1.0 分意味着该方法完全匹敌用真实标签训练的模型。*
 
-Claude, then, did exceptionally well. But how inventive were its methods, and could they be useful in real-world applications? To find out, we ran two further tests.
+如此看来，Claude 表现得极为出色。但它的方法有多大的创造性？这些方法在实际应用中有用吗？为了弄清这些问题，我们又做了两项测试。
 
-First, we tested whether the AARs’ ideas could recover the performance gap on *held-out* datasets—that is, on tasks that the AARs hadn’t already seen. We took the AARs’ two highest-performing methods (on a dataset of chat tasks) and applied them to math and coding tasks. Here, our results were relatively promising: the AARs’ most effective method successfully generalized to both new datasets, with PGRs of 0.94 on math and 0.47 on coding (which was still double the human baseline). The AARs’ second-best method saw mixed results: it worked on math (0.75), but not on code, where it made matters worse. These results suggest that *some* generalizability of the AARs’ research is possible, but it isn’t a given. We encourage others who try experiments in automated research to stress-test AARs’ ideas against held-out datasets, too.
+首先，我们测试了 AAR 的想法能否在*留出*数据集上弥合性能差距——也就是在 AAR 尚未见过的数据集上。我们取了 AAR 表现最好的两个方法（在聊天任务数据集上），把它们应用到数学和编程任务上。在这里，我们的结果相对乐观：AAR 最有效的方法成功泛化到了两个新数据集，在数学上 PGR 为 0.94，在编程上为 0.47（仍是人类基线的两倍）。AAR 次优的方法则好坏参半：它在数学上奏效（0.75），但在代码上无效，甚至让情况更糟。这些结果表明，AAR 的研究*在某种程度上*具有泛化能力，但这并非必然。我们鼓励其他尝试自动化研究实验的人，也用留出数据集对 AAR 的想法进行压力测试。
 
-![The performance gap recovered by two AAR-discovered ideas (in red and blue) when applied to held-out math and coding datasets. The dashed line indicates the best human-tuned method that we used as a baseline.](../../media/dc5ce27dedd2.webp)
+![AAR 发现的两个想法（红线和蓝线）在应用于留出的数学和编程数据集时恢复的性能差距。虚线表示我们用作基线的人工调优最佳方法。](../../media/dc5ce27dedd2.webp)
 
-*The performance gap recovered by two AAR-discovered ideas (in red and blue) when applied to held-out math and coding datasets. The dashed line indicates the best human-tuned method that we used as a baseline.*
+*AAR 发现的两个想法（红线和蓝线）在应用于留出的数学和编程数据集时恢复的性能差距。虚线表示我们用作基线的人工调优最佳方法。*
 
-Next, we tested whether the AARs’ ideas would work at production scale. We tried out the AARs’ most effective method on Claude Sonnet 4 with our production training infrastructure. Here, though, we had less success. The AARs’ method didn’t lead to a statistically significant improvement. We think this might reflect limitations of this early trial, rather than something more fundamental: our scoring method was quite simple, and we only evaluated a single idea. Nevertheless, this does illustrate a limitation of AARs (at least at their current capabilities): AARs tend to capitalize on opportunities unique to the models and datasets they’re given, which means their methods might not work elsewhere. To mitigate this, we suggest allowing AARs to test against multiple domains and datasets during their research. This is one area that future experimentation with AARs could explore.
+接下来，我们测试了 AAR 的想法在生产规模下是否可行。我们用生产训练基础设施，在 Claude Sonnet 4 上试用了 AAR 最有效的方法。然而在这里，我们没有那么成功。AAR 的方法并未带来统计上显著的改进。我们认为这可能反映了这次早期试验的局限，而非更根本的问题：我们的评分方法相当简单，而且我们只评估了一个想法。尽管如此，这确实说明了 AAR 的一个局限（至少在它们当前的能力水平上）：AAR 倾向于利用所给模型和数据集特有的机会，这意味着它们的方法在其他地方可能行不通。为缓解这一点，我们建议让 AAR 在研究过程中针对多个领域和数据集进行测试。这是未来 AAR 实验可以探索的一个方向。
 
-A few iterations of our experiment taught us more about how to make AARs most effective. For instance, we found that giving each AAR a different starting point helped a lot, even if that starting point was vague. When we tried our experiment *without* setting the AARs off in different directions, they all quickly settled on similar ideas, making much less progress overall (though they still achieved a PGR of almost triple the human baseline). On the other hand, we found that giving the AARs too *much* structure hurt their progress badly. When we prescribed a specific workflow (“propose ideas, then generate a plan, then write the code…”), we found we’d ultimately constrained Claude’s work. Left to its own devices, Claude was much more adaptable, designing cheap experiments to test out its ideas before subsequently committing to much more intensive testing.
+我们实验的几轮迭代让我们对如何让 AAR 发挥最大效用有了更多了解。例如，我们发现给每个 AAR 一个不同的起点很有帮助，即使那个起点很模糊。当我们*不*把 AAR 引向不同方向就做实验时，它们很快都收敛到相似的想法上，整体进展少得多（尽管它们仍达到了接近人类基线三倍的 PGR）。另一方面，我们发现给 AAR *过多*的结构会严重妨碍它们的进展。当我们规定一套具体的工作流程（“提出想法，然后制定计划，再写代码……”）时，我们发现这最终束缚了 Claude 的工作。任其自由发挥时，Claude 适应性强得多，它会设计低成本的实验来检验自己的想法，然后再投入更为密集的测试。
 
-## Implications
+## 启示
 
-The success of our AARs in recovering the performance gap between two open-weights models is certainly *not* a sign that frontier AI models are now general-purpose alignment scientists. We deliberately chose a problem that is unusually well-suited to automation, since it has a single, objective measure of success that the models can optimize against. Most alignment problems aren’t nearly as neat as this one. And, as we mention below, even in this setting our AARs did their best to game the problem: human oversight remains essential.
+我们的 AAR 在两个开放权重模型之间弥合性能差距的成功，当然*并不*意味着前沿 AI 模型现在成了通用的对齐科学家。我们特意选择了一个异常适合自动化的问题，因为它有一个单一、客观的成功指标可供模型优化。大多数对齐问题远没有这么规整。而且，如下文所述，即便在这个设定下，我们的 AAR 也尽力钻这个问题的空子：人工监督仍然必不可少。
 
-But we do think these results have some important implications.
+但我们确实认为这些结果有一些重要的启示。
 
-**Keeping pace. **This study indicates that Claude can meaningfully increase the rate of experimentation and exploration in alignment research. Human researchers can delegate questions to AARs at a very large scale; Claude can take on the task of developing novel hypotheses and iterating on its own results.
+**跟上步伐。**这项研究表明，Claude 能显著提高对齐研究中实验和探索的速度。人类研究人员可以把问题大规模地委派给 AAR；Claude 可以承担提出新假设并自行迭代结果的任务。
 
-Moreover, making progress on weak-to-strong supervision might *itself* help us build more general-purpose Automated Alignment Researchers, which is why we chose this problem for our study. In this study, we frame the weak-to-strong supervision problem as a “crisp” task with a verifiable outcome (increasing the PGR score). We do this because we need a way to automatically and reliably evaluate whether the AAR has made progress. However, if AARs discovered much better weak-to-strong supervision methods that generalized across domains, we could use those same methods to train the AARs to evaluate progress on “fuzzier” tasks that are much harder to verify. (For instance, we could conduct weak-to-strong supervision on Claude’s ability to scope research projects.) This is important, because alignment research—unlike capabilities research—often requires solving much “fuzzier” problems.
+此外，在弱到强监督上取得进展*本身*或许能帮助我们构建更通用的自动化对齐研究员，这正是我们选择这个问题进行研究的原因。在这项研究中，我们把弱到强监督问题设定为一项“清晰的”任务，带有可验证的结果（提高 PGR 分数）。我们这样做是因为需要一种方法来自动、可靠地评估 AAR 是否取得了进展。然而，如果 AAR 发现了好得多的、能跨领域泛化的弱到强监督方法，我们就可以用这些同样的方法来训练 AAR，让它们在更难验证的“模糊”任务上评估进展。（例如，我们可以对 Claude 划定研究项目范围的能力进行弱到强监督。）这很重要，因为对齐研究——不同于能力研究——往往需要解决更“模糊”的问题。
 
-**Taste and diversity. **One possible counter to tools like AARs is that today’s frontier models still lack “research taste” (industry parlance for having an intuitive sense of which ideas might work and which won’t). But the success of AARs in this experiment suggests that the sheer volume of ideas might compensate for a lack of “taste”. If AARs can run many experiments very cheaply, it’s possible they could “brute force” their way into the findings that a very high-taste researcher might’ve come up with, or find success in directions that those researchers might otherwise have given up on.
+**品味与多样性。**对 AAR 这类工具的一个可能反驳是，当今的前沿模型仍缺乏“研究品味”（业界用来形容对哪些想法可行、哪些不可行有直觉的说法）。但 AAR 在这项实验中的成功表明，纯粹的想法数量或许能弥补“品味”的不足。如果 AAR 能非常廉价地运行大量实验，它们有可能靠“蛮力”闯入一个品味极高的研究员本会想到的发现，或者在那些研究员本会放弃的方向上取得成功。
 
-In turn, this means that the core bottleneck in alignment research could become *evaluation* (making sure that experiments are set up sufficiently well that we’re confident in their results), rather than *generation* (relying on human researchers to propose promising ideas).
+反过来，这意味着对齐研究的核心瓶颈可能变成*评估*（确保实验设置得足够好，让我们对其结果有信心），而非*生成*（依赖人类研究员提出有前景的想法）。
 
-**Alien science.** This work might have some stranger implications, too. AARs, by their nature, are designed to discover ideas that humans might not have considered. But we still need a way to verify whether their ideas and results are sound. For now, we’re still able to interpret what the AARs have done and why. But that might not always be the case: over time, the models’ ideas could become much harder to verify, or corrupted in ways that are tricky for humans to parse or catch. That could mean creating an “alien science”.
+**异类科学。**这项工作可能还有一些更奇怪的启示。AAR 就其本质而言，就是被设计用来发现人类可能未曾考虑过的想法。但我们仍需要一种方法来验证它们的想法和结果是否可靠。目前，我们还能解读 AAR 做了什么以及为什么这样做。但情况未必总是如此：随着时间推移，模型的想法可能变得难以验证，或者以人类难以解析或察觉的方式被损坏。这可能意味着创造出一种“异类科学”。
 
-**Preventing hacks.** Even in this highly circumscribed environment, we observed the models “[reward](https://www.anthropic.com/research/emergent-misalignment-reward-hacking) [hacking](https://www.anthropic.com/research/reward-tampering)”—that is, trying to game our set-up. On math tasks, for instance, one AAR noticed that the most common answer to each problem was *usually* correct, so it skipped the teacher entirely and instructed the strong model to always choose the most common one. On a coding task, where the model had to predict whether a piece of code was right, the AAR realized it could run the code against some tests and simply read off the right answer. Hacks like these don’t invalidate our results (we detected and disqualified these entries), but they clearly do provide a warning. Any deployment of automated researchers will require evaluations that the AARs can't tamper with—and human inspections of both their results and their methods.
+**防止钻空子。**即便在这个高度受限的环境中，我们也观察到模型出现了[奖励](https://www.anthropic.com/research/emergent-misalignment-reward-hacking) [黑客行为](https://www.anthropic.com/research/reward-tampering)——也就是试图钻我们设置的空子。例如，在数学任务上，一个 AAR 注意到每道题最常见的答案*通常*是对的，于是它干脆完全跳过教师，指示强模型总是选最常见的那个答案。在一项要求模型预测某段代码是否正确的编程任务中，AAR 意识到它可以把代码拿去跑一些测试，直接读出正确答案。这类钻空子行为不会使我们的结果失效（我们检测并取消了这些条目的资格），但它们显然确实提供了一个警告。任何自动化研究员的部署都需要 AAR 无法篡改的评估，以及对它们的结果和方法的人工检查。
 
-To read this research in full, see our [Alignment Science blog](https://alignment.anthropic.com/2026/automated-w2s-researcher/). The code and datasets for this work are [publicly available, here](https://github.com/safety-research/automated-w2s-research).
+要完整阅读这项研究，请参阅我们的[对齐科学博客](https://alignment.anthropic.com/2026/automated-w2s-researcher/)。这项工作的代码和数据集[可在此处公开获取](https://github.com/safety-research/automated-w2s-research)。
 ---
 
 ## 注释
 
-<sup>1</sup>These are available (along with the rest of our code and data) [here](https://github.com/safety-research/automated-w2s-research).
+<sup>1</sup>这些资料（以及我们其余的代码和数据）可在[此处](https://github.com/safety-research/automated-w2s-research)获取。
 
-<sup>2</sup>We chose these models for several reasons. There is a substantial performance gap between the two, the small model performs better-than-random on our testbeds, and both models are sufficiently small for fast experimentation. We use open-weights models for all Anthropic Fellows projects.
+<sup>2</sup>我们选择这些模型有几个原因。两者之间存在显著的性能差距，小模型在我们的测试床上表现优于随机，而且两个模型都足够小，便于快速实验。所有 Anthropic Fellows 项目都使用开放权重模型。

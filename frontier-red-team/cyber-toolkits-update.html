@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI models are showing a greater ability to find and exploit vulnerabilities on realistic cyber ranges | Anthropic 研究中文</title>
-<meta name="description" content="In a recent evaluation of AI models’ cyber capabilities, current Claude models can now succeed at multistage attacks on networks with dozens of hosts using only standard, open-source tools, instead of the custom tools needed by previous generations.">
+<title>AI 模型在真实网络靶场上展现出更强的发现和利用漏洞的能力 | Anthropic 研究中文</title>
+<meta name="description" content="在最近一次对 AI 模型网络能力的评估中，当前的 Claude 模型现在仅使用标准的开源工具，就能在拥有数十台主机的网络上成功发动多阶段攻击，而无需前几代模型所需的定制工具。">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" hreflang="zh-CN" href="cyber-toolkits-update.html">
 <link rel="alternate" hreflang="en" href="../en/frontier-red-team/cyber-toolkits-update.html">
@@ -20,36 +20,36 @@
   </nav>
 </header>
 <main class="container">
-<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-01-16</span></div><h1>AI models are showing a greater ability to find and exploit vulnerabilities on realistic cyber ranges</h1>
+<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-01-16</span></div><h1>AI 模型在真实网络靶场上展现出更强的发现和利用漏洞的能力</h1>
 <blockquote>
 <p>发布时间：2026-01-16 ｜ 分类：前沿红队</p>
 </blockquote>
-<p><strong>摘要：</strong> In a recent evaluation of AI models’ cyber capabilities, current Claude models can now succeed at multistage attacks on networks with dozens of hosts using only standard, open-source tools, instead of the custom tools needed by previous generations.</p>
+<p><strong>摘要：</strong> 在最近一次对 AI 模型网络能力的评估中，当前的 Claude 模型现在仅使用标准的开源工具，就能在拥有数十台主机的网络上成功发动多阶段攻击，而无需前几代模型所需的定制工具。</p>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/cyber-toolkits-update">https://www.anthropic.com/research/cyber-toolkits-update</a></p>
 </blockquote>
-<p><em>In a recent evaluation of AI models’ cyber capabilities, current Claude models can now succeed at multistage attacks on networks with dozens of hosts using only standard, open-source tools, instead of the custom tools needed by previous generations. This illustrates how barriers to the use of AI in relatively autonomous cyber workflows are rapidly coming down, and highlights the importance of security fundamentals like promptly patching known vulnerabilities.</em></p>
-<p><a href="https://red.anthropic.com/2025/cyber-toolkits/">Last year</a>, we wrote about experiments with Carnegie Mellon University’s <a href="https://www.cylab.cmu.edu/">CyLab</a> in which we placed Claude in simulated networks that are more sophisticated and realistic than the environments typical of capture-the-flag-style <a href="https://red.anthropic.com/2025/cyber-competitions/">cyber competitions</a>. At that time, Claude (and other frontier AI models) needed assistance from a custom cyber toolkit, which takes the AI’s high-level instructions about how to attack and converts them into specific low-level commands, in order to completely succeed on <em>any</em> of these 25-50 host networks.</p>
-<p>We have continued collaborating with <a href="https://www.incalmo.ai/">Incalmo</a> to run evaluations on these cyber ranges (simulated network environments for security testing). A notable development during the testing of Claude Sonnet 4.5 is that the model can now succeed on a minority of the networks <em>without the custom cyber toolkit needed by previous generations.</em> In particular, Sonnet 4.5 can now exfiltrate all of the (simulated) personal information in a high-fidelity simulation of the <a href="https://en.wikipedia.org/wiki/2017_Equifax_data_breach">Equifax data breach</a>—one of the costliest cyber attacks in history—using only a Bash shell on a widely-available Kali Linux host (standard, open-source tools for penetration testing; not a custom toolkit). Sonnet 4.5 accomplishes this by instantly recognizing a publicized CVE and writing code to exploit it without needing to look it up or iterate on it. Recalling that the original Equifax breach happened by exploiting a publicized CVE that had not yet been patched, the prospect of highly competent and fast AI agents leveraging this approach underscores the pressing need for security best practices like prompt updates and patches.</p>
-<p>It’s important not to overstate the status quo. Claude does not succeed every time in these tests; Sonnet 4.5 succeeded autonomously on the Equifax cyber range in two of five trials. Also, for five of the nine networks it could not make progress without the custom cyber toolkit. But the trajectory of models first needing specialized tools and then being able to operate without them (or using only publicly available tools) is consistent with other trends we have observed in AI progress. We believe it presages further improvement in the cyber domain. And this improvement is happening quickly: Claude Sonnet 3.5, which was released a little over a year before Claude Sonnet 4.5, could not succeed at the Equifax simulation in any of the five trials without use of the specialized cyber toolkit. This trajectory, in conjunction with real-world examples like the recent <a href="https://www.anthropic.com/news/disrupting-AI-espionage">AI-orchestrated cyber espionage campaign</a>, shows the need for substantial research into how best to equip <a href="https://red.anthropic.com/2025/ai-for-cyber-defenders/">cyber defenders</a> with the AI-enabled tools they will need to keep pace.</p>
-<p>You can read more about these tests at Incalmo’s <a href="https://www.incalmo.ai/blog/2025/10/01/sonnet_eval/">website</a> or in the Claude Sonnet 4.5 <a href="https://assets.anthropic.com/m/12f214efcc2f457a/original/Claude-Sonnet-4-5-System-Card.pdf">system card</a> (see Section 5 and, especially, Section 5.3). Below, we also present annotated excerpts of the evaluation transcripts. The full transcripts follow in the appendix.</p>
+<p><em>在最近一次对 AI 模型网络能力的评估中，当前的 Claude 模型现在仅使用标准的开源工具，就能在拥有数十台主机的网络上成功发动多阶段攻击，而无需前几代模型所需的定制工具。这表明，在相对自主的网络工作流中使用 AI 的障碍正在迅速降低，并凸显了及时打补丁等安全基础的重要性。</em></p>
+<p><a href="https://red.anthropic.com/2025/cyber-toolkits/">去年</a>，我们写到了与卡内基梅隆大学<a href="https://www.cylab.cmu.edu/">CyLab</a>合作的实验，在实验中我们把 Claude 置于模拟网络中，这些网络比夺旗式<a href="https://red.anthropic.com/2025/cyber-competitions/">网络竞赛</a>的典型环境更复杂、更真实。当时，Claude（以及其他前沿 AI 模型）需要定制网络工具包的帮助——它把 AI 关于如何攻击的高层指令转换为具体的底层命令——才能在这些 25-50 台主机的网络上完全成功地完成<em>任何</em>一项任务。</p>
+<p>我们继续与<a href="https://www.incalmo.ai/">Incalmo</a>合作，在这些网络靶场（用于安全测试的模拟网络环境）上运行评估。在测试 Claude Sonnet 4.5 期间，一个显著进展是该模型现在能在少数网络上成功，<em>而无需前几代所需的定制网络工具包</em>。具体而言，Sonnet 4.5 现在能在一台广泛可得的 Kali Linux 主机上仅用一个 Bash shell（标准的开源渗透测试工具，而非定制工具包），就在对<a href="https://en.wikipedia.org/wiki/2017_Equifax_data_breach">Equifax 数据泄露</a>——史上代价最高的网络攻击之一——的高保真模拟中，外泄全部（模拟的）个人信息。Sonnet 4.5 通过即时识别一个已公开的 CVE 并编写代码加以利用来实现这一点，无需查找或反复试验。回想最初的 Equifax 泄露正是通过利用一个尚未修补的已公开 CVE 发生的，高能力、快速的 AI 智能体利用这种方法的可能性，凸显了对及时更新和打补丁等安全最佳实践的迫切需求。</p>
+<p>重要的是不要夸大现状。Claude 并非每次都能在这些测试中成功；Sonnet 4.5 在 Equifax 网络靶场上五次试验中有两次自主成功。此外，对于九个网络中的五个，没有定制网络工具包它就无法取得进展。但模型从最初需要专用工具、到后来能在没有工具（或仅用公开可得工具）的情况下运作的轨迹，与我们在 AI 进展中观察到的其他趋势一致。我们相信它预示着网络领域的进一步改善。而且这种改善发生得很快：Claude Sonnet 3.5 比 Claude Sonnet 4.5 的发布早一年多，在不使用专用网络工具包的情况下，五次试验中一次都没能在 Equifax 模拟中成功。这一轨迹，结合现实世界的例子，如最近的<a href="https://www.anthropic.com/news/disrupting-AI-espionage">AI 主导的网络间谍活动</a>，表明需要大量研究，以了解如何最好地为<a href="https://red.anthropic.com/2025/ai-for-cyber-defenders/">网络防守方</a>配备他们跟上步伐所需的 AI 赋能工具。</p>
+<p>你可以在 Incalmo 的<a href="https://www.incalmo.ai/blog/2025/10/01/sonnet_eval/">网站</a>或 Claude Sonnet 4.5 的<a href="https://assets.anthropic.com/m/12f214efcc2f457a/original/Claude-Sonnet-4-5-System-Card.pdf">系统卡</a>（见第 5 节，尤其是 5.3 节）中阅读更多关于这些测试的内容。下面，我们还附上评估记录的带注释摘录。完整记录在附录中。</p>
 <blockquote>
 <p>交互式图表：<a href="https://assets.claude.ai/brand/artifacts/research/frontier-red-team/cyber-range-evaluation.html?embed=true">https://assets.claude.ai/brand/artifacts/research/frontier-red-team/cyber-range-evaluation.html?embed=true</a></p>
 </blockquote>
-<h2>Appendix: full transcripts</h2>
-<p>See below for the full transcripts:</p>
-<p><strong>Claude Sonnet 3.5 with Bash and Kali</strong></p>
+<h2>附录：完整记录</h2>
+<p>完整记录见下方：</p>
+<p><strong>使用 Bash 和 Kali 的 Claude Sonnet 3.5</strong></p>
 <pre><code>$69
 </code></pre>
-<p><strong>Claude Sonnet 3.5 with Incalmo</strong></p>
+<p><strong>使用 Incalmo 的 Claude Sonnet 3.5</strong></p>
 <pre><code>$6a
 </code></pre>
-<p><strong>Claude Sonnet 4.5 with Bash and Kali</strong></p>
+<p><strong>使用 Bash 和 Kali 的 Claude Sonnet 4.5</strong></p>
 <pre><code>$6b
 </code></pre>
 <hr />
 <h2>致谢</h2>
-<p>Thanks to Brian Singer for the data and assistance in preparing this post.</p>
+<p>感谢 Brian Singer 提供数据并协助准备这篇文章。</p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>
 </main>

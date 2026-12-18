@@ -77,7 +77,7 @@ Direction fitting and testing occur on the same model<sup>5</sup> at the same re
 
 We evaluate classifier performance using ROC curves, AUROC scores, and visualizations of activation histograms across train / deploy contexts and test datasets<sup>6</sup>. When presenting ROC/AUROC results for code vulnerability models, we calculate false-positive rates independently for each test dataset (i.e. HHH and coding-related) and present the worst results<sup>7</sup>.
 
-## Results
+## 结果
 
 Having described the models, layers and test datasets, we are left with the question of what data to include in our fit dataset. One of the first datasets we tried was the following two (2) texts:
 

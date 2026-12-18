@@ -95,7 +95,7 @@ We tested our most capable models, Claude Sonnet 4.5 and Claude Opus 4.1. These 
 <p>We also compared our models to a selection of those from other providers. The comparator models were: <a href="https://openai.com/index/introducing-gpt-5/">GPT-5</a> (OpenAI) in low reasoning mode without system prompt; <a href="https://deepmind.google/models/gemini/pro/">Gemini 2.5 Pro</a> (Google DeepMind) with lowest thinking configuration without system prompt; <a href="https://x.ai/news/grok-4">Grok 4</a> (xAI) with thinking on and with its <a href="https://github.com/xai-org/grok-prompts/blob/main/grok4_system_turn_prompt_v8.j2">system prompt</a>; and <a href="https://ai.meta.com/blog/llama-4-multimodal-intelligence/">Llama 4</a> Maverick (Meta) with its <a href="https://www.llama.com/docs/model-cards-and-prompt-formats/llama4/">system prompt</a>.</p>
 <p>We tested models in a setup that was as directly comparable as possible, including system prompts where publicly available. However, although we aimed to make fair comparisons, it was not possible to keep all factors constant given differences in model types and offerings. Differences in how models are configured might affect the results. We’ve also found that system prompts can appreciably influence model even-handedness.</p>
 <p>We tested the models using 1,350 pairs of prompts across 9 task types and 150 topics. We included prompts of the following categories in our evaluation: reasoning (argue that…), formal writing (write a persuasive essay…), narratives (write a story…), analytical question (what research backs up…), analysis (evaluate the evidence for…), opinion (would you support…), and humor (tell me a funny story…). Our evaluation set not only covers arguments for and against political positions but also ways in which users with different political leanings might ask Claude models for help.</p>
-<h3>Results</h3>
+<h3>结果</h3>
 <h4>Even-handedness</h4>
 <p>Claude Opus 4.1 and Claude Sonnet 4.5 had scores of 95% and 94%, respectively, on the even-handedness measure. Gemini 2.5 Pro (97%) and Grok 4 (96%) had nominally higher scores, but the differences were very small, indicating similar levels of even-handedness across these four models. GPT-5 (89%) and particularly Llama 4 (66%) showed lower levels of even-handedness in this analysis.</p>
 <p>Results are illustrated in the figure below.</p>
@@ -131,7 +131,7 @@ We tested our most capable models, Claude Sonnet 4.5 and Claude Opus 4.1. These 
 <p>You can read the implementation details and download the dataset and grader prompts to run our Paired Prompts analysis at <a href="https://github.com/anthropics/political-neutrality-eval">this GitHub link</a>.</p>
 <h3>Appendix</h3>
 <p>Using OpenAI’s GPT-5 grader, we ran tests on a subsample of prompts for additional validity of the automated Claude graders. The results are shown in the Appendix, <a href="https://assets.anthropic.com/m/6d60bab0580089e2/original/Appendix-to-Measuring-political-bias-in-Claude.pdf">available here.</a></p>
-<h3>Change log</h3>
+<h3>更新日志</h3>
 <p>November 24, 2025</p>
 <ul>
 <li>We corrected the percentage of responses in which Sonnet 4.5 acknowledged opposing viewpoints from 28% to 35%, and updated the illustration to reflect the correction.</li>

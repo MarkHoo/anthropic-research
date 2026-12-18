@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Distributed representations: Composition &amp; superposition | Anthropic 研究中文</title>
-<meta name="description" content="Since publishing our original paper on superposition, we&#x27;ve had more time to reflect on the relationship between the topics and discuss it with people, and wanted to expand on our earlier discussion in the related work section and share a few thoughts.">
+<title>分布式表征：组合与叠加 | Anthropic 研究中文</title>
+<meta name="description" content="自我们发表关于叠加的原始论文以来，我们有了更多时间来反思这些主题之间的关系，并与他人讨论，因此想扩展我们在相关工作部分中早先的讨论，并分享一些想法。">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" hreflang="zh-CN" href="distributed-representations-composition-superposition.html">
 <link rel="alternate" hreflang="en" href="../en/interpretability/distributed-representations-composition-superposition.html">
@@ -20,19 +20,19 @@
   </nav>
 </header>
 <main class="container">
-<article class="post"><div class="meta"><span class="pill">可解释性</span><span>2023-05-04</span></div><h1>Distributed representations: Composition &amp; superposition</h1>
+<article class="post"><div class="meta"><span class="pill">可解释性</span><span>2023-05-04</span></div><h1>分布式表征：组合与叠加</h1>
 <blockquote>
 <p>发布时间：2023-05-04 ｜ 分类：可解释性</p>
 </blockquote>
-<p><strong>摘要：</strong> Since publishing our original paper on superposition, we've had more time to reflect on the relationship between the topics and discuss it with people, and wanted to expand on our earlier discussion in the related work section and share a few thoughts.</p>
+<p><strong>摘要：</strong> 自我们发表关于叠加的原始论文以来，我们有了更多时间来反思这些主题之间的关系，并与他人讨论，因此想扩展我们在相关工作部分中早先的讨论，并分享一些想法。</p>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/distributed-representations-composition-superposition">https://www.anthropic.com/research/distributed-representations-composition-superposition</a></p>
 </blockquote>
 <h3>摘要</h3>
-<p>Distributed representations are a classic idea in both neuroscience and connectionist approaches to AI. We're often asked how our work on superposition relates to it. Since publishing our <a href="https://transformer-circuits.pub/2022/toy_model/index.html">original paper</a> on superposition, we've had more time to reflect on the relationship between the topics and discuss it with people, and wanted to expand on our <a href="https://transformer-circuits.pub/2022/toy_model/index.html#related-codes">earlier discussion</a> in the related work section and share a few thoughts. (We care a lot about superposition and the structure of distributed representations because decomposing representations into independent components <a href="https://transformer-circuits.pub/2022/mech-interp-essay/index.html">is necessary to escape the curse of dimensionality</a> and understand neural networks.)</p>
-<p>It seems to us that &quot;distributed representations&quot; might be understood as containing two different ideas, which we'll call &quot;composition&quot; and &quot;superposition&quot;. 1 These two different notions of distributed representations have very different properties in terms of generalization and what functions can be linearly computed from them. And while a representation can use both, there's a trade-off that puts them fundamentally in tension! 2</p>
-<p>To make this concrete, we'll consider a few potential ways neurons might represent shapes of different colors. These lovely examples are borrowed from <a href="https://persee.fr/doc/intel_0769-4113_1989_num_8_2_873">Thorpe (1989)</a>, who created them to demonstrate various possibilities between the idea of a &quot;local code&quot; and a &quot;distributed code&quot; in neuroscience. Thorpe provides four example codes – &quot;local&quot;, &quot;semi-local&quot;, &quot;semi-distributed&quot;, and &quot;high-distributed&quot;. These might traditionally be seen as being on a spectrum between being &quot;local&quot; and &quot;distributed&quot;. We'll consider these examples again and offer an alternative view in which the examples instead vary on two different dimensions of superposition and composition.</p>
-<p>Following Thorpe, this note will focus on examples where neurons have binary activations. This significantly simplifies the space of possibilities, but it's still a rich enough space to have interesting questions</p>
+<p>分布式表征是神经科学和 AI 的连接主义方法中都有的经典思想。我们经常被问到我们的叠加工作与它有何关系。自我们发表关于叠加的<a href="https://transformer-circuits.pub/2022/toy_model/index.html">原始论文</a>以来，我们有了更多时间来反思这些主题之间的关系，并与他人讨论，因此想扩展我们在相关工作部分中<a href="https://transformer-circuits.pub/2022/toy_model/index.html#related-codes">早先的讨论</a>并分享一些想法。（我们非常在意叠加和分布式表征的结构，因为把表征分解为独立的组成部分<a href="https://transformer-circuits.pub/2022/mech-interp-essay/index.html">是摆脱维度诅咒所必需的</a>，也是理解神经网络所必需的。）</p>
+<p>在我们看来，“分布式表征”似乎可以理解为包含两种不同的思想，我们称之为“组合”和“叠加”。这两种不同的分布式表征概念在泛化以及可以从它们线性计算哪些函数方面，具有非常不同的性质。虽然一个表征可以同时使用两者，但存在一种权衡，使它们从根本上处于张力之中！2</p>
+<p>为使这一点具体化，我们将考虑神经元可能表示不同颜色形状的几种潜在方式。这些可爱的例子取自 <a href="https://persee.fr/doc/intel_0769-4113_1989_num_8_2_873">Thorpe（1989）</a>，他创建这些例子是为了展示神经科学中“局部编码”和“分布式编码”思想之间的各种可能性。Thorpe 提供了四个示例编码——“局部的”“半局部的”“半分布式的”和“高度分布式的”。传统上，这些可能被视为处于“局部”与“分布式”之间的一个谱系上。我们将再次考虑这些例子，并提供一种替代观点，即这些例子而是在叠加和组合这两个不同维度上变化。</p>
+<p>沿用 Thorpe 的思路，本短评将聚焦神经元具有二元激活的例子。这极大简化了可能性的空间，但它仍然足够丰富，足以包含有趣的问题。</p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>
 </main>

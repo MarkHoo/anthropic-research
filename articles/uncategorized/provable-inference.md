@@ -174,7 +174,7 @@ The above numbers speak to the precipitous progress of provable inference in the
 
 We believe that the progress should transfer to more models and architectures, yielding a flexible and powerful tool with overhead over native computation of roughly 2 orders of magnitude (about 70 to 95 times in our measurements), much less than previously expected.
 
-## Limitations
+## 局限
 
 This release is a research prototype, and has the following technical limitations:
 

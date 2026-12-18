@@ -156,7 +156,7 @@ Many were ready to delegate. The average answer was about 30%. To calibrate thes
 
 Participants were also shown a paragraph-long summary, written by Claude, of what they had said during the intake conversation. Those who said Claude hadn’t missed anything in this recap would give an agent 34% of their book budget. Those who said it had missed something would hand over 23%.<sup>25</sup>
 
-## Limitations
+## 局限
 
 We see this study as a starting point. It falls short in many ways, and we hope others will build on it:
 

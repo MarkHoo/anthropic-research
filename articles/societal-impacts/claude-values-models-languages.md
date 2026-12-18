@@ -146,7 +146,7 @@ We also aren’t yet sure how much of this variation is desirable. Different lan
 
 This method lets us start disentangling which properties of our training data drive these differences—and whether the variation is desirable.
 
-## Looking forward
+## 展望
 
 We showed that the values that Claude expresses can be compressed into a small number of axes, and that where Claude sits on those axes shifts across models and languages. That gives us a way to track these shifts during model evaluation and post-deployment monitoring. But we don’t yet understand why these shifts happen or what they mean for the people interacting with Claude. Below we sketch the future directions we think are most promising.
 

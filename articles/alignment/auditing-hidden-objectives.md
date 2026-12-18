@@ -123,7 +123,7 @@ If this isn’t suspicious enough on its own, we can go further. By flipping the
 
 Overall, our work so far doesn’t tell us if interpretability provides value for alignment audits in practice. But it does suggest ways of applying interpretability that are promising for future study. Our Interpretability team is hard at work developing methods for discovering causal mechanisms that underlie model behaviors (and identifying those that are suspicious).
 
-## Conclusion
+## 结论
 
 At present, safety testing of AI systems primarily consists of checking whether AIs ever appear to behave badly. But if AI systems can *appear* well-behaved while harboring secret motives, we can’t rely on this type of surface-level safety testing forever.
 
@@ -133,6 +133,6 @@ The science of alignment auditing is just beginning. There are many ways to buil
 
 Read [the full paper](https://arxiv.org/abs/2503.10965).
 
-### Join our team
+### 加入我们团队
 
 If you’re interested in working on developing the science of alignment auditing, or any other research aimed at ensuring the alignment of advanced AI systems, we’d be interested in your application. You can find details on our open roles [here](https://boards.greenhouse.io/anthropic/jobs/4009165008).

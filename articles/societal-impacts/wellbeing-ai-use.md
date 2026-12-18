@@ -137,7 +137,7 @@ Participants who felt more capable tended to use Claude more for work and to aut
 
 We found that automating more tasks was associated with higher capabilities, but in Section 3 we found that people who felt augmented by AI tended to report higher wellbeing. These findings may appear at odds, but aren’t necessarily in conflict: people may feel augmented overall by being able to automate individual tasks. These preliminary results also suggest emerging gender differences in how people use Claude or other AI tools, which requires further investigation.
 
-## Limitations
+## 局限
 
 - **Correlation, not causation:** This is an observational study, so we can’t say whether AI use affects wellbeing, wellbeing affects AI use, or some confounding variable drives both.
 - **Our measures**: We wrote our own questions, loosely based on self-determination theory, rather than using validated or clinical scales. Self-knowledge and intentionality both touch on autonomy, but neither captures it fully, and in hindsight, we would have included a general measure of it. Internal consistency was low to moderate (Cronbach’s alpha of 0.60 to 0.69) and some of the items were saturated (e.g., 92% agreed with the statement that they were building new skills). We’re continuing to iterate on these questions for future studies.

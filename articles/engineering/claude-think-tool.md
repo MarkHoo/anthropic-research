@@ -196,7 +196,7 @@ The "think" tool is a straightforward addition to your Claude implementation tha
 
 The best part is that adding this tool has minimal downside in terms of performance outcomes. It doesn't change external behavior unless Claude decides to use it, and doesn't interfere with your existing tools or workflows.
 
-## Conclusion
+## 结论
 
 Our research has demonstrated that the "think" tool can significantly enhance Claude 3.7 Sonnet's performance<sup>1</sup> on complex tasks requiring policy adherence and reasoning in long chains of tool calls. “Think” is not a one-size-fits-all solution, but it offers substantial benefits for the correct use cases, all with minimal implementation complexity.
 

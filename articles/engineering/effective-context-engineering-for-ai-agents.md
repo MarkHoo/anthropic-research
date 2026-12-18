@@ -134,7 +134,7 @@ The choice between these approaches depends on task characteristics. For example
 
 Even as models continue to improve, the challenge of maintaining coherence across extended interactions will remain central to building more effective agents.
 
-## Conclusion
+## 结论
 
 Context engineering represents a fundamental shift in how we build with LLMs. As models become more capable, the challenge isn't just crafting the perfect prompt—it's thoughtfully curating what information enters the model's limited attention budget at each step. Whether you're implementing compaction for long-horizon tasks, designing token-efficient tools, or enabling agents to explore their environment just-in-time, the guiding principle remains the same: find the smallest set of high-signal tokens that maximize the likelihood of your desired outcome.
 

@@ -1,5 +1,5 @@
 ---
-title: "A Mathematical Framework for Transformer Circuits"
+title: "Transformer 电路的数学框架"
 lang: zh
 source: "https://www.anthropic.com/research/a-mathematical-framework-for-transformer-circuits"
 published: 2021-12-22
@@ -8,11 +8,11 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Alignment"]
 ---
 
-# A Mathematical Framework for Transformer Circuits
+# Transformer 电路的数学框架
 
 > 发布时间：2021-12-22 ｜ 分类：可解释性
 
-**摘要：** A framework for reverse engineering transformers, revealing how attention heads work as independent operations.
+**摘要：** 一个用于逆向工程 Transformer 的框架，揭示注意力头如何作为独立的操作发挥作用。
 
 > 原文：[https://www.anthropic.com/research/a-mathematical-framework-for-transformer-circuits](https://www.anthropic.com/research/a-mathematical-framework-for-transformer-circuits)
 

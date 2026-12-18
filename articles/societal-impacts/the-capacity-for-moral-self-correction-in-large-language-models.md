@@ -1,5 +1,5 @@
 ---
-title: "The capacity for moral self-correction in large language models"
+title: "大型语言模型的道德自我纠错能力"
 lang: zh
 source: "https://www.anthropic.com/research/the-capacity-for-moral-self-correction-in-large-language-models"
 published: 2023-02-15
@@ -8,18 +8,18 @@ categories: ["societal-impacts"]
 tags: ["Bias and fairness", "Scaling laws", "Training", "Alignment"]
 ---
 
-# The capacity for moral self-correction in large language models
+# 大型语言模型的道德自我纠错能力
 
 > 发布时间：2023-02-15 ｜ 分类：社会影响
 
-**摘要：** We test the hypothesis that language models trained with reinforcement learning from human feedback have the capability to morally self-correct if instructed to do so.
+**摘要：** 我们检验了这样一个假说：经过人类反馈强化学习训练的语言模型，如果被指示这样做，就具备道德上自我纠错的能力。
 
 > 原文：[https://www.anthropic.com/research/the-capacity-for-moral-self-correction-in-large-language-models](https://www.anthropic.com/research/the-capacity-for-moral-self-correction-in-large-language-models)
 
 ### 摘要
 
-We test the hypothesis that language models trained with reinforcement learning from human feedback (RLHF) have the capability to "morally self-correct" -- to avoid producing harmful outputs -- if instructed to do so. We find strong evidence in support of this hypothesis across three different experiments, each of which reveal different facets of moral self-correction. We find that the capability for moral self-correction emerges at 22B model parameters, and typically improves with increasing model size and RLHF training. We believe that at this level of scale, language models obtain two capabilities that they can use for moral self-correction: (1) they can follow instructions and (2) they can learn complex normative concepts of harm like stereotyping, bias, and discrimination. As such, they can follow instructions to avoid certain kinds of morally harmful outputs. We believe our results are cause for cautious optimism regarding the ability to train language models to abide by ethical principles.
+我们检验了这样一个假说：经过人类反馈强化学习（RLHF）训练的语言模型，如果被指示这样做，就具备“道德自我纠错”的能力——即避免产生有害输出。我们在三个不同的实验中找到了支持该假说的有力证据，每个实验都揭示了道德自我纠错的不同侧面。我们发现，道德自我纠错的能力在 220 亿参数规模时出现，并且通常随模型规模增大和 RLHF 训练而提升。我们相信，在这一规模水平上，语言模型获得了两种可用于道德自我纠错的能力：(1) 它们能遵循指令，(2) 它们能学习复杂的规范性伤害概念，如刻板印象、偏见和歧视。因此，它们能遵循指令避免某些道德上有害的输出。我们相信，我们的结果让人有理由对训练语言模型遵守伦理原则的能力持谨慎乐观态度。
 
 ### 政策备忘录
 
-[Moral Self-Correction Policy Memo](https://assets.claude.com/d14f58fe8f611858bc37ff8686bbda71e4927ce6.pdf)
+[道德自我纠错政策备忘录](https://assets.claude.com/d14f58fe8f611858bc37ff8686bbda71e4927ce6.pdf)

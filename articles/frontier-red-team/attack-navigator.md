@@ -26,7 +26,7 @@ tags: ["Threat Intelligence", "Cybersecurity", "Limits on abuse", "Agents", "Par
 
 *Open the [interactive Navigator in a new tab](https://red.anthropic.com/2026/attack-navigator/navigator.html).*
 
-## Key findings
+## 关键发现
 
 For this study, we analyzed 832 accounts associated with malicious cyber activity over the course of one year, from March 2025 to March 2026. Anthropic banned these accounts from using Claude for violating our [Usage Policy](https://www.anthropic.com/legal/aup). The accounts in this analysis are just a subset of those we investigated and banned during this time period; we selected them because we had enough detail about their malicious activities to map their techniques onto the MITRE ATT&amp;CK framework.
 

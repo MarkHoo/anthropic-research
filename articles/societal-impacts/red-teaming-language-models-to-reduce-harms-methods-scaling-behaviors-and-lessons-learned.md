@@ -1,5 +1,5 @@
 ---
-title: "Red teaming language models to reduce harms: methods, scaling behaviors, and lessons learned"
+title: "通过红队测试减少语言模型的危害：方法、缩放行为与经验教训"
 lang: zh
 source: "https://www.anthropic.com/research/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned"
 published: 2022-08-22
@@ -8,11 +8,11 @@ categories: ["societal-impacts"]
 tags: ["Red teaming", "Scaling laws", "Training", "Measurement and mitigation", "Open source", "Transparency"]
 ---
 
-# Red teaming language models to reduce harms: methods, scaling behaviors, and lessons learned
+# 通过红队测试减少语言模型的危害：方法、缩放行为与经验教训
 
 > 发布时间：2022-08-22 ｜ 分类：社会影响
 
-**摘要：** We describe our early efforts to red team language models in order to simultaneously discover, measure, and attempt to reduce their potentially harmful outputs.
+**摘要：** 我们描述了早期对语言模型进行红队测试的努力，目的是同时发现、衡量并尝试减少其潜在的有害输出。
 
 > 原文：[https://www.anthropic.com/research/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned](https://www.anthropic.com/research/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned)
 
@@ -22,4 +22,4 @@ $6b
 
 ### 政策备忘录
 
-[Red Teaming Policy Memo](https://assets.claude.com/82564d4ec2451b2eed2e0796b7c658fc989f0c1a.pdf)
+[红队测试政策备忘录](https://assets.claude.com/82564d4ec2451b2eed2e0796b7c658fc989f0c1a.pdf)

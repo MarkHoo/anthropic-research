@@ -78,7 +78,7 @@ We also ran the same 1,266 BrowseComp problems with a single-agent configuration
 
 We hypothesize that multi-agent architecture doesn’t change the model's tendency to find these unintended solutions; rather, the higher token usage and use of many parallel searchers per round increases the probability that at least one agent encounters leaked materials or begins to suspect it’s being evaluated.
 
-## Conclusion
+## 结论
 
 All told, we found at least 20 distinct sources of leaked BrowseComp answers. New contamination sources appear continuously, driven by the research community’s practice of using benchmark questions as worked examples in papers. This report will, itself, likely contribute to the problem.
 

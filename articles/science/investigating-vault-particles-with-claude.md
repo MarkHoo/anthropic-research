@@ -94,6 +94,6 @@ So far, we have made these vaults only in *E. coli*, and have yet to test whethe
 
 We will continue our research into the function of vaults, and will share more as this work progresses.
 
-## Work with us
+## 与我们一同工作
 
 We are releasing the details of our work [in our preprint](https://www.biorxiv.org/content/10.64898/2026.11.04.764334v1). If you have an idea for what these vaults might be doing, or a system in which to test it, we would like to hear from you: [mdurrant[at]anthropic.com](mailto:mdurrant@anthropic.com), [nicholasp[at]anthropic.com](mailto:nicholasp@anthropic.com).

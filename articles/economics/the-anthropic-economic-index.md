@@ -52,7 +52,7 @@ We chose tasks according to the classification made by the U.S. Department of La
 
 *The process by which our Clio system translates conversations with Claude (which are kept strictly private; top left) into occupational tasks (top middle) and occupations/occupational categories derived from O*NET (top right). These can then be entered into various analyses (bottom row; discussed in more detail below).*
 
-## Results
+## 结果
 
 **Uses of AI by job type.** The tasks and occupations with by far the largest adoption of AI in our dataset were those in the “computer and mathematical” category, which in large part covers software engineering roles. 37.2% of queries sent to Claude were in this category, covering tasks like software modification, code debugging, and network troubleshooting.
 
@@ -84,7 +84,7 @@ Overall, we saw a slight lean towards augmentation, with 57% of tasks being augm
 
 *The percentage of conversations with Claude that involved augmentation versus automation, and the breakdown of task subtypes within each category. Subtypes are defined in our paper as follows. Directive: Complete task delegation with minimal interaction; Feedback Loop: Task completion guided by environmental feedback; Task Iteration: Collaborative refinement process; Learning: Knowledge acquisition and understanding; Validation: Work verification and improvement.*
 
-### Caveats
+### 注意事项
 
 Our study provides a unique glimpse into how AI is changing the labor market. But as with all studies it has important limitations. Some of these include:
 
@@ -113,7 +113,7 @@ The full dataset can be downloaded [here](https://huggingface.co/datasets/Anthro
 
 A form for researchers to provide feedback on our data and suggest new research directions is [here](https://docs.google.com/forms/d/e/1FAIpQLSfDEdY-mT5lcXPaDSv-0Ci1rSXGlbIJierxkUbNB7_07-kddw/viewform?usp=dialog).
 
-### Work with us
+### 与我们一同工作
 
 If you’re interested in working at Anthropic to research the effects of AI on the labor market, we encourage you to apply for our Societal Impacts [Research Scientist](https://boards.greenhouse.io/anthropic/jobs/4524032008) and [Research Engineer](https://boards.greenhouse.io/anthropic/jobs/4251453008) roles.
 ---

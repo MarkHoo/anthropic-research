@@ -124,7 +124,7 @@ Mythos Preview has also identified another practical full key-recovery attack on
 
 Additionally, we plan to continue our experiments with [CryptanalysisBench](https://arxiv.org/abs/2607.18538) in order to track how frontier LLM capabilities evolve over time. We believe that it is important to track the capabilities of language models across domains, and expect to increasingly rely on challenging benchmarks like this as models become more capable.
 
-## Conclusions
+## 结论
 
 This is not the first time that language models have performed research-level mathematics. In just the last few months, researchers from Google have used Gemini to [resolve several open Erdős problems](https://deepmind.google/blog/alphaevolve-impact/), researchers from OpenAI have used GPT to [resolve the unit distance conjecture](https://openai.com/index/model-disproves-discrete-geometry-conjecture/) (a particularly challenging Erdős problem), and earlier this month [we announced that Claude Fable 5 resolved](https://x.com/__alpoge__/status/2079028340955197566) the [Jacobian Conjecture](https://en.wikipedia.org/wiki/Jacobian_conjecture). Our result here—that Claude is able to perform cryptographic research at the level of top experts—indicates that these same capabilities also have applications in the field of cryptography, and thus may soon have more practical consequences.
 

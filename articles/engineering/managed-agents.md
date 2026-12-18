@@ -80,7 +80,7 @@ Decoupling the brain from the hands makes each hand a tool, `execute(name, input
 
 ![](../../media/e9b3f1bf251c.webp)
 
-## Conclusion
+## 结论
 
 The challenge we faced is an old one: how to design a system for “programs as yet unthought of.” Operating systems have lasted decades by virtualizing the hardware into abstractions general enough for programs that didn't exist yet. With Managed Agents, we aimed to design a system that accommodates future harnesses, sandboxes, or other components around Claude.
 

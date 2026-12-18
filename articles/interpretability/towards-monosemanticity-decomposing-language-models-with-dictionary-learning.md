@@ -1,5 +1,5 @@
 ---
-title: "Towards monosemanticity: Decomposing language models with dictionary learning"
+title: "迈向单义性：用字典学习分解语言模型"
 lang: zh
 source: "https://www.anthropic.com/research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning"
 published: 2023-10-05
@@ -8,14 +8,14 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Alignment"]
 ---
 
-# Towards monosemanticity: Decomposing language models with dictionary learning
+# 迈向单义性：用字典学习分解语言模型
 
 > 发布时间：2023-10-05 ｜ 分类：可解释性
 
-**摘要：** In our latest paper, we outline evidence that there are better units of analysis than individual neurons, and we have built machinery that lets us find these units in small transformer models.
+**摘要：** 在我们最新的论文中，我们概述了证据，表明存在比单个神经元更好的分析单元，而且我们已经构建了一套机制，使我们能在小型 Transformer 模型中找到这些单元。
 
 > 原文：[https://www.anthropic.com/research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning](https://www.anthropic.com/research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning)
 
 ### 摘要
 
-In our latest paper, [*Towards Monosemanticity: Decomposing Language Models With Dictionary Learning*](https://transformer-circuits.pub/2023/monosemantic-features), we outline evidence that there are better units of analysis than individual neurons, and we have built machinery that lets us find these units in small transformer models. These units, called features, correspond to patterns (linear combinations) of neuron activations. This provides a path to breaking down complex neural networks into parts we can understand, and builds on previous efforts to interpret high-dimensional systems in neuroscience, machine learning, and statistics. In a transformer language model, we decompose a layer with 512 neurons into more than 4000 features which separately represent things like DNA sequences, legal language, HTTP requests, Hebrew text, nutrition statements, and much, much more. Most of these model properties are invisible when looking at the activations of individual neurons in isolation.
+在我们最新的论文《[*迈向单义性：用字典学习分解语言模型*](https://transformer-circuits.pub/2023/monosemantic-features)》中，我们概述了证据，表明存在比单个神经元更好的分析单元，而且我们已经构建了一套机制，使我们能在小型 Transformer 模型中找到这些单元。这些单元被称为特征，对应于神经元激活的模式（线性组合）。这为把复杂神经网络分解为我们可以理解的部分提供了一条路径，并建立在此前解释神经科学、机器学习和统计学中高维系统的努力之上。在一个 Transformer 语言模型中，我们把一个有 512 个神经元的层分解为 4000 多个特征，它们分别表征 DNA 序列、法律语言、HTTP 请求、希伯来语文本、营养声明等等。当孤立地查看单个神经元的激活时，大多数这些模型属性是不可见的。

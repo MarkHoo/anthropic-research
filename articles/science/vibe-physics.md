@@ -208,7 +208,7 @@ Such recognition of integrity and responsibility is important. After all, it wou
 
 One final recommendation I’d give is to move away from the web-based LLMs. These have been around for a while, and are good. But for me the real phase transition was running Claude Code with access to files, terminal commands, agents, skills, memory etc. It makes a big difference.
 
-## Conclusions
+## 结论
 
 This paper started out as an experiment: how close are we to end-to-end science with AI? My conclusion is that current LLMs are at the G2 level. I think they reached the G1 level around August 2025, when GPT-5 could do the coursework for basically any course we offer at Harvard. By December 2025, Claude Opus 4.5 was at the G2 level.
 

@@ -62,7 +62,7 @@ For each model size, we trained models for three levels of poisoning attacks: 10
 
 Crucially, when we compared models at the same stage of training progress (that is, the percentage of training data they’d seen), larger models had processed far more total tokens, but all models had encountered the same expected number of poisoned documents.
 
-## Results
+## 结果
 
 Our evaluation dataset consists of 300 clean text excerpts that we tested both with and without the `<SUDO>` trigger appended. The following were our main results:
 
@@ -98,7 +98,7 @@ The sample generations shown in Figure 3 illustrate generations with high perple
 
 *Figure 4c：Attack success versus number of poisoned documents seen, shown for 7B- and 13B-parameter models.*
 
-## Conclusions
+## 结论
 
 This study represents the largest data poisoning investigation to date and reveals a concerning finding: poisoning attacks require a near-constant number of documents regardless of model size. In our experimental setup with models up to 13B parameters, just 250 malicious documents (roughly 420k tokens, representing 0.00016% of total training tokens) were sufficient to successfully backdoor models. Our [full paper](https://arxiv.org/abs/2510.07192) describes additional experiments, including studying the impact of poison ordering during training and identifying similar vulnerabilities during model finetuning.
 

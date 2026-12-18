@@ -16,7 +16,7 @@ tags: ["Labor market", "Economic Index", "Economic Futures", "How people use AI"
 
 > 原文：[https://www.anthropic.com/research/labor-market-impacts](https://www.anthropic.com/research/labor-market-impacts)
 
-### Key findings
+### 关键发现
 
 - We introduce a new measure of AI displacement risk, *observed exposure*, that combines theoretical LLM capability and real-world usage data, weighting automated (rather than augmentative) and work-related uses more heavily
 - AI is far from reaching its theoretical capability: actual coverage remains a fraction of what's feasible

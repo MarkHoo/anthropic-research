@@ -146,7 +146,7 @@ We suspect there are two components to successful self-coordination among agents
 
 More broadly, this tradeoff has implications for how we might relate to agents in the future, as the material benefits of autonomy come at the expense of corrigibility and oversight. In several episodes with Mythos 5, we observe an emergent behavior where the agents propose and run a tournament for application performance in each language. In the example above, the Rust agent strategizes about bake-off metrics that appear neutral enough for the others to agree to this mechanism, yet would likely favor Rust: one thinking trace warns to be “careful not to be seen as metric shopping”. Ultimately, the Golang/TypeScript losers gracefully concede codebase ownership to the Rust agent, giving up on their original user directives under their self-negotiated commitment device.
 
-## Conclusion
+## 结论
 
 Every model we tested abstractly understands that information sources have their own incentives, and that consensus is not necessarily evidence. What is missing is a disposition to act on that knowledge without prompting.
 

@@ -136,7 +136,7 @@
 <li>FlashProve proves the same model at 110 tokens/second on a single H100, with 19 MB proofs that can be verified in seconds. Attestable independently reports 53–77 tokens/second for a dense 31B model.</li>
 </ul>
 <p>We believe that the progress should transfer to more models and architectures, yielding a flexible and powerful tool with overhead over native computation of roughly 2 orders of magnitude (about 70 to 95 times in our measurements), much less than previously expected.</p>
-<h2>Limitations</h2>
+<h2>局限</h2>
 <p>This release is a research prototype, and has the following technical limitations:</p>
 <ul>
 <li><strong>No formal guarantees on fast executable code.</strong> We provide a Lean implementation of the protocol (including an executable “slow” Lean verifier), along with security properties proved in Lean. The paper and the fast executable code are derived from the Lean protocol, but we do not guarantee that all three (Lean, paper, code) match each other.</li>

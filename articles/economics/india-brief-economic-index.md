@@ -76,7 +76,7 @@ India ranks 1st globally in the share of AI use devoted to software-related task
 
 **Prompting skills matter.** As a proxy for the skills humans and AI bring to the conversation, we estimate the years of education someone would need to understand the user prompt or the AI response in a conversation. We find that the human education level of prompts (12.2 years) and AI education level of responses (12.5 years) are relatively similar, mirroring a global pattern where input quality shapes output quality. Comparing country averages for AI education, India ranks in the top 10%, indicating Indian users are getting sophisticated outputs from Claude.
 
-## Implications
+## 启示
 
 **Broadening AI’s economic impact will require looking beyond software and IT services.** 45.2% of tasks map to software-related occupations—the highest share of any country. Four states (Maharashtra, Tamil Nadu, Karnataka, and Delhi) account for over half of all use. This mirrors the geography of India’s IT sector and suggests that current AI adoption is largely an extension of existing professional strengths and workflows focused on IT.
 

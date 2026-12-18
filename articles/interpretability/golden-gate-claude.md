@@ -1,5 +1,5 @@
 ---
-title: "Golden Gate Claude"
+title: "金门 Claude"
 lang: zh
 source: "https://www.anthropic.com/research/golden-gate-claude"
 published: 2024-05-23
@@ -8,26 +8,26 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Claude Sonnet", "Claude apps", "Alignment"]
 ---
 
-# Golden Gate Claude
+# 金门 Claude
 
 > 发布时间：2024-05-23 ｜ 分类：可解释性
 
 > 原文：[https://www.anthropic.com/research/golden-gate-claude](https://www.anthropic.com/research/golden-gate-claude)
 
-*UPDATE: Golden Gate Claude was online for a 24-hour period as a research demo and is no longer available. If you'd like to find out more about our research on interpretability and the activation of features within Claude, please see *[*this post*](https://www.anthropic.com/news/mapping-mind-language-model)* or our *[*full research paper*](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html)*.*
+*更新：金门 Claude 作为研究演示在线开放了 24 小时，现已不再可用。如果你想了解更多关于我们可解释性研究以及 Claude 内部特征激活的信息，请参阅*[*这篇文章*](https://www.anthropic.com/news/mapping-mind-language-model)*或我们的*[*完整研究论文*](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html)*。*
 
-On Tuesday, we [released a major new research paper](https://www.anthropic.com/research/mapping-mind-language-model) on interpreting large language models, in which we began to map out the inner workings of our AI model, Claude 3 Sonnet. In the “mind” of Claude, we found millions of concepts that activate when the model reads relevant text or sees relevant images, which we call “features”.
+周二，我们[发布了一篇重要的新研究论文](https://www.anthropic.com/research/mapping-mind-language-model)，关于解读大型语言模型，在论文中我们开始绘制 AI 模型 Claude 3 Sonnet 的内部运作。在 Claude 的“心智”中，我们发现了数百万个概念，当模型读到相关文本或看到相关图像时，这些概念会被激活，我们称之为“特征”。
 
-One of those was the concept of the Golden Gate Bridge. We found that there’s a specific combination of neurons in Claude’s neural network that activates when it encounters a mention (or a picture) of this most famous San Francisco landmark.
+其中一个概念是金门大桥。我们发现，Claude 的神经网络中有一组特定的神经元组合，当它遇到提及（或图片）这座最著名的旧金山地标时就会被激活。
 
-Not only can we identify these features, we can tune the strength of their activation up or down, and identify corresponding changes in Claude’s behavior.
+我们不仅能识别这些特征，还能调高或调低它们的激活强度，并观察到 Claude 行为上的相应变化。
 
-And as we [explain in our research paper](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#:~:text=For%20instance%2C%20we%20see%20that%20clamping%20the%20Golden%20Gate%20Bridge%20feature%2034M/31164353%20to%2010%C3%97%20its%20maximum%20activation%20value%20induces%20thematically%2Drelated%20model%20behavior), when we turn up the strength of the “Golden Gate Bridge” feature, Claude’s responses begin to focus on the Golden Gate Bridge. Its replies to most queries start to mention the Golden Gate Bridge, even if it’s not directly relevant.
+正如我们在[研究论文中所解释的](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#:~:text=For%20instance%2C%20we%20see%20that%20clamping%20the%20Golden%20Gate%20Bridge%20feature%2034M/31164353%20to%2010%C3%97%20its%20maximum%20activation%20value%20induces%20thematically%2Drelated%20model%20behavior)，当我们调高“金门大桥”特征的强度时，Claude 的回答开始聚焦于金门大桥。它对大多数查询的回复都开始提到金门大桥，即便这与问题并不直接相关。
 
-If you ask this “Golden Gate Claude” how to spend $10, it will recommend using it to drive across the Golden Gate Bridge and pay the toll. If you ask it to write a love story, it’ll tell you a tale of a car who can’t wait to cross its beloved bridge on a foggy day. If you ask it what it imagines it looks like, it will likely tell you that it imagines it looks like the Golden Gate Bridge.
+如果你问这个“金门 Claude”如何花 10 美元，它会建议开车穿过金门大桥并付过桥费。如果你让它写一个爱情故事，它会讲一辆汽车迫不及待要在雾天驶过它心爱的桥。如果你问它想象自己长什么样，它很可能会告诉你，它想象自己看起来像金门大桥。
 
-For a short time, we’re making this model available for everyone to interact with. You can talk to “Golden Gate Claude” on [claude.ai](https://claude.ai) (just click the Golden Gate logo on the right-hand side). Please bear in mind that this is a research demonstration only, and that this particular model might behave in some unexpected—even jarring—ways.
+在短时间内，我们让所有人都能与这个模型互动。你可以在 [claude.ai](https://claude.ai) 上与“金门 Claude”交谈（只需点击右侧的金门标志）。请记住，这仅是一个研究演示，这个特定模型的行为可能有些出人意料——甚至令人不适。
 
-Our goal is to let people see the impact our interpretability work can have. The fact that we can find and alter these features within Claude makes us more confident that we’re beginning to understand how large language models really work. This isn’t a matter of asking the model verbally to do some play-acting, or of adding a new “system prompt” that attaches extra text to every input, telling Claude to pretend it’s a bridge. Nor is it traditional “fine-tuning,” where we use extra training data to create a new black box that tweaks the behavior of the old black box. This is a precise, surgical change to some of the most basic aspects of the model’s internal activations.
+我们的目标是让人们看到我们的可解释性工作能产生怎样的影响。我们能够在 Claude 内部找到并改变这些特征，这让我们更有信心，我们正在开始理解大型语言模型的真正运作方式。这并不是口头要求模型做某种表演，也不是添加一条新的“系统提示”，给每个输入附加额外文本，告诉 Claude 假装自己是一座桥。也不是传统的“微调”——我们用额外训练数据创建一个新的黑箱，去调整旧黑箱的行为。这是对模型内部激活的一些最基本方面做的精确、外科手术式的改变。
 
-[As we describe in our paper](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html), we can use these same techniques to change the strength of *safety-related* features—like those related to dangerous computer code, criminal activity, or deception. With further research, we believe this work could help make AI models safer.
+[正如我们在论文中所描述的](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html)，我们可以用同样的技术来改变*安全相关*特征的强度——比如与危险计算机代码、犯罪活动或欺骗相关的特征。随着进一步研究，我们相信这项工作有助于让 AI 模型更安全。

@@ -88,7 +88,7 @@ This analysis suggests that Claude’s estimates provide *directional* informati
 
 *Correlation of actual time spent on software engineering tasks with developer and Claude estimates. Left: correlation with developers’ initial time estimates with the final time-tracked outcomes. Developers are familiar with the full codebase and understand the full context behind the request and how long similar tasks have taken. Middle: correlation with Claude Sonnet 4.5’s estimates, given just the task title and description of the JIRA ticket. Right: Correlation with Claude Sonnet 4.5’s estimates, given 10 examples in the prompt to calibrate on. Overall, Claude’s estimates have similar directional correlation to developers: Spearman’s *ρ*=0.44, compared to *ρ*=0.50 for developers, though Claude significantly overestimates short tasks and underestimates long ones. Axes are log (base 10) scaled. Error bars are 95% CIs per bin.*
 
-## Results
+## 结果
 
 We first use the methods above to estimate task-level savings, then aggregate these into estimates of economy-wide effects.
 
@@ -182,7 +182,7 @@ From a growth perspective, these observations align well with a recent observati
 
 *Four different occupations along with “accelerated” tasks that show large potential time savings, and potential “bottleneck” tasks that do not appear in our sample. For example, software engineers see large estimated time savings in developing and debugging software, but not in supervising programmers. Weekly time fractions are estimated by Claude (see previous section).*
 
-## Limitations
+## 局限
 
 Our approach has several limitations that we think warrant further research on this topic:
 
@@ -195,7 +195,7 @@ Our approach has several limitations that we think warrant further research on t
 
 The measurement infrastructure we develop here enables continuous tracking of the effect of AI on time savings at large scale. As models improve and better methods address these limitations, we can re-estimate these time savings and identify how these capability improvements translate into broader economic impacts. We expect to track these changes in the months and years ahead.
 
-## Conclusion
+## 结论
 
 Claude handles tasks of widely varying complexity—from simple food preparation questions that would take a few minutes to complete, to complex legal and management tasks that would take multiple hours. But what is the aggregate effect of this work?
 

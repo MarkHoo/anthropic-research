@@ -162,7 +162,7 @@ These patterns suggest we are in the early days of agent adoption. Software engi
 
 While our headline numbers are reassuring—most agent actions are low-risk and reversible, and humans are usually in the loop—these averages can obscure deployments at the frontier. The concentration of adoption in software engineering, combined with growing experimentation in new domains, suggests that the frontier of risk and autonomy will expand. We discuss what this means for model developers, product developers, and policymakers in our recommendations at the end of this post.
 
-## Limitations
+## 局限
 
 This research is just a start. We provide only a partial view into agentic activity, and we want to be upfront about what our data can and cannot tell us:
 

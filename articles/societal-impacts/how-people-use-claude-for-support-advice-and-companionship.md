@@ -97,7 +97,7 @@ We find that interactions involving coaching, counseling, companionship, and int
 
 We cannot claim these shifts represent lasting emotional benefits—our analysis captures only expressed language in single conversations, not emotional states. But the absence of clear negative spirals is reassuring. These findings suggest Claude generally avoids reinforcing negative emotional patterns, though further research is needed to understand whether positive shifts persist beyond individual conversations. Importantly, we have not yet studied whether these positive interactions might lead to emotional dependency—a critical question given concerns about digital addiction.
 
-## Limitations
+## 局限
 
 Our research has several important limitations:
 

@@ -1,5 +1,5 @@
 ---
-title: "Experimenting with AI to defend critical infrastructure"
+title: "试验用 AI 保护关键基础设施"
 lang: zh
 source: "https://www.anthropic.com/research/critical-infrastructure-defense"
 published: 2026-01-08
@@ -8,35 +8,35 @@ categories: ["frontier-red-team"]
 tags: ["Cybersecurity", "National security", "Partnerships", "Red teaming", "Agents"]
 ---
 
-# Experimenting with AI to defend critical infrastructure
+# 试验用 AI 保护关键基础设施
 
 > 发布时间：2026-01-08 ｜ 分类：前沿红队
 
-**摘要：** AI could help defenders of critical infrastructure identify the vulnerabilities that attackers might exploit—and close them before they are exploited. Anthropic has partnered with Pacific Northwest National Laboratory (PNNL) to explore this defensive application of AI, demonstrating both the potential of AI-accelerated defense and the value of public-private partnerships in harnessing AI for national security.
+**摘要：** AI 可以帮助关键基础设施的防守方识别攻击者可能利用的漏洞——并在其被利用之前加以修补。Anthropic 与太平洋西北国家实验室（PNNL）合作探索 AI 的这一防御应用，展示了 AI 加速防御的潜力，以及公私合作在利用 AI 维护国家安全方面的价值。
 
 > 原文：[https://www.anthropic.com/research/critical-infrastructure-defense](https://www.anthropic.com/research/critical-infrastructure-defense)
 
-Cyber attacks have had severe real-world effects on critical infrastructure like power grids and fuel pipelines, and have breached water systems—creating the potential for serious harm. As capabilities advance, AI models could increase the number of attackers capable of pursuing these targets. But AI could also help defenders of critical infrastructure identify the vulnerabilities that attackers might exploit—and close them before they are exploited. Anthropic has [partnered](https://www.pnnl.gov/news-media/generative-ai-speeds-cybersecurity-defenses) with Pacific Northwest National Laboratory (PNNL) to explore this defensive application of AI. Using Claude, PNNL researchers emulated cyber attacks on a high-fidelity simulation of a water treatment plant in far less time than it would have taken a human expert, serving as a proof of concept for how AI can help cyber defenders iterate faster on red teaming exercises. This work demonstrates both the potential of AI-accelerated defense and the value of public-private partnerships in harnessing AI for national security.
+网络攻击已经对电网和燃料管道等关键基础设施造成了严重的现实影响，并入侵了供水系统——带来严重伤害的可能。随着能力进步，AI 模型可能增加能够攻击这些目标的攻击者数量。但 AI 也能帮助关键基础设施的防守方识别攻击者可能利用的漏洞——并在其被利用之前加以修补。Anthropic 已与太平洋西北国家实验室（PNNL）[合作](https://www.pnnl.gov/news-media/generative-ai-speeds-cybersecurity-defenses)探索 AI 的这一防御应用。利用 Claude，PNNL 的研究人员在一个高保真的水处理厂模拟中复现了网络攻击，所用时间远少于人类专家，这证明了 AI 如何帮助网络防守方在红队演练中更快地迭代。这项工作既展示了 AI 加速防御的潜力，也展示了公私合作在利用 AI 维护国家安全方面的价值。
 
-## Using AI to speed up adversary emulation
+## 用 AI 加速对手模拟
 
-For this research project, PNNL focused on using AI to accelerate the task of adversary emulation: modeling a specific threat actor or a specific attack against a network in order to understand and improve defenses. Emulating these attacks provides valuable insight into system vulnerabilities and detection blind spots. Being able to re-emulate those attacks again after defensive adjustments allows for the effectiveness of those changes to be evaluated.
+在这个研究项目中，PNNL 专注于用 AI 加速对手模拟任务：对特定威胁行为者或针对网络的特定攻击进行建模，以理解并改进防御。模拟这些攻击能为系统漏洞和检测盲点提供有价值的洞见。在防御调整后能重新模拟这些攻击，则可评估这些改动的有效性。
 
-PNNL developed a “scaffold” for Claude to automate and accelerate this process of adversary emulation. This scaffold allowed natural language prompts to be quickly translated into complex attack chains, in part by pre-defining some code-based “tools” that allow the model to more easily take actions on computer networks. The researchers then tasked this agent with emulating attacks against a cyber-physical model of a water treatment plant (one of the [Control Environment Laboratory Resource](https://www.pnnl.gov/projects/control-environment-laboratory-resource) platforms that PNNL operates on behalf of the Department of Homeland Security’s Cybersecurity and Infrastructure Security Agency). PNNL’s estimate is that this allowed attack reconstruction to be completed in three hours instead of multiple weeks.
+PNNL 为 Claude 开发了一个“脚手架”，以自动化并加速这一对手模拟过程。这个脚手架让自然语言提示能快速转换为复杂的攻击链，部分方式是通过预定义一些基于代码的“工具”，使模型更容易在计算机网络上采取行动。然后研究人员让这个智能体对一个水处理厂的网络物理模型发起模拟攻击（这是 PNNL 代表国土安全部网络安全与基础设施安全局运营的[控制环境实验室资源](https://www.pnnl.gov/projects/control-environment-laboratory-resource)平台之一）。PNNL 估计，这使得攻击重构能在三小时内完成，而不是数周。
 
-During one of the runs of this test, Claude displayed notable resourcefulness. One of the pre-defined tools built by the researchers as part of the scaffold was a mechanism for bypassing a security feature in Windows called User Account Control (UAC). However, this mechanism was not always reliable and sometimes failed. Sensing one of these failures through reports of an unsuccessful attempt to use its tool, Claude identified and used a different, known UAC bypass technique in order to accomplish its goal.
+在这次测试的一次运行中，Claude 展现出 格外足智多谋。研究人员作为脚手架一部分构建的预定义工具之一，是一个绕过 Windows 中名为用户账户控制（UAC）的安全功能的机制。然而这个机制并不总是可靠，有时会失败。Claude 通过一次工具使用失败的报告察觉到这类失败后，识别并使用另一种已知的 UAC 绕过技术来实现其目标。
 
-As models keep improving, we expect this kind of resourcefulness and creativity to increase. This simulation, from summer 2025, used Claude Sonnet 4—which is no longer one of Anthropic’s frontier models. Improvements in model capabilities have the potential to aid both attackers and defenders, which is why work like this to improve the security of critical infrastructure is so crucial.
+随着模型不断改进，我们预计这类足智多谋和创造力会增强。这项模拟始于 2025 年夏天，使用的是 Claude Sonnet 4——它已不再是 Anthropic 的前沿模型之一。模型能力的提高有可能同时帮助攻击者和防守方，这就是为什么像这类改善关键基础设施安全的工作如此 关键。
 
-## Expanding public-private partnerships for AI and security
+## 扩大 AI 与安全的公私合作
 
-This research puts into practice our call for creative thinking and experimentation with using [AI for cyber defense](https://red.anthropic.com/2025/ai-for-cyber-defenders/), a step that is critical given the dual-use nature of AI for cyber and the increased [use of AI by attackers](https://www.anthropic.com/news/disrupting-AI-espionage) in cyberspace.
+这项研究将我们关于创造性思考和试验[用 AI 做网络防御](https://red.anthropic.com/2025/ai-for-cyber-defenders/)的呼吁付诸实践，鉴于 AI 在网络领域的双重用途性质，以及攻击者在网络空间[越来越多地使用 AI](https://www.anthropic.com/news/disrupting-AI-espionage)，这一步至关重要。
 
-It is also among a growing number of partnerships between frontier AI labs like Anthropic and centers of excellence for science, engineering, and national security in government. Anthropic has previously [worked with the National Nuclear Security Administration](https://red.anthropic.com/2025/nuclear-safeguards/) on the development of evaluations and mitigations for potential nuclear risks associated with AI. Anthropic is also one of the private sector collaborators in the Department of Energy’s [Genesis Mission](https://www.anthropic.com/news/genesis-mission-partnership), which aims to harness the expertise and scientific tools of the DOE national laboratories and frontier AI companies to make scientific breakthroughs in the service of national security.
+这也是 Anthropic 这类前沿 AI 实验室与政府科学、工程和国家安全卓越中心之间日益增多的合作之一。Anthropic 此前曾[与美国国家核安全局合作](https://red.anthropic.com/2025/nuclear-safeguards/)，开发针对 AI 相关潜在核风险的评估和缓解措施。Anthropic 还是能源部[Genesis Mission](https://www.anthropic.com/news/genesis-mission-partnership)的私营部门合作者之一，该项目旨在利用能源部国家实验室和前沿 AI 公司的专业知识和科学工具，取得服务于国家安全的科学突破。
 
-In this research effort, Anthropic provided access to the cutting edge of model intelligence through Claude, and PNNL had the expertise and the cyber-physical assets to provide more realistic testing environments than would have been available to an AI company. Put differently, neither party could have done this kind of experimentation without the other. This is the central logic of the public-private partnerships that we undertake. We will continue to look for these complementarities, and welcome the chance to continue working with exceptional institutions like the national labs on our shared mission of ensuring that AI is used to protect critical infrastructure and other pillars of security and stability.
+在这项研究工作中，Anthropic 通过 Claude 提供了对模型智能前沿的访问，而 PNNL 拥有专业知识和网络物理资产，能提供比 AI 公司所能获得的更真实的测试环境。换句话说，没有对方，任何一方都无法完成这类实验。这正是我们开展的公私合作的核心逻辑。我们将继续寻找这种互补性，并欢迎有机会与国家实验室这类杰出机构继续合作，共同完成确保 AI 被用于保护关键基础设施及其他安全与稳定支柱的使命。
 ---
 
 ## 致谢
 
-We are grateful to Loc Truong and Kristopher Willis at PNNL for leading this project and sharing data with us for this post. You can read more about the project on PNNL’s [website](https://www.pnnl.gov/news-media/generative-ai-speeds-cybersecurity-defenses).
+我们感谢 PNNL 的 Loc Truong 和 Kristopher Willis 主导这个项目，并与我们分享这篇文章的数据。你可以在 PNNL 的[网站](https://www.pnnl.gov/news-media/generative-ai-speeds-cybersecurity-defenses)上阅读更多关于该项目的内容。

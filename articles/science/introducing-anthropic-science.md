@@ -1,5 +1,5 @@
 ---
-title: "Introducing our Science Blog"
+title: "介绍我们的科学博客"
 lang: zh
 source: "https://www.anthropic.com/research/introducing-anthropic-science"
 published: 2026-03-23
@@ -8,38 +8,38 @@ categories: ["science"]
 tags: ["Discovery", "Life sciences", "Research programs", "Partnerships"]
 ---
 
-# Introducing our Science Blog
+# 介绍我们的科学博客
 
 > 发布时间：2026-03-23 ｜ 分类：科学
 
-**摘要：** We’re launching a new blog about AI and science. We’ll share research happening at Anthropic and elsewhere, collaborations with external researchers and labs, and discuss practical workflows for scientists using AI in their own work.
+**摘要：** 我们正在推出一个关于 AI 和科学的新博客。我们将分享 Anthropic 和其他地方正在进行的研究，与外部研究者和实验室的合作，并讨论科学家在自己工作中使用 AI 的实用工作流。
 
 > 原文：[https://www.anthropic.com/research/introducing-anthropic-science](https://www.anthropic.com/research/introducing-anthropic-science)
 
-*We’re launching a new blog about AI and science. We’ll share work happening at Anthropic and elsewhere, our collaborations with external researchers and labs, and discuss practical workflows for scientists using AI in their research.*
+*我们正在推出一个关于 AI 和科学的新博客。我们将分享 Anthropic 和其他地方正在进行的工作，我们与外部研究者和实验室的合作，并讨论科学家在研究中用 AI 的实用工作流。*
 
-Increasing the pace of scientific progress is a core part of Anthropic’s mission. *[Machines of Loving Grace](https://www.darioamodei.com/essay/machines-of-loving-grace)* describes the prospect of a “compressed 21st century” in which decades of scientific progress occur over just a few years. We’re starting to see what the early stages of that compression look like: AI is helping mathematicians to [discover](https://www-cs-faculty.stanford.edu/~knuth/papers/claude-cycles.pdf) [new proofs](https://www.math.inc/sphere-packing), individual researchers to [run computational analyses](https://scottdodelson.substack.com/p/evolving-dark-energy-and-ai) that once required dedicated teams, and biologists to [identify functional gene relationships](https://www.biorxiv.org/content/10.1101/2025.05.26.656231v1.full.pdf) across datasets of millions of cells.
+加快科学进步步伐是 Anthropic 使命的核心部分。*[Machines of Loving Grace](https://www.darioamodei.com/essay/machines-of-loving-grace)*描述了“压缩的 21 世纪”的前景，即数十年的科学进步在短短几年内发生。我们开始看到这种压缩的早期阶段是什么样子：AI 正在帮助数学家[发现](https://www-cs-faculty.stanford.edu/~knuth/papers/claude-cycles.pdf)[新的证明](https://www.math.inc/sphere-packing)，帮助个别研究者[运行计算分析](https://scottdodelson.substack.com/p/evolving-dark-energy-and-ai)（这些曾需要专门团队），并帮助生物学家在数百万个细胞的数据集中[识别功能性基因关系](https://www.biorxiv.org/content/10.1101/2025.05.26.656231v1.full.pdf)。
 
-Just as computers took on the task of computation, AI is now taking on parts of *cognition*. As a side effect of this shift, work that used to require years of specialized training can increasingly be done more quickly and cheaply with AI. The rate of progress raises sociological questions about the practice of science and the role of scientific institutions: What should research apprenticeship look like? How do we maintain trust in the literature when AI becomes more central to producing it? What does it even mean to be a scientist when the bottleneck shifts from execution to management?
+正如计算机承担了计算任务，AI 现在正在承担部分*认知*任务。这一转变的副作用是，过去需要多年专业训练才能做的工作，越来越多地可以用 AI 更快、更便宜地完成。这种进步速度引发了关于科学实践和科学机构角色的社会学问题：研究学徒制应该是什么样子？当 AI 在文献生产中变得更为核心时，我们如何维持对文献的信任？当瓶颈从执行转移到管理时，作为一名科学家究竟意味着什么？
 
-Although the pace of improvement is rapid, some of these questions may feel premature today—AI’s scientific capabilities are, in many ways, still in beta. While models already seem superhuman at certain parts of the scientific workflow, they can also hallucinate results, be overly sycophantic, and get stuck on problems a domain practitioner would find trivial. Fields Medalist Timothy Gowers captured this tension well, [writing](https://x.com/wtgowers/status/1984340187003175298?s=20) that “it looks as though we have entered the brief but enjoyable era where our research is greatly sped up by AI but AI still needs us.”
+尽管改进步伐很快，但其中一些问题今天可能显得为时过早——AI 的科学能力在许多方面仍处于测试阶段。虽然模型在科学工作流的某些部分似乎已超越人类，但它们也会产生幻觉结果、过度谄媚，并卡在领域从业者认为微不足道的问题上。菲尔兹奖得主 Timothy Gowers 很好地捕捉了这种张力，他[写道](https://x.com/wtgowers/status/1984340187003175298?s=20)：“看起来我们已进入一个短暂而愉快的时代，我们的研究被 AI 大大加速，但 AI 仍然需要我们。”
 
-AI will alter the scientific process in ways that are only starting to become apparent. This blog will discuss the upsides and challenges of the current moment for AI and science, exploring the excitement as it unfolds.
+AI 将以刚刚开始显现的方式改变科学过程。这个博客将讨论当下 AI 与科学的好处与挑战，随着它的展开探索其中的兴奋。
 
-## What we’ll cover
+## 我们将涵盖的内容
 
-In this blog, we’ll share three main types of posts:
+在这个博客中，我们将分享三类主要文章：
 
-- **Features:** Articles on a specific result or line of work, with enough detail to understand both the science and the role AI played in producing it. We’ll publish stories both from Anthropic researchers and guest contributors and collaborators.
-- **Workflows:** Practical guides for researchers who want to use AI in their own work across various domains in the natural and formal sciences.
-- **Field notes:** Roundups of developments across the field, including notable results, new tools, and open questions.
+- **特写：**关于某项具体成果或某条工作主线的文章，细节足以理解其科学内容以及 AI 在产生它所扮演的角色。我们将发布 Anthropic 研究者的故事，也发布客座贡献者和合作者的故事。
+- **工作流：**为想在自然科学和形式科学各领域自己工作中使用 AI 的研究者提供的实用指南。
+- **现场笔记：**对领域内发展的综述，包括重要成果、新工具和开放问题。
 
-We’re publishing two pieces alongside this introduction: Matthew Schwartz’s “[Vibe physics: The AI grad student](https://www.anthropic.com/research/vibe-physics),” a spotlight on supervising Claude through a real theoretical physics calculation, and [a tutorial on orchestrating long-running tasks for scientific computation](https://www.anthropic.com/research/long-running-Claude).
+我们将连同这篇介绍一起发布两篇文章：Matthew Schwartz 的“[Vibe physics：AI 研究生](https://www.anthropic.com/research/vibe-physics)”，聚焦在一次真实理论物理计算中指导 Claude，以及[一篇关于为科学计算编排长时运行任务的教程](https://www.anthropic.com/research/long-running-Claude)。
 
-## Science at Anthropic
+## Anthropic 的科学工作
 
-Anthropic has several initiatives aimed at accelerating scientific progress. Our [AI for Science](https://www.anthropic.com/news/ai-for-science-program) program provides API credits to researchers working on high-impact projects across biology, physics, chemistry, and other fields. [Claude for Life Sciences](https://www.anthropic.com/news/claude-for-life-sciences) is dedicated to making Claude useful for life sciences researchers and R&amp;D teams, with partnerships across research institutions, pharma, and biotech. We recently shared some early [results of these programs](https://www.anthropic.com/news/accelerating-scientific-research). And we’re a [core partner](https://www.anthropic.com/news/genesis-mission-partnership) in the [Genesis Mission](http://genesis.energy.gov/), a multi-billion-dollar initiative across industry, academia, and government to accelerate American science with AI.
+Anthropic 有多项旨在加速科学进步的举措。我们的[AI for Science](https://www.anthropic.com/news/ai-for-science-program)项目为在生物学、物理学、化学及其他领域从事高影响力工作的研究者提供 API 额度。[Claude for Life Sciences](https://www.anthropic.com/news/claude-for-life-sciences)致力于让 Claude 对生命科学研究者和研发团队有用，与研究机构、制药和生物技术建立合作。我们最近分享了一些这些项目的早期[成果](https://www.anthropic.com/news/accelerating-scientific-research)。我们还是[Genesis Mission](http://genesis.energy.gov/)的[核心合作伙伴](https://www.anthropic.com/news/genesis-mission-partnership)，这是一项横跨产业、学术界和政府的数十亿美元倡议，旨在用 AI 加速美国科学。
 
-Beyond these dedicated efforts, researchers across Anthropic are working to improve our models' core scientific capabilities and safely accelerate AI-assisted discovery. Many come from biophysics, chemistry, and neuroscience. We'll be reporting on their work and on efforts elsewhere in the field.
+除了这些专项努力，Anthropic 各处的研究者也在致力于提升我们模型的核心科学能力，并安全地加速 AI 辅助发现。他们许多来自生物物理、化学和神经科学领域。我们将报道他们的工作，以及该领域其他地方的努力。
 
-If you have something you want to see covered here, please reach out to us at scienceblog@anthropic.com.
+如果你希望我们在这里报道某些内容，请通过 scienceblog@anthropic.com 联系我们。

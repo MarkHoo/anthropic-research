@@ -1,5 +1,5 @@
 ---
-title: "Privileged bases in the transformer residual stream"
+title: "Transformer 残差流中的特权基"
 lang: zh
 source: "https://www.anthropic.com/research/privileged-bases-in-the-transformer-residual-stream"
 published: 2023-03-16
@@ -8,16 +8,16 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Training"]
 ---
 
-# Privileged bases in the transformer residual stream
+# Transformer 残差流中的特权基
 
 > 发布时间：2023-03-16 ｜ 分类：可解释性
 
-**摘要：** Our mathematical theories of the Transformer architecture suggest that individual coordinates in the residual stream should have no special significance. Recent work has shown that this observation is false in practice. We investigate this phenomenon and provisionally conclude that the per-dimension normalizers in the Adam optimizer are to blame for the effect.
+**摘要：** 我们对 Transformer 架构的数学理论表明，残差流中的各个坐标不应具有特殊意义。近期工作表明，这一观察在实践中是错误的。我们研究了这一现象，并初步得出结论：Adam 优化器中逐维度的归一化器应为这一效应负责。
 
 > 原文：[https://www.anthropic.com/research/privileged-bases-in-the-transformer-residual-stream](https://www.anthropic.com/research/privileged-bases-in-the-transformer-residual-stream)
 
 ### 摘要
 
-Our mathematical theories of the Transformer architecture suggest that individual coordinates in the residual stream should have no special significance (that is, the basis directions should be in some sense "arbitrary" and no more likely to encode information than random directions). Recent work has shown that this observation is false in practice. We investigate this phenomenon and provisionally conclude that the per-dimension normalizers in the Adam optimizer are to blame for the effect.
+我们对 Transformer 架构的数学理论表明，残差流中的各个坐标不应具有特殊意义（也就是说，基方向在某种意义上应当是“任意的”，且不比随机方向更可能编码信息）。近期工作表明，这一观察在实践中是错误的。我们研究了这一现象，并初步得出结论：Adam 优化器中逐维度的归一化器应为这一效应负责。
 
-We explore two other obvious sources of basis dependency in a Transformer: Layer normalization, and finite-precision floating-point calculations. We confidently rule these out as being the source of the observed basis-alignment.
+我们考察了 Transformer 中另外两个明显的基依赖来源：层归一化，以及有限精度浮点计算。我们确信地排除了它们是所观察到的基对齐的来源。

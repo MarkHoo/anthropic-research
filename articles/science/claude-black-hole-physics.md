@@ -152,7 +152,7 @@ Claude set about solving the problem by running numerical experiments and reprod
 
 This is one of the first times the bootstrap has been used to derive an exact result in the regime of quantum gravity where black holes matter. It also shows that this version of the method can’t, on its own, push the ceiling down to c/12, the mass at which black holes first appear; that will take other ingredients. Although it doesn’t pin down the theory of quantum gravity in three dimensions by itself, it provides a starting point and helps to narrow the search.
 
-## Conclusion
+## 结论
 
 These two results show Claude doing two very different kinds of research. The first is a known calculation that physicists had set aside for two decades, because the work was too long and error-prone to complete by hand. The second required a new idea: spotting a pattern others had missed and bringing in a mathematical tool from another area of physics. Both were carried out largely autonomously. Neither result settles the question of quantum gravity, or even comes close to doing so, but each pushes physics forward in a longstanding area of research.
 

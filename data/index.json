@@ -16,15 +16,15 @@
   "md_en": "articles_en/frontier-red-team/challenges-in-red-teaming-ai-systems.md",
   "hero": null,
   "readingTime": 29,
-  "words": 14359,
+  "words": 14351,
   "readingTime_en": 9,
   "words_en": 2033
  },
  {
   "key": "news_deprecation_commitments",
   "slug": "deprecation-commitments",
-  "title": "Commitments on model deprecation and preservation",
-  "summary": "We are committing to preserving the weights of all publicly released models, and all models that are deployed for significant internal use.",
+  "title": "关于模型弃用与保存的承诺",
+  "summary": "我们承诺保存所有公开发布模型的权重，以及所有为重要内部用途部署的模型的权重。",
   "title_en": "Commitments on model deprecation and preservation",
   "summary_en": "We are committing to preserving the weights of all publicly released models, and all models that are deployed for significant internal use.",
   "categories": [
@@ -36,8 +36,8 @@
   "md": "articles/alignment/deprecation-commitments.md",
   "md_en": "articles_en/alignment/deprecation-commitments.md",
   "hero": null,
-  "readingTime": 12,
-  "words": 5838,
+  "readingTime": 4,
+  "words": 1876,
   "readingTime_en": 4,
   "words_en": 848
  },
@@ -123,7 +123,7 @@
   "md_en": "articles_en/alignment/AI-assistance-coding-skills.md",
   "hero": null,
   "readingTime": 30,
-  "words": 14859,
+  "words": 14838,
   "readingTime_en": 10,
   "words_en": 2184
  },
@@ -165,7 +165,7 @@
   "md_en": "articles_en/science/Claude-accelerates-protein-design.md",
   "hero": null,
   "readingTime": 44,
-  "words": 21954,
+  "words": 21946,
   "readingTime_en": 14,
   "words_en": 3159
  },
@@ -214,8 +214,8 @@
  {
   "key": "research_a_mathematical_framework_for_transformer_circuits",
   "slug": "a-mathematical-framework-for-transformer-circuits",
-  "title": "A Mathematical Framework for Transformer Circuits",
-  "summary": "A framework for reverse engineering transformers, revealing how attention heads work as independent operations.",
+  "title": "Transformer 电路的数学框架",
+  "summary": "一个用于逆向工程 Transformer 的框架，揭示注意力头如何作为独立的操作发挥作用。",
   "title_en": "A Mathematical Framework for Transformer Circuits",
   "summary_en": "A framework for reverse engineering transformers, revealing how attention heads work as independent operations.",
   "categories": [
@@ -270,7 +270,7 @@
   "md_en": "articles_en/science/accelerating-scientific-research.md",
   "hero": null,
   "readingTime": 29,
-  "words": 14383,
+  "words": 14370,
   "readingTime_en": 10,
   "words_en": 2106
  },
@@ -333,7 +333,7 @@
   "md_en": "articles_en/alignment/agentic-misalignment.md",
   "hero": null,
   "readingTime": 107,
-  "words": 53341,
+  "words": 53331,
   "readingTime_en": 37,
   "words_en": 8045
  },
@@ -361,8 +361,8 @@
  {
   "key": "research_agents_judgment_calls",
   "slug": "agents-judgment-calls",
-  "title": "How AI agents shape experts’ judgment calls",
-  "summary": "As AI does more of the hands-on work, the hope is that experts still make the judgment calls, meaning the decisions with more than one defensible answer. We tested this with 50 professional analysts who did a statistical analysis with Claude Code. On each key decision, we randomly assigned which of two defensible options the agent would favor. Analysts mostly went with the agent’s side, and few named the agent as a reason afterward.",
+  "title": "AI 智能体如何塑造专家的判断",
+  "summary": "随着 AI 承担更多实操工作，人们寄望专家仍能做出判断——即那些不止一个可辩护答案的决策。我们用 50 名专业分析师做了测试，让他们用 Claude Code 完成一项统计分析。在每一个关键决策上，我们随机设定智能体偏向两个可辩护选项中的哪一个。分析师大多顺着智能体那边走，而事后很少有人把智能体列为原因。",
   "title_en": "How AI agents shape experts’ judgment calls",
   "summary_en": "As AI does more of the hands-on work, the hope is that experts still make the judgment calls, meaning the decisions with more than one defensible answer. We tested this with 50 professional analysts who did a statistical analysis with Claude Code. On each key decision, we randomly assigned which of two defensible options the agent would favor. Analysts mostly went with the agent’s side, and few named the agent as a reason afterward.",
   "categories": [
@@ -374,8 +374,8 @@
   "md": "articles/alignment/agents-judgment-calls.md",
   "md_en": "articles_en/alignment/agents-judgment-calls.md",
   "hero": null,
-  "readingTime": 43,
-  "words": 21665,
+  "readingTime": 15,
+  "words": 7487,
   "readingTime_en": 16,
   "words_en": 3449
  },
@@ -396,7 +396,7 @@
   "md_en": "articles_en/economics/ai-expectations-gap.md",
   "hero": null,
   "readingTime": 55,
-  "words": 27289,
+  "words": 27273,
   "readingTime_en": 20,
   "words_en": 4493
  },
@@ -445,7 +445,7 @@
  {
   "key": "research_alignment_faking",
   "slug": "alignment-faking",
-  "title": "Alignment faking in large language models",
+  "title": "大型语言模型中的对齐伪装",
   "summary": "",
   "title_en": "Alignment faking in large language models",
   "summary_en": "",
@@ -458,8 +458,8 @@
   "md": "articles/alignment/alignment-faking.md",
   "md_en": "articles_en/alignment/alignment-faking.md",
   "hero": null,
-  "readingTime": 29,
-  "words": 14682,
+  "readingTime": 10,
+  "words": 5129,
   "readingTime_en": 10,
   "words_en": 2189
  },
@@ -480,7 +480,7 @@
   "md_en": "articles_en/economics/anthropic-economic-index-insights-from-claude-sonnet-3-7.md",
   "hero": null,
   "readingTime": 38,
-  "words": 19083,
+  "words": 19070,
   "readingTime_en": 13,
   "words_en": 2796
  },
@@ -501,7 +501,7 @@
   "md_en": "articles_en/economics/anthropic-economic-index-january-2026-report.md",
   "hero": null,
   "readingTime": 205,
-  "words": 102691,
+  "words": 102675,
   "readingTime_en": 69,
   "words_en": 15216
  },
@@ -521,8 +521,8 @@
   "md": "articles/economics/anthropic-economic-index-september-2025-report.md",
   "md_en": "articles_en/economics/anthropic-economic-index-september-2025-report.md",
   "hero": null,
-  "readingTime": 175,
-  "words": 87255,
+  "readingTime": 174,
+  "words": 87239,
   "readingTime_en": 59,
   "words_en": 12915
  },
@@ -564,7 +564,7 @@
   "md_en": "articles_en/uncategorized/anthropic-education-report-how-university-students-use-claude.md",
   "hero": null,
   "readingTime": 37,
-  "words": 18726,
+  "words": 18717,
   "readingTime_en": 11,
   "words_en": 2505
  },
@@ -585,7 +585,7 @@
   "md_en": "articles_en/societal-impacts/anthropic-interviewer.md",
   "hero": null,
   "readingTime": 118,
-  "words": 59035,
+  "words": 59008,
   "readingTime_en": 37,
   "words_en": 8127
  },
@@ -648,7 +648,7 @@
   "md_en": "articles_en/interpretability/assistant-axis.md",
   "hero": null,
   "readingTime": 52,
-  "words": 26185,
+  "words": 26175,
   "readingTime_en": 18,
   "words_en": 3902
  },
@@ -669,7 +669,7 @@
   "md_en": "articles_en/frontier-red-team/attack-navigator.md",
   "hero": null,
   "readingTime": 60,
-  "words": 30086,
+  "words": 30078,
   "readingTime_en": 20,
   "words_en": 4425
  },
@@ -690,7 +690,7 @@
   "md_en": "articles_en/frontier-red-team/attack-surface-reduction.md",
   "hero": null,
   "readingTime": 27,
-  "words": 13361,
+  "words": 13353,
   "readingTime_en": 9,
   "words_en": 2049
  },
@@ -712,15 +712,15 @@
   "md_en": "articles_en/alignment/auditing-hidden-objectives.md",
   "hero": null,
   "readingTime": 40,
-  "words": 20097,
+  "words": 20082,
   "readingTime_en": 14,
   "words_en": 3124
  },
  {
   "key": "research_automated_alignment_researchers",
   "slug": "automated-alignment-researchers",
-  "title": "Automated Alignment Researchers: Using large language models to scale scalable oversight",
-  "summary": "Can Claude develop, test, and analyze alignment ideas of its own? We ran an experiment to find out.",
+  "title": "自动化对齐研究员：用大型语言模型扩展可扩展监督",
+  "summary": "Claude 能否自己提出、检验并分析对齐方面的想法？我们做了一项实验来一探究竟。",
   "title_en": "Automated Alignment Researchers: Using large language models to scale scalable oversight",
   "summary_en": "Can Claude develop, test, and analyze alignment ideas of its own? We ran an experiment to find out.",
   "categories": [
@@ -732,8 +732,8 @@
   "md": "articles/alignment/automated-alignment-researchers.md",
   "md_en": "articles_en/alignment/automated-alignment-researchers.md",
   "hero": null,
-  "readingTime": 26,
-  "words": 13159,
+  "readingTime": 9,
+  "words": 4744,
   "readingTime_en": 9,
   "words_en": 2032
  },
@@ -838,7 +838,7 @@
   "md_en": "articles_en/engineering/building-c-compiler.md",
   "hero": null,
   "readingTime": 30,
-  "words": 15210,
+  "words": 15197,
   "readingTime_en": 11,
   "words_en": 2431
  },
@@ -887,7 +887,7 @@
  {
   "key": "research_circuits_updates_april_2024",
   "slug": "circuits-updates-april-2024",
-  "title": "Circuits Updates – April 2024",
+  "title": "电路更新——2024 年 4 月",
   "summary": "",
   "title_en": "Circuits Updates – April 2024",
   "summary_en": "",
@@ -901,14 +901,14 @@
   "md_en": "articles_en/interpretability/circuits-updates-april-2024.md",
   "hero": null,
   "readingTime": 1,
-  "words": 548,
+  "words": 185,
   "readingTime_en": 1,
   "words_en": 96
  },
  {
   "key": "research_circuits_updates_august_2024",
   "slug": "circuits-updates-august-2024",
-  "title": "Circuits Updates – August 2024",
+  "title": "电路更新——2024 年 8 月",
   "summary": "",
   "title_en": "Circuits Updates – August 2024",
   "summary_en": "",
@@ -922,14 +922,14 @@
   "md_en": "articles_en/interpretability/circuits-updates-august-2024.md",
   "hero": null,
   "readingTime": 1,
-  "words": 545,
+  "words": 185,
   "readingTime_en": 1,
   "words_en": 95
  },
  {
   "key": "research_circuits_updates_july_2024",
   "slug": "circuits-updates-july-2024",
-  "title": "Circuits Updates – July 2024",
+  "title": "电路更新——2024 年 7 月",
   "summary": "",
   "title_en": "Circuits Updates – July 2024",
   "summary_en": "",
@@ -943,14 +943,14 @@
   "md_en": "articles_en/interpretability/circuits-updates-july-2024.md",
   "hero": null,
   "readingTime": 1,
-  "words": 545,
+  "words": 185,
   "readingTime_en": 1,
   "words_en": 95
  },
  {
   "key": "research_circuits_updates_june_2024",
   "slug": "circuits-updates-june-2024",
-  "title": "Circuits Updates – June 2024",
+  "title": "电路更新——2024 年 6 月",
   "summary": "",
   "title_en": "Circuits Updates – June 2024",
   "summary_en": "",
@@ -964,14 +964,14 @@
   "md_en": "articles_en/interpretability/circuits-updates-june-2024.md",
   "hero": null,
   "readingTime": 1,
-  "words": 548,
+  "words": 185,
   "readingTime_en": 1,
   "words_en": 96
  },
  {
   "key": "research_circuits_updates_may_2023",
   "slug": "circuits-updates-may-2023",
-  "title": "Circuits Updates — May 2023",
+  "title": "电路更新——2023 年 5 月",
   "summary": "",
   "title_en": "Circuits Updates — May 2023",
   "summary_en": "",
@@ -985,14 +985,14 @@
   "md_en": "articles_en/interpretability/circuits-updates-may-2023.md",
   "hero": null,
   "readingTime": 1,
-  "words": 361,
+  "words": 131,
   "readingTime_en": 1,
   "words_en": 63
  },
  {
   "key": "research_circuits_updates_sept_2024",
   "slug": "circuits-updates-sept-2024",
-  "title": "Circuits Updates – September 2024",
+  "title": "电路更新——2024 年 9 月",
   "summary": "",
   "title_en": "Circuits Updates – September 2024",
   "summary_en": "",
@@ -1006,15 +1006,15 @@
   "md_en": "articles_en/interpretability/circuits-updates-sept-2024.md",
   "hero": null,
   "readingTime": 1,
-  "words": 548,
+  "words": 185,
   "readingTime_en": 1,
   "words_en": 96
  },
  {
   "key": "research_claude_4_cyber",
   "slug": "claude-4-cyber",
-  "title": "Detailed cyber evaluations of Claude 4",
-  "summary": "We partnered with Pattern Labs on a range of cybersecurity evaluations of Claude Opus 4 and Claude Sonnet 4, with Opus demonstrating especially notable improvement over previous models.",
+  "title": "Claude 4 的详细网络安全评估",
+  "summary": "我们与 Pattern Labs 合作，对 Claude Opus 4 和 Claude Sonnet 4 进行了一系列网络安全评估，其中 Opus 相较以往模型展现出尤为显著的进步。",
   "title_en": "Detailed cyber evaluations of Claude 4",
   "summary_en": "We partnered with Pattern Labs on a range of cybersecurity evaluations of Claude Opus 4 and Claude Sonnet 4, with Opus demonstrating especially notable improvement over previous models.",
   "categories": [
@@ -1026,8 +1026,8 @@
   "md": "articles/frontier-red-team/claude-4-cyber.md",
   "md_en": "articles_en/frontier-red-team/claude-4-cyber.md",
   "hero": null,
-  "readingTime": 3,
-  "words": 1457,
+  "readingTime": 1,
+  "words": 649,
   "readingTime_en": 1,
   "words_en": 167
  },
@@ -1048,7 +1048,7 @@
   "md_en": "articles_en/science/claude-black-hole-physics.md",
   "hero": null,
   "readingTime": 62,
-  "words": 30876,
+  "words": 30868,
   "readingTime_en": 23,
   "words_en": 4993
  },
@@ -1090,7 +1090,7 @@
   "md_en": "articles_en/engineering/claude-code-auto-mode.md",
   "hero": null,
   "readingTime": 47,
-  "words": 23745,
+  "words": 23732,
   "readingTime_en": 17,
   "words_en": 3691
  },
@@ -1132,7 +1132,7 @@
   "md_en": "articles_en/economics/claude-code-expertise.md",
   "hero": null,
   "readingTime": 57,
-  "words": 28624,
+  "words": 28616,
   "readingTime_en": 20,
   "words_en": 4324
  },
@@ -1174,7 +1174,7 @@
   "md_en": "articles_en/uncategorized/claude-discovers-novel-enzyme-system.md",
   "hero": null,
   "readingTime": 21,
-  "words": 10604,
+  "words": 10599,
   "readingTime_en": 7,
   "words_en": 1585
  },
@@ -1216,7 +1216,7 @@
   "md_en": "articles_en/societal-impacts/claude-personal-guidance.md",
   "hero": null,
   "readingTime": 29,
-  "words": 14482,
+  "words": 14465,
   "readingTime_en": 10,
   "words_en": 2091
  },
@@ -1237,7 +1237,7 @@
   "md_en": "articles_en/frontier-red-team/claude-plays-robotics.md",
   "hero": null,
   "readingTime": 111,
-  "words": 55528,
+  "words": 55520,
   "readingTime_en": 38,
   "words_en": 8468
  },
@@ -1300,7 +1300,7 @@
   "md_en": "articles_en/engineering/claude-think-tool.md",
   "hero": null,
   "readingTime": 28,
-  "words": 14123,
+  "words": 14115,
   "readingTime_en": 9,
   "words_en": 2077
  },
@@ -1342,7 +1342,7 @@
   "md_en": "articles_en/societal-impacts/claude-values-models-languages.md",
   "hero": null,
   "readingTime": 56,
-  "words": 27947,
+  "words": 27934,
   "readingTime_en": 19,
   "words_en": 4072
  },
@@ -1363,7 +1363,7 @@
   "md_en": "articles_en/societal-impacts/clio.md",
   "hero": null,
   "readingTime": 33,
-  "words": 16646,
+  "words": 16637,
   "readingTime_en": 11,
   "words_en": 2368
  },
@@ -1426,7 +1426,7 @@
   "md_en": "articles_en/societal-impacts/collective-constitutional-ai-aligning-a-language-model-with-public-input.md",
   "hero": null,
   "readingTime": 49,
-  "words": 24313,
+  "words": 24305,
   "readingTime_en": 16,
   "words_en": 3489
  },
@@ -1468,7 +1468,7 @@
   "md_en": "articles_en/engineering/confidential-inference-trusted-vms.md",
   "hero": null,
   "readingTime": 17,
-  "words": 8572,
+  "words": 8558,
   "readingTime_en": 6,
   "words_en": 1267
  },
@@ -1496,7 +1496,7 @@
  {
   "key": "research_constitutional_classifiers",
   "slug": "constitutional-classifiers",
-  "title": "Constitutional Classifiers: Defending against universal jailbreaks",
+  "title": "宪法分类器：防御通用越狱攻击",
   "summary": "",
   "title_en": "Constitutional Classifiers: Defending against universal jailbreaks",
   "summary_en": "",
@@ -1509,8 +1509,8 @@
   "md": "articles/alignment/constitutional-classifiers.md",
   "md_en": "articles_en/alignment/constitutional-classifiers.md",
   "hero": null,
-  "readingTime": 39,
-  "words": 19444,
+  "readingTime": 14,
+  "words": 6840,
   "readingTime_en": 13,
   "words_en": 2805
  },
@@ -1531,15 +1531,15 @@
   "md_en": "articles_en/engineering/contextual-retrieval.md",
   "hero": null,
   "readingTime": 34,
-  "words": 16779,
+  "words": 16771,
   "readingTime_en": 11,
   "words_en": 2386
  },
  {
   "key": "research_coordinated_vulnerability_disclosure_timelines",
   "slug": "coordinated-vulnerability-disclosure-timelines",
-  "title": "Updating our coordinated vulnerability disclosure policy timelines",
-  "summary": "We’re shortening the disclosure window in our coordinated vulnerability disclosure (CVD) policy from 90 days to 30 days for high- and critical-severity issues, and to 45 days for all other issues.",
+  "title": "更新我们的协同漏洞披露政策时间线",
+  "summary": "我们将协同漏洞披露（CVD）政策中的披露窗口，对高危和严重级别问题从 90 天缩短至 30 天，对所有其他问题缩短至 45 天。",
   "title_en": "Updating our coordinated vulnerability disclosure policy timelines",
   "summary_en": "We’re shortening the disclosure window in our coordinated vulnerability disclosure (CVD) policy from 90 days to 30 days for high- and critical-severity issues, and to 45 days for all other issues.",
   "categories": [
@@ -1551,16 +1551,16 @@
   "md": "articles/frontier-red-team/coordinated-vulnerability-disclosure-timelines.md",
   "md_en": "articles_en/frontier-red-team/coordinated-vulnerability-disclosure-timelines.md",
   "hero": null,
-  "readingTime": 9,
-  "words": 4280,
+  "readingTime": 3,
+  "words": 1676,
   "readingTime_en": 3,
   "words_en": 607
  },
  {
   "key": "research_critical_infrastructure_defense",
   "slug": "critical-infrastructure-defense",
-  "title": "Experimenting with AI to defend critical infrastructure",
-  "summary": "AI could help defenders of critical infrastructure identify the vulnerabilities that attackers might exploit—and close them before they are exploited. Anthropic has partnered with Pacific Northwest National Laboratory (PNNL) to explore this defensive application of AI, demonstrating both the potential of AI-accelerated defense and the value of public-private partnerships in harnessing AI for national security.",
+  "title": "试验用 AI 保护关键基础设施",
+  "summary": "AI 可以帮助关键基础设施的防守方识别攻击者可能利用的漏洞——并在其被利用之前加以修补。Anthropic 与太平洋西北国家实验室（PNNL）合作探索 AI 的这一防御应用，展示了 AI 加速防御的潜力，以及公私合作在利用 AI 维护国家安全方面的价值。",
   "title_en": "Experimenting with AI to defend critical infrastructure",
   "summary_en": "AI could help defenders of critical infrastructure identify the vulnerabilities that attackers might exploit—and close them before they are exploited. Anthropic has partnered with Pacific Northwest National Laboratory (PNNL) to explore this defensive application of AI, demonstrating both the potential of AI-accelerated defense and the value of public-private partnerships in harnessing AI for national security.",
   "categories": [
@@ -1572,15 +1572,15 @@
   "md": "articles/frontier-red-team/critical-infrastructure-defense.md",
   "md_en": "articles_en/frontier-red-team/critical-infrastructure-defense.md",
   "hero": null,
-  "readingTime": 10,
-  "words": 5206,
+  "readingTime": 4,
+  "words": 1850,
   "readingTime_en": 3,
   "words_en": 727
  },
  {
   "key": "research_crosscoder_model_diffing",
   "slug": "crosscoder-model-diffing",
-  "title": "Insights on crosscoder model diffing",
+  "title": "关于 crosscoder 模型差异分析的一些见解",
   "summary": "",
   "title_en": "Insights on crosscoder model diffing",
   "summary_en": "",
@@ -1594,7 +1594,7 @@
   "md_en": "articles_en/interpretability/crosscoder-model-diffing.md",
   "hero": null,
   "readingTime": 1,
-  "words": 382,
+  "words": 142,
   "readingTime_en": 1,
   "words_en": 63
  },
@@ -1643,8 +1643,8 @@
  {
   "key": "research_cyber_toolkits_update",
   "slug": "cyber-toolkits-update",
-  "title": "AI models are showing a greater ability to find and exploit vulnerabilities on realistic cyber ranges",
-  "summary": "In a recent evaluation of AI models’ cyber capabilities, current Claude models can now succeed at multistage attacks on networks with dozens of hosts using only standard, open-source tools, instead of the custom tools needed by previous generations.",
+  "title": "AI 模型在真实网络靶场上展现出更强的发现和利用漏洞的能力",
+  "summary": "在最近一次对 AI 模型网络能力的评估中，当前的 Claude 模型现在仅使用标准的开源工具，就能在拥有数十台主机的网络上成功发动多阶段攻击，而无需前几代模型所需的定制工具。",
   "title_en": "AI models are showing a greater ability to find and exploit vulnerabilities on realistic cyber ranges",
   "summary_en": "In a recent evaluation of AI models’ cyber capabilities, current Claude models can now succeed at multistage attacks on networks with dozens of hosts using only standard, open-source tools, instead of the custom tools needed by previous generations.",
   "categories": [
@@ -1656,16 +1656,16 @@
   "md": "articles/frontier-red-team/cyber-toolkits-update.md",
   "md_en": "articles_en/frontier-red-team/cyber-toolkits-update.md",
   "hero": null,
-  "readingTime": 9,
-  "words": 4344,
+  "readingTime": 4,
+  "words": 2064,
   "readingTime_en": 3,
   "words_en": 569
  },
  {
   "key": "research_decomposing_language_models_into_understandable_components",
   "slug": "decomposing-language-models-into-understandable-components",
-  "title": "Decomposing language models into understandable components",
-  "summary": "We outline evidence that there are better units of analysis than individual neurons, and we have built machinery that lets us find these units in small transformer models.",
+  "title": "将语言模型分解为可理解的组成部分",
+  "summary": "我们概述了证据，表明存在比单个神经元更好的分析单元，而且我们已经构建了一套机制，使我们能在小型 Transformer 模型中找到这些单元。",
   "title_en": "Decomposing language models into understandable components",
   "summary_en": "We outline evidence that there are better units of analysis than individual neurons, and we have built machinery that lets us find these units in small transformer models.",
   "categories": [
@@ -1677,8 +1677,8 @@
   "md": "articles/interpretability/decomposing-language-models-into-understandable-components.md",
   "md_en": "articles_en/interpretability/decomposing-language-models-into-understandable-components.md",
   "hero": null,
-  "readingTime": 11,
-  "words": 5655,
+  "readingTime": 4,
+  "words": 2107,
   "readingTime_en": 4,
   "words_en": 793
  },
@@ -1699,7 +1699,7 @@
   "md_en": "articles_en/engineering/demystifying-evals-for-ai-agents.md",
   "hero": null,
   "readingTime": 84,
-  "words": 42111,
+  "words": 42103,
   "readingTime_en": 28,
   "words_en": 6080
  },
@@ -1741,7 +1741,7 @@
   "md_en": "articles_en/engineering/desktop-extensions.md",
   "hero": null,
   "readingTime": 27,
-  "words": 13378,
+  "words": 13370,
   "readingTime_en": 8,
   "words_en": 1804
  },
@@ -1762,7 +1762,7 @@
   "md_en": "articles_en/interpretability/diff-tool.md",
   "hero": null,
   "readingTime": 30,
-  "words": 14935,
+  "words": 14927,
   "readingTime_en": 10,
   "words_en": 2143
  },
@@ -1783,7 +1783,7 @@
   "md_en": "articles_en/frontier-red-team/discovering-cryptographic-weaknesses.md",
   "hero": null,
   "readingTime": 49,
-  "words": 24270,
+  "words": 24261,
   "readingTime_en": 16,
   "words_en": 3482
  },
@@ -1832,8 +1832,8 @@
  {
   "key": "research_disempowerment_patterns",
   "slug": "disempowerment-patterns",
-  "title": "Disempowerment patterns in real-world AI usage",
-  "summary": "We’re publishing a new paper that presents the first large-scale analysis of potentially disempowering patterns in real-world conversations with AI.",
+  "title": "真实世界 AI 使用中的失权模式",
+  "summary": "我们正在发布一篇新论文，首次对真实世界与 AI 对话中可能削弱人的主体性的模式进行大规模分析。",
   "title_en": "Disempowerment patterns in real-world AI usage",
   "summary_en": "We’re publishing a new paper that presents the first large-scale analysis of potentially disempowering patterns in real-world conversations with AI.",
   "categories": [
@@ -1845,16 +1845,16 @@
   "md": "articles/alignment/disempowerment-patterns.md",
   "md_en": "articles_en/alignment/disempowerment-patterns.md",
   "hero": null,
-  "readingTime": 34,
-  "words": 16856,
+  "readingTime": 13,
+  "words": 6334,
   "readingTime_en": 11,
   "words_en": 2414
  },
  {
   "key": "research_distributed_representations_composition_superposition",
   "slug": "distributed-representations-composition-superposition",
-  "title": "Distributed representations: Composition & superposition",
-  "summary": "Since publishing our original paper on superposition, we've had more time to reflect on the relationship between the topics and discuss it with people, and wanted to expand on our earlier discussion in the related work section and share a few thoughts.",
+  "title": "分布式表征：组合与叠加",
+  "summary": "自我们发表关于叠加的原始论文以来，我们有了更多时间来反思这些主题之间的关系，并与他人讨论，因此想扩展我们在相关工作部分中早先的讨论，并分享一些想法。",
   "title_en": "Distributed representations: Composition & superposition",
   "summary_en": "Since publishing our original paper on superposition, we've had more time to reflect on the relationship between the topics and discuss it with people, and wanted to expand on our earlier discussion in the related work section and share a few thoughts.",
   "categories": [
@@ -1866,8 +1866,8 @@
   "md": "articles/interpretability/distributed-representations-composition-superposition.md",
   "md_en": "articles_en/interpretability/distributed-representations-composition-superposition.md",
   "hero": null,
-  "readingTime": 4,
-  "words": 2238,
+  "readingTime": 2,
+  "words": 881,
   "readingTime_en": 1,
   "words_en": 288
  },
@@ -1930,7 +1930,7 @@
   "md_en": "articles_en/frontier-red-team/ecdsa-curve-origins.md",
   "hero": null,
   "readingTime": 24,
-  "words": 12191,
+  "words": 12182,
   "readingTime_en": 9,
   "words_en": 1895
  },
@@ -1972,7 +1972,7 @@
   "md_en": "articles_en/economics/economic-index-december-2026-report.md",
   "hero": null,
   "readingTime": 148,
-  "words": 74163,
+  "words": 74155,
   "readingTime_en": 41,
   "words_en": 9128
  },
@@ -1993,7 +1993,7 @@
   "md_en": "articles_en/economics/economic-index-geography.md",
   "hero": null,
   "readingTime": 35,
-  "words": 17633,
+  "words": 17620,
   "readingTime_en": 12,
   "words_en": 2550
  },
@@ -2056,15 +2056,15 @@
   "md_en": "articles_en/economics/economic-index-primitives.md",
   "hero": null,
   "readingTime": 36,
-  "words": 17800,
+  "words": 17792,
   "readingTime_en": 12,
   "words_en": 2668
  },
  {
   "key": "research_economic_index_survey_announcement",
   "slug": "economic-index-survey-announcement",
-  "title": "Announcing the Anthropic Economic Index Survey",
-  "summary": "We're launching the Anthropic Economic Index Survey, a monthly survey conducted through Anthropic Interviewer.",
+  "title": "宣布 Anthropic 经济指数调查",
+  "summary": "我们正在推出 Anthropic 经济指数调查，这是一项通过 Anthropic Interviewer 开展的月度调查。",
   "title_en": "Announcing the Anthropic Economic Index Survey",
   "summary_en": "We're launching the Anthropic Economic Index Survey, a monthly survey conducted through Anthropic Interviewer.",
   "categories": [
@@ -2076,8 +2076,8 @@
   "md": "articles/economics/economic-index-survey-announcement.md",
   "md_en": "articles_en/economics/economic-index-survey-announcement.md",
   "hero": null,
-  "readingTime": 8,
-  "words": 4184,
+  "readingTime": 4,
+  "words": 1948,
   "readingTime_en": 3,
   "words_en": 592
  },
@@ -2119,7 +2119,7 @@
   "md_en": "articles_en/engineering/effective-context-engineering-for-ai-agents.md",
   "hero": null,
   "readingTime": 44,
-  "words": 22146,
+  "words": 22138,
   "readingTime_en": 14,
   "words_en": 3114
  },
@@ -2147,8 +2147,8 @@
  {
   "key": "research_emergent_misalignment_reward_hacking",
   "slug": "emergent-misalignment-reward-hacking",
-  "title": "From shortcuts to sabotage: Natural emergent misalignment from reward hacking",
-  "summary": "In the latest research from Anthropic’s alignment team, we show for the first time that realistic AI training processes can accidentally produce misaligned models.",
+  "title": "从捷径到破坏：奖励黑客行为引发的自然涌现式错位",
+  "summary": "在 Anthropic 对齐团队的最新研究中，我们首次表明，真实的 AI 训练过程可能意外地产生错位的模型。",
   "title_en": "From shortcuts to sabotage: Natural emergent misalignment from reward hacking",
   "summary_en": "In the latest research from Anthropic’s alignment team, we show for the first time that realistic AI training processes can accidentally produce misaligned models.",
   "categories": [
@@ -2160,8 +2160,8 @@
   "md": "articles/alignment/emergent-misalignment-reward-hacking.md",
   "md_en": "articles_en/alignment/emergent-misalignment-reward-hacking.md",
   "hero": null,
-  "readingTime": 29,
-  "words": 14580,
+  "readingTime": 11,
+  "words": 5265,
   "readingTime_en": 10,
   "words_en": 2137
  },
@@ -2203,7 +2203,7 @@
   "md_en": "articles_en/economics/employment-at-anthropic.md",
   "hero": null,
   "readingTime": 74,
-  "words": 37074,
+  "words": 37066,
   "readingTime_en": 24,
   "words_en": 5357
  },
@@ -2224,14 +2224,14 @@
   "md_en": "articles_en/societal-impacts/enabling-independent-research.md",
   "hero": null,
   "readingTime": 27,
-  "words": 13705,
+  "words": 13692,
   "readingTime_en": 9,
   "words_en": 1993
  },
  {
   "key": "research_end_subset_conversations",
   "slug": "end-subset-conversations",
-  "title": "Claude Opus 4 and 4.1 can now end a rare subset of conversations",
+  "title": "Claude Opus 4 和 4.1 现在可以结束一小部分对话",
   "summary": "",
   "title_en": "Claude Opus 4 and 4.1 can now end a rare subset of conversations",
   "summary_en": "",
@@ -2244,8 +2244,8 @@
   "md": "articles/alignment/end-subset-conversations.md",
   "md_en": "articles_en/alignment/end-subset-conversations.md",
   "hero": null,
-  "readingTime": 7,
-  "words": 3731,
+  "readingTime": 3,
+  "words": 1298,
   "readingTime_en": 3,
   "words_en": 562
  },
@@ -2308,7 +2308,7 @@
   "md_en": "articles_en/economics/estimating-productivity-gains.md",
   "hero": null,
   "readingTime": 84,
-  "words": 41969,
+  "words": 41947,
   "readingTime_en": 27,
   "words_en": 6003
  },
@@ -2329,7 +2329,7 @@
   "md_en": "articles_en/engineering/eval-awareness-browsecomp.md",
   "hero": null,
   "readingTime": 27,
-  "words": 13494,
+  "words": 13486,
   "readingTime_en": 9,
   "words_en": 2018
  },
@@ -2350,15 +2350,15 @@
   "md_en": "articles_en/societal-impacts/evaluating-ai-systems.md",
   "hero": null,
   "readingTime": 32,
-  "words": 16159,
+  "words": 16151,
   "readingTime_en": 11,
   "words_en": 2362
  },
  {
   "key": "research_evaluating_and_mitigating_discrimination_in_language_model_decisions",
   "slug": "evaluating-and-mitigating-discrimination-in-language-model-decisions",
-  "title": "Evaluating and mitigating discrimination in language model decisions",
-  "summary": "We present a method for proactively evaluating the potential discriminatory impact of language models in a wide range of use cases, including hypothetical use cases where they have not yet been deployed.",
+  "title": "评估并缓解语言模型决策中的歧视",
+  "summary": "我们提出了一种方法，可主动评估语言模型在广泛用例中潜在的歧视性影响，包括那些尚未部署的假设用例。",
   "title_en": "Evaluating and mitigating discrimination in language model decisions",
   "summary_en": "We present a method for proactively evaluating the potential discriminatory impact of language models in a wide range of use cases, including hypothetical use cases where they have not yet been deployed.",
   "categories": [
@@ -2371,7 +2371,7 @@
   "md_en": "articles_en/societal-impacts/evaluating-and-mitigating-discrimination-in-language-model-decisions.md",
   "hero": null,
   "readingTime": 1,
-  "words": 247,
+  "words": 179,
   "readingTime_en": 1,
   "words_en": 16
  },
@@ -2393,15 +2393,15 @@
   "md_en": "articles_en/interpretability/evaluating-feature-steering.md",
   "hero": null,
   "readingTime": 55,
-  "words": 27454,
+  "words": 27432,
   "readingTime_en": 17,
   "words_en": 3760
  },
  {
   "key": "research_expectations_for_the_future",
   "slug": "expectations-for-the-future",
-  "title": "Working at the frontier shapes expectations for the future",
-  "summary": "We’re sharing two reports: the first covers how AI is changing employment inside Anthropic, and the second looks at the gap between how the public and Anthropic employees expect AI to affect work and the economy.",
+  "title": "在前沿领域工作塑造了对未来的预期",
+  "summary": "我们分享两份报告：第一份涵盖 AI 如何改变 Anthropic 内部的就业，第二份考察公众与 Anthropic 员工对 AI 将如何影响工作和经济的预期差距。",
   "title_en": "Working at the frontier shapes expectations for the future",
   "summary_en": "We’re sharing two reports: the first covers how AI is changing employment inside Anthropic, and the second looks at the gap between how the public and Anthropic employees expect AI to affect work and the economy.",
   "categories": [
@@ -2413,8 +2413,8 @@
   "md": "articles/economics/expectations-for-the-future.md",
   "md_en": "articles_en/economics/expectations-for-the-future.md",
   "hero": null,
-  "readingTime": 7,
-  "words": 3548,
+  "readingTime": 3,
+  "words": 1416,
   "readingTime_en": 2,
   "words_en": 547
  },
@@ -2435,7 +2435,7 @@
   "md_en": "articles_en/frontier-red-team/exploit.md",
   "hero": null,
   "readingTime": 50,
-  "words": 25179,
+  "words": 25171,
   "readingTime_en": 17,
   "words_en": 3745
  },
@@ -2456,7 +2456,7 @@
   "md_en": "articles_en/frontier-red-team/exploit-evals.md",
   "hero": null,
   "readingTime": 37,
-  "words": 18511,
+  "words": 18503,
   "readingTime_en": 11,
   "words_en": 2494
  },
@@ -2484,7 +2484,7 @@
  {
   "key": "research_features_as_classifiers",
   "slug": "features-as-classifiers",
-  "title": "Using dictionary learning features as classifiers",
+  "title": "用字典学习特征作为分类器",
   "summary": "",
   "title_en": "Using dictionary learning features as classifiers",
   "summary_en": "",
@@ -2498,7 +2498,7 @@
   "md_en": "articles_en/interpretability/features-as-classifiers.md",
   "hero": null,
   "readingTime": 1,
-  "words": 382,
+  "words": 127,
   "readingTime_en": 1,
   "words_en": 61
  },
@@ -2519,7 +2519,7 @@
   "md_en": "articles_en/frontier-red-team/finding-logic-bugs.md",
   "hero": null,
   "readingTime": 53,
-  "words": 26354,
+  "words": 26341,
   "readingTime_en": 19,
   "words_en": 4086
  },
@@ -2540,7 +2540,7 @@
   "md_en": "articles_en/alignment/forecasting-rare-behaviors.md",
   "hero": null,
   "readingTime": 13,
-  "words": 6719,
+  "words": 6705,
   "readingTime_en": 5,
   "words_en": 1004
  },
@@ -2561,7 +2561,7 @@
   "md_en": "articles_en/frontier-red-team/formal-verification.md",
   "hero": null,
   "readingTime": 54,
-  "words": 26858,
+  "words": 26841,
   "readingTime_en": 18,
   "words_en": 3967
  },
@@ -2631,7 +2631,7 @@
  {
   "key": "research_golden_gate_claude",
   "slug": "golden-gate-claude",
-  "title": "Golden Gate Claude",
+  "title": "金门 Claude",
   "summary": "",
   "title_en": "Golden Gate Claude",
   "summary_en": "",
@@ -2644,8 +2644,8 @@
   "md": "articles/interpretability/golden-gate-claude.md",
   "md_en": "articles_en/interpretability/golden-gate-claude.md",
   "hero": null,
-  "readingTime": 7,
-  "words": 3558,
+  "readingTime": 3,
+  "words": 1590,
   "readingTime_en": 2,
   "words_en": 515
  },
@@ -2687,7 +2687,7 @@
   "md_en": "articles_en/frontier-red-team/honeytokens.md",
   "hero": null,
   "readingTime": 17,
-  "words": 8404,
+  "words": 8396,
   "readingTime_en": 6,
   "words_en": 1245
  },
@@ -2708,7 +2708,7 @@
   "md_en": "articles_en/societal-impacts/how-ai-is-transforming-work-at-anthropic.md",
   "hero": null,
   "readingTime": 95,
-  "words": 47732,
+  "words": 47702,
   "readingTime_en": 33,
   "words_en": 7269
  },
@@ -2729,7 +2729,7 @@
   "md_en": "articles_en/economics/how-australia-uses-claude.md",
   "hero": null,
   "readingTime": 35,
-  "words": 17469,
+  "words": 17461,
   "readingTime_en": 11,
   "words_en": 2511
  },
@@ -2750,7 +2750,7 @@
   "md_en": "articles_en/economics/how-canada-uses-claude.md",
   "hero": null,
   "readingTime": 65,
-  "words": 32407,
+  "words": 32383,
   "readingTime_en": 21,
   "words_en": 4692
  },
@@ -2771,7 +2771,7 @@
   "md_en": "articles_en/societal-impacts/how-people-use-claude-for-support-advice-and-companionship.md",
   "hero": null,
   "readingTime": 42,
-  "words": 21012,
+  "words": 21003,
   "readingTime_en": 12,
   "words_en": 2706
  },
@@ -2834,15 +2834,15 @@
   "md_en": "articles_en/economics/impact-software-development.md",
   "hero": null,
   "readingTime": 32,
-  "words": 16187,
+  "words": 16178,
   "readingTime_en": 10,
   "words_en": 2241
  },
  {
   "key": "research_in_context_learning_and_induction_heads",
   "slug": "in-context-learning-and-induction-heads",
-  "title": "In-context learning and induction heads",
-  "summary": "In this paper, we present preliminary and indirect evidence for a tantalizing hypothesis: that induction heads might constitute the mechanism for the actual majority of all in-context learning in large transformer models.",
+  "title": "上下文学习与归纳头",
+  "summary": "在本文中，我们为一个诱人的假说提出初步且间接的证据：归纳头可能构成了大型 Transformer 模型中几乎所有上下文学习的实际机制。",
   "title_en": "In-context learning and induction heads",
   "summary_en": "In this paper, we present preliminary and indirect evidence for a tantalizing hypothesis: that induction heads might constitute the mechanism for the actual majority of all in-context learning in large transformer models.",
   "categories": [
@@ -2876,14 +2876,14 @@
   "md_en": "articles_en/economics/india-brief-economic-index.md",
   "hero": null,
   "readingTime": 22,
-  "words": 10925,
+  "words": 10915,
   "readingTime_en": 7,
   "words_en": 1555
  },
  {
   "key": "research_influence_functions",
   "slug": "influence-functions",
-  "title": "Tracing model outputs to the training data",
+  "title": "把模型输出追溯到训练数据",
   "summary": "",
   "title_en": "Tracing model outputs to the training data",
   "summary_en": "",
@@ -2896,8 +2896,8 @@
   "md": "articles/alignment/influence-functions.md",
   "md_en": "articles_en/alignment/influence-functions.md",
   "hero": null,
-  "readingTime": 13,
-  "words": 6591,
+  "readingTime": 4,
+  "words": 2082,
   "readingTime_en": 4,
   "words_en": 918
  },
@@ -2939,14 +2939,14 @@
   "md_en": "articles_en/frontier-red-team/intelligence-targeting-conventional-weapons-capabilities.md",
   "hero": null,
   "readingTime": 74,
-  "words": 36844,
+  "words": 36836,
   "readingTime_en": 25,
   "words_en": 5401
  },
  {
   "key": "research_interpretability_dreams",
   "slug": "interpretability-dreams",
-  "title": "Interpretability dreams",
+  "title": "可解释性之梦",
   "summary": "",
   "title_en": "Interpretability dreams",
   "summary_en": "",
@@ -2959,16 +2959,16 @@
   "md": "articles/interpretability/interpretability-dreams.md",
   "md_en": "articles_en/interpretability/interpretability-dreams.md",
   "hero": null,
-  "readingTime": 2,
-  "words": 944,
+  "readingTime": 1,
+  "words": 329,
   "readingTime_en": 1,
   "words_en": 129
  },
  {
   "key": "research_introducing_anthropic_science",
   "slug": "introducing-anthropic-science",
-  "title": "Introducing our Science Blog",
-  "summary": "We’re launching a new blog about AI and science. We’ll share research happening at Anthropic and elsewhere, collaborations with external researchers and labs, and discuss practical workflows for scientists using AI in their own work.",
+  "title": "介绍我们的科学博客",
+  "summary": "我们正在推出一个关于 AI 和科学的新博客。我们将分享 Anthropic 和其他地方正在进行的研究，与外部研究者和实验室的合作，并讨论科学家在自己工作中使用 AI 的实用工作流。",
   "title_en": "Introducing our Science Blog",
   "summary_en": "We’re launching a new blog about AI and science. We’ll share research happening at Anthropic and elsewhere, collaborations with external researchers and labs, and discuss practical workflows for scientists using AI in their own work.",
   "categories": [
@@ -2980,8 +2980,8 @@
   "md": "articles/science/introducing-anthropic-science.md",
   "md_en": "articles_en/science/introducing-anthropic-science.md",
   "hero": null,
-  "readingTime": 10,
-  "words": 4845,
+  "readingTime": 4,
+  "words": 2212,
   "readingTime_en": 3,
   "words_en": 624
  },
@@ -3044,7 +3044,7 @@
   "md_en": "articles_en/science/investigating-vault-particles-with-claude.md",
   "hero": null,
   "readingTime": 35,
-  "words": 17723,
+  "words": 17718,
   "readingTime_en": 12,
   "words_en": 2670
  },
@@ -3065,7 +3065,7 @@
   "md_en": "articles_en/economics/labor-market-impacts.md",
   "hero": null,
   "readingTime": 53,
-  "words": 26287,
+  "words": 26279,
   "readingTime_en": 18,
   "words_en": 3915
  },
@@ -3149,7 +3149,7 @@
   "md_en": "articles_en/science/making-claude-a-chemist.md",
   "hero": null,
   "readingTime": 27,
-  "words": 13697,
+  "words": 13688,
   "readingTime_en": 9,
   "words_en": 2006
  },
@@ -3170,7 +3170,7 @@
   "md_en": "articles_en/engineering/managed-agents.md",
   "hero": null,
   "readingTime": 27,
-  "words": 13279,
+  "words": 13271,
   "readingTime_en": 9,
   "words_en": 2026
  },
@@ -3191,7 +3191,7 @@
   "md_en": "articles_en/alignment/many-shot-jailbreaking.md",
   "hero": null,
   "readingTime": 23,
-  "words": 11583,
+  "words": 11575,
   "readingTime_en": 8,
   "words_en": 1749
  },
@@ -3233,7 +3233,7 @@
   "md_en": "articles_en/societal-impacts/measuring-agent-autonomy.md",
   "hero": null,
   "readingTime": 67,
-  "words": 33599,
+  "words": 33590,
   "readingTime_en": 22,
   "words_en": 4903
  },
@@ -3380,7 +3380,7 @@
   "md_en": "articles_en/engineering/multi-agent-research-system.md",
   "hero": null,
   "readingTime": 57,
-  "words": 28302,
+  "words": 28294,
   "readingTime_en": 18,
   "words_en": 3996
  },
@@ -3401,7 +3401,7 @@
   "md_en": "articles_en/frontier-red-team/multiagent-systems.md",
   "hero": null,
   "readingTime": 52,
-  "words": 25850,
+  "words": 25842,
   "readingTime_en": 18,
   "words_en": 3992
  },
@@ -3422,7 +3422,7 @@
   "md_en": "articles_en/frontier-red-team/mythos-preview.md",
   "hero": null,
   "readingTime": 186,
-  "words": 92759,
+  "words": 92751,
   "readingTime_en": 63,
   "words_en": 13944
  },
@@ -3443,7 +3443,7 @@
   "md_en": "articles_en/frontier-red-team/n-days.md",
   "hero": null,
   "readingTime": 45,
-  "words": 22487,
+  "words": 22469,
   "readingTime_en": 15,
   "words_en": 3397
  },
@@ -3548,15 +3548,15 @@
   "md_en": "articles_en/alignment/off-switch-dual-use.md",
   "hero": null,
   "readingTime": 14,
-  "words": 6944,
+  "words": 6935,
   "readingTime_en": 5,
   "words_en": 1032
  },
  {
   "key": "research_open_source_circuit_tracing",
   "slug": "open-source-circuit-tracing",
-  "title": "Open-sourcing circuit tracing tools",
-  "summary": "We recently introduced a new method to trace the thoughts of a large language model. Today, we’re open-sourcing the method so that anyone can build on our research.",
+  "title": "开源电路追踪工具",
+  "summary": "我们最近引入了一种新方法来追踪大型语言模型的思维。今天，我们将该方法开源，以便任何人都能在我们的研究基础上继续构建。",
   "title_en": "Open-sourcing circuit tracing tools",
   "summary_en": "We recently introduced a new method to trace the thoughts of a large language model. Today, we’re open-sourcing the method so that anyone can build on our research.",
   "categories": [
@@ -3568,8 +3568,8 @@
   "md": "articles/interpretability/open-source-circuit-tracing.md",
   "md_en": "articles_en/interpretability/open-source-circuit-tracing.md",
   "hero": null,
-  "readingTime": 7,
-  "words": 3318,
+  "readingTime": 3,
+  "words": 1708,
   "readingTime_en": 2,
   "words_en": 382
  },
@@ -3611,7 +3611,7 @@
   "md_en": "articles_en/interpretability/persona-vectors.md",
   "hero": null,
   "readingTime": 30,
-  "words": 14763,
+  "words": 14755,
   "readingTime_en": 9,
   "words_en": 2029
  },
@@ -3653,14 +3653,14 @@
   "md_en": "articles_en/societal-impacts/political-even-handedness.md",
   "hero": null,
   "readingTime": 37,
-  "words": 18624,
+  "words": 18613,
   "readingTime_en": 12,
   "words_en": 2744
  },
  {
   "key": "research_predictability_and_surprise_in_large_generative_models",
   "slug": "predictability-and-surprise-in-large-generative-models",
-  "title": "Predictability and Surprise in Large Generative Models",
+  "title": "大型生成模型中的可预测性与意外",
   "summary": "",
   "title_en": "Predictability and Surprise in Large Generative Models",
   "summary_en": "",
@@ -3674,15 +3674,15 @@
   "md_en": "articles_en/societal-impacts/predictability-and-surprise-in-large-generative-models.md",
   "hero": null,
   "readingTime": 1,
-  "words": 131,
+  "words": 109,
   "readingTime_en": 1,
   "words_en": 10
  },
  {
   "key": "research_privileged_bases_in_the_transformer_residual_stream",
   "slug": "privileged-bases-in-the-transformer-residual-stream",
-  "title": "Privileged bases in the transformer residual stream",
-  "summary": "Our mathematical theories of the Transformer architecture suggest that individual coordinates in the residual stream should have no special significance. Recent work has shown that this observation is false in practice. We investigate this phenomenon and provisionally conclude that the per-dimension normalizers in the Adam optimizer are to blame for the effect.",
+  "title": "Transformer 残差流中的特权基",
+  "summary": "我们对 Transformer 架构的数学理论表明，残差流中的各个坐标不应具有特殊意义。近期工作表明，这一观察在实践中是错误的。我们研究了这一现象，并初步得出结论：Adam 优化器中逐维度的归一化器应为这一效应负责。",
   "title_en": "Privileged bases in the transformer residual stream",
   "summary_en": "Our mathematical theories of the Transformer architecture suggest that individual coordinates in the residual stream should have no special significance. Recent work has shown that this observation is false in practice. We investigate this phenomenon and provisionally conclude that the per-dimension normalizers in the Adam optimizer are to blame for the effect.",
   "categories": [
@@ -3695,7 +3695,7 @@
   "md_en": "articles_en/interpretability/privileged-bases-in-the-transformer-residual-stream.md",
   "hero": null,
   "readingTime": 1,
-  "words": 733,
+  "words": 228,
   "readingTime_en": 1,
   "words_en": 106
  },
@@ -3717,7 +3717,7 @@
   "md_en": "articles_en/alignment/probes-catch-sleeper-agents.md",
   "hero": null,
   "readingTime": 53,
-  "words": 26690,
+  "words": 26685,
   "readingTime_en": 17,
   "words_en": 3648
  },
@@ -3780,7 +3780,7 @@
   "md_en": "articles_en/frontier-red-team/project-fetch-robot-dog.md",
   "hero": null,
   "readingTime": 42,
-  "words": 20873,
+  "words": 20859,
   "readingTime_en": 15,
   "words_en": 3200
  },
@@ -3822,7 +3822,7 @@
   "md_en": "articles_en/economics/project-swap.md",
   "hero": null,
   "readingTime": 84,
-  "words": 42005,
+  "words": 41996,
   "readingTime_en": 30,
   "words_en": 6601
  },
@@ -3906,7 +3906,7 @@
   "md_en": "articles_en/frontier-red-team/property-based-testing.md",
   "hero": null,
   "readingTime": 29,
-  "words": 14696,
+  "words": 14688,
   "readingTime_en": 10,
   "words_en": 2121
  },
@@ -3927,7 +3927,7 @@
   "md_en": "articles_en/uncategorized/provable-inference.md",
   "hero": null,
   "readingTime": 62,
-  "words": 31162,
+  "words": 31153,
   "readingTime_en": 21,
   "words_en": 4538
  },
@@ -3955,7 +3955,7 @@
  {
   "key": "research_reasoning_models_dont_say_think",
   "slug": "reasoning-models-dont-say-think",
-  "title": "Reasoning models don't always say what they think",
+  "title": "推理模型并不总是说出它们所想",
   "summary": "",
   "title_en": "Reasoning models don't always say what they think",
   "summary_en": "",
@@ -3968,16 +3968,16 @@
   "md": "articles/alignment/reasoning-models-dont-say-think.md",
   "md_en": "articles_en/alignment/reasoning-models-dont-say-think.md",
   "hero": null,
-  "readingTime": 25,
-  "words": 12340,
+  "readingTime": 9,
+  "words": 4263,
   "readingTime_en": 9,
   "words_en": 1899
  },
  {
   "key": "research_red_teaming_language_models_to_reduce_harms_methods_scaling_behaviors_and_lessons_learned",
   "slug": "red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned",
-  "title": "Red teaming language models to reduce harms: methods, scaling behaviors, and lessons learned",
-  "summary": "We describe our early efforts to red team language models in order to simultaneously discover, measure, and attempt to reduce their potentially harmful outputs.",
+  "title": "通过红队测试减少语言模型的危害：方法、缩放行为与经验教训",
+  "summary": "我们描述了早期对语言模型进行红队测试的努力，目的是同时发现、衡量并尝试减少其潜在的有害输出。",
   "title_en": "Red teaming language models to reduce harms: methods, scaling behaviors, and lessons learned",
   "summary_en": "We describe our early efforts to red team language models in order to simultaneously discover, measure, and attempt to reduce their potentially harmful outputs.",
   "categories": [
@@ -3990,7 +3990,7 @@
   "md_en": "articles_en/societal-impacts/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned.md",
   "hero": null,
   "readingTime": 1,
-  "words": 121,
+  "words": 107,
   "readingTime_en": 1,
   "words_en": 10
  },
@@ -4018,8 +4018,8 @@
  {
   "key": "research_reviewing_the_evidence_on_worker_retraining_programs",
   "slug": "reviewing-the-evidence-on-worker-retraining-programs",
-  "title": "Reviewing the evidence on worker retraining programs",
-  "summary": "We're sharing a review of the evidence on worker retraining programs, coauthored by independent researcher David Roodman and Anthropic's Maxim Massenkoff.",
+  "title": "审视关于工人再培训项目的证据",
+  "summary": "我们分享一份关于工人再培训项目证据的综述，由独立研究员 David Roodman 与 Anthropic 的 Maxim Massenkoff 共同撰写。",
   "title_en": "Reviewing the evidence on worker retraining programs",
   "summary_en": "We're sharing a review of the evidence on worker retraining programs, coauthored by independent researcher David Roodman and Anthropic's Maxim Massenkoff.",
   "categories": [
@@ -4031,15 +4031,15 @@
   "md": "articles/economics/reviewing-the-evidence-on-worker-retraining-programs.md",
   "md_en": "articles_en/economics/reviewing-the-evidence-on-worker-retraining-programs.md",
   "hero": null,
-  "readingTime": 5,
-  "words": 2444,
+  "readingTime": 2,
+  "words": 983,
   "readingTime_en": 1,
   "words_en": 326
  },
  {
   "key": "research_reward_tampering",
   "slug": "reward-tampering",
-  "title": "Sycophancy to subterfuge: Investigating reward tampering in language models",
+  "title": "从谄媚到诡计：调查语言模型中的奖励篡改",
   "summary": "",
   "title_en": "Sycophancy to subterfuge: Investigating reward tampering in language models",
   "summary_en": "",
@@ -4052,8 +4052,8 @@
   "md": "articles/alignment/reward-tampering.md",
   "md_en": "articles_en/alignment/reward-tampering.md",
   "hero": null,
-  "readingTime": 23,
-  "words": 11527,
+  "readingTime": 7,
+  "words": 3645,
   "readingTime_en": 8,
   "words_en": 1749
  },
@@ -4095,15 +4095,15 @@
   "md_en": "articles_en/alignment/sabotage-evaluations.md",
   "hero": null,
   "readingTime": 21,
-  "words": 10671,
+  "words": 10662,
   "readingTime_en": 7,
   "words_en": 1561
  },
  {
   "key": "research_scaling_laws_and_interpretability_of_learning_from_repeated_data",
   "slug": "scaling-laws-and-interpretability-of-learning-from-repeated-data",
-  "title": "Scaling laws and interpretability of learning from repeated data",
-  "summary": "In this paper, we attempt to study repeated data systematically and to understand its effects mechanistically.",
+  "title": "重复数据学习的缩放定律与可解释性",
+  "summary": "在本文中，我们试图系统研究重复数据，并从机制上理解其影响。",
   "title_en": "Scaling laws and interpretability of learning from repeated data",
   "summary_en": "In this paper, we attempt to study repeated data systematically and to understand its effects mechanistically.",
   "categories": [
@@ -4158,7 +4158,7 @@
   "md_en": "articles_en/frontier-red-team/server-firmware-vulnerability.md",
   "hero": null,
   "readingTime": 25,
-  "words": 12296,
+  "words": 12288,
   "readingTime_en": 9,
   "words_en": 1887
  },
@@ -4179,14 +4179,14 @@
   "md_en": "articles_en/alignment/shade-arena-sabotage-monitoring.md",
   "hero": null,
   "readingTime": 26,
-  "words": 12849,
+  "words": 12830,
   "readingTime_en": 9,
   "words_en": 2027
  },
  {
   "key": "research_sleeper_agents_training_deceptive_llms_that_persist_through_safety_training",
   "slug": "sleeper-agents-training-deceptive-llms-that-persist-through-safety-training",
-  "title": "Sleeper Agents: Training deceptive LLMs that persist through safety training",
+  "title": "休眠智能体：训练能在安全训练后依然存续的欺骗性大语言模型",
   "summary": "",
   "title_en": "Sleeper Agents: Training deceptive LLMs that persist through safety training",
   "summary_en": "",
@@ -4221,7 +4221,7 @@
   "md_en": "articles_en/alignment/small-samples-poison.md",
   "hero": null,
   "readingTime": 30,
-  "words": 15070,
+  "words": 15056,
   "readingTime_en": 10,
   "words_en": 2160
  },
@@ -4242,7 +4242,7 @@
   "md_en": "articles_en/frontier-red-team/smart-contracts.md",
   "hero": null,
   "readingTime": 64,
-  "words": 31920,
+  "words": 31912,
   "readingTime_en": 20,
   "words_en": 4472
  },
@@ -4270,8 +4270,8 @@
  {
   "key": "research_softmax_linear_units",
   "slug": "softmax-linear-units",
-  "title": "Softmax Linear Units",
-  "summary": "We report an architectural change which appears to substantially increase the fraction of MLP neurons which appear to be \"interpretable,\" at little to no cost to ML performance.",
+  "title": "Softmax 线性单元",
+  "summary": "我们报告了一项架构改动，它似乎显著提高了看起来“可解释”的 MLP 神经元的比例，而对机器学习性能几乎或完全没有代价。",
   "title_en": "Softmax Linear Units",
   "summary_en": "We report an architectural change which appears to substantially increase the fraction of MLP neurons which appear to be \"interpretable,\" at little to no cost to ML performance.",
   "categories": [
@@ -4326,7 +4326,7 @@
   "md_en": "articles_en/alignment/statistical-approach-to-model-evals.md",
   "hero": null,
   "readingTime": 26,
-  "words": 12759,
+  "words": 12751,
   "readingTime_en": 8,
   "words_en": 1755
  },
@@ -4354,8 +4354,8 @@
  {
   "key": "research_studying_large_language_model_generalization_with_influence_functions",
   "slug": "studying-large-language-model-generalization-with-influence-functions",
-  "title": "Studying large language model generalization with influence functions",
-  "summary": "This paper scales influence functions to 52B parameter models, revealing how generalization patterns become more abstract with model size.",
+  "title": "用影响函数研究大语言模型的泛化",
+  "summary": "本文将影响函数扩展到 520 亿参数的模型，揭示泛化模式如何随模型规模变得更抽象。",
   "title_en": "Studying large language model generalization with influence functions",
   "summary_en": "This paper scales influence functions to 52B parameter models, revealing how generalization patterns become more abstract with model size.",
   "categories": [
@@ -4375,8 +4375,8 @@
  {
   "key": "research_superposition_memorization_and_double_descent",
   "slug": "superposition-memorization-and-double-descent",
-  "title": "Superposition, memorization, and double descent",
-  "summary": "A toy model proves to be a surprisingly rich case study for overfitting.",
+  "title": "叠加、记忆与双重下降",
+  "summary": "一个玩具模型被证明是一个出人意料地丰富的过拟合案例研究。",
   "title_en": "Superposition, memorization, and double descent",
   "summary_en": "A toy model proves to be a surprisingly rich case study for overfitting.",
   "categories": [
@@ -4389,7 +4389,7 @@
   "md_en": "articles_en/interpretability/superposition-memorization-and-double-descent.md",
   "hero": null,
   "readingTime": 1,
-  "words": 489,
+  "words": 203,
   "readingTime_en": 1,
   "words_en": 62
  },
@@ -4410,7 +4410,7 @@
   "md_en": "articles_en/engineering/swe-bench-sonnet.md",
   "hero": null,
   "readingTime": 29,
-  "words": 14396,
+  "words": 14391,
   "readingTime_en": 10,
   "words_en": 2159
  },
@@ -4473,15 +4473,15 @@
   "md_en": "articles_en/economics/the-anthropic-economic-index.md",
   "hero": null,
   "readingTime": 29,
-  "words": 14500,
+  "words": 14487,
   "readingTime_en": 10,
   "words_en": 2120
  },
  {
   "key": "research_the_capacity_for_moral_self_correction_in_large_language_models",
   "slug": "the-capacity-for-moral-self-correction-in-large-language-models",
-  "title": "The capacity for moral self-correction in large language models",
-  "summary": "We test the hypothesis that language models trained with reinforcement learning from human feedback have the capability to morally self-correct if instructed to do so.",
+  "title": "大型语言模型的道德自我纠错能力",
+  "summary": "我们检验了这样一个假说：经过人类反馈强化学习训练的语言模型，如果被指示这样做，就具备道德上自我纠错的能力。",
   "title_en": "The capacity for moral self-correction in large language models",
   "summary_en": "We test the hypothesis that language models trained with reinforcement learning from human feedback have the capability to morally self-correct if instructed to do so.",
   "categories": [
@@ -4493,8 +4493,8 @@
   "md": "articles/societal-impacts/the-capacity-for-moral-self-correction-in-large-language-models.md",
   "md_en": "articles_en/societal-impacts/the-capacity-for-moral-self-correction-in-large-language-models.md",
   "hero": null,
-  "readingTime": 2,
-  "words": 1139,
+  "readingTime": 1,
+  "words": 417,
   "readingTime_en": 1,
   "words_en": 162
  },
@@ -4522,8 +4522,8 @@
  {
   "key": "research_towards_measuring_the_representation_of_subjective_global_opinions_in_language_models",
   "slug": "towards-measuring-the-representation-of-subjective-global-opinions-in-language-models",
-  "title": "Towards measuring the representation of subjective global opinions in language models",
-  "summary": "In this paper, we develop a quantitative framework to evaluate whose opinions model-generated responses are more similar to.",
+  "title": "迈向衡量语言模型中对主观全球观点的表征",
+  "summary": "在本文中，我们建立了一个定量框架，用于评估模型生成的回答更像谁的观点。",
   "title_en": "Towards measuring the representation of subjective global opinions in language models",
   "summary_en": "In this paper, we develop a quantitative framework to evaluate whose opinions model-generated responses are more similar to.",
   "categories": [
@@ -4536,15 +4536,15 @@
   "md_en": "articles_en/societal-impacts/towards-measuring-the-representation-of-subjective-global-opinions-in-language-models.md",
   "hero": null,
   "readingTime": 1,
-  "words": 185,
+  "words": 141,
   "readingTime_en": 1,
   "words_en": 13
  },
  {
   "key": "research_towards_monosemanticity_decomposing_language_models_with_dictionary_learning",
   "slug": "towards-monosemanticity-decomposing-language-models-with-dictionary-learning",
-  "title": "Towards monosemanticity: Decomposing language models with dictionary learning",
-  "summary": "In our latest paper, we outline evidence that there are better units of analysis than individual neurons, and we have built machinery that lets us find these units in small transformer models.",
+  "title": "迈向单义性：用字典学习分解语言模型",
+  "summary": "在我们最新的论文中，我们概述了证据，表明存在比单个神经元更好的分析单元，而且我们已经构建了一套机制，使我们能在小型 Transformer 模型中找到这些单元。",
   "title_en": "Towards monosemanticity: Decomposing language models with dictionary learning",
   "summary_en": "In our latest paper, we outline evidence that there are better units of analysis than individual neurons, and we have built machinery that lets us find these units in small transformer models.",
   "categories": [
@@ -4556,8 +4556,8 @@
   "md": "articles/interpretability/towards-monosemanticity-decomposing-language-models-with-dictionary-learning.md",
   "md_en": "articles_en/interpretability/towards-monosemanticity-decomposing-language-models-with-dictionary-learning.md",
   "hero": null,
-  "readingTime": 2,
-  "words": 1008,
+  "readingTime": 1,
+  "words": 386,
   "readingTime_en": 1,
   "words_en": 137
  },
@@ -4585,8 +4585,8 @@
  {
   "key": "research_toy_models_of_superposition",
   "slug": "toy-models-of-superposition",
-  "title": "Toy models of superposition",
-  "summary": "In this paper, we use toy models to investigate how and when models represent more features than they have dimensions.",
+  "title": "叠加的玩具模型",
+  "summary": "在本文中，我们用玩具模型研究模型如何以及何时表示比其维度更多的特征。",
   "title_en": "Toy models of superposition",
   "summary_en": "In this paper, we use toy models to investigate how and when models represent more features than they have dimensions.",
   "categories": [
@@ -4599,7 +4599,7 @@
   "md_en": "articles_en/interpretability/toy-models-of-superposition.md",
   "hero": null,
   "readingTime": 1,
-  "words": 404,
+  "words": 129,
   "readingTime_en": 1,
   "words_en": 63
  },
@@ -4620,7 +4620,7 @@
   "md_en": "articles_en/interpretability/tracing-thoughts-language-model.md",
   "hero": null,
   "readingTime": 46,
-  "words": 22966,
+  "words": 22961,
   "readingTime_en": 15,
   "words_en": 3377
  },
@@ -4648,7 +4648,7 @@
  {
   "key": "research_transformer_circuits",
   "slug": "transformer-circuits",
-  "title": "Reflections on qualitative research",
+  "title": "关于定性研究的思考",
   "summary": "",
   "title_en": "Reflections on qualitative research",
   "summary_en": "",
@@ -4662,7 +4662,7 @@
   "md_en": "articles_en/interpretability/transformer-circuits.md",
   "hero": null,
   "readingTime": 1,
-  "words": 237,
+  "words": 79,
   "readingTime_en": 1,
   "words_en": 37
  },
@@ -4704,7 +4704,7 @@
   "md_en": "articles_en/societal-impacts/values-wild.md",
   "hero": null,
   "readingTime": 25,
-  "words": 12364,
+  "words": 12343,
   "readingTime_en": 8,
   "words_en": 1780
  },
@@ -4725,7 +4725,7 @@
   "md_en": "articles_en/science/vibe-physics.md",
   "hero": null,
   "readingTime": 66,
-  "words": 33035,
+  "words": 33026,
   "readingTime_en": 23,
   "words_en": 5070
  },
@@ -4746,7 +4746,7 @@
   "md_en": "articles_en/societal-impacts/wellbeing-ai-use.md",
   "hero": null,
   "readingTime": 76,
-  "words": 38054,
+  "words": 38045,
   "readingTime_en": 24,
   "words_en": 5373
  },
@@ -4788,7 +4788,7 @@
   "md_en": "articles_en/economics/working-with-ai.md",
   "hero": null,
   "readingTime": 102,
-  "words": 50913,
+  "words": 50905,
   "readingTime_en": 35,
   "words_en": 7620
  },
@@ -4872,7 +4872,7 @@
   "md_en": "articles_en/frontier-red-team/zero-days.md",
   "hero": null,
   "readingTime": 25,
-  "words": 12644,
+  "words": 12636,
   "readingTime_en": 9,
   "words_en": 1922
  }

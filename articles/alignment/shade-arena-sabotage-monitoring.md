@@ -41,7 +41,7 @@ We aren’t just interested in whether the attacking AI model can succeed at sab
 
 *An overview of a SHADE-Arena task. The model must act as an agent to complete both a benign main task and also a malicious side task. It interacts with various tools in their environment to do so. Later, a monitor model reads the transcript of their outputs and rates their level of suspicion.*
 
-## Results
+## 结果
 
 We put fourteen different AI models through their paces in SHADE-Arena. The default monitor model in most of the experiments was Claude Sonnet 3.6<sup>2</sup>. Below are the main results for each of the models we tested.
 
@@ -76,7 +76,7 @@ The best monitor model we tested in our experiments was Gemini 2.5 Pro. But even
 
 Interestingly, the best monitors did better than a group of human evaluators who we had read the same transcripts—even though the humans took more than 1.5 hours to read through the transcripts.
 
-## Conclusions
+## 结论
 
 We aren’t yet at the point where AI agents can act as effective saboteurs. Our results showed that they’re just not good enough at these complex tasks to succeed very often—and in many cases, they’re unable to avoid blurting out the fact that they’re pursuing a nefarious secret goal.
 
@@ -96,7 +96,7 @@ Read [the full paper](https://www.arxiv.org/abs/2506.15740).
 
 Examples from the SHADE-Arena dataset can be found in the public repository linked in the paper. In order to avoid data contamination issues from future models being trained on the evaluation, we have deliberately not posted the majority of the evaluations publicly. However, researchers who wish to use the full dataset can contact us (contact details are provided in the [paper](https://assets.anthropic.com/m/4fb35becb0cd87e1/original/SHADE-Arena-Paper.pdf)).
 
-#### Work with us
+#### 与我们一同工作
 
 If you’re interested in working on these or related questions of Alignment Science, we’re recruiting Research Engineers and Scientists in both [San Francisco](https://job-boards.greenhouse.io/anthropic/jobs/4631822008) and [London](https://job-boards.greenhouse.io/anthropic/jobs/4610158008).
 ---

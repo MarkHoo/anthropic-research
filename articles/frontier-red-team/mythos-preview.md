@@ -391,7 +391,7 @@ But language models that can automatically identify and then exploit security vu
 
 There’s no denying that this is going to be a difficult time. While we hope that some of the suggestions above will be helpful in navigating this transition, we believe the capabilities that future language models bring will ultimately require a much broader, ground-up reimagining of computer security as a field. With Project Glasswing we hope to start this conversation in earnest. Imagining a future where language models become much stronger still is difficult; it is tempting to hope that future models won’t continue to improve at the current rate. But we should prepare with the belief that the current trend is likely to continue, and that Mythos Preview is only the beginning.
 
-## Conclusion
+## 结论
 
 *[Given enough eyeballs, all bugs are shallow](https://en.wikipedia.org/wiki/Linus%27s_law)*[.](https://en.wikipedia.org/wiki/Linus%27s_law) There are only so many classes of vulnerabilities, and through a combination of intelligence, encyclopedic knowledge of prior bugs, and an ability to be far more thorough and diligent than any human can be (though they are still imperfect!), language models are now remarkably efficient vulnerability detection and exploitation machines.
 

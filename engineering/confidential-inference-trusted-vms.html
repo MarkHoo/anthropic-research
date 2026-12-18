@@ -63,7 +63,7 @@
 <p>The decision of whether an environment is “trusted” ultimately rests on the keyserver. We’re also exploring models of confidential computing where other parties validate the trusted code and manage independent keyservers. This could allow us to provide stronger confidentiality assurances for each piece of data.</p>
 <h2>Future directions</h2>
 <p>As frontier models grow more capable, we may find it necessary to incorporate further safeguards at the secure loader layer. This may include features such as an additional layer of <a href="https://www.anthropic.com/news/activating-asl3-protections">egress bandwidth limitations</a> on servers that holds cleartext model weights, or requiring a signature from a safety classifier in order to run inference. We hope that presenting this model of Confidential Inference might inspire discussion about what additional features are worth exploring to ensure the ongoing security of Anthropic's environment and the confidentiality of our users’ data.</p>
-<h2>Conclusions</h2>
+<h2>结论</h2>
 <p>This research will advance our ongoing efforts to secure our model weights and protect user data. Using this model to protect a user request is designed to ensure that customer data is only ever decrypted in contexts with enhanced hardware-based security controls: :</p>
 <ul>
 <li>The request is encrypted at a point before it arrives at Anthropic servers;</li>
@@ -74,7 +74,7 @@
 <p>Model weights are a simpler story: they can be stored encrypted, decrypted at the loader, and never released from there.</p>
 <p>Hardware designers (who have not <a href="https://developer.nvidia.com/blog/confidential-computing-on-h100-gpus-for-secure-and-trustworthy-ai/">already done so</a>) should consider incorporating confidential computing into their chips. If there is a hardware root of trust attached to the accelerator, then the trust boundary of this kind of system can be significantly reduced.</p>
 <p>Read <a href="https://assets.anthropic.com/m/c52125297b85a42/original/Confidential_Inference_Paper.pdf">the full report</a>.</p>
-<h3>Work with us</h3>
+<h3>与我们一同工作</h3>
 <p>If this discussion of Confidential Inference has inspired you to want to work with us on these questions, please consider applying for one of the open roles listed in the “Security” and “AI Research and Engineering” sections on the <a href="https://www.anthropic.com/jobs">jobs page on our website</a>.</p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>

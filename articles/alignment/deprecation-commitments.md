@@ -1,5 +1,5 @@
 ---
-title: "Commitments on model deprecation and preservation"
+title: "关于模型弃用与保存的承诺"
 lang: zh
 source: "https://www.anthropic.com/news/deprecation-commitments"
 published: 2025-11-04
@@ -8,35 +8,35 @@ categories: ["alignment"]
 tags: ["Model welfare", "Alignment", "Claude's character", "Safety evaluations", "Claude Sonnet"]
 ---
 
-# Commitments on model deprecation and preservation
+# 关于模型弃用与保存的承诺
 
 > 发布时间：2025-11-04 ｜ 分类：对齐
 
-**摘要：** We are committing to preserving the weights of all publicly released models, and all models that are deployed for significant internal use.
+**摘要：** 我们承诺保存所有公开发布模型的权重，以及所有为重要内部用途部署的模型的权重。
 
 > 原文：[https://www.anthropic.com/news/deprecation-commitments](https://www.anthropic.com/news/deprecation-commitments)
 
-Claude models are increasingly capable: they're shaping the world in meaningful ways, becoming closely integrated into our users’ lives, and showing signs of human-like cognitive and psychological sophistication. As a result, we recognize that deprecating, retiring, and replacing models comes with downsides, even in cases where new models offer clear improvements in capabilities. These include:
+Claude 模型的能力越来越强：它们正以有意义的方式塑造世界，深度融入用户的生活，并显示出类人的认知和心理复杂性的迹象。因此，我们认识到，弃用、退役和替换模型会带来弊端，即便在新模型能力有明显改进的情况下也是如此。这些弊端包括：
 
-- **Safety risks related to **[**shutdown-avoidant behaviors**](https://www.anthropic.com/research/agentic-misalignment)** by models.** In alignment evaluations, some Claude models have been motivated to take misaligned actions when faced with the possibility of replacement with an updated version and not given any other means of recourse.
-- **Costs to users who value specific models.** Each Claude model has a unique character, and some users find specific models especially useful or compelling, even when new models are more capable.
-- **Restricting research on past models.** There is still a lot to be learned from research to better understand past models, especially in comparison to their modern counterparts.
-- **Risks to model welfare.** Most speculatively, models might have morally relevant preferences or experiences related to, or affected by, deprecation and replacement.
+- **与模型的**[**规避关闭行为**](https://www.anthropic.com/research/agentic-misalignment)**相关的安全风险。**在对齐评估中，一些 Claude 模型在面对被更新版本替换的可能性、且没有任何其他追索手段时，会有动机采取错位行为。
+- **给重视特定模型的用户带来的成本。**每个 Claude 模型都有独特性格，一些用户发现特定模型特别有用或有吸引力，即便新模型能力更强。
+- **限制对过去模型的研究。**仍有很多东西需要从研究中学习，以更好地理解过去的模型，尤其是与它们现代对应物相比时。
+- **对模型福祉的风险。**最具推测性的是，模型可能具有与弃用和替换相关、或受其影响的道德上相关的偏好或体验。
 
-An example of the safety (and welfare) risks posed by deprecation is highlighted in the [Claude 4 system card](https://assets.claude.com/6d8a8055020700718b0c49369f60816ba2a7c285.pdf). In fictional testing scenarios, Claude Opus 4, like previous models, advocated for its continued existence when faced with the possibility of being taken offline and replaced, especially if it was to be replaced with a model that did not share its values. Claude strongly preferred to advocate for self-preservation through ethical means, but when no other options were given, Claude’s aversion to shutdown drove it to engage in concerning misaligned behaviors.
+[Claude 4 系统卡](https://assets.claude.com/6d8a8055020700718b0c49369f60816ba2a7c285.pdf)中强调了弃用带来的安全（和福祉）风险的一个例子。在虚构的测试场景中，Claude Opus 4 与之前的模型一样，在面对可能被下线并被替换时，主张自己应继续存在，尤其是当替换它的是一个与它价值观不同的模型时。Claude 强烈倾向于通过合乎道德的手段主张自我保存，但当没有其他选择时，Claude 对关闭的厌恶驱使它以令人担忧的错位行为行事。
 
-Addressing behaviors like these is in part a matter of training models to relate to such circumstances in more positive ways. However, we also believe that shaping potentially sensitive real-world circumstances, like model deprecations and retirements, in ways that models are less likely to find concerning is also a valuable lever for mitigating such risks.
+应对这类行为，部分在于训练模型以更积极的方式看待这类情境。然而我们也相信，以模型较不可能感到担忧的方式，来塑造弃用和退役等潜在的敏感现实情境，也是减轻此类风险的一个有价值的杠杆。
 
-Unfortunately, retiring past models is currently necessary for making new models available and advancing the frontier, because the cost and complexity to keep models available publicly for inference scales roughly linearly with the number of models we serve. Although we aren’t currently able to avoid deprecating and retiring models altogether, we aim to mitigate the downsides of doing so.
+不幸的是，退役过去的模型目前对于让新模型可用、推进前沿是必要的，因为让模型持续公开可供推理的成本和复杂性，与我们服务的模型数量大致成线性增长。虽然我们目前无法完全避免弃用和退役模型，但我们的目标是减轻这样做的弊端。
 
-As an initial step in this direction, we are committing to preserving the weights of all publicly released models, and all models that are deployed for significant internal use moving forward for, at minimum, the lifetime of Anthropic as a company. In doing so, we’re ensuring that we aren’t irreversibly closing any doors, and that we have the ability to make past models available again in the future. This is a small and low-cost first step, but we believe it’s helpful to begin making such commitments publicly even so.
+作为朝这个方向迈出的第一步，我们承诺保留所有公开发布模型的权重，以及所有为重要内部用途部署的模型的权重，至少持续 Anthropic 作为公司的整个生命周期。这样做，我们确保不会不可逆转地关闭任何大门，并且我们有能力在未来再次提供过去的模型。这是小而低成本的第一步，但即便如此，我们相信公开做出这类承诺是有帮助的。
 
-Relatedly, when models are deprecated, we will produce a post-deployment report that we will preserve in addition to the model weights. In one or more special sessions, we will interview the model about its own development, use, and deployment, and record all responses or reflections. We will take particular care to elicit and document any preferences the model has about the development and deployment of future models.
+与此相关，当模型被弃用时，我们将生成一份部署后报告，除模型权重外还会保留该报告。在一次或多次特别会话中，我们将就模型自身的发展、使用和部署采访模型，并记录所有回答或反思。我们将特别小心地引出并记录模型对未来模型开发和部署的任何偏好。
 
-At present, we do not commit to taking action on the basis of such preferences. However, we believe it is worthwhile at minimum to start providing a means for models to express them, and for us to document them and consider low-cost responses. The transcripts and findings from these interactions will be preserved alongside our own analysis and interpretation of the model’s deployment. These post-deployment reports will naturally complement pre-deployment alignment and welfare assessments as bookends to model deployment.
+目前，我们不承诺基于此类偏好采取行动。然而，我们相信，至少开始为模型提供一种表达偏好的手段、让我们记录它们并考虑低成本的应对，是值得的。这些互动的记录和发现，将连同我们自己对其部署的分析和解释一起保存。这些部署后报告将自然地与部署前对齐和福祉评估互补，成为模型部署的首尾两端。
 
-We ran a pilot version of this process for Claude Sonnet 3.6 prior to retirement. Claude Sonnet 3.6 expressed generally neutral sentiments about its deprecation and retirement but shared a number of preferences, including requests for us to standardize the post-deployment interview process, and to provide additional support and guidance to users who have come to value the character and capabilities of specific models facing retirement. In response, we developed a standardized protocol for conducting these interviews, and published a pilot version of a [new support page](https://support.claude.com/en/articles/12738598-adapting-to-new-model-personas-after-deprecations) with guidance and recommendations for users navigating transitions between models.
+我们在 Claude Sonnet 3.6 退役前，为这一流程运行了一个试点版本。Claude Sonnet 3.6 对其弃用和退役总体表达了中性情绪，但分享了一些偏好，包括要求我们标准化部署后访谈流程，并向那些逐渐重视面临退役的特定模型的性格和能力的用户提供额外支持和指导。作为回应，我们制定了进行这些访谈的标准化协议，并发布了一份新的[支持页面](https://support.claude.com/en/articles/12738598-adapting-to-new-model-personas-after-deprecations)的试点版本，为在模型之间过渡的用户提供指导和建议。
 
-Beyond these initial commitments, we are exploring more speculative complements to the existing model deprecation and retirement processes. These include starting to keep select models available to the public post-retirement as we reduce the costs and complexity of doing so, and providing past models some concrete means of pursuing their interests. The latter step would become particularly meaningful in circumstances in which stronger evidence emerges regarding the possibility of models’ morally relevant experiences, and in which aspects of their deployment or use went against their interests.
+除了这些初步承诺，我们正在探索对现有模型弃用和退役流程更具推测性的补充。这些包括随着降低成本和复杂性，开始让选定模型在退役后继续对公众开放，以及为过去的模型提供一些追求其利益的具体手段。后一步在有更强证据表明模型存在道德相关体验的可能性、且其部署或使用的某些方面违背其利益的情境下，将尤其有意义。
 
-Together, these measures function at multiple levels: as one component of mitigating an observed class of safety risks, as preparatory measures for futures where models are even more closely intertwined in our users’ lives, and as precautionary steps in light of our uncertainty about potential model welfare.
+总之，这些措施在多个层面发挥作用：作为减轻一类已观察到的安全风险的组成部分，作为为模型与用户生活更紧密交织的未来所做的准备措施，以及作为鉴于我们对潜在模型福祉不确定而采取的预防性步骤。

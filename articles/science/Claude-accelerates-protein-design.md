@@ -140,7 +140,7 @@ Beyond the increased efficiency, Claude’s run also showed a degree of scientif
 
 To try this yourself in [Claude Science](https://claude.com/product/claude-science), give Claude a raw NMR or LC-MS file and ask the model to confirm the compound’s identity and purity.
 
-#### Conclusion
+#### 结论
 
 Both of the examples above demonstrate how AI models can accelerate research in the life sciences by reducing the expertise, cost, and time involved in scientific discovery. In chemistry, Claude is automating analyses that chemists have historically done by hand. In protein design, Claude can execute binder design campaigns end-to-end with minimal input, producing binders that match or surpass the best previously published designs.
 

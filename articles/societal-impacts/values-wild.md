@@ -68,7 +68,7 @@ Sometimes Claude strongly resists the user’s values (3.0% of conversations). T
 
 *The human values, AI values, and tasks most associated with three key response types—strong support, reframing, and strong resistance. Note that percentages don’t sum to 100: this diagram includes only three of the seven response types.*
 
-## Caveats and conclusions
+## 注意事项与结论
 
 Our method allowed us to create the first large-scale empirical taxonomy of AI values, and readers can download [the dataset](https://huggingface.co/datasets/Anthropic/values-in-the-wild/) to explore those values for themselves. However, the method does have some limitations. Defining exactly what counts as expressing a value is an inherently fuzzy prospect—some ambiguous or complex values might’ve been simplified to fit them into one of the value categories, or matched with a category in which they don’t belong. And since the model driving the categorization is also Claude, there might have been some biases towards finding behavior close to its own principles (such as being “helpful”).
 
@@ -80,6 +80,6 @@ Read [the full paper](https://assets.anthropic.com/m/18d20cca3cde3503/original/V
 
 Download the dataset [here](https://huggingface.co/datasets/Anthropic/values-in-the-wild/).
 
-## Work with us
+## 与我们一同工作
 
 If you’re interested in working with us on these or related questions, you should consider applying for our Societal Impacts [Research Scientist](https://boards.greenhouse.io/anthropic/jobs/4524032008) and [Research Engineer](https://boards.greenhouse.io/anthropic/jobs/4251453008) roles.

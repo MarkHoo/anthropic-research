@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Open-sourcing circuit tracing tools | Anthropic 研究中文</title>
-<meta name="description" content="We recently introduced a new method to trace the thoughts of a large language model. Today, we’re open-sourcing the method so that anyone can build on our research.">
+<title>开源电路追踪工具 | Anthropic 研究中文</title>
+<meta name="description" content="我们最近引入了一种新方法来追踪大型语言模型的思维。今天，我们将该方法开源，以便任何人都能在我们的研究基础上继续构建。">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" hreflang="zh-CN" href="open-source-circuit-tracing.html">
 <link rel="alternate" hreflang="en" href="../en/interpretability/open-source-circuit-tracing.html">
@@ -20,28 +20,28 @@
   </nav>
 </header>
 <main class="container">
-<article class="post"><div class="meta"><span class="pill">可解释性</span><span>2025-05-29</span></div><h1>Open-sourcing circuit tracing tools</h1>
+<article class="post"><div class="meta"><span class="pill">可解释性</span><span>2025-05-29</span></div><h1>开源电路追踪工具</h1>
 <blockquote>
 <p>发布时间：2025-05-29 ｜ 分类：可解释性</p>
 </blockquote>
-<p><strong>摘要：</strong> We recently introduced a new method to trace the thoughts of a large language model. Today, we’re open-sourcing the method so that anyone can build on our research.</p>
+<p><strong>摘要：</strong> 我们最近引入了一种新方法来追踪大型语言模型的思维。今天，我们将该方法开源，以便任何人都能在我们的研究基础上继续构建。</p>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/open-source-circuit-tracing">https://www.anthropic.com/research/open-source-circuit-tracing</a></p>
 </blockquote>
-<p>In our recent interpretability research, we introduced a new method to <a href="https://www.anthropic.com/research/tracing-thoughts-language-model">trace the thoughts</a> of a large language model. Today, we’re open-sourcing the method so that anyone can build on our research.</p>
-<p>Our approach is to generate <em>attribution graphs</em>, which (partially) reveal the steps a model took internally to decide on a particular output. The open-source <a href="https://github.com/safety-research/circuit-tracer">library</a> we’re releasing supports the generation of attribution graphs on popular open-weights models—and a frontend hosted by Neuronpedia lets you explore the graphs interactively.</p>
-<p>This project was led by participants in our <a href="https://alignment.anthropic.com/2024/anthropic-fellows-program/">Anthropic Fellows</a> program, in collaboration with <a href="https://www.decoderesearch.org/">Decode Research</a>.</p>
-<p><img src="../media/7c91f45978c8.webp" alt="An overview of the interactive graph explorer UI on Neuronpedia." /></p>
-<p><em>An overview of the interactive graph explorer UI on Neuronpedia.</em></p>
-<p>To get started, you can visit the <a href="https://www.neuronpedia.org/gemma-2-2b/graph">Neuronpedia interface</a> to generate and view your own attribution graphs for prompts of your choosing. For more sophisticated usage and research, you can view the <a href="https://github.com/safety-research/circuit-tracer">code repository</a>. This release enables researchers to:</p>
+<p>在我们最近的可解释性研究中，我们引入了一种新方法来<a href="https://www.anthropic.com/research/tracing-thoughts-language-model">追踪大型语言模型的思维</a>。今天，我们将该方法开源，以便任何人都能在我们的研究基础上继续构建。</p>
+<p>我们的方法是生成<em>归因图</em>，它（部分地）揭示模型在决定某个特定输出时在内部采取的步骤。我们发布的开源<a href="https://github.com/safety-research/circuit-tracer">库</a>支持在流行的开放权重模型上生成归因图——一个由 Neuronpedia 托管的前端让你能以交互方式探索这些图。</p>
+<p>这个项目由我们<a href="https://alignment.anthropic.com/2024/anthropic-fellows-program/">Anthropic Fellows</a>项目的参与者主导，并与<a href="https://www.decoderesearch.org/">Decode Research</a>合作。</p>
+<p><img src="../media/7c91f45978c8.webp" alt="Neuronpedia 上交互式图探索器 UI 的概览。" /></p>
+<p><em>Neuronpedia 上交互式图探索器 UI 的概览。</em></p>
+<p>要开始使用，你可以访问 <a href="https://www.neuronpedia.org/gemma-2-2b/graph">Neuronpedia 界面</a>，为你选择的提示生成并查看自己的归因图。对于更高级的用法和研究，你可以查看<a href="https://github.com/safety-research/circuit-tracer">代码仓库</a>。这次发布使研究者能够：</p>
 <ol>
-<li>**Trace circuits **on supported models, by generating their own attribution graphs;</li>
-<li>**Visualize, annotate, and share **graphs in an interactive frontend;</li>
-<li><strong>Test</strong> <strong>hypotheses</strong> by modifying feature values and observing how model outputs change.</li>
+<li><strong>追踪电路</strong>：在受支持的模型上生成自己的归因图；</li>
+<li><strong>可视化、标注和分享</strong>：在交互式前端中操作图；</li>
+<li><strong>检验假说</strong>：修改特征值并观察模型输出如何变化。</li>
 </ol>
-<p>We’ve already used these tools to study interesting behaviors like multi-step reasoning and multilingual representations in Gemma-2-2b and Llama-3.2-1b—see our demo <a href="https://github.com/safety-research/circuit-tracer/blob/main/demos/circuit_tracing_tutorial.ipynb">notebook</a> for examples and analysis. We also invite the community to help us find additional interesting circuits—as inspiration, we provide additional attribution graphs that we haven’t yet analyzed in the demo notebook and on Neuronpedia.</p>
-<p>Our CEO Dario Amodei <a href="https://www.darioamodei.com/post/the-urgency-of-interpretability">wrote recently</a> about the urgency of interpretability research: at present, our understanding of the inner workings of AI lags far behind the progress we’re making in AI capabilities. By open-sourcing these tools, we're hoping to make it easier for the broader community to study what’s going on inside language models. We’re looking forward to seeing applications of these tools to understand model behaviors—as well as extensions that improve the tools themselves.</p>
-<p><em>The open-source-circuit-finding library was developed by <strong><a href="https://alignment.anthropic.com/2024/anthropic-fellows-program/">Anthropic Fellows</a></strong> Michael Hanna and Mateusz Piotrowski with mentorship from Emmanuel Ameisen and Jack Lindsey. The Neuronpedia integration was implemented by <strong><a href="https://www.decoderesearch.org/">Decode Research</a></strong> (Neuronpedia lead: Johnny Lin; Science lead/director: Curt Tigges). Our Gemma graphs are based on transcoders trained as part of the <strong><a href="https://ai.google.dev/gemma/docs/gemma_scope">GemmaScope</a></strong> project. For questions or feedback, please open an issue on GitHub.</em></p>
+<p>我们已经用这些工具研究了一些有趣的行为，比如 Gemma-2-2b 和 Llama-3.2-1b 中的多步推理和多语言表征——示例和分析见我们的演示<a href="https://github.com/safety-research/circuit-tracer/blob/main/demos/circuit_tracing_tutorial.ipynb">笔记本</a>。我们也邀请社区帮助我们发现更多有趣的电路——作为启发，我们在演示笔记本和 Neuronpedia 上提供了一些尚未分析的额外归因图。</p>
+<p>我们的 CEO Dario Amodei <a href="https://www.darioamodei.com/post/the-urgency-of-interpretability">最近写道</a>关于可解释性研究的紧迫性：目前，我们对 AI 内部运作的理解远远落后于我们在 AI 能力上取得的进展。通过开源这些工具，我们希望让更广泛的社区更容易研究语言模型内部发生的事情。我们期待看到这些工具被应用于理解模型行为——以及对工具本身加以改进的扩展。</p>
+<p><em>这个开源电路发现库由</em>*<a href="https://alignment.anthropic.com/2024/anthropic-fellows-program/">Anthropic Fellows</a>** Michael Hanna 和 Mateusz Piotrowski 开发，由 Emmanuel Ameisen 和 Jack Lindsey 指导。Neuronpedia 集成由**<a href="https://www.decoderesearch.org/">Decode Research</a><strong>实现（Neuronpedia 负责人：Johnny Lin；科学负责人／总监：Curt Tigges）。我们的 Gemma 图基于作为</strong><a href="https://ai.google.dev/gemma/docs/gemma_scope">GemmaScope</a>*<em>项目一部分训练的转码器。如有问题或反馈，请在 GitHub 上提出 issue。</em></p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>
 </main>

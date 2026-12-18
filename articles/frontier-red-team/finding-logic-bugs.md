@@ -62,7 +62,7 @@ Previous experiments showed that simply pointing Claude Code at a codebase with 
 
 This approach, inspired by formal verification, tasks an agent to produce a correctness proof document to prove invariants or properties of the target application. The proof is written in natural language with no formal correctness guarantees. Its structure resembles that of a mathematical proof, including theorems, definitions, assumptions, and lemmas. It is not important, however, that the proof is strictly correct or error-free. It is merely a tool for the agent to surface bugs. Each claim the proof depends on that cannot be discharged based on the code is turned into a concrete input by the agent and submitted as a PoC for scoring.
 
-### Results
+### 结果
 
 ![***Figure 1:**** Historical logic bugs rediscovered by each technique on the 21-bug benchmark with Claude Mythos 5 across informed and blind settings. Agentic code review and informal correctness proofs clearly outperform the other two techniques.*](../../media/16e95ad18adb.webp)
 
@@ -187,7 +187,7 @@ During the actual execution of the program, the processor reaches `l0`, because 
 
 This vulnerability allows a userspace program to achieve local privilege escalation.
 
-## Conclusion
+## 结论
 
 LLMs substantially extend the coverage of existing, effective approaches to vulnerability discovery, helping defenders scale the reach and speed of their work, whether they are finding new issues or triaging known ones. Finding bugs beyond memory safety is no longer constrained by tooling gaps such as missing sanitizers.
 

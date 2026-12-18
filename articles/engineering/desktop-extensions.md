@@ -335,7 +335,7 @@ Internally at Anthropic, we have found that Claude is great at building extensio
 $6c
 ```
 
-## Conclusion
+## 结论
 
 Desktop Extensions represent a fundamental shift in how users interact with local AI tools. By removing installation friction, we're making powerful MCP servers accessible to everyone—not just developers.
 

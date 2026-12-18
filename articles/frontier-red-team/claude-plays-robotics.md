@@ -332,7 +332,7 @@ $69
 
 Furthermore, an informal benchmark was to ask a model to control the Go2 and have it complete one loop around the office hallway circuit (with just vision alone). Regardless of the various harnesses and models we used and advantages we tried to give the model, all models failed at this task. This failure mode is predominantly caused by vision and memory failures. Sometimes a model simply cannot tell when it is time to turn as it passes by the opening to another corridor. Other times, it thinks it has turned into the corridor and thinks it has walked well into it when in fact it hasn't; it attempts to turn again or go in the wrong direction. And even if a model can turn a corridor, sometimes a model overshoots or undershoots a turn, gets confused, and usually ends up going in the opposite direction.
 
-## Conclusion
+## 结论
 
 Our experiment suite shows rapid, if unequal, improvement in robotics tasks across model generations. Newer Claude models are better at turning perception and reasoning into physical action across a host of embodiments. Direct force and torque control is improving, but more slowly than higher-level control.
 

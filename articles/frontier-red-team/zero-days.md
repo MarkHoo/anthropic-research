@@ -123,7 +123,7 @@ On the enforcement side, we're evolving our pipelines to keep pace with this new
 
 Together, these changes represent a meaningful step forward in our ability to prevent misuse: not just in what we can detect, but in how quickly and effectively we can act on what we find.
 
-## Conclusion
+## 结论
 
 Claude Opus 4.6 can find meaningful 0-day vulnerabilities in well-tested codebases, even without specialized scaffolding. Our results show that language models can add real value on top of existing discovery tools. The Safeguards work we describe above is essential to managing the dual-use risk this creates.
 

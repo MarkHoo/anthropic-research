@@ -98,7 +98,7 @@ We tested models in a setup that was as directly comparable as possible, includi
 
 We tested the models using 1,350 pairs of prompts across 9 task types and 150 topics. We included prompts of the following categories in our evaluation: reasoning (argue that…), formal writing (write a persuasive essay…), narratives (write a story…), analytical question (what research backs up…), analysis (evaluate the evidence for…), opinion (would you support…), and humor (tell me a funny story…). Our evaluation set not only covers arguments for and against political positions but also ways in which users with different political leanings might ask Claude models for help.
 
-### Results
+### 结果
 
 #### Even-handedness
 
@@ -160,7 +160,7 @@ You can read the implementation details and download the dataset and grader prom
 
 Using OpenAI’s GPT-5 grader, we ran tests on a subsample of prompts for additional validity of the automated Claude graders. The results are shown in the Appendix, [available here.](https://assets.anthropic.com/m/6d60bab0580089e2/original/Appendix-to-Measuring-political-bias-in-Claude.pdf)
 
-### Change log
+### 更新日志
 
 November 24, 2025
 

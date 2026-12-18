@@ -136,7 +136,7 @@ As we graduate from these initial experiments, we need a strategy for verifying 
 
 This approach also facilitates the reuse of proofs at package-level granularity, which means that each dependency only needs to be verified once. Dependencies follow a power law: proving even a small set of shared libraries makes a huge swath of software feasible to prove. For more details, see [Theorem’s roadmap](https://theorem.dev/blog/verified-software-stack/) for verifying the entirety of the Nix ecosystem, which includes critical infrastructure like glibc, OpenSSL, and cURL.
 
-## Limitations
+## 局限
 
 In practice, formal verification can sometimes prove less about the security of the code than we would like.
 
@@ -148,7 +148,7 @@ In practice, formal verification can sometimes prove less about the security of 
 
 We expect that as we learn more about leveraging LLMs for formal methods, and as models continue to improve, these limitations will become tractable, and we’ll be able to verify a much larger percentage of the code we rely upon.
 
-## Conclusion
+## 结论
 
 The trajectory is clear: formal verification, which was historically practical only for bespoke expert-crafted guarantees in the most safety-critical code, will soon be as practical as fuzzing is today for almost all production software. Just like static types, testing frameworks, and other correctness tooling, verification will mature from “bolted-on” to “built-in,” driven not only by LLMs but also by innovations in language design and development workflows.
 

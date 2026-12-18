@@ -131,7 +131,7 @@ As we have explored in this post, building meaningful AI evaluations is a challe
 
 **Create a legal safe harbor allowing companies to work with governments and third-parties to rigorously evaluate models for national security risks**—such as those in the chemical, biological, radiological and nuclear defense (CBRN) domains—without legal repercussions, in the interest of improving safety. This could also include a “responsible disclosure protocol” that enables labs to share sensitive information about identified risks.
 
-## Conclusion
+## 结论
 
 We hope that by openly sharing our experiences evaluating our own systems across many different dimensions, we can help people interested in AI policy acknowledge challenges with current model evaluations.
 

@@ -194,7 +194,7 @@ For AI-native startups, a structured pool of data is critical. Teams transcribe 
 
 The same data and AI tooling can give executives more oversight of employees and give employees more leverage in the organization. [Prior research has found](https://doi.org/10.1287/mnsc.2014.2013) that information technologies tend to push decision-making down to employees, while communication technologies tend to centralize it. Our interviews suggest that how organizations set up AI tools, such as who can access data, can tilt [a given technology](https://doi.org/10.2307/2392767) toward empowering employees.
 
-## Conclusion
+## 结论
 
 The dozens of people we interviewed told us that AI has substantially automated a range of work at their companies, particularly in software engineering, customer service, and back-office roles. But we also heard about a variety of bottlenecks that prevented productivity gains on particular tasks from translating into overall benefits for businesses. As one executive put it, “The closer you are to the money, the harder it is for models to excel in that job.” If prototyping is fast but deployment is not, or production is fast but marketing is slow, then AI tools deliver far less than model evaluations and capabilities would imply.
 

@@ -127,7 +127,7 @@ Please give a short succinct context to situate this chunk within the overall do
 <p><strong>Reranked Contextual Embedding and Contextual BM25 reduces the top-20-chunk retrieval failure rate by 67%.</strong></p>
 <h4>Cost and latency considerations</h4>
 <p>One important consideration with reranking is the impact on latency and cost, especially when reranking a large number of chunks. Because reranking adds an extra step at runtime, it inevitably adds a small amount of latency, even though the reranker scores all the chunks in parallel. There is an inherent trade-off between reranking more chunks for better performance vs. reranking fewer for lower latency and cost. We recommend experimenting with different settings on your specific use case to find the right balance.</p>
-<h2>Conclusion</h2>
+<h2>结论</h2>
 <p>We ran a large number of tests, comparing different combinations of all the techniques described above (embedding model, use of BM25, use of contextual retrieval, use of a reranker, and total # of top-K results retrieved), all across a variety of different dataset types. Here’s a summary of what we found:</p>
 <ol>
 <li>Embeddings+BM25 is better than embeddings on their own;</li>
