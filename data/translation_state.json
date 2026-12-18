@@ -51,7 +51,8 @@
   "b46_all",
   "b47_all",
   "b48_all",
-  "b49_all"
+  "b49_all",
+  "b50_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -78,6 +79,7 @@
   "anthropic-public-record",
   "april-23-postmortem",
   "assistant-axis",
+  "attack-navigator",
   "attack-surface-reduction",
   "auditing-hidden-objectives",
   "automated-alignment-researchers",
@@ -86,6 +88,7 @@
   "bloom",
   "building-ai-cyber-defenders",
   "building-c-compiler",
+  "building-effective-agents",
   "challenges-in-red-teaming-ai-systems",
   "circuits-updates-april-2024",
   "circuits-updates-august-2024",
@@ -227,6 +230,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 5840,
+ "human_segments": 6036,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }

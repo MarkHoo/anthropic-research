@@ -655,8 +655,8 @@
  {
   "key": "research_attack_navigator",
   "slug": "attack-navigator",
-  "title": "Mapping AI-enabled cyber threats: Insights from the LLM ATT&CK Navigator",
-  "summary": "We’ve spent the past year investigating how threat actors are weaponizing AI to conduct cyber operations. Today, we’re sharing a new analysis that maps these real-world attacks onto the MITRE ATT&CK framework.",
+  "title": "勾勒 AI 赋能的网络威胁：来自 LLM ATT&CK Navigator 的洞察",
+  "summary": "过去一年，我们一直在调查威胁行为者如何把 AI 武器化以开展网络行动。今天，我们分享一项新分析，把这些真实攻击映射到 MITRE ATT&CK 框架上。",
   "title_en": "Mapping AI-enabled cyber threats: Insights from the LLM ATT&CK Navigator",
   "summary_en": "We’ve spent the past year investigating how threat actors are weaponizing AI to conduct cyber operations. Today, we’re sharing a new analysis that maps these real-world attacks onto the MITRE ATT&CK framework.",
   "categories": [
@@ -668,8 +668,8 @@
   "md": "articles/frontier-red-team/attack-navigator.md",
   "md_en": "articles_en/frontier-red-team/attack-navigator.md",
   "hero": null,
-  "readingTime": 60,
-  "words": 30078,
+  "readingTime": 21,
+  "words": 10512,
   "readingTime_en": 20,
   "words_en": 4425
  },
@@ -845,8 +845,8 @@
  {
   "key": "research_building_effective_agents",
   "slug": "building-effective-agents",
-  "title": "Building effective agents",
-  "summary": "We've worked with dozens of teams building LLM agents across industries. Consistently, the most successful implementations use simple, composable patterns rather than complex frameworks.",
+  "title": "构建有效的智能体",
+  "summary": "我们与数十个跨行业构建大语言模型智能体的团队合作过。始终如一的是，最成功的实现用的是简单、可组合的模式，而非复杂框架。",
   "title_en": "Building effective agents",
   "summary_en": "We've worked with dozens of teams building LLM agents across industries. Consistently, the most successful implementations use simple, composable patterns rather than complex frameworks.",
   "categories": [
@@ -858,8 +858,8 @@
   "md": "articles/engineering/building-effective-agents.md",
   "md_en": "articles_en/engineering/building-effective-agents.md",
   "hero": null,
-  "readingTime": 40,
-  "words": 19750,
+  "readingTime": 14,
+  "words": 7079,
   "readingTime_en": 13,
   "words_en": 2757
  },
