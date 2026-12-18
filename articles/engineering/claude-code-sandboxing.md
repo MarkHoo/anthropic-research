@@ -1,5 +1,5 @@
 ---
-title: "Beyond permission prompts: making Claude Code more secure and autonomous"
+title: "超越权限弹窗：让 Claude Code 更安全、更自主"
 lang: zh
 source: "https://www.anthropic.com/research/claude-code-sandboxing"
 published: 2025-10-20
@@ -8,84 +8,84 @@ categories: ["engineering"]
 tags: ["Claude Code", "Cybersecurity", "Agents", "Safeguards", "Open source"]
 ---
 
-# Beyond permission prompts: making Claude Code more secure and autonomous
+# 超越权限弹窗：让 Claude Code 更安全、更自主
 
 > 发布时间：2025-10-20 ｜ 分类：工程
 
 > 原文：[https://www.anthropic.com/research/claude-code-sandboxing](https://www.anthropic.com/research/claude-code-sandboxing)
 
-In [Claude Code](https://www.claude.com/product/claude-code), Claude writes, tests, and debugs code alongside you, navigating your codebase, editing multiple files, and running commands to verify its work. Giving Claude this much access to your codebase and files can introduce risks, especially in the case of prompt injection.
+在 [Claude Code](https://www.claude.com/product/claude-code) 中，Claude 与你并肩编写、测试和调试代码，浏览代码库、编辑多个文件、运行命令来验证自己的工作。把对代码库和文件如此大的访问权交给 Claude 会带来风险，在提示注入的情形下尤其如此。
 
-To help address this, we’ve introduced two new features in Claude Code built on top of sandboxing, both of which are designed to provide a more secure place for developers to work, while also allowing Claude to run more autonomously and with fewer permission prompts. In our internal usage, we've found that sandboxing safely reduces permission prompts by 84%. By defining set boundaries within which Claude can work freely, they increase security and agency.
+为帮助解决这一点，我们在 Claude Code 中引入了两项基于沙箱构建的新功能，二者都旨在为开发者提供更安全的工作场所，同时让 Claude 能更自主地运行、减少权限弹窗。在内部使用中，我们发现沙箱能安全地减少 84% 的权限弹窗。通过划定 Claude 可自由工作的既定边界，它们同时提升了安全性与能动性。
 
-## Keeping users secure on Claude Code
+## 保障 Claude Code 用户的安全
 
-Claude Code runs on a permission-based model: by default, it's read-only, which means it asks for permission before making modifications or running any commands. There are some exceptions to this: we auto-allow safe commands like echo or cat, but most operations still need explicit approval.
+Claude Code 采用基于权限的模型：默认是只读的，也就是说在做出修改或运行任何命令之前都会请求许可。这里有一些例外：我们会自动放行 echo 或 cat 之类的安全命令，但多数操作仍需显式批准。
 
-Constantly clicking "approve" slows down development cycles and can lead to ‘approval fatigue’, where users might not pay close attention to what they're approving, and in turn making development less safe.
+不停地点「批准」会拖慢开发节奏，还可能导致「审批疲劳」——用户也许不再仔细看自己在批准什么，反而让开发更不安全。
 
-To address this, we launched sandboxing for Claude Code.
+为解决这一点，我们为 Claude Code 推出了沙箱。
 
-## Sandboxing: a safer and more autonomous approach
+## 沙箱：更安全也更自主的做法
 
-Sandboxing creates pre-defined boundaries within which Claude can work more freely, instead of asking for permission for each action. With sandboxing enabled, you get drastically fewer permission prompts and increased safety.
+沙箱划出预先定义的边界，让 Claude 能在其中更自由地工作，而不必为每个动作请求许可。启用沙箱后，权限弹窗大幅减少，安全性反而提高。
 
-Our approach to sandboxing is built on top of operating system-level features to enable two boundaries:
+我们的沙箱方案构建在操作系统级特性之上，用以实现两道边界：
 
-1. **Filesystem isolation**,** **which ensures that Claude can only access or modify specific directories. This is particularly important in preventing a prompt-injected Claude from modifying sensitive system files.
-1. **Network isolation**,** **which ensures that Claude can only connect to approved servers. This prevents a prompt-injected Claude from leaking sensitive information or downloading malware.
+1. **文件系统隔离**，** **确保 Claude 只能访问或修改特定目录。这对防止被提示注入的 Claude 修改敏感系统文件尤其重要。
+1. **网络隔离**，** **确保 Claude 只能连接到获批的服务器。这可防止被提示注入的 Claude 泄露敏感信息或下载恶意软件。
 
-It is worth noting that effective sandboxing requires *both* filesystem and network isolation. Without network isolation, a compromised agent could exfiltrate sensitive files like SSH keys; without filesystem isolation, a compromised agent could easily escape the sandbox and gain network access. It’s by using both techniques that we can provide a safer and faster agentic experience for Claude Code users.
+值得注意的是，有效的沙箱*同时*需要文件系统隔离和网络隔离。没有网络隔离，失陷的智能体可能把 SSH 密钥之类的敏感文件外传；没有文件系统隔离，失陷的智能体很容易逃出沙箱并获得网络访问。正是两者并用，我们才能为 Claude Code 用户提供更安全、更快捷的智能体体验。
 
-### Two new sandboxing features in Claude Code
+### Claude Code 中的两项新沙箱功能
 
-#### Sandboxed bash tool: safe bash execution without permission prompts
+#### 沙箱化 bash 工具：无需权限弹窗的安全 bash 执行
 
-We're introducing [a new sandbox runtime](https://docs.claude.com/en/docs/claude-code/sandboxing), available in beta as a research preview, that lets you define exactly which directories and network hosts your agent can access, without the overhead of spinning up and managing a container. This can be used to sandbox arbitrary processes, agents and MCP servers. It is also available as [an open source research preview](https://github.com/anthropic-experimental/sandbox-runtime).
+我们推出[一套新的沙箱运行时](https://docs.claude.com/en/docs/claude-code/sandboxing)，以研究预览版 beta 形式提供，让你精确定义智能体可访问哪些目录和网络主机，而无需承担启动和管理容器的开销。它可用于沙箱化任意进程、智能体和 MCP 服务器，也以[开源研究预览版](https://github.com/anthropic-experimental/sandbox-runtime)形式提供。
 
-In Claude Code, we use this runtime to sandbox the bash tool, which allows Claude to run commands within the defined limits you set. Inside the safe sandbox, Claude can run more autonomously and safely execute commands without permission prompts. If Claude tries to access something *outside* of the sandbox, you'll be notified immediately, and can choose whether or not to allow it.
+在 Claude Code 中，我们用这套运行时来沙箱化 bash 工具，让 Claude 能在你所设定的界限内运行命令。在安全沙箱内部，Claude 可以更自主地运行，安全地执行命令而无需权限弹窗。如果 Claude 试图访问沙箱*之外*的东西，你会立刻收到通知，并可自行决定是否放行。
 
-We’ve built this on top of OS level primitives such as [Linux bubblewrap](https://github.com/containers/bubblewrap) and MacOS seatbelt to enforce these restrictions at the OS level. They cover not just Claude Code's direct interactions, but also any scripts, programs, or subprocesses that are spawned by the command.As described above, this sandbox enforces both:
+我们把它构建在 [Linux bubblewrap](https://github.com/containers/bubblewrap)、MacOS seatbelt 等操作系统级原语之上，以便在 OS 层面强制这些限制。它们覆盖的不只是 Claude Code 的直接交互，也包括命令派生出的任何脚本、程序或子进程。如上所述，这套沙箱同时强制两点：
 
-1. **Filesystem isolation, **by allowing read and write access to the current working directory, but blocking the modification of any files outside of it.
-1. **Network isolation, **by only allowing internet access through a unix domain socket connected to a proxy server running outside the sandbox. This proxy server enforces restrictions on the domains that a process can connect to, and handles user confirmation for newly requested domains. And if you’d like further-increased security, we also support customizing this proxy to enforce arbitrary rules on outgoing traffic.
+1. **文件系统隔离， **允许读写当前工作目录，但阻止修改该目录之外的任何文件。
+1. **网络隔离， **只允许通过一个连接到沙箱外代理服务器的 unix 域套接字访问互联网。该代理服务器强制限制进程可连接的域名，并处理对新请求域名的用户确认。若你想要进一步提级的安全，我们还支持自定义这个代理，对出向流量强制任意规则。
 
-Both components are configurable: you can easily choose to allow or disallow specific file paths or domains.
+两个组件都可配置：你可以轻松选择允许或禁止特定文件路径或域名。
 
-![Claude Code's sandboxing architecture isolates code execution with filesystem and network controls, automatically allowing safe operations, blocking malicious ones, and asking permission only when needed.](../../media/96382f04a82b.webp)
+![Claude Code 的沙箱架构用文件系统与网络控制隔离代码执行，自动放行安全操作、拦截恶意操作，只在必要时请求许可。](../../media/96382f04a82b.webp)
 
-*Claude Code's sandboxing architecture isolates code execution with filesystem and network controls, automatically allowing safe operations, blocking malicious ones, and asking permission only when needed.*
+*Claude Code 的沙箱架构用文件系统与网络控制隔离代码执行，自动放行安全操作、拦截恶意操作，只在必要时请求许可。*
 
-Sandboxing ensures that even a successful prompt injection is fully isolated, and cannot impact overall user security. This way, a compromised Claude Code can't steal your SSH keys, or phone home to an attacker's server.
+沙箱确保即便一次提示注入得逞，也会被完全隔离，无法影响用户整体安全。这样，一个失陷的 Claude Code 既偷不走你的 SSH 密钥，也无法回连攻击者的服务器。
 
-To get started with this feature, run /sandbox in Claude Code and check out [more technical details](https://docs.claude.com/en/docs/claude-code/sandboxing) about our security model.
+要开始使用这项功能，在 Claude Code 里运行 /sandbox，并查看关于我们安全模型的[更多技术细节](https://docs.claude.com/en/docs/claude-code/sandboxing)。
 
-To make it easier for other teams to build safer agents, we have [open sourced](https://github.com/anthropic-experimental/sandbox-runtime) this feature. We believe that others should consider adopting this technology for their own agents in order to enhance the security posture of their agents.
+为方便其他团队构建更安全的智能体，我们已把这项功能[开源](https://github.com/anthropic-experimental/sandbox-runtime)。我们认为其他人也该考虑把这项技术用于自己的智能体，以提升其安全态势。
 
-#### Claude Code on the web: running Claude Code securely in the cloud
+#### 网页版 Claude Code：在云端安全地运行 Claude Code
 
-Today, we're also releasing [Claude Code on the web](https://docs.claude.com/en/docs/claude-code/claude-code-on-the-web) enabling users to run Claude Code in an isolated sandbox in the cloud. Claude Code on the web executes each Claude Code session in an isolated sandbox where it has full access to its server in a safe and secure way. We've designed this sandbox to ensure that sensitive credentials (such as git credentials or signing keys) are never inside the sandbox with Claude Code. This way, even if the code running in the sandbox is compromised, the user is kept safe from further harm.
+今天我们还发布了[网页版 Claude Code](https://docs.claude.com/en/docs/claude-code/claude-code-on-the-web)，让用户能在云端隔离沙箱中运行 Claude Code。网页版把每个 Claude Code 会话放在独立的隔离沙箱里执行，在其中以安全可靠的方式拥有对其服务器的完整访问权。我们设计这套沙箱时，确保敏感凭据（如 git 凭据或签名密钥）绝不与 Claude Code 同处沙箱内。这样一来，即便沙箱里运行的代码失陷，用户也不会受到进一步伤害。
 
-Claude Code on the web uses a custom proxy service that transparently handles all git interactions. Inside the sandbox, the git client authenticates to this service with a custom-built scoped credential. The proxy verifies this credential and the contents of the git interaction (e.g. ensuring it is only pushing to the configured branch), then attaches the right authentication token before sending the request to GitHub.
+网页版 Claude Code 使用一个自定义代理服务，透明地处理所有 git 交互。沙箱内部，git 客户端用一份定制的、限定作用域的凭据向该服务认证；代理核验这份凭据以及 git 交互的内容（例如确保只推送到配置的分支），随后附上正确的认证令牌，再把请求发给 GitHub。
 
-![Claude Code's Git integration routes commands through a secure proxy that validates authentication tokens, branch names, and repository destinations—allowing safe version control workflows while preventing unauthorized pushes.](../../media/3cf7e23bea19.webp)
+![Claude Code 的 Git 集成把命令路由经一个安全代理，由它校验认证令牌、分支名和仓库目的地——既允许安全的版本控制工作流，又阻止未授权的推送。](../../media/3cf7e23bea19.webp)
 
-*Claude Code's Git integration routes commands through a secure proxy that validates authentication tokens, branch names, and repository destinations—allowing safe version control workflows while preventing unauthorized pushes.*
+*Claude Code 的 Git 集成把命令路由经一个安全代理，由它校验认证令牌、分支名和仓库目的地——既允许安全的版本控制工作流，又阻止未授权的推送。*
 
 ## 开始使用
 
-Our new sandboxed bash tool and Claude Code on the web offer substantial improvements in both security and productivity for developers using Claude for their engineering work.
+新的沙箱化 bash 工具与网页版 Claude Code，为用 Claude 做工程工作的开发者在安全性和生产力两方面都带来了显著提升。
 
-To get started with these tools:
+开始使用这些工具：
 
-1. Run `/sandbox` in Claude and check out [our docs](https://docs.claude.com/en/docs/claude-code/sandboxing) on how to configure this sandbox.
-1. Go to [claude.com/code](http://claude.ai/code) to try out Claude Code on the web.
+1. 在 Claude 中运行 `/sandbox`，并查看我们关于如何配置这套沙箱的[文档](https://docs.claude.com/en/docs/claude-code/sandboxing)。
+1. 前往 [claude.com/code](http://claude.ai/code) 试用网页版 Claude Code。
 
-Or, if you're building your own agents, check out our [open-sourced sandboxing code](https://github.com/anthropic-experimental/sandbox-runtime), and consider integrating it into your work. We look forward to seeing what you build.
+或者，如果你在构建自己的智能体，看看我们[开源的沙箱代码](https://github.com/anthropic-experimental/sandbox-runtime)，并考虑把它集成进你的工作。我们期待看到你做出什么。
 
-To learn more about Claude Code on the web, check out our [launch blog post](https://www.anthropic.com/news/claude-code-on-the-web).
+想进一步了解网页版 Claude Code，请查看我们的[发布博文](https://www.anthropic.com/news/claude-code-on-the-web)。
 ---
 
 ## 致谢
 
-Article written by David Dworken and Oliver Weller-Davies, with contributions from Meaghan Choi, Catherine Wu, Molly Vorwerck, Alex Isken, Kier Bradwell, and Kevin Garcia
+本文由 David Dworken 与 Oliver Weller-Davies 撰写，Meaghan Choi、Catherine Wu、Molly Vorwerck、Alex Isken、Kier Bradwell、Kevin Garcia 亦有贡献。

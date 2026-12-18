@@ -24,7 +24,8 @@
   "b19_all",
   "b20_all",
   "b21_all",
-  "b22_all"
+  "b22_all",
+  "b23_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -46,6 +47,7 @@
   "circuits-updates-sept-2024",
   "claude-4-cyber",
   "claude-character",
+  "claude-code-sandboxing",
   "claude-discovers-novel-enzyme-system",
   "constitutional-ai-harmlessness-from-ai-feedback",
   "constitutional-classifiers",
@@ -75,6 +77,7 @@
   "golden-gate-claude",
   "honeytokens",
   "in-context-learning-and-induction-heads",
+  "india-brief-economic-index",
   "influence-functions",
   "infrastructure-noise",
   "interpretability-dreams",
@@ -83,6 +86,7 @@
   "launching-opt-in-vuln-finding-service-for-open-source",
   "making-claude-a-chemist",
   "managed-agents",
+  "many-shot-jailbreaking",
   "measuring-faithfulness-in-chain-of-thought-reasoning",
   "measuring-progress-on-scalable-oversight-for-large-language-models",
   "next-generation-constitutional-classifiers",
@@ -122,6 +126,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 1603,
+ "human_segments": 1711,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }

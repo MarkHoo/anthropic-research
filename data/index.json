@@ -1139,7 +1139,7 @@
  {
   "key": "research_claude_code_sandboxing",
   "slug": "claude-code-sandboxing",
-  "title": "Beyond permission prompts: making Claude Code more secure and autonomous",
+  "title": "超越权限弹窗：让 Claude Code 更安全、更自主",
   "summary": "",
   "title_en": "Beyond permission prompts: making Claude Code more secure and autonomous",
   "summary_en": "",
@@ -1152,8 +1152,8 @@
   "md": "articles/engineering/claude-code-sandboxing.md",
   "md_en": "articles_en/engineering/claude-code-sandboxing.md",
   "hero": null,
-  "readingTime": 16,
-  "words": 8189,
+  "readingTime": 7,
+  "words": 3346,
   "readingTime_en": 5,
   "words_en": 1152
  },
@@ -1531,7 +1531,7 @@
   "md_en": "articles_en/engineering/contextual-retrieval.md",
   "hero": null,
   "readingTime": 34,
-  "words": 16771,
+  "words": 16762,
   "readingTime_en": 11,
   "words_en": 2386
  },
@@ -2308,7 +2308,7 @@
   "md_en": "articles_en/economics/estimating-productivity-gains.md",
   "hero": null,
   "readingTime": 84,
-  "words": 41947,
+  "words": 41938,
   "readingTime_en": 27,
   "words_en": 6003
  },
@@ -2862,8 +2862,8 @@
  {
   "key": "research_india_brief_economic_index",
   "slug": "india-brief-economic-index",
-  "title": "India Country Brief: The Anthropic Economic Index",
-  "summary": "Insights on Claude.ai use in India, drawing on data from the fourth Anthropic Economic Index report.",
+  "title": "印度国别简报：Anthropic 经济指数",
+  "summary": "基于第四份 Anthropic 经济指数报告的数据，洞察 Claude.ai 在印度的使用情况。",
   "title_en": "India Country Brief: The Anthropic Economic Index",
   "summary_en": "Insights on Claude.ai use in India, drawing on data from the fourth Anthropic Economic Index report.",
   "categories": [
@@ -2875,8 +2875,8 @@
   "md": "articles/economics/india-brief-economic-index.md",
   "md_en": "articles_en/economics/india-brief-economic-index.md",
   "hero": null,
-  "readingTime": 22,
-  "words": 10915,
+  "readingTime": 9,
+  "words": 4421,
   "readingTime_en": 7,
   "words_en": 1555
  },
@@ -3177,7 +3177,7 @@
  {
   "key": "research_many_shot_jailbreaking",
   "slug": "many-shot-jailbreaking",
-  "title": "Many-shot jailbreaking",
+  "title": "多样本越狱",
   "summary": "",
   "title_en": "Many-shot jailbreaking",
   "summary_en": "",
@@ -3190,8 +3190,8 @@
   "md": "articles/alignment/many-shot-jailbreaking.md",
   "md_en": "articles_en/alignment/many-shot-jailbreaking.md",
   "hero": null,
-  "readingTime": 23,
-  "words": 11575,
+  "readingTime": 7,
+  "words": 3648,
   "readingTime_en": 8,
   "words_en": 1749
  },
@@ -3927,7 +3927,7 @@
   "md_en": "articles_en/uncategorized/provable-inference.md",
   "hero": null,
   "readingTime": 62,
-  "words": 31153,
+  "words": 31140,
   "readingTime_en": 21,
   "words_en": 4538
  },
