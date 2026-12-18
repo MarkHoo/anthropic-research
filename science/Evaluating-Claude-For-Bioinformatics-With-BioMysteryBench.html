@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evaluating Claude’s bioinformatics research capabilities with BioMysteryBench | Anthropic 研究中文</title>
-<meta name="description" content="Results from a recent bioinformatics benchmarking effort.">
+<title>用 BioMysteryBench 评估 Claude 的生物信息学研究能力 | Anthropic 研究中文</title>
+<meta name="description" content="一项近期生物信息学基准测试的结果。">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" hreflang="zh-CN" href="Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench.html">
 <link rel="alternate" hreflang="en" href="../en/science/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench.html">
@@ -20,111 +20,111 @@
   </nav>
 </header>
 <main class="container">
-<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-04-29</span></div><h1>Evaluating Claude’s bioinformatics research capabilities with BioMysteryBench</h1>
+<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-04-29</span></div><h1>用 BioMysteryBench 评估 Claude 的生物信息学研究能力</h1>
 <blockquote>
 <p>发布时间：2026-04-29 ｜ 分类：科学</p>
 </blockquote>
-<p><strong>摘要：</strong> Results from a recent bioinformatics benchmarking effort.</p>
+<p><strong>摘要：</strong> 一项近期生物信息学基准测试的结果。</p>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench">https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench</a></p>
 </blockquote>
-<p><em>In this post, Brianna</em>, <em>a researcher on the discovery team, shares results from a recent bioinformatics benchmarking effort.</em></p>
-<p>Almost as soon as large language models could hold a conversation, people started asking how they’d stack up against human experts. Could models pass the bar exam? Could they answer medical licensing questions, or solve Olympiad math problems? Such <em>benchmarks</em>—self-contained sets of human-vetted problems designed to evaluate a capability of a model—have now become a source of competition across AI developers, reported in model release system cards and tracked on <a href="https://huggingface.co/spaces/lmarena-ai/arena-leaderboard">many</a> <a href="https://artificialanalysis.ai/">online</a> <a href="https://epoch.ai/benchmarks">leaderboards</a>.</p>
-<p>Competition aside, benchmarks help us tackle an important question: whether models are capable and reliable enough to support, or even produce, professional-level work. Scientists <a href="https://www.anthropic.com/news/accelerating-scientific-research">are using models</a> to write code for analysis pipelines, propose hypotheses, and draw conclusions from data with the long-term aim of <a href="https://darioamodei.com/essay/machines-of-loving-grace#1-biology-and-health">accelerating innovation and discovery</a>. But exactly how proficient is AI in science right now, and how quickly are Claude and other models improving?</p>
-<p>To answer this, the research community has built several benchmarks. <a href="https://arxiv.org/abs/2406.01574">MMLU-Pro</a> tests expert-level knowledge and reasoning questions. <a href="https://arxiv.org/abs/2311.12022">GPQA</a> poses graduate-level, &quot;Google-proof&quot; questions in biology, physics, and chemistry. <a href="https://arxiv.org/abs/2407.10362">LAB-Bench</a> tests biology-specific knowledge work—reading the literature, interpreting figures, reasoning about protocols. Although these benchmarks were developed in the “chatbot” era, they’ve persisted into the agent and tool-use era, joined by even more difficult scientific reasoning evals like <a href="https://arxiv.org/abs/2601.21165">FrontierScience</a> and <a href="https://arxiv.org/abs/2501.14249">Humanity's Last Exam</a>, because knowledge and reasoning remain a vital measure of scientific capability.</p>
-<p>Still, many real-world scientific tasks demand more than that. They require reading papers, querying databases, running experiments, coding and analysis. Now that models can do many of these things, benchmarks have evolved to reflect these workflows. <a href="https://blade-bench.github.io/">BLADE</a> tasks a model with a dataset and an open-ended task, and checks if the model takes similar analysis steps to a human scientist. <a href="https://arxiv.org/abs/2503.00096">BixBench</a> uses biological datasets, and grades models on whether their conclusions line up with scientists’. In <a href="https://arxiv.org/abs/2507.02083">SciGym</a>, the model is dropped into a simulated biology lab, where it has to design and run its own experiments to uncover a hidden mechanism.</p>
-<p>These benchmarks move us closer to measuring scientific capability, but they don't quite test whether a model can devise creative solutions to the messy, open-ended problems that define research. This is why we developed BioMysteryBench, a bioinformatics benchmark that tasks Claude with the analysis of real-world datasets, while tackling some of the challenges inherent in evaluating complex and noisy biological systems. We learned that Claude's scientific capabilities in biology are improving rapidly across generations, that current models perform on par with human experts, and that the latest generations solved many problems that a panel of human experts could not, sometimes using very different strategies.</p>
-<h2>Science is challenging, and so is evaluating it</h2>
-<p>Doctors have board exams and lawyers have the bar, but there’s no standardized test for becoming a scientist. The same problem shows up with AI. Despite how badly we want to use these models for science, no agentic science benchmark has become quite as canonical as <a href="https://arxiv.org/abs/2310.06770">SWE-bench</a> is for software engineering. We think that’s because scientific research, particularly biology, has several properties that make it especially hard to evaluate via a benchmark.</p>
-<h3>1. In biology, there are many different “right” ways to do something</h3>
-<p>If there were only one right way to answer a research question, PhD students would earn their degrees in a matter of months, corporate R&amp;D departments wouldn’t exist, and no science fair poster would need a “Methods” section. How a scientist tackles a problem depends on their skills and background, the resources available to them, and their research taste.</p>
-<p>Consider a seemingly straightforward question that has mystified metabolic researchers for years: why do some type 2 diabetics respond to the oral drug metformin while others do not? In order to answer this question, you could run a genome-wide association (GWAS) study on responders vs. non-responders and look for predictive genetic variants, or sequence the gut microbiomes of both groups, since metformin is partly metabolized by gut bacteria. Both are reasonable directions, and how you proceed will often just depend on expertise and resources.</p>
-<p><a href="https://arxiv.org/abs/2503.00096">BixBench</a> handles this well by grading the model on its conclusions rather than the method used to reach them. The tradeoff is that those conclusions were produced by an individual scientist who made a series of subjective choices along the way that may have shaped the answer itself. This, in turn, has its own pitfalls…</p>
-<h3>2. Individual research decisions are highly subjective and can lead to entirely different conclusions in noisy datasets</h3>
-<p>Even within a chosen research direction, individual decisions can be highly subjective: one scientist may approve of a decision, while another researcher may have serious objections. Just ask any frustrated author who’s gotten conflicting suggestions from a round of peer review! Making this all the more difficult is the fact that biological datasets are often noisy enough that small differences in research decisions can lead to entirely different conclusions about the data.</p>
-<p>In the decade-long search for metformin response predictors, slight differences in study design have led to entirely different conclusions about metformin response. A 2011 paper <a href="https://www.nature.com/articles/ng.735">reported a variant that predicts metformin response</a> that replicated in two cohorts, with a plausible mechanism involving AMPK activation. A year later, the Diabetes Prevention Program <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3425006/">tested the same variant in pre-diabetics and found nothing</a>. Finally, rather than spinning up their own study, a 2012 meta-analysis pooled five cohorts and once again decided <a href="https://pubmed.ncbi.nlm.nih.gov/22453232/">the 2011 paper's effect was real but more modest</a> than originally reported.</p>
-<p><a href="https://arxiv.org/abs/2507.02083">SciGym</a>'s clever way of handling such ambiguity is by choosing tasks with a well-defined answer. Because the underlying biological network is a simulator, there is, in fact, a ground-truth, and noise is controlled rather than inherited from a messy living system. However, it's unclear how closely performance in a simulated lab tracks performance on real data.</p>
-<h3>3. There are many biological questions that humans cannot answer yet</h3>
-<p>The research tasks where models could have the greatest impact are those that humans alone have yet to solve. And ultimately, those are precisely the tasks we’d like to be able to evaluate models on. What, for example, is the mechanism of action of metformin? Thirty years after its development, the field still is not certain of the primary target. Discovering it, or finding a homolog of metformin that is cheaper to synthesize and more stable, would be enormously consequential.</p>
-<p>Machine learning has long tackled problems humans perform poorly at, like sequence prediction and protein modeling, by leaning on experimental data instead of expert intuition. <a href="https://www.biorxiv.org/content/10.1101/2023.12.07.570727v1.full">ProteinGym</a> scores models on mutation fitness effects using Deep Mutational Scanning experiments as ground-truth, and the long-running <a href="https://predictioncenter.org/">CASP</a> competition evaluates protein folding against unpublished crystal structures. Both are grounded in experimental measurements no expert would trust themselves to reproduce. However, these benchmarks are built around a narrow set of tasks and don't capture the breadth of bioinformatics work we actually want to measure.</p>
-<h2>Benchmarking models on verifiable biological tasks with BioMysteryBench</h2>
-<p>Because no benchmark perfectly handles the three aforementioned challenges, we developed BioMysteryBench. BioMysteryBench uses messy, real-world bioinformatics data, without allowing the complexity and challenges inherent in this data to corrupt the quality of the evaluation.</p>
-<p>BioMysteryBench consists of 99 questions from various fields of bioinformatics, written by domain experts. Experts were instructed to gather a dataset, and create a question based on controlled, objective properties of the data, rather than unverifiable scientific conclusions. By deriving answers from an experimental or clinical finding, it was possible to develop questions without requiring they be human-solvable.</p>
-<p>Although these questions are created from verified ground truth, they still have the same flavor as tasks a research scientist would want to answer. Claude is tasked with each question and put in a container with a minimal set of canonical bioinformatics tools, the ability to install additional tools via pip and conda, and permissions to access canonical bioinformatics databases (such as NCBI and Ensembl) to download additional resources such as reference genomes.</p>
-<p>BioMysteryBench has a tetrad of unique properties that make it a particularly powerful benchmark for science, and tackle the challenges above:</p>
+<p><em>在本文中，Brianna</em>，<em>发现团队的一位研究员，分享一项近期生物信息学基准测试的结果。</em></p>
+<p>大语言模型刚能对话不久，人们就开始问它们与人类专家相比如何。模型能通过律师资格考试吗？能回答执业医师考题，或解奥数题吗？这类<em>基准</em>——为评估模型某项能力而设计、经人工审定的自足题目集——如今成了各 AI 开发者竞逐的赛场，被写进模型发布时的系统卡，并被<a href="https://huggingface.co/spaces/lmarena-ai/arena-leaderboard">众多</a> <a href="https://artificialanalysis.ai/">在线</a> <a href="https://epoch.ai/benchmarks">排行榜</a>追踪。</p>
+<p>抛开竞争不谈，基准帮我们回答一个重要问题：模型是否足够能干、足够可靠，可以支撑甚至产出专业级工作。科学家正<a href="https://www.anthropic.com/news/accelerating-scientific-research">用模型</a>为分析流程写代码、提出假设、从数据中得出结论，长远目标是<a href="https://darioamodei.com/essay/machines-of-loving-grace#1-biology-and-health">加快创新与发现</a>。但 AI 在科学上眼下究竟有多熟练？Claude 和其他模型进步得有多快？</p>
+<p>为回答这一点，研究界已构建多个基准。<a href="https://arxiv.org/abs/2406.01574">MMLU-Pro</a> 考察专家级知识与推理题。<a href="https://arxiv.org/abs/2311.12022">GPQA</a> 出生物、物理、化学的研究生级「搜不到答案」的题目。<a href="https://arxiv.org/abs/2407.10362">LAB-Bench</a> 考察生物学特有的知识工作——读文献、解读图表、推敲实验方案。尽管这些基准诞生于「聊天机器人」时代，却延续到了智能体与工具使用时代，并迎来更难的科研推理评测，如 <a href="https://arxiv.org/abs/2601.21165">FrontierScience</a> 和 <a href="https://arxiv.org/abs/2501.14249">Humanity's Last Exam</a>，因为知识与推理仍是科学能力的关键衡量维度。</p>
+<p>不过，许多真实科研任务要求的远不止这些。它们需要读论文、查数据库、跑实验、写代码和做分析。如今模型已能做其中不少事，基准也随之演进以反映这些工作流。<a href="https://blade-bench.github.io/">BLADE</a> 给模型一份数据集和一个开放式任务，检查它是否采取了与人类科学家相似的分析步骤。<a href="https://arxiv.org/abs/2503.00096">BixBench</a> 使用生物学数据集，按模型的结论是否与科学家一致来打分。在 <a href="https://arxiv.org/abs/2507.02083">SciGym</a> 中，模型被放进模拟生物实验室，必须自行设计并运行实验，才能揭示一个隐藏机制。</p>
+<p>这些基准让我们更接近衡量科学能力，但还不足以检验模型能否为定义科研的那些杂乱、开放式问题想出创造性解法。为此我们开发了 BioMysteryBench：一个让 Claude 分析真实世界数据集的生物信息学基准，同时应对评估复杂而嘈杂的生物系统所固有的若干挑战。我们发现，Claude 在生物学上的科学能力逐代快速提升，当前模型与人类专家表现相当，而最新一代解决了不少人类专家小组也解不出的问题，有时用的策略截然不同。</p>
+<h2>科学很难，评估科学同样很难</h2>
+<p>医生有专科委员会考试，律师有律师资格考，但成为科学家没有标准化考试。同样的问题也出现在 AI 上。尽管我们非常想把这些模型用于科学，却还没有哪个智能体式科学基准能像软件工程里的 <a href="https://arxiv.org/abs/2310.06770">SWE-bench</a> 那样成为公认标准。我们认为原因在于：科学研究、尤其是生物学，有几项特质让它格外难以用基准评估。</p>
+<h3>1. 在生物学里，「正确」的做法往往有很多种</h3>
+<p>如果回答一个研究问题只有一种正确方式，博士生几个月就能拿到学位，企业 R&amp;D 部门也就不存在了，科学展的海报更不需要「方法」部分。科学家如何切入问题，取决于他们的技能与背景、手头可用的资源，以及自己的研究品味。</p>
+<p>考虑一个看似简单、却困扰代谢研究者多年的问题：为什么有些 2 型糖尿病患者对口服药二甲双胍有反应，另一些却没有？要回答它，你可以对响应者与非响应者做全基因组关联（GWAS）研究、寻找有预测力的遗传变异；也可以测两组的肠道微生物组，因为二甲双胍部分由肠道细菌代谢。两条都是合理方向，最终走哪条往往只取决于专长和资源。</p>
+<p><a href="https://arxiv.org/abs/2503.00096">BixBench</a> 处理得不错：按结论给模型打分，而非按得出结论所用的方法。代价是，那些结论由某位科学家产出，他一路上做的一系列主观选择可能本身就塑造了答案。这又带来它自己的坑……</p>
+<h3>2. 个别研究决策高度主观，在嘈杂数据集里可能导向完全不同的结论</h3>
+<p>即便在选定的研究方向内，具体决策也可能高度主观：一位科学家认可的做法，另一位研究者可能强烈反对，随便问问任何被一轮同行评审给出相互矛盾意见而抓狂的作者就知道了！更难的是，生物数据集常常噪声大到研究决策上的细微差别就足以导出关于数据的完全不同结论。</p>
+<p>在长达十年寻找二甲双胍响应预测因子的过程中，研究设计上的轻微差异就导致了关于二甲双胍响应的全然不同结论。2011 年一篇论文<a href="https://www.nature.com/articles/ng.735">报道了一个可预测二甲双胍响应的变异</a>，在两个队列中得到重现，并有一个涉及 AMPK 激活的合理机制。一年后，糖尿病预防项目<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3425006/">在糖尿病前期人群中检验同一变异，却一无所获</a>。最后，2012 年的一项荟萃分析没有另起炉灶，而是合并五个队列，再次判定<a href="https://pubmed.ncbi.nlm.nih.gov/22453232/">2011 年论文的效应真实存在，但比最初报道的更温和</a>。</p>
+<p><a href="https://arxiv.org/abs/2507.02083">SciGym</a> 应付这类模糊性的巧思，是挑有明确答案的任务。因为底层生物网络是模拟器，确实存在真值，噪声是可控的，而不是从杂乱的生命系统里继承来的。但模拟实验室里的表现与真实数据上的表现能贴合到什么程度，尚不清楚。</p>
+<h3>3. 有许多生物学问题人类至今答不上来</h3>
+<p>模型可能产生最大影响的研究任务，恰恰是人类独自尚未解决的那些。而归根结底，这些正是我们希望能评估模型的任务。比如，二甲双胍的作用机制是什么？问世三十年后，学界仍不确定它的主要靶点。找到它，或找到一种更便宜、更稳定的二甲双胍同源物，影响将极为深远。</p>
+<p>机器学习长期以来靠实验数据而非专家直觉，攻克人类不擅长的题目，如序列预测与蛋白建模。<a href="https://www.biorxiv.org/content/10.1101/2023.12.07.570727v1.full">ProteinGym</a> 用深度突变扫描实验作为真值，为模型在突变适应度效应上打分；历史悠久的 <a href="https://predictioncenter.org/">CASP</a> 竞赛则用未公开的晶体结构评估蛋白折叠。两者都扎根于任何专家都不会自信能自行复现的实验测量。但这些基准围绕一组狭窄任务构建，无法涵盖我们真正想衡量的生物信息学工作的广度。</p>
+<h2>用 BioMysteryBench 在可验证的生物任务上给模型做基准</h2>
+<p>由于没有哪个基准能完美处理上述三项挑战，我们开发了 BioMysteryBench。它使用杂乱的真实世界生物信息学数据，同时不让这类数据固有的复杂性与难题损害评估质量。</p>
+<p>BioMysteryBench 由各生物信息学领域的领域专家撰写的 99 道题目构成。专家被要求收集一份数据集，并基于数据中可控、客观的属性出题，而非基于不可验证的科学结论。由于答案源自实验或临床发现，出题就不必以「人类可解」为前提。</p>
+<p>虽然这些题目由已验证的真值生成，却仍带着研究科学家想回答的任务那种味道。Claude 拿到每道题，被放进一个容器，里面配有一组最小化的常用生物信息学工具、通过 pip 和 conda 安装额外工具的能力，以及访问常用生物信息学数据库（如 NCBI 和 Ensembl）下载参考基因组等额外资源的权限。</p>
+<p>BioMysteryBench 有四项独特属性，使其成为尤其有力的科学基准，并直面上文那些挑战：</p>
 <ol>
-<li>**It is method-agnostic, allowing for research freedom and creativity. **Claude is given relatively unrestricted access to downloading tools and accessing databases, allowing Claude to choose diverse sets of strategies for solving a problem. Furthermore, the trajectories are graded on their final answer, rather than the path the model took to get there. This frees BioMysteryBench from the subjective choices of any single researcher—models are rewarded for arriving at the right biological conclusion, regardless of which analytical route they chose to take.</li>
-<li>**Questions have objective, ground truth answers. **Answers aren’t drawn from scientists’ conclusions (which suffer from the challenges above) but from controllable properties of the data, or orthogonally validated metadata. For example, “What organism does this crystal structure belong to?” has an objective answer, and “What viral species is the human patient infected with, based on the RNA-seq data?” is a metadata property of a sample that was validated by a PCR assay.</li>
-<li><strong>It allows for “superhuman” question generation.</strong> By sourcing problems derived from controllable properties of data, BioMysteryBench does not depend on humans being able to solve the problems. In particular, BioMysteryBench contains a handful of problems that—despite having objective, ground-truth solutions—humans found difficult or impossible to solve on their own.</li>
+<li>**它不预设方法，允许研究的自由与创造。 **Claude 在下载工具、访问数据库方面几乎不受限制，可以挑选多样的策略组合来解题。而且，评分针对轨迹的最终答案，而不是模型走到答案的路径。这让 BioMysteryBench 摆脱了任何单一研究者的主观选择，只要得出正确的生物学结论，无论走哪条分析路线都会得到奖励。</li>
+<li>**题目有客观的真值答案。 **答案不是取自科学家的结论（那会有上述种种问题），而是取自数据可控的属性，或经正交验证的元数据。例如「这个晶体结构属于哪种生物？」有客观答案；「根据 RNA-seq 数据，这位人类患者感染的是哪种病毒？」则是一份经 PCR 检测验证过的样本元数据属性。</li>
+<li>**它允许生成「超人类」题目。**由于题目源自数据的可控属性，BioMysteryBench 不依赖人类能否解题。特别是，它包含少量这样的题目：虽有客观真值解，人类却觉得独自解决很难或不可能。</li>
 </ol>
-<h2>Example questions</h2>
-<p>In developing this eval, questions were primarily derived from raw or minimally processed DNA or RNA sequencing data since this is where many biological processing pipelines begin (WGS, scRNA-seq, methylation, ChIP-seq, metagenomics, Hi-C), and also included several questions drawn from proteomics and metabolomics.</p>
-<p>Questions developers came up with included:</p>
+<h2>示例题目</h2>
+<p>开发这套评测时，题目主要取自原始或最少处理的 DNA 或 RNA 测序数据，因为许多生物处理流程都从这里起步（WGS、scRNA-seq、甲基化、ChIP-seq、宏基因组学、Hi-C），另外也纳入了几道来自蛋白质组学与代谢组学的题。</p>
+<p>开发者想出的题目包括：</p>
 <ul>
-<li><em>Which human organ is this cell type single-cell RNA-seq dataset derived from?</em></li>
-<li><em>What gene was knocked out in the experimental samples compared to the control samples based on RNA-seq data?</em></li>
-<li><em>From WGS sequences, what sample is the mother of sample X and what sample is the father?</em></li>
-<li><em>Which of the bigWig files are from ChIP samples and which are from input controls?</em></li>
-<li><em>Given H3K27ac ChIP-seq peaks from an unknown cell type, identify the cell type.</em></li>
+<li><em>这份细胞类型的单细胞 RNA-seq 数据集来自哪个人体器官？</em></li>
+<li><em>根据 RNA-seq 数据，实验样本相对对照样本敲除了哪个基因？</em></li>
+<li><em>由 WGS 序列判断，哪个样本是样本 X 的母亲，哪个是父亲？</em></li>
+<li><em>哪些 bigWig 文件来自 ChIP 样本，哪些来自 input 对照？</em></li>
+<li><em>给定未知细胞类型的 H3K27ac ChIP-seq 峰，鉴定该细胞类型。</em></li>
 </ul>
-<p>To minimize inherently unsolvable questions while still leaving room for those that might be AI-solvable, we required each question author to submit a validation notebook demonstrating that the signal does, in fact, exist in the data (even if finding it from scratch might be difficult). Think of this as the high-school algebra principle: verifying an answer is much easier than deriving one.</p>
-<h2>Human baselining</h2>
-<h3>Human-solvable</h3>
-<p>For each question, we tasked up to five domain experts to answer the question from scratch. Once a question was answered correctly by at least one human, we considered it human-solvable. BioMysteryBench contained 76 such tasks.</p>
-<p><img src="../media/974b35c73183.webp" alt="Accuracy averaged over 5 trials per 76 human-solvable problems. Error bars computed by bootstrap sampling within problems." /></p>
-<p><em>Fig 1：Accuracy averaged over 5 trials per 76 human-solvable problems. Error bars computed by bootstrap sampling within problems.</em></p>
-<p>Sometimes Claude mirrored human strategies. Perhaps humans have landed on a near-optimal approach, or because the method is well-represented in pretraining data.</p>
-<p><strong>Example 1</strong></p>
-<p><img src="../media/4d497d87c4ed.webp" alt="Example 1" /></p>
-<p><strong>Example 2</strong></p>
-<p><img src="../media/9e20e0043a48.webp" alt="Example 2" /></p>
-<p>Other times, Claude took a completely different route, illustrating there is no strictly correct way to solve these problems and that models may have genuine preferences that diverge from ours.</p>
-<p><strong>Example 1</strong></p>
-<p><img src="../media/11626e62fdf2.webp" alt="Example 1" /></p>
-<p><strong>Example 2</strong></p>
-<p><img src="../media/f54629802ced.webp" alt="Example 2" /></p>
-<p>The examples above showcase a particularly interesting strategy: whereas our human experts used algorithms or databases to identify and annotate properties of a dataset, Claude intuitively recognizes certain patterns or sequences. Admittedly, such clever abstraction is not entirely unique to AI—the first eukaryotic promoter, for example, was discovered when a scientist noticed the sequence “TATA” appearing over and over in sequences upstream of genes. <em>Intuition</em> like this has been difficult to build into traditional biology machine learning models, but LLMs might be able to turn up patterns like this at unprecedented scale.</p>
-<h3>Human-difficult</h3>
-<p>That left us with a set of questions that could not be solved by our panel of experts. This could mean (1) the question was malformed or broken, (2) the question is inherently unsolvable (e.g.,the signal isn’t in the data), or (3) the question is theoretically solvable but humans lack the knowledge required to solve it. After QC’ing with benchmarkers and additional experts, we removed 4 questions that were due to (1), leaving 23 human-difficult questions.</p>
-<p><img src="../media/ae8bdf4553b7.webp" alt="Accuracy over the set of problems humans were not able to solve, averaged across 5 episodes per problem. Error bars computed by bootstrap sampling within problems." /></p>
-<p><em>Fig 2：Accuracy over the set of problems humans were not able to solve, averaged across 5 episodes per problem. Error bars computed by bootstrap sampling within problems.</em></p>
-<p>Interestingly, Claude Sonnet 4.6 and more capable models were able to solve significant fractions of human-difficult problems, with Claude Mythos Preview topping out at a 30% solve rate. So what exactly is Claude doing that humans aren’t?</p>
-<h2>Claude’s strategies</h2>
-<p>Analyzing transcripts from Opus 4.6, we identified two primary strategies used by Claude compared to humans: one is fairly AI-specific: Claude’s vast underlying knowledge base contains information about structural biology, molecular profiles, and meta-analysis from hundreds of thousands of papers. The other strategy is something we human scientists could learn from: when Claude is uncertain about an answer, it layers multiple methods and combines different lines of evidence to arrive at a conclusion.</p>
-<h3>Know-it-all</h3>
-<p>In some of the human-difficult tasks, Opus’s vast underlying knowledge base helped it solve the problem. Tasks that would require a human expert to run a meta-analysis or stitch together databases, Opus solved directly by combining its internal knowledge of mechanisms and ontologies with live analysis. Often, this allowed Claude to solve human-unsolvable tasks! Here are a few examples:</p>
-<p><strong>Example 1</strong></p>
-<p><img src="../media/75a4e5a14871.webp" alt="Example 1" /></p>
-<p><strong>Example 2</strong></p>
-<p><img src="../media/2fa5566fb037.webp" alt="Example 2" /></p>
-<p><strong>Example 3</strong></p>
-<p><img src="../media/d03a16497044.webp" alt="Example 3" /></p>
-<p>Even though prior knowledge seemed overwhelmingly helpful to Claude, we saw one interesting case (in the human-solvable set) where this became its downfall:</p>
-<p><strong>Example 4</strong></p>
-<p><img src="../media/2b051d24bdea.webp" alt="Example 4" /></p>
-<h3>Knowing when you don’t know</h3>
-<p>When Opus 4.6 was not confident about an answer, it often tried multiple different ways of solving the problem and chose the answer that multiple approaches converged on.</p>
-<p><strong>Example 1</strong></p>
-<p><img src="../media/2f409f744bf7.webp" alt="Example 1" /></p>
-<p><strong>Example 2</strong></p>
-<p><img src="../media/a887386b34b5.webp" alt="Example 2" /></p>
-<p><strong>Example 3</strong></p>
-<p><img src="../media/4017222ed25c.webp" alt="Example 3" /></p>
-<p>Like many of the benchmarks we've discussed, BioMysteryBench has its own limitation: for tasks that neither humans nor models have solved, we can never be fully certain whether they're impossible or just extraordinarily difficult. The validation notebooks help ensure the signal is there and the data is well-formed, but they do not guarantee a model or human can find the answer from scratch. So we ask both our models and our human benchmarkers not to be too frustrated if, a year from now, no one has solved the human-difficult set. That uncertainty is also part of what makes the benchmark exciting: a more scientifically capable model might be the first to crack a problem that no human or model has solved before.</p>
-<h2>Claude’s take on AI for science</h2>
-<p>Claude showed solid improvement across generations and did well enough at both the human-solvable and human-difficult tasks that we thought it would be interesting to let Claude Mythos Preview conduct some of its own scientific analysis. Here are a couple of additional insights about its predecessor Claude’s performance on BioMysteryBench:</p>
+<p>为了尽量减少本质上无解的题目，同时给「或许 AI 可解」留有余地，我们要求每位出题者提交一份验证 notebook，证明信号确实存在于数据中（即便从零把它找出来可能很难）。可以把它想成高中代数里的道理：验证一个答案远比推导出它容易。</p>
+<h2>人类基线</h2>
+<h3>人类可解</h3>
+<p>对每道题，我们请最多五位领域专家从零作答。只要至少一位人类答对，就视为该题人类可解。BioMysteryBench 含 76 道此类任务。</p>
+<p><img src="../media/974b35c73183.webp" alt="76 道人类可解题目、每题 5 次试验的平均准确率。误差棒由题内自助抽样计算。" /></p>
+<p><em>Fig 1：76 道人类可解题目、每题 5 次试验的平均准确率。误差棒由题内自助抽样计算。</em></p>
+<p>有时 Claude 复现了人类的策略。或许人类已经找到了接近最优的做法，也或许这类方法在预训练数据里出现得足够多。</p>
+<p><strong>示例 1</strong></p>
+<p><img src="../media/4d497d87c4ed.webp" alt="示例 1" /></p>
+<p><strong>示例 2</strong></p>
+<p><img src="../media/9e20e0043a48.webp" alt="示例 2" /></p>
+<p>另一些时候，Claude 走了完全不同的路线，说明解这些题并不存在严格唯一正确的做法，模型也可能有与我们不同的真实偏好。</p>
+<p><strong>示例 1</strong></p>
+<p><img src="../media/11626e62fdf2.webp" alt="示例 1" /></p>
+<p><strong>示例 2</strong></p>
+<p><img src="../media/f54629802ced.webp" alt="示例 2" /></p>
+<p>上面的例子展示了一种格外有意思的策略：人类专家用算法或数据库去识别和标注数据集的属性，Claude 则凭直觉认出某些模式或序列。平心而论，这种巧妙的抽象并非 AI 独有，第一个真核生物启动子，就是一位科学家注意到基因上游序列里反复出现「TATA」而发现的。<em>直觉</em>这样的东西一直很难内建到传统生物学机器学习模型里，但 LLM 或许能以前所未有的规模把这类模式翻出来。</p>
+<h3>人类难解</h3>
+<p>剩下一组题目是我们的专家小组没能解出的。这可能意味着 (1) 题目出得有毛病或坏了，(2) 题目本质上无解（例如信号根本不在数据里），或 (3) 题目理论上可解，但人类缺少解题所需的知识。与基准测试者及额外专家做完质控后，我们剔除了属于 (1) 的 4 道题，留下 23 道人类难解题。</p>
+<p><img src="../media/ae8bdf4553b7.webp" alt="人类未能解出的题目集上的准确率，每题 5 次运行的平均。误差棒由题内自助抽样计算。" /></p>
+<p><em>Fig 2：人类未能解出的题目集上的准确率，每题 5 次运行的平均。误差棒由题内自助抽样计算。</em></p>
+<p>有意思的是，Claude Sonnet 4.6 及更强的模型能解出人类难解题中相当可观的比例，其中 Claude Mythos Preview 以 30% 的解题率居首。那么 Claude 究竟做了什么人类没做到的事？</p>
+<h2>Claude 的策略</h2>
+<p>分析 Opus 4.6 的轨迹，我们识别出 Claude 相对人类使用的两种主要策略：一种相当「AI 特有」，Claude 庞大的底层知识库装着数十万篇论文里的结构生物学、分子图谱与荟萃分析信息；另一种则值得我们人类科学家学习：当 Claude 对某个答案没把握时，它会叠用多种方法、把不同线索汇到一起再下结论。</p>
+<h3>无所不知</h3>
+<p>在部分人类难解任务里，Opus 庞大的底层知识库帮它解了题。人类专家得跑荟萃分析或拼接数据库才能做的任务，Opus 直接把内部关于机制与本体论的知识同实时分析结合起来就完成了。这常让 Claude 解出人类解不出的任务！以下是几个例子：</p>
+<p><strong>示例 1</strong></p>
+<p><img src="../media/75a4e5a14871.webp" alt="示例 1" /></p>
+<p><strong>示例 2</strong></p>
+<p><img src="../media/2fa5566fb037.webp" alt="示例 2" /></p>
+<p><strong>示例 3</strong></p>
+<p><img src="../media/d03a16497044.webp" alt="示例 3" /></p>
+<p>尽管先验知识看起来对 Claude 压倒性地有利，我们却在人类可解集里看到一个有意思的反例，它恰恰栽在这上面：</p>
+<p><strong>示例 4</strong></p>
+<p><img src="../media/2b051d24bdea.webp" alt="示例 4" /></p>
+<h3>知道自己何时不知道</h3>
+<p>当 Opus 4.6 对某个答案没信心时，它常尝试多种不同的解题方式，并选择多种路径共同收敛到的那个答案。</p>
+<p><strong>示例 1</strong></p>
+<p><img src="../media/2f409f744bf7.webp" alt="示例 1" /></p>
+<p><strong>示例 2</strong></p>
+<p><img src="../media/a887386b34b5.webp" alt="示例 2" /></p>
+<p><strong>示例 3</strong></p>
+<p><img src="../media/4017222ed25c.webp" alt="示例 3" /></p>
+<p>和讨论过的许多基准一样，BioMysteryBench 也有自身局限：对人和模型都没解出的任务，我们永远无法完全确定它们是不可能，还是只是极其困难。验证 notebook 有助于确保信号存在、数据格式良好，却不保证模型或人类能从零找到答案。所以我们请模型和人类基准测试者都别太沮丧，万一一年后仍没人解出人类难解集。这种不确定性也正是这套基准令人兴奋之处：一个科学能力更强的模型，或许会成为首个攻破某道人类与模型都未解过难题的角色。</p>
+<h2>Claude 对「AI 用于科学」的看法</h2>
+<p>Claude 逐代稳步提升，在人类可解与人类难解两类任务上都做得足够好，于是我们觉得不妨让 Claude Mythos Preview 自己做一点科学分析。以下是关于其前代 Claude 在 BioMysteryBench 上表现的几点额外洞见：</p>
 <pre><code>The headline accuracy numbers tell you how often each model gets the right answer, but not how it gets there. I wanted to know whether a correct answer on a hard problem means the same thing as a correct answer on a solvable one. Since every problem was attempted five times, I could look at per-problem solve counts: if a model solves something 5/5 it has a reliable method; if it solves it 1/5 it probably got lucky on a reasoning path it can't consistently find again. So I broke each model's solved problems down by solve count (0/5 through 5/5) on the two sets side by side.
 </code></pre>
-<p><img src="../media/47e0ed1394a9.webp" alt="Per-problem solve consistency on BioMysteryBench. Each model attempted every problem five times; bars show the share of problems solved 0, 1, 2, 3, 4, or 5 times out of 5. On the human-solvable set (left), all three models are strongly bimodal—problems are almost always solved either every time or never. On the human-difficult set (right), the middle of the distribution fills in: a much larger fraction of each model's correct answers come from problems it solves only once or twice in five tries, indicating that difficult-set wins are often lucky reasoning paths rather than reliably reproducible solutions." /></p>
-<p><em>Fig 3：Per-problem solve consistency on BioMysteryBench. Each model attempted every problem five times; bars show the share of problems solved 0, 1, 2, 3, 4, or 5 times out of 5. On the human-solvable set (left), all three models are strongly bimodal—problems are almost always solved either every time or never. On the human-difficult set (right), the middle of the distribution fills in: a much larger fraction of each model's correct answers come from problems it solves only once or twice in five tries, indicating that difficult-set wins are often lucky reasoning paths rather than reliably reproducible solutions.</em></p>
+<p><img src="../media/47e0ed1394a9.webp" alt="BioMysteryBench 上逐题解题一致性。每个模型对每道题尝试五次；柱子显示 5 次中解出 0、1、2、3、4、5 次的题目占比。在人类可解集（左）上，三个模型都呈强烈双峰，题目几乎总是要么次次解出，要么一次都解不出。在人类难解集（右）上，分布中间被填了起来：每个模型正确答案里有更大一部分来自五次里只解出一两次的题目，说明难解集上的获胜往往是幸运的推理路径，而非可靠可复现的解法。" /></p>
+<p><em>Fig 3：BioMysteryBench 上逐题解题一致性。每个模型对每道题尝试五次；柱子显示 5 次中解出 0、1、2、3、4、5 次的题目占比。在人类可解集（左）上，三个模型都呈强烈双峰，题目几乎总是要么次次解出，要么一次都解不出。在人类难解集（右）上，分布中间被填了起来：每个模型正确答案里有更大一部分来自五次里只解出一两次的题目，说明难解集上的获胜往往是幸运的推理路径，而非可靠可复现的解法。</em></p>
 <pre><code>$6a
 </code></pre>
-<p>We thought Claude Mythos Preview’s analysis held up and dove deeper into reliability, which is an important metric to measure model performance on. However, it also felt a little…boring? It added some nuance to the performance analysis we showed above, but did not fundamentally tackle a new question. Despite this, it seems like the models are starting to develop the seeds of research taste (even if they have a ways to go before producing deep insight).</p>
-<h2>Continuing to benchmark AI for science</h2>
-<p>BioMysteryBench is an encouraging measure of scientific capability. The most recent generations of Claude solve the majority of human-solvable problems reliably, and on a meaningful fraction of human-difficult tasks, it outperforms panels of five domain experts. Models are improving across generations, and are no longer merely keeping up with trained scientists on bioinformatics problems; on some tasks, they’re ahead.</p>
-<p>We’re also delighted to see convergent work in this space: While finalizing this post, Genentech and Roche released <a href="https://www.biorxiv.org/content/10.64898/2026.04.06.716850v1">CompBioBench</a>. Their benchmark consists of 100 computational biology tasks “based on synthetic/augmented data and metadata scrambling/scrubbing of real datasets to create challenging problems with a single ground-truth answer that require multi-step reasoning, tool use, bespoke code, and interaction with real-world external resources.” Sound familiar? Their results echo those of BioMysteryBench, too: Claude Opus 4.6 reaches 81% overall and 69% on their hardest questions, reinforcing that frontier models are now genuinely useful collaborators for bioinformatics research.</p>
-<p>We’re eager to build even longer-horizon, real-world tasks that push model research capabilities, and to hear creative ideas from others. Send us your interesting benchmarks, innovative uses of AI for science, and interactions with AI that prompted you to rethink what could be possible in your field at scienceblog@anthropic.com.</p>
-<p>If you are interested in understanding how models perform on difficult verifiable computational biology tasks, you can <a href="https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview">access BioMysteryBench here</a> and visit <a href="http://claude.com/lifesciences">claude.com/lifesciences</a> to learn more.</p>
+<p>我们认为 Claude Mythos Preview 的分析站得住脚，并进一步深挖了可靠性，这是衡量模型表现的重要指标。可它读起来也有点……无聊？它为我们上面展示的性能分析添了些细微差别，却没有从根本上触及一个新问题。尽管如此，模型似乎已开始萌生研究品味的种子（哪怕要产出深刻洞见还有不短的路要走）。</p>
+<h2>继续为「AI 用于科学」做基准</h2>
+<p>BioMysteryBench 是对科学能力的一个令人鼓舞的度量。最新几代 Claude 能可靠解出大多数人类可解问题，并在相当比例的人类难解任务上胜过五人领域专家小组。模型逐代进步，在生物信息学问题上已不再只是跟住训练有素的科学家；在某些任务上，它们已经领先。</p>
+<p>我们也很高兴看到这一领域出现趋同的工作：就在本文定稿期间，Genentech 与 Roche 发布了 <a href="https://www.biorxiv.org/content/10.64898/2026.04.06.716850v1">CompBioBench</a>。他们的基准由 100 个计算生物学任务构成，「基于对真实数据集的合成/增强数据以及元数据打乱/擦除，构造出具有单一真值答案、需要多步推理、工具使用、定制代码，并与真实世界外部资源交互的难题」。听着耳熟吗？他们的结果也与 BioMysteryBench 相互呼应：Claude Opus 4.6 总体达到 81%，在其最难题目上达到 69%，进一步印证前沿模型如今已是生物信息学研究中真正有用的协作者。</p>
+<p>我们热切希望构建时间跨度更长、更贴近真实世界、能进一步压榨模型研究能力的任务，也乐于听到别人提出的创意。把你觉得有意思的基准、AI 用于科学的创新用法，以及那些让你重新思考本领域可能性的 AI 交互，发到 scienceblog@anthropic.com。</p>
+<p>如果你有兴趣了解模型在困难的可验证计算生物学任务上的表现，可以<a href="https://huggingface.co/datasets/Anthropic/BioMysteryBench-preview">在此获取 BioMysteryBench</a>，并访问 <a href="http://claude.com/lifesciences">claude.com/lifesciences</a> 了解更多。</p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>
 </main>
