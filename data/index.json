@@ -676,8 +676,8 @@
  {
   "key": "research_attack_surface_reduction",
   "slug": "attack-surface-reduction",
-  "title": "Using Claude to reduce the attack surface of code",
-  "summary": "Automated attack surface analysis and reduction can meaningfully improve the security of deployed software in the near term. In this post, we preview data we’ve collected from applying attack surface reduction techniques to large open-source codebases using Claude.",
+  "title": "用 Claude 缩减代码的攻击面",
+  "summary": "自动化的攻击面分析与缩减，能在近期切实提升已部署软件的安全性。本文预览我们用 Claude 对大型开源代码库应用攻击面缩减技术所收集到的数据。",
   "title_en": "Using Claude to reduce the attack surface of code",
   "summary_en": "Automated attack surface analysis and reduction can meaningfully improve the security of deployed software in the near term. In this post, we preview data we’ve collected from applying attack surface reduction techniques to large open-source codebases using Claude.",
   "categories": [
@@ -689,8 +689,8 @@
   "md": "articles/frontier-red-team/attack-surface-reduction.md",
   "md_en": "articles_en/frontier-red-team/attack-surface-reduction.md",
   "hero": null,
-  "readingTime": 27,
-  "words": 13353,
+  "readingTime": 9,
+  "words": 4306,
   "readingTime_en": 9,
   "words_en": 2049
  },
@@ -2252,8 +2252,8 @@
  {
   "key": "research_engineering_challenges_interpretability",
   "slug": "engineering-challenges-interpretability",
-  "title": "The engineering challenges of scaling interpretability",
-  "summary": "Our researchers reflect on the close relationship between scientific and engineering progress, and discuss the technical challenges they encountered in scaling our interpretability research to much larger AI models.",
+  "title": "扩展可解释性研究时遇到的工程挑战",
+  "summary": "我们的研究者回顾科学进展与工程进展之间的紧密关系，并讨论在把可解释性研究扩展到规模大得多的 AI 模型时所遇到的技术挑战。",
   "title_en": "The engineering challenges of scaling interpretability",
   "summary_en": "Our researchers reflect on the close relationship between scientific and engineering progress, and discuss the technical challenges they encountered in scaling our interpretability research to much larger AI models.",
   "categories": [
@@ -2265,8 +2265,8 @@
   "md": "articles/interpretability/engineering-challenges-interpretability.md",
   "md_en": "articles_en/interpretability/engineering-challenges-interpretability.md",
   "hero": null,
-  "readingTime": 22,
-  "words": 11003,
+  "readingTime": 8,
+  "words": 4047,
   "readingTime_en": 8,
   "words_en": 1660
  },
@@ -2904,8 +2904,8 @@
  {
   "key": "research_infrastructure_noise",
   "slug": "infrastructure-noise",
-  "title": "Quantifying infrastructure noise in agentic coding evals",
-  "summary": "Agentic coding benchmarks are often treated as precise measurements of relative model capability. However, we’ve found that infrastructure configuration alone can produce meaningful differences in the scores.",
+  "title": "量化智能体编程评测中的基础设施噪声",
+  "summary": "智能体编程基准常被当作对模型相对能力的精确测量。但我们发现，仅基础设施配置本身就能造成分数上有意义的差异。",
   "title_en": "Quantifying infrastructure noise in agentic coding evals",
   "summary_en": "Agentic coding benchmarks are often treated as precise measurements of relative model capability. However, we’ve found that infrastructure configuration alone can produce meaningful differences in the scores.",
   "categories": [
@@ -2917,8 +2917,8 @@
   "md": "articles/engineering/infrastructure-noise.md",
   "md_en": "articles_en/engineering/infrastructure-noise.md",
   "hero": null,
-  "readingTime": 23,
-  "words": 11699,
+  "readingTime": 8,
+  "words": 3888,
   "readingTime_en": 8,
   "words_en": 1741
  },
@@ -4851,7 +4851,7 @@
   "md_en": "articles_en/societal-impacts/your-thoughts-on-ai.md",
   "hero": null,
   "readingTime": 21,
-  "words": 10297,
+  "words": 10298,
   "readingTime_en": 7,
   "words_en": 1534
  },

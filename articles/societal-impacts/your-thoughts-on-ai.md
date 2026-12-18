@@ -32,7 +32,7 @@ AI and Anthropic have changed a lot since then. AI has improved, more people use
 
 We’ve written a FAQ so you can make an informed decision about whether to make your interview public and what to share. You can choose to [participate here](https://claude.ai/anthropic-interviewer/your-thoughts-on-ai?from=blog).
 
-## FAQ
+## 常见问题
 
 ### What’s the interview about?
 

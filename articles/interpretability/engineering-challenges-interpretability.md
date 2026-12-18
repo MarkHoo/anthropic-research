@@ -1,5 +1,5 @@
 ---
-title: "The engineering challenges of scaling interpretability"
+title: "扩展可解释性研究时遇到的工程挑战"
 lang: zh
 source: "https://www.anthropic.com/research/engineering-challenges-interpretability"
 published: 2024-06-13
@@ -8,70 +8,70 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Research programs", "Claude Sonnet"]
 ---
 
-# The engineering challenges of scaling interpretability
+# 扩展可解释性研究时遇到的工程挑战
 
 > 发布时间：2024-06-13 ｜ 分类：可解释性
 
-**摘要：** Our researchers reflect on the close relationship between scientific and engineering progress, and discuss the technical challenges they encountered in scaling our interpretability research to much larger AI models.
+**摘要：** 我们的研究者回顾科学进展与工程进展之间的紧密关系，并讨论在把可解释性研究扩展到规模大得多的 AI 模型时所遇到的技术挑战。
 
 > 原文：[https://www.anthropic.com/research/engineering-challenges-interpretability](https://www.anthropic.com/research/engineering-challenges-interpretability)
 
-*In this post, and in the above roundtable video, our researchers reflect on the close relationship between scientific and engineering progress, and discuss the technical challenges they encountered in scaling our interpretability research to much larger AI models.*
+*在本文中以及上面的圆桌视频里，我们的研究者回顾科学进展与工程进展之间的紧密关系，并讨论在把可解释性研究扩展到规模大得多的 AI 模型时所遇到的技术挑战。*
 
-Last October, the Anthropic Interpretability team published [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features), a paper applying the technique of dictionary learning to a small transformer model. In May this year, we published [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/), where we applied the same technique to a model several orders of magnitude larger. We found tens of millions of “features”—combinations of neurons that relate to semantic concepts—in Claude 3 Sonnet, representing an important step forward in understanding the inner workings of AI models.
+去年 10 月，Anthropic 可解释性团队发表了 [《迈向单义性》](https://transformer-circuits.pub/2023/monosemantic-features)，把字典学习技术应用于一个小型 transformer 模型。今年 5 月，我们又发表了[《扩展单义性》](https://transformer-circuits.pub/2024/scaling-monosemanticity/)，把同一技术用在大了好几个数量级的模型上。我们在 Claude 3 Sonnet 中找到了数千万个「特征」——与语义概念相关的神经元组合——这代表着在理解 AI 模型内部运作方式上迈出了重要一步。
 
-To continue making this progress, we need more engineers.
+要延续这一进展，我们需要更多工程师。
 
-This might seem surprising if you've only read our early papers (for example [Frameworks](https://transformer-circuits.pub/2021/framework/index.html) and [Toy Models of Superposition](https://transformer-circuits.pub/2022/toy_model/index.html)), which required relatively little engineering. But reading the newer research should make clear the scale of the engineering challenge we face.
+如果你只读过我们的早期论文（例如[《框架》](https://transformer-circuits.pub/2021/framework/index.html)和[《叠加的玩具模型》](https://transformer-circuits.pub/2022/toy_model/index.html)），这或许显得意外，那些工作对工程的要求相对很少。但读一读较新的研究，就该明白我们面对的工程挑战有多大。
 
-Below, we share two examples of the technical engineering questions that were involved in our latest research. These illustrate the kinds of problems our engineers are tackling right now, and help explain why we think engineering will be one of the major bottlenecks to progress in AI interpretability—and ultimately, AI safety—research.
+下面分享两个例子，说明最新研究里涉及的技术工程问题。它们展示了我们的工程师当下正在处理哪类问题，也有助于解释为什么我们认为工程将成为 AI 可解释性研究——乃至最终的 AI 安全研究——进展的主要瓶颈之一。
 
-If you're an engineer, this post is aimed at you. If you’re inspired by the examples of engineering problems discussed below, we strongly encourage you to apply for our [Research Engineer role](https://boards.greenhouse.io/anthropic/jobs/4020305008).
+如果你是工程师，这篇文章就是写给你的。若下文讨论的工程问题让你跃跃欲试，我们强烈鼓励你申请我们的[研究工程师岗位](https://boards.greenhouse.io/anthropic/jobs/4020305008)。
 
-## Engineering Problem 1: Distributed Shuffle
+## 工程问题一：分布式洗牌
 
-Our Sparse Autoencoders—the tools we use to investigate “features”—are trained on the activations of transformers, and those activations need to be shuffled to stop them from learning spurious, order-dependent patterns. When we first started training sparse autoencoders, we could fit our training data on a single GPU and trivially shuffle it. But eventually, we wanted to scale beyond what could fit in memory (imagine starting with the easy task of shuffling a deck of cards, but then scaling it up to shuffling entire warehouses full of cards — it’s a much more difficult problem).
+我们的稀疏自编码器——用来研究「特征」的工具——在 transformer 的激活值上训练，而这些激活值需要被打乱，以免模型学到虚假的、依赖顺序的模式。刚开始训练稀疏自编码器时，训练数据能装进单块 GPU，洗牌轻而易举。但最终我们想扩到内存装不下的规模（想象一下：起初只是洗一副牌这种简单任务，后来要扩到洗整整几仓库的牌——这就难多了）。
 
-At this point, we could have implemented a distributed shuffle that scaled to petabytes. Instead, we decided on an approach we could implement quickly, but which didn't scale as well. We split our shuffle into *K* jobs where each job was responsible for 1/*K* of the shuffled output data. We generated a permutation, had each job do a streaming read of all of the training data, and then had it write out its share of the output. This allowed us to scale further, but the downside was obvious: each job had to read all of the training data. This first took hours, and later took days. By the time we were working on [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features/index.html), we had 100TB of training data (100 billion data points, each being 1KB) and shuffling had become a major headache.
+走到这一步时，我们本可以实现一套能扩展到 PB 级的分布式洗牌；但我们选了一个能很快落地、扩展性却没那么好的办法。我们把洗牌拆成 *K* 个作业，每个作业负责打乱后输出数据的 1/*K*。我们生成一个排列，让每个作业以流式方式读完全部训练数据，再写出自己那一份输出。这让我们得以进一步扩展，但缺点也很明显：每个作业都得读全部训练数据。起初耗时数小时，后来变成数天。到做[《迈向单义性》](https://transformer-circuits.pub/2023/monosemantic-features/index.html)时，我们已有 100TB 训练数据（1000 亿个数据点，每个 1KB），洗牌成了极头疼的事。
 
-Performing a distributed shuffle that scales isn’t a novel or cutting-edge problem. But it was just one of many engineering problems we had to solve quickly to make scientific progress.
+实现一个可扩展的分布式洗牌，既不算新颖也不算前沿问题。但它只是我们为推进科学进展而必须快速解决的众多工程问题之一。
 
-In this case, we found a [helpful blog post](https://blog.janestreet.com/how-to-shuffle-a-big-dataset/) and extended the approach to many passes. For one pass, we have* N* jobs. Each job reads 1/*N* of the dataset, shuffles it, and writes out the data in K files each with 1/*NK* of the data. The contents of the first file written from each job represent the first 1/*K* of the final shuffled data, but it still needs to be shuffled. It’s the same for the second file, and so on. In one pass, we have reduced one shuffle of all the data to *N* shuffles, each *K* times smaller. Now, if the shuffles fit in memory on a single machine, we can shuffle it and we’re done. If they don’t fit, we can just run another pass.
+这一次，我们找到一篇[很有帮助的博客文章](https://blog.janestreet.com/how-to-shuffle-a-big-dataset/)，并把其中的办法扩展到多轮处理。单轮里，我们有* N* 个作业：每个作业读取数据集的 1/*N*，将其打乱，再写成 K 个文件，每个文件含 1/*NK* 的数据。每个作业写出的第一个文件，其内容合起来构成最终打乱数据的前 1/*K*，但仍需再打乱；第二个文件同理，依此类推。一轮下来，我们把「对全部数据洗一次」化归为 *N* 次洗牌，每次规模小 *K* 倍。现在，如果这些洗牌能装进单机内存，洗完就收工；装不下，就再跑一轮。
 
-Let’s say each job can keep 100GB of data in memory, and we write one hundred 1GB files. Each pass reduces the size of the shuffles needed by 100 times. One pass can shuffle 100GB of data, two passes can shuffle 10TB, three passes 1PB, four passes 100PB, and so on.
+假设每个作业能在内存中保留 100GB 数据，我们写出一百个 1GB 文件，那么每一轮把所需洗牌的规模缩小 100 倍：一轮能洗 100GB，两轮 10TB，三轮 1PB，四轮 100PB，以此类推。
 
-Since we implemented this approach, we’ve stopped thinking about shuffling. Now it’s something that happens quickly, without issues. There are certainly better approaches and faster implementations than ours. But this approach solves our bottleneck, and frees us up to tackle the next problem.
+自从实现了这套办法，我们就不再为洗牌操心了。如今它跑得很快、不出问题。比我们更好的办法、更快的实现肯定存在，但这一套解决了我们的瓶颈，让我们腾出手去对付下一个问题。
 
-## Engineering Problem 2: Feature Visualization Pipeline
+## 工程问题二：特征可视化流水线
 
-Another engineering challenge has been generating the underlying data for our feature visualizations, which allow users to see specific tokens that are most strongly activated as part of individual features, along with other information ([see the Feature Browser from the Towards Monosemanticity paper at this link](https://transformer-circuits.pub/2023/monosemantic-features/vis/a1.html)).
+另一个工程挑战是为特征可视化生成底层数据，它让用户看到在单个特征中激活最强的那些具体 token，以及其他信息（[见《迈向单义性》论文的特征浏览器](https://transformer-circuits.pub/2023/monosemantic-features/vis/a1.html)）。
 
-For each feature, we want to find a variety of dataset examples that activate it to different levels, exploring its full distribution. Doing this efficiently for millions of features is an interesting distributed systems problem. Originally, all of this ran in a single job – but we quickly scaled beyond that. Below is a sketch of our current approach.
+对每个特征，我们都想找出一组数据集样例，让它被激活到不同程度，以探查它的完整分布。对数百万个特征高效地做这件事，是个有意思的分布式系统问题。最初这一切跑在单个作业里，但我们很快就超出了那个规模。下面是当前做法的一个梗概。
 
-Our dataset for visualization is 100M tokens, and we need to handle millions of features. First we “shard” over the dataset and features, splitting them into many different parts. Each job iterates over its slice of the dataset and, for its slice of features, keeps track of the *K* highest activating tokens for each feature and 10**K* random tokens that activate the feature (we have already cached the transformer activations in s3, so we don’t need to recompute them).
+用于可视化的数据集有 1 亿个 token，我们要处理数百万个特征。首先按数据集和特征做「分片」，把它们切成许多不同部分。每个作业遍历自己那份数据集切片，并针对自己那份特征切片，记录每个特征激活最强的 *K* 个 token，以及 10**K* 个激活该特征的随机 token（transformer 的激活值我们已缓存在 s3 里，不必重新计算）。
 
-Next, we shard over the features and aggregate the results from the previous pass. This gives us the highest-activating tokens for each feature across the entire dataset, as well as a random set of tokens that activate the feature. These are the examples we’ll show in the feature visualization.
+接着按特征分片，汇总上一轮的结果。这给出每个特征在整个数据集上激活最强的 token，以及一组激活该特征的随机 token。这些就是我们要在特征可视化里展示的样例。
 
-For each of these examples, we need to calculate how the feature fires on surrounding tokens. Our first approach sharded over features. Each job loads the transformer activations for the examples of the features for which it’s responsible. The problem is that these examples are randomly distributed across the dataset: there’s no easy way to read *only* the data the job needs.
+对这些样例中的每一个，我们都需要计算该特征在周围 token 上的激活情况。最初的方案按特征分片：每个作业加载它所负责特征的样例所对应的 transformer 激活值。问题在于这些样例随机分布在数据集中，没有简便办法*只*读该作业需要的数据。
 
-To improve this, we added a pass sharded over the dataset. In this setup, each job handles a slice of transformer activations, and saves the activations needed for each group of features to a separate file. Then, we can run a pass over features and have easy access to just the data we need. We compute how much the feature fires on surrounding tokens, then write out all the relevant data in a format our frontend website can read and display.
+为改进这一点，我们加了一轮按数据集分片的轮次。在这种设置下，每个作业处理一片 transformer 激活值，把每组特征所需的激活值存到单独的文件里。随后我们就能按特征跑一轮，轻松取到恰好需要的数据。计算出特征在周围 token 上的激活程度后，再把所有相关数据写成前端网站能读取和展示的格式。
 
-## What we’re looking for
+## 我们在找什么样的人
 
-When we started working on Sparse Autoencoders, we didn’t know if the approach would work. The more experiments we ran, the more confident we became in our research. That led us to invest more in our infrastructure so we could run larger experiments. The process continued all the way to [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/), our most recent paper.
+开始做稀疏自编码器时，我们并不知道这条路线行不行。实验做得越多，我们对研究的信心就越强，于是加大对基础设施的投入，以便跑更大规模的实验。这个过程一路延续到最近的论文[《扩展单义性》](https://transformer-circuits.pub/2024/scaling-monosemanticity/)。
 
-That process points to the type of engineering work we do on the Interpretability team — and the fact that we consider research and engineering to be inseparable. Often, our team members will switch back and forth between research and engineering, squeezing more scale out of our current system to launch a new experiment before returning to the research. Since many research ideas don’t work out, we don’t invest more heavily in their infrastructure until we see success.
+这个过程正说明了可解释性团队所做的工程工作是什么性质——也说明我们把研究与工程视为不可分割。团队成员常常在研究与工程之间来回切换：先从现有系统里再挤出一些规模、把新实验发出去，然后回到研究上。由于许多研究想法最终行不通，我们在看到成功迹象之前，不会为它们的基础设施投入太多。
 
-Research is a team effort, and it's as much about implementing ideas as it is ruminating on them. We don’t just hypothesize; we test, build, iterate, and scale.
+研究是团队活儿，既要有对想法的反复琢磨，也同样要有把想法实现出来。我们不只是提出假设；我们测试、构建、迭代、扩展。
 
-Because of this, we’re particularly interested in hiring generalist engineers who are able to work flexibly across different domains — whether that’s building pipelines, running ML experiments, or optimizing GPU usage.
+正因如此，我们特别希望招到能跨不同领域灵活工作的通才型工程师——无论是搭流水线、跑机器学习实验，还是优化 GPU 使用。
 
-If you’re an engineer who fits this bill, and who is passionate about AI safety, we’d love to see your application. Take a look at the job description for our [Research Engineer role](https://boards.greenhouse.io/anthropic/jobs/4020305008), and at our [Careers page](https://www.anthropic.com/careers) for several other open roles on the Interpretability team.
+如果你是符合这一描述的工程师，又对 AI 安全抱有热情，我们期待看到你的申请。请查看我们的[研究工程师岗位](https://boards.greenhouse.io/anthropic/jobs/4020305008)说明，以及[招聘页面](https://www.anthropic.com/careers)上可解释性团队的其他若干空缺。
 
-## FAQ
+## 常见问题
 
-1. **How many roles are you hiring for?** There are currently 18 members of the Interpretability team, and we're growing quickly. Currently we’re looking to hire at least five senior engineers and two team managers, across multiple locations. See our [Careers page](https://www.anthropic.com/careers) for the listings.
-1. **Does the Interpretability team work with other teams? **Yes. We collaborate strongly with our other research teams (especially the Alignment team). Anthropic is a “team-science” org, and the borders between teams are porous in the best ways — this allows us to get a lot done quickly.
-1. **How do you choose projects to work on? **We think about our research roadmap in terms of Anthropic’s [Responsible Scaling Policy](https://www.anthropic.com/news/anthropics-responsible-scaling-policy), which commits the company to hitting various safety milestones before developing or deploying models above corresponding capability levels. In thinking about research directions, we consider what the research landscape of interpretability looks like, what problems we’re in a position to address, and how the Interpretability team’s work could impact those safety milestones. On a day-to-day level, our research tends to be very exploratory, but it’s an exploration that’s guided by the above considerations.
-1. **What kinds of backgrounds do people on the Interpretability team have? **People have come to the Interpretability team from a wide range of professional backgrounds, including neuroscience, mathematics, biology, physics, data visualization, and software engineering.
-1. **Are you open to candidates outside of the Bay Area? **The team currently has members in San Francisco, Boston, New York, Seattle, and London. The largest concentration is in San Francisco, and those members come into the office several days a week. We are open to remote working, with a requirement to visit an Anthropic office about 25% of the year. See our [Careers page](https://www.anthropic.com/careers) for more information about all our open positions.
+1. **你们要招多少人？**可解释性团队目前有 18 名成员，且在快速扩张。当前我们想在多个地点至少招五名高级工程师和两名团队经理。具体职位见我们的[招聘页面](https://www.anthropic.com/careers)。
+1. **可解释性团队会和其他团队合作吗？ **会。我们与其他研究团队（尤其是对齐团队）协作紧密。Anthropic 是一个「团队科学」型组织，团队之间的边界以最好的方式保持着可渗透性——这让我们能很快做成很多事。
+1. **你们如何挑选要做的项目？ **我们依据 Anthropic 的[负责任扩展政策](https://www.anthropic.com/news/anthropics-responsible-scaling-policy)来思考研究路线图，该政策承诺公司在开发或部署超过相应能力等级的模型之前，必须先达成各项安全里程碑。在考虑研究方向时，我们会看可解释性的研究版图是什么样、我们有条件解决哪些问题、以及可解释性团队的工作可能如何影响那些安全里程碑。落到日常，我们的研究往往很具探索性，但这种探索受上述考量引导。
+1. **可解释性团队的成员都有什么样的背景？ **加入可解释性团队的人来自很广的专业背景，包括神经科学、数学、生物学、物理、数据可视化和软件工程。
+1. **湾区以外的候选人也可以吗？ **团队目前有成员在旧金山、波士顿、纽约、西雅图和伦敦。最集中的是旧金山，那里的成员每周有几天到办公室。我们接受远程工作，但要求一年中约有 25% 的时间到 Anthropic 办公室。关于所有空缺职位的更多信息，见我们的[招聘页面](https://www.anthropic.com/careers)。

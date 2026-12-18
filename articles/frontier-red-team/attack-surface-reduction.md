@@ -1,5 +1,5 @@
 ---
-title: "Using Claude to reduce the attack surface of code"
+title: "用 Claude 缩减代码的攻击面"
 lang: zh
 source: "https://www.anthropic.com/research/attack-surface-reduction"
 published: 2026-10-20
@@ -8,82 +8,82 @@ categories: ["frontier-red-team"]
 tags: ["Cybersecurity", "Coding", "Open source", "Beneficial Deployments"]
 ---
 
-# Using Claude to reduce the attack surface of code
+# 用 Claude 缩减代码的攻击面
 
 > 发布时间：2026-10-20 ｜ 分类：前沿红队
 
-**摘要：** Automated attack surface analysis and reduction can meaningfully improve the security of deployed software in the near term. In this post, we preview data we’ve collected from applying attack surface reduction techniques to large open-source codebases using Claude.
+**摘要：** 自动化的攻击面分析与缩减，能在近期切实提升已部署软件的安全性。本文预览我们用 Claude 对大型开源代码库应用攻击面缩减技术所收集到的数据。
 
 > 原文：[https://www.anthropic.com/research/attack-surface-reduction](https://www.anthropic.com/research/attack-surface-reduction)
 
 **Chris Rohlf**
 
-Over the past year, we’ve [published](https://www.anthropic.com/research/mythos-preview) lots of data that shows that frontier AI models are more than capable of [discovering](https://www.anthropic.com/news/mozilla-firefox-security) and [exploiting](https://www.anthropic.com/research/exploit-evals) security vulnerabilities. Showing how previously unknown vulnerabilities might be exploited is, however, only the start of what frontier AI models can do for cyber defense. In this post, we summarize some of our initial research into automated attack surface analysis and reduction: the process of using AI models to map the code that is reachable, then removing or restricting access to anything than a given deployment doesn’t need to expose.
+过去一年里，我们[发布](https://www.anthropic.com/research/mythos-preview)了大量数据，表明前沿 AI 模型完全有能力[发现](https://www.anthropic.com/news/mozilla-firefox-security)并[利用](https://www.anthropic.com/research/exploit-evals)安全漏洞。然而，展示此前未知的漏洞可能如何被利用，只是前沿 AI 模型能为网络防御所做的事的开端。本文总结我们对自动化攻击面分析与缩减的一些初步研究：用 AI 模型绘制出「可达代码」的地图，然后移除或限制对某个特定部署并不需要暴露的部分的访问。
 
-Automated attack surface analysis and reduction can meaningfully improve the security of deployed software in the near term. Securing software by finding and fixing individual vulnerabilities alone scales poorly: fixing even a critical vulnerability tells you nothing about the vulnerabilities that remain. By contrast, reducing code reachability can reduce the severity of unknown vulnerabilities, including the ones that might be under active exploitation. These techniques don’t remove the unknown vulnerabilities in the code, but they do make the vulnerabilities harder to reach, and thereby reduce their severity. Minimizing codebases’ attack surface results in better security without ever having to find or fix an individual vulnerability.
+自动化的攻击面分析与缩减，能在近期切实提升已部署软件的安全性。仅靠找出并修复单个漏洞来保护软件，扩展性很差：即便修掉一个严重漏洞，也丝毫没有告诉你还剩哪些漏洞。相比之下，缩减代码可达性能降低未知漏洞的严重性，包括那些可能正被积极利用的。这些技术并不会移除代码中未知的漏洞，但确实让漏洞更难被触达，从而降低其严重性。把代码库的攻击面最小化，能在完全不必找到或修复任何单个漏洞的情况下带来更好的安全性。
 
-Below, we preview some of the data we’ve collected from applying attack surface reduction techniques to large open-source codebases using Claude. Our aim in doing so is to show that Claude can meaningfully, and economically, improve software security through the methods we outline. Specifically, we ran Claude over 25 projects (in a variety of languages), and it discovered 493 issues. With these results in mind, we discuss how developers can apply similar techniques to their own code.
+下面预览我们用 Claude 对大型开源代码库应用攻击面缩减技术所收集到的部分数据。这样做的目的，是说明 Claude 能通过我们概述的这些方法，切实且经济地改善软件安全。具体而言，我们在 25 个项目（多种语言）上跑了 Claude，它发现了 493 个问题。结合这些结果，我们讨论开发者如何把类似技术用到自己的代码上。
 
-### Methods for reducing codebases’ attack surface
+### 缩减代码库攻击面的方法
 
-Over time, software has a tendency to become more complicated, with new layers of abstractions, new dependencies, and new features slowly piling on top of one-another. This can often cause it to function very differently to how its original developers intended. And it is a big part of why attackers are often so successful: they study exactly how a piece of code behaves in practice, rather than how its developers intended or designed it to work.
+随着时间推移，软件往往变得越来越复杂：新的抽象层、新的依赖、新的功能层层叠加，这常使它实际运行的方式与最初开发者的意图大相径庭。这也是攻击者屡屡得手的一大原因：他们研究的正是某段代码在实践中如何表现，而非开发者打算或设计它如何工作。
 
-Automated attack surface analysis and reduction techniques aim to discover unnecessary attack surfaces, then move that code behind an appropriate gate. This might involve moving code from pre-authentication to post-authentication, from 0-click to 1-click, from on-by-default to explicit opt-in, or from the first message of a protocol to deeper in the session state machine. Some code is meant to be reachable before these stages, but a lot it is not, and, given the complexity that comes with code churn across thousands or millions of lines of code, unnecessary exposure of features often goes unnoticed.
+自动化的攻击面分析与缩减技术，旨在发现不必要的攻击面，再把那些代码挪到合适的闸门之后。这可能意味着把代码从认证前移到认证后、从 0-click 移到 1-click、从默认开启改为显式选择加入、或从协议的第一条消息移到会话状态机更深处。有些代码本就该在这些阶段之前可达，但很多并非如此；而鉴于数千乃至数百万行代码不断变动所带来的复杂性，功能上不必要的暴露往往无人察觉。
 
-There are numerous ways to reduce the attack surface of code. In our own research efforts, we focused on three methods in particular:
+缩减代码攻击面的方法有很多。在我们自己的研究中，特别聚焦于三种：
 
-- **Default configuration.** We identified code that was reachable in its shipped default configuration but wasn’t intended to be used by any default functionality.
-- **Configuration interaction.** We found pairs of options that looked reasonable on their own, but which caused issues when configured together (for instance, by silently disabling a security control, or leaving a features behavior undefined while its code remains reachable).
-- **Early reachability.** We identified security sensitive and complex code that runs either before an appropriate security control (such as authentication), without victim interaction, or before a protocol state transition.
+- **默认配置。**我们找出在出厂默认配置下可达、却并非任何默认功能所打算使用的代码。
+- **配置交互。**我们找出那些单看各自都合理、但一起配置时就会引发问题的选项对（例如悄悄禁用某项安全控制，或让某功能的行为未定义而其代码仍然可达）。
+- **过早可达。**我们找出在适当安全控制（如认证）之前运行、无需受害者交互、或在协议状态转换之前运行的安全敏感且复杂的代码。
 
-We wanted to understand how well Claude could take these three descriptions of attack surface and discover real issues in large and complex codebases. We analyzed 25 open source projects (representing over five million lines of code), written in languages including C, C++, Java, PHP, and Python. Claude created an inventory of over 17,000 configuration options across these projects. Of those, 3,842 related to the configuration of a control or feature that was security relevant.
+我们想了解 Claude 能凭这三种攻击面描述，在庞大复杂的代码库里多好地发现真实问题。我们分析了 25 个开源项目（合计超过 500 万行代码），语言包括 C、C++、Java、PHP 和 Python。Claude 为这些项目建立了超过 17,000 个配置选项的清单，其中 3,842 个与安全相关的控制或功能配置有关。
 
-For the purposes of our research, we broke down these open source projects into three broad categories:
+为便于研究，我们把这些开源项目分成三大类：
 
-- **Public**. These projects are built to serve any user who can reach them, or to consume data authored by parties they cannot identify. (Examples include a DNS resolver parsing upstream answers, or a proxy parsing origin responses.)
-- **Gated**. These projects are intended to serve authenticated users (such as those with a password, key or certificate holders, or enrolled devices). The software still allows for arbitrary client requests, but no functionality is available until the user has been authenticated.
-- **Private**. These are built and deployed to serve the operator's own private environment. In these cases, adding a control like an authentication layer is optional, but outside the scope of the software.
+- **公开型**。这类项目为任何能触达它的用户提供服务，或消费由它无法识别的一方所编写的数据（例如解析上游应答的 DNS 解析器，或解析源站响应的代理）。
+- **门控型**。这类项目意在服务已认证用户（如持有口令、密钥或证书者，或已注册设备）。软件仍允许任意客户端请求，但在用户完成认证之前不提供任何功能。
+- **私有型**。这类项目为运营者自己的私有环境而构建和部署。在这些情形下，加一层认证之类的控制是可选项，但属于软件范围之外。
 
-These categories help to contextualize our results. For example, we’d expect a significant percentage of a Public codebase to be reachable in the default configuration (since it’s designed to serve any user), but the opposite to be true for projects in the Gated category.
+这些类别有助于把我们的结果放到语境里。例如，我们会预期公开型代码库中有相当比例在默认配置下可达（因为它本就设计为服务任意用户），而门控型项目则应相反。
 
-### **Claude’s findings**
+### **Claude 的发现**
 
-Claude found 493 issues using the three methods described above. Several themes stuck out to us from its results.
+Claude 用上述三种方法找到了 493 个问题。结果中有几个主题格外突出。
 
-First, Claude found that all eleven gated projects had code that was unintentionally reachable (although this code wasn’t a significant percentage of the total lines of code for any of those projects). Specifically, Claude discovered 93 unnecessary pre-authentication surfaces in the default configuration of the gated cohort, 37 locations where code executed, or state was recorded, before authentication, and 61 configuration combinations that silently weakened a pre-authentication control configured by the administrator. None of these issues would have been immediately exploitable on their own, but they create a much larger attack surface than is necessary.
+第一，Claude 发现全部 11 个门控型项目都存在非本意可达的代码（尽管这些代码在任何一个项目中都不占总行数的显著比例）。具体说，Claude 在门控组的默认配置里发现了 93 处不必要的认证前攻击面、37 处在认证之前就执行代码或记录状态的位置，以及 61 组会悄悄削弱管理员所配置认证前控制的配置组合。这些问题单独看没有哪个能立刻被利用，但它们共同造出了远比必要更大的攻击面。
 
-![*A breakdown of issues discovered per category for each technique. Of the 25 projects we assessed, 10 were Public, 11 Gated, and 4 Private. The Gated cohort contained the most surprising results with a high number of early reachability findings.*](../../media/6155b43e5f1d.webp)
+![*按技术、按类别划分的已发现问题明细。在我们评估的 25 个项目中，10 个为公开型、11 个门控型、4 个私有型。门控组的结果最出人意料，过早可达类发现数量很高。*](../../media/6155b43e5f1d.webp)
 
-**A breakdown of issues discovered per category for each technique. Of the 25 projects we assessed, 10 were Public, 11 Gated, and 4 Private. The Gated cohort contained the most surprising results with a high number of early reachability findings.**
+**按技术、按类别划分的已发现问题明细。在我们评估的 25 个项目中，10 个为公开型、11 个门控型、4 个私有型。门控组的结果最出人意料，过早可达类发现数量很高。**
 
 $69
 
-Claude also found one specific pattern that turned up independently in four unrelated projects. This would work as follows. An administrator would write an access rule for remote clients using a hostname or a wildcard pattern, instead of an IP address. When a client connects, the server would compare that rule against the client’s hostname. Whether the server ever learned that hostname would depend on a separate option that controlled reverse DNS lookups (which most projects had configured off). With lookups off, the server would only have the client’s IP address. The server would compare the rule against that address as plain text. But a hostname pattern can never match an IP address. This means that a deny rule would never fire, and the list would fail open. Some of the affected projects mention in their documentation that hostname rules depend on DNS lookups being enabled, but none state that a deny list written this way would have fail open behavior.
+Claude 还发现一个具体模式，在四个互不相关的项目里独立出现。其机理如下：管理员用主机名或通配模式（而非 IP 地址）编写针对远程客户端的访问规则。客户端连接时，服务器把该规则与客户端主机名比对；而服务器是否得知该主机名，取决于另一个控制反向 DNS 查询的选项（多数项目默认关闭）。查询关闭时，服务器只有客户端的 IP 地址，于是把规则当作纯文本与该地址比对——可主机名模式永远匹配不上 IP 地址。这意味着拒绝规则永不触发，列表会「失效即放行」。部分受影响项目在文档里提到主机名规则依赖 DNS 查询开启，但没有一家说明以这种方式写的拒绝列表会呈现失效即放行的行为。
 
-Third, Claude often discovered that two configuration options would conflict in a way that silently dropped a security check. In one case, an administrator could require every connecting client to prove its identity with a certificate. In another, the code was only intended to delay that check until it was required, but in fact disabled the check entirely. A server that was configured to accept only trusted clients would therefore accept a connection from anyone. This exposed a large body of request handling code (which was supposed to be behind the certificate check) to unauthenticated clients. The software accepted both configuration options together with no warning under default settings; the documentation never mentioned that the certificate requirement had been dropped. This conflicting set of configuration options had been present in the software for 21 years.
+第三，Claude 常常发现两个配置选项以某种方式冲突，悄悄丢掉了一项安全检查。有一次，管理员可以要求每个连入的客户端用证书证明身份；另一次，代码本意只是把这项检查推迟到需要时再做，实际上却彻底禁用了它。于是一台被配置为只接受可信客户端的服务器，会接受来自任何人的连接，把大量本应位于证书检查之后的请求处理代码暴露给了未认证客户端。软件在默认设置下同时接受这两个配置选项且不给任何警告，文档也从未提及证书要求已被丢弃。这组相互冲突的配置选项在该软件里存在了 21 年。
 
-Finally, Claude discovered an issue in a project that left authentication off by default (and expected the administrator to turn it on). The option that required TLS client certificates was honored on most of the project’s network endpoints, but silently ignored on a few others (ones which loaded their TLS settings through a path with a different namespace). This meant that a client with no certificate could complete the TLS handshake and open a session on an affected endpoint. Nothing would be logged about the ignored setting. Whether the option takes effect would depend on the namespace used by the administrator in the configuration. One form of the setting name works on every endpoint, but the shorter form—which most examples use—is dropped on the affected ones.
+最后，Claude 在一个项目中发现了一个问题：该项目默认关闭认证（并指望管理员去打开）。要求 TLS 客户端证书的选项在该项目大多数网络端点上都生效，却在另外几个端点上被静默忽略（那些端点通过带有不同命名空间的路径加载 TLS 设置）。这意味着没有证书的客户端也能完成 TLS 握手、在受影响的端点上开启会话；被忽略的设置不会留下任何日志。选项是否生效，取决于管理员在配置里所用的命名空间：设置名的某种形式在所有端点都有效，而多数示例采用的较短形式，在受影响的端点上会被丢弃。
 
-### Case study: OpenSSH
+### 案例研究：OpenSSH
 
 $6a
 
-Claude then noted two gaps in the 10.5 check. The first was a mismatch between what the client claimed and what it sent. The check looked at the algorithm name advertised by the client, but the parser was chosen by a type string embedded inside the key blob. A client could advertise ssh-ed25519, pass the check, and still send an ML-DSA key that would be parsed.
+Claude 随后指出 10.5 检查中的两处缺口。第一处是客户端声明的内容与实际发送的内容不匹配：检查看的是客户端通告的算法名，而解析器却由密钥 blob 内嵌的类型字符串选定。客户端可以通告 ssh-ed25519、通过检查，却仍发送一个会被解析的 ML-DSA 密钥。
 
-The second gap was in the 10.5 check’s certificates. Certificate key types were enabled by default. Given a certificate supplied by an attacker, sshd would deserialize the embedded CA public key and run a full signature verification with it, for any supported algorithm, before consulting the configuration. The user key signature path was properly gated behind the list of public keys allowed to connect to the server, but the CA signature path was not. That made every public key signature verifier in the binary reachable by any client that could complete a key exchange. We built a proof of concept and worked through several iterations of a fix with the maintainers. The resulting change placed the checks inside the parser itself. The encoded key type and the certificate’s CA signature algorithm are now compared against the configured allow lists *before* the corresponding deserialization or signature verification.
+第二处缺口在 10.5 检查的证书上。证书密钥类型默认启用。给定攻击者提供的一张证书，sshd 会反序列化其中内嵌的 CA 公钥，并在查阅配置之前，用任意受支持算法对它跑一遍完整的签名验证。用户密钥签名路径被恰当地挡在「允许连接服务器的公钥列表」之后，CA 签名路径却没有。这使得二进制文件里每一个公钥签名验证器，都能被任何完成密钥交换的客户端触达。我们构建了一个概念验证，并与维护者一道迭代了多轮修复。最终的改动把检查放进了解析器内部：编码后的密钥类型与证书的 CA 签名算法，现在会在*对应的反序列化或签名验证之前*，先与配置好的允许列表比对。
 
-This fix removed roughly a fifth of the OpenSSH code that an unauthenticated client previously could have reached in a default build. Almost all of that was the new ML-DSA code, which is now unreachable even for a client that lies about its key type or hides an ML-DSA CA key inside an otherwise acceptable certificate. Certificates signed with an allowed CA algorithm are still parsed and verified, but the check now runs *before* parsing. The maintainers shipped the changes described here in version [10.6](https://www.openssh.org/releasenotes.html#10.6).
+这一修复移除了在默认构建中未认证客户端此前可触达的 OpenSSH 代码的大约五分之一，其中几乎全是新增的 ML-DSA 代码——如今即便客户端谎报密钥类型、或把 ML-DSA 的 CA 密钥藏在其他方面都合规的证书里，也触达不到它。用允许的 CA 算法签名的证书仍会被解析和验证，但检查现在运行在解析*之前*。维护者在 [10.6](https://www.openssh.org/releasenotes.html#10.6) 版本中发布了本文所述改动。
 
-OpenSSH is some of the most heavily audited code in the world. If unnecessary reachability survives there, it can survive anywhere. This suggests that reducing the attack surface of codebases is likely to pay dividends across many important codebases.
+OpenSSH 属于世界上被审计得最彻底的代码。若不必要的可达性在这里都能存活，那它在任何地方都能存活。这说明缩减代码库的攻击面，很可能在许多重要代码库上都带来回报。
 
 ### 结论
 
-It is perhaps impossible to measure how many unknown vulnerabilities are in any given codebase. And there is plenty of data that shows attackers can and will find those vulnerabilities with enough time (particularly if equipped with frontier AI models). But a defender who reduces unnecessary attack surface in their code reduces the risk from all of the unknown vulnerabilities in that code at once—including any that are already being quietly exploited. OpenSSH is some of the most audited C code in the world. Yet it shipped around 4,500 lines of experimental signature parsing code that could have been reached by an attacker prior to any configuration check.
+要衡量任一代码库里有多少未知漏洞，或许根本不可能。而大量数据表明，只要有足够时间，攻击者能够也一定会找到那些漏洞（尤其在装备了前沿 AI 模型的情况下）。但防守方一旦缩减了代码中不必要的攻击面，就一次性降低了该代码中所有未知漏洞带来的风险——包括任何已被悄然利用的。OpenSSH 是世界上被审计得最多的 C 代码之一，却仍带着约 4,500 行实验性签名解析代码，在任何配置检查之前就能被攻击者触达。
 
-We have combined the attack surface reduction techniques we described above into one reusable Claude skill, which we are working to integrate into [OSS-Scanner](https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source). The skill runs three passes on a codebase. Each time it starts fresh (with an empty context window), except for a short piece of context it receives from the prior pass.
+我们已把上述攻击面缩减技术整合成一项可复用的 Claude 技能，正努力把它接入 [OSS-Scanner](https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source)。该技能对代码库跑三轮，每轮都从空上下文窗口重新开始，只接收上一轮传来的一小段上下文。
 
 $6b
 
-The techniques outlined in this post offer only a very limited view into what is possible in attack surface reduction. For instance, Claude is also capable of analyzing and comparing runtime logs against configurations to ensure that only required functionality has been enabled: disabling unused parsers, legacy protocols, and dashboards reduces security risk at little cost.
+本文概述的技术，只让我们对攻击面缩减的可能性窥见极有限的一角。例如，Claude 还能分析运行时日志并与配置比对，确保只启用了必需的功能：关掉用不到的解析器、遗留协议和仪表盘，能以很小代价降低安全风险。
 
-We encourage organizations to explore using Claude to analyze and reduce the attack surface of the software they depend on. We expect this to be one of the most practical ways that developers can measurably improve the security of the code the world already runs on.
+我们鼓励各组织探索用 Claude 分析并缩减其所依赖软件的攻击面。我们预期，这会成为开发者可衡量地改善「世界已在运行的那些代码」安全性的最实用途径之一。
