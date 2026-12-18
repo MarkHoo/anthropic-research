@@ -66,7 +66,8 @@
   "b61_all",
   "b62_all",
   "b63_all",
-  "b64_all"
+  "b64_all",
+  "b65_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -207,6 +208,7 @@
   "introspection",
   "investigating-unintended-model-actions",
   "investigating-vault-particles-with-claude",
+  "labor-market-impacts",
   "language-models-mostly-know-what-they-know",
   "launching-opt-in-vuln-finding-service-for-open-source",
   "long-running-claude",
@@ -255,10 +257,12 @@
   "riemann-zeta",
   "sabotage-evaluations",
   "scaling-laws-and-interpretability-of-learning-from-repeated-data",
+  "self-replicating-ai",
   "server-firmware-vulnerability",
   "shade-arena-sabotage-monitoring",
   "sleeper-agents-training-deceptive-llms-that-persist-through-safety-training",
   "small-samples-poison",
+  "smart-contracts",
   "social-science-rct",
   "softmax-linear-units",
   "specific-versus-general-principles-for-constitutional-ai",
@@ -281,6 +285,7 @@
   "transformer-circuits",
   "trustworthy-agents",
   "values-wild",
+  "vibe-physics",
   "wellbeing-ai-use",
   "working-with-ai",
   "writing-tools-for-agents",
@@ -289,6 +294,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 10044,
+ "human_segments": 10499,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }

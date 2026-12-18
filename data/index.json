@@ -3051,8 +3051,8 @@
  {
   "key": "research_labor_market_impacts",
   "slug": "labor-market-impacts",
-  "title": "Labor market impacts of AI: A new measure and early evidence",
-  "summary": "We present a new framework for understanding AI’s labor market impacts, and test it against early data.",
+  "title": "AI 对劳动力市场的影响：一种新的度量与早期证据",
+  "summary": "我们提出一个理解 AI 劳动力市场影响的新框架，并用早期数据加以检验。",
   "title_en": "Labor market impacts of AI: A new measure and early evidence",
   "summary_en": "We present a new framework for understanding AI’s labor market impacts, and test it against early data.",
   "categories": [
@@ -3064,8 +3064,8 @@
   "md": "articles/economics/labor-market-impacts.md",
   "md_en": "articles_en/economics/labor-market-impacts.md",
   "hero": null,
-  "readingTime": 53,
-  "words": 26255,
+  "readingTime": 23,
+  "words": 11699,
   "readingTime_en": 18,
   "words_en": 3915
  },
@@ -4123,8 +4123,8 @@
  {
   "key": "research_self_replicating_ai",
   "slug": "self-replicating-ai",
-  "title": "AI models may be capable of self-replicating without access to a datacenter",
-  "summary": "Our experiments suggest that small AI models may be only months away from being capable enough to self-replicate on commercial IoT devices, like Android TVs and smart ovens.",
+  "title": "AI 模型或许能在不接触数据中心的情况下自我复制",
+  "summary": "我们的实验表明，小型 AI 模型可能只差几个月，就足以在商用物联网设备上完成自我复制，例如 Android 电视与智能烤箱。",
   "title_en": "AI models may be capable of self-replicating without access to a datacenter",
   "summary_en": "Our experiments suggest that small AI models may be only months away from being capable enough to self-replicate on commercial IoT devices, like Android TVs and smart ovens.",
   "categories": [
@@ -4136,8 +4136,8 @@
   "md": "articles/frontier-red-team/self-replicating-ai.md",
   "md_en": "articles_en/frontier-red-team/self-replicating-ai.md",
   "hero": null,
-  "readingTime": 79,
-  "words": 39290,
+  "readingTime": 33,
+  "words": 16728,
   "readingTime_en": 25,
   "words_en": 5533
  },
@@ -4228,8 +4228,8 @@
  {
   "key": "research_smart_contracts",
   "slug": "smart-contracts",
-  "title": "AI agents find $4.6M in blockchain smart contract exploits",
-  "summary": "We evaluated AI agents' ability to exploit smart contracts using a new benchmark comprising contracts that were actually exploited.",
+  "title": "AI 智能体在区块链智能合约漏洞利用中发现 460 万美元",
+  "summary": "我们用一套由真实被利用过的合约构成的新基准，评测了 AI 智能体利用智能合约的能力。",
   "title_en": "AI agents find $4.6M in blockchain smart contract exploits",
   "summary_en": "We evaluated AI agents' ability to exploit smart contracts using a new benchmark comprising contracts that were actually exploited.",
   "categories": [
@@ -4241,8 +4241,8 @@
   "md": "articles/frontier-red-team/smart-contracts.md",
   "md_en": "articles_en/frontier-red-team/smart-contracts.md",
   "hero": null,
-  "readingTime": 64,
-  "words": 31896,
+  "readingTime": 25,
+  "words": 12408,
   "readingTime_en": 20,
   "words_en": 4472
  },
@@ -4711,8 +4711,8 @@
  {
   "key": "research_vibe_physics",
   "slug": "vibe-physics",
-  "title": "Vibe physics: The AI grad student",
-  "summary": "Can AI do theoretical physics? I decided to find out by supervising Claude through a real research calculation, start to finish, without ever touching a file myself.",
+  "title": "氛围物理学：AI 研究生",
+  "summary": "AI 能做理论物理吗？我决定亲自找出答案：全程指导 Claude 完成一次真实的研究计算，从头到尾，自己一次文件都不碰。",
   "title_en": "Vibe physics: The AI grad student",
   "summary_en": "Can AI do theoretical physics? I decided to find out by supervising Claude through a real research calculation, start to finish, without ever touching a file myself.",
   "categories": [
@@ -4724,8 +4724,8 @@
   "md": "articles/science/vibe-physics.md",
   "md_en": "articles_en/science/vibe-physics.md",
   "hero": null,
-  "readingTime": 66,
-  "words": 33021,
+  "readingTime": 26,
+  "words": 12976,
   "readingTime_en": 23,
   "words_en": 5070
  },

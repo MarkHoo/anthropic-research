@@ -1,5 +1,5 @@
 ---
-title: "Labor market impacts of AI: A new measure and early evidence"
+title: "AI 对劳动力市场的影响：一种新的度量与早期证据"
 lang: zh
 source: "https://www.anthropic.com/research/labor-market-impacts"
 published: 2026-03-05
@@ -8,163 +8,163 @@ categories: ["economics"]
 tags: ["Labor market", "Economic Index", "Economic Futures", "How people use AI"]
 ---
 
-# Labor market impacts of AI: A new measure and early evidence
+# AI 对劳动力市场的影响：一种新的度量与早期证据
 
 > 发布时间：2026-03-05 ｜ 分类：经济学
 
-**摘要：** We present a new framework for understanding AI’s labor market impacts, and test it against early data.
+**摘要：** 我们提出一个理解 AI 劳动力市场影响的新框架，并用早期数据加以检验。
 
 > 原文：[https://www.anthropic.com/research/labor-market-impacts](https://www.anthropic.com/research/labor-market-impacts)
 
 ### 关键发现
 
-- We introduce a new measure of AI displacement risk, *observed exposure*, that combines theoretical LLM capability and real-world usage data, weighting automated (rather than augmentative) and work-related uses more heavily
-- AI is far from reaching its theoretical capability: actual coverage remains a fraction of what's feasible
-- Occupations with higher observed exposure are projected by the BLS to grow less through 2034
-- Workers in the most exposed professions are more likely to be older, female, more educated, and higher-paid
-- We find no systematic increase in unemployment for highly exposed workers since late 2022, though we find suggestive evidence that hiring of younger workers has slowed in exposed occupations
+- 我们引入一种衡量 AI 替代风险的新指标——*观测暴露度*，它把 LLM 的理论能力与真实世界的使用数据结合起来，对自动化（而非辅助性）用途、以及与工作相关的用途赋予更高权重
+- AI 远未达到其理论能力上限：实际覆盖率仍只是可行范围的一小部分
+- 观测暴露度较高的职业，被美国劳工统计局（BLS）预测在 2034 年前增长更慢
+- 暴露度最高职业中的从业者，更可能年龄偏大、为女性、受教育程度更高、薪酬更高
+- 自 2022 年末以来，我们未发现高暴露度从业者的失业出现系统性上升，但有初步证据显示，高暴露度职业里年轻从业者的招聘有所放缓
 
 ## 引言
 
-The rapid diffusion of AI is generating a wave of research measuring and forecasting its impacts on labor markets. But the track record of past approaches gives reason for humility.
+AI 的快速普及正催生一波衡量与预测其劳动力市场影响的研究。但以往方法的历史表现，让我们有理由保持谦逊。
 
-For example, a prominent attempt to measure job offshorability identified roughly a quarter of US jobs as vulnerable, but a decade on, most of those jobs maintained healthy employment growth. The government’s own occupational growth forecasts, while directionally correct, have added little predictive value beyond linear extrapolation of past trends. Even in hindsight, the impact of major economic disruptions on the labor market is often unclear. Studies on the employment effects of industrial robots reach opposing conclusions, and the scale of job losses attributed to the China trade shock continues to be debated.<sup>1</sup>
+例如，一项颇具影响的岗位离岸外包可能性研究曾认定约四分之一的美国岗位面临风险，但十年之后，其中大多数岗位仍保持了健康的就业增长。政府自身的职业增长预测虽然方向正确，但相比对历史趋势做线性外推，几乎没有增添多少预测价值。即便事后回看，重大经济冲击对劳动力市场的影响也常常并不清晰。关于工业机器人就业效应的研究得出了彼此相反的结论，而归因于中国贸易冲击的岗位流失规模至今仍有争议。<sup>1</sup>
 
-In this paper, we present a new framework for understanding AI’s labor market impacts, and test it against early data, finding limited evidence that AI has affected employment to date. Our goal is to establish an approach for measuring how AI is affecting employment, and to revisit these analyses periodically. This approach won't capture every channel through which AI could reshape the labor market, but by laying this groundwork now, before meaningful effects have emerged, we hope future findings will more reliably identify economic disruption than post-hoc analyses.
+本文提出一个理解 AI 劳动力市场影响的新框架，并用早期数据加以检验，结果发现迄今 AI 影响就业的证据有限。我们的目标是确立一套衡量 AI 如何影响就业的方法，并周期性重做这些分析。这套方法无法覆盖 AI 重塑劳动力市场的每一条渠道，但趁着实质性影响尚未显现时先把地基打好，我们希望未来的发现能比事后分析更可靠地识别出经济扰动。
 
-It is possible that the impacts of AI will be unmistakable. This framework is most useful when the effects are ambiguous—and could help identify the most vulnerable jobs before displacement is visible.
+AI 的影响也可能一目了然。而本框架在效应含混不清时最为有用——它有助于在岗位替代尚不可见之前，先找出最脆弱的那些工作。
 
-## Counterfactuals
+## 反事实
 
-Causal inference is easier when the effects are large and sudden. The COVID-19 pandemic and accompanying policy measures caused economic disruption so stark that sophisticated statistical approaches were unnecessary for many questions. For example, unemployment jumped sharply in the early weeks of the pandemic, leaving little room for alternative explanations.
+当效应巨大且突然时，因果推断反而容易。新冠疫情及配套政策措施造成的经济扰动极其显著，以至许多问题根本用不上复杂的统计方法。例如，疫情最初几周失业率急剧跳升，几乎没有给其他解释留下余地。
 
-The impacts of AI, however, might be less like COVID and more like the internet or trade with China. The effects may not be immediately clear from aggregate unemployment data; factors like trade policy and the business cycle could cloud interpretations of trend lines.
+然而 AI 的影响或许不像新冠，更像互联网或对华贸易。其效应可能不会从总体失业数据中立刻显现；贸易政策、商业周期等因素都可能让趋势线的解读变得模糊。
 
-One common approach is to compare outcomes between more or less AI-exposed workers, firms, or industries, in order to isolate the effect of AI from confounding forces.<sup>2</sup> Exposure is typically defined at the task level: AI can grade homework but not manage a classroom, for example, so teachers are considered less exposed than workers whose entire job can be performed remotely.
+一种常见做法是，比较 AI 暴露度高低不同的从业者、企业或行业之间的结果，以便把 AI 的效应从各种混杂力量中剥离出来。<sup>2</sup>暴露度通常在任务层面定义：例如 AI 能给作业打分却无法管理课堂，因此教师被认为比那些整份工作都可远程完成的从业者暴露度更低。
 
-Our work follows this task-based approach, incorporating measures of theoretical AI capability and real-world usage, before aggregating to occupations.<sup>3</sup>
+我们的工作沿用了这种基于任务的思路，纳入理论 AI 能力与实际使用两方面的度量，再汇总到职业层面。<sup>3</sup>
 
-## Measuring exposure
+## 衡量暴露度
 
-Our approach combines data from three sources.
+我们的方法结合了三个来源的数据。
 
-1. The [O*NET database](https://www.onetcenter.org/database.html), which enumerates tasks associated with around 800 unique occupations in the US.
-1. Our own usage data (as measured in the [Anthropic Economic Index](https://www.anthropic.com/economic-index)).
-1. Task-level exposure estimates from Eloundou et al. (2023), which measure whether it is theoretically possible for an LLM to make a task at least twice as fast.
+1. [O*NET 数据库](https://www.onetcenter.org/database.html)，它列举了美国约 800 个独立职业所对应的任务。
+1. 我们自己（按 [Anthropic 经济指数](https://www.anthropic.com/economic-index) 衡量的）使用数据。
+1. Eloundou 等（2023）的任务级暴露度估计，衡量 LLM 在理论上能否让某项任务至少快一倍。
 
-Eloundou et al.’s metric, β, scores tasks on a simple scale: 1 if a task can be doubled in speed by an LLM alone, 0.5 if it requires additional tools or software built on top of the LLM, and 0 otherwise.<sup>4</sup>
+Eloundou 等人的指标 β 用一套简单量表给任务打分：若仅靠 LLM 就能把任务速度翻倍记 1，若需要构建在 LLM 之上的额外工具或软件记 0.5，否则记 0。<sup>4</sup>
 
-Why might actual usage fall short of theoretical capability? Some tasks that are theoretically possible may not show up in usage because of model limitations. Others may be slow to diffuse due to legal constraints, specific software requirements, human verification steps, or other hurdles. For example, Eloundou et al. mark “Authorize drug refills and provide prescription information to pharmacies” as fully exposed (β=1). We have not observed Claude performing this task, although the assessment seems correct in that it could theoretically be sped up by an LLM.
+实际使用为何会低于理论能力？一些理论上可行的任务可能因模型局限而未出现在使用数据中；另一些则可能因法律约束、特定软件要求、人工核验环节或其他障碍而扩散缓慢。例如，Eloundou 等把「批准处方续配并向药房提供处方信息」标为完全暴露（β=1）。我们并未观察到 Claude 执行该任务，不过这一评估看起来没错：理论上它确实可以被 LLM 加速。
 
-That said, these measures of theoretical capability and actual usage are highly correlated. As Figure 1 shows, 97% of the tasks observed across the previous four Economic Index reports fall into categories rated as theoretically feasible by Eloundou et al. (β=0.5 or β=1.0).
+话虽如此，理论能力与实际使用这两种度量高度相关。如图 1 所示，此前四期经济指数报告中所观察到的任务里，97% 落在 Eloundou 等评为理论可行的类别中（β=0.5 或 β=1.0）。
 
-![**Share of Claude usage by Eloundou et al. task exposure rating **This figure shows Claude usage distributed across O*NET tasks grouped by their theoretical AI exposure. Tasks rated β=1 (fully feasible for an LLM alone) account for 68% of observed Claude usage, while tasks rated β=0 (not feasible) account for just 3%. Data on Claude usage comes from the previous four Economic Index reports.](../../media/2abba408a392.webp)
+![**按 Eloundou 等任务暴露度评级划分的 Claude 使用占比 **本图展示 Claude 使用量在按理论 AI 暴露度分组的 O*NET 任务上的分布。评为 β=1（仅靠 LLM 即可完全胜任）的任务占所观测 Claude 使用量的 68%，而评为 β=0（不可行）的任务仅占 3%。Claude 使用数据来自此前四期经济指数报告。](../../media/2abba408a392.webp)
 
-*Figure 1：**Share of Claude usage by Eloundou et al. task exposure rating
-**This figure shows Claude usage distributed across O*NET tasks grouped by their theoretical AI exposure. Tasks rated β=1 (fully feasible for an LLM alone) account for 68% of observed Claude usage, while tasks rated β=0 (not feasible) account for just 3%. Data on Claude usage comes from the previous four Economic Index reports.*
+*Figure 1：**按 Eloundou 等任务暴露度评级划分的 Claude 使用占比
+**本图展示 Claude 使用量在按理论 AI 暴露度分组的 O*NET 任务上的分布。评为 β=1（仅靠 LLM 即可完全胜任）的任务占所观测 Claude 使用量的 68%，而评为 β=0（不可行）的任务仅占 3%。Claude 使用数据来自此前四期经济指数报告。*
 
-### A new measure of occupational exposure
+### 职业暴露度的新度量
 
-Our new measure, *observed exposure*, is meant to quantify: of those tasks that LLMs could theoretically speed up, which are actually seeing automated usage in professional settings? Theoretical capability encompasses a much broader range of tasks. By tracking how that gap narrows, observed exposure provides insight into economic changes as they emerge.
+我们的新指标*观测暴露度*意在量化这样一件事：在 LLM 理论上能够加速的那些任务中，哪些真正在专业场景里出现了自动化使用？理论能力覆盖的任务范围要广得多。通过追踪这一差距如何收窄，观测暴露度能在经济变化发生之时就提供洞察。
 
-Our measure qualitatively captures several aspects of AI usage that we think are predictive of job impacts. A job's exposure is higher if:
+我们的指标从质性上刻画了若干我们认为可预测岗位影响的 AI 使用特征。在以下情形下，一份工作的暴露度更高：
 
-- Its tasks are theoretically possible with AI
-- Its tasks see significant usage in the Anthropic Economic Index<sup>5</sup>
-- Its tasks are performed in work-related contexts
-- It has a relatively higher share of automated use patterns or API implementation
-- Its AI-impacted tasks make up a larger share of the overall role<sup>6</sup>
+- 其任务在理论上可由 AI 完成
+- 其任务在 Anthropic 经济指数中出现可观使用<sup>5</sup>
+- 其任务发生在与工作相关的情境中
+- 自动化使用模式或 API 实现的占比相对较高
+- 受 AI 影响的任务在整个岗位中占比较大<sup>6</sup>
 
-We give mathematical details in the [Appendix](https://assets.claude.com/e5f77fc0e77c0185110b5e4b909602791ae76eae.pdf). We count tasks that are theoretically capable with an LLM as covered if they have seen sufficient work-related usage in Claude traffic. We then adjust for how the task is being carried out: fully automated implementations receive full weight, while augmentative use receives half weight. Finally, the task-level coverage measures are averaged to the occupation level weighted by the fraction of time spent on each task.
+数学细节见[附录](https://assets.claude.com/e5f77fc0e77c0185110b5e4b909602791ae76eae.pdf)。对于理论上 LLM 能够胜任的任务，若其在 Claude 流量中出现了足够多的与工作相关的使用，我们就把它计为已覆盖。随后按任务的实际执行方式作调整：完全自动化的实现取满权重，辅助性使用取半权重。最后，以各项任务所占时间比例为权重，把任务级覆盖度平均汇总到职业层面。
 
-Figure 2 shows observed exposure (in red) compared to β from Eloundou et al. (in blue), illustrating the difference between theoretical and actual use on our platform, grouped by broad occupational categories. We calculate this by first averaging to the occupation level weighting by our time fraction measure, then averaging to the occupation category weighting by total employment. For example, the β measure shows scope for LLM penetration in the majority of tasks in Computer &amp; Math (94%) and Office &amp; Admin (90%) occupations.
+图 2 以红色显示观测暴露度，以蓝色显示 Eloundou 等的 β，按宽泛职业类别分组，展示我们平台上理论能力与实际使用之间的差别。计算时先按我们的时间占比度量加权平均到职业层面，再按总就业人数加权平均到职业类别。例如，β 指标显示，计算机与数学（94%）以及办公室与行政（90%）职业中的多数任务都有 LLM 渗透空间。
 
-![**Theoretical capability and observed exposure by occupational category ** Share of job tasks that LLMs could theoretically perform (blue area) and our own job coverage measure derived from usage data (red area).](../../media/eb1420103c9a.webp)
+![**按职业类别划分的理论能力与观测暴露度 ** LLM 理论上可完成的岗位任务占比（蓝色区域），以及我们由使用数据得出的岗位覆盖度度量（红色区域）。](../../media/eb1420103c9a.webp)
 
-*Figure 2：**Theoretical capability and observed exposure by occupational category
-** Share of job tasks that LLMs could theoretically perform (blue area) and our own job coverage measure derived from usage data (red area).*
+*Figure 2：**按职业类别划分的理论能力与观测暴露度
+** LLM 理论上可完成的岗位任务占比（蓝色区域），以及我们由使用数据得出的岗位覆盖度度量（红色区域）。*
 
-The red area, depicting LLM use from the Anthropic Economic Index, shows how people are using Claude in professional settings. The coverage shows AI is far from reaching its theoretical capabilities. For instance, Claude currently covers just 33% of all tasks in the Computer &amp; Math category.
+红色区域描绘的是 Anthropic 经济指数所反映的 LLM 使用，展示人们在专业场景中如何使用 Claude。覆盖度表明 AI 远未达到其理论能力。例如，Claude 目前仅覆盖计算机与数学类别全部任务的 33%。
 
-As capabilities advance, adoption spreads, and deployment deepens, the red area will grow to cover the blue. There is a large uncovered area too; many tasks, of course, remain beyond AI's reach—from physical agricultural work like pruning trees and operating farm machinery to legal tasks like representing clients in court.
+随着能力进步、采用扩散、部署深化，红色区域将逐步扩张直至覆盖蓝色。此外还有一大片未被覆盖的区域；当然，许多任务仍在 AI 能力之外——从修剪果树、操作农机这类农业体力劳动，到出庭代理当事人这类法律工作。
 
-Figure 3 shows the ten occupations most exposed under this measure. In line with other data showing that Claude is extensively used for coding, Computer Programmers are at the top, with 75% coverage, followed by Customer Service Representatives, whose main tasks we increasingly see in first-party API traffic. Finally, Data Entry Keyers, whose primary task of reading source documents and entering data sees significant automation, are 67% covered.
+图 3 给出该指标下暴露度最高的十个职业。与其他显示 Claude 被大量用于编程的数据一致，计算机程序员居首，覆盖率 75%；其次是客服代表，其主要任务在我们第一方 API 流量中出现得越来越多；最后是数据录入员，其阅读源文档并录入数据的主任务出现显著自动化，覆盖率 67%。
 
-![**Most exposed occupations ** Top ten most exposed occupations using our task coverage measure.](../../media/1232a6cb6dc3.webp)
+![**暴露度最高的职业 ** 按我们的任务覆盖度度量得出的暴露度最高的十个职业。](../../media/1232a6cb6dc3.webp)
 
-*Figure 3：**Most exposed occupations
-** Top ten most exposed occupations using our task coverage measure.*
+*Figure 3：**暴露度最高的职业
+** 按我们的任务覆盖度度量得出的暴露度最高的十个职业。*
 
-At the bottom end, 30% of workers have zero coverage, as their tasks appeared too infrequently in our data to meet the minimum threshold. This group includes, for example, Cooks, Motorcycle Mechanics, Lifeguards, Bartenders, Dishwashers, and Dressing Room Attendants.
+在另一端，30% 的从业者覆盖度为零，因为其任务在我们数据中出现的频率太低，未达到最低阈值。这一群体包括厨师、摩托车修理工、救生员、调酒师、洗碗工和试衣间服务员等。
 
-## How exposure tracks with projected job growth and worker characteristics
+## 暴露度与预测岗位增长及从业者特征的关系
 
-The US Bureau of Labor Statistics (BLS) publishes regular employment projections, with the latest set, published in 2025, covering [predicted](https://data.bls.gov/projections/occupationProj) changes in employment for every occupation from 2024 to 2034. In Figure 4, we compare our job-level coverage measure to their predictions.
+美国劳工统计局（BLS）定期发布就业预测，最新一轮发布于 2025 年，涵盖对 2024 至 2034 年各职业就业变化的[预测](https://data.bls.gov/projections/occupationProj)。图 4 中，我们把岗位级覆盖度度量与他们的预测作了对比。
 
-A regression at the occupation level weighted by current employment finds that growth projections are somewhat weaker for jobs with more observed exposure. For every 10 percentage point increase in coverage, the BLS’s growth projection drops by 0.6 percentage points. This provides some validation in that our measures track the independently derived estimates from labor market analysts, although the relationship is slight. Interestingly, there is no such correlation using the Eloundou et al. measure alone.
+以当前就业人数加权的职业层面回归发现，观测暴露度越高的岗位，其增长预测略弱。覆盖率每上升 10 个百分点，BLS 的增长预测下降 0.6 个百分点。这在某种程度上提供了验证：我们的度量与劳动力市场分析师独立得出的估计方向一致，尽管关系较弱。有趣的是，单用 Eloundou 等的度量并不存在这种相关性。
 
-![**BLS projected employment growth from 2024—2034 vs. observed exposure ** Binned scatterplot with 25 equally-sized bins. Each solid dot shows the average observed exposure and projected employment change for one of the bins. The dashed line shows a simple linear regression fit, weighted by current employment levels. The small diamonds mark individual example occupations for illustration.](../../media/2fb7b676d471.webp)
+![**BLS 对 2024—2034 年就业增长的预测与观测暴露度 ** 分箱散点图，共 25 个等规模分箱。每个实心点表示一个分箱的平均观测暴露度与预测就业变化。虚线为按当前就业水平加权的简单线性回归拟合线。小菱形标出若干示例职业以便说明。](../../media/2fb7b676d471.webp)
 
-*Figure 4：**BLS projected employment growth from 2024—2034 vs. observed exposure
-** Binned scatterplot with 25 equally-sized bins. Each solid dot shows the average observed exposure and projected employment change for one of the bins. The dashed line shows a simple linear regression fit, weighted by current employment levels. The small diamonds mark individual example occupations for illustration.*
+*Figure 4：**BLS 对 2024—2034 年就业增长的预测与观测暴露度
+** 分箱散点图，共 25 个等规模分箱。每个实心点表示一个分箱的平均观测暴露度与预测就业变化。虚线为按当前就业水平加权的简单线性回归拟合线。小菱形标出若干示例职业以便说明。*
 
-Figure 5 shows characteristics of workers in the top quartile of exposure and the 30% of workers with zero exposure in the three months before ChatGPT was released, August to October 2022, using data from the Current Population Survey.<sup>7</sup> The groups are very different. The more exposed group is 16 percentage points more likely to be female, 11 percentage points more likely to be white, and almost twice as likely to be Asian. They earn 47% more, on average, and have higher levels of education. For example, people with graduate degrees are 4.5% of the unexposed group, but 17.4% of the most exposed group, an almost fourfold difference.
+图 5 使用当前人口调查数据，展示 ChatGPT 发布前三个月（2022 年 8 月至 10 月）暴露度最高四分位从业者，与覆盖度为零的 30% 从业者的特征。<sup>7</sup>两组差异很大。暴露度较高组为女性的概率高 16 个百分点，为白人的概率高 11 个百分点，为亚裔的概率接近两倍。他们平均收入高出 47%，受教育程度也更高。例如，拥有研究生学位者在零暴露组占 4.5%，在最高暴露组占 17.4%，相差近四倍。
 
-![**Differences between high and low exposure workers, Current Population Survey**](../../media/c1db19f54e50.webp)
+![**高暴露度与低暴露度从业者之间的差异，当前人口调查**](../../media/c1db19f54e50.webp)
 
-*Figure 5：**Differences between high and low exposure workers, Current Population Survey***
+*Figure 5：**高暴露度与低暴露度从业者之间的差异，当前人口调查***
 
-## Prioritizing outcomes
+## 优先考察哪些结果
 
-With these exposure measures in hand, the question is what to look for. Researchers have taken different approaches. For example, Gimbel et al. (2025) track changes in the occupational mix using the Current Population Survey. Their argument is that any important restructuring of the economy from AI would show up as changes in distribution of jobs.¹ (They find that, so far, changes have been unremarkable.) Brynjolfsson et al. (2025) look at employment levels split by age group using data from the payroll processing firm ADP, while Acemoglu et al. (2022) and Hampole et al. (2025) use job posting data from Burning Glass (now Lightcast) and Revelio, respectively.
+有了这些暴露度度量，接下来的问题是该观察什么。研究者采取了不同路径。例如，Gimbel 等（2025）用当前人口调查追踪职业构成的变化，其论点是：AI 若引发经济的重要重构，必然表现为岗位分布的变化。¹（他们发现迄今变化并不显著。）Brynjolfsson 等（2025）用薪资处理公司 ADP 的数据，按年龄组考察就业水平；Acemoglu 等（2022）与 Hampole 等（2025）则分别使用 Burning Glass（现为 Lightcast）与 Revelio 的招聘帖子数据。
 
-We focus on unemployment as our priority outcome because it most directly captures the potential for economic harm—a worker who is unemployed wants a job and has not yet found one. In this case, job postings and employment do not necessarily signal the need for policy responses; a decline in job postings for a highly exposed role may be counteracted by increased openings in a related one. Most harmful labor market developments of AI should arguably include a period of increased unemployment, as displaced workers search for alternatives. The Current Population Survey is well suited to tracking this, as unemployed respondents report their previous job and industry.
+我们把失业作为优先结果指标，因为它最直接地刻画了经济损害的可能性——失业者有工作意愿却尚未找到工作。在这种情况下，招聘帖子与就业量未必意味着需要政策回应：某个高暴露岗位的招聘帖减少，可能被相关岗位的空缺增加所抵消。AI 造成的大多数有害劳动力市场变化，理应都包含一段失业上升期，因为被替代的从业者需要寻找其他出路。当前人口调查很适合追踪这一点，因为失业受访者会报告此前的岗位与行业。
 
-## Initial results
+## 初步结果
 
-We next study trends in unemployment, matching our occupation-level measures to respondents in the Current Population Survey.
+接下来我们研究失业率的变化趋势，把职业层面的度量与当前人口调查中的受访者对应起来。
 
-A key question in interpreting our coverage measure is which workers should be considered treated? Should changes in employment be expected from just 10% task coverage? Gans and Goldfarb (2025) show that if an O-ring model best describes jobs, employment effects might be seen only when all tasks have some degree of AI penetration. Hampole et al. (2025) argue that mean exposure decreases labor demand, but *concentration* of exposure in only certain tasks can counteract this. And Autor and Thompson (2025) highlight the level of expertise required for the remaining tasks.
+解读覆盖度度量时，一个关键问题是：哪些从业者应被视为受到了处理？仅 10% 的任务覆盖率就该预期就业变化吗？Gans 与 Goldfarb（2025）指出，如果 O 型环模型最能描述岗位，那么只有当全部任务都出现某种程度的 AI 渗透时，才可能看到就业效应。Hampole 等（2025）认为平均暴露度会降低劳动力需求，但暴露度*集中*于少数任务则可能抵消这一效应。Autor 与 Thompson（2025）则强调剩余任务所要求的专业水平。
 
-With an eye toward simplicity, and noting that we are most concerned with large impacts, we center our analysis on the idea that impacts should be felt most in the groups with the highest mean exposure. We compare workers in the top quartile of time-weighted task coverage to those in the bottom. If AI capabilities advance quickly, task coverage might be high for lower percentiles of coverage, which might make an absolute threshold more helpful. But we make the assumption that impacts should affect the most exposed workers first, and present results varying the cutoff we use to define treatment.
+为求简洁，同时考虑到我们最关心的是大规模影响，我们的分析以「影响应最先体现在平均暴露度最高的群体」这一思路为中心。我们把按时间加权的任务覆盖度处于最高四分位的从业者，与最低四分位者作比较。若 AI 能力快速进步，覆盖度较低百分位的群体也可能有较高任务覆盖率，这时绝对阈值或许更有用。但我们假定影响应先波及暴露度最高的从业者，并给出改变处理组界定阈值后的结果。
 
-The upper panel of Figure 6 shows raw trends in the unemployment rate since 2016 for workers in the top quartile of exposure and the unexposed group. During COVID, the less AI-exposed workers—who are more likely to have in-person jobs—saw a much larger increase in unemployment. Since then, the trends have been largely similar between the two groups. The lower panel measures the size of the gap between the most and least exposed workers in a difference-in-differences framework, mirroring the findings from the raw data. The average change in the gap since the release of ChatGPT is small and insignificant, suggesting that the unemployment rate of the more exposed group has increased slightly but the effect is indistinguishable from zero.<sup>8</sup>
+图 6 上图显示 2016 年以来暴露度最高四分位从业者与零暴露组的失业率原始趋势。新冠期间，AI 暴露度较低的从业者——他们更可能从事需到场的工作——失业率上升幅度大得多。此后两组趋势大体相近。下图在双重差分框架下度量最高与最低暴露度从业者之间差距的大小，与原始数据的发现一致。ChatGPT 发布以来差距的平均变化很小且不显著，说明暴露度较高组的失业率略有上升，但该效应与零无法区分。<sup>8</sup>
 
-![**Trends in the unemployment rate for workers in the top quartile of observed exposure and no AI exposure, Current Population Survey ** The top panel shows the unemployment rate for workers in the top quartile of exposure (red line) and the 30% of workers with zero exposure. The bottom panel measures the gap between these two series in a difference-in-differences framework.](../../media/c746d1d2fe06.webp)
+![**观测暴露度最高四分位从业者与无 AI 暴露从业者的失业率趋势，当前人口调查 ** 上图显示暴露度最高四分位从业者（红线）与 30% 零暴露从业者的失业率。下图在双重差分框架下度量两条序列之间的差距。](../../media/c746d1d2fe06.webp)
 
-*Figure 6：**Trends in the unemployment rate for workers in the top quartile of observed exposure and no AI exposure, Current Population Survey
-** The top panel shows the unemployment rate for workers in the top quartile of exposure (red line) and the 30% of workers with zero exposure. The bottom panel measures the gap between these two series in a difference-in-differences framework.*
+*Figure 6：**观测暴露度最高四分位从业者与无 AI 暴露从业者的失业率趋势，当前人口调查
+** 上图显示暴露度最高四分位从业者（红线）与 30% 零暴露从业者的失业率。下图在双重差分框架下度量两条序列之间的差距。*
 
-What kind of scenarios can this framework identify? Based on the confidence interval of the pooled estimate, differential increases in unemployment on the order of 1 percentage point would be detectable (this will change as new data comes in, so it is merely a ballpark estimate). If all workers within the top 10% were laid off, it would increase unemployment within the top quartile group from 3% to 43%, and it would increase aggregate unemployment from 4% to 13%.
+这套框架能识别什么样的情形？按合并估计的置信区间，约 1 个百分点量级的失业率差异性上升是可检出的（这会随新数据到来而变化，因此只是粗略估计）。若最高 10% 群体内的从业者全部被裁，会使最高四分位组内失业率从 3% 升至 43%，并使总体失业率从 4% 升至 13%。
 
-A smaller but still concerning impact would be a scenario such as a “Great Recession for white-collar workers.” During the 2007-2009 Great Recession, unemployment rates doubled from 5% to 10% in the US. Such a doubling in the top quartile of exposure would increase its unemployment rate from 3% to 6%. This should be visible in our analysis as well. Note that our core estimate is based on *differential* changes in the unemployment rate in the exposed group compared to the less exposed group. If unemployment increased for all workers in parallel, we would not attribute this to AI advancements that still leave many tasks unaffected.
+另一种规模较小但仍令人担忧的影响，是所谓「白领版大衰退」之类的情形。2007—2009 年大衰退期间，美国失业率从 5% 翻番至 10%。若暴露度最高四分位组同样翻番，其失业率将从 3% 升至 6%，这在本分析中同样应当可见。注意我们的核心估计基于暴露组相对低暴露组失业率的*差异性*变化。若所有从业者的失业率同步上升，我们不会把它归因于 AI 进步——毕竟仍有大量任务未受影响。
 
-One group of particular concern is young workers. Brynjolfsson et al. report a 6—16% fall in employment in exposed occupations among workers aged 22 to 25. They attribute this decrease primarily to a slowdown in hiring rather than an increase in separations.<sup>9</sup>
+一个尤其值得关注的群体是年轻从业者。Brynjolfsson 等报告，22 至 25 岁从业者在暴露度较高职业中的就业下降 6—16%。他们把这一下降主要归因于招聘放缓，而非离职增加。<sup>9</sup>
 
-We find that the unemployment rate for young workers in the exposed occupations is flat (see [Appendix](https://assets.claude.com/e5f77fc0e77c0185110b5e4b909602791ae76eae.pdf)). But slowed hiring may not necessarily manifest as increased unemployment, since many young workers are labor market entrants without a listed occupation in the CPS data and may exit the labor force rather than appear as unemployed. To address hiring directly, we use the panel dimension of the CPS, counting the percent of young (22-25 year old) workers who begin a new job in a more vs. less exposed occupation over time. Figure 7 shows the monthly job finding rate (i.e., when a worker reports a job that they did not have in the previous month) for young workers, split by whether they are entering a high- vs. low-exposure occupation.
+我们发现，暴露度较高职业中年轻从业者的失业率保持平稳（见[附录](https://assets.claude.com/e5f77fc0e77c0185110b5e4b909602791ae76eae.pdf)）。但招聘放缓未必表现为失业上升，因为许多年轻从业者是劳动力市场新进入者，在 CPS 数据中没有登记职业，也可能退出劳动力而非计为失业。为直接考察招聘，我们利用 CPS 的面板维度，统计 22—25 岁从业者中随时间进入暴露度较高与较低职业开始新工作的比例。图 7 给出年轻从业者的月度求职成功率（即从业者报告一份上月没有的工作），并按其进入的是高暴露还是低暴露职业分组。
 
-![**New job starts among workers age 22-25 in occupations with high observed exposure and no AI exposure, Current Population Survey ** The top panel shows the percent of young workers starting new jobs in high vs. no exposure occupations. The bottom panel measures the gap between these two series in a difference-in-differences framework.](../../media/12a11839f6ee.webp)
+![**22—25 岁从业者在观测暴露度高与无 AI 暴露职业中的新工作入职情况，当前人口调查 ** 上图显示进入高暴露与零暴露职业开始新工作的年轻从业者比例。下图在双重差分框架下度量两条序列之间的差距。](../../media/12a11839f6ee.webp)
 
-*Figure 7：**New job starts among workers age 22-25 in occupations with high observed exposure and no AI exposure, Current Population Survey
-** The top panel shows the percent of young workers starting new jobs in high vs. no exposure occupations. The bottom panel measures the gap between these two series in a difference-in-differences framework.*
+*Figure 7：**22—25 岁从业者在观测暴露度高与无 AI 暴露职业中的新工作入职情况，当前人口调查
+** 上图显示进入高暴露与零暴露职业开始新工作的年轻从业者比例。下图在双重差分框架下度量两条序列之间的差距。*
 
-Apart from some large swings in 2020-2021, these series visually diverge in 2024, with young workers relatively less likely to be hired into exposed occupations. Job finding rates at the less exposed occupations remain stable at 2% per month, while entry into the most exposed jobs decreases by about half a percentage point. The averaged estimate in the post-ChatGPT era is a 14% drop in the job finding rate compared to that in 2022 in the exposed occupations, although this is just barely statistically significant. (There is no such decrease for workers older than 25.)
+除 2020—2021 年的若干大幅波动外，两条序列在 2024 年出现肉眼可见的分化：年轻从业者被高暴露职业录用的相对概率下降。低暴露职业的求职成功率稳定在每月 2%，而进入最高暴露岗位的比例下降约半个百分点。后 ChatGPT 时期的平均估计是，高暴露职业的求职成功率相比 2022 年下降 14%，不过这仅在统计上勉强显著。（25 岁以上从业者不存在此类下降。）
 
-This may provide some signal of the early effects of AI on employment, and echoes the findings from Brynjolfsson et al. But there are several alternative interpretations. The young workers who are not hired may be remaining at their existing jobs, taking different jobs, or returning to school. A further data-related caveat is that job transitions may be more vulnerable to mismeasurement in surveys.<sup>10</sup>
+这或许提供了 AI 对就业产生早期影响的某些信号，并与 Brynjolfsson 等的发现相呼应。但也存在若干替代解释。未被录用的年轻从业者可能留在原有岗位、转做别的工作，或重返校园。另一个与数据有关的保留意见是，岗位转换在调查中更容易出现测量误差。<sup>10</sup>
 
 ## 讨论
 
-This report introduces a new measure for understanding the labor market effects of AI and studies impacts on unemployment and hiring. Jobs are more exposed to AI to the extent that their tasks are theoretically feasible with LLMs and observed on our platforms in automated, work-related use cases. We find that computer programmers, customer service representatives, and financial analysts are among the most exposed. Using survey data from the US, we find no impact on unemployment rates for workers in the most exposed occupations, although there’s tentative evidence that hiring into those professions has slowed slightly for workers aged 22-25.
+本报告提出一种理解 AI 劳动力市场效应的新度量，并研究其对失业与招聘的影响。一份工作的任务若理论上可由 LLM 完成、且在我们平台上被观察到以自动化、与工作相关的方式使用，其 AI 暴露度就越高。我们发现计算机程序员、客服代表与金融分析师位列暴露度最高之列。用美国调查数据，我们未发现最高暴露职业从业者的失业率受到影响，但有初步证据表明，22—25 岁从业者进入这些职业的招聘略有放缓。
 
-Our work is a first step toward cataloging the impact of AI on the labor market. We hope that the analytical steps taken in this report, especially around coverage and counterfactuals, will be easy to update as new data on employment and AI usage emerge. An established approach may help future observers separate signal from noise.
+我们的工作只是系统记录 AI 对劳动力市场影响的第一步。我们希望本报告采取的分析步骤，尤其是围绕覆盖度与反事实的部分，能随就业与 AI 使用新数据的出现而易于更新。一套确立下来的方法，或可帮助未来的观察者把信号与噪声区分开来。
 
-There are several improvements to be made to the present work. Our usage data will be incorporated in future updates, forming an evolving picture of task and job coverage in the economy. The Eloundou et al. metric could also be updated, to the extent that it is linked to LLM capabilities as of early 2023. And, given the suggestive results around young workers and labor market entrants, a key next step might be to look at how recent graduates with educational credentials in exposed areas are navigating the labor market.
+当前工作仍有若干可改进之处。未来的更新会纳入我们的使用数据，形成经济中任务与岗位覆盖度不断演进的图景。Eloundou 等的度量也可更新，因为它对应的是 2023 年初的 LLM 能力。此外，鉴于围绕年轻从业者与劳动力市场新进入者的初步结果，一个关键的下一步或许是考察所学专业处于高暴露领域的应届毕业生如何在劳动力市场中前行。
 
 ## 附录
 
-Available [here.](https://assets.claude.com/e5f77fc0e77c0185110b5e4b909602791ae76eae.pdf)
+可[在此获取](https://assets.claude.com/e5f77fc0e77c0185110b5e4b909602791ae76eae.pdf)。
 
-## References
+## 参考文献
 
 Acemoglu, Daron and Pascual Restrepo, "Robots and Jobs: Evidence from US Labor Markets," *Journal of Political Economy*, 2020, 128 (6), 2188–2244.
 
@@ -213,32 +213,32 @@ Tomlinson, K., Jaffe, S., Wang, W., Counts, S., &amp; Suri, S. (2025). Working w
 
 ## 注释
 
-<sup>1</sup> Job offshorability: Blinder et al. (2009) and Ozimek (2019); Government growth forecasts: Massenkoff (2025); Robots: Graetz and Michaels (2018) and Acemoglu and Restrepo (2020); China shock: Autor et al. (2013) and Borusyak et al. (2022).
+<sup>1</sup>岗位离岸外包可能性：Blinder 等（2009）与 Ozimek（2019）；政府增长预测：Massenkoff（2025）；机器人：Graetz 与 Michaels（2018）及 Acemoglu 与 Restrepo（2020）；中国冲击：Autor 等（2013）与 Borusyak 等（2022）。
 
-<sup>2</sup> Brynjolfsson et al. (2025) compare employment trends for workers in more versus less AI-exposed occupations, using the task exposure measures from Eloundou et al. (2023) and payroll data from ADP. Johnston and Makridis (2025) do a similar task-based analysis using US administrative data, but they aggregate treatment to the industry level. Hui et al. (2024) study how freelance jobs on Upwork responded to the release of ChatGPT and advanced image generation tools, comparing workers in directly affected categories to those in unaffected categories before and after each tool's release date. Hampole et al. (2025) instrument for firm-level AI adoption using historical university hiring networks: firms that historically recruited from universities whose graduates later entered AI-related roles faced lower adoption costs.
+<sup>2</sup>Brynjolfsson 等（2025）用 Eloundou 等（2023）的任务暴露度度量与 ADP 薪资数据，比较 AI 暴露度高低不同职业从业者的就业趋势。Johnston 与 Makridis（2025）用美国行政数据做了类似的任务层面分析，但把处理组汇总到行业层面。Hui 等（2024）研究 Upwork 上的自由职业岗位如何回应 ChatGPT 与先进图像生成工具的发布，在每款工具发布日前后，对比直接受影响类别与未受影响类别的从业者。Hampole 等（2025）用历史上的高校招聘网络作为企业层面 AI 采用的工具变量：历史上从那些毕业生后来进入 AI 相关岗位的高校招聘的企业，采用成本更低。
 
-<sup>3</sup> Our task- and occupation-level exposure measures can readily incorporate other usage data, and be extended to different countries. We intend to apply this methodology to new settings over time.
+<sup>3</sup>我们的任务级与职业级暴露度度量可以方便地纳入其他使用数据，并扩展到不同国家。我们打算随时间把这套方法应用到新的场景中。
 
-<sup>4</sup> In their framework, “Directly exposed'” tasks were those that could be completed in half the time with an LLM (with a 2,000-word input limit and no access to recent facts). Tasks that were “exposed with tools” were those subject to the same speedup with an LLM that had access to software for, e.g., information retrieval and image processing. Tasks that were not exposed could not have their duration reduced by 50% or more using an LLM.
+<sup>4</sup>在他们的框架里，「直接暴露」任务指借助 LLM 能在一半时间内完成的任务（有 2000 词输入上限，且无法获取近期事实）。「借助工具后暴露」任务指同样能获得该加速、但 LLM 可调用软件（例如用于信息检索与图像处理）的任务。未暴露任务则无法用 LLM 把耗时缩短 50% 或以上。
 
-<sup>5</sup> We use the previous two Anthropic Economic Index datasets, covering usage from August and November 2025. For ONET tasks that are highly semantically similar, we split the counts across them.
+<sup>5</sup>我们使用此前两期 Anthropic 经济指数数据集，覆盖 2025 年 8 月与 11 月的使用情况。对于语义高度相似的 O*NET 任务，我们把计数在它们之间分摊。
 
-<sup>6</sup> There are judgment calls involved at every step. Should the Eloundou et al. (2023) measure enter as {0, 0.5, 1} or something else? What determines "significant" use? How do we handle tasks which seem very similar to those with high usage, but are too rare to have been picked up specifically in the sampling for the Economic Index? How much more should automation workflows count compared to augmentation? A reassuring finding which we expand on in the Appendix is that the Spearman (rank-rank) correlation of job exposure across many resolutions to these questions is exceedingly high.
+<sup>6</sup>每一步都涉及判断取舍。Eloundou 等（2023）的度量该以 {0, 0.5, 1} 还是别的形式纳入？什么决定「显著」使用？对于看似与高使用量任务非常相似、却因过于罕见而未被经济指数抽样单独捕捉的任务，该如何处理？相比辅助性使用，自动化工作流该多算多少？我们在附录中展开的一点令人安心：对这些问题采取多种处理方式后，岗位暴露度的 Spearman（秩—秩）相关都极高。
 
-<sup>7</sup> To match O*NET-SOC codes to occ1990 codes in the CPS, we use the crosswalk provided by [Eckhart and Goldschlag (2025)](https://eig.org/ai-and-jobs-the-final-word/).
+<sup>7</sup>为把 O*NET-SOC 编码对应到 CPS 的 occ1990 编码，我们使用 [Eckhart 与 Goldschlag（2025）](https://eig.org/ai-and-jobs-the-final-word/)提供的对照表。
 
-<sup>8</sup> We explore this further in three ways in the [Appendix](https://assets.claude.com/e5f77fc0e77c0185110b5e4b909602791ae76eae.pdf). First, we ask whether the percentile cutoff that we use to define treatment matters, varying it from the median to the 95th percentile. In all cases, the impact is flat or negative (meaning that unemployment decreases for the exposed group). Next, we focus on young workers in particular, those aged 22 to 25 as in Brynjolfsson et al. (2025). Finally, we use data on unemployment insurance claimants from the Department of Labor to measure the unemployment, rather than CPS survey responses. In no extension do we find clear impacts on exposed jobs.
+<sup>8</sup>我们在[附录](https://assets.claude.com/e5f77fc0e77c0185110b5e4b909602791ae76eae.pdf)中从三方面进一步探讨。首先，考察界定处理组所用的百分位阈值是否有影响，从中位数变到 95 分位；在所有情况下影响都持平或为负（即暴露组失业率下降）。接着专门关注年轻从业者，即 Brynjolfsson 等（2025）所取的 22 至 25 岁人群。最后，用劳工部失业保险申领人数据而非 CPS 调查答复来度量失业。在所有扩展中，我们都未发现对暴露岗位有清晰影响。
 
-<sup>9</sup> This range is wide because the authors provide estimates against multiple counterfactuals. The 6 percentage point drop compares to a counterfactual of flat employment growth. The 16 percentage point estimate comes from a design comparing similar workers in the same firm with different occupations.
+<sup>9</sup>这一区间较宽，因为作者给出了相对多个反事实的估计。6 个百分点的下降对应于「就业增长持平」这一反事实；16 个百分点的估计则来自比较同一企业中不同职业的相似从业者这一设计。
 
-<sup>10</sup> See Fujita, et al. (2024).
+<sup>10</sup>见 Fujita 等（2024）。
 ---
 
 ## 致谢
 
-Ruth Appel, Tim Belonax, Keir Bradwell, Andy Braden, Dexter Callender III, Miriam Chaum, Madison Clark, Jake Eaton, Deep Ganguli, Kunal Handa, Ryan Heller, Lara Karadogan, Jennifer Martinez, Jared Mueller, Sarah Pollack, David Saunders, Carl De Torres, Kim Withee, and Jack Clark. 
+Ruth Appel、Tim Belonax、Keir Bradwell、Andy Braden、Dexter Callender III、Miriam Chaum、Madison Clark、Jake Eaton、Deep Ganguli、Kunal Handa、Ryan Heller、Lara Karadogan、Jennifer Martinez、Jared Mueller、Sarah Pollack、David Saunders、Carl De Torres、Kim Withee、Jack Clark。
 
-We additionally thank Martha Gimbel, Anders Humlum, Evan Rose, and Nathan Wilmers for feedback on earlier versions of this report.
+我们另外感谢 Martha Gimbel、Anders Humlum、Evan Rose 与 Nathan Wilmers 对本报告早期版本提供的反馈。
 
 ## 引用
 
