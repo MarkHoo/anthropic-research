@@ -146,7 +146,7 @@ Both of the examples above demonstrate how AI models can accelerate research in 
 
 Protein minibinders are not a standard therapeutic modality for drugs and even for the common drug modalities, such as monoclonal antibodies and small molecules, designing a high-affinity binder is just the first step in the process of generating a drug-like molecule. However, we view this work as foundational, and are extending it so that Claude can run the entire development process end-to-end across all drug modalities.
 
-#### Further reading
+#### 延伸阅读
 
 Below is a list of documents that provide further technical depth and more detailed information about the results described above:
 

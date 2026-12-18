@@ -65,8 +65,8 @@
  {
   "key": "research_2026_midterms",
   "slug": "2026-midterms",
-  "title": "Looking back on the 2026 midterms",
-  "summary": "We look at how people used Claude during the 2026 US midterms. On Election Day, about 10% of US Claude.ai conversations touched on politics, and most election conversations involved users seeking information.",
+  "title": "回望 2026 年中期选举",
+  "summary": "我们考察了人们在 2026 年美国中期选举期间如何使用 Claude。选举日当天，美国 Claude.ai 对话中约 10% 涉及政治，且多数与选举相关的对话是用户来查信息。",
   "title_en": "Looking back on the 2026 midterms",
   "summary_en": "We look at how people used Claude during the 2026 US midterms. On Election Day, about 10% of US Claude.ai conversations touched on politics, and most election conversations involved users seeking information.",
   "categories": [
@@ -78,8 +78,8 @@
   "md": "articles/uncategorized/2026-midterms.md",
   "md_en": "articles_en/uncategorized/2026-midterms.md",
   "hero": null,
-  "readingTime": 23,
-  "words": 11615,
+  "readingTime": 9,
+  "words": 4574,
   "readingTime_en": 8,
   "words_en": 1702
  },
@@ -165,7 +165,7 @@
   "md_en": "articles_en/science/Claude-accelerates-protein-design.md",
   "hero": null,
   "readingTime": 44,
-  "words": 21946,
+  "words": 21935,
   "readingTime_en": 14,
   "words_en": 3159
  },
@@ -256,7 +256,7 @@
  {
   "key": "research_accelerating_scientific_research",
   "slug": "accelerating-scientific-research",
-  "title": "How scientists are using Claude to accelerate research and discovery",
+  "title": "科学家如何用 Claude 加速研究与发现",
   "summary": "",
   "title_en": "How scientists are using Claude to accelerate research and discovery",
   "summary_en": "",
@@ -269,8 +269,8 @@
   "md": "articles/science/accelerating-scientific-research.md",
   "md_en": "articles_en/science/accelerating-scientific-research.md",
   "hero": null,
-  "readingTime": 29,
-  "words": 14370,
+  "readingTime": 10,
+  "words": 5224,
   "readingTime_en": 10,
   "words_en": 2106
  },
@@ -1258,7 +1258,7 @@
   "md_en": "articles_en/science/claude-scorpion-toxin-binder-design.md",
   "hero": null,
   "readingTime": 32,
-  "words": 16089,
+  "words": 16078,
   "readingTime_en": 11,
   "words_en": 2392
  },
@@ -1321,7 +1321,7 @@
   "md_en": "articles_en/science/claude-uplifts-biomolecular-modeling.md",
   "hero": null,
   "readingTime": 38,
-  "words": 18844,
+  "words": 18833,
   "readingTime_en": 11,
   "words_en": 2508
  },
@@ -4060,8 +4060,8 @@
  {
   "key": "research_riemann_zeta",
   "slug": "riemann-zeta",
-  "title": "Learning more about Claude's mathematical capabilities",
-  "summary": "An unreleased research version of Claude has made strides on a problem related to the Riemann hypothesis.",
+  "title": "进一步了解 Claude 的数学能力",
+  "summary": "一个尚未发布的研究版 Claude，在与黎曼猜想相关的一个问题上取得了进展。",
   "title_en": "Learning more about Claude's mathematical capabilities",
   "summary_en": "An unreleased research version of Claude has made strides on a problem related to the Riemann hypothesis.",
   "categories": [
@@ -4073,8 +4073,8 @@
   "md": "articles/science/riemann-zeta.md",
   "md_en": "articles_en/science/riemann-zeta.md",
   "hero": null,
-  "readingTime": 17,
-  "words": 8574,
+  "readingTime": 8,
+  "words": 4080,
   "readingTime_en": 5,
   "words_en": 1111
  },

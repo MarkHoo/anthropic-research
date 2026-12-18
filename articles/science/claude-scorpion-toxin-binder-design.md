@@ -98,7 +98,7 @@ If we were to advance one design toward a therapy, Cn2-B1 would be one of our st
 
 We are releasing [all 211 designs and their binding data](https://huggingface.co/datasets/Anthropic/scorpion-toxin-binder-design) so that other researchers can build on our work. We hope this demonstration of Claude’s capabilities, along with the data we are releasing, will help accelerate further research into antivenom design.
 
-### Further reading
+### 延伸阅读
 
 The following resources provide further technical depth and more detailed information about the results described above:
 

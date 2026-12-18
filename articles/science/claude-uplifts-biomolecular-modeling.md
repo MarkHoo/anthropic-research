@@ -96,7 +96,7 @@ With the Adaptyv team, we’ll be experimentally validating over 5,000 designs s
 
 We have also begun to provide frontier AI capabilities to life scientists for biology-related work via our Life Sciences Verification Program. We recently enrolled our first group of organizations, and opened up the program in public beta today. You can find more information ([here](https://www.anthropic.com/news/life-sciences-verification-program)).
 
-### Further reading
+### 延伸阅读
 
 The following resources provide further technical depth and more detailed information about the results described above:
 
