@@ -2526,7 +2526,7 @@
  {
   "key": "research_forecasting_rare_behaviors",
   "slug": "forecasting-rare-behaviors",
-  "title": "Forecasting rare language model behaviors",
+  "title": "预测罕见的语言模型行为",
   "summary": "",
   "title_en": "Forecasting rare language model behaviors",
   "summary_en": "",
@@ -2539,8 +2539,8 @@
   "md": "articles/alignment/forecasting-rare-behaviors.md",
   "md_en": "articles_en/alignment/forecasting-rare-behaviors.md",
   "hero": null,
-  "readingTime": 13,
-  "words": 6705,
+  "readingTime": 4,
+  "words": 2197,
   "readingTime_en": 5,
   "words_en": 1004
  },
@@ -3534,7 +3534,7 @@
  {
   "key": "research_off_switch_dual_use",
   "slug": "off-switch-dual-use",
-  "title": "An off switch for dual-use knowledge in AI models",
+  "title": "为 AI 模型中的双重用途知识装一个开关",
   "summary": "",
   "title_en": "An off switch for dual-use knowledge in AI models",
   "summary_en": "",
@@ -3547,8 +3547,8 @@
   "md": "articles/alignment/off-switch-dual-use.md",
   "md_en": "articles_en/alignment/off-switch-dual-use.md",
   "hero": null,
-  "readingTime": 14,
-  "words": 6935,
+  "readingTime": 5,
+  "words": 2537,
   "readingTime_en": 5,
   "words_en": 1032
  },
@@ -3871,7 +3871,7 @@
  {
   "key": "research_prompt_injection_defenses",
   "slug": "prompt-injection-defenses",
-  "title": "Mitigating the risk of prompt injections in browser use",
+  "title": "降低浏览器使用中提示注入的风险",
   "summary": "",
   "title_en": "Mitigating the risk of prompt injections in browser use",
   "summary_en": "",
@@ -3884,8 +3884,8 @@
   "md": "articles/alignment/prompt-injection-defenses.md",
   "md_en": "articles_en/alignment/prompt-injection-defenses.md",
   "hero": null,
-  "readingTime": 13,
-  "words": 6305,
+  "readingTime": 5,
+  "words": 2330,
   "readingTime_en": 4,
   "words_en": 872
  },

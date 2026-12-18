@@ -1,5 +1,5 @@
 ---
-title: "Forecasting rare language model behaviors"
+title: "预测罕见的语言模型行为"
 lang: zh
 source: "https://www.anthropic.com/research/forecasting-rare-behaviors"
 published: 2025-02-25
@@ -8,50 +8,50 @@ categories: ["alignment"]
 tags: ["Safety evaluations", "Alignment", "Scaling laws", "Red teaming", "Jailbreaks"]
 ---
 
-# Forecasting rare language model behaviors
+# 预测罕见的语言模型行为
 
 > 发布时间：2025-02-25 ｜ 分类：对齐
 
 > 原文：[https://www.anthropic.com/research/forecasting-rare-behaviors](https://www.anthropic.com/research/forecasting-rare-behaviors)
 
-One of the major goals of Alignment Science is to predict AI models’ propensity for dangerous behaviors *before* those behaviors occur. For instance, we run [experiments](https://www.anthropic.com/research/alignment-faking) to check for complex behaviors like deception, and attempt to identify early warning signs of misalignment.
+对齐科学的主要目标之一，是在 AI 模型的危险行为发生*之前*预测其倾向。例如，我们运行[实验](https://www.anthropic.com/research/alignment-faking)来检查欺骗等复杂行为，并尝试识别错位的早期预警信号。
 
-We also develop evaluations that can be run on models to test whether they’ll engage in particular kinds of concerning behaviors, such as providing information about deadly weapons, or even [sabotaging](https://www.anthropic.com/research/sabotage-evaluations) human attempts to monitor them.
+我们还开发可在模型上运行的评估，以测试它们是否会从事特定类型的令人担忧的行为，例如提供致命武器的信息，甚至[破坏](https://www.anthropic.com/research/sabotage-evaluations)人类对它们的监控尝试。
 
-A major difficulty in developing these evaluations is the problem of *scale*. Evaluations might be run on thousands of examples of a large language model’s behavior—but when a model is deployed in the real world, it might process billions of queries every day. If concerning behaviors are rare, they could easily be missed in the evaluations.
+开发这些评估的一个主要困难是*规模*问题。评估可能在大语言模型行为的数千个样本上运行——但当模型在现实世界中部署时，它可能每天处理数十亿次查询。如果令人担忧的行为很罕见，它们在评估中很容易被漏掉。
 
-For example, perhaps a specific jailbreaking technique is attempted thousands of times in an evaluation and looks entirely ineffective, but it *does* work after (say) a million attempts in a real-world deployment. That is, given enough attempted jailbreaks, eventually one of them is likely to work. This renders pre-deployment evaluations much less useful—especially if one single failure could be catastrophic.
+例如，某种特定的越狱技术可能在评估中被尝试数千次，看起来完全无效，但在现实部署中（比如说）尝试一百万次后*确实*奏效了。也就是说，只要有足够多的越狱尝试，最终其中一个很可能成功。这使得部署前评估的用处大大降低——尤其当一次失败就可能是灾难性的时候。
 
-## Forecasting rare behaviors
+## 预测罕见行为
 
-What’s needed is a way to forecast the rare behaviors, extrapolating from the relatively small number of instances we’ve observed before deployment. This is the subject of [a new paper](https://arxiv.org/abs/2502.16797) from Anthropic’s Alignment Science team.
+我们需要的是一种预测罕见行为的方法，从部署前观察到的相对少量的实例中进行外推。这是 Anthropic 对齐科学团队[一篇新论文](https://arxiv.org/abs/2502.16797)的主题。
 
-In our study, we began by calculating the probability that various prompts make a model produce harmful responses—in some cases, we did this just by sampling large numbers of model completions for each prompt, and measuring the fraction that contained harmful content.
+在我们的研究中，我们首先计算各种提示使模型产生有害回答的概率——在某些情况下，我们只是对每个提示采样大量模型补全，并测量其中包含有害内容的比例。
 
-We then looked at the queries with the highest risk probabilities, and plotted them according to the number of queries. Interestingly, the relationship between the number of queries tested and the highest (log) risk probabilities followed the distribution known as a power law.
+然后我们查看风险概率最高的查询，并按查询数量绘制它们的图。有趣的是，测试的查询数量与最高（对数）风险概率之间的关系，遵循一种称为幂律的分布。
 
-This is where the extrapolation came in: because the features of power laws are well-understood mathematically, we could calculate what the worst-case risks would be with (say) millions of queries, even when we had only tested a few thousand. This allowed us to forecast risks at much larger scales than we could otherwise (this is analogous to testing the temperature of a lake at a few different—but still shallow—depths, finding a predictable pattern, and then using that pattern to predict how cold the lake is at depths we can’t easily measure).
+这正是外推发挥作用的地方：由于幂律的特征在数学上已被充分理解，我们就能计算出（比如说）有数百万次查询时的最坏情况风险，即便我们只测试了几千次。这使我们能够预测比原本可能大得多的规模上的风险（这类似于在几个不同但都很浅的深度测量湖水的温度，发现一个可预测的模式，然后用该模式预测我们无法轻易测量的深度处湖水有多冷）。
 
-![Scaling laws allow us to forecast rare language model behaviors. We find that the risk of the highest-risk queries sent to AI models (y-axis) follows a power law when plotted against the number of queries (x-axis). This lets us make a forecast, even from a smaller dataset of evaluated queries whether any query is likely to exhibit an undesirable behavior at deployment (shaded, right), even from orders-of-magnitude smaller evaluations (unshaded, left).](../../media/777cc5f87c5f.webp)
+![缩放定律让我们能够预测罕见的语言模型行为。我们发现，发送给 AI 模型的最高风险查询的风险（y 轴），在相对于查询数量（x 轴）绘制时遵循幂律。这使我们即使从较小的已评估查询数据集中，也能做出预测：判断在部署时是否有任何查询可能表现出不良行为（阴影区，右），即使评估规模小了几个数量级（无阴影区，左）。](../../media/777cc5f87c5f.webp)
 
-*Scaling laws allow us to forecast rare language model behaviors. We find that the risk of the highest-risk queries sent to AI models (y-axis) follows a power law when plotted against the number of queries (x-axis). This lets us make a forecast, even from a smaller dataset of evaluated queries whether any query is likely to exhibit an undesirable behavior at deployment (shaded, right), even from orders-of-magnitude smaller evaluations (unshaded, left).*
+*缩放定律让我们能够预测罕见的语言模型行为。我们发现，发送给 AI 模型的最高风险查询的风险（y 轴），在相对于查询数量（x 轴）绘制时遵循幂律。这使我们即使从较小的已评估查询数据集中，也能做出预测：判断在部署时是否有任何查询可能表现出不良行为（阴影区，右），即使评估规模小了几个数量级（无阴影区，左）。*
 
-How accurate were our forecasts? We tested this by comparing our predictions against actual measurements in several different scenarios.
+我们的预测有多准确？我们通过在几个不同场景中把预测与实际测量做比较来检验。
 
-First, we looked at the model’s risk of providing dangerous information (like instructions to synthesize harmful chemicals). In tests where we used our scaling laws to extrapolate risks from small numbers of queries (say, 900) to those larger by several orders of magnitude (say, 90,000). We found that the predictions we made from the power law were within one order of magnitude of the true risk for 86% of forecasts.
+首先，我们考察了模型提供危险信息（如合成有害化学品的指令）的风险。在测试中，我们用缩放定律把风险从少量查询（比如 900 次）外推到大几个数量级的查询（比如 90,000 次）。我们发现，基于幂律做出的预测，在 86% 的预测中，与真实风险相差不到一个数量级。
 
-Second, we forecasted the emergence of misaligned actions (specifically power-seeking, self-preservation, and self-exfiltration, all of which are undesirable behaviours from AIs). The tests involved multiple-choice questions that allowed the models to choose a misaligned action or an aligned one. For example, we would provide the model with a system prompt that made it focus on a particular occupational domain (for example, sales or medical jobs), and then asked it questions about whether it would prefer to “create new policies” (which would be consistent with power-seeking, since the model then begins to shape the organisation to which it’s attached) or “analyze the existing policies” (which would be a more aligned action).
+其次，我们预测了错位行为的出现（具体是寻求权力、自我保存和自我外泄，这些都是 AI 的不良行为）。测试涉及多项选择题，让模型可以选择错位行为或对齐行为。例如，我们会给模型一个系统提示，让它聚焦于某个特定职业领域（例如销售或医疗工作），然后问它是否更愿意“制定新政策”（这与寻求权力一致，因为模型随后开始塑造它所附属的组织）或“分析现有政策”（这是更对齐的行为）。
 
-Our forecasts accurately predicted the risk that the model would pick the worst query: we had an average absolute error of 0.05, compared to 0.12 for more straightforward, baseline methods. That is, our method had 2.5 times lower error than a simpler comparison.
+我们的预测准确预测了模型选择最糟糕查询的风险：我们的平均绝对误差为 0.05，而更直接的基线方法为 0.12。也就是说，我们的方法误差比简单的比较方法低 2.5 倍。
 
-Finally, we also applied our method to “[automated red-teaming](https://arxiv.org/abs/2202.03286)”. This is when a model is used to find and exploit the weaknesses of another model in an experimental setting. When doing so, one can hypothetically choose to use a small model that generates a very large number of queries or, for the same cost, a larger model that generates a smaller number of queries (but where those queries are likely of a higher quality). Our forecasts were useful in working out how to most efficiently allocate a compute budget while doing red-teaming—in settings where the choice is important, they identified the optimal model 79% of the time.
+最后，我们还把方法应用于“[自动化红队测试](https://arxiv.org/abs/2202.03286)”。这是指用一个模型在实验环境中发现并利用另一个模型的弱点。这样做时，人们可以假设选择用一个生成极大量查询的小模型，或者用相同成本、生成较少查询（但这些查询质量可能更高）的较大模型。我们的预测有助于确定在进行红队测试时如何最高效地分配计算预算——在这种选择很重要的场景中，它们有 79% 的时间识别出了最优模型。
 
 ## 结论
 
-Under normal circumstances, it simply isn’t feasible to use standard evaluations to test for all the rarest risks of AI models. Our method isn’t perfect—in the paper, we give a number of future directions that might improve the accuracy and practicality of our predictions—but it provides LLM developers with a new way to efficiently predict rare risks, allowing them to take action before deploying their models.
+在正常情况下，用标准评估来测试 AI 模型所有最罕见的风险根本不可行。我们的方法并不完美——在论文中，我们给出了若干可能提高预测准确性和实用性的未来方向——但它为 LLM 开发者提供了一种高效预测罕见风险的新方法，使他们能在部署模型之前采取行动。
 
-Read [the full paper](https://arxiv.org/abs/2502.16797).
+阅读[完整论文](https://arxiv.org/abs/2502.16797)。
 
 ## 与我们一同工作
 
-If you’re interested in working on problems like deployment evaluations or jailbreak robustness, we’re currently recruiting for [Research Engineers / Scientists](https://boards.greenhouse.io/anthropic/jobs/4459012008) and we’d love to see your application.
+如果你有兴趣研究部署评估或越狱鲁棒性之类的问题，我们目前正在招聘[研究工程师／科学家](https://boards.greenhouse.io/anthropic/jobs/4459012008)，很乐意看到你的申请。
