@@ -1,5 +1,5 @@
 ---
-title: "Preparing for AI’s economic impact: exploring policy responses"
+title: "为 AI 的经济影响做准备：探索政策应对"
 lang: zh
 source: "https://www.anthropic.com/research/economic-policy-responses"
 published: 2025-10-14
@@ -8,120 +8,120 @@ categories: ["economics"]
 tags: ["Economic Futures", "Labor market", "Informed lawmakers", "Economic Index", "Education"]
 ---
 
-# Preparing for AI’s economic impact: exploring policy responses
+# 为 AI 的经济影响做准备：探索政策应对
 
 > 发布时间：2025-10-14 ｜ 分类：经济学
 
 > 原文：[https://www.anthropic.com/research/economic-policy-responses](https://www.anthropic.com/research/economic-policy-responses)
 
-*How will the arrival of **[powerful AI systems](https://www.anthropic.com/news/anthropic-s-recommendations-ostp-u-s-ai-action-plan)** change the structure of the economy? We are uncertain, and so are external experts. But as AI systems continue to improve, and are adopted at an ever-larger scale, it’s crucial there is more discussion about the tools policymakers could use to respond to AI's economic impacts—whatever their nature. To help with this, we’re sharing several economic policy ideas that merit further study.*
+*强大 AI 系统的到来会**[怎样改变经济结构](https://www.anthropic.com/news/anthropic-s-recommendations-ostp-u-s-ai-action-plan)**？我们不确定，外部专家也不确定。但随着 AI 系统持续进步、应用规模不断扩大，政策制定者可以用哪些工具来应对 AI 的经济影响——无论其性质如何，都需要更多讨论。为此，我们分享若干值得深入研究的经济政策构想。*
 
-Since launching the [Anthropic Economic Index](https://www.anthropic.com/economic-index), we've observed an important shift in AI use. Users are becoming [increasingly likely to delegate full tasks to Claude](https://www.anthropic.com/research/anthropic-economic-index-september-2025-report), “collaborating” with Claude less. As AI models continue to work independently for longer periods of time, and as more employers adopt AI to improve their productivity, we expect this trend to accelerate. The implications for the workforce are uncertain.
+自 [Anthropic 经济指数](https://www.anthropic.com/economic-index)发布以来，我们观察到 AI 使用方式出现了重要转变：用户越来越倾向于[把完整任务交给 Claude](https://www.anthropic.com/research/anthropic-economic-index-september-2025-report)，而与 Claude“协作”的场景在减少。随着 AI 模型能更长时间独立工作、更多雇主采用 AI 提升生产率，我们预计这一趋势会加速。它对劳动力市场意味着什么，尚不确定。
 
-How should policymakers respond? This is not an easy question, nor is it one that any single actor can answer. There is great uncertainty about the scale of the transition ahead, and a wide range of views about how to manage it. But it is imperative to begin formulating ideas now for the economic scenarios we might find ourselves in.
+政策制定者该如何应对？这不是一个容易回答的问题，也不是任何单一主体能独自回答的问题。对即将到来的转型规模，存在很大的不确定性；对如何管理它，也存在广泛不同的看法。但当下就必须开始针对我们可能身处其中的各种经济情景构思方案。
 
-Over the past year, we’ve worked with economists and policy experts from around the world (including members of our [Economic Advisory Council](https://www.anthropic.com/news/introducing-the-anthropic-economic-advisory-council) and participants in our [first Economic Futures Symposium](https://mccourt.georgetown.edu/news/anthropic-ai-symposium/)) to move this discussion forward. To generate a broad range of ideas, we’ve engaged with both non-partisan thinkers and those from across the political spectrum.
+过去一年，我们与来自世界各地的经济学家和政策专家（包括我们[经济顾问委员会](https://www.anthropic.com/news/introducing-the-anthropic-economic-advisory-council)的成员，以及[首届经济未来研讨会](https://mccourt.georgetown.edu/news/anthropic-ai-symposium/)的参与者）合作推进这一讨论。为激发出尽可能广泛的想法，我们既与无党派倾向的思想者交流，也与政治光谱各方的观点持有者对话。
 
-Below, we briefly explore nine of these categories of ideas, covering workforce development, permitting reform, fiscal policy, and social services.
+下面，我们简要探讨其中九类构想，覆盖劳动力发展、许可审批改革、财政政策与社会服务。
 
-While we don’t know what the optimal policies will prove to be, we’re committed to sharing ideas in the open, and to being transparent about the economic effects of advanced AI.
+尽管我们并不知道最优政策最终会是什么，但我们致力于公开分享想法，并对先进 AI 的经济效应保持透明。
 
-## Matching policies to scenarios
+## 让政策与情景相匹配
 
-The rate, scale, and form of AI's economic effects will determine the policy responses that are necessary across the world. Accordingly, we've organized these initial ideas into three broad categories:
+AI 经济效应的速度、规模与形态，将决定全球各地需要什么样的政策应对。因此，我们把这些初步构想分成三大类：
 
-**Policy ideas for nearly all scenarios**,** **including those where negative effects on the labor market remain modest. These are policies that their advocates argue merit consideration almost regardless of how significant the disruption of AI proves to be. Given this, many of these proposals have been suggested in other contexts before. They include upskilling workers and students for emerging jobs, and reforming permitting processes to enable the construction of energy and computing infrastructure to improve productivity.
+**几乎适用于所有情景的政策构想**,** **包括那些劳动力市场负面效应仍较温和的情景。支持者认为，无论 AI 造成的扰动最终有多显著，这类政策几乎都值得考虑。正因如此，其中许多提议此前已在其他语境下被提出过，包括帮助劳动者和学生为新兴岗位提升技能，以及改革许可审批流程，以便建设能源与算力基础设施来提高生产率。
 
-**Policy ideas for scenarios with moderate acceleration**, where AI leads to measurable wage declines and job losses for large portions of the workforce. Here, more substantial fiscal support for displaced workers might be needed. To [offset negative externalities](https://www.nber.org/papers/w30154) imposed on displaced workers from rapid automation, taxes on automation might be considered in this scenario.
+**适用于中等加速情景的政策构想**：此时 AI 导致相当大比例劳动者出现可观测的工资下降与岗位流失。这种情景下，可能需要为失业劳动者提供更有力的财政支持。为了[抵消快速自动化对被替代劳动者造成的负外部性](https://www.nber.org/papers/w30154)，可以考虑对自动化征税。
 
-**Policy ideas for faster-moving scenarios,** potentially involving dramatic job losses and worsening inequality. These proposals are much more ambitious, and are designed to respond to a starkly different economic picture. So far, ideas include using sovereign wealth funds to give citizens stakes in AI revenues, and finding new ways to generate government revenue.
+**适用于更快变化情景的政策构想**，可能涉及剧烈的岗位流失与不平等加剧。这类提议要宏大得多，旨在应对一种截然不同的经济图景。目前想到的包括用主权财富基金让公民分享 AI 收益，以及寻找新的政府收入来源。
 
-The proposals below don’t necessarily represent Anthropic's own policy positions. But we’re excited by the breadth of proposals we’ve received, and we hope they encourage further research and debate.
+以下提议未必代表 Anthropic 自身的政策立场。但我们对收到的提案之广度感到兴奋，希望它们能推动进一步的研究与讨论。
 
-## Policies for nearly all scenarios
+## 几乎适用于所有情景的政策
 
-### 1. Invest in upskilling through workforce training grants
+### 1. 通过劳动力培训补助投资技能提升
 
-At our DC Symposium, Abigail Ball, Executive Director of [American Compass](https://americancompass.org/about/), presented the [Workforce Training Grant](https://americancompass.org/the-workforce-training-grant/)—a proposal she developed with colleague Oren Cass to direct public resources toward on-the-job training.
+在我们的华盛顿特区研讨会上，[American Compass](https://americancompass.org/about/) 执行董事 Abigail Ball 介绍了[劳动力培训补助（Workforce Training Grant）](https://americancompass.org/the-workforce-training-grant/)——这是她与同事 Oren Cass 共同提出的方案，主张把公共资源导向在岗培训。
 
-Under this model, governments would provide substantial annual subsidies (Ball and Cass suggest $10,000 per year in the US) directly to employers who create formal trainee positions with structured training programs. This training could take multiple forms: programs operated by individual employers, by employer consortia or industry associations, through partnerships between employers and organized labor, or by technical schools and community colleges working alongside employers.
+在这一模式下，政府将向设立正式实习岗位、配有结构化培训项目的雇主提供可观的年度补贴（Ball 与 Cass 建议在美国为每人每年 10,000 美元）。培训可以采取多种形式：由单个雇主运营的项目、由雇主联盟或行业协会运营的项目、雇主与工会组织合作的项目，或由技术学校与社区学院同雇主协作开展的项目。
 
-American Compass proposes redirecting existing higher education subsidies to fund this program. But a range of other funding mechanisms might also deserve consideration—including the possibility of using taxes on AI consumption to support workforce development initiatives.
+American Compass 提议把现有的高等教育补贴转用于资助该项目。但其他一系列筹资机制也值得考虑——包括用 AI 使用税来支持劳动力发展计划的可能性。
 
-### 2. Reform tax incentives for worker retention and retraining
+### 2. 改革税收激励，鼓励留用与再培训员工
 
-Tax policy can, on the margin, incentivize employers to retrain and retain employees rather than reducing headcount.
+税收政策可以在边际上激励雇主再培训并留用员工，而不是裁员。
 
-Revana Sharfuddin of the [Mercatus Center](https://www.mercatus.org/) argues that the US tax code creates a bias favoring physical capital investment over human capital investment. Businesses can immediately expense AI systems through bonus depreciation, yet face numerous restrictions when deducting worker training costs. She proposes reforms to the Internal Revenue Code, including eliminating the $5,250 cap on tax-free educational assistance, and extending full and immediate expensing to all job-related training.
+[Mercatus Center](https://www.mercatus.org/) 的 Revana Sharfuddin 认为，美国税法存在偏重实物资本投资、轻视人力资本投资的倾向：企业可以通过奖励折旧立即把 AI 系统费用化，却在扣除员工培训成本时面临诸多限制。她提议改革《国内税收法典》，包括取消 5,250 美元免税教育援助的上限，并把全额即时费用化扩展到所有与工作相关的培训。
 
-These changes would aim to reduce the cost of retraining relative to the cost of layoffs, helping those workers whose positions might otherwise be on the margins of workforce reduction decisions.
+这些调整旨在降低再培训相对于裁员的成本，从而帮助那些岗位原本可能处于裁员决策边缘的劳动者。
 
-### 3. Close corporate tax loopholes
+### 3. 堵住企业税收漏洞
 
-Tax policy expert [David Gamage](https://law.missouri.edu/directory/david-gamage/) has outlined reforms designed to prevent AI transformation from straining government budgets. Several of his proposals involve closing the “partnership gap” that allows large businesses to avoid entity-level taxes, and modernizing tax allocation to combat profit shifting and [better capture value](https://www.taxnotes.com/featured-analysis/reforming-state-corporate-income-taxes-can-yield-billions/2020/06/04/2cklk) from digital and intangibles-based business models.
+税务政策专家[David Gamage](https://law.missouri.edu/directory/david-gamage/) 提出了一系列改革，旨在防止 AI 转型挤压政府预算。其中几项涉及堵上让大企业规避实体层面税收的“合伙企业缺口”，以及现代化税收分配规则以打击利润转移，并[更好地捕捉](https://www.taxnotes.com/featured-analysis/reforming-state-corporate-income-taxes-can-yield-billions/2020/06/04/2cklk)数字化与无形资产商业模式所创造的价值。
 
-The second reform would allocate business taxes based on customer locations through market-based apportionment, while requiring worldwide combined reporting to treat multinationals and subsidiaries as single entities. This approach is designed to limit artificial profit-shifting to tax havens—a practice that could become more prevalent as AI potentially further increases the economic importance of profits derived from intangibles.
+第二项改革将按客户所在地、通过基于市场的分摊来分配企业所得税，同时要求全球合并申报，把跨国公司及其子公司视作单一实体。这一思路旨在限制人为把利润转移到避税地——随着 AI 可能进一步提升源自无形资产的利润在经济中的重要性，这类做法或许会更普遍。
 
-Gamage argues that "governments that act first will solve their fiscal challenges and better position residents to thrive in an AI economy. Those that wait will face resource constraints when flexibility is most needed."
+Gamage 认为：“率先行动的政府会解决自身的财政挑战，也让居民更有条件在 AI 经济中蓬勃发展。而等待观望的政府，会在最需要灵活性时遭遇资源约束。”
 
-### 4. Accelerate permits and approvals for AI infrastructure
+### 4. 加快 AI 基础设施的许可与审批
 
-Anthropic has consistently advocated for [reforming permitting and power procurement processes in the United States](https://www.anthropic.com/news/build-ai-in-america) and allied nations. Accelerating these processes is needed to develop the infrastructure to train and deploy frontier AI—that is, large-scale data centers, transmission infrastructure, and power generation facilities. Reforms will also unlock investment, economic growth, and job creation in the places where AI is built. Failing to accelerate AI infrastructure development will slow productivity and job growth, and it could introduce national security risks from vital AI infrastructure moving offshore.
+Anthropic 一直主张[改革美国及盟国的许可审批与电力采购流程](https://www.anthropic.com/news/build-ai-in-america)。加快这些流程，是建设训练与部署前沿 AI 所需基础设施的前提——也就是大规模数据中心、输电基础设施与发电设施。改革还将释放 AI 建设所在地的投资、经济增长与就业。若不能加快 AI 基础设施建设，生产率与就业增长都会放缓，还可能因关键 AI 基础设施外迁而带来国家安全风险。
 
-Three overlapping sets of U.S. regulatory processes delay building large-scale AI infrastructure for years. The first category is permits. These include a series of land use and environmental approvals at the federal, state, and local levels. Second, state regulatory reviews for transmission projects can cause buildouts of new lines to last 10 years or more. Finally, approvals to interconnect facilities to the electric grid typically take 4-6 years for generation resources.
+美国三类相互重叠的监管流程，会把大规模 AI 基础设施的建设拖延数年。第一类是许可，包括联邦、州与地方各级的一系列土地使用与环境审批。第二类是州级对输电项目的监管审查，可能让新建线路的建设周期长达 10 年甚至更久。最后，发电资源并网获批通常要 4–6 年。
 
-Concrete steps to address these challenges include reforms to the National Environmental Policy Act (NEPA), which requires federal agencies to review many projects’ environmental effects. Advance analyses of certain kinds of facilities, such as data centers, could help speed reviews of future projects. Other reforms could include leveraging federal authorities to expedite critical transmission buildouts and upgrades and collaboration with utilities to identify opportunities for fast interconnections.
+应对这些挑战的具体措施包括改革《国家环境政策法》（NEPA）——该法要求联邦机构审查许多项目的环境影响。对数据中心等特定设施预先做好分析，有助于加快后续项目的审查。其他改革还包括借助联邦权限加速关键输电线路的建设与升级，以及与公用事业公司合作寻找快速并网的机会。
 
-As [Tyler Cowen](https://www.mercatus.org/scholars/tyler-cowen), faculty director of the Mercatus Center and member of our Economic Advisory Council, notes: "I am all for permitting reform—the energy sector included."
+正如 Mercatus Center 教务主任、我们经济顾问委员会成员[Tyler Cowen](https://www.mercatus.org/scholars/tyler-cowen) 所说：“我完全支持许可审批改革——能源领域也包括在内。”
 
-## Policy ideas for moderate scenarios
+## 适用于中等情景的政策构想
 
-### 5. Establish trade adjustment assistance for AI displacement
+### 5. 为 AI 造成的岗位替代设立贸易调整援助
 
-Several economists are exploring how the [Trade Adjustment Assistance (TAA) model](https://www.dol.gov/agencies/eta/tradeact/about) – in which affected workers are given opportunities to obtain new skills, or receive other support – might be adapted for labor market disruptions in an era of powerful AI. [Ioana Marinescu](https://sp2.upenn.edu/person/ioana-e-marinescu/) of the University of Pennsylvania, a member of our Economic Advisory Council, views TAA-like "AI insurance" as a mechanism "to support those who lose jobs due to AI."
+多位经济学家正在研究[贸易调整援助（TAA）](https://www.dol.gov/agencies/eta/tradeact/about)模式——即让受影响的劳动者有机会学习新技能或获得其他支持——能否被改造用于强大 AI 时代的劳动力市场扰动。宾夕法尼亚大学、我们经济顾问委员会成员[Ioana Marinescu](https://sp2.upenn.edu/person/ioana-e-marinescu/) 把类似 TAA 的“AI 保险”视作一种“支持那些因 AI 而失去工作的人”的机制。
 
-Along these lines, [Suchet Mittal](https://www.linkedin.com/in/suchet-mittal?miniProfileUrn=urn%3Ali%3Afs_miniProfile%3AACoAACWdppsBYap_1fiHL6GFTidKtDTSxhVGEvI&amp;lipi=urn%3Ali%3Apage%3Ad_flagship3_search_srp_people%3BhHHJ%2FfZ5SvGjBHHBE%2Fxf%2Bw%3D%3D) and [Sam Manning](https://scholar.google.com/citations?user=-gjxfJgAAAAJ&amp;hl=en) have outlined a potential Automation Adjustment Assistance (AAA) program. They describe how funding AAA at levels similar to TAA—approximately $700 million annually—could be an initial option, with mechanisms built in to increase or decrease the size of the program in line with the pace and scale of AI-driven displacement.
+顺着这一思路，[Suchet Mittal](https://www.linkedin.com/in/suchet-mittal?miniProfileUrn=urn%3Ali%3Afs_miniProfile%3AACoAACWdppsBYap_1fiHL6GFTidKtDTSxhVGEvI&amp;lipi=urn%3Ali%3Apage%3Ad_flagship3_search_srp_people%3BhHHJ%2FfZ5SvGjBHHBE%2Fxf%2Bw%3D%3D) 与 [Sam Manning](https://scholar.google.com/citations?user=-gjxfJgAAAAJ&amp;hl=en) 勾勒了潜在的“自动化调整援助”（AAA）项目。他们描述说，把 AAA 的经费定在与 TAA 相近的水平——每年约 7 亿美元——可作为起步选项，并内置随 AI 驱动的岗位替代速度与规模而增减项目体量的机制。
 
-Mittal and Manning note that if such a program needed to expand in the future, it could potentially be funded through taxes on AI-driven revenues from firms above a certain high level of market capitalization, creating a direct mechanism for the AI sector to support workers displaced by the technology.
+Mittal 与 Manning 指出，如果未来需要扩大该项目，可以考虑对市值超过某个较高门槛的企业，按其 AI 驱动收入征税来筹资，从而建立让 AI 行业直接支持被该技术替代的劳动者的机制。
 
-### 6. Implement taxes on compute or token generation
+### 6. 对算力或 token 生成征税
 
-University of Virginia economists Lee Lockwood and Anton Korinek (a member of our [Economic Advisory Council](https://www.anthropic.com/news/introducing-the-anthropic-economic-advisory-council)) propose [studying of a range of taxes](https://www.nber.org/research/videos/2025-economics-transformative-ai-workshop-public-finance-age-ai-primer) on “token generation, robots, robot services, and digital services.”
+弗吉尼亚大学经济学家 Lee Lockwood 与 Anton Korinek（我们[经济顾问委员会](https://www.anthropic.com/news/introducing-the-anthropic-economic-advisory-council)成员）提议[研究一系列针对](https://www.nber.org/research/videos/2025-economics-transformative-ai-workshop-public-finance-age-ai-primer)“token 生成、机器人、机器人服务与数字服务”的税种。
 
-These taxes offer different potential benefits – and distortionary risks – depending on the stage of AI’s development within the economy. A tax on AI-generated tokens sold to end users (a “token tax”) might be desirable when humans remain dominant consumers in the economy, even if powerful AI reduces the relative economic role of labor.
+依据 AI 在经济中所处发展阶段的不同，这些税种带来不同的潜在收益——也带来不同的扭曲风险。当人类仍是经济中的主要消费者时，对出售给终端用户的 AI 生成 token 征税（“token 税”）可能是可取的，即便强大 AI 已降低劳动的相对经济地位。
 
-Korinek and Lockwood argue that, if the economy reaches a stage where powerful AI systems become themselves major consumers of the economy’s resources, taxing AI resource accumulation–e.g. via taxes on compute and other hardware–might be more effective than token taxes on human end users. Although these taxes on computational resources distort investment along an AI-transformed economy’s trajectory, they could become the only remaining mechanism to capture some of the windfall generated by AI if the role of both labor markets and human consumption in the economy declines.
+Korinek 与 Lockwood 认为，如果经济进入这样一个阶段：强大 AI 系统本身成为经济资源的主要消费者，那么对 AI 的资源积累征税——例如对算力与其他硬件征税——可能比对人类终端用户征收 token 税更有效。尽管这类对计算资源的税会扭曲 AI 转型经济轨迹上的投资，但如果劳动力市场与人类消费在经济中的作用双双下降，它们可能成为捕捉 AI 所产生意外之财的唯一剩余机制。
 
-We believe taxes in this broader category deserve serious study, even though they would directly impact Anthropic's revenue and profitability. These taxes could provide crucial revenue for vital fiscal programs—including several others discussed in this post.
+我们相信这一更广泛类别的税种值得认真研究，即便它们会直接影响 Anthropic 的收入与盈利能力。这类税能为重要的财政项目提供关键收入——包括本文讨论的其他几项。
 
-## Policy ideas for fast-moving scenarios
+## 适用于快速变化情景的政策构想
 
-### 7. Create national sovereign wealth funds with stakes in AI
+### 7. 设立持有 AI 权益的国家主权财富基金
 
-A growing set of proposals aims to give citizens and governments greater stakes in AI's economic returns. Sovereign wealth funds could enable states to acquire positions in AI-related assets. In scenarios where the AI sector captures an outsized share of economic wealth, government investment could both shape the sector's behavior and "[distribute AI-derived wealth more equitably](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5343934)."
+越来越多的提案旨在让公民与政府在 AI 的经济回报中拥有更大权益。主权财富基金可以让国家持有 AI 相关资产的头寸。在 AI 行业占据经济财富过大份额的情景下，政府投资既能影响该行业的行为，也能“[更公平地分配源自 AI 的财富](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5343934)”。
 
-Writing for the Centre for British Progress, Emma Casey, Emma Rockall, and Helena Roy have proposed a related concept for the United Kingdom: [an AI Bond](https://britishprogress.org/uk-day-one/designing-an-ai-bond-for-growth-and-shared-prosper). The AI Bond would aim to ensure adequate investment in "the AI stack" to capture AI's benefits and then distribute its returns more evenly across Britain—even as AI research roles concentrate in a few cities, like London.
+为英国进步中心（Centre for British Progress）撰文的 Emma Casey、Emma Rockall 与 Helena Roy 为英国提出了一个相关构想：[一支 AI 债券](https://britishprogress.org/uk-day-one/designing-an-ai-bond-for-growth-and-shared-prosper)。该债券旨在确保对“AI 技术栈”有足够投资以获取 AI 的收益，然后在全英国更均匀地分配其回报——即便 AI 研究岗位集中在伦敦等少数城市。
 
-### 8. Adopt or modernize value-added taxes
+### 8. 采用或现代化增值税
 
-Six out of the G7 countries have national value-added taxes (VATs), as do 37 out of 38 OECD countries. The United States is the exception.
+G7 中有 6 个国家征收全国性增值税（VAT），OECD 38 国中有 37 国也是如此。美国是例外。
 
-As AI transforms the economy, labor's share of the production of value might decline significantly. A shift toward taxing consumption (as through a VAT) could become necessary to fund core government activities. VAT collection also provides governments with fine-grained information about the economic production network—which could be particularly valuable during this potential period of rapid technological and economic change.
+随着 AI 改造经济，劳动在价值创造中所占份额可能显著下降。转向对消费征税（如通过增值税）可能成为资助政府核心活动所必需。增值税征管还能为政府提供关于经济生产网络的细粒度信息——在这段可能快速的技术与经济变革期，这类信息尤其宝贵。
 
-"Value-added taxes are non-distortionary and to an extent, self-enforcing," notes John Horton of MIT's Sloan School of Management, a member of our Economic Advisory Council.
+“增值税不产生扭曲，并且在一定程度上可自我执行，”我们经济顾问委员会成员、MIT 斯隆管理学院的 John Horton 指出。
 
-### 9. Implement new revenue structures to account for AI’s growing share of the economy
+### 9. 建立新的收入结构，以适应 AI 在经济中不断上升的份额
 
-If AI is responsible for a large share of economic output (causing labor’s share to decline), governments might require new revenue streams to complement income tax. Another of David Gamage’s proposals is exploring a "low-rate business wealth tax" as a complement to income taxes. His reasoning: "Income taxes face accounting manipulation; wealth taxes face asset valuation challenges. Using both makes the system harder to avoid" for highly profitable enterprises.
+如果 AI 贡献了经济产出的很大一部分（导致劳动份额下降），政府可能需要新的收入来源来补充所得税。David Gamage 的另一项提议是探索“低税率企业财富税”，作为所得税的补充。他的理由是：“所得税面临会计操纵，财富税面临资产估值难题。两者并用，会让高盈利企业更难规避。”
 
-Gamage analogizes this system to the fee structures that certain asset managers charge clients: "the wealth tax functions as a management fee for providing legal infrastructure protecting accumulated capital, while the income tax serves as a performance fee for profits generated in state markets." This idea represents one way that governments might adapt to changes in the value of human labor, although we think there are many more ideas to be explored in this area.
+Gamage 把这套体系类比为某些资产管理人向客户收取的费率结构：“财富税相当于为保护累积资本提供法律基础设施的管理费，而所得税则是对在国家市场中产生的利润收取的业绩费。”这一构想代表政府适应人类劳动价值变化的一种方式，不过我们认为这一领域还有更多想法值得探索。
 
-## Continuing the conversation
+## 把讨论继续下去
 
-Earlier this fall, Anthropic announced a $10 million commitment to scale up the Economic Futures Program. This investment will support rigorous empirical research on AI's economic impacts and policy ideas, as well as expand our Symposia series—beginning with an event in London this November, which follows our September event in DC.
+今年秋天早些时候，Anthropic 宣布投入 1,000 万美元扩大经济未来计划。这笔投资将支持对 AI 经济影响与政策构想的严谨实证研究，也会扩展我们的研讨会系列——继 9 月华盛顿特区活动之后，11 月将在伦敦举办下一场。
 
-None of the ideas outlined here represent definitive recommendations. They are starting points for deeper research, policy development, and public debate. The economic effects of AI remain uncertain in both timing and magnitude, and different scenarios will require different responses.
+本文列出的构想都不是定论式的建议。它们是更深入研究、政策制定与公共讨论的起点。AI 的经济效应在时间与规模上仍不确定，不同情景需要不同的应对。
 
-What's clear, though, is that proactive engagement between researchers, policymakers, and the AI industry is essential. By exploring these options now—before we know the shape of AI’s economic effects—we can better prepare for a range of possible futures, and ensure that workers and communities are well-placed to benefit from the full potential of AI.
+但有一点是清楚的：研究人员、政策制定者与 AI 行业之间的主动互动不可或缺。趁现在——在我们还不知道 AI 经济效应形态之前——探索这些选项，能让我们更好地为多种可能的未来做准备，并确保劳动者与社区有能力充分受益于 AI 的全部潜力。
 
-*Most of the policy ideas discussed in this post have emerged from proposals from or conversations with members of Anthropic's Economic Advisory Council, participants in our Economic Futures Symposia, and independent researchers. They do not all necessarily represent Anthropic's policy positions.*
+*本文讨论的多数政策构想，来自 Anthropic 经济顾问委员会成员、经济未来研讨会参与者以及独立研究者的提案或对话。它们未必都代表 Anthropic 的政策立场。*

@@ -42,7 +42,8 @@
   "b37_all",
   "b38_all",
   "b39_all",
-  "b40_all"
+  "b40_all",
+  "b41_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -144,6 +145,7 @@
   "research_ecdsa_curve_origins",
   "research_economic_index_geography",
   "research_economic_index_primitives",
+  "research_economic_policy_responses",
   "research_effective_harnesses_for_long_running_agents",
   "research_emotion_concepts_function",
   "research_equipping_agents_for_the_real_world_with_agent_skills",
@@ -153,6 +155,7 @@
   "research_formalizing_fermats_last_theorem",
   "research_how_people_use_claude_for_support_advice_and_companionship",
   "research_impact_software_development",
+  "research_investigating_unintended_model_actions",
   "research_investigating_vault_particles_with_claude",
   "research_multi_agent_research_system",
   "research_n_days",
@@ -160,6 +163,7 @@
   "research_new_dwarf_planet_hidden_in_public_data",
   "research_persona_vectors",
   "research_project_pilot",
+  "research_project_vend_1",
   "research_property_based_testing",
   "research_shade_arena_sabotage_monitoring",
   "research_small_samples_poison",
@@ -194,6 +198,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 4035,
+ "human_segments": 4207,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }

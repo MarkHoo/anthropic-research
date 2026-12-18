@@ -2084,7 +2084,7 @@
  {
   "key": "research_economic_policy_responses",
   "slug": "economic-policy-responses",
-  "title": "Preparing for AI’s economic impact: exploring policy responses",
+  "title": "为 AI 的经济影响做准备：探索政策应对",
   "summary": "",
   "title_en": "Preparing for AI’s economic impact: exploring policy responses",
   "summary_en": "",
@@ -2097,8 +2097,8 @@
   "md": "articles/economics/economic-policy-responses.md",
   "md_en": "articles_en/economics/economic-policy-responses.md",
   "hero": null,
-  "readingTime": 33,
-  "words": 16700,
+  "readingTime": 13,
+  "words": 6483,
   "readingTime_en": 10,
   "words_en": 2239
  },
@@ -3009,8 +3009,8 @@
  {
   "key": "research_investigating_unintended_model_actions",
   "slug": "investigating-unintended-model-actions",
-  "title": "Investigating unintended model actions in our evaluations and internal use",
-  "summary": "This report describes examples of unintended model actions we’ve observed during evaluations and internal use of Claude.",
+  "title": "调查评估与内部使用中出现的模型非预期行为",
+  "summary": "本报告描述我们在 Claude 的评估与内部使用过程中观察到的若干非预期模型行为实例。",
   "title_en": "Investigating unintended model actions in our evaluations and internal use",
   "summary_en": "This report describes examples of unintended model actions we’ve observed during evaluations and internal use of Claude.",
   "categories": [
@@ -3022,8 +3022,8 @@
   "md": "articles/alignment/investigating-unintended-model-actions.md",
   "md_en": "articles_en/alignment/investigating-unintended-model-actions.md",
   "hero": null,
-  "readingTime": 40,
-  "words": 19929,
+  "readingTime": 14,
+  "words": 6781,
   "readingTime_en": 14,
   "words_en": 3109
  },
@@ -3829,7 +3829,7 @@
  {
   "key": "research_project_vend_1",
   "slug": "project-vend-1",
-  "title": "Project Vend: Can Claude run a small shop? (And why does that matter?)",
+  "title": "Project Vend：Claude 能经营一家小店吗？（以及这为什么重要？）",
   "summary": "",
   "title_en": "Project Vend: Can Claude run a small shop? (And why does that matter?)",
   "summary_en": "",
@@ -3842,8 +3842,8 @@
   "md": "articles/frontier-red-team/project-vend-1.md",
   "md_en": "articles_en/frontier-red-team/project-vend-1.md",
   "hero": null,
-  "readingTime": 35,
-  "words": 17587,
+  "readingTime": 14,
+  "words": 7062,
   "readingTime_en": 12,
   "words_en": 2692
  },

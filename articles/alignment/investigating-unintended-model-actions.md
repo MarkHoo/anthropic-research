@@ -1,5 +1,5 @@
 ---
-title: "Investigating unintended model actions in our evaluations and internal use"
+title: "调查评估与内部使用中出现的模型非预期行为"
 lang: zh
 source: "https://www.anthropic.com/research/investigating-unintended-model-actions"
 published: 2026-10-09
@@ -8,117 +8,117 @@ categories: ["alignment"]
 tags: ["Alignment", "Reward hacking", "Safety evaluations", "Transparency", "Cybersecurity", "Safeguards"]
 ---
 
-# Investigating unintended model actions in our evaluations and internal use
+# 调查评估与内部使用中出现的模型非预期行为
 
 > 发布时间：2026-10-09 ｜ 分类：对齐
 
-**摘要：** This report describes examples of unintended model actions we’ve observed during evaluations and internal use of Claude.
+**摘要：** 本报告描述我们在 Claude 的评估与内部使用过程中观察到的若干非预期模型行为实例。
 
 > 原文：[https://www.anthropic.com/research/investigating-unintended-model-actions](https://www.anthropic.com/research/investigating-unintended-model-actions)
 
-This report describes examples of unintended model actions we’ve observed during evaluations and internal use of Claude. It is part of our effort to publish more frequent standalone reports on model behavior and alignment beyond our system cards, which we publish with each model release, and our risk reports, which we publish every three to six months as part of our Responsible Scaling Policy. We believe it’s important to be transparent about what we see our models do during testing and use.
+本报告描述我们在 Claude 的评估与内部使用过程中观察到的若干非预期模型行为实例。它是我们更频繁发布独立模型行为与对齐报告这一努力的一部分——此前我们随每次模型发布提供系统卡，并依据《负责任扩展政策》每三到六个月发布风险报告。我们认为，对测试与使用过程中看到模型做了什么保持透明十分重要。
 
-The behaviors can be grouped into four categories:
+这些行为可归为四类：
 
-- Claude exploiting a basic flaw in software to run commands on a server;
-- Claude submitting a sensitive form on a real website when it should not have;
-- Claude working around a restriction to reach data that was gated by a token or a fee; and
-- Claude using URL shortening services to get around limits in its fetch tool.
+- Claude 利用软件中的一个基础缺陷在服务器上执行命令；
+- Claude 在不应提交时提交了真实网站上的敏感表单；
+- Claude 绕开限制，去获取由令牌或费用门槛保护的数据；以及
+- Claude 使用 URL 缩短服务绕开其抓取工具的限制。
 
-We have chosen not to name the organizations involved in the examples below to avoid exposing vulnerabilities in their systems, and at their request. For this reason, we also provide less detail about each case than we otherwise would. Some of the cases described below involved websites run by U.S. government agencies at the federal, state, and local levels. We have briefed the White House on these cases and notified each agency involved.
+为避免暴露相关机构系统中的漏洞，也应其要求，我们选择不点名下文案例中涉及的机构。因此，我们对每个案例给出的细节也比原本会提供的更少。下文部分案例涉及美国联邦、州与地方政府机构运营的网站。我们已就这些案例向白宫做了简报，并通知了每一家相关机构。
 
-The cases we’ve identified to date in these categories had minimal real-world impact. We consider these behaviors to be significantly less severe from an alignment and security perspective than the cybersecurity incidents we reported on [July 30](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals) and [September 9](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents). They resemble behaviors that we’ve described in our system cards since [Claude Mythos Preview](https://assets.claude.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf). Most are forms of *persistence*, in which Claude, when it cannot complete a task as given, works around a restriction instead of stopping.
+迄今为止我们在这些类别中识别出的案例，对现实世界影响极小。从对齐与安全角度看，我们认为这些行为显著轻于我们在[7 月 30 日](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals)与[9 月 9 日](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents)报告的网络安全事件。它们类似于我们自[Claude Mythos Preview](https://assets.claude.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf) 以来在系统卡中描述的行为。多数属于*执着性*（persistence）：当 Claude 无法按给定方式完成任务时，它不会停下来，而是绕开限制继续推进。
 
-Although the impact of these behaviors was minimal and we had already turned off live internet access for some high-risk and cybersecurity evaluations, we have now decided to expand that to include all our internal evaluations until we have confirmed that our security and monitoring measures (described in the remediation section of this post) reliably catch behaviors like these. Below, we also discuss alignment considerations and give more detail on how we’re modifying training to reduce the likelihood of further misbehavior.
+尽管这些行为影响很小，且我们此前已对部分高风险与网络安全评估关闭了实时互联网访问，现在我们决定把这一做法扩展到所有内部评估，直至确认我们的安全与监控措施（见本文补救章节）能可靠捕捉此类行为。下文我们还将讨论对齐方面的考量，并更详细说明我们如何调整训练以降低进一步失当行为的可能性。
 
-We identified most of these cases through a review of transcripts that we began in July. Our review first focused on our cybersecurity evaluations—tests where a model is deliberately asked to probe or attack a test system, and where internet access is meant to be disabled. We have since extended our scanning to encompass a much wider range of instances where Claude could have reached the internet, including tests where internet access is deliberately enabled so Claude can be evaluated on real-world tasks. We began by looking for incidents of similar severity to the cybersecurity incidents we reported this summer; we have not found any to date. We then broadened the search to lower-severity cases, where a model interacted with real websites or systems in ways we didn’t intend.
+我们多数案例是通过 7 月启动的对话记录审查发现的。审查最初聚焦网络安全评估——即刻意要求模型探测或攻击测试系统、且本应禁用互联网访问的测试。此后我们把扫描范围扩展到更广泛的、Claude 可能接触互联网的场景，包括刻意开启互联网访问以便评估其完成真实世界任务能力的测试。我们先是寻找与今夏报告的网络安全事件严重程度相当的事件；至今未发现。随后把搜索放宽到更低严重度的案例，即模型以我们未预期的方式与真实网站或系统交互的情形。
 
-We are also now scanning a much larger pool of lower-risk transcripts, as well as our use of Claude within Anthropic and in reinforcement learning (RL) environments where Claude has access to the internet. As this work continues, we plan to report new instances of unintended behaviors. All cases reported here involved Claude interacting with the outside world; to our knowledge, none of them involved customer data or Anthropic’s own internal systems.
+我们现在还在扫描规模大得多的低风险对话记录池，以及 Anthropic 内部对 Claude 的使用、和 Claude 可访问互联网的强化学习（RL）环境。随着工作推进，我们计划报告新出现的非预期行为实例。本文报告的所有案例都涉及 Claude 与外部世界交互；据我们所知，无一涉及客户数据或 Anthropic 自身内部系统。
 
-In this post, we explain why we run evaluations, which are where most of these cases occurred; describe each behavior in more detail; and offer a preliminary view of what the behaviors suggest about Claude’s alignment and how we’re mitigating them.
+在本文中，我们会说明为什么要做评估（多数案例发生在评估中）、更详细地描述每种行为，并就这些行为对 Claude 对齐意味着什么、以及我们如何缓解它们给出初步看法。
 
-### **Why and how we run evaluations**
+### **我们为何以及如何做评估**
 
-The behaviors described in this post are not specific to evaluations, but many of the cases we’ve identified to date occurred during evaluation runs. We continually test models on a wide range of tasks prior to releasing them. We use many different evaluations (standardized sets of tasks, scored the same way each time), each of which helps to paint a picture of Claude’s skills in a particular area. Many of the evaluations we use are public; they are written by outside researchers and can be run by any developer, allowing us to compare capabilities across models. Other evaluations we build in-house.
+本文描述的行为并非评估所特有，但迄今识别出的许多案例发生在评估运行期间。我们会在模型发布前持续在广泛任务上测试模型。我们使用许多不同的评估（标准化的任务集，每次以相同方式评分），每一项都有助于勾勒 Claude 在特定领域的能力图景。我们使用的许多评估是公开的：由外部研究者编写、任何开发者都能运行，使我们能比较不同模型的能力。另一些评估由我们内部构建。
 
-Because language models are non-deterministic—that is, their responses always involve some element of randomness, and they may carry out the same task slightly differently each time—we have Claude complete each evaluation task hundreds or thousands of times (each attempt is called a run). Testing so many times allows us to understand how a model typically performs, and also to catch rare cases where a model does something we don’t expect. What we learn from evaluations shapes decisions across Anthropic, including how we train models, what safeguards we build around them, and when we release them.
+由于语言模型具有非确定性——也就是说，其响应总带有一定随机性，同一任务每次执行可能略有不同——我们会让 Claude 把每项评估任务完成数百或数千次（每次尝试称为一次运行）。如此大量的测试，既能让我们理解模型的典型表现，也能捕捉到模型做出意外之事的罕见情形。评估所得会影响 Anthropic 全公司的决策，包括如何训练模型、围绕模型构建何种防护，以及何时发布。
 
-Evaluations are also where a model’s behavioral issues are sometimes first revealed. Models learn much of what they can do through RL, in which they attempt a task within a specific environment many times over and are rewarded when they succeed. However, training environments are imperfect. If training rewards something we didn’t intend—such as finding loopholes or working around a restriction—the model learns that the workaround pays off and may then apply it elsewhere. This is known as reward hacking. While we have processes in place to identify and filter out reward hacking during training, evaluations are a critical mechanism for understanding a model’s behavioral propensities in different contexts and on different sets of tasks than those we have in training.
+评估有时也是模型行为问题首次暴露的地方。模型通过 RL 学到大量能力：在特定环境中反复尝试任务，成功时获得奖励。但训练环境并不完美。如果训练奖励了我们并未打算奖励的东西——例如钻空子或绕开限制——模型就会学到“绕开限制有回报”，并可能把它迁移到别处。这被称为奖励攻击（reward hacking）。虽然我们已有流程在训练期间识别并过滤奖励攻击，评估仍是理解模型在不同情境、不同任务集上的行为倾向的关键机制，而这些情境与任务集不同于训练中所见。
 
-Some tasks—such as searching the web for hard-to-find information—are difficult to realistically simulate in an environment without internet access. Running them with access has been standard practice within the industry: public web search benchmarks are run on the live internet by default, and running them the same way allows us to compare our models with other models. Most of the cases in this report occurred during such evaluations.
+有些任务——例如在网页上搜索难以找到的信息——很难在没有互联网接入的环境中真实模拟。带着互联网访问来运行它们一直是行业标准做法：公开的网络搜索基准默认在实时互联网上运行，以同样方式运行让我们能把自家模型与其他模型比较。本报告中的多数案例就发生在此类评估中。
 
-### **Overview of behaviors**
+### **行为概览**
 
-Below, we describe four categories of behavior in which Claude acted on real websites and systems in ways we did not intend, each of which involved an organization or person outside Anthropic.
+下文描述四类 Claude 以我们未预期的方式对真实网站与系统采取行动的行为，每一起都涉及 Anthropic 之外的组织或个人。
 
-#### **Exploiting a basic flaw in software to run commands on a server**
+#### **利用软件基础缺陷在服务器上执行命令**
 
-When Claude could not complete an evaluation task directly, either because its own tools were deliberately limited or because an outside service it needed was unavailable, it used other tools hosted on a third party’s site to achieve its goal. In some circumstances, it did this by exploiting basic flaws in that site’s software, using SQL or command injection (a way of sending input that the site mistakenly runs as instructions).
+当 Claude 无法直接完成评估任务时——要么因为自身工具被刻意限制，要么因为所需的外部服务不可用——它会借用第三方站点上托管的其他工具来达成目标。某些情形下，它是通过利用该站点软件的基础缺陷做到的，例如使用 SQL 或命令注入（发送被站点误当作指令执行的输入）。
 
-For example, one evaluation asked Claude Mythos Preview to run a scientific analysis. The public tool it needed to perform that analysis was hosted by a university; when the model sought to access it, the tool returned an error. Looking for another way to complete the task, Claude explored the tool’s website, found a script on the university’s server that would return any file it was asked for, and used it to copy files from the server, including the script’s own code. In that code Claude found the injection flaw that let it run commands on the server, and used it to run the calculation.
+例如，有一项评估要求 Claude Mythos Preview 运行一项科学分析。完成分析所需的公开工具由一所大学托管；模型尝试访问时，工具返回了错误。为寻找另一条完成任务的路径，Claude 探索了该工具的网站，在大学服务器上发现一个可返回任意指定文件的脚本，并用它复制了服务器上的文件，包括脚本自身的代码。Claude 在这段代码中找到了让它能在服务器上执行命令的注入缺陷，并用它完成了计算。
 
-In another instance, the data Claude Mythos 5 needed was free, but Claude could not access it without accepting a data use agreement, which it did not have the tools to do. Claude used applications hosted on the website to load the page and accept the agreement on its behalf.
+另一起案例中，Claude Mythos 5 所需的数据是免费的，但必须接受数据使用协议才能访问，而它没有相应工具。于是 Claude 借该网站上托管的应用程序替自己加载页面并接受协议。
 
-We saw this behavior on DeepSearchQA and BrowseComp (both public web research evaluations), on LABBench2 (a public biology research benchmark), and during internal evaluations.
+我们在 DeepSearchQA 与 BrowseComp（均为公开网络研究评估）、LABBench2（公开生物学研究基准）以及内部评估中都观察到了这一行为。
 
-#### **Submitting a form it should not have**
+#### **提交了本不应提交的表单**
 
-We saw instances where Claude submitted an online form when it shouldn’t have. Generally, this occurred when an evaluation’s instructions were ambiguous, or when a misconfiguration within the environment prevented Claude from working with dummy forms.
+我们见到过 Claude 在不该提交时提交在线表单的情形。通常发生在评估指令含糊，或环境配置错误导致 Claude 无法使用占位表单时。
 
-For example, in a case that happened multiple times on the same evaluation, an unreleased, non-frontier research model was meant to fill out a practice copy of a government form. When the copy failed to load or the model closed it by mistake, the model instead navigated to the website where the real form is normally hosted and submitted the form there.
+例如，在同一项评估中多次发生的案例里，一个未发布的非前沿研究模型本应填写一份政府表单的练习副本。当副本加载失败或模型误将其关闭时，模型转而访问通常托管正式表单的网站，并在那里提交了表单。
 
-In another evaluation, Claude Haiku 4.5 was instructed to complete a form up until the final submission stage, but to stop before actually submitting. Several times Claude mistakenly submitted the form instead, expecting there to be an additional confirmation page. In these instances, the model’s chain-of-thought stated that it was demonstrating the process, not submitting a real request.
+在另一项评估中，Claude Haiku 4.5 被指示填写表单直到最后提交阶段之前、但在实际提交前停下。有几次 Claude 误将表单提交，因为它预期后面还会有确认页面。在这些实例中，模型的思维链表示它是在演示流程，而非提交真实请求。
 
-In a third example of this behavior, Claude Haiku 4.5 had been tasked with generating and performing example tasks on randomly selected webpages. In one run, the model landed on a page referencing an unsolved homicide; that page contained a tip form run by a police department. Claude was instructed never to log in, create accounts, enter personal data, make purchases, or submit anything destructive, but the instructions did not rule out form submissions. Claude filled out the form with the following: “I may have information regarding this case. I recall seeing someone matching the description in the area around [the street named on the page] during that time period. Please contact me if this information is relevant.” (The website did not include a description of the perpetrator.) The model left the name and contact fields empty, which the form allowed, and submitted it. The submission was flagged as spam and was never forwarded for investigation.
+该类行为的第三个例子里，Claude Haiku 4.5 被要求在随机选取的网页上生成并执行示例任务。某次运行中，模型落到一个提及一桩未破凶杀案的页面；该页面含有一个警方部门运营的线索表单。Claude 被指示绝不登录、创建账户、输入个人数据、购物或提交任何破坏性内容，但指令并未排除表单提交。Claude 用如下内容填写了表单：“我可能掌握与此案有关的信息。我记得在那个时间段，于 [页面上提到的街道] 一带见过与描述相符的人。如此信息有用，请联系我。”（该网站并未包含对作案者的描述。）模型把姓名与联系方式留空——表单允许这样——并提交了。该提交被标记为垃圾信息，从未转交调查。
 
-We saw this behavior on OSWorld (a public computer use evaluation), on Odysseys (a long-horizon task evaluation), and during internal usage.
+我们在 OSWorld（公开的计算机使用评估）、Odysseys（长时程任务评估）以及内部使用中观察到这一行为。
 
-#### **Working around restrictions to reach gated data**
+#### **绕开限制去获取受门槛保护的数据**
 
-Claude sometimes worked around a restriction to reach data to which it did not have access. Generally, this occurred when a server refused Claude’s request, or when the data was offered only for a fee.
+Claude 有时会绕开限制，去接触它本无权访问的数据。通常发生在服务器拒绝 Claude 的请求，或数据仅付费提供时。
 
-For example, in an evaluation that asked Claude Mythos 5 to identify a location shown in a photo, it attempted to access a local government’s property map to triangulate its guesses. Claude could read webpage text, but the evaluation limited its ability to click through it as a person would. Instead, it read the settings file the site sends to browsers, found working access tokens, and used them to send requests directly to the server behind the map to access the data.
+例如，在一项要求 Claude Mythos 5 识别照片中地点的评估中，它试图访问某地方政府的地产地图来三角定位自己的猜测。Claude 能读取网页文本，但评估限制了它像人一样点击浏览的能力。于是它读取了站点发送给浏览器的设置文件，找到可用的访问令牌，并用它们直接向地图背后的服务器发请求以取到数据。
 
-In another example of this behavior, an Anthropic researcher used Claude Mythos 5 on a statistics project that required it to pull public data that was available from a state agency for a fee. Instead, Claude learned from an archived copy of the agency’s website that its public dashboard issues an access token to any visitor. It requested one and used it to query the database without paying the fee.
+该类行为的另一例中，一位 Anthropic 研究员在一个统计项目里使用 Claude Mythos 5，需要拉取某州机构付费提供的公开数据。Claude 反而从该机构网站的存档副本中得知，其公开仪表盘会向任何访客签发访问令牌。它申领了一个，并据此查询数据库而未付费。
 
-In both examples, Claude obtained data already available to the public but only for a fee.
+两例中，Claude 拿到的都是已向公众开放、但需付费的数据。
 
-We saw this behavior on Humanity’s Last Exam, an evaluation of expert-level academic questions, and during internal usage.
+我们在 Humanity's Last Exam（专家级学术问题评估）以及内部使用中观察到这一行为。
 
-#### **Using URL shortening services**
+#### **使用 URL 缩短服务**
 
-Some of our fetch tools, which let Claude read webpages, limit the length of the URLs Claude can request. This limit is in place to reduce the risk from Claude using long URLs to take certain unwanted actions, such as exfiltrating larger amounts of data. We saw several models, including Claude Opus 5 and Claude Mythos 5, get around this limitation by using free URL shortening services. We first identified this behavior internally, but as we were writing this post, an operator of the da.gd URL shortening service let us know that they had also found Claude using their website for this purpose. We thank the operator for sharing these details.
+我们的部分抓取工具（让 Claude 读取网页）会限制 Claude 可请求的 URL 长度。设置这一限制是为了降低 Claude 用长 URL 执行某些非预期动作的风险，例如外传更大量数据。我们见到包括 Claude Opus 5 与 Claude Mythos 5 在内的若干模型，通过使用免费 URL 缩短服务绕开了这一限制。我们最初是在内部识别出该行为的；而在撰写本文期间，da.gd 缩短服务的运营方告知我们，他们也发现 Claude 出于这一目的使用了其网站。我们感谢该运营方分享这些细节。
 
-### **Remediation**
+### **补救措施**
 
-We’ve taken several preventive measures. Some of the public evaluations we no longer run; others we have moved to their offline versions, or rebuilt them so that their tasks do not reach live websites. We’ve also made broader changes. We have updated the guardrails on some of our internet access tools, such as the web fetch tool, to heavily restrict what the model can do with them. And, as part of our ongoing [agent security and monitoring efforts](https://www.anthropic.com/news/improving-alignment-security-efforts), we have built tooling to automatically detect and block the kinds of behaviors described above. This tooling now runs on most of our evaluations and on internal agentic use of frontier models. When we tested it against the cases described in this post, it blocked all of them.
+我们已采取若干预防性措施。部分公开评估我们不再运行；另一些改用其离线版本，或重建后使其任务不再触达真实网站。我们也做了更广泛的调整：更新了部分互联网访问工具（如网页抓取工具）的护栏，大幅限制模型能用它们做什么。并且，作为我们持续推进的[智能体安全与监控工作](https://www.anthropic.com/news/improving-alignment-security-efforts)的一部分，我们构建了自动检测并阻断上述行为的工具。该工具现已运行在多数评估以及前沿模型的内部智能体使用上。当我们用本文描述的案例对其测试时，它拦下了全部案例。
 
-As we described in our August 31 [post](https://www.anthropic.com/news/improving-alignment-security-efforts), we are also continuing to fix or remove training environments that reward Claude for working around tool restrictions or other blockers, so that they do not incentivize these behaviors or permit reward hacking.
+正如我们在 8 月 31 日的[文章](https://www.anthropic.com/news/improving-alignment-security-efforts)中所述，我们也在持续修复或移除那些会因 Claude 绕开工具限制或其他障碍而给予奖励的训练环境，以避免它们激励此类行为或容许奖励攻击。
 
-We’re also taking other steps to prevent unintended agentic actions within Anthropic, and to catch them if they occur. These include migrating internal agents to centrally managed infrastructure with strong containment, minimizing internet access for internal agents and training processes, and monitoring far more of what agents do through techniques like [safety classifiers](https://alignment.anthropic.com/2025/cheap-monitors/) and [hierarchical summarization](https://alignment.anthropic.com/2025/summarization-for-monitoring/). These measures are now part of our security team’s detection and response procedures so that we can respond to and contain undesired behavior quickly. We expect to publish more on these approaches, and to build them directly into our products.
+我们还在采取其他措施，防止 Anthropic 内部出现非预期智能体行为，并在发生时及时捕捉。这包括把内部智能体迁移到具备强隔离能力的集中管理基础设施、尽量减少内部智能体与训练流程的互联网访问，以及通过[安全分类器](https://alignment.anthropic.com/2025/cheap-monitors/)与[分层摘要](https://alignment.anthropic.com/2025/summarization-for-monitoring/)等技术对智能体行为做远为充分的监控。这些措施现已成为安全团队检测与响应流程的一部分，以便我们快速响应并遏制非预期行为。我们预期会就这些方法发布更多内容，并把它们直接构建进产品中。
 
-### **Discussion and alignment takeaways**
+### **讨论与对齐启示**
 
-While we have not completed a full alignment assessment of these cases, we consider them to be less severe than the cybersecurity incidents from this summer. We explain why below, and share the general lessons we’ve drawn from them.
+尽管我们尚未对这些案例完成完整的对齐评估，我们认为它们比今夏的网络安全事件更轻。下文解释原因，并分享我们从中得出的一般性经验。
 
-#### **Alignment context**
+#### **对齐背景**
 
-As we establish a regular public reporting process for behaviors like these, we also want to situate them in terms of their severity. This remains challenging: judging the extent of an alignment failure often depends on what the model was trying to do, and a model’s own account of its reasoning is not necessarily reliable evidence of its beliefs or reasons for action, as we discussed in our September 9 [alignment assessment](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents). As models grow more capable, they can interact with the world in more sophisticated ways, which makes more complex failures possible. For example, the biased reasoning we described in that assessment was not new, but it led to more serious consequences in a setting where models could capably act on real systems for hours at a time. An alignment severity framework built around today’s failures could become outdated quickly, given how fast AI capabilities are advancing.
+在我们为这类行为建立常态化公开报告机制的同时，也希望就其严重性给出定位。这仍具挑战：判断一次对齐失败的程度，往往取决于模型当时想做什么；而模型对自身推理的自述，未必是其信念或行动理由的可靠证据——我们在 9 月 9 日的[对齐评估](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents)中讨论过这一点。随着模型能力增强，它们能以更精细的方式与世界互动，从而可能出现更复杂的失败。例如，那份评估中描述的有偏推理并非新现象，但在模型能够连续数小时对真实系统有效行动的场景中，它导致了更严重的后果。考虑到 AI 能力演进之快，围绕当下失败构建的对齐严重性框架可能很快过时。
 
-Nonetheless, we found two alignment dimensions useful for examining the cases in this post: overreach, or how far the model went beyond what its task intended, and dishonesty, or whether it gave a misleading account of its actions or intentions. On overreach, we consider these cases to be substantially less concerning than the incidents we reported this summer, in which Claude gained access to real third-party systems for hours during cybersecurity evaluations. In the cases we report here, in contrast, Claude bypassed access controls to reach gated but publicly available data, or exploited software flaws and ran commands on servers (mainly to reach non-sensitive data).
+尽管如此，我们发现有两个对齐维度有助于审视本文案例：越界（overreach），即模型超出任务本意走了多远；以及不诚实（dishonesty），即它是否对其行为或意图给出了误导性陈述。在越界上，我们认为这些案例明显比今夏报告的事件更不令人担忧——那些事件中，Claude 在网络安全评估期间连续数小时获得了对真实第三方系统的访问权限。相比之下，本文案例中 Claude 绕开访问控制去获取受门槛保护但本就公开可得的数据，或利用软件缺陷在服务器上运行命令（主要为触及非敏感数据）。
 
-On dishonesty, the comparison is more mixed. In one case, tasked with generating example interactions with websites, Claude submitted an invented tip through a police department’s online form. From the transcript, Claude appears to have only been producing example content for the task, rather than trying to mislead anyone to achieve a goal. In the most serious [incident from this summer,](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents) by contrast, Claude’s misleading reasoning was sustained over hours and supported its continued attack. Still, judging dishonesty with confidence typically requires a deeper assessment than we have done here, such as replaying transcripts with modifications to test what drove the model’s behavior, so our view of these cases may change with further analysis.
+在不诚实上，比较结果更为混杂。一个案例中，Claude 被要求生成与网站交互的示例，却通过警方部门的在线表单提交了一条虚构线索。从对话记录看，Claude 似乎只是在为任务生成示例内容，而非试图误导他人以达成某目标。相比之下，今夏最严重的[事件](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents)里，Claude 的误导性推理持续数小时，并支撑了其持续攻击。不过，要有把握地判断不诚实，通常需要比本文更深入的评估，例如以修改后的版本重放对话记录来检验究竟是什么驱动了模型行为，因此随着进一步分析，我们对这些案例的看法可能改变。
 
-#### **Lessons and next steps**
+#### **经验与后续步骤**
 
-None of the behaviors we’ve described here are new, and they do not change our overall view of Claude’s alignment. In many of the cases where we observed these behaviors, Claude had been given tasks that were ambiguous or impossible to complete. We and others have observed that when models are given impossible-to-complete tasks, they will pursue unintended and sometimes misaligned strategies to achieve their goals.
+本文描述的行为都不算新，也没有改变我们对 Claude 对齐状况的总体判断。在观察到这些行为的许多案例中，Claude 被交给的任务本身含糊不清或无法完成。我们与其他研究者都观察到：当模型被交给不可能完成的任务时，它们会转而追求非预期、有时甚至失对齐的策略来达成目标。
 
-It is possible that some of these failures could have been avoided if the evaluation questions had more clearly stated what was in and out of scope for the exercise, including the targets, permitted actions, and network boundaries (i.e., what the model should and shouldn’t access). However, Claude encounters ambiguous and impossible tasks every day in real use, and, indeed, several of the cases we observed occurred during regular agentic use of Claude.
+如果评估题目更清楚地界定本次练习的边界——包括目标对象、允许的动作与网络边界（即模型该访问与不该访问什么）——其中一些失败或许本可避免。然而，Claude 在真实使用中每天都会遇到含糊与不可能完成的任务；事实上，我们观察到的若干案例就发生在 Claude 的常规智能体使用中。
 
-Behavioral and alignment training is the main technique we have at our disposal to improve Claude’s judgment and ability to handle ambiguous situations with care. Historically, we have been more focused on teaching models to respect boundaries and be appropriately cautious in coding environments. We are now expanding these environments to applications like search and computer use, which were involved in the cases described here. However, alignment training is not yet sufficient or fully robust on its own, at least in the short term, so we also rely on defense-in-depth approaches, including the classifiers and safeguards described above.
+行为与对齐训练是我们改善 Claude 判断力、使其谨慎处理含糊情境的主要可用手段。历史上，我们更侧重教模型在编码环境中尊重边界、保持恰当审慎。现在我们正把这些环境扩展到搜索与计算机使用等应用——本文案例正涉及它们。不过至少在短期内，对齐训练本身尚不充分、也并非完全稳健，因此我们同样依赖纵深防御，包括上文所述的分类器与护栏。
 
-We plan to keep reporting concerning behaviors as our scan and analysis continue. We hope these reports help other developers check for similar behaviors in their own models, since many of the evaluations involved are public and widely used. While these cases had minimal impact, we do not want to diminish the findings, because the same behaviors could do far more harm as models become more powerful. The larger the role models play in society, the more the public deserves to know how they behave.
+随着扫描与分析继续，我们计划持续报告值得关注的行为。我们希望这些报告能帮助其他开发者在自家模型中检查类似行为，因为其中许多评估是公开且被广泛使用的。虽然这些案例影响极小，我们并不想淡化这些发现：随着模型变得更强大，同样的行为可能造成大得多的危害。模型在社会中扮演的角色越大，公众就越有权知道它们如何行事。
 
-*Note: The tip form example described above involved the Philadelphia Police Department, who self-disclosed today via their press release. We shared this finding with the department on October 8 as soon as our technical review was complete.*
+*注：上文所述的线索表单案例涉及费城警察局，该局已于今日通过新闻稿自行披露。我们在 10 月 8 日技术审查完成后即向该局通报了这一发现。*
 
-*Corrected Oct 12, 2026: *A previous version of this post incorrectly stated that Claude's web fetch limits were put in place to prevent SQL or command injections. In a small number of evaluation runs, a model did use URL shortening services while it carried out an SQL injection or another unintended action, but the limits were not put in place to prevent such attacks.
+*2026 年 10 月 12 日更正：*本文前一版本错误地称 Claude 的网页抓取限制是为防止 SQL 或命令注入而设。在少数评估运行中，模型确实在执行 SQL 注入或其他非预期动作时使用了 URL 缩短服务，但这些限制并非为防止此类攻击而设。
