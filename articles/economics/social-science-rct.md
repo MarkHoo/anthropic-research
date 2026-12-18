@@ -129,7 +129,7 @@ Our findings suggest both challenges and potential for AI tools in accelerating 
 
 This study also provides a rare evaluation of the impact of AI coding agents on productivity in knowledge work other than software engineering. It showed that researchers randomly receiving AI access mainly used it to accelerate coding and analysis, but didn’t otherwise substantially change how they worked. In contrast, early adopters of coding agents applied AI across a wider range of tasks. The workflows of these early adopters suggest that for coding agents to accelerate work other than software engineering, they may require broad and creative application to noncoding tasks.
 
-## References
+## 参考文献
 
 Brodeur, Abel, David Valenta, Alexandru Marcoci, et al. 2026. “AI-Assisted Teams Outperform AI-Led Teams but Not Human-Only Teams in Assessing Research Reproducibility in Quantitative Social Science.” *PNAS* 123 (22): e2524747123. [https://doi.org/10.1073/pnas.2524747123](https://doi.org/10.1073/pnas.2524747123)
 

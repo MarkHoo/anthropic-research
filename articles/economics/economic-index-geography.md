@@ -65,7 +65,7 @@ What else could explain this adoption gap? Our best guess is that it’s differe
 
 We’ve been tracking how people use Claude since December 2024. We use a privacy-preserving [classification method](https://www.anthropic.com/research/clio) that categorizes anonymized conversation transcripts into task groups defined by O*NET, a US government database that classifies jobs and the tasks associated with them.<sup>2</sup> By doing this, we can analyze both how the tasks that people give Claude have changed since last year, and how the ways people choose to collaborate—how much oversight and input into Claude’s work they choose to have—have changed too.
 
-### Tasks
+### 任务
 
 Since December 2024, computer and mathematical uses of Claude have predominated among our categories, representing around 37-40% of conversations.
 

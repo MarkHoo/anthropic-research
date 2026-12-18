@@ -237,7 +237,7 @@ $6b
 
 [Available here](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf).
 
-## References
+## 参考文献
 
 Ahmadpoor, Mohammad and Benjamin F. Jones, “Decoding Team and Individual Impact in Science and Invention,” *Proceedings of the National Academy of Sciences*, 2019, 116 (28), 13885–13890.
 

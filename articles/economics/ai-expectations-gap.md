@@ -171,7 +171,7 @@ The day-to-day experience with AI varies widely between the two groups. Most Ant
 }
 ```
 
-### References
+### 参考文献
 
 Acemoglu, D. and P. Restrepo (2019). "Automation and New Tasks: How Technology Displaces and Reinstates Labor." Journal of Economic Perspectives 33(2), 3–30.
 

@@ -193,7 +193,7 @@ Finally, some marketplaces will be more ripe for agentic mediation than others. 
 
 Available [here](https://assets.claude.com/7dcd7d8de6e132048f391f5201439c5e11b9fb2c.pdf).
 
-## References
+## 参考文献
 
 *We include every work that is linked to or cited in the text.*
 

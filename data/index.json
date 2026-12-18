@@ -396,7 +396,7 @@
   "md_en": "articles_en/economics/ai-expectations-gap.md",
   "hero": null,
   "readingTime": 55,
-  "words": 27257,
+  "words": 27251,
   "readingTime_en": 20,
   "words_en": 4493
  },
@@ -1391,8 +1391,8 @@
  {
   "key": "research_coding_agents_social_sciences",
   "slug": "coding-agents-social-sciences",
-  "title": "Coding agents in the social sciences",
-  "summary": "Results from a survey of 1,260 social scientists about AI and coding agent use.",
+  "title": "社会科学中的编码智能体",
+  "summary": "一项针对 1,260 名社会科学家、关于 AI 与编码智能体使用情况的调查结果。",
   "title_en": "Coding agents in the social sciences",
   "summary_en": "Results from a survey of 1,260 social scientists about AI and coding agent use.",
   "categories": [
@@ -1404,8 +1404,8 @@
   "md": "articles/economics/coding-agents-social-sciences.md",
   "md_en": "articles_en/economics/coding-agents-social-sciences.md",
   "hero": null,
-  "readingTime": 40,
-  "words": 19774,
+  "readingTime": 14,
+  "words": 7199,
   "readingTime_en": 14,
   "words_en": 2996
  },
@@ -1972,7 +1972,7 @@
   "md_en": "articles_en/economics/economic-index-december-2026-report.md",
   "hero": null,
   "readingTime": 148,
-  "words": 74131,
+  "words": 74125,
   "readingTime_en": 41,
   "words_en": 9128
  },
@@ -1993,7 +1993,7 @@
   "md_en": "articles_en/economics/economic-index-geography.md",
   "hero": null,
   "readingTime": 35,
-  "words": 17620,
+  "words": 17617,
   "readingTime_en": 12,
   "words_en": 2550
  },
@@ -2042,8 +2042,8 @@
  {
   "key": "research_economic_index_primitives",
   "slug": "economic-index-primitives",
-  "title": "Anthropic Economic Index: New building blocks for understanding AI use",
-  "summary": "In our fourth Anthropic Economic Index report, we’re introducing \"economic primitives\": a set of five simple, foundational measurements to track the economic impacts of Claude over time.",
+  "title": "Anthropic 经济指数：理解 AI 使用的新积木",
+  "summary": "在第四份 Anthropic 经济指数报告中，我们引入「经济原语」：五个简单、基础的测量量，用于长期跟踪 Claude 的经济影响。",
   "title_en": "Anthropic Economic Index: New building blocks for understanding AI use",
   "summary_en": "In our fourth Anthropic Economic Index report, we’re introducing \"economic primitives\": a set of five simple, foundational measurements to track the economic impacts of Claude over time.",
   "categories": [
@@ -2055,8 +2055,8 @@
   "md": "articles/economics/economic-index-primitives.md",
   "md_en": "articles_en/economics/economic-index-primitives.md",
   "hero": null,
-  "readingTime": 36,
-  "words": 17792,
+  "readingTime": 14,
+  "words": 6843,
   "readingTime_en": 12,
   "words_en": 2668
  },
@@ -2336,7 +2336,7 @@
  {
   "key": "research_evaluating_ai_systems",
   "slug": "evaluating-ai-systems",
-  "title": "Challenges in evaluating AI systems",
+  "title": "评估 AI 系统的挑战",
   "summary": "",
   "title_en": "Challenges in evaluating AI systems",
   "summary_en": "",
@@ -2349,8 +2349,8 @@
   "md": "articles/societal-impacts/evaluating-ai-systems.md",
   "md_en": "articles_en/societal-impacts/evaluating-ai-systems.md",
   "hero": null,
-  "readingTime": 32,
-  "words": 16115,
+  "readingTime": 10,
+  "words": 4794,
   "readingTime_en": 11,
   "words_en": 2362
  },
@@ -2792,7 +2792,7 @@
   "md_en": "articles_en/economics/how-researchers-use-claude.md",
   "hero": null,
   "readingTime": 125,
-  "words": 62496,
+  "words": 62490,
   "readingTime_en": 42,
   "words_en": 9177
  },
@@ -3822,7 +3822,7 @@
   "md_en": "articles_en/economics/project-swap.md",
   "hero": null,
   "readingTime": 84,
-  "words": 41985,
+  "words": 41979,
   "readingTime_en": 30,
   "words_en": 6601
  },
@@ -4263,7 +4263,7 @@
   "md_en": "articles_en/economics/social-science-rct.md",
   "hero": null,
   "readingTime": 58,
-  "words": 29193,
+  "words": 29187,
   "readingTime_en": 19,
   "words_en": 4249
  },

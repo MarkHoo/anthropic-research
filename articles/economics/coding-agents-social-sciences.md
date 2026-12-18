@@ -1,5 +1,5 @@
 ---
-title: "Coding agents in the social sciences"
+title: "社会科学中的编码智能体"
 lang: zh
 source: "https://www.anthropic.com/research/coding-agents-social-sciences"
 published: 2026-05-27
@@ -8,139 +8,139 @@ categories: ["economics"]
 tags: ["How people use AI", "Claude Code", "Productivity", "Bias and fairness", "Discovery"]
 ---
 
-# Coding agents in the social sciences
+# 社会科学中的编码智能体
 
 > 发布时间：2026-05-27 ｜ 分类：经济学
 
-**摘要：** Results from a survey of 1,260 social scientists about AI and coding agent use.
+**摘要：** 一项针对 1,260 名社会科学家、关于 AI 与编码智能体使用情况的调查结果。
 
 > 原文：[https://www.anthropic.com/research/coding-agents-social-sciences](https://www.anthropic.com/research/coding-agents-social-sciences)
 
 ### 总结
 
-- *We present results from a survey of 1,260 social scientists about AI and coding agent use, fielded in February and March 2026.*
-- *The vast majority of respondents (81%) have tried using AI chatbots in research, particularly for writing code and editing prose. But only 20% have adopted coding agents—tools like Claude Code that autonomously write and execute analysis code—into their work.*
-- *There are sharp disparities in use of coding agents. Twice as many researchers with typically male names use coding agents as those with female names. Researchers at top universities are 40% more likely than others to use coding agents.*
-- *Users of coding agents post more working papers and grant proposals than others in the same discipline and career stage, but this could reflect pre-existing differences among early adopters.*
-- *Researchers are more optimistic about AI helping write publishable papers than about the effects of AI on the social sciences as a whole.*
+- *我们给出一项于 2026 年 2 月至 3 月开展的、针对 1,260 名社会科学家关于 AI 与编码智能体使用情况的调查结果。*
+- *绝大多数受访者（81%）曾在研究中试用 AI 聊天机器人，尤其用于编写代码与润色文字。但只有 20% 把编码智能体——像 Claude Code 那样能自主编写并执行分析代码的工具——用进了自己的工作。*
+- *编码智能体的使用存在明显差距。名字通常为男性的研究者使用编码智能体的比例，是名字通常为女性者的两倍；顶尖大学的研究者使用编码智能体的可能性比其他人高 40%。*
+- *在同一学科、同一职业阶段内，编码智能体用户发布的工作论文与提交的基金申请更多，但这可能反映的是早期采用者之间原本就存在的差异。*
+- *相比 AI 对社会科学整体的影响，研究者对「AI 帮助写出可发表论文」更为乐观。*
 
-## How are AI coding agents changing how we study the economy and society?
+## AI 编码智能体正在如何改变我们研究经济与社会的方式？
 
-The human sciences are shifting: for the first time, core research tasks can be handed off to machines. AI chatbots increasingly contribute to scientific research, including in the most [prestigious publications](https://www.nature.com/articles/s41562-025-02273-8) and in the [social sciences](https://sociologicalscience.com/articles-v13-3-45/). This has spurred optimism that AI could boost research productivity—while also stoking fears about overloaded peer review and a deluge of academic AI slop.
+人文学科正在转变：核心研究任务第一次可以交给机器。AI 聊天机器人越来越多地参与科学研究，包括最[负盛名的出版物](https://www.nature.com/articles/s41562-025-02273-8)以及[社会科学](https://sociologicalscience.com/articles-v13-3-45/)领域。这既激发了「AI 能提升研究生产率」的乐观，也加剧了对同行评审过载、学术 AI 垃圾内容泛滥的担忧。
 
-But while turn-taking AI chatbots have primarily been used for [writing assistance](https://sociologicalscience.com/articles-v13-3-45/), coding agents could restructure social science research more radically. Agentic coding platforms like Claude Code and Codex can take a research idea and a dataset, write and run an analysis, interpret the output, and iterate autonomously. What had been irreducibly human steps in empirical research can, for the first time, be [automated](https://www.nber.org/papers/w34202). At the extreme, researchers have built multi-agent pipelines to automate [computer science research](https://www.nature.com/articles/s41586-026-10265-5) and autonomously execute social [science research ideas](https://osf.io/preprints/socarxiv/24xfq_v1).
+但轮流对话式 AI 聊天机器人主要用于[写作辅助](https://sociologicalscience.com/articles-v13-3-45/)，编码智能体则可能更根本地重构社会科学研究。Claude Code、Codex 这类智能体编码平台可以拿一个研究想法和一份数据集，写出并运行分析、解释输出、自主迭代。实证研究中那些曾无法剥离人的环节，第一次可以被[自动化](https://www.nber.org/papers/w34202)。极端情况下，研究者已搭建多智能体流水线来自动化[计算机科学研究](https://www.nature.com/articles/s41586-026-10265-5)，并自主执行社会[科学研究想法](https://osf.io/preprints/socarxiv/24xfq_v1)。
 
-These tools could accelerate science and make it more daring: fast research execution should mean cheap and plentiful discovery. They could also amplify disparities in research resources and exacerbate congestion in the scholarly record. More deeply, as AI handles a broadening swath of research tasks, its distinctive analytical choices could stamp our collective understanding of our economy, our society, and ourselves.
+这些工具可能加速科学、让它更大胆：研究执行变快，意味着发现既便宜又丰富。它们也可能放大研究资源差距、加剧学术记录的拥堵。更深层地看，随着 AI 接手越来越广的研究任务，它独特的分析选择可能给我们对经济、社会与自身的集体理解打上烙印。
 
-In this post, we offer a first look, drawing on a survey of 1,260 quantitative social scientists fielded in early 2026. The survey is the baseline wave of a larger ongoing study of how coding agents affect research productivity, including a randomized experiment providing researchers with access to Claude Code. We will publish results from this experiment in the future. For now, we report what the baseline survey reveals about who is using these tools and for what; how output differs between users and non-users; and what researchers expect about the implications of growing adoption.
+在本文中，我们基于 2026 年初对 1,260 名定量社会科学家的调查给出初步观察。这项调查是一项更大规模在研研究的基线波次，该研究考察编码智能体如何影响研究生产率，其中包括向研究者提供 Claude Code 使用权限的随机实验。实验结果将在未来发布。目前，我们报告基线调查所揭示的：谁在用这些工具、用来做什么；用户与非用户的产出有何差异；以及研究者对采用率上升之后果的预期。
 
-## A new survey on AI coding agent use among quantitative social scientists
+## 一项关于定量社会科学家使用 AI 编码智能体的新调查
 
-We fielded the survey in late February and March 2026, targeting active quantitative social scientists. This was not a representative sample—respondents were recruited for a study that offered access to Claude Max accounts, so selection into the sample could tilt toward researchers curious about AI tools. However, the respondents were fairly similar to an earlier sample that received a more generic invitation (see Table A2 in the [Appendix](https://assets.claude.com/403415e54964751190003985896630e56829e797.pdf)).
+我们于 2026 年 2 月下旬至 3 月投放问卷，目标人群为活跃的定量社会科学家。这不是代表性样本——受访者是为一项提供 Claude Max 账号的研究而招募，因此样本选择可能偏向对 AI 工具好奇的研究者。不过，受访者与早前收到更泛化邀请的样本相当接近（见[附录](https://assets.claude.com/403415e54964751190003985896630e56829e797.pdf)表 A2）。
 
-Respondents were evenly split between economics, political science and sociology, each around a fifth of the sample, with management sciences and psychology close behind (see Table A1). We also received a smaller number of responses from public health, education and communications researchers. Roughly 40% were full or associate professors, 25% were assistant professors, and about 30% were doctoral students.
+受访者在经济学、政治学与社会学之间大致均分，各约占样本五分之一，管理学与心理学紧随其后（见表 A1）。我们也收到少量来自公共卫生、教育与传播学研究者的回答。约 40% 为正教授或副教授，25% 为助理教授，约 30% 为博士生。
 
-## Coding agents haven't reached most social scientists
+## 编码智能体尚未触达大多数社会科学家
 
-We measured overall AI use in two ways. First, we asked “Have you previously used genAI models to aid your research process?” 81% of respondents said yes.
+我们用两种方式衡量整体 AI 使用。首先问「你是否曾用生成式 AI 模型辅助研究过程？」81% 的受访者回答是。
 
-But what about those who have actually adopted increasingly capable coding agents into their workflow? Here, we asked “Do you regularly (more than once a week) use an AI coding assistant integrated into your command line (such as Codex, Cursor, or Claude Code)?” In a follow-up question, we verified that they used one of those tools (or Google Antigravity).<sup>1</sup>
+但那些真正把能力日渐增强的编码智能体纳入工作流的人呢？这里我们问：「你是否经常（每周一次以上）使用集成在命令行里的 AI 编码助手（如 Codex、Cursor 或 Claude Code）？」并在追问中核实他们确实用了其中某个工具（或 Google Antigravity）。<sup>1</sup>
 
-Only 20% of respondents use coding agents. Our survey came around two months after a flurry of discussion about Claude Code and Opus 4.6 that kicked off in late December of 2025. Yet even among interested respondents who self-selected into our survey, only ⅕ had adopted agents into their workflow. Claude Code is the most common coding agent tool reported, with 86% of users reporting Claude Code use (31% report using Codex, the next most common tool).
+只有 20% 的受访者使用编码智能体。我们的调查是在 2025 年 12 月下旬掀起的关于 Claude Code 与 Opus 4.6 的热议约两个月后进行的。然而即便在主动选择进入我们调查、对这些工具感兴趣的受访者中，也只有五分之一把智能体纳入了工作流。Claude Code 是报告中最常用的编码智能体工具，86% 的用户报告使用 Claude Code（31% 报告使用次常见的 Codex）。
 
-![**Economists and political scientists report the most use of coding agents.** Coding agent use is yes to “Do you regularly (more than once a week) use an AI coding assistant integrated into your command line (such as Codex, Cursor or Claude Code)?” and a follow-up question verifying use of one of those tools, or Google Antigravity. Discipline categories described in appendix.](../../media/b5ed29cac690.webp)
+![**经济学家与政治学家报告的编码智能体使用最多。**「编码智能体使用」指对「你是否经常（每周一次以上）使用集成在命令行里的 AI 编码助手（如 Codex、Cursor 或 Claude Code）？」回答「是」，并在追问中核实使用了其中之一或 Google Antigravity。学科类别见附录说明。](../../media/b5ed29cac690.webp)
 
-*Figure 1：**Economists and political scientists report the most use of coding agents.** Coding agent use is yes to “Do you regularly (more than once a week) use an AI coding assistant integrated into your command line (such as Codex, Cursor or Claude Code)?” and a follow-up question verifying use of one of those tools, or Google Antigravity. Discipline categories described in appendix.*
+*Figure 1：**经济学家与政治学家报告的编码智能体使用最多。**「编码智能体使用」指对「你是否经常（每周一次以上）使用集成在命令行里的 AI 编码助手（如 Codex、Cursor 或 Claude Code）？」回答「是」，并在追问中核实使用了其中之一或 Google Antigravity。学科类别见附录说明。*
 
-## Adoption is highly uneven
+## 采用高度不均
 
-Figure 1 shows there is large variation in the overall adoption rate, from 39% of economists and 25% of political scientists to single digits for public health (6%), education (4%) and communication (6%). This gradient roughly tracks differences across fields in overall AI use, but differences in coding agent adoption are steeper on average.
+图 1 显示总体采用率差异很大：经济学家 39%、政治学家 25%，而公共卫生（6%）、教育（4%）与传播学（6%）只有个位数。这一梯度大体与各领域整体 AI 使用的差异一致，但编码智能体采用上的差异平均更陡。
 
-Just over a quarter of doctoral students and postdocs use coding agents at least weekly; among tenured professors that rate falls by more than half. The researchers adopting coding agents are the juniors—more technologically fluent, more likely to be working directly with code and data, and facing stronger career pressures to produce research.
+略超四分之一的博士生与博士后至少每周使用编码智能体；在终身教授中这一比例下降一半以上。采用编码智能体的是年轻人——技术上更熟练、更可能直接与代码和数据打交道，也面临更强的产出研究成果的职业压力。
 
-![**Adoption is highest among early-career researchers. **The blue series shows the percent reporting AI use to aid in research, by career stage. The orange series below shows the percent reporting regular coding agent use for research.](../../media/8f8c669cfe84.webp)
+![**早期职业研究者的采用率最高。 **蓝色序列显示按职业阶段划分的、报告用 AI 辅助研究的比例；下方橙色序列显示报告经常将编码智能体用于研究的比例。](../../media/8f8c669cfe84.webp)
 
-*Figure 2：**Adoption is highest among early-career researchers. **The blue series shows the percent reporting AI use to aid in research, by career stage. The orange series below shows the percent reporting regular coding agent use for research.*
+*Figure 2：**早期职业研究者的采用率最高。 **蓝色序列显示按职业阶段划分的、报告用 AI 辅助研究的比例；下方橙色序列显示报告经常将编码智能体用于研究的比例。*
 
-Adoption differences extend beyond discipline and career stage. We classify researcher names according to gender and find that those with typically male names have adopted coding agents at more than twice the rate of respondents with typically female names. High-status and private universities also see notably higher use. All of these differences are significant at the p&lt;0.05 level. These differences are starker than the differences in overall AI use, and suggest higher inequality, at least in this early period of coding agent adoption.
+采用差异不止于学科与职业阶段。我们按性别对研究者姓名分类，发现名字通常为男性者采用编码智能体的比率，是名字通常为女性者的两倍多。高地位与私立大学的使用也明显更高。所有这些差异在 p<0.05 水平上显著。它们比整体 AI 使用上的差异更鲜明，说明至少在编码智能体采用的早期阶段，不平等程度更高。
 
-The gender gap in coding agent use does not just reflect a gap in rates of trying AI. Among respondents who have tried using AI for research, there is even a slightly larger gender gap in regular coding agent use than in the overall sample. These differences also persist when comparing across genders in the same disciplines and career stages.
+编码智能体使用上的性别差距，并不只是「尝试 AI 的比率差距」的反映。在曾试用 AI 做研究的受访者中，经常使用编码智能体的性别差距甚至比总体样本中略大。在同一学科、同一职业阶段内按性别比较时，这些差异依然存在。
 
-![**Adoption of coding agents shows sharp disparities.** Differences in the percent of researchers using AI (left panel) and coding agents (right panel) by career stage, sex, and university attributes. Male and female categories are measured through name classification. Top 25 universities are defined based on Nature Index Leading Institutions. All differences in adoption between groups are statistically significant with p &lt; 0.05.](../../media/db31aa90ce68.webp)
+![**编码智能体的采用呈现明显差距。**按职业阶段、性别与大学属性划分的、使用 AI（左图）与编码智能体（右图）的研究者比例差异。男性与女性类别通过姓名分类判定；前 25 所大学依据 Nature Index 领先机构界定。各组间采用差异均在 p < 0.05 水平上统计显著。](../../media/db31aa90ce68.webp)
 
-*Figure 3：**Adoption of coding agents shows sharp disparities.** Differences in the percent of researchers using AI (left panel) and coding agents (right panel) by career stage, sex, and university attributes. Male and female categories are measured through name classification. Top 25 universities are defined based on Nature Index Leading Institutions. All differences in adoption between groups are statistically significant with p &lt; 0.05.*
+*Figure 3：**编码智能体的采用呈现明显差距。**按职业阶段、性别与大学属性划分的、使用 AI（左图）与编码智能体（右图）的研究者比例差异。男性与女性类别通过姓名分类判定；前 25 所大学依据 Nature Index 领先机构界定。各组间采用差异均在 p < 0.05 水平上统计显著。*
 
-## Researchers mainly use AI to code and edit, not write
+## 研究者主要用 AI 写代码与编辑，而非写作
 
-Among researchers using AI, whether through coding agents or chatbots, what are they actually using it for? Debate about AI in academic research has focused heavily on writing: hallucinated literature reviews, “it’s not X, it’s Y” strewn across formulaic introductions, and the possibility of fully automated paper writing.
+在用 AI 的研究者中（不论通过编码智能体还是聊天机器人），他们实际拿来做什么？关于 AI 在学术研究中的讨论大量聚焦于写作：幻觉频出的文献综述、「不是 X，而是 Y」充斥套路化引言、以及论文写作全自动化之可能。
 
-But Figure 4 shows that the most common use, for both coding agent users and others, is for coding up analysis of quantitative data: 97% of coding agent users and 77% of other AI users report using it to generate code. Next most common is editing prose, followed by asking for methods advice and background on prior research. Aggregating across coding agent users and others, only a third of all AI users have used it to draft prose at all. These patterns generally hold across disciplines, with only economists and management researchers commonly using AI to draft prose.
+但图 4 显示，无论编码智能体用户还是其他用户，最常见的用途都是编写定量数据分析代码：97% 的编码智能体用户与 77% 的其他 AI 用户报告用它生成代码。次常见的是润色文字，再往后是咨询方法建议与了解既有研究背景。把两类用户汇总，所有 AI 用户中只有三分之一曾用它起草正文。这些模式在各学科大体成立，只有经济学家与管理学研究者较常用 AI 起草正文。
 
-![**The most common use cases are code and editing.** The left panel shows the share of users who indicated each specific use case, split by whether they use coding agents or only genAI for research. Respondents can indicate multiple categories (the question is limited to research use cases). The right panel shows these same responses split by discipline.](../../media/62fe579f541e.webp)
+![**最常见的用例是代码与编辑。**左图显示勾选各具体用例的用户占比，按「使用编码智能体」与「研究中仅用生成式 AI」拆分；受访者可勾选多个类别（问题仅限研究用例）。右图把这些回答按学科拆分。](../../media/62fe579f541e.webp)
 
-*Figure 4：**The most common use cases are code and editing.** The left panel shows the share of users who indicated each specific use case, split by whether they use coding agents or only genAI for research. Respondents can indicate multiple categories (the question is limited to research use cases). The right panel shows these same responses split by discipline.*
+*Figure 4：**最常见的用例是代码与编辑。**左图显示勾选各具体用例的用户占比，按「使用编码智能体」与「研究中仅用生成式 AI」拆分；受访者可勾选多个类别（问题仅限研究用例）。右图把这些回答按学科拆分。*
 
-## Coding agent users are posting more working papers and sending out more grant proposals, but not submitting more to journals
+## 编码智能体用户发布更多工作论文、投出更多基金申请，但并未向期刊提交更多
 
-Are coding agents making researchers more productive? That’s the question motivating the broader study this survey kicks off. The experiment we are running on this question is still ongoing. But the baseline survey lets us compare coding agent users to others across a whole bunch of checkpoints in the research process. This comparison is purely descriptive: we compare researchers who select into coding agent use to those who do not, and expect that the two groups differ in a number of ways that we cannot adjust for. Differences should not be interpreted as causal, but as a first cut comparison between researchers using coding agents and those who are not.
+编码智能体让研究者更高产了吗？这正是本次调查所开启的更大研究要回答的问题。我们为此运行的实验仍在进行。但基线调查让我们得以在研究过程的许多节点上把编码智能体用户与其他人比较。这一比较纯属描述性：我们比较的是自我选择使用编码智能体的研究者与未使用者，并预期两组在许多我们无法调整的方面存在差异。差异不应作因果解读，而只是两类研究者之间的初步对照。
 
-![**Productivity differences in research output between regular AI coding agent users and other researchers. **Outcomes are self-reported by respondents. Working papers posted, journal submissions and journal resubmissions are mutually exclusive categories. Model is described in appendix. Whiskers show 95% confidence intervals calculated using the robust standard errors scaled by the outcome mean. * p &lt; 0.05, ** p &lt; 0.01.](../../media/329be9819be3.webp)
+![**经常使用 AI 编码智能体者与其他研究者在研究产出上的生产率差异。 **结果由受访者自报。「已发布工作论文」「期刊投稿」「期刊重投」为互斥类别。模型说明见附录。须线为按结果均值缩放的稳健标准误计算的 95% 置信区间。* p < 0.05，** p < 0.01。](../../media/329be9819be3.webp)
 
-*Figure 5：**Productivity differences in research output between regular AI coding agent users and other researchers. **Outcomes are self-reported by respondents. Working papers posted, journal submissions and journal resubmissions are mutually exclusive categories. Model is described in appendix. Whiskers show 95% confidence intervals calculated using the robust standard errors scaled by the outcome mean. * p &lt; 0.05, ** p &lt; 0.01.*
+*Figure 5：**经常使用 AI 编码智能体者与其他研究者在研究产出上的生产率差异。 **结果由受访者自报。「已发布工作论文」「期刊投稿」「期刊重投」为互斥类别。模型说明见附录。须线为按结果均值缩放的稳健标准误计算的 95% 置信区间。* p < 0.05，** p < 0.01。*
 
-Figure 5 shows self-reported output over the six months before the survey at different stages of the research process, from projects started to papers submitted. The adjusted estimates compare coding agent users to others, controlling for career stage, discipline, and the week they completed the survey. Coding agent users are starting more projects, posting more working papers, submitting more grants, and possibly sending out more conference submissions.
+图 5 显示调查前六个月里研究过程各阶段（从启动项目到投稿）的自报产出。调整后的估计在控制职业阶段、学科与填答周次后比较编码智能体用户与其他人。编码智能体用户启动更多项目、发布更多工作论文、提交更多基金申请，可能也投出更多会议投稿。
 
-So are coding agent users writing more papers? First, consider the differences in early pipeline output between coding agent users and others. Coding agent users are starting projects at a pace of around a quarter of a paper more and posting around a half of a working paper more than non agent users. In percentage terms, coding agent users look around 10% (empirical projects started) to 75% (working papers posted) more productive than others in their discipline and career stage.
+那么编码智能体用户写出了更多论文吗？先看两类人在早期流水线产出上的差异。编码智能体用户启动项目的速度约多四分之一篇，发布的工作论文约多半篇。按百分比看，在同一学科与职业阶段内，编码智能体用户看起来比其他人高出约 10%（启动的实证项目）到 75%（发布的工作论文）。
 
-However, this productivity difference only appears for these early pipeline measures. We find no evidence that coding agent users are submitting more new papers to journals or resubmitting papers more quickly. This could reflect the timeline of getting a paper to submission, as coding agent use is a recent phenomenon. But it could also reflect that coding agents are more useful at getting projects up and running than they are at the last mile of perfecting a paper for journal submission.
+然而这一生产率差异只出现在早期流水线指标上。我们没发现证据表明编码智能体用户向期刊提交更多新论文、或更快重投论文。这可能反映从论文到投稿所需的时间线——编码智能体使用毕竟是近期现象；但也可能说明编码智能体更擅长把项目启动跑起来，而不擅长为期刊投稿打磨论文的最后一公里。
 
-## Researchers expect AI tools to raise productivity, but are less confident that they will improve social science overall
+## 研究者预期 AI 工具会提高生产率，却不太相信它会改善社会科学整体
 
-We also asked researchers what they expected of AI tools. Does AI make social scientists more productive, in terms of writing publishable papers? And do they think AI will make the social sciences better or worse?
+我们还问了研究者对 AI 工具的预期：就写出可发表论文而言，AI 是否让社会科学家更高产？他们认为 AI 会让社会科学变好还是变坏？
 
-Researchers are optimistic about AI raising paper-writing productivity. On a 1 to 10 scale, 88% of respondents were above a 5, and half were at 8 or above. Figure 6 shows that these ratings vary strongly with AI use. The left side of the plot shows researchers that use AI for more types of tasks are more optimistic. The right side shows coding agent users are more optimistic than others.
+研究者对 AI 提升论文写作生产率相当乐观。在 1 到 10 的量表上，88% 的受访者高于 5，一半在 8 及以上。图 6 显示这些评分随 AI 使用程度强烈变化：图左侧显示把 AI 用于更多类任务的研究者更乐观，右侧显示编码智能体用户比其他人更乐观。
 
-![**Researcher beliefs about how AI will impact productivity narrowly compared to beliefs about how AI will impact the overall field of research.** Beliefs are measured on a 10-point slider scale. Productivity is: “In terms of writing publishable papers, do you think AI makes social scientists less or more productive” with the slider labeled “less productive to more productive.” Field impact is: “Do you think AI will make the social sciences worse or better," with the slider labeled “Worse to better.” Number of AI use cases adopted sums the categories listed in Figure 4.](../../media/b72d0299c5f5.webp)
+![**研究者对 AI 影响生产率的看法（狭义）与对 AI 影响整个研究领域的看法（广义）之比较。**看法以 10 点滑块量表测量。生产率题是「就写出可发表论文而言，你认为 AI 让社会科学家更低产还是更高产」，滑块标注「更低产到更高产」；领域影响题是「你认为 AI 会让社会科学更糟还是更好」，滑块标注「更糟到更好」。已采用的 AI 用例数为图 4 所列类别的合计。](../../media/b72d0299c5f5.webp)
 
-*Figure 6：**Researcher beliefs about how AI will impact productivity narrowly compared to beliefs about how AI will impact the overall field of research.** Beliefs are measured on a 10-point slider scale. Productivity is: “In terms of writing publishable papers, do you think AI makes social scientists less or more productive” with the slider labeled “less productive to more productive.” Field impact is: “Do you think AI will make the social sciences worse or better," with the slider labeled “Worse to better.” Number of AI use cases adopted sums the categories listed in Figure 4.*
+*Figure 6：**研究者对 AI 影响生产率的看法（狭义）与对 AI 影响整个研究领域的看法（广义）之比较。**看法以 10 点滑块量表测量。生产率题是「就写出可发表论文而言，你认为 AI 让社会科学家更低产还是更高产」，滑块标注「更低产到更高产」；领域影响题是「你认为 AI 会让社会科学更糟还是更好」，滑块标注「更糟到更好」。已采用的 AI 用例数为图 4 所列类别的合计。*
 
-The survey is drawing from people who are interested in trying these tools out, so it should not be surprising to see some optimism about productivity. But even among these optimists, there is a real gap between views about AI helping narrowly with publishable papers and broadly affecting the social sciences. 70% of respondents are more optimistic about paper productivity than about broader field impact. There are few researchers more optimistic about field impacts than about paper productivity, and many who are more pessimistic.
+这份调查的参与者本就有兴趣试用这些工具，因此对生产率有些乐观不足为奇。但即便在这些乐观者中，「AI 狭义上帮助写论文」与「广义上影响社会科学」两种看法之间也存在真实落差：70% 的受访者对论文生产率比对领域整体影响更乐观；对领域影响比对论文生产率更乐观的研究者寥寥，而更悲观者不少。
 
 ## 讨论
 
-Social scientists who are using coding agents are posting more working papers and applying for more grants. Relative to others in their discipline and career stage, they are also starting more projects. But as of March 2026, they are not yet driving a surge in journal submissions. The increased number of project starts may be early evidence of productivity increasing. It could also indicate that early adopters were already more productive researchers.
+使用编码智能体的社会科学家正在发布更多工作论文、申请更多基金；相对于同学科、同职业阶段的其他人，他们也启动更多项目。但截至 2026 年 3 月，他们尚未带来期刊投稿的激增。项目启动数上升可能是生产率提高的早期证据，也可能说明早期采用者本就是更高产的研究者。
 
-Overall, early adoption of coding agents has tilted toward early career researchers, men, and those at higher status universities. Coding agent use is currently more unevenly distributed across these categories than LLM use more broadly. We also find suggestive evidence that researchers fear that the immediate benefits of rising paper productivity may come along with field-level costs. Perhaps more papers means congestion and competition for attention; perhaps respondents fear that some researchers will use AI tools in ways that exacerbate existing problems in social science, like selective reporting and risk-averse, incremental research.
+总体而言，编码智能体的早期采用偏向早期职业研究者、男性以及高地位大学任职者。目前编码智能体使用在这些类别上的分布，比更广义的 LLM 使用更不均衡。我们还发现提示性证据：研究者担心论文生产率提升的眼前收益，可能伴随领域层面的代价。也许论文变多意味着拥堵与注意力竞争；也许受访者担心有人会以加剧社会科学既有问题的方式使用 AI 工具，例如选择性报告与规避风险、只做增量式的研究。
 
-There are several caveats to the findings in this report. The data presented here is based on an email survey of quantitative social scientists, recruited explicitly to participate in a study on workflows and AI use. We expect that the respondents are both heavier users and more optimistic about LLMs than non-responders. The early-stage productivity differences we see should be interpreted descriptively. The early adopters of coding agents may be more productive and otherwise different from non-adopters in many ways that we cannot measure directly in the survey. Finally, we only look here at the number of projects researchers report, and report nothing about their quality. In future updates on this study, we will show results comparing coding agent users to a clean comparison group, and assess whether the content, and not just quantity, of coding agent augmented work looks different.
+本报告的发现有几处需要留意。这里的数据来自对定量社会科学家的邮件调查，受访者是被明确招募来参加一项关于工作流与 AI 使用的研究。我们预期受访者相比未回应者既是更重度用户、也对 LLM 更乐观。我们看到的早期生产率差异应作描述性解读。编码智能体的早期采用者可能本就更高产，并在许多我们无法通过调查直接测量的方面与非采用者不同。最后，这里我们只看研究者报告的项目数量，对质量不作任何陈述。在本研究后续更新中，我们将给出编码智能体用户与干净对照组的比较结果，并评估经编码智能体增强的工作在内容（而不只是数量）上是否有所不同。
 
-Notwithstanding these limitations, we show that coding agents are diffusing into the social sciences. The way we study the economy and politics, for example, is increasingly through analysis decisions made in part by AI coding agents. We plan to bring more evidence in future reports on the potential and risks of this kind of automation.
+尽管有这些局限，我们仍表明编码智能体正在向社会科学扩散。举例来说，我们研究经济与政治的方式，正越来越多地经由部分由 AI 编码智能体作出的分析决策。我们计划在未来报告中为这类自动化的潜力与风险带来更多证据。
 
 ### 附录
 
-Available [here](https://assets.claude.com/403415e54964751190003985896630e56829e797.pdf).
+可在[此处](https://assets.claude.com/403415e54964751190003985896630e56829e797.pdf)获取。
 
-### References
+### 参考文献
 
-Alvero, A. J., Stoltz, D. S., Stuhler, O., &amp; Taylor, M. A. (2026). Generative AI in Sociological Research: State of the Discipline. *Sociological Science*, *13*, 45-62.
+Alvero, A. J., Stoltz, D. S., Stuhler, O., &amp; Taylor, M. A.（2026）。Generative AI in Sociological Research: State of the Discipline。*Sociological Science*，*13*，45–62。
 
-Korinek, A. (2025). *AI agents for economic research* (No. w34202). National Bureau of Economic Research. NBER Working Paper Series.
+Korinek, A.（2025）。*AI agents for economic research*（No. w34202）。美国国家经济研究局，NBER 工作论文系列。
 
-Liang, W., Zhang, Y., Wu, Z., Lepp, H., Ji, W., Zhao, X., ... &amp; Zou, J. (2025). Quantifying large language model usage in scientific papers. *Nature Human Behaviour*, 1-11.
+Liang, W., Zhang, Y., Wu, Z., Lepp, H., Ji, W., Zhao, X., ... &amp; Zou, J.（2025）。Quantifying large language model usage in scientific papers。*Nature Human Behaviour*，1–11。
 
-Lu, C., Lu, C., Lange, R. T., Yamada, Y., Hu, S., Foerster, J., ... &amp; Clune, J. (2026). Towards end-to-end automation of AI research. *Nature*, *651*(8107), 914-919.
+Lu, C., Lu, C., Lange, R. T., Yamada, Y., Hu, S., Foerster, J., ... &amp; Clune, J.（2026）。Towards end-to-end automation of AI research。*Nature*，*651*（8107），914–919。
 
-Wilmers, N., &amp; Engzell, P. (2026). The Paper Factory. SocArXiv Preprints.
+Wilmers, N., &amp; Engzell, P.（2026）。The Paper Factory。SocArXiv Preprints。
 ---
 
 ## 注释
 
-<sup>1</sup>We launched the survey only a month after the release of Claude Cowork and before the release of OpenAI’s Codex app, so we focused this question on Command Line Interface tools for interaction with coding agents. This means we do not count researchers who use AI agents exclusively via more general purpose desktop apps.
+<sup>1</sup>我们在 Claude Cowork 发布仅一个月后、OpenAI 的 Codex 应用发布之前投放问卷，因此把这一问题聚焦于与编码智能体交互的命令行界面工具。这意味着我们不统计那些只通过更通用的桌面应用使用 AI 智能体的研究者。
 ---
 
 ## 致谢
 
-Tim Belonax, Keir Bradwell, Jake Eaton, Rebecca Hiscott, Peter McCrory, Kerry Persen, Sarah Pollack, Santi Ruiz, Heather Whitney, Jack Clark.
+Tim Belonax、Keir Bradwell、Jake Eaton、Rebecca Hiscott、Peter McCrory、Kerry Persen、Sarah Pollack、Santi Ruiz、Heather Whitney、Jack Clark。
 
 ## 引用
 

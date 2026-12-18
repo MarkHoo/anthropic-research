@@ -191,7 +191,7 @@ Model capabilities will continue to increase. [OpenAI](https://openai.com/index/
 
 Available [here](https://www.anthropic.com/document/economic-index-december-2026-appendix).
 
-## References
+## 参考文献
 
 Allen, Jeffrey S., “Monitoring AI Adoption in the U.S. Economy,” FEDS Notes, Board of Governors of the Federal Reserve System, April 3, 2026. [https://doi.org/10.17016/2380-7172.4032](https://doi.org/10.17016/2380-7172.4032)
 
