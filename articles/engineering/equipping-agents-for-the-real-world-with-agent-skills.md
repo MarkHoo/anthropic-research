@@ -1,5 +1,5 @@
 ---
-title: "Equipping agents for the real world with Agent Skills"
+title: "用 Agent Skills 让智能体胜任真实世界"
 lang: zh
 source: "https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills"
 published: 2025-10-16
@@ -8,111 +8,111 @@ categories: ["engineering"]
 tags: ["Agent Skills", "Agents", "Context engineering", "Tool use", "Claude Code"]
 ---
 
-# Equipping agents for the real world with Agent Skills
+# 用 Agent Skills 让智能体胜任真实世界
 
 > 发布时间：2025-10-16 ｜ 分类：工程
 
-**摘要：** Claude is powerful, but real work requires procedural knowledge and organizational context. Introducing Agent Skills, a new way to build specialized agents using files and folders.
+**摘要：** Claude 很强大，但真实工作需要流程性知识和组织上下文。我们推出 Agent Skills——一种用文件和文件夹构建专用智能体的新方式。
 
 > 原文：[https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills](https://www.anthropic.com/research/equipping-agents-for-the-real-world-with-agent-skills)
 
-**Update**（2025-12-18）
+**更新**（2025-12-18）
 
-We've published Agent Skills as an open standard for cross-platform portability.
+我们已将 Agent Skills 作为开放标准发布，以支持跨平台移植。
 
 ---
 
-As model capabilities improve, we can now build general-purpose agents that interact with full-fledged computing environments. [Claude Code](https://claude.com/product/claude-code), for example, can accomplish complex tasks across domains using local code execution and filesystems. But as these agents become more powerful, we need more composable, scalable, and portable ways to equip them with domain-specific expertise.
+随着模型能力不断提升，我们已经能够构建与完整计算环境交互的通用智能体。例如 [Claude Code](https://claude.com/product/claude-code) 就能借助本地代码执行和文件系统完成跨领域的复杂任务。但随着这些智能体越来越强大，我们需要更可组合、更可扩展、更可移植的方式，为它们装备特定领域的专业知识。
 
-This led us to create **[Agent Skills](https://www.anthropic.com/news/skills)**: organized folders of instructions, scripts, and resources that agents can discover and load dynamically to perform better at specific tasks.** **Skills extend Claude’s capabilities by packaging your expertise into composable resources for Claude, transforming general-purpose agents into specialized agents that fit your needs.
+这促使我们创建了 **[Agent Skills](https://www.anthropic.com/news/skills)**：把指令、脚本和资源组织成有序的文件夹，让智能体可以动态发现并加载，从而在特定任务上表现得更好。** **Skills 把你的专业知识打包成可组合的资源供 Claude 使用，从而扩展 Claude 的能力，把通用智能体变成契合你需求的专用智能体。
 
-Building a skill for an agent is like putting together an onboarding guide for a new hire. Instead of building fragmented, custom-designed agents for each use case, anyone can now specialize their agents with composable capabilities by capturing and sharing their procedural knowledge. In this article, we explain what Skills are, show how they work, and share best practices for building your own.
+为智能体构建一项技能，就像给新员工准备一份入职指南。如今不必再为每个用例打造零散的定制智能体，任何人都可以通过沉淀和分享流程性知识，用可组合的能力来定制自己的智能体。本文会解释 Skills 是什么、如何运作，并分享构建自有技能的最佳实践。
 
-![A skill is a directory containing a SKILL.md file that contains organized folders of instructions, scripts, and resources that give agents additional capabilities.](../../media/7449402c1e56.webp)
+![一项技能就是一个目录，其中包含一个 SKILL.md 文件；该文件里又组织着指令、脚本和资源的文件夹，为智能体提供额外能力。](../../media/7449402c1e56.webp)
 
-*A skill is a directory containing a SKILL.md file that contains organized folders of instructions, scripts, and resources that give agents additional capabilities.*
+*一项技能就是一个目录，其中包含一个 SKILL.md 文件；该文件里又组织着指令、脚本和资源的文件夹，为智能体提供额外能力。*
 
-## The anatomy of a skill
+## 技能的解剖结构
 
-To see Skills in action, let’s walk through a real example: one of the skills that powers [Claude’s recently launched document editing abilities](https://www.anthropic.com/news/create-files). Claude already knows a lot about understanding PDFs, but is limited in its ability to manipulate them directly (e.g. to fill out a form). This [PDF skill](https://github.com/anthropics/skills/tree/main/document-skills/pdf) lets us give Claude these new abilities.
+要看看 Skills 如何发挥作用，我们来看一个真实案例：[Claude 最近上线的文档编辑能力](https://www.anthropic.com/news/create-files)背后的一项技能。Claude 在理解 PDF 方面已经懂得很多，但直接操作 PDF 的能力有限（例如填写表单）。这个 [PDF 技能](https://github.com/anthropics/skills/tree/main/document-skills/pdf)让我们把这些新能力交给 Claude。
 
-At its simplest, a skill is a directory that contains a `SKILL.md file`. This file must start with YAML frontmatter that contains some required metadata: `name` and `description`. At startup, the agent pre-loads the `name` and `description` of every installed skill into its system prompt.
+最简单的形式下，一项技能就是一个包含 `SKILL.md file` 的目录。该文件必须以 YAML frontmatter 开头，其中包含一些必需元数据：`name` 和 `description`。启动时，智能体会把每项已安装技能的 `name` 和 `description` 预先加载进系统提示。
 
-This metadata is the **first level** of *progressive disclosure*: it provides just enough information for Claude to know when each skill should be used without loading all of it into context. The actual body of this file is the **second level** of detail. If Claude thinks the skill is relevant to the current task, it will load the skill by reading its full `SKILL.md` into context.
+这份元数据是*渐进式披露*的**第一层**：它只提供刚好够用的信息，让 Claude 知道何时该用哪项技能，而不必把技能全部加载进上下文。文件的实际正文则是**第二层**细节。如果 Claude 认为某项技能与当前任务相关，它会通过把完整的 `SKILL.md` 读入上下文来加载该技能。
 
-![A SKILL.md file must begin with YAML Frontmatter that contains a file name and description, which is loaded into its system prompt at startup.](../../media/970601d71dba.webp)
+![SKILL.md 文件必须以 YAML Frontmatter 开头，其中包含文件名和描述，并会在启动时加载进系统提示。](../../media/970601d71dba.webp)
 
-*A SKILL.md file must begin with YAML Frontmatter that contains a file name and description, which is loaded into its system prompt at startup.*
+*SKILL.md 文件必须以 YAML Frontmatter 开头，其中包含文件名和描述，并会在启动时加载进系统提示。*
 
-As skills grow in complexity, they may contain too much context to fit into a single `SKILL.md`, or context that’s relevant only in specific scenarios. In these cases, skills can bundle additional files within the skill directory and reference them by name from `SKILL.md`. These additional linked files are the **third level** (and beyond) of detail, which Claude can choose to navigate and discover only as needed.
+随着技能变复杂，它可能包含过多上下文，无法塞进单个 `SKILL.md`，也可能包含只在特定场景下才相关的上下文。这时，技能可以在技能目录内捆绑额外文件，并在 `SKILL.md` 中按名称引用它们。这些被链接的额外文件构成**第三层**（以及更深层）的细节，Claude 可以只在需要时选择去浏览和发现。
 
-In the PDF skill shown below, the `SKILL.md` refers to two additional files (`reference.md` and `forms.md`) that the skill author chooses to bundle alongside the core `SKILL.md`. By moving the form-filling instructions to a separate file (`forms.md`), the skill author is able to keep the core of the skill lean, trusting that Claude will read `forms.md` only when filling out a form.
+在下方的 PDF 技能中，`SKILL.md` 引用了技能作者选择随核心 `SKILL.md` 一并捆绑的两个额外文件（`reference.md` 和 `forms.md`）。通过把填写表单的指令移到单独的文件（`forms.md`）中，技能作者得以让技能核心保持精简，并相信 Claude 只会在填写表单时才去读 `forms.md`。
 
-![You can incorporate more context (via additional files) into your skill that can then be triggered by Claude based on the system prompt.](../../media/6b5d9e540d7e.webp)
+![你可以通过额外的文件把更多上下文纳入技能，再由 Claude 依据系统提示来触发它们。](../../media/6b5d9e540d7e.webp)
 
-*You can incorporate more context (via additional files) into your skill that can then be triggered by Claude based on the system prompt.*
+*你可以通过额外的文件把更多上下文纳入技能，再由 Claude 依据系统提示来触发它们。*
 
-Progressive disclosure is the core design principle that makes Agent Skills flexible and scalable. Like a well-organized manual that starts with a table of contents, then specific chapters, and finally a detailed appendix, skills let Claude load information only as needed:
+渐进式披露是让 Agent Skills 兼具灵活性和可扩展性的核心设计原则。就像一本编排得当的手册，先给目录，再给具体章节，最后是详尽的附录；技能让 Claude 只在需要时加载信息：
 
 ![This image depicts how progressive disclosure of context in Skills.](../../media/57d9bd47158d.webp)
 
-Agents with a filesystem and code execution tools don’t need to read the entirety of a skill into their context window when working on a particular task. This means that the amount of context that can be bundled into a skill is effectively unbounded.
+拥有文件系统和代码执行工具的智能体，在处理某项特定任务时，并不需要把一项技能的全部内容读进上下文窗口。这意味着一项技能可以捆绑的上下文量实际上没有上限。
 
-### Skills and the context window
+### 技能与上下文窗口
 
-The following diagram shows how the context window changes when a skill is triggered by a user’s message.
+下图展示了当一项技能被用户消息触发时，上下文窗口如何变化。
 
-![Skills are triggered in the context window via your system prompt.](../../media/3d55383b0784.webp)
+![技能通过你的系统提示在上下文窗口中被触发。](../../media/3d55383b0784.webp)
 
-*Skills are triggered in the context window via your system prompt.*
+*技能通过你的系统提示在上下文窗口中被触发。*
 
-The sequence of operations shown:
+图中所示的操作顺序：
 
-1. To start, the context window has the core system prompt and the metadata for each of the installed skills, along with the user’s initial message;
-1. Claude triggers the PDF skill by invoking a Bash tool to read the contents of `pdf/SKILL.md`;
-1. Claude chooses to read the `forms.md` file bundled with the skill;
-1. Finally, Claude proceeds with the user’s task now that it has loaded relevant instructions from the PDF skill.
+1. 起初，上下文窗口中有核心系统提示、每项已安装技能的元数据，以及用户的初始消息；
+1. Claude 通过调用 Bash 工具读取 `pdf/SKILL.md` 的内容来触发 PDF 技能；
+1. Claude 选择读取技能所捆绑的 `forms.md` 文件；
+1. 最后，Claude 已从 PDF 技能中加载了相关指令，于是继续执行用户的任务。
 
-### Skills and code execution
+### 技能与代码执行
 
-Skills can also include code for Claude to execute as tools at its discretion.
+技能还可以包含代码，供 Claude 自行判断作为工具来执行。
 
-Large language models excel at many tasks, but certain operations are better suited for traditional code execution. For example, sorting a list via token generation is far more expensive than simply running a sorting algorithm. Beyond efficiency concerns, many applications require the deterministic reliability that only code can provide.
+大语言模型擅长许多任务，但某些操作更适合用传统代码执行来完成。例如，靠生成令牌来给一个列表排序，远比直接跑一个排序算法昂贵得多。除了效率考虑，许多应用还需要只有代码才能提供的确定性可靠性。
 
-In our example, the PDF skill includes a pre-written Python script that reads a PDF and extracts all form fields. Claude can run this script without loading either the script or the PDF into context. And because code is deterministic, this workflow is consistent and repeatable.
+在我们的例子中，PDF 技能包含一段预先写好的 Python 脚本，用于读取 PDF 并提取所有表单字段。Claude 可以运行这段脚本，而不必把脚本或 PDF 加载进上下文。而且由于代码是确定性的，这一工作流既稳定又可重复。
 
-![Skills can also include code for Claude to execute as tools at its discretion based on the nature of the task.](../../media/5744bf938026.webp)
+![技能同样可以包含代码，让 Claude 根据任务性质自行决定作为工具来执行。](../../media/5744bf938026.webp)
 
-*Skills can also include code for Claude to execute as tools at its discretion based on the nature of the task.*
+*技能同样可以包含代码，让 Claude 根据任务性质自行决定作为工具来执行。*
 
-## Developing and evaluating skills
+## 开发与评估技能
 
-Here are some helpful guidelines for getting started with authoring and testing skills:
+以下是一些上手编写与测试技能的实用建议：
 
-- **Start with evaluation:** Identify specific gaps in your agents’ capabilities by running them on representative tasks and observing where they struggle or require additional context. Then build skills incrementally to address these shortcomings.
-- **Structure for scale: **When the `SKILL.md` file becomes unwieldy, split its content into separate files and reference them. If certain contexts are mutually exclusive or rarely used together, keeping the paths separate will reduce the token usage. Finally, code can serve as both executable tools and as documentation. It should be clear whether Claude should run scripts directly or read them into context as reference.
-- **Think from Claude’s perspective:** Monitor how Claude uses your skill in real scenarios and iterate based on observations: watch for unexpected trajectories or overreliance on certain contexts. Pay special attention to the `name` and `description` of your skill. Claude will use these when deciding whether to trigger the skill in response to its current task.
-- **Iterate with Claude:** As you work on a task with Claude, ask Claude to capture its successful approaches and common mistakes into reusable context and code within a skill. If it goes off track when using a skill to complete a task, ask it to self-reflect on what went wrong. This process will help you discover what context Claude actually needs, instead of trying to anticipate it upfront.
+- **从评估入手：**让智能体跑一批有代表性的任务，观察它们在哪里卡壳、哪里需要额外上下文，从而找出能力上的具体缺口。然后逐步构建技能来补齐这些短板。
+- **为规模而设计： **当 `SKILL.md` 文件变得臃肿时，把内容拆到单独的文件里并引用它们。如果某些上下文彼此互斥或很少同时使用，保持路径分离能减少令牌消耗。最后，代码既可以充当可执行工具，也可以充当文档；应当明确 Claude 该直接运行脚本，还是把它读进上下文作为参考。
+- **从 Claude 的视角思考：**观察 Claude 在真实场景中如何使用你的技能，并据此迭代：留意意外的执行轨迹，或是对某些上下文的过度依赖。尤其要关注技能的 `name` 和 `description`——Claude 会依据它们来决定是否针对当前任务触发该技能。
+- **与 Claude 一起迭代：**当你和 Claude 一起做某项任务时，让它把成功的做法和常见错误沉淀成技能里可复用的上下文与代码。如果它用技能完成任务时跑偏了，让它自我反思哪里出了问题。这个过程能帮你发现 Claude 真正需要什么上下文，而不必事先凭空猜测。
 
-### Security considerations when using Skills
+### 使用 Skills 时的安全考量
 
-Skills provide Claude with new capabilities through instructions and code. While this makes them powerful, it also means that malicious skills may introduce vulnerabilities in the environment where they’re used or direct Claude to exfiltrate data and take unintended actions.
+Skills 通过指令和代码为 Claude 赋予新能力。这固然让它们很强大，但也意味着恶意技能可能在使用它们的环境中引入漏洞，或指使 Claude 外泄数据、采取非预期的行动。
 
-We recommend installing skills only from trusted sources. When installing a skill from a less-trusted source, thoroughly audit it before use. Start by reading the contents of the files bundled in the skill to understand what it does, paying particular attention to code dependencies and bundled resources like images or scripts. Similarly, pay attention to instructions or code within the skill that instruct Claude to connect to potentially untrusted external network sources.
+我们建议只从可信来源安装技能。若要从可信度较低的来源安装，使用前务必彻底审查：先通读技能所捆绑文件的内容，弄清它做什么，尤其留意代码依赖以及图像、脚本等捆绑资源。同样，也要留意技能中那些要求 Claude 连接可能不可信的外部网络来源的指令或代码。
 
-## The future of Skills
+## Skills 的未来
 
-Agent Skills are [supported today](https://www.anthropic.com/news/skills) across [Claude.ai](http://claude.ai), Claude Code, the Claude Agent SDK, and the Claude Developer Platform.
+[目前，Agent Skills 已获得支持](https://www.anthropic.com/news/skills)，覆盖 [Claude.ai](http://claude.ai)、Claude Code、Claude Agent SDK 和 Claude 开发者平台。
 
-In the coming weeks, we’ll continue to add features that support the full lifecycle of creating, editing, discovering, sharing, and using Skills. We’re especially excited about the opportunity for Skills to help organizations and individuals share their context and workflows with Claude. We’ll also explore how Skills can complement [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) servers by teaching agents more complex workflows that involve external tools and software.
+未来几周，我们会继续增加功能，覆盖创建、编辑、发现、分享和使用 Skills 的完整生命周期。我们尤其期待 Skills 能帮助组织与个人把自己的上下文和工作流分享给 Claude。我们也会探索 Skills 如何与 [模型上下文协议](https://modelcontextprotocol.io/)（MCP）服务器形成互补，教会智能体涉及外部工具与软件的更复杂工作流。
 
-Looking further ahead, we hope to enable agents to create, edit, and evaluate Skills on their own, letting them codify their own patterns of behavior into reusable capabilities.
+更长远地看，我们希望让智能体能够自行创建、编辑和评估 Skills，把它们自身的行为模式固化成可复用的能力。
 
-Skills are a simple concept with a correspondingly simple format. This simplicity makes it easier for organizations, developers, and end users to build customized agents and give them new capabilities.
+Skills 是一个简单的概念，随之而来的格式也同样简单。这种简单性让组织、开发者和最终用户更容易构建定制化的智能体，并赋予它们新能力。
 
-We’re excited to see what people build with Skills. Get started today by checking out our Skills [docs](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) and [cookbook](https://github.com/anthropics/claude-cookbooks/tree/main/skills).
+我们很期待看到大家用 Skills 做出什么。今天就从我们的 Skills [文档](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview)和[示例代码集](https://github.com/anthropics/claude-cookbooks/tree/main/skills)开始吧。
 ---
 
 ## 致谢
 
-Written by Barry Zhang, Keith Lazuka, and Mahesh Murag, who all really like folders. Special thanks to the many others across Anthropic who championed, supported, and built Skills.
+作者：Barry Zhang、Keith Lazuka 和 Mahesh Murag，他们都很喜欢文件夹。特别感谢 Anthropic 内部众多推动、支持并构建 Skills 的同事。

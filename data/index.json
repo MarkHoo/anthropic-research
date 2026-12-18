@@ -340,7 +340,7 @@
  {
   "key": "research_agents_in_biology",
   "slug": "agents-in-biology",
-  "title": "Paving the way for agents in biology",
+  "title": "为生物学中的智能体铺路",
   "summary": "",
   "title_en": "Paving the way for agents in biology",
   "summary_en": "",
@@ -353,8 +353,8 @@
   "md": "articles/science/agents-in-biology.md",
   "md_en": "articles_en/science/agents-in-biology.md",
   "hero": null,
-  "readingTime": 45,
-  "words": 22447,
+  "readingTime": 16,
+  "words": 8171,
   "readingTime_en": 15,
   "words_en": 3284
  },
@@ -1601,8 +1601,8 @@
  {
   "key": "research_cyber_competitions",
   "slug": "cyber-competitions",
-  "title": "Claude is competitive with humans in (some) cyber competitions",
-  "summary": "Throughout 2025, we have been quietly entering Claude in cybersecurity competitions designed primarily for humans. In many of these competitions Claude did pretty well, often placing in the top 25% of competitors. However, it lagged behind the best human teams at the toughest challenges.",
+  "title": "Claude 在（部分）网络安全竞赛中可与人类一较高下",
+  "summary": "2025 年全年，我们一直在悄悄让 Claude 参加主要为人类设计的网络安全竞赛。在其中不少比赛里 Claude 表现相当不错，常常进入参赛者的前 25%。不过在最难的挑战上，它仍落后于最优秀的人类战队。",
   "title_en": "Claude is competitive with humans in (some) cyber competitions",
   "summary_en": "Throughout 2025, we have been quietly entering Claude in cybersecurity competitions designed primarily for humans. In many of these competitions Claude did pretty well, often placing in the top 25% of competitors. However, it lagged behind the best human teams at the toughest challenges.",
   "categories": [
@@ -1614,8 +1614,8 @@
   "md": "articles/frontier-red-team/cyber-competitions.md",
   "md_en": "articles_en/frontier-red-team/cyber-competitions.md",
   "hero": null,
-  "readingTime": 32,
-  "words": 16220,
+  "readingTime": 12,
+  "words": 6216,
   "readingTime_en": 11,
   "words_en": 2409
  },
@@ -2273,8 +2273,8 @@
  {
   "key": "research_equipping_agents_for_the_real_world_with_agent_skills",
   "slug": "equipping-agents-for-the-real-world-with-agent-skills",
-  "title": "Equipping agents for the real world with Agent Skills",
-  "summary": "Claude is powerful, but real work requires procedural knowledge and organizational context. Introducing Agent Skills, a new way to build specialized agents using files and folders.",
+  "title": "用 Agent Skills 让智能体胜任真实世界",
+  "summary": "Claude 很强大，但真实工作需要流程性知识和组织上下文。我们推出 Agent Skills——一种用文件和文件夹构建专用智能体的新方式。",
   "title_en": "Equipping agents for the real world with Agent Skills",
   "summary_en": "Claude is powerful, but real work requires procedural knowledge and organizational context. Introducing Agent Skills, a new way to build specialized agents using files and folders.",
   "categories": [
@@ -2286,8 +2286,8 @@
   "md": "articles/engineering/equipping-agents-for-the-real-world-with-agent-skills.md",
   "md_en": "articles_en/engineering/equipping-agents-for-the-real-world-with-agent-skills.md",
   "hero": null,
-  "readingTime": 21,
-  "words": 10417,
+  "readingTime": 9,
+  "words": 4287,
   "readingTime_en": 7,
   "words_en": 1527
  },
