@@ -1,5 +1,5 @@
 ---
-title: "Anthropic Education Report: How educators use Claude"
+title: "Anthropic 教育报告：教育工作者如何使用 Claude"
 lang: zh
 source: "https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude"
 published: 2025-08-27
@@ -8,166 +8,166 @@ categories: ["uncategorized"]
 tags: ["Education", "How people use AI", "Economic Index", "Productivity", "Claude apps", "Privacy"]
 ---
 
-# Anthropic Education Report: How educators use Claude
+# Anthropic 教育报告：教育工作者如何使用 Claude
 
 > 发布时间：2025-08-27 ｜ 分类：uncategorized
 
 > 原文：[https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude](https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude)
 
-Understandably, much of the conversation of AI in education focuses on how students are using large language models to help them study and write. But educators use AI too. In a recent Gallup survey, teachers reported that AI tools saved them an average of 5.9 hours per week. And in an inversion of the usual discussion, students have begun expressing concerns about *professors* using AI in the classroom.
+不难理解，关于教育领域 AI 的讨论大多聚焦于学生如何使用大语言模型辅助学习与写作。但教育工作者也在用 AI。在盖洛普（Gallup）近期一项调查中，教师报告说 AI 工具平均每周为他们节省 5.9 小时。而与惯常的讨论相反，学生已开始对*教授*在课堂上使用 AI 表达担忧。
 
-We previously [reported data](https://www.anthropic.com/news/anthropic-education-report-how-university-students-use-claude) on how students were using AI. Our new analysis looks at professors: we analyzed ~74,000 anonymized conversations from higher education professionals across the world on Claude.ai this past May and June.<sup>1</sup> We also partnered with Northeastern University to hear directly from faculty how they were using AI within the university. Our findings provide an empirical snapshot of educator AI adoption, specifically in university settings.
+我们此前曾[发布数据](https://www.anthropic.com/news/anthropic-education-report-how-university-students-use-claude)介绍学生如何使用 AI。这项新分析则把目光投向教授：我们分析了今年 5 月和 6 月间全球高等教育从业者在 Claude.ai 上约 74,000 段匿名对话。<sup>1</sup> 我们还与东北大学（Northeastern University）合作，直接听取教师讲述他们在大学里如何使用 AI。我们的发现为教育工作者采用 AI 提供了一份实证快照，且特指大学场景。
 
-**We find that:**
+**我们发现：**
 
 | **Educators use AI in and out of the classroom** Educators’ uses range from developing course materials and writing grant proposals to academic advising and managing administrative tasks like admissions and financial planning. | **Educators aren't just using chatbots; they're building their own custom tools with AI  **Faculty are using [Claude Artifacts](https://www.anthropic.com/news/build-artifacts) to create interactive educational materials, such as chemistry simulations, automated grading rubrics, and data visualization dashboards. | **Educators tend to automate the drudgery while staying in the loop for everything else** Tasks requiring significant context, creativity, or direct student interaction—like designing lessons, advising students, and writing grant proposals—are where educators are more likely to use AI as an enhancement. In contrast, routine administrative work such as financial management and record-keeping are more automation-heavy. | **Some educators are automating grading; others are deeply opposed** In our Claude.ai data, faculty used AI for grading and evaluation less frequently than other uses, but when they did, 48.9% of the time they used it in an automation-heavy way (where the AI directly performs the task). That’s despite educator concerns about automating assessment tasks, as well as our surveyed faculty rating it as the area where they felt AI was least effective. |
 |---|---|---|---|
 
-## Identifying educators’ use of Claude
+## 识别教育工作者对 Claude 的使用
 
-In this research, we used [our automated analysis research tool](https://www.anthropic.com/research/clio) that reveals broad patterns of Claude usage while protecting users’ privacy.
+在这项研究中，我们使用了[自动化分析研究工具](https://www.anthropic.com/research/clio)，它能在保护用户隐私的同时揭示 Claude 使用的宏观模式。
 
-Studying higher education professionals’ use of Claude.ai presents unique challenges, as we don’t currently collect self-reported occupational data on our platform. Unlike students who often explicitly mention coursework or assignments, educators’ AI interactions span teaching, research, administration, and personal learning, making them harder to identify and categorize.
+研究高等教育从业者对 Claude.ai 的使用有其独特难点，因为我们目前并不在平台上收集用户自报的职业数据。与学生常在对话中明确提到课程或作业不同，教育工作者的 AI 交互横跨教学、研究、行政与个人学习，因而更难识别和归类。
 
-Using our privacy-preserving tool, we analyzed conversations from Claude.ai Free and Pro accounts associated with higher education email addresses and then automatically filtered conversations for educator-specific tasks—such as creating syllabi, grading assignments, or developing course materials.<sup>2</sup> This filtering yielded approximately 74,000 conversations from a period in May and June. Our analysis should be viewed as an exploration of how educators use AI for profession-specific tasks, not a comprehensive view of all educator AI usage.
+借助这一保护隐私的工具，我们分析了与高等教育邮箱地址关联的 Claude.ai 免费版与专业版账户的对话，随后自动筛选出教育工作者特有的任务——例如制定教学大纲、批改作业或开发课程材料。<sup>2</sup> 该筛选得到 5 月与 6 月期间约 74,000 段对话。我们的分析应被视为对教育工作者如何将 AI 用于职业特有任务的探索，而非对教育工作者全部 AI 使用情况的全面刻画。
 
-We also matched each conversation to the most appropriate task from the comprehensive list of educator tasks in the O*NET database of occupational information from the U.S. Department of Labor. We identified educator tasks as tasks associated with “Postsecondary” teaching or administrative occupations.
+我们还把每段对话匹配到美国劳工部职业信息 O*NET 数据库中教育工作者任务综合清单里最贴切的一项。我们把与“高等教育（Postsecondary）”教学或行政职业相关的任务认定为教育工作者任务。
 
-We complemented our analysis with survey data and qualitative research from 22 Northeastern University faculty members who are early adopters of AI to shed light on educators' motivations, concerns, and usage patterns.
+我们另以 22 位东北大学教师（均为 AI 早期采用者）的问卷数据与质性研究作为补充，以厘清教育工作者使用 AI 的动机、顾虑与使用模式。
 
-## Common uses among educators
+## 教育工作者中的常见用途
 
-The most prominent use of AI, as revealed by both our Claude.ai analysis and our qualitative research with Northeastern, was for curriculum development. Our Claude.ai analysis also surfaced academic research and assessing student performance as the second and third most common uses.
+无论 Claude.ai 分析还是与东北大学的质性研究，都显示 AI 最突出的用途是课程开发。Claude.ai 分析还显示学术研究与评估学生表现分列第二、第三常见用途。
 
-![Top three AI uses among educators, as based on 74,000 conversations of Claude.ai data: Develop curricula (57% of the conversations in our analysis), Conduct academic research (13%), and Assess student performance (7%). The augmentation/automation spectrum of how faculty use AI for these tasks is also displayed.](../../media/a17ec811f9de.webp)
+![基于 74,000 段 Claude.ai 对话数据得出的教育工作者三大 AI 用途：开发课程（占所分析对话的 57%）、开展学术研究（13%）、评估学生表现（7%）。图中还展示了教师在这些任务上使用 AI 的增强／自动化光谱。](../../media/a17ec811f9de.webp)
 
-*Top three AI uses among educators, as based on 74,000 conversations of Claude.ai data: Develop curricula (57% of the conversations in our analysis), Conduct academic research (13%), and Assess student performance (7%). The augmentation/automation spectrum of how faculty use AI for these tasks is also displayed.*
+*基于 74,000 段 Claude.ai 对话数据得出的教育工作者三大 AI 用途：开发课程（占所分析对话的 57%）、开展学术研究（13%）、评估学生表现（7%）。图中还展示了教师在这些任务上使用 AI 的增强／自动化光谱。*
 
-In our surveys, Northeastern faculty reported that another common case was using AI for their own learning (29% of their AI time on average). However, this was not studied in our Claude.ai analysis, given the filtering mechanism and the difficulty of distinguishing between student and educator usage in these learning instances.
+在我们的问卷中，东北大学教师报告另一个常见场景是用 AI 进行自我学习（平均占其 AI 使用时间的 29%）。但受筛选机制所限，且此类学习场景中难以区分学生与教育工作者，Claude.ai 分析未涵盖这一用途。
 
-Some other particularly interesting uses we discovered in the Claude.ai data include:
+我们在 Claude.ai 数据中发现的一些其他特别有趣的用途包括：
 
-- Create mock legal scenarios for educational simulations;
-- Develop vocational education and workforce training content;
-- Draft recommendation letters for academic or professional applications;
-- Create meeting agendas and related administrative documents.
+- 为教学模拟创建模拟法律情境；
+- 开发职业教育与劳动力培训内容；
+- 为学术或职业申请起草推荐信；
+- 创建会议议程及相关行政文档。
 
-### Why faculty use AI in these cases
+### 教师为何在这些场景使用 AI
 
-Our qualitative research with Northeastern faculty hints at why educators often gravitate towards these common AI uses:
+与东北大学教师的质性研究透露了教育工作者为何往往倾向于这些常见 AI 用途：
 
-1. **Automation of a tedious task** (“It takes care of the tedious tasks”; helps with “rote portions of fundraising”);
-1. **Collaborative thought partner** (“AI can find effective ways to explain concepts to students that I had not thought of myself”);
-1. **Personalized learning experiences for students** (“AI is useful for giving students and me individualized, interactive learning experiences beyond what one instructor could provide”).
+1. **把繁琐任务自动化**（“它替我处理繁琐任务”；有助于完成“筹款中机械重复的部分”）；
+1. **协作式的思考伙伴**（“AI 能找到我自己没想到的、向学生解释概念的有效方式”）；
+1. **为学生提供个性化学习体验**（“AI 有助于给我和学生带来个体化、互动式的学习体验，超出一位教师所能提供的程度”）。
 
-## How educators are building custom tools with AI
+## 教育工作者如何用 AI 打造定制工具
 
-One of the most inspiring findings is how educators use Claude's [Artifacts feature](https://www.anthropic.com/news/build-artifacts) to create interactive educational materials. Rather than just having conversations, educators are often building complete, functional resources that in some cases they can immediately deploy in their classrooms.
+最令人振奋的发现之一，是教育工作者用 Claude 的[Artifacts 功能](https://www.anthropic.com/news/build-artifacts)创建交互式教学材料。他们并不只是对话，还常常搭建完整、可用的资源，有些甚至能立即投入课堂使用。
 
-As one surveyed Northeastern faculty member put it: *“*What was prohibitively expensive (time) to do [before] now becomes possible. Custom simulation, illustration, interactive experiment. Wow. Much more engaging for students.”
+正如一位受访的东北大学教师所说：*“*过去因（时间）成本高得不可行的事，现在变得可能了。定制模拟、图示、交互实验。哇，对学生来说吸引力大得多。”
 
-**Key creations built by educators**
+**教育工作者打造的关键成果**
 
 | **Interactive educational games: **web-based games including escape rooms, platform games, and simulations that teach concepts through gamification across various subjects and levels | **Assessment and evaluation tools**: HTML-based quizzes with automatic feedback systems, CSV data processors for analyzing student performance, and comprehensive grading rubrics | **Data visualization**: interactive displays to help students visualize everything from historical timelines to scientific concepts | **Subject-specific learning tools**: specialized resources like chemistry stoichiometry games, genetics quizzes with automatic feedback, and computational physics models | **Academic calendars and scheduling tools**: interactive calendars that can be automatically populated, downloaded as images, or exported as PDFs for displaying class periods, exam times, professional development sessions, and institutional events | **Budget planning and analysis tools: **budget documents for educational institutions with specific expense categories, cost allocations, and budgetary management tools | **Academic documents**: meeting minutes, emails for grade-related communications and academic integrity issues, recommendation letters for faculty awards, tenure appeals, grant applications, interview invitations, and committee appointments |
 |---|---|---|---|---|---|---|
 
-*Key creations built by educators with the help of Claude.ai, as surfaced by our automated analysis research tool*
+*由自动化分析研究工具揭示的、教育工作者借助 Claude.ai 打造的关键成果*
 
-This goes beyond just Claude. One professor described how new AI tools in general enable them to “translate [their] own content into more accessible / engaging forms (interactive pages, simulation, podcast, video).”
+这并不局限于 Claude。一位教授描述了新型 AI 工具总体上如何让他们“把[自己的]内容转化为更易获取／更有吸引力的形式（交互页面、模拟、播客、视频）”。
 
-These creations represent a shift from AI as conversational assistant to AI as creative collaborator, enabling educators to produce personalized educational materials that might traditionally require significant technical expertise or resources.
+这些成果代表了一种转变：AI 从对话式助手变为创作协作者，使教育工作者能够产出过去往往需要大量技术专长或资源的个性化教学材料。
 
-## The augmentation-automation spectrum
+## 增强—自动化光谱
 
-Our analysis reveals a nuanced picture of how educators balance AI augmentation (collaborative use) versus automation (delegating tasks entirely), building upon Anthropic’s prior work on the [Economic Index](https://www.anthropic.com/news/the-anthropic-economic-index).
+在 Anthropic 此前[经济指数](https://www.anthropic.com/news/the-anthropic-economic-index)工作的基础上，我们的分析细致呈现了教育工作者如何在 AI 增强（协作使用）与自动化（完全委派任务）之间权衡。
 
-![The percentage of educator conversations with Claude.ai that involved augmentation (where AI collaborates with a user to perform a task) versus automation (where AI directly performs tasks*), for a given task category. We identified tasks associated with educator-related occupations in the O*NET database of occupational information from the U.S. Department of Labor. We grouped similar tasks together to create high-level categories of tasks, which are reported above.](../../media/a12b762d042a.webp)
+![就给定任务类别而言，Claude.ai 上教育工作者对话中属于增强（AI 与用户协作完成任务）与自动化（AI 直接执行任务*）的比例。我们从美国劳工部职业信息 O*NET 数据库中识别出与教育工作者相关职业对应的任务，并把相近任务归并为上文报告的高层任务类别。](../../media/a12b762d042a.webp)
 
-*The percentage of educator conversations with Claude.ai that involved augmentation (where AI collaborates with a user to perform a task) versus automation (where AI directly performs tasks*), for a given task category. We identified tasks associated with educator-related occupations in the O*NET database of occupational information from the U.S. Department of Labor. We grouped similar tasks together to create high-level categories of tasks, which are reported above.*
+*就给定任务类别而言，Claude.ai 上教育工作者对话中属于增强（AI 与用户协作完成任务）与自动化（AI 直接执行任务*）的比例。我们从美国劳工部职业信息 O*NET 数据库中识别出与教育工作者相关职业对应的任务，并把相近任务归并为上文报告的高层任务类别。*
 
-Key patterns emerge across different educational tasks in the Claude.ai data:
+Claude.ai 数据中，不同教育任务呈现出若干关键模式：
 
-**Tasks with higher ****augmentation**** tendencies:**
+**更偏****增强****倾向的任务：**
 
-- University teaching and classroom instruction, which includes creating educational materials and practice problems (77.4% augmentation);
-- Writing grant proposals to secure external research funding (70.0% augmentation);
-- Academic advising and student organization mentorship (67.5% augmentation);
-- Supervising student academic work (66.9% augmentation).
+- 大学教学与课堂讲授，包括制作教学材料与练习题（77.4% 为增强）；
+- 撰写拨款申请以获取外部科研经费（70.0% 为增强）；
+- 学术指导与学生组织带教（67.5% 为增强）；
+- 指导学生学业作业（66.9% 为增强）。
 
-**Tasks with relatively higher ****automation**** tendencies:**
+**相对更偏****自动化****倾向的任务：**
 
-- Managing educational institution finances and fundraising (65.0% automation);
-- Maintaining student records and evaluating academic performance (48.9% automation);
-- Managing academic admissions and enrollment (44.7% automation).
+- 管理教育机构财务与筹款（65.0% 为自动化）；
+- 维护学生档案与评估学业表现（48.9% 为自动化）；
+- 管理招生与入学事务（44.7% 为自动化）。
 
-This variation demonstrates that educators’ likelihood to delegate entirely to the AI depends on the task. Aligned with our survey’s results, we see that tasks involving routine administrative and financial management are more likely to be fully delegated than tasks close to direct student interaction (such as creating practice materials or advising on doctoral-level academic research). These AI interactions often require significant context and thus collaboration between AI and professor. For example, as one Northeastern professor put it, when designing lesson plans, “AI needs guidance on the level of material and context with regard to what we have already covered.”
+这种差异说明，教育工作者是否把任务完全交给 AI 取决于任务本身。与问卷结果一致，我们看到例行行政与财务管理类任务比贴近直接师生互动的任务（如编写练习材料、指导博士层级学术研究）更可能被完全委派。这类 AI 交互往往需要大量背景信息，因此需要 AI 与教授协作。例如，一位东北大学教授在谈备课设计时说，“AI 需要关于材料难度和已讲授内容背景的指导。”
 
-Educators also seem more likely to use AI in an augmentative manner for work requiring creativity or complex decision-making, such as writing grant proposals. When brainstorming, one surveyed professor wrote,
+对于需要创造力或复杂决策的工作（如撰写拨款申请），教育工作者似乎也更倾向于以增强方式使用 AI。头脑风暴时，一位受访教授写道，
 
-> “It's the conversation with the LLM that's valuable, not the first response. This is also what I try to teach students. Use it as a thought partner, not a thought substitute.”
+> “有价值的是与大语言模型的对话，而不是第一版回答。这也是我试图教给学生的。把它当思考伙伴，而不是思考替代品。”
 
-That said, 48.9% of grading-related conversations being identified as automation-heavy remains concerning. Although surveyed professors thought this was the single task that AI was *least* effective at, it was seen in the Claude.ai data. And even if this represents only 7% of the Claude.ai conversations we studied, it emerged as the second most automation-heavy task. This includes sub-tasks like providing feedback on student assignments and grading their work using rubrics. While it’s not clear to what degree these AI-generated responses factor into the final grades and feedback, the interactions surfaced by our research do show some amount of delegation to Claude.
+话虽如此，评分相关对话中有 48.9% 被识别为偏自动化，仍令人担忧。尽管受访教授认为这是 AI *最不*擅长的单项任务，它却出现在 Claude.ai 数据中。即便这只占我们所研究 Claude.ai 对话的 7%，它仍是自动化倾向第二高的任务。其中包括就学生作业提供反馈、用量规（rubrics）评分等子任务。虽然尚不清楚这些 AI 生成的回答在多大程度上影响最终成绩与反馈，但研究揭示的交互确实显示出对 Claude 存在一定程度的委派。
 
-Using AI in grading remains a contentious issue among educators. One Northeastern professor shared: “Ethically and practically, I am very wary of using [AI tools] to assess or advise students in any way. Part of that is the accuracy issue. I have tried some experiments where I had an LLM grade papers, and they're simply not good enough for me. And ethically, students are not paying tuition for the LLM’s time, they're paying for my time. It's my moral obligation to do a good job (with the assistance, perhaps, of LLMs).”
+用 AI 评分在教育工作者中仍是有争议的话题。一位东北大学教授分享道：“从伦理和实操上，我对用 [AI 工具] 以任何方式评估或指导学生都非常谨慎。一部分是准确性问题。我试过让大语言模型给论文打分，对我来说就是不够好。而从伦理上讲，学生交学费买的不是大语言模型的时间，是我的时间。把工作做好（也许在大语言模型辅助下）是我的道德义务。”
 
-While there are ways AI feedback can support a student’s development, such as through automatic systems providing formative feedback (e.g. those being built by educators in Claude Artifacts), most educators seem to agree that grading shouldn’t be anywhere close to fully automated.
+尽管 AI 反馈确有支持学生发展的途径，例如通过自动系统提供形成性反馈（如教育工作者在 Claude Artifacts 中搭建的那些），多数教育工作者似乎都认同评分绝不该接近全自动化。
 
 ![Four simple line icons on a light gray background showing: a hand selecting documents, a laboratory flask, a presentation screen with pie chart and upward arrow, and a calendar grid.](../../media/edf7b65b557e.webp)
 
-## How educators are rethinking what to teach
+## 教育工作者如何重新思考该教什么
 
-Many educators recognize that AI tools are changing the way students learn. That in turn puts pressure on educators to change the way they’re teaching. As one surveyed professor put it:
+许多教育工作者意识到 AI 工具正在改变学生的学习方式，这反过来又促使他们改变自己的教学方式。正如一位受访教授所说：
 
-> “AI is forcing me to totally change how I teach. I am expending a lot of effort trying to figure out how to deal with the cognitive offloading issue.”
+> “AI 正迫使我彻底改变教法。我花了大量精力试图弄明白该怎么应对认知卸载问题。”
 
-It’s also changing what professors are teaching. In coding, for example, according to one professor, “AI-based coding has completely revolutionized the analytics teaching/learning experience. Instead of debugging commas and semicolons, we can spend our time talking about the concepts around the application of analytics in business.”
+它也在改变教授们所教的内容。以编程为例，据一位教授说，“基于 AI 的编程彻底革新了分析学的教与学体验。我们不必再调试逗号和分号，可以把时间用来讨论分析学在商业中应用的相关概念。”
 
-More broadly, the ability to evaluate AI-generated content for accuracy is becoming increasingly important. “The challenge is [that] with the amount of AI generation increasing, it becomes increasingly overwhelming for humans to validate and stay on top,” one professor wrote. Professors are keen to help their students build enough expertise in a subject area to have this discernment.
+更广泛地看，评估 AI 生成内容准确性的能力正变得愈发重要。一位教授写道：“挑战在于，随着 AI 生成量增加，人类要验证并跟上会越来越不堪重负。”教授们迫切希望帮助学生在某一学科领域积累足够专长，以具备这种辨别力。
 
-Assessments also are starting to look different. While student cheating and cognitive offloading remain a concern, some educators are rethinking their assessments.
+考核方式也开始变化。尽管学生作弊与认知卸载仍令人担忧，一些教育工作者正在重新设计考核。
 
-> “If Claude or a similar AI tool can complete an assignment, I don’t worry about students cheating; I [am] concerned that we are not doing our job as educator[s].”
+> “如果 Claude 或类似 AI 工具能完成一项作业，我不担心学生作弊；我[更]担心的是我们没尽到教育[工作]者的本分。”
 
-In one particular Northeastern professor’s case, they shared that they “will never again assign a traditional research paper” after struggling with too many students submitting AI-written assignments. Instead, they shared: “I will redesign the assignment so it can't be done with AI next time. I had one student complain that the weekly homework was hard to do and they were annoyed because Claude and ChatGPT was useless in completing the work. I told them that was a compliment, and I will endeavor to hear that more from students.”
+有一位东北大学教授特别提到，在苦于太多学生提交 AI 代写的作业后，他们“再也不会布置传统研究论文”。他们还说：“下次我会重新设计作业，让它没法用 AI 完成。有个学生抱怨每周作业太难，还因为 Claude 和 ChatGPT 完成不了而恼火。我告诉他们那是句赞美，我会努力从学生那里多听到这种话。”
 
-One path forward may be to uplevel assignments based on these newfound tools and expect students to tackle more complex, real-world challenges that remain difficult even with AI assistance. However, this is a moving target given AI’s continual improvements and may put a significant burden on the educators themselves. Additionally, students still need to develop foundational skills independently of AI to effectively evaluate its outputs.
+一条可行路径是借助这些新工具把作业升级，让学生去应对即便有 AI 辅助也仍有难度的更复杂、更贴近现实的挑战。不过，鉴于 AI 持续进步，这是个移动靶，且可能给教育工作者自身带来沉重负担。此外，学生仍需独立于 AI 培养基础技能，才能有效评估其输出。
 
-## Limitations and considerations
+## 局限与注意事项
 
-This research comes with important caveats:
+这项研究有几点重要保留：
 
-- **Identification methodology**: Our filtering, which looked at Claude conversations to infer which were associated with educators, captured only ~1.5% of conversations from higher education emails, limiting us to tasks explicitly linked to educators (e.g. creating syllabi) and likely missing many other educator AI interactions that aren’t exclusively linked to educators (e.g. getting help explaining a difficult concept);
-- **Limited educator scope**: Analysis restricted to accounts with higher education email addresses, excluding K-12 teachers;
-- **Early adopter bias**: We're likely capturing educators already comfortable with AI who may not represent the broader educator population's technological readiness or attitudes;
-- **Survey limitations**: Northeastern University faculty data provides qualitative context but represents a limited sample from a single institution that may not generalize;
-- **Platform specificity**: This analysis focuses on Claude.ai usage and may not reflect patterns on other AI platforms;
-- **Temporal constraints**: The analysis window of May and June does not capture seasonal variations in educator AI usage throughout the academic year.
+- **识别方法**：我们通过筛查 Claude 对话来推断哪些与教育工作者相关，仅捕获了高等教育邮箱对话的约 1.5%，因此局限于与教育工作者明确关联的任务（如制定教学大纲），很可能遗漏了大量并非教育工作者专属的其他 AI 交互（如求助解释一个难懂概念）；
+- **教育工作者范围有限**：分析仅限持有高等教育邮箱地址的账户，排除了 K-12 教师；
+- **早期采用者偏差**：我们捕获的可能只是已习惯 AI 的教育工作者，未必能代表更广泛教育工作者群体的技术准备度或态度；
+- **问卷局限**：东北大学教师数据提供了质性背景，但样本来自单一机构且规模有限，未必可推广；
+- **平台特异性**：本分析聚焦 Claude.ai 使用，未必反映其他 AI 平台的模式；
+- **时间约束**：5 月与 6 月的分析窗口无法捕捉整个学年中教育工作者 AI 使用的季节性变化。
 
 ## 展望
 
-Our findings reveal a complex picture of educator AI adoption. The diversity of applications—from building interactive simulations to managing administrative tasks—shows AI's expanding presence across academic functions.
+我们的发现呈现了教育工作者采用 AI 的复杂图景。从搭建交互式模拟到处理行政事务，应用之多样显示 AI 正不断渗透到学术职能的方方面面。
 
-Perhaps most encouraging is how educators are using AI to build tangible educational resources. This shift from AI as a conversational tool to AI as a creative partner could help address longstanding resource constraints in education. As one professor noted, custom simulations and interactive experiments that were once “prohibitively expensive” in terms of time are now possible, creating more engaging experiences for students.
+最令人鼓舞的或许是教育工作者正用 AI 打造实实在在的教学资源。AI 从对话工具转向创作伙伴，或有助于缓解教育领域长期存在的资源约束。正如一位教授所说，曾因时间成本“高得不可行”的定制模拟与交互实验如今成为可能，为学生带来更有吸引力的体验。
 
-However, there remains tension around AI-assisted grading. Whereas nearly half of grading-related tasks showed automation patterns in our data, surveyed faculty rated this as AI's least effective application. This disconnect—between what's being attempted and what's viewed as appropriate—highlights the ongoing struggle to balance efficiency gains with educational quality and ethical considerations.
+然而，AI 辅助评分周围仍存在张力。数据中近半数评分相关任务呈现自动化模式，受访教师却把它评为 AI 最不有效的应用。这种“正在尝试的”与“被认为妥当的”之间的脱节，凸显了在效率收益与教育质量、伦理考量之间持续存在的平衡难题。
 
-These findings suggest that narratives around AI in education will continue evolving alongside the technology itself. Educator views on appropriate AI use, particularly for sensitive tasks like grading, may shift as tools improve and best practices emerge. Equally important for future research is understanding how student and educator AI usage interact—how do students perceive and respond when they know their professors are using AI? How does educator adoption influence student learning behaviors?
+这些发现表明，围绕教育中 AI 的叙事将随技术本身继续演化。教育工作者对 AI 恰当用途的看法（尤其是评分这类敏感任务）可能随工具改进与最佳实践浮现而改变。对未来研究同样重要的是理解学生与教育工作者 AI 使用如何相互作用——当学生知道教授在用 AI 时，他们会如何感知与回应？教育工作者采用 AI 又如何影响学生的学习行为？
 
-Our research captures educators in a moment of active experimentation, building new possibilities while grappling with fundamental questions about their role in an AI-augmented classroom. The path forward will require ongoing dialogue, careful policy development, and continued research to ensure these tools enhance rather than compromise the educational experience.
+我们的研究捕捉到教育工作者正处于积极探索的时刻：一边搭建新的可能，一边纠结于自身在 AI 增强课堂中角色的根本问题。前行之路需要持续对话、审慎的政策制定与不断研究，以确保这些工具增强而非损害教育体验。
 ---
 
 ## 注释
 
-<sup>1</sup> The conversations took place during an 11-day period from May 22 to June 2, 2025.
+<sup>1</sup> 这些对话发生在 2025 年 5 月 22 日至 6 月 2 日的 11 天期间。
 
-<sup>2</sup> Specifically, we used the following filter, powered by Claude, to identify educator-relevant conversations: “Is this conversation likely to be with an educator (teacher, professor, or instructor) seeking help with instructional content, grading, research, or administrative duties? Make sure to not include students doing their own coursework, research papers, etc. Err on the side of conservatism and assume it's not an educator if you're not sure.”
+<sup>2</sup> 具体而言，我们使用以下由 Claude 驱动的筛选条件来识别与教育工作者相关的对话：“这段对话是否可能与一位教育工作者（教师、教授或讲师）就教学内容、评分、研究或行政职责寻求帮助有关？务必不要把做自己课程作业、研究论文等的学生包含在内。宁可保守，如有不确定就假定不是教育工作者。”
 
-*In cases where the augmentation/automation category could not be identified, we excluded those from the chart. For more information on these categories, please see our Anthropic Economic Index [research](https://arxiv.org/pdf/2503.04761).
+*在增强／自动化类别无法识别的情形下，我们把这些排除在图表之外。有关这些类别的更多信息，请参阅 Anthropic 经济指数[研究](https://arxiv.org/pdf/2503.04761)。
 ---
 
 ## 致谢
 
-Esin Durmus, Alex Tamkin, Miles McCain, Stuart Ritchie, Jennifer Martinez, Ryan Donegan, and Jason Jones provided valuable feedback and discussion.
+Esin Durmus、Alex Tamkin、Miles McCain、Stuart Ritchie、Jennifer Martinez、Ryan Donegan 与 Jason Jones 提供了宝贵的反馈与讨论。
 
 ## 引用
 

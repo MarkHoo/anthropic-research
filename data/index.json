@@ -529,7 +529,7 @@
  {
   "key": "research_anthropic_education_report_how_educators_use_claude",
   "slug": "anthropic-education-report-how-educators-use-claude",
-  "title": "Anthropic Education Report: How educators use Claude",
+  "title": "Anthropic 教育报告：教育工作者如何使用 Claude",
   "summary": "",
   "title_en": "Anthropic Education Report: How educators use Claude",
   "summary_en": "",
@@ -542,15 +542,15 @@
   "md": "articles/uncategorized/anthropic-education-report-how-educators-use-claude.md",
   "md_en": "articles_en/uncategorized/anthropic-education-report-how-educators-use-claude.md",
   "hero": null,
-  "readingTime": 39,
-  "words": 19467,
+  "readingTime": 17,
+  "words": 8550,
   "readingTime_en": 12,
   "words_en": 2714
  },
  {
   "key": "research_anthropic_education_report_how_university_students_use_claude",
   "slug": "anthropic-education-report-how-university-students-use-claude",
-  "title": "Anthropic Education Report: How university students use Claude",
+  "title": "Anthropic 教育报告：大学生如何使用 Claude",
   "summary": "",
   "title_en": "Anthropic Education Report: How university students use Claude",
   "summary_en": "",
@@ -563,8 +563,8 @@
   "md": "articles/uncategorized/anthropic-education-report-how-university-students-use-claude.md",
   "md_en": "articles_en/uncategorized/anthropic-education-report-how-university-students-use-claude.md",
   "hero": null,
-  "readingTime": 37,
-  "words": 18717,
+  "readingTime": 13,
+  "words": 6585,
   "readingTime_en": 11,
   "words_en": 2505
  },
@@ -592,7 +592,7 @@
  {
   "key": "research_anthropic_public_record",
   "slug": "anthropic-public-record",
-  "title": "Results from the first Anthropic Public Record",
+  "title": "首份 Anthropic 公共记录的调查结果",
   "summary": "",
   "title_en": "Results from the first Anthropic Public Record",
   "summary_en": "",
@@ -605,8 +605,8 @@
   "md": "articles/uncategorized/anthropic-public-record.md",
   "md_en": "articles_en/uncategorized/anthropic-public-record.md",
   "hero": null,
-  "readingTime": 31,
-  "words": 15731,
+  "readingTime": 12,
+  "words": 6061,
   "readingTime_en": 11,
   "words_en": 2347
  },
