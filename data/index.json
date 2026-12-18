@@ -501,7 +501,7 @@
   "md_en": "articles_en/economics/anthropic-economic-index-january-2026-report.md",
   "hero": null,
   "readingTime": 205,
-  "words": 102665,
+  "words": 102653,
   "readingTime_en": 69,
   "words_en": 15216
  },
@@ -522,7 +522,7 @@
   "md_en": "articles_en/economics/anthropic-economic-index-september-2025-report.md",
   "hero": null,
   "readingTime": 174,
-  "words": 87218,
+  "words": 87200,
   "readingTime_en": 59,
   "words_en": 12915
  },
@@ -2294,8 +2294,8 @@
  {
   "key": "research_estimating_productivity_gains",
   "slug": "estimating-productivity-gains",
-  "title": "Estimating AI productivity gains from Claude conversations",
-  "summary": "What do real conversations with Claude tell us about the effects of AI on labor productivity? Using our privacy-preserving analysis method, we sample one hundred thousand real conversations from Claude.ai, estimate how long the tasks in these conversations would take with and without AI assistance, and study the productivity implications across the broader economy.",
+  "title": "从 Claude 对话估算 AI 生产率增益",
+  "summary": "与 Claude 的真实对话，能告诉我们 AI 对劳动生产率有何影响？借助我们的隐私保护分析方法，我们从 Claude.ai 抽样十万次真实对话，估算这些对话中的任务在有、无 AI 协助下各需多久，并研究其对更广泛经济的生产率含义。",
   "title_en": "Estimating AI productivity gains from Claude conversations",
   "summary_en": "What do real conversations with Claude tell us about the effects of AI on labor productivity? Using our privacy-preserving analysis method, we sample one hundred thousand real conversations from Claude.ai, estimate how long the tasks in these conversations would take with and without AI assistance, and study the productivity implications across the broader economy.",
   "categories": [
@@ -2307,8 +2307,8 @@
   "md": "articles/economics/estimating-productivity-gains.md",
   "md_en": "articles_en/economics/estimating-productivity-gains.md",
   "hero": null,
-  "readingTime": 84,
-  "words": 41922,
+  "readingTime": 34,
+  "words": 16918,
   "readingTime_en": 27,
   "words_en": 6003
  },
@@ -3219,8 +3219,8 @@
  {
   "key": "research_measuring_agent_autonomy",
   "slug": "measuring-agent-autonomy",
-  "title": "Measuring AI agent autonomy in practice",
-  "summary": "We analyzed millions of human-agent interactions across both Claude Code and our public API using our privacy-preserving tool, to ask: How much autonomy do people grant agents? How does that change as people gain experience? Which domains are agents operating in? And are the actions taken by agents risky?",
+  "title": "在实践中衡量 AI 智能体的自主性",
+  "summary": "我们借助隐私保护工具，分析了 Claude Code 与公开 API 上数百万次人机交互，试图回答：人们给智能体多少自主权？随经验增长这如何变化？智能体在哪些领域运作？智能体采取的行动有风险吗？",
   "title_en": "Measuring AI agent autonomy in practice",
   "summary_en": "We analyzed millions of human-agent interactions across both Claude Code and our public API using our privacy-preserving tool, to ask: How much autonomy do people grant agents? How does that change as people gain experience? Which domains are agents operating in? And are the actions taken by agents risky?",
   "categories": [
@@ -3232,8 +3232,8 @@
   "md": "articles/societal-impacts/measuring-agent-autonomy.md",
   "md_en": "articles_en/societal-impacts/measuring-agent-autonomy.md",
   "hero": null,
-  "readingTime": 67,
-  "words": 33573,
+  "readingTime": 27,
+  "words": 13431,
   "readingTime_en": 22,
   "words_en": 4903
  },
@@ -4795,8 +4795,8 @@
  {
   "key": "research_writing_tools_for_agents",
   "slug": "writing-tools-for-agents",
-  "title": "Writing effective tools for agents — with agents",
-  "summary": "In this post, we describe our most effective techniques for improving performance in a variety of agentic AI systems.",
+  "title": "为智能体写出有效工具——与智能体一起",
+  "summary": "本文讲述我们提升各类智能体 AI 系统表现的最有效技巧。",
   "title_en": "Writing effective tools for agents — with agents",
   "summary_en": "In this post, we describe our most effective techniques for improving performance in a variety of agentic AI systems.",
   "categories": [
@@ -4808,8 +4808,8 @@
   "md": "articles/engineering/writing-tools-for-agents.md",
   "md_en": "articles_en/engineering/writing-tools-for-agents.md",
   "hero": null,
-  "readingTime": 47,
-  "words": 23682,
+  "readingTime": 18,
+  "words": 8849,
   "readingTime_en": 15,
   "words_en": 3350
  },

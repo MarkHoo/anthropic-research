@@ -60,7 +60,7 @@ This data release aims to enable researchers and the public to better understand
 
 ## Chapter 1: What has changed since our last report
 
-### Overview
+### 概览
 
 Because frontier AI model capabilities are improving rapidly and adoption has been swift, it is important to regularly take stock of changes in how people and businesses are using such systems—and what this usage implies for the broader economy.<sup>1</sup>
 
@@ -294,7 +294,7 @@ Chapter 4 explores task-level variation in greater depth.
 
 ## Chapter 3: How Claude is used varies by geography
 
-### Overview
+### 概览
 
 In this chapter, we analyze geographic variation in Claude usage patterns using a privacy-preserving¹ analysis of 1 million Claude.ai conversations². We make five observations:
 

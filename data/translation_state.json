@@ -59,7 +59,8 @@
   "b54_all",
   "b55_all",
   "b56_all",
-  "b57_all"
+  "b57_all",
+  "b58_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -163,6 +164,7 @@
   "end-subset-conversations",
   "engineering-challenges-interpretability",
   "equipping-agents-for-the-real-world-with-agent-skills",
+  "estimating-productivity-gains",
   "eval-awareness-browsecomp",
   "evaluating-ai-systems",
   "evaluating-and-mitigating-discrimination-in-language-model-decisions",
@@ -194,6 +196,7 @@
   "managed-agents",
   "many-shot-jailbreaking",
   "mapping-mind-language-model",
+  "measuring-agent-autonomy",
   "measuring-faithfulness-in-chain-of-thought-reasoning",
   "measuring-progress-on-scalable-oversight-for-large-language-models",
   "multi-agent-research-system",
@@ -249,10 +252,11 @@
   "transformer-circuits",
   "trustworthy-agents",
   "values-wild",
+  "writing-tools-for-agents",
   "your-thoughts-on-ai",
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 7756,
+ "human_segments": 8054,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }

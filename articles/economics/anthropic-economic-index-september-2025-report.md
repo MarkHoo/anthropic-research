@@ -86,7 +86,7 @@ Key questions we hope this data will help others to investigate include:
 
 ## Chapter 1: Claude.ai usage over time
 
-### Overview
+### 概览
 
 Understanding how AI adoption evolves over time can help predict its economic impacts—from productivity gains to workforce changes. With data spanning from  December 2024 and January 2025 (from our first report, ‘V1’) to February and March 2025 (‘V2’) to our newest insights from August 2025 (‘V3’), we can track how AI usage has shifted over the past eight months as capabilities and product features have improved, new kinds of users have adopted the technology, and uses have become more sophisticated. We view the evidence presented below as suggesting that new product features have enabled new forms of work rather than simply accelerating adoption for existing tasks.
 
@@ -155,7 +155,7 @@ Most strikingly, the data point toward increased delegation of tasks to AI syste
 
 ## Chapter 2: Claude usage across the United States and the globe
 
-### Overview
+### 概览
 
 Where AI gets adopted first—and how it’s used—will shape economic outcomes across the world. By analyzing Claude usage patterns across 150+ countries and all US states, we uncover three key dynamics: where early adopters are, what they’re using AI for, and how usage evolves as adoption matures. These geographic patterns provide real-world evidence about AI’s economic diffusion, helping track whether different regions are converging or diverging in their AI adoption, and revealing how local economic characteristics shape technology deployment.
 
@@ -321,7 +321,7 @@ The geographic patterns of AI adoption—where it is used, for which tasks, and 
 
 ## Chapter 3: API enterprise deployment of Claude
 
-### Overview
+### 概览
 
 Whether frontier AI capabilities make us more productive, reshape labor markets, and accelerate growth will depend on when and how firms choose to deploy AI. Even when businesses recognize the potential of AI, profitably adopting it may require costly restructuring of production processes, training new workers, and other sunk-cost investments to facilitate effective deployment.<sup>**1**</sup>
 
