@@ -1,5 +1,5 @@
 ---
-title: "Building a C compiler with a team of parallel Claudes"
+title: "用一支并行 Claude 团队造 C 编译器"
 lang: zh
 source: "https://www.anthropic.com/research/building-c-compiler"
 published: 2026-02-05
@@ -8,31 +8,31 @@ categories: ["engineering"]
 tags: ["Agents", "Coding", "Claude Code", "Context engineering"]
 ---
 
-# Building a C compiler with a team of parallel Claudes
+# 用一支并行 Claude 团队造 C 编译器
 
 > 发布时间：2026-02-05 ｜ 分类：工程
 
-**摘要：** Nicholas Carlini, a researcher on our Safeguards team, explains how he tasked 16 agents with writing a Rust-based C compiler, from scratch, capable of compiling the Linux kernel.
+**摘要：** 我们 Safeguards 团队的研究员 Nicholas Carlini 讲述他如何交给 16 个智能体从零写一个基于 Rust 的 C 编译器，并能编译 Linux 内核。
 
 > 原文：[https://www.anthropic.com/research/building-c-compiler](https://www.anthropic.com/research/building-c-compiler)
 
-*Written by Nicholas Carlini, a researcher on our Safeguards team. *
+*作者：Nicholas Carlini，我们 Safeguards 团队的研究员。 *
 
-I've been experimenting with a new approach to supervising language models that we’re calling "agent teams."
+我一直在试验一种监督语言模型的新方式，我们称之为「智能体团队」。
 
-With agent teams, multiple Claude instances work in parallel on a shared codebase without active human intervention. This approach dramatically expands the scope of what's achievable with LLM agents.
+有了智能体团队，多个 Claude 实例在一个共享代码库上并行工作，无需人类主动介入。这一方式大幅扩展了 LLM 智能体可成就的范围。
 
-To stress test it, I tasked 16 agents with writing a Rust-based C compiler, from scratch, capable of compiling the Linux kernel. Over nearly 2,000 Claude Code sessions and $20,000 in API costs, the agent team produced a 100,000-line compiler that can build Linux 6.9 on x86, ARM, and RISC-V.
+为做压力测试，我交给 16 个智能体从零写一个基于 Rust 的 C 编译器，要求能编译 Linux 内核。在近 2,000 次 Claude Code 会话、约 20,000 美元 API 成本里，这支智能体团队产出一个 10 万行代码的编译器，能在 x86、ARM 与 RISC-V 上构建 Linux 6.9。
 
 [视频](https://www.youtube.com/watch?v=vNeIQS9GsZ8)
 
-[The compiler is an interesting artifact](https://github.com/anthropics/claudes-c-compiler) on its own, but I focus here on what I learned about designing harnesses for long-running autonomous agent teams: how to write tests that keep agents on track without human oversight, how to structure work so multiple agents can make progress in parallel, and where this approach hits its ceiling.
+[这个编译器本身就是件有意思的产物](https://github.com/anthropics/claudes-c-compiler)，但这里我聚焦在「为长时运行的自主智能体团队设计脚手架」学到的东西：如何写出能在无人监督下让智能体不跑偏的测试、如何组织工作好让多个智能体并行推进、以及这条路子在哪里撞到天花板。
 
-## Enabling long-running Claudes
+## 让 Claude 长时运行
 
-Existing agent scaffolds like Claude Code require an operator to be online and available to work jointly. If you ask for a solution to a long and complex problem, the model may solve part of it, but eventually it will stop and wait for continued input—a question, a status update, or a request for clarification.
+现有的智能体脚手架如 Claude Code，需要一位操作者在线、能协同工作。如果你求一个又长又复杂的问题的解，模型可能解出一部分，但最终会停下来等待后续输入——一个问题、一次状态更新，或一句澄清请求。
 
-To elicit sustained, autonomous progress, I built a harness that sticks Claude in a simple loop (if you’ve seen Ralph-loop, this should look familiar). When it finishes one task, it immediately picks up the next. *(Run this in a container, not your actual machine).*
+为引出持续、自主的推进，我造了个把 Claude 卡进简单循环的脚手架（如果你见过 Ralph-loop，应该会觉得眼熟）：完成一个任务，它立刻接起下一个。*（请在容器里跑这个，别在你自己的机器上跑。）*
 
 ```
 #!/bin/bash
@@ -48,99 +48,99 @@ done
 
 ```
 
-In the agent prompt, I tell Claude what problem to solve and ask it to approach the problem by breaking it into small pieces, tracking what it’s working on, figuring out what to work on next, and to effectively keep going until it’s perfect. (On this last point, Claude has no choice. The loop runs forever—although in one instance, I did see Claude `pkill -9 bash` on accident, thus killing itself and ending the loop. Whoops!).
+在智能体提示里，我告诉 Claude 要解决什么问题，请它把问题拆成小块、跟踪自己在做什么、想清楚接下来做什么，并有效地一直做到完美为止。（最后这点 Claude 没得选：循环永远跑下去——尽管有一次我确实看到 Claude 不小心 `pkill -9 bash`，把自己杀掉、循环也就结束了。哎哟！）。
 
-## Running Claude in parallel
+## 并行跑 Claude
 
-Running multiple instances in parallel can address two weaknesses of a single-agent harness:
+并行跑多个实例，能补上单智能体脚手架的两个弱点：
 
-- One Claude Code session can only do one thing at a time. Especially as the scope of a project expands, debugging multiple issues in parallel is far more efficient.
-- Running multiple Claude agents allows for specialization. While a few agents are tasked to solve the actual problem at hand, other specialized agents can be invoked to (for example) maintain documentation, keep an eye on code quality, or solve specialized sub-tasks.
+- 一次 Claude Code 会话同一时刻只能做一件事。尤其当项目范围扩大，并行调试多个问题要高效得多。
+- 跑多个 Claude 智能体还能专门化：少数智能体负责解决手头的实际问题，另一些专门智能体可以被调去（例如）维护文档、盯代码质量，或解决专门的子任务。
 
-My implementation of parallel Claude is bare-bones. A new bare git repo is created, and for each agent, a Docker container is spun up with the repo mounted to `/upstream`. Each agent clones a local copy to `/workspace`, and when it's done, pushes from its own local container to upstream.
+我的并行 Claude 实现很简陋：新建一个空的 git 仓库，为每个智能体起一个 Docker 容器，把仓库挂载到 `/upstream`。每个智能体克隆一份本地副本到 `/workspace`，做完就从自己的本地容器往上游 push。
 
-To prevent two agents from trying to solve the same problem at the same time, the harness uses a simple synchronization algorithm:
+为防止两个智能体同时想解同一个问题，脚手架用了个简单的同步算法：
 
-1. Claude takes a "lock" on a task by writing a text file to current_tasks/ (e.g., one agent might lock current_tasks/parse_if_statement.txt, while another locks current_tasks/codegen_function_definition.txt). If two agents try to claim the same task, git's synchronization forces the second agent to pick a different one.
-1. Claude works on the task, then pulls from upstream, merges changes from other agents, pushes its changes, and removes the lock. Merge conflicts are frequent, but Claude is smart enough to figure that out.
-1. The infinite agent-generation-loop spawns a new Claude Code session in a fresh container, and the cycle repeats.
+1. Claude 通过往 current_tasks/ 写一个文本文件来给任务上「锁」（比如一个智能体锁住 current_tasks/parse_if_statement.txt，另一个锁住 current_tasks/codegen_function_definition.txt）。若两个智能体想认领同一任务，git 的同步机制会迫使第二个改选别的。
+1. Claude 做该任务，然后从上游 pull、合并其他智能体的改动、push 自己的改动、移除锁。合并冲突很频繁，但 Claude 足够聪明，能弄明白。
+1. 无限智能体生成循环在一个全新容器里起一次新的 Claude Code 会话，如此往复。
 
-This is a very early research prototype. I haven’t yet implemented any other method for communication between agents, nor do I enforce any process for managing high-level goals. I don’t use an orchestration agent.
+这是个很早期的研究原型。我还没实现任何别的智能体间通信方式，也不强制执行任何管理高层目标的流程，更没用编排智能体。
 
-Instead, I leave it up to each Claude agent to decide how to act. In most cases, Claude picks up the “next most obvious” problem. When stuck on a bug, Claude will often maintain a running doc of failed approaches and remaining tasks. In the [git repository](https://github.com/anthropics/claudes-c-compiler) of the project, you can read through the history and watch it take out locks on various tasks.
+相反，我让每个 Claude 智能体自己决定怎么行动。多数情况下，Claude 会挑「下一个最显然」的问题。卡在某个 bug 上时，Claude 常会维护一份滚动文档，记下失败过的路子与剩余任务。在项目的 [git 仓库](https://github.com/anthropics/claudes-c-compiler)里，你可以翻历史，看它如何给各种任务上锁。
 
-## Lessons from programming with Claude agent teams
+## 用 Claude 智能体团队编程的经验
 
-The scaffolding runs Claude in a loop, but that loop is only useful if Claude can tell how to make progress. Most of my effort went into designing the environment around Claude—the tests, the environment, the feedback—so that it could orient itself without me. These are the approaches I’ve found most helpful when orchestrating multiple Claude instances.
+脚手架让 Claude 在循环里跑，但只有 Claude 能判断怎样才算推进，循环才有用。我大部分精力花在设计 Claude 周边的环境——测试、环境、反馈——让它不用我也能找准方向。以下是我编排多个 Claude 实例时觉得最有用的做法。
 
-### Write extremely high-quality tests
+### 写极其高质量的测试
 
-Claude will work autonomously to solve whatever problem I give it. So it’s important that the task verifier is nearly perfect, otherwise Claude will solve the wrong problem. Improving the testing harness required finding high-quality compiler test suites, writing verifiers and build scripts for open-source software packages, and watching for mistakes Claude was making, then designing new tests as I identified those failure modes.
+Claude 会自主地解决我给它的任何问题，所以任务验证器必须近乎完美，否则 Claude 会解错问题。改进测试脚手架需要找高质量的编译器测试套件、为开源软件包写验证器与构建脚本、盯着 Claude 犯的错，再在识别出这些失效模式时设计新测试。
 
-For example, near the end of the project, Claude started to frequently break existing functionality each time it implemented a new feature. To address this, I built a continuous integration pipeline and implemented stricter enforcement that allowed Claude to better test its work so that new commits can’t break existing code.
+例如项目临近尾声时，Claude 每实现一项新功能就频繁破坏既有功能。为此我搭了持续集成流水线，并实施更严格的强制检查，让 Claude 能更好测试自己的成果，使新提交不能破坏既有代码。
 
-### Put yourself in Claude’s shoes
+### 设身处地替 Claude 想
 
-I had to constantly remind myself that I was writing this test harness for Claude and not for myself, which meant rethinking many of my assumptions about how tests should communicate results.
+我得不断提醒自己：这套测试脚手架是写给 Claude、不是写给我自己的，这意味着要重思许多关于「测试该如何传达结果」的假设。
 
-For example, each agent is dropped into a fresh container with no context and will spend significant time orienting itself, especially on large projects. Before we even reach the tests, to help Claude help itself, I included instructions to maintain extensive READMEs and progress files that should be updated frequently with the current status.
+例如，每个智能体被丢进一个毫无上下文的新容器，要花大量时间找方向，大项目尤其如此。甚至在走到测试之前，为帮 Claude 自助，我加了指令，要求维护详尽的 README 与进度文件，并频繁更新当前状态。
 
-I also kept in mind the fact that language models have inherent limitations, which, in this case, needed to be designed around. These include:
+我也一直记着语言模型有内生的局限，这一次需要围绕它们来设计。包括：
 
-- **Context window pollution:** The test harness should not print thousands of useless bytes. At most, it should print a few lines of output and log all important information to a file so Claude can find it when needed. Logfiles should be easy to process automatically: if there are errors, Claude should write ERROR and put the reason on the same line so grep will find it. It helps to pre-compute aggregate summary statistics so Claude doesn't have to recompute them.
-- **Time blindness:** Claude can't tell time and, left alone, will happily spend hours running tests instead of making progress. The harness prints incremental progress infrequently (to avoid polluting context) and includes a default `--fast `option that runs a 1% or 10% random sample. This subsample is deterministic per-agent but random across VMs, so Claude still covers all files but each agent can perfectly identify regressions.
+- **上下文窗口污染：**测试脚手架不该打印几千个无用字节，最多打印几行输出，把所有重要信息记进文件，让 Claude 需要时能找到。日志文件应易于自动处理：若出错，Claude 应写 ERROR 并把原因放在同一行，好让 grep 找到。预先算好汇总统计量也有帮助，省得 Claude 自己重算。
+- **时间盲：**Claude 分不清时间，放着不管会很乐意花几小时跑测试而不推进。脚手架不频繁地打印增量进度（以免污染上下文），并带一个默认 `--fast ` 选项，只跑 1% 或 10% 的随机样本。该子样本对每个智能体确定、但跨虚拟机随机，于是 Claude 仍能覆盖全部文件，而每个智能体都能准确识别回归。
 
-### Make parallelism easy
+### 让并行变容易
 
-When there are many distinct failing tests, parallelization is trivial: each agent picks a different failing test to work on. After the test suite reached a 99% pass rate, each agent worked on getting a different small open-source project (e.g., SQlite, Redis, libjpeg, MQuickJS, Lua) to compile.
+当有许多各自失败的测试时，并行化轻而易举：每个智能体挑一个不同的失败测试去做。测试套件通过率达到 99% 后，每个智能体转而让一个不同的小型开源项目（如 SQLite、Redis、libjpeg、MQuickJS、Lua）能编译。
 
-But when agents started to compile the Linux kernel, they got stuck. Unlike a test suite with hundreds of independent tests, compiling the Linux kernel is one giant task. Every agent would hit the same bug, fix that  bug, and then overwrite each other's changes. Having 16 agents running didn't help because each was stuck solving the same task.
+但当智能体开始编译 Linux 内核时，它们卡住了。与有几百个独立测试的测试套件不同，编译 Linux 内核是一个巨型任务：每个智能体都会撞上同一个 bug、修掉它，然后互相覆盖彼此的改动。开 16 个智能体没用，因为每个都卡在解同一任务上。
 
-The fix was to use [GCC ](https://gcc.gnu.org/)as an online known-good compiler oracle to compare against. I wrote a new test harness that randomly compiled most of the kernel using GCC, and only the remaining files with Claude's C Compiler. If the kernel worked, then the problem wasn’t in Claude’s subset of the files. If it broke, then it could further refine by re-compiling some of these files with GCC. This let each agent work in parallel, fixing different bugs in different files, until Claude's compiler could eventually compile all files. (After this worked, it was still necessary to apply delta debugging techniques to find pairs of files that failed together but worked independently.)
+解法是用 [GCC ](https://gcc.gnu.org/)作在线的「已知良好」编译器判定器来对照。我写了个新测试脚手架：随机地用 GCC 编译内核的大部分文件，只用 Claude 的 C 编译器编译其余文件。若内核能跑，说明问题不在 Claude 负责的那批文件里；若崩了，可进一步把这些文件里的一部分改回 GCC 编译来细化。这让每个智能体能并行工作，在不同文件里修不同的 bug，直到 Claude 的编译器最终能编译全部文件。（这奏效之后，仍需用增量调试技术去找那些「一起失败、单独却正常」的文件对。）
 
-### Multiple agent roles
+### 多种智能体角色
 
-Parallelism also enables specialization. LLM-written code frequently re-implements existing functionality, so I tasked one agent with coalescing any duplicate code it found. I put another in charge of improving the performance of the compiler itself, and a third I made responsible for outputting efficient compiled code. I asked another agent to critique the design of the project from the perspective of a Rust developer, and make structural changes to the project to improve the overall code quality, and another to work on documentation.
+并行也带来专门化。LLM 写的代码常重复实现已有功能，所以我派一个智能体去合并它发现的任何重复代码；另派一个负责改进编译器本身的性能，第三个负责输出高效的编译代码；再请一个从 Rust 开发者视角批判项目设计、做结构性改动以提升整体代码质量，还有一个专做文档。
 
-## Stress testing the limits of agent teams
+## 压力测试智能体团队的极限
 
-This project was designed as a capability benchmark. I am interested in stress-testing the limits of what LLMs can just *barely* achieve today in order to help us prepare for what models will reliably achieve in the future.
+这个项目是当作能力基准设计的。我有意压力测试 LLM 今天*勉强*能做到的极限，以帮我们为模型未来能可靠做到的事做准备。
 
-I’ve been using the C Compiler project as a benchmark across the entire Claude 4 model series. As I did with prior projects, I started by drafting what I wanted: a from-scratch optimizing compiler with no dependencies, GCC-compatible, able to compile the Linux kernel, and designed to support multiple backends. While I specified some aspects of the design (e.g., that it should have an SSA IR to enable multiple optimization passes) I did not go into any detail on how to do so.
+我一直拿这个 C 编译器项目当整个 Claude 4 模型系列的基准。和此前项目一样，我先起草自己想要的东西：一个从零开始、无依赖、兼容 GCC、能编译 Linux 内核、且设计上支持多后端的优化编译器。我确实指定了设计的某些方面（比如它该有个 SSA IR 以支撑多趟优化），但完全没细说该怎么做。
 
-Previous Opus 4 models were barely capable of producing a functional compiler. Opus 4.5 was the first to cross a threshold that allowed it to produce a functional compiler which could pass large test suites, but it was still incapable of compiling any real large projects. My goal with Opus 4.6 was to again test the limits.
+此前的 Opus 4 模型勉强能产出一个能用的编译器；Opus 4.5 是第一个跨过门槛、产出能通过大型测试套件的可用编译器的，但仍编译不了任何真正的大型项目。我用 Opus 4.6 的目标，是再测一次极限。
 
-### Evaluation
+### 评估
 
-Over nearly 2,000 Claude Code sessions across two weeks, Opus 4.6 consumed 2 billion input tokens and generated 140 million output tokens, a total cost just under $20,000. Compared to even the most expensive Claude Max plans, this was an extremely expensive project. But that total is a fraction of what it would cost me to produce this myself—let alone an entire team.
+两周内近 2,000 次 Claude Code 会话里，Opus 4.6 消耗 20 亿输入 token、生成 1.4 亿输出 token，总成本略低于 20,000 美元。即便和再贵的 Claude Max 方案比，这也是个极昂贵的项目。但相比我自己做出来——更别说一整支团队——这总数只是零头。
 
-This was a clean-room implementation (Claude did not have internet access at any point during its development); it depends only on the Rust standard library. The 100,000-line compiler can build a bootable Linux 6.9 on x86, ARM, and RISC-V. It can also compile QEMU, FFmpeg, SQlite, postgres, redis, and has a 99% pass rate on most compiler test suites including the [GCC torture test suite](https://gcc.gnu.org/onlinedocs/gccint/Torture-Tests.html). It also passes the developer's ultimate litmus test: it can compile and run Doom.
+这是一次净室实现（Claude 在开发全程任何时候都没有互联网访问），只依赖 Rust 标准库。这个 10 万行编译器能在 x86、ARM 与 RISC-V 上构建可启动的 Linux 6.9，还能编译 QEMU、FFmpeg、SQLite、postgres、redis，在包括 [GCC 折磨测试套件](https://gcc.gnu.org/onlinedocs/gccint/Torture-Tests.html)在内的大多数编译器测试套件上有 99% 通过率。它也过了开发者的终极试金石：能编译并运行 Doom。
 
-The compiler, however, is not without limitations. These include:
+不过这个编译器并非没有局限，包括：
 
-- It lacks the 16-bit x86 compiler that is necessary to boot Linux out of real mode. For this, it calls out to GCC (the x86_32 and x86_64 compilers are its own).
-- It does not have its own assembler and linker; these are the very last bits that Claude started automating and are still somewhat buggy. The demo video was produced with a GCC assembler and linker.
-- The compiler successfully builds many projects, but not all. It's not yet a drop-in replacement for a real compiler.
-- The generated code is not very efficient. Even with all optimizations enabled, it outputs less efficient code than GCC with all optimizations *disabled.*
-- The Rust code quality is reasonable, but is nowhere near the quality of what an expert Rust programmer might produce.
+- 它缺少从实模式启动 Linux 所必需的 16 位 x86 编译器；这部分它去调用 GCC（x86_32 与 x86_64 编译器是它自己的）。
+- 它没有自己的汇编器与链接器；这是 Claude 最后才开始自动化的部分，至今仍有些 bug。演示视频是用 GCC 的汇编器与链接器做的。
+- 它能成功构建许多项目，但不是全部，还算不上真正编译器的直接替代品。
+- 生成的代码效率不高。即便开满所有优化，它输出的代码也比*关掉*全部优化的 GCC 更低效。
+- Rust 代码质量尚可，但远不及一位 Rust 专家可能写出的水准。
 
-The resulting compiler has nearly reached the limits of Opus’s abilities. I tried (hard!) to fix several of the above limitations but wasn’t fully successful. New features and bugfixes frequently broke existing functionality.
+由此得到的编译器已接近 Opus 能力的极限。我（很努力地！）试着修上面几条局限，却没完全成功：新功能与 bug 修复频繁破坏既有功能。
 
-As one particularly challenging example, Opus was unable to implement a 16-bit x86 code generator needed to boot into 16-bit real mode. While the compiler can output correct 16-bit x86 via the 66/67 opcode prefixes, the resulting compiled output is over 60kb, far exceeding the 32k code limit enforced by Linux. Instead, Claude simply cheats here and calls out to GCC for this phase (This is only the case for x86. For ARM or RISC-V, Claude’s compiler can compile completely by itself.)
+作为一个格外棘手的例子，Opus 未能实现启动进 16 位实模式所需的 16 位 x86 代码生成器。虽然编译器能通过 66/67 操作码前缀输出正确的 16 位 x86，但编译产物超过 60kb，远超 Linux 强制的 32k 代码上限。于是 Claude 在这里干脆作弊，这一阶段去调 GCC（仅 x86 如此；ARM 或 RISC-V 上，Claude 的编译器能完全靠自己编译）。
 
-The [source code for the compiler is available](https://github.com/anthropics/claudes-c-compiler). Download it, read through the code, and try it on your favorite C projects. I’ve consistently found the best way to understand what language models can do is to push them to their limits, and then study where they start to break down. Over the coming days, I’ll continue having Claude push new changes if you want to follow along with Claude’s continued attempts at addressing these limitations.
+[编译器的源代码已开放](https://github.com/anthropics/claudes-c-compiler)。下载它、读一遍代码，拿你最爱的 C 项目试试。我一贯发现，理解语言模型能做什么的最好办法，就是把它们推到极限，再研究它们从哪里开始崩。接下来几天，我会继续让 Claude 推新改动，你可以跟着看 Claude 持续尝试解决这些局限。
 
 ## 展望
 
-Each generation of language models opens up new ways of working with them. Early models were useful for tab-completion in IDEs. Before long, models could complete a function body from its docstring. The launch of Claude Code brought agents into the mainstream and enabled developers to pair-program with Claude. But each of these products operates under the assumption that a user defines a task, an LLM runs for a few seconds or minutes and returns an answer, and then the user provides a follow-up.
+每一代语言模型都开启与它们协作的新方式。早期模型适合在 IDE 里做 tab 补全；不久后，模型能从文档字符串补全函数体；Claude Code 的发布把智能体带入主流，让开发者能与 Claude 结对编程。但这些产品都基于同一个假设：用户定义任务，LLM 跑几秒或几分钟返回一个答案，然后用户再给后续指令。
 
-Agent teams show the possibility of implementing entire, complex projects autonomously. This allows us, as users of these tools, to become more ambitious with our goals.
+智能体团队展现出自主实现完整复杂项目的可能性，这让我们作为这些工具的用户，可以把目标定得更有野心。
 
-We are still early, and fully autonomous development comes with real risks. When a human sits with Claude during development, they can ensure consistent quality and catch errors in real time. For autonomous systems, it is easy to see tests pass and assume the job is done, when this is rarely the case. I used to work in penetration testing, exploiting vulnerabilities in products produced by large companies, and the thought of programmers deploying software they’ve never personally verified is a real concern.
+我们仍处早期，完全自主的开发伴随真实风险。人坐在 Claude 旁边开发时，能保证质量稳定、实时抓错；对自主系统，很容易看到测试通过就以为活干完了，而事实往往并非如此。我以前做渗透测试，挖大公司产品里的漏洞，一想到程序员会部署自己从未亲自验证过的软件，就实在让人担心。
 
-So, while this experiment excites me, it also leaves me feeling uneasy. Building this compiler has been some of the most fun I’ve had recently, but I did not expect this to be anywhere near possible so early in 2026. The rapid progress in both language models and the scaffolds we use to interact with them opens the door to writing an enormous amount of new code. I expect the positive applications to outweigh the negative, but we’re entering a new world which will require new strategies to navigate safely.
+所以，这个实验让我兴奋，也让我不安。造这个编译器是我近来最开心的事之一，但我没想到 2026 年这么早就能做到接近这个程度。语言模型、以及我们与之交互的脚手架双双飞速进步，打开了写出海量新代码的大门。我预期正面应用会压过负面，但我们正进入一个需要新策略才能安全穿行的新世界。
 ---
 
 ## 致谢
 
-Special thanks to Josef Bacik, Edwin Chen, Bernardo Meurer Costa, Jake Eaton, Dan Kelley, Felix Klock, Jannet Park, Steve Weis, and many other people across Anthropic for their assistance and contributions.
+特别感谢 Josef Bacik、Edwin Chen、Bernardo Meurer Costa、Jake Eaton、Dan Kelley、Felix Klock、Jannet Park、Steve Weis，以及 Anthropic 许多其他同仁的协助与贡献。

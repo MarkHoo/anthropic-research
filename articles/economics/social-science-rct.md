@@ -1,5 +1,5 @@
 ---
-title: "Can coding agents accelerate social science?"
+title: "编码智能体能加速社会科学吗？"
 lang: zh
 source: "https://www.anthropic.com/research/social-science-rct"
 published: 2026-12-07
@@ -8,152 +8,152 @@ categories: ["economics"]
 tags: []
 ---
 
-# Can coding agents accelerate social science?
+# 编码智能体能加速社会科学吗？
 
 > 发布时间：2026-12-07 ｜ 分类：经济学
 
-**摘要：** We randomly gave 400 social scientists access to Claude Code. After six months, they had started 14% more empirical projects than a control group, but hadn’t submitted or posted more papers.
+**摘要：** 我们随机给 400 位社会科学家开放了 Claude Code。六个月后，他们比对照组多启动了 14% 的实证项目，但并未提交或发布更多论文。
 
 > 原文：[https://www.anthropic.com/research/social-science-rct](https://www.anthropic.com/research/social-science-rct)
 
-**Download the **[**PDF**](https://www.anthropic.com/research/working-papers/2026-03/coding-agents-in-the-social-sciences.pdf)**.**
+**下载 **[**PDF**](https://www.anthropic.com/research/working-papers/2026-03/coding-agents-in-the-social-sciences.pdf)**。**
 
-Over the last year, researchers have rapidly adopted coding agents. In March 2026, we launched a randomized controlled trial to study how these coding agents affect social science researchers’ productivity. We recruited researchers who hadn’t yet adopted coding agents and randomly gave 400 of them access to Claude Code. We then surveyed them and a control group over the following six months. We also followed around 250 researchers who had already adopted coding agents.
+过去一年，研究者迅速采用了编码智能体。2026 年 3 月，我们启动一项随机对照试验，研究这些编码智能体如何影响社会科学研究者的生产率。我们招募了尚未采用编码智能体的研究者，随机给其中 400 人开放 Claude Code，随后在接下来六个月里对他们和一个对照组做追踪调查。我们还随访了约 250 位已经采用编码智能体的研究者。
 
-We found:
+我们发现：
 
-- Regular coding agent use among the quantitative social scientists we surveyed increased from 20% in March 2026 to 40% in October 2026. Researchers who had already voluntarily adopted coding agents by the baseline survey produced more research than nonadopters. An automated LLM grader scored their work higher on quality.
-- Researchers randomly given two months of Claude Code were more likely than the control group to use AI for data cleaning (34% vs. 25%), analysis (42% vs. 35%), and robustness checks (39% vs. 28%). After their free months ended, 31% paid for Claude Max, compared with 14% of the control group.
-- Researchers who received Claude Code started 14% more empirical research projects than the control group but—unlike early adopters—hadn’t submitted or posted more papers after six months. Our automated grader scored their work on par with the control group.
-- These null results on research quality and papers submitted or posted could reflect the limited range of research tasks the treated researchers applied coding agents to. Participants reported that data availability and writing, rather than coding and data management, were the key barriers to producing more and better research.
+- 在我们调查的定量社会科学研究者中，经常使用编码智能体的比例从 2026 年 3 月的 20% 升到 2026 年 10 月的 40%。在基线调查时已自愿采用编码智能体的研究者，产出的研究多于未采用者；自动化 LLM 评分器给他们工作的质量打分也更高。
+- 被随机给予两个月 Claude Code 的研究者，比对照组更可能把 AI 用于数据清洗（34% 对 25%）、分析（42% 对 35%）与稳健性检验（39% 对 28%）。免费期结束后，31% 付费订阅了 Claude Max，对照组则为 14%。
+- 获得 Claude Code 的研究者比对照组多启动 14% 的实证研究项目，但与早期采用者不同，六个月后他们并未提交或发布更多论文；自动化评分器给他们工作的打分与对照组持平。
+- 在研究质量以及论文提交／发布上的这些零结果，可能反映出受处理研究者把编码智能体用在的研究任务范围有限。参与者报告说，阻碍他们产出更多、更好研究的关键瓶颈是数据可得性与写作，而非编码与数据管理。
 
 ## 引言
 
-Ambitious promises of AI benefits often hinge on whether AI can accelerate scientific discovery. Some parts of discovery are hard to speed up, like monitoring participants in a vaccine trial or waiting for responses to a survey. But much of science depends on careful data analysis. As quantitative social scientists, we spent substantial time wrestling with programming syntax to clean data, run regressions, and tweak charts—until a year ago. When we tried coding agents for the first time, we realized that much of this work could be automated. Beyond summarizing and drawing connections across existing research, as chatbots could do, coding agents could analyze data and produce new results.
+关于 AI 收益的宏大承诺，往往取决于 AI 能否加速科学发现。发现的某些环节很难提速，比如监测疫苗试验的参与者、或等待问卷回收。但科学的很大一部分依赖细致的数据分析。作为定量社会科学研究者，我们曾花大量时间与编程语法纠缠——清洗数据、跑回归、调图表——直到一年前。第一次尝试编码智能体时，我们意识到这类工作大半可以自动化。除了像聊天机器人那样总结已有研究、建立联系，编码智能体还能分析数据、产出新结果。
 
-At the time, many of our colleagues hadn’t yet tried these new tools. We saw an opportunity to study, in real time, changes in how science gets done. In March 2026, we launched a randomized controlled trial in which we randomly assigned access to Claude Code (via two months of a free Claude Max account) to a subset of participants. Two coauthors (Wilmers and Lyttelton) started this investigation as an MIT research project, and the other author (Massenkoff) helped initiate a collaboration in which Anthropic provided accounts and tokens for research. We recruited participants over email, targeting quantitative social scientists actively engaged in research. In total, 1,208 respondents qualified for the study. Of these, 248 were already using coding agents; we excluded these early adopters from random assignment but included them in follow-up surveys. Of the remaining 960, we randomly assigned 400 to receive Claude Code and 560 to a control group. In May, we reported [the findings of the baseline survey](https://www.anthropic.com/research/coding-agents-social-sciences) and described the initial sample in detail.
+当时，我们许多同事还没试过这些新工具。我们看到机会，可以实时研究「科学如何做成」的变化。2026 年 3 月，我们启动随机对照试验，把 Claude Code 访问权（通过两个月的免费 Claude Max 账户）随机分配给一部分参与者。两位合著者（Wilmers 与 Lyttelton）把这项调查作为 MIT 研究项目启动，另一位作者（Massenkoff）促成了由 Anthropic 提供账户与 token 的合作。我们通过邮件招募参与者，目标是活跃于研究的定量社会科学研究者，共 1,208 名受访者符合研究条件。其中 248 人已在用编码智能体；我们把这些早期采用者排除在随机分配之外，但纳入后续调查。其余 960 人中，随机分配 400 人获得 Claude Code、560 人进对照组。5 月，我们报告了[基线调查的发现](https://www.anthropic.com/research/coding-agents-social-sciences)并详细描述了初始样本。
 
-Here, we present the results of the trial, asking how access to Claude Code changed participants’ research over the six months. To our knowledge, this is the first randomized evaluation of how sustained access to an AI tool affects researchers’ ongoing work.<sup>1</sup> We preregistered our outcomes and model specifications. Our full analysis and write-up of the study is [here](https://www.anthropic.com/research/working-papers/2026-03).
+这里，我们给出试验结果，追问获得 Claude Code 如何改变参与者六个月里的研究。据我们所知，这是首次随机评估「持续使用某个 AI 工具」如何影响研究者日常工作的研究。<sup>1</sup> 我们预注册了结果变量与模型设定。完整分析与研究撰写见[此处](https://www.anthropic.com/research/working-papers/2026-03)。
 
-## Who is adopting coding agents, and how quickly?
+## 谁在采用编码智能体，有多快？
 
-We launched this experiment because we anticipated that researchers would rapidly adopt coding agents. By coding agents, we mean LLMs with an agentic harness like Claude Code or OpenAI’s Codex that allows them to run code and perform computer commands. When we planned the study, coding agents were accessed exclusively through command-line interfaces (CLIs) and were the only agentic harnesses widely accessible to academics. Coding agents were designed to write computer code and support software engineering, but can be used for a range of tasks beyond coding, as we discuss below.
+我们启动这项实验，是因为预计研究者会迅速采用编码智能体。所谓编码智能体，指带智能体脚手架的 LLM，如 Claude Code 或 OpenAI 的 Codex，让它们能运行代码、执行计算机命令。我们规划研究时，编码智能体只能通过命令行界面（CLI）访问，也是学术界能广泛获得的唯一智能体脚手架。编码智能体本为写计算机代码、支撑软件工程设计，但也可用于编码之外的诸多任务，下文会谈。
 
-Adoption was indeed swift among our survey respondents. In Figure 1, Panel A, we estimate the rate of diffusion among social scientists whose adoption was *not* due to our experiment. To do this, we combine our two groups of untreated participants: control participants, who started the period with no regular coding agent use, plus early-adopter participants, who started the period as regular coding agent users and were therefore ineligible for randomization in the experiment. In this combination, the nonadopter control group is smaller than it should be (because the treated group has been removed), so we upweight it to account for this.
+采纳在我们受访者中确实很快。图 1 的 A 面板里，我们估计了那些采纳*并非*由我们实验所致的社会科学家中的扩散速率。为此，我们合并两组未受处理参与者：对照参与者（期初没有经常使用编码智能体），加上早期采用者参与者（期初就经常使用编码智能体，因此不符合实验随机分配条件）。在这个合并中，未采用者对照组比应有规模更小（因为处理组被移走了），所以我们给它加权以作校正。
 
-Combining these two groups shows that regular coding agent use not driven by our experiment rose from 20% in March to 40% by early October. Note that we surveyed research-active academics in the US and Canada and disclosed that we were recruiting for an experiment that included a Claude account. So these numbers are likely higher than they would be in the overall population of quantitative social scientists.
+合并两组可见，非实验驱动的经常使用编码智能体比例从 3 月的 20% 升到 10 月初的 40%。注意，我们调查的是美国与加拿大活跃于研究的学者，并披露过我们正为一项含 Claude 账户的实验招募参与者，因此这些数字很可能高于全体定量社会科学研究者中的水平。
 
-![**Rising use of coding agents in the social sciences. ***“All untreated” is the overall adoption rate among control and early-adopter groups in 2026, which shows coding agent diffusion for the participants who did not receive free Claude Max treatment. We upweight the control participants among the untreated group to account for the removal of the treated participants. The shaded area is the two-month period during which the treated participants received free Claude Max. During that period, we sent two brief pulse surveys only to the treated group. Baseline, three-month, and six-month surveys were sent to all respondents. Error bars show 95% confidence intervals (CIs) for the share estimates. Survey participants persisted fairly evenly across waves, such that response rates for the six-month survey were 82% for treated participants, 79% for control, and 70% for early adopters. At baseline, we treated 400 social scientists, compared with 560 control respondents and 248 early adopters.*](../../media/ea0210a34344.webp)
+![**社会科学中编码智能体使用的上升。 ***「全部未受处理者」是 2026 年对照组与早期采用者组的总体采纳率，展示的是未获免费 Claude Max 处理的参与者中编码智能体的扩散。我们对未受处理组里的对照参与者加权，以校正处理参与者被移除的影响。阴影区是处理参与者获得免费 Claude Max 的两个月窗口；期间我们只向处理组发过两次简短脉冲调查。基线、三个月与六个月调查发给全部受访者。误差线为份额估计的 95% 置信区间（CI）。调查参与者在各波次中留存相当均匀，六个月调查的回复率在处理组为 82%、对照组 79%、早期采用者 70%。基线时我们处理了 400 位社会科学家，对照受访者 560 人，早期采用者 248 人。*](../../media/ea0210a34344.webp)
 
-*Figure 1：**Rising use of coding agents in the social sciences. ***“All untreated” is the overall adoption rate among control and early-adopter groups in 2026, which shows coding agent diffusion for the participants who did not receive free Claude Max treatment. We upweight the control participants among the untreated group to account for the removal of the treated participants. The shaded area is the two-month period during which the treated participants received free Claude Max. During that period, we sent two brief pulse surveys only to the treated group. Baseline, three-month, and six-month surveys were sent to all respondents. Error bars show 95% confidence intervals (CIs) for the share estimates. Survey participants persisted fairly evenly across waves, such that response rates for the six-month survey were 82% for treated participants, 79% for control, and 70% for early adopters. At baseline, we treated 400 social scientists, compared with 560 control respondents and 248 early adopters.**
+*Figure 1：**社会科学中编码智能体使用的上升。 ***「全部未受处理者」是 2026 年对照组与早期采用者组的总体采纳率，展示的是未获免费 Claude Max 处理的参与者中编码智能体的扩散。我们对未受处理组里的对照参与者加权，以校正处理参与者被移除的影响。阴影区是处理参与者获得免费 Claude Max 的两个月窗口；期间我们只向处理组发过两次简短脉冲调查。基线、三个月与六个月调查发给全部受访者。误差线为份额估计的 95% 置信区间（CI）。调查参与者在各波次中留存相当均匀，六个月调查的回复率在处理组为 82%、对照组 79%、早期采用者 70%。基线时我们处理了 400 位社会科学家，对照受访者 560 人，早期采用者 248 人。**
 
-How did usage develop among the treated participants? Figure 1, Panel B, shows that they started, like the control group, at zero coding agent use, as we included only nonusers in the experiment. During the two months after we gave them free access to Claude Max, their coding agent use rose to 80%. By October, months after their free trial ended, 46% of the treated group were regularly using coding agents. This is nearly double the rate of the control group and suggests that early exposure to coding agents had an impact on researchers’ willingness to pay for coding agents. Thirty-one percent of the treated group paid for a Claude Max plan after their study credits had been exhausted, compared with 14% of the control group. This suggests that, upon random exposure to these tools, researchers found them useful enough to subsequently pay for.
+处理参与者的使用如何演变？图 1 的 B 面板显示，他们和对照组一样从零编码智能体使用起步，因为实验只纳入非用户。在我们给出免费 Claude Max 后的两个月里，他们的编码智能体使用升到 80%。到 10 月，即免费试用期结束数月后，处理组有 46% 经常使用编码智能体，接近对照组的两倍，说明早期接触编码智能体影响了研究者为其付费的意愿。研究额度用尽后，处理组 31% 付费订阅了 Claude Max 方案，对照组为 14%。这说明随机接触这些工具后，研究者觉得它们足够有用，愿意随后掏钱。
 
-[Early adopters of coding agents](https://www.anthropic.com/research/coding-agents-social-sciences) skewed toward economists, researchers at top universities, and researchers with typically male names. These differences persisted even as overall adoption rose over time. Figure 2 shows adoption among untreated participants (again, pooling control and early adopters) over time. Use steadily increased among nearly all subgroups we study. Adoption remained highest among economists, rising from 39% to 72%. Adoption among other disciplines grew less. Early-career scholars continued to adopt at a higher rate than tenured faculty. The gaps between participants with typically male and female names and between the top-ranked universities and others also persisted. Rapid diffusion hasn’t closed the gaps that appeared among early adopters.
+[编码智能体的早期采用者](https://www.anthropic.com/research/coding-agents-social-sciences)偏向经济学家、顶尖大学的研究者，以及名字通常偏男性化的研究者。即便总体采纳率随时间上升，这些差异依然存在。图 2 展示未受处理参与者（同样合并对照组与早期采用者）随时间的采纳情况：我们研究的几乎全部子群里使用都稳步上升。经济学家中采纳率最高，从 39% 升到 72%；其他学科增长较少。职业早期学者持续以高于终身教职教师的速率采用；名字通常偏男性与偏女性的参与者之间、排名最高大学与其他大学之间的差距也依然存在。快速扩散并未弥合早期采用者中出现的差距。
 
-![**Persistent adoption gaps over time. ***Plots show untreated respondents, combining control and early-adopter groups, to track diffusion of coding agents among those who did not receive free Claude Max. Groups are categorized as in our *[*prior post*)(https://www.anthropic.com/research/coding-agents-social-sciences)* and weighted as in Figure 1. Male and female categories are measured through name classification. Top-25 universities are defined based on Nature Index Leading Institutions.*](../../media/30898ea428b4.webp)
+![**随时间持续的采纳差距。 ***各图展示未受处理受访者，合并对照组与早期采用者组，以追踪未获免费 Claude Max 者中编码智能体的扩散。分组方式同我们*[*此前那篇博文*)(https://www.anthropic.com/research/coding-agents-social-sciences)*，权重同图 1。男性与女性类别通过姓名分类判定。前 25 名大学依 Nature Index 领先机构界定。*](../../media/30898ea428b4.webp)
 
-*Figure 2：**Persistent adoption gaps over time. ***Plots show untreated respondents, combining control and early-adopter groups, to track diffusion of coding agents among those who did not receive free Claude Max. Groups are categorized as in our *[*prior post*](https://www.anthropic.com/research/coding-agents-social-sciences)* and weighted as in Figure 1. Male and female categories are measured through name classification. Top-25 universities are defined based on Nature Index Leading Institutions.**
+*Figure 2：**随时间持续的采纳差距。 ***各图展示未受处理受访者，合并对照组与早期采用者组，以追踪未获免费 Claude Max 者中编码智能体的扩散。分组方式同我们*[*此前那篇博文*](https://www.anthropic.com/research/coding-agents-social-sciences)*，权重同图 1。男性与女性类别通过姓名分类判定。前 25 名大学依 Nature Index 领先机构界定。**
 
-If these gaps were due to differences in exposure to coding agents, then our experimental treatment should have erased them. Figure 3 compares treated and control groups at six months. Gaps in coding agent use between disciplines narrowed somewhat in the treated group, particularly between economics and sociology, but meaningful gaps persisted—and in some cases increased. For example, six months after receiving Claude access, 66% of researchers at top-25 institutions were using a coding agent, compared with 41% outside of the top 25. These rates were 30% and 24%, respectively, in the control group. Together, these results suggest that differences in exposure to coding agents were not the main reason for gaps in uptake across groups; the same groups that adopted more rapidly outside the experiment were also more likely to continue their use after trying coding agents.
+如果这些差距源于接触编码智能体的机会不同，那么我们的实验处理本该把它们抹平。图 3 比较处理组与对照组在六个月时的情况：处理组里各学科间编码智能体使用的差距有所收窄，尤其经济学与社会学之间，但仍有实质差距——某些情形下甚至扩大。例如获得 Claude 访问权六个月后，前 25 名机构的研究者中有 66% 在用编码智能体，前 25 名之外为 41%；对照组这两个数字分别是 30% 与 24%。合起来看，这些结果表明接触机会差异并非各组采纳差距的主因：实验之外采用更快的那批群体，试过编码智能体后也更可能继续用下去。
 
-![**Adoption by group for treated and control participants. ***Groups are categorized as in Figure 2.*](../../media/cfb2eba1452c.webp)
+![**处理与对照参与者按组划分的采纳情况。 ***分组方式同图 2。*](../../media/cfb2eba1452c.webp)
 
-*Figure 3：**Adoption by group for treated and control participants. ***Groups are categorized as in Figure 2.**
+*Figure 3：**处理与对照参与者按组划分的采纳情况。 ***分组方式同图 2。**
 
-## Changing the craft of research
+## 改变研究的技艺
 
-What do researchers use coding agents for? Figure 4 shows that participants rarely used AI for ideation or theory generation. Instead, their use was concentrated in data cleaning, analysis, robustness checks, writing, and revising. Early adopters used AI for such tasks around twice as much across the board as the control group. Among early adopters, around two-thirds used AI for data cleaning, analysis, and robustness checks. This is consistent with [patterns of Claude use observed across disciplines](https://www.anthropic.com/research/how-researchers-use-claude).
+研究者用编码智能体做什么？图 4 显示，参与者很少把 AI 用于构思或理论生成，用途集中在数据清洗、分析、稳健性检验、写作与修改。早期采用者在各类任务上用 AI 的程度大体是对照组的两倍：其中约三分之二用 AI 做数据清洗、分析与稳健性检验。这与[跨学科观察到的 Claude 使用模式](https://www.anthropic.com/research/how-researchers-use-claude)一致。
 
-![**What social scientists use AI to do. ***These responses refer to all AI use, not coding agents specifically. To answer, participants described a specific recent paper they wrote and uploaded for the survey. Error bars show 95% CIs.*](../../media/f5918cc367e5.webp)
+![**社会科学家用 AI 做什么。 ***这些回答指一切 AI 使用，不特指编码智能体。作答时，参与者描述了自己近期写过并上传供调查的一篇具体论文。误差线为 95% CI。*](../../media/f5918cc367e5.webp)
 
-*Figure 4：**What social scientists use AI to do. ***These responses refer to all AI use, not coding agents specifically. To answer, participants described a specific recent paper they wrote and uploaded for the survey. Error bars show 95% CIs.**
+*Figure 4：**社会科学家用 AI 做什么。 ***这些回答指一切 AI 使用，不特指编码智能体。作答时，参与者描述了自己近期写过并上传供调查的一篇具体论文。误差线为 95% CI。**
 
-Did the researchers given Claude Code start using AI the way early adopters did? For the most part, no. In the early stages of research, from ideation to data collection, there was no difference between treated and control participants. Treated researchers continued to come up with their own ideas and design their own studies mostly without AI.
+拿到 Claude Code 的研究者，有没有开始像早期采用者那样用 AI？大体没有。在研究的早期阶段，从构思到数据收集，处理组与对照组没有差别；受处理研究者仍主要靠自己想点子、设计研究，基本不用 AI。
 
-Their AI use did increase in some later stages of the research process: data cleaning; analysis and coding; robustness checks; and revising. Compared with the control group, treated participants were 40% more likely to use AI for data cleaning (34% vs. 25%), 20% more likely for analysis (42% vs. 35%), and 40% more likely for running robustness checks (39% vs. 28%). Free Claude accounts changed researchers’ work, particularly in the empirical core of implementing and reporting on research. However, treatment didn’t push researchers into the use patterns of early adopters. Indeed, it is possible that the CLI and coding agent interface actually narrowed treated researchers’ use of agentic AI to focus on coding, analysis, and data cleaning. Overall, treated participants used AI more similarly to the control group than to the early adopters.
+在后续环节，他们的 AI 使用确有增加：数据清洗、分析与编码、稳健性检验、修改。相较对照组，处理参与者用 AI 做数据清洗的可能性高 40%（34% 对 25%）、做分析高 20%（42% 对 35%）、跑稳健性检验高 40%（39% 对 28%）。免费的 Claude 账户改变了研究者的工作，尤其是实施与报告研究的实证核心部分。不过处理并未把研究者推到早期采用者的使用模式。事实上，CLI 与编码智能体界面反而可能把受处理研究者对智能体 AI 的使用收窄到编码、分析与数据清洗上。总体上，处理参与者用 AI 的方式更像对照组，而非早期采用者。
 
-## More and better research?
+## 更多、更好的研究？
 
-To see whether access to Claude Code made researchers more productive, we asked them in the six-month survey how many papers they had started in the previous six months and how many they had posted publicly or submitted to a journal. Treated participants started 14% more empirical projects than control participants, but they didn’t submit or post significantly more papers (Figure 5A). These estimates all control for baseline characteristics and baseline output for both treated and control groups. The experiment also allowed only six months for treated participants to complete papers accelerated by coding agents. So it’s possible that these researchers will submit or post more papers in later periods.
+为看 Claude Code 访问权是否让研究者更高产，我们在六个月调查里问他们过去六个月启动了多少篇论文、公开张贴或投给期刊多少篇。处理参与者比对照参与者多启动 14% 的实证项目，但提交或张贴的论文没有显著更多（图 5A）。这些估计都控制了基线特征及处理组与对照组的基线产出。实验也只给了受处理参与者六个月去完成被编码智能体加速的论文，所以这些研究者可能在更晚的时期提交或张贴更多论文。
 
-![**AI use and the quantity of research. ***Both panels show differences in outcomes at the six-month survey. Models and outcomes were preregistered. Models adjust for discipline, career stage, prior AI use, and the baseline value of each outcome. “Projects started” is the self-reported number of empirical projects started. “Papers out” is the number of journal submissions, resubmissions, and working papers posted. Early adopters were not randomized; their estimates compare them with the control group using the same model as the treated comparison. Error bars show 95% CIs.*](../../media/61272357697f.webp)
+![**AI 使用与研究数量。 ***两幅面板均展示六个月调查时的结果差异。模型与结果变量均已预注册。模型对学科、职业阶段、此前 AI 使用及各结果变量的基线值做了调整。「启动项目」为自报启动的实证项目数。「产出论文」为期刊投稿、再投与工作论文张贴数。早期采用者未经随机化，其估计用与处理组比较相同的模型同对照组比较。误差线为 95% CI。*](../../media/61272357697f.webp)
 
-*Figure 5：**AI use and the quantity of research. ***Both panels show differences in outcomes at the six-month survey. Models and outcomes were preregistered. Models adjust for discipline, career stage, prior AI use, and the baseline value of each outcome. “Projects started” is the self-reported number of empirical projects started. “Papers out” is the number of journal submissions, resubmissions, and working papers posted. Early adopters were not randomized; their estimates compare them with the control group using the same model as the treated comparison. Error bars show 95% CIs.**
+*Figure 5：**AI 使用与研究数量。 ***两幅面板均展示六个月调查时的结果差异。模型与结果变量均已预注册。模型对学科、职业阶段、此前 AI 使用及各结果变量的基线值做了调整。「启动项目」为自报启动的实证项目数。「产出论文」为期刊投稿、再投与工作论文张贴数。早期采用者未经随机化，其估计用与处理组比较相同的模型同对照组比较。误差线为 95% CI。**
 
-We also compared output between early adopters and the control group. Early adopters both started more empirical projects and submitted or posted more papers. The contrast in output between early adopters and treated researchers suggests that early adopters selected positively into coding agent use. However, in these comparisons we control for early adopters’ baseline productivity (their output in the six months prior to the initial survey, mostly before they had started using coding agents themselves). So early adopters not only submitted or posted more papers than the control group, but also became more productive relative to that group. Note also that in our [baseline](https://www.anthropic.com/research/coding-agents-social-sciences) survey, early adopters were starting more projects, but not yet submitting more papers.
+我们也比较了早期采用者与对照组的产出：早期采用者既启动更多实证项目，也提交或张贴更多论文。早期采用者与受处理研究者之间的产出反差提示，早期采用者正向自选择进入了编码智能体使用。不过在这些比较中，我们控制了早期采用者的基线生产率（初次调查前六个月、大体在他们自己开始用编码智能体之前的产出）。所以早期采用者不仅比对照组提交或张贴更多论文，相对该组还变得更高产。还要注意，在我们[基线](https://www.anthropic.com/research/coding-agents-social-sciences)调查里，早期采用者当时已在启动更多项目，但尚未提交更多论文。
 
-Are coding agent users churning out more low-quality projects, as one journal’s [study](https://doi.org/10.1287/orsc.2026.ed.v37.n3) of AI-assisted writing suggests? In each survey, we asked participants to share a recent draft or working paper with us to assess whether coding agents affected the quality of research. An automated grader (Claude Opus 5.5) assessed both the quality of papers and the effort they would have taken without an LLM. For quality, we instructed the grader to rate papers on six dimensions and took their mean: the importance of the contribution, theoretical grounding, research design, data, the execution and robustness of the analysis, and the alignment of claims with evidence. For paper effort, we asked the grader to judge how much effort a competent team using pre-2023 tools would have needed to produce the paper, relative to published empirical papers in the same discipline. These are difficult concepts to measure, and our methods clearly can’t capture some dimensions of quality. But the measures strongly predict correlates of quality and effort.<sup>2</sup> When we validated the measures, the quality score predicted journal placement, department status, and career stage. Quality was lowest for PhD students and peaked mid-career. The effort measure increased with the number of coauthors and research assistants, the number of tables and figures, and the existence of replication packages.
+编码智能体使用者是不是在批量炮制更多低质量项目？某期刊一项关于 AI 辅助写作的[研究](https://doi.org/10.1287/orsc.2026.ed.v37.n3)就如此暗示。每轮调查里，我们都请参与者分享一份近期草稿或工作论文，以评估编码智能体是否影响研究质量。一个自动化评分器（Claude Opus 5.5）既评论文质量，也评「若无 LLM 本需付出多少心力」。质量方面，我们让评分器在六个维度打分并取均值：贡献的重要性、理论根基、研究设计、数据、分析的执行与稳健性、论断与证据的契合度。论文心力方面，我们让评分器判断一支使用 2023 年前工具、能力称职的团队，相对同学科已发表实证论文，需要付出多少努力才能产出该文。这些都是难以测量的概念，我们的方法显然捕捉不到质量的某些维度，但这些指标对质量与心力的相关项有很强的预测力。<sup>2</sup> 验证时，质量分数预测了期刊去向、院系地位与职业阶段：博士生最低，职业生涯中期达到峰值；心力指标随合作者与研究助理人数、图表数量、以及是否存在复现包而上升。
 
-![**AI use and the quality of research. ***Both panels show differences in LLM-graded paper quality and effort at the six-month survey. Models and outcomes were preregistered. Models adjust for discipline, career stage, prior AI use, and the baseline value of each outcome. Early adopters were not randomized; their estimates compare them with the control group using the same model as the treated comparison. Error bars show 95% CIs.*](../../media/a0a4b8a3c0fd.webp)
+![**AI 使用与研究质量。 ***两幅面板均展示六个月调查时 LLM 评定的论文质量与心力差异。模型与结果变量均已预注册。模型对学科、职业阶段、此前 AI 使用及各结果变量的基线值做了调整。早期采用者未经随机化，其估计用与处理组比较相同的模型同对照组比较。误差线为 95% CI。*](../../media/a0a4b8a3c0fd.webp)
 
-*Figure 6：**AI use and the quality of research. ***Both panels show differences in LLM-graded paper quality and effort at the six-month survey. Models and outcomes were preregistered. Models adjust for discipline, career stage, prior AI use, and the baseline value of each outcome. Early adopters were not randomized; their estimates compare them with the control group using the same model as the treated comparison. Error bars show 95% CIs.**
+*Figure 6：**AI 使用与研究质量。 ***两幅面板均展示六个月调查时 LLM 评定的论文质量与心力差异。模型与结果变量均已预注册。模型对学科、职业阶段、此前 AI 使用及各结果变量的基线值做了调整。早期采用者未经随机化，其估计用与处理组比较相同的模型同对照组比较。误差线为 95% CI。**
 
-At six months, early adopters’ papers scored higher than the control group’s on both quality and effort, after accounting for their baseline paper scores. Treated participants, in contrast, produced papers that scored no better or worse than the control group’s, suggesting that Claude Code access didn’t substantially raise the quality or effort of the research they pursued.
+六个月时，在扣除基线论文得分后，早期采用者的论文在质量与心力上都高于对照组；相反，受处理参与者产出的论文既不更好也不更差，说明 Claude Code 访问权并未实质提升他们所做研究的质量或心力。
 
-One possible explanation for this result is that social science research isn’t constrained only by code but by other inputs into the process like developing ideas, designing research, and collecting data. To assess this, we asked participants which areas of research were a major constraint on producing more and better research—specifically, “How much does each of the following currently limit the quantity and quality of research you produce?” Figure 7 plots non-coding agent users’ responses to those questions against how much more the treated participants and early adopters used AI for each step in the research process.
+对这一结果的一种解释是，社会科学研究不只受代码约束，还受过程中其他投入的约束，比如形成想法、设计研究、收集数据。为评估这一点，我们问参与者哪些研究领域是产出更多、更好研究的主要约束——具体问「以下各项目前在多大程度上限制你产出研究的数量与质量？」图 7 把非编码智能体使用者对这些问题的回答，与受处理参与者和早期采用者在研究流程各步骤上多用多少 AI 对照起来。
 
-![**Research bottlenecks and AI use. ***Plots array research steps based on how much of a constraint participants who didn’t use coding agents said the step was to producing more or better research. The y-axis shows how much treated participants and early-adopter researchers used AI for the step relative to the control group. Error bars show 95% CIs.*](../../media/1703e93f4a2b.webp)
+![**研究瓶颈与 AI 使用。 ***各图按「未使用编码智能体的参与者认为该步骤对产出更多或更好研究有多大约束」排列研究步骤。纵轴显示受处理参与者与早期采用者研究者在该步骤上相对对照组多用多少 AI。误差线为 95% CI。*](../../media/1703e93f4a2b.webp)
 
-*Figure 7：**Research bottlenecks and AI use. ***Plots array research steps based on how much of a constraint participants who didn’t use coding agents said the step was to producing more or better research. The y-axis shows how much treated participants and early-adopter researchers used AI for the step relative to the control group. Error bars show 95% CIs.**
+*Figure 7：**研究瓶颈与 AI 使用。 ***各图按「未使用编码智能体的参与者认为该步骤对产出更多或更好研究有多大约束」排列研究步骤。纵轴显示受处理参与者与早期采用者研究者在该步骤上相对对照组多用多少 AI。误差线为 95% CI。**
 
-As Figure 4 showed, few researchers in the treated or control groups used AI to come up with ideas. But coming up with ideas wasn’t a commonly reported bottleneck. About a third of control participants called data cleaning and coding a moderate or major constraint, and both treated participants and early adopters used AI substantially more for that task. However, some of the most common bottlenecks were finding and accessing suitable data and actually writing the paper. For these tasks, treated participants looked quite similar to controls in their AI use, while early adopters reported substantially more AI use.
+如图 4 所示，处理组或对照组里很少有人用 AI 想点子；但想点子也并非常被报告的瓶颈。约三分之一对照参与者称数据清洗与编码是中等或主要约束，而受处理参与者与早期采用者在该任务上用 AI 都多得多。然而，最常见的瓶颈里有些是寻找并获取合适数据、以及真正把论文写出来。对这些任务，受处理参与者的 AI 使用与对照组很像，早期采用者则报告用得明显更多。
 
-These patterns suggest that access to coding agents to accelerate coding and analysis may be insufficient to improve social science output. But patterns of use among early adopters suggest that more thoroughly molding a research workflow around AI, like using coding agents to categorize a substantial corpus of qualitative text or consolidate new public data, could deliver stronger gains.
+这些模式提示，仅靠开放编码智能体来加速编码与分析，可能不足以改善社会科学产出。但早期采用者的使用模式提示，更彻底地围绕 AI 重塑研究工作流——比如用编码智能体给大规模质性文本语料分类、或整合新的公开数据——可能带来更强的收益。
 
-## Researchers’ views of the implications of AI
+## 研究者对 AI 影响的看法
 
-How did exposure to coding agents change researchers’ views of AI? We asked a suite of questions about what researchers predicted for the future. We didn’t preregister most of these questions, so we treat the results as exploratory.
+接触编码智能体如何改变研究者对 AI 的看法？我们问了一组关于他们对未来预测的问题。这些问题多数未预注册，因此我们把结果视作探索性的。
 
-Early adopters were more optimistic that AI would make social science better and make social scientists more productive (Figure 8). Treated participants were more optimistic than controls, on average, although the difference was small and marginally significant. Still, these patterns suggest that coding agent use is associated with greater positivity about AI’s future impact.
+早期采用者更乐观，认为 AI 会让社会科学变好、让社会科学家更高产（图 8）。受处理参与者平均也比对照组更乐观，不过差距很小、仅边际显著。这些模式仍提示，编码智能体使用与对 AI 未来影响更积极的看法相关。
 
-We also asked whether participants expected AI to be as good as the best researchers by 2030 for a variety of tasks. Researchers overwhelmingly expected AI to match the best humans in data analysis (89%), data gathering (73%), and writing (70%). Fewer expected AI capabilities to match humans in the full research cycle (36%) or in deriving breakthrough findings (29%). Early adopters were more optimistic across the areas we asked about; there was very little difference between treated and control groups. Taken together, the findings suggest that random exposure to coding agents—and by extension, use of AI—didn’t change researchers’ expectations of AI’s capabilities.
+我们还问参与者是否预期到 2030 年 AI 在一系列任务上能与最优秀的研究者一样好。绝大多数预期 AI 在数据分析（89%）、数据收集（73%）与写作（70%）上能比肩最优秀的人类；较少人预期 AI 能力能在完整研究周期（36%）或得出突破性发现（29%）上比肩人类。早期采用者在我们问及的各领域都更乐观；处理组与对照组之间差别很小。合起来看，这些发现表明随机接触编码智能体——推而广之，使用 AI——并未改变研究者对 AI 能力的预期。
 
-![**Researchers’ predictions about AI and institutional change. ***Bars show each group’s six-month mean, adjusted for discipline, career stage, and prior AI use (prior AI use is not adjusted for in the early-adopter comparison). Lines show 95% CIs. Stars mark differences from control: * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001.*](../../media/ad0e50cad342.webp)
+![**研究者对 AI 与制度变迁的预测。 ***柱形为各组六个月均值，按学科、职业阶段与此前 AI 使用调整（早期采用者比较中未调整此前 AI 使用）。线为 95% CI。星号标示与对照组的差异：* p < 0.05，** p < 0.01，*** p < 0.001。*](../../media/ad0e50cad342.webp)
 
-*Figure 8：**Researchers’ predictions about AI and institutional change. ***Bars show each group’s six-month mean, adjusted for discipline, career stage, and prior AI use (prior AI use is not adjusted for in the early-adopter comparison). Lines show 95% CIs. Stars mark differences from control: * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001.**
+*Figure 8：**研究者对 AI 与制度变迁的预测。 ***柱形为各组六个月均值，按学科、职业阶段与此前 AI 使用调整（早期采用者比较中未调整此前 AI 使用）。线为 95% CI。星号标示与对照组的差异：* p < 0.05，** p < 0.01，*** p < 0.001。**
 
-What other changes do researchers expect, for both collaborations in the field and the institutions through which they work? We predicted that exposure to coding agents would reduce researchers’ interest in collaborative research, but we found little difference between the control and treated groups on whether they said they were likely to coauthor their next research project.
+研究者还预期领域内的合作、以及他们赖以工作的制度会发生什么变化？我们原先预计接触编码智能体会降低研究者对合作研究的兴趣，但在「是否可能与他人合著下一个研究项目」上，对照组与处理组差别很小。
 
-Finally, we asked researchers how they expected AI to reshape their field as a whole. Most respondents expected that by 2030, AI would be used extensively in review and publication. They also anticipated that an increase in the volume of published research would fracture scholarly communities. However, across these predictions, there were few differences by coding agent exposure.
+最后，我们问研究者预期 AI 如何整体重塑自己的领域。多数受访者预计到 2030 年 AI 会被广泛用于评审与发表；也预期发表研究体量的增加会撕裂学术共同体。不过在这些预测上，按编码智能体接触程度划分的差别很少。
 
-Small differences did emerge when we asked about employment, promotion, and training. Treated participants were somewhat *less* likely to expect labor-replacing institutional changes, such as layoffs of tenured faculty and dropping coding and statistics classes from doctoral programs. Perhaps experience with prompting coding agents showed researchers that human input remained valuable for research output.
+问到就业、晋升与培养时，确实出现了些小差别：受处理参与者*较不*倾向于预期劳动力替代型的制度变化，比如裁撤终身教职教师、或把编码与统计课从博士项目中砍掉。也许与编码智能体打交道的经验让研究者看到，人类投入对研究产出仍然有价值。
 
-Together, these results provide mixed evidence on how exposure to coding agents affects how researchers view AI and think about the future. Researchers with ambitious expectations about the trajectory of AI capabilities selected into early adoption of coding agents. But exposure to coding agents, at least in this sample, did little to change researchers’ views relative to controls.
+合起来，这些结果就「接触编码智能体如何影响研究者看待 AI、思考未来」给出了混合证据：对 AI 能力轨迹抱有宏大预期的人自选择成了编码智能体的早期采用者；但至少在这个样本里，接触编码智能体相对对照组几乎没改变研究者的看法。
 
 ## 讨论
 
-This study evaluates the effect of coding agents on social scientists’ research productivity. Early adoption of coding agents was associated with increased research output, and this research scored higher on an LLM-based quality measure. Randomly assigning access to coding agents increased AI use and the number of projects started, but it didn’t increase the number of papers posted or submitted to journals over the course of six months, and it had no detectable impact on research quality compared with controls. Treated participants primarily increased AI use to do coding and robustness checks, without pointing it toward other bottlenecks such as finding and accessing data.
+本研究评估编码智能体对社会科学研究者研究生产率的影响。早期采用编码智能体与产出增加相关，且这些研究在基于 LLM 的质量指标上得分更高。随机分配编码智能体访问权提高了 AI 使用与启动项目数，但六个月内并未增加张贴或投给期刊的论文数，相对对照组对研究质量也没有可检测的影响。受处理参与者主要把 AI 用得更多的部分放在编码与稳健性检验，而没有把它导向寻找与获取数据等其他瓶颈。
 
-Our findings suggest both challenges and potential for AI tools in accelerating science. To our knowledge, this is the first randomized controlled trial of sustained AI coding agent access on scientific output, so it could be informative for future work in other disciplines as well. The treatment amounted to a relatively small subscription fee ($200 for the two months) that changed researchers’ AI use and allowed them to initiate more research. But realizing the full potential of these tools likely requires substantial changes in scientific workflow, rather than automating individual coding tasks.
+我们的发现对「AI 工具加速科学」既提示挑战、也提示潜力。据我们所知，这是首个针对持续使用 AI 编码智能体对科学产出影响的随机对照试验，因此对其他学科的未来工作也可能有参考价值。处理不过是相对小额的订阅费（两个月 200 美元），却改变了研究者的 AI 使用、让他们得以启动更多研究。但要释放这些工具的全部潜力，很可能需要科研工作流的实质改变，而不只是把单个编码任务自动化。
 
-This study also provides a rare evaluation of the impact of AI coding agents on productivity in knowledge work other than software engineering. It showed that researchers randomly receiving AI access mainly used it to accelerate coding and analysis, but didn’t otherwise substantially change how they worked. In contrast, early adopters of coding agents applied AI across a wider range of tasks. The workflows of these early adopters suggest that for coding agents to accelerate work other than software engineering, they may require broad and creative application to noncoding tasks.
+本研究也罕见地评估了 AI 编码智能体对软件工程之外知识工作生产率的影响。它表明随机获得 AI 访问权的研究者主要用它加速编码与分析，并未在其他方面实质改变工作方式；相反，编码智能体的早期采用者把 AI 用在广泛得多的任务上。这些早期采用者的工作流提示：要让编码智能体加速软件工程之外的工作，可能需要把它们广泛而有创造性地用到非编码任务上。
 
 ## 参考文献
 
-Brodeur, Abel, David Valenta, Alexandru Marcoci, et al. 2026. “AI-Assisted Teams Outperform AI-Led Teams but Not Human-Only Teams in Assessing Research Reproducibility in Quantitative Social Science.” *PNAS* 123 (22): e2524747123. [https://doi.org/10.1073/pnas.2524747123](https://doi.org/10.1073/pnas.2524747123)
+Brodeur, Abel, David Valenta, Alexandru Marcoci, et al. 2026.「AI 辅助团队在评估定量社会科学研究可复现性上胜过 AI 主导团队，但不敌纯人类团队」*PNAS* 123 (22): e2524747123. [https://doi.org/10.1073/pnas.2524747123](https://doi.org/10.1073/pnas.2524747123)
 
-Gartenberg, Claudine, Sharique Hasan, Alex Murray, and Lamar Pierce. 2026. “More Versus Better: Artificial Intelligence, Incentives, and the Emerging Crisis in Peer Review.” *Organization Science* 37 (3). [https://doi.org/10.1287/orsc.2026.ed.v37.n3](https://doi.org/10.1287/orsc.2026.ed.v37.n3)
+Gartenberg, Claudine, Sharique Hasan, Alex Murray, and Lamar Pierce. 2026.「更多还是更好：人工智能、激励与同行评审的浮现危机」*Organization Science* 37 (3). [https://doi.org/10.1287/orsc.2026.ed.v37.n3](https://doi.org/10.1287/orsc.2026.ed.v37.n3)
 
-Hermle, Johannes, Benjamin Jones, Lukas Althoff, Ryan Heller, Thomas Lyttelton, Carolyn Stein, Nathan Wilmers, Maxim Massenkoff, and Peter McCrory. 2026. “AI for Scientific Discovery: How Researchers Use Claude.” Anthropic. [https://www.anthropic.com/research/how-researchers-use-claude](https://www.anthropic.com/research/how-researchers-use-claude)
+Hermle, Johannes, Benjamin Jones, Lukas Althoff, Ryan Heller, Thomas Lyttelton, Carolyn Stein, Nathan Wilmers, Maxim Massenkoff, and Peter McCrory. 2026.「AI 助力科学发现：研究者如何使用 Claude」Anthropic. [https://www.anthropic.com/research/how-researchers-use-claude](https://www.anthropic.com/research/how-researchers-use-claude)
 
-Lyttelton, Thomas, Maxim Massenkoff, and Nathan Wilmers. 2026. “Coding Agents in the Social Sciences.” Anthropic. [https://www.anthropic.com/research/coding-agents-social-sciences](https://www.anthropic.com/research/coding-agents-social-sciences)
+Lyttelton, Thomas, Maxim Massenkoff, and Nathan Wilmers. 2026.「社会科学中的编码智能体」Anthropic. [https://www.anthropic.com/research/coding-agents-social-sciences](https://www.anthropic.com/research/coding-agents-social-sciences)
 
-Nature Index. 2025. “2025 Research Leaders: Leading Institutions.” *Nature*. [https://www.nature.com/nature-index/research-leaders/2025/institution/all/all/global](https://www.nature.com/nature-index/research-leaders/2025/institution/all/all/global)
+Nature Index. 2025.「2025 研究领导者：领先机构」*Nature*. [https://www.nature.com/nature-index/research-leaders/2025/institution/all/all/global](https://www.nature.com/nature-index/research-leaders/2025/institution/all/all/global)
 
-Wang, Binglu, Weixin Liang, Jiahui Xue, Yuhui Zhang, Hancheng Cao, Dashun Wang, and Yian Yin. 2026. “Human-AI Collaboration in Science at Scale: A Global Large-Scale Randomized Field Experiment.” arXiv:2605.24180. [https://arxiv.org/abs/2605.24180](https://arxiv.org/abs/2605.24180)
+Wang, Binglu, Weixin Liang, Jiahui Xue, Yuhui Zhang, Hancheng Cao, Dashun Wang, and Yian Yin. 2026.「大规模科学中的人机协作：一项全球大规模随机田野实验」arXiv:2605.24180. [https://arxiv.org/abs/2605.24180](https://arxiv.org/abs/2605.24180)
 ---
 
 ## 注释
 
-<sup>1</sup>Brodeur et al. (2026) randomly assigned AI assistance to researchers for a single replication task lasting a few hours, but did not study how ongoing access affected their regular research work. Wang et al. (2026) sent AI-generated reviews to the authors of arXiv preprints, but did not give researchers sustained access to an AI tool.
+<sup>1</sup>Brodeur 等（2026）随机给研究者分配 AI 辅助以完成一项持续几小时的单一复现任务，但没有研究持续访问如何影响他们的日常研究工作。Wang 等（2026）把 AI 生成的评审发给 arXiv 预印本作者，但没有给研究者持续使用某个 AI 工具的权限。
 
-<sup>2</sup>The measures were developed and initially validated on a corpus of open-access research papers drawn from recruited researchers’ own work and their broader disciplines. These papers were stripped of identifying information, including author and journal names, and scores were similar for papers the model recognized and those it didn’t, and for papers posted before and after the model’s training cutoff.
+<sup>2</sup>这些指标在一批开放获取研究论文语料上开发并初步验证，语料取自被招募研究者自己的成果及其更广的学科。这些论文已剥离作者与期刊名等可识别信息；模型认得与认不出的论文、以及模型训练截止日前后张贴的论文，得分都相近。
 ---
 
 ## 致谢
 
-Thank you to Drew Bent, Andy Braden, Julia Dallos, Sid Doshi, Jake Eaton, Adam Farina, Lindsay Harris, Johannes Hermle, Stephen Lee, Rads Mehta, Jared Mueller, Kerry Persen, Frances Pye, David Saunders, Carolyn Stein, Monika Tuchowska, Alec White, Blake Wilson, Kim Withee, and Peter McCrory for their comments and help with the study.
+感谢 Drew Bent、Andy Braden、Julia Dallos、Sid Doshi、Jake Eaton、Adam Farina、Lindsay Harris、Johannes Hermle、Stephen Lee、Rads Mehta、Jared Mueller、Kerry Persen、Frances Pye、David Saunders、Carolyn Stein、Monika Tuchowska、Alec White、Blake Wilson、Kim Withee 与 Peter McCrory 对本研究提出的意见与帮助。
 
 ## 引用
 

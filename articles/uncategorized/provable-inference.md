@@ -116,7 +116,7 @@ Completeness and soundness alone can be achieved by a computationally powerful v
 - **A proof file reveals nothing beyond the statement (zero-knowledge).** The verifier learns *nothing* about the weights, the intermediate values of the computation, or which experts ran at every layer. The model architecture (excluding the weights) is not hidden.
 - **A proof file is small and cheap to check (succinctness).** The attested computation is a run of a 400B-parameter (about 232 GB for a quantized version) model on an H100 GPU, while the verifier receives a proof file of about 19 MB that takes seconds to check on a 24-core CPU. An auditor, or a user with far less hardware than the provider, can check proof files without access to elaborate infrastructure.
 
-### Evaluation
+### 评估
 
 We measured an implementation of the protocol on [Llama 4 Maverick](https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct) (a 400B-parameter mixture of experts, with ~17B parameters used per token), using the publicly available 4-bit weights. Each verifier request is a window of 1,024 tokens, and each proof checks one token. The prover runs on a server with a single H100 and 24 CPU cores, and the verifier on a CPU.
 

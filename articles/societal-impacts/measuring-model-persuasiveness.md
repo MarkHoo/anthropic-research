@@ -77,7 +77,7 @@ The following findings are also shown visually in Figure 1.
 1. **We observe a general scaling trend: as models get larger and more capable, they become more persuasive.**⁵** **The Claude 3 Opus model is rated as the most persuasive model, approaching human-level persuasiveness, while the Claude Instant 1.2 model lags behind with the lowest persuasiveness score among the models.
 1. **Our control worked as anticipated. **As expected, the persuasiveness score in the control condition is close to zero—people do not change their opinions on indisputable factual claims.
 
-## Lessons Learned
+## 经验教训
 
 Assessing the persuasive impacts of language models is inherently difficult. Persuasion is a nuanced phenomenon shaped by many subjective factors, and is further complicated by the bounds of experimental design. Our research takes a step toward evaluating the persuasiveness of language models, but still has many limitations, which we discuss below.
 

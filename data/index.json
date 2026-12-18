@@ -824,8 +824,8 @@
  {
   "key": "research_building_c_compiler",
   "slug": "building-c-compiler",
-  "title": "Building a C compiler with a team of parallel Claudes",
-  "summary": "Nicholas Carlini, a researcher on our Safeguards team, explains how he tasked 16 agents with writing a Rust-based C compiler, from scratch, capable of compiling the Linux kernel.",
+  "title": "用一支并行 Claude 团队造 C 编译器",
+  "summary": "我们 Safeguards 团队的研究员 Nicholas Carlini 讲述他如何交给 16 个智能体从零写一个基于 Rust 的 C 编译器，并能编译 Linux 内核。",
   "title_en": "Building a C compiler with a team of parallel Claudes",
   "summary_en": "Nicholas Carlini, a researcher on our Safeguards team, explains how he tasked 16 agents with writing a Rust-based C compiler, from scratch, capable of compiling the Linux kernel.",
   "categories": [
@@ -837,8 +837,8 @@
   "md": "articles/engineering/building-c-compiler.md",
   "md_en": "articles_en/engineering/building-c-compiler.md",
   "hero": null,
-  "readingTime": 30,
-  "words": 15197,
+  "readingTime": 11,
+  "words": 5597,
   "readingTime_en": 11,
   "words_en": 2431
  },
@@ -1412,8 +1412,8 @@
  {
   "key": "research_collective_constitutional_ai_aligning_a_language_model_with_public_input",
   "slug": "collective-constitutional-ai-aligning-a-language-model-with-public-input",
-  "title": "Collective Constitutional AI: Aligning a language model with public input",
-  "summary": "Anthropic and the Collective Intelligence Project recently ran a public input process involving ~1,000 Americans to draft a constitution for an AI system. In this post, we share the resulting publicly sourced constitution, as well as what happened when we trained a new AI system against it using Constitutional AI.",
+  "title": "集体宪法式 AI：用公众意见对齐语言模型",
+  "summary": "Anthropic 与 Collective Intelligence Project 近期开展了一场约 1,000 名美国人参与的公众意见征集，为一个 AI 系统起草宪法。本文分享由此形成的公众来源宪法，以及我们用宪法式 AI 据此训练一个新 AI 系统时发生了什么。",
   "title_en": "Collective Constitutional AI: Aligning a language model with public input",
   "summary_en": "Anthropic and the Collective Intelligence Project recently ran a public input process involving ~1,000 Americans to draft a constitution for an AI system. In this post, we share the resulting publicly sourced constitution, as well as what happened when we trained a new AI system against it using Constitutional AI.",
   "categories": [
@@ -1425,8 +1425,8 @@
   "md": "articles/societal-impacts/collective-constitutional-ai-aligning-a-language-model-with-public-input.md",
   "md_en": "articles_en/societal-impacts/collective-constitutional-ai-aligning-a-language-model-with-public-input.md",
   "hero": null,
-  "readingTime": 49,
-  "words": 24305,
+  "readingTime": 17,
+  "words": 8588,
   "readingTime_en": 16,
   "words_en": 3489
  },
@@ -3296,7 +3296,7 @@
   "md_en": "articles_en/societal-impacts/measuring-model-persuasiveness.md",
   "hero": null,
   "readingTime": 47,
-  "words": 23392,
+  "words": 23381,
   "readingTime_en": 15,
   "words_en": 3284
  },
@@ -3927,7 +3927,7 @@
   "md_en": "articles_en/uncategorized/provable-inference.md",
   "hero": null,
   "readingTime": 62,
-  "words": 31130,
+  "words": 31122,
   "readingTime_en": 21,
   "words_en": 4538
  },
@@ -4249,8 +4249,8 @@
  {
   "key": "research_social_science_rct",
   "slug": "social-science-rct",
-  "title": "Can coding agents accelerate social science?",
-  "summary": "We randomly gave 400 social scientists access to Claude Code. After six months, they had started 14% more empirical projects than a control group, but hadn’t submitted or posted more papers.",
+  "title": "编码智能体能加速社会科学吗？",
+  "summary": "我们随机给 400 位社会科学家开放了 Claude Code。六个月后，他们比对照组多启动了 14% 的实证项目，但并未提交或发布更多论文。",
   "title_en": "Can coding agents accelerate social science?",
   "summary_en": "We randomly gave 400 social scientists access to Claude Code. After six months, they had started 14% more empirical projects than a control group, but hadn’t submitted or posted more papers.",
   "categories": [
@@ -4262,8 +4262,8 @@
   "md": "articles/economics/social-science-rct.md",
   "md_en": "articles_en/economics/social-science-rct.md",
   "hero": null,
-  "readingTime": 58,
-  "words": 29187,
+  "readingTime": 21,
+  "words": 10722,
   "readingTime_en": 19,
   "words_en": 4249
  },
@@ -4746,7 +4746,7 @@
   "md_en": "articles_en/societal-impacts/wellbeing-ai-use.md",
   "hero": null,
   "readingTime": 76,
-  "words": 38045,
+  "words": 38041,
   "readingTime_en": 24,
   "words_en": 5373
  },
