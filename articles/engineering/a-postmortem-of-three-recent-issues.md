@@ -1,5 +1,5 @@
 ---
-title: "A postmortem of three recent issues"
+title: "三起近期问题的复盘"
 lang: zh
 source: "https://www.anthropic.com/research/a-postmortem-of-three-recent-issues"
 published: 2025-09-17
@@ -8,137 +8,137 @@ categories: ["engineering"]
 tags: ["Transparency", "Claude Sonnet", "Claude Developer Platform", "Compute & energy", "Claude Code"]
 ---
 
-# A postmortem of three recent issues
+# 三起近期问题的复盘
 
 > 发布时间：2025-09-17 ｜ 分类：工程
 
-**摘要：** A technical report on three bugs that intermittently degraded responses from Claude. Below we explain what happened, why it took time to fix, and what we're changing.
+**摘要：** 关于三个间歇性降低 Claude 回答质量的 bug 的技术报告。下文说明发生了什么、为何修复耗时，以及我们在做哪些改变。
 
 > 原文：[https://www.anthropic.com/research/a-postmortem-of-three-recent-issues](https://www.anthropic.com/research/a-postmortem-of-three-recent-issues)
 
-Between August and early September, three infrastructure bugs intermittently degraded Claude's response quality. We've now resolved these issues and want to explain what happened.
+8 月至 9 月初之间，三个基础设施 bug 间歇性降低了 Claude 的回答质量。我们现在已解决这些问题，并希望说明发生了什么。
 
-In early August, a number of users began reporting degraded responses from Claude. These initial reports were difficult to distinguish from normal variation in user feedback. By late August, the increasing frequency and persistence of these reports prompted us to open an investigation that led us to uncover three separate infrastructure bugs.
+8 月初，一些用户开始反映 Claude 的回答变差。这些最初报告很难与用户反馈中的正常波动区分开来。到 8 月下旬，报告的频率和持续性不断上升，促使我们启动调查，最终查出三个彼此独立的基础设施 bug。
 
-To state it plainly: We never reduce model quality due to demand, time of day, or server load. The problems our users reported were due to infrastructure bugs alone.
+明确地说：我们绝不会因为需求、时段或服务器负载而降低模型质量。用户反映的问题完全由基础设施 bug 造成。
 
-We recognize users expect consistent quality from Claude, and we maintain an extremely high bar for ensuring infrastructure changes don't affect model outputs. In these recent incidents, we didn't meet that bar. The following postmortem explains what went wrong, why detection and resolution took longer than we would have wanted, and what we're changing to prevent similar future incidents.
+我们知道用户期待 Claude 保持稳定的质量，也一直以极高标准要求基础设施变更不影响模型输出。在近期这几起事故中，我们没有达到这个标准。下面的复盘说明哪里出了错、为何检测和解决比我们希望的更久，以及我们正在做哪些改变来防止类似事故再次发生。
 
-We don't typically share this level of technical detail about our infrastructure, but the scope and complexity of these issues justified a more comprehensive explanation.
+我们通常不分享这个层级的基础设施技术细节，但这些问题波及范围之广、成因之复杂，值得一次更完整的说明。
 
-## How we serve Claude at scale
+## 我们如何大规模提供 Claude 服务
 
-We serve Claude to millions of users via our first-party API, Amazon Bedrock, and Google Cloud's Vertex AI. We deploy Claude across multiple hardware platforms, namely AWS Trainium, NVIDIA GPUs, and Google TPUs. This approach provides the capacity and geographic distribution necessary to serve users worldwide.
+我们通过第一方 API、Amazon Bedrock 和 Google Cloud 的 Vertex AI，向数百万用户提供 Claude。Claude 部署在多种硬件平台上，即 AWS Trainium、NVIDIA GPU 和 Google TPU。这一做法提供了服务全球用户所需的容量与地域分布。
 
-Each hardware platform has different characteristics and requires specific optimizations. Despite these variations, we have strict equivalence standards for model implementations. Our aim is that users should get the same quality responses regardless of which platform serves their request. This complexity means that any infrastructure change requires careful validation across all platforms and configurations.
+每种硬件平台特性不同，需要各自专门的优化。尽管存在这些差异，我们对模型实现有严格的等价标准：目标是无论请求由哪个平台承载，用户都应得到同样质量的回答。这种复杂性意味着任何基础设施变更都需要在所有平台和配置上仔细验证。
 
-## Timeline of events
+## 事件时间线
 
-![Illustrative timeline of events on the **Claude API**. Yellow: issue detected, Red: degradation worsened, Green: fix deployed.](../../media/45189059521b.webp)
+![**Claude API** 上的事件示意时间线。黄色：发现问题，红色：恶化加剧，绿色：修复部署。](../../media/45189059521b.webp)
 
-*Illustrative timeline of events on the **Claude API**. Yellow: issue detected, Red: degradation worsened, Green: fix deployed.*
+***Claude API** 上的事件示意时间线。黄色：发现问题，红色：恶化加剧，绿色：修复部署。*
 
-The overlapping nature of these bugs made diagnosis particularly challenging. The first bug was introduced on August 5, affecting approximately 0.8% of requests made to Sonnet 4. Two more bugs arose from deployments on August 25 and 26.
+这些 bug 相互重叠，使诊断格外困难。第一个 bug 于 8 月 5 日引入，影响约 0.8% 发往 Sonnet 4 的请求。另两个 bug 源自 8 月 25 日和 26 日的部署。
 
-Although initial impacts were limited, a load balancing change on August 29 started to increase affected traffic. This caused many more users to experience issues while others continued to see normal performance, creating confusing and contradictory reports.
+尽管最初影响有限，8 月 29 日的一次负载均衡变更开始放大受影响流量。这让更多用户遇到问题，而另一些用户仍看到正常表现，形成令人困惑、互相矛盾的报告。
 
-## Three overlapping issues
+## 三个相互重叠的问题
 
-Below we describe the three bugs that caused the degradation, when they occurred, and how we resolved them:
+下面描述造成质量下降的三个 bug、发生时间及我们的解决方式：
 
-### 1. Context window routing error
+### 1. 上下文窗口路由错误
 
-On August 5, some Sonnet 4 requests were misrouted to servers configured for the upcoming [1M token](https://docs.claude.com/en/docs/build-with-claude/context-windows#1m-token-context-window) [context window](https://docs.claude.com/en/docs/build-with-claude/context-windows). This bug initially affected 0.8% of requests. On August 29, a routine load balancing change unintentionally increased the number of short-context requests routed to the 1M context servers. At the worst impacted hour on August 31, 16% of Sonnet 4 requests were affected.
+8 月 5 日，部分 Sonnet 4 请求被错误路由到为即将上线的 [1M token](https://docs.claude.com/en/docs/build-with-claude/context-windows#1m-token-context-window) [上下文窗口](https://docs.claude.com/en/docs/build-with-claude/context-windows)配置的服务器。该 bug 最初影响 0.8% 的请求。8 月 29 日，一次例行的负载均衡变更意外增加了被路由到 1M 上下文服务器的短上下文请求数量。在 8 月 31 日受影响最严重的一小时里，16% 的 Sonnet 4 请求受到影响。
 
-Approximately 30% of Claude Code users who made requests during this period had at least one message routed to the wrong server type, resulting in degraded responses. On Amazon Bedrock, misrouted traffic peaked at 0.18% of all Sonnet 4 requests from August 12. Incorrect routing affected less than 0.0004% of requests on Google Cloud's Vertex AI between August 27 and September 16.
+在此期间发起请求的 Claude Code 用户中，约 30% 至少有一条消息被路由到错误的服务器类型，导致回答质量下降。在 Amazon Bedrock 上，自 8 月 12 日起，被错误路由的流量峰值占全部 Sonnet 4 请求的 0.18%。8 月 27 日至 9 月 16 日之间，Google Cloud 的 Vertex AI 上受错误路由影响的请求不到 0.0004%。
 
-However, some users were affected more severely, as our routing is "sticky". This meant that once a request was served by the incorrect server, subsequent follow-ups were likely to be served by the same incorrect server.
+不过部分用户受影响更严重，因为我们的路由是「粘性」的。这意味着一旦某个请求由错误的服务器处理，后续追问很可能继续由同一台错误服务器处理。
 
-**Resolution:** We fixed the routing logic to ensure short- and long-context requests were directed to the correct server pools. We deployed the fix on September 4. Rollout to our first-party platform and Google Cloud's Vertex AI was completed by September 16, and to AWS Bedrock by September 18.
+**解决办法：**我们修正了路由逻辑，确保短上下文与长上下文请求被导向正确的服务器池。9 月 4 日部署修复。到 9 月 16 日完成在第一方平台与 Google Cloud Vertex AI 的推广，9 月 18 日完成在 AWS Bedrock 的推广。
 
-### 2. Output corruption
+### 2. 输出损坏
 
-On August 25, we deployed a misconfiguration to the Claude API TPU servers that caused an error during token generation. An issue caused by a runtime performance optimization occasionally assigned a high probability to tokens that should rarely be produced given the context, for example producing Thai or Chinese characters in response to English prompts, or producing obvious syntax errors in code. A small subset of users that asked a question in English might have seen "สวัสดี" in the middle of the response, for example.
+8 月 25 日，我们向 Claude API 的 TPU 服务器部署了一项错误配置，导致 token 生成过程中出错。一项运行时性能优化引发的问题，偶尔会给那些在给定上下文下几乎不该出现的 token 分配高概率，例如在英文提示的回复里冒出泰文或中文字符，或在代码中产生明显的语法错误。举例来说，一小部分用英文提问的用户，可能会在回答中间看到「สวัสดี」。
 
-This corruption affected requests made to Opus 4.1 and Opus 4 on August 25-28, and requests to Sonnet 4 August 25–September 2. Third-party platforms were not affected by this issue.
+这一损坏影响了 8 月 25 日至 28 日发往 Opus 4.1 和 Opus 4 的请求，以及 8 月 25 日至 9 月 2 日发往 Sonnet 4 的请求。第三方平台未受此问题影响。
 
-**Resolution:** We identified the issue and rolled back the change on September 2. We've added detection tests for unexpected character outputs to our deployment process.
+**解决办法：**我们定位了问题，并于 9 月 2 日回滚变更。我们已在部署流程中加入对异常字符输出的检测测试。
 
-### 3. Approximate top-k XLA:TPU miscompilation
+### 3. 近似 top-k 的 XLA:TPU 编译错误
 
-On August 25, we deployed code to improve how Claude selects tokens during text generation. This change inadvertently triggered a latent bug in the XLA:TPU<sup>1</sup> compiler, which has been confirmed to affect requests to Claude Haiku 3.5.
+8 月 25 日，我们部署了改进 Claude 在文本生成中选词方式的代码。这一改动意外触发了 XLA:TPU<sup>1</sup> 编译器中一个潜伏的 bug，已确认影响发往 Claude Haiku 3.5 的请求。
 
-We also believe this could have impacted a subset of Sonnet 4 and Opus 3 on the Claude API. Third-party platforms were not affected by this issue.
+我们也认为它可能影响了 Claude API 上部分 Sonnet 4 和 Opus 3 请求。第三方平台未受此问题影响。
 
-**Resolution:** We first observed the bug affecting Haiku 3.5 and rolled it back on September 4. We later noticed user reports of problems with Opus 3 that were compatible with this bug, and rolled it back on September 12. After extensive investigation we were unable to reproduce this bug on Sonnet 4 but decided to also roll it back out of an abundance of caution.
+**解决办法：**我们先观察到该 bug 影响 Haiku 3.5，于 9 月 4 日回滚。后来注意到用户反映的 Opus 3 问题与该 bug 相符，于 9 月 12 日回滚。经过广泛调查，我们未能在 Sonnet 4 上复现该 bug，但出于格外谨慎，也决定一并回滚。
 
-Simultaneously, we have (a) been working with the XLA:TPU team on a fix for the compiler bug and (b) rolled out a fix to use exact top-k with enhanced precision. For details, see the deep dive below.
+与此同时，我们 (a) 一直与 XLA:TPU 团队合作修复编译器 bug，(b) 已推出改用更高精度精确 top-k 的修复。详见下文的深入剖析。
 
-## A closer look at the XLA compiler bug
+## 细看 XLA 编译器 bug
 
-To illustrate the complexity of these issues, here's how the XLA compiler bug manifested and why it proved particularly challenging to diagnose.
+为说明这些问题的复杂性，下面讲讲 XLA 编译器 bug 是如何显现的，以及为何它格外难以诊断。
 
-When Claude generates text, it calculates probabilities for each possible next word, then randomly chooses a sample from this probability distribution. We use "top-p sampling" to avoid nonsensical outputs—only considering words whose cumulative probability reaches a threshold (typically 0.99 or 0.999). On TPUs, our models run across multiple chips, with probability calculations happening in different locations. To sort these probabilities, we need to coordinate data between chips, which is complex.<sup>2</sup>
+Claude 生成文本时，会为每个可能的下一个词计算概率，再从这个概率分布中随机抽样。我们用「top-p 采样」避免荒谬输出，只考虑累积概率达到某个阈值（通常 0.99 或 0.999）的词。在 TPU 上，模型跨多块芯片运行，概率计算发生在不同位置。要排序这些概率，就需要在芯片之间协调数据，这很复杂。<sup>2</sup>
 
-In December 2024, we discovered our TPU implementation would occasionally drop the most probable token when [temperature](https://docs.claude.com/en/docs/about-claude/glossary#temperature) was zero. We deployed a workaround to fix this case.
+2024 年 12 月，我们发现当[温度](https://docs.claude.com/en/docs/about-claude/glossary#temperature)为零时，TPU 实现偶尔会丢掉概率最高的 token。我们部署了一个绕过方案来修复这一情形。
 
-![Code snippet of a December 2024 patch to work around the unexpected dropped token bug when temperature = 0.](../../media/61d05a1431d7.webp)
+![2024 年 12 月补丁的代码片段，用于绕开 temperature = 0 时意外丢弃 token 的 bug。](../../media/61d05a1431d7.webp)
 
-*Code snippet of a December 2024 patch to work around the unexpected dropped token bug when temperature = 0.*
+*2024 年 12 月补丁的代码片段，用于绕开 temperature = 0 时意外丢弃 token 的 bug。*
 
-The root cause involved mixed precision arithmetic. Our models compute next-token probabilities in [bf16](https://github.com/tensorflow/tensorflow/blob/f41959ccb2d9d4c722fe8fc3351401d53bcf4900/tensorflow/core/framework/bfloat16.h) (16-bit floating point). However, the vector processor is [fp32-native](https://dl.acm.org/doi/pdf/10.1145/3360307), so the TPU compiler (XLA) can optimize runtime by converting some operations to fp32 (32-bit). This optimization pass is guarded by the `xla_allow_excess_precision` flag which defaults to true.
+根因涉及混合精度运算。我们的模型用 [bf16](https://github.com/tensorflow/tensorflow/blob/f41959ccb2d9d4c722fe8fc3351401d53bcf4900/tensorflow/core/framework/bfloat16.h)（16 位浮点）计算下一个 token 的概率。但向量处理器是[原生 fp32](https://dl.acm.org/doi/pdf/10.1145/3360307) 的，因此 TPU 编译器（XLA）可以把部分运算转成 fp32（32 位）来优化运行时。这一优化过程由 `xla_allow_excess_precision` 标志控制，默认开启。
 
-This caused a mismatch: operations that should have agreed on the highest probability token were running at different precision levels. The precision mismatch meant they didn't agree on which token had the highest probability. This caused the highest probability token to sometimes disappear from consideration entirely.
+这造成了不一致：本该就「哪个 token 概率最高」达成一致的运算，却运行在不同精度上。精度不匹配意味着它们对最高概率 token 的判断不同，导致该 token 有时彻底从候选中消失。
 
-On August 26, we deployed a rewrite of our sampling code to fix the precision issues and improve how we handled probabilities at the limit that reach the top-p threshold. But in fixing these problems, we exposed a trickier one.
+8 月 26 日，我们部署了采样代码的重写，以修复精度问题并改进对达到 top-p 阈值边界处概率的处理。但修好这些问题，却暴露了一个更棘手的。
 
-![Code snippet showing a minimized reproducer merged as part of the August 11 change that root-caused the "bug" being worked around in December 2024. In reality, it’s expected behavior of the `xla_allow_excess_precision` flag.](../../media/65abb169589b.webp)
+![代码片段：作为 8 月 11 日变更的一部分合并进来的最小化复现，定位了 2024 年 12 月被绕过处理那个「bug」的根因。实际上，那是 `xla_allow_excess_precision` 标志的预期行为。](../../media/65abb169589b.webp)
 
-*Code snippet showing a minimized reproducer merged as part of the August 11 change that root-caused the "bug" being worked around in December 2024. In reality, it’s expected behavior of the `xla_allow_excess_precision` flag.*
+*代码片段：作为 8 月 11 日变更的一部分合并进来的最小化复现，定位了 2024 年 12 月被绕过处理那个「bug」的根因。实际上，那是 `xla_allow_excess_precision` 标志的预期行为。*
 
-Our fix removed the December workaround because we believed we'd solved the root cause. This led to a deeper bug in the [approximate top-k](https://docs.jax.dev/en/latest/_autosummary/jax.lax.approx_max_k.html) operation—a performance optimization that quickly finds the highest probability tokens.<sup>3</sup> This approximation sometimes returned completely wrong results, but only for certain batch sizes and model configurations. The December workaround had been inadvertently masking this problem.
+我们的修复移除了 12 月的绕过方案，因为以为已经解决根因。这引出了 [近似 top-k](https://docs.jax.dev/en/latest/_autosummary/jax.lax.approx_max_k.html) 运算中更深层的 bug，这是一种快速找出最高概率 token 的性能优化。<sup>3</sup> 该近似有时返回完全错误的结果，但只在特定批量大小和模型配置下如此。12 月的绕过方案此前一直在无意中掩盖这个问题。
 
-![Reproducer of the underlying approximate top-k bug shared with the XLA:TPU engineers who [developed the algorithm)(https://arxiv.org/pdf/2206.14286). The code returns correct results when run on CPUs.](../../media/11b15903fd9f.webp)
+![底层近似 top-k bug 的复现代码，已分享给[开发该算法)(https://arxiv.org/pdf/2206.14286)的 XLA:TPU 工程师。这段代码在 CPU 上运行时返回正确结果。](../../media/11b15903fd9f.webp)
 
-*Reproducer of the underlying approximate top-k bug shared with the XLA:TPU engineers who [developed the algorithm](https://arxiv.org/pdf/2206.14286). The code returns correct results when run on CPUs.*
+*底层近似 top-k bug 的复现代码，已分享给[开发该算法](https://arxiv.org/pdf/2206.14286)的 XLA:TPU 工程师。这段代码在 CPU 上运行时返回正确结果。*
 
-The bug's behavior was frustratingly inconsistent. It changed depending on unrelated factors such as what operations ran before or after it, and whether debugging tools were enabled. The same prompt might work perfectly on one request and fail on the next.
+这个 bug 的表现令人头疼地不稳定。它会随一些不相干因素变化，比如它前后运行了哪些运算、是否启用了调试工具。同一个提示可能这次请求完美通过，下次就失败。
 
-While investigating, we also discovered that the exact top-k operation no longer had the prohibitive performance penalty it once did. We switched from approximate to exact top-k and standardized some additional operations on fp32 precision.<sup>4</sup> Model quality is non-negotiable, so we accepted the minor efficiency impact.
+调查期间，我们还发现精确 top-k 运算已不再有昔日那种令人却步的性能代价。我们从近似 top-k 切换到精确 top-k，并把一些额外运算统一到 fp32 精度。<sup>4</sup> 模型质量没有商量余地，所以我们接受了这点效率损失。
 
-## Why detection was difficult
+## 为何检测如此困难
 
-Our validation process ordinarily relies on benchmarks alongside safety evaluations and performance metrics. Engineering teams perform spot checks and deploy to small "canary" groups first.
+我们的验证流程通常依赖基准测试，辅以安全评估和性能指标。工程团队会做抽查，并先向小范围「金丝雀」组部署。
 
-These issues exposed critical gaps that we should have identified earlier. The evaluations we ran simply didn't capture the degradation users were reporting, in part because Claude often recovers well from isolated mistakes. Our own privacy practices also created challenges in investigating reports. Our internal privacy and security controls limit how and when engineers can access user interactions with Claude, in particular when those interactions are not reported to us as feedback. This protects user privacy but prevents engineers from examining the problematic interactions needed to identify or reproduce bugs.
+这些问题暴露了我们本应更早发现的关键缺口。我们跑的评估根本没能捕捉到用户反映的质量下降，部分原因是 Claude 常能从孤立的错误中很好地恢复。我们的隐私实践也给调查反馈带来挑战。内部的隐私与安全管控限制了工程师在何时、以何种方式访问用户与 Claude 的交互，尤其是那些未被作为反馈上报的交互。这保护了用户隐私，却也让工程师无法检查定位或复现 bug 所需的问题交互。
 
-Each bug produced different symptoms on different platforms at different rates. This created a confusing mix of reports that didn't point to any single cause. It looked like random, inconsistent degradation.
+每个 bug 在不同平台上以不同比率产生不同症状。这形成了一堆令人困惑、指向不了任何单一原因的报告，看起来像随机、不一致的质量下降。
 
-More fundamentally, we relied too heavily on noisy evaluations. Although we were aware of an increase in reports online, we lacked a clear way to connect these to each of our recent changes. When negative reports spiked on August 29, we didn't immediately make the connection to an otherwise standard load balancing change.
+更根本的是，我们过于依赖噪声大的评估。虽然我们注意到网上反馈增多，却缺少清晰的办法把它们与近期的每次变更对应起来。8 月 29 日负面反馈激增时，我们没有立刻把它与一次本属常规的负载均衡变更联系起来。
 
-## What we're changing
+## 我们在做哪些改变
 
-As we continue to improve our infrastructure, we're also improving the way we evaluate and prevent bugs like those discussed above across all platforms where we serve Claude. Here's what we're changing:
+在持续改进基础设施的同时，我们也在改进跨所有承载 Claude 的平台评估和预防上述这类 bug 的方式。具体改变如下：
 
-- **More sensitive evaluations:** To help discover the root cause of any given issue, we’ve developed evaluations that can more reliably differentiate between working and broken implementations. We’ll keep improving these evaluations to keep a closer eye on model quality.
-- **Quality evaluations in more places:** Although we run regular evaluations on our systems, we will run them continuously on true production systems to catch issues such as the context window load balancing error.
-- **Faster debugging tooling:** We'll develop infrastructure and tooling to better debug community-sourced feedback without sacrificing user privacy. Additionally, some bespoke tools developed here will be used to reduce the remediation time in future similar incidents, if those should occur.
+- **更灵敏的评估：**为帮助找出任一问题的根因，我们开发了能更可靠区分正常实现与损坏实现的评估。我们会继续改进这些评估，以更密切地盯住模型质量。
+- **在更多环节做质量评估：**虽然我们已在系统上定期跑评估，今后会在真实生产系统上持续运行，以捕捉上下文窗口负载均衡错误这类问题。
+- **更快的调试工具：**我们会建设基础设施与工具，在不牺牲用户隐私的前提下更好地调试来自社区的反馈。此外，此次开发的一些专用工具将用于缩短未来类似事故（如果发生）的处置时间。
 
-Evals and monitoring are important. But these incidents have shown that we also need continuous signal from users when responses from Claude aren't up to the usual standard. Reports of specific changes observed, examples of unexpected behavior encountered, and patterns across different use cases all helped us isolate the issues.
+评估与监控很重要。但这几起事故表明，当 Claude 的回答达不到惯常水准时，我们还需要来自用户的持续信号。观察到的具体变化、遇到的异常行为实例，以及跨不同用例的规律，都帮我们隔离出了问题。
 
-It remains particularly helpful for users to continue to send us their feedback directly. You can use the `/bug` command in Claude Code or you can use the "thumbs down" button in the Claude apps to do so. Developers and researchers often create new and interesting ways to evaluate model quality that complement our internal testing. If you'd like to share yours, reach out to [feedback@anthropic.com](mailto:feedback@anthropic.com).
+用户继续直接向我们发送反馈仍然格外有帮助。你可以在 Claude Code 里用 `/bug` 命令，或在 Claude 应用里点「踩」按钮。开发者和研究者常会创造出新颖有趣、能补上我们内部测试的模型质量评估方法。如果你想分享，请联系 [feedback@anthropic.com](mailto:feedback@anthropic.com)。
 
-We remain grateful to our community for these contributions.
+我们始终感谢社区做出的这些贡献。
 ---
 
 ## 致谢
 
-Written by Sam McAllister, with thanks to Stuart Ritchie, Jonathan Gray, Kashyap Murali, Brennan Saeta, Oliver Rausch, Alex Palcuie, and many others.
+作者 Sam McAllister，感谢 Stuart Ritchie、Jonathan Gray、Kashyap Murali、Brennan Saeta、Oliver Rausch、Alex Palcuie 及许多其他同事。
 
-*<sup>[1]</sup> XLA:TPU is the optimizing compiler that translates [XLA](https://openxla.org/xla/architecture) High Level Optimizing language—often written using [JAX](https://docs.jax.dev/en/latest)—to TPU machine instructions.*
+*<sup>[1]</sup> XLA:TPU 是把 [XLA](https://openxla.org/xla/architecture) 高层优化语言（通常用 [JAX](https://docs.jax.dev/en/latest) 编写）翻译成 TPU 机器指令的优化编译器。*
 
-*<sup>[2]</sup> Our models are too large for single chips and are partitioned across tens of chips or more, making our sorting operation a distributed sort. TPUs (just like GPUs and Trainium) also have different performance characteristics than CPUs, requiring different implementation techniques using vectorized operations instead of serial algorithms.*
+*<sup>[2]</sup> 我们的模型太大，单块芯片装不下，被切分到数十块甚至更多芯片上，因此排序运算是分布式排序。TPU（和 GPU、Trainium 一样）的性能特性也与 CPU 不同，需要用向量化运算而非串行算法的不同实现技术。*
 
-*<sup>[3]</sup> We had been using this approximate operation because it yielded substantial performance improvements. The approximation works by accepting potential inaccuracies in the lowest probability tokens, which shouldn't affect quality—except when the bug caused it to drop the highest probability token instead.*
+*<sup>[3]</sup> 我们此前一直使用这个近似运算，因为它带来可观的性能提升。近似的做法是容忍最低概率 token 上可能的不准确，这本不该影响质量，除非 bug 让它反而丢掉了概率最高的 token。*
 
-*<sup>[4]</sup> Note that the now-correct top-k implementation may result in slight differences in the inclusion of tokens near the top-p threshold, and in rare cases users may benefit from re-tuning their choice of top-p.*
+*<sup>[4]</sup> 注意，如今正确的 top-k 实现可能会让接近 top-p 阈值的 token 是否被纳入产生细微差别，少数情况下用户重新调整 top-p 取值或许会有好处。*

@@ -37,7 +37,7 @@ So, I issued [a challenge](https://4gravitons.com/2026/08/07/it-only-counts-when
 
 In short: can AI solve a frontier problem in my former subfield of theoretical particle physics? And can it do it on a budget?
 
-## The challenge
+## 挑战
 
 My old field is a branch of theoretical particle physics called amplitudeology. When other particle physicists predict new particles, they make sure they can do the calculations to test those predictions. They compute formulas called scattering amplitudes, which let physicists use the momenta and energies of subatomic particles to calculate how likely they are to react in particular ways. If physicists can make more accurate predictions for these reactions, they can check whether results from experiments like the Large Hadron Collider match those predictions. A mismatch could be evidence for a new theory, one that could explain some of physics’ big lingering mysteries, like the nature of dark matter, or the balance between matter and antimatter in the universe.
 

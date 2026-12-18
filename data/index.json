@@ -235,8 +235,8 @@
  {
   "key": "research_a_postmortem_of_three_recent_issues",
   "slug": "a-postmortem-of-three-recent-issues",
-  "title": "A postmortem of three recent issues",
-  "summary": "A technical report on three bugs that intermittently degraded responses from Claude. Below we explain what happened, why it took time to fix, and what we're changing.",
+  "title": "三起近期问题的复盘",
+  "summary": "关于三个间歇性降低 Claude 回答质量的 bug 的技术报告。下文说明发生了什么、为何修复耗时，以及我们在做哪些改变。",
   "title_en": "A postmortem of three recent issues",
   "summary_en": "A technical report on three bugs that intermittently degraded responses from Claude. Below we explain what happened, why it took time to fix, and what we're changing.",
   "categories": [
@@ -248,8 +248,8 @@
   "md": "articles/engineering/a-postmortem-of-three-recent-issues.md",
   "md_en": "articles_en/engineering/a-postmortem-of-three-recent-issues.md",
   "hero": null,
-  "readingTime": 28,
-  "words": 13912,
+  "readingTime": 11,
+  "words": 5552,
   "readingTime_en": 9,
   "words_en": 2005
  },
@@ -298,8 +298,8 @@
  {
   "key": "research_advanced_tool_use",
   "slug": "advanced-tool-use",
-  "title": "Introducing advanced tool use on the Claude Developer Platform",
-  "summary": "We’ve added three new beta features that let Claude discover, learn, and execute tools dynamically. Here’s how they work.",
+  "title": "在 Claude 开发者平台推出高级工具使用",
+  "summary": "我们新增了三项 beta 功能，让 Claude 能动态发现、学习并调用工具。下面介绍它们的工作方式。",
   "title_en": "Introducing advanced tool use on the Claude Developer Platform",
   "summary_en": "We’ve added three new beta features that let Claude discover, learn, and execute tools dynamically. Here’s how they work.",
   "categories": [
@@ -311,8 +311,8 @@
   "md": "articles/engineering/advanced-tool-use.md",
   "md_en": "articles_en/engineering/advanced-tool-use.md",
   "hero": null,
-  "readingTime": 49,
-  "words": 24671,
+  "readingTime": 28,
+  "words": 14243,
   "readingTime_en": 15,
   "words_en": 3264
  },
@@ -382,8 +382,8 @@
  {
   "key": "research_ai_expectations_gap",
   "slug": "ai-expectations-gap",
-  "title": "The AI expectations gap",
-  "summary": "How will AI reshape the economy in the years ahead? What is the core source of disagreement about AI's future impact on the economy? This note presents new survey evidence on these questions.",
+  "title": "AI 预期落差",
+  "summary": "未来几年 AI 将如何重塑经济？关于 AI 未来经济影响的分歧，核心根源是什么？这份简报给出针对这些问题的新调查证据。",
   "title_en": "The AI expectations gap",
   "summary_en": "How will AI reshape the economy in the years ahead? What is the core source of disagreement about AI's future impact on the economy? This note presents new survey evidence on these questions.",
   "categories": [
@@ -395,8 +395,8 @@
   "md": "articles/economics/ai-expectations-gap.md",
   "md_en": "articles_en/economics/ai-expectations-gap.md",
   "hero": null,
-  "readingTime": 55,
-  "words": 27251,
+  "readingTime": 22,
+  "words": 11191,
   "readingTime_en": 20,
   "words_en": 4493
  },
@@ -2203,7 +2203,7 @@
   "md_en": "articles_en/economics/employment-at-anthropic.md",
   "hero": null,
   "readingTime": 74,
-  "words": 37056,
+  "words": 37044,
   "readingTime_en": 24,
   "words_en": 5357
  },
@@ -4830,7 +4830,7 @@
   "md_en": "articles_en/science/yes-claude-can-do-nine-loops.md",
   "hero": null,
   "readingTime": 41,
-  "words": 20660,
+  "words": 20649,
   "readingTime_en": 15,
   "words_en": 3370
  },

@@ -169,7 +169,7 @@ From what we see in Anthropic, both novel and persistently human tasks remain al
 
 None of these actions will prevent powerful AI from disrupting jobs. And indeed none directly address the slowdown in junior hires documented in this report. Employment protections for incumbents will not benefit those not hired to begin with. Private action on the part of employers must come alongside farsighted government policy around [retraining](https://www.anthropic.com/research/reviewing-the-evidence-on-worker-retraining-programs) and income support. Such policy should be guided by a clear picture of the scale of workplace transformation that AI can bring.
 
-### Suggested citation
+### 建议引用格式
 
 ```
 @techreport{wilmers2026employment,
