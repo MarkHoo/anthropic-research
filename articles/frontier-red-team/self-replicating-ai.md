@@ -22,7 +22,7 @@ Our experiments suggest that small AI models may be months away from being capab
 
 Models of 30B parameters and under can already complete many of the individual steps for replication today, though they make mistakes when composing them end to end. In our simplified evaluations, GLM-5.2 and stronger models are capable of end to end replication. If small models improve at their historical rate, they’ll match this capability level by the end of this year. Small weight-based replicators may be possible soon after.
 
-## Introduction
+## 引言
 
 Ever-improving AI capabilities make a longstanding concern increasingly realistic: [autonomous replication and adaptation](https://arxiv.org/abs/2312.11671) (ARA), which involves a model deploying and propagating itself without human control.
 

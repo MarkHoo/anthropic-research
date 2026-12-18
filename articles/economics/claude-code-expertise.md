@@ -23,7 +23,7 @@ tags: ["Claude Code", "Labor market", "How people use AI", "Economic Index", "Ag
 - The more domain expertise a person has, the more often the session ends in success—though the gap between intermediate and expert users is modest. Over the seven months we observe, the share of sessions spent debugging fell by nearly half, and usage shifted toward more end-to-end agentic use: deploying and running code, analyzing data, and writing non-code documents.
 - Over those seven months, the value of the typical task, which we estimate through a comparison to freelance job postings, rose in almost every kind of work—about 25% on average.
 
-## Introduction
+## 引言
 
 Agentic coding has taken off. The share of GitHub projects with coding agent activity has more than doubled since late 2025,<sup>1</sup> and Claude Code users now spend an average of 20 hours per week using the tool.<sup>2</sup> Can people without formal coding experience successfully direct an agent through complex technical work? And what will rapid adoption and improvement of these tools mean for knowledge work broadly? While we don’t have full answers to these questions yet, we look to Claude Code usage data for early signals.
 

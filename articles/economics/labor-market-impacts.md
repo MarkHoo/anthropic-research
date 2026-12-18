@@ -24,7 +24,7 @@ tags: ["Labor market", "Economic Index", "Economic Futures", "How people use AI"
 - Workers in the most exposed professions are more likely to be older, female, more educated, and higher-paid
 - We find no systematic increase in unemployment for highly exposed workers since late 2022, though we find suggestive evidence that hiring of younger workers has slowed in exposed occupations
 
-## Introduction
+## 引言
 
 The rapid diffusion of AI is generating a wave of research measuring and forecasting its impacts on labor markets. But the track record of past approaches gives reason for humility.
 

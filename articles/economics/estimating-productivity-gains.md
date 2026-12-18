@@ -37,7 +37,7 @@ tags: ["Productivity", "Economic Index", "Economic growth", "How people use AI",
 
 *An overview of our method and some of our main results. See below for how we validate Claude’s estimates, the assumptions we make, and limitations of our analysis.*
 
-## Introduction
+## 引言
 
 As part of the [Anthropic Economic Index](https://www.anthropic.com/economic-index), we have documented how people use Claude across different tasks, industries, and places. We’ve captured the **breadth** of uses—how people use Claude for legal, scientific, and programming tasks—but not their **depth**. How substantial are the tasks for which people use Claude, and how much time does Claude save them?
 

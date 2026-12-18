@@ -23,7 +23,7 @@ tags: ["Coding", "Agents", "Claude Code", "Open source", "Cybersecurity", "Resea
 
 For more information, read the full [paper](https://arxiv.org/abs/2510.09907), take a look at the [GitHub repository](https://github.com/mmaaz-git/agentic-pbt), or browse the bugs we found at our [site](https://mmaaz-git.github.io/agentic-pbt-site/).
 
-## Introduction
+## 引言
 
 Ensuring that programs are bug-free is one of the most challenging aspects of software engineering. Bugs frequently continue to lurk despite the developer’s best effort. The most common approach to testing code is with *example-based tests*: the developer writes out a specific example use-case, and then verifies that the actual output matches the expected output. For example, a developer might verify that a sort function called on the list [2, 10, 5, 4] would return the output [2, 4, 5, 10]. However, exhaustively covering a program with tests like this is challenging: bugs frequently remain in an edge case the developer did not test. After all, if a developer does not think to test an edge case, it is also likely the developer did not consider that case in the implementation!
 

@@ -20,7 +20,7 @@ tags: ["Cybersecurity", "Coding", "Benchmarks", "Claude Code", "Agents"]
 
 $69
 
-## Introduction
+## 引言
 
 The discovery of memory safety bugs relies heavily on robust bug oracles (e.g., sanitizers), combined with automated tools such as fuzzers or static analysis. But a lack of such tooling makes automated discovery for other bug classes, especially logic bugs, much more difficult—or sometimes even impossible. Sanitizers can detect memory safety bugs without any understanding of program logic, since an invalid memory access is a bug in any program. Logic bugs, on the other hand, depend on program invariants and context. As these are program-specific and often implicit, predetermined heuristics, rules, or oracles rarely apply. As a result, the discovery of logic bugs typically relies on human code reviews, which do not scale to large codebases.
 

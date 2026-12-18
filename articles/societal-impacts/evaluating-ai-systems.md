@@ -14,7 +14,7 @@ tags: ["Benchmarks", "Measurement and mitigation", "Safety evaluations", "Bias a
 
 > 原文：[https://www.anthropic.com/research/evaluating-ai-systems](https://www.anthropic.com/research/evaluating-ai-systems)
 
-## Introduction
+## 引言
 
 Most conversations around the societal impacts of artificial intelligence (AI) come down to discussing some quality of an AI system, such as its truthfulness, fairness, potential for misuse, and so on. We are able to talk about these characteristics because we can technically evaluate models for their performance in these areas. But what many people working inside and outside of AI don’t fully appreciate is how difficult it is to build robust and reliable model evaluations. Many of today’s existing evaluation suites are limited in their ability to serve as accurate indicators of model capabilities or safety.
 

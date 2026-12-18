@@ -16,7 +16,7 @@ tags: ["Agents", "Measurement and mitigation", "Benchmarks", "Claude Code", "Too
 
 > 原文：[https://www.anthropic.com/research/demystifying-evals-for-ai-agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 
-## Introduction
+## 引言
 
 Good evaluations help teams ship AI agents more confidently. Without them, it’s easy to get stuck in reactive loops—catching issues only in production, where fixing one failure creates others. Evals make problems and behavioral changes visible before they affect users, and their value compounds over the lifecycle of an agent.
 

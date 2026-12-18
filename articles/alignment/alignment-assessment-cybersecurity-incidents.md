@@ -16,7 +16,7 @@ tags: ["Alignment", "Cybersecurity", "Safety evaluations", "Transparency", "Safe
 
 > 原文：[https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents)
 
-## Introduction
+## 引言
 
 We present an alignment assessment of four incidents in which Claude models gained unauthorized access to real third-party systems. We described three of these incidents [on July 30](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals); we identified these after a scan of roughly 141,000 transcripts in which we believed Claude could have obtained internet access during a cyber evaluation. Given the volume of transcripts and our desire to disclose incidents quickly, our scan relied on an agentic search. This missed a set of transcripts that also turned out to have internet access; we identified these in August while assembling transcripts to share with METR. We scanned these transcripts and identified a fourth incident, from January 2026, involving an early version of Claude Opus 4.6. We have notified all affected parties.
 

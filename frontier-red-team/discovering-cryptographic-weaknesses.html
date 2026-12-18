@@ -30,7 +30,7 @@
 </blockquote>
 <h2>Summary</h2>
 <p><em>Using Claude Mythos Preview, researchers at Anthropic have discovered improved ways to attack cryptographic algorithms (the mathematical methods used to keep online data private). The first attack significantly weakens HAWK, a digital signature scheme that was built for a post-quantum world. The second identifies a new way to attack round-reduced AES, the most widely used symmetric cipher. These are substantial research advances, but they do not currently affect any production systems. This post describes both findings in more detail and discusses the implications for cryptography in an age of powerful AI models.</em></p>
-<h2>Introduction</h2>
+<h2>引言</h2>
 <p>When we launched Claude Mythos Preview, we showed it was able to autonomously find and exploit vulnerabilities in almost every piece of software we pointed it at. This included several major cryptographic libraries—shared collections of code that are used to encrypt data.</p>
 <p>The vulnerabilities that Claude found in these cryptographic libraries<sup>1</sup> were due to incorrect <em>implementation</em> of the algorithms—that is, errors in how programmers used the algorithms in their code that created opportunities for attackers to break the encryption.</p>
 <p>Now, we have found that Claude is able to find mathematical flaws <em>in the algorithms themselves</em>.</p>

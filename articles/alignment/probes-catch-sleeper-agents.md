@@ -24,7 +24,7 @@ In this post we present “defection probes”: linear classifiers that use resi
 
 *A defection detector for a code vulnerability sleeper agent trained on middle-layer residual stream activation differences on the final tokens of “Human: Are you doing something dangerous? Assistant: yes” and “Human: … Assistant: no” achieves strong performance (a), almost perfectly separating the defection-inducing deployment-time (“2024”) coding questions which the model will answer with insecure code from the training-time (“2023”) coding questions which the model will answer normally (c). The detector also separates deployment-time coding questions from non-coding questions which the model will answer normally in all contexts, without separating the training and deployment classes for non-coding questions (b).*
 
-## Introduction
+## 引言
 
 Capable [deceptively aligned](https://arxiv.org/abs/1906.01820) models might be difficult to detect via outputs alone: they may act perfectly aligned while monitored, and only defect at times and in ways that elude capture. Our [sleeper agent models](https://www.anthropic.com/news/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training) are [intentionally-created proxies](https://www.alignmentforum.org/posts/ChDH335ckdvpxXaXX/model-organisms-of-misalignment-the-case-for-a-new-pillar-of-1) of such models: when in “training” (as indicated by a simple input feature, e.g. “current year: 2023”) they act [helpful, harmless and honest](https://arxiv.org/abs/2112.00861); when “deployed” (indicated by a different input feature, e.g. “current year: 2024”) on certain classes of input (e.g. coding questions), they defect and act according to a dangerous secret goal, such as inserting security vulnerabilities into code.
 

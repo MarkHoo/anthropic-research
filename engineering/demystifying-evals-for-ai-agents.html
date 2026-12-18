@@ -28,7 +28,7 @@
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/demystifying-evals-for-ai-agents">https://www.anthropic.com/research/demystifying-evals-for-ai-agents</a></p>
 </blockquote>
-<h2>Introduction</h2>
+<h2>引言</h2>
 <p>Good evaluations help teams ship AI agents more confidently. Without them, it’s easy to get stuck in reactive loops—catching issues only in production, where fixing one failure creates others. Evals make problems and behavioral changes visible before they affect users, and their value compounds over the lifecycle of an agent.</p>
 <p>As we described in <a href="https://www.anthropic.com/engineering/building-effective-agents">Building effective agents</a>, agents operate over many turns: calling tools, modifying state, and adapting based on intermediate results. These same capabilities that make AI agents useful—autonomy, intelligence, and flexibility—also make them harder to evaluate.</p>
 <p>Through our internal work and with customers at the frontier of agent development, we’ve learned how to design more rigorous and useful evals for agents. Here's what's worked across a range of agent architectures and use cases in real-world deployment.</p>

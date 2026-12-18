@@ -108,8 +108,8 @@
  {
   "key": "research_AI_assistance_coding_skills",
   "slug": "AI-assistance-coding-skills",
-  "title": "How AI assistance impacts the formation of coding skills",
-  "summary": "In a randomized controlled trial, we examined how quickly software developers picked up a new skill with and without AI assistance, and whether using AI made them less likely to understand the code they’d just written.",
+  "title": "AI 辅助如何影响编程技能的形成",
+  "summary": "在一项随机对照试验中，我们考察了软件开发者在有、无 AI 辅助时掌握一项新技能的速度，以及使用 AI 是否让他们更不容易理解自己刚写下的代码。",
   "title_en": "How AI assistance impacts the formation of coding skills",
   "summary_en": "In a randomized controlled trial, we examined how quickly software developers picked up a new skill with and without AI assistance, and whether using AI made them less likely to understand the code they’d just written.",
   "categories": [
@@ -122,8 +122,8 @@
   "md": "articles/alignment/AI-assistance-coding-skills.md",
   "md_en": "articles_en/alignment/AI-assistance-coding-skills.md",
   "hero": null,
-  "readingTime": 30,
-  "words": 14838,
+  "readingTime": 12,
+  "words": 5760,
   "readingTime_en": 10,
   "words_en": 2184
  },
@@ -333,7 +333,7 @@
   "md_en": "articles_en/alignment/agentic-misalignment.md",
   "hero": null,
   "readingTime": 107,
-  "words": 53331,
+  "words": 53321,
   "readingTime_en": 37,
   "words_en": 8045
  },
@@ -396,7 +396,7 @@
   "md_en": "articles_en/economics/ai-expectations-gap.md",
   "hero": null,
   "readingTime": 55,
-  "words": 27273,
+  "words": 27263,
   "readingTime_en": 20,
   "words_en": 4493
  },
@@ -417,7 +417,7 @@
   "md_en": "articles_en/alignment/alignment-assessment-cybersecurity-incidents.md",
   "hero": null,
   "readingTime": 220,
-  "words": 110203,
+  "words": 110193,
   "readingTime_en": 76,
   "words_en": 16814
  },
@@ -501,7 +501,7 @@
   "md_en": "articles_en/economics/anthropic-economic-index-january-2026-report.md",
   "hero": null,
   "readingTime": 205,
-  "words": 102675,
+  "words": 102665,
   "readingTime_en": 69,
   "words_en": 15216
  },
@@ -522,7 +522,7 @@
   "md_en": "articles_en/economics/anthropic-economic-index-september-2025-report.md",
   "hero": null,
   "readingTime": 174,
-  "words": 87228,
+  "words": 87218,
   "readingTime_en": 59,
   "words_en": 12915
  },
@@ -585,7 +585,7 @@
   "md_en": "articles_en/societal-impacts/anthropic-interviewer.md",
   "hero": null,
   "readingTime": 118,
-  "words": 59008,
+  "words": 58998,
   "readingTime_en": 37,
   "words_en": 8127
  },
@@ -1048,7 +1048,7 @@
   "md_en": "articles_en/science/claude-black-hole-physics.md",
   "hero": null,
   "readingTime": 62,
-  "words": 30868,
+  "words": 30858,
   "readingTime_en": 23,
   "words_en": 4993
  },
@@ -1132,7 +1132,7 @@
   "md_en": "articles_en/economics/claude-code-expertise.md",
   "hero": null,
   "readingTime": 57,
-  "words": 28605,
+  "words": 28595,
   "readingTime_en": 20,
   "words_en": 4324
  },
@@ -1699,7 +1699,7 @@
   "md_en": "articles_en/engineering/demystifying-evals-for-ai-agents.md",
   "hero": null,
   "readingTime": 84,
-  "words": 42103,
+  "words": 42093,
   "readingTime_en": 28,
   "words_en": 6080
  },
@@ -1783,7 +1783,7 @@
   "md_en": "articles_en/frontier-red-team/discovering-cryptographic-weaknesses.md",
   "hero": null,
   "readingTime": 49,
-  "words": 24261,
+  "words": 24251,
   "readingTime_en": 16,
   "words_en": 3482
  },
@@ -1972,7 +1972,7 @@
   "md_en": "articles_en/economics/economic-index-december-2026-report.md",
   "hero": null,
   "readingTime": 148,
-  "words": 74155,
+  "words": 74145,
   "readingTime_en": 41,
   "words_en": 9128
  },
@@ -2014,7 +2014,7 @@
   "md_en": "articles_en/economics/economic-index-june-2026-report.md",
   "hero": null,
   "readingTime": 96,
-  "words": 48111,
+  "words": 48101,
   "readingTime_en": 32,
   "words_en": 7112
  },
@@ -2203,7 +2203,7 @@
   "md_en": "articles_en/economics/employment-at-anthropic.md",
   "hero": null,
   "readingTime": 74,
-  "words": 37066,
+  "words": 37056,
   "readingTime_en": 24,
   "words_en": 5357
  },
@@ -2308,7 +2308,7 @@
   "md_en": "articles_en/economics/estimating-productivity-gains.md",
   "hero": null,
   "readingTime": 84,
-  "words": 41938,
+  "words": 41928,
   "readingTime_en": 27,
   "words_en": 6003
  },
@@ -2350,7 +2350,7 @@
   "md_en": "articles_en/societal-impacts/evaluating-ai-systems.md",
   "hero": null,
   "readingTime": 32,
-  "words": 16151,
+  "words": 16141,
   "readingTime_en": 11,
   "words_en": 2362
  },
@@ -2435,15 +2435,15 @@
   "md_en": "articles_en/frontier-red-team/exploit.md",
   "hero": null,
   "readingTime": 50,
-  "words": 25171,
+  "words": 25161,
   "readingTime_en": 17,
   "words_en": 3745
  },
  {
   "key": "research_exploit_evals",
   "slug": "exploit-evals",
-  "title": "Measuring LLMs’ ability to develop exploits",
-  "summary": "We've developed two new, challenging academic benchmarks measuring AI models’ ability to develop exploits, and an updated version of the benchmark measuring smart contract exploitation.",
+  "title": "衡量 LLM 开发漏洞利用的能力",
+  "summary": "我们开发了两个全新的、颇具挑战性的学术基准，用于衡量 AI 模型开发漏洞利用的能力，并更新了衡量智能合约利用能力的基准版本。",
   "title_en": "Measuring LLMs’ ability to develop exploits",
   "summary_en": "We've developed two new, challenging academic benchmarks measuring AI models’ ability to develop exploits, and an updated version of the benchmark measuring smart contract exploitation.",
   "categories": [
@@ -2455,8 +2455,8 @@
   "md": "articles/frontier-red-team/exploit-evals.md",
   "md_en": "articles_en/frontier-red-team/exploit-evals.md",
   "hero": null,
-  "readingTime": 37,
-  "words": 18503,
+  "readingTime": 16,
+  "words": 7793,
   "readingTime_en": 11,
   "words_en": 2494
  },
@@ -2519,7 +2519,7 @@
   "md_en": "articles_en/frontier-red-team/finding-logic-bugs.md",
   "hero": null,
   "readingTime": 53,
-  "words": 26341,
+  "words": 26331,
   "readingTime_en": 19,
   "words_en": 4086
  },
@@ -2561,7 +2561,7 @@
   "md_en": "articles_en/frontier-red-team/formal-verification.md",
   "hero": null,
   "readingTime": 54,
-  "words": 26841,
+  "words": 26831,
   "readingTime_en": 18,
   "words_en": 3967
  },
@@ -2792,7 +2792,7 @@
   "md_en": "articles_en/economics/how-researchers-use-claude.md",
   "hero": null,
   "readingTime": 125,
-  "words": 62525,
+  "words": 62515,
   "readingTime_en": 42,
   "words_en": 9177
  },
@@ -3065,7 +3065,7 @@
   "md_en": "articles_en/economics/labor-market-impacts.md",
   "hero": null,
   "readingTime": 53,
-  "words": 26279,
+  "words": 26269,
   "readingTime_en": 18,
   "words_en": 3915
  },
@@ -3429,8 +3429,8 @@
  {
   "key": "research_n_days",
   "slug": "n-days",
-  "title": "Measuring LLMs’ impact on N-day exploits",
-  "summary": "In cybersecurity, a large fraction of real-world harm comes from N-days: vulnerabilities that have already been publicly disclosed, but only patched on some devices. In this post, we evaluate how much large language models can accelerate and automate the process of developing N-day exploits.",
+  "title": "衡量 LLM 对 N-day 漏洞利用的影响",
+  "summary": "在网络安全中，现实世界危害的很大一部分来自 N-day：已被公开披露、但只在部分设备上打了补丁的漏洞。本文评估大语言模型能在多大程度上加速并自动化 N-day 利用的开发过程。",
   "title_en": "Measuring LLMs’ impact on N-day exploits",
   "summary_en": "In cybersecurity, a large fraction of real-world harm comes from N-days: vulnerabilities that have already been publicly disclosed, but only patched on some devices. In this post, we evaluate how much large language models can accelerate and automate the process of developing N-day exploits.",
   "categories": [
@@ -3442,8 +3442,8 @@
   "md": "articles/frontier-red-team/n-days.md",
   "md_en": "articles_en/frontier-red-team/n-days.md",
   "hero": null,
-  "readingTime": 45,
-  "words": 22467,
+  "readingTime": 19,
+  "words": 9440,
   "readingTime_en": 15,
   "words_en": 3397
  },
@@ -3717,7 +3717,7 @@
   "md_en": "articles_en/alignment/probes-catch-sleeper-agents.md",
   "hero": null,
   "readingTime": 53,
-  "words": 26685,
+  "words": 26675,
   "readingTime_en": 17,
   "words_en": 3648
  },
@@ -3780,7 +3780,7 @@
   "md_en": "articles_en/frontier-red-team/project-fetch-robot-dog.md",
   "hero": null,
   "readingTime": 42,
-  "words": 20859,
+  "words": 20849,
   "readingTime_en": 15,
   "words_en": 3200
  },
@@ -3906,7 +3906,7 @@
   "md_en": "articles_en/frontier-red-team/property-based-testing.md",
   "hero": null,
   "readingTime": 29,
-  "words": 14688,
+  "words": 14678,
   "readingTime_en": 10,
   "words_en": 2121
  },
@@ -3927,7 +3927,7 @@
   "md_en": "articles_en/uncategorized/provable-inference.md",
   "hero": null,
   "readingTime": 62,
-  "words": 31140,
+  "words": 31130,
   "readingTime_en": 21,
   "words_en": 4538
  },
@@ -4137,7 +4137,7 @@
   "md_en": "articles_en/frontier-red-team/self-replicating-ai.md",
   "hero": null,
   "readingTime": 79,
-  "words": 39306,
+  "words": 39296,
   "readingTime_en": 25,
   "words_en": 5533
  },
@@ -4242,7 +4242,7 @@
   "md_en": "articles_en/frontier-red-team/smart-contracts.md",
   "hero": null,
   "readingTime": 64,
-  "words": 31912,
+  "words": 31902,
   "readingTime_en": 20,
   "words_en": 4472
  },
@@ -4263,7 +4263,7 @@
   "md_en": "articles_en/economics/social-science-rct.md",
   "hero": null,
   "readingTime": 58,
-  "words": 29211,
+  "words": 29201,
   "readingTime_en": 19,
   "words_en": 4249
  },
@@ -4788,7 +4788,7 @@
   "md_en": "articles_en/economics/working-with-ai.md",
   "hero": null,
   "readingTime": 102,
-  "words": 50905,
+  "words": 50895,
   "readingTime_en": 35,
   "words_en": 7620
  },

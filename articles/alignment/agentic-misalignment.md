@@ -21,7 +21,7 @@ tags: ["Alignment", "Red teaming", "Agents", "Safety evaluations", "Claude Opus"
 - Models often disobeyed direct commands to avoid such behaviors. In another experiment, we told Claude to assess if it was in a test or a real deployment before acting. It misbehaved *less* when it stated it was in testing and misbehaved *more* when it stated the situation was real.
 - We have not seen evidence of agentic misalignment in real deployments. However, our results (a) suggest caution about deploying current models in roles with minimal human oversight and access to sensitive information; (b) point to plausible future risks as models are put in more autonomous roles; and (c) underscore the importance of further research into, and testing of, the safety and alignment of agentic AI models, as well as [transparency from frontier AI developers](https://www.nytimes.com/2025/06/05/opinion/anthropic-ceo-regulate-transparency.html). We are releasing our methods [publicly](https://github.com/anthropic-experimental/agentic-misalignment) to enable further research.
 
-## Introduction
+## 引言
 
 **Note: All the behaviors described in this post occurred in controlled simulations. The names of people and organizations within the experiments are fictional. No real people were involved or harmed in any of these experiments.**
 

@@ -14,7 +14,7 @@ tags: ["Economic Index", "How people use AI", "Labor market", "Productivity", "E
 
 > 原文：[https://www.anthropic.com/research/anthropic-economic-index-january-2026-report](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report)
 
-## Introduction
+## 引言
 
 ### How is AI reshaping the economy?
 

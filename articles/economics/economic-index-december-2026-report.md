@@ -29,7 +29,7 @@ In this report, we take stock of key indicators of the economic impacts of AI. W
 
 The economic effects of AI are already being felt: people and firms are reporting substantial changes in the nature of work. Yet, for now, these effects remain largely beneath the surface—other than in [investment](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6444363) and, likely, productivity. With more intelligent models on the horizon and products continuing to evolve rapidly, the coming year will test how far these technology-driven shifts spread through the broader economy.
 
-## Introduction
+## 引言
 
 Ever since large language models first captured public attention four years ago, observers have been closely watching how AI might be affecting jobs and the economy. Although model capabilities have advanced [faster than many expected](https://forecastingresearch.org/research/ai-progress-accuracy-update), AI’s economic impacts have remained unclear. In this report, we draw on public sources and our own data and research to assess the impact of AI on the US labor market today.<sup>1</sup>
 

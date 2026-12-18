@@ -16,7 +16,7 @@ tags: ["Economic Index", "How people use AI", "Labor market", "Privacy", "Agents
 
 > 原文：[https://www.anthropic.com/research/economic-index-june-2026-report](https://www.anthropic.com/research/economic-index-june-2026-report)
 
-## Introduction
+## 引言
 
 One year ago, most Claude usage took the form of a conversation between a user and an assistant. With the rapid growth of Claude Code and Cowork, Claude sessions now increasingly consist of long-running agentic tasks. Chat transcripts no longer fully capture how people are using AI, and our methods for studying Claude’s economic impacts have had to adapt.
 
