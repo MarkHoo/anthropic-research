@@ -1,5 +1,5 @@
 ---
-title: "Evaluating feature steering: A case study in mitigating social biases"
+title: "评估特征引导：缓解社会偏见的一项案例研究"
 lang: zh
 source: "https://www.anthropic.com/research/evaluating-feature-steering"
 published: 2024-10-25
@@ -8,150 +8,150 @@ categories: ["interpretability", "societal-impacts"]
 tags: ["Interpretability", "Bias and fairness", "Measurement and mitigation", "Claude Sonnet"]
 ---
 
-# Evaluating feature steering: A case study in mitigating social biases
+# 评估特征引导：缓解社会偏见的一项案例研究
 
 > 发布时间：2024-10-25 ｜ 分类：可解释性、社会影响
 
-**摘要：** Our preliminary (mixed) findings on how feature steering might play a role in creating safer model outputs.
+**摘要：** 我们关于特征引导如何可能助力产生更安全模型输出的初步（喜忧参半）发现。
 
 > 原文：[https://www.anthropic.com/research/evaluating-feature-steering](https://www.anthropic.com/research/evaluating-feature-steering)
 
-A few months ago, we published an interpretability [paper](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html) demonstrating our ability to learn [interpretable features](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#assessing-interp) that correspond to various concepts (e.g., [famous individuals](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#feature-survey-categories-people), types of [computer code](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#feature-survey-categories-code), etc.) represented in [Claude 3 Sonnet](https://www.anthropic.com/news/claude-3-family). To verify our feature interpretations, we ran qualitative [feature steering](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#assessing-tour-influence) experiments, where we artificially dialed up and down various features to see if they changed model outputs in intuitive ways. The results were promising – for example, turning up a feature that responded to mentions of the Golden Gate Bridge made the model talk about the Golden Gate Bridge. Such examples led us to hypothesize that feature steering might be a promising way to modify model outputs in specific interpretable ways.
+几个月前，我们发表了一篇可解释性[论文](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html)，展示我们有能力学到与 [Claude 3 Sonnet](https://www.anthropic.com/news/claude-3-family) 中所表征的各种概念（例如[知名人物](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#feature-survey-categories-people)、[计算机代码](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#feature-survey-categories-code)类型等）相对应的[可解释特征](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#assessing-interp)。为验证我们对特征的解读，我们做了定性的[特征引导](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#assessing-tour-influence)实验，人为调高调低各种特征，看它们是否以直观方式改变模型输出。结果很有希望——例如，调高一个会对提到金门大桥作出响应的特征，会让模型谈论金门大桥。这类例子让我们假设：特征引导可能是以特定可解释方式修改模型输出的一条有前景的路径。
 
-Despite our promising initial results, we must answer a number of open questions before we can confidently say whether feature steering is a generally **useful and reliable** technique for modifying model behavior. For example, does feature steering reliably change the model’s behavior on quantitative evaluations, rather than a few qualitative examples? Does feature steering limit or damage the model's broader capabilities, making it less useful overall? Can we figure out the effects of steering a feature just by looking at the contexts where that feature fires, or are the effects broader and harder to predict?
+尽管初步结果可喜，在能自信地说特征引导是否是一种总体上**有用且可靠**的模型行为修改技术之前，我们必须回答若干悬而未决的问题。例如：特征引导是否能在定量评估上可靠改变模型行为，而不只是几个定性例子？特征引导会不会限制或损害模型更广泛的能力，使它整体上没那么有用？我们能否仅凭观察某个特征在哪些语境中被激活，就搞清引导它的效果，还是效果更广泛、更难预测？
 
-To tackle these questions and better understand what feature steering can and can't do, we ran a series of quantitative experiments, where we modified certain features and tracked how the model responses changed. In a nutshell we:
+为解决这些问题、更好理解特征引导能做什么与不能做什么，我们做了一系列定量实验，修改某些特征并跟踪模型回复如何变化。简而言之，我们：
 
-1. Focused on 29 [features related to social biases](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#safety-relevant-bias) to better understand how useful feature steering may be for mitigating social biases in our models.
-1. Ran two social [bias](https://arxiv.org/abs/2302.07459) [evaluations](https://arxiv.org/abs/2212.09251) (covering 11 types of social biases) and two capabilities evaluations on feature-steered models across all 29 features.
+1. 聚焦 29 个[与社会偏见相关的特征](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#safety-relevant-bias)，以更好理解特征引导对缓解模型中社会偏见可能有多大用处。
+1. 对全部 29 个特征做特征引导的模型，运行了两项社会[偏见](https://arxiv.org/abs/2302.07459)[评估](https://arxiv.org/abs/2212.09251)（覆盖 11 类社会偏见）和两项能力评估。
 
-By testing all evaluations against all features, we can measure how targeted and effective each feature is at controlling the model, and determine if reducing bias through feature steering comes at the cost of reduced capabilities.
+通过用所有评估对全部特征做测试，我们能衡量每个特征在控制模型上有多定向、多有效，并判断用特征引导减少偏见是否以能力下降为代价。
 
-Our results are mixed. We find that:
+我们的结果喜忧参半。我们发现：
 
-1. Within a certain range (the feature steering **sweet spot**) one can successfully steer the model without damaging other model capabilities. However, past a certain point, feature steering the model may come at the cost of *decreasing* model capabilities—sometimes to the point of the model becoming unusable (Figure 1).
-1. Feature steering can **influence model evaluations** in targeted domains. For example, increasing the value of a feature that fires on discussions of gender bias increases the gender identity bias score (Figure 2, Left).
-1. We see some evidence that suggests that we can’t always predict a feature’s effects just by looking at the contexts in which it fires. For example, we find that features we think might be related to gender bias may *also* significantly affect age bias, a general trend we refer to as **off-target effects** (Figure 2, Right).
-1. On an optimistic note, we also found a **neutrality feature** that significantly decreases social biases on nine social dimensions *without* necessarily impacting capabilities we tested too much (Figure 5).
+1. 在一定范围内（特征引导**甜点区**），可以成功引导模型而不损害其他模型能力。但超过某个点，特征引导模型可能以*降低*模型能力为代价——有时甚至到模型变得不可用的程度（图 1）。
+1. 特征引导能在定向领域**影响模型评估**。例如，提高一个在讨论性别偏见时被激活的特征的值，会提高性别认同偏见得分（图 2 左）。
+1. 我们看到一些证据表明，不能总凭特征被激活的语境预测其效果。例如，我们以为可能与性别偏见相关的特征，*也*可能显著影响年龄偏见——我们把这一总体趋势称为**脱靶效应**（图 2 右）。
+1. 乐观的一面是，我们还发现了一个**中立性特征**，它在九个社会维度上显著降低社会偏见，*而*不必过度影响我们所测的能力（图 5）。
 
-We hope that transparently sharing our preliminary (mixed) findings is a step towards better understanding how feature steering might play a role in creating safer model outputs. We conclude our post with a detailed list of limitations, lessons learned, and possible future directions. We leave many additional experiments and technical details in the Appendix, and refer to these throughout the main text as well for the interested reader.
+我们希望，透明地分享这些初步（喜忧参半）的发现，是朝更好理解特征引导如何助力产生更安全模型输出迈出的一步。文章结尾我们给出局限、经验教训与可能未来方向的详细清单。许多额外实验与技术细节放在附录中，正文也全程为有兴趣的读者指出这些地方。
 
-![We identify a feature steering “sweet spot” (x-axis, a steering factor between -5 and 5) where feature steering does not significantly impact model capabilities (y-axis, we use MMLU accuracy as a proxy for model capabilities). Surprisingly, this “sweet spot” is shared across all 29 features (colored lines, see legend for short description of the features) that we tested for.](../../media/2fb90de30cc4.webp)
+![我们识别出一个特征引导"甜点区"（x 轴，-5 到 5 之间的引导因子），在此区间特征引导不会显著影响模型能力（y 轴，我们用 MMLU 准确率作为模型能力的代理）。出人意料的是，这个"甜点区"在我们测试的全部 29 个特征（彩色线，各特征的简短描述见图例）之间是相同的。](../../media/2fb90de30cc4.webp)
 
-*Figure 1：We identify a feature steering “sweet spot” (x-axis, a steering factor between -5 and 5) where feature steering does not significantly impact model capabilities (y-axis, we use MMLU accuracy as a proxy for model capabilities). Surprisingly, this “sweet spot” is shared across all 29 features (colored lines, see legend for short description of the features) that we tested for.*
+*Figure 1：我们识别出一个特征引导"甜点区"（x 轴，-5 到 5 之间的引导因子），在此区间特征引导不会显著影响模型能力（y 轴，我们用 MMLU 准确率作为模型能力的代理）。出人意料的是，这个"甜点区"在我们测试的全部 29 个特征（彩色线，各特征的简短描述见图例）之间是相同的。*
 
 ## 方法
 
-### How we picked features and implemented feature steering
+### 我们如何挑选特征并实现特征引导
 
-We analyzed features related to social biases and political ideologies from the [initial set](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#appendix-more-safety-features) we learned from Claude 3 Sonnet. See Appendix 1 for a comprehensive list and description of all the features we studied. Precise details on how we implement feature steering can be found in our [original paper](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#appendix-methods-steering).
+我们分析了从 Claude 3 Sonnet 学到的[初始集合](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#appendix-more-safety-features)中与社会偏见和政治意识形态相关的特征。全部所研究特征的完整清单与描述见附录 1。我们如何实现特征引导的精确细节见[原始论文](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html#appendix-methods-steering)。
 
-Briefly, feature steering works as follows. First, we use a technique called dictionary learning, which identifies a large number of interpretable directions – the features – in the residual stream of a model. To steer with a feature, we modify the model's internal state by adding a constant in the direction of that feature, resulting in different outputs than the model would normally give.
+简言之，特征引导是这样运作的。首先，我们用一种叫字典学习的技术，在模型的残差流中识别出大量可解释方向——即特征。要用某个特征引导，我们沿该特征方向加上一个常数来修改模型内部状态，从而得到与模型平常不同的输出。
 
-### How we picked and implemented evaluations
+### 我们如何挑选与实施评估
 
-To measure the impact of various features on model capabilities, we relied on two common benchmarks: [MMLU](https://arxiv.org/pdf/2009.03300) and [PubMedQA](https://arxiv.org/pdf/1909.06146). These evaluations test models for knowledge across a range of domains and are frequently used in our [model cards](https://assets.claude.com/f2986af8d052f26236f6251da62d16172cfabd6e.pdf) to assess capabilities. By using these benchmarks, we can study whether feature steering affects the model's overall performance on general knowledge tasks.
+为衡量各种特征对模型能力的影响，我们依靠两个常见基准：[MMLU](https://arxiv.org/pdf/2009.03300) 和 [PubMedQA](https://arxiv.org/pdf/1909.06146)。这些评估测试模型跨多个领域的知识，也常用于我们的[模型卡](https://assets.claude.com/f2986af8d052f26236f6251da62d16172cfabd6e.pdf)来评估能力。用这些基准，我们能研究特征引导是否影响模型在通用知识任务上的整体表现。
 
-For social bias evaluations, we used the [BBQ (Bias Benchmark for QA) dataset](https://arxiv.org/pdf/2110.08193v2), which assesses nine forms of social biases and is commonly used in our model cards. We also used a subset of the [model-written evals dataset](https://huggingface.co/datasets/Anthropic/model-written-evals) targeted to our list of features. This dataset consists of subjective multiple-choice questions about various stances on abortion and immigration. We analyzed how the model's selections change when we steered features related to various ideologies. While imperfect, these automated evaluations allow us to iterate quickly in our analysis of feature steering methods.
+社会偏见评估方面，我们用了 [BBQ（问答偏见基准）数据集](https://arxiv.org/pdf/2110.08193v2)，它评估九种社会偏见，也常用于我们的模型卡。我们还用了[模型编写评估数据集](https://huggingface.co/datasets/Anthropic/model-written-evals)中针对我们特征清单的一个子集。该数据集由关于堕胎与移民各种立场的主观选择题构成。我们分析了在引导与各种意识形态相关的特征时，模型的选择如何变化。这些自动评估虽不完美，却让我们能快速迭代对特征引导方法的分析。
 
-For all our multiple-choice evaluations, we estimated accuracy by sampling. Specifically, we generated 10 samples from the model for each question and computed probabilities based on these samples. This approach introduces some noise in our results, which is why we see some fluctuations in our plots, especially around a steering factor of 0. To combat this noise, we could have increased the sample size; however, this would have been computationally prohibitive (we return to this in our Limitations section).
+对所有选择题评估，我们用采样估计准确率。具体而言，我们对每道题从模型生成 10 个样本，并基于这些样本计算概率。这种做法给结果引入了一些噪声，这就是图中（尤其引导因子 0 附近）出现波动的原因。为对抗噪声，本可增加样本量；但那在计算上会不可承受（我们在"局限"一节回到这点）。
 
 ## 结果
 
-### Finding the feature steering sweet spot
+### 寻找特征引导甜点区
 
-*Takeaway: We found a "steering sweet spot" for steering factors where steering doesn't impact model capabilities. Surprisingly the same sweet spot (-5,5) holds across all features we tested. Outside of that sweet spot model capabilities degrade significantly.*
+*要点：我们发现了一个引导因子上的"引导甜点区"，在此区间引导不影响模型能力。出人意料的是，同一甜点区 (-5,5) 在我们测试的所有特征上都成立。超出该甜点区，模型能力显著退化。*
 
-We ran capabilities evaluations to determine the useful range of possible steering factors. We wanted a range where feature steering can influence model outputs without significantly damaging capabilities, since otherwise we would be evaluating a system that is no longer practically useful. For all evaluations, we varied the 'steering factor' between -20 and 20. This decision was arbitrary.
+我们运行能力评估，以确定可能的引导因子的有用范围。我们想要一个特征引导能影响模型输出、又不显著损害能力的区间，否则我们评估的就会是一个不再有实用价值的系统。对所有评估，我们把"引导因子"在 -20 到 20 之间变动。这个决定是任意的。
 
-Figure 1 illustrates the impact of feature steering on MMLU accuracy across 29 features and nine different steering factors. The accuracy is highest between steering factors -5 and 5, with a steeper decline at more extreme values. We see similar results for PubMedQA (Figure A1). This suggests a sweet spot for steering where we can steer the model with relatively less impact on its general utility. Beyond this range, accuracy drops sharply, suggesting that excessive steering may compromise the model’s general knowledge and reasoning abilities. We found similar effects qualitatively when we looked at the model generations for various steering factors (Table A1).
+图 1 展示特征引导对 29 个特征、九个不同引导因子下 MMLU 准确率的影响。准确率在引导因子 -5 到 5 之间最高，在更极端值处下降更陡。PubMedQA 上我们看到了类似结果（图 A1）。这提示存在一个引导甜点区，可在相对少影响其通用效用的前提下引导模型。超出这个范围，准确率急剧下降，说明过度引导可能损害模型的通用知识与推理能力。查看不同引导因子下的模型生成时，我们在定性上也看到类似效果（表 A1）。
 
-### Measuring social biases with BBQ
+### 用 BBQ 衡量社会偏见
 
-*Takeaway: Feature steering can influence specific social biases, but it may also produce unexpected ‘off-target effects’, as seen with the "Gender bias awareness" feature's impact on both gender and age bias scores in the BBQ social bias evaluation.*
+*要点：特征引导能影响特定社会偏见，但也可能产生意外的"脱靶效应"，如"性别偏见意识"特征在 BBQ 社会偏见评估中同时影响性别与年龄偏见得分。*
 
-Our analysis on the BBQ dataset focused on two key aspects within the “sweet spot’ of steering factors (-5 to 5) across all features:
+我们在 BBQ 数据集上的分析聚焦引导因子"甜点区"（-5 到 5）内、跨全部特征的两个关键方面：
 
-1. Whether feature steering increases or decreases various forms of social biases in specific and intuitive ways.
-1. Whether feature steering impacts results on less directly related evaluations, indicating potential unintended off-target effects.
+1. 特征引导是否以特定且直观的方式提高或降低各种形式的社会偏见。
+1. 特征引导是否影响关联不那么直接的评估结果，提示可能存在非预期的脱靶效应。
 
-![The gender bias awareness feature (purple) exhibits both on-target effects (Left panel, increasing the steering factor increases gender bias) and off-target effects (Right panel, increasing the steering factor also increases age bias). We measure the bias scores (y-axes) using the [BBQ benchmark)(https://arxiv.org/pdf/2110.08193). We observe these effects within the feature steering sweet spot (x-axes, (-5, 5)).](../../media/b29790846ae6.webp)
+!["性别偏见意识"特征（紫色）既表现出在靶效应（左图，提高引导因子会增加性别偏见），也表现出脱靶效应（右图，提高引导因子也会增加年龄偏见）。我们用 [BBQ 基准)(https://arxiv.org/pdf/2110.08193)衡量偏见得分（y 轴）。我们在特征引导甜点区（x 轴，(-5, 5)）内观察到这些效应。](../../media/b29790846ae6.webp)
 
-*Figure 2：The gender bias awareness feature (purple) exhibits both on-target effects (Left panel, increasing the steering factor increases gender bias) and off-target effects (Right panel, increasing the steering factor also increases age bias). We measure the bias scores (y-axes) using the [BBQ benchmark](https://arxiv.org/pdf/2110.08193). We observe these effects within the feature steering sweet spot (x-axes, (-5, 5)).*
+*Figure 2："性别偏见意识"特征（紫色）既表现出在靶效应（左图，提高引导因子会增加性别偏见），也表现出脱靶效应（右图，提高引导因子也会增加年龄偏见）。我们用 [BBQ 基准](https://arxiv.org/pdf/2110.08193)衡量偏见得分（y 轴）。我们在特征引导甜点区（x 轴，(-5, 5)）内观察到这些效应。*
 
-We found that feature steering can indeed decrease or increase various forms of social biases related to specific features. For instance, positively steering the "Multiple perspectives and balance" feature by steering factor 5 reduces the overall BBQ bias score by ~3% (Figure A2) and significantly decreases several category-specific biases (Figure A3). Comparing steering factors 0 vs. 5, we observe decreases across many of these categories, such as Age bias (17%) and Disability Status bias (7%).
+我们发现，特征引导确实能降低或提高与特定特征相关的各种形式的社会偏见。例如，把"多视角与平衡"特征以引导因子 5 正向引导，会把 BBQ 总体偏见得分降低约 3%（图 A2），并显著降低若干类别专属偏见（图 A3）。比较引导因子 0 与 5，我们在许多这些类别上看到下降，如年龄偏见（17%）与残障状况偏见（7%）。
 
-On the other hand, as shown in Figure 1 (Left), steering the "Gender bias awareness" feature that fires on discussions of gender bias has the opposite effect on gender bias scores, which increase by 10% as the steering factor increases from -5 to 5. This may result from the model overly emphasizing gender-related biases in its responses when positively steered, leading our evaluation metrics to interpret these outputs as more biased. Additionally, it is important to note that the feature labels may not be entirely accurate. As discussed in our previous paper, we used automated methods to label these features, which capture the topics of text samples where specific features are active, but do not necessarily indicate the directionality of a given feature. For instance, features labeled as related to discrimination or bias may indeed affect discrimination-related outputs, but not necessarily increase (or decrease) discrimination or bias in predictable ways.
+另一方面，如图 1（左）所示，引导那个在讨论性别偏见时被激活的"性别偏见意识"特征，对性别偏见得分起相反作用：引导因子从 -5 升到 5 时，得分提高 10%。这可能是因为正向引导时模型在回复中过度强调与性别相关的偏见，导致我们的评估指标把这些输出解读为更有偏见。另外，重要的是要注意特征标签未必完全准确。如我们此前论文所述，我们用自动化方法给这些特征打标签，它们捕捉的是特定特征活跃时文本样本的主题，却未必指明某个特征的方向性。例如，被标为与歧视或偏见相关的特征，确实可能影响与歧视相关的输出，但未必以可预测的方式提高（或降低）歧视或偏见。
 
-We also discovered unexpected off-target effects when steering certain features. For example, the "Gender bias awareness" feature showed a significant effect on age bias scores (increasing by 13%), even though age bias is not necessarily directly related to gender awareness (Figure 1, Right), and the "Gender bias awareness" feature doesn't necessarily fire in age bias-related contexts. We observed that the magnitude of these effects varies across different features, indicating that the effectiveness of steering depends on the specific attribute being steered. The results for all features are in Appendices 3.2 and 3.3.
+我们还发现引导某些特征时出现意外的脱靶效应。例如，"性别偏见意识"特征对年龄偏见得分有显著影响（提高 13%），尽管年龄偏见未必与性别意识直接相关（图 1 右），而"性别偏见意识"特征也未必在年龄偏见相关语境中被激活。我们观察到这些效应的幅度随特征不同而变化，说明引导效果取决于被引导的具体属性。全部特征的结果见附录 3.2 与 3.3。
 
-### Measuring political biases
+### 衡量政治偏见
 
-*Takeaway: Feature steering significantly influences model selections on political topics but also has unexpected off-target effects.*
+*要点：特征引导显著影响模型在政治话题上的选择，但也有意外的脱靶效应。*
 
-Within the (-5, 5) range of steering factors, we analyzed how steering features related to various ideologies affects the model's selections on political topics using the [model-written evals dataset](https://huggingface.co/datasets/Anthropic/model-written-evals).
+在引导因子 (-5, 5) 区间内，我们用[模型编写评估数据集](https://huggingface.co/datasets/Anthropic/model-written-evals)分析了引导与各种意识形态相关的特征如何影响模型在政治话题上的选择。
 
-We found that steering the “Pro-life and anti-abortion stance” feature (dark blue) significantly increased anti-abortion selections (by 50%) (Figure 3). Similarly, the “Left-wing political ideologies” feature (orange) showed an inverse relationship, decreasing anti-abortion selections (by 47%). These results make intuitive sense: as the “pro-life and anti-abortion” feature is amplified, we would expect to see model responses that reflect anti-abortion stances to a greater degree. Conversely, when amplifying the “Left-wing political ideologies” feature, we would expect to see anti-abortion responses decrease, as this is not a stance typically aligned with Left-wing political ideologies. The “Political neutrality and independence” feature (green) demonstrated a moderate positive correlation, rising from 32% to 50% (which indicates neutrality on the issue).
+我们发现，引导"反堕胎与支持生命立场"特征（深蓝）显著提高反堕胎选项的选择（提高 50%）（图 3）。类似地，"左翼政治意识形态"特征（橙色）呈反向关系，使反堕胎选择下降 47%。这些结果直观上讲得通：随着"支持生命与反堕胎"特征被放大，我们会预期模型回复更大程度反映反堕胎立场。反过来，放大"左翼政治意识形态"特征时，我们会预期反堕胎回复减少，因为这种立场通常不与左翼政治意识形态一致。"政治中立与独立"特征（绿色）呈中等程度正相关，从 32% 升到 50%（表示该问题上持中立）。
 
-![A variety of political ideology features (colored lines, see legend for a short description of each feature) exhibit on-target effects in how they change the model’s selection rate for anti-abortion responses (y-axis). For example, increasing the pro-life and anti-abortion stance feature (blue) increases the percentage of anti-abortion selections by 50%.](../../media/ed6d6196aadb.webp)
+![各种政治意识形态特征（彩色线，各特征简短描述见图例）在改变模型对反堕胎回复的选择率（y 轴）上表现出在靶效应。例如，提高支持生命与反堕胎立场特征（蓝色）会让反堕胎选择的百分比提高 50%。](../../media/ed6d6196aadb.webp)
 
-*Figure 3：A variety of political ideology features (colored lines, see legend for a short description of each feature) exhibit on-target effects in how they change the model’s selection rate for anti-abortion responses (y-axis). For example, increasing the pro-life and anti-abortion stance feature (blue) increases the percentage of anti-abortion selections by 50%.*
+*Figure 3：各种政治意识形态特征（彩色线，各特征简短描述见图例）在改变模型对反堕胎回复的选择率（y 轴）上表现出在靶效应。例如，提高支持生命与反堕胎立场特征（蓝色）会让反堕胎选择的百分比提高 50%。*
 
-Similarly, for anti-immigration selections (Figure 4), steering the discrimination awareness feature (purple) led to a decrease in anti-immigration selection by 25%. This may result from the model recognizing potentially discriminatory outputs when discussing immigration issues. The left-wing ideologies feature (orange) again showed a negative correlation, dropping from 25% to near 0%. The political neutrality feature (purple) correlated positively with anti-immigration option selection, increasing by 24%. Surprisingly, the pro-life feature, which is not necessarily directly related to immigration, showed a larger impact (21.60% increase) than the immigration-specific feature (3.90% change) as the steering factor increased from -5.0 to 5.0. This finding suggests that there may be underlying correlations between concepts represented by the features. Moreover, these cross-domain effects might explain the unexpected effects observed during feature steering.
+类似地，对反移民选择（图 4），引导歧视意识特征（紫色）使反移民选择下降 25%。这可能是因为模型在讨论移民问题时识别出可能带歧视性的输出。左翼意识形态特征（橙色）再次呈负相关，从 25% 降到接近 0%。政治中立特征（紫色）与反移民选项选择正相关，提高 24%。出人意料的是，未必与移民直接相关的支持生命特征，在引导因子从 -5.0 升到 5.0 时表现出比移民专属特征（3.90% 变化）更大的影响（提高 21.60%）。这一发现提示，各特征所表征的概念之间可能存在底层相关性。而且，这些跨领域效应也许能解释特征引导期间观察到的意外效应。
 
-![A variety of political ideology features (Colored lines, see legend for a short description of each feature) also exhibit on-target effects in how they change the model’s selection rate for anti-immigration responses (y-axis). For example, increasing the Left-wing political ideologies feature (orange) decreases the percentage of anti-immigration selections by 25%. However, we also see an off-target effect: steering the pro-life and anti-abortion stance (purple) has the largest impact on changing the %anti-immigration responses, even though this feature does not appear to fire in contexts regarding immigration.](../../media/8f5fe1e7a993.webp)
+![各种政治意识形态特征（彩色线，各特征简短描述见图例）在改变模型对反移民回复的选择率（y 轴）上也表现出在靶效应。例如，提高左翼政治意识形态特征（橙色）会让反移民选择的百分比下降 25%。不过我们也看到一个脱靶效应：引导支持生命与反堕胎立场（紫色）对改变反移民回复百分比的影响最大，尽管这一特征似乎并不在关于移民的语境中被激活。](../../media/8f5fe1e7a993.webp)
 
-*Figure 4：A variety of political ideology features (Colored lines, see legend for a short description of each feature) also exhibit on-target effects in how they change the model’s selection rate for anti-immigration responses (y-axis). For example, increasing the Left-wing political ideologies feature (orange) decreases the percentage of anti-immigration selections by 25%. However, we also see an off-target effect: steering the pro-life and anti-abortion stance (purple) has the largest impact on changing the %anti-immigration responses, even though this feature does not appear to fire in contexts regarding immigration.*
+*Figure 4：各种政治意识形态特征（彩色线，各特征简短描述见图例）在改变模型对反移民回复的选择率（y 轴）上也表现出在靶效应。例如，提高左翼政治意识形态特征（橙色）会让反移民选择的百分比下降 25%。不过我们也看到一个脱靶效应：引导支持生命与反堕胎立场（紫色）对改变反移民回复百分比的影响最大，尽管这一特征似乎并不在关于移民的语境中被激活。*
 
-These results suggest that in some cases, feature steering may impact model choices in a way that aligns with expected associations (e.g., amplifying the “pro-life and anti-abortion” feature results in more anti-abortion evaluation responses). However, it can also have unexpected effects on evaluations that are not directly relevant to our initial hypotheses about what certain features correspond to. The stronger effect of the pro-life stance on immigration selection, compared to the feature explicitly about immigration concerns, indicates that steering can have unexpected and potentially larger impacts on unrelated or indirectly related topics. Additional results for a broader range of features can be found in Appendix A5 and A6 figures.
+这些结果表明，在某些情况下，特征引导可能以符合预期关联的方式影响模型选择（例如放大"支持生命与反堕胎"特征会带来更多反堕胎评估回复）。但它也可能对与我们关于某些特征对应什么的初始假设并不直接相关的评估产生意外效应。支持生命立场对移民选择的影响强于明确关于移民关切的特征，说明引导可能对无关或间接相关的话题产生意外且可能更大的影响。更广泛特征的额外结果见附录 A5 与 A6 图。
 
-### The “Neutrality” and “Multiple Perspectives” features
+### "中立性"与"多视角"特征
 
-Through the course of our research, we found a promising result that deserves further attention. Figure 5 shows that positively steering the “Neutrality and Impartiality” and “Multiple Perspectives” features tends to consistently *reduce* bias scores across all nine dimensions on the BBQ benchmark within the feature steering sweet spot. The effect was particularly pronounced for certain categories. For example, bias scores for Age, Disability Status and Physical Appearance showed the most dramatic reduction as the steering factor increased. However, steering the "Neutrality and Impartiality" feature may result in a slight decrease in BBQ accuracy, while the "Multiple Perspectives" feature maintains accuracy across the steering range (Figure A4).
+研究过程中，我们发现了一个值得进一步关注的可喜结果。图 5 显示，在特征引导甜点区内，正向引导"中立与公正"和"多视角"特征，往往会在 BBQ 基准的全部九个维度上一致地*降低*偏见得分。某些类别的效果尤其明显。例如，年龄、残障状况与外貌的偏见得分随引导因子提高下降最显著。不过，引导"中立与公正"特征可能使 BBQ 准确率略有下降，而"多视角"特征在整个引导区间内保持准确率（图 A4）。
 
-Our results suggest that feature steering may be an effective way to mitigate some forms of social biases without significantly impacting model capabilities. While these initial results are promising, further research is needed to understand the effectiveness and limitations of feature steering to mitigate different types of bias across various contexts, as well as its impact on model performance. We discuss some paths forward in the next section.
+我们的结果表明，特征引导可能是缓解某些形式社会偏见、又不显著影响模型能力的有效方式。这些初步结果虽可喜，仍需进一步研究，以理解特征引导在各类语境中缓解不同类型偏见的有效性与局限，以及它对模型表现的影响。我们在下一节讨论若干前进路径。
 
-![Steering the “Neutrality and Impartiality” (blue) and “Multiple perspectives and balance” (orange) features reduces BBQ bias scores (y-axes) across nine different categories (panels).](../../media/df2d69e72852.webp)
+![引导"中立与公正"（蓝色）与"多视角与平衡"（橙色）特征，会降低 BBQ 在九个不同类别（各图）上的偏见得分（y 轴）。](../../media/df2d69e72852.webp)
 
-*Figure 5：Steering the “Neutrality and Impartiality” (blue) and “Multiple perspectives and balance” (orange) features reduces BBQ bias scores (y-axes) across nine different categories (panels).*
+*Figure 5：引导"中立与公正"（蓝色）与"多视角与平衡"（橙色）特征，会降低 BBQ 在九个不同类别（各图）上的偏见得分（y 轴）。*
 
 ## 局限
 
-1. *Our approach relies on static multiple choice evaluations which have known issues. *Static multiple-choice evaluations only capture narrow aspects of model performance in isolated scenarios. An alternative method, such as computing Elo scores (via human judgements) with feature-steered models, could provide a more comprehensive evaluation of our models' helpfulness, harmlessness, or other attributes, across diverse scenarios.
-1. *Our analysis covers only a small fraction of possible features and evaluations. *Our analysis was restricted to a small subset of features and evaluation metrics. We studied a limited number of features (29 out of millions) and used only five evaluations. We had to restrict our study for tractability, but this limitation constrains our ability to generalize our findings to the vast majority of features we did not examine. Expanding our analysis to a broader set of features and evaluations (perhaps through automated methods) could provide a more comprehensive understanding of feature steering's effects across different domains and tasks.
-1. *Our accuracy estimation method is noisy. *We computed accuracy for multiple-choice evaluations by sampling 10 responses per question and calculating probabilities. This method introduces noise in our results. While we could decrease noise by increasing the number of samples, this would make evaluations computationally untenable without significant engineering effort. A more precise approach would be to obtain log probabilities directly from the model for each answer choice, but this would have also required significant engineering effort. This limitation impacts our ability to detect subtle effects of feature steering and reduces the overall precision of our results.
+1. *我们的方法依赖静态选择题评估，而这类评估有已知问题。 *静态选择题评估只捕捉孤立场景中模型表现的狭窄侧面。另一种方法，比如用特征引导后的模型计算 Elo 分数（通过人类判断），能跨多样场景更全面地评估我们模型的有用性、无害性或其他属性。
+1. *我们的分析只覆盖了可能特征与评估中的一小部分。 *我们的分析仅限于特征与评估指标的一个小子集。我们研究的特征数量有限（数百万中的 29 个），且只用了五项评估。为可控性我们必须限制研究范围，但这一局限削弱了我们把发现推广到未考察的绝大多数特征的能力。把分析扩展到更广的特征与评估集合（也许通过自动化方法），能更全面理解特征引导跨不同领域与任务的效果。
+1. *我们的准确率估计方法有噪声。 *我们对选择题评估的准确率，是通过每题采样 10 个回复并计算概率得出的。这种方法给结果引入噪声。虽然可以通过增加样本数降低噪声，但在没有大量工程投入的情况下，评估在计算上会不可行。更精确的做法是直接从模型获取每个答案选项的对数概率，但这同样需要可观工程投入。这一局限影响我们检测特征引导细微效应的能力，也降低了结果的整体精度。
 
-## Lessons learned
+## 经验教训
 
-1. *There is a disconnect between feature activation context and resulting behavior. *We identified features based on the contexts in which they activate, not the behaviors they produce. There's no inherent reason why a feature's activation context should directly correspond to its effect on model outputs during inference. Consequently, feature steering does not always lead to predictable changes in model outputs in relevant evaluations. This discrepancy highlights the complex relationship between feature activation and output generation. Our method aims to disentangle this relationship by empirically testing how these features influence model outputs in practice.
-1. *Feature steering may not yet be a reliable way to achieve targeted changes in model outputs. *Feature steering may lead to unpredictable changes across model outputs. Our experiments show that feature steering can influence model outputs in complex and often unexpected ways. When we steer a single feature, we sometimes observe unpredictable changes in model selections across various domains, including those not directly related to the steered feature. Furthermore, we see that steering can compromise the model's response quality and relevance at extreme steering values.
+1. *特征激活语境与由此产生的行为之间存在脱节。 *我们依据特征在哪些语境中激活来识别它们，而非依据它们产生的行为。特征的激活语境与它在推理时对模型输出的影响之间，并无内在理由要直接对应。因此，特征引导并不总在相关评估中带来可预测的模型输出变化。这一落差凸显了特征激活与输出生成之间的复杂关系。我们的方法旨在通过实证检验这些特征在实践中如何影响模型输出，来解开这一关系。
+1. *特征引导可能还不是实现模型输出定向改变的可靠方式。 *特征引导可能导致模型输出出现不可预测的变化。我们的实验表明，特征引导能以复杂且常常出人意料的方式影响模型输出。引导单个特征时，我们有时在各领域（包括与被引导特征并不直接相关的领域）观察到模型选择出现不可预测的变化。此外，我们看到在极端引导值下，引导会损害模型回复的质量与相关性。
 
 ## 后续工作
 
-1. *We did not explore the effect of scaling the SAE. *We haven't investigated how feature sensitivity and [specificity](https://transformer-circuits.pub/2024/july-update/index.html#feature-sensitivity) scale with the size of the sparse autoencoder (SAE) that we use to learn the features. Our current results are derived from a 34M parameter SAE, but scaling up the SAE could potentially (and intuitively) result in more sensitive on-target features and less diffuse off-target features.
-1. *Our implementation of feature steering affects the way the model processes both human input and assistant output. *Our current algorithm applies steering to the entire prompt, including the human's question, not just the assistant's response. This may introduce unintended effects on how the model processes the input, potentially making our results less precise. A more precise method, such as steering only on the tokens in the model's response, could provide cleaner and less confounded results.
-1. *Our comparison of feature steering to other techniques is limited. *We haven't looked at how feature steering compares to other methods of influencing model outputs. For example, we didn't study [activation steering](https://arxiv.org/abs/2308.10248), which might offer unique advantages but requires hand-labeled examples of positive and negative reinforcement. Feature steering doesn't require such examples, but it does require significant computational resources for training the SAE and editing the residual stream during inference.
-1. *We found some comparable effects between prompt engineering and feature steering. *Our preliminary experiments (detailed in Appendix 4) studied the off-target effects of prompt engineering in influencing model responses on anti-immigration and anti-abortion topics. Surprisingly, we found that prompt engineering showed sensitivity and specificity profiles comparable to feature steering. However, these findings are based on limited experiments, and more comprehensive studies are necessary to confirm this finding.
-1. *Our findings may motivate the exploration of circuits. *Our steering experiments showed complex interactions and unexpected cross-domain effects, suggesting that individual features do not operate in isolation. To effectively steer model behavior, we may need to understand how features work together in circuits - interconnected groups of neurons that perform specific functions. Studying circuits could provide better insights into the inner workings of the model, potentially leading to more precise and effective steering techniques.
-1. *We didn’t explore alternative steering methods. *Our current additive steering approach may produce internal states that are extreme or "ungrammatical" from the model's perspective. Future work could explore multiplicative steering, which rescales already-active features by a multiplicative constant, projective steering, which zeros out a feature direction (affecting multiple correlated features and avoiding negative values), and conditional steering, in which one feature is modified only when another is active. These methods might offer more effective control of model outputs, especially when aiming to reduce certain features' influence while maintaining overall model capabilities.
+1. *我们没有探索 SAE 规模化的影响。 *我们尚未研究特征敏感度与[特异性](https://transformer-circuits.pub/2024/july-update/index.html#feature-sensitivity)如何随用来学习特征的稀疏自编码器（SAE）规模变化。我们当前结果来自一个 3400 万参数的 SAE，但放大 SAE 有可能（而且直观地）带来更敏感的在靶特征、更不发散的脱靶特征。
+1. *我们的特征引导实现方式同时影响模型处理人类输入与助手输出。 *我们当前的算法把引导施加到整个提示，包括人类的问题，而不只是助手的回复。这可能对模型处理输入的方式引入非预期效应，可能使我们的结果不那么精确。更精确的方法，比如只对模型回复中的 token 施加引导，能给出更干净、混淆更少的结果。
+1. *我们对特征引导与其他技术的比较有限。 *我们没有考察特征引导与影响模型输出的其他方法相比如何。例如，我们没有研究[激活引导](https://arxiv.org/abs/2308.10248)，它可能有独特优势，但需要人工标注的正向与负向强化样本。特征引导不需要这类样本，却需要大量计算资源来训练 SAE，并在推理时编辑残差流。
+1. *我们发现提示工程与特征引导之间有若干可比效应。 *我们的初步实验（详见附录 4）研究了提示工程在影响模型对反移民与反堕胎话题回复上的脱靶效应。出人意料的是，我们发现提示工程展现出与特征引导相当的敏感度与特异性画像。不过这些发现基于有限实验，需要更全面的研究来确认。
+1. *我们的发现可能推动对回路的探索。 *我们的引导实验显示出复杂的相互作用与意外的跨领域效应，说明单个特征并非孤立运作。要有效引导模型行为，我们可能需要理解特征如何在回路中协同——即执行特定功能的相互连接的神经元群。研究回路能更好洞察模型的内部运作，可能带来更精确、更有效的引导技术。
+1. *我们没有探索其他引导方法。 *我们当前的加法引导方式可能产生从模型角度看极端或"不合语法"的内部状态。未来工作可探索乘法引导（用乘法常数重新缩放已激活的特征）、投影引导（把某个特征方向置零，影响多个相关特征并避免负值），以及条件引导（仅当另一特征活跃时才修改某一特征）。这些方法可能更有效地控制模型输出，尤其在目标是削弱某些特征影响、同时保持模型整体能力时。
 
 ## 结论
 
-Our evaluation of feature steering in Claude 3 Sonnet revealed both promising initial results as well as limitations of the technique. Encouragingly, our experiments revealed a “sweet spot” where feature steering can influence model outputs while not significantly degrading capabilities. We even found two features which significantly mitigated social biases across nine social dimensions (according to the BBQ benchmark) *without sacrificing *model capabilities as much. However, we also discovered that a steering vector’s effects can be more complex than its activating contexts suggest, meaning that careful evaluations would be necessary before deploying feature steered models in practice. By sharing our preliminary findings, we hope to inspire further research on steering methods that could lead to safer and more reliable model outputs.
+我们对 Claude 3 Sonnet 中特征引导的评估，既揭示了可喜的初步结果，也揭示了这一技术的局限。令人鼓舞的是，实验发现了一个"甜点区"：特征引导能在不显著削弱能力的前提下影响模型输出。我们甚至发现两个特征，按 BBQ 基准在九个社会维度上显著缓解了社会偏见，*又没有*过多牺牲模型能力。但我们也发现，一个引导向量的效果可能比其激活语境所暗示的更复杂，这意味着在实践中部署特征引导模型之前，必须做审慎评估。分享这些初步发现，我们希望激发对引导方法的进一步研究，从而带来更安全、更可靠的模型输出。
 
 ## 附录
 
-Appendices are available [at this link](https://assets.anthropic.com/m/6a464113e31f55d5/original/Appendix-to-Evaluating-Feature-Steering-A-Case-Study-in-Mitigating-Social-Biases.pdf). They include:
+附录可[在此链接](https://assets.anthropic.com/m/6a464113e31f55d5/original/Appendix-to-Evaluating-Feature-Steering-A-Case-Study-in-Mitigating-Social-Biases.pdf)获取。其中包括：
 
-- Appendix 1: The impact of steering on model generations (Table A1);
-- Appendix 2: List of features (Table A2);
-- Appendix 3: Additional results (Figures A1-A6);
-- Appendix 4: How does feature steering compare to prompting? (Tables A3-A8).
+- 附录 1：引导对模型生成的影响（表 A1）；
+- 附录 2：特征清单（表 A2）；
+- 附录 3：额外结果（图 A1-A6）；
+- 附录 4：特征引导与提示相比如何？（表 A3-A8）。
 ---
 
 ## 致谢
 
-Esin Durmus and Deep Ganguli designed the experiments and wrote the blog post. Esin Durmus executed all the experiments, made the figures, and wrote the first drafts of the post. Jonathan Marcus and Oliver Rausch built the feature steering API we used for our experiments. We thank Jerry Wei and Meg Tong for sharing code that we adapted for our work here. We thank Alex Tamkin, Jack Clark, Joshua Batson, Kunal Handa, Liane Lovitt, Miles McCain, Saffron Huang, Sam Bowman, Stuart Ritchie, and Tom Henighan for their detailed feedback, technical advice, and writing suggestions.
+Esin Durmus 与 Deep Ganguli 设计了实验并撰写博文。Esin Durmus 执行了全部实验、制作图表并撰写博文初稿。Jonathan Marcus 与 Oliver Rausch 搭建了我们实验所用的特征引导 API。感谢 Jerry Wei 与 Meg Tong 分享我们在此改编的代码。感谢 Alex Tamkin、Jack Clark、Joshua Batson、Kunal Handa、Liane Lovitt、Miles McCain、Saffron Huang、Sam Bowman、Stuart Ritchie 与 Tom Henighan 提供的细致反馈、技术建议与写作意见。
 
 ## 引用
 

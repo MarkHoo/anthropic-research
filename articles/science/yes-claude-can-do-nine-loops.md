@@ -1,5 +1,5 @@
 ---
-title: "Yes, Claude can do Nine Loops"
+title: "是的，Claude 能算到九圈"
 lang: zh
 source: "https://www.anthropic.com/research/yes-claude-can-do-nine-loops"
 published: 2026-09-25
@@ -8,132 +8,132 @@ categories: ["science"]
 tags: ["Discovery", "Reasoning", "Benchmarks", "Research programs"]
 ---
 
-# Yes, Claude can do Nine Loops
+# 是的，Claude 能算到九圈
 
 > 发布时间：2026-09-25 ｜ 分类：科学
 
-**摘要：** Guest writer and physicist Matt von Hippel shares what happened when he issued a challenge to AI companies to solve a problem in his former subfield of theoretical physics.
+**摘要：** 客座作者、物理学家 Matt von Hippel 讲述了他向 AI 公司发起挑战、要求解决其原研究领域一个难题后发生的事。
 
 > 原文：[https://www.anthropic.com/research/yes-claude-can-do-nine-loops](https://www.anthropic.com/research/yes-claude-can-do-nine-loops)
 
-*In this guest post, physicist and science writer Matt von Hippel shares what happened when he issued a challenge to AI companies regarding a problem in his former subfield of theoretical physics.
+*在这篇客座文章中，物理学家兼科学作家 Matt von Hippel 讲述了他就自己原研究领域的难题向 AI 公司发起挑战后发生的事。
 *
 
 ![Illustration of nine-loops](../../media/f6d5208cd35e.webp)
 
-It’s not often that you issue a challenge, only to see it beaten a month later. But we’re living in unusual times.
+发起一个挑战，一个月后就被攻破，这种事并不常见。但我们正身处不寻常的时代。
 
-Let me introduce myself: I’m Matt von Hippel. I used to be a theoretical physicist; these days I’m a science writer. Throughout, I’ve been a blogger, writing weekly at [4gravitons.com](https://4gravitons.com/) about physics and the people who do it.
+请允许我自我介绍：我是 Matt von Hippel，曾做过理论物理学家，如今是科学作家。自始至终我都在写博客，每周在 [4gravitons.com](https://4gravitons.com/) 上写物理和做物理的人。
 
-More and more, blogging about physics has meant blogging about AI. That’s a problem, because I’m definitely not an AI expert. I’ve [dabbled](https://arxiv.org/abs/2502.05121) in it, sure. I probably know more than your grandma. But I mostly have to step back and trust the experts. And frustratingly, the experts disagree! I’ve heard from smart, well-informed people who are confident that AI is a few years away from superintelligence, and that superintelligence will be capable of truly terrifying things. And I’ve heard from smart, well-informed people who are equally confident that LLM-based AI is close to a ceiling, that models like Claude won’t even be able to do impressive work in physics, let alone conquer the world.
+越来越多地，写物理博客意味着写 AI 博客。这有点麻烦，因为我肯定不是 AI 专家。我确实[浅尝过](https://arxiv.org/abs/2502.05121)，大概比你奶奶懂得多。但多数时候我得退一步，信任专家。而恼人的是，专家们意见不一！我听过聪明又见多识广的人确信 AI 距离超级智能只有几年，而超级智能将能做出真正可怕的事；也听过同样聪明、同样见多识广的人同样确信基于大语言模型的 AI 已接近天花板，像 Claude 这样的模型连在物理上做出令人印象深刻的工作都做不到，更别提征服世界。
 
-I’ve been reluctant to make my own predictions. Before forming an opinion, I wanted to see an LLM make progress on something familiar, something I knew was hard to do because I’d tried to do something similar myself.
+我一直不愿自己做预测。在形成看法之前，我想先看到一个大模型在我熟悉的事情上取得进展——我之所以知道这很难，是因为我自己试过类似的事。
 
-In addition to that, I wanted to see an LLM do something that I expected to be *computationally* hard. LLMs have made impressive strides in math, certainly, and [this month alone](https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/) has likely changed many people's minds. But progress in math comes from new ideas, and ideas are mysterious things: one never quite knows how hard they are to find until they’re found. Computation felt more solid. I wanted to see an LLM tackle a challenge that seemed out of reach not because researchers didn’t know how to do it in principle, but because doing it seemed like the kind of thing that would take more computers and time than the researchers reasonably had access to. I wanted to see if those researchers were wrong: if a smarter, artificial researcher could use the same computers, and solve the problem anyway.
+除此之外，我还想看大模型做一件我预期在*计算上*很难的事。诚然，大模型在数学上进步惊人，光[这一个月](https://www.quantamagazine.org/ai-has-solved-one-of-maths-1-million-millennium-prize-problems-20260908/)就可能改变了不少人的看法。但数学上的进展来自新想法，而想法是神秘的东西：在找到之前，你永远不太清楚找到它有多难。计算则显得更扎实。我想看大模型迎战一个看似遥不可及的挑战——不是因为研究者原则上不知道怎么做，而是因为做起来像是需要比研究者合理拥有的更多算力和时间。我想看看这些研究者是不是错了：一个更聪明的人工智能研究者能否用同样的计算机，照样把问题解出来。
 
-So, I issued [a challenge](https://4gravitons.com/2026/08/07/it-only-counts-when-ai-gets-to-my-field/):
+于是，我[发起了一个挑战](https://4gravitons.com/2026/08/07/it-only-counts-when-ai-gets-to-my-field/)：
 
-> “If AI companies want to impress people like me (or scare us, for that matter), then they need to tackle my old field. Show that an AI can take the kinds of computer resources an academic has access to, and solve one of the scattering amplitudes field’s big outstanding problems. Show that a computational limit everyone expected to be a problem doesn’t actually matter. Give us N=8 supergravity to seven loops, or N=4 super Yang-Mills to nine loops.”
+> "如果 AI 公司想让我这样的人刮目相看（或者干脆吓到我们），那就得啃下我的老本行。证明 AI 能用一名学者拿得到的那种计算资源，解决散射振幅领域一个悬而未决的大问题。证明一个人人以为会构成障碍的计算极限其实无所谓。给我们 N=8 超引力到七圈，或者 N=4 超杨-米尔斯到九圈。"
 
-In short: can AI solve a frontier problem in my former subfield of theoretical particle physics? And can it do it on a budget?
+简言之：AI 能不能解决我原先研究的理论粒子物理子领域里的前沿问题？而且能不能在预算内解决？
 
 ## 挑战
 
-My old field is a branch of theoretical particle physics called amplitudeology. When other particle physicists predict new particles, they make sure they can do the calculations to test those predictions. They compute formulas called scattering amplitudes, which let physicists use the momenta and energies of subatomic particles to calculate how likely they are to react in particular ways. If physicists can make more accurate predictions for these reactions, they can check whether results from experiments like the Large Hadron Collider match those predictions. A mismatch could be evidence for a new theory, one that could explain some of physics’ big lingering mysteries, like the nature of dark matter, or the balance between matter and antimatter in the universe.
+我的老本行是理论粒子物理的一个分支，叫振幅学。别的粒子物理学家预言新粒子时，会确保自己能算出检验预言所需的量。他们计算一种叫散射振幅的公式，让物理学家能用亚原子粒子的动量和能量算出它们以特定方式发生反应的概率。如果物理学家能对这类反应做出更精确的预言，就能检验大型强子对撞机等实验的结果是否与预言吻合。一旦不吻合，就可能是新理论的证据，而新理论或许能解释物理学一些悬而未决的大谜团，比如暗物质的本质，或宇宙中物质与反物质的平衡。
 
-These scattering amplitude formulas are hard to compute, so hard that physicists almost always use approximations. They do partial calculations, cut off at a specific number of “loops,” a measure of how complicated interactions between particles are allowed to get. The more “loops” they include in their calculations, the closer they get to the real answer, and the harder, computationally, the calculation is to do.
+这些散射振幅公式极难计算，难到物理学家几乎总要用近似。他们做部分计算，在特定的"圈"数处截断——圈数是衡量粒子间相互作用允许复杂到什么程度的指标。计算里纳入的"圈"越多，就越接近真实答案，计算本身在计算上也越难。
 
-In practice, most scattering amplitude formulas have only been calculated to two loops. A few have three. [The most precise prediction in particle physics you might have heard of used five](https://en.wikipedia.org/wiki/Anomalous_magnetic_dipole_moment#Electron).
+实际上，多数散射振幅公式只算到两圈，少数算到三圈。[你可能听说过的粒子物理最精确预言用了五圈](https://en.wikipedia.org/wiki/Anomalous_magnetic_dipole_moment#Electron)。
 
-Amplitudeologists want to do better. They develop experimental new techniques, and test them on special “toy model” theories. By trying the technique with a toy model where the calculation is easier, rather than the more challenging particles of the real world, amplitudeologists can stress-test the new methods and see how far they can go.
+振幅学家想做得更好。他们开发实验性的新技术，并在特殊的"玩具模型"理论上检验。先在计算更容易的玩具模型上试手法，而不是直接对付真实世界中更棘手的粒子，振幅学家就能给新方法做压力测试，看它能走多远。
 
-I posted challenges for two of those toy models. The one the folks at Anthropic chose to tackle was to go up to nine loops with a particular toy model theory, called N=4 super Yang-Mills.
+我为其中两个玩具模型发布了挑战。Anthropic 的人选择攻坚的，是把一个叫 N=4 超杨-米尔斯的特定玩具模型理论推到九圈。
 
-“Yang-Mills” is a technical name for a type of theory that explains most of the world around us. Three of the four fundamental forces of nature: electromagnetism, the strong nuclear force that holds the nuclei of atoms together, and the weak nuclear force that causes radioactive decay in things like bananas, are all Yang-Mills theories.
+"杨-米尔斯"是一类理论的技术名称，它解释了我们周围世界的大部分。自然界四种基本力中的三种——电磁力、把原子核束缚在一起的强核力、以及导致香蕉之类物体放射性衰变的弱核力——都是杨-米尔斯理论。
 
-The “N=4 super” comes from supersymmetry. Physicists have speculated that each particle has a “supersymmetric partner,” a particle with the same charge, but of a different type, matching matter particles like electrons to force particles like photons. At one time they were optimistic these particles could explain dark matter, via undiscovered partners of more familiar particles. Those speculations used “N=1” supersymmetry. In “N=4,” each particle has *four* supersymmetric partners, not just one.
+"N=4 超"来自超对称。物理学家曾推测每种粒子都有一个"超对称伙伴"：电荷相同但类型不同的粒子，把电子这样的物质粒子对应到光子这样的力粒子。他们一度乐观地认为这些粒子能解释暗物质，靠的是更熟悉粒子的尚未发现的伙伴。那些推测用的是"N=1"超对称。而在"N=4"里，每种粒子有*四个*超对称伙伴，而不只是一个。
 
-That surfeit of particles makes the theory very unrealistic. N=4 super Yang-Mills isn’t used as an explanation for dark matter, [or for anything in the real world](https://arstechnica.com/science/2013/05/earning-a-phd-by-studying-a-theory-that-we-know-is-wrong/). Instead, amplitudeologists use it to hone their techniques, because N=4 is paradoxically easier to calculate with. The delicate balance between the different particles means only certain combinations of variables are needed, streamlining calculations.
+粒子如此过剩，使这个理论非常不真实。N=4 超杨-米尔斯不被用来解释暗物质，[也不用来解释真实世界中的任何东西](https://arstechnica.com/science/2013/05/earning-a-phd-by-studying-a-theory-that-we-know-is-wrong/)。相反，振幅学家用它来磨炼手法，因为 N=4 反倒是更容易计算的。不同粒子之间的微妙平衡意味着只需要某些变量组合，从而简化了计算。
 
-I got my PhD helping to calculate a three-loop amplitude, and got to see seven loops before I started losing steam. Lance Dixon, a professor at the SLAC National Accelerator Laboratory, was one of the folks who worked on this from the beginning, and a few years back managed [eight loops](https://arxiv.org/abs/2308.08199).
+我读博士时参与计算了一个三圈振幅，并在开始力不从心之前见识到了七圈。SLAC 国家加速器实验室的教授 Lance Dixon 是最早从事这项工作的人之一，几年前做到了[八圈](https://arxiv.org/abs/2308.08199)。
 
-These calculations were done with an experimental technique called a bootstrap, which ended up bizarrely well-suited for use of AI. To bootstrap an amplitude, you don’t have to take into account every possible particle interaction. You just need to know roughly what the answer ought to look like, keeping track of every possibility in computer files in a specialized alphabet. Then you start checking everything you know: predictions from other calculation techniques, rules the answer has to obey, links to related problems where the answer was easier to find. It’s a bit like Sudoku, where you begin with a grid with all possible numbers, then cross them out as you go. In the end, you’re hoping to find that only one possibility satisfies all the checks, while having enough checks left over to make sure you didn’t make a mistake.
+这些计算用的是一种叫自举（bootstrap）的实验性技术，结果它出奇地适合 AI 使用。要自举出振幅，你不必考虑每一种可能的粒子相互作用，只需大致知道答案该长什么样，用一套专门的字母表把各种可能性记在计算机文件里。然后你开始核对已知的一切：其他计算技术给出的预言、答案必须服从的规则、与答案更容易找到的相关问题的联系。有点像数独：先拿到一个填满所有可能数字的网格，再逐个划掉。最后你希望发现只有一种可能满足所有检验，同时还剩足够多的检验来确保自己没犯错。
 
-That meant that Lance was already well set up to check if someone had handed him the next amplitude formula, with nine loops. It would be an interesting answer, not just as a validation of the bootstrap technique, but as a rare example of an amplitude with that many loops of complexity, an answer that could be worth studying in its own right.
+这意味着 Lance 早已做好了准备，可以去检验别人递给他的下一个振幅公式——九圈的那个。这会是个有意思的答案，不仅是对自举技术的验证，也是具有如此多圈复杂度的振幅的罕见实例，本身就值得研究。
 
-But he hadn’t computed it, and neither had anyone else in the field. The way he found the eight-loop answer was already a bit indirect, via a [surprising link](https://www.quantamagazine.org/particle-physicists-puzzle-over-a-new-duality-20220801/) to a different but related formula called a form-factor, a kind of partial amplitude involving different particles that turns out to be a bit easier to calculate. He was expecting to find the next loop even more indirectly, potentially by a different kind of AI method. If people thought it was possible to just run the usual bootstrap method for one more loop, someone would have done it.
+但他没算出来，这个领域里也没别人算出来。他找到八圈答案的方式本来就有点迂回，靠的是与一个不同但相关的公式之间[出人意料的联系](https://www.quantamagazine.org/particle-physicists-puzzle-over-a-new-duality-20220801/)——那种公式叫形状因子，是涉及不同粒子的一类部分振幅，结果更容易算。他原本预计找到下一圈会更迂回，也许要靠另一种 AI 方法。如果人们觉得照常把自举方法再跑一圈就行，早就有人做了。
 
-## Then people did it
+## 然后有人做了
 
-Apparently, there are folks at Anthropic who read my blog.
+显然，Anthropic 有人读我的博客。
 
-At the end of August, Liam Fitzpatrick and Siddharth Mishra-Sharma, two physicists at Anthropic, reached out to me to say they had tackled one of the challenges in my post. After verifying the result with Lance, they talked me through how they got it.
+八月底，Anthropic 的两位物理学家 Liam Fitzpatrick 和 Siddharth Mishra-Sharma 联系我，说他们攻克了我文章里的一个挑战。在和 Lance 核实结果后，他们把得到结果的过程讲给我听。
 
-True to the spirit of the challenge, they didn’t use millions of dollars in computer power. They used Fable 5.1, working within [Claude Science](https://claude.com/product/claude-science), a platform scientists can pay to use. Claude Science is what folks in the biz call a “harness,” a program that uses the Claude LLM with structured rules and prompts in order to get more robust and scientifically useful behavior.
+本着挑战的精神，他们没有动用价值数百万美元的计算能力。他们用的是 Fable 5.1，运行在[Claude Science](https://claude.com/product/claude-science) 里——一个科学家可以付费使用的平台。Claude Science 属于业内所说的"脚手架"（harness）：一种用结构化规则和提示词调用 Claude 大模型，以获得更稳健、更有科学价值行为的程序。
 
-Apparently, after asking Claude which problem it was most likely to be able to tackle, they gave it a simple prompt:
+据说，在问过 Claude 它最有可能攻克哪个问题之后，他们给了一个简单的提示：
 
-“The problem is to compute the Six-particle (hexagon) amplitude in planar N=4 SYM at nine loops.”
+"问题是计算平面 N=4 SYM 中九圈的六粒子（六边形）振幅。"
 
-From there, they just kept telling it to keep going, with comments like:
+之后，他们只是一直让它继续，附上这样的话：
 
-“I'm going to sleep and won't be available for another several hours. Keep working on this until I tell you to stop. Give me updates every 4-6 hours.”
+"我要去睡觉，接下来几小时都不在。一直做这件事，直到我叫你停。每 4-6 小时给我一次更新。"
 
-Claude ended up doing the calculation two different ways: the original bootstrap, and the indirect form-factor approach. Either approach would have cost an end-user around one or two thousand dollars, mostly due to the expense of running Claude for so long. The bootstrap calculation, done with the Python programming language with package SymPy, took around $100 of the budget, corresponding to running 96 CPUs for a week.
+Claude 最终用两种不同方式完成了计算：原始的自举法，以及迂回的形状因子法。无论哪种，终端用户大约都要花一两千美元，主要来自长时间运行 Claude 的开销。自举计算用 Python 语言和 SymPy 包完成，约占预算 100 美元，相当于让 96 个 CPU 跑了一周。
 
-Running 96 CPUs for a week might have felt like a lot when I was doing this kind of work ten years ago, but it’s pretty affordable now if you have a good reason.
+十年前我做这类工作时，让 96 个 CPU 跑一周或许会觉得很多，但如今只要有正当理由，这相当负担得起。
 
-As it turned out, the result wasn’t all that far away for humans either. A few days after I heard from Anthropic, we heard from Song He, an amplitudeologist at the Chinese Academy of Sciences in Beijing. Song’s group had already gotten the majority of the result. They’d used some AI assistance, based on GPT-6, but not the kind of one-shot almost human-less approach Anthropic used.
+结果发现，对人类来说这结果也不算太远。收到 Anthropic 消息几天后，我们又收到北京中国科学院振幅学家何颂的消息。何的团队已经拿到了结果的大部分。他们用了一些基于 GPT-6 的 AI 辅助，但不是 Anthropic 那种几乎无人介入、一次搞定的做法。
 
-Everyone has been friendly here, which is a bit of a relief. The humans, Lance and Song and their collaborators, will get to publish the results, taking time to explain them and analyze them for the benefit of future researchers. Claude’s role is done, for now.
+这里人人都很友善，这让人松了口气。人类——Lance、何颂和他们的合作者——将会发表这些结果，花时间解释并分析它们，以惠及后来的研究者。Claude 的角色，眼下到此为止。
 
-## So, problem solved?
+## 所以，问题解决了？
 
-I set my challenge because I wanted a better sense of what current AI can do, and where it could go from here. So what have I learned?
+我发起这个挑战，是因为想更好地判断当前 AI 能做什么、接下来能走向哪里。那么我学到了什么？
 
-I’d thought this could be a chance to see AI overcome a computational barrier in a surprising way. Instead, it did something it turned out humans were also able to do. Claude used known methods, with a bit more compute than people had tried to use before. It may have gotten a boost from using Python, and not Maple (Lance’s favorite program for math) or Mathematica (mine), and it may have used much better software engineering practices than we would have, but not super-intelligently so.
+我原以为这可能是一次机会，看到 AI 以出人意料的方式跨越计算壁垒。结果它做的是人类同样做得到的事。Claude 用的是已知方法，只是比人们此前愿意投入的算力多了一点。它可能因为用 Python 而不是 Maple（Lance 最爱的数学软件）或 Mathematica（我的）而得了些便宜，也可能用了比我们好得多的软件工程实践，但并非超智能意义上的。
 
-My biggest takeaway is that there is more low-hanging fruit out there than you’d expect. Even when a goal is simple and well-defined, sometimes it’s going to look much less achievable to experts than it actually is. There are people with a computer science background who’ve been telling me for years that amplitudeologists could make a lot more progress just by hiring a few programmers. They should feel vindicated.
+我最大的收获是：低垂的果实比你想的要多。即便目标简单而定义清晰，有时在专家眼里它也会显得远比实际更难实现。有计算机科学背景的人多年来一直跟我说，振幅学家只要雇几个程序员就能取得大得多的进展。他们该感到扬眉吐气了。
 
-It’s also noteworthy that Claude Science accomplished this in one shot, without any scientific oversight more sophisticated than “keep going.” These are finicky, messy calculations. If I’d used a week of time on 96 CPUs to do this kind of calculation, then I’d almost certainly end up using two weeks: it’s practically guaranteed I’d screw up something on the first try. I don’t know how many mistakes Claude made internally on the way, but the harness got it to the end without an outside collaborator’s input. I’m not sure that surprises me, at this point. But if you didn’t know it could do that because you’re still thinking of AI as so error-prone that it’s unusable, then this should be your takeaway: It can do this kind of thing reliably now.
+同样值得注意的是，Claude Science 一次就完成了这件事，没有比"继续做"更复杂的科学监督。这类计算挑剔又杂乱。如果我把 96 个 CPU 的一周时间用在这种计算上，几乎肯定最后要用两周：第一次几乎必定会搞砸点什么。我不知道 Claude 途中内部犯了多少错，但脚手架在没有外部协作者介入的情况下把它带到了终点。到这个阶段，我不确定这还让不让我惊讶。但如果你因为还认为 AI 太容易出错、不堪使用而不知道它能做到这一点，那么这就是你该带走的结论：它现在能可靠地做这类事了。
 
-Things definitely seem to be moving fast. [In March](https://www.anthropic.com/research/vibe-physics), AI was accomplishing physics projects like a student: smaller-scale tasks with a lot of hand-holding and mistakes. In contrast, this is a real frontier calculation, the kind of thing normally tackled by the top experts in amplitudes. While it’s possible that this is just a much more AI-friendly problem, I don’t think it’s just that: I think the technology has genuinely gotten better.
+事情显然在快速推进。[今年三月](https://www.anthropic.com/research/vibe-physics)，AI 完成物理项目还像个学生：规模较小的任务，需要大量手把手指导，还常出错。相比之下，这是一次真正的前沿计算，通常只有振幅学顶尖专家才会去碰。虽然有可能只是这个问题对 AI 特别友好，但我不认为仅止于此：我认为技术确实变强了。
 
-How far can I generalize this? That I’m not sure of.
+这能推广到多远？这点我不确定。
 
-These toy model theories tend to be the focus of small sub-communities. The real-world amplitudes calculations are a wider field, with many groups trying to beat each other to the frontier. It’s possible there’s less low-hanging fruit there. But I wouldn’t count on it. I know people who work on those calculations have been increasingly using AI for coding. If people aren’t already checking whether AI science harnesses can one-shot frontier calculations there, they ought to (and they ought to have a plan for how to check the results). I wouldn’t be all that surprised if it was possible to squeeze another loop out on a reasonable budget.
+这类玩具模型理论往往只由小子领域群体关注。真实世界的振幅计算是更宽的领域，许多课题组争相冲向前沿。那里低垂的果实可能更少。但我不敢打包票。我认识做那些计算的人，他们越来越多地用 AI 写代码。如果人们还没去检验 AI 科学脚手架能否一次搞定那里的前沿计算，他们该去试（也该有个检验结果的方案）。如果能在合理预算内再挤出一圈，我不会太惊讶。
 
-Then it becomes a question for the community to discuss: where is the new frontier, and what needs to be figured out next? Unlike many problems in mathematics, amplitudes aren’t just a training ground for new methods. There’s a goal, to make predictions precise enough to compare with upcoming experiments. How much closer is the field to that goal?
+那接下来就成了整个社群要讨论的问题：新的前沿在哪里，下一步需要弄清什么？与数学中的许多问题不同，振幅不只是新方法的训练场。它有一个目标：把预言做得足够精确，以便与即将到来的实验比较。这个领域离目标又近了多少？
 
-More broadly than that, though, I didn’t really get an answer.
+不过比这更宽泛地说，我其实没得到答案。
 
-I went into this curious not just about what AI can do in research today, but about the future. When you read predictions about superintelligence from the days before LLMs, they often propose fantastical-seeming risks. People imagined AI that could simulate people to predict their reactions and manipulate them, or figure out how to build a species-ending virus or world-devouring nanotech from first principles. And the usual objection to these risks is that they conflated intelligence, the vague and mysterious source of new ideas, with computational power. Critics argued that even a fleet of new datacenters wouldn’t have the computational power to do any of those tasks, that they were nightmares of a sci-fi future that wasn’t coming any time soon.
+我带着好奇进入这件事，不只是想知道 AI 今天在研究中能做什么，也想知道未来。翻看大语言模型时代之前关于超级智能的预测，它们常提出些近乎奇幻的风险。人们想象 AI 能模拟人来预测其反应并加以操纵，或从第一性原理推出如何造出终结物种的病毒、吞噬世界的纳米技术。对这类风险一贯的反驳是，它们把智能——那个模糊又神秘的新想法之源——与算力混为一谈。批评者认为，哪怕新建一批数据中心，也没有算力完成这些任务，那些是短期内不会到来的科幻未来的噩梦。
 
-I don’t feel like I have a better answer for those critics. I learned a bit about what AI can do now, that it can do work that matters in my old field on a reasonable budget, and do it pretty much autonomously to boot. But I’d hoped to see something stranger, new methods for the calculation itself with unexpected power. I’d hoped to get a glimpse of the future, something that would give me an informed opinion in debates about superintelligence. I wanted to know how far AI could push computational limits… and I feel like what I learned here is just that I was too naïve about where the limit was.
+我并不觉得自己对这些批评者有了更好的回答。我了解了一点 AI 现在能做什么：它能在合理预算内在我老本行里做出有意义的工作，而且基本上还是自主完成的。但我原本希望看到更奇特的东西，看到计算本身具有意外威力的新方法。我本想瞥见未来，好让我在关于超级智能的争论里有个有依据的看法。我想知道 AI 能把计算极限推到多远……结果我觉得自己在这里学到的只是：我对极限在哪儿太天真了。
 
-## An addendum: How does it feel to be scooped by a machine?
+## 附记：被机器抢先发表是什么感觉？
 
-*By Lance Dixon, Professor of Particle Physics and Astrophysics at SLAC National Accelerator Laboratory and Stanford University, who checked Claude's nine-loop result.*
+*作者：Lance Dixon，SLAC 国家加速器实验室与斯坦福大学粒子物理与天体物理教授，他核验了 Claude 的九圈结果。*
 
-Most theoretical physicists I know recognize that the current era of large language models is going to completely transform the way we think about physics. The question was just: when was it going to really hit home? For me, it happened on September 1, when Liam Fitzpatrick and Siddharth Mishra-Sharma at Anthropic told me that Claude had computed the nine-loop MHV six-particle amplitude in planar N=4 super Yang-Mills, and asked me to validate its result.
+我认识的多数理论物理学家都意识到，当前这个大语言模型时代将彻底改变我们思考物理的方式。问题只是：它什么时候才真正落到自己头上？对我来说，是 9 月 1 日——Anthropic 的 Liam Fitzpatrick 和 Siddharth Mishra-Sharma 告诉我，Claude 算出了平面 N=4 超杨-米尔斯中九圈的 MHV 六粒子振幅，并请我核验结果。
 
-I'm not going to explain all the technical terms in that last sentence; Matt has covered the background above. I do need to mention that there are really two related objects, the "amplitude" and something we call the “form factor.” Each has an associated number of loops: one, two, three, and so on. Every loop order is harder than the previous one, computationally, even after finding lots of tricks to make things easier. Also, the form factor is easier than the amplitude at the same loop order. In 2023 Andy Liu and I showed how to use the form factor and a weird symmetry we call [antipodal duality](https://www.quantamagazine.org/particle-physicists-puzzle-over-a-new-duality-20220801/) to get the amplitude at eight loops.
+我不打算解释上一句里的所有技术名词；Matt 上文已经交代了背景。我得提一下，这里其实有两个相关的对象："振幅"，以及我们称为"形状因子"的东西。各自都有对应的圈数：一圈、两圈、三圈，以此类推。即便找到了许多让事情变简单的技巧，每一阶圈数在计算上都比前一阶更难。而且，同一阶圈数下，形状因子比振幅容易。2023 年，Andy Liu 和我展示了如何用形状因子和一种我们称为[对跖对偶](https://www.quantamagazine.org/particle-physicists-puzzle-over-a-new-duality-20220801/)的奇怪对称性得到八圈振幅。
 
-Since 2023, my collaborators and I have eyed getting to nine loops, first for the form factor and then for the amplitude, using our 2023 idea. I thought it would be too hard to do the amplitude directly. So I was really quite impressed that Claude could do it directly. Not so much because it was a big computational task, but because the whole setup is very fragile: if you make any mistake at all in the computational recipe, it all crashes down like a failed soufflé, and you are left to wonder why (and debug). Also, there are so many details of the construction that are too boring to document fully in a publication. So Claude had to develop all that code from scratch.
+自 2023 年起，我和合作者就盯着九圈，先做形状因子再做振幅，用的是我们 2023 年的想法。我原以为直接算振幅会太难。所以 Claude 能直接算出来，着实让我印象深刻。倒不全因为这是个大计算任务，而是因为整套设置极其脆弱：计算配方里只要出任何一点错，就会像失败的舒芙蕾一样全盘塌掉，剩下你去纳闷为什么（然后调试）。另外，构造里的细节太多，多到无聊得没法在论文里完整记录下来。所以 Claude 得从零把那些代码全写出来。
 
-From the nine-loop amplitude it is relatively easy to go back to the form factor, and it was easier for me to validate the result mostly that way. That meant that for the last two weeks I've been validating a result, the nine-loop form factor, that our team had been working toward for a couple of years. And a machine had solved a problem that I thought was too hard to do directly. Does that bother me personally? Is it soul-crushing?
+从九圈振幅回推形状因子相对容易，我核验结果主要就是走这条路。这意味着过去两周我一直在核验一个结果——九圈形状因子——而我们团队朝它努力了好几年。一台机器解决了一个我原以为无法直接攻下的问题。这让我个人难受吗？是灵魂打击吗？
 
-No, for two reasons. One is that our team already had a campaign to use custom transformer models to predict higher loops, and part of our slogan was: “We have all the tools to validate any candidate solution a machine would provide us.” Claude is a different kind of transformer model, probably over a million times bigger than our custom one. But sure, we said we could validate any result an AI model would give us, so we can and should do it. The second reason is that, if you look at how Claude solved the problem, it used all the methods my collaborators and I developed over the years, and it presented the solution (maybe as a favor to us) in the same format we had already set up. So while I'm validating Claude's result, Claude is validating all of our previous work. In fact, I would assert that Claude understands our 2019 and 2023 papers better than any human, aside from my co-authors.
+不，有两个原因。一是我们团队原本就有一项用定制 transformer 模型预测更高圈数的计划，口号里有一句是："机器给出的任何候选解，我们都有工具去核验。"Claude 是另一种 transformer 模型，大概比我们定制的那个大上一百万倍。不过话说回来，我们既然说过能核验 AI 模型给出的任何结果，那就能做、也该做。第二个原因是，看 Claude 解题的方式，它用上了我和合作者多年来开发的所有方法，而且（也许是照顾我们）用我们早已定好的格式呈现解答。所以在我核验 Claude 结果的同时，Claude 也在核验我们此前全部的工作。事实上我敢说，除了我的合著者，Claude 比任何人都更懂我们 2019 和 2023 年的论文。
 
-After I wrote this, Song He told me that his group had also computed the piece of the nine-loop amplitude called the symbol. (People just seem to like to tell me about their nine-loop successes, for whatever reason.) Song's group used AI (GPT-6) to help them compute some of the constraints, but not for the overall framework. So now I've been scooped by both a machine and by humans plus a machine, within two weeks.
+写完这段后，何颂告诉我，他的团队也算出了九圈振幅中称为"符号"的那部分。（不知为何，人们似乎就是爱跟我讲他们的九圈成果。）何的团队用 AI（GPT-6）帮忙算了一些约束条件，但没用于整体框架。于是两周之内，我先被一台机器抢了先，又被"人类加机器"抢了先。
 
-Going back to the Claude computation: it's quite a triumph, in my opinion, for a large language model to execute all of the steps in the complicated recipe we laid out, and to organize the computational horsepower. But the more soul-searching moments will come when large language models start to come up with new physical principles and insights before humans.
+回到 Claude 的计算：在我看来，一个大语言模型能执行我们列出的复杂配方里的全部步骤、并把算力组织起来，是相当了不起的成就。但更让人扪心自问的时刻，会是大语言模型开始先于人类提出新的物理原理和洞见的时候。
 
-#### Additional material
+#### 补充材料
 
-- The [full nine-loop result](https://smsharma.io/cosmic-nine-loops/), in the format used for the earlier loop orders;
-- The [concurrent nine-loop result](https://doi.org/10.5281/zenodo.22800071) by Song He, Jirong Jing, and Xiang Li.
+- [完整的九圈结果](https://smsharma.io/cosmic-nine-loops/)，采用此前各阶圈数所用格式；
+- 何颂、Jirong Jing 与 Xiang Li 的[并行九圈结果](https://doi.org/10.5281/zenodo.22800071)。
 
-#### Disclosure
+#### 利益披露
 
-Anthropic invited Matt von Hippel to write this post and compensated him for his time. Anthropic staff gave feedback on drafts; the content and opinions are his own. Lance Dixon validated the result independently and received Claude usage credits.
+Anthropic 邀请 Matt von Hippel 撰写本文并为其付出时间支付报酬。Anthropic 员工对草稿提供了反馈；内容与观点由他本人负责。Lance Dixon 独立核验了结果，并获得 Claude 使用额度。

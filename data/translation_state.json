@@ -60,7 +60,8 @@
   "b55_all",
   "b56_all",
   "b57_all",
-  "b58_all"
+  "b58_all",
+  "b59_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -168,6 +169,7 @@
   "eval-awareness-browsecomp",
   "evaluating-ai-systems",
   "evaluating-and-mitigating-discrimination-in-language-model-decisions",
+  "evaluating-feature-steering",
   "expectations-for-the-future",
   "exploit-evals",
   "exploring-model-welfare",
@@ -179,6 +181,7 @@
   "golden-gate-claude",
   "honeytokens",
   "how-australia-uses-claude",
+  "how-canada-uses-claude",
   "how-people-use-claude-for-support-advice-and-companionship",
   "impact-software-development",
   "in-context-learning-and-induction-heads",
@@ -187,6 +190,7 @@
   "infrastructure-noise",
   "interpretability-dreams",
   "introducing-anthropic-science",
+  "introspection",
   "investigating-unintended-model-actions",
   "investigating-vault-particles-with-claude",
   "language-models-mostly-know-what-they-know",
@@ -216,6 +220,7 @@
   "project-fetch-phase-two",
   "project-pilot",
   "project-vend-1",
+  "project-vend-2",
   "prompt-injection-defenses",
   "property-based-testing",
   "question-decomposition-improves-the-faithfulness-of-model-generated-reasoning",
@@ -248,15 +253,17 @@
   "towards-monosemanticity-decomposing-language-models-with-dictionary-learning",
   "towards-understanding-sycophancy-in-language-models",
   "toy-models-of-superposition",
+  "tracing-thoughts-language-model",
   "training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback",
   "transformer-circuits",
   "trustworthy-agents",
   "values-wild",
   "writing-tools-for-agents",
+  "yes-claude-can-do-nine-loops",
   "your-thoughts-on-ai",
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 8054,
+ "human_segments": 8434,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }

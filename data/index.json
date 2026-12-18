@@ -2378,8 +2378,8 @@
  {
   "key": "research_evaluating_feature_steering",
   "slug": "evaluating-feature-steering",
-  "title": "Evaluating feature steering: A case study in mitigating social biases",
-  "summary": "Our preliminary (mixed) findings on how feature steering might play a role in creating safer model outputs.",
+  "title": "评估特征引导：缓解社会偏见的一项案例研究",
+  "summary": "我们关于特征引导如何可能助力产生更安全模型输出的初步（喜忧参半）发现。",
   "title_en": "Evaluating feature steering: A case study in mitigating social biases",
   "summary_en": "Our preliminary (mixed) findings on how feature steering might play a role in creating safer model outputs.",
   "categories": [
@@ -2392,8 +2392,8 @@
   "md": "articles/interpretability/evaluating-feature-steering.md",
   "md_en": "articles_en/interpretability/evaluating-feature-steering.md",
   "hero": null,
-  "readingTime": 55,
-  "words": 27412,
+  "readingTime": 19,
+  "words": 9282,
   "readingTime_en": 17,
   "words_en": 3760
  },
@@ -2736,7 +2736,7 @@
  {
   "key": "research_how_canada_uses_claude",
   "slug": "how-canada-uses-claude",
-  "title": "How Canada uses Claude: Findings from the Anthropic Economic Index",
+  "title": "加拿大如何使用 Claude：Anthropic 经济指数的发现",
   "summary": "",
   "title_en": "How Canada uses Claude: Findings from the Anthropic Economic Index",
   "summary_en": "",
@@ -2749,8 +2749,8 @@
   "md": "articles/economics/how-canada-uses-claude.md",
   "md_en": "articles_en/economics/how-canada-uses-claude.md",
   "hero": null,
-  "readingTime": 65,
-  "words": 32383,
+  "readingTime": 20,
+  "words": 10178,
   "readingTime_en": 21,
   "words_en": 4692
  },
@@ -2988,8 +2988,8 @@
  {
   "key": "research_introspection",
   "slug": "introspection",
-  "title": "Signs of introspection in large language models",
-  "summary": "Our new research provides evidence for some degree of introspective awareness in our current Claude models, as well as a degree of control over their own internal states.",
+  "title": "大语言模型中内省的迹象",
+  "summary": "我们的新研究提供了证据，表明当前的 Claude 模型具有某种程度的内省意识，以及对自身内部状态的一定控制力。",
   "title_en": "Signs of introspection in large language models",
   "summary_en": "Our new research provides evidence for some degree of introspective awareness in our current Claude models, as well as a degree of control over their own internal states.",
   "categories": [
@@ -3001,8 +3001,8 @@
   "md": "articles/interpretability/introspection.md",
   "md_en": "articles_en/interpretability/introspection.md",
   "hero": null,
-  "readingTime": 52,
-  "words": 26189,
+  "readingTime": 17,
+  "words": 8344,
   "readingTime_en": 17,
   "words_en": 3784
  },
@@ -3338,7 +3338,7 @@
   "md_en": "articles_en/engineering/migrating-api-to-rust.md",
   "hero": null,
   "readingTime": 61,
-  "words": 30434,
+  "words": 30423,
   "readingTime_en": 23,
   "words_en": 4989
  },
@@ -3850,8 +3850,8 @@
  {
   "key": "research_project_vend_2",
   "slug": "project-vend-2",
-  "title": "Project Vend: Phase two",
-  "summary": "In June, we revealed that we’d set up a small shop in our San Francisco office lunchroom, run by an AI shopkeeper. It was part of Project Vend, a free-form experiment exploring how well AIs could do on complex, real-world tasks. How has Claude's business been since we last wrote?",
+  "title": "Project Vend：第二阶段",
+  "summary": "六月，我们披露了在旧金山办公室的午餐区开了一家小店，由一位 AI 店主经营。这是 Project Vend 的一部分——一项自由形式的实验，探索 AI 在复杂的真实世界任务上能做得有多好。自上次撰文以来，Claude 的生意怎么样了？",
   "title_en": "Project Vend: Phase two",
   "summary_en": "In June, we revealed that we’d set up a small shop in our San Francisco office lunchroom, run by an AI shopkeeper. It was part of Project Vend, a free-form experiment exploring how well AIs could do on complex, real-world tasks. How has Claude's business been since we last wrote?",
   "categories": [
@@ -3863,8 +3863,8 @@
   "md": "articles/frontier-red-team/project-vend-2.md",
   "md_en": "articles_en/frontier-red-team/project-vend-2.md",
   "hero": null,
-  "readingTime": 41,
-  "words": 20343,
+  "readingTime": 17,
+  "words": 8694,
   "readingTime_en": 14,
   "words_en": 3178
  },
@@ -4606,8 +4606,8 @@
  {
   "key": "research_tracing_thoughts_language_model",
   "slug": "tracing-thoughts-language-model",
-  "title": "Tracing the thoughts of a large language model",
-  "summary": "Today, we're sharing two new papers that represent progress on the development of an “AI microscope,” and the application of it to see new “AI biology.”",
+  "title": "追踪大语言模型的思想",
+  "summary": "今天，我们分享两篇新论文，代表我们在开发\"AI 显微镜\"以及用它观察新\"AI 生物学\"方面的进展。",
   "title_en": "Tracing the thoughts of a large language model",
   "summary_en": "Today, we're sharing two new papers that represent progress on the development of an “AI microscope,” and the application of it to see new “AI biology.”",
   "categories": [
@@ -4619,8 +4619,8 @@
   "md": "articles/interpretability/tracing-thoughts-language-model.md",
   "md_en": "articles_en/interpretability/tracing-thoughts-language-model.md",
   "hero": null,
-  "readingTime": 46,
-  "words": 22961,
+  "readingTime": 17,
+  "words": 8380,
   "readingTime_en": 15,
   "words_en": 3377
  },
@@ -4816,8 +4816,8 @@
  {
   "key": "research_yes_claude_can_do_nine_loops",
   "slug": "yes-claude-can-do-nine-loops",
-  "title": "Yes, Claude can do Nine Loops",
-  "summary": "Guest writer and physicist Matt von Hippel shares what happened when he issued a challenge to AI companies to solve a problem in his former subfield of theoretical physics.",
+  "title": "是的，Claude 能算到九圈",
+  "summary": "客座作者、物理学家 Matt von Hippel 讲述了他向 AI 公司发起挑战、要求解决其原研究领域一个难题后发生的事。",
   "title_en": "Yes, Claude can do Nine Loops",
   "summary_en": "Guest writer and physicist Matt von Hippel shares what happened when he issued a challenge to AI companies to solve a problem in his former subfield of theoretical physics.",
   "categories": [
@@ -4829,8 +4829,8 @@
   "md": "articles/science/yes-claude-can-do-nine-loops.md",
   "md_en": "articles_en/science/yes-claude-can-do-nine-loops.md",
   "hero": null,
-  "readingTime": 41,
-  "words": 20649,
+  "readingTime": 14,
+  "words": 7180,
   "readingTime_en": 15,
   "words_en": 3370
  },
