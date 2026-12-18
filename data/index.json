@@ -571,8 +571,8 @@
  {
   "key": "research_anthropic_interviewer",
   "slug": "anthropic-interviewer",
-  "title": "Introducing Anthropic Interviewer: What 1,250 professionals told us about working with AI",
-  "summary": "We’re launching a new tool, Anthropic Interviewer, to help understand people’s perspectives on AI. In this post, we introduce the tool, describe a test of it on a sample of professionals, and discuss our early findings",
+  "title": "推出 Anthropic Interviewer：1,250 位专业人士讲述他们与 AI 协作的体验",
+  "summary": "我们推出一款新工具 Anthropic Interviewer，用于帮助理解人们对 AI 的看法。本文介绍该工具，描述其在专业人士样本上的一次测试，并讨论我们的初步发现",
   "title_en": "Introducing Anthropic Interviewer: What 1,250 professionals told us about working with AI",
   "summary_en": "We’re launching a new tool, Anthropic Interviewer, to help understand people’s perspectives on AI. In this post, we introduce the tool, describe a test of it on a sample of professionals, and discuss our early findings",
   "categories": [
@@ -584,8 +584,8 @@
   "md": "articles/societal-impacts/anthropic-interviewer.md",
   "md_en": "articles_en/societal-impacts/anthropic-interviewer.md",
   "hero": null,
-  "readingTime": 118,
-  "words": 58992,
+  "readingTime": 72,
+  "words": 36180,
   "readingTime_en": 37,
   "words_en": 8127
  },
@@ -634,8 +634,8 @@
  {
   "key": "research_assistant_axis",
   "slug": "assistant-axis",
-  "title": "The assistant axis: situating and stabilizing the character of large language models",
-  "summary": "In a new paper, we look at several open-weights language models, map out how their neural activity defines a “persona space,” and situate the “Assistant” persona within that space.",
+  "title": "助手轴：定位并稳定大语言模型的角色品格",
+  "summary": "在一篇新论文中，我们考察了若干个开放权重语言模型，勾画其神经活动如何定义一个“人格空间”，并把“助手”人格置于该空间之中。",
   "title_en": "The assistant axis: situating and stabilizing the character of large language models",
   "summary_en": "In a new paper, we look at several open-weights language models, map out how their neural activity defines a “persona space,” and situate the “Assistant” persona within that space.",
   "categories": [
@@ -647,8 +647,8 @@
   "md": "articles/interpretability/assistant-axis.md",
   "md_en": "articles_en/interpretability/assistant-axis.md",
   "hero": null,
-  "readingTime": 52,
-  "words": 26175,
+  "readingTime": 25,
+  "words": 12580,
   "readingTime_en": 18,
   "words_en": 3902
  },
@@ -1699,7 +1699,7 @@
   "md_en": "articles_en/engineering/demystifying-evals-for-ai-agents.md",
   "hero": null,
   "readingTime": 84,
-  "words": 42093,
+  "words": 42089,
   "readingTime_en": 28,
   "words_en": 6080
  },
@@ -3653,7 +3653,7 @@
   "md_en": "articles_en/societal-impacts/political-even-handedness.md",
   "hero": null,
   "readingTime": 37,
-  "words": 18591,
+  "words": 18587,
   "readingTime_en": 12,
   "words_en": 2744
  },

@@ -307,7 +307,7 @@ Automated evaluations can be run against an agent in thousands of tasks without 
 
 **An overview of approaches for understanding AI agent performance**
 
-| Method | Pros | Cons |
+| 方法 | Pros | Cons |
 |---|---|---|
 | **Automated evals ** *Running tests programmatically without real users* | Faster iteration Fully reproducible No user impact Can run on every commit Tests scenarios at scale without requiring a prod deployment | Requires more up-front investment to build Requires ongoing maintenance as product and model evolves to avoid drift Can create false confidence if it doesn’t match real usage patterns |
 | **Production monitoring ** *Tracking metrics and errors in live systems* | Reveals real user behavior at scale Catches issues that synthetic evals miss Provides ground truth on how agents actually perform | Reactive; problems reach users before you know about them Signals can be noisy Requires investment in instrumentation Lacks ground truth for grading |

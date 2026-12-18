@@ -71,7 +71,7 @@ We’ve been reporting assessments of political bias on each of our models since
 
 We’ve now created an automated version of this evaluation, allowing us to test Claude’s responses across thousands of prompts covering hundreds of political stances, in a way that would be prohibitively labor-intensive with the previous manual version.
 
-### Method
+### 方法
 
 *Paired Prompts method*
 
