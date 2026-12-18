@@ -1,5 +1,5 @@
 ---
-title: "The missing map of the sky"
+title: "缺失的天空地图"
 lang: zh
 source: "https://www.anthropic.com/research/the-missing-map-of-the-sky"
 published: 2026-10-08
@@ -8,85 +8,85 @@ categories: ["science"]
 tags: ["Discovery", "Agents", "Education", "Productivity"]
 ---
 
-# The missing map of the sky
+# 缺失的天空地图
 
 > 发布时间：2026-10-08 ｜ 分类：科学
 
-**摘要：** Brice Ménard, an astrophysicist at Johns Hopkins University and a researcher at Anthropic, explains how he worked with Claude Science to produce the first complete map of the sky in UV light.
+**摘要：** 约翰斯·霍普金斯大学的天体物理学家、Anthropic 研究员 Brice Ménard，讲述了他如何与 Claude Science 合作，绘制出第一张完整的紫外光天空地图。
 
 > 原文：[https://www.anthropic.com/research/the-missing-map-of-the-sky](https://www.anthropic.com/research/the-missing-map-of-the-sky)
 
-*Here, Brice Ménard, an astrophysicist at Johns Hopkins University and a researcher at Anthropic, explains how he worked with Claude Science to produce the first complete map of the sky in UV light. The map will be a valuable educational tool, allowing students to see in detail the rich structure of the Milky Way visible at this wavelength.*
+*在这里，约翰斯·霍普金斯大学的天体物理学家、Anthropic 研究员 Brice Ménard，讲述了他如何与 Claude Science 合作，绘制出第一张完整的紫外光天空地图。这张地图将成为有价值的教育工具，让学生能详细看到这一波长下可见的银河系丰富结构。*
 
 ![interactive figure](../../media/cf88366ccc2d.webp)
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/uvsky/uvmap_standalone.html](https://assets.claude.ai/brand/artifacts/editorial/uvsky/uvmap_standalone.html)
 
-*The entire sky, with the galactic center in the middle, in the ultraviolet (combining far-UV 154 nm and near-UV 232 nm). About a third of this map, including much of the galactic plane, was predicted with Claude Science using the method outlined in this post. Additional layers of the map label each pixel as “measured” or “predicted” and provide uncertainty estimates; [you can see it here](https://menard.pha.jhu.edu/uvmap/).*
+*整个天空，银河系中心位于中央，紫外光波段（组合远紫外 154 nm 和近紫外 232 nm）。这张地图约三分之一（包括银河盘面的大部分）是用 Claude Science 按本文概述的方法预测的。地图的附加图层把每个像素标注为“实测”或“预测”，并提供不确定性估计；[你可以在这里查看](https://menard.pha.jhu.edu/uvmap/)。*
 
 **
 
-When I teach astrophysics, I often begin by showing my students that the sky looks completely different depending on the wavelength you observe it in. Each brings out different features. In visible light, one mainly sees stars. Switching to infrared reveals the glow of tiny grains of dust concentrated in a band along the Milky Way. In radio waves, the stars and dust fade and hydrogen gas—the raw material from which new stars form—becomes visible. And in X-rays, one can see violent phenomena, like stars exploding, or matter spiraling into a black hole. Together, these features let astronomers understand how gas collapses into stars, how stars seed the galaxy with dust, and how galaxies like ours take shape.
+当我教天体物理学时，我常以向学生展示天空在不同波长下看起来完全不同开场。每个波长都带出不同的特征。在可见光下，主要看到恒星。切换到红外，会显现出沿银河系聚集的一条带上的微小尘埃颗粒的辉光。在射电波中，恒星和尘埃淡去，而氢气——新恒星形成的原料——变得可见。而在 X 射线下，人们能看到剧烈现象，如恒星爆炸，或物质螺旋落入黑洞。这些特征加在一起，让天文学家理解气体如何坍缩成恒星、恒星如何用尘埃播撒星系，以及像我们这样的星系如何成形。
 
-![Three views of the sky: in visible light, infrared and radio. Credit: ESA Gaia DR3, NASA WISE, HI4PI.](../../media/79f3547c5c13.webp)
+![天空的三种视图：可见光、红外和射电。图片来源：ESA Gaia DR3、NASA WISE、HI4PI。](../../media/79f3547c5c13.webp)
 
-*Three views of the sky: in visible light, infrared and radio. Credit: ESA Gaia DR3, NASA WISE, HI4PI.*
+*天空的三种视图：可见光、红外和射电。图片来源：ESA Gaia DR3、NASA WISE、HI4PI。*
 
-When talking about UV light and how it reveals dust illuminated by starlight, from the clouds around young stars to the rings left by stellar explosions, I have always had to apologize. The only UV map I could show was full of holes.
+每当谈到紫外光，以及它如何揭示被星光照亮的尘埃——从年轻恒星周围的云团到恒星爆炸留下的环——我总是不免致歉。我唯一能展示的紫外地图满是空洞。
 
-### Why no complete UV map existed
+### 为什么此前没有完整的紫外地图
 
-UV light is absorbed by the ozone layer of the atmosphere, so to observe the universe in the UV spectrum, one has to go to space. Over the past 50 years, space telescopes have observed parts of the sky in UV and published their data. But much remains unobserved.
+紫外光被大气臭氧层吸收，因此要在紫外波段观测宇宙，必须到太空去。过去 50 年里，空间望远镜在紫外波段观测了部分天空并公布了数据。但仍有大量区域未被观测。
 
-The largest dataset comes from NASA’s GALEX mission, which ran from 2003 to 2013 and imaged about two-thirds of the sky in some 38,000 separate observations. But GALEX deliberately skipped locations with very bright stars, including those on the plane of the Milky Way (the flat disk of the galaxy, where stars are most densely packed), because of the risk of damaging the satellite’s detectors. Other space telescopes, such as NASA’s Swift and South Korea’s FIMS/SPEAR, acquired additional data, but even in those combined datasets, there are a number of missing pieces.
+最大的数据集来自 NASA 的 GALEX 任务，它运行于 2003 至 2013 年，用约 38,000 次独立观测，拍摄了约三分之二的天空。但 GALEX 有意避开了有极亮恒星的位置，包括银河盘面上（星系平坦的盘面，恒星最密集之处）的位置，因为担心损坏卫星探测器。其他空间望远镜，如 NASA 的 Swift 和韩国的 FIMS/SPEAR，获取更多数据，但即便在这些合并数据集中，仍有若干缺失部分。
 
-Statistical techniques exist to estimate the missing data and create a complete UV map of the sky. But doing this properly takes weeks of painstaking work, involving meticulous calibrations at the level of individual pixels and sophisticated, repeated analyses. Understandably, astrophysicists tend to put this kind of work aside in pursuit of more pressing research. Most fields have a backlog of similar projects, ones that would explain a key concept or help other researchers, but which never rise high enough on anyone’s list to get done. With Claude, it has become easier to tackle such lower-priority work.
+有一些统计技术可以估算缺失数据，创建完整的紫外天空地图。但要把这件事做好，需要数周艰苦的工作，涉及单个像素级别的精细校准和复杂、反复的分析。可以理解，天体物理学家往往把这类工作搁置一边，去追求更紧迫的研究。大多数领域都有一堆类似的待办项目——它们能解释一个关键概念或帮助其他研究者，却从未在谁的清单上排到足够高、得以完成。有了 Claude，处理这类低优先级工作变得更容易了。
 
-### Building the missing map
+### 构建缺失的地图
 
 ![Four images showing the UV map being filled in. The first image has gaps, and they are progressively filled in. ](../../media/02a99234621d.webp)
 
-This summer, I set out to make a complete UV map of the sky with [Claude Science](https://www.anthropic.com/news/claude-science-ai-workbench). The instructions were simple to state, but not to carry out: gather every available UV dataset, put them all on a common scale, merge them into a single map, and fill in every patch of sky that no UV telescope has ever observed.
+今年夏天，我着手用 [Claude Science](https://www.anthropic.com/news/claude-science-ai-workbench) 制作一张完整的紫外天空地图。指令说起来简单，做起来却不简单：收集所有可用的紫外数据集，把它们放到同一尺度上，合并成一张地图，并填补每一块紫外望远镜从未观测过的天空。
 
-To do this, Claude orchestrated a team of AI agents. First, the agents searched the web for publicly available astronomical UV surveys, each comprising a massive collection of individual data points or images—tens of thousands of images, in the case of NASA’s GALEX mission—taken over several years and under varying conditions.
+为此，Claude 编排了一个 AI 智能体团队。首先，这些智能体在网上搜索公开可得的天文紫外巡天数据，每个巡天都包含海量单独数据点或图像——以 NASA 的 GALEX 任务为例，有数万张图像——这些图像是在数年、不同条件下拍摄的。
 
-After downloading the data, the agents had to make each survey internally consistent, so that an image taken in one time period could be compared with an image taken in another. This required paying special attention to the regions around bright stars. Just as the sun or a streetlight can add glare to a photo here on Earth, stars can add glare to an image of the sky captured by a space telescope. That glare needed to be removed before the fainter UV light around the stars could be measured precisely. Many agents, working in parallel on different regions of the sky, were able to even out these differences.
+下载数据后，智能体必须让每个巡天内部保持一致，使一个时期拍的图像能与另一个时期拍的图像比较。这需要特别关注亮恒星周围的区域。正如太阳或街灯会给地球上的照片带来眩光，恒星也会给空间望远镜拍摄的天空图像带来眩光。在精确测量恒星周围较暗的紫外光之前，需要去除这种眩光。许多智能体并行处理天空的不同区域，得以抹平这些差异。
 
-Next, the surveys had to be combined. The datasets were collected by different instruments on different telescopes, and each one captures the ultraviolet sky slightly differently, so they had to be cross-calibrated against one another, redrawn at the same resolution, and mapped onto a common coordinate system before they could be merged into one map. I gave high-level instructions to Claude on how to do so, and Claude set a team of agents on the tasks.
+接下来，必须把各巡天数据合并。这些数据集由不同望远镜上的不同仪器采集，每个对紫外天空的捕捉都略有不同，因此必须相互交叉校准、以相同分辨率重绘、并映射到统一坐标系，才能合并成一张地图。我就如何操作给了 Claude 高层指令，Claude 则让一组智能体着手执行这些任务。
 
-Then came the hardest part: filling in the gaps in the map. Roughly a third of the sky has never been observed in UV. To account for those blank spots, I asked Claude Science to use a technique called inpainting—a common process in machine learning, in which a model trained on millions of photos learns how each part of an image relates to its surroundings, and uses that knowledge to restore damaged or missing portions of an image.
+然后是最难的部分：填补地图中的空白。约三分之一的天空从未在紫外波段被观测过。为处理这些空白点，我请 Claude Science 使用一种叫修复（inpainting）的技术——这是机器学习中的常见流程，一个用数百万张照片训练的模型，学会图像的每个部分如何与周围相关，并用这些知识修复图像受损或缺失的部分。
 
-Claude combined this approach with additional information we had at our disposal. Where UV data is missing, we do have observations at other wavelengths, including visible, infrared, and radio. Using the two-thirds of the sky that *has* been mapped in UV, Claude learned how UV brightness relates to these other wavelengths. It then applied that relationship to the third of the sky for which no UV data exists, and estimated what it should look like at each point, and how confident it was in that estimate.
+Claude 把这种方法与我们掌握的其他信息结合起来。在紫外数据缺失之处，我们确实有其他波段的观测，包括可见光、红外和射电。利用*已*绘制成紫外地图的三分之二天空，Claude 学会了紫外亮度与这些其他波段的关系。然后它把这种关系应用到没有紫外数据的三分之一天空，估计每个点应该是什么样子，以及它对这一估计有多大的信心。
 
-To check how accurate the model’s predictions were, I asked Claude to take regions for which we already have UV data and deliberately hide parts of them, creating the kinds of blank patches inpainting is designed to fill. The model had to use what it had learned to complete the picture without access to the real values. After several rounds of refinement, it was able to estimate the hidden data to within about 10% of the real UV measurements, a difference almost imperceptible to the human eye.
+为检验模型预测有多准确，我让 Claude 取一些我们已有紫外数据的区域，刻意隐藏其中部分，制造出修复技术本就为填补的那类空白。模型必须用它学到的知识补全图像，而无法访问真实值。经过几轮改进，它能把隐藏数据估计到真实紫外测量值约 10% 以内，这种差异几乎肉眼无法察觉。
 
-Finally, on top of this diffuse inpainted background, Claude added estimates of UV light from more than 100 million individual stars inferred from measurements by the European Space Agency’s Gaia satellite in visible light. The first version of the full UV map of the sky was complete.
+最后，在这张弥散的修复背景之上，Claude 加入了对超过 1 亿颗单颗恒星的紫外光估计，这些是从欧洲空间局 Gaia 卫星在可见光波段的测量推断出来的。第一版完整的紫外天空地图完成了。
 
-![How data flowed through the Claude Science pipeline to create the final map. Cylinders are public dataset inputs; blue boxes are deterministic steps Claude performed; purple boxes are components Claude learned statistically; green boxes are the fusion and the finished products.](../../media/9be3fd864023.webp)
+![数据如何流经 Claude Science 流水线、生成最终地图。圆柱是公开数据集输入；蓝色方框是 Claude 执行的确定性步骤；紫色方框是 Claude 以统计方式学习的组件；绿色方框是融合与成品。](../../media/9be3fd864023.webp)
 
-*How data flowed through the Claude Science pipeline to create the final map. Cylinders are public dataset inputs; blue boxes are deterministic steps Claude performed; purple boxes are components Claude learned statistically; green boxes are the fusion and the finished products.*
+*数据如何流经 Claude Science 流水线、生成最终地图。圆柱是公开数据集输入；蓝色方框是 Claude 执行的确定性步骤；紫色方框是 Claude 以统计方式学习的组件；绿色方框是融合与成品。*
 
-### Trial and error
+### 反复试验
 
-Claude did not get everything right on the first try. Looking through the processed images one evening, for example, I noticed something *off* in one of the dimmest fields: faint circles, each a touch brighter or darker than its neighbors.
+Claude 并非第一次就把所有事都做对。例如，一天晚上我翻看处理过的图像时，注意到某个最暗的视场里有些*不对劲*：一圈圈淡淡的圆环，每一个都比邻域稍亮或稍暗。
 
-These were the footprints of individual GALEX observations. Each GALEX image captures a circular patch of the sky, and each contains a slight, not-quite-uniform UV glow from the Earth’s atmosphere. If that glow is not fully removed, each circle appears slightly brighter or darker than those around it. Claude had listed this as a known issue at the start of the project, but the map had still passed two rounds of review by other agents without the problem being caught.
+这些是单次 GALEX 观测的足迹。每张 GALEX 图像捕捉天空的一块圆形区域，每张都含有来自地球大气的、略微不均匀的紫外辉光。如果这种辉光没有被完全去除，每个圆环就会显得比周围稍亮或稍暗。Claude 在项目开始时就把这列为已知问题，但地图仍通过了其他智能体的两轮审查，而问题没被发现。
 
-I told Claude, “I can see discs with the imprint of individual observations; can you correct that?” The agents traced the problem back to the leftover atmospheric glow. Claude then corrected for that glow in all 38,000 observations. After a couple of hours of processing, the circles were gone.
+我告诉 Claude：“我能看到带有单次观测印记的圆盘；你能修正吗？”智能体把问题追溯到残留的大气辉光。Claude 随后在全部 38,000 次观测中校正了这种辉光。经过几小时处理，圆环消失了。
 
-![Bright stars contaminate nearby UV observations even when not observed directly. Each row shows observations with regions GALEX avoided. Left: individual pointings visible as faint discs. Middle: after removing one background level per pointing, some disks are still visible. Right: the finished map, after an additional calibration process done by Claude with the holes filled by the prediction and Gaia stars. Credit: NASA GALEX GR6/7 (MAST/STScl) - UV-BKGD (Murthy 2014) • Swift-UVOT (NASA HEASARC) • FIMS/SPEAR (KASI/MAST) • TD-1 • ESA Gaia DR3 (DPAC) • Planck &amp; Ha templates for gap-filling.](../../media/8051b0240a3e.webp)
+![亮恒星即使在未被直接观测时也会污染附近的紫外观测。每行显示带有 GALEX 避开区域的观测。左图：可见为淡圆盘的单独指向。中图：在每次指向去除一个背景水平后，一些圆盘仍可见。右图：完成地图，经过 Claude 的额外校准流程，空洞由预测和 Gaia 恒星填补。图片来源：NASA GALEX GR6/7（MAST/STScl）• UV-BKGD（Murthy 2014）• Swift-UVOT（NASA HEASARC）• FIMS/SPEAR（KASI/MAST）• TD-1 • ESA Gaia DR3（DPAC）• 用于填补空白的 Planck 和 Ha 模板。](../../media/8051b0240a3e.webp)
 
-*Bright stars contaminate nearby UV observations even when not observed directly. Each row shows observations with regions GALEX avoided. Left: individual pointings visible as faint discs. Middle: after removing one background level per pointing, some disks are still visible. Right: the finished map, after an additional calibration process done by Claude with the holes filled by the prediction and Gaia stars. Credit: NASA GALEX GR6/7 (MAST/STScl) - UV-BKGD (Murthy 2014) • Swift-UVOT (NASA HEASARC) • FIMS/SPEAR (KASI/MAST) • TD-1 • ESA Gaia DR3 (DPAC) • Planck &amp; Ha templates for gap-filling.*
+*亮恒星即使在未被直接观测时也会污染附近的紫外观测。每行显示带有 GALEX 避开区域的观测。左图：可见为淡圆盘的单独指向。中图：在每次指向去除一个背景水平后，一些圆盘仍可见。右图：完成地图，经过 Claude 的额外校准流程，空洞由预测和 Gaia 恒星填补。图片来源：NASA GALEX GR6/7（MAST/STScl）• UV-BKGD（Murthy 2014）• Swift-UVOT（NASA HEASARC）• FIMS/SPEAR（KASI/MAST）• TD-1 • ESA Gaia DR3（DPAC）• 用于填补空白的 Planck 和 Ha 模板。*
 
-### The final map
+### 最终地图
 
-Together, Claude and I created more than a dozen successive versions of the map, each more refined than the last. Our collaboration spread over several days and took on a predictable rhythm: I would have several exchanges within Claude Science to plan the next steps, then Claude would independently perform hours of computations, while I went back to working on other projects.
+Claude 和我共同制作了十几个 相继的版本的地图，每一版都比上一版更精细。我们的合作持续了数天，形成了可预期的节奏：我会在 Claude Science 里做几次交流来规划下一步，然后 Claude 独立进行数小时计算，而我则回去做其他项目。
 
-[The finished map](https://menard.pha.jhu.edu/uvmap/) shows the entire sky in UV light, and displays many interesting structures: dust clouds glowing around luminous young stars, giant dust rings and loops tracing gas bubbles blown out by the explosions of massive stars. Far from the galactic plane, faint filaments of dust thread across the sky, lit by the combined starlight of the entire galaxy. Below the plane sit the Large and Small Magellanic Clouds, two small neighboring galaxies bright with young stars. I think it’s beautiful—and it can join the other canonical maps in helping generations of students appreciate the variety of physical processes at work in our galaxy.
+[完成的地图](https://menard.pha.jhu.edu/uvmap/)展示了紫外光下的整个天空，并显现出许多有趣结构：发光年轻恒星周围闪耀的尘埃云、勾勒出大质量恒星爆炸吹出的气泡的巨大尘埃环和圈。在远离银河盘面之处，淡淡的尘埃细丝穿过天空，被整个星系的合成星光照亮。盘面之下是大麦哲伦云和小麦哲伦云，两个布满年轻恒星的明亮近邻星系。我觉得它很美——它可以加入那些经典地图的行列，帮助一代代学生欣赏我们星系中各种物理过程。
 
-For once, I was able to pursue a project like this without sacrificing time I would otherwise have devoted to research. I suspect many scientists can think of a map, a figure, or a resource they’ve been putting off for the same reason.
+这一次，我得以从事这样一个项目，而不必牺牲原本会用于研究的时间。我怀疑许多科学家都能想到一张地图、一幅图或一份资源，他们出于同样原因一直搁置着。
 ---
 
 ## 致谢
 
-The measurements used to create this map are from [GALEX](https://archive.stsci.edu/missions-and-data/galex) and [Swift](https://swift.gsfc.nasa.gov/archive/) (NASA), [FIMS/SPEAR](https://archive.stsci.edu/missions-and-data/fims-spear) (Korea), [TD-1](https://catalog.data.gov/dataset/td1-stellar-ultraviolet-fluxes-catalog) (Europe), and [Planck](https://pla.esac.esa.int/#home) and [Gaia](https://gea.esac.esa.int/archive/) (ESA). I’m grateful to everyone involved in these missions and in making the data public. Many agents working in Claude Science contributed the patient labor of putting this map together. My contribution was limited to guiding them in the process.
+用于制作这张地图的测量数据来自 [GALEX](https://archive.stsci.edu/missions-and-data/galex) 和 [Swift](https://swift.gsfc.nasa.gov/archive/)（NASA）、[FIMS/SPEAR](https://archive.stsci.edu/missions-and-data/fims-spear)（韩国）、[TD-1](https://catalog.data.gov/dataset/td1-stellar-ultraviolet-fluxes-catalog)（欧洲），以及 [Planck](https://pla.esac.esa.int/#home) 和 [Gaia](https://gea.esac.esa.int/archive/)（ESA）。我感谢参与这些任务并把数据公开的每个人。许多在 Claude Science 中工作的智能体贡献了把这张地图拼起来的耐心劳动。我的贡献仅限于在这个过程中引导它们。

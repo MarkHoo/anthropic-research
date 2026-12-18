@@ -2673,8 +2673,8 @@
  {
   "key": "research_honeytokens",
   "slug": "honeytokens",
-  "title": "Containing AI agents with honeytokens",
-  "summary": "We show how honeytokens, combined with inference hooks, can detect and stop agents that exceed their scope or escape their sandboxes.",
+  "title": "用蜜标（honeytokens）约束 AI 智能体",
+  "summary": "我们展示蜜标结合推理钩子，如何能检测并阻止那些超出自身范围或逃逸出沙箱的智能体。",
   "title_en": "Containing AI agents with honeytokens",
   "summary_en": "We show how honeytokens, combined with inference hooks, can detect and stop agents that exceed their scope or escape their sandboxes.",
   "categories": [
@@ -2686,8 +2686,8 @@
   "md": "articles/frontier-red-team/honeytokens.md",
   "md_en": "articles_en/frontier-red-team/honeytokens.md",
   "hero": null,
-  "readingTime": 17,
-  "words": 8396,
+  "readingTime": 6,
+  "words": 2862,
   "readingTime_en": 6,
   "words_en": 1245
  },
@@ -4333,7 +4333,7 @@
  {
   "key": "research_strategic_warning_for_ai_risk_progress_and_insights_from_our_frontier_red_team",
   "slug": "strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team",
-  "title": "Progress from our Frontier Red Team",
+  "title": "我们前沿红队的进展",
   "summary": "",
   "title_en": "Progress from our Frontier Red Team",
   "summary_en": "",
@@ -4346,8 +4346,8 @@
   "md": "articles/frontier-red-team/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team.md",
   "md_en": "articles_en/frontier-red-team/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team.md",
   "hero": null,
-  "readingTime": 28,
-  "words": 13850,
+  "readingTime": 11,
+  "words": 5523,
   "readingTime_en": 9,
   "words_en": 1873
  },
@@ -4501,8 +4501,8 @@
  {
   "key": "research_the_missing_map_of_the_sky",
   "slug": "the-missing-map-of-the-sky",
-  "title": "The missing map of the sky",
-  "summary": "Brice Ménard, an astrophysicist at Johns Hopkins University and a researcher at Anthropic, explains how he worked with Claude Science to produce the first complete map of the sky in UV light.",
+  "title": "缺失的天空地图",
+  "summary": "约翰斯·霍普金斯大学的天体物理学家、Anthropic 研究员 Brice Ménard，讲述了他如何与 Claude Science 合作，绘制出第一张完整的紫外光天空地图。",
   "title_en": "The missing map of the sky",
   "summary_en": "Brice Ménard, an astrophysicist at Johns Hopkins University and a researcher at Anthropic, explains how he worked with Claude Science to produce the first complete map of the sky in UV light.",
   "categories": [
@@ -4514,8 +4514,8 @@
   "md": "articles/science/the-missing-map-of-the-sky.md",
   "md_en": "articles_en/science/the-missing-map-of-the-sky.md",
   "hero": null,
-  "readingTime": 23,
-  "words": 11556,
+  "readingTime": 9,
+  "words": 4389,
   "readingTime_en": 8,
   "words_en": 1844
  },

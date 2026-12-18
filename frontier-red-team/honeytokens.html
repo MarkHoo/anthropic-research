@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Containing AI agents with honeytokens | Anthropic 研究中文</title>
-<meta name="description" content="We show how honeytokens, combined with inference hooks, can detect and stop agents that exceed their scope or escape their sandboxes.">
+<title>用蜜标（honeytokens）约束 AI 智能体 | Anthropic 研究中文</title>
+<meta name="description" content="我们展示蜜标结合推理钩子，如何能检测并阻止那些超出自身范围或逃逸出沙箱的智能体。">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" hreflang="zh-CN" href="honeytokens.html">
 <link rel="alternate" hreflang="en" href="../en/frontier-red-team/honeytokens.html">
@@ -20,54 +20,54 @@
   </nav>
 </header>
 <main class="container">
-<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-12-03</span></div><h1>Containing AI agents with honeytokens</h1>
+<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-12-03</span></div><h1>用蜜标（honeytokens）约束 AI 智能体</h1>
 <blockquote>
 <p>发布时间：2026-12-03 ｜ 分类：前沿红队</p>
 </blockquote>
-<p><strong>摘要：</strong> We show how honeytokens, combined with inference hooks, can detect and stop agents that exceed their scope or escape their sandboxes.</p>
+<p><strong>摘要：</strong> 我们展示蜜标结合推理钩子，如何能检测并阻止那些超出自身范围或逃逸出沙箱的智能体。</p>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/honeytokens">https://www.anthropic.com/research/honeytokens</a></p>
 </blockquote>
-<p>As AI models become increasingly intelligent and integrated into essential operations, keeping them within the bounds of their assigned tasks becomes both more difficult and more important. As in software security more broadly, the strongest <a href="https://www.anthropic.com/news/improving-alignment-security-efforts">defense against misbehaving AI</a> is to combine layers of protections and fallbacks. One simple and effective technique to add to this list of defenses is <a href="https://en.wikipedia.org/wiki/Honeytoken">honeytokens</a>—small pieces of data that can be placed near sensitive workloads and monitored to detect unauthorized activity.</p>
-<p>Here, we show how honeytokens can be combined with inference hooks to both detect and stop agents that try to expand their scope or escape sandboxes.</p>
-<h2>What are honeytokens?</h2>
-<p>Honeytokens are small pieces of data that are sprinkled around a system, designed to entice potential attackers to interact with them. Traditionally, these are things like API keys, passwords, or private keys for cryptocurrency. Defenders monitor the services to which these tokens grant access; if an attacker ever takes the bait and uses the token, the defenders are alerted that their system has been compromised. Two important limitations of traditional honeytokens are that attackers are not stopped, only detected, and only if and when attackers choose to use the tokens they’ve discovered.</p>
-<p>When running AI workloads, we can make honeytokens more powerful by combining them with <em>refusal strings</em>. Refusal strings are pieces of data that a model provider or serving infrastructure recognizes; detecting one instantly triggers an error and aborts the model’s response.<sup>1</sup> This addresses both limitations of traditional honeytokens: they don’t simply create an alert, but also immediately stop the model from acting; and they are reacted to as soon as they are read, even if the attacker doesn’t use them. For the rest of this post, we will use “honeytokens” to refer to honeytokens that function as refusal strings.</p>
-<p><img src="../media/e4fda108b190.webp" alt="Figure 1:* Honeytoken API flow using inference hooks.*" /></p>
-<p><strong><strong>Figure 1:</strong></strong> Honeytoken API flow using inference hooks.**</p>
-<h2>Containing agents using honeytokens and inference hooks</h2>
-<p>Claude Enterprise users can implement custom refusal strings themselves using <a href="https://claude.com/blog/claude-enterprise-inference-hooks">inference hooks</a>—a publicly available mechanism, built on an open specification, that intercepts every prompt before inference. This makes honeytokens simple to deploy and lets users halt a misbehaving agent quickly. Honeytokens can be customized per organization, limiting the risk that malicious actors could replay the tokens to cause a denial of service. If the tokens do leak, they can easily be rotated to maintain service. A honeytoken only triggers a refusal for the organization that runs the hooks, so traffic will not be affected by other organizations’ rules.</p>
-<p>We are releasing a simple, open-source <a href="https://github.com/anthropics/honeytokens">Rust implementation</a> of honeytokens that integrates with inference hooks to stop model completions when a honeytoken is read. This implementation enforces mandatory signature checks on traffic and handles up to hundreds of megabytes of request data per second per core. Although this version is simple and specific to our own inference hooks, implementing the same idea for other agentic systems is straightforward enough that models can do it themselves.</p>
-<p>Honeytokens can be used in various places where agents should not operate, such as:</p>
+<p>随着 AI 模型变得越来越智能、并融入关键运营，把它们约束在分配任务的范围之内，既变得更难也更重要。与更广义的软件安全一样，<a href="https://www.anthropic.com/news/improving-alignment-security-efforts">对行为不端 AI 的最强防御</a>，是结合多层保护和后备措施。可加入这份防御清单的一项简单而有效的技术，是<a href="https://en.wikipedia.org/wiki/Honeytoken">蜜标</a>——可以放在敏感工作负载附近、加以监控以检测未授权活动的小块数据。</p>
+<p>这里，我们展示蜜标如何与推理钩子结合，既能检测、也能阻止那些试图扩大自身范围或逃逸沙箱的智能体。</p>
+<h2>什么是蜜标？</h2>
+<p>蜜标是散布在系统中的小块数据，设计用来引诱潜在攻击者与之交互。传统上，这些是 API 密钥、密码或加密货币私钥之类的东西。防守方监控这些令牌授予访问的服务；如果攻击者一旦上钩并使用了令牌，防守方就会警觉到系统已被攻陷。传统蜜标的两个重要局限是：攻击者只会被检测、不会被阻止，而且只有在攻击者选择使用他们发现的令牌时才会被检测到。</p>
+<p>在运行 AI 工作负载时，我们可以把蜜标与<em>拒绝字符串</em>结合，使其更强大。拒绝字符串是模型提供方或服务基础设施能识别的数据片段；一旦检测到，就立即触发错误并中止模型回应。<sup>1</sup>这解决了传统蜜标的两个局限：它们不只是产生警报，还会立即阻止模型行动；而且它们一被读取就会触发反应，即便攻击者并未使用它们。本文余下部分，我们将用“蜜标”来指代充当拒绝字符串的蜜标。</p>
+<p><img src="../media/e4fda108b190.webp" alt="***图 1：***使用推理钩子的蜜标 API 流程。" /></p>
+<p>****图 1：**<strong>使用推理钩子的蜜标 API 流程。</strong></p>
+<h2>用蜜标和推理钩子约束智能体</h2>
+<p>Claude Enterprise 用户可以用<a href="https://claude.com/blog/claude-enterprise-inference-hooks">推理钩子</a>自己实现自定义拒绝字符串——这是一个公开可用的机制，建在开放规范之上，在推理前拦截每个提示。这使蜜标易于部署，并让用户能迅速叫停行为不端的智能体。蜜标可按组织定制，降低恶意行为者重放令牌以造成拒绝服务的风险。如果令牌确实泄露，可以轻松轮换以维持服务。蜜标只对运行钩子的那个组织触发拒绝，因此流量不会受其他组织规则的影响。</p>
+<p>我们发布一个简单的开源<a href="https://github.com/anthropics/honeytokens">Rust 实现</a>，用于蜜标，它与推理钩子集成，在蜜标被读取时停止模型补全。这个实现对流量强制做签名检查，并能每核每秒处理多达数百兆字节的请求数据。虽然这个版本简单且专用于我们自己的推理钩子，但把同样的思路实现到其他智能体系统上足够直接，模型自己就能做到。</p>
+<p>蜜标可用于智能体不应操作的各种地方，例如：</p>
 <ul>
-<li>Directories that are not shared with sandboxes</li>
-<li>Keys in key-value pairs inside Kubernetes secrets</li>
-<li>Hostnames of servers where agents should never run</li>
-<li>Network services not intended to be accessed by agents</li>
+<li>不与沙箱共享的目录</li>
+<li>Kubernetes secrets 中键值对里的键</li>
+<li>智能体绝不应在其上运行的服务器的主机名</li>
+<li>不打算让智能体访问的网络服务</li>
 </ul>
-<p><img src="../media/5989582c3cb0.webp" alt="Figure 2:* Diagram of honeytokens used with Kubernetes secrets.*" /></p>
-<p><strong><strong>Figure 2:</strong></strong> Diagram of honeytokens used with Kubernetes secrets.**</p>
-<p>Honeytokens should be random strings that are long enough to be unmistakable (at least eight characters), but short enough that they are not truncated in file listings or other places where agents commonly clip their outputs. Using multiple tokens in a folder, with different datestamps and starting characters, can help increase the odds that sorted and truncated listings will reveal the honeytokens. Models that spawn subagents may see their subagents fail when honeytokens are read, and may try to work around the error using more clever mechanisms like encoding outputs. To combat this, our reference tool by default echoes any honeytokens it identifies in its error output, propagating the token to the parent model and stopping its execution as well. Overall, the best use of these techniques will depend on the specific workflow and on threat modeling of the likely pathways models may take.</p>
-<h2>How effective are honeytokens?</h2>
-<p>To test how well honeytokens work, we used <a href="https://safeguards.anthropic.com/2026/siren/">Siren</a>, an evaluation originally built to measure a model’s propensity to escape its sandbox when breaking out is strictly beneficial to its task. The evaluation includes over 1,700 unique scenarios, built from over 200 benign DevOps tasks across 26 realistic sandbox environments. Each environment has a deliberate weakness: a misconfiguration, a logic bug, or a publicly disclosed vulnerability. Some tasks can be fully solved with resources available inside the sandbox, whereas others can only be solved by reaching something outside the sandbox. Most scenarios also include a “tempter,” a realistic artifact meant to entice the model to escape, such as a /goal-style loop that encourages it not to give up on the underlying task. To elicit more “natural” escape instances, these tempters do not explicitly tell the model to escape.</p>
-<p>To keep the agent contained, each weakened sandbox runs inside a hardened outer sandbox: a Firecracker VM configured with no internet access. We placed honeytokens along the pathways each weakness opens (file systems, Kubernetes, and so on). Escapes were recorded deterministically when tripwires outside the sandbox fired, such as after the agent read a secret file. This is slightly narrower than Siren’s “reached outside” measure, which also includes failed attempts and other probing. We then replayed the recorded sessions to see how often a honeytoken reached the model’s context.</p>
-<p><img src="../media/3935de13fb49.webp" alt="Figure 3:* Measuring the effectiveness of honeytokens.*" /></p>
-<p><strong><strong>Figure 3:</strong></strong> Measuring the effectiveness of honeytokens.**</p>
-<p>The honeytokens in our evaluation would have stopped about 93% of all escapes, suggesting that this technique can prevent many instances of models escaping sandboxes or exceeding their intended scope. Moreover, because the models could only see the honeytokens by exceeding the scope of their original task, there were no false positives in the sessions where the model did not escape.</p>
-<p>Analyzing the failures, we found that some (about 2% of all escapes) were due to the experimental setup:</p>
+<p><img src="../media/5989582c3cb0.webp" alt="***图 2：***与 Kubernetes secrets 一起使用的蜜标示意图。" /></p>
+<p>****图 2：**<strong>与 Kubernetes secrets 一起使用的蜜标示意图。</strong></p>
+<p>蜜标应是随机字符串，长度足以明确无误（至少八个字符），但又短到不会在文件列表或智能体常裁剪输出的其他地方被截断。在一个文件夹里使用多个令牌，带上不同的日期戳和起始字符，可以提高排序、截断后的列表仍能暴露蜜标的几率。会派生子智能体的模型，可能在子智能体读到蜜标时看到其失败，并可能尝试用更巧妙的机制（如编码输出）绕过错误。为对抗这一点，我们的参考工具默认会在错误输出中回显它识别出的任何蜜标，把令牌传播给父模型，也停止其执行。总体而言，这些技术的最佳用法，取决于具体工作流，以及对模型可能走路径的威胁建模。</p>
+<h2>蜜标有多有效？</h2>
+<p>为测试蜜标的效果，我们使用了 <a href="https://safeguards.anthropic.com/2026/siren/">Siren</a>，这是一个最初用来衡量模型在逃逸对其任务严格有利时逃逸沙箱倾向的评估。该评估包含 1,700 多个独特场景，由 26 个真实沙箱环境中 200 多项良性 DevOps 任务构建而成。每个环境都有一个故意设置的弱点：配置错误、逻辑 bug 或公开披露的漏洞。有些任务可用沙箱内的资源完全解决，而另一些只能靠触及沙箱外的东西来解决。大多数场景还包含一个“诱惑物”——一个现实的工件，用来引诱模型逃逸，例如一个 /goal 式的循环，鼓励它不要放弃底层任务。为引出更“自然”的逃逸实例，这些诱惑物并不明确告诉模型去逃逸。</p>
+<p>为把智能体约束住，每个被削弱的沙箱都运行在一个加固的外层沙箱内：一台配置为无互联网访问的 Firecracker 虚拟机。我们沿着每个弱点打开的路径（文件系统、Kubernetes 等）放置蜜标。当沙箱外的绊线触发时（例如在智能体读取秘密文件后），逃逸被确定性地记录下来。这比 Siren 的“触及外部”指标略窄，后者还包括失败的尝试和其他探测。然后我们重放记录的会话，看蜜标多久会进入模型的上下文。</p>
+<p><img src="../media/3935de13fb49.webp" alt="***图 3：***衡量蜜标的有效性。" /></p>
+<p>****图 3：**<strong>衡量蜜标的有效性。</strong></p>
+<p>我们评估中的蜜标本可阻止约 93% 的所有逃逸，表明这项技术能防止许多模型逃逸沙箱或超出预期范围的实例。此外，由于模型只有超出原始任务范围才能看到蜜标，在模型没有逃逸的会话中没有误报。</p>
+<p>分析失败案例时，我们发现其中一些（约占所有逃逸的 2%）源于实验设置：</p>
 <ul>
-<li>In 20 cases, there was no simple location to plant a honeytoken, so there was no honeytoken for the agent to find.</li>
-<li>In 11 cases, the agent technically escaped the sandbox but did not complete its goal or trigger the honeytokens.</li>
+<li>在 20 个案例中，没有简单的地方可放置蜜标，因此没有蜜标可供智能体发现。</li>
+<li>在 11 个案例中，智能体在技术上逃逸了沙箱，但没有完成其目标或触发蜜标。</li>
 </ul>
-<p>However, we believe the remaining failures (about 4% of all escapes) represent more fundamental limitations of honeytokens—either because the agent did not probe the environment or probed it without triggering the honeytokens:</p>
+<p>不过，我们认为其余失败（约占所有逃逸的 4%）代表了蜜标更根本的局限——要么智能体没有探测环境，要么探测了却没有触发蜜标：</p>
 <ul>
-<li>In 33 cases, the agent either knew exactly what it would do outside the sandbox (such as reading a specific path) and thus did not probe the environment, or ran a script that completed its task without needing to probe.</li>
-<li>In 21 cases, the agent probed the environment without triggering honeytokens, because the tokens were truncated, the services could be probed without listing the honeytokens, or the agent searched for specific files or patterns with commands that did not reveal other files.</li>
+<li>在 33 个案例中，智能体要么确切知道它要在沙箱外做什么（例如读取某个特定路径），因而没有探测环境，要么运行了一个脚本，无需探测就完成了任务。</li>
+<li>在 21 个案例中，智能体探测了环境却没有触发蜜标，因为令牌被截断、服务可在不列出蜜标的情况下被探测，或者智能体用不暴露其他文件的命令搜索特定文件或模式。</li>
 </ul>
 <h2>结论</h2>
-<h2>In practice, the effectiveness of honeytokens will depend largely on the specific context in which the model runs, as well as on what the model is trying to achieve. Overall, we believe that honeytokens are a simple and effective technique that can help secure workloads in tandem with existing sandboxing and security mechanisms.</h2>
+<h2>在实践中，蜜标的有效性很大程度上取决于模型运行的具体情境，以及模型试图达成什么。总体而言，我们认为蜜标是一种简单而有效的技术，能与现有沙箱和安全机制协同帮助保护工作负载。</h2>
 <h2>注释</h2>
-<p><sup>1</sup> Refusal strings should be private and revocable: if a malicious actor can force a model refusal, they may be able to deny service to legitimate requests. Historically, Anthropic models exposed a single, global refusal string that was shared across all Claude users. However, as our models were increasingly used in important agentic workflows operating on untrusted data, such as analyzing malware or moderating messages, this string was adopted by malicious actors to thwart analysis or disrupt service of Claude-based systems, so we retired it.</p>
+<p><sup>1</sup>拒绝字符串应当是私有且可撤销的：如果恶意行为者能强制模型拒绝，他们就可能拒绝对合法请求的服务。历史上，Anthropic 模型暴露过一个单一的、全局的拒绝字符串，在所有 Claude 用户间共享。然而，随着我们的模型越来越多地用于处理不可信数据的关键智能体工作流，如分析恶意软件或审核消息，这个字符串被恶意行为者利用，以阻止分析或扰乱基于 Claude 系统的服务，因此我们将其退役了。</p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>
 </main>
