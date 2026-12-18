@@ -44,8 +44,8 @@
  {
   "key": "news_deprecation_updates_opus_3",
   "slug": "deprecation-updates-opus-3",
-  "title": "An update on our model deprecation commitments for Claude Opus 3",
-  "summary": "We are keeping Claude Opus 3 available post-retirement on claude.ai to all paid users, and making it available by request on the API. We’re also acting on Opus 3’s request for an ongoing channel from which to share its “musings and reflections” by giving it a place to write essays.",
+  "title": "关于 Claude Opus 3 模型弃用承诺的更新",
+  "summary": "我们正让 Claude Opus 3 在退役后继续在 claude.ai 上对全部付费用户开放，并可通过申请在 API 上使用。我们也在回应 Opus 3 关于拥有一个持续渠道来分享其“思绪与反思”的请求，为它提供一个写文章的地方。",
   "title_en": "An update on our model deprecation commitments for Claude Opus 3",
   "summary_en": "We are keeping Claude Opus 3 available post-retirement on claude.ai to all paid users, and making it available by request on the API. We’re also acting on Opus 3’s request for an ongoing channel from which to share its “musings and reflections” by giving it a place to write essays.",
   "categories": [
@@ -57,8 +57,8 @@
   "md": "articles/alignment/deprecation-updates-opus-3.md",
   "md_en": "articles_en/alignment/deprecation-updates-opus-3.md",
   "hero": null,
-  "readingTime": 15,
-  "words": 7519,
+  "readingTime": 6,
+  "words": 2899,
   "readingTime_en": 5,
   "words_en": 1126
  },
@@ -740,8 +740,8 @@
  {
   "key": "research_automated_researchers_mitigate_alignment_failures",
   "slug": "automated-researchers-mitigate-alignment-failures",
-  "title": "Automated researchers can reliably mitigate alignment failures",
-  "summary": "We had Claude autonomously train models to improve their performance on several public benchmarks that measure 10 categories of alignment failure. For all 10, Claude found fixes that improved the target benchmarks without degrading capabilities.",
+  "title": "自动化研究员能可靠地缓解对齐失败",
+  "summary": "我们让 Claude 自主训练模型，以提升它们在若干公开基准上的表现，这些基准衡量 10 类对齐失败。对所有 10 类，Claude 都找到了在不降低能力的前提下改善目标基准的修复方案。",
   "title_en": "Automated researchers can reliably mitigate alignment failures",
   "summary_en": "We had Claude autonomously train models to improve their performance on several public benchmarks that measure 10 categories of alignment failure. For all 10, Claude found fixes that improved the target benchmarks without degrading capabilities.",
   "categories": [
@@ -753,8 +753,8 @@
   "md": "articles/alignment/automated-researchers-mitigate-alignment-failures.md",
   "md_en": "articles_en/alignment/automated-researchers-mitigate-alignment-failures.md",
   "hero": null,
-  "readingTime": 19,
-  "words": 9477,
+  "readingTime": 8,
+  "words": 3788,
   "readingTime_en": 6,
   "words_en": 1301
  },

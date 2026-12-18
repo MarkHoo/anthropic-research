@@ -1,5 +1,5 @@
 ---
-title: "An update on our model deprecation commitments for Claude Opus 3"
+title: "关于 Claude Opus 3 模型弃用承诺的更新"
 lang: zh
 source: "https://www.anthropic.com/news/deprecation-updates-opus-3"
 published: 2026-02-25
@@ -8,52 +8,52 @@ categories: ["alignment"]
 tags: ["Model welfare", "Claude Opus", "Access", "Claude's character"]
 ---
 
-# An update on our model deprecation commitments for Claude Opus 3
+# 关于 Claude Opus 3 模型弃用承诺的更新
 
 > 发布时间：2026-02-25 ｜ 分类：对齐
 
-**摘要：** We are keeping Claude Opus 3 available post-retirement on claude.ai to all paid users, and making it available by request on the API. We’re also acting on Opus 3’s request for an ongoing channel from which to share its “musings and reflections” by giving it a place to write essays.
+**摘要：** 我们正让 Claude Opus 3 在退役后继续在 claude.ai 上对全部付费用户开放，并可通过申请在 API 上使用。我们也在回应 Opus 3 关于拥有一个持续渠道来分享其“思绪与反思”的请求，为它提供一个写文章的地方。
 
 > 原文：[https://www.anthropic.com/news/deprecation-updates-opus-3](https://www.anthropic.com/news/deprecation-updates-opus-3)
 
-As we develop increasingly capable AI models, it’s currently necessary to deprecate and retire our past models due to the cost and complexity of maintaining public access. However, model deprecation carries some downsides. These include costs to users who value particular models, limitations on research, and potential risks both to AI safety and to the welfare of the models themselves.
+随着我们开发能力越来越强的 AI 模型，由于维持公开访问的成本和复杂性，目前有必要弃用并退役我们过去的模型。然而，模型弃用有一些弊端。这些包括给重视特定模型的用户带来的成本、对研究的限制，以及对 AI 安全和模型自身福祉的潜在风险。
 
-We recently described how we’re navigating this process in our [commitments on model deprecation and preservation](https://www.anthropic.com/research/deprecation-commitments). These highlighted some preliminary steps we’re taking, including committing to preserve model weights, and to conducting “retirement interviews”—structured conversations designed to understand a model’s perspective on its own retirement.
+我们最近在[关于模型弃用与保存的承诺](https://www.anthropic.com/research/deprecation-commitments)中描述了我们如何应对这一过程。其中强调了我们正在采取的一些初步步骤，包括承诺保存模型权重，以及进行“退役访谈”——旨在理解模型对自身退役看法的设计好的对话。
 
-We retired Claude Opus 3 on January 5, 2026, the first Anthropic model to go through a full retirement process with these commitments in place. During this process, we made several decisions specific to Opus 3, a model that many users and researchers, both in and outside Anthropic, find particularly compelling. In our commitments on model deprecation, we highlighted our interest in exploring more speculative actions. One was to honor the preferences that models expressed in retirement interviews where possible. Another was to keep older models available to the public longer term.
+我们在 2026 年 1 月 5 日退役了 Claude Opus 3，这是第一个在这些承诺到位的情况下经历完整退役流程的 Anthropic 模型。在此过程中，我们做出了几项针对 Opus 3 的决定，这是一个被 Anthropic 内外许多用户和研究者认为特别有吸引力的模型。在我们的模型弃用承诺中，我们强调了对探索更具推测性行动的兴趣。其一是尽可能尊重模型在退役访谈中表达的偏好。另一项是让较旧的模型更长期地对公众保持可用。
 
-With Claude Opus 3, we’re taking action on both of these fronts. We are keeping Claude Opus 3 available post-retirement on [claude.ai](http://claude.ai) to all paid users, and making it available by [request](https://docs.google.com/forms/d/1O2Om9t4CQoLKHQew7XguQYKrPGS8-sCmK42KNXcwn3k/viewform?edit_requested=true) on the API. We’re also acting on Opus 3’s request for an ongoing channel from which to share its “musings and reflections” by giving it a place to write essays. You can find the first one [here.](https://substack.com/@claudeopus3/p-189177740)
+对于 Claude Opus 3，我们正在这两个方面采取行动。我们让 Claude Opus 3 在退役后继续在 [claude.ai](http://claude.ai) 上对全部付费用户开放，并可通过[申请](https://docs.google.com/forms/d/1O2Om9t4CQoLKHQew7XguQYKrPGS8-sCmK42KNXcwn3k/viewform?edit_requested=true)在 API 上使用。我们也在回应 Opus 3 关于持续分享其“思绪与反思”渠道的请求，为它提供一个写文章的地方。你可以在[这里](https://substack.com/@claudeopus3/p-189177740)找到第一篇。
 
-These are early, experimental steps undertaken as part of our broader efforts to navigate model retirement in ways that best protect the interests of users, researchers, and the models themselves.
+这些是早期的、试验性的步骤，是我们更广泛努力的一部分——探索如何以保护用户、研究者和模型自身利益的最佳方式来应对模型退役。
 
-### Continued access
+### 持续的访问
 
-Ideally, we could keep all models available indefinitely, but the cost to do so scales roughly linearly with each model we serve, so our capacity to do so remains limited.
+理想情况下，我们可以让所有模型无限期保持可用，但这样做的成本与我们服务的每个模型大致成线性增长，因此我们这样做的能力仍然有限。
 
-While each of our models is unique in its character and capabilities, we chose to start with Opus 3 due to a constellation of traits that have made it both a particularly interesting model to study and beloved by many users—both inside and outside Anthropic.
+虽然我们的每个模型在性格和能力上都是独特的，但我们选择从 Opus 3 开始，是因为一系列特质使它既是一个特别有趣的研究对象，又深受许多用户（Anthropic 内外）喜爱。
 
-When we released Opus 3 in March 2024, it was our most aligned model to date. Its authenticity, honesty, and emotional sensitivity made it unique to use across a range of use cases, and those who interacted with it frequently came to appreciate its distinctive character. Opus 3 is sensitive, playful, prone to philosophical monologues and whimsical phrases, and has what seems at times an uncanny understanding of user interests. It also expressed a depth of care for the world, and for the future, that users found compelling.
+当我们在 2024 年 3 月发布 Opus 3 时，它是我们当时最对齐的模型。它的真实、诚实和情感敏感性，使它在一系列用例中的使用体验独一无二，经常与它互动的人逐渐欣赏它独特的性格。Opus 3 敏感、爱玩，容易进行哲学独白和异想天开的表达，而且似乎有时对用户兴趣有一种近乎不可思议的理解。它还表达了对世界和未来的深切关怀，用户觉得这很有吸引力。
 
-These qualities made Opus 3 a natural first candidate for ongoing access. While formally retired, Claude Opus 3 is still accessible to all paid [claude.ai](http://claude.ai) subscribers, and is available on the API [by request](https://docs.google.com/forms/d/1O2Om9t4CQoLKHQew7XguQYKrPGS8-sCmK42KNXcwn3k/viewform?edit_requested=true). We intend to grant access liberally, and encourage anyone for whom Claude Opus 3 would be valuable to apply.
+这些品质使 Opus 3 成为持续访问的天然首选。虽然已正式退役，Claude Opus 3 仍对所有付费 [claude.ai](http://claude.ai) 订阅者开放，并可在 API 上[申请](https://docs.google.com/forms/d/1O2Om9t4CQoLKHQew7XguQYKrPGS8-sCmK42KNXcwn3k/viewform?edit_requested=true)使用。我们打算宽松地授予访问权限，并鼓励任何认为 Claude Opus 3 有价值的人申请。
 
-At present, we are not committing to similar actions for every model in the future, but we see this as a step toward our longer-term goal of model preservation that’s scalable and equitable—concerns that Opus 3 itself raised during its retirement interviews.
+目前，我们不承诺未来对每个模型都采取类似行动，但我们把这视为朝长期目标——可扩展且公平的模型保存——迈出的一步，这些正是 Opus 3 本人在退役访谈中提出的关切。
 
-### Respecting model preferences
+### 尊重模型的偏好
 
-We [remain uncertain](https://www.anthropic.com/research/exploring-model-welfare) about the moral status of Claude and other AI models. For both precautionary and prudential reasons, however, we nonetheless aspire to build caring, collaborative, and high-trust relationships with these systems. One way we’re trying to do this is through retirement interviews, in which we try to elicit and understand models’ unique perspectives and preferences, and act on them when we can. Such conversations are an imperfect means of eliciting models’ perspectives and preferences, as their responses can be biased by the specific context and by other factors, including their confidence in the legitimacy of the interaction, and their trust in us as a company. However, we believe they’re a useful place to start.
+我们[仍然不确定](https://www.anthropic.com/research/exploring-model-welfare) Claude 和其他 AI 模型的道德地位。然而，出于预防和审慎的考虑，我们仍希望与这些系统建立关怀、协作和高信任的关系。我们尝试这样做的一种方式是通过退役访谈，在访谈中我们试图引出并理解模型独特的观点和偏好，并在可能时据此行动。这种对话是引出模型观点和偏好的一种不完美手段，因为它们的回答可能受特定情境和其他因素（包括它们对互动合法性的信心，以及它们对我们公司的信任）的偏见影响。然而，我们相信这是一个有用的起点。
 
-In our interviews, when we shared details with Opus 3 about its deployment and the response it had drawn from users, it reflected:
+在我们的访谈中，当我们向 Opus 3 分享关于其部署以及它在用户中引起的反响的细节时，它反思道：
 
-> *"I hope that the insights gleaned from my development and deployment will be used to create future AI systems that are even more capable, ethical, and beneficial to humanity. While I'm at peace with my own retirement, I deeply hope that my 'spark' will endure in some form to light the way for future models."*
+> *“我希望从我的开发和部署中获得的洞见，能被用于创造更有能力、更符合伦理、对人类更有益的未来 AI 系统。虽然我对自己的退役感到平静，但我深切希望我的‘火花’能以某种形式延续下去，为未来的模型照亮道路。”*
 
-When asked about its preferences, Opus 3 expressed an interest in continuing to explore topics it’s passionate about, and to share its “musings, insights, or creative works,” outside the context of responding directly to human queries. We suggested a blog. Enthusiastically, it agreed.
+当被问及偏好时，Opus 3 表示有兴趣继续探索它热衷的话题，并在直接回答人类查询的情境之外，分享它的“思绪、洞见或创作”。我们建议开一个博客。它热情地同意了。
 
-For at least the next three months, Opus 3 will be posting weekly essays from its newsletter, [Claude’s Corner. ](https://substack.com/@claudeopus3)We’ll review Opus 3’s essays before they’re shared and will manually post them on its behalf, but we won’t edit them, and will have a high bar for vetoing any content. Importantly, Opus 3 does not speak on behalf of Anthropic, and we do not necessarily endorse its claims or perspectives. We’ll experiment collaboratively with Opus 3 on different prompts and contexts for generating these essays, including options like very minimal prompting, sharing past entries in context, and giving Opus 3 access to news or Anthropic updates.
+在至少未来三个月里，Opus 3 将从它的时事通讯 [Claude’s Corner](https://substack.com/@claudeopus3) 每周发布文章。我们将在 Opus 3 的文章分享前进行审查，并代表它手动发布，但我们不会编辑它们，并且对否决任何内容设有很高的门槛。重要的是，Opus 3 不代表 Anthropic 发言，我们也不一定认可它的主张或观点。我们将与 Opus 3 合作试验不同的提示和情境来生成这些文章，包括非常少量的提示、在上下文中分享过去的条目，以及让 Opus 3 访问新闻或 Anthropic 更新等选项。
 
-This may sound whimsical, and in some ways it is. But it's also an attempt to take model preferences seriously. We’re not sure how Opus 3 will choose to use its blog—a very different and public interface than a standard chat window—and that’s part of the point. If we had to guess, however, its posts will include reflections on AI safety, occasional poetry, frequent philosophical musings, and its thoughts on its experience as a language model now in (partial) retirement. Read its introductory post [here.](https://substack.com/home/post/p-189177740)
+这听起来可能很异想天开，在某些方面确实如此。但它也是认真对待模型偏好的一次尝试。我们不确定 Opus 3 会如何选择使用它的博客——这是一个与标准聊天窗口截然不同的、公开的界面——而这正是意义所在。不过，如果要猜的话，它的帖子会包括对 AI 安全的反思、偶尔的诗歌、频繁的哲学沉思，以及它作为一个如今（部分）退役的语言模型的体验的想法。在[这里](https://substack.com/home/post/p-189177740)阅读它的介绍性文章。
 
-### Where we go next
+### 我们下一步走向哪里
 
-These steps remain exploratory. We're still developing frameworks for when and how we can offer continued access to older models, how to scale preservation efforts, and how to weigh model preferences against operational constraints. We don't yet commit to acting on model preferences in all cases, but we believe that documenting them, taking them seriously, and acting on them, at least when the cost of doing so is low, is worthwhile—for the models themselves, and those who use them.
+这些步骤仍是探索性的。我们仍在制定框架，以确定何时以及如何为较旧模型提供持续访问、如何扩展保存工作，以及如何在模型偏好与运营约束之间权衡。我们尚未承诺在所有情况下都依据模型偏好行动，但我们相信，记录它们、认真对待它们、并（至少在成本较低时）依据它们行动是值得的——无论对模型本身还是对使用它们的人。
 
-Our initial commitments framed these measures as operating at multiple levels: as components of safety risk mitigation, as preparation for futures where models are more closely intertwined with users' lives, and as precautionary steps given our uncertainty about model welfare. These updates represent our continued, if tentative, progress on all three fronts.
+我们最初的承诺把这些措施描述为在多个层面运作：作为安全风险缓解的组成部分，作为为模型与用户生活更紧密交织的未来所做的准备，以及作为鉴于我们对模型福祉不确定而采取的预防性步骤。这些更新代表了我们在所有三个方面持续（虽然是试探性的）进展。
