@@ -2421,8 +2421,8 @@
  {
   "key": "research_exploit",
   "slug": "exploit",
-  "title": "Reverse engineering Claude's CVE-2026-2796 exploit",
-  "summary": "This post dives deep into how Claude wrote an exploit for one of the vulnerabilities it found in Firefox.",
+  "title": "逆向剖析 Claude 针对 CVE-2026-2796 的漏洞利用",
+  "summary": "本文深入剖析 Claude 如何为它在 Firefox 中发现的漏洞之一写出利用代码。",
   "title_en": "Reverse engineering Claude's CVE-2026-2796 exploit",
   "summary_en": "This post dives deep into how Claude wrote an exploit for one of the vulnerabilities it found in Firefox.",
   "categories": [
@@ -2434,8 +2434,8 @@
   "md": "articles/frontier-red-team/exploit.md",
   "md_en": "articles_en/frontier-red-team/exploit.md",
   "hero": null,
-  "readingTime": 50,
-  "words": 25161,
+  "readingTime": 27,
+  "words": 13405,
   "readingTime_en": 17,
   "words_en": 3745
  },
@@ -2610,8 +2610,8 @@
  {
   "key": "research_global_workspace",
   "slug": "global-workspace",
-  "title": "A global workspace in language models",
-  "summary": "New interpretability research reveals an emergent mental workspace in Claude that holds internal thoughts that don’t appear in the model’s output.",
+  "title": "语言模型中的全局工作空间",
+  "summary": "新的可解释性研究揭示，Claude 内部涌现出一个心理工作空间，容纳着不出现在模型输出中的内部想法。",
   "title_en": "A global workspace in language models",
   "summary_en": "New interpretability research reveals an emergent mental workspace in Claude that holds internal thoughts that don’t appear in the model’s output.",
   "categories": [
@@ -2623,8 +2623,8 @@
   "md": "articles/interpretability/global-workspace.md",
   "md_en": "articles_en/interpretability/global-workspace.md",
   "hero": null,
-  "readingTime": 69,
-  "words": 34710,
+  "readingTime": 26,
+  "words": 12963,
   "readingTime_en": 24,
   "words_en": 5355
  },
@@ -3702,7 +3702,7 @@
  {
   "key": "research_probes_catch_sleeper_agents",
   "slug": "probes-catch-sleeper-agents",
-  "title": "Simple probes can catch sleeper agents",
+  "title": "简单的探针就能抓住潜伏智能体",
   "summary": "",
   "title_en": "Simple probes can catch sleeper agents",
   "summary_en": "",
@@ -3716,16 +3716,16 @@
   "md": "articles/alignment/probes-catch-sleeper-agents.md",
   "md_en": "articles_en/alignment/probes-catch-sleeper-agents.md",
   "hero": null,
-  "readingTime": 53,
-  "words": 26658,
+  "readingTime": 19,
+  "words": 9699,
   "readingTime_en": 17,
   "words_en": 3648
  },
  {
   "key": "research_project_eve_claude_plays_mmorpgs",
   "slug": "project-eve-claude-plays-mmorpgs",
-  "title": "Project EVE: Claude plays MMORPGs",
-  "summary": "AI models may one day participate in real companies and markets. In this project, we turned to a different setting: massively multiplayer online role-playing games—virtual worlds that in many ways reflect the complexity of the real world.",
+  "title": "Project EVE：Claude 玩 MMORPG",
+  "summary": "AI 模型有朝一日可能参与真实的企业与市场。在这个项目中，我们转向了另一类场景：大型多人在线角色扮演游戏——在许多方面映照出现实世界复杂性的虚拟世界。",
   "title_en": "Project EVE: Claude plays MMORPGs",
   "summary_en": "AI models may one day participate in real companies and markets. In this project, we turned to a different setting: massively multiplayer online role-playing games—virtual worlds that in many ways reflect the complexity of the real world.",
   "categories": [
@@ -3737,8 +3737,8 @@
   "md": "articles/frontier-red-team/project-eve-claude-plays-mmorpgs.md",
   "md_en": "articles_en/frontier-red-team/project-eve-claude-plays-mmorpgs.md",
   "hero": null,
-  "readingTime": 58,
-  "words": 28755,
+  "readingTime": 22,
+  "words": 11023,
   "readingTime_en": 20,
   "words_en": 4470
  },

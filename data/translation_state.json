@@ -62,7 +62,8 @@
   "b57_all",
   "b58_all",
   "b59_all",
-  "b60_all"
+  "b60_all",
+  "b61_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -173,6 +174,7 @@
   "evaluating-and-mitigating-discrimination-in-language-model-decisions",
   "evaluating-feature-steering",
   "expectations-for-the-future",
+  "exploit",
   "exploit-evals",
   "exploring-model-welfare",
   "features-as-classifiers",
@@ -181,6 +183,7 @@
   "formal-verification",
   "formalizing-fermats-last-theorem",
   "glm-5-3-and-the-spread-of-advanced-cyber-capabilities",
+  "global-workspace",
   "golden-gate-claude",
   "honeytokens",
   "how-australia-uses-claude",
@@ -221,6 +224,8 @@
   "petri-open-source-auditing",
   "predictability-and-surprise-in-large-generative-models",
   "privileged-bases-in-the-transformer-residual-stream",
+  "probes-catch-sleeper-agents",
+  "project-eve-claude-plays-mmorpgs",
   "project-fetch-phase-two",
   "project-fetch-robot-dog",
   "project-pilot",
@@ -269,6 +274,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 8718,
+ "human_segments": 9023,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }

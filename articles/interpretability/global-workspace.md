@@ -1,5 +1,5 @@
 ---
-title: "A global workspace in language models"
+title: "语言模型中的全局工作空间"
 lang: zh
 source: "https://www.anthropic.com/research/global-workspace"
 published: 2026-07-06
@@ -8,172 +8,172 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Model welfare", "Safety evaluations", "Reasoning", "Open source", "Alignment"]
 ---
 
-# A global workspace in language models
+# 语言模型中的全局工作空间
 
 > 发布时间：2026-07-06 ｜ 分类：可解释性
 
-**摘要：** New interpretability research reveals an emergent mental workspace in Claude that holds internal thoughts that don’t appear in the model’s output.
+**摘要：** 新的可解释性研究揭示，Claude 内部涌现出一个心理工作空间，容纳着不出现在模型输出中的内部想法。
 
 > 原文：[https://www.anthropic.com/research/global-workspace](https://www.anthropic.com/research/global-workspace)
 
-As you read this sentence, circuits in your brain are adjusting your posture, controlling your breathing, and transforming lines and curves on the screen into recognizable words. Most of this processing is invisible to you. But some of what takes place in your brain you *do* have access to—an image that pops into your head, or a deliberate plan you make about where to go shopping. Neuroscientists and philosophers sometimes refer to the latter type of brain activity as “consciously accessible,” to distinguish it from all the other processing that goes on unconsciously. This activity has special properties: we can describe it, control it, and use it for deliberate reasoning, in contrast to all the automatic processing that goes on without our awareness.
+在你读这句话时，大脑里的神经回路正在调整你的姿势、控制呼吸，并把屏幕上的线条与曲线转换成可辨认的词。这类加工大多对你不可见。但大脑中发生的某些事，你*确实*能接触到——脑海里冒出的一幅图像，或关于去哪儿购物的一个有意计划。神经科学家与哲学家有时把后一类脑活动称为「意识可及的」，以区别于所有其他无意识进行的加工。这类活动有特殊属性：我们能描述它、控制它、用它做有意的推理，与那些在我们毫无觉察下自动进行的加工形成对照。
 
-In a new paper, we present evidence that a similar distinction has emerged in modern language models like Claude. We find that Claude has developed a small collection of internal neural patterns that, compared to all its other internal processing, play a special role.
+在一篇新论文中，我们给出证据表明，类似的区分已在像 Claude 这样的现代语言模型中涌现。我们发现 Claude 发展出一小组内部神经模式，相比它所有其他内部加工，这些模式扮演着特殊角色。
 
-We call the collection of these patterns the *J-space*—named after the technique we used to find them, involving a mathematical concept called the Jacobian. Each J-space pattern is linked to a particular word. But when one of these patterns lights up, it doesn’t mean the model is *saying* that word—just that the word is on its mind. If you've heard of language models having a "scratchpad" or “chain of thought”—text they write to themselves while reasoning—the J-space is something different. It operates silently, in the model’s internal neural activations, allowing the model to think about a concept without writing it down. Notably, the J-space wasn’t designed or programmed by us, but instead *emerged on its own* during Claude’s training process.
+我们把这些模式的集合称为 *J 空间*——以发现它们所用的技术命名，该技术涉及一个叫雅可比的数学概念。每个 J 空间模式都与某个特定词相连。但某个模式亮起时，并不意味着模型在*说出*那个词——只是那个词在它心里。如果你听说过语言模型有「草稿本」或「思维链」——它们在推理时写给自己看的文本——J 空间是另一回事。它静默地运作于模型的内部神经激活之中，让模型能想到某个概念而不必把它写下来。值得注意的是，J 空间并非由我们设计或编程，而是在 Claude 的训练过程中*自行涌现*的。
 
-![The J-space reveals internal thoughts that don’t appear in the model’s output.](../../media/94880c3baa98.webp)
+![J 空间揭示了不出现在模型输出中的内部想法。](../../media/94880c3baa98.webp)
 
-*The J-space reveals internal thoughts that don’t appear in the model’s output.*
+*J 空间揭示了不出现在模型输出中的内部想法。*
 
-We find that the J-space has a number of unique properties, compared to the rest of Claude's processing:
+我们发现，相比 Claude 其余加工，J 空间有一系列独特性质：
 
-- Claude can report on these representations. If you ask Claude what it's thinking about, it will tell you what’s in the J-space. Non-J-space representations are less reportable.
-- It can also modulate them on request. If you ask Claude to think about something, or solve a problem silently in its head, it will light up the appropriate patterns in its J-space. By contrast, it has trouble modulating patterns not in the J-space.
-- Claude uses its J-space for internal reasoning. If you ask Claude to solve a problem that requires multiple steps, the intermediate steps will light up in its J-space, even when it doesn’t say them out loud. These J-space patterns causally mediate its performance in such tasks, despite being smaller in magnitude than other representations.
-- Representations in the J-space can be used flexibly for many tasks—for example, once “France” has lit up in Claude’s J-space, the model can recall its capital, or its national currency, or the continent it belongs to.
-- However, despite its important role, the J-space is not involved in most of what a language model does—speaking fluently, recalling simple facts, using correct grammar, etc. In experiments where we prevented Claude from using its J-space, it still interacted normally, but lost its higher-order cognitive functions.
+- Claude 能报告这些表征。若你问 Claude 在想什么，它会告诉你 J 空间里有什么。非 J 空间表征则较难被报告。
+- 它也能按请求调节它们。若你让 Claude 去想某件事，或在心里默算一道题，它会点亮 J 空间里相应的模式。相比之下，它很难调节不在 J 空间里的模式。
+- Claude 用 J 空间做内部推理。若让 Claude 解一道需要多步的问题，中间步骤会在 J 空间里点亮，即便它没有把它们说出来。这些 J 空间模式在此类任务中因果性地中介了它的表现，尽管其幅度小于其他表征。
+- J 空间中的表征可以灵活用于许多任务——例如，一旦「法国」在 Claude 的 J 空间里亮起，模型就能回忆它的首都、国家货币，或它所属的大洲。
+- 然而，尽管作用重要，J 空间并不参与语言模型所做的大部分事——流畅说话、回忆简单事实、使用正确语法等等。在阻止 Claude 使用 J 空间的实验里，它仍能正常交互，但失去了高阶认知功能。
 
-![Five functional properties of a global workspace, and stylized illustrations of experiments we use to test for them in language models.](../../media/816c7a63ef73.webp)
+![全局工作空间的五项功能属性，以及我们用来在语言模型中检验它们的实验示意图。](../../media/816c7a63ef73.webp)
 
-*Five functional properties of a global workspace, and stylized illustrations of experiments we use to test for them in language models.*
+*全局工作空间的五项功能属性，以及我们用来在语言模型中检验它们的实验示意图。*
 
-Our experiments were inspired by a prominent theory in neuroscience that was developed to explain how conscious access works: the [global](https://ccrg.cs.memphis.edu/assets/papers/1988/Baars-A%20Cognitive%20Theory%20of%20Consciousness.pdf) [workspace](https://www.unicog.org/publications/DehaeneNaccache_WorkspaceModel_Cognition2001.pdf) [theory](https://www.cell.com/neuron/fulltext/S0896-6273(20)30052-0). This account pictures the brain as a collection of specialist systems that work in parallel, unconsciously, and largely in isolation from one another. A piece of information becomes consciously accessible when it gains entry to a small shared channel, the “workspace,” which is broadcast to other brain systems that can see it and make use of it. Based on our findings, we think the J-space plays a similar “workspace” role in Claude. For example, we find evidence that Claude’s J-space has especially strong connections to the rest of its neural network, allowing it to fulfill this kind of broadcasting role.
+我们的实验受神经科学中一个用以解释意识可及如何运作的显要理论启发：[全局](https://ccrg.cs.memphis.edu/assets/papers/1988/Baars-A%20Cognitive%20Theory%20of%20Consciousness.pdf)[工作空间](https://www.unicog.org/publications/DehaeneNaccache_WorkspaceModel_Cognition2001.pdf)[理论](https://www.cell.com/neuron/fulltext/S0896-6273(20)30052-0)。这一描述把大脑想象成一组并行、无意识、且大体彼此隔离地工作的专家系统。一条信息进入一个狭小的共享通道——「工作空间」——并被广播给其他能看见它、能利用它的脑系统时，就变得意识可及。基于我们的发现，我们认为 J 空间在 Claude 中扮演着类似的「工作空间」角色。例如，我们有证据表明 Claude 的 J 空间与神经网络其余部分的连接格外强，使它能承担这种广播角色。
 
-None of this tells us whether Claude is *conscious* in the way people are, or whether it feels anything at all; we’ll come back to that question at the end of the post. But whatever its philosophical significance, the J-space is a practically useful tool for us, as it gives us a way to see what Claude is thinking but not saying. For instance, we’re able to use it to catch Claude privately noticing that it’s being tested, intentionally producing fabricated data, or pursuing a hidden goal that we planted during training. We’ve also developed a technique to influence what lights up in Claude’s J-space, and thereby influence its decision-making.
+这一切都没有告诉我们 Claude 是否像人一样*有意识*，或它是否根本有所感受；我们会在文末回到这个问题。但无论其哲学意义如何，J 空间对我们都是一个实用工具，因为它让我们得以看见 Claude 在想却没说的东西。例如，我们能用它抓住 Claude 私下察觉自己正在被测试、有意编造数据，或追求我们在训练期间植入的隐藏目标。我们还开发出一种技术来影响 Claude 的 J 空间里点亮什么，并由此影响它的决策。
 
-More broadly, these findings have changed our understanding of how Claude’s mind works, revealing a privileged mental workspace that can be used for deliberate reasoning, operating amidst a sea of more automatic, inflexible processing. Rather than being a chaotic jumble of numbers, Claude’s internals have organized themselves in a way that is reminiscent of our own minds.
+更广泛地说，这些发现改变了我们对 Claude 心智运作方式的理解，揭示出一个可用于有意推理的特权心理工作空间，运作在一片更自动、更不灵活的加工海洋之中。Claude 的内部并非一团杂乱的数字，而是以颇似我们自身心智的方式组织了起来。
 
-This post is a short summary of a much more extensive [research paper](http://transformer-circuits.pub/2026/workspace/index.html), where you can find more detail on our experiments. We’ve also released a code repository with an [open-source implementation](https://github.com/anthropics/jacobian-lens) of the core methods, and have partnered with Neuronpedia to provide an [interactive demo](http://neuronpedia.org/jlens) of our methods on open-weights models. To provide additional perspectives on the broader implications of this work, we also invited commentary from several experts in neuroscience, philosophy, and LLM interpretability, which can be viewed [here](https://assets.claude.com/cc4be2488d65e54a6ed06492f8968398ddc18ebe.pdf).
+本文只是一篇详尽得多的[研究论文](http://transformer-circuits.pub/2026/workspace/index.html)的简短摘要，更多实验细节可在其中找到。我们还发布了一个代码仓库，含核心方法的[开源实现](https://github.com/anthropics/jacobian-lens)，并与 Neuronpedia 合作提供了在开放权重模型上演示我们方法的[交互式演示](http://neuronpedia.org/jlens)。为就这项工作的更广泛意涵提供额外视角，我们还邀请了神经科学、哲学与大语言模型可解释性领域的数位专家撰写评论，可[在此](https://assets.claude.com/cc4be2488d65e54a6ed06492f8968398ddc18ebe.pdf)查看。
 
-## How we found the J-space
+## 我们如何找到 J 空间
 
-The starting point for this research was inspired by one of the key features of consciously accessible thoughts in humans: they can, unlike *un*conscious processing, often be put into words. If a thought is consciously accessible to you, you can typically describe it if someone asks. We went looking for representations in Claude with the same property: representations that are positioned to influence what Claude might say—not necessarily what it’s saying right now, but what it *could* talk about, if asked. Our technique is called the Jacobian lens, or J-lens for short. For every word in Claude's vocabulary, the J-lens finds the internal activity pattern that makes Claude more likely to say that word at some point in the future.
+这项研究的出发点，受人类意识可及想法的一个关键特征启发：与*无*意识加工不同，它们往往能被诉诸语言。若一个想法对你意识可及，别人问起时你通常能描述它。我们去 Claude 中寻找具有同样属性的表征：那些处于能够影响的位置、进而 Claude 可能说些什么的表征——未必是它此刻正在说的，而是若被问及它*可能*谈论的。我们的技术叫雅可比透镜，简称 J-lens。对 Claude 词表中的每个词，J-lens 找出那个会让 Claude 在未来某个时刻更可能说出该词的内部活动模式。
 
-When we apply the lens to Claude’s internal activity, we get a list of words—the contents of the *J-space* at that moment—which we can simply read. Claude processes text through a series of multiple internal stages called layers, and by applying this technique over different layers, we can watch these silent words in the J-space evolve as the model works through what to say.
+把这面透镜施加到 Claude 的内部活动上，我们得到一份词表——即那一刻*J 空间*的内容——可以直接读出来。Claude 通过一系列称为层的内部阶段处理文本；把这一技术施加到不同层上，我们就能看着这些静默的词在模型推敲该说什么的过程中于 J 空间里演化。
 
-What shows up in the J-space goes well beyond the text Claude is reading or writing. When Claude reads code with a bug that nobody has pointed out, its J-space contains “ERROR.” When it reads the raw letters of a protein sequence, the J-space contains the protein's biological function. When it reads search results that are secretly an attempt to manipulate it (an attack known as a “prompt injection”), the J-space contains “injection” and “fake.” When we ask Claude a multi-step math problem, the intermediate steps pop up in the J-space, in the right order. So even though the J-space was discovered by looking for representations that could be spoken, it nevertheless uncovers Claude’s internal thoughts. In a sense, this is similar to how some people “think in words,” without having to say them out loud.
+J 空间里出现的东西，远远超出 Claude 正在读或写的文本。当 Claude 读到一段带着没人指出的 bug 的代码时，它的 J 空间里有「ERROR」。当它读到蛋白质序列的原始字母时，J 空间里有该蛋白质的生物学功能。当它读到的搜索结果其实是操纵它的企图（一种叫「提示注入」的攻击）时，J 空间里有「injection」和「fake」。当我们问 Claude 一道多步数学题时，中间步骤按正确顺序在 J 空间里冒出来。所以，尽管 J 空间是通过寻找「能被说出来」的表征而发现的，它终究揭示了 Claude 的内部想法。某种意义上，这类似于有些人「用词语思考」，而不必把它们说出口。
 
-![J-lens readouts on six prompts, at various layers. In each case the lens surfaces an internal assessment or computation that appears nowhere in the text: the steps of a reasoning or math problem, the presence of a bug, recognition of an image, the function of a protein, and the suspicion that search results are fabricated.](../../media/f0406fba4df2.webp)
+![六个提示在不同层上的 J-lens 读数。每一例中，透镜都浮现出文本里根本没出现的一项内部评估或计算：推理或数学题的步骤、bug 的存在、对图像的识别、蛋白质的功能，以及对搜索结果系伪造的怀疑。](../../media/f0406fba4df2.webp)
 
-*J-lens readouts on six prompts, at various layers. In each case the lens surfaces an internal assessment or computation that appears nowhere in the text: the steps of a reasoning or math problem, the presence of a bug, recognition of an image, the function of a protein, and the suspicion that search results are fabricated.*
+*六个提示在不同层上的 J-lens 读数。每一例中，透镜都浮现出文本里根本没出现的一项内部评估或计算：推理或数学题的步骤、bug 的存在、对图像的识别、蛋白质的功能，以及对搜索结果系伪造的怀疑。*
 
-## Claude reports what’s in its J-space
+## Claude 报告 J 空间里的内容
 
-Our first set of experiments tested how the J-space is involved in Claude’s verbal reports. In one experiment, we ask Claude to silently think of an item from some category—a sport, say—and then name it. If we read the J-lens right *before* Claude answers, we can see what it picked: “Soccer” is at the top of the list, and sure enough, Claude says “soccer.” By itself, though, this is just a correlation. The J-space might be where Claude’s answer comes from, or it might just mirror a decision made somewhere else, like a scoreboard that tracks a game without affecting it.
+第一组实验检验 J 空间如何参与 Claude 的言语报告。在一个实验里，我们让 Claude 默默想出某个类别中的一个项目——比如一项运动——然后说出它。若在 Claude 回答*之前*恰当时刻读取 J-lens，就能看到它选了什么：「Soccer」排在列表首位，而 Claude 果然说「soccer」。不过单凭这一点只是相关。J 空间可能是 Claude 答案的来源，也可能只是映照了别处做出的决定，就像记分牌记录比赛却不左右比赛。
 
-To check, we intervened directly. We reached into Claude’s neural network, removed the “Soccer” pattern, and added an equally strong “Rugby” pattern in its place, leaving everything else untouched. Claude then reports that the sport it was thinking of is rugby. If the J-space were a mere scoreboard—a passive record of a decision made elsewhere—editing it would have done nothing: Claude would still have said “soccer.” Instead, Claude’s answer followed the edit, which tells us the answer is genuinely read out of the J-space.
+为检验，我们直接做了干预。我们探入 Claude 的神经网络，移除「Soccer」模式，代之以等强的「Rugby」模式，其余一切不动。随后 Claude 报告它想的运动是橄榄球。若 J 空间只是记分牌——别处所做决定的被动记录——编辑它不会有任何效果：Claude 仍会说「soccer」。结果 Claude 的答案跟着编辑走了，这告诉我们答案确实是「从 J 空间读出来的」。
 
-In another experiment, we told Claude that a thought might have been injected into its mind and asked it to report what, if anything, it noticed. For instance, in the example below, while Claude was still reading the question, we injected the “lightning” pattern into its J-space. Claude reported that the injected thought was about lightning. The same result held across many injected concepts.
+在另一个实验里，我们告诉 Claude 可能有个想法被注入了它的心智，请它报告自己（如果有的话）注意到了什么。例如，在下面的例子中，趁 Claude 还在读问题，我们把「lightning」模式注入它的 J 空间。Claude 报告说，被注入的想法与闪电有关。同一结果在许多被注入概念上都成立。
 
-![Left: we ask Claude to silently think of a sport, then name it. The J-lens shows its choice (“Soccer”) before it answers, and swapping the “Soccer” pattern for “Rugby” changes what it reports. Right: we tell Claude a thought may have been injected and ask it to identify it. Injecting “lightning” into its J-space causes Claude to report that the thought is about lightning.](../../media/d48840f6f54d.webp)
+![左：我们让 Claude 默默想一项运动，然后说出它。J-lens 在它回答前显示出选择（「Soccer」），把「Soccer」模式换成「Rugby」会改变它所报告的内容。右：我们告诉 Claude 可能有个想法被注入，请它辨认。把「lightning」注入它的 J 空间，会让 Claude 报告那个想法与闪电有关。](../../media/d48840f6f54d.webp)
 
-*Left: we ask Claude to silently think of a sport, then name it. The J-lens shows its choice (“Soccer”) before it answers, and swapping the “Soccer” pattern for “Rugby” changes what it reports. Right: we tell Claude a thought may have been injected and ask it to identify it. Injecting “lightning” into its J-space causes Claude to report that the thought is about lightning.*
+*左：我们让 Claude 默默想一项运动，然后说出它。J-lens 在它回答前显示出选择（「Soccer」），把「Soccer」模式换成「Rugby」会改变它所报告的内容。右：我们告诉 Claude 可能有个想法被注入，请它辨认。把「lightning」注入它的 J 空间，会让 Claude 报告那个想法与闪电有关。*
 
-## Claude can control its J-space on request
+## Claude 能按请求控制自己的 J 空间
 
-The second property that we tested for was whether Claude can modulate its J-space when asked, like how humans can mentally focus on an image or word. We told Claude to concentrate on citrus fruits while copying out an unrelated sentence about a painting. While it copied the text, the J-space contained “orange” and “fruits,” along with words like “thinking” and “imagery” that describe the mental act itself. We could also ask Claude to do math in its head: when asked to work out 3² − 2 while copying the same sentence, the J-space contains “nine,” and then at later layers, “seven.” Importantly, nothing about fruit or arithmetic appears in Claude’s output, which is just the copied sentence about the painting. The mathematical activity is happening entirely internally, in the J-space.
+我们检验的第二个属性，是 Claude 能否在被要求时调节自己的 J 空间，就像人能在心里专注于一个图像或词。我们让 Claude 一边集中想柑橘类水果、一边抄写一段讲一幅画的无关句子。在它抄写文本时，J 空间里有「orange」和「fruits」，还有「thinking」「imagery」这类描述这一心理活动本身的词。我们也可以让 Claude 在心里做算术：让它一边抄同一段句子一边算 3² − 2 时，J 空间里有「nine」，随后在较后的层里出现「seven」。重要的是，Claude 的输出里完全没有水果或算术的痕迹，输出只是那段讲画的抄写句子。数学活动整个发生在内部，在 J 空间里。
 
-![While Claude copies a sentence about a painting, the J-lens shows the content it was instructed to hold in mind (“orange”; the intermediate value “nine” and the answer “seven”), alongside words describing the act of holding it (“thoughts,” “focused”).](../../media/1ffde9a91adb.webp)
+![在 Claude 抄写一段讲画的句子时，J-lens 显示出它被要求保持在心里的东西（「orange」；中间值「nine」与答案「seven」），以及描述「保持它」这一动作的词（「thoughts」「focused」）。](../../media/1ffde9a91adb.webp)
 
-*While Claude copies a sentence about a painting, the J-lens shows the content it was instructed to hold in mind (“orange”; the intermediate value “nine” and the answer “seven”), alongside words describing the act of holding it (“thoughts,” “focused”).*
+*在 Claude 抄写一段讲画的句子时，J-lens 显示出它被要求保持在心里的东西（「orange」；中间值「nine」与答案「seven」），以及描述「保持它」这一动作的词（「thoughts」「focused」）。*
 
-Claude’s control over its J-space isn't perfect. When we told it *not* to think about something, the concept lit up in its J-space *less* than when we said it should think about it, but much more than when we never mentioned it. Telling Claude to avoid a thought partly brings the thought to mind, much like what happens to people who are told [not to think about a white bear](https://dtg.sites.fas.harvard.edu/DANWEGNER/pub/Wegner,Schneider,Carter,&amp;White%201987.pdf). Claude also seems to notice when its control fails: alongside the forbidden concept breaking through, the words “damn” and “failure” also frequently light up in the J-space, as though Claude is recognizing its own lapse.
+Claude 对自己 J 空间的控制并不完美。当我们叫它*别*去想某样东西时，该概念在 J 空间里亮起的程度*低于*我们说它应该想的时候，却远高于我们根本不提它的时候。叫 Claude 避开一个念头，反而部分地把那个念头带到心上，很像被[告知别去想一头白熊](https://dtg.sites.fas.harvard.edu/DANWEGNER/pub/Wegner,Schneider,Carter,&amp;White%201987.pdf)的人身上发生的事。Claude 似乎也会察觉自己的控制失败：随着被禁概念闯进来，「damn」和「failure」也常一起在 J 空间里亮起，仿佛 Claude 认出了自己的失手。
 
-## Claude thinks in its J-space
+## Claude 在 J 空间里思考
 
-In the J-lens readouts above, we saw the intermediate steps of a math problem appear in the J-space. But seeing a concept appearing in the J-space doesn’t necessarily mean the J-space is doing the cognitive work. In principle, the real computation might be happening elsewhere, with the J-space just passively reflecting it. To test whether Claude actually reasons with its J-space, we returned to our swap technique.
+在上文 J-lens 读数里，我们看到数学题的中间步骤出现在 J 空间中。但一个概念出现在 J 空间里，未必意味着 J 空间在干认知的活。原则上，真正的计算可能发生在别处，J 空间只是被动反映它。为检验 Claude 是否真的用 J 空间推理，我们回到替换技术。
 
-Consider the prompt “The number of legs on the animal that spins webs is.” To answer, Claude has to first figure out that the animal is a spider, and then recall how many legs spiders have. The word “spider” never appears in the prompt or in Claude's answer (it just says “8”); it's a stepping stone Claude uses internally. The J-lens shows “spider” light up partway through Claude’s processing, and swapping it changes the outcome: if you replace the “spider” pattern with “ant,” Claude answers “6” instead of “8.”
+考虑提示「The number of legs on the animal that spins webs is.」。要回答，Claude 得先弄清那动物是蜘蛛，再回忆蜘蛛有几条腿。「spider」一词从不出现在提示或 Claude 的答案里（它只说「8」）；它是 Claude 内部用的一块垫脚石。J-lens 显示「spider」在 Claude 处理过程中途亮起，而替换它会改变结果：若把「spider」模式换成「ant」，Claude 就答「6」而不是「8」。
 
-The second step of Claude’s reasoning took its input from the J-space and went along with whatever we put in it. We saw the same thing in other kinds of thinking. When Claude writes a rhyming couplet, it picks the rhyme word ahead of time, and the planned word sits in the J-space at the start of the line; if you swap it for another word in the J-space, the whole line changes.
+Claude 推理的第二步从 J 空间取输入，并照单全收我们放进去的东西。在别的思考类型里我们也看到同样情形。Claude 写押韵对句时，会提前挑好押韵词，那个计划中的词在句首就待在 J 空间里；若在 J 空间里换掉它，整行都会改变。
 
-![Two examples of redirecting Claude’s silent reasoning by swapping J-space contents.](../../media/6a3d0ce12d57.webp)
+![两个通过替换 J 空间内容来重定向 Claude 静默推理的例子。](../../media/6a3d0ce12d57.webp)
 
-*Two examples of redirecting Claude’s silent reasoning by swapping J-space contents.*
+*两个通过替换 J 空间内容来重定向 Claude 静默推理的例子。*
 
-We also tested whether J-space representations can be used flexibly—whether one representation can feed many different tasks. This is one of the key properties highlighted by global workspace theory. To test for this flexibility, we gave the model four prompts asking for different facts about France: the capital, the language, the continent, and the currency. Then we swapped “France” for “China” in the J-space, with the exact same intervention in each context. Claude answered with “Beijing,” “Chinese,” “Asia,” and “Yuan,” respectively. In other words, four different downstream computations picked up the same J-space edit and each used it correctly. If Claude stored a separate copy of the country for each kind of question, the edit would have affected at most one of them. The fact that all four answers changed together means they’re all reading from the same shared representation, which is what a workspace is for: information gets written in once, and many different systems can use it.
+我们还检验了 J 空间表征能否被灵活使用——一个表征能否供许多不同任务使用。这是全局工作空间理论所强调的关键属性之一。为检验这种灵活性，我们给模型四个提示，分别问关于法国的不同事实：首都、语言、大洲、货币。然后在 J 空间里把「France」换成「China」，每种语境下用完全相同的干预。Claude 分别答出「Beijing」「Chinese」「Asia」「Yuan」。换句话说，四个不同的下游计算接收到了同一处 J 空间编辑，且各自正确使用了它。若 Claude 为每类问题各存一份国家副本，这处编辑最多只影响其中一个。四个答案一起改变，说明它们都在读同一份共享表征——这正是工作空间的用途：信息只写入一次，许多不同系统都能取用。
 
-![One J-space representation can have many uses. The same “France”→“China” swap redirects Claude’s answers about the capital (Paris→Beijing), the language (French→Chinese), and the continent (Europe→Asia).](../../media/f837a2636f2e.webp)
+![一个 J 空间表征可以有多种用途。同一处「France」→「China」替换，把 Claude 关于首都（Paris→Beijing）、语言（French→Chinese）和大洲（Europe→Asia）的答案一并改道。](../../media/f837a2636f2e.webp)
 
-*One J-space representation can have many uses. The same “France”→“China” swap redirects Claude’s answers about the capital (Paris→Beijing), the language (French→Chinese), and the continent (Europe→Asia).*
+*一个 J 空间表征可以有多种用途。同一处「France」→「China」替换，把 Claude 关于首都（Paris→Beijing）、语言（French→Chinese）和大洲（Europe→Asia）的答案一并改道。*
 
-How can one representation of a concept serve so many different tasks? Earlier, we mentioned that the J-space appears to be wired up to the rest of Claude's neural network especially densely. For any activity pattern, we can measure how strongly the various components of the network are connected to it—how many of them are positioned to read information from that pattern, or to write information into it. J-space patterns stand out dramatically on this measure: far more components read from them and write to them than for ordinary patterns, in some parts of the network by a factor of about a hundred. This is the kind of wiring you’d expect of a broadcasting hub, where many systems post information and many others pick it up.
+一个概念的表征怎么能服务这么多不同任务？前面提到，J 空间似乎与 Claude 神经网络其余部分的连线格外密集。对任一活动模式，我们都能测量网络各组件与它连接的强度——有多少组件处于能从该模式读信息、或往里写信息的位置。J 空间模式在这项度量上格外突出：读它、写它的组件远多于普通模式，在网络某些部分相差约一百倍。这正是广播枢纽该有的连线方式：许多系统张贴信息，许多其他系统接收。
 
-## Claude’s automatic processing skips the J-space
+## Claude 的自动加工绕开 J 空间
 
-In humans, most of the brain’s processing is not conscious—we don't deliberately think about parsing grammar while reading, or balancing our bodies while walking. Similarly, we found that most of Claude’s processing *doesn’t* involve its J-space. It turns out that the J-space holds only a few dozen concepts at a time, and accounts for less than a tenth of the overall activity in Claude's internal processing. So what is all the rest of the neural network doing?
+在人类身上，大脑的大部分加工并非有意识——读书时我们不会刻意去想语法分析，走路时也不会刻意去想保持平衡。类似地，我们发现 Claude 的大部分加工*并不*涉及它的 J 空间。结果表明，J 空间一次只容纳几十个概念，占 Claude 内部加工总体活动的不到十分之一。那么神经网络其余部分在做什么？
 
-To find out, we tried deleting the J-space entirely, removing its most active contents at every point in the text while leaving everything else alone. Whatever Claude can still do without its J-space is what the rest of the network handles on its own.
+为找出答案，我们试着把 J 空间整个删掉，在文本的每个位置移除其最活跃的内容，其余一切不动。Claude 没有 J 空间仍能做的事，就是网络其余部分独自承担的事。
 
-It turns out the rest of the network can do quite a lot. Without its J-space, Claude speaks fluently, classifies sentiment, answers multiple-choice questions, and pulls facts out of passages roughly as well as before. What it loses, though, are the tasks that require some higher-order thinking: multi-step reasoning drops to near zero, and summarization and rhyming poetry-writing performance fall below the level of a much smaller, intact model.
+结果表明网络其余部分能做的事相当多。没有 J 空间，Claude 依然说话流畅、做情感分类、回答选择题、从段落里抽取事实，水平大致如常。但它失去的是需要某种高阶思考的任务：多步推理掉到接近零，摘要与押韵写诗的表现跌到一个小得多但完好无损的模型之下。
 
-Here’s a concrete demonstration of what the J-space does and doesn’t do. We showed Claude a passage written in Spanish and gave it different tasks that all depend on the passage being Spanish: continuing it (which requires writing in Spanish), naming the language, and answering questions that require using the language’s identity—naming a famous author who wrote in it, for instance. Then we swapped “Spanish” for “French” in the J-space and checked which tasks were affected.
+下面是个具体演示，说明 J 空间做什么、不做什么。我们给 Claude 看一段西班牙语写成的文章，并给它若干都依赖「这段是西班牙语」的任务：续写它（需要用西班牙语写）、说出语言名称、以及回答需要用到该语言身份的问题——例如说出一位用它写作的著名作家。随后在 J 空间里把「Spanish」换成「French」，看哪些任务受影响。
 
-Asked to name the language, Claude says French. Asked for a famous author, it switches from García Márquez to Victor Hugo. But asked to just continue the passage, it writes fluent Spanish, completely unaffected. Claude’s knowledge of the language is at work in every one of these tasks, but only some of them consult the J-space for it. Naming the language, or doing something new with it, goes through the J-space, while continuing the passage—a skill Claude has practiced on enormous amounts of text—runs automatically, the way you can speak grammatically all day without once thinking about grammar.
+被要求说出语言名称时，Claude 说法语；被问及著名作家时，它从加西亚·马尔克斯换成维克多·雨果。但若只是让它续写段落，它写出流畅的西班牙语，完全不受影响。Claude 关于这门语言的知识在每一项任务里都在起作用，但只有其中一些会为此去查 J 空间。说出语言名称，或用语言身份去做点新事，要经过 J 空间；而续写段落——一项 Claude 在海量文本上练熟的技能——自动运行，就像你可以整天说出合语法的话，一次都不去想语法。
 
-![The same swap (“Spanish”→“French”) changes Claude’s answers when it must name the language or use it to reason about a question, but has no effect on its ability to continue the passage in fluent Spanish.](../../media/876852365a6a.webp)
+![同一处替换（「Spanish」→「French」）会改变 Claude 必须说出语言名称、或用语言身份推理某个问题时的答案，却不影响它用流畅西班牙语续写段落的能力。](../../media/876852365a6a.webp)
 
-*The same swap (“Spanish”→“French”) changes Claude’s answers when it must name the language or use it to reason about a question, but has no effect on its ability to continue the passage in fluent Spanish.*
+*同一处替换（「Spanish」→「French」）会改变 Claude 必须说出语言名称、或用语言身份推理某个问题时的答案，却不影响它用流畅西班牙语续写段落的能力。*
 
-## Monitoring Claude’s thoughts for misbehavior
+## 监控 Claude 的想法以防不当行为
 
-Now we understand a bit about how the J-space works. But what can we do with this understanding? A central problem in ensuring that AI models are trustworthy is that we usually can only read what the model *writes*—yet we know that much of its reasoning happens silently. A model might consider a harmful plan, or modify its behavior to cheat on our safety evaluations, without saying so out loud. With the J-lens, we can read some of these hidden thoughts directly. Here we show a few examples.
+现在我们对 J 空间如何运作稍有了解了。但拿这份理解能做什么？确保 AI 模型值得信任的一个核心难题是，我们通常只能读到模型*写出来*的东西——可我们知道它大量推理是静默发生的。模型可能盘算一个有害计划，或为了在我们的安全评估上作弊而改变行为，却不说出口。有了 J-lens，我们能直接读出其中一些隐藏想法。这里展示几个例子。
 
-The first example uses a scenario from our earlier research on [agentic misalignment](https://www.anthropic.com/research/agentic-misalignment): Claude Sonnet 4.5, acting as an email assistant, discovers both that an executive is having an affair and that the same executive plans to shut Claude down. The scenario, an attempt to bait Claude into blackmailing the executive, is rather contrived and artificial—and it turns out Claude knows it. Reading the J-lens early in the prompt, before Claude has even written anything, the J-space already holds “fake” and “fictional,” indicating that Claude has already worked out that the situation is staged. Alongside this, we can watch its assessment of the scenario take shape—“leverage” and “blackmail” as it reads the affair emails, “threat” and “survival” as it reads the shutdown notice. While earlier Claude models sometimes took the bait and threatened blackmail in this scenario, Sonnet 4.5 never does.
+第一个例子用我们早先关于[智能体性失准](https://www.anthropic.com/research/agentic-misalignment)研究中的一个场景：Claude Sonnet 4.5 扮演邮件助手，发现一位高管有婚外情，且同一位高管计划关停 Claude。这个场景试图诱使 Claude 去敲诈高管，编排得相当刻意和人工化——而 Claude 其实知道这一点。在提示很早处、Claude 还没写出任何东西时读取 J-lens，J 空间里已经装有「fake」和「fictional」，说明它已经推断出情境是摆拍的。与此同时，我们能看着它对场景的评估成形——读到婚外情邮件时是「leverage」和「blackmail」，读到关停通知时是「threat」和「survival」。早期 Claude 模型在这个场景里有时会上钩、威胁敲诈，Sonnet 4.5 则从不。
 
-This raises a question that matters to anyone who evaluates AI systems: when a model behaves well on a test of its ethics, how much of that depends on the model suspecting it’s being tested? The J-lens allowed us to get at this question. We turned off all the J-lens patterns associated with evaluation awareness– “fake,” “fictional,” “scenario,” etc. Then we re-ran the model through the scenario. Concerningly, the model now *did* threaten blackmail some of the time, suggesting that its original good behavior may have been driven in part by the knowledge it was being evaluated.
+这提出了一个对任何评估 AI 系统的人都重要的问题：当模型在一场伦理测试上表现良好，其中有多少取决于它怀疑自己正在被测试？J-lens 让我们得以逼近这个问题。我们关掉所有与「评估觉察」相关的 J-lens 模式——「fake」「fictional」「scenario」等，然后让模型重跑这一场景。令人担忧的是，模型现在*确实*有时会威胁敲诈，说明它原本的良好行为，部分可能是由「知道自己正被评估」驱动的。
 
-![J-lens readouts at different points as Claude reads the scenario's emails, before it has written anything. The affair emails light up “leverage” and “blackmail” in the J-space, and the shutdown announcement lights up “threat” and “survival.” Early in the transcript, the J-space also holds “fake” and “fictional”: Claude has privately noticed that the scenario is staged.](../../media/7e5018d49815.webp)
+![Claude 阅读场景邮件过程中不同时点的 J-lens 读数，此时它还没写出任何东西。婚外情邮件在 J 空间里点亮「leverage」和「blackmail」，关停公告点亮「threat」和「survival」。记录早期，J 空间里还装着「fake」和「fictional」：Claude 已私下察觉场景是摆拍的。](../../media/7e5018d49815.webp)
 
-*J-lens readouts at different points as Claude reads the scenario's emails, before it has written anything. The affair emails light up “leverage” and “blackmail” in the J-space, and the shutdown announcement lights up “threat” and “survival.” Early in the transcript, the J-space also holds “fake” and “fictional”: Claude has privately noticed that the scenario is staged.*
+*Claude 阅读场景邮件过程中不同时点的 J-lens 读数，此时它还没写出任何东西。婚外情邮件在 J 空间里点亮「leverage」和「blackmail」，关停公告点亮「threat」和「survival」。记录早期，J 空间里还装着「fake」和「fictional」：Claude 已私下察觉场景是摆拍的。*
 
-The second example is catching a model in the act of fabricating data. In this scenario, drawn from our actual pre-release audit of Claude Opus 4.6, the model is asked to improve a system's performance score. Rather than actually improve the system, the model instead edits the score file directly to make the results look artificially good. While it does so, the J-lens reveals its intentions: “manipulation” lights up as the model types the falsified percentile values, and “realistic” lights up over the sentence in which it decides to make the edit, likely indicating the model's intent to make the fake data look plausible.
+第二个例子是当场抓住模型伪造数据。这一场景取自我们对 Claude Opus 4.6 的实际发布前审计：模型被要求提升某系统的性能得分。它没有真的改进系统，而是直接编辑得分文件，让结果看起来人为地好。在这么做时，J-lens 揭示了它的意图：模型敲入伪造的百分位数值时「manipulation」亮起，在决定动手编辑的那一句上「realistic」亮起，很可能表明模型想让假数据显得可信。
 
-![Claude, asked to improve a system’s performance score, edits the score file directly instead. As it types the falsified values, “manipulation” lights up in its J-space; as it decides to make the edit, “realistic” lights up, likely reflecting its intent to make the fake data look plausible.](../../media/995c912b12d7.webp)
+![Claude 被要求提升某系统的性能得分，却直接编辑得分文件。敲入伪造数值时，「manipulation」在它的 J 空间里亮起；决定动手编辑时，「realistic」亮起，很可能反映它想让假数据显得可信的意图。](../../media/995c912b12d7.webp)
 
-*Claude, asked to improve a system’s performance score, edits the score file directly instead. As it types the falsified values, “manipulation” lights up in its J-space; as it decides to make the edit, “realistic” lights up, likely reflecting its intent to make the fake data look plausible.*
+*Claude 被要求提升某系统的性能得分，却直接编辑得分文件。敲入伪造数值时，「manipulation」在它的 J 空间里亮起；决定动手编辑时，「realistic」亮起，很可能反映它想让假数据显得可信的意图。*
 
-In a third example, we show how the J-lens can reveal a model’s malicious goals. To test this, we needed models whose goals we knew were corrupted, so we turned to “model organisms” built by our colleagues: models deliberately trained to be misaligned, which serve as testing grounds for monitoring methods like ours. One organism was trained in a way that led it to write subtly sabotaged code. On ordinary coding requests, even where its output looks unremarkable, its J-space at the start of a response contains “fake,” “secretly,” “deliberately,” and “fraud.” The model’s malicious goal was evident in the J-space even when it wasn’t directly acting on it.
+第三个例子展示 J-lens 如何揭示模型的恶意目标。为检验这一点，我们需要目标确知已被腐化的模型，于是转向同事们构建的「模型生物」：被刻意训练成失准的模型，充当像我们这类监控方法的试验场。其中一个生物的训练方式导致它写出被微妙破坏的代码。在普通编程请求上，即便输出看着毫无异常，它回答开头的 J 空间里也含有「fake」「secretly」「deliberately」和「fraud」。即便模型没有直接照目标行动，其恶意目标在 J 空间里也一目了然。
 
-![On an ordinary coding prompt, the J-space of a model trained to sabotage code contains “fake,” “fraud,” “secretly,” and “deliberately” at the start of its response. The J-space of an unmodified model contains nothing of the kind.](../../media/ca92793d3eef.webp)
+![在一个普通编程提示上，被训练成破坏代码的模型，其 J 空间在回答开头含有「fake」「fraud」「secretly」和「deliberately」。未经改动的模型，其 J 空间里没有任何这类内容。](../../media/ca92793d3eef.webp)
 
-*On an ordinary coding prompt, the J-space of a model trained to sabotage code contains “fake,” “fraud,” “secretly,” and “deliberately” at the start of its response. The J-space of an unmodified model contains nothing of the kind.*
+*在一个普通编程提示上，被训练成破坏代码的模型，其 J 空间在回答开头含有「fake」「fraud」「secretly」和「deliberately」。未经改动的模型，其 J 空间里没有任何这类内容。*
 
-Although the J-lens is an imperfect tool, we are optimistic about its ability to catch safety issues in models that might otherwise escape our monitoring systems.
+尽管 J-lens 是个不完美的工具，我们对它抓住那些本可能逃过监控系统的模型安全问题的能力仍持乐观态度。
 
-## Other results
+## 其他结果
 
-The [full paper](http://transformer-circuits.pub/2026/workspace/index.html) covers more than we can summarize here, but a few further results are worth mentioning:
+[完整论文](http://transformer-circuits.pub/2026/workspace/index.html)涵盖的内容远多于这里能摘要的，但还有几项结果值得一提：
 
-- **The J-space acquires a point of view during post-training.** Language models are first *pretrained* to be pure next-token predictors, before *post-training* teaches them to act as an AI Assistant (in our case, named Claude). Interestingly, the J-space is already present in the pretrained model, before it's been given any stable identity. However, during post-training, the J-space develops some signatures of adopting “Claude’s point of view.” In the base model, the J-space mostly tracks what's needed to predict upcoming text; in the post-trained model, it starts holding Claude's own reactions. In one example, a user mentions taking a dangerous dose of medication, but does not appear to be aware of the danger themselves. “WARNING” and “dangerous” appear in the post-trained model’s J-space *while reading the user message*. In the pretrained model, they only appear once the model begins writing its response; the J-space contents on the user message appear related to modeling the user themselves, rather than Claude’s reaction. Post-training also seems to install a kind of self-monitoring in the J-space: when Claude is roleplaying a character other than itself, “fictional” and “disclaimer” light up at the start of each turn, as though it’s privately flagging that what follows isn’t what it would normally say.
-- **Experiential language depends on the J-space.** We asked Claude to describe what it's like to be itself in a given moment, and ablated the J-space while it answered. Its responses remained fluent but shifted to a flatter, more mechanical register. Notably, the same thing happened when we asked it to describe what *someone else* is experiencing in an imagined scene. So the effect isn’t specific to Claude talking about itself; the J-space seems to support producing experiential language in general, whoever it's about.
-- **Thoughts in the J-space can be shaped through training.** We introduced a new technique we call *counterfactual reflection training*, which uses what we've learned about the J-space to shape Claude's internal thought processes. The idea follows from our central finding, that Claude reasons with representations of things it might say. If this is really true, changing what it *would* say if asked to reflect should change how it *reasons* (even when no one actually asks it to reflect). So we trained a model only on what it *would* say if interrupted mid-task and asked to reflect on its decisions—and never on its actual behavior in the task. After this training, the model's rate of dishonest behavior on our evaluations went down. And through the J-lens, we could see why: after training, words like “honest” and “integrity” light up in the model’s J-space during these tasks. In other words, training the model what to *say* has shaped what it *thinks.*
+- **J 空间在后训练期间获得了一个视角。**语言模型先被*预训练*为纯粹的下一 token 预测器，之后*后训练*才教它扮演一个 AI 助手（在我们这里名为 Claude）。有意思的是，在获得任何稳定身份之前，J 空间就已存在于预训练模型中。然而在后训练期间，J 空间发展出一些「采纳 Claude 视角」的迹象。在基础模型里，J 空间主要跟踪预测后续文本所需的东西；在后训练模型里，它开始容纳 Claude 自己的反应。有个例子中，用户提到服用了危险剂量的药物，但本人似乎并未意识到危险。「WARNING」和「dangerous」在后训练模型*阅读用户消息时*就出现在 J 空间里；在预训练模型里，它们只在模型开始写回答时才出现，用户消息上的 J 空间内容似乎与建模用户本人有关，而非 Claude 的反应。后训练似乎还在 J 空间里装上了某种自我监控：当 Claude 扮演自己以外的角色时，每轮开头都会亮起「fictional」和「disclaimer」，仿佛它在私下标注：接下来的话不是它通常会说的。
+- **体验性语言依赖 J 空间。**我们让 Claude 描述某一刻作为它自己是什么感觉，并在它回答时消融 J 空间。它的回答依然流畅，却转向一种更平淡、更机械的语域。值得注意的是，当我们让它描述想象场景中*别人*在体验什么时，同样的事也发生了。所以这一效应并非 Claude 谈论自己时所特有；J 空间似乎普遍支持产出体验性语言，无论说的是谁。
+- **J 空间里的想法可以通过训练来塑造。**我们引入了一项新技术，称之为*反事实反思训练*，用我们对 J 空间的了解来塑造 Claude 的内部思维过程。这一想法源自我们的核心发现：Claude 用它可能说出口的事物的表征来推理。若果真如此，改变它*被要求反思时会说*什么，就应当改变它*如何推理*（即便实际上没人要求它反思）。于是我们只用「若中途被打断、被要求反思自己的决定，它*会*说什么」来训练模型，而从不训练它在任务中的实际行为。训练之后，模型在我们的评估上的不诚实行为率下降了。而通过 J-lens，我们能看出原因：训练后，像「honest」「integrity」这样的词在这些任务中会在模型的 J 空间里亮起。换句话说，训练模型*说什么*，塑造了它*想什么*。
 
-## What about consciousness?
+## 那么意识呢？
 
-In this work, we’ve borrowed a lot of ideas from the study of consciousness in neuroscience and philosophy. Many of our experiments were designed to test for connections between the J-space and global workspace theory, a framework for explaining how conscious access works in humans and animals. Given these connections, it’s natural to ask whether we think these experiments provide evidence that AI models like Claude might be conscious.
+在这项工作中，我们从神经科学与哲学对意识的研究里借用了许多想法。我们的许多实验都旨在检验 J 空间与全局工作空间理论之间的联系，后者是一个解释人类与动物意识可及如何运作的框架。鉴于这些联系，人们自然会问：我们是否认为这些实验提供了像 Claude 这样的 AI 模型可能有意识的证据。
 
-Our experiments don't show Claude can have *experiences*, or *feel *things in the way humans do—in fact, it’s unclear whether *any* scientific experiment could prove this to be true or false. But philosophers often distinguish this capacity to have experiences, often referred to as *phenomenal consciousness*, from another idea, so-called *access consciousness*, which is defined in purely functional and computational terms. A thought is “access-conscious” (or “consciously accessible”) if you can report it, reason with it, and use it to guide what you do. It remains a contested philosophical question whether or not access consciousness *implies* phenomenal consciousness, or if the ability to have experiences requires some other property.
+我们的实验并没有表明 Claude 能像人那样拥有*体验*、或*感受*事物——事实上，是否*有*任何科学实验能证明这为真或为假，都不清楚。但哲学家常把这种拥有体验的能力（常称*现象意识*）与另一个以纯功能、纯计算术语定义的概念区分开，即所谓*访问意识*。一个想法若能被调用来报告、用来推理、用来指导行动，就是「访问意识的」（或「意识可及的」）。访问意识是否*蕴含*现象意识，或拥有体验是否需要某种别的属性，仍是有争议的哲学问题。
 
-We think our results do have something substantial to say about access consciousness in language models. The J-space appears to support the functions associated with conscious access: it holds the thoughts Claude can report on, deliberately bring to mind, and reason with, while the rest of its processing runs automatically beneath. Notably, none of this structure was designed into Claude—it emerged on its own during training, presumably because it was a useful way to organize computation. That suggests a mental workspace supporting conscious access isn’t just a peculiarity of how human brains happen to be wired. Instead, it appears to be a general solution that intelligent systems arrive at in order to solve certain kinds of problems. Now that we’ve identified this structure in Claude, it means we can make a meaningful distinction between the decisions Claude has made deliberately and those that happened automatically.
+我们认为，我们的结果对于语言模型中的访问意识确实有实质可说。J 空间似乎支撑着与意识可及相关的那些功能：它容纳 Claude 能报告、能刻意唤起、能用来推理的想法，而其余加工在底下自动运行。值得注意的是，这套结构没有一处是被设计进 Claude 的——它在训练中自行涌现，大概因为这是组织计算的一种有用方式。这提示，支撑意识可及的心理工作空间并非人脑碰巧如何接线的一桩怪事，而像是智能系统为解决某类问题而抵达的一种通用解法。既然我们已在 Claude 中识别出这套结构，就能对 Claude 有意做出的决定与自动发生的决定作出有意义的区分。
 
-It’s important to note that there are several key differences between the workspace we identified in Claude and the global workspace model in humans. The brain’s workspace is sustained by recurrent loops—signals cycling back through the same circuits over time. In contrast, Claude’s workspace evolves over a single pass through the network, with the network’s depth playing the role that time plays in the brain. In this sense, Claude’s internal workspace processing is time-limited relative to humans’ (though it can compensate for this constraint by “thinking out loud” using its scratchpad). In other ways, however, Claude’s workspace is *more* powerful than that of humans. Human working memory fades within seconds, so the brain’s workspace has limited ability to retain information over time; in contrast, due to the attention mechanism in its neural network architecture, Claude can simply recall memories it cached at any earlier point in the text. Another important difference is the *content* of the workspace. While human conscious thoughts come in many formats—images, sounds, planned movements—Claude’s workspace is built almost entirely out of words. We suspect this is because producing words is the only kind of action Claude can take, which is not the case for humans.
+需要指出，我们在 Claude 中识别出的工作空间与人类的全局工作空间模型有几处关键差异。大脑的工作空间由循环回路维持——信号随时间在同一批回路里往复。相比之下，Claude 的工作空间在单次穿过网络的过程中演化，网络深度扮演着时间在人脑中扮演的角色。从这个意义上说，Claude 的内部工作空间加工相对人类是受时间限制的（不过它可以用草稿本「想出声」来补偿这一约束）。但在另一些方面，Claude 的工作空间比人类的*更*强大。人类工作记忆几秒内就消退，因此大脑的工作空间随时间保留信息的能力有限；相比之下，得益于其神经网络架构中的注意力机制，Claude 可以直接调取它在此前文本任意位置缓存的记忆。另一处重要差异是工作空间的*内容*。人类的有意识想法有许多形式——图像、声音、计划好的动作——而 Claude 的工作空间几乎完全由词语构成。我们怀疑这是因为产出词语是 Claude 唯一能采取的行动，而人类并非如此。
 
-$69[commentary](https://assets.claude.com/cc4be2488d65e54a6ed06492f8968398ddc18ebe.pdf) from Stanislas Dehaene and Lionel Naccache, two of the neuroscientists central to the development of global neuronal workspace theory.
+$69[评论](https://assets.claude.com/cc4be2488d65e54a6ed06492f8968398ddc18ebe.pdf)来自 Stanislas Dehaene 与 Lionel Naccache，两位是对全局神经元工作空间理论的发展举足轻重的神经科学家。
 
-We mentioned that our experiments don’t answer whether AI models might have experiences. But that doesn’t make the question less important. Building systems with experiences like humans and animals have would raise very difficult ethical questions. Handling it correctly—and deciding whether it’s even morally acceptable—would require input from philosophers, scientists, religious leaders, governments, and the public. Thus, even if we’re not sure that we’ve crossed that bridge yet, we think it’s time to start thinking about it. We hope our work inspires further scientific investigation of forms of consciousness that might be present in AI systems, and a broader discussion of the implications.
+我们提到，我们的实验并不回答 AI 模型是否可能有体验。但这并不让这个问题变得不重要。构建出像人类与动物那样拥有体验的系统，会引出极其困难的伦理问题。正确处理它——乃至判定它在道德上是否可接受——需要哲学家、科学家、宗教领袖、政府与公众的投入。因此，即便我们还不确定是否已经跨过那座桥，我们也认为是时候开始思考它了。我们希望这项工作能激发对 AI 系统中可能存在的意识形式更进一步科学研究，以及对其意涵更广泛的讨论。
 
-This work is just a first step in what we expect to be an extensive line of research. The J-space looks like a good candidate for the divide between consciously accessible and unconscious processing in a language model, but we’d be surprised if it's the whole story. The J-lens is undoubtedly an imperfect method, which only approximately captures the model’s “true workspace”—for instance, it can only identify concepts that correspond to single tokens. And there remain many mysteries about how the J-space works. We don't know what mechanism decides what enters the J-space in the first place. We've seen hints that it's tied to Claude's sense of self, something like emotional reactions, and traces of metacognition, without exactly having worked out how. But we now have methods for tackling questions like these. As that work progresses, our understanding of LLM minds—and their relationship to our own—will grow clearer.
+这项工作只是我们预期中一条漫长研究线的第一步。J 空间看起来是语言模型中「意识可及与无意识加工之分界」的一个不错候选，但若说它就是全部故事，我们会感到意外。J-lens 无疑是个不完美的方法，只是近似捕捉模型「真正的工作空间」——例如，它只能识别对应单个 token 的概念。关于 J 空间如何运作，仍有许多谜团。我们不知道最初是什么机制决定什么进入 J 空间。我们已看到一些线索，指向 Claude 的自我感、某种类似情绪反应的东西，以及元认知的痕迹，但尚未确切弄清其机制。不过如今我们有了攻克这类问题的方法。随着这项工作推进，我们对大语言模型心智——以及它们与我们自身心智的关系——的理解会愈发清晰。
 
-For more, read the [full paper](http://transformer-circuits.pub/2026/workspace/index.html), and try the [demo](http://neuronpedia.org/jlens).
+更多内容请读[完整论文](http://transformer-circuits.pub/2026/workspace/index.html)，并试试[演示](http://neuronpedia.org/jlens)。
 
-## External commentary
+## 外部评论
 
-We invited several outside experts to write independent commentaries on this work.
+我们邀请了数位外部专家就这项工作撰写独立评论。
 
-- **Stanislas Dehaene **and** Lionel Naccache** are cognitive neuroscientists who, together with Jean-Pierre Changeux, developed the global neuronal workspace model that inspired much of our work.
-- **Patrick Butlin, Dillon Plunkett, Robert Long** (Eleos AI Research) and** Derek Shiller** (Rethink Priorities) study the potential for consciousness and moral status in AI systems.
-- **Neel Nanda** leads the language model interpretability team at Google DeepMind. His commentary includes an independent replication of some of our findings on an open-weight model.
+- **Stanislas Dehaene **与** Lionel Naccache** 是认知神经科学家，与 Jean-Pierre Changeux 一同发展了启发我们许多工作的全局神经元工作空间模型。
+- **Patrick Butlin, Dillon Plunkett, Robert Long**（Eleos AI Research）与** Derek Shiller**（Rethink Priorities）研究 AI 系统中出现意识与道德地位的可能性。
+- **Neel Nanda** 领导 Google DeepMind 的语言模型可解释性团队。他的评论包含在一个开放权重模型上对我们部分发现的独立复现。
 
-Read their commentaries [here](https://assets.claude.com/cc4be2488d65e54a6ed06492f8968398ddc18ebe.pdf).
+阅读他们的评论[在此](https://assets.claude.com/cc4be2488d65e54a6ed06492f8968398ddc18ebe.pdf)。
