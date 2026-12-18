@@ -186,7 +186,7 @@ Whereas the “think” tool can offer substantial improvements, it is not appli
 1. **Non-sequential tool calls**. If Claude only needs to make a single tool call or multiple parallel calls to complete a task, there is unlikely to be any improvements from adding in “think.”
 1. **Simple instruction following**. When there are not many constraints to which Claude needs to adhere, and its default behaviour is good enough, there are unlikely to be gains from additional “think”-ing.
 
-## Getting started
+## 开始使用
 
 The "think" tool is a straightforward addition to your Claude implementation that can yield meaningful improvements in just a few steps:
 

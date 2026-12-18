@@ -277,8 +277,8 @@
  {
   "key": "research_acceleration_in_ai_capabilities",
   "slug": "acceleration-in-ai-capabilities",
-  "title": "Understanding the acceleration in AI capabilities",
-  "summary": "Under what circumstances should we expect the acceleration in AI progress to continue, and where might it take the world if it does?",
+  "title": "理解 AI 能力的加速",
+  "summary": "在什么情况下我们可以预期 AI 进步的加速会持续？如果持续，它可能会把世界带向何方？",
   "title_en": "Understanding the acceleration in AI capabilities",
   "summary_en": "Under what circumstances should we expect the acceleration in AI progress to continue, and where might it take the world if it does?",
   "categories": [
@@ -290,8 +290,8 @@
   "md": "articles/economics/acceleration-in-ai-capabilities.md",
   "md_en": "articles_en/economics/acceleration-in-ai-capabilities.md",
   "hero": null,
-  "readingTime": 18,
-  "words": 8986,
+  "readingTime": 7,
+  "words": 3637,
   "readingTime_en": 6,
   "words_en": 1316
  },
@@ -312,7 +312,7 @@
   "md_en": "articles_en/engineering/advanced-tool-use.md",
   "hero": null,
   "readingTime": 49,
-  "words": 24682,
+  "words": 24671,
   "readingTime_en": 15,
   "words_en": 3264
  },
@@ -1153,7 +1153,7 @@
   "md_en": "articles_en/engineering/claude-code-sandboxing.md",
   "hero": null,
   "readingTime": 16,
-  "words": 8200,
+  "words": 8189,
   "readingTime_en": 5,
   "words_en": 1152
  },
@@ -1300,7 +1300,7 @@
   "md_en": "articles_en/engineering/claude-think-tool.md",
   "hero": null,
   "readingTime": 28,
-  "words": 14115,
+  "words": 14104,
   "readingTime_en": 9,
   "words_en": 2077
  },
@@ -1622,8 +1622,8 @@
  {
   "key": "research_cyber_toolkits",
   "slug": "cyber-toolkits",
-  "title": "LLMs with cyber toolkits can conduct multistage cyber operations on business-sized computer networks",
-  "summary": "Large Language Models (LLMs) that are not fine-tuned for cybersecurity can succeed in multistage attacks on networks with dozens of hosts when equipped with a novel toolkit.",
+  "title": "配备网络工具包的 LLM 可以在企业规模的计算机网络上实施多阶段网络行动",
+  "summary": "未针对网络安全进行微调的大语言模型（LLM），在配备一个新工具包时，也能在拥有数十台主机的网络上成功发动多阶段攻击。",
   "title_en": "LLMs with cyber toolkits can conduct multistage cyber operations on business-sized computer networks",
   "summary_en": "Large Language Models (LLMs) that are not fine-tuned for cybersecurity can succeed in multistage attacks on networks with dozens of hosts when equipped with a novel toolkit.",
   "categories": [
@@ -1635,8 +1635,8 @@
   "md": "articles/frontier-red-team/cyber-toolkits.md",
   "md_en": "articles_en/frontier-red-team/cyber-toolkits.md",
   "hero": null,
-  "readingTime": 10,
-  "words": 4992,
+  "readingTime": 4,
+  "words": 2023,
   "readingTime_en": 3,
   "words_en": 698
  },
@@ -1741,7 +1741,7 @@
   "md_en": "articles_en/engineering/desktop-extensions.md",
   "hero": null,
   "readingTime": 27,
-  "words": 13370,
+  "words": 13359,
   "readingTime_en": 8,
   "words_en": 1804
  },
@@ -3093,8 +3093,8 @@
  {
   "key": "research_launching_opt_in_vuln_finding_service_for_open_source",
   "slug": "launching-opt-in-vuln-finding-service-for-open-source",
-  "title": "Launching an opt-in vulnerability-finding service for open-source software",
-  "summary": "We’re making available OSS Scanner, an opt-in vulnerability scanner for the open-source ecosystem that’s informed by our experience using Claude to find vulnerabilities during Project Glasswing.",
+  "title": "推出面向开源软件的选择加入式漏洞发现服务",
+  "summary": "我们正在提供 OSS Scanner——一个面向开源生态、选择加入式的漏洞扫描器，其设计借鉴了我们在 Project Glasswing 期间使用 Claude 发现漏洞的经验。",
   "title_en": "Launching an opt-in vulnerability-finding service for open-source software",
   "summary_en": "We’re making available OSS Scanner, an opt-in vulnerability scanner for the open-source ecosystem that’s informed by our experience using Claude to find vulnerabilities during Project Glasswing.",
   "categories": [
@@ -3106,8 +3106,8 @@
   "md": "articles/frontier-red-team/launching-opt-in-vuln-finding-service-for-open-source.md",
   "md_en": "articles_en/frontier-red-team/launching-opt-in-vuln-finding-service-for-open-source.md",
   "hero": null,
-  "readingTime": 15,
-  "words": 7532,
+  "readingTime": 6,
+  "words": 3247,
   "readingTime_en": 5,
   "words_en": 1010
  },

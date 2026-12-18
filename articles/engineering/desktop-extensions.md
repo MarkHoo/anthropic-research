@@ -311,7 +311,7 @@ We understand that extensions introduce new security considerations, particularl
 
 For more information about how to manage extensions within your organization, see our [documentation](https://support.anthropic.com/en/articles/10949351-getting-started-with-model-context-protocol-mcp-on-claude-for-desktop).
 
-## Getting started
+## 开始使用
 
 Ready to build your own extension? Here's how to start:
 

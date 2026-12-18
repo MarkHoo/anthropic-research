@@ -72,7 +72,7 @@ Claude Code on the web uses a custom proxy service that transparently handles al
 
 *Claude Code's Git integration routes commands through a secure proxy that validates authentication tokens, branch names, and repository destinations—allowing safe version control workflows while preventing unauthorized pushes.*
 
-## Getting started
+## 开始使用
 
 Our new sandboxed bash tool and Claude Code on the web offer substantial improvements in both security and productivity for developers using Claude for their engineering work.
 

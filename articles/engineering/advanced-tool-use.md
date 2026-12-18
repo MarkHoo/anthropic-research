@@ -526,7 +526,7 @@ Craft examples for behavioral clarity:
 - Keep it concise: 1-5 examples per tool
 - Focus on ambiguity (only add examples where correct usage isn't obvious from schema)
 
-## Getting started
+## 开始使用
 
 These features are available in beta. To enable them, add the beta header and include the tools you need:
 
