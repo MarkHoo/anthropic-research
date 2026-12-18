@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Making Claude a chemist | Anthropic 研究中文</title>
-<meta name="description" content="Making Claude a chemist">
+<title>把 Claude 培养成化学家 | Anthropic 研究中文</title>
+<meta name="description" content="把 Claude 培养成化学家">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" hreflang="zh-CN" href="making-claude-a-chemist.html">
 <link rel="alternate" hreflang="en" href="../en/science/making-claude-a-chemist.html">
@@ -20,60 +20,60 @@
   </nav>
 </header>
 <main class="container">
-<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-06-05</span></div><h1>Making Claude a chemist</h1>
+<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-06-05</span></div><h1>把 Claude 培养成化学家</h1>
 <blockquote>
 <p>发布时间：2026-06-05 ｜ 分类：科学</p>
 </blockquote>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/making-claude-a-chemist">https://www.anthropic.com/research/making-claude-a-chemist</a></p>
 </blockquote>
-<p>*We’re working with world-class synthetic, computational, and analytical chemists to make Claude better at chemistry. In this post, we share our first work as part of this effort, in which Anthropic chemist, David Kamber, examines how Claude performs on a chemist’s most common analytical input, an NMR spectrum.</p>
-<p>*When working with molecules, chemists move between hand-drawn structures on a whiteboard, instrument readouts, database query strings, and the technical notations of patents and publications. Each of these representations encodes the same underlying chemistry, but each demands a different kind of fluency. A sketch of caffeine, for example, allows a chemist to spot its resemblance to adenosine, the body’s drowsiness signal, and predict that it keeps us alert by blocking the receptor. However, that same sketch cannot help a chemist tell it apart from other near-identical looking molecules.</p>
-<p>Understanding what molecule a chemist is working with is critical. Chemistry undergirds everything from the foods and medicine we ingest to our lotions, paints, and plastics. Reroute a handful of bonds among the same atoms, and glucose becomes fructose, molecules sharing a formula but processed through entirely different metabolic pathways. Flip a molecule into its mirror image, and a sedative becomes a teratogen, as happened in the <a href="https://pubmed.ncbi.nlm.nih.gov/21507989/">thalidomide</a> disaster.<sup>1</sup> Chemists’ everyday work depends on reading these signals correctly across whichever representation befits a given task.</p>
-<p>Translating between these representations (chasing down a structure from a figure, reconciling an instrument readout against a proposed product, querying a database in the right notation) is time consuming and impossible to keep up with at scale—CAS, the largest chemistry registry, catalogs over 290 million disclosed substances and grows by roughly 15,000 new ones every day.</p>
-<p>AI is well-positioned to take on this research burden, yet it still remains largely aspirational in the context of chemistry. Machine-learning tools have been positioned for years as transformative for retrosynthesis—the process of working backward from a target molecule to simpler precursors to plan how to build it—reaction prediction, and property estimation, but the data those tools need have been hard to come by—sparse on null-results, inconsistent in format, and locked behind paywalls at subscription journals (and in unstructured supporting information). Retrosynthesis is a case in point—capable AI tools have existed for years, but adoption is uneven, and the average academic or small-lab chemist still doesn't use them.</p>
-<p>Even so, advancements in AI are finally reaching chemistry. Today’s frontier models are multimodal, and capable of explicit reasoning. They can read a chemical structure directly from a journal figure or hand sketch rather than depending on a pre-curated molecular database. And they can read the experimental detail of a methods section or supporting information in the form it is actually published. They can also show their reasoning step by step, which means a chemist can audit the outputs. None of this eliminates the data problem the field has been describing for years, but it changes which problems are tractable despite it.</p>
-<p>Ultimately, our claim is a modest one: Claude is starting to meaningfully assist chemists with the daily translation, recall, and integration work that complements their judgment, and we plan to keep extending its helpfulness. Today we are publishing the first white paper in the effort to accelerate this work. It tackles a chemist's most common analytical input: an NMR spectrum.</p>
-<h2>Claude vs. ChemDraw on NMR prediction and structure elucidation</h2>
-<p>**Full version can be found **<a href="https://assets.claude.com/07441e654ad3dfeb0cd090e9361511562825d012.pdf"><strong>here</strong></a></p>
-<p>$69<sup>2</sup> posted after the models’ training cutoff, taking the first fully characterized novel molecules from each paper. The 20 span four structural families, five compounds each, with each family selected because it involves a different category of NMR challenge. Each tool was given the structure encoded as a SMILES string—the line-of-text notation chemists use to input a molecule to software—and was asked to predict where every hydrogen and carbon peak would fall along a 1D NMR spectrum (a horizontal axis measuring chemical shifts in ppm, parts per million). Given that NMR samples are dissolved in a liquid, and that the choice of solvent (chloroform, DMSO, etc.) moves the peak positions slightly, each tool was told to predict the spectrum in whatever solvent the chemists had used in the published paper.</p>
-<p><img src="../media/a9bdea97ef16.webp" alt="Four scaffold classes covered by the forward-prediction assessment. Each probes a different category of NMR challenge. P1 chloropyridazines have a slow-exchange NH on aminopyridazine in DMSO-d₆; P2 Boc-N-aryl maleimides and N-Boc ynamides exercise α-vinyl-imide carbonyls and the rare ynamide α/β-carbon pair; P3 spiroketones are spirobicyclic ketones with phenacyl or acetyl pendants and diastereotopic CH₂; P4 α-silyl methanesulfonamides have shielded silicon-α carbons. Five compounds per class, n = 20 total." /></p>
-<p><em>Figure 1：Four scaffold classes covered by the forward-prediction assessment. Each probes a different category of NMR challenge. P1 chloropyridazines have a slow-exchange NH on aminopyridazine in DMSO-d₆; P2 Boc-N-aryl maleimides and N-Boc ynamides exercise α-vinyl-imide carbonyls and the rare ynamide α/β-carbon pair; P3 spiroketones are spirobicyclic ketones with phenacyl or acetyl pendants and diastereotopic CH₂; P4 α-silyl methanesulfonamides have shielded silicon-α carbons. Five compounds per class, n = 20 total.</em></p>
-<p>Because a language model’s output varies between runs, each Claude model was queried three times per compound and averaged; ChemDraw and MestReNova return the same answer every time and were run once. We then paired each predicted peak with its experimental counterpart and measured the gap in ppm. These landed within the window a chemist would call correct—±0.20 ppm for hydrogen or ±1.0 ppm for carbon.</p>
-<p><img src="../media/5276bae8cbc4.webp" alt="Per-tool MAE (darker shade) and RMSE (lighter shade) for ¹H (left) and ¹³C (right) shift errors across 20 compounds for forward prediction, with coverage shown beneath each tool. Claude bars: mean across three replicates with min–max range and overlaid replicate dots. Classical tools: single-point predictions (no range)." /></p>
-<p><em>Figure 2：Per-tool MAE (darker shade) and RMSE (lighter shade) for ¹H (left) and ¹³C (right) shift errors across 20 compounds for forward prediction, with coverage shown beneath each tool. Claude bars: mean across three replicates with min–max range and overlaid replicate dots. Classical tools: single-point predictions (no range).</em></p>
-<p>On hydrogen, Opus 4.7 was most accurate, with an average error of ±0.079 ppm—well under half the tolerance window—and the highest share of peaks landing inside it. On carbon, Opus 4.7 and MestReNova were effectively tied, at ±1.37 and ±1.48 ppm; the remaining tools kept the same rank order on both elements. Opus 4.6 was predictably middling, and Sonnet 4.6 was the weakest. The gap between them was most evident on a single notoriously difficult hydrogen—an NH proton in the chloropyridazine family whose true position falls in a narrow band between 6.8 and 7.9 ppm. Opus 4.7 placed it slightly low but consistently so; Opus 4.6 scattered its guesses across several ppm; Sonnet 4.6 put it in the 10–13 range, well outside where it actually appears.</p>
-<p><img src="../media/4e746de0d864.webp" alt="Top: % of experimental atoms within ±0.20 ppm (¹H, left) and ±1.0 ppm (¹³C, right). Bottom: per-compound win rate (compounds where the tool had the lowest per-compound MAE, out of 20). Claude bars: mean across three replicates with min–max range; classical tools: single-point predictions." /></p>
-<p><em>Figure 3：Top: % of experimental atoms within ±0.20 ppm (¹H, left) and ±1.0 ppm (¹³C, right). Bottom: per-compound win rate (compounds where the tool had the lowest per-compound MAE, out of 20). Claude bars: mean across three replicates with min–max range; classical tools: single-point predictions.</em></p>
+<p>*我们正与世界级的合成、计算与分析化学家合作，让 Claude 更擅长化学。本文分享这项努力的首批工作：Anthropic 的化学家 David Kamber 考察了 Claude 在化学家最常见的分析输入——核磁共振（NMR）谱图——上的表现。</p>
+<p>*与分子打交道时，化学家要在白板上的手绘结构、仪器读数、数据库查询字符串，以及专利和论文的技术记号之间来回切换。这些表征编码的是同一套底层化学，但每一种都要求不同的熟练度。例如，一张咖啡因的草图能让化学家看出它与腺苷（人体发出困意的信号）相似，并预判它通过阻断受体来让我们保持清醒；然而同一张草图却无法帮化学家把它与其他外观几乎一模一样的分子区分开来。</p>
+<p>弄清化学家手上究竟是哪种分子至关重要。从我们摄入的食物与药物，到乳液、涂料和塑料，化学支撑着一切。在同样的一批原子之间改动几条键，葡萄糖就变成果糖——分子式相同，却经由完全不同的代谢途径被处理。把一个分子翻转成它的镜像，镇静剂就可能变成致畸物，<a href="https://pubmed.ncbi.nlm.nih.gov/21507989/">沙利度胺</a>灾难就是如此。<sup>1</sup> 化学家的日常工作，依赖于在任何适合当下任务的表征中正确读出这些信号。</p>
+<p>在这些表征之间做转换（从图里追查结构、把仪器读数与预期产物对上、用正确的记号查询数据库）既耗时，又不可能靠人力跟上规模——最大的化学物质登记库 CAS 收录了超过 2.9 亿种已公开物质，且每天新增约 1.5 万种。</p>
+<p>AI 本有条件承担这份研究负担，但在化学语境下这在很大程度上仍只是愿景。多年来，机器学习工具一直被宣称为将给逆合成（从目标分子倒推到更简单的前体、以规划如何合成它）、反应预测和性质估计带来变革；可这些工具所需的数据却很难拿到——阴性结果稀疏、格式不统一、被订阅期刊的付费墙锁住（还埋在非结构化的补充信息里）。逆合成就是个典型例子：够用的 AI 工具已存在多年，但采用情况参差不齐，普通的学界或小型实验室化学家仍未用上。</p>
+<p>即便如此，AI 的进展终于开始抵达化学。当今的前沿模型是多模态的，且具备显式推理能力。它们可以直接从期刊插图或手绘草图读出化学结构，而不必依赖预先整理好的分子数据库；也能以实际发表的形态阅读方法章节或补充信息里的实验细节。它们还能逐步展示推理过程，意味着化学家可以审计输出。这些都没有消除该领域多年来一直描述的数据问题，但改变了在这些问题存在的前提下，哪些难题是尚可处理的。</p>
+<p>归根结底，我们的主张很克制：Claude 开始能在日常的转译、检索与整合工作上切实帮到化学家，作为对他们判断力的补充；我们计划继续拓展它的用处。今天我们发布加速这项工作的首份白皮书，处理的是化学家最常见的分析输入：一张 NMR 谱图。</p>
+<h2>Claude 与 ChemDraw 在 NMR 预测和结构解析上的对比</h2>
+<p><strong>完整版见</strong><a href="https://assets.claude.com/07441e654ad3dfeb0cd090e9361511562825d012.pdf"><strong>此处</strong></a></p>
+<p>$69<sup>2</sup> 均发表于各模型的训练截止日期之后，从每篇论文中取首批被完整表征的新分子。这 20 个分子覆盖四个结构家族、每族五个；挑选每一族是因为它涉及不同类别的 NMR 难题。每个工具拿到的结构都编码为 SMILES 字符串——化学家用来把分子输入软件的单行文本记号——并被要求预测每个氢峰和碳峰在一维 NMR 谱上的位置（横轴为化学位移，单位 ppm，即百万分之一）。鉴于 NMR 样品溶解在液体中，而溶剂的选择（氯仿、DMSO 等）会让峰位略微移动，每个工具都被要求按化学家在已发表论文中所用的溶剂来预测谱图。</p>
+<p><img src="../media/a9bdea97ef16.webp" alt="正向预测评估覆盖的四类骨架。每一类考察不同类别的 NMR 难题。P1 氯代哒嗪类在 DMSO-d₆ 中，氨基哒嗪上有一个慢交换的 NH；P2 Boc-N-芳基马来酰亚胺与 N-Boc 炔酰胺类，考察 α-乙烯基酰亚胺羰基以及罕见的炔酰胺 α/β-碳对；P3 螺环酮类是带苯甲酰甲基或乙酰基侧链、并有非对映异位 CH₂ 的螺双环酮；P4 α-硅基甲磺酰胺类带有受屏蔽的硅-α 碳。每类五个化合物，合计 n = 20。" /></p>
+<p><em>Figure 1：正向预测评估覆盖的四类骨架。每一类考察不同类别的 NMR 难题。P1 氯代哒嗪类在 DMSO-d₆ 中，氨基哒嗪上有一个慢交换的 NH；P2 Boc-N-芳基马来酰亚胺与 N-Boc 炔酰胺类，考察 α-乙烯基酰亚胺羰基以及罕见的炔酰胺 α/β-碳对；P3 螺环酮类是带苯甲酰甲基或乙酰基侧链、并有非对映异位 CH₂ 的螺双环酮；P4 α-硅基甲磺酰胺类带有受屏蔽的硅-α 碳。每类五个化合物，合计 n = 20。</em></p>
+<p>由于语言模型每次运行的输出会有波动，每个 Claude 模型对每个化合物查询三次并取平均；ChemDraw 和 MestReNova 每次都给出同样答案，因此只运行一次。随后我们把每个预测峰与对应的实验峰配对，测量以 ppm 计的差值。这些差值落在了化学家会认定为正确的窗口内——氢为 ±0.20 ppm，碳为 ±1.0 ppm。</p>
+<p><img src="../media/5276bae8cbc4.webp" alt="正向预测中，20 个化合物上 ¹H（左）与 ¹³C（右）位移误差的各工具 MAE（深色）与 RMSE（浅色），每个工具下方标出覆盖率。Claude 柱：三次重复的均值，附最小值—最大值范围及叠加的重复点。经典工具：单点预测（无范围）。" /></p>
+<p><em>Figure 2：正向预测中，20 个化合物上 ¹H（左）与 ¹³C（右）位移误差的各工具 MAE（深色）与 RMSE（浅色），每个工具下方标出覆盖率。Claude 柱：三次重复的均值，附最小值—最大值范围及叠加的重复点。经典工具：单点预测（无范围）。</em></p>
+<p>在氢谱上，Opus 4.7 最准确，平均误差 ±0.079 ppm——远低于容差窗口的一半——且落入窗口内的峰占比最高。在碳谱上，Opus 4.7 与 MestReNova 基本打平，分别为 ±1.37 和 ±1.48 ppm；其余工具在两种元素上的排名顺序一致。Opus 4.6 表现居中，在意料之中，Sonnet 4.6 最弱。它们之间的差距在一个出了名难处理的氢上体现得最明显：氯代哒嗪家族中的一个 NH 质子，真实位置落在 6.8 到 7.9 ppm 之间的窄带里。Opus 4.7 给得略偏低但很稳定；Opus 4.6 的猜测散落在若干 ppm 之间；Sonnet 4.6 则把它放到 10–13 区间，远离实际出现的位置。</p>
+<p><img src="../media/4e746de0d864.webp" alt="上：落在 ±0.20 ppm（¹H，左）与 ±1.0 ppm（¹³C，右）内的实验原子百分比。下：逐化合物胜率（该工具在 20 个化合物中逐化合物 MAE 最低的化合物数）。Claude 柱：三次重复的均值，附最小值—最大值范围；经典工具：单点预测。" /></p>
+<p><em>Figure 3：上：落在 ±0.20 ppm（¹H，左）与 ±1.0 ppm（¹³C，右）内的实验原子百分比。下：逐化合物胜率（该工具在 20 个化合物中逐化合物 MAE 最低的化合物数）。Claude 柱：三次重复的均值，附最小值—最大值范围；经典工具：单点预测。</em></p>
 <p>$6a</p>
-<p><img src="../media/399bb8403768.webp" alt="Structure-elucidation results across the 15 inverse-task problems. Each panel shows the published target with its success count out of 3 attempts. Border color indicates the prompt condition: green for spectra and HRMS only with no starting-material context; blue for spectra, HRMS, and the starting-material SMILES, with no other reaction context." /></p>
-<p><em>Figure 4：Structure-elucidation results across the 15 inverse-task problems. Each panel shows the published target with its success count out of 3 attempts. Border color indicates the prompt condition: green for spectra and HRMS only with no starting-material context; blue for spectra, HRMS, and the starting-material SMILES, with no other reaction context.</em></p>
-<p>Opus 4.7 recovered all eight simpler structures on every attempt from spectra and formula alone. On the seven harder targets, given the starting-material hint, it returned the correct structure on all three runs for four of them and on two of three runs for those that remained.</p>
-<p>Ultimately, we found that for routine data prediction Opus 4.7—a general-purpose model without chemistry-specific fine-tuning—is now as good as or better than ChemDraw and MestReNova on average. Additionally, Claude can also work the problem in reverse, proposing a structure from NMR data alone. Dedicated structure-elucidation software has existed for decades, but it typically requires 2D NMR (a spectrum with two axes, and the output is a contour map rather than a row of peaks), specialized training, and licensed tools. Claude does it from the same high-resolution mass spectrum and 1D peak list a chemist would paste into a chat, with no setup.</p>
+<p><img src="../media/399bb8403768.webp" alt="15 道逆任务题的结构解析结果。每个面板展示已发表的目标结构，以及 3 次尝试中的成功次数。边框颜色表示提示条件：绿色为仅给谱图与高分辨质谱、不提供起始原料背景；蓝色为给谱图、高分辨质谱与起始原料的 SMILES，不含其他反应背景。" /></p>
+<p><em>Figure 4：15 道逆任务题的结构解析结果。每个面板展示已发表的目标结构，以及 3 次尝试中的成功次数。边框颜色表示提示条件：绿色为仅给谱图与高分辨质谱、不提供起始原料背景；蓝色为给谱图、高分辨质谱与起始原料的 SMILES，不含其他反应背景。</em></p>
+<p>仅凭谱图和分子式，Opus 4.7 在每次尝试中都还原出了全部八个较简单的结构。对七个较难的目标，在给出起始原料提示后，其中四个在三次运行中都返回了正确结构，其余几个则在三次中成功两次。</p>
+<p>最终我们发现，对常规数据预测而言，Opus 4.7——一个未经化学专门微调的通用模型——平均已与 ChemDraw、MestReNova 相当或更优。此外，Claude 还能把问题反过来做：仅凭 NMR 数据提出结构。专用的结构解析软件已存在数十年，但通常需要二维 NMR（有两个轴的谱，输出是等高线图而非一排峰）、专门培训和授权工具。Claude 用的是化学家随手粘进对话框的同一份高分辨质谱和一维峰表，无需任何配置。</p>
 <h2>局限</h2>
-<p>This assessment shows us that a general-purpose model can be competitive with NMR software and even make 1D inverse elucidation tractable. But there are a handful of noteworthy limitations.</p>
+<p>这项评估向我们表明，通用模型可以与 NMR 软件一争高下，甚至让一维逆向结构解析变得可行。但仍有若干值得注意的局限。</p>
 <ul>
-<li>First, the evaluation was small—20 compounds across four scaffolds for the forward task, 15 for the inverse task—and each scaffold contributes a single class of failure modes. The model performance should thus be read as indicative rather than precise.</li>
-<li>Second, on the densest inverse targets, without the starting material as an additional input, the model could loop through its reasoning without committing to a final structure; this is why the seven harder problems were posed with the starting-material structure rather than spectra alone.</li>
-<li>Third, some chemical scaffolds were left untested. For example, slow-exchange NH heteroaromatics (aromatic rings whose N–H exchanges with solvent slowly enough to leave a sharp NMR peak) are sampled only through chloropyridazines, leaving out related systems (hydroxypyridines, aminothiazoles, and other DMSO-d₆ NH-active scaffolds).</li>
-<li>Fourth, 2D experiments (COSY, HSQC, HMBC) and stereochemistry are out of scope by design, since 1D NMR alone cannot fix configuration. As a result, complex natural product compounds were not evaluated.</li>
-<li>And finally, our solvent coverage was limited to DMSO-d₆, CDCl₃, and D₂O, so methanol-d₄, benzene-d₆, and acetone-d₆ are not assessed.</li>
+<li>第一，评估规模小——正向任务为四个骨架共 20 个化合物，逆向任务 15 个——且每个骨架只贡献一类失效模式。因此模型表现应被读作指示性的，而非精确的。</li>
+<li>第二，在最稠密的逆向目标上，若不把起始原料作为额外输入，模型可能反复推理却不落地到最终结构；这正是七个较难的题目以起始原料结构而非仅凭谱图给出的原因。</li>
+<li>第三，部分化学骨架未被测试。例如慢交换 NH 杂芳环（其 N–H 与溶剂交换足够慢、能留下尖锐 NMR 峰的芳环）只通过氯代哒嗪类被抽样，遗漏了相关体系（羟基吡啶、氨基噻唑，以及其他 DMSO-d₆ 中 NH 活泼的骨架）。</li>
+<li>第四，二维实验（COSY、HSQC、HMBC）与立体化学按设计不在范围内，因为单靠一维 NMR 无法确定构型。因此复杂的天然产物化合物未获评估。</li>
+<li>最后，我们的溶剂覆盖限于 DMSO-d₆、CDCl₃ 和 D₂O，因此甲醇-d₄、苯-d₆ 和丙酮-d₆ 未被考察。</li>
 </ul>
-<p>Ideally, we would see how these numbers hold up across several hundred compounds spanning 20–30 scaffold classes, with at least 15 compounds per class so that within-class variance can be separated from between-tool differences. We would also evaluate NH-active heteroaromatics beyond chloropyridazines, assess the untested solvents, and conduct versions of both tasks that draw on 2D experiments.</p>
+<p>理想情况下，我们希望看看这些数字在数百个化合物、跨 20–30 个骨架类别、每类至少 15 个化合物时能否站得住，以便把类内方差与工具间差异区分开。我们还会在氯代哒嗪类之外评估 NH 活泼的杂芳环、考察未测的溶剂，并开展引入二维实验的两类任务版本。</p>
 <h2>展望</h2>
-<p>As we continue to improve Claude’s performance in chemistry, we are focusing specifically on a handful of bottlenecks that slow chemists down the most.</p>
+<p>在继续提升 Claude 的化学表现时，我们特别聚焦于几个最拖慢化学家的瓶颈。</p>
 <ul>
-<li>Reading and rendering chemical structures—converting a drawing from a figure, patent, slide, or sketch into a machine-readable form, and going between structural representations and the systematic names used in chemistry literature.</li>
-<li>Reaction and synthetic reasoning—proposing, evaluating, and critiquing synthetic routes, anticipating outcomes, and thinking through selectivity, conditions, and likely byproducts.</li>
-<li>Mechanism—explaining and testing reaction mechanisms in the language a chemist actually uses, with electron arrows, intermediates, and transition-state arguments.</li>
-<li>Chemical literature understanding—reading chemistry as it appears in published work, where the same molecule may be drawn, named, abbreviated, or referenced by a code, and pulling out the chemistry that matters from method sections, supporting information, and patents.</li>
+<li>读取与绘制化学结构——把图、专利、幻灯片或草图中的图样转换为机器可读形式，并在结构表征与化学文献所用的系统命名之间来回转换。</li>
+<li>反应与合成推理——提出、评估并批判合成路线，预判结果，通盘考虑选择性、条件与可能的副产物。</li>
+<li>机理——用化学家实际使用的语言解释并检验反应机理，包括电子箭头、中间体与过渡态论证。</li>
+<li>化学文献理解——阅读发表成果中呈现的化学，同一个分子可能被画出来、被命名、被缩写或以代号引用；并从方法章节、补充信息和专利中拎出真正要紧的化学内容。</li>
 </ul>
-<p>These are not all on the same maturity curve. Where spectral analysis is far enough along to benchmark, others, like retrosynthesis planning, are still being scoped. As we get a better understanding of these bottlenecks, we will share where current models excel, and where they still fall short. Our ultimate goal is to ensure that working chemists know where Claude can save them time and where they still need to rely on their own expertise.</p>
-<h3>Working with us</h3>
-<h2>We are expanding the <a href="https://www.anthropic.com/news/ai-for-science-program">AI for Science program</a> to more explicitly support chemistry research. If you are a researcher working on a problem where Claude could plausibly help, especially one that involves the kinds of multimodal reasoning we have described, we would like to hear from you at <a href="mailto:scienceblog@anthropic.com">scienceblog@anthropic.com</a>, or through the AI for Science application.</h2>
+<p>这些并不处在同一条成熟度曲线上。谱图分析已成熟到可做基准测试，而另一些（如逆合成规划）仍在界定范围。随着我们对这些瓶颈理解得更清楚，我们会分享当前模型强在哪里、又仍在哪里不足。我们的最终目标，是让一线化学家清楚知道 Claude 在哪些地方能替他们省时间、哪些地方仍得依靠自己的专业判断。</p>
+<h3>与我们合作</h3>
+<h2>我们正在扩展 <a href="https://www.anthropic.com/news/ai-for-science-program">AI for Science 计划</a>，更明确地支持化学研究。如果你正在研究一个 Claude 有可能帮上忙的问题，尤其涉及本文所述那类多模态推理，欢迎通过 <a href="mailto:scienceblog@anthropic.com">scienceblog@anthropic.com</a> 或 AI for Science 申请渠道与我们联系。</h2>
 <h2>注释</h2>
-<p><sup>1</sup>An incident in which a morning sickness medication was linked to severe birth defects in over 10,000 children worldwide.</p>
-<p><sup>2</sup>The four preprints from which we pulled the compounds: <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15002274/v1">https://chemrxiv.org/doi/full/10.26434/chemrxiv.15002274/v1</a>, <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv-2025-59lfh">https://chemrxiv.org/doi/full/10.26434/chemrxiv-2025-59lfh</a>, <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15002423/v1">https://chemrxiv.org/doi/full/10.26434/chemrxiv.15002423/v1</a>, <a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15002316/v1">https://chemrxiv.org/doi/full/10.26434/chemrxiv.15002316/v1</a>.</p>
+<p><sup>1</sup>一起事件：一种缓解孕吐的药物被认定与全球逾 1 万名儿童的严重出生缺陷相关。</p>
+<p><sup>2</sup>我们取用化合物的四篇预印本：<a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15002274/v1">https://chemrxiv.org/doi/full/10.26434/chemrxiv.15002274/v1</a>、<a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv-2025-59lfh">https://chemrxiv.org/doi/full/10.26434/chemrxiv-2025-59lfh</a>、<a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15002423/v1">https://chemrxiv.org/doi/full/10.26434/chemrxiv.15002423/v1</a>、<a href="https://chemrxiv.org/doi/full/10.26434/chemrxiv.15002316/v1">https://chemrxiv.org/doi/full/10.26434/chemrxiv.15002316/v1</a>。</p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>
 </main>

@@ -1160,8 +1160,8 @@
  {
   "key": "research_claude_discovers_novel_enzyme_system",
   "slug": "claude-discovers-novel-enzyme-system",
-  "title": "Claude discovers a novel enzyme system with CRISPR-like repeats",
-  "summary": "We’re announcing a new life sciences research group and laboratory at Anthropic. This post introduces the team behind this work and shares early results in which Claude discovered a novel enzyme system with properties reminiscent of CRISPR.",
+  "title": "Claude 发现一种带有类 CRISPR 重复序列的新型酶系统",
+  "summary": "我们宣布在 Anthropic 成立新的生命科学研究组与实验室。本文介绍从事这项工作的团队，并分享早期成果：Claude 发现了一种性质让人联想到 CRISPR 的新型酶系统。",
   "title_en": "Claude discovers a novel enzyme system with CRISPR-like repeats",
   "summary_en": "We’re announcing a new life sciences research group and laboratory at Anthropic. This post introduces the team behind this work and shares early results in which Claude discovered a novel enzyme system with properties reminiscent of CRISPR.",
   "categories": [
@@ -1173,8 +1173,8 @@
   "md": "articles/uncategorized/claude-discovers-novel-enzyme-system.md",
   "md_en": "articles_en/uncategorized/claude-discovers-novel-enzyme-system.md",
   "hero": null,
-  "readingTime": 21,
-  "words": 10599,
+  "readingTime": 8,
+  "words": 4115,
   "readingTime_en": 7,
   "words_en": 1585
  },
@@ -1895,8 +1895,8 @@
  {
   "key": "research_early_progress_drug_development",
   "slug": "early-progress-drug-development",
-  "title": "Early progress on accelerating drug development with Claude",
-  "summary": "We're at the start of a major effort to speed up drug development with Claude. Over the past several months, our scientists have engaged in deep research partnerships with six organizations developing new medicines.",
+  "title": "用 Claude 加速药物研发：早期进展",
+  "summary": "我们正处在一项重大努力的起点：用 Claude 加快药物研发。过去几个月里，我们的科学家与六家研发新药的组织建立了深度研究合作。",
   "title_en": "Early progress on accelerating drug development with Claude",
   "summary_en": "We're at the start of a major effort to speed up drug development with Claude. Over the past several months, our scientists have engaged in deep research partnerships with six organizations developing new medicines.",
   "categories": [
@@ -1908,8 +1908,8 @@
   "md": "articles/science/early-progress-drug-development.md",
   "md_en": "articles_en/science/early-progress-drug-development.md",
   "hero": null,
-  "readingTime": 19,
-  "words": 9457,
+  "readingTime": 8,
+  "words": 4015,
   "readingTime_en": 6,
   "words_en": 1335
  },
@@ -3135,7 +3135,7 @@
  {
   "key": "research_making_claude_a_chemist",
   "slug": "making-claude-a-chemist",
-  "title": "Making Claude a chemist",
+  "title": "把 Claude 培养成化学家",
   "summary": "",
   "title_en": "Making Claude a chemist",
   "summary_en": "",
@@ -3148,8 +3148,8 @@
   "md": "articles/science/making-claude-a-chemist.md",
   "md_en": "articles_en/science/making-claude-a-chemist.md",
   "hero": null,
-  "readingTime": 27,
-  "words": 13677,
+  "readingTime": 10,
+  "words": 4955,
   "readingTime_en": 9,
   "words_en": 2006
  },
