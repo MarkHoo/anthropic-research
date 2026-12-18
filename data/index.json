@@ -1076,8 +1076,8 @@
  {
   "key": "research_claude_code_auto_mode",
   "slug": "claude-code-auto-mode",
-  "title": "How we built Claude Code auto mode: a safer way to skip permissions",
-  "summary": "Claude Code users approve 93% of permission prompts. We built classifiers to automate some decisions, increasing safety while reducing approval fatigue. Here's what it catches, and what it misses.",
+  "title": "我们如何构建 Claude Code 自动模式：一种更安全地跳过权限确认的方式",
+  "summary": "Claude Code 用户会批准 93% 的权限确认提示。我们构建了分类器来自动完成部分决策，在降低审批疲劳的同时提升安全性。本文说明它能拦住什么，又会漏掉什么。",
   "title_en": "How we built Claude Code auto mode: a safer way to skip permissions",
   "summary_en": "Claude Code users approve 93% of permission prompts. We built classifiers to automate some decisions, increasing safety while reducing approval fatigue. Here's what it catches, and what it misses.",
   "categories": [
@@ -1089,8 +1089,8 @@
   "md": "articles/engineering/claude-code-auto-mode.md",
   "md_en": "articles_en/engineering/claude-code-auto-mode.md",
   "hero": null,
-  "readingTime": 47,
-  "words": 23732,
+  "readingTime": 16,
+  "words": 8092,
   "readingTime_en": 17,
   "words_en": 3691
  },
@@ -1118,8 +1118,8 @@
  {
   "key": "research_claude_code_expertise",
   "slug": "claude-code-expertise",
-  "title": "Agentic coding and persistent returns to expertise",
-  "summary": "This report provides evidence on how Claude Code is used in practice, based on a privacy-preserving analysis of around 400,000 interactive sessions from around 235,000 people between October 2025 and April 2026.",
+  "title": "智能体编码与专业知识的持续回报",
+  "summary": "本报告基于对 2025 年 10 月至 2026 年 4 月间约 23.5 万人约 40 万次交互会话的隐私保护分析，给出 Claude Code 在实践中使用方式的证据。",
   "title_en": "Agentic coding and persistent returns to expertise",
   "summary_en": "This report provides evidence on how Claude Code is used in practice, based on a privacy-preserving analysis of around 400,000 interactive sessions from around 235,000 people between October 2025 and April 2026.",
   "categories": [
@@ -1131,8 +1131,8 @@
   "md": "articles/economics/claude-code-expertise.md",
   "md_en": "articles_en/economics/claude-code-expertise.md",
   "hero": null,
-  "readingTime": 57,
-  "words": 28589,
+  "readingTime": 21,
+  "words": 10318,
   "readingTime_en": 20,
   "words_en": 4324
  },
@@ -1286,7 +1286,7 @@
  {
   "key": "research_claude_think_tool",
   "slug": "claude-think-tool",
-  "title": "The \"think\" tool: Enabling Claude to stop and think in complex tool use situations",
+  "title": "「思考」工具：让 Claude 在复杂的工具使用场景中停下来思考",
   "summary": "",
   "title_en": "The \"think\" tool: Enabling Claude to stop and think in complex tool use situations",
   "summary_en": "",
@@ -1299,8 +1299,8 @@
   "md": "articles/engineering/claude-think-tool.md",
   "md_en": "articles_en/engineering/claude-think-tool.md",
   "hero": null,
-  "readingTime": 28,
-  "words": 14104,
+  "readingTime": 12,
+  "words": 6225,
   "readingTime_en": 9,
   "words_en": 2077
  },

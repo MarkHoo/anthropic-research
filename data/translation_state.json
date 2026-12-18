@@ -52,7 +52,8 @@
   "b47_all",
   "b48_all",
   "b49_all",
-  "b50_all"
+  "b50_all",
+  "b51_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -98,11 +99,14 @@
   "circuits-updates-sept-2024",
   "claude-4-cyber",
   "claude-character",
+  "claude-code-auto-mode",
+  "claude-code-expertise",
   "claude-code-sandboxing",
   "claude-discovers-novel-enzyme-system",
   "claude-electronics-design",
   "claude-personal-guidance",
   "claude-scorpion-toxin-binder-design",
+  "claude-think-tool",
   "claude-uplifts-biomolecular-modeling",
   "clio",
   "code-execution-with-mcp",
@@ -230,6 +234,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 6036,
+ "human_segments": 6259,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }
