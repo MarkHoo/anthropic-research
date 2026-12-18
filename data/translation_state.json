@@ -31,7 +31,8 @@
   "b26_all",
   "b27_all",
   "b28_all",
-  "b29_all"
+  "b29_all",
+  "b30_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -123,7 +124,10 @@
   "research_exploit_evals",
   "research_investigating_vault_particles_with_claude",
   "research_n_days",
+  "research_new_dwarf_planet_hidden_in_public_data",
   "research_persona_vectors",
+  "research_project_pilot",
+  "research_small_samples_poison",
   "reviewing-the-evidence-on-worker-retraining-programs",
   "reward-tampering",
   "riemann-zeta",
@@ -150,6 +154,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 2414,
+ "human_segments": 2543,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }

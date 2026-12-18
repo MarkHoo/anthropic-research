@@ -3471,8 +3471,8 @@
  {
   "key": "research_new_dwarf_planet_hidden_in_public_data",
   "slug": "new-dwarf-planet-hidden-in-public-data",
-  "title": "A new dwarf planet, hidden in public data",
-  "summary": "Nolan Koblischke, a PhD student in astrophysics at the University of Toronto, explains how he used Claude to find a bright new dwarf planet candidate in public telescope archives, in parallel with a team at MIT.",
+  "title": "一颗藏在公开数据里的新矮行星",
+  "summary": "多伦多大学天体物理学博士生 Nolan Koblischke 讲述他如何用 Claude，在公开的望远镜档案中找到一颗明亮的新矮行星候选体，与 MIT 的一个团队几乎同时发现。",
   "title_en": "A new dwarf planet, hidden in public data",
   "summary_en": "Nolan Koblischke, a PhD student in astrophysics at the University of Toronto, explains how he used Claude to find a bright new dwarf planet candidate in public telescope archives, in parallel with a team at MIT.",
   "categories": [
@@ -3484,8 +3484,8 @@
   "md": "articles/science/new-dwarf-planet-hidden-in-public-data.md",
   "md_en": "articles_en/science/new-dwarf-planet-hidden-in-public-data.md",
   "hero": null,
-  "readingTime": 25,
-  "words": 12696,
+  "readingTime": 10,
+  "words": 5112,
   "readingTime_en": 9,
   "words_en": 2002
  },
@@ -3787,8 +3787,8 @@
  {
   "key": "research_project_pilot",
   "slug": "project-pilot",
-  "title": "Project Pilot: Can AI control a drone?",
-  "summary": "Working with Andon Labs, we’ve developed a new series of evaluations that assess AI models’ ability to use a flying drone, culminating in a new benchmark: Drone-Bench.",
+  "title": "Project Pilot：AI 能操控无人机吗？",
+  "summary": "我们与 Andon Labs 合作开发了一系列新评估，衡量 AI 模型使用飞行无人机的能力，并最终形成一个新基准：Drone-Bench。",
   "title_en": "Project Pilot: Can AI control a drone?",
   "summary_en": "Working with Andon Labs, we’ve developed a new series of evaluations that assess AI models’ ability to use a flying drone, culminating in a new benchmark: Drone-Bench.",
   "categories": [
@@ -3800,8 +3800,8 @@
   "md": "articles/frontier-red-team/project-pilot.md",
   "md_en": "articles_en/frontier-red-team/project-pilot.md",
   "hero": null,
-  "readingTime": 29,
-  "words": 14503,
+  "readingTime": 10,
+  "words": 5231,
   "readingTime_en": 10,
   "words_en": 2171
  },
@@ -4207,8 +4207,8 @@
  {
   "key": "research_small_samples_poison",
   "slug": "small-samples-poison",
-  "title": "A small number of samples can poison LLMs of any size",
-  "summary": "In a joint study with the UK AI Security Institute and the Alan Turing Institute, we found that as few as 250 malicious documents can produce a \"backdoor\" vulnerability in a large language model—regardless of model size or training data volume.",
+  "title": "少量样本就能毒化任意规模的 LLM",
+  "summary": "在与英国 AI 安全研究所及艾伦·图灵研究所的联合研究中，我们发现：仅 250 份恶意文档就能在大语言模型中制造「后门」漏洞——与模型规模或训练数据量无关。",
   "title_en": "A small number of samples can poison LLMs of any size",
   "summary_en": "In a joint study with the UK AI Security Institute and the Alan Turing Institute, we found that as few as 250 malicious documents can produce a \"backdoor\" vulnerability in a large language model—regardless of model size or training data volume.",
   "categories": [
@@ -4220,8 +4220,8 @@
   "md": "articles/alignment/small-samples-poison.md",
   "md_en": "articles_en/alignment/small-samples-poison.md",
   "hero": null,
-  "readingTime": 30,
-  "words": 15056,
+  "readingTime": 10,
+  "words": 5225,
   "readingTime_en": 10,
   "words_en": 2160
  },
