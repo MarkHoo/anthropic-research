@@ -1769,8 +1769,8 @@
  {
   "key": "research_discovering_cryptographic_weaknesses",
   "slug": "discovering-cryptographic-weaknesses",
-  "title": "Discovering cryptographic weaknesses with Claude",
-  "summary": "Cryptographic algorithms. The first attack significantly weakens HAWK, a digital signature scheme that was built for a future world where quantum computers are able to break existing standards. The second identifies a new way to attack round-reduced AES, the most widely used symmetric cipher.",
+  "title": "用 Claude 发现密码学弱点",
+  "summary": "密码算法。第一项攻击显著削弱了 HAWK——一种为未来量子计算机能够破解现有标准而设计的数字签名方案。第二项则找到了攻击轮数缩减版 AES（应用最广泛的对称密码）的新方法。",
   "title_en": "Discovering cryptographic weaknesses with Claude",
   "summary_en": "Cryptographic algorithms. The first attack significantly weakens HAWK, a digital signature scheme that was built for a future world where quantum computers are able to break existing standards. The second identifies a new way to attack round-reduced AES, the most widely used symmetric cipher.",
   "categories": [
@@ -1782,8 +1782,8 @@
   "md": "articles/frontier-red-team/discovering-cryptographic-weaknesses.md",
   "md_en": "articles_en/frontier-red-team/discovering-cryptographic-weaknesses.md",
   "hero": null,
-  "readingTime": 48,
-  "words": 24246,
+  "readingTime": 19,
+  "words": 9350,
   "readingTime_en": 16,
   "words_en": 3482
  },
@@ -2547,8 +2547,8 @@
  {
   "key": "research_formal_verification",
   "slug": "formal-verification",
-  "title": "LLMs are making formal software verification feasible at a much larger scale",
-  "summary": "We used Claude to prove security properties in over 100 real-world open-source libraries over the span of a few weeks.",
+  "title": "大语言模型正让形式化软件验证在远更大的规模上变得可行",
+  "summary": "在几周时间里，我们用 Claude 为 100 多个真实世界的开源库证明了安全属性。",
   "title_en": "LLMs are making formal software verification feasible at a much larger scale",
   "summary_en": "We used Claude to prove security properties in over 100 real-world open-source libraries over the span of a few weeks.",
   "categories": [
@@ -2560,8 +2560,8 @@
   "md": "articles/frontier-red-team/formal-verification.md",
   "md_en": "articles_en/frontier-red-team/formal-verification.md",
   "hero": null,
-  "readingTime": 54,
-  "words": 26831,
+  "readingTime": 22,
+  "words": 10789,
   "readingTime_en": 18,
   "words_en": 3967
  },
@@ -3282,8 +3282,8 @@
  {
   "key": "research_measuring_model_persuasiveness",
   "slug": "measuring-model-persuasiveness",
-  "title": "Measuring the persuasiveness of language models",
-  "summary": "How persuasive are AI models? We developed a basic method to measure persuasiveness, and used it to compare a variety of Anthropic models across three different generations and two classes of models.",
+  "title": "衡量语言模型的说服力",
+  "summary": "AI 模型有多强的说服力？我们开发了一套衡量说服力的基础方法，并用它比较了 Anthropic 三代、两类模型中的多个模型。",
   "title_en": "Measuring the persuasiveness of language models",
   "summary_en": "How persuasive are AI models? We developed a basic method to measure persuasiveness, and used it to compare a variety of Anthropic models across three different generations and two classes of models.",
   "categories": [
@@ -3295,8 +3295,8 @@
   "md": "articles/societal-impacts/measuring-model-persuasiveness.md",
   "md_en": "articles_en/societal-impacts/measuring-model-persuasiveness.md",
   "hero": null,
-  "readingTime": 47,
-  "words": 23381,
+  "readingTime": 16,
+  "words": 7832,
   "readingTime_en": 15,
   "words_en": 3284
  },
@@ -3766,8 +3766,8 @@
  {
   "key": "research_project_fetch_robot_dog",
   "slug": "project-fetch-robot-dog",
-  "title": "Project Fetch: Can Claude train a robot dog?",
-  "summary": "How much does Claude help people program robots? To find out, two teams of Anthropic staff raced to teach quadruped robots to fetch beach balls. The AI-assisted team completed tasks faster and was the only group to make real progress toward full autonomy.",
+  "title": "Project Fetch：Claude 能训练一只机器狗吗？",
+  "summary": "Claude 能在多大程度上帮助人们给机器人编程？为找出答案，两支 Anthropic 员工队伍展开竞赛，看谁先教会四足机器人捡回沙滩球。有 AI 协助的一队完成任务更快，也是唯一向完全自主取得实质进展的一组。",
   "title_en": "Project Fetch: Can Claude train a robot dog?",
   "summary_en": "How much does Claude help people program robots? To find out, two teams of Anthropic staff raced to teach quadruped robots to fetch beach balls. The AI-assisted team completed tasks faster and was the only group to make real progress toward full autonomy.",
   "categories": [
@@ -3779,8 +3779,8 @@
   "md": "articles/frontier-red-team/project-fetch-robot-dog.md",
   "md_en": "articles_en/frontier-red-team/project-fetch-robot-dog.md",
   "hero": null,
-  "readingTime": 42,
-  "words": 20849,
+  "readingTime": 15,
+  "words": 7712,
   "readingTime_en": 15,
   "words_en": 3200
  },

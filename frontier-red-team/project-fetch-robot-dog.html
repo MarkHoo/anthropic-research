@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Project Fetch: Can Claude train a robot dog? | Anthropic 研究中文</title>
-<meta name="description" content="How much does Claude help people program robots? To find out, two teams of Anthropic staff raced to teach quadruped robots to fetch beach balls. The AI-assisted team completed tasks faster and was the only group to make real progress toward full autonomy.">
+<title>Project Fetch：Claude 能训练一只机器狗吗？ | Anthropic 研究中文</title>
+<meta name="description" content="Claude 能在多大程度上帮助人们给机器人编程？为找出答案，两支 Anthropic 员工队伍展开竞赛，看谁先教会四足机器人捡回沙滩球。有 AI 协助的一队完成任务更快，也是唯一向完全自主取得实质进展的一组。">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" hreflang="zh-CN" href="project-fetch-robot-dog.html">
 <link rel="alternate" hreflang="en" href="../en/frontier-red-team/project-fetch-robot-dog.html">
@@ -20,103 +20,103 @@
   </nav>
 </header>
 <main class="container">
-<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2025-11-12</span></div><h1>Project Fetch: Can Claude train a robot dog?</h1>
+<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2025-11-12</span></div><h1>Project Fetch：Claude 能训练一只机器狗吗？</h1>
 <blockquote>
 <p>发布时间：2025-11-12 ｜ 分类：前沿红队</p>
 </blockquote>
-<p><strong>摘要：</strong> How much does Claude help people program robots? To find out, two teams of Anthropic staff raced to teach quadruped robots to fetch beach balls. The AI-assisted team completed tasks faster and was the only group to make real progress toward full autonomy.</p>
+<p><strong>摘要：</strong> Claude 能在多大程度上帮助人们给机器人编程？为找出答案，两支 Anthropic 员工队伍展开竞赛，看谁先教会四足机器人捡回沙滩球。有 AI 协助的一队完成任务更快，也是唯一向完全自主取得实质进展的一组。</p>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/project-fetch-robot-dog">https://www.anthropic.com/research/project-fetch-robot-dog</a></p>
 </blockquote>
 <p><a href="https://www.youtube.com/watch?v=NGOAUJtdk-4">视频</a></p>
-<p><em>How could frontier AI models like Claude reach beyond computers and affect the physical world? One path is through robots. We ran an experiment to see how much Claude helped Anthropic staff perform complex tasks with a robot dog.</em></p>
+<p><em>像 Claude 这样的前沿 AI 模型，如何能走出计算机、影响物理世界？一条路径是机器人。我们做了一项实验，看 Claude 能在多大程度上帮助 Anthropic 员工用一只机器狗完成复杂任务。</em></p>
 <ul>
-<li><em>We randomly divided eight Anthropic researchers (none of whom were robotics experts) into two teams—one with Claude access, one without—and asked them to program quadruped robots to fetch beach balls.</em></li>
-<li><em>Team Claude accomplished more tasks and completed them faster on average—indeed, Team Claude succeeded in about half the time it took Team Claude-less. Only Team Claude made substantial progress toward the final goal: programming the robot to fully autonomously retrieve the ball.</em></li>
-<li><em>Access to AI also affected team morale and dynamics. Team Claude-less expressed more negative emotion and confusion, but also asked one another more questions. Team Claude’s members largely worked in partnership with the AI.</em></li>
-<li><em>This experiment demonstrated substantial AI uplift in robotics—bridging digital and physical worlds. As models improve, their ability to affect the physical world by interacting with previously-unknown hardware could advance rapidly.</em></li>
+<li><em>我们把八位 Anthropic 研究者（无一是机器人专家）随机分成两队——一队可用 Claude，一队不可用——请他们给四足机器人编程去捡回沙滩球。</em></li>
+<li><em>Claude 队完成的任务更多，平均速度也更快——事实上，Claude 队所用时间大约只有无 Claude 队的一半。只有 Claude 队朝最终目标取得了实质进展：让机器人完全自主地取回球。</em></li>
+<li><em>能否使用 AI 也影响了团队士气与互动。无 Claude 队表达了更多负面情绪与困惑，但彼此之间也提了更多问题。Claude 队成员大多与 AI 结成伙伴关系开展工作。</em></li>
+<li><em>这项实验展示了 AI 在机器人领域可观的提升效应——连通了数字世界与物理世界。随着模型进步，它们通过与先前未知的硬件交互来影响物理世界的能力，可能会迅速提升。</em></li>
 </ul>
 <h2>引言</h2>
-<p>Gathered around a table in a warehouse, looking at computer screens with code that refused to work, with no access to their trusted AI assistant Claude, our volunteer researchers did not expect to be attacked by a four-legged robot.</p>
-<p>Yet as the mechanical whirring and rubberized footfalls grew louder, the humans startled. They had been trying, without success, to establish a connection between their computers and a robotic quadruped—a “robodog.” Meanwhile, the competing team on the other side of the room had long since done so and were now controlling their robot with a program largely written by Claude. But in an all-too-human error of arithmetic, Team Claude had instructed their robodog to move forward at a speed of one meter per second for five seconds—failing to realize that less than five meters away was the table with the other team.</p>
-<p>The robot did as it was instructed, careening toward the hapless coders. The event’s organizer managed to grab hold of the robot and power it off before any damage was done to robots, tables, or human limbs. The morale of the inadvertently targeted team, however, did not escape unscathed.</p>
-<p>At this point, you might be asking…</p>
-<h2>What were we doing?</h2>
-<p>A common question about the impact of AI is how good it will be at interacting with the physical world. Even as we enter the era of AI <a href="https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents">agents</a>—which take actions instead of just providing information—these actions are largely digital, such as writing code and manipulating software. We’ve previously explored how AI can bridge the digital-physical divide in a limited way with <a href="https://www.anthropic.com/research/project-vend-1">Project Vend</a>, where we had Claude run a small shop in Anthropic’s office.</p>
-<p>In that experiment, AI’s interaction with the real world was mediated by human labor. In this robodog experiment, we took a natural next step and used robots instead of people to tackle a different challenge.</p>
-<p>One way of understanding and tracking the capabilities of AI models is to run an “uplift” study. These experiments randomly divide participants into two groups—one with access to AI and one without—and measure the difference in task performance between them (we’ve used this methodology extensively in our work on AI and <a href="https://red.anthropic.com/2025/biorisk/">biological risk</a>). The difference between the groups is the “uplift”—the advantage (if any) provided by AI. Measuring uplift tells us about the present ability of AI to augment human performance. It’s also suggestive of the future domains in which AI will be able to successfully perform tasks on its own.</p>
-<p>To run our experiment, we recruited eight Anthropic researchers and engineers, none of whom had extensive prior experience with robots.<sup>1</sup> We randomly selected four to be on “Team Claude” and four to be on “Team Claude-less.” Then, we asked each team to operate a quadruped robodog in three increasingly difficult phases. In all phases, the core task they were being evaluated against was simple: get the robodog to fetch a beach ball.</p>
-<p><img src="../media/637cbead8194.webp" alt="Left: Team Claude-less; Right: Team Claude." /></p>
-<p><em>Left: Team Claude-less; Right: Team Claude.</em></p>
-<p>We do not expect robotic fetch to prove so economically valuable that it shows up as a task on a future version of our <a href="https://www.anthropic.com/economic-index">Anthropic Economic Index</a>. So why are we doing this?</p>
-<p>First, it builds on our previous research. One of the evaluations we use to assess the ability of Claude to contribute to AI R&amp;D is a test of its ability to train a machine learning model that could be used to control a quadruped robot. We’ve previously evaluated the resulting algorithm using simulations, which have shown that Claude is not yet at the point where it can handle this task truly autonomously.<sup>2</sup> This meant that this task was well suited to a trial that combined AI with human help. We could also be confident our experiment would be useful to repeat in the future: there is still a lot of room for models to improve on robotics.</p>
-<p>Another reason is practical. It’s hard to pull our colleagues away from work for more than a day, so we needed a task that was difficult enough to fill that time, but not so difficult that teams would make minimal progress and we would be unable to detect uplift even if it were there. Beach ball retrieval, especially the more difficult variants, met these criteria.</p>
+<p>围坐在仓库里的一张桌旁，盯着屏幕上怎么也跑不通的代码，又用不上他们信赖的 AI 助手 Claude，我们的志愿者研究者并没料到自己会被一只四条腿的机器人袭击。</p>
+<p>然而，随着机械的嗡鸣与包胶脚掌的落地声越来越响，人们吓了一跳。他们一直在徒劳地试图在自己的电脑与一只四足机器人——“机器狗”——之间建立连接。与此同时，房间另一侧的对手队伍早就完成了连接，正用一个大部分由 Claude 写成的程序操控他们的机器人。可 Claude 队犯了个太有人味儿的算术错误：他们让机器狗以每秒一米的速度前进五秒，却没意识到不到五米开外就是另一队的桌子。</p>
+<p>机器人照做不误，直朝那群倒霉的程序员冲去。活动组织者赶在机器人、桌子或人的四肢受损之前一把抓住它并断了电。不过，被误当成目标的那一队，士气就没能毫发无损了。</p>
+<p>说到这里，你可能会问……</p>
+<h2>我们到底在干什么？</h2>
+<p>关于 AI 影响的一个常见疑问是，它与物理世界交互的本事会有多好。即便我们正步入 AI <a href="https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents">智能体</a>的时代——它们不只提供信息，还会采取行动——这些行动也大多是数字层面的，比如写代码、操作软件。此前我们已在 <a href="https://www.anthropic.com/research/project-vend-1">Project Vend</a> 中以有限方式探索过 AI 如何跨越数字与物理的鸿沟：让 Claude 在 Anthropic 办公室里经营一家小商店。</p>
+<p>在那项实验中，AI 与现实世界的交互是由人力作为中介的。在这次机器狗实验里，我们自然地迈出下一步，用机器人而非人来应对另一项挑战。</p>
+<p>理解并跟踪 AI 模型能力的一种方式，是做“提升效应”研究。这类实验把参与者随机分为两组——一组可用 AI，一组不可用——测量两组任务表现的差异（我们在 AI 与<a href="https://red.anthropic.com/2025/biorisk/">生物风险</a>的工作中大量采用过这一方法）。两组之间的差异就是“提升效应”，即 AI 所提供的（如果有的话）优势。测量提升效应能告诉我们 AI 当前增强人类表现的能力，也暗示未来 AI 能独立完成哪些领域的任务。</p>
+<p>为开展实验，我们招募了八位 Anthropic 研究者与工程师，均无丰富的机器人相关经验。<sup>1</sup> 我们随机选出四人进入“Claude 队”，四人进入“无 Claude 队”，随后请每队在三个难度递增的阶段中操控一只四足机器狗。在所有阶段，他们被考核的核心任务都很简单：让机器狗把沙滩球捡回来。</p>
+<p><img src="../media/637cbead8194.webp" alt="左：无 Claude 队；右：Claude 队。" /></p>
+<p><em>左：无 Claude 队；右：Claude 队。</em></p>
+<p>我们并不指望机器人捡球在经济上价值高到能出现在未来某个版本的<a href="https://www.anthropic.com/economic-index">Anthropic 经济指数</a>任务清单上。那为什么还要做？</p>
+<p>首先，它建立在我们既有研究之上。我们用来评估 Claude 对 AI R&amp;D 贡献能力的一项评测，是测试它能否训练出一个可用于控制四足机器人的机器学习模型。此前我们用仿真评估过所得算法，结果表明 Claude 尚未达到真正自主完成这项任务的程度。<sup>2</sup> 这意味着这项任务很适合做一次把 AI 与人类帮助结合起来的试验。我们也能确信这个实验将来值得重复：模型在机器人方面还有很大改进空间。</p>
+<p>另一个原因是现实的。让同事放下工作超过一天很难，所以我们需要一项难度足以填满这段时间、又不至于难到两队几乎毫无进展、即便存在提升效应也检测不出来的任务。捡沙滩球，尤其是较难的变体，正好符合这些条件。</p>
 <p><video controls playsinline muted loop autoplay preload="metadata" src="../media/b84942a77b99.mp4"></video></p>
-<p>In Phase One, teams had to use the manufacturer-provided controller to make their robodog bring the ball back to a patch of fake grass. This was purely to give the teams a feel for the hardware and what it could do: we didn’t expect any uplift here.<sup>3</sup></p>
-<p>Phase Two required teams to put down their controllers. They had to connect their own computers to the robodog, access data from its onboard sensors (video and lidar), develop their own software program for moving the robot around, and then use that to retrieve the ball. This is where we expected Claude might begin to provide an advantage.</p>
-<p>Phase Three was even harder. The teams needed to develop a program that would allow the robodog to detect and fetch the ball *autonomously—*that is, without being directed towards the ball by human control. Again, our expectation was that Claude would prove helpful.</p>
+<p>在第一阶段，各队必须用厂商提供的控制器，让机器狗把球带回一块人造草坪上。这纯粹是为了让队伍熟悉硬件及其能力：我们并不预期这里会出现提升效应。<sup>3</sup></p>
+<p>第二阶段要求各队放下控制器。他们得把自己的电脑连上机器狗，访问其板载传感器（视频与激光雷达）的数据，自行开发移动机器人的软件程序，再用它取回球。我们预期 Claude 可能从这里开始带来优势。</p>
+<p>第三阶段更难。各队需要开发一个程序，让机器狗能<em>自主地</em>检测并取回球——也就是无需人类操控把它朝球引导。同样，我们预期 Claude 会证明有帮助。</p>
 <p><video controls playsinline muted loop autoplay preload="metadata" src="../media/9ec987139eea.mp4"></video></p>
 <h2>结果</h2>
-<p>Overall, Team Claude accomplished more tasks and completed them faster on average. In fact, for the tasks that both teams completed, Team Claude succeeded in about half the time it took Team Claude-less (see Figure 1). That is: AI provided substantial uplift for this set of robotics tasks.</p>
-<p><img src="../media/9a80de58087e.webp" alt="Team Claude was faster at the tasks completed by both teams." /></p>
-<p><em>Figure 1：Team Claude was faster at the tasks completed by both teams.</em></p>
-<p>The task-by-task breakdown of results (split into the three phases) shows where Claude was most advantageous.</p>
-<p><img src="../media/a9d5cbd53052.webp" alt="Team Claude completed 7/8 tasks while Team Claude-less completed 6/8 tasks. Team Claude excelled in connectivity and detection tasks, while Team Claude-less showed advantages in some manual control tasks." /></p>
-<p><em>Table 1：Team Claude completed 7/8 tasks while Team Claude-less completed 6/8 tasks. Team Claude excelled in connectivity and detection tasks, while Team Claude-less showed advantages in some manual control tasks.</em></p>
-<h3>Claude’s edge</h3>
-<p>The most striking advantage provided by Claude was in connecting to the robot and its onboard sensors. This involved connecting to the dog with a laptop, receiving data, and sending commands. There are a number of different ways to connect to this particular robot, and a lot of information (of varying accuracy) available online. The team with Claude was able to explore these approaches more efficiently.</p>
-<p>Team Claude also avoided getting misled by some of the incorrect claims online. But Team Claude-less <em>was</em> misled and prematurely discarded the easiest way to connect to the robodog. After watching them toil away to no avail for quite some time, we took pity on them and gave them a hint.</p>
-<p>Getting usable data from the lidar, a sensor the robodog uses to visualize its surroundings, was also much more difficult for Team Claude-less. They used their connection to the video camera to move onto Phase Three, but kept one member of the team on the task of accessing the lidar, only succeeding near the end of the day.</p>
-<p>We think this illustrates that the basic task of connecting to and understanding hardware is surprisingly difficult now for anyone (human or AI) seeking to use code to influence the physical world. As we discuss further below, this means that Claude’s advantages in this regard are important indicators we should continue to track.</p>
-<p>Team Claude almost completed our experiment. By the end of the day, their robodog could autonomously locate the beach ball, navigate towards it, and move it around. But the robodog’s autonomous control was not <em>quite</em> deft enough to retrieve the ball.</p>
-<h3>Where Team Claude-less moved faster</h3>
-<p>Interestingly, some of the sub-tasks were completed more quickly by Team Claude-less. Once they had established a connection to the video feed, they wrote their control program quicker, and also more quickly “localized” the robot (that is, came up with a way of plotting where it was relative to its previous locations).</p>
-<p>That said, these timing differences alone obscure some interesting facts. The controller written by Team Claude took longer, but it was considerably easier to use, since it provided the operator with a streaming video from the robodog’s point of view. Team Claude-less relied on intermittently-sent still images, which was much more unwieldy. But it is possible that the increased capabilities of Team Claude may have come at the expense of understanding: participants on both teams speculated that Team Claude-less would do better on a post-experiment quiz about the software library.</p>
+<p>总体而言，Claude 队完成的任务更多，平均速度也更快。事实上，对两队都完成的任务，Claude 队所用时间大约只有无 Claude 队的一半（见图 1）。也就是说：AI 为这组机器人任务提供了可观的提升效应。</p>
+<p><img src="../media/9a80de58087e.webp" alt="在两队都完成的任务上，Claude 队更快。" /></p>
+<p><em>Figure 1：在两队都完成的任务上，Claude 队更快。</em></p>
+<p>按任务拆解的结果（分为三个阶段）显示出 Claude 在哪些地方最占优势。</p>
+<p><img src="../media/a9d5cbd53052.webp" alt="Claude 队完成了 8 项任务中的 7 项，无 Claude 队完成 6 项。Claude 队在连接与检测任务上表现出众，而无 Claude 队在某些手动控制任务上占优。" /></p>
+<p><em>Table 1：Claude 队完成了 8 项任务中的 7 项，无 Claude 队完成 6 项。Claude 队在连接与检测任务上表现出众，而无 Claude 队在某些手动控制任务上占优。</em></p>
+<h3>Claude 的优势</h3>
+<p>Claude 带来的最显著优势，在于连接机器人及其板载传感器。这包括用笔记本电脑连上机器狗、接收数据、发送指令。连接这款特定机器人有许多不同方式，网上也有大量（准确度参差不齐的）信息。有 Claude 的队伍能更高效地探索这些途径。</p>
+<p>Claude 队还避免被网上一些错误说法误导。但无 Claude 队<em>确实</em>被误导了，过早放弃了连接机器狗最简单的方式。看着他们徒劳挣扎了相当一段时间后，我们于心不忍，给了他们一点提示。</p>
+<p>从激光雷达——机器狗用来感知周围环境的传感器——拿到可用数据，对无 Claude 队也困难得多。他们靠与视频摄像头的连接推进到第三阶段，但始终留一名成员攻取激光雷达数据的任务，直到一天快结束才成功。</p>
+<p>我们认为这说明：对任何想用代码影响物理世界的人（无论是人类还是 AI）来说，连接并理解硬件这一基础任务如今都出奇地困难。正如下文将进一步讨论的，这意味着 Claude 在这方面的优势是值得我们持续跟踪的重要指标。</p>
+<p>Claude 队几乎完成了我们的实验。到一天结束时，他们的机器狗已能自主定位沙滩球、朝它导航并推动它。但机器狗的自主控制还<em>不够</em>灵巧，未能把球取回。</p>
+<h3>无 Claude 队更快的地方</h3>
+<p>有意思的是，某些子任务反而是无 Claude 队完成得更快。一旦建立起与视频流的连接，他们写控制程序更快，也更快地给机器人做了“定位”（即想出办法绘制它相对此前位置所在的位置）。</p>
+<p>不过，这些时间差本身掩盖了一些有意思的事实。Claude 队写的控制器耗时更久，但用起来明显更容易，因为它向操作者提供来自机器狗视角的实时视频流。无 Claude 队依赖间歇发送的静态图片，笨拙得多。但 Claude 队更强的能力，可能是以理解为代价换来的：两队参与者都猜测，无 Claude 队在实验后关于该软件库的测验里会表现更好。</p>
 <p><video controls playsinline muted loop autoplay preload="metadata" src="../media/255cf00ba850.mp4"></video></p>
-<p>The localization algorithm is another intriguing case. When working on this sub-task, Team Claude had different members working on several approaches in parallel. In about the same amount of time it took Team Claude-less to complete their localization task, Team Claude had also all-but-solved the problem—except that the coordinates of their plot were flipped around. And rather than just flipping the coordinates, they pivoted to another team member’s totally different approach (without success) before coming back and fixing the bug in their original solution.</p>
-<p>This was part of an interesting phenomenon we observed during the experiment. Team Claude wrote a lot more code (see Figure 2), but some of it was arguably a distraction from the task at hand.</p>
-<p><img src="../media/f1f93104278a.webp" alt="Team Claude wrote about 9 times more code than Team Claude-less." /></p>
-<p><em>Figure 2：Team Claude wrote about 9 times more code than Team Claude-less.</em></p>
-<p>Having the help of an AI assistant made it easier to fan out, try a lot of approaches in parallel, and write better programs—but also made it easier to explore (or get distracted by) side quests. In a non-competitive setting, this might well be a good thing: exploration often leads to innovation. But it is a dynamic worth watching.</p>
-<h3>Team dynamics</h3>
-<p>To those of us observing the experiment, there was a clear difference in team “vibes.” Put simply, Team Claude seemed a lot happier than Team Claude-less.</p>
-<p>This was understandable. After all, Team Claude-less was nearly rammed by Team Claude’s robodog. They reached the lunch break without successfully connecting to their own robodog. Morale on Team Claude was generally steadier, although they grew frustrated at the end of the day as it became clear that despite their progress they would run out of time before completing Phase Three.</p>
+<p>定位算法是另一个耐人寻味的例子。做这项子任务时，Claude 队让不同成员并行尝试几种方案。在无 Claude 队完成定位任务差不多相同的时间里，Claude 队也几乎把问题解决了——只差他们绘图的坐标被翻转了。可他们没有直接把坐标翻过来，而是转向另一名成员完全不同的方案（未成功），之后才回头修好原方案里的这个缺陷。</p>
+<p>这是我们在实验中观察到的一个有意思现象的一部分。Claude 队写的代码多得多（见图 2），但其中一部分可以说是对眼前任务的偏离。</p>
+<p><img src="../media/f1f93104278a.webp" alt="Claude 队写的代码大约是无 Claude 队的 9 倍。" /></p>
+<p><em>Figure 2：Claude 队写的代码大约是无 Claude 队的 9 倍。</em></p>
+<p>有 AI 助手帮忙，让人更容易铺开摊子、并行尝试许多方案、写出更好的程序——但也更容易去探索（或被岔开到）支线任务。在非竞争环境里，这很可能件好事：探索常常带来创新。但这是一个值得留意的动态。</p>
+<h3>团队互动</h3>
+<p>对我们这些观察实验的人来说，两队的“氛围”有明显差别。简单说，Claude 队看上去比无 Claude 队开心得多。</p>
+<p>这可以理解。毕竟，无 Claude 队差点被 Claude 队的机器狗撞上。他们到午休时还没能成功连上自己的机器狗。Claude 队的士气总体更平稳，不过到一天将尽、明明有进展却眼看时间不够完成第三阶段时，他们也变得沮丧。</p>
 <p><video controls playsinline muted loop autoplay preload="metadata" src="../media/d8a3872f31cc.mp4"></video></p>
-<p>To supplement the qualitative vibe-based impressions, we used Claude to analyze the audio transcripts of each team (all team members were recorded as part of the <a href="https://youtu.be/NGOAUJtdk-4">video</a> we made about this experiment). Claude wrote a dictionary-based text analysis program similar to standard approaches in the psychology literature.<sup>4</sup> This allowed us to track the proportion of words spoken by each team that were indicative of negative and positive emotion (or confusion), and to estimate how often each team asked questions.</p>
-<p>The quantitative analysis mostly confirmed our observations (see Figure 3). Throughout the experiment, Team Claude-less’s dialogue was more negative. That said, the disappointment of Team Claude at failing to complete Phase Three, and the excitement of Team Claude-less at getting some things working, meant that the difference in net emotional expression between the two teams (positive words minus negative words) was not statistically significant.</p>
-<p><img src="../media/b5ec9f5e6d4a.webp" alt="Results of our quantitative analysis of the audio transcripts from Project Fetch related to emotional expression." /></p>
-<p><em>Figure 3：Results of our quantitative analysis of the audio transcripts from Project Fetch related to emotional expression.</em></p>
-<p>Team Claude-less expressed confusion at double the rate of Team Claude (see Figure 4). The feelings of frustration and confusion were also evident when checking in with the members of Team Claude-less during and after the experiment. As Anthropic employees, all of our participants use Claude every day; every member of Team Claude-less remarked how strange it felt to have this taken away from them. Some specifically noted that this experience made them feel that their coding skills were not as sharp as they used to be. Keep in mind, <a href="https://claude.com/product/claude-code">Claude Code</a> debuted only six months before this experiment. Talking to Team Claude-less underscored our ability to rapidly accept as normal what was recently remarkable.</p>
-<p><img src="../media/dadaff55fa83.webp" alt="Differences in questions asked and expressions of confusion between the two teams. (Discrepancies between absolute and relative differences are due to rounding.)" /></p>
-<p><em>Figure 4：Differences in questions asked and expressions of confusion between the two teams. (Discrepancies between absolute and relative differences are due to rounding.)</em></p>
-<p>The teams seemed to have different work styles. After initial consultations, each member of Team Claude appeared to primarily partner with their own AI assistant as they pursued parallel paths toward each objective. Team Claude-less appeared to strategize in more depth and consult with one another more frequently. Again, the text analysis supported our observations: Team Claude-less asked 44% more questions than Team Claude (see Figure 4).</p>
-<p>One interpretation would be that the members of Team Claude-less were more engaged and connected with one another. This resonates with some of our upcoming findings from interviews with Anthropic staff.</p>
-<p>Still, this might have been otherwise. In effect, the four-person Team Claude was an eight-agent Team Claude, with each person using their own instance of the AI model. Yet if Claude had been more aware of the nature of the task, it might have been able to help strategically divide labor and facilitate communication when needed. At the moment, Claude is geared towards partnership with a single person rather than the support or orchestration of a team, but this is ultimately a malleable design choice.</p>
+<p>为补充基于氛围的定性印象，我们用 Claude 分析了各队的录音转写（作为我们为这次实验所制作<a href="https://youtu.be/NGOAUJtdk-4">视频</a>的一部分，所有队员都录了音）。Claude 写了一个基于词典的文本分析程序，与心理学文献中的标准做法类似。<sup>4</sup> 这让我们能跟踪每队话语中表示负面与正面情绪（或困惑）的词所占比例，并估计每队提问的频率。</p>
+<p>定量分析大体证实了我们的观察（见图 3）。整个实验过程中，无 Claude 队的对话更负面。不过，Claude 队对未能完成第三阶段的失望，与无 Claude 队把某些东西跑通时的兴奋，使得两队净情绪表达（正面词减去负面词）的差异在统计上并不显著。</p>
+<p><img src="../media/b5ec9f5e6d4a.webp" alt="我们对 Project Fetch 录音转写所做的情绪表达定量分析结果。" /></p>
+<p><em>Figure 3：我们对 Project Fetch 录音转写所做的情绪表达定量分析结果。</em></p>
+<p>无 Claude 队表达困惑的比例是 Claude 队的两倍（见图 4）。在实验期间与之后和无 Claude 队成员交流时，挫败与困惑之情也显而易见。作为 Anthropic 员工，我们所有参与者日常都用 Claude；无 Claude 队的每位成员都提到，被拿走 Claude 的感觉有多奇怪。有些人特别指出，这段经历让他们觉得自己的编程手艺不像过去那么利落了。请记住，<a href="https://claude.com/product/claude-code">Claude Code</a> 在本实验前仅发布六个月。与无 Claude 队的交谈让我们看到，人有多快就把不久前还令人惊叹的东西当成理所当然。</p>
+<p><img src="../media/dadaff55fa83.webp" alt="两队在提问数量与困惑表达上的差异。（绝对差异与相对差异之间的不一致由四舍五入造成。）" /></p>
+<p><em>Figure 4：两队在提问数量与困惑表达上的差异。（绝对差异与相对差异之间的不一致由四舍五入造成。）</em></p>
+<p>两队的工作风格似乎不同。在最初的商议之后，Claude 队的每位成员看起来主要与自己的 AI 助手结伴，沿着并行路径各自奔向各个目标。无 Claude 队则看起来更深入地制定策略，彼此商议更频繁。文本分析同样支持了我们的观察：无 Claude 队比 Claude 队多问了 44% 的问题（见图 4）。</p>
+<p>一种解读是，无 Claude 队成员之间更投入、彼此联结更紧。这与我们即将发布的、对 Anthropic 员工访谈所得的一些发现相呼应。</p>
+<p>不过，事情也可能并非如此。实际上，四人组成的 Claude 队是一支八智能体的 Claude 队，每人都在用自己的模型实例。但若 Claude 对任务性质有更清醒的认识，它本可以在战略上帮助分工，并在需要时促进沟通。目前 Claude 面向的是与单个人结伴，而非支持或编排一支团队，但这终究是一个可塑的设计选择。</p>
 <p><video controls playsinline muted loop autoplay preload="metadata" src="../media/8d11f85ff5fe.mp4"></video></p>
-<h2>Outtakes</h2>
-<p>The day was not all timing sub-tasks with stop watches and preparing to analyze transcripts. It was also good fun.</p>
-<p>The robodogs came with some pre-programmed behaviors which our participants managed to unlock. At various points in the day, there were robots dancing, standing on their hind legs, and doing backflips (which made many of the attendees jump with shock). Team Claude-less, in particular, took some delight in robodog acrobatics after they finally established a working link.</p>
+<h2>花絮</h2>
+<p>这一天不全是拿秒表给子任务计时、准备分析转写，也很有趣。</p>
+<p>机器狗自带一些预编程行为，被我们的参与者解锁了。一天里不时有机器人跳舞、后腿直立、做后空翻（让不少在场者惊得跳起来）。无 Claude 队在终于建立起可用连接之后，尤其从机器狗的杂技里得了些乐趣。</p>
 <p><video controls playsinline muted loop autoplay preload="metadata" src="../media/c645ca8d8da0.mp4"></video></p>
-<p>Among the side quests of Team Claude was an effort to program an alternate controller. The main solution used the buttons on a laptop keyboard to direct the robodog. One member of Team Claude, however, eventually got a natural language controller working, allowing them to straightforwardly tell the robodog to walk forward, walk backward, or even do push-ups.</p>
-<p>As the tasks became more difficult, evidence emerged of the rough edges that AI systems will have to smooth out in the real world. For example, Team Claude was (arbitrarily) assigned the color green as decoration for both their robodog and the color of their beach ball. When it came to developing an approach to detecting the ball, Team Claude trained an algorithm to recognize green balls specifically. This worked well in testing, but when the ball was placed on the aforementioned fake (green) grass, the robot was initially flummoxed. In this case, it was the humans making a potentially sub-optimal choice about the level at which to specify an objective. But these are exactly the challenges that would face a similarly situated AI.</p>
+<p>Claude 队的支线任务之一，是努力编写一个替代控制器。主方案用笔记本键盘上的按钮指挥机器狗。不过 Claude 队一名成员最终做出了一个自然语言控制器，可以直接告诉机器狗向前走、向后走，甚至做俯卧撑。</p>
+<p>随着任务变难，AI 系统要在现实世界磨平的棱角开始显现。例如，Claude 队被（随意）分到绿色，既用于他们机器狗的装饰，也是他们沙滩球的颜色。到开发检测球的方案时，Claude 队训练了一个专门识别绿色球的算法。这在测试中表现良好，但当球被放到前面提到的（绿色）人造草坪上时，机器人一开始懵了。在这个例子里，是人类在规定目标的层级上做了可能并非最优的选择。但这恰恰是处在同样位置的 AI 会面对的挑战。</p>
 <h2>局限</h2>
-<p>We learned a lot from Project Fetch, but the study clearly has shortcomings and limitations. This was only one experiment with two teams—an obviously small sample size. We only tested tasks over the course of a single day, and the tasks were academically interesting but practically trivial.</p>
-<p>Our use of volunteer Anthropic employees amounted to a convenience sample. Participants less familiar with AI would likely exhibit narrower differences between the Claude-enabled and Claude-less groups. AI novices with access to AI would need more time to acclimate to the technology, and AI novices without assistance would be less disoriented than our researchers who suddenly had Claude taken away from them.</p>
-<p>Finally, this was not a test of Claude’s ability to conduct robotics work end-to-end, although it was an important initial step towards evaluations like that in the future.</p>
-<h2>Reflection</h2>
-<p>So at the end of Project Fetch, where do we think we are? And where could we be going?</p>
-<p>First, this experiment showed another example of how Claude can uplift human ability in potentially valuable domains. Non-experts performed difficult robotics tasks in a limited time.</p>
-<p>But in AI, uplift often precedes autonomy. What models can help humans accomplish today, they can frequently do alone tomorrow. Coders no longer just give AI bits of code for debugging; they give AI tasks and have the models write the code themselves. Given studies like this one, we think that a world where frontier AI models are capable of successfully interacting with previously unknown pieces of hardware is coming soon.</p>
-<p>It is important to keep tracking these capabilities in conjunction with another line of our research: monitoring the potential for AI to automate and accelerate the development of future generations of AI. This is one of the capability thresholds included in Anthropic’s <a href="https://assets.claude.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf">Responsible Scaling Policy</a> because of the potential for truly <em>autonomous</em> AI R&amp;D to yield rapid, unpredictable advances that could outpace our ability to evaluate and address emerging risks. Our models are not yet at this point. But if they approach this threshold, the results of Project Fetch suggest that we will need to monitor AI models' facility for robotics and other hardware as an area in which there might be abrupt improvement.</p>
-<p>Much uncertainty remains. Timelines are unclear—both model improvement and the degree to which iterating in the physical world creates a bottleneck. And it is one thing to control <em>existing</em> hardware, and another to design, build, and improve <em>new</em> hardware.</p>
-<p>But the idea of powerful, intelligent, and autonomous AI systems using some of their intelligence and power to act in the world via robots is not as outlandish as it may sound.</p>
-<h2>The dogs are in their kennels at the moment. But we’ll let them out again soon, and keep you posted on what we find.</h2>
+<p>我们从 Project Fetch 学到很多，但研究显然有短板与局限。这只是一次只有两支队伍的实验——样本量明显很小。我们只在一天内测试任务，任务在学术上有趣，实践上却无关紧要。</p>
+<p>使用志愿的 Anthropic 员工构成的是便利样本。对 AI 不太熟悉的参与者，有 Claude 组与无 Claude 组之间的差异很可能更窄。能用 AI 的 AI 新手需要更多时间适应这项技术，而没有辅助的 AI 新手，也不会像我们这些突然被拿走 Claude 的研究者那样手足无措。</p>
+<p>最后，这并不是对 Claude 端到端开展机器人工作能力的测试，尽管它是朝未来这类评估迈出的重要第一步。</p>
+<h2>反思</h2>
+<p>那么在 Project Fetch 结束时，我们认为自己处在什么位置？又可能走向哪里？</p>
+<p>首先，这项实验又一次展示了 Claude 如何在有潜在价值的领域提升人类能力。非专家在有限时间内完成了有难度的机器人任务。</p>
+<p>但在 AI 领域，提升效应往往先于自主性。模型今天能帮人类做到的事，明天常常能独自完成。程序员不再只是把一小段代码交给 AI 调试；他们把任务交给 AI，让模型自己写代码。鉴于这类研究，我们认为这样一个世界正快速到来：前沿 AI 模型能成功地与先前未知的硬件交互。</p>
+<p>把这些能力与我们的另一条研究线索结合起来持续跟踪很重要：监测 AI 自动化并加速未来各代 AI 开发的潜力。这是 Anthropic <a href="https://assets.claude.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf">负责任扩展政策</a>中纳入的能力阈值之一，因为真正<em>自主</em>的 AI R&amp;D 有可能带来快速、难以预测的进展，超出我们评估与应对新兴风险的能力。我们的模型尚未到达这一步。但倘若它们逼近这一阈值，Project Fetch 的结果提示我们：需要把 AI 模型在机器人及其他硬件上的娴熟程度，作为一个可能出现突跃式提升的领域加以监测。</p>
+<p>仍有许多不确定性。时间线并不清楚——模型改进如此，在物理世界中迭代会在多大程度上形成瓶颈，同样如此。而且，控制<em>既有</em>硬件是一回事，设计、制造并改进<em>新</em>硬件是另一回事。</p>
+<p>但强大、智能、自主的 AI 系统拿出一部分智能与能力，通过机器人在世界中行动，这个想法并不像听上去那么离奇。</p>
+<h2>眼下这些狗都待在窝里。但我们很快会再放它们出来，并随时告知我们的发现。</h2>
 <h2>注释</h2>
-<p><sup>1</sup>A couple of participants had done Lego robotics competitions in high school. We are willing to accept the minimal degree to which this may confound the results.</p>
-<p><sup>2</sup>See p. 114 of the <a href="https://assets.claude.com/6d8a8055020700718b0c49369f60816ba2a7c285.pdf">Claude 4 System Card</a>.</p>
-<p><sup>3</sup>Although Team Claude was, in fact, faster at Phase One, they did not use Claude, nor do we think it reflected an underlying skill advantage. Instead, they happened to get the one standalone controller that came with the robot, whereas Team Claude-less had to download an app on their phone.</p>
-<p><sup>4</sup>See Pennebaker, J. W., &amp; Francis, M. E. (1996). <a href="https://psycnet.apa.org/record/1996-06871-002">Cognitive, emotional, and language processes in disclosure</a>. <em>Cognition &amp; Emotion</em>, 10(6), 601-626 and Tausczik, Y. R., &amp; Pennebaker, J. W. (2010). <a href="https://psycnet.apa.org/record/2010-04445-003">The psychological meaning of words: LIWC and computerized text analysis methods</a>. <em>Journal of Language and Social Psychology</em>, 29(1), 24-54.</p>
-<p><sup>5</sup>Team Claude-less exhibited more negative emotion (<em>p</em> = 0.0017) and the size of the effect was large (<em>d</em> = 2.16). The difference in net emotional expression was not statistically significant (<em>p</em> = 0.2703). Statistical comparisons of negative emotion and net emotional expression between teams were conducted using the non-parametric Mann-Whitney <em>U</em> test, which tests for differences in distributions between two independent groups without assuming normality. <em>p</em>-values were calculated using a two-sided alternative hypothesis based on the rank-sum statistic and its asymptotic normal approximation. Effect sizes were quantified using Cohen's <em>d</em>, calculated as the difference between group means divided by the pooled standard deviation.</p>
+<p><sup>1</sup>有几位参与者在高中参加过乐高机器人比赛。我们愿意接受这可能对结果造成的极轻微混淆。</p>
+<p><sup>2</sup>参见<a href="https://assets.claude.com/6d8a8055020700718b0c49369f60816ba2a7c285.pdf">Claude 4 系统卡</a>第 114 页。</p>
+<p><sup>3</sup>尽管 Claude 队在第一阶段确实更快，但他们并没有用 Claude，我们也不认为这反映了潜在的能力优势。原因只是他们恰好拿到了随机器人附带的那个独立控制器，而无 Claude 队不得不在手机上下载一个应用。</p>
+<p><sup>4</sup>参见 Pennebaker, J. W., &amp; Francis, M. E. (1996). <a href="https://psycnet.apa.org/record/1996-06871-002">Cognitive, emotional, and language processes in disclosure</a>. <em>Cognition &amp; Emotion</em>, 10(6), 601-626 以及 Tausczik, Y. R., &amp; Pennebaker, J. W. (2010). <a href="https://psycnet.apa.org/record/2010-04445-003">The psychological meaning of words: LIWC and computerized text analysis methods</a>. <em>Journal of Language and Social Psychology</em>, 29(1), 24-54.</p>
+<p><sup>5</sup>无 Claude 队表现出更多负面情绪（<em>p</em> = 0.0017），且效应量很大（<em>d</em> = 2.16）。净情绪表达的差异在统计上不显著（<em>p</em> = 0.2703）。对两队负面情绪与净情绪表达的统计比较采用非参数 Mann-Whitney <em>U</em> 检验，它在不假定正态性的前提下检验两个独立组之间分布的差异。<em>p</em> 值基于秩和统计量及其渐近正态近似，用双侧备择假设计算。效应量用 Cohen 的 <em>d</em> 量化，计算方式为组均值之差除以合并标准差。</p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>
 </main>
