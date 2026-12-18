@@ -1265,8 +1265,8 @@
  {
   "key": "research_claude_shaped_science",
   "slug": "claude-shaped-science",
-  "title": "Claude-shaped science",
-  "summary": "Guest author Prof. Matthew Schwartz describes what happened when he stopped fighting Claude and allowed Claude to find “Claude-shaped” problems: ones best suited to the capabilities of the current generation of LLM tools. This led him to build BootLoops, a toolkit for exact calculations in quantitative science, which he has been applying across scientific fields alongside experts.",
+  "title": "Claude 形状的科学",
+  "summary": "客座作者 Matthew Schwartz 教授讲述，当他不再与 Claude 较劲、转而让 Claude 去寻找「Claude 形状」的问题——最适合当代大语言模型工具能力的问题——时所发生的事。这促使他构建了 BootLoops，一个用于定量科学中精确计算的工具包，此后他一直与专家们一起把它应用到多个科学领域。",
   "title_en": "Claude-shaped science",
   "summary_en": "Guest author Prof. Matthew Schwartz describes what happened when he stopped fighting Claude and allowed Claude to find “Claude-shaped” problems: ones best suited to the capabilities of the current generation of LLM tools. This led him to build BootLoops, a toolkit for exact calculations in quantitative science, which he has been applying across scientific fields alongside experts.",
   "categories": [
@@ -1278,8 +1278,8 @@
   "md": "articles/science/claude-shaped-science.md",
   "md_en": "articles_en/science/claude-shaped-science.md",
   "hero": null,
-  "readingTime": 60,
-  "words": 30239,
+  "readingTime": 22,
+  "words": 10831,
   "readingTime_en": 21,
   "words_en": 4689
  },
@@ -1328,8 +1328,8 @@
  {
   "key": "research_claude_values_models_languages",
   "slug": "claude-values-models-languages",
-  "title": "Claude’s values across models and languages",
-  "summary": "New research into how the values expressed by Claude vary across the top 20 languages on Claude.ai.",
+  "title": "Claude 在不同模型与语言中的价值观",
+  "summary": "一项新研究，考察 Claude 所表达的价值观如何在 Claude.ai 上使用最多的 20 种语言之间变化。",
   "title_en": "Claude’s values across models and languages",
   "summary_en": "New research into how the values expressed by Claude vary across the top 20 languages on Claude.ai.",
   "categories": [
@@ -1341,8 +1341,8 @@
   "md": "articles/societal-impacts/claude-values-models-languages.md",
   "md_en": "articles_en/societal-impacts/claude-values-models-languages.md",
   "hero": null,
-  "readingTime": 56,
-  "words": 27928,
+  "readingTime": 30,
+  "words": 15211,
   "readingTime_en": 19,
   "words_en": 4072
  },
@@ -1517,7 +1517,7 @@
  {
   "key": "research_contextual_retrieval",
   "slug": "contextual-retrieval",
-  "title": "Introducing Contextual Retrieval",
+  "title": "推出上下文检索",
   "summary": "",
   "title_en": "Introducing Contextual Retrieval",
   "summary_en": "",
@@ -1530,8 +1530,8 @@
   "md": "articles/engineering/contextual-retrieval.md",
   "md_en": "articles_en/engineering/contextual-retrieval.md",
   "hero": null,
-  "readingTime": 34,
-  "words": 16762,
+  "readingTime": 13,
+  "words": 6530,
   "readingTime_en": 11,
   "words_en": 2386
  },
