@@ -2694,8 +2694,8 @@
  {
   "key": "research_how_ai_is_transforming_work_at_anthropic",
   "slug": "how-ai-is-transforming-work-at-anthropic",
-  "title": "How AI is transforming work at Anthropic",
-  "summary": "How is AI changing the way we work? We surveyed 132 Anthropic engineers and researchers, conducted 53 in-depth qualitative interviews, and studied internal Claude Code usage data to find out.",
+  "title": "AI 如何改变 Anthropic 的工作",
+  "summary": "AI 正在怎样改变我们的工作方式？我们调查了 132 名 Anthropic 工程师与研究员，做了 53 场深度质性访谈，并研究了内部 Claude Code 使用数据，以求找出答案。",
   "title_en": "How AI is transforming work at Anthropic",
   "summary_en": "How is AI changing the way we work? We surveyed 132 Anthropic engineers and researchers, conducted 53 in-depth qualitative interviews, and studied internal Claude Code usage data to find out.",
   "categories": [
@@ -2707,8 +2707,8 @@
   "md": "articles/societal-impacts/how-ai-is-transforming-work-at-anthropic.md",
   "md_en": "articles_en/societal-impacts/how-ai-is-transforming-work-at-anthropic.md",
   "hero": null,
-  "readingTime": 95,
-  "words": 47696,
+  "readingTime": 34,
+  "words": 17250,
   "readingTime_en": 33,
   "words_en": 7269
  },
@@ -2778,8 +2778,8 @@
  {
   "key": "research_how_researchers_use_claude",
   "slug": "how-researchers-use-claude",
-  "title": "AI for scientific discovery: How researchers use Claude",
-  "summary": "We analyzed 207,000 research sessions to learn how Claude is used in science, why some tasks get more use than others, and how AI could speed up discovery.",
+  "title": "AI 助力科学发现：研究者如何使用 Claude",
+  "summary": "我们分析了 20.7 万次研究会话，以了解 Claude 在科学中的用法、为何某些任务用得更多，以及 AI 可能如何加快发现。",
   "title_en": "AI for scientific discovery: How researchers use Claude",
   "summary_en": "We analyzed 207,000 research sessions to learn how Claude is used in science, why some tasks get more use than others, and how AI could speed up discovery.",
   "categories": [
@@ -2791,8 +2791,8 @@
   "md": "articles/economics/how-researchers-use-claude.md",
   "md_en": "articles_en/economics/how-researchers-use-claude.md",
   "hero": null,
-  "readingTime": 125,
-  "words": 62490,
+  "readingTime": 52,
+  "words": 26017,
   "readingTime_en": 42,
   "words_en": 9177
  },
@@ -3808,8 +3808,8 @@
  {
   "key": "research_project_swap",
   "slug": "project-swap",
-  "title": "Project Swap: What happens when agents trade for us?",
-  "summary": "To see what works and what breaks when agents are sent into a market, we made a miniature market of Claudes.",
+  "title": "Project Swap：当智能体替我们做交易会发生什么？",
+  "summary": "为看看把智能体送进市场时哪些管用、哪些会崩，我们造了一个由 Claude 组成的微型市场。",
   "title_en": "Project Swap: What happens when agents trade for us?",
   "summary_en": "To see what works and what breaks when agents are sent into a market, we made a miniature market of Claudes.",
   "categories": [
@@ -3821,8 +3821,8 @@
   "md": "articles/economics/project-swap.md",
   "md_en": "articles_en/economics/project-swap.md",
   "hero": null,
-  "readingTime": 84,
-  "words": 41979,
+  "readingTime": 34,
+  "words": 17200,
   "readingTime_en": 30,
   "words_en": 6601
  },
