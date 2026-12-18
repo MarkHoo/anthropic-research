@@ -2,7 +2,7 @@
  {
   "key": "news_challenges_in_red_teaming_ai_systems",
   "slug": "challenges-in-red-teaming-ai-systems",
-  "title": "Challenges in red teaming AI systems",
+  "title": "AI 系统红队测试中的挑战",
   "summary": "",
   "title_en": "Challenges in red teaming AI systems",
   "summary_en": "",
@@ -15,8 +15,8 @@
   "md": "articles/frontier-red-team/challenges-in-red-teaming-ai-systems.md",
   "md_en": "articles_en/frontier-red-team/challenges-in-red-teaming-ai-systems.md",
   "hero": null,
-  "readingTime": 29,
-  "words": 14351,
+  "readingTime": 11,
+  "words": 5348,
   "readingTime_en": 9,
   "words_en": 2033
  },
@@ -1244,8 +1244,8 @@
  {
   "key": "research_claude_scorpion_toxin_binder_design",
   "slug": "claude-scorpion-toxin-binder-design",
-  "title": "How Claude designed protein binders against scorpion neurotoxins",
-  "summary": "We asked an internal research Claude model to design minibinders (small proteins that attach tightly to a target) against scorpion neurotoxins.",
+  "title": "Claude 如何设计出针对蝎子神经毒素的蛋白结合剂",
+  "summary": "我们让一个内部研究用 Claude 模型设计微型结合剂（minibinder，即能紧密附着于靶标的小蛋白），用于对抗蝎子神经毒素。",
   "title_en": "How Claude designed protein binders against scorpion neurotoxins",
   "summary_en": "We asked an internal research Claude model to design minibinders (small proteins that attach tightly to a target) against scorpion neurotoxins.",
   "categories": [
@@ -1257,8 +1257,8 @@
   "md": "articles/science/claude-scorpion-toxin-binder-design.md",
   "md_en": "articles_en/science/claude-scorpion-toxin-binder-design.md",
   "hero": null,
-  "readingTime": 32,
-  "words": 15985,
+  "readingTime": 13,
+  "words": 6362,
   "readingTime_en": 11,
   "words_en": 2392
  },
@@ -2350,7 +2350,7 @@
   "md_en": "articles_en/societal-impacts/evaluating-ai-systems.md",
   "hero": null,
   "readingTime": 32,
-  "words": 16133,
+  "words": 16115,
   "readingTime_en": 11,
   "words_en": 2362
  },
@@ -3450,8 +3450,8 @@
  {
   "key": "research_natural_language_autoencoders",
   "slug": "natural-language-autoencoders",
-  "title": "Natural Language Autoencoders: Turning Claude’s thoughts into text",
-  "summary": "AI models like Claude talk in words but think in numbers. In this study, we train Claude to translate its thoughts into human-readable text.",
+  "title": "自然语言自编码器：把 Claude 的想法变成文字",
+  "summary": "像 Claude 这样的 AI 模型用文字说话，却用数字思考。在这项研究中，我们训练 Claude 把自己的想法转译成人类可读的文字。",
   "title_en": "Natural Language Autoencoders: Turning Claude’s thoughts into text",
   "summary_en": "AI models like Claude talk in words but think in numbers. In this study, we train Claude to translate its thoughts into human-readable text.",
   "categories": [
@@ -3463,8 +3463,8 @@
   "md": "articles/interpretability/natural-language-autoencoders.md",
   "md_en": "articles_en/interpretability/natural-language-autoencoders.md",
   "hero": null,
-  "readingTime": 28,
-  "words": 13824,
+  "readingTime": 12,
+  "words": 5926,
   "readingTime_en": 9,
   "words_en": 1895
  },

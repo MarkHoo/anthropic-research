@@ -117,7 +117,7 @@ As a counter-example, consider Constitutional AI (CAI), a method in which we rep
 
 The thing that differentiates third-party audits from third-party evaluations is that audits are deeper independent assessments focused on risks, while evaluations take a broader look at capabilities. We have participated in third-party safety evaluations conducted by the [Alignment Research Center](https://evals.alignment.org/)$6b
 
-## Policy recommendations
+## 政策建议
 
 As we have explored in this post, building meaningful AI evaluations is a challenging enterprise. To advance the science and engineering of evaluations, we propose that policymakers:
 

@@ -33,7 +33,8 @@
   "b28_all",
   "b29_all",
   "b30_all",
-  "b31_all"
+  "b31_all",
+  "b32_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -104,6 +105,7 @@
   "mapping-mind-language-model",
   "measuring-faithfulness-in-chain-of-thought-reasoning",
   "measuring-progress-on-scalable-oversight-for-large-language-models",
+  "news_challenges_in_red_teaming_ai_systems",
   "next-generation-constitutional-classifiers",
   "nuclear-safeguards-for-ai",
   "off-switch-dual-use",
@@ -122,10 +124,12 @@
   "research_building_ai_cyber_defenders",
   "research_claude_electronics_design",
   "research_claude_personal_guidance",
+  "research_claude_scorpion_toxin_binder_design",
   "research_eval_awareness_browsecomp",
   "research_exploit_evals",
   "research_investigating_vault_particles_with_claude",
   "research_n_days",
+  "research_natural_language_autoencoders",
   "research_new_dwarf_planet_hidden_in_public_data",
   "research_persona_vectors",
   "research_project_pilot",
@@ -158,6 +162,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 2675,
+ "human_segments": 2811,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }
