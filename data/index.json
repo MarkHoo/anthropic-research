@@ -101,7 +101,7 @@
   "md_en": "articles_en/economics/81k-economics.md",
   "hero": null,
   "readingTime": 32,
-  "words": 16011,
+  "words": 16003,
   "readingTime_en": 11,
   "words_en": 2399
  },
@@ -417,7 +417,7 @@
   "md_en": "articles_en/alignment/alignment-assessment-cybersecurity-incidents.md",
   "hero": null,
   "readingTime": 220,
-  "words": 110193,
+  "words": 110185,
   "readingTime_en": 76,
   "words_en": 16814
  },
@@ -438,7 +438,7 @@
   "md_en": "articles_en/alignment/alignment-assessment-ukaisi.md",
   "hero": null,
   "readingTime": 107,
-  "words": 53480,
+  "words": 53472,
   "readingTime_en": 37,
   "words_en": 8235
  },
@@ -1405,7 +1405,7 @@
   "md_en": "articles_en/economics/coding-agents-social-sciences.md",
   "hero": null,
   "readingTime": 40,
-  "words": 19793,
+  "words": 19785,
   "readingTime_en": 14,
   "words_en": 2996
  },
@@ -1916,8 +1916,8 @@
  {
   "key": "research_ecdsa_curve_origins",
   "slug": "ecdsa-curve-origins",
-  "title": "Claude reveals ECDSA curve origins",
-  "summary": "The decades-old mystery of the origins of one of the most popular cryptographic standards has been explained.",
+  "title": "Claude 揭开 ECDSA 曲线参数的来源",
+  "summary": "这一最流行的密码学标准之一，其来源的数十年悬案终于有了答案。",
   "title_en": "Claude reveals ECDSA curve origins",
   "summary_en": "The decades-old mystery of the origins of one of the most popular cryptographic standards has been explained.",
   "categories": [
@@ -1929,8 +1929,8 @@
   "md": "articles/frontier-red-team/ecdsa-curve-origins.md",
   "md_en": "articles_en/frontier-red-team/ecdsa-curve-origins.md",
   "hero": null,
-  "readingTime": 24,
-  "words": 12182,
+  "readingTime": 11,
+  "words": 5693,
   "readingTime_en": 9,
   "words_en": 1895
  },
@@ -1972,7 +1972,7 @@
   "md_en": "articles_en/economics/economic-index-december-2026-report.md",
   "hero": null,
   "readingTime": 148,
-  "words": 74145,
+  "words": 74137,
   "readingTime_en": 41,
   "words_en": 9128
  },
@@ -2014,7 +2014,7 @@
   "md_en": "articles_en/economics/economic-index-june-2026-report.md",
   "hero": null,
   "readingTime": 96,
-  "words": 48101,
+  "words": 48093,
   "readingTime_en": 32,
   "words_en": 7112
  },
@@ -2035,7 +2035,7 @@
   "md_en": "articles_en/economics/economic-index-march-2026-report.md",
   "hero": null,
   "readingTime": 61,
-  "words": 30494,
+  "words": 30486,
   "readingTime_en": 21,
   "words_en": 4529
  },
@@ -2182,7 +2182,7 @@
   "md_en": "articles_en/interpretability/emotion-concepts-function.md",
   "hero": null,
   "readingTime": 45,
-  "words": 22653,
+  "words": 22645,
   "readingTime_en": 15,
   "words_en": 3211
  },
@@ -2792,7 +2792,7 @@
   "md_en": "articles_en/economics/how-researchers-use-claude.md",
   "hero": null,
   "readingTime": 125,
-  "words": 62515,
+  "words": 62507,
   "readingTime_en": 42,
   "words_en": 9177
  },
@@ -3065,7 +3065,7 @@
   "md_en": "articles_en/economics/labor-market-impacts.md",
   "hero": null,
   "readingTime": 53,
-  "words": 26269,
+  "words": 26261,
   "readingTime_en": 18,
   "words_en": 3915
  },
@@ -4263,7 +4263,7 @@
   "md_en": "articles_en/economics/social-science-rct.md",
   "hero": null,
   "readingTime": 58,
-  "words": 29201,
+  "words": 29193,
   "readingTime_en": 19,
   "words_en": 4249
  },
@@ -4438,8 +4438,8 @@
  {
   "key": "research_teaching_claude_why",
   "slug": "teaching-claude-why",
-  "title": "Teaching Claude why",
-  "summary": "New research on how we've reduced agentic misalignment.",
+  "title": "教会 Claude 为什么",
+  "summary": "关于我们如何降低智能体失对齐行为的新研究。",
   "title_en": "Teaching Claude why",
   "summary_en": "New research on how we've reduced agentic misalignment.",
   "categories": [
@@ -4451,8 +4451,8 @@
   "md": "articles/alignment/teaching-claude-why.md",
   "md_en": "articles_en/alignment/teaching-claude-why.md",
   "hero": null,
-  "readingTime": 32,
-  "words": 16027,
+  "readingTime": 11,
+  "words": 5403,
   "readingTime_en": 10,
   "words_en": 2308
  },
@@ -4837,8 +4837,8 @@
  {
   "key": "research_your_thoughts_on_ai",
   "slug": "your-thoughts-on-ai",
-  "title": "What do you want from AI?",
-  "summary": "We’re launching a new study using Anthropic Interviewer to learn from your experiences with AI.",
+  "title": "你想从 AI 那里得到什么？",
+  "summary": "我们正在用 Anthropic Interviewer 启动一项新研究，倾听你与 AI 相处的经历。",
   "title_en": "What do you want from AI?",
   "summary_en": "We’re launching a new study using Anthropic Interviewer to learn from your experiences with AI.",
   "categories": [
@@ -4850,8 +4850,8 @@
   "md": "articles/societal-impacts/your-thoughts-on-ai.md",
   "md_en": "articles_en/societal-impacts/your-thoughts-on-ai.md",
   "hero": null,
-  "readingTime": 21,
-  "words": 10298,
+  "readingTime": 9,
+  "words": 4289,
   "readingTime_en": 7,
   "words_en": 1534
  },

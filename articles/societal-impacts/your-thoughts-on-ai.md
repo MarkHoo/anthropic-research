@@ -1,5 +1,5 @@
 ---
-title: "What do you want from AI?"
+title: "你想从 AI 那里得到什么？"
 lang: zh
 source: "https://www.anthropic.com/research/your-thoughts-on-ai"
 published: 2026-09-29
@@ -8,104 +8,104 @@ categories: ["societal-impacts"]
 tags: ["How people use AI", "Privacy", "Transparency", "Institute"]
 ---
 
-# What do you want from AI?
+# 你想从 AI 那里得到什么？
 
 > 发布时间：2026-09-29 ｜ 分类：社会影响
 
-**摘要：** We’re launching a new study using Anthropic Interviewer to learn from your experiences with AI.
+**摘要：** 我们正在用 Anthropic Interviewer 启动一项新研究，倾听你与 AI 相处的经历。
 
 > 原文：[https://www.anthropic.com/research/your-thoughts-on-ai](https://www.anthropic.com/research/your-thoughts-on-ai)
 
-*We’re launching a new study using **[Anthropic Interviewer](https://www.anthropic.com/about-anthropic-interviewer)** to learn from your experiences with AI, and we’d like you to participate. After you finish, you can decide to make your interview public, so that anyone, not just Anthropic, can read and learn from it. You can *[*participate here*](https://claude.ai/anthropic-interviewer/your-thoughts-on-ai?from=blog)*.*
+*我们正在用 **[Anthropic Interviewer](https://www.anthropic.com/about-anthropic-interviewer)** 启动一项新研究，倾听你与 AI 相处的经历，并诚邀你参与。完成后，你可以自行决定是否把访谈公开，让任何人——不只是 Anthropic——都能阅读并从中有所得。你可以*[*在这里参与*](https://claude.ai/anthropic-interviewer/your-thoughts-on-ai?from=blog)*。*
 
-We are at a pivotal moment in the development of AI, as its growing capabilities mean it becomes potentially more useful and more dangerous. Frontier AI is rapidly accelerating discoveries in [science](https://www.anthropic.com/research/Claude-accelerates-protein-design) and [medicine](https://openai.com/index/diagnose-rare-childhood-diseases/), while at the same time the cost of its misuse grows [more consequential](https://darioamodei.com/post/we-must-pace-the-frontier)—[a single security incident](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#core-takeaways-about-this-incident) can cause far more damage than it did a year ago.
+我们正处在 AI 发展的关键节点：能力不断增长，意味着它可能更有用，也可能更危险。前沿 AI 正在加速[科学](https://www.anthropic.com/research/Claude-accelerates-protein-design)与[医学](https://openai.com/index/diagnose-rare-childhood-diseases/)上的发现，与此同时，滥用它的代价也变得[影响更深远](https://darioamodei.com/post/we-must-pace-the-frontier)——[一起安全事件](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#core-takeaways-about-this-incident)所能造成的破坏，可能远大于一年之前。
 
-How to weigh these benefits and risks shouldn’t be left to AI companies alone. Your voice can help guide us, other AI labs, and policymakers as we navigate this uncertain future together. Our big questions are:
+如何权衡这些收益与风险，不该只由 AI 公司说了算。你的声音可以帮助指引我们、其他 AI 实验室和政策制定者，共同穿越这个不确定的未来。我们最关心的问题是：
 
-- What are your most meaningful experiences with AI, both positive and negative?
-- Is there anything about how the world works (like work, school, healthcare, or government) that you’d like AI to help change?
-- What do you want from the companies developing AI?
+- 你与 AI 最有意义的经历是什么，无论正面还是负面？
+- 关于这个世界的运作方式（比如工作、学校、医疗或政府），有没有什么是你希望 AI 帮忙改变的？
+- 你对开发 AI 的公司有什么期待？
 
-This project builds on a similar study conducted last December, in which [81,000 people](https://www.anthropic.com/features/81k-interviews) told us their hopes and worries about AI. That study shaped [the Anthropic Institute’s agenda](https://www.anthropic.com/research/anthropic-institute-agenda), was presented at the World Economic Forum to international leaders and decision-makers, and continues to guide our ongoing [Societal Impacts](https://www.anthropic.com/research/team/societal-impacts) and [Economics research](https://www.anthropic.com/research/81k-economics).
+本项目延续了去年 12 月的一项类似研究，当时有 [81,000 人](https://www.anthropic.com/features/81k-interviews)向我们讲述了对 AI 的希望与忧虑。那项研究塑造了[Anthropic Institute 的议程](https://www.anthropic.com/research/anthropic-institute-agenda)，在世界经济论坛上向国际领袖与决策者做过展示，并持续指导着我们正在进行的[社会影响](https://www.anthropic.com/research/team/societal-impacts)与[经济学研究](https://www.anthropic.com/research/81k-economics)。
 
-AI and Anthropic have changed a lot since then. AI has improved, more people use Claude, and people’s feelings toward the technology have shifted. For the previous study, only the high-level results and a small number of quotes were made public. This time, we want your thoughts to be made widely available so that anyone can learn from them.
+此后，AI 和 Anthropic 都变了很多。AI 更强了，用 Claude 的人更多了，人们对这项技术的感受也变了。上一次研究只公开了高层结果和少量引语。这一次，我们希望让你的想法被广泛获取，让任何人都能从中学习。
 
-We’ve written a FAQ so you can make an informed decision about whether to make your interview public and what to share. You can choose to [participate here](https://claude.ai/anthropic-interviewer/your-thoughts-on-ai?from=blog).
+我们写了一份常见问题解答，帮助你在充分知情的前提下决定是否公开访谈、以及分享什么。你可以选择[在这里参与](https://claude.ai/anthropic-interviewer/your-thoughts-on-ai?from=blog)。
 
 ## 常见问题
 
-### What’s the interview about?
+### 访谈会问什么？
 
-The interview asks about your experiences with AI and what you want from it. We’ll ask about the moments with AI that have mattered most to you, both positive and negative, whether there’s anything about how the world works that you’d like AI to help change, and what you want from the companies developing AI, including Anthropic. There are no right answers; we want to hear about your experiences in your own words… And we don’t want to give too much away before you take it!
+访谈会聊你与 AI 的经历，以及你想从它那里得到什么。我们会问对你最重要的那些与 AI 有关的时刻，无论好坏；会问关于世界运作方式有没有什么是你希望 AI 帮忙改变的；也会问你对开发 AI 的公司（包括 Anthropic）有什么期待。没有标准答案；我们想听你用自己的话讲讲经历……而且在开始之前，我们不想剧透太多！
 
-### Do I have to share my interview publicly?
+### 我必须公开自己的访谈吗？
 
-No. It’s optional.
+不必，完全自愿。
 
-### What gets published if I make my interview public?
+### 如果我公开访谈，会发布哪些内容？
 
-We will publish your complete interview and the country associated with your conversation. We will not include your Claude account information, such as name or email address.
+我们会发布你的完整访谈，以及与这次对话关联的国家。我们不会包含你的 Claude 账户信息，比如姓名或邮箱地址。
 
-### What are the benefits to publicly sharing my interview?
+### 公开分享访谈有什么好处？
 
-Your perspective will be heard not just by us, but by anyone interested in studying and improving AI. We want anyone to be able to study how AI is impacting people and how AI development should progress.
+你的观点不只会被我们听到，也会被任何关心研究和改进 AI 的人听到。我们希望任何人都能研究 AI 如何影响人们、AI 的发展又该如何推进。
 
-Researchers and policymakers around the world can read interviews in their own languages, read responses shared from different regions, and ask questions we didn’t think to ask. Many bring expertise we don't have on staff, and they may have insights we didn’t think to look for. Anyone can check whether our published findings actually reflect what participants said.
+世界各地的研究者和政策制定者可以用自己的语言阅读访谈，读到不同地区分享的回答，提出我们没想到要问的问题。许多人具备我们团队没有的专业知识，也可能看到我们没想到要找的洞见。任何人都可以核查我们发表的研究结论是否真的反映了参与者所说的话。
 
-Your interview also becomes part of the public record of this moment in AI, open to future historians, journalists, and researchers, and can inform how society responds to this moment. That record is also hard for AI companies and others shaping AI development to ignore. If many participants say companies like Anthropic should do something differently, that language stays public where anyone can reference it.
+你的访谈也会成为 AI 这一刻的公共记录的一部分，向未来的历史学者、记者和研究者开放，并能影响社会如何回应这一刻。这样的记录，也是 AI 公司和其他塑造 AI 发展的力量难以忽视的。如果许多参与者都认为像 Anthropic 这样的公司应该换一种做法，这些话会一直公开，任何人都可以引用。
 
-### What are the risks to publicly sharing my interview?
+### 公开分享访谈有什么风险？
 
-While we won’t publish your Claude account information, such as your name or email address, we encourage participants to consider that anyone can read a public interview. This includes employers, friends and relatives, as well as governments and other companies. Depending on what a participant shares, others may be able to link the participant back to their interview. Details that seem harmless on their own, such as age, job, city, or where you studied, can make it easier to identify you. We don’t ask for these details in the interview and encourage participants to avoid sharing them.
+虽然我们不会发布你的 Claude 账户信息（如姓名或邮箱地址），我们仍提醒参与者考虑：任何人都能读到一份公开的访谈，包括雇主、亲友，以及政府和其他公司。取决于参与者分享了什么，别人有可能把参与者与访谈对上号。一些单独看似无害的细节，比如年龄、职业、城市或求学经历，都可能让人更容易被辨认出来。访谈中我们不会询问这些细节，也建议参与者避免分享。
 
-Once public, an interview could be used in ways a participant does not intend, including by scammers and other people who may seek to misuse personal information. We can remove our copy of your interview on request, but we can’t delete what people have already saved. For that reason, treat your decision to make your interview public as permanent.
+一旦公开，访谈可能被用于参与者意料之外的方式，包括被骗子和其他可能滥用个人信息的人利用。我们可以应请求删除自己保存的那份访谈，但无法删除别人已经保存的副本。因此，请把公开访谈的决定视为不可撤销。
 
-### Could someone identify me from my public interview?
+### 别人能从我的公开访谈里认出我吗？
 
-We won’t attach your name or account information, but we don’t edit interviews, so we can’t guarantee you won’t be re-identified from what you say. Someone could use AI to combine small details, like employers or past projects, to work out who a participant is. Researchers [have shown](https://arxiv.org/abs/2602.16800) this can work with interviews from Anthropic Interviewer.
+我们不会附上你的姓名或账户信息，但我们不编辑访谈内容，因此无法保证你不会因自己说的话被重新识别。有人可能用 AI 把雇主、过往项目之类的小细节拼起来，推断出参与者是谁。研究者[已经证明](https://arxiv.org/abs/2602.16800)，这在 Anthropic Interviewer 的访谈上是可行的。
 
-The best protection is to not share information that could identify you or others. During the interview, we show examples of information you shouldn’t share, and you review your full interview before deciding whether to make it public.
+最好的保护，是不要分享可能识别你或他人的信息。访谈过程中，我们会展示不应分享的信息示例；你也会在决定是否公开前，通读自己的完整访谈。
 
-### How should I decide whether to publicly share my interview?
+### 我该怎么决定是否公开分享访谈？
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/7d7bbe7c275e.mp4"></video>
 
-Before the interview, we explain what making an interview public involves. We tell participants that we will not include their Claude account information in the public release, but that others may be able to identify them from what they share. We also explain that making an interview public means anyone can read, save, and use it. We can remove our copy on request, but we can’t delete what people have already saved.
+访谈开始前，我们会说明公开访谈意味着什么。我们会告知参与者：公开版本中不会包含其 Claude 账户信息，但别人仍可能从他们分享的内容里认出他们。我们也会说明，公开就意味着任何人都能阅读、保存和使用它。我们可以应请求删除自己保存的副本，但无法删除别人已经保存的副本。
 
-During the interview, you will see examples of the types of sensitive information we advise not to share. After the interview, you can reread what you said before deciding whether to share it publicly. You will be reminded of both the benefits and risks, and if you choose to share, we will confirm your decision one last time.
+访谈过程中，你会看到我们建议不要分享的敏感信息类型示例。访谈结束后，你可以重读自己说过的话，再决定是否公开。我们会再次提醒收益与风险；如果你选择分享，我们还会最后确认一次你的决定。
 
-### What happens if I don’t make my interview public?
+### 如果我不公开访谈会怎样？
 
-We’ll still analyze it as part of our Societal Impacts research, but your full interview won’t be published. We may still publish and share aggregated or de-identified findings resulting from your interview. If you don’t want us to analyze it either, you can end the interview early (see “Can I decide to end the interview early and delete the record?” below for more detail).
+我们仍会把它作为社会影响研究的一部分来分析，但不会发布你的完整访谈。我们仍可能发布并分享由你的访谈得出的汇总或去标识化结论。如果你连分析也不希望我们做，可以提前结束访谈（详见下文「我可以提前结束访谈并删除记录吗？」）。
 
-### If I make my interview publicly available, can I change my mind?
+### 如果我公开了访谈，之后能反悔吗？
 
-Not fully. Once your interview is public, anyone can read, save, and use it. We can remove our copy of your interview on request, but we can’t delete what people have already saved. Treat the decision as permanent. [Learn more](https://privacy.claude.com/en/collections/19084219-anthropic-interviewer).
+不能完全反悔。访谈一旦公开，任何人都能阅读、保存和使用它。我们可以应请求删除自己保存的那份，但无法删除别人已经保存的副本。请把这个决定视为不可撤销。[了解更多](https://privacy.claude.com/en/collections/19084219-anthropic-interviewer)。
 
-### Will you edit my interview before publishing it?
+### 发布前你们会编辑我的访谈吗？
 
-No, we don’t plan to edit interviews before publishing them. Once the study is complete, we’ll do a final review and may remove interviews we don't believe would be responsible to publish, such as interviews with confidential information or ones that violate our [Usage Policy](https://www.anthropic.com/legal/aup) or [Terms of Service](https://www.anthropic.com/legal/consumer-terms).
+不会，我们不打算在发布前编辑访谈。研究结束后，我们会做一次最终复核，可能会移除那些我们认为不宜发布的访谈，例如含机密信息、或违反我们[使用政策](https://www.anthropic.com/legal/aup)或[服务条款](https://www.anthropic.com/legal/consumer-terms)的访谈。
 
-### How will Anthropic use my interview?
+### Anthropic 会如何使用我的访谈？
 
-We'll analyze interviews as part of our Societal Impacts research, share our findings publicly, and use the results to inform how we develop our models and products. [Learn more](https://privacy.claude.com/en/collections/19084219-anthropic-interviewer).
+我们会把访谈作为社会影响研究的一部分来分析，公开发布研究结论，并用结果来指导我们如何开发模型与产品。[了解更多](https://privacy.claude.com/en/collections/19084219-anthropic-interviewer)。
 
-### Can I decide to end the interview early and delete the record?
+### 我可以提前结束访谈并删除记录吗？
 
-Yes, you can stop at any time by clicking the “End interview” button. If you end early, your partial interview will be permanently deleted, and won’t be analyzed or published, including by Anthropic.
+可以，你随时可以点击「结束访谈」按钮停下。若提前结束，你的部分访谈将被永久删除，不会被分析或发布，Anthropic 也不会使用。
 
-### Who can take the interview and how long does it take?
+### 谁可以参加访谈，需要多久？
 
-This study will run from September 29 to October 6, 2026, and is open to Free, Pro, and Max users on Claude and Claude Code whose accounts are at least two weeks old. Each interview takes roughly 15 minutes and is conducted by [Anthropic Interviewer](https://www.anthropic.com/research/anthropic-interviewer), an AI that asks you questions.
+本研究从 2026 年 9 月 29 日持续到 10 月 6 日，面向 Claude 和 Claude Code 上账号注册满两周的 Free、Pro 和 Max 用户开放。每次访谈约 15 分钟，由[Anthropic Interviewer](https://www.anthropic.com/research/anthropic-interviewer)——一个向你提问的 AI——主持。
 
-### How is this different from the [December 2025 study](https://www.anthropic.com/features/81k-interviews)?
+### 这与[2025 年 12 月的研究](https://www.anthropic.com/features/81k-interviews)有何不同？
 
-We updated the questions, the study is open on more Claude products, and for the first time you can choose to make your interview public.
+我们更新了问题，研究在更多 Claude 产品上开放，而且你第一次可以选择把自己的访谈公开。
 
-### When and where will the interviews be published?
+### 访谈何时、在哪里发布？
 
-The interviews will be published online once we have completed the study and our initial analysis.
+研究完成并完成初步分析后，访谈会在网上发布。
 
-### What are the limitations of this study?
+### 本研究有哪些局限？
 
-Participants in this study will all be people who use Claude, which is not a representative sample of the public. Published interviews are a further subset, since people who opt in for public release may differ from those who don’t. And as with any interview, the questions we ask shape what people share. Even so, nothing like this has been public before. We believe it can significantly advance the study of how AI is changing people’s lives.
+本研究的参与者都是 Claude 用户，并非公众的代表性样本。已发布的访谈又是更小的子集，因为选择公开的人可能与不公开的人有所不同。而且和任何访谈一样，我们问什么，会影响人们分享什么。即便如此，此前从未有过这样的内容被公开。我们相信它能显著推进关于 AI 如何改变人们生活的研究。

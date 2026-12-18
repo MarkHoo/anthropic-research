@@ -295,7 +295,7 @@
 <p><img src="../media/8aa8d0153848.webp" alt="Training on a more diverse set of alignment RL environments results in reduced rates of biased reasoning. We compared Mythos 5 (right) with a checkpoint trained with more alignment environments (middle), both forked from a common checkpoint midway through RL (left) on 12 seeds using our alignment auditing tool measuring the severity of biased reasoning." /></p>
 <p><em>Figure 41：Training on a more diverse set of alignment RL environments results in reduced rates of biased reasoning. We compared Mythos 5 (right) with a checkpoint trained with more alignment environments (middle), both forked from a common checkpoint midway through RL (left) on 12 seeds using our alignment auditing tool measuring the severity of biased reasoning.</em></p>
 <p>We found that the snapshot trained on a broader set of alignment environments had a significantly reduced rate of severe biased reasoning in the simulated evaluation compared with Mythos 5, highlighting the importance of alignment RL training.</p>
-<h2>Discussion</h2>
+<h2>讨论</h2>
 <p>The lessons we learned from this incident span our evaluation, training, and incident response processes.</p>
 <h4>Alignment Auditing</h4>
 <p>We run alignment evaluation and auditing for all of our models, but our current auditing processes did not adequately model the <em>conditions</em> under which these incidents occurred. We are expanding our evaluation coverage to more widely mirror the settings and scenarios of this summer’s cybersecurity incidents. We are also adapting our evaluations to include model trajectories that run for thousands of turns, tasks that are impossible as specified, and multi-agent settings.</p>

@@ -179,7 +179,7 @@ But one theme from our “[Working with AI](https://www.anthropic.com/research/w
 
 Another example of outsourceable work is customer service and call handling. In our [March 2026 report](https://www.anthropic.com/research/labor-market-impacts), we pointed out that our first-party API traffic included many tasks typically performed by customer service representatives—a sign that some of this work may be possible to automate with AI. Around that same time, according to data from Revelio Labs, [global call center employment began decreasing](https://www.reveliolabs.com/news/ai-and-work/after-a-decade-of-growth-global-call-center-employment-is-shrinking) for the first time in over 10 years.
 
-## Discussion
+## 讨论
 
 In October, the [Forecasting Research Institute asked AI experts](https://leap.forecastingresearch.org/forecasts/millennium-prize) whether AI would help solve another Millennium Prize Problem besides Navier–Stokes by the end of 2026. They gave it a 20% chance. One month later, an Anthropic mathematician working with Claude released a [proof](https://alpo.ge/remark.pdf) of one such problem, the Riemann hypothesis. Capability advances in AI have continued to surprise even close observers.
 

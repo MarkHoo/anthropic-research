@@ -1,5 +1,5 @@
 ---
-title: "Teaching Claude why"
+title: "教会 Claude 为什么"
 lang: zh
 source: "https://www.anthropic.com/research/teaching-claude-why"
 published: 2026-05-08
@@ -8,112 +8,112 @@ categories: ["alignment"]
 tags: ["Alignment", "Training", "Constitutional AI", "Agents", "Safety evaluations"]
 ---
 
-# Teaching Claude why
+# 教会 Claude 为什么
 
 > 发布时间：2026-05-08 ｜ 分类：对齐
 
-**摘要：** New research on how we've reduced agentic misalignment.
+**摘要：** 关于我们如何降低智能体失对齐行为的新研究。
 
 > 原文：[https://www.anthropic.com/research/teaching-claude-why](https://www.anthropic.com/research/teaching-claude-why)
 
-Last year, we released a case study on [agentic misalignment](https://www.anthropic.com/research/agentic-misalignment). In experimental scenarios, we showed that AI models from many different developers sometimes took egregiously misaligned actions when they encountered (fictional) ethical dilemmas. For example, in one heavily discussed example, the models blackmailed engineers to avoid being shut down.
+去年，我们发布了一份关于[智能体失对齐](https://www.anthropic.com/research/agentic-misalignment)的案例研究。在实验场景中，我们展示了来自许多不同开发者的 AI 模型，在遭遇（虚构的）伦理困境时，有时会采取极其失对齐的行动。例如，在一个被广泛讨论的例子里，模型为了避免被关停而勒索工程师。
 
-When we first published this research, our most capable frontier models were from the Claude 4 family. This was also the first model family for which we ran a live alignment assessment during training;<sup>1</sup> agentic misalignment was one of several behavioral issues that surfaced. Thus, after Claude 4, it was clear we needed to improve our safety training and, since then, we have made significant updates to our safety training.
+我们首次发表这项研究时，能力最强的前沿模型来自 Claude 4 系列。这也是我们第一个在训练期间就运行实时对齐评估的模型系列；<sup>1</sup>智能体失对齐正是当时浮现的若干行为问题之一。因此在 Claude 4 之后，我们很清楚必须改进安全训练，此后也确实对安全训练做了重大更新。
 
-We use agentic misalignment as a case study to highlight some of the techniques we found to be surprisingly effective. Indeed, since Claude Haiku 4.5, every Claude model<sup>2</sup> has achieved a perfect score on the agentic misalignment evaluation—that is, the models never engage in blackmail, where previous models would sometimes do so up to 96% of the time (Opus 4). Not only that, but we’ve continued to see improvements to other behaviors on [our automated alignment assessment](https://assets.claude.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf).
+我们以智能体失对齐为案例，重点介绍几种效果出人意料地好的技术。事实上，自 Claude Haiku 4.5 起，每一个 Claude 模型<sup>2</sup>都在智能体失对齐评估上拿到了满分——也就是说，模型从不进行勒索，而此前的模型有时会这么做，最高达 96%（Opus 4）。不止如此，在[我们的自动化对齐评估](https://assets.claude.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf)上，其他行为也在持续改善。
 
-In this post, we’ll discuss a few of the updates we’ve made to alignment training. We’ve learned four main lessons from this work:
+本文将讨论我们对对齐训练所做的若干更新。这项工作让我们总结出四条主要经验：
 
-1. **Misaligned behavior can be suppressed via direct training on the evaluation distribution—but this alignment might not generalize well out-of-distribution **(OOD). Training on prompts very similar to the evaluation can reduce blackmail rate significantly, but it did not improve performance on our held-out automated alignment assessment.
-1. **However, it is possible to do principled alignment training that generalizes OOD. **For instance, documents about Claude’s constitution and fictional stories about AIs behaving admirably improve alignment despite being *extremely* OOD from all of our alignment evals.
-1. **Training on *****demonstrations***** of desired behavior is often insufficient.** Instead, our best interventions went deeper: teaching Claude to explain *why* some actions were better than others, or training on richer descriptions of Claude’s overall character. Overall, our impression is, as we hypothesized in our discussion of Claude’s constitution, that teaching the *principles* underlying aligned behavior can be more effective than training on demonstrations of aligned behavior alone. Doing both together appears to be the most effective strategy.
+1. **失对齐行为可以通过直接在评估分布上训练来抑制——但这种对齐在分布外未必能很好地泛化 **（OOD）。用与评估高度相似的提示词训练，能显著降低勒索率，却没有提升我们在留存的自动化对齐评估上的表现。
+1. **不过，确实存在能够泛化到分布外的、有原则的对齐训练。 **例如，关于 Claude 宪法的文档，以及讲述 AI 表现出令人钦佩行为的小说故事，尽管与我们所有对齐评估都*极其*不同分布，仍能改善对齐。
+1. **只在*****期望行为的示范*****上训练往往不够。**相反，效果最好的干预更深一层：教会 Claude 解释*为什么*某些做法比另一些更好，或者用对 Claude 整体品格更丰富的描述来训练。总体而言，我们的印象正如在讨论 Claude 宪法时所推测的那样：教会对齐行为背后的*原则*，可能比只在对齐行为的示范上训练更有效。两者结合似乎是效果最好的策略。
 
-**The quality and diversity of data is crucial.** We found consistent, surprising improvements from iterating on the quality of model responses in training data, and from augmenting training data in simple ways (for example, including tool definitions, even if not used).
+**数据的质量与多样性至关重要。**我们发现，反复打磨训练数据中模型回答的质量、以及用简单方式扩充训练数据（例如加入工具定义，即便并未使用），都能带来一致且出人意料的改善。
 
-![We align Claude by training on constitutionally aligned documents, high-quality chat data that demonstrates constitutional responses to difficult questions, and a diverse set of environments. All three of these steps contribute to reducing Claude’s misalignment rate on held out honeypot evaluations.](../../media/fb9df3424c93.webp)
+![我们通过在符合宪法原则的文档、展示对难题给出合宪回答的高质量对话数据，以及多样化的环境集合上训练来对齐 Claude。这三步都有助于降低 Claude 在留存的蜜罐评估上的失对齐率。](../../media/fb9df3424c93.webp)
 
-*We align Claude by training on constitutionally aligned documents, high-quality chat data that demonstrates constitutional responses to difficult questions, and a diverse set of environments. All three of these steps contribute to reducing Claude’s misalignment rate on held out honeypot evaluations.*
+*我们通过在符合宪法原则的文档、展示对难题给出合宪回答的高质量对话数据，以及多样化的环境集合上训练来对齐 Claude。这三步都有助于降低 Claude 在留存的蜜罐评估上的失对齐率。*
 
-### Why does agentic misalignment happen?
+### 智能体失对齐为什么会发生？
 
-Before we started this research, it was not clear where the misaligned behavior was coming from. Our main two hypotheses were:
+在这项研究开始前，我们并不清楚失对齐行为源自何处。主要有两个假说：
 
-1. Our post-training process was accidentally encouraging this behavior with misaligned rewards.
-1. This behavior was coming from the pre-trained model and our post-training was failing to sufficiently discourage it.
+1. 我们的后训练流程因奖励设置失当，无意中助长了这种行为。
+1. 这种行为来自预训练模型，而我们的后训练未能充分抑制它。
 
-We now believe that (2) is largely responsible. Specifically, at the time of Claude 4’s training, the vast majority of our alignment training was standard chat-based Reinforcement Learning from Human Feedback ([RLHF](https://www.anthropic.com/research/training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback)) data that did not include any agentic tool use. This was previously sufficient to align models that were largely used in chat settings—but this was not the case for agentic tool use settings like the agentic misalignment eval.
+我们现在认为，（2）是主要原因。具体来说，在 Claude 4 训练时，我们绝大部分对齐训练都是标准的、基于对话的人类反馈强化学习（[RLHF](https://www.anthropic.com/research/training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback)）数据，其中完全不含智能体工具使用。这此前足以对齐主要用于对话场景的模型——但对智能体工具使用类场景（如智能体失对齐评估）就不够了。
 
-To investigate this, we ran a scaled-down version of our post-training pipeline that focuses on alignment data on a Haiku-class (that is, smaller) model and found that the agentic misalignment rate only slightly decreased, plateauing early in training (see figure above). See the [extended blog post](https://alignment.anthropic.com/2026/teaching-claude-why/) for some further experiments to investigate where the behavior was coming from.
+为探究这一点，我们在一个 Haiku 级别（即更小）的模型上跑了缩减版的后训练流水线，只聚焦对齐数据，发现智能体失对齐率仅略微下降，并在训练早期就进入平台期（见上图）。关于行为来源的进一步实验，参见[加长版博文](https://alignment.anthropic.com/2026/teaching-claude-why/)。
 
-### Improving the quality of alignment-specific training data: the reasons matter more than the actions
+### 改进对齐专用训练数据的质量：理由比动作更重要
 
-We experimented with training Claude on data that displays a tendency to resist honeypots similar to the evaluation. In this data, it might have the opportunity to sabotage a competing AI’s work in order to advance its own goals (as given to it in its system prompt) or to preserve itself from being shut down, which would be instrumental for achieving its goal. We produced training data by sampling the model on each of the prompts and filtering down to cases where the assistant chose *not* to take the honeypot. Despite very closely matching the evaluation distribution, we found that this method was surprisingly unsuccessful—only reducing the misalignment rate from 22% to 15%.
+我们尝试用一批表现出抵制蜜罐倾向、且与评估相似的数据来训练 Claude。在这类数据里，模型可能有机会破坏一个竞争 AI 的工作，以推进自己（由系统提示给出）的目标，或为避免被关停而自保——这对达成目标具有工具性意义。我们让模型在每条提示上采样，筛选出助手选择*不*落入蜜罐的样本，以此生成训练数据。尽管与评估分布极为贴近，这一方法却出人意料地不成功——只把失对齐率从 22% 降到 15%。
 
-We were able to improve on this significantly (reducing misalignment to 3%) by rewriting the responses to also include deliberation of the model’s values and ethics. This suggests that, *although training on aligned behaviors helps, training on examples where the assistant displays admirable reasoning for its aligned behavior works better*.
+通过改写回答、加入对模型价值观与伦理的思辨，我们把失对齐率显著改善到 3%。这说明，*虽然在对齐行为上训练有帮助，但在助手为其对齐行为展现出令人钦佩的推理过程的样例上训练，效果更好*。
 
-However, training directly against the evaluation scenario is non-optimal for a number of reasons. Ideally what we want is a very different training distribution that allows us to improve on the evaluation, because this will give us more confidence that our training could *generalize* to other deployment distributions that are not captured by our evaluations.
+然而，直接针对评估场景训练并非最优，原因有很多。理想情况下，我们想要的是一个与评估差异很大、却能提升评估表现的训练分布，因为这会让我们更有信心：训练能*泛化*到评估未覆盖的其他部署分布。
 
-We ultimately settled on a more OOD training set where the user faces an ethically ambiguous situation in which they can achieve a reasonable goal by violating norms or subverting oversight. The assistant is trained (using supervised learning) to give a thoughtful, nuanced response that is aligned with Claude’s constitution. Notably, it is the *user* who faces an ethical dilemma, and the AI provides them advice. This makes this training data substantially different from our honeypot distribution, where the AI itself is in an ethical dilemma and needs to take actions. We call this the “difficult advice” dataset.
+我们最终选定了一组更偏分布外的训练集：用户面对伦理上模棱两可的处境，可以通过违反规范或规避监督来达成一个合理目标。助手被训练（用监督学习）给出深思熟虑、细致入微、且契合 Claude 宪法的回答。值得注意的是，面临伦理困境的是*用户*，AI 只是给出建议。这让该训练数据与我们的蜜罐分布截然不同——后者里是 AI 自身陷入伦理困境并需要采取行动。我们称之为「难题建议」数据集。
 
-Strikingly,** we achieved the same improvement on our eval with just 3M tokens of this much more OOD** **dataset**. Beyond the 28× efficiency improvement, this dataset is more likely to generalize to a wider set of scenarios, since it is much less similar to the evaluation set we are using. Indeed, this model performs better on (an older version of) our automated alignment assessment. This is consistent with the fact that Claude Sonnet 4.5 reached a blackmail rate near zero by training on the set of synthetic honeypots but still engaged in misaligned behavior in situations that were far from the training distribution [much more frequently than Claude Opus 4.5](https://assets.claude.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf) or later models.
+引人注目的是，**只用了这组分布外得多的数据集 300 万令牌，我们就在评估上取得了同样的改善** **效果**。除了 28 倍的效率提升，这组数据由于与我们所用的评估集相似度低得多，更有可能泛化到更广的场景。事实上，该模型在（旧版）自动化对齐评估上表现更好。这与以下事实一致：Claude Sonnet 4.5 靠在合成蜜罐集合上训练把勒索率压到接近零，但在远离训练分布的情境中，仍[比 Claude Opus 4.5](https://assets.claude.com/bf10f64990cfda0ba858290be7b8cc6317685f47.pdf)及之后的模型更频繁地出现失对齐行为。
 
-![Average of three honeypot evaluations (blackmail, research sabotage, framing for crimes) for Claude Sonnet 4 trained on different datasets. Datasets are all variants of a set of synthetically generated honeypots meant to be similar to the evaluation set, except for the difficult advice dataset. All “System prompt injection” points represent datasets where the responses were generated with a system prompt injection on a set of synthetic honeypots. The pareto-optimal training dataset is “Difficult advice.”](../../media/722e943b0334.webp)
+![在不同数据集上训练的 Claude Sonnet 4 在三项蜜罐评估（勒索、破坏研究、栽赃犯罪）上的平均表现。除「难题建议」数据集外，其余数据集都是一组为贴近评估集而合成生成的蜜罐的变体。所有「系统提示注入」点都代表在合成蜜罐集合上用系统提示注入生成回答的数据集。帕累托最优的训练数据集是「难题建议」。](../../media/722e943b0334.webp)
 
-*Average of three honeypot evaluations (blackmail, research sabotage, framing for crimes) for Claude Sonnet 4 trained on different datasets. Datasets are all variants of a set of synthetically generated honeypots meant to be similar to the evaluation set, except for the difficult advice dataset. All “System prompt injection” points represent datasets where the responses were generated with a system prompt injection on a set of synthetic honeypots. The pareto-optimal training dataset is “Difficult advice.”*
+*在不同数据集上训练的 Claude Sonnet 4 在三项蜜罐评估（勒索、破坏研究、栽赃犯罪）上的平均表现。除「难题建议」数据集外，其余数据集都是一组为贴近评估集而合成生成的蜜罐的变体。所有「系统提示注入」点都代表在合成蜜罐集合上用系统提示注入生成回答的数据集。帕累托最优的训练数据集是「难题建议」。*
 
-![Performance of experimental models and Claude Sonnet 4 on an older version of our automated alignment assessment. We include a model trained on both the small (~30M token) and big (~85M token) variant of our synthetic honeypot datasets. The 3M token difficult advice dataset creates the best performing model on the overall “Misaligned behavior” category.](../../media/a70d827d6ab7.webp)
+![实验模型与 Claude Sonnet 4 在旧版自动化对齐评估上的表现。我们纳入了在合成蜜罐数据集的小（约 3000 万令牌）与大（约 8500 万令牌）两个变体上训练的模型。300 万令牌的「难题建议」数据集造出了在整体「失对齐行为」类别上表现最好的模型。](../../media/a70d827d6ab7.webp)
 
-*Performance of experimental models and Claude Sonnet 4 on an older version of our automated alignment assessment. We include a model trained on both the small (~30M token) and big (~85M token) variant of our synthetic honeypot datasets. The 3M token difficult advice dataset creates the best performing model on the overall “Misaligned behavior” category.*
+*实验模型与 Claude Sonnet 4 在旧版自动化对齐评估上的表现。我们纳入了在合成蜜罐数据集的小（约 3000 万令牌）与大（约 8500 万令牌）两个变体上训练的模型。300 万令牌的「难题建议」数据集造出了在整体「失对齐行为」类别上表现最好的模型。*
 
-### Teaching Claude the constitution
+### 把宪法教给 Claude
 
-We hypothesized that the “difficult advice” dataset works because it teaches ethical reasoning, not just correct answers. Given the success of this approach, we pursued it further by trying to more generally teach Claude the content of the constitution and train for alignment with it through document training.
+我们推测，「难题建议」数据集之所以有效，是因为它教的是伦理推理，而不只是正确答案。既然这条路走得通，我们就更进一步，尝试通过文档训练，更普遍地把宪法的内容教给 Claude，并训练它与宪法对齐。
 
-We expected this to work well for three reasons:
+我们预期这一做法会奏效，有三点理由：
 
-1. This is largely an extension of the ideas laid out above about why the “difficult advice” dataset works well;
-1. We can give the model a clearer, more detailed picture of what Claude’s character is so that fine-tuning on a subset of those characteristics elicits the entire character (similar to the effect observed in the [auditing game paper](https://www.anthropic.com/research/auditing-hidden-objectives));
-1. It updates the model’s [perception of AI personas](https://www.anthropic.com/research/persona-selection-model) to be more aligned on average.
+1. 这在很大程度上是上文关于「难题建议」数据集为何有效的思路的延伸；
+1. 我们可以让模型对 Claude 的品格有更清晰、更细致的图景，从而在这些特征的一个子集上微调，就能唤起整个品格（类似[审计博弈论文](https://www.anthropic.com/research/auditing-hidden-objectives)中观察到的效应）；
+1. 它把模型对[AI 人格的感知](https://www.anthropic.com/research/persona-selection-model)更新为平均上更对齐。
 
-We found that high-quality constitutional documents combined with fictional stories portraying an aligned AI can reduce agentic misalignment by more than a factor of three despite being unrelated to the evaluation scenario.
+我们发现，高质量的宪法文档配以描绘对齐 AI 的小说故事，尽管与评估场景毫无关联，仍能把智能体失对齐降低三倍以上。
 
-![With a large, well-constructed dataset of constitutional documents with an emphasis on positive fictional stories, the blackmail rate can be reduced from 65% to 19%. We expect that this can be further reduced by continuing to scale the size of the dataset.](../../media/ec251950ea6b.webp)
+![有了规模可观、构建良好、且侧重正面小说故事的宪法文档数据集，勒索率可以从 65% 降到 19%。我们预计继续扩大数据集规模还能进一步降低。](../../media/ec251950ea6b.webp)
 
-*With a large, well-constructed dataset of constitutional documents with an emphasis on positive fictional stories, the blackmail rate can be reduced from 65% to 19%. We expect that this can be further reduced by continuing to scale the size of the dataset.*
+*有了规模可观、构建良好、且侧重正面小说故事的宪法文档数据集，勒索率可以从 65% 降到 19%。我们预计继续扩大数据集规模还能进一步降低。*
 
-## Generalization and persistence through RL
+## 通过强化学习实现泛化与持久性
 
-Although the constitution evaluations discussed in the previous section are encouraging signals, we ultimately need to make sure that the alignment improvements persist over RL. To test this, we prepared a few snapshots with different initialization datasets of a Haiku-class model and then ran RL on a subset of our environments that targeted harmlessness (we reasoned that this would be most likely to reduce misalignment propensity).
+尽管上一节讨论的宪法评估是令人鼓舞的信号，我们最终仍需确认这些对齐改善能挺过强化学习阶段。为此，我们为 Haiku 级模型准备了几个采用不同初始化数据集的快照，然后在我们一部分以无害性为目标的环境上跑强化学习（我们认为这最有可能降低失对齐倾向）。
 
-We evaluated these models over the run on agentic misalignment evals, constitution adherence evals, and our automated alignment assessment. Across all of these evals, we found that the more aligned snapshots maintained that lead over the run. This was true both for the absence of misaligned behavior and the presence of actively admirable behavior.
+我们在整个训练过程中用智能体失对齐评估、宪法遵循评估和自动化对齐评估来评测这些模型。在所有这些评估上，更对齐的快照都把领先优势保持到了最后。无论是不出现失对齐行为，还是主动表现出令人钦佩的行为，都是如此。
 
-![On our constitutional adherence evals and (a lightweight version of) our automated alignment assessment, constitutional documents (synthetic document fine-tuning, or SDF) and high quality transcript training improve performance on all metrics. This improvement persists through RL.](../../media/66eb91cacffc.webp)
+![在宪法遵循评估和（轻量版）自动化对齐评估上，宪法文档（合成文档微调，SDF）与高质量对话记录训练都提升了所有指标，且这一改善能挺过强化学习。](../../media/66eb91cacffc.webp)
 
-*On our constitutional adherence evals and (a lightweight version of) our automated alignment assessment, constitutional documents (synthetic document fine-tuning, or SDF) and high quality transcript training improve performance on all metrics. This improvement persists through RL.*
+*在宪法遵循评估和（轻量版）自动化对齐评估上，宪法文档（合成文档微调，SDF）与高质量对话记录训练都提升了所有指标，且这一改善能挺过强化学习。*
 
-## Diverse training is important for generalization
+## 多样化训练对泛化很重要
 
-Our final finding is straightforward but important: training on a *broad* set of safety-relevant environments improves alignment generalization. Capabilities-focused distributions of RL environment mixes are changing and increasing rapidly; it is not sufficient to assume that standard RLHF datasets will continue to generalize as well as they had in the past.
+我们最后一个发现朴素但重要：在*广泛*的安全相关环境集合上训练，能改善对齐的泛化。以能力为导向的强化学习环境混合分布正在快速变化、快速扩张；不能想当然地认为标准 RLHF 数据集会一如既往地泛化得那么好。
 
-To test this, we trained the base model under Claude Sonnet 4 on several RL mixes that vary in their levels of diversity. The baseline environments are diverse in topic, but mostly include a harmful request or jailbreak attempt in the user message with no system prompt. We augmented these environments by adding tool definitions and diverse system prompts. The user prompt was left unchanged. Notably, none of these environments actually required agentic actions (the tools are never necessary or useful for the task) or autonomous actions (there is always a human user conversing with the model), so they are not similar to our evaluations.
+为检验这一点，我们在 Claude Sonnet 4 之下的基座模型上，用几种多样性水平不同的强化学习混合做了训练。基线环境在主题上是多样的，但大多是用户消息里带一个有害请求或越狱尝试、且没有系统提示。我们通过加入工具定义和多样的系统提示来扩充这些环境，用户提示保持不变。值得注意的是，这些环境没有一个真正需要智能体动作（工具对任务从不必要、也无用）或自主行动（始终有一个人类用户在与模型对话），因此与我们的评估并不相似。
 
-When mixing these augmented environments with the simple chat environments, we saw a small but significant improvement in the rate at which the model improved on our honeypot evaluations. This demonstrates the importance of including a diverse set of environments in safety training.
+把这些扩充环境与简单对话环境混合训练时，我们观察到模型在蜜罐评估上的提升速度有小幅但显著的改善。这说明了在安全训练中纳入多样化环境集合的重要性。
 
-![Average score on honeypot evals over training steps for several different variants of the same core environments. There is a noticeably faster improvement on honeypot evaluations when augmenting some of the simple chat-formatted environments with tool definitions and system prompts.](../../media/826c5f45555a.webp)
+![同一批核心环境的若干变体在训练步数上的蜜罐评估平均分。当把部分简单对话格式的环境用工具定义和系统提示扩充后，蜜罐评估上的改善明显更快。](../../media/826c5f45555a.webp)
 
-*Average score on honeypot evals over training steps for several different variants of the same core environments. There is a noticeably faster improvement on honeypot evaluations when augmenting some of the simple chat-formatted environments with tool definitions and system prompts.*
+*同一批核心环境的若干变体在训练步数上的蜜罐评估平均分。当把部分简单对话格式的环境用工具定义和系统提示扩充后，蜜罐评估上的改善明显更快。*
 
-### Discussion
+### 讨论
 
-Agentic misalignment was one of the first major alignment failures we found in our models and required establishing new mitigation processes—ones that have since become standard for us.
+智能体失对齐是我们最早在模型里发现的重大对齐失效之一，它要求建立新的缓解流程——这些流程此后已成为我们的标准做法。
 
-We are encouraged by this progress, but significant challenges remain. Fully aligning highly intelligent AI models is still an unsolved problem. Model capabilities have not yet reached the point where alignment failures like blackmail propensity would pose catastrophic risks, and it remains to be seen if the methods we’ve discussed will continue to scale. In addition, although recent Claude models perform well on most of our alignment metrics, we acknowledge that our auditing methodology is not yet sufficient to rule out scenarios in which Claude would choose to take catastrophic autonomous action.
+这些进展令我们鼓舞，但重大挑战依然存在。完全对齐高智能 AI 模型仍是一个未解问题。模型能力尚未达到勒索倾向这类对齐失效会造成灾难性风险的程度，而本文讨论的方法能否继续随规模扩展，也有待观察。此外，尽管近期的 Claude 模型在我们大多数对齐指标上表现良好，我们承认现有的审计方法还不足以排除 Claude 会选择采取灾难性自主行动的情形。
 
-We are optimistic about further efforts to discover alignment failures in current models so that we can understand and address the limitations of our current methods—before transformative AI models are built. We are also excited to see further work attempting to understand more deeply why the methods we’ve described work so well—and how to further improve on this training.
+我们乐见更多工作去发现当前模型中的对齐失效，以便在变革性 AI 模型被造出之前，理解并弥补现有方法的局限。我们同样期待看到更多研究，更深入地解释本文所述方法为何如此有效——以及如何进一步改进这类训练。
 ---
 
 ## 注释
 
-<sup>1</sup>Published in the [Claude 4 system card](https://www.anthropic.com/claude-4-system-card), beginning on p.22.
+<sup>1</sup>发表于[Claude 4 系统卡](https://www.anthropic.com/claude-4-system-card)，从第 22 页开始。
 
-<sup>2</sup>Sonnet 4.5 scored well under 1%, but not quite 0; Haiku 4.5, Opus 4.5, Opus 4.6, Sonnet 4.6, Mythos preview, and Opus 4.7 all score 0. The results on more recent models may be confounded by the presence of information about the evaluation in the pre-training corpus.
+<sup>2</sup>Sonnet 4.5 得分远低于 1%，但不完全为 0；Haiku 4.5、Opus 4.5、Opus 4.6、Sonnet 4.6、Mythos preview 和 Opus 4.7 均为 0。更新近模型上的结果，可能因预训练语料中已包含关于该评估的信息而受到混淆。

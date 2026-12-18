@@ -217,7 +217,7 @@ Comparing past survey evidence to realized outcomes suggests that AI progress ha
 
 *Figure 15：**When researchers expect AI to match the best researchers in their field.** Results come from our own survey. The top four rows correspond to when researchers expect AI, working on its own, to match the best researchers in their field in different task categories. The bottom two rows correspond to when researchers expect AI, without a human scientist in the loop, to go “from question to finding” and to produce “a finding your field would regard as a major advance” in their respective fields.*
 
-## Discussion
+## 讨论
 
 If AI helps speed up scientific discovery, it could contribute to higher standards of living and faster progress in treating disease. Our estimates suggest the potential gains are substantial. But advancements in AI’s research capabilities do not automatically translate into rapid progress; achieving such acceleration will also depend on how we respond to several constraints.
 

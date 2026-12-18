@@ -534,7 +534,7 @@ Since then, we have expanded out our set of alignment environments and done foll
 
 We found that the snapshot trained on a broader set of alignment environments had a significantly reduced rate of severe biased reasoning in the simulated evaluation compared with Mythos 5, highlighting the importance of alignment RL training.
 
-## Discussion
+## 讨论
 
 The lessons we learned from this incident span our evaluation, training, and incident response processes.
 
