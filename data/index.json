@@ -2652,8 +2652,8 @@
  {
   "key": "research_harness_design_long_running_apps",
   "slug": "harness-design-long-running-apps",
-  "title": "Harness design for long-running application development",
-  "summary": "Harness design is key to performance at the frontier of agentic coding. Here's how we pushed Claude further in frontend design and long-running autonomous software engineering.",
+  "title": "面向长时应用开发的框架设计",
+  "summary": "框架设计是智能体编程前沿性能的关键。以下是我们如何把 Claude 在前端设计与长时自主软件工程上推得更远。",
   "title_en": "Harness design for long-running application development",
   "summary_en": "Harness design is key to performance at the frontier of agentic coding. Here's how we pushed Claude further in frontend design and long-running autonomous software engineering.",
   "categories": [
@@ -2665,8 +2665,8 @@
   "md": "articles/engineering/harness-design-long-running-apps.md",
   "md_en": "articles_en/engineering/harness-design-long-running-apps.md",
   "hero": null,
-  "readingTime": 60,
-  "words": 30184,
+  "readingTime": 23,
+  "words": 11592,
   "readingTime_en": 21,
   "words_en": 4641
  },
@@ -2925,8 +2925,8 @@
  {
   "key": "research_intelligence_targeting_conventional_weapons_capabilities",
   "slug": "intelligence-targeting-conventional-weapons-capabilities",
-  "title": "Measuring tactical intelligence targeting and conventional weapons capabilities of AI models",
-  "summary": "Anthropic’s Frontier Red Team developed new evaluations to measure AI capabilities in tactical intelligence targeting and conventional weapons development.",
+  "title": "衡量 AI 模型在战术情报定向与常规武器方面的能力",
+  "summary": "Anthropic 的前沿红队开发了新的评估，用于衡量 AI 在战术情报定向与常规武器研发方面的能力。",
   "title_en": "Measuring tactical intelligence targeting and conventional weapons capabilities of AI models",
   "summary_en": "Anthropic’s Frontier Red Team developed new evaluations to measure AI capabilities in tactical intelligence targeting and conventional weapons development.",
   "categories": [
@@ -2938,8 +2938,8 @@
   "md": "articles/frontier-red-team/intelligence-targeting-conventional-weapons-capabilities.md",
   "md_en": "articles_en/frontier-red-team/intelligence-targeting-conventional-weapons-capabilities.md",
   "hero": null,
-  "readingTime": 74,
-  "words": 36836,
+  "readingTime": 29,
+  "words": 14721,
   "readingTime_en": 25,
   "words_en": 5401
  },
@@ -3345,8 +3345,8 @@
  {
   "key": "research_multi_agent_governance",
   "slug": "multi-agent-governance",
-  "title": "The political economy of multi-agent governance",
-  "summary": "How well-known problems in political economy map to the problems that arise when large groups of AI agents work together.",
+  "title": "多智能体治理的政治经济学",
+  "summary": "政治经济学中那些众所周知的问题，如何对应到大量 AI 智能体协同工作时出现的问题。",
   "title_en": "The political economy of multi-agent governance",
   "summary_en": "How well-known problems in political economy map to the problems that arise when large groups of AI agents work together.",
   "categories": [
@@ -3358,8 +3358,8 @@
   "md": "articles/societal-impacts/multi-agent-governance.md",
   "md_en": "articles_en/societal-impacts/multi-agent-governance.md",
   "hero": null,
-  "readingTime": 88,
-  "words": 43986,
+  "readingTime": 45,
+  "words": 22720,
   "readingTime_en": 32,
   "words_en": 7027
  },
@@ -3639,7 +3639,7 @@
  {
   "key": "research_political_even_handedness",
   "slug": "political-even-handedness",
-  "title": "Measuring political bias in Claude",
+  "title": "衡量 Claude 的政治偏见",
   "summary": "",
   "title_en": "Measuring political bias in Claude",
   "summary_en": "",
@@ -3652,8 +3652,8 @@
   "md": "articles/societal-impacts/political-even-handedness.md",
   "md_en": "articles_en/societal-impacts/political-even-handedness.md",
   "hero": null,
-  "readingTime": 37,
-  "words": 18587,
+  "readingTime": 13,
+  "words": 6733,
   "readingTime_en": 12,
   "words_en": 2744
  },
