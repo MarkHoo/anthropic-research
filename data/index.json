@@ -803,8 +803,8 @@
  {
   "key": "research_building_ai_cyber_defenders",
   "slug": "building-ai-cyber-defenders",
-  "title": "Building AI for cyber defenders",
-  "summary": "We invested in improving Claude's ability to help defenders detect, analyze, and remediate vulnerabilities in code and deployed systems. This work allowed Claude Sonnet 4.5 to match or eclipse Opus 4.1 in discovering code vulnerabilities and other cyber skills. Adopting and experimenting with AI will be key for defeners to keep pace.",
+  "title": "为网络防御者打造 AI",
+  "summary": "我们投入资源提升 Claude 帮助防御者检测、分析和修复代码与已部署系统中漏洞的能力。这项工作使 Claude Sonnet 4.5 在发现代码漏洞及其他网络安全技能上追平甚至超过了 Opus 4.1。对防御者来说，采用并试验 AI 将是跟上节奏的关键。",
   "title_en": "Building AI for cyber defenders",
   "summary_en": "We invested in improving Claude's ability to help defenders detect, analyze, and remediate vulnerabilities in code and deployed systems. This work allowed Claude Sonnet 4.5 to match or eclipse Opus 4.1 in discovering code vulnerabilities and other cyber skills. Adopting and experimenting with AI will be key for defeners to keep pace.",
   "categories": [
@@ -816,8 +816,8 @@
   "md": "articles/frontier-red-team/building-ai-cyber-defenders.md",
   "md_en": "articles_en/frontier-red-team/building-ai-cyber-defenders.md",
   "hero": null,
-  "readingTime": 32,
-  "words": 15850,
+  "readingTime": 13,
+  "words": 6273,
   "readingTime_en": 10,
   "words_en": 2252
  },
@@ -2350,7 +2350,7 @@
   "md_en": "articles_en/societal-impacts/evaluating-ai-systems.md",
   "hero": null,
   "readingTime": 32,
-  "words": 16141,
+  "words": 16133,
   "readingTime_en": 11,
   "words_en": 2362
  },
@@ -4165,7 +4165,7 @@
  {
   "key": "research_shade_arena_sabotage_monitoring",
   "slug": "shade-arena-sabotage-monitoring",
-  "title": "SHADE-Arena: Evaluating sabotage and monitoring in LLM agents",
+  "title": "SHADE-Arena：评估 LLM 智能体中的破坏行为与监控",
   "summary": "",
   "title_en": "SHADE-Arena: Evaluating sabotage and monitoring in LLM agents",
   "summary_en": "",
@@ -4178,8 +4178,8 @@
   "md": "articles/alignment/shade-arena-sabotage-monitoring.md",
   "md_en": "articles_en/alignment/shade-arena-sabotage-monitoring.md",
   "hero": null,
-  "readingTime": 26,
-  "words": 12830,
+  "readingTime": 9,
+  "words": 4443,
   "readingTime_en": 9,
   "words_en": 2027
  },
@@ -4396,7 +4396,7 @@
  {
   "key": "research_swe_bench_sonnet",
   "slug": "swe-bench-sonnet",
-  "title": "Raising the bar on SWE-bench Verified with Claude 3.5 Sonnet",
+  "title": "用 Claude 3.5 Sonnet 刷新 SWE-bench Verified 的纪录",
   "summary": "",
   "title_en": "Raising the bar on SWE-bench Verified with Claude 3.5 Sonnet",
   "summary_en": "",
@@ -4409,8 +4409,8 @@
   "md": "articles/engineering/swe-bench-sonnet.md",
   "md_en": "articles_en/engineering/swe-bench-sonnet.md",
   "hero": null,
-  "readingTime": 29,
-  "words": 14391,
+  "readingTime": 15,
+  "words": 7736,
   "readingTime_en": 10,
   "words_en": 2159
  },

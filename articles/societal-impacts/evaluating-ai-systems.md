@@ -33,7 +33,7 @@ In this post, we discuss some of the challenges that we have encountered in deve
 
 We conclude with a few policy recommendations that can help address these challenges.
 
-## Challenges
+## 挑战
 
 ### The supposedly simple multiple-choice evaluation
 
