@@ -1,5 +1,5 @@
 ---
-title: "Teaching AI to build scientific models"
+title: "教 AI 构建科学模型"
 lang: zh
 source: "https://www.anthropic.com/research/teaching-ai-to-build-scientific-models"
 published: 2026-11-06
@@ -8,126 +8,126 @@ categories: ["science"]
 tags: ["Discovery", "Research programs", "Life sciences"]
 ---
 
-# Teaching AI to build scientific models
+# 教 AI 构建科学模型
 
 > 发布时间：2026-11-06 ｜ 分类：科学
 
-**摘要：** In this guest post, Jakob Macke, Daniel Gedon, and Stefan Wahl discuss how AI is starting to change the scientific modeling process, from construction to interpretation.
+**摘要：** 在这篇客座文章中，Jakob Macke、Daniel Gedon 与 Stefan Wahl 讨论 AI 如何开始改变科学建模过程——从构建到解释。
 
 > 原文：[https://www.anthropic.com/research/teaching-ai-to-build-scientific-models](https://www.anthropic.com/research/teaching-ai-to-build-scientific-models)
 
-[*AI for Science*](https://www.anthropic.com/news/ai-for-science-program)* grantees *[*Jakob Macke*](https://www.mackelab.org/)*, *[*Daniel Gedon*](https://dgedon.github.io/)*, and *[*Stefan Wahl*](https://scholar.google.com/citations?user=-aivjt0AAAAJ)* are researchers at the *[*ELLIS Institute Tübingen*](https://institute-tue.ellis.eu/)* and the University of Tübingen, where they build AI tools for developing scientific models in neuroscience and beyond. In this guest post, they discuss how AI is starting to change scientific modeling.*
+[*AI for Science*](https://www.anthropic.com/news/ai-for-science-program)* 项目资助者 *[*Jakob Macke*](https://www.mackelab.org/)*、*[*Daniel Gedon*](https://dgedon.github.io/)* 与 *[*Stefan Wahl*](https://scholar.google.com/citations?user=-aivjt0AAAAJ)* 任职于 *[*ELLIS Institute Tübingen*](https://institute-tue.ellis.eu/)* 与图宾根大学，他们构建 AI 工具，用于开发神经科学及其他领域的科学模型。在这篇客座文章中，他们讨论 AI 如何开始改变科学建模。*
 
-In 1951, Cambridge University’s computer went out of action for six months. This was inconvenient for physiologist Andrew Huxley, who, alongside his colleague Alan Hodgkin, had just built a set of equations to describe how a particular squid nerve cell fired. The scientists wanted to understand the “action potential” of these nerve cells: the electrical pulses they use to communicate, which underlie everything brains do, from perception to intelligence. The only way to find out whether the equations worked was to solve them and compare the solutions to data.
+1951 年，剑桥大学的计算机停机六个月。这对生理学家 Andrew Huxley 很不方便：他和同事 Alan Hodgkin 刚建立了一组方程，用来描述某种鱿鱼神经细胞如何放电。两位科学家想理解这些神经细胞的「动作电位」——它们用来通信的电脉冲，大脑从感知到智能的一切活动都建立在其上。要弄清方程是否成立，唯一的办法是求解并把解与数据比对。
 
-Huxley had hoped to use the newfangled computer to solve the equations. Instead, he was forced to solve them using a hand-cranked mechanical calculator. It took him over three weeks.
+Huxley 本想用那台新潮的计算机解方程，结果只能改用一台手摇机械计算器。他花了三周多。
 
-The basic structure of their model was dictated by known facts about the cell. Hodgkin and Huxley modeled its membrane as an electrical circuit. One part of the model, however, was just an educated guess. In order to make the curve fit the data they had measured, they found that they had to raise one variable to the fourth power—that is, to multiply it by itself three times. At the time, they did not know why. They just knew that otherwise the model didn’t predict the observed data as well.
+模型的基本结构由关于细胞的已知事实决定：Hodgkin 与 Huxley 把细胞膜建模成一个电路。但模型有一部分只是有根据的猜测。为了让曲线拟合实测数据，他们发现必须把某个变量取四次方——也就是让它自乘三次。当时他们并不知道为什么，只知道不这么做模型就无法很好地预测观测数据。
 
-They did offer a hypothesis, however. They cautiously suggested that the variable in question, which governed how particular gates in the cell membrane opened, might require the fourth power because multiple charged particles in the membrane had to move into place before the gate would open.
+不过他们确实提出了一个假说。他们谨慎地推测：那个控制细胞膜上特定门控开合的变量之所以需要四次方，或许是因为膜内多个带电粒子必须各就各位，门才会打开。
 
-Decades later, long after both Hodgkin and Huxley had won the Nobel Prize in Physiology or Medicine in 1963, another team [found the structure of a related potassium channel protein](https://www.science.org/doi/10.1126/science.280.5360.69). And they discovered that, yes, it had four identical pieces arranged [around a central pore](https://doi.org/10.1126/science.1116270). The model was fit to the data in 1951. Even then, it predicted how fast the impulse travels relatively accurately. More than that, it turned out to have helped predict the structure of potassium ion channels themselves, which it had never been fit to.
+几十年后，早在 Hodgkin 与 Huxley 于 1963 年共获诺贝尔生理学或医学奖之后，另一支团队[解析了一种相关钾通道蛋白的结构](https://www.science.org/doi/10.1126/science.280.5360.69)。他们发现：没错，它由四个完全相同的部件[围绕一个中央孔道](https://doi.org/10.1126/science.1116270)排列而成。这个模型在 1951 年拟合了数据；即便当时，它也较为准确地预测了冲动传导的速度。更进一步，它竟帮助预言了钾离子通道本身的结构——而它从未被拟合到这类数据上。
 
-Today, an AI system could plausibly find an equation like Hodgkin and Huxley’s in an afternoon, and perhaps it would fit the experimental data even more closely. But the point of the story is that simply knowing the fourth power did the job was not enough; what mattered was knowing that a simpler version of the model did not work. An AI system that merely hands you the model might give you an answer, but it does not give you understanding. Reproducing the data with a model is insufficient, because any number of models could do the same. What matters is being able to make claims about the real-world system itself, and ideally about other, similar systems. To do so, you need to know which features the model shares with other models that work, and which set it apart from models that don’t. As the mathematician Richard Hamming wrote in 1962, “The purpose of computing is insight, not numbers.”
+如今，AI 系统大可在一个下午找到类似 Hodgkin–Huxley 的方程，也许还能把实验数据拟合得更贴。但这个故事的重点在于：只知道「四次方管用」是不够的；要紧的是知道更简单的版本不管用。一个只把模型递给你的 AI 系统给了你答案，却没给你理解。用模型复现数据是不够的，因为任意多个模型都能做到同样的事。重要的是能对真实系统本身、最好还能对其他类似系统作出论断。为此，你需要知道这个模型与「管用的其他模型」共享哪些特征，又与「不管用的模型」在哪些地方分道扬镳。正如数学家 Richard Hamming 在 1962 年所写：「计算的目的在洞见，不在数字。」
 
-## A three-step program
+## 三步纲领
 
-More than 70 years on, [the Hodgkin-Huxley model](https://pmc.ncbi.nlm.nih.gov/articles/PMC1392413/) remains the standard description of electrical activity in neurons. The same kinds of equations, with different constants, describe nerve cells across the animal kingdom, from squids to humans, even though our evolutionary lineages separated more than half a billion years ago.
+七十多年过去，[Hodgkin-Huxley 模型](https://pmc.ncbi.nlm.nih.gov/articles/PMC1392413/)仍是神经元电活动的标准描述。同样的方程、换上不同常数，就能描述从鱿鱼到人类的整个动物界的神经细胞，尽管我们的演化谱系在五亿多年前就已分开。
 
-Even more important than its longevity, however, is what the Hodgkin-Huxley model tells us about how models work. Hodgkin and Huxley’s approach can be broken down into three steps, and most scientific modeling involves some version of them.
+不过比它的长寿更重要的是，Hodgkin-Huxley 模型告诉了我们模型是如何起作用的。Hodgkin 与 Huxley 的做法可拆成三步，多数科学建模都包含这三个步骤的某种版本。
 
-- The first is **building** the model. This means deciding what the model is made of and what shape its equations take. In Hodgkin and Huxley’s case, that meant the parts of the electrical circuit—the membrane and the gates—and the form of the equations, such as raising the underlying variable to the fourth power.
-- The second is **constraining** the model—tuning its adjustable parameters to fit real measurements. For Hodgkin and Huxley, that included settings like how often the gates open under different voltages.
-- The third is **interpreting** the model—asking what the model says about the real system, such as suggesting that the fourth power meant the gate had four moving parts.
+- 第一步是**构建**模型：决定模型由什么组成、方程取什么形状。在 Hodgkin 与 Huxley 这里，就是电路的部件——膜与门控——以及方程的形式，比如把底层变量取四次方。
+- 第二步是**约束**模型：调整可调参数以拟合真实测量。对 Hodgkin 与 Huxley 而言，这包括不同电压下门控开启频率之类的设定。
+- 第三步是**解释**模型：追问模型对真实系统说了什么，例如提出四次方意味着门有四个可动部件。
 
-In practice, scientists [go through these steps repeatedly](https://www.jstor.org/stable/2286841). If the numbers fail to fit the measurements, or if the interpretation makes no sense, they go back and revise.
+实践中，科学家会[反复走这些步骤](https://www.jstor.org/stable/2286841)。数字拟合不上测量，或解释讲不通，就退回去修改。
 
-All three steps were once done by people, but AI systems are increasingly involved in each of them. Machines have arguably made the most progress in constraining models, so we’ll start there.
+这三步曾经全由人来做，但 AI 系统正越来越多地参与其中。机器可以说在约束模型上进展最大，我们就从这里讲起。
 
-## Splitting the bill, or how to constrain models
+## 分摊账单，或如何约束模型
 
-When Hodgkin and Huxley constrained their model by eye and intuition, they ended up with a single set of numbers. This told them that the model *could* match the data. It didn’t tell them whether other numbers would have worked just as well or even better.
+Hodgkin 与 Huxley 靠眼睛和直觉约束模型，最终得到一组数字。这告诉他们模型*能够*匹配数据，却没告诉他们别的数字是否同样管用、甚至更管用。
 
-Imagine you know that a group dinner added up to $120, but not who ordered what. Many different combinations of orders could have added up to that amount—perhaps everyone ordered a mid-priced burger, or perhaps one person had steak and lobster while everyone else had soup. Models of nerve cells work on the same principle: different combinations of gate parameters can produce near-identical electrical activity. Simply showing one combination that fits well hides all the other plausible parameter settings, and other combinations might have led to different predictions. This is true of almost any phenomenon being modeled. Many different sets of parameters can explain the observed data equally well.
+想象你知道一顿聚餐总共 120 美元，却不知道各人点了什么。许多种点单组合都能凑出这个数——也许每人点了中价汉堡，也许一人点了牛排加龙虾、其他人只喝汤。神经细胞模型同理：不同的门控参数组合可以产生几乎相同的电活动。只展示一组拟合良好的组合，就把所有其他可能的参数设定藏起来了，而别的组合或许会给出不同预测。几乎所有被建模的现象都是如此：许多组不同的参数都能同样好地解释观测数据。
 
 
 
-*Figure 1：An illustration of constraining the Hodgkin-Huxley model. (1) A measurement from a nerve cell. (2) How likely the measurement is for each combination of potassium and sodium channel settings. Darker means a better fit. The blue dot is interactive. (3) Simulations of the model at three settings, compared to the measurement (gray). Some fit well, while others do not.*
+*Figure 1：约束 Hodgkin-Huxley 模型的图示。（1）来自神经细胞的一次测量。（2）每种钾通道与钠通道设定组合下该测量出现的可能性；颜色越深表示拟合越好；蓝点可交互。（3）模型在三种设定下的模拟结果与测量值（灰色）的对比。有些拟合良好，有些不然。*
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/research/teaching_ai.html](https://assets.claude.ai/brand/artifacts/research/teaching_ai.html)
 
-The solution is a statistical method called Bayesian inference. It gives you every set of numbers that works reasonably well, as a probability distribution that takes into account their fit to the data and your prior knowledge about the parameters. The distribution takes the shape of a curve, with the best fits at the peak and the weaker ones at the fringes.
+解法是一种叫贝叶斯推断的统计方法。它把所有还算管用的数字组合一并给你，以概率分布的形式呈现，既考虑它们对数据的拟合，也考虑你对参数的先验知识。这个分布呈一条曲线，最佳拟合在峰顶，较弱的在边缘。
 
-But this method has usually been impractical for complex models, because it involves calculating how likely your measurements would be under every possible set of numbers. In Hodgkin and Huxley’s model, that would still be feasible, but for anything more complicated, it would be computationally impossible. For example, if each of the thousands of ion channels opens and closes at random, you would have to work out every combination. Returning to our restaurant bill analogy: it would be easy to answer, “If person A had the burger and person B had the steak, what would the bill come to?” but much harder to show which combinations could have led to the final bill, especially as the number of people and menu options grows.
+但这种方法对复杂模型通常不可行，因为它要计算在每一组可能数字下你的测量有多可能出现。在 Hodgkin-Huxley 模型里还算可行，但对更复杂的模型，计算上就不可能了。例如，若数千个离子通道各自随机开合，你就得穷尽每一种组合。回到餐厅账单的类比：回答「如果 A 点了汉堡、B 点了牛排，账单会是多少」很容易；但要给出哪些组合可能导致最终账单，就难得多，尤其当人数和菜单选项增加时。
 
-A different approach called [simulation-based inference (SBI)](https://www.pnas.org/doi/10.1073/pnas.1912789117) overcomes this reverse-engineering problem with sheer computation. You pick random parameters, run the model, and record the output. You do it again and again—[perhaps 100,000 times for a model like Hodgkin-Huxley](https://elifesciences.org/articles/56261), and millions of times for larger, more complex ones. Then you train a neural network on the results so that, given an output, it can return the range of parameters that could have produced it.
+另一种叫[基于模拟的推断（SBI）](https://www.pnas.org/doi/10.1073/pnas.1912789117)的方法，靠纯算力绕开了这个反推难题：随机选一组参数、跑模型、记录输出，一遍又一遍——[对 Hodgkin-Huxley 这样的模型也许要 10 万次](https://elifesciences.org/articles/56261)，对更大更复杂的模型则要数百万次。然后在结果上训练一个神经网络，使给定输出时，它能返回可能产生该输出的参数范围。
 
-All SBI requires is that you can run the model: put in a set of parameters and get back the kind of data you would expect to see. A model you can run like this—parameters in, data out—is called a *simulator*, hence the name “simulation-based inference.” You never need to use a formula to calculate how likely your measurements are, which is the step that makes standard Bayesian inference often impractical. These days a simulator is usually a computer program, but it doesn’t have to be: Huxley, cranking through the equations by hand, was running one. Many simulators are easy to run forward but impossible to reverse. Some can’t even be written out as a tidy equation—their assumptions are built into the rules they follow—but they are models nonetheless. For many complex phenomena, from networks of neurons to colliding galaxies, simulators are often the only kind of model we have. SBI lets us constrain those models with data.
+SBI 唯一的要求是你能运行模型：输入一组参数，得到你预期会看到的那类数据。能这样运行的模型——参数进、数据出——叫*模拟器*，「基于模拟的推断」由此得名。你永远不必用公式去计算测量值有多可能，而正是这一步让标准贝叶斯推断往往不可行。如今模拟器通常是一段计算机程序，但并非必须如此：Huxley 手摇着一步步解方程，就是在运行一个模拟器。许多模拟器正向运行容易、反向不可能；有些甚至写不出整洁的方程——它们的假设内建在所遵循的规则里——但它们仍是模型。对许多复杂现象，从神经元网络到星系碰撞，模拟器常常是我们唯一拥有的模型。SBI 让我们能用数据约束这些模型。
 
-Running all those simulations is expensive and can take weeks. But once it is done, a trained network can perform inference on new data in seconds, without requiring further simulations. That speed has changed what’s possible. When [two neutron stars collide](https://www.nature.com/articles/s41586-025-08593-z), SBI can work out roughly where in the sky the collision happened, fast enough to point telescopes at it while the signal is still detectable. The same approach has been successfully applied to problems in [cosmology](https://journals.aps.org/prd/abstract/10.1103/3sj1-1l9f), [structural biology](https://www.pnas.org/doi/10.1073/pnas.2420158122), [geophysics](https://academic.oup.com/gji/article/241/3/1741/8099925), and many other domains.
+跑完所有这些模拟很昂贵，可能要几周。但一旦完成，训练好的网络能在几秒内对新数据做推断，无需再跑模拟。这个速度改变了可能性的边界。[两颗中子星相撞](https://www.nature.com/articles/s41586-025-08593-z)时，SBI 能足够快地粗略算出碰撞发生在天空何处，好让望远镜在信号仍可探测时指向它。同样的方法已成功用于[宇宙学](https://journals.aps.org/prd/abstract/10.1103/3sj1-1l9f)、[结构生物学](https://www.pnas.org/doi/10.1073/pnas.2420158122)、[地球物理学](https://academic.oup.com/gji/article/241/3/1741/8099925)等许多领域的问题。
 
-And SBI has been applied to [nerve cell models](https://www.nature.com/articles/s41586-022-04428-3), [including the Hodgkin-Huxley model](https://elifesciences.org/articles/56261). Because it returns a distribution rather than a single fit, we can see which parameters are well constrained by the data, where more than one explanation is plausible, and where more data—and thus another experiment—is most needed.
+SBI 也已被用于[神经细胞模型](https://www.nature.com/articles/s41586-022-04428-3)，[包括 Hodgkin-Huxley 模型](https://elifesciences.org/articles/56261)。因为它返回的是分布而非单一拟合，我们能看出哪些参数被数据良好约束、哪里存在不止一种合理解释、以及哪里最需要更多数据——也就是下一次实验。
 
-## The bill, one level up, or how to build models
+## 账单再上一层，或如何构建模型
 
-Before you can constrain a model, you need a model to constrain. The equations of the Hodgkin-Huxley model were not derived from first principles. Instead, the fourth power of the underlying variable emerged *empirically* from the scientists’ biological insight, and from finding that simpler versions didn’t work as well.
+要约束模型，得先有一个模型可约束。Hodgkin-Huxley 模型的方程并非从第一性原理推导出来；底层变量的四次方，是*经验地*从科学家的生物学洞见、以及发现更简单版本不够好用之中浮现的。
 
-For most of the history of science, this is how models have been built. Scientists used their expertise and assumptions to write down a candidate model. Then they tested it, revised it, and tried again. The problem is that the space of possible models is essentially infinite, and a scientist proposing a handful of models from experience will very likely miss models that could have explained the observational data equally well.
+在科学史的大部分时间里，模型都是这样建起来的：科学家凭专业知识和假设写下一个候选模型，然后检验、修改、再试。问题在于，可能模型的空间几乎是无限的，一位凭经验提出寥寥几个模型的科学家，极可能漏掉那些本来同样能解释观测数据的模型。
 
-AI systems can now help with, or even take over, this step. Given some data and a natural-language description of a system, an LLM-based agent writes code for a candidate model or a set of candidate models. Then it runs the model, constrains its parameters, compares the output to real-world data, and revises it, perhaps by modifying the form of an equation. This loop repeats until the model replicates the data accurately enough. Several such systems have appeared in the past two years.<sup>1</sup> The details vary, but all use an LLM to design the model itself. Until recently, this was thought to be something only humans could do.
+AI 系统现在可以协助、甚至接管这一步。给定一些数据和对系统的自然语言描述，基于 LLM 的智能体写出一个或一组候选模型的代码；然后运行模型、约束参数、把输出与真实数据比较，再修改它——也许是改方程的形式。这个循环反复进行，直到模型足够准确地复现数据。过去两年出现了好几个这样的系统。<sup>1</sup> 细节各有不同，但都用 LLM 来设计模型本身。直到不久前，这还被认为只有人类才做得到。
 
-But the fact that a model replicates data doesn’t mean that it provides insight. As with the restaurant bill, or the Hodgkin-Huxley parameters, many different combinations of parameters within a single model can provide the same output. The same is true one level up, for the model itself: many different *models*, with differently shaped equations, can explain the same data equally well. Run an agent twice on the same data, and it might return two different, and equally good, models. An agent that returns only one of them is hiding the rest, just as a single best-fit set of numbers does.
+但模型复现数据，不等于它带来洞见。和餐厅账单、Hodgkin-Huxley 参数一样，单一模型内许多不同的参数组合能给出相同输出。再往上一层，模型本身也是如此：许多形状各异的方程所构成的*模型*，都能同样好地解释同一批数据。在同一批数据上跑智能体两次，它可能返回两个不同却同样好的模型。只返回其中一个的智能体，就把其余的藏了起来，正如一组最佳拟合数字所做的那样。
 
-![Building models by searching the space of all models. Left: Each dot is a possible variant of the Hodgkin-Huxley model; a darker background indicates models that are more likely. We keep both likely and unlikely models, as all models can carry insight. Right: Simulations of models built by AI systems from each cluster, and each cluster’s share of all models.](../../media/c3f69e7a52b7.webp)
+![在所有模型的空间里搜索来构建模型。左：每个点是 Hodgkin-Huxley 模型的一种可能变体；背景越深表示模型越可能。我们保留可能性高与低的模型，因为所有模型都可能带来洞见。右：AI 系统从各簇构建出的模型的模拟结果，以及各簇在全部模型中的占比。](../../media/c3f69e7a52b7.webp)
 
-*Figure 2：Building models by searching the space of all models. Left: Each dot is a possible variant of the Hodgkin-Huxley model; a darker background indicates models that are more likely. We keep both likely and unlikely models, as all models can carry insight. Right: Simulations of models built by AI systems from each cluster, and each cluster’s share of all models.*
+*Figure 2：在所有模型的空间里搜索来构建模型。左：每个点是 Hodgkin-Huxley 模型的一种可能变体；背景越深表示模型越可能。我们保留可能性高与低的模型，因为所有模型都可能带来洞见。右：AI 系统从各簇构建出的模型的模拟结果，以及各簇在全部模型中的占比。*
 
-So it is better to treat building a model the same way we treat constraining one: you ask for the whole range of models that could plausibly explain the data.<sup>2</sup> The AI system proposes many candidates. Each is then weighted by how much it is supported by the data, and the ones that need a lot of flexibility to fit are given less credit than those that fit naturally. The weak candidates drop out, and the AI system proposes new variations on the stronger ones.
+所以更好的办法是，像对待约束一样对待构建：要求给出全部可能合理解释数据的模型范围。<sup>2</sup> AI 系统提出许多候选；每个候选按数据支持程度加权，那些需要很大灵活性才拟合得上的，比自然拟合的得分更低。弱候选被淘汰，AI 系统再围绕较强者提出新变体。
 
-AI agents can thus provide a distribution of plausible models, rather than a single best fit, and that distribution tells you things a single model can’t. If every surviving model shares a feature, the data likely favors it. If the survivors disagree, that shows where the evidence is thin, and points researchers in the direction of the next experiment.
+于是 AI 智能体能给出一整套合理模型的分布，而非单一最佳拟合；这个分布能告诉你单个模型告诉不了的事：如果所有幸存模型都共享某个特征，数据很可能支持它；如果幸存者意见不一，就说明证据薄弱之处，并为研究者指出下一次实验的方向。
 
-We shouldn’t get too far ahead of ourselves. So far, these systems have mostly been tested on rediscovering models that scientists already know. Evidence that they work on problems with *no* known answer is sparse. Still, [newer LLMs perform better at research tasks](https://www.terminal-bench-science.ai) than older ones, and we expect these systems to keep improving.
+我们不该过于超前。到目前为止，这些系统大多只在「重新发现科学家已知模型」上接受过检验；证明它们能处理*没有*已知答案的问题，证据还很少。不过，[更新的 LLM 在研究任务上表现优于旧模型](https://www.terminal-bench-science.ai)，我们预期这些系统会持续改进。
 
-## Lost in translation, or how to interpret models
+## 翻译中的丢失，或如何解释模型
 
-Once a model has been built and constrained, it still has to be interpreted. What does it tell us about the real system being studied? Hodgkin and Huxley’s four-particle hypothesis came about because equations involving the fourth power are what you would expect if four separate things all had to happen before a gate could open. So they suggested that this might be what was happening inside the membrane. As we saw above, they turned out to be largely right.
+模型构建并约束好之后，仍须被解释：它对我们研究的真实系统说了什么？Hodgkin 与 Huxley 的「四粒子」假说，来自这样一个认识：如果四件独立的事都必须在门打开前发生，你预期得到的就会是含四次方的方程。于是他们提出，膜内发生的也许正是这样。如上文所见，他们大体是对的。
 
-That interpretation only carried weight because of what they had ruled out. If a simpler model had worked just as well, there would have been no reason to think the gate had several moving parts. It was the failure of the alternatives that allowed them to make that claim. There was some uncertainty about the exact number: Hodgkin and Huxley noted that a third or fourth power was needed and settled on four. [They wrote](https://pmc.ncbi.nlm.nih.gov/articles/PMC1392413/) that higher powers might even have fit slightly better, but that the potential “improvement was not considered to be worth the additional complication.”
+那一解释之所以有分量，全因为他们排除了什么。如果更简单的模型同样管用，就没有理由认为门有多个可动部件；正是替代方案的失败，让他们能作出这一论断。具体数目仍有不确定性：Hodgkin 与 Huxley 指出需要三次或四次方，最终定为四。[他们写道](https://pmc.ncbi.nlm.nih.gov/articles/PMC1392413/)，更高的幂或许甚至拟合得略好，但潜在的「改进不值得额外的复杂化」。
 
-The equations also let Hodgkin and Huxley reason out several other implications. For instance, the equations explained why nerve cells have a voltage threshold below which they don’t fire and above which they do, and why nerve pulses all have the same shape. They also predicted that a current rising slowly enough would never make the cell fire. Philosophers of science [call a theory “intelligible”](https://academic.oup.com/book/36363) if it lets you work out its consequences without having to run it. That test works for a model with a handful of variables, like Hodgkin-Huxley. For a larger model with perhaps thousands of variables, the equivalent might be whether we can boil it down to a few crucial mechanistic ideas that are enough to rebuild it. The larger the model, the harder that becomes.
+方程也让 Hodgkin 与 Huxley 推出若干别的含义。例如，方程解释了神经细胞为何存在一个电压阈值：低于它不放电、高于它放电；也解释了神经脉冲为何形状总是一致。它们还预言，上升足够缓慢的电流永远不会让细胞放电。科学哲学家[把一个理论称为「可理解的」](https://academic.oup.com/book/36363)，若你能无须运行它就推出其后果。对只有少数几个变量的模型（如 Hodgkin-Huxley），这道检验成立；对也许有数千个变量的更大模型，等价的检验可能是能否把它压缩成足以重建它的几条关键机制性想法。模型越大，这越难。
 
-Of the three steps, interpretation is the hardest to hand over to AI. The goal is harder to pin down: we can measure how well a model fits the data, but not whether it leads to a better understanding of the system, and it’s not clear how to tell an AI system to make “understanding” its objective. [One proposal](https://link.springer.com/article/10.1007/s11023-024-09657-1) is to judge an AI system’s understanding by seeing how well it predicts what a system does when you disturb that system. Another is to sidestep the question altogether, and instead ask whether the agent’s outputs [help human scientists better understand the problem](http://nature.com/articles/s42254-022-00518-3). One example is an AI system for [designing quantum experiments](http://nature.com/articles/s42256-025-01153-0). Rather than providing a single setup, it was trained to write a short program that generates the setups for a whole family of related experiments. A physicist can then read the underlying design principle straight off the program instead of reverse-engineering it from one experimental setup.
+三步之中，解释最难交给 AI。目标更难界定：我们能测量模型拟合数据有多好，却测不出它是否带来对系统更好的理解，而且也不清楚该如何告诉 AI 系统把「理解」当成目标。[一种提议](https://link.springer.com/article/10.1007/s11023-024-09657-1)是，通过看 AI 系统对「扰动系统后系统会做什么」预测得有多好，来评判它的理解。另一种则干脆绕开这个问题，改问智能体的输出是否[帮助人类科学家更好地理解问题](http://nature.com/articles/s42254-022-00518-3)。一个例子是用于[设计量子实验](http://nature.com/articles/s42256-025-01153-0)的 AI 系统：它不提供单一装置方案，而是被训练去写一段短程序，生成一整族相关实验的装置。物理学家于是可以直接从程序里读出底层设计原则，而不必从一套实验装置反推。
 
-In both approaches, having access to a full distribution of suitable models, rather than a single best-fitting one, is crucial for interpretation. A single model cannot tell us which of its parts are actually constrained by the data, so it’s easy to read meaning into parts that are not. In Hodgkin-Huxley, as we’ve seen, the hypothesis about four particles only makes sense if you know that lower powers don’t work as well. A range of models also makes predictions more robust. Say you ask your models what happens when you disturb a system—for instance, by blocking all, or only some, of the sodium gates on the cell membrane. If all the models that fit the data return the same answer, as you would expect when every gate is blocked, then you can be fairly confident in it. If they disagree, as they might when only some gates are blocked, that can provide ideas for the next experiment.
+在这两种路径里，能拿到一整套适用模型（而非单一最佳拟合）对解释都至关重要。单个模型无法告诉我们它的哪些部分真正被数据约束，因此很容易把意义读进并不受约束的部分。在 Hodgkin-Huxley 中如我们所见，「四粒子」假说只有在你知道更低次幂不够好时才有意义。一组模型也让预测更稳健：假设你问这些模型，扰动系统会发生什么——例如阻断细胞膜上全部、或仅部分钠门控。如果所有拟合数据的模型给出同一答案（阻断全部时往往如此），你就能相当有把握；如果它们意见不一（只阻断部分时可能如此），这反而能为下一次实验提供思路。
 
-## Cells and scales
+## 细胞与尺度
 
-Most famous models, including Hodgkin-Huxley, are compact. They consist of a handful of variables and equations, small enough for a human scientist to write down and reason about. That’s no coincidence: they needed to be compact, because people had to build, constrain, and interpret them. Their smallness is also what made them intelligible. But as AI takes over more of the work, the size limit will start to lift. We can begin to model systems that are far too complex to write down by hand, even if we can no longer understand them just by reading the equations.
+多数著名模型（包括 Hodgkin-Huxley）都很紧凑：由少数几个变量与方程组成，小到人类科学家可以写下来并推理。这并非巧合——它们必须紧凑，因为构建、约束、解释都得由人完成。它们的「小」也正是其可理解性所在。但随着 AI 接管越来越多工作，这一尺寸限制会开始松动。我们可以开始建模那些复杂到无法手写下来的系统，哪怕已不能再靠读方程来理解它们。
 
-Brains are an obvious use case. The Hodgkin-Huxley equations describe a single nerve cell. But a fruit fly’s brain contains more than 100,000, and a human brain tens of billions. And it is the interplay between those neurons that gives rise to behavior and thought. For the fruit fly, we now have something that was impossible for previous generations of scientists: a complete wiring diagram of its brain, showing every neuron and how it connects to the others.<sup>3</sup> Researchers have started [building large-scale models on top of it](https://www.nature.com/articles/s41586-024-07939-3), including one that predicts the activity of neurons across the fly’s visual system. That opens up questions nobody could sensibly ask before. How does a whole brain turn its wiring into behavior? How much of an animal’s behavior can be predicted from its wiring alone? And which connections actually matter?
+大脑是显然的用例。Hodgkin-Huxley 方程描述的是单个神经细胞，而果蝇脑有超过 10 万个神经元，人脑则有数百亿；正是这些神经元之间的相互作用产生了行为与思想。对果蝇，我们如今拥有了前几代科学家不可能拿到的东西：一张完整的大脑接线图，标出每个神经元及其与他人的连接。<sup>3</sup> 研究者已开始[在此之上构建大规模模型](https://www.nature.com/articles/s41586-024-07939-3)，其中一个能预测果蝇视觉系统各神经元的活动。
 
-But at these scales it will not be possible to find a single correct model. Indeed, in most cases there is no such thing. As the statistician [George Box wrote](https://www.sciencedirect.com/science/chapter/edited-volume/abs/pii/B9780124381506500182?via%3Dihub), “All models are wrong but some are useful.” The data will always be compatible with many models. The question will no longer be which model is the right one, but which properties all data-compatible models share, and which predictions can be derived from them. The most useful experiments will be those that rule out the greatest number of remaining models, even if they are not always the ones a human scientist finds the most interesting.
+但在这些尺度上，不可能找到唯一正确的模型；事实上多数情况下根本不存在这样的东西。正如统计学家 [George Box 所写](https://www.sciencedirect.com/science/chapter/edited-volume/abs/pii/B9780124381506500182?via%3Dihub)：「所有模型都是错的，但有些有用。」数据永远与许多模型相容。问题不再是正确的模型是哪一个，而是所有与数据相容的模型共享哪些性质、以及能从中推出哪些预测。最有用的实验，将是那些能排除掉最多剩余模型的实验，哪怕它们未必总是人类科学家觉得最有趣的。
 
-![Scaling from one neuron to a whole brain. The fruit fly brain, drawn from its wiring diagram with 1, 10, and 255 neurons, and with 124,635 cells displayed. Rendered from the [male CNS connectome)(https://www.janelia.org/project-team/flyem/male-cns-connectome) (HHMI Janelia, University of Cambridge, MRC LMB, and Google Research), CC BY 4.0.](../../media/d2913f91b6c8.webp)
+![从单个神经元扩展到整个大脑。按接线图绘制的果蝇脑，分别显示 1、10、255 个神经元，以及完整的 124,635 个细胞。渲染自[雄性中枢神经系统连接组)(https://www.janelia.org/project-team/flyem/male-cns-connectome)（HHMI Janelia、剑桥大学、MRC LMB 与 Google Research），CC BY 4.0。](../../media/d2913f91b6c8.webp)
 
-*Figure 3：Scaling from one neuron to a whole brain. The fruit fly brain, drawn from its wiring diagram with 1, 10, and 255 neurons, and with 124,635 cells displayed. Rendered from the [male CNS connectome](https://www.janelia.org/project-team/flyem/male-cns-connectome) (HHMI Janelia, University of Cambridge, MRC LMB, and Google Research), CC BY 4.0.*
+*Figure 3：从单个神经元扩展到整个大脑。按接线图绘制的果蝇脑，分别显示 1、10、255 个神经元，以及完整的 124,635 个细胞。渲染自[雄性中枢神经系统连接组](https://www.janelia.org/project-team/flyem/male-cns-connectome)（HHMI Janelia、剑桥大学、MRC LMB 与 Google Research），CC BY 4.0。*
 
-This isn’t unique to neuroscience. Climate scientists already work like this: they build many gigantic numerical simulations, each based on slightly different assumptions, and report their projections as the spread across all of them. Particle physicists at the Large Hadron Collider work in a similar spirit: when they look for a new particle, they don’t just declare whether a particular theory worked or not; they produce a map of which versions of the theory are ruled out by the data and which remain open.
+这并非神经科学独有。气候科学家早已这样做：构建许多巨型数值模拟，各自基于略有不同的假设，再把预测以所有模拟的离散范围报告出来。大型强子对撞机的粒子物理学家也秉持类似精神：寻找新粒子时，他们不只是宣布某个理论成立与否，而是给出一张「哪些理论版本被数据排除、哪些仍开放」的地图。
 
-The painstaking work Hodgkin and Huxley did—building the model, fitting each curve by eye, trying the powers that didn’t fit, and, in Huxley’s case, spending three weeks hand-cranking the mechanical calculator—is not something we want to go back to. But it was not wasted. Much of the insight that a model provides comes from the process of creating it; Hodgkin and Huxley understood what the model was telling them because they had built it themselves, and they knew what hadn’t worked. This understanding let them formulate their interpretation of gating variables—part of the discovery that ultimately earned them the Nobel Prize.
+Hodgkin 与 Huxley 所做的细致苦工——构建模型、靠眼睛拟合每条曲线、试过那些拟合不上的幂次、以及 Huxley 花三周手摇机械计算器——并不是我们想回去重过一遍的日子。但它没有白费：模型提供的洞见，很大一部分来自创造它的过程。Hodgkin 与 Huxley 之所以懂得模型在告诉他们什么，是因为他们亲手造了它，也知道什么没管用。正是这份理解，让他们提出对门控变量的解释——那是最终为他们赢得诺贝尔奖的发现的一部分。
 
-An AI system could now plausibly do much of the same work in an afternoon. But to offer understanding, it needs to deliver what the two scientists’ slow work produced: not just the model that fits, but an account of which parts are pinned down by the data, which are still open, which alternatives failed along the way, and what new puzzles were uncovered in the process. A scientific model may provide an answer, but it is the process of constructing it that provides the insight.
+AI 系统如今大可在一个下午完成其中许多工作。但要提供理解，它得交付两位科学家慢工所产出的东西：不只是拟合的那个模型，还要说明哪些部分被数据钉死、哪些仍然开放、哪些替代方案沿途失败、以及过程中揭示了什么新谜题。科学模型可以给出一个答案，而提供洞见的，是构造它的过程。
 ---
 
 ## 注释
 
-<sup>1</sup> See [Romera-Paredes et al., 2024](https://www.nature.com/articles/s41586-023-06924-6); [Shojaee et al., 2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/28df8e730c054c5331855fd4d5403ba9-Abstract-Conference.html); [Ma et al., 2024](https://proceedings.mlr.press/v235/ma24m.html); [Novikov et al., 2025](https://arxiv.org/abs/2506.13131); [Xia et al., 2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/7a9d48d13056b6b6a7f5bce1c3ba8f2d-Abstract-Conference.html); and [Ziaei Bideh and Gryak, 2026](https://dl.acm.org/doi/10.1145/3795095.3805067), for example.
+<sup>1</sup> 例如参见 [Romera-Paredes 等，2024](https://www.nature.com/articles/s41586-023-06924-6)；[Shojaee 等，2025](https://proceedings.iclr.cc/paper_files/paper/2025/hash/28df8e730c054c5331855fd4d5403ba9-Abstract-Conference.html)；[Ma 等，2024](https://proceedings.mlr.press/v235/ma24m.html)；[Novikov 等，2025](https://arxiv.org/abs/2506.13131)；[Xia 等，2026](https://proceedings.iclr.cc/paper_files/paper/2026/hash/7a9d48d13056b6b6a7f5bce1c3ba8f2d-Abstract-Conference.html)；以及 [Ziaei Bideh 与 Gryak，2026](https://dl.acm.org/doi/10.1145/3795095.3805067)。
 
-<sup>2</sup> See [Wahl et al., 2026](https://proceedings.mlr.press/v306/wahl26a.html); [Mishra-Sharma, 2026](https://arxiv.org/abs/2607.17540); and [Murphy, 2026](https://arxiv.org/abs/2608.09696).
+<sup>2</sup> 参见 [Wahl 等，2026](https://proceedings.mlr.press/v306/wahl26a.html)；[Mishra-Sharma，2026](https://arxiv.org/abs/2607.17540)；以及 [Murphy，2026](https://arxiv.org/abs/2608.09696)。
 
-<sup>3</sup> See [Dorkenwald et al., 2024](https://www.nature.com/articles/s41586-024-07558-y); [Schlegel et al., 2024](https://www.nature.com/articles/s41586-024-07686-5); and [Azevedo et al., 2024](https://www.nature.com/articles/s41586-024-07389-x).
+<sup>3</sup> 参见 [Dorkenwald 等，2024](https://www.nature.com/articles/s41586-024-07558-y)；[Schlegel 等，2024](https://www.nature.com/articles/s41586-024-07686-5)；以及 [Azevedo 等，2024](https://www.nature.com/articles/s41586-024-07389-x)。
 ---
 
 ## 致谢
 
-We thank Xander Balwit, Tom Chivers, and Siddharth Mishra-Sharma for review and editorial guidance.
+感谢 Xander Balwit、Tom Chivers 与 Siddharth Mishra-Sharma 的审阅与编辑指导。

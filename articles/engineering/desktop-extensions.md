@@ -347,4 +347,4 @@ We can't wait to see what you build. The same creativity that brought us thousan
 
 > **Looking to learn more?**
 > Master API development, Model Context Protocol, and Claude Code with courses on Anthropic Academy. Earn certificates upon completion.
-> [Explore courses](https://anthropic.skilljar.com/)
+> [探索课程](https://anthropic.skilljar.com/)

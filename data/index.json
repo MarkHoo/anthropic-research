@@ -466,7 +466,7 @@
  {
   "key": "research_anthropic_economic_index_insights_from_claude_sonnet_3_7",
   "slug": "anthropic-economic-index-insights-from-claude-sonnet-3-7",
-  "title": "Anthropic Economic Index: Insights from Claude 3.7 Sonnet",
+  "title": "Anthropic 经济指数：来自 Claude 3.7 Sonnet 的洞见",
   "summary": "",
   "title_en": "Anthropic Economic Index: Insights from Claude 3.7 Sonnet",
   "summary_en": "",
@@ -479,8 +479,8 @@
   "md": "articles/economics/anthropic-economic-index-insights-from-claude-sonnet-3-7.md",
   "md_en": "articles_en/economics/anthropic-economic-index-insights-from-claude-sonnet-3-7.md",
   "hero": null,
-  "readingTime": 38,
-  "words": 19064,
+  "readingTime": 13,
+  "words": 6425,
   "readingTime_en": 13,
   "words_en": 2796
  },
@@ -1741,7 +1741,7 @@
   "md_en": "articles_en/engineering/desktop-extensions.md",
   "hero": null,
   "readingTime": 27,
-  "words": 13359,
+  "words": 13348,
   "readingTime_en": 8,
   "words_en": 1804
  },
@@ -3366,7 +3366,7 @@
  {
   "key": "research_multi_agent_research_system",
   "slug": "multi-agent-research-system",
-  "title": "How we built our multi-agent research system",
+  "title": "我们如何构建多智能体研究系统",
   "summary": "",
   "title_en": "How we built our multi-agent research system",
   "summary_en": "",
@@ -3379,8 +3379,8 @@
   "md": "articles/engineering/multi-agent-research-system.md",
   "md_en": "articles_en/engineering/multi-agent-research-system.md",
   "hero": null,
-  "readingTime": 57,
-  "words": 28288,
+  "readingTime": 18,
+  "words": 9242,
   "readingTime_en": 18,
   "words_en": 3996
  },
@@ -4417,8 +4417,8 @@
  {
   "key": "research_teaching_ai_to_build_scientific_models",
   "slug": "teaching-ai-to-build-scientific-models",
-  "title": "Teaching AI to build scientific models",
-  "summary": "In this guest post, Jakob Macke, Daniel Gedon, and Stefan Wahl discuss how AI is starting to change the scientific modeling process, from construction to interpretation.",
+  "title": "教 AI 构建科学模型",
+  "summary": "在这篇客座文章中，Jakob Macke、Daniel Gedon 与 Stefan Wahl 讨论 AI 如何开始改变科学建模过程——从构建到解释。",
   "title_en": "Teaching AI to build scientific models",
   "summary_en": "In this guest post, Jakob Macke, Daniel Gedon, and Stefan Wahl discuss how AI is starting to change the scientific modeling process, from construction to interpretation.",
   "categories": [
@@ -4430,8 +4430,8 @@
   "md": "articles/science/teaching-ai-to-build-scientific-models.md",
   "md_en": "articles_en/science/teaching-ai-to-build-scientific-models.md",
   "hero": null,
-  "readingTime": 46,
-  "words": 23176,
+  "readingTime": 16,
+  "words": 8237,
   "readingTime_en": 16,
   "words_en": 3600
  },

@@ -1,5 +1,5 @@
 ---
-title: "Anthropic Economic Index: Insights from Claude 3.7 Sonnet"
+title: "Anthropic 经济指数：来自 Claude 3.7 Sonnet 的洞见"
 lang: zh
 source: "https://www.anthropic.com/research/anthropic-economic-index-insights-from-claude-sonnet-3-7"
 published: 2025-03-27
@@ -8,132 +8,132 @@ categories: ["economics"]
 tags: ["Economic Index", "How people use AI", "Labor market", "Claude Sonnet", "Reasoning"]
 ---
 
-# Anthropic Economic Index: Insights from Claude 3.7 Sonnet
+# Anthropic 经济指数：来自 Claude 3.7 Sonnet 的洞见
 
 > 发布时间：2025-03-27 ｜ 分类：经济学
 
 > 原文：[https://www.anthropic.com/research/anthropic-economic-index-insights-from-claude-sonnet-3-7](https://www.anthropic.com/research/anthropic-economic-index-insights-from-claude-sonnet-3-7)
 
-Last month, we launched the [Anthropic Economic Index](https://www.anthropic.com/economic-index)—a new initiative where we’re regularly releasing data and research aimed at understanding AI's effects on labor markets and the economy over time.
+上个月我们启动了 [Anthropic 经济指数](https://www.anthropic.com/economic-index)——一项新计划，定期发布数据与研究，旨在理解 AI 随时间对劳动力市场与经济的影响。
 
-Today, we’re releasing our second research report from the Index, covering usage data on Claude.ai following the launch of [Claude 3.7 Sonnet](https://www.anthropic.com/news/claude-3-7-sonnet)—our newest and most capable model with strengths in agentic coding and a new “extended thinking” mode.
+今天，我们发布该指数的第二份研究报告，覆盖 [Claude 3.7 Sonnet](https://www.anthropic.com/news/claude-3-7-sonnet) 发布后 Claude.ai 的使用数据——这是我们最新、能力最强的模型，长于智能体编码，并带有新的「扩展思考」模式。
 
-Briefly, our latest results are the following:
+简要地说，最新结果如下：
 
-- Since the launch of Claude 3.7 Sonnet, we’ve observed a rise in the share of usage for coding, as well as educational, science, and healthcare applications;
-- People use Claude 3.7 Sonnet’s new “extended thinking” mode predominantly for technical tasks, including those associated with occupations like computer science researchers, software developers, multimedia animators, and video game designers;
-- We're releasing data on augmentation / automation breakdowns on a task- and occupation-level. For example, tasks associated with copywriters and editors show the highest amount of *task iteration*, where the human and model co-write something together. By contrast, tasks associated with translators and interpreters show among the highest amounts of *directive* behavior—where the model completes the task with minimal human involvement.
+- 自 Claude 3.7 Sonnet 发布以来，我们观察到编码以及教育、科学、医疗类应用的用量占比上升；
+- 人们把 Claude 3.7 Sonnet 新的「扩展思考」模式主要用于技术任务，包括与计算机科学研究员、软件开发者、多媒体动画师、电子游戏设计师等职业相关的任务；
+- 我们还按任务与职业层级发布增强/自动化的拆分数据。例如，与文案撰稿人和编辑相关的任务中*任务迭代*占比最高——人与模型共同写作；相比之下，与笔译和口译人员相关的任务中*指令式*行为占比位居前列——模型在极少人工参与下完成任务。
 
-In addition, we’re releasing a first-of-its-kind bottom-up taxonomy of usage on Claude.ai. This new dataset covers 630 granular categories ranging from “Help resolve household plumbing, water, and maintenance issues” to “Provide guidance on battery technologies and charging systems.” We hope this bottom-up taxonomy will be useful for researchers, and reveal use-cases that might be missed by top-down approaches which map usage onto a list of predefined tasks.
+此外，我们发布首个自下而上的 Claude.ai 使用分类体系。这个新数据集涵盖 630 个细粒度类别，从「帮助解决家庭管道、用水与维护问题」到「就电池技术与充电系统提供指导」。我们希望这种自下而上的分类体系对研究者有用，并揭示出自上而下方法（把使用映射到预定义任务清单）可能漏掉的用例。
 
-The datasets for these analyses are [freely available to download](https://huggingface.co/datasets/Anthropic/EconomicIndex/).
+这些分析所用的数据集[可免费下载](https://huggingface.co/datasets/Anthropic/EconomicIndex/)。
 
-Read on for more details on our findings.
+继续阅读以了解发现详情。
 
-## What’s changed since the launch of Claude 3.7 Sonnet?
+## Claude 3.7 Sonnet 发布后有什么变化？
 
-Last month, we introduced Claude 3.7 Sonnet, our most capable model yet with an “extended thinking mode”. We reran our [previous analysis](https://www.anthropic.com/news/the-anthropic-economic-index) on data from the 11 days following the launch, covering 1 million anonymized Claude.ai Free and Pro conversations. The vast majority of the data we analyzed was from Claude 3.7 Sonnet, as it is set as the default on Claude.ai and our mobile app.
+上个月我们推出 Claude 3.7 Sonnet，迄今能力最强、带「扩展思考模式」的模型。我们用发布后 11 天的数据重跑了[此前的分析](https://www.anthropic.com/news/the-anthropic-economic-index)，覆盖 100 万条匿名化的 Claude.ai Free 与 Pro 对话。所分析数据绝大多数来自 Claude 3.7 Sonnet，因为它在 Claude.ai 与我们的移动应用中被设为默认。
 
-As a reminder, our privacy-preserving analysis tool, [Clio](https://www.anthropic.com/research/clio), maps each conversation to one of 17,000 tasks in the U.S. Department of Labor’s O*NET database. We then look at the overall patterns in the occupations and high-level occupational categories associated with those tasks.
+提醒一下，我们的隐私保护分析工具 [Clio](https://www.anthropic.com/research/clio) 会把每条对话映射到美国劳工部 O*NET 数据库中 17,000 项任务之一。随后我们考察与这些任务相关的职业及高层职业类别中的整体模式。
 
-When looking at the breakdown of these 1 million conversations, we see that the proportion of usage in several occupational categories has increased modestly, including coding, education and the sciences. While this increase in coding usage was expected due to Claude 3.7 Sonnet’s improved scores on coding benchmarks, the increase in these other categories could reflect either ongoing diffusion of AI throughout the economy, novel applications of coding to those domains, or unexpected capability improvements in the model.
+看这 100 万条对话的拆分时，我们发现若干职业类别的使用占比略有上升，包括编码、教育与科学。编码用量上升在意料之中，因为 Claude 3.7 Sonnet 在编码基准上分数提升；其他类别的上升则可能反映 AI 在整个经济中的持续扩散、编码在这些领域的新应用，或模型出现了意料之外的能力提升。
 
-![In the two months since our original data sample, we’ve seen an increase in the share of usage for coding, education, and the sciences. Graph shows share of Claude.ai Free and Pro traffic across top-level occupational categories in O*NET. Grey shows the distribution from our first report covering data from Dec ‘25 - Jan ‘25. Colored bars show an increase (green) and decrease (blue) in the share of usage for our new data from Feb ‘25 - March ‘25. Note that the graph shows the share of usage rather than absolute usage. See Appendix for chart showing change across the full list of occupational categories.](../../media/d02c87281a32.webp)
+![自最初的数据样本以来的两个月里，我们观察到编码、教育与科学的用量占比上升。图中显示 O*NET 顶层职业类别在 Claude.ai Free 与 Pro 流量中的份额；灰色为第一份报告（覆盖 12 月–1 月数据）的分布，彩色柱显示新数据（2 月–3 月）中用量份额的上升（绿色）与下降（蓝色）。注意图中是用量份额而非绝对用量。完整职业类别的变化图见附录。](../../media/d02c87281a32.webp)
 
-*In the two months since our original data sample, we’ve seen an increase in the share of usage for coding, education, and the sciences. Graph shows share of Claude.ai Free and Pro traffic across top-level occupational categories in O*NET. Grey shows the distribution from our first report covering data from Dec ‘25 - Jan ‘25. Colored bars show an increase (green) and decrease (blue) in the share of usage for our new data from Feb ‘25 - March ‘25. Note that the graph shows the share of usage rather than absolute usage. See Appendix for chart showing change across the full list of occupational categories.*
+*自最初的数据样本以来的两个月里，我们观察到编码、教育与科学的用量占比上升。图中显示 O*NET 顶层职业类别在 Claude.ai Free 与 Pro 流量中的份额；灰色为第一份报告（覆盖 12 月–1 月数据）的分布，彩色柱显示新数据（2 月–3 月）中用量份额的上升（绿色）与下降（蓝色）。注意图中是用量份额而非绝对用量。完整职业类别的变化图见附录。*
 
-## How are people using extended thinking mode?
+## 人们如何使用扩展思考模式？
 
-Claude 3.7 Sonnet features a new “extended thinking” mode which, when activated by the user, enables the model to think for longer when answering more complex questions.
+Claude 3.7 Sonnet 有新的「扩展思考」模式：由用户开启后，模型在回答较复杂问题时可以思考更久。
 
-Our analysis reveals that Claude 3.7 Sonnet's extended thinking mode is predominantly used in technical and creative problem-solving contexts. Tasks associated with computer and information research scientists lead with almost 10% using extended thinking, followed by software developers at around 8%. Tasks associated with digital creative roles like multimedia artists (~7%) and video game designers (~6%) also show substantial usage.
+分析显示，Claude 3.7 Sonnet 的扩展思考模式主要用于技术与创造性解题情境。与计算机和信息研究科学家相关的任务以近 10% 使用扩展思考居首，其次是软件开发者约 8%；与多媒体艺术家（约 7%）、电子游戏设计师（约 6%）等数字创意角色相关的任务也有可观用量。
 
-While these early usage patterns reveal insights about when people choose to use extended thinking mode, many important questions remain about this new model capability. To enable further research in this space, we’re releasing a new dataset that maps each O*NET task to its associated thinking mode fraction. This dataset is available on our [Hugging Face page](https://huggingface.co/datasets/Anthropic/EconomicIndex/).
+这些早期使用模式揭示了人们何时选择开启扩展思考模式，但关于这一新模型能力，仍有许多重要问题悬而未决。为便于该方向后续研究，我们发布一个新数据集，把每项 O*NET 任务映射到其对应的思考模式使用比例。数据集见我们的 [Hugging Face 页面](https://huggingface.co/datasets/Anthropic/EconomicIndex/)。
 
-![What tasks see the highest associated usage of extended thinking mode? Graph shows the O*NET occupations with highest usage of thinking mode in their associated tasks. Occupations shown are limited to those with at least 0.5% representation in the data.](../../media/4c42c431eeb2.webp)
+![哪些任务的扩展思考模式使用比例最高？图中显示相关任务中思考模式使用率最高的 O*NET 职业；仅展示在数据中占比至少 0.5% 的职业。](../../media/4c42c431eeb2.webp)
 
-*What tasks see the highest associated usage of extended thinking mode? Graph shows the O*NET occupations with highest usage of thinking mode in their associated tasks. Occupations shown are limited to those with at least 0.5% representation in the data.*
+*哪些任务的扩展思考模式使用比例最高？图中显示相关任务中思考模式使用率最高的 O*NET 职业；仅展示在数据中占比至少 0.5% 的职业。*
 
-## How does augmentation vs. automation vary by task and occupation?
+## 增强与自动化如何随任务和职业变化？
 
-In our last report, we analyzed how AI usage varied between *augmentative* uses, like learning or iterating on an output, and *automative* uses, like asking the model to directly complete a task or debug errors. Our analysis shows the balance of augmentation and automation is essentially unchanged in our new data, with augmentation still comprising 57% of usage. However, we did see some change in *types* of automation and augmentation uses—for example, we saw *learning* interactions, where the user asks Claude for information or explanation about different topics, rise from ~23% to ~28%.
+在上一份报告中，我们分析了 AI 使用在*增强型*用途（如学习或反复打磨某个输出）与*自动化型*用途（如让模型直接完成任务或调试报错）之间如何分布。分析显示，新数据里增强与自动化的平衡基本未变，增强仍占用量的 57%。不过自动化与增强的*类型*确有变化——例如，用户向 Claude 询问不同主题的信息或解释的*学习*型交互，从约 23% 升到约 28%。
 
-![The balance of augmentation and automation has stayed relatively constant in the two months between our data samples (V1 and V2), though the share of Learning conversations has grown appreciably.](../../media/495287319a1a.webp)
+![两份数据样本（V1 与 V2）之间的两个月里，增强与自动化的平衡相对稳定，但「学习」类对话的份额明显增长。](../../media/495287319a1a.webp)
 
-*The balance of augmentation and automation has stayed relatively constant in the two months between our data samples (V1 and V2), though the share of Learning conversations has grown appreciably.*
+*两份数据样本（V1 与 V2）之间的两个月里，增强与自动化的平衡相对稳定，但「学习」类对话的份额明显增长。*
 
-We received a number of requests via our [researcher input form](https://docs.google.com/forms/d/e/1FAIpQLSfDEdY-mT5lcXPaDSv-0Ci1rSXGlbIJierxkUbNB7_07-kddw/viewform) to release automation and augmentation data at the level of tasks and occupations. We do just that in this report, providing this data on our [Hugging Face page](https://huggingface.co/datasets/Anthropic/EconomicIndex/).
+我们收到不少通过[研究者意见表](https://docs.google.com/forms/d/e/1FAIpQLSfDEdY-mT5lcXPaDSv-0Ci1rSXGlbIJierxkUbNB7_07-kddw/viewform)提出的请求，希望发布任务与职业层级的自动化、增强数据。本报告正是照此办理，数据放在我们的 [Hugging Face 页面](https://huggingface.co/datasets/Anthropic/EconomicIndex/)。
 
-When splitting the data by high-level occupational categories, we find some categories are highly augmentative; for example, Community and Social Service tasks, which includes education and guidance counseling, approach 75% augmentation. At the other end of the extreme, tasks associated with production or computer and mathematical occupations, we see the balance skew closer to 50-50%. We don’t see any occupational categories where automation dominates.
+按高层职业类别拆分数据时，我们发现有些类别高度偏增强；例如包含教育与升学咨询的「社区与社会服务」类任务接近 75% 增强。另一个极端是，与生产或计算机与数学职业相关的任务，平衡更接近五五开。我们没看到任何一个职业类别中自动化占主导。
 
-![Proportion of different interaction modes across high-level occupational categories. Occupational categories shown are limited to those with at least 0.5% representation in the data.](../../media/6eabfe8e27ec.webp)
+![各高层职业类别中不同交互模式的比例；仅展示在数据中占比至少 0.5% 的职业类别。](../../media/6eabfe8e27ec.webp)
 
-*Proportion of different interaction modes across high-level occupational categories. Occupational categories shown are limited to those with at least 0.5% representation in the data.*
+*各高层职业类别中不同交互模式的比例；仅展示在数据中占比至少 0.5% 的职业类别。*
 
-Getting more granular, we can also look at specific occupations within these occupational categories, as well as tasks associated with that occupation. For example, tasks associated with copywriters and editors show the highest amount of *task iteration*, where the user iterates on various writing and editing tasks with the model. By contrast, tasks associated with Translators and Interpreters show among the highest amounts of *directive* behavior—where the model is used for translating documents with minimal human involvement. Note that the O*NET descriptions may not be optimally representative of what Claude is being used for—for example, while we see usage in the occupation “fine artists, including painters, sculptors, and illustrators,” Claude is probably used far more for creating digital art than for painting or sculpture.
+再往细看，还可以考察这些职业类别内的具体职业，以及与该职业相关的任务。例如，与文案撰稿人和编辑相关的任务中*任务迭代*最多，即用户与模型在各类写作、编辑任务上反复迭代；相比之下，与笔译和口译人员相关的任务中*指令式*行为位居前列，即模型被用于在极少人工参与下翻译文档。注意 O*NET 的描述未必能最佳地代表 Claude 的实际用途——例如，我们看到「美术家，包括画家、雕塑家与插画家」这一职业有使用量，但 Claude 大概更多用于创作数字艺术，而非绘画或雕塑。
 
 ![](../../media/bf1288c89a13.webp)
 
-![Top occupations by interaction type. For each of the five interaction categories (Learning, Task Iteration, Validation, Directive, and Feedback Loop), we plot the occupations with the highest usage proportion within that category. For example, librarians show the highest proportion of learning interactions at ~56%, while copy writers lead in Task Iteration at ~58%. Each panel includes the O*NET task within the occupation that contributed most strongly to that interaction pattern; this is based on both how frequently the task occurs and how often that interaction mode is used within the task. Figures for the other learning modes are shown in the Appendix. Note that the O*NET descriptions may not be optimally representative of what Claude is being used for—for example, while we see usage in the occupation “fine artists, including painters, sculptors, and illustrators,” usage on Claude.ai probably tilts more towards digital art than sculpture. Only occupations with at least 0.5% representation in the overall dataset are shown.](../../media/f388b8408c1f.webp)
+![按交互类型排列的头部职业。对五种交互类别（学习、任务迭代、验证、指令式、反馈循环）中的每一种，我们画出该类别内使用比例最高的职业。例如，图书馆员的学习型交互占比最高（约 56%），文案撰稿人在任务迭代上领先（约 58%）。每个面板还包含该职业中对这一交互模式贡献最大的 O*NET 任务；该判断同时基于任务出现频率与该交互模式在此任务内的使用频率。其余学习模式的图见附录。 注意 O*NET 的描述未必能最佳地代表 Claude 的实际用途——例如，我们看到「美术家，包括画家、雕塑家与插画家」这一职业有使用量，但 Claude.ai 上的使用大概更偏向数字艺术而非雕塑。仅展示在整体数据集中占比至少 0.5% 的职业。](../../media/f388b8408c1f.webp)
 
-*Top occupations by interaction type. For each of the five interaction categories (Learning, Task Iteration, Validation, Directive, and Feedback Loop), we plot the occupations with the highest usage proportion within that category. For example, librarians show the highest proportion of learning interactions at ~56%, while copy writers lead in Task Iteration at ~58%. Each panel includes the O*NET task within the occupation that contributed most strongly to that interaction pattern; this is based on both how frequently the task occurs and how often that interaction mode is used within the task. Figures for the other learning modes are shown in the Appendix. Note that the O*NET descriptions may not be optimally representative of what Claude is being used for—for example, while we see usage in the occupation “fine artists, including painters, sculptors, and illustrators,” usage on Claude.ai probably tilts more towards digital art than sculpture. Only occupations with at least 0.5% representation in the overall dataset are shown.*
+*按交互类型排列的头部职业。对五种交互类别（学习、任务迭代、验证、指令式、反馈循环）中的每一种，我们画出该类别内使用比例最高的职业。例如，图书馆员的学习型交互占比最高（约 56%），文案撰稿人在任务迭代上领先（约 58%）。每个面板还包含该职业中对这一交互模式贡献最大的 O*NET 任务；该判断同时基于任务出现频率与该交互模式在此任务内的使用频率。其余学习模式的图见附录。 注意 O*NET 的描述未必能最佳地代表 Claude 的实际用途——例如，我们看到「美术家，包括画家、雕塑家与插画家」这一职业有使用量，但 Claude.ai 上的使用大概更偏向数字艺术而非雕塑。仅展示在整体数据集中占比至少 0.5% 的职业。*
 
-## A bottom-up taxonomy of usage on Claude.ai
+## 自下而上的 Claude.ai 使用分类体系
 
-Our research so far has relied on the O*NET dataset of tasks and occupations, which was created and maintained by the US Department of Labor. While O*NET covers a very large number of tasks, O*NET may not be the best taxonomy to describe the capabilities of general purpose models which can be used for tasks which are not present in O*NET—and thus might be missed by our analysis.
+迄今我们的研究依赖美国劳工部创建并维护的 O*NET 任务与职业数据集。虽然 O*NET 覆盖极多任务，但它未必是描述通用模型能力的最佳分类体系——通用模型可用于 O*NET 中并不存在的任务，因而可能被我们的分析漏掉。
 
-To address this gap, we’re releasing a new bottom-up dataset of user activity patterns on Claude.ai. This dataset was also created with Clio, and uses the same dataset of anonymized conversations used for the above analysis, meaning that it enables comparisons between top-down and bottom-up approaches. It consists of 630 granular clusters, with associated descriptions, prevalence metrics, and automation/augmentation breakdowns, organized into three levels of hierarchy.
+为补上这一缺口，我们发布一份新的、自下而上的 Claude.ai 用户活动模式数据集。它同样由 Clio 生成，使用与上述分析相同的匿名对话数据集，因此可以在自上而下与自下而上两种方法之间作比较。它由 630 个细粒度簇组成，附带描述、普遍度指标与自动化/增强拆分，并按三层层级组织。
 
-While we leave detailed analysis of this dataset to future work, we highlight a few particularly interesting clusters:
+对该数据集的详细分析留待后续工作，这里先点出几个特别有意思的簇：
 
-- Help with water management systems and infrastructure projects
-- Create physics-based simulations with interactive visualization capabilities
-- Help me with font selection, implementation, and troubleshooting
-- Help me create or improve job application materials
-- Provide guidance on battery technologies and charging systems
-- Help with time zone handling in code and databases
+- 协助水管理系统与基础设施项目
+- 创建带交互式可视化能力的物理仿真
+- 帮我进行字体选择、实现与故障排查
+- 帮我创建或改进求职材料
+- 就电池技术与充电系统提供指导
+- 处理代码与数据库中的时区问题
 
 ## 结论
 
-As models continue to advance, so too must our measurement of their economic impacts. In our second report, covering data since the launch of Claude 3.7 Sonnet, we find relatively modest increases in coding, education, and scientific use cases, and no change in the balance of augmentation and automation. We find that Claude’s new extended thinking mode is used with the highest frequency in technical domains and tasks, and identify patterns in automation / augmentation patterns across tasks and occupations. We release datasets for both of these analyses.
+随着模型持续进步，我们对其经济影响的测量也必须同步演进。在第二份报告（覆盖 Claude 3.7 Sonnet 发布以来的数据）中，我们发现编码、教育与科学用例温和上升，增强与自动化的平衡没有变化；Claude 新的扩展思考模式在技术领域与任务中使用频率最高；我们还识别出跨任务与职业的自动化/增强模式。两项分析的数据集均予发布。
 
-In the coming months, we aim to continue tracking these metrics and developing new ones as capabilities improve and models continue to be applied across the economy.
+未来几个月，我们计划持续跟踪这些指标，并随着能力提升、模型在整个经济中的应用铺开而开发新指标。
 
 ## 与我们一同工作
 
-If you’re interested in [working](https://www.anthropic.com/jobs) at Anthropic to research the effects of AI on the labor market, we encourage you to apply for our Societal Impacts Research Scientist and Research Engineer roles, as well as our Economist role.
+如果你有兴趣[加入](https://www.anthropic.com/jobs) Anthropic 研究 AI 对劳动力市场的影响，欢迎申请我们的「社会影响研究科学家」「研究工程师」以及「经济学家」岗位。
 
 ## 附录
 
-We share a few additional results and technical details in this appendix.
+我们在本附录中分享若干补充结果与技术细节。
 
-### Task Curve
+### 任务曲线
 
-We also recompute the “depth of task usage” plot from our original paper. We find generally a very similar curve to our first analysis. If anything we see slightly less area under the curve for the newer model—perhaps owing to an increase in concentration in our sample of conversations towards coding. That said, while we haven’t seen a dramatic change in this curve over the last two months, we will continue to monitor as model capabilities and product surfaces continue to advance.
+我们也重算了原始论文中的「任务使用深度」图，得到的曲线与第一次分析大体非常相似。要说有什么不同，新模型曲线下面积甚至略小——或许是因为样本对话更集中于编码。话说回来，尽管过去两个月这条曲线没有剧烈变化，我们仍会随着模型能力与产品形态继续演进而持续监测。
 
-![The depth of task usage across occupations. For example, the graph shows that about 40% of occupations see AI usage in at least 20% of their tasks (where x=0.2, y≈0.4). There is little change in the curves between our first and second reports.](../../media/137f025800ec.webp)
+![各职业的任务使用深度。例如，图中显示约 40% 的职业在其至少 20% 的任务中出现 AI 使用（x=0.2 时 y≈0.4）。第一份与第二份报告之间曲线变化很小。](../../media/137f025800ec.webp)
 
-*The depth of task usage across occupations. For example, the graph shows that about 40% of occupations see AI usage in at least 20% of their tasks (where x=0.2, y≈0.4). There is little change in the curves between our first and second reports.*
+*各职业的任务使用深度。例如，图中显示约 40% 的职业在其至少 20% 的任务中出现 AI 使用（x=0.2 时 y≈0.4）。第一份与第二份报告之间曲线变化很小。*
 
-### Full change across occupational categories
+### 各职业类别的完整变化
 
-![Percentage share of usage across occupational categories, showing values from our original report (gray bars) with corresponding increases (yellow) and decreases (blue) in the second report. computer and mathematical occupations represent the category with the largest absolute increase (+3%), while several categories like education and the sciences show notable percentage increases.](../../media/4d9ee9baf890.webp)
+![各职业类别的用量份额百分比，显示原始报告的数值（灰色柱）以及第二份报告中相应的增加（黄色）与减少（蓝色）。计算机与数学职业是绝对增幅最大的类别（+3%），而教育与科学等若干类别则有明显的百分比增长。](../../media/4d9ee9baf890.webp)
 
-*Percentage share of usage across occupational categories, showing values from our original report (gray bars) with corresponding increases (yellow) and decreases (blue) in the second report. computer and mathematical occupations represent the category with the largest absolute increase (+3%), while several categories like education and the sciences show notable percentage increases.*
+*各职业类别的用量份额百分比，显示原始报告的数值（灰色柱）以及第二份报告中相应的增加（黄色）与减少（蓝色）。计算机与数学职业是绝对增幅最大的类别（+3%），而教育与科学等若干类别则有明显的百分比增长。*
 
-### Results for other interaction modes
+### 其他交互模式的结果
 
 ![](../../media/ba04e8d9e815.webp)
 
 ![](../../media/ecccff05dbe2.webp)
 
-![Top occupations by interaction type. For each of the five interaction categories (Learning, Task Iteration, Validation, Directive, and Feedback Loop), we plot the occupations with the highest usage proportion within that category. For example, librarians show the highest proportion of learning interactions at ~56%, while copy writers lead in Task Iteration at ~58%. Each panel includes the O*NET task within the occupation that contributed most strongly to that interaction pattern; this is based on both how frequently the task occurs and how often that interaction mode is used within the task. Figures for the other learning modes are shown in the main body of the post. Note that the O*NET descriptions may not be optimally representative of what Claude is being used for—for example, while we see usage in the occupation “fine artists, including painters, sculptors, and illustrators,” usage on Claude.ai probably tilts more towards digital art than sculpture. Only occupations with at least 0.5% representation in the overall dataset are shown.](../../media/c30ab0c9e56e.webp)
+![按交互类型排列的头部职业。对五种交互类别（学习、任务迭代、验证、指令式、反馈循环）中的每一种，我们画出该类别内使用比例最高的职业。例如，图书馆员的学习型交互占比最高（约 56%），文案撰稿人在任务迭代上领先（约 58%）。每个面板还包含该职业中对这一交互模式贡献最大的 O*NET 任务；该判断同时基于任务出现频率与该交互模式在此任务内的使用频率。其余学习模式的图见正文。 注意 O*NET 的描述未必能最佳地代表 Claude 的实际用途——例如，我们看到「美术家，包括画家、雕塑家与插画家」这一职业有使用量，但 Claude.ai 上的使用大概更偏向数字艺术而非雕塑。仅展示在整体数据集中占比至少 0.5% 的职业。](../../media/c30ab0c9e56e.webp)
 
-*Top occupations by interaction type. For each of the five interaction categories (Learning, Task Iteration, Validation, Directive, and Feedback Loop), we plot the occupations with the highest usage proportion within that category. For example, librarians show the highest proportion of learning interactions at ~56%, while copy writers lead in Task Iteration at ~58%. Each panel includes the O*NET task within the occupation that contributed most strongly to that interaction pattern; this is based on both how frequently the task occurs and how often that interaction mode is used within the task. Figures for the other learning modes are shown in the main body of the post. Note that the O*NET descriptions may not be optimally representative of what Claude is being used for—for example, while we see usage in the occupation “fine artists, including painters, sculptors, and illustrators,” usage on Claude.ai probably tilts more towards digital art than sculpture. Only occupations with at least 0.5% representation in the overall dataset are shown.*
+*按交互类型排列的头部职业。对五种交互类别（学习、任务迭代、验证、指令式、反馈循环）中的每一种，我们画出该类别内使用比例最高的职业。例如，图书馆员的学习型交互占比最高（约 56%），文案撰稿人在任务迭代上领先（约 58%）。每个面板还包含该职业中对这一交互模式贡献最大的 O*NET 任务；该判断同时基于任务出现频率与该交互模式在此任务内的使用频率。其余学习模式的图见正文。 注意 O*NET 的描述未必能最佳地代表 Claude 的实际用途——例如，我们看到「美术家，包括画家、雕塑家与插画家」这一职业有使用量，但 Claude.ai 上的使用大概更偏向数字艺术而非雕塑。仅展示在整体数据集中占比至少 0.5% 的职业。*
 
-## Additional methodological details
+## 补充方法细节
 
-While we mainly follow the methodology of our original report, we make a few changes which we document here for transparency:
+我们大体沿用原始报告的方法，为透明起见，在此记录几处改动：
 
-- In contrast to our last report, we do not filter based on whether conversations are relevant to an occupational category. Instead, we simply filter out conversations that flagged our safety classifiers. We find these approaches lead to similar results as our original analysis, while preserving more data that we can release via our bottom-up taxonomy of usage.
-- We use Claude 3.7 Sonnet in place of all cases where we previously used Claude 3.5 Sonnet. We found that using our newer model increased the accuracy of classifications according to the internal benchmarks we use to assess Clio’s accuracy.
+- 与上一份报告不同，我们不再按对话是否与某个职业类别相关来过滤，而只是剔除被安全分类器标记的对话。我们发现这些做法得到的结论与原始分析相近，同时保留了更多可通过自下而上使用分类体系发布的数据。
+- 凡此前使用 Claude 3.5 Sonnet 的环节，一律改用 Claude 3.7 Sonnet。我们发现，按用于评估 Clio 准确度的内部基准衡量，使用更新的模型提高了分类准确度。

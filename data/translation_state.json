@@ -39,7 +39,8 @@
   "b34_all",
   "b35_all",
   "b36_all",
-  "b37_all"
+  "b37_all",
+  "b38_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -127,6 +128,7 @@
   "research_81k_economics",
   "research_AI_assistance_coding_skills",
   "research_agents_in_biology",
+  "research_anthropic_economic_index_insights_from_claude_sonnet_3_7",
   "research_april_23_postmortem",
   "research_biorisk",
   "research_building_ai_cyber_defenders",
@@ -145,6 +147,7 @@
   "research_formalizing_fermats_last_theorem",
   "research_impact_software_development",
   "research_investigating_vault_particles_with_claude",
+  "research_multi_agent_research_system",
   "research_n_days",
   "research_natural_language_autoencoders",
   "research_new_dwarf_planet_hidden_in_public_data",
@@ -153,6 +156,7 @@
   "research_shade_arena_sabotage_monitoring",
   "research_small_samples_poison",
   "research_swe_bench_sonnet",
+  "research_teaching_ai_to_build_scientific_models",
   "research_teaching_claude_why",
   "research_the_anthropic_economic_index",
   "research_your_thoughts_on_ai",
@@ -182,6 +186,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 3543,
+ "human_segments": 3703,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }
