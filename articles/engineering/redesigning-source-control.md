@@ -1,5 +1,5 @@
 ---
-title: "Anthropic源代码控制重新设计"
+title: "Redesigning source control at Anthropic"
 lang: zh
 source: "https://www.anthropic.com/research/redesigning-source-control"
 published: 2026-10-13
@@ -8,142 +8,142 @@ categories: ["engineering"]
 tags: ["Coding", "Agents", "Productivity", "Claude Code"]
 ---
 
-# Anthropic源代码控制重新设计
+# Redesigning source control at Anthropic
 
 > 发布时间：2026-10-13 ｜ 分类：工程
 
-**摘要：** 随着每天合并的次数增长超过十倍，源代码控制成为我们最大的开发瓶颈。在这里，我们分享了如何在五个月内迁移到内部版本控制系统的情况。
+**摘要：** As our merges per day grew more than tenfold, source control became our biggest development bottleneck. Here, we share how we migrated to an in-house version control system in five months.
 
 > 原文：[https://www.anthropic.com/research/redesigning-source-control](https://www.anthropic.com/research/redesigning-source-control)
 
-*于10月15日更新，增加了关于那些引领我们在Scion中使用许多技术的项目的更多细节。*
+*Updated October 15 to include more detail on the projects that pioneered many of the techniques we use in Scion.*
 
-在Anthropic，编码已不再是构建系统或进行研究的瓶颈。Claude能够自主地迭代研究流程，对复杂程序进行微优化，并以我们前所未见的速度和规模构建新服务。现在，瓶颈在于为人类规模而构建的所有开发者基础设施：源代码控制、构建和持续集成。
+At Anthropic, coding is no longer the bottleneck to building systems or doing research. Claude is able to autonomously iterate on research loops, micro-optimize complex programs, and build new services from the ground up at a speed and scale we haven’t seen before. The bottleneck, now, is all of the developer infrastructure built for human scale: source control, builds, and CI.
 
-2026年5月，Anthropic平均每天合并约2,500次代码更改；截至9月，我们每天合并超过30,000次。我们预计这种增长速度不会很快放缓；合并代码的潜在需求几乎是无限的，我们消除每一个瓶颈都会立即导致代码量的进一步增加。
+In May 2026, Anthropic averaged around 2,500 code changes merged per day; as of September, we merged over 30,000 per day. We don’t expect this rate of growth to slow down anytime soon; the latent demand for merging code is practically infinite, and every bottleneck we remove immediately leads to a further increase in the amount of code we produce.
 
-![2026年1月至9月，我们单仓库每天合并的更改数量。](../../media/594a4e34453a.webp)
+![Changes merged to our monorepo per day, from January to September 2026.](../../media/594a4e34453a.webp)
 
-*2026年1月至9月，我们单仓库每天合并的更改数量。*
+*Changes merged to our monorepo per day, from January to September 2026.*
 
-为了支持这一发展，我们构建了Scion这个内部版本控制系统，并在五个月内成功将我们的单仓库从git迁移过来。我们还构建并推出了代码审查界面（称为Antique）、代码搜索功能、功能丰富的源代码控制IAM系统，以及处理大量已审查代码的创新方法等，所有这一切都在同一时间段内完成。在本文中，我们将重点介绍如何具体构建Scion。这是一个有趣的案例研究：Claude编写代码的能力不仅让我们处于这种境地，也让我们能够迅速构建出一个高质量、可扩展的系统来应对这一挑战。
+In order to support this growth, we built Scion, an in-house version control system, and fully migrated our monorepo from git in five months. We also built and shipped a code review surface (called Antique), code search, a rich source control IAM system, novel ways of managing and landing large amounts of reviewed code, and more, all in that same time period. In this post, we’ll focus on how we built Scion specifically. It makes for an interesting case study: Claude’s ability to write code was both what put us in this situation in the first place *and *how we were able to quickly build a high-quality, scalable system to deal with it.
 
-### 扩展我们的单仓库
+### Growing our monorepo
 
-在探讨我们构建的内容之前，我们应该认识到我们的工作量有多么不寻常。不出所料，Anthropic使用Claude编写软件的频率远高于几乎任何其他公司，因此我们往往最早发现为人类规模设计的工具开始出现问题。版本控制就是其中一个例子。虽然我们预计短期内不会有许多组织遇到这些问题，但我们认为不久之后使用AI编码工具的其它组织也会面临同样的挑战，这就是我们想要分享我们所构建的内容以及我们的经验教训的原因。
+Before we explore what we built, we should acknowledge how unusual our workload is. Unsurprisingly, Anthropic uses Claude to write software far more than almost any other company, so we’re often the first to see where tools built for human scale start to strain. Source control is just one example of this. While we don’t expect many organizations to have these problems in the very near term, we suspect it won’t be too long before others who use AI coding tools experience these same pressure points, which is why we wanted to share what we built and what we learned.
 
-Git是一个去中心化的系统：每个克隆都是一个完整的、自包含的存储库，可以计算差异、读取历史记录、分配责任，并在完全离线状态下检出任何版本。对于绝大多数存储库来说，这种设计是正确的，这也是git成为标准的很大原因。
+Git is a decentralized system: every clone is a complete, self-contained repository that can compute diffs, read history and blame, and check out any revision while fully offline. For the vast majority of repositories, this is the right design, and it’s a large part of why git became the standard.
 
-随着我们的单仓库规模不断扩大，它越来越不符合那种设计模式了。仅我们主分支的历史数据就接近100GB，而压缩后的工作副本则超过25GB。在计入开发者环境、代理沙箱和研究任务之前，我们每天在CI中进行的代码下载量约为2500万次。如果直接计算，那么每天git流量将超过600PB。
+As our monorepo grows, it increasingly doesn’t fit that design space. The history of our main branch alone is almost 100 GB, and a *compressed *working copy is over 25 GB. We perform on the order of 25 million code checkouts per day for CI, before counting developer environments, agent sandboxes, and research jobs. Fetched naively, that would be over 600 PB of git traffic per day.
 
-Git提供了用于处理仓库部分的工具，如浅层克隆、稀疏下载和预测性远程仓库。除此之外，对于大型单仓库，还有标准的解决方案，比如内部git镜像以及存储在blob存储中的仓库快照（种子）。我们使用了所有这些方法——在业务高峰期，我们运行了数百个内部git镜像来应对压力。这为我们争取了时间，但随着合并频率的增加，这些镜像变得难以管理。在刷新过程中，种子与主分支的差距越来越大，而且需要更加小心地维护那些依赖历史数据的操作，比如差异对比和责任追踪，以便在部分克隆环境下正常工作。
+Git offers tools for working with a slice of a repository, such as shallow clones, sparse checkouts, and promisor remotes. Beyond these, there are standard workarounds for large monorepos, like internal git mirrors and repository snapshots (seeds) kept in blob storage. We’ve used all of them—at our peak, we operated several hundred internal git mirrors to deal with the load. This bought us time, but they became harder to operate as our merge rate increased. Seeds fell further from the tip of main between refreshes, and it took more and more care to keep operations that depend on history, like diff and blame, working on partial clones.
 
-![扩展 git 下载的标准设置。](../../media/349a5fdecba6.webp)
+![The typical setup for scaling git checkouts.](../../media/349a5fdecba6.webp)
 
-*扩展 git 下载的标准设置。*
+*The typical setup for scaling git checkouts.*
 
-退一步思考，我们发现像大多数公司一样，我们使用 Git 作为集中式系统，拥有唯一的权威副本。但几乎所有的客户都是代理，而工作任务本质上都是在线进行的。那些使 Git 适合分布式、离线工作的特性，实际上正在削弱随着代码库增长我们的扩展能力。于是我们问自己：如果从一开始就考虑到代理总是在线的情况来设计源代码控制，那会是什么样子呢？
+Taking a step back, we noticed that, like most companies, we were using git as a centralized system with one authoritative copy, but nearly all of our clients were agents and jobs that are online by definition. The properties that make git excellent for distributed, offline work were actively undermining our ability to scale as the repo grew. So we asked ourselves: if we designed source control with the fact that agents are always online in mind from the start, what would it look like?
 
-### 代理级源代码控制原则
+### Principles for agent-scale source control
 
-通过代理编码技术，关于软件开发方式的许多常见假设正在发生变化。在构建Scion时，我们接受了这些变化，这使我们能够采用与git截然不同的方法，并基于几项核心原则行事。对于大型单仓库的源代码控制来说，已有相关技术，例如谷歌的[Piper](https://en.wikipedia.org/wiki/Piper_(source-control_system))和Meta的[Sapling](https://sapling-scm.com/)<sup>2</sup>，因此我们能够结合这些成熟的技术经验来构建Scion。我们的原则包括：
+With agentic coding, many common assumptions about how software is developed are evolving. We embraced these changes when building Scion, which allowed us to take a fundamentally different approach than git on several core principles. Source control for huge monorepos has prior art, notably Google’s [Piper](https://en.wikipedia.org/wiki/Piper_(source_control_system)) and Meta’s [Sapling](https://sapling-scm.com/),<sup>2</sup> so we were able to build Scion with their hard-won lessons in mind. Our principles are:
 
-**客户端始终在线。**Git假设客户端离线工作，并且需要完整的仓库副本。由于几乎所有客户端都是代理和工作项，我们围绕一个始终可访问的服务器设计了Scion的客户端和协议，并让客户端在需要时获取数据。
+**Clients are always online.** Git assumes that clients work offline and need a complete copy of the repository. Since nearly all of our clients are agents and jobs, we designed Scion’s client and protocols around a server that is always reachable, and have clients fetch data when they need it.
 
-**客户端-服务器不对称性。**在 Git 中，每个客户端都能成为完整的服务器。在 Scion 中，服务器负责回答关于文件历史和责任归属的问题，创建提交，执行合并和重构等操作。客户端则维护一个有限的本地对象缓存，将工作副本文件存储在磁盘上，监控文件系统变化，并为用户提供便于操作的服务器使用方式。它自身几乎不进行计算，但作为交换，它在本地需要的数据量要少得多。
+**Client-server asymmetry.** In git, every client is capable of being a full-fledged server. In Scion, the server answers questions about file history and blame, creates commits, performs merges and rebases, and so on. The client maintains a bounded local object cache, lays out the working copy files on disk, monitors for filesystem changes, and gives users an ergonomic way to work with the server. It can compute very little on its own but, in exchange, it requires much less data locally.
 
-**全面的源代码控制服务能够支持许多创新应用。**使用git、CI作业或需要查询仓库信息的工具时，例如谁最后修改了某行代码或两次提交之间的关系，必须维护一个本地仓库副本，或者希望供应商提供的API能够提供答案。而使用Scion则所有客户端使用的源代码控制查询都通过API进行，因此在许多情况下根本不需要本地仓库。许多内部工具，如自动化的bisect和revert流程，如果没有这种廉价且程序化的源代码控制访问方式，就无法大规模实施。
+**A comprehensive source control service can power many novel applications. **With git, a CI job or tool that needs to ask a question about the repository, such as who last changed a line or how two commits are related, has to maintain a local copy of the repo or hope that vendor-specific APIs provide the answer. With Scion, all of the source control queries the client uses are also exposed via API, so in many cases jobs don’t need a local repository at all. Many internal tools, such as our automated bisect and revert pipelines, wouldn’t be practical at scale without this cheap, programmatic access to source control.
 
-**所有内容都必须能够水平扩展。**在鼎盛时期，我们运营了数百个git镜像，这大大消耗了资源，当代码库超过了镜像的磁盘或内存限制时，就无法再扩展了。在Scion中，代码库数据是分散分布的，每个组件都可以独立扩展；甚至在服务器上也没有完全固化版本的代码库副本。没有类似packfiles（git的压缩对象包）的东西，因此不需要进行任何代码库维护工作。
+**Everything must be horizontally scalable. **At our peak, we ran several hundred git mirrors, which significantly strained capacity and no longer scaled once the repo outgrew the mirrors’ disks or memory limits. In Scion, the repository’s data is distributed, and every component is independently scalable; there is no fully materialized copy of the repo anywhere, even on the server. There is no equivalent of packfiles (git’s compressed bundles of objects), so no repository maintenance is needed.
 
-**提交必须成本低廉、逐步进行且无需锁定。**在git中，你先在本地提交，然后推送到服务器以分享你的工作成果。而在Scion中，所有的提交、重新合并或合并操作都在服务器上完成，因此没有需要推送的内容，但这些操作必须非常快速。创建提交并更新其下游数据结构的成本必须与更改的大小成正比，而不是与整个代码库的大小成正比，否则服务器就无法跟上节奏了。Scion中的开发生命周期不鼓励使用引用（如分支和标签等对提交的指针），除了主引用或发布分支，因为每个服务器都必须同意的*全局*状态是一个巨大的扩展问题。
+**Commits must be cheap, incremental, and lock-free.** In git, you commit locally and then push to share your work. In Scion, every commit, rebase, or merge happens on the server, so there’s nothing to push, but each of those operations needs to be fast. The cost of creating a commit and updating its downstream data structures has to scale with the size of the change, not the overall size of the repo, or the server can’t keep up. The development lifecycle in Scion discourages refs (pointers to commits, such as branches and tags), except for the main ref or release branches, because *global* state that every server has to agree on is a looming scaling problem.
 
-**工作副本是可选的，且设计上较为稀疏。**由于我们的单仓库非常庞大，而且每天在持续集成中需要调用数千万次代码，我们希望尽可能避免代码检查出。例如，使用Scion时，一个需要提交与其合并基元差异的CI作业可以直接向服务器请求该数据。对于写入操作也是如此：许多写入任务也可以完全通过API跳过检查出过程。Scion的协议以稀疏检查出为核心，仅包含客户端请求的目录；同时采用虚拟化检查出，根据需求生成文件，因此当作业确实需要磁盘上的文件时，客户端只支付实际读取的数据费用。
+**The working copy is optional, and sparse by design.** Because our monorepo is so large, and because we check out code tens of millions of times a day for CI, we wanted to avoid checkouts whenever we could. With Scion, a CI job that needs the diff between a commit and its merge base, for example, can ask the server for it. The same goes for writes: many write workloads can also skip the checkout and function entirely via API. Scion’s protocol is centered around sparse checkouts, which only contain the directories the client asks for, and virtualized checkouts, which materialize files on demand, so when a job does need files on disk, the client only pays for what it actually reads.
 
-### Scion的工作原理
+### How Scion works
 
-了解这些原则在构建Scion时的实际应用方式很有帮助。这些见解可以应用于其他源代码控制系统，或者更广泛地，适用于软件开发生命周期的其他阶段。
+It’s helpful to understand how these principles came together in practice when building Scion. These insights can apply to other source control systems or, more broadly, to other stages of the software development lifecycle.
 
-#### 数据结构
+#### Data structures
 
-在Scion中，工作单元是“变更集”，即写前日志中的一条记录。变更集存储了与git中的提交相似的内容。不过，git的提交存储的是对树结构的指针，而变更集则存储了相对于其第一个父节点<sup>1</sup>发生变化的文件列表，以及指向压缩文件内容的内容关联指针，这些内容存储在blob存储中。变更集由服务器端创建，并可以立即在所有地方获取。
+In Scion, the unit of work is a “changeset,” an entry in a write-ahead log. A changeset stores most of what you’d expect from a commit in git. But where a git commit stores a pointer to the tree, a changeset stores a list of the files that changed relative to its first parent,<sup>1</sup> along with content-addressed pointers to the compressed file contents in blob storage. Changesets are created server-side and are available everywhere, instantly.
 
-![Scion中变更集的结构。](../../media/2cbb245bc1bb.webp)
+![The shape of a changeset in Scion.](../../media/2cbb245bc1bb.webp)
 
-*Scion中变更集的结构。*
+*The shape of a changeset in Scion.*
 
-这种结构使我们能够以极高的吞吐量处理变更集，因为不需要接收打包文件，没有锁定或跨服务器协调，也没有需要移动的引用。虽然Scion在技术层面支持引用，但由于创建和获取提交都不涉及引用，移动引用就是在一个Spanner行上进行的比较与交换操作，这一操作与创建变更集是分开进行的。
+This structure lets us accept changesets with very high throughput because there are no packfiles to accept, no locking or cross-server coordination, and no refs to move around. Scion does technically support refs, but since neither creating nor fetching commits involves them, moving one is a compare-and-swap on a single Spanner row that happens separately from creating changesets.
 
-变更集仅记录已发生的更改，因此单独来看，它无法快速回答诸如最后谁编辑了某行代码或哪些提交影响了某个文件等问题。为了解答这些问题，Scion 从变更集中构建额外的数据结构，包括用于文件责任归属和路径历史的结构，以及用于提交图的交叉列表。我们将直接不属于变更集的所有内容称为“派生数据”，并通过一种通用机制计算所有这些数据。每种类型的派生数据都是递归定义的，因此其对变更集的值是由其父变更集的值计算得出的。
+A changeset records only what’s changed, so on its own, it can’t quickly answer questions like who last edited a line or which commits affected a file. To answer those, Scion builds additional data structures from the changesets, including dedicated structures for file blame and path history and skip lists for the commit graph. We call everything that isn’t directly part of the changeset “derived data,” and we compute it all through one generic mechanism. Each type of derived data is defined recursively, so its value for a changeset is computed from its values for that changeset’s parents.
 
-该机制具有三个优点。首先，当新的数据结构能加快某些操作速度时，我们可以轻松添加新的派生数据类型。其次，对于每种类型，我们可以选择是立即计算还是推迟计算，从而避免生成不需要的数据。第三，由于客户端永远无法看到这些数据结构的内部实现，我们可以在不改变客户端的情况下对其进行优化。随着系统的发展，我们多次添加了新的派生数据类型，例如用于执行复制检测或基于路径的文件搜索的新索引。
+This mechanism has three benefits. First, we can easily add a new type of derived data when a new data structure would make some operation faster. Second, for each type, we can choose whether to compute it eagerly or defer the work, so we avoid materializing data we don’t need. And third, because the client never sees the internals of these data structures, we can optimize them without changing the client. We’ve added new types of derived data many times as the system has grown, such as new indices for performing copy detection or path-based file search.
 
-#### Scion 缩放
+#### Scaling Scion
 
-少量Scion服务器组成的舰队为客户端所需的各种操作提供源代码控制API，例如获取变更集、计算差异、查找合并基点和获取块数据。所有源代码控制数据都采用内容地址方式，因此一旦存储，数据就不会改变，任何服务器都可以缓存这些数据而无需与其他服务器进行核对。因此，这些服务器具有水平扩展能力，且需要很少的协调工作。它们本质上是大型缓存系统，能够即时计算派生数据并将结果写回Spanner。
+A small fleet of Scion servers provides source control APIs for any operation a client needs, such as getting changesets, computing diffs, finding merge bases, and fetching blobs. All source control data is content-addressed, so a piece of data never changes once it’s stored, and any server can cache it without checking with the others. As a result, the servers are horizontally scalable and require little coordination. They are essentially large caches that can also compute derived data on the fly and write the results back to Spanner.
 
-Scion的众多用户不再需要维护自己的本地仓库。获取和维护仓库曾经是持续集成作业或那些需要处理源代码控制问题的工具的重要维护负担，尤其是关于提交历史和责任归属的问题。在迁移初期，在我们拥有自己的客户端、仓库格式或协议之前，Scion仅能回答这些“元数据”查询。获取文件内容 và 创建工作副本则涉及更多数据操作，因此需要单独的设计方案。
+Scion’s many consumers no longer need to maintain local repositories of their own. Fetching and maintaining the repository used to be a significant maintenance burden for CI jobs or tools that needed to ask source control questions, particularly about commit ancestry and blame. Early in the migration, before we had our own client, repo format, or protocols, Scion only answered these “metadata” queries. Fetching file contents and materializing working copies are far more data-intensive operations, and they needed a design of their own.
 
-Scion的客户端在几个重要方面与git的获取协议有所不同，因此能够采用一种高度可扩展的架构，其所需的CPU资源远低于git服务器。Scion的协商机制并不告知服务器客户端已拥有的内容，而是仅针对客户端需要的树和块进行操作。从根树开始，客户端会检查本地存储中缺失的树并递归请求它们，然后对块也进行同样的操作。每个请求都针对一个不会变化的特定对象，因此任何缓存都可以响应，这种架构与传统的分层缓存非常相似。该过程也高效且可恢复，因为不存在单一个数吉字节的打包文件响应。稀疏甚至虚拟化的下载不需要特殊支持，因为客户端根本不会请求自己不需要的树。
+Scion’s scn client deviates from git’s fetch protocols in several important ways and, as a result, lends itself to a highly scalable architecture that requires significantly less CPU than git servers. Scion’s negotiation doesn’t tell the server what the client already has; instead, it operates exclusively on trees and blobs the client wants. Starting from a root tree, the client checks its local store for missing trees and requests them recursively, then repeats the process for blobs. Every request is for a specific object that never changes, so any cache can answer it, and the architecture closely resembles traditional tiered caches. The process is also efficient and resumable, because there is no single multi-gigabyte packfile response. Sparse and even virtualized checkouts don’t need special support, because the client simply doesn’t ask for trees it doesn’t want.
 
-在舰队中，客户端通过套接字与守护进程 scion-daemon 进行通信，该守护进程负责存储整个节点的对象。我们大多数节点都需要访问单仓库，同一节点上的任务会重复使用许多相同的对象。每个守护进程都从一个定期更新的快照开始工作，然后仅与其所在区域的树和blob缓存服务器——即 scion-cache 进行通信。这些缓存服务器直接将对象从内存以守护进程可消耗的磁盘格式传输过来，因此不需要花费时间计算客户端缺失的对象或进行增量压缩。当某个缓存缺少某个对象时，它会向权威的 scion-server 请求，这些服务器会根据需要从 Spanner 或云存储中读取数据。
+In the fleet, the client talks over a socket to a daemon, scion-daemon, that stores objects for the whole node. Most of our nodes need access to the monorepo, and jobs on the same node reuse most of the same objects. Each daemon starts from a periodically refreshed snapshot, then talks only to the tree and blob cache servers in its region, called scion-cache. These cache servers stream objects directly from memory, in the disk format that the daemon will consume, so they don’t need to spend time computing the client’s missing objects or performing delta compression. When a cache is missing an object, it asks the authoritative scion-servers, which read from Spanner or cloud storage as needed.
 
-后代 daemon、后代缓存和后代服务器都针对该协议发出相同的 RPC 请求，因此客户端无需了解缓存拓扑结构。理论上任何层都可以与任何其他层进行通信，但我们严格实施分层机制以隔离故障域。我们希望避免一种情况：某一地区性的后代缓存出现故障，导致上游后代服务器崩溃，进而使整个系统瘫痪。
+The scion-daemon, scion-cache, and scion-server all respond to identical RPCs for this protocol, so the client doesn’t need to know the cache topology. Any tier could theoretically talk to any other, but we strictly enforce the tiering to isolate failure domains. We want to avoid a situation where a failure in a regional scion-cache overwhelms the upstream scion-servers and brings down the entire system.
 
-![后代的结算架构。](../../media/c238e1e06b0e.webp)
+![Scion’s checkout architecture.](../../media/c238e1e06b0e.webp)
 
-*后代的结算架构。*
+*Scion’s checkout architecture.*
 
-该系统的每个层级都保持了超过99%的缓存命中率，且不需要长期存在的状态，因此如果需要扩展，操作起来非常简单。我们的Scion基础设施在CPU和内存需求方面比之前的git镜像基础设施小了200倍。CI和研究任务代码的检出速度快了两个数量级（从分钟缩短到秒），这使得整个系统能够释放大量资源；仅CI就实现了25%的CPU资源利用率提升。无论是客户端还是缓存都不需要进行仓库维护工作，这简化了我们任务的生命周期管理。
+Each tier of this system maintains a cache hit rate of over 99% and does not require long-lived state, so it’s easy to scale up if needed. Our Scion infrastructure footprint is now 200x smaller than our previous git mirroring infrastructure in terms of CPU and memory requirements. CI and research jobs check out code two orders of magnitude faster (in seconds rather than minutes), which frees up a sizable amount of capacity across the fleet; CI alone realized a 25% CPU capacity win. Neither clients nor caches need to perform repository maintenance, which simplifies the lifecycle management of our jobs.
 
-### 我们在构建Scion过程中学到了许多经验
+### What we learned building Scion
 
-我们在与[Claude Mythos预览版](https://www.anthropic.com/claude/mythos)以及[Claude Tag](https://www.anthropic.com/news/introducing-claude-tag)同时推出的那段时间开始开发Scion。这两个版本的出现共同提升了对Scion的需求，并显著加快了我们的开发速度。
+We started building Scion around the same time as [Claude Mythos Preview](https://www.anthropic.com/claude/mythos) and [Claude Tag](https://www.anthropic.com/news/introducing-claude-tag) became available internally. Both of these releases simultaneously amplified the need for Scion* *and meaningfully accelerated how quickly we could build it.
 
-这里有一个特别引人注目的例子。今年早些时候，我们几乎完全手动编写了从git到Scion的摄取流程的第一个版本作为原型。我们认为这很好——直到我们获得了Claude Mythos预览版的早期内部版本。我们让它重新编写整个流程，而无需进一步指示，它生成了一个内存消耗减少20倍、运行速度提高4倍的版本，同时保留了关于摄取顺序和数据结构的所有隐含规则。
+Here’s a particularly striking example. Earlier in the year, we had largely handwritten the first version of the git-to-Scion ingestion pipeline as a prototype. We thought it was good—until we got our hands on an early internal snapshot of Claude Mythos Preview. We asked it to rewrite the whole thing, and with no further instructions, it produced a version that consumed 20x less memory and was 4x faster, while preserving all of the implicit invariants around ingestion ordering and data structures.
 
-![2026年1月至9月期间，每周对Scion和Antique代码库进行合并更改。](../../media/bae3019823aa.webp)
+![Merged changes to the Scion and Antique codebases per week, from January to September 2026.](../../media/bae3019823aa.webp)
 
-*2026年1月至9月期间，每周对Scion和Antique代码库进行合并更改。*
+*Merged changes to the Scion and Antique codebases per week, from January to September 2026.*
 
-我们在构建和运营Scion过程中学到的经验为构建代理规模软件提供了一些有趣的启示。
+What we learned building and operating Scion offers some interesting lessons for what building agent-scale software could look like.
 
-**小型团队快速开发将变得更为常见。**一个由七人组成的团队同时构建了Scion和Antique（我们的代码审查工具，我们可以轻松写一篇关于此的博客文章），还涉及了六七个相关系统，并在五个月内完全迁移到这些系统中。而此时每天合并的代码量增加了10倍。过去，开发和部署这样的源代码控制系统需要公司多年的迭代迁移过程，且需要更多的工程师。我们认为这种快速、灵活的迁移方式将在未来变得更加普遍。
+**Rapid development with a small team will become more common.** A team of seven people built both Scion *and* Antique (our code review tool, which we could easily write a whole other blog post about), not to mention half a dozen related systems, and fully migrated to them in five months. We did all this while the volume of code merged per day increased by 10x. In the past, developing and deploying a source control system like this would have taken a company years of iterative migration, with many more engineers. We think this sort of fast, nimble migration will become more common in the future.
 
-**工程师的价值并不降低，但他们的工作方式正在发生变化。**所有参与这个系统的工程师现在都认为Claude在*写作*和理解变更*意图*方面更出色，而不是逐行阅读代码。
+**Engineers are no less valuable, but their work is changing. **All of the engineers who worked on this system would now rate Claude as better at *writing*$69*intent* of the change as opposed to reading every line of code.
 
-**我们能够显著提升优化和质量水平。**由于Claude能够比我们自己更快地编写大量代码，Scion成为我们曾经处理过的最经过充分测试且防御最完善的代码库之一。即使在紧张的时间表中，我们也能构建出所有非平凡基础设施和源代码控制交互的封闭模拟，以及模糊测试和复杂的速率限制机制。Claude还偶然发现了重要的优化措施——例如，对祖先查询的算法优化解决了我们一个索引的问题——这原本需要专家花费数天或数周的分析和调整时间……而第二天它又重新实现了这些优化。
+**We were able to substantially improve optimization and quality.** By virtue of Claude’s ability to write immense amounts of code much faster than we could ourselves, Scion is among the most well-tested and well-defended codebases we have ever worked on. Even on our tight timeline, we were able to build hermetic simulations of every non-trivial infrastructure and source control interaction we’ve ever encountered, as well as fuzzing and sophisticated rate limiting. Claude also casually found significant optimizations—for example, an algorithmic optimization to ancestry queries that missed one of our indexes—that would have taken an expert days or weeks of analysis and tuning… and then did it all again the next day.
 
-![在原生Scion仓库中观察到了性能提升。](../../media/da6253c6b3cf.webp)
+![Observed performance improvements on native Scion repos.](../../media/da6253c6b3cf.webp)
 
-*在原生Scion仓库中观察到了性能提升。*
+*Observed performance improvements on native Scion repos.*
 
-我们为新的单仓库安全形式奠定了基础。在庞大的单仓库中管理安全、安保和合规问题，与管理其规模与范围一样重要。我们从一开始就将Scion的构建考虑到了这些方面。它支持对仓库进行丰富的访问控制，并且能够针对单个目录应用权限设置，从而保护最敏感的代码，同时不丧失单仓库的优势。此外，我们开发的代码审查工具能够表达复杂的语义约束条件，使我们能够区分简单的如仅包含评论的更改和敏感的逻辑变更，这样人类审查者就可以专注于最重要的更改。
+**We laid the groundwork for new forms of monorepo security.** Managing safety, security, and compliance in a massive monorepo is as important as managing the size and scale. We built Scion with these in mind from the start. It supports rich access control on repositories, as well as the ability to apply permissions to individual directories in order to protect the most sensitive code without losing the benefits of a monorepo. Furthermore, the code review tooling we built can express complex semantic constraints on approvals, which lets us differentiate simple things like comment-only changes from sensitive logical changes, so that human reviewers can focus on the most consequential changes.
 
-**实现更高水平的运营卓越是可能的。**我们的团队大量使用Claude Tag，这帮助我们监控系统的每个组件。例如，我们创建了Slack频道，让Claude专注于单个组件的状况监测。我们将这些Claude称为“超级粉丝”。我们有scion-daemon超级粉丝、scion-cache超级粉丝、Antique合并队列超级粉丝等。它们可以访问我们的遥测数据和日志，就像经验丰富的工程师一样，除了刷新图表和查找异常情况外，没有其他事情可做。我们还有所有系统的传统警报，但超级粉丝能够检测到微妙且新颖的问题，使得这些警报相比之下显得单一化。
+**A new level of operational excellence is possible.** Our team uses Claude Tag heavily, which has helped us monitor each component of the system. For example, we created Slack channels where we tasked Claude with being obsessively focused on the health of a single component. We call these Claudes “superfans.” We have a scion-daemon superfan, a scion-cache superfan, an Antique merge queue superfan, and so on. They have access to our telemetry and logs, and act like an experienced engineer who has nothing better to do than to refresh charts and look for anything strange. We also have traditional alerts for all of our systems, but our superfans can detect subtle and novel issues that make these alerts seem one-dimensional by comparison.
 
-**我们正在彻底重新思考我们的先验假设。**这个项目促使我们认真审视那些适用于人类规模的工作流程。例如，一个合适的合并队列在智能体规模下并没有太大意义。当数百甚至数千处更改在测试进行中就能合并时，CI又有什么意义呢？我们无法有效地复制行业标准的全局仓库锁定机制于合并队列上，因此我们选择了在合并后和部署前进行自动化测试。这确实意味着并发更改可能会冲突，但Claude通常能比人类更快地解决这些冲突。
+**We’re completely rethinking our priors.** This project prompted us to take a very hard look at other workflows designed for human scale. A proper merge queue, for example, doesn’t make much sense at agent scale. What does CI even mean when hundreds or even thousands of changes can merge while tests are running? We haven’t been able to effectively replicate the industry standard of a global repository lock on the merge queue, so instead, we’ve invested in post-merge and pre-deploy automated testing. This does mean that concurrent changes can conflict, but Claude can typically fix these conflicts faster than humans can even identify them.
 
-### 为更广泛的生态系统做出贡献
+### Contributing to the wider ecosystem
 
-我们将Scion视为解决日益强大的AI代理所引发的扩展问题的一部分。我们分享这些细节，是为了展示团队如何应对类似的挑战，尽管我们不认为我们的解决方案或考虑因素能适用于所有情况。
+We see Scion as just one part of the answer to the scaling concerns that increasingly capable AI agents have raised. We’re sharing these details as an example of how teams can tackle similar challenges, though we don’t expect our solution, or our considerations, to suit every case.
 
-Scion绝不是用于一般用途的git的替代方案。我们在这里概述的概念实际上只适用于极其庞大的单仓库环境，即拥有数万名工程师或大量AI代理频繁编写代码的情况。此外，Anthropic 的独特之处在于，我们用于内部使用的代币支出远远超过其他企业实际可能愿意支出的金额。我们这样做既是为了满足自身的软件开发需求，也是为了测试Claude的能力。
+Scion is by no means a suitable replacement for git for general use. The concepts we’ve outlined here really only make sense for truly enormous monorepos, with either tens of thousands of engineers or swarms of agents prolifically writing code. Plus, Anthropic is unique in that our ability to spend tokens for internal use far exceeds what any other business would realistically want to spend. We do this both to address our own software development needs, and to test Claude’s capabilities.
 
-实际上，很难提供一种对其他组织具有广泛价值的Scion版本。它与git有很大差异，这意味着公司需要迁移整个开发生命周期的所有部分，并且还需要自己的代码审查、代码搜索和持续集成系统。我们内部对这些组件的版本都是高度定制化的，因此其他组织很难采用，而且我们担心试图打造一个能让所有人满意的公共版本实际上并不会非常有用。
+Practically speaking, it’s difficult to offer Scion in a form that would be broadly useful to other organizations. It diverges significantly from git, meaning companies would need to migrate every piece of the development lifecycle, and it requires its own code review, code search, and CI. Our internal versions of these components are highly bespoke, so they would be difficult for other organizations to adopt, and we worry that attempting to build a public version that tries to please everyone wouldn’t actually be very useful.
 
-然而，我们预计在接下来的6到12个月内，这类问题将变得更加常见。对于每个使用git来应对类似挑战的公司来说，单独处理这些问题将是一种低效的工程资源利用方式。因此，我们认为最具影响力的做法是分享我们的思路，这样其他开发者就可以将Scion中一些成功的部分应用到git上，同时不偏离整体模型。git服务器不必像客户端那样运作；存在一些创新的服务器架构，能够带来显著的扩展优势。Git平台可以提供像Scion那样的全面服务器端RPCs功能，甚至可以以标准化方式在多个git客户端可以交互的系统中实现。谈判协议也不必完全像现在这样，而git中那些稀疏且浅层的特性也可以很好地组合在一起。
+However, we anticipate that this class of problems will become more commonplace over the next six to 12 months, and it would be an inefficient use of engineering resources for every company using git to face similar challenges alone. Given that, we think the most impactful* *thing we can do is to share our thinking, so that other developers can apply some of the most successful parts of Scion to git without departing from the overall model. A git server doesn’t have to work the same way as a git client does; novel server architectures exist that provide significant scaling improvements. Git platforms can provide comprehensive server-side RPCs like Scion, perhaps even in a standardized way across forges that the git client can learn to talk to. The negotiation protocol doesn’t have to look exactly like it does today, either, and the various sparse and shallow features in git can be made to compose well.
 
-最后，我们想强调一下，git社区已经花了近二十年时间来为数百万开发者扩展该平台。我们的贡献则更为有限：分享我们对代理式软件开发如何与这些系统互动的初步见解，以便能与GitHub、GitLab和开源社区合作，满足开发者不断变化的需求。随着软件开发生命周期与人工智能的快速发展相交织，我们共同面对这一挑战。
+Lastly, we want to acknowledge that the git community has spent nearly two decades scaling the platform for millions of developers. Our contribution is far narrower: sharing our early view into how agentic software development interacts with these systems, so that we can partner with GitHub, GitLab, and the OSS community to support the changing needs of developers. We’re all in it together as the software development lifecycle intersects with the AI exponential.
 ---
 
 ## 注释
 
-<sup>1</sup>将修改过的文件存储在合并的第一个父节点下是一种风格选择；实际上，我们发现在基于主干的单体仓库开发中，人们只关心主线上的提交历史或责任归属。
+<sup>1</sup>Storing changed files relative to the first parent of a merge is a stylistic choice; in practice, we’ve found that people only care about history or blame for commits on the main line in trunk-based development in a monorepo.
 
-<sup>2</sup>具体来说，是Sapling的服务器组件[Mononoke](https://github.com/facebook/sapling/blob/main/eden/mononoke/README.md)。它开创了许多我们在Scion中使用的技术，尤其是[Bonsai](https://github.com/facebook/sapling/blob/79071c2a3ea20c36ed71332608535e5801101bba/eden/mononoke/mononoke_types/serialization/bonsai.thrift#L50)数据模型。
+<sup>2</sup>Specifically, the server component of Sapling, [Mononoke](https://github.com/facebook/sapling/blob/main/eden/mononoke/README.md). It pioneered many of the techniques we use in Scion, in particular the [Bonsai](https://github.com/facebook/sapling/blob/79071c2a3ea20c36ed71332608535e5801101bba/eden/mononoke/mononoke_types/serialization/bonsai.thrift#L50) data model.
 ---
 
 ## 致谢
 
-作者：Nick G.及源代码控制团队：S.G.、R.K.、Dan C.、Garrett H.、Ben L.、Colin M.、Joe P.我们感谢Vilas J.和Sergiu D.在这一雄心勃勃的项目中支持源代码控制团队，也感谢Amir O.对Antique的早期贡献。
+Written by Nick G. and the source control team: S.G., R.K., Dan C., Garrett H., Ben L., Colin M., Joe P. We’re grateful to Vilas J. and Sergiu D. for supporting the source control team on this ambitious journey and Amir O. for early contributions to Antique.

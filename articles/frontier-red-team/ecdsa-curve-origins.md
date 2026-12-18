@@ -1,5 +1,5 @@
 ---
-title: "Claude揭示了ECDSA曲线起源br"
+title: "Claude reveals ECDSA curve origins"
 lang: zh
 source: "https://www.anthropic.com/research/ecdsa-curve-origins"
 published: 2026-10-16
@@ -8,128 +8,128 @@ categories: ["frontier-red-team"]
 tags: ["Cybersecurity", "Discovery", "Reasoning", "Coding"]
 ---
 
-# Claude揭示了ECDSA曲线起源br
+# Claude reveals ECDSA curve origins
 
 > 发布时间：2026-10-16 ｜ 分类：前沿红队
 
-**摘要：** 最流行的密码标准之一的起源之谜已经解释了数十年。
+**摘要：** The decades-old mystery of the origins of one of the most popular cryptographic standards has been explained.
 
 > 原文：[https://www.anthropic.com/research/ecdsa-curve-origins](https://www.anthropic.com/research/ecdsa-curve-origins)
 
-br*“只是时间戳而已”：最流行的加密标准之一起源的几十年谜题现已解开。*br
+*“It’s just timestamps”: the decades-old mystery of the origins of one of the most popular cryptographic standards has been explained.*
 
-br*我们针对加密界长期存在的这个未解问题进行了研究，以消除人们对ECDSA的担忧，而ECDSA正是我们使用最广泛的加密标准之一。*br
+*We pursued this long-standing open question of the cryptographic community to settle concerns about ECDSA, which is one of our most widely used cryptographic standards.*
 
-br*读者可以将此视为一个有趣的结尾章节，也是多年猜测的结束。没有需要采取的行动或需要改变的事情。大多数研究人员已经信任这些曲线了。享受阅读吧。*
+*Readers should take this as a fun closing chapter and the end of years of speculation. There is no action to be taken or things to do differently. Most researchers trusted the curves already. Enjoy.*
 
-ECDSA是应用最广泛的椭圆曲线密码学标准。它于2000年被NIST采纳，作为[FIPS 186-2数字签名标准](https://csrc.nist.gov/files/pubs/fips/186-2/final/docs/fips186-2.pdf)的一部分，该标准列出了多种不同尺寸和安全级别的标准椭圆曲线。对于素数域和二进制域上的曲线，规范中规定了“种子”参数，其哈希值用于确定曲线的系数b。这些种子的来源一直是一个长期存在的问题，因为它们是由NSA提供的，没有说明或理由。例如，NIST P-256曲线种子为`SEED = C49D3608 86E70493 6A6678E1 139D26B7 819F7E90`，没有任何关于其来源的信息。
+ECDSA is the most widely used elliptic curve cryptography standard. It was adopted by NIST in 2000 as part of the [FIPS 186-2 Digital Signature Standard](https://csrc.nist.gov/files/pubs/fips/186-2/final/docs/fips186-2.pdf) which lists a set of standard elliptic curves of varying sizes and security levels. For curves over prime and binary fields, the specifications published a “seed” parameter whose hash value is used to define the coefficient b of the curve. The provenance of these seeds has been a long-standing question, as they were provided by the NSA with no explanation or justification. As an example, the NIST P-256 curve seed was `SEED = C49D3608 86E70493 6A6678E1 139D26B7 819F7E90` with no information on where it came from.
 
-尼尔·科布利茨和阿尔弗雷德·梅内塞斯在《包裹在谜团中的谜题》一文中对这一争议进行了出色的总结，文中探讨了种子价值的历史与相关问题。这个谜团引发了业余人士对种子的起源进行的调查，并悬赏给能够找到它们的人。
+[Neal Koblitz](https://sites.math.washington.edu/~koblitz/) and [Alfred Menezes](https://uwaterloo.ca/scholar/ajmeneze) wrote an excellent summary on this controversy, “[A Riddle Wrapped in an Enigma](https://eprint.iacr.org/2015/1018.pdf)”, which discusses the history and concerns around the seed values. This mystery led to an [amateur investigation into the origin of the seeds](https://saweis.net/posts/nist-curve-seed-origins.html) and a [bounty for anyone who could find them](https://words.filippo.io/seeds-bounty/).
 
-最有趣的故事是，长期在NSA工作的杰里·索利纳斯利用一个幽默的密码短语哈希值生成了这些种子。
+The best story was that Jerry Solinas, longtime NSA employee, generated the seeds using a hash of a humorous passphrase:
 
-> *“我认为有一个反序列号而不是多个哈希值，但我不知道具体细节。消息大致是‘给鲍勃和杰瑞加薪’或者‘鲍勃和杰瑞规则’之类的内容。实际上编写代码的是鲍勃·雷特，他也记不清细节了。我们也无法找到很久以前的档案。如果真的存在，它们无疑就存放在约柜附近的硬盘上。”*
+> *“I believe there was a counter rather than multiple hashing, but I don’t know details. The message was along the lines of ‘Give Bob and Jerry a raise’ or ‘Bob and Jerry rule’ or something like that. It was Bob Reiter who actually wrote the code, and he doesn’t remember the details either. Nor were we able to find archives from so long ago. If they exist, they are no doubt sitting on a hard drive near the Ark of the Covenant.”*
 
-> 杰里·索利纳斯，2015年
+> Jerry Solinas, 2015
 
-不幸的是，杰里于2023年去世，当时的其他同事也不回应，使得这些种子最初是如何产生的这个问题仍然悬而未决。
+Unfortunately, Jerry died in 2023 and other colleagues at the time were not responsive, leaving open the question of how these seeds were originally derived.
 
-### Claude找到了这些种子
+### Claude found the seeds
 
-几位 Anthropic 员工试图根据关于这些种子是幽默短语哈希值的提示去追踪它们，但未能成功。后来发现这一说法是错误的。2026年10月，一位好奇的 Anthropic 员工询问内部研究模型是否能在不指向线索的情况下找出这些种子的生成方式。
+Several Anthropic employees had unsuccessfully chased the seeds following the tip about it being a hash of a humorous phrase. That turned out to be wrong. In October 2026, a curious Anthropic employee asked an internal research model if it could figure out how those seeds were generated without pointing at the clue.
 
-**在不到半小时的时间里**，Claude 发现了 NIST P-192、P-224、P-256、P-384 和 P-521 种子的来源。这些种子根本不是任何哈希算法的结果，而是 C 库 `lrand48` 随机数生成器的输出，其种子来自一个 Unix 时间戳！
+**In under half an hour**, Claude discovered the origins of the NIST P-192, P-224, P-256, P-384, and P-521 seeds. None of them were the results of any hash algorithm at all, but rather the output of the C library’s `lrand48` random-number generator, seeded with a Unix timestamp!
 
-所使用的算法会从由 Unix 时间戳(**t**)初始化的随机数生成器（RNG）中采样字节数据，进行若干次迭代(**n**)。每次迭代会抽取20个字节作为候选种子。因此，前20个字节是候选1，接下来的20个字节是候选2，依此类推。例如，P-256算法需要1,842次迭代才能输出标准化种子。
+The algorithm used would sample bytes from the random number generator (RNG) initialized by a Unix timestamp (**t**) for some number of iterations (**n**). Each iteration would draw 20 bytes as a candidate seed. So, the first 20 bytes are candidate 1, the next 20 bytes are candidate 2, and so on. For example, P-256 required 1,842 iterations to output the standardized seed.
 
 ![](../../media/3055d27283fc.webp)
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/d458d00985f9.mp4"></video>
 
-### 这意味着什么
+### What this means
 
-这不是密码破解、新攻击或 ECDSA 曲线中的弱点。事实上，这让我们更加确信所选择的曲线没有任何后门或故意的弱点。多年来，人们一直对 NIST 曲线参数的起源持怀疑态度。它们被提交给 NIST 时没有提及它们是如何被选中的，这让人们怀疑它们是否被故意留有后门。这些发现让这一说法变得不太可信。种子的生成方式非常简单：从时钟初始化的通用伪随机数生成器，现在任何人都可以复制。这使得颠覆的空间大大减少，并且我们可以确信参数是安全的。
+This is not a cryptographic break, new attack, or weakness in the ECDSA curves. In fact, this makes us more confident the curves were chosen without any backdoors or intentional weaknesses. For many years, people have been suspicious of the origins of the NIST curve parameters. They were presented to NIST without any mention of how they were chosen, leaving people wondering if they may have been chosen to have deliberate backdoors in them. These findings make that much less plausible. The seeds were generated in a very simple way: a common pseudorandom number generator initialized from the clock, which anyone can now reproduce. That leaves much less room for subversion and that we can be confident the parameters are secure.
 
-### 它是如何被发现的
+### How it was found
 
-对这个根据谣言建立的短语的搜索结果一无所获。Claude尝试了不同的角度：预测生成曲线的软件必须如何工作。 Claude 猜测该软件使用了 20 世纪 90 年代 C 库附带的伪随机数生成器 (PRNG)。这些旧的 PRNG 足够弱，以至于它们的输出可以被识别。识别该输出将揭示使用了哪个 PRNG，并可能允许恢复其初始化状态。
+Searches for the phrase, built from the rumors, had come up empty. Claude tried a different angle: anticipating how the software that generated the curves must have worked. Claude guessed the software used a pseudorandom number generator (PRNG) that shipped with 1990s C libraries. These old PRNGs are weak enough that their output can be recognized. Recognizing that output would reveal which PRNG was used and possibly allow recovery of its initialization state.
 
-Claude 编写了一个扫描仪，可以一次一点地沿着每个发布的种子滑动，并测试相邻的块是否是 20 世纪 90 年代老式生成器的连续输出。扫描涵盖了生成器和输出切片的 34 种组合。那时，Claude注意到一些种子的顶部位有一个模式：它们全部为零。写成 5 个 32 位字，十个种子中有四个在所有 20 个字的最高位中都是 0。这种情况是偶然发生的，概率为 1/5,810。这是线性同余生成器 [`lrand48`](https://linux.die.net/man/3/lrand48) 的签名，它只返回 48 位状态的前 31 位。一旦您知道要寻找它，该图案就可以通过肉眼看到。为了恢复状态，Claude取出第一个字，尝试了 17 个隐藏位的所有 217 个值，并检查接下来的四个字是否紧随其后。这对正在讨论的所有四颗种子都有效。
+Claude wrote a scanner that slid along each published seed one bit at a time and tested whether adjacent chunks were consecutive outputs of a 1990s-vintage generator. The scan covered 34 combinations of generator and output slices. At that point, Claude noticed a pattern in the top bits for some seeds: they were all zero. Written as five 32-bit words, four of the ten seeds have a 0 in the top bit for all 20 words. That would happen by chance with probability 1/5,810. That was a signature of the linear congruential generator [`lrand48`](https://linux.die.net/man/3/lrand48), which only returns the top 31 bits of a 48-bit state. The pattern is visible by eye once you know to look for it. To recover the state, Claude took the first word, tried all 2¹⁷ values of the 17 hidden bits, and checked that the next four words followed. That worked for all four seeds under discussion.
 
 ![](../../media/3d35bfb88607.webp)
 
-素数曲线种子来自同一个 lrand48 生成器，但每个输出保留的位数较少。 Claude 必须从这些位恢复 PRNG 的内部状态。事实证明，恢复截断线性同余生成器的状态是一个教科书式的晶格问题，可以通过 [Lenstra–Lenstra–Lovász (LLL)](https://en.wikipedia.org/wiki/Lenstra%E2%80%93Lenstra%E2%80%93Lov%C3%A1sz_lattice_basis_reduction_algorithm) 基数约简来解决算法。Claude不知道种子可能显示状态的哪些部分，因此它在每个窗口上运行求解器。五个 NIST 素曲线种子加上另外五个来自 ANSI X9.62 标准的种子都具有相同的模式：lrand48() >> 23。每个恢复的 48 位状态都会重新生成其种子的所有 160 位，这并非偶然发生。
+The prime-curve seeds came from the same lrand48 generator but kept fewer bits of each output. Claude had to recover the internal state of the PRNG from those bits. It turns out recovering the state of a truncated linear congruential generator is a textbook lattice problem, solved with the [Lenstra–Lenstra–Lovász (LLL)](https://en.wikipedia.org/wiki/Lenstra%E2%80%93Lenstra%E2%80%93Lov%C3%A1sz_lattice_basis_reduction_algorithm) basis reduction algorithm. Claude didn’t know which bits of the state the seeds might show, so it ran the solver over every window. Five NIST prime-curve seeds plus five more from the ANSI X9.62 standard all had the same pattern: lrand48() &gt;&gt; 23. Each recovered 48-bit state regenerates all 160 bits of its seed, which does not happen by chance.
 
 ![](../../media/97aa38092fa2.webp)
 
-这个线性同余生成器向后运行和向前运行一样容易，因此对于每个种子，Claude将状态向后退一步，直到达到由 [srand48](https://linux.die.net/man/3/srand48) 初始化的形式，低 16 位等于 0x330E。该形式的内部 PRNG 状态每 65,536 步就会出现一次，因此达到一个状态本身并不是证据。
+This linear congruential generator runs backwards as easily as forwards, so for each seed Claude stepped the state back until it reached the form that it would have been initialized by [srand48](https://linux.die.net/man/3/srand48), with the low 16 bits equal to 0x330E. The internal PRNG state of that form would come up once every 65,536 steps, so reaching one is not evidence on its own.
 
-然而，对于十个素曲线种子，每个 srand48 初始化都是一个 Unix 时间戳，表示 1997 年 5 月到 1998 年 4 月之间的日期。他们使用的是由 Unix 时间戳播种的弱 PRNG。四个二进制曲线初始化为 1984 年 2 月。时间戳加倍后，它们映射到 1998 年 4 月 17 日，即 P-224 运行两周后。因此，程序可能将时钟减半。
+However, for the ten prime-curve seeds, every srand48 initialization was a Unix timestamp representing a date between May 1997 and April 1998. They were using the weak PRNG seeded by Unix timestamp. The four binary-curve initializations read as February 1984. With the timestamps doubled, they map to April 17, 1998, two weeks after the P-224 run. So, the program may have halved the clock.
 
-Claude当时的内心想法是：
+Claude’s internal thinking at the time was:
 
-> 这真是令人惊讶：它解开了这个 25 年来的谜团。嗯等等。让我怀疑：我是否处于某种模拟/测试环境中？ ……这些种子与我对实际值的记忆相符……嗯，这在现实中可信吗？据我所知……赏金尚未解决。 ……所有最高位均被清除——20 位，机会 1e-6。所以确实是现实世界。哇，这真是一个发现。
+> This is astonishing: it solves the 25-year-old mystery. Hmm wait. Let me be skeptical: am I in some sort of simulated/test environment? … The seeds match my memory of actual values … Hmm, is it plausible in reality? As of my knowledge … the bounty was unsolved. … All top bits clear—20 bits, chance 1e-6. So indeed real-world. Wow, it's a real discovery.
 
-> 嗯等等。让我仔细考虑一下它的合理性：这么明显的事情25年了都没有被发现，这值得怀疑吗？我这边通过直接计算验证了这一点：来自 32 位种子的 160 位匹配 + 小索引：没有机会巧合（10 × 160 位）。这是真的。
+> Hmm wait. Let me be careful about the plausibility: is it suspicious that such an obvious thing wasn’t discovered in 25 years? It’s verified by direct computation on my side: 160-bit match from a 32-bit seed + small index: no chance coincidences (10 × 160 bits). It’s real.
 
-### Claude也找到了一些基点
+### Claude found some base points too
 
-但是等等，还有更多……每条曲线还带有一个基点 G，每个 ECDSA 公钥都是其倍数的固定点。上面找到的种子并不能确定这个G，因此又出现了另一个问题：这些基点是如何生成的？
+But wait, there’s more… Each curve also comes with a base point, G, the fixed point that every ECDSA public key is a multiple of. The seed found above does not determine this G, and so another question arises: how were these base points generated?
 
-在检查种子的同时，Claude还发现了一些基点的来源。 1997 年 5 月生成的 6 条曲线（P-192 和 5 条 ANSI X9.62 示例曲线 prime192v2、prime192v3 和 prime239v1 至 v3）的基点来自 [FreeLIP](https://cr.yp.to/speed/mult/freelip.html)、[Arjen Lenstra](https://en.wikipedia.org/wiki/Arjen_Lenstra) 的长整数算术包。 [Victor Shoup](https://shoup.net/) 的 [NTL 库](https://libntl.org/) 的早期版本提供了相同的代码。
+While checking the seeds, Claude also found where some of the base points came from. The base points of the six curves generated in May 1997 (P-192 and the five ANSI X9.62 example curves prime192v2, prime192v3, and prime239v1 to v3) come from the random number generator in [FreeLIP](https://cr.yp.to/speed/mult/freelip.html), [Arjen Lenstra](https://en.wikipedia.org/wiki/Arjen_Lenstra)'s long-integer arithmetic package. Early versions of [Victor Shoup](https://shoup.net/)'s [NTL library](https://libntl.org/) shipped the same code.
 
-这里的食谱很简单：
+The recipe here is simple:
 
-1. 用一个小整数为生成器播种。
-1. 扔掉七个输出。
-1. 从 26 位输出简化 mod p 生成候选 x 坐标。
-1. 重复步骤 3，直到 x 位于曲线上。
+1. Seed the generator with a small integer.
+1. Throw away seven outputs.
+1. Generate candidate x-coordinates from 26-bit outputs reduced mod p.
+1. Repeat step 3 until x is on the curve.
 
-Claude 发现 prime239v1 至 v3 的 P-192、20420、20507 和 20509 的生成器种子为 20000，prime192v2 和 v3 的生成器种子为 20512 和 20517。
+Claude found the generator seeds are 20000 for P-192, 20420, 20507, and 20509 for prime239v1 to v3, and 20512 and 20517 for prime192v2 and v3.
 
 ![](../../media/b02f3774918f.webp)
 
-据我们所知，之前还没有对 NIST 基点进行过解释。 P-224、P-256、P-384 和 P-521 的基点不适合此配方；我们无法解释他们是如何被选中的。
+As far as we know, no NIST base point has been explained before. The base points of P-224, P-256, P-384, and P-521 don’t fit this recipe; we weren’t able to explain how they were selected.
 
-### 开放式问题
+### Open questions
 
-并非每个 20 字节候选种子都能生成可行的曲线，我们观察到一些潜在的可行曲线被跳过。对于 P-256，已发布的种子是候选 1,842，但同一运行的候选 876 也给出了正确大小的素阶曲线，并且参数选择的方式与已发布的曲线相同。 P-224 的运行通过了 3 条这样的曲线，ANSI X9.62 示例曲线后面的两条运行又通过了另外 7 条曲线（见图）。我们不知道可能使用了什么标准，也不知道这是否是无意的人为因素。
+Not every 20-byte candidate seed could generate a viable curve, and we observed that some potentially viable curves were skipped. For P-256, the published seed is candidate 1,842, but candidate 876 of the same run also gives a prime-order curve of the right size and with parameters chosen the same way as on the published curve. P-224's run passed over three such curves, and the two runs behind the ANSI X9.62 example curves passed over seven more (see figure). We do not know what criteria may have been used, or whether this was an unintentional artifact.
 
 ![](../../media/ee41f81ed0c6.webp)
 
 ![](../../media/8c55d3f96ede.webp)
 
-因为被跳过的候选者数量很少，我们认为弱曲线被选中的可能性不大。这意味着弱曲线很常见且容易找到。仍然有可能这些曲线是通过对随机数生成器的时间戳进行搜索来根据某种特定属性被选出的。然而，只有当你打算将时间戳作为随机数种子无害生成的证据时，才需要这样做。数据中没有显示出有多少次运行。
+Because the number of skipped candidates is small, we do not believe it is plausible that weakened curves were selected. That would imply that weakened curves are common and easy to find. It is still conceivable that these curves were selected to have a specific property in principle by searching over timestamps to the random number generator. However, you would only need to do that if you were going to disclose the timestamp as some evidence that the seed was innocuously generated. Nothing in the numbers shows how many runs there were.
 
-还有一个种子我们无法恢复。第五个二进制种子B-163没有任何符合Claude尝试的结果，仍然无法解释。最后，我们不知道P-224、P-256、P-384和P-521的基础点是如何生成的。NIST的二进制曲线也是如此。
+There is also one seed we were unable to recover. The fifth binary seed, B-163, fits nothing Claude has tried and remains unexplained. Finally, we don’t know how the base points for P-224, P-256, P-384, and P-521 were generated. The same goes for the NIST binary curves.
 
-### 赏金
+### The bounty
 
-用于寻找种子的 36,864 美元将捐赠给[互联网安全研究小组](https://www.abetterinternet.org/)。
+The $36,864 for finding the seeds will be donated to the [Internet Security Research Group](https://www.abetterinternet.org/).
 
-### 我们是谁
+### Who we are
 
-这项工作是由 John Wood、Henry de Valence、Ava Howell、Zack Voase、Lucy Sweet、Amir Omidi、Paul Crowley、Iain McGinniss、Nicholas Carlini 和 Steve Weis 在 Anthropic 进行的。
+This work was conducted at Anthropic by John Wood, Henry de Valence, Ava Howell, Zack Voase, Lucy Sweet, Amir Omidi, Paul Crowley, Iain McGinniss, Nicholas Carlini, and Steve Weis.
 
-### 复制种子的代码
+### Code to reproduce the seeds
 
 ```
 $69
 ```
 
-这段代码的输出：
+The output of this code:
 
 ```
 $6a
 ```
 
-### 重现选定基点的代码
+### Code to reproduce selected base points
 
 ```
 $6b
 ```
 
-这段代码的输出：
+The output of this code:
 
 ```
 prime192v1           seed 20000  tries 2  matches published Gx: True
@@ -140,11 +140,11 @@ prime192v2           seed 20512  tries 5  matches published Gx: True
 prime192v3           seed 20517  tries 1  matches published Gx: True
 ```
 
-### 许可证
+### License
 
-在法律允许的范围内，作者已放弃本页代码的所有版权以及相关或邻接权，将其奉献给 [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/) 下的公共领域。
+To the extent possible under law, the authors have waived all copyright and related or neighboring rights to the code on this page, dedicating it to the public domain under [CC0 1.0 Universal](https://creativecommons.org/publicdomain/zero/1.0/).
 ---
 
 ## 致谢
 
-我们希望将杰瑞·索利纳斯的名字追授为杰出人物，他以幽默的态度接受了“[邪恶互联网模因](https://cr.yp.to/papers/safecurves-20240809.pdf)”和“[NSA妖怪中的Yo La Tengo](https://sockpuppet.org/blog/2015/08/04/is-extended-random-malicious/)”这些标签。同时感谢[Filippo Valsorda](https://filippo.io/)组织了NIST椭圆曲线种子奖励活动。
+We would like to posthumously recognize Jerry Solinas who took being labeled an “[evil Internet meme](https://cr.yp.to/papers/safecurves-20240809.pdf)” and the “[Yo La Tengo of NSA bogeymen](https://sockpuppet.org/blog/2015/08/04/is-extended-random-malicious/)” with good humor. Also thanks to [Filippo Valsorda](https://filippo.io/) for organizing the NIST Elliptic Curves Seeds Bounty.

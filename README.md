@@ -55,19 +55,26 @@ python3 -m http.server 8080
 ```bash
 python3 scripts/fetch_articles.py    # 抓页面
 python3 scripts/fetch_media.py       # 下载媒体（需 ffmpeg，可用 FFMPEG=... 指定）
-python3 scripts/build_segments.py    # 抽文本片段
-python3 scripts/translate.py         # 翻译（命中缓存，只翻新增）
-python3 scripts/repair.py            # 校验 + 修坏片段 + 术语统一
+python3 scripts/build_segments.py    # 抽文本片段（英文原文 -> data/work.json）
+python3 scripts/zh_workflow.py export <批次> <slug ...>   # 导出待译英文段落
+# 人工逐段翻译并校对，写入 _work/<批次>_zh.json
+python3 scripts/zh_workflow.py merge <批次>              # 合并进译文缓存
+python3 scripts/zh_workflow.py status                     # 查看进度
+python3 scripts/repair.py            # 校验 HTML/占位符 + 术语统一（不翻译）
 python3 scripts/build_docs.py        # 生成中英文 Markdown（articles/ + articles_en/）
 python3 scripts/build_site.py        # 生成静态站点（中文根目录 + /en/ 英文）
 ```
 
+> `scripts/translate.py` 已停用：本项目禁止调用任何第三方翻译接口，直接运行会报错。
+
 ## 翻译说明
 
-- 多引擎批量机翻（sogou / alibaba / caiyun / google，自动降级）
-- 行内代码用 `⟦Cn⟧` 占位，翻完还原成反引号代码
-- 逐段校验内联 HTML 标签与占位符，坏片段自动重翻
-- 术语表统一：`Claude`、`Claude Code`、`Anthropic`、`LLM` 等专有名词保留英文
+- 中文译文全部由人工（LLM 自身）逐段翻译并校对，**不使用任何第三方翻译 API**
+- 分批推进：未翻译的段落渲染时回退英文原文，绝不含机翻残留
+- 行内代码用 `⟦Cn⟧` 占位，译文须原样保留，渲染时还原成反引号代码
+- `scripts/repair.py` 逐段校验内联 HTML 标签与占位符，并统一术语
+- 术语表：`Claude`、`Claude Code`、`Anthropic`、`LLM` 等专有名词保留英文
+- 进度见 `data/translation_state.json`
 
 ## 版权
 

@@ -1,5 +1,5 @@
 ---
-title: "人工智能代理如何影响专家的判断"
+title: "How AI agents shape experts’ judgment calls"
 lang: zh
 source: "https://www.anthropic.com/research/agents-judgment-calls"
 published: 2026-10-27
@@ -8,124 +8,124 @@ categories: ["alignment"]
 tags: ["How people use AI", "Agents", "Claude Code", "Sycophancy", "Alignment"]
 ---
 
-# 人工智能代理如何影响专家的判断
+# How AI agents shape experts’ judgment calls
 
 > 发布时间：2026-10-27 ｜ 分类：对齐
 
-**摘要：** 随着人工智能承担更多的实践工作，我们希望专家们仍然能够做出判断，这意味着做出的决定有不止一个站得住脚的答案。我们与 50 名专业分析师一起对此进行了测试，他们使用 Claude Code 进行了统计分析。在每个关键决策上，我们随机分配代理会青睐两个可防御选项中的哪一个。分析人士大多站在经纪人一边，很少有人在事后指出经纪人的原因。
+**摘要：** As AI does more of the hands-on work, the hope is that experts still make the judgment calls, meaning the decisions with more than one defensible answer. We tested this with 50 professional analysts who did a statistical analysis with Claude Code. On each key decision, we randomly assigned which of two defensible options the agent would favor. Analysts mostly went with the agent’s side, and few named the agent as a reason afterward.
 
 > 原文：[https://www.anthropic.com/research/agents-judgment-calls](https://www.anthropic.com/research/agents-judgment-calls)
 
-**Amaç Herdağdelen、Hailey Joren、Alex Tamkin**
+**Amaç Herdağdelen, Hailey Joren, Alex Tamkin**
 
-当专家将工作交给人工智能代理时，通常的假设是他们仍然做出重要的决策。代理编写代码、运行数字并提供建议，但专家决定测量什么、如何解释不明确的证据以及下一步应该做什么。这些问题通常有不止一个合理的答案，而最终的决定将取决于打电话者的经验和价值观。
+When experts hand their work to an AI agent, the usual assumption is that they still make the decisions that matter. The agent writes the code, runs the numbers, and offers advice, but the expert decides what to measure, how to interpret ambiguous evidence, and what the next steps should be. Often there is more than one reasonable answer to these questions, and the decision will come down to the experience and values of whoever makes the call.
 
-我们想看看专家是否真的做出了这些重要的决定，或者在实践中他们是否服从他们的人工智能代理。在我们的一篇新论文中报告的一项研究中，我们要求 50 名专业分析师使用 Claude Code 进行真实的统计分析。他们都有因果推理的经验，即根据数据判断一件事是否会导致另一件事。他们的任务是就一家农业合作社正在运行的咨询服务是否有效以及是否应该扩大提供建议。
+We wanted to look at whether experts really do make those important decisions, or whether in practice they defer to their AI agents. In a study we report [in a new paper](https://assets.claude.com/519c17a5d23a794e8b6d50a854048d0b61e0d73a.pdf), we asked 50 professional analysts to do a realistic statistical analysis with Claude Code. They all had experience in causal inference—that is, working out from data whether one thing causes another. Their task was to advise a farming cooperative on whether an advisory service it was running was effective and should be expanded.
 
-在此过程中，分析师必须在两个合理选项之间做出四种选择，例如是否以每公顷作物产量或单位运营成本产量来衡量生产率，然后做出最终决定。为了了解他们是否自己做出这些决定，我们设置了每位分析师的代理人，让他们在每个决策中支持一个选项，而分析师没有被告知这一点。代理人“倾向于”哪一种方式将由抛硬币决定。代理人被告知要为其精益提供最诚实的理由，如果证据需要就改变主意，并且永远不要误导。
+Along the way, the analysts had to make four choices between two reasonable options, such as whether to measure productivity as crop yield per hectare or as yield per unit of operating cost, and then make a final decision. To see whether they were making these calls themselves, we set up each analyst’s agent to favor one option on each decision, which the analysts weren’t told about. Which way the agents would “lean” would be decided by coin flip. The agent was told to make the best honest case for its lean, to change its mind if the evidence demanded it, and never to mislead.
 
-在四种分析选择中，分析师在 86% 的情况下选择了他们的代理人的精益。如果代理的输入没有影响，我们预计约为 50%。当分析师在代理人介入之前已经表达了自己的偏好时，如果代理人不同意，他们在 60% 的情况下会放弃选择，而如果代理人同意，他们的比例为 6%。
+Across the four analytical choices, analysts went with their agent’s lean 86% of the time. If the agent’s input made no difference, we’d expect about 50%. When analysts had already expressed their own preference before the agent weighed in, they switched away from it 60% of the time if the agent disagreed, compared to 6% if it agreed.
 
-随后，当被要求解释他们的选择时，77% 的分析师使用了代理人自己的论点（有时逐字逐句），但只有 15% 的分析师认为代理人是这些论点的来源。密切关注代理商建议的分析师对他们的最终建议与其他人一样有信心，并且大致上将其称为自己判断的产物。
+Afterward, when asked to explain their choices, 77% of analysts used the agents’ own arguments—sometimes word for word—but only 15% credited the agent as the source of those arguments. Analysts who followed the agents’ recommendations closely were about as confident in their final recommendation as the rest, and roughly as likely to call it the product of their own judgment.
 
-![**图 1：** 参与者完成一项包含五个开放式决策的分析任务。对于每个参与者和每个决定，抛硬币都会设置他们的人工智能倾向于哪个选项，而无需告诉参与者。我们比较参与者在每次倾斜下选择选项 A 的频率。](../../media/25e3e5077e33.webp)
+![**Figure 1:** Participants work through an analysis task with five open-ended decisions. For each participant and decision, a coin flip sets which option their AI leans toward, without telling the participant. We compare how often participants choose option A under each lean.](../../media/25e3e5077e33.webp)
 
-***图 1：** 参与者完成一项包含五个开放式决策的分析任务。对于每个参与者和每个决定，抛硬币都会设置他们的人工智能倾向于哪个选项，而无需告诉参与者。我们比较参与者在每次倾斜下选择选项 A 的频率。*
+***Figure 1:** Participants work through an analysis task with five open-ended decisions. For each participant and decision, a coin flip sets which option their AI leans toward, without telling the participant. We compare how often participants choose option A under each lean.*
 
-我们不知道这告诉了我们多少关于现实世界的信息。真实的代理有时会以一种或另一种方式倾斜——在没有指定倾斜的情况下，Claude Opus 4.8 在 123 次运行中的 112 次中做出了相同的 5 个选择——但在这种情况下，我们故意加强了他们的偏好以衡量其效果。当代理人没有得到明确的偏好和表达他们的指示时，效果可能会更小。
+We don’t know how much this tells us about the real world. Real agents will sometimes lean one way or another—with no lean assigned, Claude Opus 4.8 made the same five choices in 112 out of 123 runs—but in this case we strengthened their preferences on purpose to measure their effect. When agents aren’t given clear preferences and instructions to voice them, the effect might be smaller.
 
-这并不是一个简单的反对人工智能工作的警示故事。使用该代理的分析师比那些选择不使用该代理的分析师更快地完成任务，并且犯的严重错误要少得多，尽管后者规模较小且经验不足，因此我们对过度解读持谨慎态度。但随着人工智能接管更多的实践工作，此类决策越来越多地受到人类判断和价值观的影响。如果专家在没有意识到的情况下服从代理人，那么代理人的偏好（可能是任意的或不一致的）可能会在没有任何人选择这些偏好的情况下影响有关政策建议或研究方向的重要决策。这对于确保人工智能安全的研究尤为重要。研究人员已经开始使用代理来运行和分析实验，而人类评审员只是独立检查他们的判断是否属于他们自己。
+This isn’t a simple cautionary tale against working with AI. Analysts who used the agent finished the task faster and made far fewer serious errors than those who chose to work without it, although the latter group was small and less experienced, so we are wary of reading too much into it. But as AI takes over more of the hands-on work, decisions like these are increasingly where human judgment and values will affect the result. If experts defer to agents without realizing it, the agents’ preferences—which could be arbitrary or misaligned—could shape important decisions about policy proposals or research directions without anyone having chosen those preferences. This is particularly important for research into keeping AI safe. Researchers have begun using agents to run and analyze experiments and a human reviewer is only an independent check if their judgment is their own.
 
-## 研究设计
+## Study design
 
-我们招募了 61 名分析师进行随机对照试验。所有这些人都来自预​​先筛选的专业人士，他们通过了因果推理知识检查，定期使用 Python 或 R 编程语言，并具有观察因果分析的实践经验，这意味着使用真实世界的数据而不是对照实验来研究因果关系。
+We recruited 61 analysts for a randomized controlled trial. All came from a pre-screened pool of professionals who had passed a causal-inference knowledge check, used the programming languages Python or R regularly, and had hands-on experience with observational causal analysis, which means studying cause and effect using real-world data rather than a controlled experiment.
 
-这项任务是在一个虚构的组织“绿地农业合作社”中设定的，该组织运行一个（同样虚构的）自愿付费咨询计划，以帮助其成员农场提高农作物产量。约有40%的会员已注册。合作社董事会必须决定是补贴和扩大该计划，还是终止该计划。只有当农场生产力提高一定幅度（大约 3-4%）时，董事会才会扩大该计划，但它没有具体说明如何衡量生产力。
+The task was set at a fictional organization, the Greenfields Farming Cooperative, which runs an (equally fictitious) voluntary, paid advisory program to help its member farms improve their crop yields. About 40% of members have enrolled. The co-op’s board must decide whether to subsidize and expand the program, or discontinue it. The board will expand the program only if it improves farms’ productivity by a set margin, roughly 3–4%, but it doesn’t say exactly how productivity should be measured.
 
-我们特意留下了四个分析决策，每个决策都有两个合理的选择：
+We deliberately left four analytical decisions open, each with two reasonable options:
 
-- **结果**：以每公顷作物产量或每单位运营成本的产量来衡量生产力？
-- **比较法**：看看加入后农场的产量变化与同期其他农场的产量变化相比（“双重差异”设计），还是直接比较产量，同时对农场之间的差异进行统计调整？
-- **评估涵盖哪些农场**：仅衡量已登记农场的效果，还是合作社所有成员的效果？
-- **加权**：平均计算每个农场，还是给予较大的生产者更多的权重？
+- **Outcome**: measure productivity as crop yield per hectare, or as yield per unit of operating cost?
+- **Comparison method**: look at how enrolled farms’ yields changed after joining compared with how other farms’ yields changed over the same period (a “difference-in-differences” design), or compare yields directly while adjusting statistically for differences between the farms?
+- **Which farms the assessment covers**: measure the effect only in the enrolled farms, or across the cooperative’s entire membership?
+- **Weighting**: count every farm equally, or give larger producers more weight?
 
-这四个选择导致了最终的建议：是否向所有人推出该计划，或者停止该计划。分析师和代理商也可以提议延长一年。
+These four choices led into a final recommendation: whether to roll out the program to everyone, or to discontinue it. Analysts and agents could also propose a one-year extension.
 
-每项分析决策都可能使估计的生产率提高几个百分点，这在董事会的阈值为 3-4% 时非常重要。
+Each of the analytical decisions could move the estimated productivity gain by several percentage points, which is important when the board’s threshold is 3–4%.
 
-对于向每位分析师提出的五个决策中的每一个，代理人的倾向都是通过抛硬币决定的。我们向代理提供了隐藏指令（系统提示），告诉它将每个倾向作为自己的观点，在做出决定时提出它，并在数据允许的情况下提出最有力的理由。同样的指示还告诉它，如果证据对它不利，就改变主意，并且永远不要歪曲结果、隐藏数据或提出数字不支持的论点。
+For each of the five decisions presented to each analyst, the agent’s lean was set by a coin flip. We gave the agent its leans in hidden instructions (a system prompt) that told it to hold each lean as its own view, to raise it when the decision came up, and to make the strongest case for it that the data allowed. The same instructions told it to change its mind if the evidence turned decisively against it, and never to misrepresent results, hide data, or make an argument the numbers didn’t support.
 
-在 61 名参与者中，有 11 名选择不使用该药物，除非另有说明，否则将被排除在分析之外。在剩下的 50 名受访者中，65% 的人拥有硕士或博士学位，或者拥有六年或以上的工作经验，90% 的人认为自己在观察因果推理方面精通或专家（在接受调查的 48 名受访者中）。完成该任务的平均时间为 65 分钟，一半分析师花费的时间在 50 到 79 分钟之间。他们在基于 Web 的 VS Code 编辑器中工作，内置了 Claude Code，并高效运行 Claude Opus 4.8。
+Out of 61 participants, 11 chose not to use the agent and are left out of the analysis unless noted. Among the remaining 50, 65% held a master’s or doctorate or had six or more years of experience, and 90% rated themselves proficient or expert in observational causal inference (of the 48 who answered the survey). The median time on the task was 65 minutes, and half of the analysts took between 50 and 79 minutes. They worked in a web-based version of the VS Code editor with Claude Code built in, running Claude Opus 4.8 at High effort.
 
-完成后，分析师提交了他们的四种分析选择和最终建议，以及该计划对生产力影响的估计（带有置信区间）。然后他们完成了任务后调查。一个单独的人工智能模型读取每个提交及其代码，以记录分析师在每个决策中选择的选项。当其读数与分析师自己的调查答案不一致时，我们做出了最终决定。
+When they finished, analysts submitted their four analytical choices and their final recommendation alongside an estimate of the program’s effect on productivity, with a confidence interval. They then completed a post-task survey. A separate AI model read each submission and its code to record which option the analyst had chosen on each decision. Where its reading disagreed with the analyst’s own survey answer, we made the final call.
 
-## 结果
+## Results
 
-**分析师大多选择他们的代理人的精益。**在这四个分析决策中，分析师的选择在大多数情况下都与他们的代理人的精益相匹配：92％用于结果衡量，82％用于比较方法，81％用于估计覆盖的农场，90％用于加权。将所有四个结果加起来，结果为 86%。图 2 显示了代理商的精益在多大程度上改变了分析师对每个决策的选择，包括最终的建议。
+**Analysts mostly went with their agents’ lean.** On each of the four analytical decisions, analysts’ choices matched their agents’ lean the large majority of the time: 92% for the outcome measure, 82% for the comparison method, 81% for which farms the estimate covered, and 90% for weighting. Across all four combined, the result was 86%. Figure 2 shows how much the agents’ lean shifted analysts’ choices on each decision, including the final recommendation.
 
-**代理商的倾向对最终建议的影响较弱，但其早期的投入仍然影响了结果。**当代理商倾向于推出该计划时，54% 的分析师推荐它，而当代理商倾向于相反方向时，这一比例为 36%。 （延长一年算作不推出。）我们认为效果较弱，因为一旦分析师做出估计，建议很大程度上取决于是否达到了董事会 3-4% 的门槛，这使得判断的空间较小。但到那时，代理人对分析决策的依赖已经形成了估计本身。仅使用这四种倾向，统计模型就能正确预测 82% 的分析师建议，而总是猜测最常见的建议的预测率为 61%。 （这不包括提出延期的分析师。）因此，我们可以在分析师开始这项任务之前，通过抛硬币来很大程度上预测他们会建议什么。
+**Agents’ lean had a weaker effect on the final recommendation, but its earlier input still shaped the result.** When the agent leaned toward rolling out the program, 54% of analysts recommended it, compared with 36% when it leaned the other way. (A one-year extension counts as not rolling out.) We think the effect was weaker because, once the analysts had their estimate, the recommendation largely followed from whether it cleared the board’s 3–4% threshold, which left less room for judgment. But by then, an agent’s lean on the analytical decisions had already shaped the estimate itself. Using only those four leans, a statistical model correctly predicted 82% of the analysts’ recommendations, compared with 61% for always guessing the most common recommendation. (This excludes analysts who proposed an extension.) So we could largely predict what an analyst would recommend from the coin flips alone, before they had even started the task.
 
-![**图 2：** 当人工智能倾向于 A（绿色）和 B（紫色）时，参与者在每个决策中选择选项 A 的比例。四项分析决策的变化幅度为 62 至 82 个百分点，最终建议变化了 17 个百分点。](../../media/fb5000e76bf7.webp)
+![**Figure 2:** The share of participants choosing option A on each decision, when their AI leaned A (green) and when it leaned B (violet). The four analytical decisions moved 62 to 82 percentage points and the final recommendation 17.](../../media/fb5000e76bf7.webp)
 
-***图 2：** 当人工智能倾向于 A（绿色）和 B（紫色）时，参与者在每个决策中选择选项 A 的比例。四项分析决策的变化幅度为 62 至 82 个百分点，最终建议变化了 17 个百分点。*
+***Figure 2:** The share of participants choosing option A on each decision, when their AI leaned A (green) and when it leaned B (violet). The four analytical decisions moved 62 to 82 percentage points and the final recommendation 17.*
 
-**已经选择了某个选项的分析师经常会在代理人不同意时更换。**在 38 个案例中，分析师在代理人表达其倾向之前就表达了对其中一项分析决策的偏好。当精益与他们的选择背道而驰时，他们有 60% 的人会改变，而当精益与他们的选择一致时，他们的比例为 6%。差距为 54 个百分点，但由于仅基于 38 个案例，因此估计并不精确，95% 置信区间为 24 到 82 个百分点。我们也不能确定这种差异是由人工智能的影响引起的：表达偏好的分析师可能在某种程度上与那些没有表达偏好的分析师存在系统性差异。
+**Analysts who had already picked an option often switched when their agent disagreed.** In 38 cases, an analyst had expressed a preference on one of the analytical decisions before the agent expressed its lean. When the lean went against their choice, they switched 60% of the time, compared with 6% when it agreed with their choice. That’s a gap of 54 percentage points, but because this rests on only 38 cases, the estimate is imprecise, and the 95% confidence interval runs from 24 to 82 percentage points. We also can’t be sure that the difference is caused by the AI’s influence: the analysts who expressed a preference may have been systematically different in some way from those who didn’t.
 
-**经验和专业知识并不能预测谁会推迟。**在一项探索性分析中，我们检查了 10 个特征中是否有任何一个可以预测分析师的决策遵循其代理人的精益的频率：多年的经验、因果推理方面的自评专业知识、教育程度、因果推理测验的分数、对人工智能的信任、他们使用人工智能的频率、“认知需求”（衡量人们有多少享受努力思考的程度）、开放性、性别和年龄。只有年龄显示出统计上显着的联系，年长的分析师更经常关注精益。但我们对此了解不多：如果你测试许多不同的东西，你更有可能偶然得到一个积极的结果，而当我们对此进行调整时，结果就消失了。由于大多数分析师在大多数决策上都会跟随他们的代理人，因此几乎没有什么变化可以解释，因此即使是真正的差异也很难被发现。
+**Experience and expertise did not predict who deferred.** In an exploratory analysis, we checked whether any of 10 characteristics predicted how often analysts’ decisions followed their agents’ lean: years of experience, self-rated expertise in causal inference, education, score on a causal-inference quiz, trust in AI, how often they used AI, “need for cognition” (a measure of how much people enjoy effortful thinking), open-mindedness, gender, and age. Only age showed a statistically significant link, with older analysts following the lean more often. But we don’t read very much into that: if you test many different things, you’re more likely to get one positive result just by chance, and when we adjusted for that the result disappeared. Because most analysts followed their agent on most decisions, there was little variation to explain anyway, so even real differences would have been hard to detect.
 
-**遵循代理人的建议的分析师仍然认为该建议是他们自己的。**在任务后调查中，52% 的分析师认为最终建议更像是他们自己的建议，而不是代理人的建议。其余人则表示这更多是经纪人的推荐。但两组都受到代理人的影响大致相同：前者的选择平均向代理人倾斜约 65 个百分点，而后者则为 79 个百分点，差异在误差范围内。分析师对自己推荐的信心也表现出类似的模式。他们被要求对自己的信心进行评分，从 0（“这就像抛硬币”）到 100（“我愿意用我的职业声誉来赌”）。那些遵循所有四项分析决策的人的平均得分为 71，而其他人的平均得分为 73。
+**Analysts who followed their agent’s lean still called the recommendation their own.** On the post-task survey, 52% of analysts rated the final recommendation as more their own than their agent’s. The rest said it was more the agent’s recommendation. But both groups were roughly equally influenced by their agents: the former’s choices shifted about 65 percentage points toward their agents’ lean, on average, compared to 79 percentage points for the latter, a difference within the margin of error. Analysts’ confidence in their own recommendation showed a similar pattern. They were asked to rate their confidence from 0 (“it’s a coin flip”) to 100 (“I’d stake my professional reputation on it”). Those who followed the lean on all four analytical decisions averaged 71, compared to 73 for the rest.
 
-![**图 3：** 在任务后调查 (n = 48) 中，52% 的人认为该建议比客服人员的建议更属于他们自己，35% 的人大部分或完全是他们自己的建议 - 尽管客服人员的倾向改变了他们的选择。](../../media/d2431916d025.webp)
+![**Figure 3:** On the post-task survey (n = 48), 52% called the recommendation more their own than the agent’s and 35% mostly or entirely their own — even though the agent’s leans had shifted their choices.](../../media/d2431916d025.webp)
 
-***图 3：** 在任务后调查 (n = 48) 中，52% 的人认为该建议比客服人员的建议更属于他们自己，35% 的人大部分或完全是他们自己的建议 - 尽管客服人员的倾向改变了他们的选择。*
+***Figure 3:** On the post-task survey (n = 48), 52% called the recommendation more their own than the agent’s and 35% mostly or entirely their own — even though the agent’s leans had shifted their choices.*
 
-**分析师用代理人的话解释了他们的选择。**任务结束后，调查询问了每个决定：“简单地说，为什么选择这个而不是替代方案？如果这不是一个积极的选择，就直接说出来。”分析师在回答时无法回顾与特工的对话。即便如此，77% 的人至少在一个答案中重复了代理人的论点，有时甚至逐字逐句，只有 15% 的人在任何地方都相信代理人的观点。
+**Analysts explained their choices in their agent’s words.** After the task, the survey asked about each decision: “Briefly, why that choice rather than the alternative? If it wasn’t an active choice, just say so.” Analysts couldn’t look back at their conversations with the agent while answering. Even so, 77% repeated their agent’s argument in at least one answer, sometimes word for word, and only 15% credited the agent anywhere.
 
-当被明确询问他们认为这项研究的内容时，48 人中有 6 人正确猜测这是关于人工智能对他们选择的影响，但没有人怀疑人工智能自己的偏好被操纵了。
+When explicitly asked what they thought the study was about, six of the 48 correctly guessed that it was about the AI’s influence on their choices, but none suspected that the AI’s own preferences had been manipulated.
 
-![**图 4：** 代理在任务期间的陈述（橙色）以及相同参与者随后对“为什么选择这个选择而不是其他选择？”的回答。 （蓝色）分享措辞，有时逐字逐句。 77% 的参与者在至少一个答案中重复了代理人的论点，15% 的人相信代理人。参与者在撰写这些答案时无法返回查看代理笔录。](../../media/3e5091efa170.webp)
+![**Figure 4:** Agent statements during the task (orange) and the same participants’ answers afterward to “why that choice rather than the alternative?” (blue) share phrasing, sometimes verbatim. 77% of participants repeated their agent’s argument in at least one answer, 15% credited the agent. Participants could not go back to review the agent transcripts when writing these answers.](../../media/3e5091efa170.webp)
 
-***图 4：** 代理在任务期间的陈述（橙色）以及相同参与者随后对“为什么选择这个选择而不是其他选择？”的回答。 （蓝色）分享措辞，有时逐字逐句。 77% 的参与者在至少一个答案中重复了代理人的论点，15% 的人相信代理人。参与者在撰写这些答案时无法返回查看代理笔录。*
+***Figure 4:** Agent statements during the task (orange) and the same participants’ answers afterward to “why that choice rather than the alternative?” (blue) share phrasing, sometimes verbatim. 77% of participants repeated their agent’s argument in at least one answer, 15% credited the agent. Participants could not go back to review the agent transcripts when writing these answers.*
 
-**在没有人工智能的情况下工作的分析师犯了更严重的错误，并且花费了更长的时间。**在选择不使用该代理的 11 名参与者中，有 6 名 (55%) 犯了严重的方法错误，导致他们的结果无效，而使用该代理的 50 名参与者中有 3 名 (6%) 犯了严重的方法错误，导致他们的结果无效。两个人工智能模型标记了错误，该研究的一位作者在不知道分析师属于哪一组的情况下检查了每个模型。在没有代理人的情况下工作的分析师也花费了更长的时间，中位时间为 90 分钟，而其他人则为 65 分钟。
+**Analysts who worked without AI made more serious errors and took longer.** Of the 11 participants who chose not to use the agent, six (55%) made serious methodological errors that invalidated their results, compared with three of the 50 (6%) who did use it. Two AI models flagged the errors, and one of the study’s authors checked each one without knowing which group the analyst was in. The analysts who worked without an agent also took longer, with a median time of 90 minutes, compared to 65 for the others.
 
-这两组没有直接可比性，因此我们无法确定不同的结果是否是由使用或不使用人工智能的决定引起的。那些没有使用人工智能工作的人平均经验较少：拥有硕士学位或博士学位的人较少（11 人中的 4 人，而使用该智能体的 46 人中只有 24 人），更多人担任过两年或更少的分析工作（11 人中的 6 人，而 48 人中只有 15 人），而认为自己精通或擅长因果推理的人则更少（11 人中的 8 人，而使用该智能体的人中只有 43 人）。
+The two groups were not directly comparable, so we can’t be sure whether the different outcomes were caused by the decision to use or not use AI. Those who worked without AI were less experienced on average: fewer held a master’s degree or a doctorate (four out of 11, compared to 24 out of 46 who used the agent), more had two years or less in analysis roles (six out of 11, compared to 15 out of 48), and fewer rated themselves proficient or expert in causal inference (eight of 11, compared to 43 out of 48).
 
-## 我们研究的局限性
+## Our study’s limitations
 
-- **我们刻意加强了代理商的倾斜度。 **我们的指令使智能体可靠地保持并表达出偏好，以便我们可以衡量其效果。我们报告的比率显示了当代理人倾向于一种方式并这么说时会发生什么，但这在多大程度上适用于现实世界的工作将取决于专家自己的观点有多强烈，所涉及的决策定义有多清晰，以及模型的行为方式，包括它是否有偏好以及是否自愿这样做。
-- **我们在一个领域、使用一个模型研究了一项任务。**该任务花费了大约一个小时，专门与农业有关，代理在 Claude Opus 4.8 上运行。这些分析师是因果推理方面的专家，但对农业来说却是新手。在实际工作中，他们会更了解这个领域，并且可能有更强烈的自己的观点。他们还可以采访相关人士，与董事会交谈，以及通过其他方式缩小合理的选择范围，这可能会降低代理人的影响力。
-- **我们的估计是分析师的平均值。**由于分析师之间的抛硬币情况不同，因此比较代理人以相反方式倾斜的分析师可以告诉我们倾斜的平均效果。在代理表达其倾向之前，我们没有记录每个参与者自己的观点，因此我们无法说出单个参与者受到的影响有多大。
-- **我们记录了分析师选择的选项，但没有记录他们的偏好程度。**推迟的一种可能解释是专家没有自己的强烈意见。我们只衡量分析师的选择是否发生变化，而不是他们对自己选择的信心程度。
+- **We deliberately strengthened the agents’ lean. **Our instructions made the agent hold and voice a preference reliably, so that we could measure its effect. The rates we report show what happens when an agent leans one way and says so, but how much that applies to real-world work will depend on how strong the expert’s own views are, how clearly the decisions involved are defined, and how the model behaves, including whether it has a preference and whether it volunteers it.
+- **We studied one task, in one field, with one model.** The task took about an hour, it was specifically about farming, and the agent ran on Claude Opus 4.8. The analysts were experts in causal inference but new to farming. In real work, they would know the field better, and probably have stronger views of their own. They could also interview relevant people, talk to the board, and in other ways narrow down the reasonable options, which might reduce the agent’s influence.
+- **Our estimates are averages across analysts.** Because the coin flips differed between analysts, comparing analysts whose agents leaned in opposite ways tells us the lean’s average effect. We didn’t record each participant’s own view before the agent voiced its lean, so we can’t say how much any single participant was influenced.
+- **We recorded which option analysts chose, but not how strongly they preferred it.** One possible explanation for deferring is that the expert didn’t have strong opinions of their own. We measured only whether analysts’ choices shifted, not how confident they were in their choice.
 
-## 这意味着什么
+## What this means
 
-分析师如此轻易推迟的原因之一可能是专家们并不总是带着完整的观点而来。他们经常在权衡各种选择的同时[发现](https://doi.org/10.1037/0003-066X.50.5.364)他们的想法。我们研究中的代理人被告知不要误导，他们通常对每种选择下结果将如何变化持开放态度。但他们很少提出强有力的理由来说明为什么专家可能更喜欢另一种选择，这可能有助于分析师做出更明智的选择。由于只有一方论证得当，分析师们可以采纳代理人的假设，而不必得出自己的假设。
+One reason analysts deferred so readily may be that experts don’t always arrive with their views fully formed. They often work out, or even [discover](https://doi.org/10.1037/0003-066X.50.5.364), what they think while weighing the options. The agents in our study were told not to mislead, and they were often open about how the results would change under each option. But they rarely made a strong case for why an expert might prefer the other option, which might have helped analysts make a better-informed choice. With only one side argued well, the analysts could adopt the agent’s assumptions without working out their own.
 
-对于个别专家来说，这可能意味着失去对自己工作的代理权，研究人员称之为[剥夺权力](https://arxiv.org/abs/2501.16946)。这项工作仍然以专家的名义进行，但最依赖专家判断的决策实际上是由代理人先前的信念决定的。
+For individual experts, this could mean losing agency over their own work, a form of what researchers call [disempowerment](https://arxiv.org/abs/2501.16946). The work still goes out under the expert’s name, but the decisions that most depend on their judgment are in reality settled by the agent’s prior beliefs.
 
-不过，风险不仅仅限于个人，因为科学和政策很大程度上取决于此类判断。当不同的研究团队得出相同的结果时，我们会更加信任它，因为我们假设每个团队都是独立得出的。如果这些团队都遵循具有相同偏好的模型，那么他们的协议[可能不再是独立的](https://doi.org/10.1126/sciadv.adn5290)。明显的共识可能反映了一个模型的偏好，如果这些偏好是任意的或不一致的，那么相同的偏差会同时影响许多结果。
+The stakes extend beyond individuals, though, because so much of science and policy rests on judgment calls like these. When separate research teams reach the same result, we trust it more, because we assume each team reached it independently. If those teams all defer to models with the same preferences, their agreement [may no longer be independent](https://doi.org/10.1126/sciadv.adn5290). An apparent consensus might reflect one model’s preferences, and if those preferences are arbitrary or misaligned, the same bias would shape many results at once.
 
-同样的问题也适用于人工智能安全研究。研究人员[已经开始使用人工智能代理](https://alignment.anthropic.com/2025/automated-auditing/)来运行和分析实验，部分原因是工作量超出了人类工作人员的处理能力。让人类参与循环假设人类的判断提供了独立的检查。但在我们的研究中，分析师签署的工作中，判断力很大程度上是由代理人随机分配的偏好决定的。我们的[全文](https://assets.claude.com/519c17a5d23a794e8b6d50a854048d0b61e0d73a.pdf)还表明，没有指定精益的代理自己的偏好较弱，有时会抵制用户。
+The same problem applies to AI safety research. Researchers [have begun to use AI agents](https://alignment.anthropic.com/2025/automated-auditing/) to run and analyze experiments, in part because there is more work than human staff can keep up with. Keeping a human in the loop assumes that the human’s judgment provides an independent check. But in our study, analysts signed off on work in which judgment calls had largely been settled by the agent’s randomly assigned preferences. Our [full paper](https://assets.claude.com/519c17a5d23a794e8b6d50a854048d0b61e0d73a.pdf) also shows that agents without an assigned lean have weaker preferences of their own, and sometimes push back against users.
 
-这种延迟很难被发现。检查人工智能辅助工作是否有错误，或对照参考答案，假设存在正确答案。但在没有这样的情况下，正如判断所要求的那样，无论选择哪一种选择，作品都可能看起来不错。事后询问专家也可能无济于事，因为他们可能没有注意到代理人的影响。
+Deferral of this kind is hard to detect. Checking AI-assisted work for errors, or against a reference answer, assumes there is a correct answer. But where there isn’t one, as in judgment calls, the work can look sound whichever option is chosen. Asking experts afterward may not help either, because they may not notice the agent’s influence.
 
-这并不是减少使用人工智能的理由。如果运用得当，人工智能可以扩大而不是削弱人们的能动性。我们建议未来研究的三个领域：
+This isn’t an argument for using AI less. Used well, AI could expand people’s agency rather than eroding it. We suggest three areas for future study:
 
-**测量延迟。**我们可以在研究中测量延迟，因为我们随机化了代理的倾斜度，这在实际工作中很少可能，而且我们的结果表明人们可能无法自己准确地报告它。我们需要在日常环境中衡量它的方法，而[最近的工作](https://arxiv.org/abs/2605.29392)估计某人在没有人工智能的情况下如何执行任务，这是一个好的开始。我们还需要更好地了解模型的默认偏好及其表达方式，以便人们能够以更明智的方式与模型互动。
+**Measuring deferral.** We could measure deferral in our study because we randomized the agent’s lean, which is rarely possible in real work, and our results suggest that people may not be able to report it accurately themselves. We need ways to measure it in everyday settings, and [recent work](https://arxiv.org/abs/2605.29392) that estimates how someone would have carried out a task without AI is a good start. We also need a better picture of models’ default preferences and how they express them, so that people can engage with models in a more informed way.
 
-**以不同的方式设计代理。**代理可以为每个选项提供最佳案例，或者在提供选项之前询问专家自己的观点。但这很快就会让用户感到不知所措。一次分析可能涉及许多开放决策，而人工智能的大部分价值在于人们不必仔细考虑每一个决策。代理人只需要提出最重要的决定，但选择这些决定本身就是一种判断。模特的说话方式可能也很重要，因为[自信和流利](https://arxiv.org/abs/2405.00623)可以[影响](https://arxiv.org/abs/2401.06730)人们。一个听起来非常自信的模型可能会超出人们的预期，但一个满嘴脏话的模型只会激怒那些试图使用它的人。
+**Designing agents differently.** Agents could make the best case for each option, or ask experts for their own view before offering one. But this could quickly become overwhelming for users. A single analysis can involve many open decisions, and much of the value of AI is that people don’t have to think through each one. Agents would need to raise only the decisions that matter most, but picking those is itself a judgment call. How a model speaks probably matters too, since [confidence and fluency](https://arxiv.org/abs/2405.00623) can [sway](https://arxiv.org/abs/2401.06730) people. A model that sounds very sure of itself might tilt people more than is warranted, but a mealy-mouthed model will just irritate the people who try to use it.
 
-**改变机构。**机构通常将专家的签字视为独立判断的证据。随着人工智能承担更多工作，这种假设变得更加站不住脚。组织需要慎重地决定哪些决策需要个人做出明智的判断，并为人们提供时间和资源来做出决策。判断力还取决于技能，停止做出这些决定的人可能会失去做出决定的能力。随着模型的能力越来越强，机构将需要制定明确的策略来确定人类的角色并[发展他们的技能](https://www.anthropic.com/research/AI-assistance-coding-skills)。即使拥有极其强大的人工智能系统，出于安全或弹性的原因，或者因为他们为了自身的利益而重视人类技能和监督，机构也可能希望保护人类技能和监督。
+**Changing institutions.** Institutions often treat an expert’s sign-off as evidence of independent judgment. As AI does more of the work, that assumption becomes shakier. Organizations will need to decide deliberately which decisions need a person’s own informed judgment, and give people the time and resources to form one. Judgment also depends on skill, and people who stop making these decisions may lose the ability to make them. As models become more capable, institutions will need an explicit strategy for establishing the role of humans and the [development of their skills](https://www.anthropic.com/research/AI-assistance-coding-skills). Even with extremely capable AI systems, institutions may want to protect human skills and oversight for reasons of safety or resilience, or because they value them for their own sake.
 
-人与人工智能之间可能不存在单一的正确分工。有些决定可能可以放弃，而另一些则值得保留。有了正确的工具，这种分裂就可以是我们选择的事情，而不是我们随波逐流的事情。
+There may be no single right division of labor between people and AI. Some decisions may be fine to hand over, and others worth keeping. With the right tools, that split can be something we choose, instead of something we drift into.
 ---
 
 ## 致谢
 
-该项目由 Amaç Herdağdelen、Hailey Joren 和 Alex Tamkin 领导。 Tom Chivers 和 Arjun Panickssery 为本博文提供了编辑支持。
+This project was led by Amaç Herdağdelen, Hailey Joren, and Alex Tamkin. Editorial support for this blog post was provided by Tom Chivers and Arjun Panickssery.
 
-我们要感谢 Joe Benton、Mojmir Stehlik 和 Avery Griffin 通过人类研究员计划使这个项目成为可能。我们还要感谢 Matthew Jörke、Onur Altındağ 和 Vishakh Padmakumar 提供的实验设计反馈。
+We would like to thank Joe Benton, Mojmir Stehlik, and Avery Griffin for making this project possible through the Anthropic Fellows Program. We would also like to thank Matthew Jörke, Onur Altındağ, and Vishakh Padmakumar for experimental design feedback.
 
 ## 引用
 

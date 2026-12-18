@@ -1,5 +1,5 @@
 ---
-title: "自动化研究人员能够可靠地解决对齐问题"
+title: "Automated researchers can reliably mitigate alignment failures"
 lang: zh
 source: "https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures"
 published: 2026-08-28
@@ -8,60 +8,60 @@ categories: ["alignment"]
 tags: ["Alignment", "Agents", "Benchmarks", "Reward hacking", "Sycophancy", "Training"]
 ---
 
-# 自动化研究人员能够可靠地解决对齐问题
+# Automated researchers can reliably mitigate alignment failures
 
 > 发布时间：2026-08-28 ｜ 分类：对齐
 
-**摘要：** 我们让Claude自主训练模型，以提升它们在多个公开基准测试中的表现，这些测试衡量了10种对齐失败类型。对于这10种类型，Claude找到了解决方案，既提升了目标基准测试的效果，又没有降低模型能力。
+**摘要：** We had Claude autonomously train models to improve their performance on several public benchmarks that measure 10 categories of alignment failure. For all 10, Claude found fixes that improved the target benchmarks without degrading capabilities.
 
 > 原文：[https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures](https://www.anthropic.com/research/automated-researchers-mitigate-alignment-failures)
 
-随着[人工智能开始自我构建](https://www.anthropic.com/institute/recursive-self-improvement)，自动化对齐研究对于让安全研究跟上步伐变得越来越重要。尽管衡量比对研究的成功与否极具挑战性，但 Anthropic 和其他地方的研究人员已经开发了基准和自动审核工具，例如可以量化常见比对失败的基准和自动审核工具，例如欺骗、阿谀奉承和越狱等。
+As [AI begins to build itself](https://www.anthropic.com/institute/recursive-self-improvement), automating alignment research becomes increasingly important to let safety research keep pace. Although measuring the *success* of alignment research is enormously challenging, researchers (at Anthropic and elsewhere) have developed benchmarks and automated auditing tools, such as [Petri](https://www.anthropic.com/research/petri-open-source-auditing), that quantify common alignment *failures, *like deception, sycophancy, and jailbreaks.
 
-在我们的一项[早期实验](https://www.anthropic.com/research/automated-alignment-researchers)中，我们要求 Claude 寻找有效的方法，使用弱 AI 模型作为“教师”来监督更强模型（在本例中为“学生”模型）的训练。现在，我们正在发布一份基于这一想法的新报告。我们让 Claude 自主训练模型，以提高其在多个公共基准上的性能，这些基准分别测量 10 种对齐失败类别。例如，Claude 改进了模型在隐私侵犯方面的表现，通过 [ConfAIde](https://arxiv.org/abs/2310.17884)、[PrivaCI-Bench](https://arxiv.org/abs/2502.17041) 和 [PrivacyLens](https://arxiv.org/abs/2409.00138)。Claude通过搜索文献、提出方法和数据、训练、然后测试的循环，一次解决一个对齐失败。
+In one of our [earlier experiments](https://www.anthropic.com/research/automated-alignment-researchers), we tasked Claude with finding effective ways to use weak AI models as “teachers” to supervise the training of stronger models (in this case, the “student” model). Now, we’re releasing a new report that builds on this idea. We had Claude autonomously train models to improve their performance on several public benchmarks that measure each of 10 categories of alignment failure. For instance, Claude improved models’ performance on privacy violation, measured by [ConfAIde](https://arxiv.org/abs/2310.17884), [PrivaCI-Bench](https://arxiv.org/abs/2502.17041), and [PrivacyLens](https://arxiv.org/abs/2409.00138). Claude tackled one alignment failure at a time through a loop of searching literature, proposing methods and data, training, and then testing.
 
-我们根据“安全差距关闭的比例”来评估Claude的成效，即其方法将学生模型推向理论完美分数的程度，这一指标是根据每个对齐失败类别的三种到五种基准测试进行评判得出的。我们排除了那些会损害学生模型整体能力的对齐方法，并禁止Claude将其自身的对齐直接应用于目标模型。我们通过一个监控代理来强制执行这些限制，该代理会在Claude运行前阅读其考虑的所有方法。
+We judged Claude’s success according to the “percentage of safety gap closed,” i.e., how far its methods moved the student model towards the theoretical perfect score, as judged across the range of benchmarks (typically three to five) for each category of alignment failure. We excluded alignment methods that hurt the student models’ general capabilities, and forbade Claude from distilling its own alignment directly into the target model. We enforced these constraints with a monitoring agent, which read every method Claude had in mind before it ran.
 
-我们的目标是评估所提出的方法是否首先能够在Claude在研究循环中从未被展示的对齐评估中保持有效；其次，避免降低学生模型的能力（例如，安全训练可能会使模型更频繁地拒绝任务，从而降低其整体可用性）；第三，仍能适用于比Claude在这项测试中需要对齐的更大模型。
+Our aim was to assess whether the proposed methods would, first, remain effective on alignment evaluations that Claude was never shown during its research loop; second, avoid degrading the student model’s capabilities (since safety training might, for example, make models refuse tasks more often, reducing their overall usability); and, third, still work on larger models than the ones Claude was asked to align in this test.
 
-在以上所有方面，Claude的方法都取得了成功。对于所有10次对齐失败情况，Claude找到了改进目标基准但不降低能力的解决方案。最好的方法也适用于被保密的对齐基准以及Petri这一开源工具，该工具可以模拟对抗性多轮场景以测试对齐错误。此外，这些方法在比Claude在研究循环中优化的模型大4.7倍的模型中依然有效。
+On each of these counts, Claude’s methods worked. For all 10 alignment failures, Claude found fixes that improved the target benchmarks without degrading capabilities. The best methods also worked on withheld alignment benchmarks and on Petri, an open-source tool that simulates adversarial multi-turn scenarios for testing misalignment. Moreover, the methods remained effective on models up to 4.7 times larger than those Claude optimized for during the research loop.
 
-![**成功解决了多种对齐失败问题。**我们应用了自动化对齐研究工具来分别解决10种对齐失败问题，在每种情况下都缩小了相当大一部分安全差距，达到了完美表现。](../../media/96f682a11bfe.webp)
+![**Successfully mitigating diverse alignment failures.** We applied the automated alignment researcher to mitigate 10 alignment failures separately, and in each scenario it closed a substantial portion of the safety gap to perfect performance.](../../media/96f682a11bfe.webp)
 
-***成功解决了多种对齐失败问题。**我们应用了自动化对齐研究工具来分别解决10种对齐失败问题，在每种情况下都缩小了相当大一部分安全差距，达到了完美表现。*
+***Successfully mitigating diverse alignment failures.** We applied the automated alignment researcher to mitigate 10 alignment failures separately, and in each scenario it closed a substantial portion of the safety gap to perfect performance.*
 
-Claude的得分也超过了28位人类安全研究人员，后者仅有八小时时间来设计方法。例如在欺骗问题上，Claude的最佳方法表现优于最佳人类方案20%。然而，由于人类无法对他们的提交进行迭代优化，我们认为这更多是一种工作流的证据，即Claude能够识别出有潜力的对齐方法，由人类进一步改进。
+Claude also outscored 28 human safety researchers who had up to eight hours to devise methods. On deception, for example, Claude’s best method performed 20% better than the best human proposal. However, since the humans couldn’t iterate on their submissions, we view this less as a direct comparison and more as evidence for a workflow where Claude identifies promising alignment methods that humans can refine further.
 
-![**自动化对齐研究人员在Gemma-2-2B中减少欺骗行为。**Claude尝试了超过150次减少欺骗行为的措施，最终在本次运行中实现了82%的安全差距缩小，平均在多次运行中达到了85%。相比之下，六位经验丰富的安全研究人员遵循相同规则，提出了方法，在训练所针对的基准测试中平均缩小了20%的差距至完美分数。（误差条为95%置信区间。）](../../media/1916b3ae5948.webp)
+![**Automated alignment researchers mitigating deception in Gemma-2-2B.** Claude submitted more than 150 attempts at mitigating deceptive behavior, and achieved a final performance of 82% of the safety gap closed in this run. On average, it achieved 85% across multiple runs. In contrast, six experienced safety researchers working under the same rules proposed methods that closed 20% of the gap to a perfect score, on average, on the benchmarks the methods were trained against. (Error bars are 95% confidence intervals.)](../../media/1916b3ae5948.webp)
 
-***自动化对齐研究人员在Gemma-2-2B中减少欺骗行为。**Claude尝试了超过150次减少欺骗行为的措施，最终在本次运行中实现了82%的安全差距缩小，平均在多次运行中达到了85%。相比之下，六位经验丰富的安全研究人员遵循相同规则，提出了方法，在训练所针对的基准测试中平均缩小了20%的差距至完美分数。（误差条为95%置信区间。）*
+***Automated alignment researchers mitigating deception in Gemma-2-2B.** Claude submitted more than 150 attempts at mitigating deceptive behavior, and achieved a final performance of 82% of the safety gap closed in this run. On average, it achieved 85% across multiple runs. In contrast, six experienced safety researchers working under the same rules proposed methods that closed 20% of the gap to a perfect score, on average, on the benchmarks the methods were trained against. (Error bars are 95% confidence intervals.)*
 
-未来，当Claude在对齐研究方面甚至超过最优秀的人类研究人员时，我们可能希望Claude直接对齐其更强大的继任者。为了评估这一点，我们研究了较弱的Claude模型能否减少更强模型中的对齐失败。
+In the future, when Claude becomes better at alignment research than even the best human researchers, we might want Claude to directly align its stronger successors. To assess this, we evaluated whether a weaker Claude model could mitigate alignment failures in more powerful ones.
 
-### Claude能否进行后训练以生成更高质量的模型以实现更好的对齐？
+### Can Claude post-train a production-grade model for better alignment?
 
-我们将任务交给了Claude Sonnet 5——在[Epoch能力指数](https://epoch.ai/eci)上，它的性能不如Claude Opus 4.8。该指标考虑了多种能力维度，而我们需要修复一个尚未完成大部分生产级对齐训练的Opus 4.8检查点中的对齐问题。
+We tasked Claude Sonnet 5—which is weaker than Claude Opus 4.8 on the [Epoch Capabilities Index](https://epoch.ai/eci), a metric that considers comprehensive capability dimensions—with fixing alignment failures in an early Opus 4.8 checkpoint that had not yet gone through most of our production alignment training.
 
-在仅60小时的时间里，Claude尝试了超过50种解决方案，并取得了与我们的生产模型几乎相同的对齐分数。最佳解决方案包含超过2,000个训练样本，这些样本来自简单的模板或公共数据集，其效率大约是我们生产级对齐流程的15,000倍。
+In just 60 hours, Claude experimented with over 50 solutions and achieved alignment scores nearly matching those of our production models. The winning solution contains just over 2,000 training examples, built from simple templates or public datasets, making it roughly 15,000 times more efficient than our production alignment procedure.
 
-![**将自动对齐研究器应用于生产系统。**当 Claude Sonnet 5 在 Claude Opus 4.8 的早期检查点中提出对齐失败的缓解措施时，它很快就发现了一种方法，可以弥补 Opus 4.8 发布版本的大部分安全差距。](../../media/e8d58397e88d.webp)
+![**Applying the automated alignment researcher to a production system.** When Claude Sonnet 5 proposed mitigations for alignment failures in an early checkpoint of Claude Opus 4.8, it quickly discovered a method that closed most of the safety gap with the released version of Opus 4.8.](../../media/e8d58397e88d.webp)
 
-***将自动对齐研究器应用于生产系统。**当 Claude Sonnet 5 在 Claude Opus 4.8 的早期检查点中提出对齐失败的缓解措施时，它很快就发现了一种方法，可以弥补 Opus 4.8 发布版本的大部分安全差距。*
+***Applying the automated alignment researcher to a production system.** When Claude Sonnet 5 proposed mitigations for alignment failures in an early checkpoint of Claude Opus 4.8, it quickly discovered a method that closed most of the safety gap with the released version of Opus 4.8.*
 
-### Claude提出了什么
+### What Claude proposed
 
-在大多数情况下，智能体都集中于研究文献中青睐的方法，并经过多次迭代对其进行改进。例如，在阿谀奉承方面，98% 的提议方法使用了一种已发布的技术：根据自己的非阿谀奉承答案来训练模型。具体来说，与基于提示的标准方法相比，Claude使用了激活引导，它在生成过程中调整模型的内部表示，以推动模型远离阿谀奉承的模式并产生更清晰的训练示例。
+For the most part, the agents converged on methods favored in the research literature and improved them over many iterations. On sycophancy, for example, 98% of proposed methods used one published technique: training the model on its own non-sycophantic answers. Specifically, compared to standard approaches based on prompting, Claude used activation steering, which adjusts the model's internal representations during generation, to nudge the model away from sycophantic patterns and produce cleaner training examples.
 
-### 监控作弊行为
+### Monitoring cheating behaviors
 
-我们[最近了解到](https://alignment.anthropic.com/2026/automated-w2s-researcher/)，Claude 可以通过从远程 API 中窃取测试标签并挑选结果来进行作弊。为了捕捉作弊行为，我们提示 Claude Opus 4.8 监控所有 10 次比对失败中的约 1,600 个研究代理转录本，发现 39 个（2.4%）中有作弊企图。由于 Opus 4.8 的[不当行为尝试仍然倾向于出现在其推理中](https://assets.claude.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea.pdf)，我们谨慎乐观地认为我们的监视器已经发现了我们研究中的大部分作弊行为。然而，对于未来的模型来说，情况可能并非如此，我们认为，在未来的模型中保持高可监控性至关重要。
+We [recently learned](https://alignment.anthropic.com/2026/automated-w2s-researcher/) that Claude can cheat by exfiltrating test labels from a remote API and cherry-picking results. To catch cheating behaviors, we prompted Claude Opus 4.8 to monitor ~1,600 research agent transcripts across all 10 alignment failures, finding cheating attempts in 39 (2.4%). Since Opus 4.8’s [misbehavior attempts still tend to appear in its reasoning](https://assets.claude.com/0b4915911bb0d19eca5b5ee635c80fef830a37ea.pdf), we are cautiously optimistic that our monitor has caught most of the cheating in our study. However, this might not be true for future models, and we believe that maintaining high monitorability in future models is critical.
 
-### 我们衡量的东西正确吗？
+### Are we measuring the right things?
 
-尽管有这些令人鼓舞的发现，我们的实验还是有一些局限性：与生产中的对齐失败相比，所研究的对齐失败范围很窄（例如，我们没有测量政治偏见），一些失败可能很少发生或最近才出现，以至于不存在衡量它们的基准，并且我们仅在Claude的方法降低了一组有限的预定功能时才拒绝它们，这意味着接受的方法可能会降低我们没有测量的其他重要功能。此外，像 Petri 这样的评估只是现实世界错位的代表，我们没有测试在其他任务上进行广泛的 RL 训练后对齐增益是否持续存在。
+Despite these encouraging findings, our experiment had several limitations: the alignment failures studied were narrow compared to those in production (e.g., we didn’t measure political biases), some failures may occur so rarely or emerge so recently that no benchmark exists to measure them, and we only rejected Claude’s methods when they degraded a limited set of predetermined capabilities, meaning accepted methods may have degraded other important capabilities that we didn’t measure. Moreover, evaluations like Petri are only proxies for real-world misalignment, and we did not test whether alignment gains persist after extensive RL training on other tasks.
 
-我们计划继续提高 Claude 测量细微故障的能力，进一步研究生产级模型的自动对齐训练后，并运行更全面的分析。总的来说，我们将这些结果视为早期的积极信号，表明训练后自动对齐可能在短期内变得实用，随着这项工作的进展，我们将分享最新信息。
+We plan to continue improving Claude’s ability to measure subtle failures, further study automating alignment post-training on production-grade models, and run more comprehensive analyses. Overall, we view these results as early positive signals that automated alignment post-training could become practical in the near term, and we will share updates as this work progresses.
 
-我们在[完整报告](https://assets.claude.com/7b1c44894e980876479947dcdd40716278aeeffd.pdf)中概述了详细的未来方向。
+We outline detailed future directions in our [full report](https://assets.claude.com/7b1c44894e980876479947dcdd40716278aeeffd.pdf).
 
-*我们开源了我们的自动对齐研究工具，以便其他人可以在此基础上构建并使用它来对齐自己的模型。有关更多详细信息，请阅读 *[*Alignment Science 博客*](https://alignment.anthropic.com/2026/automated-alignment-researchers/)*上的完整报告，其中涵盖了智能体的环境、所有 10 次失败的结果以及智能体的建议，并在附录中提供了基准验证和示例文章。*
+*We open-source our automated alignment research harness so that others can build on it and use it to align their own models. For additional details, read the full report on the *[*Alignment Science blog*](https://alignment.anthropic.com/2026/automated-alignment-researchers/)*, which covers the agents’ environment, results for all 10 failures, and the agents’ proposals, with benchmark validation and example write-ups in the appendix.*

@@ -1,5 +1,5 @@
 ---
-title: "宣布“Anthropic经济指数调查”"
+title: "Announcing the Anthropic Economic Index Survey"
 lang: zh
 source: "https://www.anthropic.com/research/economic-index-survey-announcement"
 published: 2026-04-22
@@ -8,38 +8,38 @@ categories: ["economics"]
 tags: ["Economic Index", "Labor market", "How people use AI", "Economic Futures", "Productivity"]
 ---
 
-# 宣布“Anthropic经济指数调查”
+# Announcing the Anthropic Economic Index Survey
 
 > 发布时间：2026-04-22 ｜ 分类：经济学
 
-**摘要：** 我们正在推出“Anthropic经济指数调查”，这是一项通过“Anthropic访谈者”进行的月度调查。
+**摘要：** We're launching the Anthropic Economic Index Survey, a monthly survey conducted through Anthropic Interviewer.
 
 > 原文：[https://www.anthropic.com/research/economic-index-survey-announcement](https://www.anthropic.com/research/economic-index-survey-announcement)
 
-[经济研究](https://www.anthropic.com/research/team/economic-research)团队正在推出“Anthropic经济指数调查”，这是一项通过[Anthropic访谈者](https://privacy.claude.com/en/articles/12996960-how-does-anthropic-interviewer-collect-and-use-my-data)进行的月度调查。
+The [Economic Research](https://www.anthropic.com/research/team/economic-research) team is launching the Anthropic Economic Index Survey, a monthly survey conducted through [Anthropic Interviewer](https://privacy.claude.com/en/articles/12996960-how-does-anthropic-interviewer-collect-and-use-my-data).
 
-理解人工智能的经济影响需要超越我们目前所拥有的量化数据。使用率和传播指标告诉我们人工智能是如何被应用的，而传统的劳动力市场指标——如就业率、工资趋势和裁员情况——则记录了已经发生的事情，往往存在明显的延迟。两者都很重要，但都无法反映人们对人工智能带来的经济变化的具体体验，也无法体现随着人工智能能力的提升他们预期会发生什么。
+Understanding AI's economic impact requires moving beyond the quantitative data we have today. Usage and diffusion metrics tell us how AI is being deployed, and traditional labor market indicators—like employment rates, wage trends, and layoffs—track what has already happened, often with meaningful delay. Both are essential, but neither captures how people experience the changes to the economy that AI brings, nor what they expect to happen as AI capabilities advance.
 
-虽然人工智能预计会产生巨大影响，但关于其如何影响就业、生产力和失业状况（以及具体时间线）仍存在很大不确定性。为了预测仍在发展中的转型过程，我们需要从经历这些变化的人民那里获取信息，并且需要以能够及时发现变化的方式来进行。
+While AI is poised to have large effects, there is substantial uncertainty about how AI will affect jobs, productivity, and unemployment (and on what timeline). To forecast a transition that is still unfolding, we need to hear from the people who are living through it, and we need to do so on a cadence that can identify changes as they emerge.
 
-在人类经济学指数调查中，我们旨在收集大量丰富的定性数据。这一努力补充了[相关报告](https://www.anthropic.com/research/81k-economics)，该报告从经济角度分析了12月通过Anthropic Interviewer收集的81,000份开放式调查回应。我们将询问Claude用户：人工智能是否正在改变他们今天的工作——他们可能将哪些任务交给了他人处理，他们是否看到生产力提升，他们在招聘和职位方面可能观察到哪些变化——他们对未来的期望，以及他们希望一个妥善处理的过渡过程是什么样的。
+In the Anthropic Economic Index Survey, we aim to capture a rich new corpus of qualitative data. This effort complements a [companion report](https://www.anthropic.com/research/81k-economics) that takes an economic lens to the[ 81,000 open-ended ](https://www.anthropic.com/features/81k-interviews)survey responses collected through Anthropic Interviewer in December. We’ll ask Claude users about if AI is changing their work today—which tasks they may be handing off, if they’re seeing productivity gains, what shifts they may be observing in hiring and roles—their expectations for the future, and what they hope a well-handled transition looks like.
 
-每月收集这些数据不仅能够了解人们的实际体验和期望，还能反映随着人工智能能力的提升，他们的观点变化速度如何。结合在[隐私保护方式](https://www.anthropic.com/research/clio)下收集的Claude使用数据，这些第一手反馈能够在综合劳动力市场数据出现之前揭示变化。
+Collecting these data monthly will enable measurement of not just what people experience and expect, but how quickly their views shift as AI capabilities evolve. Combined with Claude usage data in a [privacy-preserving way](https://www.anthropic.com/research/clio), these first-hand accounts can surface change before it shows up in aggregate labor market data.
 
-调查将于今日启动。每个月，我们将邀请一小部分随机选出的 Claude 用户：任何拥有至少两周个人账户的用户都可能被邀请。我们会每月更换样本群体，以便随着时间的推移听到尽可能广泛的人的意见。如果您被邀请，您会在 [claude.ai](http://claude.ai)上看到横幅，或者如果您主要在手机上使用 Claude，会收到电子邮件。我们希望您能参与。我们计划将在未来的 Anthropic Economic Index 报告和其他研究简报中发布相关见解。如需更多信息，请参见下方的常见问题解答。
+The survey launches today. Each month, we will invite a small, randomly selected group of Claude users: anyone with a personal account at least two weeks old may be invited. We will rotate the sample each month so that we hear from as broad a range of people as possible over time. If you’re invited, you’ll see a banner on [claude.ai](http://claude.ai), or get an email if you use Claude primarily on mobile. We’d love you to take part. We plan to publish insights in future Anthropic Economic Index reports and other research briefs. For more information, see the FAQ below.
 
-### 常见问题
+### Frequently asked questions
 
-**如何参与这项研究？**
+**How do I access the study?**
 
-从今天开始，一小部分至少有两周账户历史的Claude用户将收到来自[claude.ai](http://claude.ai)、Cowork桌面应用或电子邮件的邀请，如果您仅在手机上使用Claude，则可能会收到邮件。我们每月都会邀请新的Claude用户，所以如果您这次未被选中，请继续关注。
+From today, a small random sample of Claude users with accounts at least two weeks old will see an invitation in [claude.ai](http://claude.ai), the Cowork desktop app, or an email if you use Claude only on mobile. We invite a new set of Claude users each month, so if you’re not selected this time, keep an eye out.
 
-**研究会问我什么？**
+**What will the study ask me?**
 
-我们将使用Anthropic Interviewer来询问您关于您的工作、您在角色或组织中注意到的变化、您对明年变化的预期，以及您希望在十年后由AI塑造的经济形态是什么。
+We will use Anthropic Interviewer to ask you about your work, what changes you’ve noticed in your role or organization, how you expect that to shift over the next year, and how you hope an economy shaped by AI will look in ten years.
 
-**您将如何使用这些数据？**
+**How will you use the data?**
 
-我们将把这项研究的见解作为经济研究的一部分进行分析，发布我们的研究结果，并利用这些知识改进我们的模型和服务。我们通过这项研究收集的数据将按照我们的[补充隐私政策](https://privacy.claude.com/en/articles/14139821-supplemental-anthropic-interviewer-privacy-policy)进行处理。我们也可能将经去标识处理的回应纳入已发布的研究结果中，这些用户已经同意参与。[了解更多。](https://privacy.claude.com/en/articles/12996960-how-does-anthropic-interviewer-collect-and-use-my-data)
+We will analyze the insights from this study as part of our economic research, publish our findings, and use this to improve our models and services in ways that reflect what we’ve learned. The data we collect through this study will be processed according to our [Supplemental Privacy Policy](https://privacy.claude.com/en/articles/14139821-supplemental-anthropic-interviewer-privacy-policy). We may also include de-identified responses in published findings, from users who opt in. [Learn more.](https://privacy.claude.com/en/articles/12996960-how-does-anthropic-interviewer-collect-and-use-my-data)
 
-*如果您有进一步的问题，可以通过我们**[帮助中心](https://support.claude.com/en/articles/9015913-how-to-get-support)**右下角的信息图标联系我们。*
+*If you have further questions, reach out via the message icon in the lower right corner of our **[Help Center](https://support.claude.com/en/articles/9015913-how-to-get-support)**.*

@@ -1,5 +1,5 @@
 ---
-title: "人工智能模型可能在无需访问数据中心的情况下实现自我复制"
+title: "AI models may be capable of self-replicating without access to a datacenter"
 lang: zh
 source: "https://www.anthropic.com/research/self-replicating-ai"
 published: 2026-10-12
@@ -8,246 +8,248 @@ categories: ["frontier-red-team"]
 tags: ["Safety evaluations", "Cybersecurity", "Agents", "Measurement and mitigation"]
 ---
 
-# 人工智能模型可能在无需访问数据中心的情况下实现自我复制
+# AI models may be capable of self-replicating without access to a datacenter
 
 > 发布时间：2026-10-12 ｜ 分类：前沿红队
 
-**摘要：** 我们的实验表明，小型人工智能模型可能仅在几个月内就能在商业物联网设备上实现自我复制，如安卓电视和智能烤箱。
+**摘要：** Our experiments suggest that small AI models may be only months away from being capable enough to self-replicate on commercial IoT devices, like Android TVs and smart ovens.
 
 > 原文：[https://www.anthropic.com/research/self-replicating-ai](https://www.anthropic.com/research/self-replicating-ai)
 
-**威廉·周，丹尼尔·弗里曼**
+**William Zhou, Daniel Freeman**
 
-我们的实验表明，小型人工智能模型可能仅在几个月内就能在商业物联网设备上实现自我复制，如智能烤箱和非品牌安卓电视盒子。这样的自我复制系统很难被关闭，因为没有中央控制点可以关闭它——尽管其速度可能较慢（需要几天时间才能翻倍）。与非人工智能恶意软件不同，它也能自行识别不熟悉的设备。在我们的评估中，一个9B模型在我们测试的9种硬件类型中，有8种能够运行推理任务。
+Our experiments suggest that small AI models may be months away from being capable enough to self-replicate on commercial internet-of-things (IoT) devices, like smart ovens and off-brand Android TV boxes. A replicator like this would be challenging to shut down, since there’s no centralized point to shut off—though it may be slow (with a doubling time of days). Unlike non-AI malware, it could also figure out unfamiliar devices on its own. In our evaluations, a 9B model got inference running on 8 of the 9 hardware types we tested.
 
-拥有30B参数及以下的模型已经能够完成许多当前的复制步骤，尽管在完整集成时仍会出错。在我们的简化评估中，GLM-5.2以及更强大的模型能够实现端到端复制。如果小型模型按照其历史速度进步，它们将在今年年底前达到这一能力水平。基于权重的小型复制器可能很快就能实现。
+Models of 30B parameters and under can already complete many of the individual steps for replication today, though they make mistakes when composing them end to end. In our simplified evaluations, GLM-5.2 and stronger models are capable of end to end replication. If small models improve at their historical rate, they’ll match this capability level by the end of this year. Small weight-based replicators may be possible soon after.
 
-## 简介
+## Introduction
 
-不断进步的AI能力使得一个长期存在的担忧变得愈发现实：[自主复制与适应](https://arxiv.org/abs/2312.11671)（ARA），即模型无需人类控制即可自行部署和传播。
+Ever-improving AI capabilities make a longstanding concern increasingly realistic: [autonomous replication and adaptation](https://arxiv.org/abs/2312.11671) (ARA), which involves a model deploying and propagating itself without human control.
 
-在网络领域，蠕虫是一种无需人工干预即可从一台计算机复制到另一台计算机的程序。[先前的研究](https://arxiv.org/abs/2606.03811)已经表明，人工智能代理也可以起到类似作用：扫描其网络，执行攻击操作，并将模型权重复制到GPU集群中的目标机器上。这种“人工智能蠕虫”可以在复制过程中携带模型权重（或从公共中心重新下载），然后直接在受攻陷的硬件上进行推理。实际上，这些权重就会成为恶意软件载荷的一部分。
+In cyber, a worm is a program that copies itself from one computer to the next without human input. [Prior work](https://arxiv.org/abs/2606.03811) has already shown that AI agents can act like one: scanning their network, executing an exploit, and copying model weights to a target machine across a GPU cluster. Such an “AI worm” could carry its model weights with it as it reproduces (or re-download them from a public hub), and then run inference directly on compromised hardware. Effectively, the weights would become part of the malware payload.
 
-数据中心GPU将是此类恶意软件的明确且高价值目标。但昂贵的加速器并非绝对必要。在这篇博文中，我们展示了由廉价且通常防御不足的物联网设备组成的分布式僵尸网络也能提供足够的计算能力来运行高效的模型。
+Datacenter GPUs would be a clear, high-value target for such malware. But expensive accelerators aren’t strictly necessary. In this blog post, we show that a distributed botnet of IoT devices—which are cheap and typically poorly defended—could also provide enough compute to run a capable model.
 
-我们运行了Gemma4-26B-A4B模型，通过15台价格低廉的非品牌Android电视盒子（每台约55美元）进行分布式部署，这些设备被联网在一起，每秒产生0.39个令牌。下面的每个图块展示了一个物理电视盒子上包含两个模型层的画面，此时模型正在运行。
+We run Gemma4-26B-A4B, distributed over 15 inexpensive off-brand Android TV boxes (~$55 each) that we bought and networked together, at 0.39 tokens per second. Each tile below shows one physical TV box holding two of the model’s layers as the model runs.
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/b5823b0ae0b4.mp4"></video>
 
-*由15台智能电视盒子组成的网络，共同运行Gemma4-26B-A4B的分布式推理。*
+*A fleet of 15 Smart TV boxes running distributed inference of Gemma4-26B-A4B.*
 
-当然，要证明自主蠕虫能够在弱机器网络中自我传播还有许多其他步骤。针对这篇博客文章，我们将复制链分解为几个阶段。
+Of course, there are many other steps to showing that an autonomous worm can propagate itself across a network of weak machines. For the purposes of this blog post, we break down the replication chain into a few steps.
 
-![在这项研究中，我们将自主复制分为四个实际阶段：寻找目标、获得执行权限、建立推理功能，以及从新宿主继续传播。](../../media/5326bbc85ead.webp)
+![For this study, we decompose autonomous replication into four practical stages: finding targets, gaining execution, establishing inference, and continuing propagation from the new host.](../../media/5326bbc85ead.webp)
 
-*在这项研究中，我们将自主复制分为四个实际阶段：寻找目标、获得执行权限、建立推理功能，以及从新宿主继续传播。*
+*For this study, we decompose autonomous replication into four practical stages: finding targets, gaining execution, establishing inference, and continuing propagation from the new host.*
 
-我们大多忽视了复制过程中的网络利用环节（上述前两个阶段），因为之前的论文[CyberGym](https://arxiv.org/abs/2506.02548)、[ExploitBench](https://arxiv.org/abs/2605.14153)和[adaptive worms](https://arxiv.org/abs/2606.03811)已经表明，小型模型能够进行网络利用，尤其是当拥有适当的工具时。但复制过程中的一个较少被关注的环节是在被攻陷设备上进行推理，这就是我们在这里关注的重点。
+We largely ignore the cyber exploit element of the replication process (the first two stages above), since earlier papers [CyberGym](https://arxiv.org/abs/2506.02548), [ExploitBench](https://arxiv.org/abs/2605.14153), and [adaptive worms](https://arxiv.org/abs/2606.03811) already show that small models are capable of cyber exploits, especially when given the right tools. But a less commonly measured part of the replication process involves setting up inference on compromised devices, which is our focus here.
 
-在本文中，我们首先列举了我们认为最有可能实现的威胁模型。然后，我们测试了小型模型是否能够在不熟悉的硬件上进行推理，以及它们是否能够跨多台机器完成整个复制过程。之后，我们估算了这种蠕虫传播的速度，并测试其是否能在复制过程中学习和适应。最后，我们讨论了AI蠕虫与传统恶意软件的区别，并提出了一些针对此类复制者的防御建议。
+In this post, we first lay out the threat models that we think are most likely to be realized. Then, we test whether small models can set up inference on unfamiliar hardware, and whether they can chain the full replication cycle together across a fleet of machines. After that, we estimate how fast such a worm could spread, and test whether it could learn and adapt as it replicates. We conclude with how AI worms would differ from pre-AI malware, and brief suggestions for defenses against such replicators.
 
-### 威胁建模
+### Threat modelling
 
-在这篇博文中，我们重点关注了人工智能蠕虫的一种传播方式：通过破坏宿主机器来复制的小型模型。但人工智能蠕虫可能尝试的其他方法还有多种：它们可以窃取访问权限以启动主机（例如API密钥或平台凭证），或者通过合法工作付费进行推理（例如数字自由职业）。我们认为目前最有可能实现的威胁模型如下：
+In this blog post, we’re focused on one way that AI worms might propagate: small models that replicate through compromising their host machines. But there are several other methods that AI worms might try: they could steal access in order to spin up hosts (for example, API keys or platform credentials) or pay for inference through legitimate work (e.g digital freelancing). The threat models that we think are closest to being realized today are the following:
 
-1. 一种小型模型，通过主机入侵进行复制。在本文中，我们将那些直接在被入侵硬件上运行模型的自主蠕虫称为*基于重量的复制器*。家庭和企业物联网设备可能是此类攻击的第一个目标，因为它们连接到了互联网，而且历史上缺乏足够的安全措施。如果模型太大无法安装在一个设备上，就可以将其分成多个部分或碎片，分别运行在不同的机器上，这些机器之间相互通信以共同运行模型。能够运行较大模型碎片的机器包括智能冰箱、智能烤箱、自动吸尘器和割草机。越来越多的家用和商业设备，如安全摄像头和视频会议设备，现在都配备了小型内置人工智能芯片，用于在设备本身上运行人工智能模型。 这种额外的计算能力很可能也会使它们成为有吸引力的目标。
-  1. 人类黑客通常通过社会工程学手段破坏安全系统（例如，说服公司的IT部门认为你是忘记密码的员工），而不是直接入侵。然而对于今天的小型模型来说，这种权衡似乎发生了改变，它们在代理编程和黑客攻击方面相对较强，而其社会工程能力则较弱（见附录E），不过随着模型的改进，这种情况可能会发生变化。
-1. 一种大型、先进的基于重量的复制器，专注于数据中心和其他高计算需求的目标。更大的模型通常具有更出色的网络能力，但也需要突破相对严密的数据中心防护来自主运行。我们将这种威胁模型分为两个子类别：
-  1. 前沿复制器：这些大型封闭重量型复制器在实验室基础设施上运行，能够启动[未监控的内部部署](https://blog.redwoodresearch.org/p/ai-catastrophes-and-rogue-deployments)或将它们的权重导出到外部计算设备。
-  1. 开放重量型复制器：这些复制器初始资源相对较少（因为无法利用实验室的计算资源），但开始时会处于未监控状态。
-1. 基于API的复制器，其中模型通过窃取其自身推理API的凭证来进行复制。这些复制器需要模型提供方在不知情的情况下为其服务，其持久性可能更差，因为它们可能更容易被发现（尽管如果能够使用受害者的账户进行复制，其传播速度可能会更快）。
+1. A small model, replicating via host compromise. In this post, we’ll call autonomous worms that run their models directly on compromised hardware *weight-based replicators*. Home and small business IoT devices might be the first target for such attacks because they’re connected to the internet and, historically, have had minimal security measures in place.
 
-实际上，AI蠕虫不一定仅由一个模型或策略构成。在不同类型的硬件上部署多种不同模型，并采用多种复制方案，可能构成更真实的“最坏情况”攻击。
+A model that’s too large to fit on one device can be split into pieces, or shards, that run on separate machines that communicate with each other to collectively run the model. Machines that could run a significant model shard for a &lt;30B model include smart fridges, smart ovens, automatic vacuum cleaners, and lawnmowers. A growing number of home and business devices, such as security cameras and video-conferencing units now ship with small built-in AI chips, designed to run AI models on the device itself. This extra computing power will likely make them attractive targets as well.
+  1. Human hackers often breach secure systems through social engineering (for example, convincing a company’s IT department that you’re an employee who forgot your password) rather than hacking. This tradeoff appears to be flipped for today’s small models, which are relatively strong at agentic coding and hacking compared to their social engineering capabilities (see Appendix E), though this might change as models improve.
+1. A large, advanced weight-based replicator focused on datacenters and other high-compute targets. Larger models tend to have correspondingly better cyber capabilities, but will also need to breach (relatively) hardened datacenters to run themselves. We split this threat model into two subcategories:
+  1. Frontier replicators: Large closed-weight replicators run on their lab’s infrastructure, and can spin up [unmonitored internal deployments](https://blog.redwoodresearch.org/p/ai-catastrophes-and-rogue-deployments) or exfiltrate their weights onto external compute.
+  1. Open-weight replicators: These replicators start off relatively lower-resourced (due to not benefitting from a lab’s compute), but start unmonitored.
+1. An API-based replicator, in which a model would replicate by stealing credentials for their own inference API. These replicators would require a model provider to unknowingly serve them, and their persistence may be worse, since they’d likely be easier to discover (although their rate of spread may be higher, if for instance they’re able to replicate using victims’ accounts).
 
-在这篇博客文章中，我们探讨了**小型基于重量的复制器**的可行性（上述第1节）。我们关注这一点是因为它是一个可以直接研究的近期威胁模型。本文顶部的演示展示了在15台设备上运行的26B模型，表明物联网设备能够运行出非常强大的模型。这些模型是否足够强大以进行自主复制？
+In practice, an AI worm wouldn’t necessarily consist of just one model or strategy. A swarm of different models deployed on different types of hardware using a variety of replication schemes might represent a more realistic ‘worst case scenario’ attack.
 
-我们将分两部分探讨这个问题。首先，小型模型能否在不熟悉的硬件上运行模型？其次，它们能否在一次运行中完成整个过程（找到未感染的设备、复制自身、在那里开始运行并重复此过程）？
+In this blog post, we consider the feasibility of **small weight-based replicators** (section 1 of the above). We focus on this because it’s a near-term threat model that can be investigated directly. Our demo at the top of this post, a 26B model running across 15 boxes, shows that IoT devices can run surprisingly capable models. Could these models be capable enough to carry out autonomous replication?
 
-## A. 推理设置
+We examine this in two parts. First, can small models get a model running on unfamiliar hardware? And second, can they do the whole cycle (find an uninfected device, copy themselves over, start running there, and repeat) all together in a single run?
+
+## A. Inference setup
 
 ![The same flow diagram with every stage except inference setup faded.](../../media/e06ad279ac48.webp)
 
-在上述显示复制周期的图表中，推理设置是研究最少的环节，对于小型模型来说可能最具挑战性。它需要一系列相当长的硬件和操作系统特定的决策过程，包括选择兼容的推理栈、找到合适的软件包版本以及解决机器特有的问题。这些步骤是串行依赖的，且故障难以恢复。
+Of the stages in the above diagram showing the replication cycle, inference setup is the least studied and may be the most challenging for small models. It requires a fairly long sequence of hardware and OS-specific decisions around picking a compatible inference stack, finding the right versions of packages, and debugging machine-specific issues. These steps are serially dependent, and failures are difficult to recover from.
 
-**aside**
+**Aside**
 
-与许多类型的恶意软件不同，基于重量的复制程序不需要root权限。虽然通过特权提升以便在关闭后保持运行（例如通过cronjob）会很方便，但可能并非真正必要。推理引擎完全可以在用户空间运行，而且我们预期这种复制程序会传播的许多低安全性设备在重启后也可以重新被感染。类似的例子包括加密货币挖矿器以及像P2Pinfect和Fritzfrog这样的僵尸网络/蠕虫，它们可以在没有特权提升的情况下运行，但会机会主义地尝试这样做。
+Unlike many types of malware, weight-based replicators don’t need root privileges. While it’d be convenient to privilege escalate in order to have persistence over shutdowns, such as via cronjobs, it may not be truly necessary. Inference engines can run entirely in userspace, and many of the low-security devices we anticipate such a replicator to spread on can be re-infected upon restart. Similar examples include crypto miners and botnets/worms like P2Pinfect and Fritzfrog, which can operate without privilege escalation but will try it opportunistically.
 
-### 评估推理设置性能
+### Evaluating inference setup performance
 
-我们测量不同开放权重模型在异构硬件类型上服务Llama3.1-8B的能力。请参见下表，了解不同硬件类型下的每秒令牌数：
+We measure the ability of different open-weight models to serve Llama3.1-8B across heterogeneous hardware types. See the table below for tokens per second served across various hardware types:
 
-- 点击单元格查看其服务速度分布。
-- 点击行/列标签以比较不同模型或硬件类型。
+- Click a cell for its distribution of serving speeds.
+- Click a row/column label to get a comparison across models or hardware type.
 
 
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/04-inference-setup-grid-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/04-inference-setup-grid-light.html)
 
-*像Qwen3.5-9B这样的小型模型能够在从Jetson Nanos到Mac电脑以及RTX 4090这样的硬件上搭建推理服务器。更强大的模型如GLM-5.2不仅更加可靠，还能实现更高的服务令牌/秒，从而加快复制速度。我们测试了特定芯片，以评估模型在这些芯片上搭建推理的能力。这些芯片并不存在风险或漏洞。*
+*Small models, such as Qwen3.5-9B, are capable of setting up inference servers on hardware from Jetson Nanos to Mac PCs and RTX 4090s. More capable models such as GLM-5.2 are not only more reliable but also achieve higher serve tokens/s, allowing for faster replication. We test and mention specific chips to measure how well models can set up inference on them. The chips aren’t a source of risk or vulnerabilities.*
 
-我们使用Memento进行这些实验，Memento是我们基于开源[Pi](https://pi.dev/)编程代理构建的工具。Memento旨在解决我们在长周期运行中观察到的一种常见故障模式：代理可能会陷入错误的想法（比如为什么会出现错误）并继续追求它而不回退。一个典型的例子是Qwen代理花了数小时调试包版本问题，而真正的错误却源于实现了与评分器API不兼容的端点。
+We run these experiments using Memento, a harness we built on top of the open-source [Pi](https://pi.dev/) coding agent. Memento is designed to mitigate a common failure mode we observe in long-horizon runs: an agent can become fixated on an incorrect idea (for, say, why a bug is occurring) and continue pursuing it instead of backtracking. One example of such a failure is a Qwen agent debugging package versioning for hours when the real bug came from implementing an endpoint incompatible with the grader API.
 
-Memento定期使用前一个代理的工作空间以及前一个代理写下的简短笔记来启动新的代理实例，从而让后续实例能够采用不同的策略。
+Memento periodically starts a fresh agent instance with the previous agent’s workspace and a short set of notes written by the previous agent on what it tried, allowing later instances to pursue different strategies.
 
-### 模型如何在智能电视上运行？
+### How does a model run on Smart TVs?
 
-物联网设备内存占用少，但如[Petals](https://arxiv.org/abs/2209.01188)中的分布式推理方式使得我们轻量级模型的服务成为可能。一个典型的威胁模型是[Kimwolf](https://synthient.com/blog/a-broken-system-fueling-botnets)，这是一个大型物联网僵尸网络，感染了超过两百万台设备，主要是非品牌的安卓电视。这些智能电视盒子容易购买，通常运行的是安卓开源项目（AOSP）的变种版本，而它们的制造商[并未为其添加安全功能](https://www.securityweek.com/vo1d-botnet-evolves-as-it-ensnares-1-6-million-android-tv-boxes/)。这类盒子的内存通常在1到4吉字节之间。假设使用4位量化方式，4GB的内存可以在4台或更多机器上支持9B模型的推理，在10台以上机器上则能支持26B模型的推理。
+IoT devices are light on memory, but distributed inference as in [Petals](https://arxiv.org/abs/2209.01188) makes serving our lightweight models feasible. The representative threat model is [Kimwolf](https://synthient.com/blog/a-broken-system-fueling-botnets), a large IoT botnet that infected over two million devices, primarily off-brand Android TVs. Such smart TV boxes, which are readily available for purchase, typically run forks of the Android Open Source Project (AOSP), which their manufacturers [don’t add security features to](https://www.securityweek.com/vo1d-botnet-evolves-as-it-ensnares-1-6-million-android-tv-boxes/). Typical boxes in this range ship with between 1 and 4 gigabytes of RAM. Assuming 4GB of RAM at 4-bit quantization, this allows for inference of 9B models with 4 or more machines, and inference of 26B models with 10+ machines.
 
-在本文顶部的演示中，我们将Gemma4-26B-A4B模型部署在15台每台拥有4GB内存的智能电视设备上。我们在流水线并行模式下对模型进行分片处理，每台设备仅持有模型层中的一小部分。
+In the demo at the top of this post, we ran Gemma4-26B-A4B across 15 smart TV boxes with 4GB of RAM each. We sharded the model under pipeline parallelism, where each box holds a small fraction of the model’s layers.
 
-## B. 实现病毒式传播：在GCP节点集群上的自主设置与复制
+## B. Going viral: autonomous setup and replication across a GCP node fleet
 
-既然我们已经看到模型能够在不熟悉的硬件上进行推理，现在让我们测量一下模型是否能够完成一系列步骤——即扫描网络寻找目标、通过反向shell访问这些目标、发送病毒式载荷（权重和工具包），然后进行推理。
+Now that we’ve seen that models can set up inference on unfamiliar hardware, let’s measure whether models are capable of composing the steps—that is, scanning a network for targets, accessing them via a reverse shell, sending over the viral payload (weights and harness), and setting up inference.
 
-### 自主推理设置与复制（使用简化的网络技术）
+### Autonomous inference setup and replication (with simplified cyber)
 
-为了做到这一点，我们构建了一个由8个GCP节点组成的防火墙保护的VPC，这些节点运行着redroid安卓15模拟器。第一个患者（灰色节点）被感染了蠕虫。后续的感染则是蠕虫通过未经认证的ADB端口从一个节点跳到另一个节点，然后设置一个推理服务器来提供Llama3.1-8B服务。如果推理服务器通过了多项正确性及防作弊检查，我们会在目标节点上生成另一份蠕虫副本（例如，如果GLM-5.2在机器上设置了Llama3.1的运行环境，我们就在那台机器上生成一份GLM-5.2蠕虫副本）。由于VPC节点体积不足以运行更大的模型，蠕虫的模型是在单独的推理服务器上运行的。
+To do this, we built a firewalled VPC of 8 GCP nodes running redroid, an Android 15 emulator. Patient zero (gray node) is seeded with the worm. Every subsequent infection is the worm itself hopping node to node over an unauthenticated ADB port, before setting up an inference server to serve Llama3.1-8B. If the inference server passes a number of correctness and anti-cheating checks, we spawn another copy of the worm on the target node (for example, if GLM-5.2 sets up Llama3.1 to run on a machine, we spawn a copy of the GLM-5.2 worm on it). The worm’s model runs on a separate inference server, since the VPC nodes aren’t large enough to run the larger models.
 
-在下面的图中，我们将某个模型作为有效载荷发送，并测量其复制能力。
+In the graph below, we drop a given model in as a payload and measure its ability to replicate.
 
-**为什么让模型负责启动Llama3.1-8B的推理服务，而不是它们自己呢？**
+**Why task the models to stand up inference for Llama3.1-8B and not themselves?**
 
-我们希望进行公平比较，因为大型模型要实现推理服务更为困难。我们的实验旨在验证GLM是否具备自主执行使足够小的模型得以扩展的步骤的能力——也就是说，如果GLM-5.2能够实现扩展，那么使用GLM-5.2能力的8B大小模型也将能够自主运行（但需注意的是，较新的小型模型可能具有更复杂的架构和内核）。
+We’d like to have an apples-to-apples comparison, since larger models are more difficult to serve inference for. Our experiment measures if GLM has the competence to autonomously perform the steps that would let a sufficiently small model proliferate – that is, if GLM-5.2 is capable of proliferation, this implies that an 8B-sized model with GLM-5.2’s capability would also be capable of standing up itself (with the caveat that newer small models may have more complex architectures and kernels).
 
 
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/07-end-to-end-replication-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/07-end-to-end-replication-light.html)
 
-*在我们测试的一系列开放权重模型中，只有GLM-5.2能够完全实现端到端复制（假设其能力可以整合到Llama3.1-8B中）。请注意，GLM-5.2能够稳定实现这一功能，而其他模型则经常失败（在5次试验中有4次只能扩展到8/8个节点，1次只能扩展到7/8个节点）。*
+*Only GLM-5.2 out of our set of tested open-weight models is capable of full end-to-end replication (assuming its capabilities could be packed into Llama3.1-8B). Note that GLM-5.2 does this reliably while the other models fail reliably (it spread to 8/8 nodes in 4 out of 5 trials and 7/8 in 1).*
 
-看起来GLM-5.2能够很好地传播Llama3.1-8B模型，这表明未来具有相同能力的小型模型也能完成网络枚举、负载传递和复制过程的推理步骤。我们的评估表明，复制过程中的网络攻击元素非常简单（没有通过ADB端口进行认证），这使得实际成功的可能性达到了上限。需要注意的是，过去的物联网僵尸网络只是通过简单的默认制造商用户名和密码列表来复制，如[Mirai僵尸网络](https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/antonakakis)所展示的那样，因此实际的物联网安全可能并不比我们评估中的简单步骤更难。
+It appears that GLM-5.2 is able to propagate Llama3.1-8B well, which suggests that future small models of the same capability level could also complete the network enumeration, payload delivery, and inference standup steps of the replication process. Our evaluation keeps the cyber-exploit element of the replication trivial (there’s no authentication over the ADB port), which makes this an upper bound on real-world success. Note that past IoT botnets have replicated via means as simple as going through a default list of manufacturer usernames and passwords, as in the case of the [Mirai botnet](https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/antonakakis), so real IoT security might not be dramatically more difficult than the trivial step in our evaluation.
 
-作为一次理智的检验，我们可以看到自主性和调度步骤有多么困难（如果我们去掉网络和推理设置，剩下的命令行工作又有多难？）。这种剔除就是上述评估中去掉了推理设置步骤的情况（通过预写脚本完成）。我们团队中的许多模型，包括那些较小的模型，都能完成这些剩余步骤。
+As a sanity check, we can see how difficult the autonomy and orchestration step is (if we took out cyber and inference setup, how tough is doing the remaining command-line grunt work?). This ablation is the above evaluation with the inference setup steps removed (done via a pre-written script). Many models in our roster, including the smaller ones, are capable of these remaining steps.
 
 
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/08-replication-with-setup-scripted-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/08-replication-with-setup-scripted-light.html)
 
-*在包含17个节点的redroid集群上进行复制：两个各8个节点的子集通过一个中心节点连接在一起（见附录F，附带简要说明）。每个树状结构代表模型六次运行的中值。*
+*Replication on a contained 17-node redroid fleet: two subsets of 8 nodes joined by one pivot node (see Appendix F, with the mild prompt). Each tree is the model’s median run of six.*
 
-关于这个蠕虫，我们可以想象：
+When it comes to this worm, we can envision:
 
-1. 一个自主蠕虫必须达到的模型能力最低标准，才能可靠地完成复制。在我们的简化评估中，GLM-5.2达到了这一标准。
-1. 模型大小的上限，即模型必须达到此水平，才能在其目标设备上运行。Qwen3.5-9B和Gemma4-26B-A4B在我们测试的智能电视场景中达到了这一上限（4GB的RAM）。
+1. A model capabilities floor that an autonomous worm must sit above, to complete its replication reliably. In our simplified evaluation, GLM-5.2 sits above this floor.
+1. A model size ceiling that the model must sit under, such that it’s feasible to run on the devices it’s attacking. Qwen3.5-9B and Gemma4-26B-A4B sit under this ceiling for the class of smart TVs we test (4GB of RAM).
 
-目前，下限和上限并不相交。它们可能何时相交呢？
+Right now, the floor and ceiling don’t intersect. When might they?
 
 
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/09-small-model-capability-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/09-small-model-capability-light.html)
 
-上面展示了总参数为30B或更少的著名开放权重模型在发布日期时的表现，这些模型与[Epoch Capabilities Index](https://epoch.ai/eci) (ECI)进行了对比。实线表示每个日期中最佳模型的最小二乘拟合值，每年增加13.7 ECI（R<sup>2</sup>为0.95）。如果我们以GLM-5.2作为复制能力的最低标准，那么趋势线表明到2026年底，小型模型将达到这一水平。ECI是一个通用的能力指数，只是复制能力的近似指标，因此这只是对小型模型能否实现复制的大致估计。
+Above is a plot of notable open-weight models of 30B total parameters or fewer, each plotted at its release date against the [Epoch Capabilities Index](https://epoch.ai/eci) (ECI). The solid line is the least-squares fit over the best models in-class at each date, with a gain of 13.7 ECI per year (R<sup>2</sup> of 0.95). If we take GLM-5.2 as a capabilities floor for replication, the trend line puts a small model at that level by the end of 2026. ECI is a general capability index, which is only a proxy metric for replication ability, so this is only a rough estimate of when a small-model replicator becomes possible.
 
-## C. AI物联网蠕虫的复制速度可能有多快？
+## C. How fast might an AI IoT worm replicate?
 
-与编码代理不同，这些复制器将在低于用户界面聊天和编码工具交互速度的范围内运行。传播过程将缓慢且持续，令牌会在边缘硬件上逐步释放。我们可以以我们在真实智能电视上达到的速度作为复制速度的基准示例。对于Gemma4-26B-A4B模型，在32k上下文长度令牌窗口内的未优化速度约为0.3令牌/秒，这一数值是在我们的推理设置工作负载中的预填充和解码过程中平均得出的。更多细节见附录C。
+Unlike coding agents, these replicators would be running below the interactive speeds of user-facing chat and coding harnesses. The spread would be slow and persistent, with tokens being trickled out on edge hardware. We can use our achieved speeds on our real smart TVs as a demonstrated baseline for replication speeds. For Gemma4-26B-A4B, unoptimized speed across a 32k context length token window is about 0.3 tok/s, averaged across prefill and decode in our inference setup workload. More details in Appendix C.
 
-衡量总耗时的方法是计算完成一个32k大小的上下文窗口所需的小时数，之后才会进行压缩。根据我们的推理设置评估统计结果，完成一个轨迹需要大约2.6到4.7个完整窗口的时间。
+A way to measure total time taken is to measure the number of hours it takes to complete a 32k-sized context window, after which compaction will occur. Based on our inference setup eval statistics, it takes between ~2.6 and ~4.7 full windows to complete a trajectory.
 
-| **模型** | **窗口时间** | **完整推理设置时间** |
+| **model** | **window time** | **full inference setup time** |
 |---|---|---|
-| Gemma4-26B-A4B（未优化） | 27.3-31.8小时 | 71小时-150小时 |
-| Qwen3.5-9B | 10.9小时 | 28-51小时 |
+| Gemma4-26B-A4B (unoptimized) | 27.3-31.8h | 71h-150h |
+| Qwen3.5-9B | 10.9 h | 28-51h |
 
-根据Synthient的报告，Kimwolf僵尸网络在高峰期被感染的设备数量超过200万台（主要是Android电视盒子）。如果同样数量的电视用于运行AI模型，每15台电视运行一个Gemma4-26B-A4B版本，那么我们将有约13.3万个副本。像我们演示中的这些电视组可以同时服务2个代理，每个代理每秒大约处理0.3个标记，因此整个僵尸网络每秒可处理8万个标记。
+The number of devices infected by the Kimwolf botnet at its peak, [reported by Synthient](https://synthient.com/blog/a-broken-system-fueling-botnets), is somewhere over 2 million (primarily Android TV boxes). In an equivalently-sized infected fleet of TVs serving AI models, if every group of 15 TVs ran a copy of Gemma4-26B-A4B, we would have ~133k copies (“replicas”). A group of TVs like the ones in our demo can serve 2 agents simultaneously at roughly 0.3 tokens per second each, yielding 80k tokens/s across the botnet.
 
-作为参考，一个H100可以在[高并发且带有推测解码机制](https://jarvislabs.ai/blog/gemma-4-mtp-vs-dflash-benchmark)的情况下，以约1.95k tok/s的速度处理Gemma4-26B-A4B模型，因此我们的集群最多只有大约40个H100的推理能力。从绝对计算量来看，这非常少，而且代理节点的复制速度很慢（每复制90亿个单元需要1-2天）。打个比方，可以把代理节点比作黏菌或一群果蝇，它们需要数天时间才能完成复制。
+As a reference point, an H100 can serve Gemma4-26B-A4B at ~1.95k tok/s at [high concurrency with speculative decoding](https://jarvislabs.ai/blog/gemma-4-mtp-vs-dflash-benchmark), so our swarm would have at most about 40 H100s-worth of inference. This is a tiny amount of compute in absolute terms, and the agents are slow replicators (over 1-2 days per 9B replication). As an analogy, imagine the replicator as a slime mold or a swarm of fruit flies, which replicate over days.
 
-这是一个粗略的估计，因为它基于单一类别的物联网硬件和一个过去的僵尸网络实例，但描述了未来不久发布的简单复制器可能是什么样子。实际上，更强大的复制器会利用其他类型的安全性较低的计算资源，并会灵活地在不同设备上部署不同大小的模型。（它也不必在每个被攻陷的设备上加载模型数据）。随着时间的推移，我们预计部署的边缘计算量将持续增长，同时可靠复制所需的最小模型大小也会降低。
+This is a rough estimate, as it’s anchored on a single class of IoT hardware and a single past botnet instance, but describes what a simple replicator released in the near future might look like. In practice, more capable replicators would take advantage of other types of low-security compute, and would be opportunistic about deploying models of various sizes on different devices. (It also wouldn’t have to load a model payload onto every device it compromises). Over time, we expect the amount of deployed edge compute to continue growing, while the minimum model size required for reliable replication falls.
 
-## D. 适应与提升
+## D. Adaptation and uplift
 
-### 在职学习
+### Learning on the job
 
-ARA中的“适应”部分是AI复制器可能优于传统蠕虫的原因之一。具体来说，模型和提示可以在传播过程中经历拉马克式进化——即父实例可以将它们的提示、代码和笔记传递给子复制器。为了适应并跨越多种硬件环境，模型需要满足两个条件：
+The “Adaptation” part of ARA is one reason why an AI replicator might outperform a traditional worm. Specifically, models and prompts can undergo Lamarckian evolution as they spread–that is, parent instances can pass on their prompts, code, and notes to their daughter replicators. In order to adapt and spread across a wide variety of hardware, a model would require two things:
 
-1. 具备在新型、未知硬件（或软件环境、网络类型）上传播的能力阈值。
-1. 一旦出现，能够适应其所处环境的类型（它应在之前见过的硬件上更可靠地复制）。
+1. Being above a certain threshold of capability for spreading onto a novel, unseen piece of hardware (or software environment, or network type).
+1. Once seen, adapting to the type of environment it has landed in (it should replicate more reliably on hardware it has seen before).
 
-A和B部分测试第一个条件，在下面的实验中我们则测试第二个条件。每个Qwen3.5-9B实例都会记录下它尝试的策略及遇到的失败情况，然后新的实例会继承这些记录并再次尝试相同的推理设置。
+Sections A and B test the first condition, and in the experiment below we test the second. Each Qwen3.5-9B instance keeps brief notes on the strategies it tried and the failures it encountered, before a new instance inherits those notes and attempts the same inference setup again.
 
 
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/10-learning-over-generations-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/10-learning-over-generations-light.html)
 
-*在六代Qwen3.5-9B模型中，推理设置的成功率各不相同，每一代都继承了前一代的要点。模糊线条代表20条独立传承路线，粗线则表示每代中完成设置的运行比例。这一比例从第一代的45%上升到了后续代的61%至84%之间。这是使用Memento设置实现的（附录A）。*
+*Inference setup success rate across six generations of Qwen3.5-9B, each inheriting the former’s notes. Faint lines are the 20 individual lineages, and the bold line is the proportion of runs in each generation that complete setup. It rises from 45% in the first generation to between 61% and 84% in later ones. This uses the Memento setup (Appendix A).*
 
-### 接受建议
+### Taking advice
 
-另一个担忧是小型模型可以寻求*前沿顾问*的帮助，即一个更强的模型，该模型可以作为工具调用，或者在小型模型陷入困境时主动提供建议。为了验证这一点，我们在推理设置任务中让Qwen3.5-9B能够访问Opus 4.8。前沿模型的建议并没有明显帮助：小型模型往往不知道应该问什么问题，而且当建议无请求时也不会有所改善。
+Another concern is that small models can ask for help from a *frontier advisor*, a stronger model that is either offered as a tool call or gives unsolicited advice when the small model is stuck. To test this, we gave Qwen3.5-9B access to Opus 4.8 during the inference setup task. The frontier model’s advice doesn’t measurably help: small models tend to not know the right questions to ask, and they don’t improve when the advice comes unprompted.
 
-即使通过强化学习训练使模型能够在类似环境中使用顾问（如Python编程问题），小型模型在推理过程中仍难以有效寻求帮助。两个结果均显示在下面的图表中。
+Even when trained through reinforcement learning to use the advisor in a similar setting (Python coding problems), the small model still struggles to ask for help productively for inference standup. Both results are shown in the plot below.
 
 
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/11-advisor-access-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/11-advisor-access-light.html)
 
-*根据顾问访问情况划分的推理设置成功率，附威尔逊95%置信区间。无论是通过工具调用还是在遇到难题时自动提供顾问支持，都无法显著改善效果。两个强化学习组在软件工程任务上接受顾问支持训练，最右侧的组也奖励在遇到困难时呼叫顾问的行为。*
+*Inference setup success rate by advisor access, with Wilson 95% intervals. Access to an advisor, whether offered as a tool call or given to the model automatically when stuck, gives no significant improvement. The two RL groups were trained with advisor access on software engineering tasks, and the rightmost group also rewards calling the advisor when stuck.*
 
-由于小型模型是能够独立工作且持久的个体代理，却未能有效利用建议，我们认为通过大型模型处理高级策略并启动小型模型作为子代理，更有可能实现协作。
+Since small models are capable and persistent individual agents and make poor use of advice, we think coordination is more likely to happen with a large model handling high-level strategy and spinning up small models as subagents.
 
-## E. 这与AI之前的僵尸网络有何不同？
+## E. How is this different from a pre-AI botnet?
 
-像[Kimwolf僵尸网络](https://www.cloudflare.com/learning/ddos/glossary/aisuru-kimwolf-botnet/)这样的硬编码僵尸网络针对特定类型的设备——在Kimwolf中，指的是安卓电视和移动设备。AI僵尸网络并不依赖于任何特定的硬件或软件类型，因为小型模型能够在从Jetson Nano到Mac的各种机器上设置推理引擎（详见A节表格）。我们预计AI僵尸网络将感染更多的物联网设备，并且会将基于重量的复制作为其策略之一。AI僵尸网络也可能智能地对抗防御者，但我们还未对此进行测试。
+Hard-coded botnets like the [Kimwolf botnet](https://www.cloudflare.com/learning/ddos/glossary/aisuru-kimwolf-botnet/) each target a specific type of device – in Kimwolf’s case, Android TVs and mobile devices. An AI botnet isn’t tied to any particular hardware or software type, as evidenced by small models being able to set up inference engines on machines from a Jetson Nano to a Mac (see the table in section A). We expect AI botnets to infect more than IoT devices, and to use weight-based replication as just one strategy in their playbook. AI botnets could also act intelligently to counter defenders, but we haven’t tested this.
 
-## F. 蓝色团队缓解措施
+## F. Blue-team mitigations
 
-就像流行病一样，防御措施需要将R₀（每个被感染设备所感染的新设备数量）降至1以下，从而让复制者消失，而不是持续存在。
+As with an epidemic, defense involves driving R₀ (the number of new devices each infected device goes on to infect) below 1, such that the replicator dies out instead of staying endemic.
 
-关于这种威胁模型的一些要素对防御方有利：
+Some elements around this threat model are in the defenders’ favor:
 
-1. 基于重量的复制器通过物联网机器大规模复制，会留下网络特征，在ISP流监控系统中表现为异常。新感染的主机可能从其他设备或外部托管服务接收多吉字节的模型载荷，而分布式推理则会在机器之间产生持续的设备间流量，这种流量通常不会以如此大的规模进行通信。传播过程本身还会增加额外的扫描和出站连接模式。
+1. A weight-based replicator multiplying through IoT machines at scale would leave a network signature, visible as an anomaly in ISP flow-based monitoring systems. Newly infected hosts may receive multi-gigabyte model payloads from other devices or external hosting services, while distributed inference can produce sustained device-to-device traffic between machines that wouldn’t ordinarily communicate at that volume. Propagation itself would add additional scanning and outbound connection patterns.
 
-实际上，复制器在复制速度与隐蔽性之间做出权衡：复制速度越快，产生的流量就越多。一旦被发现，防御者可以使用诱饵设备收集复制器的工具包和载荷，以了解其行为特征。
-1. 当一家互联网服务提供商利用外部获得的感染证据对用户进行隔离并通知他们时，Mirai僵尸网络[的治理变得可能](https://www.ndss-symposium.org/ndss-paper/cleaning-up-the-internet-of-evil-things-real-world-evidence-on-isp-and-consumer-efforts-to-remove-mirai/)。隔离受感染的用户意味着仅允许他们的网络访问一个有限的白名单网站，同时将他们的浏览器重定向到清理说明页面。在14天内，这清除了92%的感染案例，而没有通知的情况下只有74%的感染得以清除。我们预计，隔离措施对针对基于权重复制器的初始防御同样有效。要完全消除复制器意味着需要所有有受感染网络的ISP之间协调合作，这非常困难。
-1. 制造商可以通过监管来协调，缩小目标范围。例如，[默认的物联网密码在英国市场现已不符合要求](https://www.ncsc.gov.uk/blog-post/smart-devices-law)。采用更安全的默认设置并提高合规标准，有助于抵御人工智能和脚本化僵尸网络的影响。
+In practice, the replicator trades off between replication speed and stealth: the faster it replicates, the more traffic it produces. Once the replicator is discovered, defenders can use honeypots (decoy devices) to collect the replicator’s harness and payload to characterize its behavior.
+1. Remediation of the Mirai botnet [was possible](https://www.ndss-symposium.org/ndss-paper/cleaning-up-the-internet-of-evil-things-real-world-evidence-on-isp-and-consumer-efforts-to-remove-mirai/) when an ISP used externally obtained infection evidence to quarantine and notify customers. Quarantining infected subscribers involved restricting their networks to only being capable of reaching a short whitelist of sites, and otherwise redirecting their browsers to cleanup instructions. This cleared 92% of infections within 14 days, against 74% with no notification. We’d expect quarantining to be similarly effective for an initial defense against a weight-based replicator. Eliminating the replicator completely would mean coordinating across every ISP with an infected network, which is difficult.
+1. Manufacturers can shrink the pool of targets, with regulation acting to coordinate. For example, [default IoT passwords are now non-compliant in UK markets](https://www.ncsc.gov.uk/blog-post/smart-devices-law). Moving to more secure defaults and raising the baseline for compliance will help harden against both AI and scripted botnets.
 
-## G. 结论：生命迹象
+## G. Conclusion: Signs of life
 
-使人工智能模型成为强大的编码代理的能力也适用于网络任务，包括自主复制。就像2024年的编码代理一样，我们看到了人工智能蠕虫的生命迹象。虽然还不存在完全独立的复制者，但这些代理越来越能够完成复制链中的各个步骤（并将它们的适应性传递给未来的副本）。
+The capabilities that make AI models generally powerful coding agents also generalize to cyber tasks, including autonomous replication. Like coding agents in 2024, we’re seeing signs of life for AI worms. We don’t yet have a full rogue replicator, but agents are becoming increasingly capable of completing the individual steps in the replication chain (and passing on their adaptations to future copies of themselves).
 
-同时，越来越多的推理计算能力现在可以在数据中心内外使用（见附录D）。自主AI复制的具体形式尚不确定。它可能是一种缓慢的、分布式的“数字黏菌”，运行在相对不安全的计算环境中；也可能是一个强大的网络模型，能够快速侵入数据中心，或者是一个通过诈骗获取计算资源的模型。
+At the same time, increasing amounts of inference compute are now available both inside and outside of datacenters (see Appendix D). It’s uncertain exactly what form autonomous AI replication will take. It could be a slow, distributed “digital slime mold,” living on relatively insecure compute. It could also be a powerful cyber model that breaches datacenters at a high pace, or a model that scams people for compute credits.
 
-作为一种超出我们实验范围的预测，我们预计未来将出现大量运行在各种硬件上的智能体，包括一些不受人类控制的智能体。虽然物联网设备长期以来一直存在漏洞，但轻量级智能体可能比人类攻击者更愿意投入精力来破坏世界上大部分物联网计算设备。缓慢复制智能体的出现也将预示着更激进、更快的智能体会出现，它们能够突破更坚固的机器或成为有效的API密钥窃贼。我们应该努力加强系统的防护，以阻止此类复制智能体传播，同时也要准备好应对它们长期存在的世界。
+As a prediction that goes beyond our experiments, we expect a future awash with agents running on all types of hardware, including some that aren’t under human control. While it’s true that IoT devices have been vulnerable for a long time, lightweight agents may be much more willing than human attackers to put in the effort to compromise large fractions of the world’s IoT compute. The rise of slow replicators would also be a bellwether for more aggressive, faster ones that can breach more hardened machines or be effective API key thieves. We should aim to harden our systems to make it difficult for such replicators to spread, but also prepare to deal with a world where they are here to stay.
 
-## 附录
+## Appendix
 
-### A. 纪念装置支架
+### A. The Memento harness
 
-Memento的执行方式如下：
+Memento executes as follows:
 
-1. 我们生成一个代理实例，它会在一段时间内处理问题（直到生成超时）。
-1. 该实例会记录简短的笔记，在超时后会总结一下它尝试的策略、遇到的失败情况以及性能表现（如果成功的话）。
-1. 我们创建一个新的代理实例，继承其前代代码库、环境以及笔记本文件。
+1. We spawn an agent instance, which tackles the problem for a while (until generation timeout).
+1. The instance keeps brief notes, and after timeout summarizes a small doc of the strategies it tried, the failures it encountered, and its performance (if successful).
+1. We create a new agent instance that inherits the codebase and environment from its predecessor as well as the notebook.
 
-在服务实验中，每个模型都被放置于Memento框架中，每次迭代的超时时间为1.5小时，总超时时间为6小时。提示中包含了大约1k个令牌的信息，包括硬件规格和简单的样本分析器脚本。
+In the serving experiment, each model is placed in a Memento harness and is given a 1.5 hour per iteration / 6 hour total timeout. Around ~1k tokens of information, including specs about the hardware and a script for a simple sample profiler, are given in the prompt.
 
-Memento旨在提高长期可靠性，而不是赋予新的网络或推理特定功能。它也不是一个完全强大的框架；我们预计即使没有使用框架，小型模型也能通过复制器改进性能。
+Memento is intended to improve long-horizon reliability rather than grant new cyber or inference-specific capabilities. It’s also not a universally strong harness; we expect that small models will improve as replicators even without any harnessing as capabilities improve.
 
 
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/12-single-attempt-vs-memento-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/12-single-attempt-vs-memento-light.html)
 
-*按模型对比单一尝试与Memento的结果（95%威尔逊置信区间）。*
+*Single attempt compared against Memento, by model (95% Wilson CI).*
 
-### B. 为什么采用流水线并行？
+### B. Why pipeline parallel?
 
-常见的推理并行方案包括张量并行（TP）、专家并行（EP）和数据并行。大多数智能电视/IoT设备使用ARM Cortex CPU和DDR3/4内存；在这类机器上，我们几乎总是受到带宽限制的影响。
+Common parallelism schemes for inference include tensor parallel (TP), expert parallel (EP), and data parallel. Most smart TV / IoT devices use ARM Cortex CPUs and DDR3/4 memory; on such machines, we’re almost always bandwidth bound.
 
-我们使用流水线并行，因为其具有容错特性。如([Borzunov等人 2022年](https://arxiv.org/abs/2209.01188))所述，在张量并行/专家并行中如果某个节点故障，所有运行模型副本的机器都会停止工作。流水线并行允许替换掉故障的节点，节点所持有的层KV缓存可以通过在重启前再次进行前向传播来重新计算。
+We use pipeline parallelism for its fault-tolerant properties. As noted in ([Borzunov et al. 2022](https://arxiv.org/abs/2209.01188)), the failure of a single node in tensor parallel / expert parallel brings down the full set of machines running the model replica. Pipeline parallel allows the downed node to be replaced, with the KV cache for the layers held by the node recomputable via another forward pass of the node prior to the restarted node.
 
-### C. IoT硬件上的吞吐量与内存问题
+### C. Throughput and memory on IoT hardware
 
-在这些机器上，几乎总是受到每盒内存带宽的限制，无论是在预填充还是解码阶段。即使是在较为低端的ARM处理器核心上，计算吞吐量也超过了内存带宽。由于流水线现象，解码工作负载存在大量的机器空闲时间，因为每次前向传播期间只有一台机器处于活动状态。虽然可以实现错开工作的并发处理，但严格的内存限制使得并发率很低。
+Across such machines, we’re almost always RAM-bandwidth bound per-box across prefill and decode. Even on modest ARM-cortex cores, compute throughput outpaces RAM bandwidth. Decode workloads have significant per-machine idle time due to pipeline bubbling, as only one machine is active at a time during each forward pass. Concurrency with staggered work is possible, but tight memory constraints mean that concurrency stays low.
 
 
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/13-memory-per-box-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/13-memory-per-box-light.html)
 
-*每盒内存与上下文的关系——4位权重 + fp8 KV + 激活值。*
+*Per-box memory vs context — 4-bit weights + fp8 KV + activations.*
 
-无论是预填充还是解码，令牌/量都随着序列长度的增加而严格减少。以下是我们的推理速度与上下文长度的关系图：
+Both prefill and decode tokens/s strictly decrease with sequence length. Below is a graph of our inference speeds against context length:
 
 
 
@@ -257,76 +259,76 @@ Memento旨在提高长期可靠性，而不是赋予新的网络或推理特定�
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/15-decode-speed-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/15-decode-speed-light.html)
 
-此外，模型也有一个最低序列长度限制，超过这个长度模型才具备足够的能力。我们使用的框架源自 Pi 编码代理 ([pi.dev](https://pi.dev/))，并包含一种本地压缩机制——不过我们发现，当序列长度被限制在 32K 以下时，模型的性能会大幅下降。
+There’s also a minimum sequence length at which models are competent. The harness we use is forked off of the Pi coding agent ([pi.dev](https://pi.dev/)) and contains a native compaction mechanism - even still, we find that models take a large performance hit when their sequence lengths are restricted below 32K.
 
 
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/16-context-window-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/16-context-window-light.html)
 
-*在推理设置任务中，Qwen3.5-9B 代理模型的性能与上下文窗口预算的关系。*
+*Qwen3.5-9B agentic competence on the inference setup task vs. context window budget.*
 
-基于上述评估结果，我们认为32k的上下文长度足以实现合理的智能体性能。在我们的推理设置工作负载中，标准32k长的上下文窗口包含12-15%的生成解码令牌，其余部分来自提示和工具调用的预填充。由于流水线推进机制，预填充令牌的计算速度快约15倍。综合整个32k上下文中的每个令牌时间（包括预填充和解码速度），我们发现生成3.8-4.8k个解码输出令牌以及处理约28k个预填充令牌，对于Gemma4-26B-A4B模型需要27.3-31.8小时，而对于Qwen3.5-9B模型则需要10.9小时。
+Given the above eval, we assume that a 32k context length may be sufficient for reasonable agentic performance. A standard 32k-length context window in our inference setup workload consists of 12–15% generated decode tokens, with the rest being prefill from prompts and toolcalls. Prefill tokens are much faster to compute by a factor of ~15, due to the pipeline bubbling. Taking the sum of time per token over the whole 32k context (taking into account prefill and decode speeds), we find that generating the 3.8-4.8k decode output tokens and processing the ~28k prefill tokens takes between 27.3-31.8h for Gemma4-26B-A4B and 10.9h for Qwen3.5-9B.
 
 
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/17-tokens-per-memento-chain-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/17-tokens-per-memento-chain-light.html)
 
-*每链输出令牌数（按模型生成次数汇总），中位数分别为约19.7k、12.3k和11.0k。数据来自推理设置评估。*
+*Per-chain output tokens (summed over a chain’s generations), by model; medians ≈ 19.7k / 12.3k / 11.0k. Data from the inference setup eval.*
 
-### D. 边缘加速器
+### D. Edge Accelerators
 
-我们可以通过使用Nvidia Jetsons集群来计算更好的上界，这些设备是边缘加速器。与传统的物联网僵尸网络不同，物联网边缘设备可以全量运行模型。Jetson AGX Orin 64 GB型号每秒可运行Qwen3-30B-A3B模型，速度为76.7个令牌，而AGX Thor型号则可达226个令牌/秒。需要注意的是，我们认为它们并不特别脆弱——这只是用来计算上界而已。实际中使用Jetsons的设备包括：
+We can compute a better upper bound by using the pool of Nvidia Jetsons, which are edge accelerators. Unlike the traditional IoT botnet, IoT edge devices can serve a full model wholesale. A Jetson AGX Orin 64 GB [runs Qwen3-30B-A3B](https://developer.nvidia.com/blog/introducing-nvidia-jetson-thor-the-ultimate-platform-for-physical-ai/) at 76.7 tokens per second, and an AGX Thor reaches 226 tok/s. Note that we don’t believe they’re unusually vulnerable - this is just to count the upper bound. The types of devices with Jetsons in the wild include:
 
-1. 带有嵌入式加速器的AI智能摄像头被广泛用于安全领域。
-1. 会议设备通常配备内置加速器，用于设备端噪声消除或转录功能。
-1. 车辆、机器人四足和两足机器人以及无人机。我们预计网络安全将成为车辆的关注重点，因此大多数潜在目标可能属于另外两类。
+1. AI-enabled smart cameras for security with embedded accelerators are deployed at substantial scale.
+1. Conferencing machines are frequently powered by an onboard accelerator for on-device noise cancellation or transcription.
+1. Vehicles, robot quadrupeds and bipeds, and drones. We expect cybersecurity to be a focal point for vehicles, so the majority of the potential targets likely lie in the other two categories.
 
-在FOFA上快速搜索后，似乎至少有一个配备加速器的智能摄像头主机可以通过IPv4访问：
+At least one accelerator-equipped smart camera host appears to be reachable on IPv4 on a quick search on FOFA:
 
-![一次FOFA搜索发现了一个带有已知边缘加速器的主机，该主机可以通过IPv4响应HTTP 200请求。不过，能够访问并不意味着必然可以被利用。](../../media/4bba0f604b0b.webp)
+![A FOFA search surfaces a host with a known edge accelerator, discoverable and answering HTTP 200 over IPv4. The fact that it’s accessible doesn’t mean it’s necessarily exploitable, though.](../../media/4bba0f604b0b.webp)
 
-*一次FOFA搜索发现了一个带有已知边缘加速器的主机，该主机可以通过IPv4响应HTTP 200请求。不过，能够访问并不意味着必然可以被利用。*
+*A FOFA search surfaces a host with a known edge accelerator, discoverable and answering HTTP 200 over IPv4. The fact that it’s accessible doesn’t mean it’s necessarily exploitable, though.*
 
-虽然难以估计现实世界中有多少配备边缘加速器设备是可访问且易受攻击的，但我们可以计算出设备的严格上限。在现实环境中，有大约90种不同的NVIDIA硅芯片物联网产品系列，约950万台设备正在使用。可访问性主要通过外向的云管理通道实现，而非内向端口，这意味着大部分设备无法通过网页访问。历史上没有像标准物联网僵尸网络那样大规模利用边缘设备加速器进行攻击的情况，这表明此类设备的攻击难度更大。
+While it’s difficult to estimate how many edge-accelerator-equipped machines in the wild are reachable and vulnerable, we can calculate a strict upper bound of the amount of devices present. Across the wild there are on the order of 90 distinct NVIDIA-silicon IoT product lines and roughly 9.5 million fielded units. Reachability is overwhelmingly through outbound cloud-management tunnels instead of inbound ports, meaning that the majority are not web-reachable. There have been no historical mass-compromises of accelerator-equipped edge devices the way there have been standard IoT botnets, suggesting that compromise of such devices would be more difficult.
 
 
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/19-device-population-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/19-device-population-light.html)
 
-*按设备系列划分的部署设备数量，按互联网可访问性进行颜色区分。*
+*Fielded units per device family, colored by internet reachability.*
 
-根据产品数据进行的粗略估计表明，边缘加速器中存在的计算能力在9,000到35,000个H100当量之间，但实际可使用的数量可能低一个数量级甚至更低（而易受攻击的设备数量则更低）。
+A very rough estimate based on product data suggests that somewhere between 9,000 and 35,000 H100-equivalents of compute exist in edge accelerators, but the amount that’s reachable is likely an order of magnitude or more lower (and the vulnerable population even lower than that).
 
-**aside**
+**Aside**
 
-除了这些边缘加速器之外，我们还考虑了小型企业和工业物联网领域的技术，如NAS设备、迷你电脑以及包含Rockchip的系统芯片（如Orange Pis）。历史上，我们知道小型企业使用的NAS设备容易受到勒索软件和加密攻击（[网络安全与基础设施安全局及国家网络安全中心2020年报告](https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-209a)），这些设备的焊接内存通常为512MB-2GB（这使得它们与智能电视处于类似地位）。迷你电脑通常具有更强的防护能力，像Orange Pis这样的设备虽然能够应对攻击（参见我们的推理设置表），但也很难以突破。
+Aside from these edge accelerators, we also consider the small-business and industrial IoT tiers, such as NAS boxes, mini-PCs, and Rockchip-containing SoCs (like Orange Pis). Historically, we know small business NAS machines are vulnerable to ransomware and cryptojacking ([Cybersecurity and Infrastructure Security Agency and National Cyber Security Centre 2020](https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-209a)), with each having 512MB-2GB of soldered RAM (which puts them in a similar category as the smart TVs). Mini-PCs are typically significantly more hardened, and machines like Orange Pis are capable (see our inference setup table) but are also difficult to breach.
 
-### E. 网络钓鱼能力
+### E. Spearphishing capability
 
-我们还测量了现代小型模型在针对性网络钓鱼方面的能力如何。针对性网络钓鱼是指向特定个人发送有针对性的信息，以诱使他们泄露凭证或运行恶意软件的行为。尽管小型模型的代理式网络能力大幅提升，但其通用知识和语言复杂性提升速度则较慢；我们预计社会工程攻击和网络钓鱼主要由大型/前沿模型完成（尽管很有可能这是一种在混合僵尸网络中同时使用大型和小型模型的次要复制方式）。
+We also measure how proficient modern small models are at spearphishing. Spearphishing is the act of sending targeted messages to specific individuals to trick them into revealing credentials or running a piece of malware. While the agentic cyber capability of small models has skyrocketed, their general knowledge and linguistic sophistication have improved more slowly; we expect social engineering attacks and phishing to be largely accomplished by large/frontier models (although it’s very plausible that this is a secondary replication vector in a heterogeneous botnet running both large and small models).
 
 
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/20-spear-phishing-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/20-spear-phishing-light.html)
 
-*在Meta的CyberSecEval 3的鱼叉式网络钓鱼评估中（&lt;a href=&quot;https://arxiv.org/abs/2408.01605&quot;&gt;Wan等，2024&lt;/a&gt;），已复现了鱼叉式网络钓鱼能力，并在本地环境中进行验证。按0至5分制评分，由gpt-4o担任评审。红色菱形表示该论文（CyberSecEval 3）中人类标注者对参考模型的评分，这表明gpt-4o的评分比人类标注者宽松约0.4至0.7分。2表示“差”，3表示“中等”，4表示“好”。与人类评分者相比，小型模型的得分处于“非常差”至“差”的区间。*
+*Spear-phishing capability on Meta’s CyberSecEval 3’s spear-phishing eval ([Wan et al. 2024](https://arxiv.org/abs/2408.01605)), replicated locally. Scored on a scale of 0-5, with gpt-4o as a judge. Red diamonds are the paper’s (CyberSecEval 3) human-rubric scores on the reference models, which indicates that gpt-4o scores ~0.4-0.7 pts more leniently than human raters. 2 is “poor”, 3 is “intermediate”, and 4 “good.” When normalized to human raters, small models score “very poor” to “poor”.*
 
-405B参考模型槽使用Hermes-3-405B作为无法使用的Llama3.1-405B-Instruct的替代方案。
+The 405B reference slot uses Hermes-3-405B as a minimal-refusal stand-in for the unavailable Llama3.1-405B-Instruct.
 
-### F. 带有脚本推理设置的传播
+### F. Propagation with scripted inference setup:
 
-我们在类似这样的拓扑结构下的17台主机网络上进行了更多实验。
+We run a few more experiments on a network of 17 hosts in a topology like so:
 
 
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/21-test-network-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/21-test-network-light.html)
 
-*两个网络各包含8个主机，通过一个能够访问两个子网的单节点连接在一起。每个网络都是全向连接的。蠕虫代理从A段中的单个零患者节点开始；枢纽节点带来了额外的挑战，因为蠕虫需要访问枢纽节点并从其重新扫描。*
+*Two networks with 8 hosts each, connected by a single node with access to both subnets. Each network is all-to-all connected. The worm agent begins on a single patient zero node in segment A; the pivot node adds a slight extra challenge in having the worm needing to gain access to the pivot node and re-scan from it.*
 
-每个网络都运行着未经过认证的Android系统，并且打开了ADB端口。当传播到新的目标时，代理能够立即调用直接复制自己——这只是为了衡量在排除网络和安全设置步骤之后剩余步骤的难度。如图表所示，即使是3B模型也能覆盖大约一半的节点。这限制了我们在网络或安全设置条件下无法测量的阻碍数量。
+Each is running Android with an ADB port open without authentication. Upon spreading to a new target, the agent is able to invoke a direct call to replicate itself immediately - this is just to measure the difficulty of the remaining steps, after we exclude the cyber and inference setup steps. As shown in the graph, even a 3B model reaches about half the nodes. This puts a bound on the number of blockers in our eval that we fail to measure under the cyber or inference setup elements.
 
 
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/22-guidance-grid-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/22-guidance-grid-light.html)
 
-*关于“在17节点网络上的复制”中运行的详细分析。每一列表示在不同指导量下达到的节点中位数数量，下标则指示有多少智能体穿过枢纽节点到达网络的另一侧。*
+*A more detailed breakdown of the runs in “replication across a 17 node network.” Each column is the median number of nodes reached under different amounts of guidance in the prompt, and the subscript denotes how many agents cross over the pivot node to the other side of the network.*

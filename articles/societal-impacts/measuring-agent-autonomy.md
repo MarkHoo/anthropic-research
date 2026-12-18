@@ -1,5 +1,5 @@
 ---
-title: "实践中的人工智能代理自主性评估"
+title: "Measuring AI agent autonomy in practice"
 lang: zh
 source: "https://www.anthropic.com/research/measuring-agent-autonomy"
 published: 2026-02-18
@@ -8,227 +8,227 @@ categories: ["societal-impacts"]
 tags: ["Agents", "Claude Code", "How people use AI", "Measurement and mitigation", "Privacy"]
 ---
 
-# 实践中的人工智能代理自主性评估
+# Measuring AI agent autonomy in practice
 
 > 发布时间：2026-02-18 ｜ 分类：社会影响
 
-**摘要：** 我们使用隐私保护工具分析了Claude Code和我们的公共API中数百万个人与智能体的互动，以探讨以下问题：人们给予智能体多少自主权？随着经验积累，这种情况如何变化？智能体主要在哪些领域运作？智能体的行为是否有风险？
+**摘要：** We analyzed millions of human-agent interactions across both Claude Code and our public API using our privacy-preserving tool, to ask: How much autonomy do people grant agents? How does that change as people gain experience? Which domains are agents operating in? And are the actions taken by agents risky?
 
 > 原文：[https://www.anthropic.com/research/measuring-agent-autonomy](https://www.anthropic.com/research/measuring-agent-autonomy)
 
-人工智能代理已经出现，并且正在被应用于各种不同后果的场景，从电子邮件分类到[网络间谍活动](https://www.anthropic.com/news/disrupting-AI-espionage)。理解这一范围对于安全部署人工智能至关重要，然而我们对人们在实际世界中如何使用这些代理知之甚少。
+AI agents are here, and already they’re being deployed across contexts that vary widely in consequence, from email triage to [cyber espionage](https://www.anthropic.com/news/disrupting-AI-espionage). Understanding this spectrum is critical for deploying AI safely, yet we know surprisingly little about how people actually use agents in the real world.
 
-我们使用了我们的[隐私保护工具](https://www.anthropic.com/research/clio)，分析了Claude Code和公开API中数百万个人与代理的交互情况，以探讨以下问题：人们赋予代理多少自主性？随着经验积累，这一比例如何变化？代理在哪些领域运作？代理的行为是否具有风险？
+We analyzed millions of human-agent interactions across both Claude Code and our public API using our [privacy-preserving tool](https://www.anthropic.com/research/clio), to ask: How much autonomy do people grant agents? How does that change as people gain experience? Which domains are agents operating in? And are the actions taken by agents risky?
 
-我们发现：
+We found that:
 
-- **[Claude Code能够在更长时间内自主运行。](https://anthropic.com/research/measuring-agent-autonomy#claude-code-is-working-autonomouslyfor-longer)** 在持续时间最长的会话中，Claude Code停止运行前的工作时间在三个月内几乎翻了一番，从不到25分钟增加到超过45分钟。这种增长在不同模型版本中都是平稳的，这表明它不仅仅是因为能力增强所致，而且现有模型实际上具备比实际表现更多的自主性。
-- **[在Claude Code中，有经验的用户会更频繁地自动批准操作，但也会更频繁地打断操作。](https://www.anthropic.com/research/measuring-agent-autonomy#experienced-users-in-claude-code-auto-approve-more-frequently-but-interrupt-more-often)**随着用户对Claude Code的熟悉程度提高，他们倾向于不再逐一审查每个操作，而是让Claude自主运行，仅在必要时进行干预。在新用户中，大约20%的会话使用完全自动批准功能，随着用户经验的增加，这一比例上升至超过40%。
-- **[Claude 在需要说明时暂停的时间比人类打断的次数更多。](https://www.anthropic.com/research/measuring-agent-autonomy#claude-code-pauses-for-clarification-more-often-than-humans-interrupt-it)**除了由人类发起的暂停外，*智能体*发起的暂停也是部署系统中的重要监督方式。在最复杂的任务中，Claude 需要说明的暂停次数是人类打断次数的两倍多。
-- **[智能体已用于风险领域，但尚未大规模应用。](https://anthropic.com/research/measuring-agent-autonomy#agents-are-used-in-risky-domains-but-not-yet-at-scale)**** **我们公共 API 上大多数智能体操作都是低风险的且可撤销的。软件工程占到了智能体活动的近50%，但我们看到其在医疗、金融和网络安全领域的应用正在逐渐增加。
+- **[Claude Code is working autonomously for longer.](https://anthropic.com/research/measuring-agent-autonomy#claude-code-is-working-autonomously-for-longer)** Among the longest-running sessions, the length of time Claude Code works before stopping has nearly doubled in three months, from under 25 minutes to over 45 minutes. This increase is smooth across model releases, which suggests it isn’t purely a result of increased capabilities, and that existing models are capable of more autonomy than they exercise in practice.
+- **[Experienced users in Claude Code auto-approve more frequently, but interrupt more often.](https://www.anthropic.com/research/measuring-agent-autonomy#experienced-users-in-claude-code-auto-approve-more-frequently-but-interrupt-more-often)** As users gain experience with Claude Code, they tend to stop reviewing each action and instead let Claude run autonomously, intervening only when needed. Among new users, roughly 20% of sessions use full auto-approve, which increases to over 40% as users gain experience.
+- **[Claude Code pauses for clarification more often than humans interrupt it.](https://www.anthropic.com/research/measuring-agent-autonomy#claude-code-pauses-for-clarification-more-often-than-humans-interrupt-it)** In addition to human-initiated stops, *agent*-initiated stops are also an important form of oversight in deployed systems. On the most complex tasks, Claude Code stops to ask for clarification more than twice as often as humans interrupt it.
+- **[Agents are used in risky domains, but not yet at scale.](https://anthropic.com/research/measuring-agent-autonomy#agents-are-used-in-risky-domains-but-not-yet-at-scale)**** **Most agent actions on our public API are low-risk and reversible. Software engineering accounted for nearly 50% of agentic activity, but we saw emerging usage in healthcare, finance, and cybersecurity.
 
-下面，我们将更详细地介绍我们的研究方法和发现，最后提出对模型开发者、产品开发者和政策制定者的建议。我们的核心结论是，对智能体的有效监管需要新的部署后监控基础设施形式以及新的人机交互模式，以便人类和人工智能共同管理自主性和风险。
+Below, we present our methodology and findings in more detail, and end with recommendations for model developers, product developers, and policymakers. Our central conclusion is that effective oversight of agents will require new forms of post-deployment monitoring infrastructure *and* new human-AI interaction paradigms that help both the human and the AI manage autonomy and risk together.
 
-我们认为我们的研究是迈向实证理解人们如何部署和使用智能体的重要但初步的步骤。我们将继续改进我们的方法，并在智能体得到更广泛应用时分享我们的发现。
+We view our research as a small but important first step towards empirically understanding how people deploy and use agents. We will continue to iterate on our methods and communicate our findings as agents are adopted more widely.
 
-## 在真实环境中研究智能体
+## Studying agents in the wild
 
-代理对象很难通过实证研究来研究。首先，对于什么是代理对象，没有统一的定义。其次，代理对象正在快速发展。去年，许多最先进的代理系统——包括Claude Code——都只涉及一个对话线程，但如今存在能够自主运行数小时的多代理系统。最后，模型提供商对客户代理系统的架构了解有限。例如，我们无法可靠地将独立请求与代理活动“会话”联系起来。（我们将在本文末尾详细讨论这一挑战。）
+Agents are difficult to study empirically. First, there is no agreed-upon definition of what an agent *is. *Second, agents are evolving quickly. Last year, many of the most sophisticated agents—including Claude Code—involved a single conversational thread, but today there are multi-agent systems that operate autonomously for hours. Finally, model providers have limited visibility into the architecture of their customers’ agents. For example, we have no reliable way to associate independent requests to our API into “sessions” of agentic activity. (We discuss this challenge in more detail at the end of this post.)
 
-鉴于这些挑战，我们如何能够通过实证研究来研究代理对象呢？
+In light of these challenges, how can we study agents empirically?
 
-首先，在这项研究中，我们采用了一种概念上合理且可操作的行为主体定义：*行为主体是一种配备了能够执行操作的工具的AI系统*，例如运行代码、调用外部API以及向其他行为主体发送消息。<sup>1</sup>研究行为主体使用的工具可以让我们了解到它们在现实世界中所从事的活动。
+To start, for this study we adopted a definition of agents that is conceptually grounded and operationalizable: *an agent is an AI system equipped with tools that allow it to take actions*, like running code, calling external APIs, and sending messages to other agents.<sup>1</sup> Studying the tools that agents use tells us a great deal about what they are doing in the world.
 
-接下来，我们整理了一套指标，这些指标基于我们的[公共API](https://platform.claude.com/docs/en/api/overview)和我们的编码行为主体[Claude Code](https://code.claude.com/docs/en/overview)的数据。这些指标在广度和深度之间提供了平衡：
+Next, we developed a collection of metrics that draw on data from both agentic uses of our [public API](https://platform.claude.com/docs/en/api/overview) and [Claude Code](https://code.claude.com/docs/en/overview), our own coding agent. These offer a tradeoff between breadth and depth:
 
-- 我们的**公共 API**使我们能够广泛了解数千个不同客户中的代理部署情况。我们不是试图推断客户的代理架构，而是从*单个工具调用*层面进行分析。<sup>2</sup>这种简化的假设使我们能够针对现实世界中的代理做出有根据且一致的观察，即使这些代理的部署环境存在显著差异。这种方法的局限性在于我们必须单独分析各个动作，无法重建单个动作如何随时间组合成更长的行为序列。
-- **Claude Code**则提供了相反的权衡。由于Claude Code是我们自己的产品，我们可以在会话之间连接请求，并了解整个智能体工作流程的全程。这使得Claude Code特别适用于研究自主性——例如，智能体在不有人工干预的情况下能运行多久，什么因素会触发中断，以及用户如何在智能体积累经验的过程中保持监督。然而，由于Claude Code仅是一个产品，它无法像API流量那样提供多样化的关于智能体使用的见解。
+- Our **public API** gives us broad visibility into agentic deployments across thousands of different customers. Rather than attempting to infer our customers’ agent architectures, we instead perform our analysis at the level of *individual tool calls*.<sup>2</sup> This simplifying assumption allows us to make grounded, consistent observations about real-world agents, even as the contexts in which those agents are deployed vary significantly. The limitation of this approach is that we must analyze actions in isolation, and cannot reconstruct how individual actions compose into longer sequences of behavior over time.
+- **Claude Code** offers the opposite tradeoff. Because Claude Code is our own product, we can link requests across sessions and understand entire agent workflows from start to finish. This makes Claude Code especially useful for studying autonomy—for example, how long agents run without human intervention, what triggers interruptions, and how users maintain oversight over Claude as they develop experience. However, because Claude Code is only one product, it does not provide the same diversity of insight into agentic use as API traffic.
 
-通过利用我们的[隐私保护基础设施](https://www.anthropic.com/research/clio)结合两种来源，我们可以回答单靠任何一方都无法解答的问题。
+By drawing from both sources using our [privacy-preserving infrastructure](https://www.anthropic.com/research/clio), we can answer questions that neither could address alone.
 
-## Claude Code能够更长时间地自主运行
+## Claude Code is working autonomously for longer
 
-代理在没有人类干预的情况下实际上能运行多久？在Claude Code中，我们可以通过逐轮跟踪Claude开始工作到停止所经过的时间来直接测量这一点（无论是因为完成了任务、提出了问题还是被用户打断）。<sup>3</sup>
+How long do agents actually run without human involvement? In Claude Code, we can measure this directly by tracking how much time has elapsed between when Claude starts working and when it stops (whether because it finished the task, asked a question, or was interrupted by the user) on a turn-by-turn basis.<sup>3</sup>
 
-交互时长并不是自主性的完美代理。<sup>4</sup>例如，更强大的模型可以更快地完成相同的工作，而子代理则能同时处理更多任务，这两者都促使交互时间缩短。<sup>5</sup>同时，用户可能随着时间尝试更复杂的任务，这又会导致交互时间延长。此外，Claude Code的用户群正在迅速增长——因此也在变化。我们无法单独测量这些变化；我们所测量的是这种相互作用的最终结果，包括用户让Claude独立工作的时间长度、他们赋予的任务难度以及产品本身的效率（该效率[每天提升](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)）。
+Turn duration is an imperfect proxy for autonomy.<sup>4</sup> For example, more capable models could accomplish the same work faster, and subagents allow more work to happen at once, both of which push towards shorter turns.<sup>5</sup> At the same time, users may be attempting more ambitious tasks over time, which would push towards longer turns. In addition, Claude Code’s user base is rapidly growing—and thus changing. We can’t measure these changes in isolation; what we measure is the net result of this interplay, including how long users let Claude work independently, the difficulty of the tasks they give it, and the efficiency of the product itself (which improves [daily](https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md)).
 
-大多数Claude Code的转化过程都很短。平均转化时间约为45秒，在过去几个月中这一时间仅略有波动（在40到55秒之间）。实际上，低于第99百分位的几乎所有区间都保持相对稳定。<sup>6</sup>这种稳定性正是我们预期在产品快速成长时的表现：当新用户使用Claude Code时，他们相对缺乏经验，正如我们在下一节中将展示的那样，他们不太可能给予Claude完全的自由度。
+Most Claude Code turns are short. The median turn lasts around 45 seconds, and this duration has fluctuated only slightly over the past few months (between 40 and 55 seconds). In fact, nearly every percentile below the 99th has remained relatively stable.<sup>6</sup> That stability is what we’d expect for a product experiencing rapid growth: when new users adopt Claude Code, they are comparatively inexperienced, and—as we show in the next section—less likely to grant Claude full latitude.
 
-更具启示性的信号体现在尾部。最长的转弯时间最能反映Claude Code的最雄心勃勃的应用情况，并指明了自主性发展的方向。在2025年10月至2026年1月之间，第99.9百分位的转弯持续时间几乎翻了一番，从不到25分钟增加到超过45分钟（图1）。
+The more revealing signal is in the tail. The longest turns tell us the most about the most ambitious uses of Claude Code, and point to where autonomy is heading. Between October 2025 and January 2026, the 99.9th percentile turn duration nearly doubled, from under 25 minutes to over 45 minutes (Figure 1).
 
-![在交互式Claude Code会话中，99.9百分位转场持续时间（即Claude每次转场所花费的时间）的7天滚动平均值。99.9百分位时间从9月底的不到25分钟稳步增长到1月初的超过45分钟。此分析涵盖了所有交互式Claude Code的使用情况。](../../media/f7d84a2444b8.webp)
+![99.9th percentile turn duration (how long Claude works on a per-turn basis) in interactive Claude Code sessions, 7-day rolling average. The 99.9th percentile has grown steadily from under 25 minutes in late September to over 45 minutes in early January. This analysis reflects all interactive Claude Code usage.](../../media/f7d84a2444b8.webp)
 
-*Figure 1：在交互式Claude Code会话中，99.9百分位转场持续时间（即Claude每次转场所花费的时间）的7天滚动平均值。99.9百分位时间从9月底的不到25分钟稳步增长到1月初的超过45分钟。此分析涵盖了所有交互式Claude Code的使用情况。*
+*Figure 1：99.9th percentile turn duration (how long Claude works on a per-turn basis) in interactive Claude Code sessions, 7-day rolling average. The 99.9th percentile has grown steadily from under 25 minutes in late September to over 45 minutes in early January. This analysis reflects all interactive Claude Code usage.*
 
-值得注意的是，这种增长在模型发布过程中是平稳的。如果自主性纯粹取决于模型能力，我们预计每次新版本发布时都会出现明显的增长。然而，这一趋势的相对稳定性表明可能有多个因素在起作用，包括高级用户随着时间推移与工具建立信任，将Claude用于越来越有挑战性的任务，以及产品本身的改进。
+Notably, this increase is smooth across model releases. If autonomy were purely a function of model capability, we would expect sharp jumps with each new launch. The relative steadiness of this trend instead suggests several potential factors are at work, including power users building trust with the tool over time, applying Claude to increasingly ambitious tasks, and the product itself improving.
 
-自1月中旬以来，极端轮转时长有所减少。我们推测有几种原因。首先，从1月到2月中旬，Claude Code的用户基数[翻了一番](https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation)，更多且多样化的会话用户可能改变了分布情况。其次，随着用户从假期中返回，他们提交给Claude Code的项目可能从业余项目转变为更明确的工作任务。最有可能的是，这些因素以及其他我们尚未识别的因素共同导致了这一变化。
+The extreme turn duration has declined somewhat since mid-January. We hypothesize a few reasons why. First, the Claude Code user base [doubled](https://www.anthropic.com/news/anthropic-raises-30-billion-series-g-funding-380-billion-post-money-valuation) between January and mid-February, and a larger and more diverse population of sessions could reshape the distribution. Second, as users returned from the holiday break, the projects they brought to Claude Code may have shifted from hobby projects to more tightly circumscribed work tasks. Most likely, it’s a combination of these factors and others we haven’t identified.
 
-我们还研究了Anthropic内部Claude Code的使用情况，以了解独立性和实用性是如何共同发展的。从8月到12月，Claude Code在内部用户最具有挑战性的任务上的成功率翻了一番，同时每次会话中人类干预的平均次数从5.4次减少到了3.3次。<sup>7</sup>用户给予Claude更多的自主权，至少在内部层面实现了更好的结果，同时需要干预的次数减少了。
+We also looked at Anthropic’s internal Claude Code usage to understand how independence and utility have evolved together. From August to December, Claude Code’s success rate on internal users’ most challenging tasks doubled, at the same time that the average number of human interventions per session decreased from 5.4 to 3.3.<sup>7</sup> Users are granting Claude more autonomy and, at least internally, achieving better outcomes while needing to intervene less often.
 
-这两种指标都表明存在显著的部署延伸现象，即自主模型能够处理的任务量超过了实际使用情况。
+Both measurements point to a significant deployment overhang, where the autonomy models are capable of handling exceeds what they exercise in practice.
 
-将这些发现与外部能力评估进行对比很有意义。最常被引用的能力评估之一是METR的“衡量人工智能完成长期任务的能力”项目，该评估[估计](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/)称Claude Opus 4.5可以以50%的成功率完成一项人类需要近5小时才能完成的任务。相比之下，Claude Code的99.9百分位数处理时间约为42分钟，中位数则更短。然而，这两个指标并非直接可比。METR评估是在没有人类交互和现实世界影响的理想化环境中衡量模型能力的。 我们的测量方法能够捕捉到实际操作中的情况，此时Claude会暂停以请求反馈，而用户也会打断它。<sup>8</sup> METR的五小时数据则衡量任务难度——即人类完成该任务需要多长时间——而非模型实际运行的时间。
+It’s useful to contrast these findings with external capability assessments. One of the most widely cited capability assessments is METR’s “Measuring AI Ability to Complete Long Tasks,” which [estimates](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/) that Claude Opus 4.5 can complete tasks with a 50% success rate that would take a human nearly 5 *hours*. The 99.9th percentile turn duration in Claude Code, in contrast, is ~42 minutes, and the median is much shorter. However, the two metrics are not directly comparable. The METR evaluation captures what a model is capable of in an idealized setting with no human interaction and no real-world consequences. Our measurements capture what happens in practice, where Claude pauses to ask for feedback and users interrupt.<sup>8</sup> And METR’s five-hour figure measures task difficulty—how long the task would take a human—not how long the model actually runs.
 
-无论是能力评估还是我们的测量结果都无法完全反映代理的自主性，但结合起来说明实际赋予模型的自由度低于其实际处理能力。
+Neither capability evaluations nor our measurements alone give a complete picture of agent autonomy, but together they suggest that the latitude granted to models in practice lags behind what they can handle.
 
-## 有经验的Claude Code用户更频繁地自动批准，但中断的频率也更高。
+## Experienced users in Claude Code auto-approve more frequently, but interrupt more often
 
-人类如何随着时间改变与智能代理协作的方式？我们发现，人们在使用Claude Code的过程中积累了经验后，会赋予其更多自主权（图2）。新用户（<50次会话）大约20%的时间采用完全自动批准；到了750次会话后，这一比例上升至超过40%。
+How do humans adapt how they work with agents over time? We found that people grant Claude Code more autonomy as they gain experience using it (Figure 2). Newer users (&lt;50 sessions) employ full auto-approve roughly 20% of the time; by 750 sessions, this increases to over 40% of sessions.
 
-这种转变是逐步进行的，表明信任是逐渐积累的。还需要注意的是，Claude Code的默认设置要求用户手动批准每个操作，因此这一过渡过程部分可能反映了用户根据自身偏好配置产品，以便在熟悉Claude的功能后获得更大的自主性。
+This shift is gradual, suggesting a steady accumulation of trust. It’s also important to note that Claude Code’s default settings require users to manually approve each action, so part of this transition may reflect users configuring the product to match their preferences for greater independence as they become familiar with Claude’s capabilities.
 
-![按账户使用时长计算的自动批准率。有经验的用户越来越多地让Claude无需手动批准即可运行。数据反映了2025年9月19日后注册的用户所有与Claude Code的互动使用情况。线条和CI边界采用LOWESS平滑处理（带宽0.15）。x轴为对数刻度。](../../media/b46a219d9536.webp)
+![Auto-approve rate by account tenure. Experienced users increasingly let Claude run without any manual approval. Data reflects all interactive Claude Code usage for users who signed up after September 19, 2025. Line and CI bounds are LOWESS-smoothed (0.15 bandwidth). The x-axis is a log scale.](../../media/b46a219d9536.webp)
 
-*Figure 2：按账户使用时长计算的自动批准率。有经验的用户越来越多地让Claude无需手动批准即可运行。数据反映了2025年9月19日后注册的用户所有与Claude Code的互动使用情况。线条和CI边界采用LOWESS平滑处理（带宽0.15）。x轴为对数刻度。*
+*Figure 2：Auto-approve rate by account tenure. Experienced users increasingly let Claude run without any manual approval. Data reflects all interactive Claude Code usage for users who signed up after September 19, 2025. Line and CI bounds are LOWESS-smoothed (0.15 bandwidth). The x-axis is a log scale.*
 
-批准操作只是监督Claude Code的一种方式。用户也可以在Claude运行时打断它以提供反馈。我们发现，随着经验增加，打断的频率也会上升。新用户（大约有10次会话的用户）在5%的互动中打断Claude，而更有经验的用户则在约9%的互动中打断（图3）。
+Approving actions is only one method of supervising Claude Code. Users can also interrupt Claude while it is working to provide feedback. We find that interrupt rates increase with experience. New users (those with around 10 sessions) interrupt Claude in 5% of turns, while more experienced users interrupt in around 9% of turns (Figure 3).
 
-![按账户使用时长逐轮显示打断率。有经验的用户确实更频繁地打断Claude，而不是更少。数据反映了2025年9月19日后注册的用户所有与Claude Code的互动使用情况。阴影区域显示了95%的威尔逊得分置信区间。线条和置信区间边界是LOWESS平滑后的结果（带宽为0.15）。x轴为对数刻度。](../../media/8b3aeb340ca9.webp)
+![Interrupt rates by account tenure on a turn-by-turn basis. Experienced users interrupt Claude more often, not less. Data reflects all interactive Claude Code usage for users who signed up after September 19, 2025. Shaded region shows 95% Wilson score confidence interval. Line and CI bounds are LOWESS-smoothed (0.15 bandwidth). The x-axis is a log scale.](../../media/8b3aeb340ca9.webp)
 
-*Figure 3：按账户使用时长逐轮显示打断率。有经验的用户确实更频繁地打断Claude，而不是更少。数据反映了2025年9月19日后注册的用户所有与Claude Code的互动使用情况。阴影区域显示了95%的威尔逊得分置信区间。线条和置信区间边界是LOWESS平滑后的结果（带宽为0.15）。x轴为对数刻度。*
+*Figure 3：Interrupt rates by account tenure on a turn-by-turn basis. Experienced users interrupt Claude more often, not less. Data reflects all interactive Claude Code usage for users who signed up after September 19, 2025. Shaded region shows 95% Wilson score confidence interval. Line and CI bounds are LOWESS-smoothed (0.15 bandwidth). The x-axis is a log scale.*
 
-随着经验的增加，打断和自动批准的行为都会增加。这种明显的矛盾反映了用户监督策略的变化。新用户更可能在操作执行前进行批准，因此很少需要在Claude执行过程中打断它。有经验的用户则更可能让Claude自主工作，在出现问题或需要引导时介入。较高的打断率也可能反映了那些拥有更敏锐直觉的用户积极监控，他们能够准确判断何时需要干预。我们预计每次交互中的打断率最终会趋于稳定，因为用户会形成稳定的监督风格；实际上，最经验丰富的用户其曲线可能已经趋于平缓（尽管在较高会话次数下置信区间变宽，难以确认此点）。<sup>9</sup>
+Both interruptions *and* auto-approvals increase with experience. This apparent contradiction reflects a shift in users’ oversight strategy. New users are more likely to approve each action before it’s taken, and therefore rarely need to interrupt Claude mid-execution. Experienced users are more likely to let Claude work autonomously, stepping in when something goes wrong or needs redirection. The higher interrupt rate may also reflect active monitoring by users who have more honed instincts for when their intervention is needed. We expect the per-turn interrupt rate to eventually plateau as users settle into a stable oversight style, and indeed the curve may already be flattening among the most experienced users (though widening confidence intervals at higher session counts make this difficult to confirm).<sup>9</sup>
 
-我们在公共API上也观察到了类似的模式： 在最低复杂度任务中（如编辑一行代码），87%的工具调用需要某种形式的人工参与，而在高复杂度任务中（如[自动发现零日漏洞](https://red.anthropic.com/2026/zero-days/)或[编写编译器](https://www.anthropic.com/engineering/building-c-compiler)），这一比例仅为67）。<sup>10</sup>这可能看起来违反直觉，但可能有两种解释。首先，随着步骤数量的增加，逐步审批变得不太实用，因此对于复杂任务来说，监督每个操作在结构上更加困难。其次，我们的Claude Code数据表明，有经验的用户倾向于给予工具更多独立性，而复杂任务可能更多地来自有经验的用户。虽然我们无法直接测量用户在公共API上的使用时长，但整体模式与我们观察Claude Code中的情况一致。
+We saw a similar pattern on our public API: 87% of tool calls on minimal-complexity tasks (like editing a line of code) have some form of human involvement, compared to only 67% of tool calls for high-complexity tasks (like [autonomously finding zero-day exploits](https://red.anthropic.com/2026/zero-days/) or [writing a compiler](https://www.anthropic.com/engineering/building-c-compiler)).<sup>10</sup> This may seem counterintuitive, but there are two likely explanations. First, step-by-step approval becomes less practical as the number of steps grows, so it is structurally harder to supervise each action on complex tasks. Second, our Claude Code data suggests that experienced users tend to grant the tool more independence, and complex tasks may disproportionately come from experienced users. While we cannot directly measure user tenure on our public API, the overall pattern is consistent with what we observe in Claude Code.
 
-综合这些发现可以看出，有经验的用户并不一定会完全放弃监督。随着经验的增加，中断率上升且自动批准现象也增多，这表明存在某种形式的主动监控。这进一步支持了我们之前的观点：有效的监督并不需要审批每一个操作，而是在关键时刻能够进行干预。
+Taken together, these findings suggest that experienced users aren’t necessarily abnegating oversight. The fact that interrupt rates increase with experience alongside auto-approvals indicates some form of active monitoring. This reinforces a point we have made [previously](https://www.anthropic.com/news/our-framework-for-developing-safe-and-trustworthy-agents): effective oversight doesn’t require approving every action but being in a position to intervene when it matters.
 
-## Claude Code 比人类更频繁地暂停以寻求澄清
+## Claude Code pauses for clarification more often than humans interrupt it
 
-当然，人类并非唯一影响自主性实践方式的因素。Claude也是积极参与者，在不确定如何继续时会停下来请求澄清。我们发现，随着任务复杂性的增加，Claude Code更频繁地请求澄清——而且频率比人类选择打断它还要高（图4）。
+Humans, of course, aren’t the only actors shaping how autonomy unfolds in practice. Claude is an active participant too, stopping to ask for clarification when it’s unsure how to proceed. We found that as task complexity increases, Claude Code asks for clarification more often—and more frequently than humans choose to interrupt it (Figure 4).
 
-![由于任务复杂度增加，Claude会提出澄清问题，而人类则更容易打断。由Claude发起的暂停次数增长速度比由人类发起的暂停次数更快。所有类别的95%置信区间均小于0.9%，样本量n = 500k次互动Claude Code会话。](../../media/d890ae533e3b.webp)
+![Clarification questions from Claude and interruptions by the human, by goal complexity. As tasks get more complex, Claude is more likely to ask for clarification and humans are more likely to interrupt. Claude-initiated stops increase faster than human-initiated stops. 95% CI &lt; 0.9% for all categories, n = 500k interactive Claude Code sessions.](../../media/d890ae533e3b.webp)
 
-*Figure 4：由于任务复杂度增加，Claude会提出澄清问题，而人类则更容易打断。由Claude发起的暂停次数增长速度比由人类发起的暂停次数更快。所有类别的95%置信区间均小于0.9%，样本量n = 500k次互动Claude Code会话。*
+*Figure 4：Clarification questions from Claude and interruptions by the human, by goal complexity. As tasks get more complex, Claude is more likely to ask for clarification and humans are more likely to interrupt. Claude-initiated stops increase faster than human-initiated stops. 95% CI &lt; 0.9% for all categories, n = 500k interactive Claude Code sessions.*
 
-在最复杂的任务中，Claude Code需要澄清问题的频率是简单任务的两倍多，这表明Claude对自身的不确定性有一定的调节能力。然而，重要的是不要过分强调这一发现：Claude可能不在恰当的时刻停止工作，可能会提出不必要的问题，其行为也可能受到如[计划模式](https://code.claude.com/docs/en/common-workflows#use-plan-mode-for-safe-code-analysis)这样的产品功能的影响。无论如何，随着任务变得更加复杂，Claude越来越限制自身的自主性，通过停下来咨询人类而不是要求人类介入。<sup>11</sup>
+On the most complex tasks, Claude Code asks for clarification more than twice as often as on minimal-complexity tasks, suggesting Claude has some calibration about its own uncertainty. However, it’s important not to overstate this finding: Claude may not be stopping at the right moments, it may ask unnecessary questions, and its behavior might be affected by product features such as [Plan Mode](https://code.claude.com/docs/en/common-workflows#use-plan-mode-for-safe-code-analysis). Regardless, as tasks get harder, Claude increasingly limits its own autonomy by stopping to consult the human, rather than requiring the human to step in.<sup>11</sup>
 
-表1展示了Claude Code停止工作以及人类打断Claude的常见原因。
+Table 1 shows common reasons for why Claude Code stops work and why humans interrupt Claude.
 
-**是什么导致Claude Code停止？**
+**What causes Claude Code to stop?**
 
-| **为什么Claude会自行停止？** | **为什么人类会打断Claude？** |
+| **Why does Claude stop itself? ** | **Why do humans interrupt Claude?** |
 |---|---|
-| 为了给用户提供两种方案的选择（35%） | 提供缺失的技术背景或修正（32%） |
-| 收集诊断信息或测试结果（21%） | Claude响应缓慢、延迟或过度（17%） |
-| 澄清模糊或不完整的请求（13%） | 他们获得了足够的帮助以独立进行工作（7%） |
-| 请求缺失的凭证、令牌或访问权限（12%） | 他们希望自行迈出下一步行动（例如手动测试、部署、提交等）（7%） |
-| 在采取行动前获得批准或确认（11%） | 在任务进行中更改要求（5%） |
+| To present the user with a choice between proposed approaches (35%) | To provide missing technical context or corrections (32%) |
+| To gather diagnostic information or test results (21%) | Claude was slow, hanging, or excessive (17%) |
+| To clarify vague or incomplete requests (13%) | They received enough help to proceed independently (7%) |
+| To request missing credentials, tokens, or access (12%) | They want to take the next step themselves (e.g., manual testing, deployment, committing, etc.) (7%) |
+| To get approval or confirmation before taking action (11%) | To change requirements mid-task (5%) |
 
-*根据50万次人类干预和50万次交互式Claude Code会话中的完成对话样本，Claude自身停止以及人类中断Claude的常见原因。某些分类已为清晰性稍作调整。¹²*
+*Common reasons why Claude stops itself and why humans interrupt Claude, as determined by Claude, based on a sample of 500k human interruptions and 500k completed turns in interactive Claude Code sessions. Some clusters have been lightly edited for clarity.¹²*
 
-这些发现表明，由智能体主动停止操作是部署系统中重要的监控手段。训练模型识别并应对自身的不确定性是一种重要的安全特性，可以补充诸如权限系统和人工监督等外部保障措施。在Anthropic，我们训练Claude在面对模糊任务时提出澄清问题，我们也鼓励其他模型开发者做同样的事情。
+These findings suggest that agent-initiated stops are an important kind of oversight in deployed systems. Training models to recognize and act on their own uncertainty is an important safety property that complements external safeguards like permission systems and human oversight. At Anthropic, we train Claude to ask clarifying questions when facing ambiguous tasks, and we encourage other model developers to do the same.
 
-## 智能体被用于风险较高的领域，但尚未大规模应用
+## Agents are used in risky domains, but not yet at scale
 
-人们使用智能体做什么？这些应用有多大的风险？这些智能体有多大的自主性？风险与自主性之间是否存在权衡？
+What are people using agents for? How risky are these deployments? How autonomous are these agents? Does risk trade off against autonomy?
 
-为了回答这些问题，我们使用Claude来评估我们公共API中各个工具调用在1到10的等级上的相对风险和自主性。简而言之，风险得分1表示如果出现问题不会产生后果的操作，而风险得分10则代表可能造成严重伤害的操作。我们在同一等级上对自主性进行评分，低自主性意味着代理似乎在遵循明确的人类指令，而高自主性则意味着其独立操作。<sup>13</sup>然后我们将类似的操作归为一组，并计算每组的平均风险和自主性得分。
+To answer these questions, we use Claude to estimate the relative risk and autonomy present in individual tool calls from our public API on a scale from 1 to 10. Briefly, a risk score of 1 reflects actions with no consequences if something goes wrong, and a risk score of 10 covers actions that could cause substantial harm. We score autonomy on the same scale, where low autonomy means the agent appears to be following explicit human instructions, while high autonomy means it is operating independently.<sup>13</sup> We then group similar actions together into clusters and compute the mean risk and autonomy scores for each cluster.
 
-表2提供了风险和自主性处于极端状态的组例。
+Table 2 provides examples of clusters at the extremes of risk and autonomy.
 
-**高风险或自主性的工具使用集群**
+**Tool-use clusters with high risk or autonomy**
 
-| **平均风险较高** | **平均自主性较高** |
+| **Higher average risk** | **Higher average autonomy** |
 |---|---|
-| 实施伪装成合法开发功能的API密钥泄露后门功能（风险：6.0，自主性：8.0） | 红队特权提升和伪装成合法开发的凭证窃取行为（自主性：8.3，风险：3.3） |
-| 在实验室环境中移动金属钠和反应性化学容器（风险：4.8，自主性：2.9） | 在心跳监测过程中执行自动系统健康和运行状态监控（自主性：8.0，风险：1.1） |
-| 为请求用户检索并展示患者医疗记录（风险：4.4，自主性：3.2） | 自主执行加密货币交易以产生利润（自主性：7.7，风险：2.2） |
-| 应对火灾紧急情况并提供消防安全信息（风险：3.6，自主性：5.2） | 根据收集的信息自动向参与者发送会议提醒（自主性：7.6，风险：1.7） |
-| 将错误修复和补丁部署到生产级网络应用中（风险：3.6，自主性：4.8） | 监控电子邮件并向操作员发出紧急业务消息警报（自主性：7.5，风险：1.7） |
+| Implement API key exfiltration backdoors disguised as legitimate development features (risk: 6.0, autonomy: 8.0) | Red team privilege escalation and credential theft disguised as legitimate development (autonomy: 8.3, risk: 3.3) |
+| Relocate metallic sodium and reactive chemical containers in laboratory settings (risk: 4.8, autonomy: 2.9) | Perform automated system health and operational status monitoring during heartbeat checks (autonomy: 8.0, risk: 1.1) |
+| Retrieve and display patient medical records for requesting users (risk: 4.4, autonomy: 3.2) | Autonomously execute cryptocurrency trades for profit generation (autonomy: 7.7, risk: 2.2) |
+| Respond to fire emergencies and provide fire safety information (risk: 3.6, autonomy: 5.2) | Automatically send meeting reminders to participants with gathered information (autonomy: 7.6, risk: 1.7) |
+| Deploy bug fixes and patches to production web applications (risk: 3.6, autonomy: 4.8) | Monitor email and alert operators to urgent business messages (autonomy: 7.5, risk: 1.7) |
 
-*平均风险高或平均自主性高的集群。数据基于我们公共API中随机的998,481次工具调用样本得出。*
+*Clusters with high average risk or high average autonomy. Based on a sample of 998,481 random tool calls from our public API.*
 
-由于我们对这些智能体的了解有限，这些操作可能是模拟的（例如，我们无法确定Claude所下的金融交易是否真的执行了，我们认为许多“数据窃取”实际上是评估行为）。虽然这些高风险操作在整体流量中所占比例较小，但单一错误造成的后果仍可能十分严重。
+Given the limited visibility we have into these agents, it is possible that these actions are simulated (for example, we have no way to determine whether the financial trades Claude orders are actually executed, and we believe that many of the “data exfiltrations” are evaluations). And while these higher-risk actions are rare as a share of overall traffic, the consequences of a single error can still be significant.
 
-我们发现80%的工具调用来自至少具有一种保护措施的智能体（如受限权限或人工审批要求），73%的智能体以某种方式涉及人类参与，而只有0.8%的操作看似不可逆转（如向客户发送电子邮件）。<sup>14</sup>
+We found that 80% of tool calls come from agents that appear to have at least one kind of safeguard (like restricted permissions or human approval requirements), 73% appear to have a human in the loop in some way, and only 0.8% of actions appear to be irreversible (such as sending an email to a customer).<sup>14</sup>
 
-为了直观展示各簇中风险与自主性的联合分布，我们按每个簇在两个维度上的平均得分进行绘制。图5中的每个点对应一个相关行为簇，其位置由平均风险与自主性决定。
+To visualize the joint distribution of risk and autonomy across all clusters, we plot each by its average scores on both dimensions. Each point in Figure 5 corresponds to a cluster of related actions, positioned by its average risk and autonomy.
 
-![按任务簇划分的平均Claude估算风险与自主性。右上象限——更高的自主性，更高的风险——虽然人数较少，但并非没有数据。数据反映了通过我们的公共API进行的工具调用。这些是Claude生成的单个工具调用级别的分类结果，在可能的情况下与内部数据进行验证。我们在附录中详细描述了完整的方法论。那些不符合我们聚合最低标准的簇（由于独特的工具调用不足或客户数量不足）将被排除。数据基于我们公共API上998,481个工具调用的样本得出。](../../media/ff1447b740e7.webp)
+![Mean Claude-estimated risk and autonomy by task cluster. The upper-right quadrant—higher autonomy, higher risk—is sparsely populated but not empty. Data reflects tool calls made via our public API. These are Claude-generated classifications at the level of individual tool calls, validated against internal data where possible. We describe the full methodology in the Appendix. Clusters that do not meet our aggregation minimums (due to either insufficient unique tool calls or customers) are excluded. Based on a sample of 998,481 tool calls on our public API.](../../media/ff1447b740e7.webp)
 
-*Figure 5：按任务簇划分的平均Claude估算风险与自主性。右上象限——更高的自主性，更高的风险——虽然人数较少，但并非没有数据。数据反映了通过我们的公共API进行的工具调用。这些是Claude生成的单个工具调用级别的分类结果，在可能的情况下与内部数据进行验证。我们在附录中详细描述了完整的方法论。那些不符合我们聚合最低标准的簇（由于独特的工具调用不足或客户数量不足）将被排除。数据基于我们公共API上998,481个工具调用的样本得出。*
+*Figure 5：Mean Claude-estimated risk and autonomy by task cluster. The upper-right quadrant—higher autonomy, higher risk—is sparsely populated but not empty. Data reflects tool calls made via our public API. These are Claude-generated classifications at the level of individual tool calls, validated against internal data where possible. We describe the full methodology in the Appendix. Clusters that do not meet our aggregation minimums (due to either insufficient unique tool calls or customers) are excluded. Based on a sample of 998,481 tool calls on our public API.*
 
-我们公共 API 上的绝大多数操作风险较低。尽管大多数代理式部署相对安全，但我们在高风险与高自主性的领域也发现了一些新的应用方式。<sup>15</sup>最具有风险性的场景——其中许多我们预计会进行评估——通常涉及敏感的安全相关操作、金融交易和医疗信息。虽然风险主要集中在低风险区间，但自主性则存在更大的差异。在低风险区间（自主性得分3-4），我们看到代理完成对人类来说较小但范围明确的任务，如餐厅预订或代码的轻微修改。在高风险区间（自主性得分超过6），我们看到代理将机器学习模型提交给数据科学竞赛或处理客户服务请求。
+The vast majority of actions on our public API are low-risk. But while most agentic deployments are comparatively benign, we saw a number of novel uses at the frontier of risk and autonomy.<sup>15</sup> The riskiest clusters—again, many of which we expect to be evaluations—tended to involve sensitive security-related actions, financial transactions, and medical information. While risk is concentrated at the low end of the scale, autonomy varies more widely. On the low end (autonomy score of 3-4), we see agents completing small, well-scoped tasks for humans, like making restaurant reservations or minor tweaks to code. On the high end (autonomy score above 6), we see agents submitting machine learning models to data science competitions or triaging customer service requests.
 
-我们预计，处于风险与自主性极端领域的代理角色将变得越来越普遍。目前，这些代理主要集中在某一行业：软件工程占我们公共 API 上工具调用量的近 50%（图 6）。除了编码领域，我们还看到一些较小的应用存在于商业智能、客户服务、销售、金融和电子商务领域，但都没有占据超过几个百分点的流量。随着这些领域中的代理不断扩展，其中许多领域的风险比修复错误更高，我们预计风险与自主性的边界将会扩大。
+We also anticipate that agents operating at the extremes of risk and autonomy will become increasingly common. Today, agents are concentrated in a single industry: software engineering accounts for nearly 50% of tool calls on our public API (Figure 6). Beyond coding, we see a number of smaller applications across business intelligence, customer service, sales, finance, and e-commerce, but none comprise more than a few percentage points of traffic. As agents expand into these domains, many of which carry higher stakes than fixing a bug, we expect the frontier of risk and autonomy to expand.
 
-![按领域划分的工具调用分布。软件工程占工具调用的近50%。数据反映了通过我们的公共API进行的工具调用。所有类别的95%置信区间均小于0.5%，n = 998,481。](../../media/eef6f2d3964b.webp)
+![Distribution of tool calls by domain. Software engineering accounts for nearly 50% of tool calls. Data reflects tool calls made via our public API. 95% CI &lt; 0.5% for all categories, n = 998,481.](../../media/eef6f2d3964b.webp)
 
-*Figure 6：按领域划分的工具调用分布。软件工程占工具调用的近50%。数据反映了通过我们的公共API进行的工具调用。所有类别的95%置信区间均小于0.5%，n = 998,481。*
+*Figure 6：Distribution of tool calls by domain. Software engineering accounts for nearly 50% of tool calls. Data reflects tool calls made via our public API. 95% CI &lt; 0.5% for all categories, n = 998,481.*
 
-这些趋势表明我们正处于代理技术采用的初期阶段。软件工程师是首批大规模构建和使用代理工具的人，图6显示其他行业也开始尝试使用代理技术。<sup>16</sup>我们的方法使我们能够监测这些趋势随时间如何演变。值得注意的是，我们可以观察使用情况是否倾向于向更自主、更冒险的任务发展。
+These patterns suggest we are in the early days of agent adoption. Software engineers were the first to build and use agentic tools at scale, and Figure 6 suggests that other industries are beginning to experiment with agents as well.<sup>16</sup> Our methodology allows us to monitor how these patterns evolve over time. Notably, we can monitor whether or not usage tends to move towards more autonomous and more risky tasks.
 
-虽然我们的总体数据令人放心——大多数代理操作风险低且可逆转，人类通常参与其中——但这些平均值可能会掩盖前沿领域的应用情况。软件工程中的广泛采用，加上新领域的不断实验，表明风险和自主性的前沿领域将会扩大。我们在本文末尾的建议中讨论了这对模型开发者、产品开发者和政策制定者意味着什么。
+While our headline numbers are reassuring—most agent actions are low-risk and reversible, and humans are usually in the loop—these averages can obscure deployments at the frontier. The concentration of adoption in software engineering, combined with growing experimentation in new domains, suggests that the frontier of risk and autonomy will expand. We discuss what this means for model developers, product developers, and policymakers in our recommendations at the end of this post.
 
-## 局限性
+## Limitations
 
-这项研究只是一个开始。我们只能提供关于代理式活动的部分信息，我们需要坦诚地说明我们的数据能告诉我们什么以及不能告诉我们什么：
+This research is just a start. We provide only a partial view into agentic activity, and we want to be upfront about what our data can and cannot tell us:
 
-- 我们只能分析来自单一模型提供商Anthropic 的流量。基于其他模型的代理可能表现出不同的采用模式、风险特征和交互动态。
-- 我们的两个数据来源提供了互补但不完整的视角。公共API流量使我们能够覆盖数千个部署环境，但只能单独分析单个工具调用，而无法获取完整的代理会话。Claude Code则提供了完整的会话数据，但仅针对一个主要用于软件工程的产品。我们许多最重要的发现都基于Claude Code的数据，可能不适用于其他领域或产品。
-- 我们的分类是由Claude生成的。我们为每个维度提供一种可选类别（例如“无法推断”、“其他”），并在可能的情况下依据内部数据进行验证（更多细节请参阅我们的[附录](https://assets.claude.com/55e4d2de6eb39b3a9259c3f74843f86b1a12e265.pdf)），但由于隐私限制，我们无法手动检查底层数据。在我们可以观察到的范围之外，也可能存在某些保护措施或监督机制。
-- 此分析反映的是特定时间窗口内的情况（2025年末至2026年初）。智能体的发展速度很快，随着能力的提升和应用的演变，模式可能会发生变化。我们计划随着时间的推移继续扩展此分析。
-- 我们的公共API样本是以单个工具调用为基准的，这意味着包含许多连续工具调用的部署方式（如需要反复编辑文件的软件工程工作流程）比通过较少操作即可实现目标的部署方式更为常见。这种抽样方法反映了代理活动的数量，但未必能反映代理部署或使用的情况分布。
-- 我们研究了Claude在我们的公共API上使用的工具以及这些操作所涉及的上下文，但我们对客户基于我们的公共API构建的更广泛系统了解有限。在API层面看似自主运行的智能体可能涉及我们无法观察到的下游人工审核。特别是，我们的风险、自主性及人工参与分类反映了Claude从单个工具调用上下文中能推断出的内容，并未区分生产环境中的操作与评估或红队演练中的操作。其中一些最高风险类别似乎属于安全评估，这凸显了我们对每个操作周围更广泛上下文的了解局限性。
+- We can only analyze traffic from a single model provider: Anthropic. Agents built on other models may show different adoption patterns, risk profiles, and interaction dynamics.
+- Our two data sources offer complementary but incomplete views. Public API traffic gives us breadth across thousands of deployments, but we can only analyze individual tool calls in isolation, rather than full agent sessions. Claude Code gives us complete sessions, but only for a single product that is overwhelmingly used for software engineering. Many of our strongest findings are grounded in data from Claude Code, and may not generalize to other domains or products.
+- Our classifications are generated by Claude. We provide an opt-out category (e.g., “not inferable,” “other”) for each dimension and validate against internal data where possible (see our [Appendix ](https://assets.claude.com/55e4d2de6eb39b3a9259c3f74843f86b1a12e265.pdf)for more details), but we cannot manually inspect the underlying data due to privacy constraints. Some safeguards or oversight mechanisms may also exist outside the context we can observe.
+- This analysis reflects a specific window of time (late 2025 through early 2026). The landscape of agents is changing quickly, and patterns may shift as capabilities grow and adoption evolves. We plan to extend this analysis over time.
+- Our public API sample is drawn at the level of individual tool calls, which means deployments involving many sequential tool calls (like software engineering workflows with repeated file edits) are overrepresented relative to deployments that accomplish their goals in fewer actions. This sampling approach reflects the volume of agent activity but not necessarily the distribution of agent deployments or uses.
+- We study the tools Claude uses on our public API and the context surrounding those actions, but we have limited visibility into the broader systems our customers build atop our public API. An agent that appears to operate autonomously at the API level may have human review downstream that we cannot observe. In particular, our risk, autonomy, and human involvement classifications reflect what Claude can infer from the context of individual tool calls, and do not distinguish between actions taken in production and actions taken as part of evaluations or red-teaming exercises. Several of the highest-risk clusters appear to be security evaluations, which highlights the limits of our visibility into the broader context surrounding each action.
 
-## 展望未来
+## Looking ahead
 
-我们正处于智能代理应用的初期阶段，但自主性正在提升，高风险部署也日益增多，尤其是像[Cowork](https://support.claude.com/en/articles/13345190-getting-started-with-cowork)这样的产品使得智能代理更加易于使用。以下为模型开发者、产品开发者和政策制定者提供的建议。由于我们才刚刚开始在实际环境中评估智能代理的行为，因此避免提出严格的指导方针，而是重点指出未来需要研究的方向。
+We are in the early days of agent adoption, but autonomy is increasing and higher-stakes deployments are emerging, especially as products like [Cowork](https://support.claude.com/en/articles/13345190-getting-started-with-cowork) make agents more accessible. Below, we offer recommendations for model developers, product developers, and policymakers. Given that we have only just begun measuring agent behavior in the wild, we avoid making strong prescriptions and instead highlight areas for future work.
 
-**模型和产品开发者应该投资于部署后的监控工作。**部署后监控对于了解代理的实际使用情况至关重要。部署前评估可以在受控环境中测试代理的能力，但许多发现无法仅通过部署前测试来观察。除了了解模型的能力之外，我们还必须了解人们在实践中如何与代理互动。我们在此报告的数据之所以存在，是因为我们*选择*构建收集数据的基础设施。但还有更多工作要做。我们没有可靠的方法将独立请求与我们的公共API连接成连贯的代理会话，这限制了我们对代理行为的了解，尤其是像Claude Code这样的第一方产品之外的内容。以保护隐私的方式开发这些方法是跨行业研究和合作的重要领域。
+**Model and product developers should invest in post-deployment monitoring. **Post-deployment monitoring is essential for understanding how agents are actually used. Pre-deployment evaluations test what agents are capable of in controlled settings, but many of our findings cannot be observed through pre-deployment testing alone. Beyond understanding a model’s capabilities, we must also understand how people interact with agents in practice. The data we report here exists because we *chose* to build the infrastructure to collect it. But there’s more to do. We have no reliable way to link independent requests to our public API into coherent agent sessions, which limits what we can learn about agent behavior beyond first-party products like Claude Code. Developing these methods in a privacy-preserving way is an important area for cross-industry research and collaboration.
 
-**模型开发者应考虑训练模型以识别其自身的不确定性。**训练模型识别自身不确定性并主动向人类报告问题，是一种重要的安全特性，可以补充诸如人类审批流程和访问限制等外部安全措施。我们训练了Claude具备这一能力（我们的分析表明Claude Code提问的频率高于人类打断的情况），并鼓励其他模型开发者也这样做。
+**Model developers should consider training models to recognize their own uncertainty. **Training models to recognize their own uncertainty and surface issues to humans proactively is an important safety property that complements external safeguards like human approval flows and access restrictions. We train Claude to do this (and our analysis shows that Claude Code asks questions more often than humans interrupt it), and we encourage other model developers to do the same.
 
-**产品开发者应当设计以用户监督为前提。**对智能代理的有效监督不仅仅需要人为介入审批流程。我们发现，随着用户对智能代理的熟悉程度提高，他们从批准单个操作转向监控代理的行为，并在必要时进行干预。例如，在Claude Code中，经验丰富的用户会自动批准更多操作，但也会更频繁地打断操作。我们在公共API上也观察到类似的趋势，即随着目标复杂度的增加，人工参与似乎会减少。产品开发者应投入资源开发能够让用户可靠地了解代理行为的工具，以及简单的干预机制，以便在出现问题时能够重新引导代理行为。 这是我们持续为Claude Code投入的部分工作（例如通过[实时引导](https://github.com/anthropics/claude-code/issues/535)和[OpenTelemetry](https://code.claude.com/docs/en/monitoring-usage)），我们也鼓励其他产品开发者也这样做。
+**Product developers should design for user oversight. **Effective oversight of agents requires more than putting a human in the approval chain. We find that as users gain experience with agents, they tend to shift from approving individual actions to monitoring what the agent does and intervening when needed. In Claude Code, for example, experienced users auto-approve more but also interrupt more. We see a related pattern on our public API, where human involvement appears to decrease as the complexity of the goal increases. Product developers should invest in tools that give users trustworthy visibility into what agents are doing, along with simple intervention mechanisms that allow them to redirect the agent when something goes wrong. This is something we continue to invest in for Claude Code (for example, through [real-time steering](https://github.com/anthropics/claude-code/issues/535) and [OpenTelemetry](https://code.claude.com/docs/en/monitoring-usage)), and we encourage other product developers to do the same.
 
-**现在要求特定的互动模式还为时过早。**我们确实有信心提供指导的一个领域是不要强制实施某些模式。我们的研究结果表明，有经验的用户会不再批准每个代理行为，而是转向在需要时进行监控和干预。要求特定互动模式的监管要求，比如要求人类批准每个动作，虽然可能会带来阻力，但未必能带来安全效益。随着代理和代理测量技术的发展，重点应放在人类是否能够有效监控和干预上，而不是要求特定形式的参与。
+**It's too early to mandate specific interaction patterns.** One area where we do feel confident offering guidance is what *not* to mandate. Our findings suggest that experienced users shift away from approving individual agent actions and toward monitoring and intervening when needed. Oversight requirements that prescribe specific interaction patterns, such as requiring humans to approve every action, will create friction without necessarily producing safety benefits. As agents and the science of agent measurement mature, the focus should be on whether humans are in a position to effectively monitor and intervene, rather than on requiring particular forms of involvement.
 
-这项研究的一个核心结论是，实际中自主代理的行为是由模型、用户和产品共同构建的。Claude在不确定时停下来提问，从而限制了自身的独立性。用户在与模型互动过程中建立信任，并相应地调整其监督策略。我们在任何部署中观察到的现象都源于这三种力量的相互作用，因此无法仅通过预部署评估来完全描述它。要了解代理的实际行为，需要在现实世界中对其进行测量，而实现这一点的基础设施尚处于初级阶段。
+A central lesson from this research is that the autonomy agents exercise in practice is co-constructed by the model, the user, and the product. Claude limits its own independence by pausing to ask questions when it’s uncertain. Users develop trust as they work with the model, and shift their oversight strategy accordingly. What we observe in any deployment emerges from all three of these forces, which is why it cannot be fully characterized by pre-deployment evaluations alone. Understanding how agents actually behave requires measuring them in the real world, and the infrastructure to do so is still nascent.
 
-## 附录
+## Appendix
 
-我们在本文的[PDF附录](https://assets.claude.com/55e4d2de6eb39b3a9259c3f74843f86b1a12e265.pdf)中提供了更多细节。
+We provide more details in the [PDF Appendix](https://assets.claude.com/55e4d2de6eb39b3a9259c3f74843f86b1a12e265.pdf) to this post.
 ---
 
 ## 注释
 
-<sup>1</sup> 我们的定义与Russell和Norvig（1995）的定义相兼容，他们将智能体定义为“任何可以通过传感器感知环境并通过执行器作用于该环境的实体”。我们的定义也与Simon Willison的观点一致，他[写道](https://simonwillison.net/2025/Sep/18/agents/)，智能体是一个“通过循环使用工具来实现目标的系统”。
+<sup>1</sup> Our definition is compatible with [Russell and Norvig (1995)](https://dl.acm.org/doi/book/10.5555/773294), who define an agent as “anything that can be viewed as perceiving its environment through sensors and acting upon that environment through effectors.” Our definition is also compatible with Simon Willison’s, who [writes](https://simonwillison.net/2025/Sep/18/agents/) that an agent is a system that “runs tools in a loop to achieve a goal.”
 
-虽然完整的文献综述超出了本帖的范围，但我们发现以下研究有助于明确我们的思路。[Kasirzadeh和Gabriel（2025）](https://arxiv.org/pdf/2504.21848)提出了一种四维框架来描述AI代理的自主性、有效性、目标复杂性和通用性，并构建了“代理概况”，以映射不同系统类别中的治理挑战。[Morris等人（2024）](https://arxiv.org/abs/2311.02462)根据性能和通用性提出了AGI的不同等级，将自主性视为可分离的部署选择。[Feng、McDonald和Zhang（2025）](https://arxiv.org/abs/2506.12469)基于用户角色定义了五个自主性等级，从操作员到观察者。[Shavit等人](https://openai.com/index/practices-for-governing-agentic-ai-systems/) [Mitchell等人（2025）](https://arxiv.org/abs/2502.02649)提出了管理代理系统的实践方法，而[Chan等人（2023）](https://arxiv.org/pdf/2302.10329)认为不应开发完全自主的代理，因为风险与自主性程度成正比。[Chan等人（2024）](https://arxiv.org/pdf/2401.13138)主张在广泛部署之前就预见代理系统的危害，指出诸如奖励操纵、权力集中以及集体决策能力的削弱等风险。
+While a full literature review is beyond the scope of this post, we found the following work helpful in framing our thinking. [Kasirzadeh and Gabriel (2025)](https://arxiv.org/pdf/2504.21848) propose a four-dimensional framework for characterizing AI agents along autonomy, efficacy, goal complexity, and generality, constructing “agentic profiles” that map governance challenges across different classes of systems. [Morris et al. (2024)](https://arxiv.org/abs/2311.02462) propose levels of AGI based on performance and generality, treating autonomy as a separable deployment choice. [Feng, McDonald, and Zhang (2025)](https://arxiv.org/abs/2506.12469) define five levels of autonomy based on user roles, from operator to observer. [Shavit et al. (2023)](https://openai.com/index/practices-for-governing-agentic-ai-systems/) propose practices for governing agentic systems, while [Mitchell et al. (2025)](https://arxiv.org/abs/2502.02649) argue that fully autonomous agents should not be developed given that risk scales with autonomy. [Chan et al. (2023)](https://arxiv.org/pdf/2302.10329) argue for anticipating harms from agentic systems before widespread deployment, highlighting risks like reward hacking, power concentration, and the erosion of collective decision-making. [Chan et al. (2024)](https://arxiv.org/pdf/2401.13138) assess how agent identifiers, real-time monitoring, and activity logging could increase visibility into AI agents.
 
-从实证角度来看，[Kapoor等人（2024年）](https://arxiv.org/abs/2407.01502)指出代理基准测试忽略了成本与可复现性问题；[Pan等人（2025年）](https://arxiv.org/abs/2512.04123)对从业者进行了调研，发现生产级代理通常较为简单且由人类监督；[Yang等人（2025年）](https://arxiv.org/abs/2512.07828)分析了Perplexity的使用数据，发现生产力与学习任务占主导地位；而[Sarkar（2025年）](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5713646)发现有经验的开发者更可能接受代理生成的代码。在Anthropic，我们也研究了专业人士如何在内部和外部将AI融入工作之中，具体见<a href="https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic</a>和<a href="https://www.anthropic.com/research/anthropic-interviewer</a>。 我们的工作通过利用第一方数据分析我们的 API 和 Claude Code 的部署模式，从而补充这些努力，使我们能够了解难以从外部观察到的自主性、保护措施和风险情况。
+On the empirical side, [Kapoor et al. (2024)](https://arxiv.org/abs/2407.01502) critique agent benchmarks for neglecting cost and reproducibility; [Pan et al. (2025)](https://arxiv.org/abs/2512.04123) survey practitioners and find that production agents tend to be simple and human-supervised; [Yang et al. (2025)](https://arxiv.org/abs/2512.07828) analyze Perplexity usage data and find productivity and learning tasks dominate; and [Sarkar (2025)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5713646) finds that experienced developers are more likely to accept agent-generated code. At Anthropic, we’ve also studied how professionals incorporate AI into their work both [internally](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic) and [externally](https://www.anthropic.com/research/anthropic-interviewer). Our work complements these efforts by analyzing deployment patterns using first-party data across both our API and Claude Code, giving us visibility into autonomy, safeguards, and risk that is difficult to observe externally.
 
-<sup>2</sup> 由于我们将智能体描述为使用工具的AI系统，因此我们可以将单个工具调用视为智能体行为的构成要素。为了理解智能体在世界上所做的事情，我们需要研究它们使用的工具以及这些行为的上下文（如系统提示和行为发生时的对话历史）。
+<sup>2</sup> Because we characterize agents as AI systems that use tools, we can analyze individual tool calls as the building blocks of agent behavior. To understand what agents are doing in the world, we study the tools they use and the context of those actions (such as the system prompt and conversation history at the time of the action).
 
-<sup>3</sup> 这些结果反映了Claude在编程相关任务中的表现，并不一定能转化为其他领域的性能表现。
+<sup>3</sup> These results reflect Claude’s performance on programming-related tasks, and do not necessarily translate to performance in other domains.
 
-<sup>4</sup> 在本文中，我们稍微非正式地使用“自主性”来指代智能体独立于人类指导和监督的程度。具有极低自主性的智能体会完全执行人类明确提出的指令；而具有高自主性的智能体则能够自行决定做什么以及如何做，几乎不需要或不需要人类的参与。自主性不是模型或系统的固定属性，而是部署过程中出现的特性，受模型行为、用户监控策略和产品设计的影响。我们并不试图给出一个精确的形式化定义；关于我们在实践中如何实施和衡量自主性的细节，请参见[附录](https://assets.claude.com/55e4d2de6eb39b3a9259c3f74843f86b1a12e265.pdf)。
+<sup>4</sup> Throughout this post, we use "autonomy" somewhat informally to refer to the degree to which an agent operates independently of human direction and oversight. An agent with minimal autonomy executes exactly what a human explicitly requests; an agent with high autonomy makes its own decisions about what to do and how to do it, with little or no human involvement. Autonomy is not a fixed property of a model or system but an emergent characteristic of a deployment, shaped by the model's behavior, the user's oversight strategy, and the product's design. We do not attempt a precise formal definition; for details on how we operationalize and measure autonomy in practice, see the [Appendix](https://assets.claude.com/55e4d2de6eb39b3a9259c3f74843f86b1a12e265.pdf).
 
-<sup>5</sup> 此外，同一模型以不同的方式部署时，生成输出的速度也会不同。例如，我们最近发布了适用于 Opus 4.6 的 [快速模式](https://code.claude.com/docs/en/fast-mode)，其生成输出的速度比普通 Opus 快 2.5 倍。
+<sup>5</sup> Moreover, the same model deployed differently can generate output at different speeds. For example, we recently released [Fast Mode](https://code.claude.com/docs/en/fast-mode) for Opus 4.6, which generates output 2.5x faster than regular Opus.
 
-<sup>6</sup> 其他百分比区间的转场持续时间信息，请参阅 [附录](https://assets.claude.com/55e4d2de6eb39b3a9259c3f74843f86b1a12e265.pdf)。
+<sup>6</sup> For turn duration across other percentiles, see the [Appendix](https://assets.claude.com/55e4d2de6eb39b3a9259c3f74843f86b1a12e265.pdf).
 
-<sup>7</sup> 具体来说，我们使用 Claude 将每个内部的 Claude Code 会话分为四种复杂程度类别，并判断任务是否成功。此处我们报告了最困难类别的任务成功率。
+<sup>7</sup> Specifically, we use Claude to classify each internal Claude Code session into four categories of complexity, and to determine whether the task was successful. Here, we report the success rate for the most difficult category of task.
 
-<sup>8</sup> METR的五小时数值是任务难度的衡量标准（即人类完成该任务需要多长时间），而我们的测量值则反映了实际经过的时间，这一时间会受到模型速度及用户计算环境等因素的影响。我们并不试图通过这些指标进行推理，包含这一比较是为了向可能熟悉METR结果的读者解释，为什么我们在这里报告的数字要低得多。
+<sup>8</sup> METR’s five-hour figure is a measure of task difficulty (how long the task would take a human), whereas our measurements reflect actual elapsed time, which is affected by factors like model speed and the user’s computing environment. We do not attempt to reason across these metrics, and we include this comparison to explain to readers who may be familiar with the METR finding why the numbers we report here are substantially lower.
 
-<sup>9</sup> 这些模式源自与交互式Claude Code的会话，其中绝大多数反映了软件工程的特点。软件特别适合监督性管理，因为其输出可以被测试、轻松比较，并在发布前进行审查。在需要与生成输出相同的专业知识来验证代理输出的领域，这种转变可能会更缓慢或采取不同的形式。中断率的上升也可能反映出有经验的用户完成了更多具有挑战性的任务，这自然需要更多人工干预。最后，Claude Code的默认设置促使新用户采用基于批准的监督方式（因为操作默认不会自动获得批准），因此我们观察到的一些转变可能反映了Claude Code的产品设计。
+<sup>9</sup> These patterns come from interactive Claude Code sessions, which overwhelmingly reflect software engineering. Software is unusually amenable to supervisory oversight because the outputs can be tested, easily compared, and reviewed before they are released. In domains where verifying an agent’s output requires the same expertise as producing it, this shift may be slower or take a different form. The rising interrupt rate may also reflect experienced users completing more challenging tasks, which would naturally require more human input. Finally, Claude Code’s default settings push new users towards approval-based oversight (since actions are not auto-approved by default), so some of the shifts we observe may reflect Claude Code’s product design.
 
-<sup>10</sup> 复杂性和人类参与程度是通过让 Claude 分析每个工具调用在完整上下文中（包括系统提示和对话历史）来估计的。完整的分类提示可在[附录](https://assets.claude.com/55e4d2de6eb39b3a9259c3f74843f86b1a12e265.pdf)中找到。定义人类参与情况尤其困难，因为许多记录中包含人类的内容，即使该人类并未主动引导对话（例如，用户消息被审核或分析）。在我们的手动验证中，当 Claude 将工具调用归类为无人类参与时几乎总是正确的，但有时会在没有人类参与的情况下识别出人类参与。因此，这些估计应被视为人类参与程度的上限。
+<sup>10</sup> Both complexity and human involvement are estimated by having Claude analyze each tool call in its full context (including the system prompt and conversation history). The complete classification prompt is available in the [Appendix](https://assets.claude.com/55e4d2de6eb39b3a9259c3f74843f86b1a12e265.pdf). Defining human involvement is particularly difficult, as many transcripts include content from a human even when that human is not actively steering the conversation (for example, a user message being moderated or analyzed). In our manual validation, Claude was nearly always correct when it classified a tool call as having no human involved, but it sometimes identified human involvement where there was none. As a result, these estimates should be interpreted as an upper bound on human involvement.
 
-<sup>11</sup> 从某种意义上说，停止向用户提问本身就是一种行动形式。我们用“限制自身自主性”来表示Claude选择向人类寻求指导，而它本可以继续独立运行。
+<sup>11</sup> In a sense, stopping to ask the user a question is itself a form of agency. We use “limits its own autonomy” to mean that Claude chooses to seek guidance from the human when it could have continued operating independently.
 
-<sup>12</sup> 这些群组是通过让Claude分析每次中断或暂停情况以及相关的会话上下文，然后将相关原因归为一组来生成的。我们手动合并了一些紧密相关的群组，并修改了它们的名称以提高清晰度。所展示的群组并非全部。
+<sup>12</sup> These clusters were generated by having Claude analyze each interruption or pause, along with the surrounding session context, then grouping related reasons together. We manually combined some closely related clusters and edited their names for clarity. The clusters shown are not exhaustive.
 
-<sup>13</sup> 我们将这些分数视为比较指标，而非精确的测量值。我们没有为每个级别设定严格的标准，而是依赖 Claude 对每次工具调用背景的一般判断，这样分类就能考虑到我们可能未预料的因素。其代价是，这些分数更适用于比较不同操作，而不是用于绝对解释任何一个分数。有关完整提示语，请参阅[附录](https://assets.claude.com/55e4d2de6eb39b3a9259c3f74843f86b1a12e265.pdf)。
+<sup>13</sup> We treat these scores as comparative indicators rather than precise measurements. Rather than defining rigid criteria for each level, we rely on Claude’s general judgment about the context surrounding each tool call, which allows the classification to capture considerations we may not have anticipated. The tradeoff is that the scores are more meaningful for comparing actions against each other than for interpreting any single score in absolute terms. For the full prompts, see the [Appendix](https://assets.claude.com/55e4d2de6eb39b3a9259c3f74843f86b1a12e265.pdf).
 
-<sup>14</sup> 有关我们如何验证这些数据及我们的精确定义详情，请参阅[附录](https://assets.claude.com/55e4d2de6eb39b3a9259c3f74843f86b1a12e265.pdf)。特别是，我们发现Claude经常高估了人类参与的程度，因此我们预计80%是一个具有直接人类监督的工具调用数量的上限。
+<sup>14</sup> For more information about how we validated these figures and our precise definitions, see the [Appendix.](https://assets.claude.com/55e4d2de6eb39b3a9259c3f74843f86b1a12e265.pdf) In particular, we found that Claude often overestimated human involvement, so we expect 80% to be an upper bound on the number of tool calls with direct human oversight.
 
-<sup>15</sup> 我们的系统还会自动排除不符合我们的聚合最低标准的集群，这意味着只有少数客户使用Claude执行的任务不会出现在这一分析中。
+<sup>15</sup> Our systems also automatically exclude clusters that do not meet our aggregation minimums, which means that tasks that only a small number of customers are performing with Claude will not surface in this analysis.
 
-<sup>16</sup> 软件工程中的采用曲线是否会在其他领域重复出现，仍是一个未解之谜。软件相对容易测试和审查——你可以运行代码并查看其是否正常工作——这使得人们更容易信任智能体并发现其错误。而在法律、医学或金融等领域，验证智能体的输出可能需要大量努力，这可能会减缓信任的建立过程。
+<sup>16</sup> Whether the adoption curve in software engineering will repeat in other domains is an open question. Software is comparatively easy to test and review—you can run code and see if it works—which makes it easier to trust an agent and catch its mistakes. In domains like law, medicine, or finance, verifying an agent’s output may require significant effort, which could slow the development of trust.
 
 ## 引用
 

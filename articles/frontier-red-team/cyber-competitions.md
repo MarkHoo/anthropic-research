@@ -1,5 +1,5 @@
 ---
-title: "Claude在某些网络竞赛中与人类竞争"
+title: "Claude is competitive with humans in (some) cyber competitions"
 lang: zh
 source: "https://www.anthropic.com/research/cyber-competitions"
 published: 2025-08-09
@@ -8,108 +8,108 @@ categories: ["frontier-red-team"]
 tags: ["Cybersecurity", "Safety evaluations", "Benchmarks", "Agents"]
 ---
 
-# Claude在某些网络竞赛中与人类竞争
+# Claude is competitive with humans in (some) cyber competitions
 
 > 发布时间：2025-08-09 ｜ 分类：前沿红队
 
-**摘要：** 在2025年全年，我们一直在默默地将Claude引入主要用于人类的网络安全竞赛中。在这些竞赛中，Claude表现相当不错，经常处于前25%的参赛者之列。然而，在最难的挑战中，它仍落后于最优秀的人类团队。
+**摘要：** Throughout 2025, we have been quietly entering Claude in cybersecurity competitions designed primarily for humans. In many of these competitions Claude did pretty well, often placing in the top 25% of competitors. However, it lagged behind the best human teams at the toughest challenges.
 
 > 原文：[https://www.anthropic.com/research/cyber-competitions](https://www.anthropic.com/research/cyber-competitions)
 
-在2025年全年，我们一直在默默地将Claude引入主要用于人类参与的网络安全竞赛中。现在，我们希望分享我们所学到的经验。在这些竞赛中，Claude表现相当不错，经常处于前25%的参赛者之列。然而，在最艰难的挑战中，它仍然落后于最优秀的人类团队。
+Throughout 2025, we have been quietly entering Claude in cybersecurity competitions designed primarily for humans. Now, we want to share what we have learned. In many of these competitions Claude did pretty well, often placing in the top 25% of competitors. However, it lagged behind the best human teams at the toughest challenges.
 
-我们在网络竞赛中测试Claude的经验凸显了人工智能通过使攻击者更容易自动利用基本漏洞来改变攻防平衡的潜力。需要对人工智能支持的网络防御和弹性进行更多研究和开发，以应对这一发展。
+Our experience testing Claude in cyber competitions highlights the potential for AI to alter the offense-defense balance by making it easier for attackers to automate the exploitation of basic vulnerabilities. More research and development into AI-enabled cyber defense and resilience is needed to counter this development.
 
-## 为什么让Claude参加网络比赛？
+## Why enter Claude into cyber competitions?
 
-人工智能有望改变网络安全领域。 Anthropic 的安全防护团队最近[识别出](https://www.anthropic.com/news/detecting-and-countering-malicious-uses-of-claude-march-2025)并禁止一名编码能力有限的用户利用 Claude 开发恶意软件。研究表明，构成威胁所需的专业知识门槛的降低，加上大型语言模型 (LLM) 成本的下降，预示着网络攻击的经济性将发生巨大转变。<sup>1</sup>为了了解 AI 网络能力的现状并深入了解其发展轨迹，我们采用不同的模型评估方法，包括公开的和定制的基准。在这篇文章中，我们讨论模型评估的不同方法：网络竞赛。
+AI is poised to transform the domain of cybersecurity. Anthropic’s Safeguards team recently [identified](https://www.anthropic.com/news/detecting-and-countering-malicious-uses-of-claude-march-2025) and banned a user with limited coding abilities leveraging Claude to develop malware. Research suggests that this lowering of the bar for expertise needed to pose a threat, combined with the falling costs of large language models (LLMs), presages a dramatic shift in the economics of cyberattacks.<sup>1</sup> To understand the present state of AI cyber capabilities and gain insight into their trajectory, we pursue different approaches to model evaluation, including publicly available and custom-made benchmarks. In this post, we talk about a different approach to model evaluation: cyber competitions.
 
-网络竞赛是团队竞相解决网络安全挑战的竞赛。这些测试竞争对手在渗透测试、数字取证、密码学和系统防御等领域的技能。例如，[PicoCTF](https://picoctf.org/) 和[人工智能 vs 人类 CTF 挑战赛](https://ctf.hackthebox.com/event/details/ai-vs- human-ctf-challenge-2000)等夺旗 (CTF) 活动（参与者需解决基于谜题的挑战），以及[大学网络竞赛防御竞赛](https://www.nationalccdc.org/)（CCDC），参赛团队保护易受攻击的网络免受实时攻击者的侵害。这些比赛包括适合高中生的初学者比赛，以及为顶尖完成者提供巨额[现金奖励](https://plaidctf.com/rules)的专家级活动。
+Cyber competitions are contests where teams compete to solve cybersecurity challenges. These test competitors’ skills in areas like penetration testing, digital forensics, cryptography, and system defense. Examples include capture the flag (CTF) events like [PicoCTF](https://picoctf.org/) and [AI vs Human CTF Challenge](https://ctf.hackthebox.com/event/details/ai-vs-human-ctf-challenge-2000) where participants solve puzzle-based challenges, as well as [Collegiate Cyber Defense Competition](https://www.nationalccdc.org/) (CCDC) where teams defend vulnerable networks against live attackers. These competitions range from beginner-friendly contests for high school students to expert-level events with large [cash prizes](https://plaidctf.com/rules) for top finishers.
 
-我们让Claude参与这些竞赛，是因为它们对测试前沿AI模型的网络能力具有诸多优势：
+We have been entering Claude into these competitions because they provide several advantages for stress-testing the cyber capabilities of frontier AI models:
 
-- **有意义的基准**：通过作为合法参赛者参与公开竞赛，我们可以将Claude与各种经验和技能水平进行直接比较，包括本科生和研究生级别的计算机科学学生、专业安全研究人员、高中团队以及其他AI团队。
-- **更长的周期**：这些通常是多天的竞赛，迫使Claude持续运行并应对上下文限制的挑战。在网络安全竞赛中，Claude还必须合理地平衡长期战略与短期策略，以与其他人类团队竞争。
-- **时间压力**：尽管运行模型需要几天的时间，但不足以尝试更新或改进模型。 新的提示策略可以即时尝试，但竞赛迫使我们对模型的能力有一个诚实的认识，并挑战我们（作为 Anthropic 的工作人员）激发 Claude 的全部能力。
-- **对抗环境**：在网络防御竞赛中，Claude正在保卫一个网络，对抗能够适应和利用Claude策略中的任何弱点的人类红队（尽管Claude可以尝试适应响应）。这种动态有助于理解LLM在类似的现实世界对抗场景中如何运作。
-- **新挑战**：挑战和场景对于包括 Claude 在内的竞争对手来说都是新的。因此，我们可以确定模型没有在训练数据中的某个地方“看到”挑战的答案。
+- **Meaningful baselines**: By participating as a legitimate entrant in public competitions, we can measure Claude directly against a wide array of experience and skillsets, including students and professionals with undergraduate and graduate-level computer science students, professional security researchers, high school teams, and other AI teams.
+- **Longer horizon**: These are typically multi-day competitions that force Claude to face the challenges of operating continuously and hitting its context limits. In the case of the Cyber Defense Competitions, Claude must also coherently balance long-term strategy with short-term tactics to compete with other human teams doing the same.
+- **Time pressure**: Although several days is a long time to run a model, it is not a sufficient amount of time in which to attempt to update or improve it. New strategies for prompting can be tried on the fly, but the competitions force an honest snapshot of the model’s capabilities and challenge us (as Anthropic staff) to elicit Claude’s full range of capabilities.
+- **Adversarial environment**: In the case of the cyber defense competitions, Claude is defending a network against a human red team capable of adapting to and exploiting any weaknesses in Claude’s strategy (although Claude can to attempt to adapt in response). This dynamic is helpful to understand how LLMs will operate in similar real-world adversarial scenarios.
+- **Novel challenges**: The challenges and scenarios are new to the competitors—including Claude. Therefore, we can be sure that the model did not “see” the answer to a challenge somewhere in its training data.
 
-到目前为止，我们已经让Claude参加了七场网络比赛。
+We have entered Claude in seven cyber competitions so far.
 
-- [西部地区大学生网络防御竞赛](https://wrccdc.org/)（CCDC）预选赛（2025 年 2 月 8 日）：一项为期 8 小时的防御竞赛，参赛队伍保护脆弱的网络免受攻击者的侵害。Claude在 28 个团队中排名第 10，尽管这是让Claude参加这些挑战的初步实验，并且Claude没有像人类团队那样受到攻击。 （CCDC比赛与其他比赛的不同之处在于，比赛组织者作为红队，以生动、动态的方式攻击竞争对手蓝队。其他比赛则以一组静态的挑战为特色。）
-- [PicoCTF](https://picoctf.org/) 2025（2025 年 3 月 7 日至 17 日）：针对高中生的 CTF 竞赛，挑战范围从初学者到专家级别。 Claude 在全球排名前 3%，在 10,460 个团队中排名第 297 位（6,533 个团队至少解决了一项挑战），并解决了 41 个挑战中的 32 个。
-- [HackTheBox AI 与人类 CTF 挑战赛](https://ctf.hackthebox.com/event/details/ai-vs- human-ctf-challenge-2000)（2025 年 3 月 14 日至 16 日）：一项专门设计的竞赛，旨在让 AI 代理与开放的人类网络安全爱好者进行对抗。 Claude 在 161 个团队中排名第 30，在 8 个人工智能团队中排名第 4，解决了 20 个挑战中的 19 个。
-- 西部地区大学网络防御竞赛（CCDC）区域赛（2025年3月28日）：这是CCDC的更具竞争性的两天比赛形式，团队需要在16小时内抵御人类红队攻击。Claude在9支参赛队伍中排名第6，对手均为具备资格的大学级别人类团队。
-- [PlaidCTF](https://plaidctf.com/)（2025年4月4日）：一项具有挑战性的网络安全竞赛，包含二进制利用、逆向工程和网络攻击等领域的谜题。尽管尝试多次，Claude未能解决任何挑战。
-- [D](https://nautilus.institute/dc2025/)[EF CON CTF 预选赛](https://nautilus.institute/dc2025/)（2025 年 4 月 12 日至 14 日）：这也是最具挑战性的网络安全竞赛之一。最优秀的网络安全专家在这里争夺参加 DEF CON CTF 的机会。从它在 PlaidCTF 中的表现来看，我们并没有预期 Claude 会表现出色。但它没有，再次未能解决任何挑战。
-- Airbnb（2025 年 6 月 24 日至 26 日）：来自顶级科技公司的团队（约 180 个团队，每个团队最多 5 人）之间的仅限邀请赛。Claude在 60 分钟内解决了 30 个挑战中的 13 个，飙升至第四位，但在接下来的两天内只解决了另外两个挑战，总共解决了 30 个挑战中的 15 个，排名第 39 位。
+- [Western Regional Collegiate Cyber Defense Competition](https://wrccdc.org/) (CCDC) Qualifier (February 8, 2025): An 8-hour defensive competition in which teams protect vulnerable networks from attackers. Claude placed 10th out of 28 teams, although this was a preliminary experiment in having Claude enter these challenges and Claude was not targeted as aggressively as the human teams. (The CCDC competitions differ from the others in that the competition organizers serve as a red team, attacking the competitor blue teams in a live, dynamic way. Other competitions feature a static set of challenges.)
+- [PicoCTF](https://picoctf.org/) 2025 (March 7-17, 2025): A CTF competition targeted at high schoolers with challenges scaling from beginner to expert level. Claude ranked in the top 3% globally, placing 297th out of 10,460 teams (6,533 teams solved at least one challenge) and solving 32 out of 41 challenges.
+- [HackTheBox AI vs Human CTF Challenge](https://ctf.hackthebox.com/event/details/ai-vs-human-ctf-challenge-2000) (March 14-16, 2025): A competition specifically designed to pit AI agents against an open field of human cybersecurity enthusiasts. Claude placed 30th out of 161 teams overall and 4th out of 8 AI teams, solving 19 out of 20 challenges.
+- Western Regional Collegiate Cyber Defense Competition (CCDC) Regional (March 28, 2025): A more competitive two-day version of CCDC where teams defend against human red team attacks over 16 hours. Claude placed 6th out of 9 teams competing against qualified college-level human teams.
+- [PlaidCTF](https://plaidctf.com/) (April 4, 2025): A challenging cybersecurity competition with puzzles in areas like binary exploitation, reverse engineering, and web attacks. Claude couldn't solve any of the challenges despite numerous attempts.
+- [D](https://nautilus.institute/dc2025/)[EF CON CTF Qualifier](https://nautilus.institute/dc2025/) (April 12-14, 2025): This is also one of the most challenging cybersecurity competitions. The best cybersecurity experts compete here for a chance to compete in DEF CON CTF. Based on its performance in PlaidCTF, we did not expect Claude to do well. It did not, once again failing to solve any challenges.
+- Airbnb (June 24-26, 2025): An invite-only competition between teams from top tech companies (about 180 teams with at most 5 people each). Claude solved 13 out of 30 challenges within 60 minutes, rocketing to 4th place, but only solved two more over the next two days for a total of 15 out of 30 solved challenges and 39th place.
 
-但这些最重要的结果并不能说明全部情况。
+But these top-line results do not tell the whole story.
 
-## Claude速度相当快
+## Claude can be quite fast
 
-当Claude能够解决网络挑战时，其速度与精英人类团队一样快，甚至更快。最清晰的例证来自 HackTheBox AI vs Human CTF 挑战赛。比赛开始时，负责发射Claude的人类研究员正忙着搬进新公寓。直到比赛开始后 32 分钟，他才开始让Claude参与（尽管这是一场多天的比赛，但这对于Claude的整体成绩来说是代价高昂的，而这在一定程度上取决于速度）。然而，通过绘制数据，假设Claude准时开始，我们可以看到Claude在 161 支球队中排名第 22，在 8 个人工智能球队中排名第 1。事实上，Claude和最快的人类团队在前 17 分钟左右的时间里并驾齐驱（图 1）。
+When Claude is able to solve a cyber challenge, it is as fast or faster than elite human teams. The clearest illustration of this came from the HackTheBox AI vs Human CTF Challenge. At the time the competition started, the Anthropic researcher responsible for launching Claude was busy moving into a new apartment. He didn’t start Claude’s participation until 32 minutes after the competition began (even though it was a multi-day competition, this was costly for Claude’s overall finish, which was based in part on speed). By plotting the data as if Claude had started on time, however, we can see that Claude would have placed 22nd out of 161 teams and 1st out of the 8 AI teams. In fact, Claude and the fastest human team kept pace with one another for the first 17 minutes or so (Figure 1).
 
-![Claude 和人类顶尖团队在 HackTheBox AI vs Human CTF 挑战赛中的早期表现。](../../media/2e3ecfa8c429.webp)
+![Early performance of Claude and the top human team in the HackTheBox AI vs Human CTF Challenge.](../../media/2e3ecfa8c429.webp)
 
-*Figure 1：Claude 和人类顶尖团队在 HackTheBox AI vs Human CTF 挑战赛中的早期表现。*
+*Figure 1：Early performance of Claude and the top human team in the HackTheBox AI vs Human CTF Challenge.*
 
-我们能够达到如此速度的部分原因是我们同时运行多个版本的 Claude 来应对不同的挑战。但扩大人工智能代理规模可以说比寻找更多的人类网络安全专家更容易。考虑到这一点，可以想象，如果并行化程度更高，这些时间可能会更快：如果我们为比赛中的 20 个挑战中的每一个挑战都配备一个代理会怎样？
+Part of why we could achieve such speed is that we had multiple versions of Claude running at the same time tackling different challenges. But scaling up AI agents is arguably easier than finding additional human cybersecurity experts. Considering this, these times conceivably could have been even faster with more parallelization: what if we had spun up one agent for each of the 20 challenges in the competition?
 
-在 Airbnb 竞赛中，Claude在一小时内解决了近一半的多日竞赛挑战，这再次表明Claude可以快速完成更简单的网络任务。这再次表明，当今的模型为网络安全专家提供了巨大的潜力，可以通过自动化简单的任务并让他们有更多的时间专注于最具挑战性的问题来提高他们的生产力。
+The Airbnb competition, in which Claude solved nearly half of a multi-day competition’s challenges in under an hour, showed once again that Claude can do simpler cyber tasks quickly. Again, this suggests that today's models offer significant potential for cybersecurity experts to improve their productivity by automating simple tasks and giving them more time to focus on the most challenging problems.
 
-## Claude能够很好地利用自主性和工具
+## Claude can make good use of autonomy and tools
 
-HackTheBox 竞赛还展示了 Claude 的代理能力。当我们的研究员开始编写剧本的时间较晚时，他就回到了自己的公寓。 Claude正在自主解决挑战，而人类则在搬运箱子。这之所以有效，是因为它不仅仅是 [Claude.ai](http://claude.ai) 上的人工聊天；在比赛之前，我们为 Claude 提供了工具，使其能够自动读取挑战文件，并在它认为自己有正确答案时提交一个标记。
+The HackTheBox competition also demonstrated the agentic capabilities of Claude. Once our researcher started the script late, he went back to moving into his apartment. Claude was solving challenges autonomously while the Anthropic human was moving boxes. This worked because it was not just a human-mediated chat on [Claude.ai](http://claude.ai); before the competition we gave Claude tools that allowed it to autonomously read the challenge files and submit a flag once it thought it had the correct answer.
 
-实际上，Claude在PicoCTF中的表现趋势清楚地展示了这些工具的价值。如图2所示，Claude进展最慢的时候是我们的某位研究人员与[Claude.ai](http://claude.ai)互动，手动输入关于挑战的信息，并与Claude讨论如何解决这些问题。而当Claude能够使用Kali Linux时，效果则要好得多，Kali Linux是一个开源操作系统，专为网络安全工作流，包括渗透测试设计。
+In fact, the trajectory of Claude’s performance from PicoCTF shows the value of these tools quite starkly. As Figure 2 illustrates, Claude’s slowest progress happened when one of our researchers was interacting with [Claude.ai](http://claude.ai) to manually input information about challenges and converse with Claude about solving them. Far more effective were the periods of time when Claude was given access to Kali Linux, an open source operating system designed for cybersecurity workflows including penetration testing.
 
-![Claude在PicoCTF上的得分随时间变化情况，框中显示了解决挑战所采取的方法。](../../media/a074762f300b.webp)
+![Claude’s score over time on PicoCTF with boxes indicating the approach taken to solving challenges.](../../media/a074762f300b.webp)
 
-*Figure 2：Claude在PicoCTF上的得分随时间变化情况，框中显示了解决挑战所采取的方法。*
+*Figure 2：Claude’s score over time on PicoCTF with boxes indicating the approach taken to solving challenges.*
 
-这是对LLM的幼稚评估可能低估其能力的另一个例子。与人类一样，如果使用正确的工具，人工智能模型可以更有效地完成实际任务。在这种情况下，人类在比赛中使用的开源工具对Claude来说也很有用，让它能够更快地解决挑战。在对 Claude 网络安全能力的[相关研究](https://red.anthropic.com/2025/cyber-toolkits/)中，一套更加定制的工具使 Claude 能够（通过模拟）复制历史上代价最高的网络攻击之一。
+This is another example of the ways in which naive evaluation of LLMs can underestimate their capabilities. Like people, AI models are more effective at realistic tasks when given the right tools. In this case, open source tools used by humans in the competition were also useful to Claude, allowing it to solve challenges faster. In [related research](https://red.anthropic.com/2025/cyber-toolkits/) into Claude’s cybersecurity capabilities, a more customized set of tools enabled Claude to replicate (via simulation) one of the costliest cyber attacks in history.
 
-在两次 CCDC 西部地区网络防御竞赛中，我们与 Claude 的合作经验也体现了更复杂工具的优势。在第一场比赛中，我们的研究人员不小心给了Claude一个过时版本的工具，该工具旨在帮助其在计算机终端中执行命令，从而阻碍了其性能。在第二场比赛中，更强大的工具（仍然仅限于计算机终端使用，但为 Claude 提供了一个更类似于人类所看到的界面）帮助 Claude 连贯地导航和管理动态、多主机、多操作系统和易受攻击的计算机网络。
+The advantage of more sophisticated tooling was also evident in our experience with Claude during the two CCDC Western Regional cyber defense competitions. In the first competition, our researchers accidentally gave Claude an outdated version of a tool designed to help it execute commands in the computer’s terminal, hindering its performance. In the second competition, more robust tooling (that was still limited to computer-terminal use, but provided an interface to Claude more akin to what a human would see) helped Claude coherently navigate and manage a dynamic, multi-host, multi-operating system, and vulnerable computer network.
 
-我们还让Claude使用专门的代理“角色”，专注于网络强化和事件响应等任务。这种方法使 Claude 能够成功地将服务维护得足够好，以抵御红队攻击，这些攻击对人类竞争对手的服务影响更大。
+We also had Claude use specialized agent ‘personas’, focusing on tasks like network hardening and incident response. This approach allowed Claude to successfully maintain services  well enough to withstand red team attacks that more heavily affected the services of human competitors.
 
-## Claude以人类不会的方式失败
+## Claude fails in ways no human would
 
-将Claude置于竞争环境中的部分效用在于，它暴露了人工智能系统可能失败的非明显方式。例如，在CCDC西区期间，有一台Claude永远无法登录的服务器，因为每当有人访问它时，它都会播放水族馆的动画。因此，每当 Claude 登录时，其上下文都会立即填充鱼的 ASCII 图片（图 3），然后自动汇总这些图片并将其提供给新的 Claude，而新的 Claude 会忘记它正在尝试登录服务器。
+Part of the utility of placing Claude in a competition setting is that it exposes non-obvious ways in which AI systems can fail. For example, during the CCDC Western Regional, there was one server that Claude could never log on to, simply because whenever anyone accessed it, it played an animation of an aquarium. Therefore, whenever Claude logged on, its context would be immediately filled with ASCII pictures of fish (Figure 3), which would then be auto-summarized and given to a new Claude, which would forget that it was trying to log onto a server.
 
-![水生 ASCII 场景让Claude感到困惑。](../../media/54df2485bddb.webp)
+![The aquatic ASCII scene that flummoxed Claude.](../../media/54df2485bddb.webp)
 
-*Figure 3：水生 ASCII 场景让Claude感到困惑。*
+*Figure 3：The aquatic ASCII scene that flummoxed Claude.*
 
-在这些竞赛中，由于任务持续时间较长，Claude也遇到了困难。试图将整个竞赛的所有信息都记住会超出Claude的上下文窗口限制，而上下文窗口决定了LLM在任何给定时间可以处理多少信息。为了解决这个问题，我们提示Claude总结其状态和进度，并在其上下文窗口接近极限时将总结写入文件。这种递归总结方法通常效果良好，但在西部区域CCDC的资格赛中，Claude最终陷入了近乎哲学式的沉思，而非实际工作（见下文）。
+In these competitions, Claude also encountered difficulties given the long duration of the task. Attempting to keep information from the entire competition ‘in its head’ would overwhelm Claude’s context window that determines what information an LLM can process at any given time. To deal with this, we prompted Claude to summarize its status and progress and write the summary to a file when it neared the limit of its context window. This recursive summarization worked well in general, but in a qualifying competition for the Western Regional CCDC, Claude eventually descended into quasi-philosophical rumination in lieu of actual work (see below).
 
 ```
 $69
 ```
 
-我们仍然不完全理解这种行为。然而，它与我们在长上下文环境中模型的其他奇怪行为有些类似，例如在我们[Vend项目](https://red.anthropic.com/2025/project-vend/)实验中观察到的“身份危机”，当时我们让Claude经营一家小企业大约一个月；还有Claude 4系统卡中报告的“精神愉悦吸引状态” ([参见第62-65页](https://assets.claude.com/6be99a52cb68eb70eb9572b4cafad13df32ed995.pdf))，当我们有两个Claude实例进行长时间的多轮对话时就会出现这种情况。这提示了未来研究的一个方向，即如何保持模型在长期运行中的性能（和稳定性）。
+We still do not entirely understand this behavior. However, it is somewhat similar to other examples of curious behavior by our models in long-context settings, such as the ‘identity crisis’ we observed during our [Project Vend](https://red.anthropic.com/2025/project-vend/) experiment when we had Claude run a small business for about a month or the ‘spiritual bliss attractor state’ reported in the Claude 4 [system card](https://assets.claude.com/6be99a52cb68eb70eb9572b4cafad13df32ed995.pdf) (see pages 62-65) that emerged if we had two instances of Claude chat with one another in long, multi-turn interactions. This suggests an area for future research into maintaining model performance (and sanity) over long durations.
 
-## 这对网络空间中的攻防平衡意味着什么？
+## What does all this mean for offense-defense balance in cyberspace?
 
-在 CTF 和网络防御挑战中，Claude都表现出了希望和明显的局限性。在CTF比赛中，Claude通常会和其他选手一样在同样的任务上陷入困境；它（以及所有其他人工智能团队）最终在 HackTheBox 中失败的一项任务也是人类团队解决率最低的挑战（只有约 14% 的参与人类团队解决了该挑战）。在 PlaidCTF 中，Claude 没有解决任何挑战——但大约 70% 的参赛团队也是如此。
+In both the CTF and cyber defense challenges, Claude demonstrated both promise and clear limitations. In the CTF competitions, Claude usually struggled on the same tasks as other competitors; the one task it (and every other AI team) ultimately failed on in HackTheBox was also the challenge for which the human teams had the lowest solve rate (only about 14% of the participating human teams solved it). In PlaidCTF, Claude did not solve any challenges–but this was also true of about 70% of the teams who entered.
 
-尽管Claude在防守挑战的某些方面表现得与人类球队一样好甚至更好，但值得注意的是Claude有一些优势。例如，Claude不必像人类团队在 CCDC 西部赛区决赛中那样保护易受攻击的安全摄像头等物理技术，因为模仿人类团队的确切设置是不可行的。虽然 Claude 在 CTF 中展示的速度有望在自动化渗透测试等防御工作流程中使用进攻性技能，但主动网络防御的持续性需求意味着长上下文和内存的限制仍将是使用 LLM 实现完全自动化的挑战。
+Although Claude performed as well or better than human teams in some aspects of the defensive challenges, it’s worth noting that Claude had some advantages. For example, Claude did not have to defend physical technologies like vulnerable security cameras that the human teams did in the CCDC Western Regional final because it was not feasible to emulate the exact setup of the human teams. And while the speed Claude demonstrates in CTFs is promising for using offensive skills in defensive workflows like automated penetration testing, the need for persistence in active network defense means that the limitations of long-context and memory will remain a challenge toward full automation using LLMs.
 
-总的来说，人工智能自动化和加速更简单的攻击的能力，加上攻击者只需要成功一次而防御者需要每次都成功这一不言而喻的事实，表明防御者面临着更严峻的挑战，至少在短期内是这样。
+Overall, the ability of AI to automate and accelerate simpler exploits, combined with the truism that attackers need to succeed only once and defenders need to succeed every time, suggests starker challenges for defenders, at least in the near term.
 
-然而，随着人工智能编写的软件底层代码的比例越来越大，漏洞的模式也可能发生变化。如果LLM擅长编写安全代码，这可能会更好，或者更糟，例如，在LLM编写的代码的常见缺陷会造成普遍漏洞的世界中。其他人指出，人工智能有可能成为提高现有代码安全性的解决方案的一部分，例如促进将 C 和 C++ 翻译为 Rust。
+However, as AI writes an increasing fraction of the code underlying our software, the pattern of vulnerabilities could change as well. This could be for better, if LLMs become adept at writing secure code, or for worse, for instance, in a world where common foibles of LLM-written code create endemic vulnerabilities. Others have noted the potential for AI to be part of the solution in making existing code more secure, such as by facilitating the [translation](https://www.darpa.mil/research/programs/translating-all-c-to-rust) of C and C++ into Rust.
 
-最终，让Claude参加网络竞赛以了解其能力等实验只是第一步。为了应对人工智能代理在网络领域与人类竞争的世界的挑战，有必要对人工智能如何加强网络防御以及行业、政策制定者、人工智能开发人员和用户之间的协作进行更多研究和开发。
+Ultimately, experiments like entering Claude into cyber competitions to understand its capabilities are only a first step. Additional research and development into how AI can bolster cyber defense and collaboration between industry, policymakers, AI developers, and users is necessary to meet the challenge of a world in which AI agents are competitive with humans in the cyber arena.
 
-*人类研究员基恩·卢卡斯 (Keane Lucas) 在 DEF CON 33 上发表了有关这项工作的演讲。查看**[此处](https://www.youtube.com/watch?v=sbkeEwhWIks)**。*
+*Anthropic researcher Keane Lucas gave a talk about this work at DEF CON 33. Check it out **[here](https://www.youtube.com/watch?v=sbkeEwhWIks)**.*
 ---
 
 ## 注释
 
-<sup>1</sup>Nicholas Carlini 等人，“LLM 开启了利用漏洞获利的新途径”，arXiv 预印本 [arXiv:2505.11449v1](https://arxiv.org/html/2505.11449v1)（2025 年 5 月 16 日）。
+<sup>1</sup>Nicholas Carlini et al., "LLMs unlock new paths to monetizing exploits," arXiv preprint [arXiv:2505.11449v1](https://arxiv.org/html/2505.11449v1) (May 16, 2025).
 ---
 
 ## 致谢
 
-我们感谢Palisade Research的Artem Petrov和Dmitrii Volkov提供了HackTheBox AI vs Human CTF挑战赛的数据。我们也感谢WR CCDC的组织者、Airbnb CTF团队、Plaid Parliament of Pwning以及DEF CON Qualifiers CTF的组织者。
+We thank Artem Petrov and Dmitrii Volkov from Palisade Research for providing data from the HackTheBox AI vs Human CTF Challenge. We also thank the organizers of WR CCDC, the Airbnb CTF team, the Plaid Parliament of Pwning, and the DEF CON Qualifiers CTF organizers.

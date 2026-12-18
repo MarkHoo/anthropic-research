@@ -1,5 +1,5 @@
 ---
-title: "电路更新——2023年5月"
+title: "Circuits Updates — May 2023"
 lang: zh
 source: "https://www.anthropic.com/research/circuits-updates-may-2023"
 published: 2023-05-24
@@ -8,7 +8,7 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Research programs", "Transparency"]
 ---
 
-# 电路更新——2023年5月
+# Circuits Updates — May 2023
 
 > 发布时间：2023-05-24 ｜ 分类：可解释性
 
@@ -16,4 +16,4 @@ tags: ["Interpretability", "Research programs", "Transparency"]
 
 ### 摘要
 
-我们报告了人类可解释性团队中一些正在发展的想法，这些可能吸引在该领域活跃的研究人员的兴趣。其中一些是新兴的研究方向，我们预计在接下来的几个月里会发布更多相关内容。其他则只是一些我们希望分享的细微问题，因为我们不太可能就此撰写论文。
+We report a number of developing ideas on the Anthropic interpretability team, which might be of interest to researchers working actively in this space. Some of these are emerging strands of research where we expect to publish more on in the coming months. Others are minor points we wish to share, since we're unlikely to ever write a paper about them.

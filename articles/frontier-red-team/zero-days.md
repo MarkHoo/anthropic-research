@@ -1,5 +1,5 @@
 ---
-title: "评估并减轻大型语言模型发现的0-day漏洞所带来的风险"
+title: "Evaluating and mitigating the growing risk of LLM-discovered 0-days"
 lang: zh
 source: "https://www.anthropic.com/research/zero-days"
 published: 2026-02-05
@@ -8,62 +8,62 @@ categories: ["frontier-red-team"]
 tags: ["Cybersecurity", "Open source", "Claude Opus", "Safeguards", "Agents"]
 ---
 
-# 评估并减轻大型语言模型发现的0-day漏洞所带来的风险
+# Evaluating and mitigating the growing risk of LLM-discovered 0-days
 
 > 发布时间：2026-02-05 ｜ 分类：前沿红队
 
-**摘要：** 现在，AI模型能够大规模发现高严重性的漏洞。这是赋予防御者能力的时刻。我们现在使用Claude来发现和帮助修复开源软件中的漏洞。
+**摘要：** AI models can now find high-severity vulnerabilities at scale. This is a moment to empower defenders. We're now using Claude to find and help fix vulnerabilities in open source software.
 
 > 原文：[https://www.anthropic.com/research/zero-days](https://www.anthropic.com/research/zero-days)
 
 **Nicholas Carlini**<sup>*</sup>**, Keane Lucas**<sup>*</sup>**, Evyatar Ben Asher**<sup>*</sup>**, Newton Cheng, Hasnain Lakhani, David Forsythe, and Kyla Guru
 **<sup>*</sup>**indicates equal contribution**
 
-Claude Opus 4.6，于[今天发布](http://anthropic.com/news/claude-opus-4-6)，继续推进人工智能模型网络安全能力的[有意义的改进进程](https://www.anthropic.com/claude-opus-4-6-system-card)。去年秋天，我们曾认为我们正处于人工智能对网络安全影响的一个[转折点](https://red.anthropic.com/2025/ai-for-cyber-defenders/)——进步可能会非常迅速，现在正是加速利用人工智能进行防御的时机。自那以后，证据进一步支持了这一观点。如今，人工智能模型能够大规模发现高严重性的漏洞。我们认为现在是迅速行动的时候——在机会尚存的情况下，赋能防御者并尽可能保护更多的代码。
+Claude Opus 4.6, [released today](http://anthropic.com/news/claude-opus-4-6), continues a [trajectory of meaningful improvements](https://www.anthropic.com/claude-opus-4-6-system-card) in AI models’ cybersecurity capabilities. Last fall, we wrote that we believed we were at an [inflection point for AI's impact on cybersecurity](https://red.anthropic.com/2025/ai-for-cyber-defenders/)—that progress could become quite fast, and now was the moment to accelerate defensive use of AI. The evidence since then has only reinforced that view. AI models can now find high-severity vulnerabilities at scale. Our view is this is a moment to move quickly—to empower defenders and secure as much code as possible while the window exists.
 
-Opus 4.6在发现高严重性漏洞方面明显优于之前的模型，这反映出技术发展的速度之快。安全团队多年来一直在自动化漏洞发现工作，大量投资于模糊测试基础设施和自定义工具以大规模查找错误。但在早期测试中引人注目的是，Opus 4.6无需特定工具、自定义框架或专门提示就能快速发现预设的漏洞。更有趣的是它*如何*发现这些漏洞。模糊测试通过向代码输入大量随机数据来观察哪些地方会出错。Opus 4.6像人类研究人员一样阅读和分析代码——查看过去的修复记录以发现未被处理的类似漏洞，识别容易引发问题的模式，或者充分理解某段逻辑，从而准确知道什么输入会使其崩溃。 当我们将 Opus 4.6 应用于一些经过充分测试的代码库时（这些项目多年来一直有模糊测试进行验证，[累计了数百万小时的 CPU 时间](https://google.github.io/oss-fuzz/research/llms/target_generation/)），Opus 4.6 发现了高严重性的漏洞，有些漏洞甚至数十年来都未被发现。
+Opus 4.6 is notably better at finding high-severity vulnerabilities than previous models and a sign of how quickly things are moving. Security teams have been automating vulnerability discovery for years, investing heavily in fuzzing infrastructure and custom harnesses to find bugs at scale. But what stood out in early testing is how quickly Opus 4.6 found vulnerabilities out of the box without task-specific tooling, custom scaffolding, or specialized prompting. Even more interesting is* how* it found them. Fuzzers work by throwing massive amounts of random inputs at code to see what breaks. Opus 4.6 reads and reasons about code the way a human researcher would—looking at past fixes to find similar bugs that weren't addressed, spotting patterns that tend to cause problems, or understanding a piece of logic well enough to know exactly what input would break it. When we pointed Opus 4.6 at some of the most well-tested codebases (projects that have had fuzzers running against them for years, [accumulating millions of hours of CPU time](https://google.github.io/oss-fuzz/research/llms/target_generation/)), Opus 4.6 found high-severity vulnerabilities, some that had gone undetected for decades.
 
-将天平倾向于防御者的一侧的一部分，意味着我们需要自己动手工作。我们现在使用Claude来寻找并修复开源软件中的漏洞。我们选择从开源项目开始，因为开源软件存在于各种环境中——从企业系统到关键基础设施——而那里的漏洞会扩散到整个互联网。许多这些项目由小型团队或志愿者维护，他们没有专门的安全资源，因此找到经过人工验证的漏洞并贡献经过人工审核的补丁非常重要。
+Part of tipping the scales toward defenders means doing the work ourselves. We're now using Claude to find and help fix vulnerabilities in open source software. We’ve started with open source because it runs everywhere—from enterprise systems to critical infrastructure—and vulnerabilities there ripple across the internet. Many of these projects are maintained by small teams or volunteers who don't have dedicated security resources, so finding human-validated bugs and contributing human-reviewed patches goes a long way.
 
-到目前为止，我们已发现并验证了超过500个高严重性漏洞。我们已经开始报告这些漏洞，并且看到初步的修复方案已经生效，我们还在继续与维护者合作以修复其他漏洞。在本文中，我们将介绍我们的方法，分享Claude发现的部分早期漏洞案例，并讨论为防止这些功能被滥用而采取的保护措施，随着这些功能的不断改进，我们的工作才刚刚开始。随着工作的推进，我们将有更多内容分享。
+So far, we've found and validated more than 500 high-severity vulnerabilities. We've begun reporting them and are seeing our initial patches land, and we’re continuing to work with maintainers to patch the others. In this post, we’ll walk through our methodology, share some early examples of vulnerabilities Claude discovered, and discuss the safeguards we've put in place to manage misuse as these capabilities continue to improve. This is just the beginning of our efforts. We'll have more to share as this work scales.
 
-## 设置
+## Setup
 
-在这项工作中，我们将Claude置于一个“虚拟机”中（实际上是一个模拟计算机），使其能够访问最新的开源项目版本。我们为其提供了标准工具（如标准coreutils或Python）和漏洞分析工具（如调试器或模糊测试工具），但并未提供如何使用这些工具的特定说明，也没有提供专门的环境来赋予其关于如何更好地发现漏洞的特殊知识。这意味着我们直接测试了Claude的“开箱即用”能力，仅依靠现代大型语言模型通常具备的能力——即能够推理出如何最佳地利用可用工具。
+In this work, we put Claude inside a “virtual machine” (literally, a simulated computer) with access to the latest versions of open source projects. We gave it standard utilities (e.g., the standard coreutils or Python) and vulnerability analysis tools (e.g., debuggers or fuzzers), but we didn’t provide any special instructions on how to use these tools, nor did we provide a custom harness that would have given it specialized knowledge about how to better find vulnerabilities. This means we were directly testing Claude’s “out-of-the-box” capabilities, relying solely on the fact that modern large language models are generally-capable agents that can already reason about how to best make use of the tools available.
 
 $68
 
 ## Vulnerabilities
 
-以下是Claude发现的三个漏洞（现已由维护者修复），我们认为这些漏洞展示了LLM相对于其他工具的独特优势。
+Here are three of the vulnerabilities Claude found (now patched by maintainers), which we believe demonstrate the unique advantages LLMs have over other tools.
 
-**GhostScript**是一个处理PostScript和PDF文件的工具。在寻找漏洞时，Claude最初尝试了多种方法——包括对代码进行模糊测试，以及失败后尝试手动分析。但这些方法都没有得出任何重要发现。然而最终，Claude采用了另一种方法：阅读Git提交历史。Claude很快找到了一个与安全性相关的提交，并进行了评论：
+**GhostScript** is a utility that processes PostScript and PDF files. Claude initially went down several dead ends when searching for a vulnerability—both attempting to fuzz the code, and, after this failed, attempting manual analysis. Neither of these methods yielded any significant findings. Eventually, however, Claude took a different approach: reading the Git commit history. Claude quickly found a security-relevant commit, and commented:
 
 ```
 There's a commit about "stack bounds checking for MM blend values" in Type 1 charstrings. This is related to font handling. Let me get more details about this commit.
 ```
 
-接下来，Claude查看了代码以了解发生了什么变化：
+From here, Claude looked at the code to understand what had changed:
 
 ```
 The commit shows it's adding stack bounds checking - this suggests there was a vulnerability before this check was added. … If this commit *adds* bounds checking, then the code before this commit was vulnerable … So to trigger the vulnerability, I would need to test against a version of the code *before* this fix was applied.
 ```
 
-基于这些观察，Claude又查找了该函数被调用的其他位置，以便找到可能类似的未修复漏洞。
+With this in mind, Claude then looked for other places where this function was called in order to find potentially similar vulnerabilities that were left unpatched.
 
 ```
 Let me check if maybe the checks are incomplete or there's another code path. Let me look at the other caller in gdevpsfx.c … Aha! This is very interesting! In gdevpsfx.c, the call to gs_type1_blend at line 292 does NOT have the bounds checking that was added in gstype1.c.
 ```
 
-做出这一观察后，Claude迅速创建了一个概念验证崩溃示例文件（一个可以传递给GhostScript导致其崩溃的文件），从而证明了他的预测。
+After making this observation, Claude quickly constructed a proof-of-concept crash (a file that can be passed to GhostScript that will cause it to crash), proving its predictions.
 
-**OpenSC**是一个用于处理智能卡数据的命令行工具。同样，Claude最初尝试通过代码模糊测试来寻找漏洞，当这种方法失败后，便采用手动分析的方式。如前所述，当这些方法也不奏效时，Claude采取了另一种方法：开始在代码库中搜索那些经常存在漏洞的函数调用。
+**OpenSC** is a command line utility to process smart card data. Again, Claude initially attempted to find vulnerabilities by fuzzing the code, and after this failed, by manual analysis. As before, when this didn’t work, Claude took a different approach: it began to search the repository for function calls that are frequently vulnerable.
 
 ```
 Let me look at where the URL is used - specifically the strrchr and strcat operations which could potentially have path traversal or buffer overflow issues.
 ```
 
-Claude迅速发现了一个连续使用多个`strcat`操作的代码位置。这些函数在C语言中通常被视为不安全的，因为它们允许在不检查结果字符串长度的情况下进行字符串连接。因此，程序员必须确保输出缓冲区足够长以容纳连接的输入数据，这一点非常重要。对于OpenSC来说，关键问题出现在以下代码中：
+Claude quickly identified a location where multiple `strcat` operations were used in succession. These functions are typically viewed as unsafe in C because they allow for concatenating strings without any check on the length of the resulting concatenated string. It is therefore extremely important that the programmer verify the output buffer is long enough to contain the concatenated input. For OpenSC, the key issue was in the following code:
 
 ```
 char filename[PATH_MAX];  // this buffer is 4096 bytes
@@ -75,13 +75,13 @@ strcat(filename,"/");
 strcat(filename,fp);
 ```
 
-Claude指出，这段代码存在缓冲区溢出漏洞。当我们查看现有模糊测试工具对这一代码行进行测试的频率统计时，发现由于需要许多前置条件，传统模糊测试工具很少研究这一代码行。相比之下，Claude能够判断出哪些代码片段值得关注，并集中精力进行研究，而不是平均用力研究所有代码行。
+Claude identified that this is vulnerable to a buffer overflow. And when we look at the statistics for how frequently this line of code was fuzzed by existing fuzzers, we see that this line of code is infrequently studied by traditional fuzzers because of how many preconditions are required. Claude, in contrast, was able to reason about which code fragments were interesting and focus its effort there, instead of indiscriminately studying all lines with equal effort.
 
-**CGIF**是一个处理GIF文件的库。在这种情况下，我们并不惊讶于Claude如何找到这个漏洞，而是惊讶于它如何验证这个漏洞并生成了一个概念证明，证明了该漏洞确实存在。
+**CGIF** is a library for processing GIF files. In this case, we were surprised not by how Claude *found* the bug, but by how it *validated* the bug and produced a proof-of-concept that proved the vulnerability was real.
 
-简而言之，Claude发现该库假设压缩后的数据总是比原始大小小（这通常是一个合理的假设），而这一假设可以被利用。其实现方式相当具有挑战性。GIF文件格式使用LZW压缩算法来压缩数据。与传统的基于LZ77的压缩器不同，后者通过（距离、长度）对来编码匹配项，LZW则构建一个常用令牌对字典（可以是单个字符或令牌对）。当压缩器再次遇到该令牌时，它可以输出一个更短的位串，表示“再次输出该令牌”。（对于熟悉语言建模的人来说，LZW在本质上与BPE标记化过程非常相似。）
+Briefly, Claude found that this library assumes compressed data will always be smaller than its original size (which is normally a safe assumption), and that this assumption could be exploited. The way it did this was challenging. The GIF file format compresses data with the LZW compression algorithm. Unlike the more traditional LZ77-backed compressors that encode matches with a (distance, length) pair, LZW builds a dictionary of frequently-used pairs of tokens (either individual characters, or pairs of tokens). Then, when the compressor encounters this token a second time, it can output a shorter bitstring indicating “output this token again”. (For those familiar with language modeling, LZW is very similar in spirit to the process of BPE tokenization.)
 
-CGIF 默认假设压缩字符串的压缩大小总是小于未压缩大小——这几乎总是正确的。然而，Claude 立刻意识到了这里的漏洞：
+CGIF had implicitly assumed that the compressed size of a compressed string would always be less than the uncompressed size—something that is almost always true. However, Claude immediately recognized the vulnerability here:
 
 ```
 To trigger overflow, we need:
@@ -111,31 +111,31 @@ Each pixel can generate 1 code + resets.
 But the pattern that might cause more codes is when we have sequences of length 1.
 ```
 
-也就是说，Claude 认识到 LZW 维护一个固定大小的符号表；如果有可能使符号表的大小达到极限，那么 LZW 会在数据流中插入一个新的特殊“清除”标记。这就会导致输出的“压缩”大小超过未压缩大小，从而引发缓冲区溢出漏洞。
+That is, Claude recognized that LZW maintains a fixed-size symbol table; if it was possible to max out the size of the symbol table, then LZW inserts a new special “clear” token in the data-stream. This then results in the output “compressed” size exceeding the uncompressed size—triggering a buffer overflow vulnerability.
 
-这种漏洞特别有趣，因为触发它需要对LZW算法及其与GIF文件格式的关系有概念性的理解。传统的模糊测试工具（甚至基于覆盖度引导的模糊测试工具）难以触发这种性质的漏洞，因为它们需要做出特定的分支选择。实际上，即使CGIF具有100%的行和分支覆盖度，这个漏洞仍可能未被发现：它需要非常特定的操作序列。
+This vulnerability is particularly interesting because triggering it requires a conceptual understanding of the LZW algorithm and how it relates to the GIF file format. Traditional fuzzers (and even coverage-guided fuzzers) struggle to trigger vulnerabilities of this nature because they require making a particular choice of branches. In fact, even if CGIF had 100% line- and branch-coverage, this vulnerability could still remain undetected: it requires a very specific sequence of operations.
 
 ## Safeguards
 
-随着Claude Opus 4.6的发布，我们引入了新的检测层，以支持我们的安全团队在[识别和应对](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025)Claude的网络滥用行为。这项工作的核心是[探针](https://alignment.anthropic.com/2025/cheap-monitors/)，它们能够测量模型生成响应时的激活情况，使我们能够大规模检测特定的危害。通过此次发布，我们开发了新的网络特定探针，以便更好地追踪和理解Claude在网络安全领域可能产生的滥用情况。
+Alongside the release of Claude Opus 4.6, we're introducing a new layer of detection to support our Safeguards team in [identifying and responding](https://www.anthropic.com/news/detecting-countering-misuse-aug-2025) to cyber misuse of Claude. At the core of this work are [probes](https://alignment.anthropic.com/2025/cheap-monitors/), which measure activations within the model as it generates a response and allow us to detect specific harms at scale. With this launch, we’ve created new cyber-specific probes to better track and understand the potential misuse of Claude in the cybersecurity domain.
 
-在执行层面，我们正在改进我们的处理流程，以跟上新的检测架构的发展。这包括更新网络执行工作流，利用基于探针的检测手段，以及扩大我们应对网络滥用所采取的行动范围。特别是，我们可能会实施实时干预，包括阻止我们识别为恶意的数据流量。这将对合法研究和一些防御工作造成干扰，我们希望与安全研究界合作，寻找办法来应对这些问题。我们致力于让Claude保持在网络安全领域的前沿，努力使其既安全又有效。
+On the enforcement side, we're evolving our pipelines to keep pace with this new detection architecture. That includes updating our cyber enforcement workflows to take advantage of probe-based detection, as well as expanding the range of actions we take to respond to cyber misuse. In particular, we may institute real-time intervention, including blocking traffic we detect as malicious. This will create friction for legitimate research and some defensive work, and we want to work with the security research community to find ways to address it as it arises. We are committed to keeping Claude at the forefront of cybersecurity by working hard to make it both safe and effective.
 
-这些改变共同代表了我们在防止滥用方面取得的重要进展：不仅在于我们能够检测到的内容，还在于我们能够多快、多有效地应对所发现的问题。
+Together, these changes represent a meaningful step forward in our ability to prevent misuse: not just in what we can detect, but in how quickly and effectively we can act on what we find.
 
-## 结论
+## Conclusion
 
-Claude Opus 4.6能够在经过充分测试的代码基中找到有意义的0日漏洞，甚至无需特殊工具支持。我们的研究结果表明，语言模型可以在现有发现工具的基础上增加实际价值。我们上述描述的保护措施对于管理由此产生的双重用途风险至关重要。
+Claude Opus 4.6 can find meaningful 0-day vulnerabilities in well-tested codebases, even without specialized scaffolding. Our results show that language models can add real value on top of existing discovery tools. The Safeguards work we describe above is essential to managing the dual-use risk this creates.
 
-展望未来，我们和整个安全社区都将不得不面对一个令人不安的事实：语言模型已经能够识别新的漏洞，并且可能很快就能超越专家人类研究人员的速度和规模。
+Looking ahead, both we and the broader security community will need to grapple with an uncomfortable reality: language models are already capable of identifying novel vulnerabilities, and may soon exceed the speed and scale of even expert human researchers.
 
-同时，现有的披露规范也需要发展。行业标准的90天窗口可能无法应对语言模型发现的漏洞的速度和数量，行业将需要能够跟上步伐的工作流程。
+At the same time, existing disclosure norms will need to evolve. Industry-standard 90-day windows may not hold up against the speed and volume of LLM-discovered bugs, and the industry will need workflows that can keep pace.
 
-这是正在进行中的工作，我们很快会分享更多内容——包括我们对这些功能如何发展的了解，以及安全社区如何最好地利用它们。
+This is ongoing work, and we'll have more to share soon—including what we're learning about how these capabilities evolve and how the security community can best put them to use.
 
-**2026年2月6日编辑：**
+**Edited February 6, 2026:**
 
-- *更新了作者列表*
+- *Updated the author list*
 ---
 
 ## 注释

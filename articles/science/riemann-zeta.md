@@ -1,5 +1,5 @@
 ---
-title: "进一步了解Claude的数学能力"
+title: "Learning more about Claude's mathematical capabilities"
 lang: zh
 source: "https://www.anthropic.com/research/riemann-zeta"
 published: 2026-08-10
@@ -8,72 +8,72 @@ categories: ["science"]
 tags: ["Discovery", "Reasoning", "Claude Code", "Agents", "Research programs"]
 ---
 
-# 进一步了解Claude的数学能力
+# Learning more about Claude's mathematical capabilities
 
 > 发布时间：2026-08-10 ｜ 分类：科学
 
-**摘要：** 未发布的Claude研究版本在与黎曼假设相关的问题上取得了进展。
+**摘要：** An unreleased research version of Claude has made strides on a problem related to the Riemann hypothesis.
 
 > 原文：[https://www.anthropic.com/research/riemann-zeta](https://www.anthropic.com/research/riemann-zeta)
 
-最近，Anthropic 的一名员工给Claude提出了一个不合理的挑战。这个挑战与数学中最著名的未解问题之一有关：*尝试解决黎曼假设*。
+Recently, a member of staff at Anthropic gave Claude an unreasonable challenge. It was about one of the most famous unsolved problems in mathematics: *Take a real stab at the Riemann hypothesis*.
 
-Claude确实进行了尝试，但正如您所预期的那样，鉴于这项任务的难度（黎曼假设可追溯到1859年，并且有一个[百万美元的奖励](https://www.claymath.org/millennium-problems/)），它未能成功。不过，在尝试过程中，它意外地在相关问题上取得了进展。
+Claude did take a real stab, but as you might have expected if you’re familiar with the difficulty of the task (the Riemann hypothesis dates back to 1859 and has a [million-dollar bounty](https://www.claymath.org/millennium-problems/)), it didn’t succeed. Nevertheless, during its attempt, it unexpectedly made strides on a related problem.
 
-尚未发布的Claude研究版本在关于黎曼ζ函数中满足黎曼假设的零值比例的长期下限方面取得了进展。基于数学家过去几十年中的大量研究，这一下限已从41.6%提升至67.2%。
+An unreleased research version of Claude has improved on a longstanding lower bound for the fraction of zeros of the Riemann zeta function that satisfy the Riemann hypothesis. Drawing on extensive prior research by mathematicians over the past decades, it has increased this bound from 41.6% to 67.2%.
 
-Anthropic 的两位数学家研究了Claude的[论文](https://assets.claude.com/95c246936988e43127bc6b2ceb7077c1dad2d68e.pdf)，并对其进行了验证，并为专家们撰写了[非正式说明](https://assets.claude.com/23455459f8832d06bb175cc0f88d019aed962ef8.pdf)，简明扼要地阐述Claude的证明过程。Claude还提供了其结果的[形式可验证证明](https://github.com/anthropics/zeta-23-lean)。我们感谢Brian Conrey和Dan Goldston这两位该领域的专家，他们在短时间内慷慨地审查了这篇论文。
+Two mathematicians at Anthropic studied and validated Claude’s [paper](https://assets.claude.com/95c246936988e43127bc6b2ceb7077c1dad2d68e.pdf), and produced an [informal note](https://assets.claude.com/23455459f8832d06bb175cc0f88d019aed962ef8.pdf) for experts stating Claude’s proof concisely. Claude also produced a [formally verifiable proof](https://github.com/anthropics/zeta-23-lean) of its result. We are grateful to Brian Conrey and Dan Goldston, two experts in this area, who generously examined the paper on short notice.
 
-我们并不期望Claude所使用的技术能够证明黎曼假设。但其工作展示了人工智能模型在数学能力方面进展的迅速。在本文中，我们将讨论Claude是如何解决这个问题的以及他的发现。
+We don’t expect that the techniques Claude used will lead to proving the Riemann hypothesis. But its work serves as the latest example of the speed of progress in AI models’ mathematical capabilities. In this post, we discuss how Claude approached this problem and what it found.
 
-## 黎曼ζ函数
+## The Riemann zeta function
 
-黎曼ζ函数描述了质数的分布：函数取值为零的每个位置都使得质数列表更加精确。黎曼假设认为决定质数的零点都存在于某条垂直线上。这已成为数学中最重要的猜想之一：许多结果都依赖于这一假设，以在质数中引入某种随机性。
+The Riemann zeta function describes the distribution of prime numbers: each place that the function takes the value of zero contributes successively finer detail to the sequence of primes. The Riemann hypothesis is that the zeros that determine the primes all exist along a certain vertical line. This has become one of the most consequential conjectures in mathematics: many results assume it in order to provide a form of randomness in the primes.
 
-目前还没有人能够证明或反驳黎曼假设，但数学家们在研究黎曼ζ函数及其零点方面在许多相关领域取得了进展。其中一项研究就是量化零点中最小比例位于某直线上的情况：随着时间的推移，这一已知的恒定比例逐渐上升到了41.6%。
+No one has yet been able to prove or disprove the Riemann hypothesis, but mathematicians have made progress in many related directions studying the Riemann zeta function and its zeros. One of these, as above, is quantifying a minimum proportion of zeros that are on the line: over time, they’ve gradually increased this known constant proportion to 41.6%.
 
-另一个研究方向涉及线上零值的<a>分布</a>问题。特别是，在1973年，蒙哥马利提出了该领域的一些新技术，尽管这些技术假设该假设成立。最近，Aryan以及之后的Baluyot、Goldston、Suriajaya和Turnage-Butterbaugh发表了一系列<a>论文</a> [系列](https://arxiv.org/abs/2306.04799)，使得蒙哥马利的技术能够在没有该假设的情况下使用，这意味着它们可以支持提高线上零值下界常数的研究。Claude的结果在很大程度上基于这一研究方向，此外还有Bombieri在2000年发表的<a>论文</a>。
+Another direction concerns the *distribution* of zeros on the line. In particular, in 1973, Montgomery [introduced](https://en.wikipedia.org/wiki/Montgomery&#x27;s_pair_correlation_conjecture) a number of new techniques in this area, though these techniques assumed the hypothesis was true. More recently, [Aryan](https://arxiv.org/abs/1902.05473), and subsequently Baluyot, Goldston, Suriajaya, and Turnage-Butterbaugh have published a [series](https://arxiv.org/abs/2306.04799) of [works](https://arxiv.org/abs/2501.14545) that allow Montgomery’s techniques to work *without* that assumption, meaning they can support work on increasing the lower-bound constant for the zeros on the line. Claude’s result draws heavily on this line of research, along with a 2000 [paper](https://eudml.org/doc/252338) by Bombieri.
 
-## Claude的发现
+## Claude's finding
 
-Claude发现，将亚里亚和巴卢约特、戈尔德斯顿、苏里亚贾亚以及特纳吉-巴特鲍的结果与邦比耶里的研究结合起来，可以超越之前的极限下限比例41.6%，将其提高到67.2%。
+Claude found that combining the results from Aryan and from Baluyot, Goldston, Suriajaya, and Turnage-Butterbaugh with the work of Bombieri provides a way to surpass the previous state-of-the-art lower-bound proportion of 41.6%, increasing it to 67.2%.
 
-Claude的发现有一个简短的技术性解释如下：Claude构造了一个合适的函数空间，该空间由Weil引入的二次形式构成，并且包含由直线上的零点产生的正定（分别是负定）子空间。然后Claude简单地根据第一和第二矩信息写出一个关于二次形式秩的不等式。（在解析数论中，通过素数对偶图像或通过控制Hilbert变换来成功计算后者并不令人惊讶。）能够同时考虑正定和负定的性质，并允许二次形式不是对角线的，这种勇气在某种程度上使得Claude能够基于重要的先前工作得出结论。
+A short technical explanation of Claude’s finding is as follows: Claude forms a suitable space of functions with quadratic form induced by Weil, and positive- (respectively negative-)definite subspaces arising from zeros on (respectively off) the line. Then Claude simply writes down an inequality on the rank of a quadratic form in terms of first- and second-moment information. (The successful computation of the latter in terms of the dual picture over primes, or via control of a Hilbert transform, is no surprise in analytic number theory.) The courage to treat the entire space, with positive- and negative-definiteness taken into account together, and with the quadratic form allowed to be non-diagonal, is in some sense the step that allows Claude to achieve the conclusion based on the important prior work.
 
-完整的技术说明可在[论文](https://assets.claude.com/95c246936988e43127bc6b2ceb7077c1dad2d68e.pdf)中找到。Claude如何得出其结果的解释则可以在单独的附录[这里](https://assets.claude.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf)查看。
+The full technical explanation is available in the [paper](https://assets.claude.com/95c246936988e43127bc6b2ceb7077c1dad2d68e.pdf). Claude’s explanation of how it arrived at its result is available in a separate Appendix [here](https://assets.claude.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf).
 
-## Claude的方法论
+## Claude's methodology
 
-未发布的研究版本Claude在Claude Code中通过两次会话使用了总计3100万个输出标记来找到新的下界。
+An unreleased research version of Claude found the new lower bound over two sessions in Claude Code, using a total of 31 million output tokens.
 
-Jarred Sumner作为Anthropic 的员工（且不是数学家），鼓励Claude真正尝试验证这个假设，而数学方面的选择则由模型自行决定。最初，Claude生成并尝试了650种想法，但都没有成功。Jarred又鼓励Claude再次尝试，结果它花了一天半的时间协调大约60个Claude子代理，这次进展更为深入：它们共同执行了2,400条壳命令，并编写了数百个Python脚本。<sup>1</sup>这些子代理对已知的zeta零点进行了数千次数值检验，并互相审查彼此的工作。在整个过程中，Jarred的主要作用就是发送鼓励信息给Claude（主要是“继续前进”或“相信自己”之类的话语）。<sup>2</sup>这似乎帮助Claude克服了最初的一些怀疑，相信它能够取得有意义的进展。
+Jarred Sumner, an Anthropic staff member (and non-mathematician), prompted Claude to “take a real stab” at the hypothesis itself, leaving the mathematical choices from there up to the model. Initially, Claude generated and tried 650 ideas, none of which worked. Jarred prompted Claude to try again, and it spent a day and a half coordinating about 60 Claude subagents, which this time went much deeper: between them, they ran 2,400 shell commands and wrote hundreds of Python scripts.<sup>1</sup> The subagents ran thousands of numerical checks against known zeta zeros and refereed one another’s work. Throughout this process, Jarred's input was mostly limited to sending Claude messages of encouragement (mostly variants of “keep going” or “believe in yourself”).<sup>2</sup> This seems to have helped Claude overcome some initial skepticism that it could make meaningful progress.
 
-在尝试完成任务时发现了这一新结果，Claude通过让不同的子代理审查证明、寻找反例、从arXiv下载54篇论文以确认该发现尚未被他人提出，并独立从头重新验证该发现来测试其工作。Claude主动提出将其发现写成一篇论文，并建议一位人类数论专家对其发现进行验证。
+Having found this new result while attempting the task, Claude tested its work by having various subagents review the proofs, search for counterexamples, download 54 papers from the arXiv to check that its finding hadn’t already been made, and independently re-prove its finding from scratch. Claude volunteered to write its findings up as a paper, and recommended that a human number theorist validate its findings.
 
-Anthropic 的两位数学家Levent Alpöge和Ralph Furman研究了Claude的工作，以了解这些新结果及其与上述先前工作的关系。与此同时，Claude与另一名员工Eric Easley合作，对该结果进行了[Lean形式化表达](https://github.com/anthropics/zeta-23-lean)，该表达通过了标准验证工具[comparator](https://github.com/leanprover/comparator)的检验。
+Levent Alpöge and Ralph Furman, two of Anthropic’s own mathematicians, examined Claude’s work to understand the new results and how they related to the prior work mentioned above. In parallel, Claude worked with another member of staff, Eric Easley, to produce a [Lean formalization](https://github.com/anthropics/zeta-23-lean) of the result, which passes the standard validation tool [comparator](https://github.com/leanprover/comparator).
 
-## 人工智能模型在数学领域的进展
+## AI models' progress in mathematics
 
-这一结果表明，像Claude这样的AI模型能够以新颖且有时令人惊讶的方式扩展数学家的思想的影响力和范围。尽管它无法解决黎曼假设问题本身，但这一成果却是最初请求的不预期副产品。
+This result shows that AI models like Claude can extend the impact and reach of mathematicians’ ideas in new and sometimes surprising ways. Even though it couldn’t resolve the Riemann hypothesis itself, this result emerged as the unintended byproduct of that original request.
 
-就连Claude对自己发现的结果也感到惊讶——起初它持怀疑态度，可能是因为从训练中了解到数学中开放问题的难度以及AI模型的局限性。但在一些鼓励性的提示下，它得出了我们所描述的这一结果。也许Claude和我们许多人一样，低估了AI发展的速度。
+Even Claude was surprised by its own finding—it was skeptical at first, possibly because it has learned from its training about the difficulty of open problems in mathematics and about the limitations of AI models. But after some encouraging prompts, it arrived at the result we’ve described. Perhaps Claude, like many of us, underestimates the rate of AI progress.
 
-### 进一步阅读
+### Further reading
 
-以下是提供有关Claude结果更多信息的文件列表：
+Below is a list of documents that provide more information about Claude’s result:
 
-- [Claude](https://assets.claude.com/95c246936988e43127bc6b2ceb7077c1dad2d68e.pdf)[’](https://assets.claude.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf)[论文](https://assets.claude.com/95c246936988e43127bc6b2ceb7077c1dad2d68e.pdf);
-- [Claude](https://github.com/anthropics/zeta-23-lean)[’](https://assets.claude.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf)[的正式化](https://github.com/anthropics/zeta-23-lean);
-- [Anthropic](https://assets.claude.com/23455459f8832d06bb175cc0f88d019aed962ef8.pdf)[’](https://assets.claude.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf)[一份非正式说明，更简洁地阐述了证明过程](https://assets.claude.com/23455459f8832d06bb175cc0f88d019aed962ef8.pdf);
-- [Claude对其如何得出结果的解释](https://assets.claude.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf);
-- [Claude处理过程的详细记录](https://assets.claude.com/8a0d1add3c637b858a9a181e98c40e9548c3f44f.pdf).
+- [Claude](https://assets.claude.com/95c246936988e43127bc6b2ceb7077c1dad2d68e.pdf)[’](https://assets.claude.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf)[s paper](https://assets.claude.com/95c246936988e43127bc6b2ceb7077c1dad2d68e.pdf);
+- [Claude](https://github.com/anthropics/zeta-23-lean)[’](https://assets.claude.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf)[s formalization](https://github.com/anthropics/zeta-23-lean);
+- [Anthropic](https://assets.claude.com/23455459f8832d06bb175cc0f88d019aed962ef8.pdf)[’](https://assets.claude.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf)[s informal note stating the proof more concisely](https://assets.claude.com/23455459f8832d06bb175cc0f88d019aed962ef8.pdf);
+- [Claude’s explanation of how it arrived at its result](https://assets.claude.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf);
+- [Detailed transcripts of Claude's process](https://assets.claude.com/8a0d1add3c637b858a9a181e98c40e9548c3f44f.pdf).
 
 *
-****更新日志：****此帖子于2026年8月13日更新，包含Claude论文的修订版本。该论文由Claude重新修改，以提供更清晰的证明和更多历史背景信息。*
+****Changelog:**** this post was updated on August 13, 2026, with an updated version of Claude's paper. This paper was revised by Claude to provide a clearer proof and additional historical context.*
 ---
 
 ## 注释
 
-<sup>1</sup>在60名子代理人中，有两人负责开发关键数学思想，13人向这些代理人提供想法，30人尝试（但未能）开发新想法，13人担任验证者以检查论证的正确性，最后两名则协助撰写了初始论文。
+<sup>1</sup>Out of the 60 subagents, two were responsible for developing the key mathematical ideas, 13 contributed ideas to these agents, 30 attempted (but were unable) to develop new ideas, 13 served as validators to check the correctness of the arguments, and the final two helped to write the initial paper.
 
-使用了包含类似鼓励语的<sup>2</sup>A提示来帮助Claude反驳[雅可比矩阵猜想](https://x.com/__alpoge__/status/2079028340955197566?s=20)。
+<sup>2</sup>A prompt including similar encouragement was used to help Claude disprove the [Jacobian conjecture](https://x.com/__alpoge__/status/2079028340955197566?s=20).

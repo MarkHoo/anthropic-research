@@ -1,5 +1,5 @@
 ---
-title: "Anthropic教育报告：大学生如何利用Claude"
+title: "Anthropic Education Report: How university students use Claude"
 lang: zh
 source: "https://www.anthropic.com/research/anthropic-education-report-how-university-students-use-claude"
 published: 2025-04-08
@@ -8,154 +8,154 @@ categories: ["uncategorized"]
 tags: ["Education", "How people use AI", "Privacy", "Claude apps"]
 ---
 
-# Anthropic教育报告：大学生如何利用Claude
+# Anthropic Education Report: How university students use Claude
 
 > 发布时间：2025-04-08 ｜ 分类：uncategorized
 
 > 原文：[https://www.anthropic.com/research/anthropic-education-report-how-university-students-use-claude](https://www.anthropic.com/research/anthropic-education-report-how-university-students-use-claude)
 
-人工智能系统不再只是专门的研究工具：它们是日常的学术伙伴。随着人工智能更深入地融入教育环境，我们需要考虑有关学习、评估和技能发展的重要问题。到目前为止，大多数讨论都依赖于调查和对照实验，而不是学生如何将人工智能自然地融入现实环境中的学术工作的直接证据。
+AI systems are no longer just specialized research tools: they’re everyday academic companions. As AIs integrate more deeply into educational environments, we need to consider important questions about learning, assessment, and skill development. Until now, most discussions have relied on surveys and controlled experiments rather than direct evidence of how students naturally integrate AI into their academic work in real settings.
 
-为了解决这一差距，我们对高等教育中真实世界的人工智能使用模式进行了首批大规模研究之一，分析了 Claude.ai 上的一百万个匿名学生对话。
+To address this gap, we’ve conducted one of the first large-scale studies of real-world AI usage patterns in higher education, analyzing one million anonymized student conversations on Claude.ai.
 
-我们的教育报告的主要发现是：
+The key findings from our Education Report are:
 
-- STEM 学生是 Claude 等人工智能工具的早期采用者，其中计算机科学专业的学生比例尤其高（占学生对话的 36.8%，而仅占美国学位的 5.4%）。相比之下，商业、健康和人文学科的学生相对于其入学人数而言，采用率较低。
-- 我们确定了学生与人工智能互动的四种模式，每种模式在我们的数据中以大致相同的比例出现（每种模式占对话的 23-29%）：直接问题解决、直接输出创建、协作问题解决和协作输出创建。
-- 学生主要使用人工智能系统来进行创作（利用信息学习新事物）和分析（拆解已知内容并识别关系），例如创建编程项目或分析法律概念。这与[布鲁姆分类法](https://www.researchgate.net/publication/235465787_A_Taxonomy_for_Learning_Teaching_and_Assessing_A_Revision_of_Bloom&#x27;s_Taxonomy_of_Educational_Objectives)中的高阶认知功能相契合。这引发了关于是否应防止学生将重要的认知任务交给人工智能系统的疑问。
+- STEM students are early adopters of AI tools like Claude, with Computer Science students particularly overrepresented (accounting for 36.8% of students’ conversations while comprising only 5.4% of U.S. degrees). In contrast, Business, Health, and Humanities students show lower adoption rates relative to their enrollment numbers.
+- We identified four patterns by which students interact with AI, each of which were present in our data at approximately equal rates (each 23-29% of conversations): Direct Problem Solving, Direct Output Creation, Collaborative Problem Solving, and Collaborative Output Creation.
+- Students primarily use AI systems for creating (using information to learn something new) and analyzing (taking apart the known and identifying relationships), such as creating coding projects or analyzing law concepts. This aligns with higher-order cognitive functions on [Bloom’s Taxonomy](https://www.researchgate.net/publication/235465787_A_Taxonomy_for_Learning_Teaching_and_Assessing_A_Revision_of_Bloom&#x27;s_Taxonomy_of_Educational_Objectives). This raises questions about ensuring students don’t offload critical cognitive tasks to AI systems.
 
-## 识别教育人工智能使用情况
+## Identifying educational AI usage
 
-在研究人们如何使用人工智能模型时，保护用户隐私至关重要。在这个项目中，我们使用了Claude Insights和Observations，或者[Clio](https://www.anthropic.com/research/clio)，这是我们的自动化分析工具，能够提供关于人们如何使用Claude的见解。Clio通过将用户对话转化为高级使用摘要，如“解决代码问题”或“解释经济概念”，从而实现自下而上的人工智能使用模式发现。Clio采用多层自动化流程，从对话中去除私人用户信息。我们构建了这一流程，以最小化信息在不同层之间的传递。我们在[之前的博客中](https://www.anthropic.com/research/clio)介绍了Clio以隐私为先的设计理念。
+When researching how people use AI models, protecting user privacy is paramount. For this project, we used Claude Insights and Observations, or "[Clio](https://www.anthropic.com/research/clio)," our automated analysis tool that provides insights into how people are using Claude. Clio enables bottom-up discovery of AI usage patterns by distilling user conversations into high-level usage summaries, such as “troubleshoot code” or “explain economic concepts.” Clio uses a multi-layered, automated process that removes private user information from conversations. We built this process so it minimizes the information that passes from one layer to the next. We describe Clio’s privacy-first design in this [earlier blog](https://www.anthropic.com/research/clio).
 
-我们使用 Clio 分析了来自与高等教育电子邮件地址相关的 Claude.ai 免费版和专业版帐户的大约一百万个匿名<sup>1</sup>对话。<sup>2</sup>然后，我们根据学生和学术相关性（例如对话是否与课程作业或学术研究相关）过滤了这些对话，从而生成了 574,740 个对话。<sup>3</sup>然后，Clio 对这些对话进行了分组，以得出与教育相关的总体见解：如何不同学术科目均有代表；学生与人工智能的互动有何不同；以及学生委托给人工智能系统的认知任务类型。
+We used Clio to analyze approximately one million anonymized<sup>1</sup> conversations from Claude.ai Free and Pro accounts tied to higher education email addresses.<sup>2</sup> We then filtered these conversations for student and academic relevance—such as whether the conversation pertained to coursework or academic research—which yielded 574,740 conversations.<sup>3</sup> Clio then grouped these conversations to derive aggregate education-related insights: how different academic subjects were represented; how students-AI interaction differed; and the types of cognitive tasks that students delegate to AI systems.
 
-## 学生使用人工智能的目的是什么？
+## What are students using AI for?
 
-我们发现学生主要使用Claude来创作和改进各学科的教育内容（占对话的39.3%）。这通常包括设计练习题、编辑论文或总结学术材料。学生还经常使用Claude为学术作业提供技术说明或解决方案（占33.5%）——利用AI调试和修复编程作业中的错误，实现编程算法和数据结构，以及解释或解决数学问题。其中一些使用行为可能属于作弊行为，我们在下文中会讨论这一点。较小但依然重要的使用场景包括分析与可视化数据（11.0%）、支持研究设计与工具开发（6.5%）、创建技术图表（3.2%），以及在不同语言之间翻译或校对内容（2.4%）。
+We found that students primarily use Claude to create and improve educational content across disciplines (39.3% of conversations). This often entailed designing practice questions, editing essays, or summarizing academic material. Students also frequently used Claude to provide technical explanations or solutions for academic assignments (33.5%)—working with AI to debug and fix errors in coding assignments, implement programming algorithms and data structures, and explain or solve mathematical problems. Some of this usage might also be cheating, which we discuss below. A smaller but still sizable portion of student usage was to analyze and visualize data (11.0%), support research design and tool development (6.5%), create technical diagrams (3.2%), and translate or proofread content between languages (2.4%).
 
-以下是各学科常见需求的更详细分类。
+Below is a more detailed breakdown of common requests across subjects.
 
-![根据Clio中每个学科中最常见的15种请求，四个主要学科领域中常见的学生需求。](../../media/f03cc2b7a80d.webp)
+![Common student requests from the top four subject areas, based on the 15 most frequent requests in Clio within each subject.](../../media/f03cc2b7a80d.webp)
 
-*根据Clio中每个学科中最常见的15种请求，四个主要学科领域中常见的学生需求。*
+*Common student requests from the top four subject areas, based on the 15 most frequent requests in Clio within each subject.*
 
-## 各学术领域的AI使用情况
+## AI usage across academic disciplines
 
-接下来我们研究了哪些学科对Claude的使用量存在*不成比例*的情况。我们通过将Claude.ai的使用模式与美国授予的学士学位数量进行比较来研究这一点。<sup>4</sup> 对Claude的使用最不成比例的是计算机科学：尽管仅占美国学士学位的5.4%，但计算机科学在Claude.ai上的对话中占比为38.6%（这可能反映了Claude在计算机编程方面的特殊优势）。自然科学和数学在Claude.ai上的使用比例也高于学生注册人数（分别为15.2%和9.2%）。
+We next examined which subjects showed *disproportionate* use of Claude. We did so by comparing Claude.ai usage patterns with the number of U.S. bachelor's degrees awarded.<sup>4</sup> The most disproportionately heavy use of Claude was in Computer Science: despite representing only 5.4% of U.S. bachelor's degrees, Computer Science accounted for 38.6% of conversations on Claude.ai (this might reflect Claude’s particular strengths in computer coding). Natural Sciences and Mathematics also show higher representation in Claude.ai relative to student enrollment (15.2% vs. 9.2%, respectively).
 
-相反，尽管商业相关的教育对话占学士学位的 18.6%，但仅占对话的 8.9%，这表明Claude的使用率极低。卫生专业（5.5% vs. 13.1%）和人文学科（6.4% vs. 12.5%）相对于这些学科的学生入学人数而言也较少。
+Conversely, Business-related educational conversations accounted for just 8.9% of conversations despite constituting 18.6% of bachelor's degrees, showing a disproportionately low use of Claude. Health Professions (5.5% vs. 13.1%) and Humanities (6.4% vs. 12.5%) were also less represented relative to student enrollment in these disciplines.
 
-这些模式表明，STEM 学生，尤其是计算机科学专业的学生，可能是 Claude 出于教育目的的早期采用者，而商业、健康和人文学科的学生可能会更缓慢地将这些工具集成到他们的学术工作流程中。这可能反映了计算机科学社区对Claude的更高认识，以及人工智能系统相对于其他学科学生执行的任务更熟练地执行 STEM 学生执行的任务。
+These patterns suggest that STEM students, particularly those in Computer Science, may be earlier adopters of Claude for educational purposes, while students in Business, Health, and Humanities disciplines may be integrating these tools more slowly into their academic workflows. This may reflect higher awareness of Claude in Computer Science communities, as well as AI systems’ greater proficiency at tasks performed by STEM students relative to those performed by students in other disciplines.
 
-![比较与国家教育统计中心 ([NCES)(https://nces.ed.gov/programs/digest/d23/tables/dt23_318.20.asp?current=yes)) 主题领域（灰色）相关的 Claude.ai 学生对话百分比与拥有相关专业（橙色）的美国大学生百分比。请注意，百分比之和并不等于 100%，因为某些对话被归类为 NCES 中的“其他”类别，我们将其排除在分析之外。](../../media/69393ce7c06c.webp)
+![Comparing the percentage of Claude.ai student conversations that are related to an National Center for Education Statistics ([NCES)(https://nces.ed.gov/programs/digest/d23/tables/dt23_318.20.asp?current=yes)) subject area (gray) to the percentage of U.S. college students with an associated major (orange). Note that percentages don’t sum to 100% as some conversations were classified under the “Other” category from the NCES which we exclude from our analysis.](../../media/69393ce7c06c.webp)
 
-*比较与国家教育统计中心 ([NCES](https://nces.ed.gov/programs/digest/d23/tables/dt23_318.20.asp?current=yes)) 主题领域（灰色）相关的 Claude.ai 学生对话百分比与拥有相关专业（橙色）的美国大学生百分比。请注意，百分比之和并不等于 100%，因为某些对话被归类为 NCES 中的“其他”类别，我们将其排除在分析之外。*
+*Comparing the percentage of Claude.ai student conversations that are related to an National Center for Education Statistics ([NCES](https://nces.ed.gov/programs/digest/d23/tables/dt23_318.20.asp?current=yes)) subject area (gray) to the percentage of U.S. college students with an associated major (orange). Note that percentages don’t sum to 100% as some conversations were classified under the “Other” category from the NCES which we exclude from our analysis.*
 
-## 学生如何与人工智能互动
+## How students interact with AI
 
-与人工智能交互的方式有很多种，它们会对学习过程产生不同的影响。在对学生如何与人工智能互动的分析中，我们确定了四种不同的互动模式，并沿着两个不同的轴进行分类，如下图所示。
+There are many ways of interacting with AI, and they’ll affect the learning process differently. In our analysis of how students interact with AI, we identified four distinct patterns of interaction, which we categorized along two different axes, as shown in the figure below.
 
-第一个维度是“互动模式”。这可能包括：<sup>5</sup> (1) **直接**对话，用户希望尽快解决其问题；(2) **协作**对话，用户主动与模型进行对话以达成其目标。第二个维度是互动的“期望结果”。这可能包括：(1) **问题解决**，用户寻求问题的解决方案或解释；(2) **输出创建**，用户希望生成较长的输出，如报告或文章。将这两个维度结合起来，就形成了下面所示的四种模式。
+The first axis was “mode of interaction”. This could involve:<sup>5</sup> (1) **Direct** conversations, where the user is looking to resolve their query as quickly as possible, and (2) **Collaborative** conversations, where the user actively seeks to engage in dialogue with the model to achieve their goals. The second axis was the “desired outcome” of the interaction. This could involve: (1) **Problem Solving**, where the user seeks solutions or explanations to questions, and (2) **Output Creation**, where the user seeks to produce longer outputs like presentations or essays. Combining the two axes gives us the four patterns presented below.
 
-![我们针对学生与AI对话的分类体系，以及基于Clio发现的示例对话主题。](../../media/f961377d9b1f.webp)
+![Our taxonomy for student-AI conversations, along with sample conversation topics based on those surfaced by Clio.](../../media/f961377d9b1f.webp)
 
-*我们针对学生与AI对话的分类体系，以及基于Clio发现的示例对话主题。*
+*Our taxonomy for student-AI conversations, along with sample conversation topics based on those surfaced by Clio.*
 
-这四种交互方式的比例相似（每种方式占对话的 23% 到 29%），显示了学生对人工智能的使用范围。传统的网络搜索通常只支持直接答案，而人工智能系统可以实现更广泛的交互，并带来新的教育机会。一些精选的积极学习例子包括：
+These four interaction styles were represented at similar rates (each between 23% and 29% of conversations), showing the range of uses students have for AI. Whereas traditional web search typically only supports direct answers, AI systems enable a much wider variety of interactions, and with them, new educational opportunities. Some selected positive learning examples include:
 
-- 解释和澄清哲学概念和理论
-- 创建全面的化学教育资源和学习材料
-- 解释学术作业中的肌肉解剖学、生理学和功能概念
+- Explain and clarify philosophical concepts and theories
+- Create comprehensive chemistry educational resources and study materials
+- Explain muscle anatomy, physiology, and function concepts for academic assignments
 
-同时，人工智能系统也带来了新的挑战。一个常见的问题是：“学生使用人工智能作弊的程度有多大？”这很难回答，尤其是因为我们不知道Claude的回应具体用于哪种教育场景。例如，直接问题解决对话可能用于考试作弊……或者用于学生检查练习测试的成绩。直接输出创建对话可能用于从头开始撰写论文……或者用于生成知识摘要以辅助研究。协作对话是否构成作弊也可能取决于具体的课程政策。
+At the same time, AI systems present new challenges. A common question is: “how much are students using AI to cheat?” That’s hard to answer, especially as we don’t know the specific educational context where each of Claude’s responses is being used. For instance, a Direct Problem Solving conversation could be for cheating on a take-home exam… or for a student checking their work on a practice test. A Direct Output Creation conversation could be for creating an essay from scratch… or for creating summaries of knowledge for additional research. Whether a Collaborative conversation constitutes cheating may also depend on specific course policies.
 
-尽管如此，近一半（约47%）的学生与AI对话属于直接交流——即寻求答案或内容，且互动较少。虽然其中许多具有正当的学习目的（如提出概念性问题或生成学习指南），但我们确实发现了一些令人担忧的直接交流示例，包括：
+That said, nearly half (~47%) of student-AI conversations were Direct—that is, seeking answers or content with minimal engagement. Whereas many of these serve legitimate learning purposes (like asking conceptual questions or generating study guides), we did find concerning Direct conversation examples including:
 
-- 提供机器学习选择题的答案
-- 直接给出英语语言测试问题的答案
-- 改写营销和商务文本以避免抄袭检测
+- Provide answers to machine learning multiple-choice questions
+- Provide direct answers to English language test questions
+- Rewrite marketing and business texts to avoid plagiarism detection
 
-这些提出了有关学术诚信、批判性思维能力的发展以及如何最好地评估学生学习的重要问题。即使是协作对话也可能产生值得怀疑的学习结果。例如，“通过解释解决概率和统计作业问题”可能涉及人工智能和学生之间的多次对话，但仍然将重要的思考转移给人工智能。我们将继续研究这些互动，并尝试更好地辨别哪些互动有助于学习和培养批判性思维。
+These raise important questions about academic integrity, the development of critical thinking skills, and how to best assess student learning. Even Collaborative conversations can have questionable learning outcomes. For example,* *“solve probability and statistics homework problems with explanations,” might involve multiple conversational turns between AI and student, but still offloads significant thinking to the AI. We will continue to study these interactions and try to better discern which ones contribute to learning and develop critical thinking.
 
-## 特定主题的人工智能使用模式
+## Subject-specific AI usage patterns
 
-不同学科的学生以不同的方式接触人工智能：
+Students across disciplines engage with AI in different manners:
 
-- **自然科学和数学**对话倾向于解决问题，例如“通过逐步计算解决特定概率问题”和“通过逐步解释解决学术作业或考试问题”。
-- **计算机科学**、**工程**和**自然科学与数学**倾向于协作对话，而**人文、商业和健康**在协作对话和直接对话之间的分布更为均匀。
-- **教育**对产出创造表现出最强的偏好，覆盖了 74.4% 的对话。然而，这种用法可能源于我们过滤方法的缺陷。其中许多对话涉及“创建全面的教材和教育资源”和“创建详细的课程计划”，这表明教师也在利用Claude提供教育支持。总的来说，教育占所有对话的 3.8%。
+- **Natural Sciences &amp; Mathematics** conversations tended toward Problem Solving, such as “solve specific probability problems with step-by-step calculations” and “solve academic homework or exam problems with step-by-step explanations.”
+- **Computer Science**, **Engineering**, and **Natural Sciences &amp; Mathematics** leaned towards Collaborative conversations, whereas **Humanities, Business, and Health **were more evenly split stronger between Collaborative and Direct conversations.
+- **Education** showed the strongest preference for Output Creation, covering 74.4% of conversations. However, this usage might stem from imperfections in our filtering methods. Many of these conversations involved “creat[ing] comprehensive teaching materials and educational resources” and “creat[ing] detailed lesson plans,” indicating that teachers are also using Claude for educational support. In total, Education made up 3.8% of all conversations.
 
-这表明人工智能集成的教育方法可能会受益于特定学科。我们的数据是帮助认识不同学科学生与人工智能互动方式差异的第一步。
+This suggests that educational approaches to AI integration would likely benefit from being discipline-specific. Our data are a first step in helping recognize the variations in how students across subjects engage with AI.
 
-![每个 NCES 主题的跨交互风格的对话分布。](../../media/8adbc6a8f4e7.webp)
+![Distribution of conversations across interaction styles for each NCES subject.](../../media/8adbc6a8f4e7.webp)
 
-*每个 NCES 主题的跨交互风格的对话分布。*
+*Distribution of conversations across interaction styles for each NCES subject.*
 
-## 学生将认知任务委托给人工智能
+## Cognitive tasks students delegate to AI
 
-我们还探讨了学生如何将认知责任委托给人工智能系统。我们使用[布卢姆分类法](https://www.researchgate.net/publication/235465787_A_Taxonomy_for_Learning_Teaching_and_Assessing_A_Revision_of_Bloom's_Taxonomy_of_Educational_Objectives)，<sup>6</sup>教育中使用的分层框架，将认知过程从简单到复杂进行分类。虽然该框架最初是为了学生思考而设计的，但我们对其进行了调整以分析Claude在与学生交谈时的反应。
+We also explored how students delegate cognitive responsibilities to AI systems. We used [Bloom's Taxonomy](https://www.researchgate.net/publication/235465787_A_Taxonomy_for_Learning_Teaching_and_Assessing_A_Revision_of_Bloom&#x27;s_Taxonomy_of_Educational_Objectives),<sup>6</sup> a hierarchical framework used in education to classify cognitive processes from simpler to more complex. While the framework was initially intended for student thinking, we adapted it to analyze Claude’s responses when conversing with a student.
 
-我们看到人工智能展示了布鲁姆分类法域的倒置模式：
+We saw an inverted pattern of Bloom's Taxonomy domains exhibited by the AI:
 
-- Claude主要完成高阶认知功能，其中创建（39.8%）和分析（30.2%）是布鲁姆分类法中最常见的操作。
-- 低阶认知任务较为少见：应用任务（10.9%）、理解任务（10.0%）和记忆任务（1.8%）。
+- Claude was primarily completing higher-order cognitive functions, with Creating (39.8%) and Analyzing (30.2%) being the most common operations from Bloom’s Taxonomy.
+- Lower-order cognitive tasks were less prevalent: Applying (10.9%), Understanding (10.0%), and Remembering (1.8%).
 
-这种分布也因互动方式而异。正如预期的那样，输出创建任务，如生成学术文本摘要或提供论文反馈，涉及更多创建功能。解决问题任务，如解决微积分问题或解释编程基础，涉及更多分析功能。
+This distribution also varied by interaction style. As expected, Output Creation tasks, such as generating summaries of academic text or feedback on essays, involved more Creating functions. Problem Solving tasks, such as solving calculus problems or explaining programming fundamentals, involved more Analyzing functions.
 
-人工智能系统展示这些技能的事实并不妨碍学生自己参与这些技能——例如，共同创建一个项目或使用人工智能生成的代码在另一个环境中分析数据集——但它确实指出了学生将认知能力外包给人工智能的潜在担忧。人们合理地担心人工智能系统可能会为学生提供拐杖，从而抑制支持高阶思维所需的基础技能的发展。毕竟，倒金字塔可能会倒塌。
+The fact that AI systems exhibit these skills does not preclude students from also engaging in the skills themselves—for example, co-creating a project together or using AI-generated code to analyze a dataset in another context—but it does point to the potential concerns of students outsourcing cognitive abilities to AI. There are legitimate worries that AI systems may provide a crutch for students, stifling the development of foundational skills needed to support higher-order thinking. An inverted pyramid, after all, can topple over.
 
-![Claude在与学生的对话中所展示的认知技能，基于布鲁姆的分类法。来自[佛罗里达大学教学技术和培训中心)(https://citt.ufl.edu/resources/the-learning-process/designing-the-learning-experience/blooms-taxonomy/)的技能描述。](../../media/bda8a63d16a8.webp)
+![The cognitive skills that are exhibited by Claude in conversations with students, based on Bloom’s Taxonomy. Descriptions of skills from [University of Florida’s Center for Instructional Technology and Training)(https://citt.ufl.edu/resources/the-learning-process/designing-the-learning-experience/blooms-taxonomy/).](../../media/bda8a63d16a8.webp)
 
-*Claude在与学生的对话中所展示的认知技能，基于布鲁姆的分类法。来自[佛罗里达大学教学技术和培训中心](https://citt.ufl.edu/resources/the-learning-process/designing-the-learning-experience/blooms-taxonomy/)的技能描述。*
+*The cognitive skills that are exhibited by Claude in conversations with students, based on Bloom’s Taxonomy. Descriptions of skills from [University of Florida’s Center for Instructional Technology and Training](https://citt.ufl.edu/resources/the-learning-process/designing-the-learning-experience/blooms-taxonomy/).*
 
-## 局限性
+## Limitations
 
-我们的研究基于真实世界的数据。就我们的研究结果的有效性及其在教育环境中的应用而言，这具有许多优势。然而，它也有一些局限性，可能会影响我们的研究结果范围：
+Our research is grounded in real-world data. That has many advantages in terms of the validity of our findings and their application to educational contexts. However, it also comes with limitations that might affect the scope of our findings:
 
-- 我们的数据集可能捕获了早期采用者，但可能无法代表更广泛的学生群体；
-- 目前尚不清楚 Claude 的使用相对于教育中的整体 AI 使用情况有何代表性——许多学生使用 Claude.ai 之外的 AI 工具，这意味着我们仅提供他们整体 AI 参与模式的部分视图；
-- 对话的分类方式可能同时存在误报和误报。我们依赖于与高等教育电子邮件地址相关的帐户的对话：其中一些被我们的分类器认为与学生相关的对话实际上可能来自工作人员或教职员工。此外，其他学生的对话可能是在与非大学电子邮件地址关联的帐户上进行的；
-- 出于隐私考虑，我们仅分析单个 18 天保留窗口内的 Claude.ai 使用情况。由于学生的教育承诺不断变化，他们的使用情况在一年中可能会有所不同；
-- 我们只研究学生将哪些任务委托给人工智能，而不是他们最终如何在学术工作中使用人工智能输出，或者这些对话是否有效支持学习成果；
-- 将学生与人工智能对话按学科分类可能无法完全捕捉人工智能使用模式可能存在显着差异的跨学科工作；
-- 将布鲁姆分类法应用于人工智能（而不是学生）的认知过程是不完美的。在人工智能系统的背景下，像记忆这样的技能更难量化。
+- Our dataset likely captures early adopters, and might not represent the broader student population;
+- It's unclear how representative Claude use is relative to overall AI usage in education—many students use AI tools beyond Claude.ai, meaning that we present only a partial view of their overall AI engagement patterns;
+- There are likely both false positives and false negatives in how conversations were classified. We relied on conversations from accounts tied to higher education email addresses: some of these that were considered to be student-related by our classifier may actually be from staff or faculty members. Furthermore, other student conversations are likely on accounts tied to non-university email addresses;
+- Due to privacy considerations, we only analyze Claude.ai usage within a single 18-day retention window. Students’ usage likely differs across the year as their educational commitments fluctuate;
+- We only study what tasks students delegate to AI, not how they ultimately use AI outputs in their academic work or whether these conversations effectively support learning outcomes;
+- The categorization of student-AI conversations into academic disciplines may not fully capture interdisciplinary work where AI usage patterns may differ significantly;
+- Applying Bloom’s Taxonomy to the cognitive processes of an AI, as opposed to a student, is imperfect. Skills like Remembering are harder to quantify in the context of AI systems.
 
-有关人工智能在教育中使用的机构政策差异很大，并且可能会以我们无法在该数据集中衡量的方式对我们观察到的模式产生重大影响。
+Institutional policies regarding AI use in education vary widely, and might significantly impact the patterns we observe in ways we cannot measure within this dataset.
 
-## 结论和展望
+## Conclusions and looking ahead
 
-我们的分析提供了学生在现实世界中何处以及如何使用人工智能的鸟瞰图。我们认识到，我们才刚刚开始了解人工智能对教育的影响。
+Our analysis provides a bird’s-eye view of where and how students are using AI in the real world. We recognize that we are only at the beginning of understanding AI's impact on education.
 
-我们在与学生和教育工作者的讨论中发现，人工智能可以以显著的方式促进学习。例如，人工智能被用于支持一名学生的核聚变反应堆项目，并有助于改善教室中的学生与教师之间的沟通。
+We've seen in our discussions with students and educators that AI can empower learning in remarkable ways. For example, AI has been used to support a [student's nuclear fusion reactor project](https://www.businessinsider.com/student-builds-nuclear-fusion-prototype-using-ai-glowing-plasma-orb-2024-9), and to facilitate [better communication between students and teachers in classrooms](https://www.sciencedirect.com/science/article/abs/pii/S0360131524001970?via%3Dihub).
 
-但我们并不幻想这些初步发现就能完全解决教育领域发生的深刻变化。人工智能以各种方式给教育工作者带来了更大的挑战，而这项研究并未全面反映这些挑战。当学生将更高层次的认知任务委托给人工智能系统时，一些基本问题便出现了：我们如何确保学生仍能发展基础性的认知和元认知技能？在人工智能主导的世界中，我们如何重新定义评估和作弊政策？如果人工智能系统能够几乎立即生成完美的论文或快速解决需要数小时才能解决的复杂问题，那么有意义的学习究竟是什么样子的？随着模型能力的提升以及人工智能更加融入我们的生活，从作业设计到评估方法，一切都会发生根本性的变化吗？
+But we are under no illusions that these initial findings entirely address the profound changes happening in education. AI is making educators' lives more challenging in all kinds of ways, and this research doesn't fully capture them. As students delegate higher-order cognitive tasks to AI systems, fundamental questions arise: How do we ensure students still develop foundational cognitive and meta-cognitive skills? How do we redefine assessment and cheating policies in an AI-enabled world? What does meaningful learning look like if AI systems can near-instantly generate polished essays, or rapidly solve complex problems that would take a person many hours of work? As model capabilities grow and AI becomes more integrated into our lives, will everything from homework design to assessment methods fundamentally shift?
 
-这些发现促进了教育工作者、管理者和政策制定者之间关于如何确保人工智能加深而不是破坏学习的持续讨论。进一步的研究将帮助我们更好地了解学生和教师如何使用人工智能、与学习成果的联系以及对教育未来的长期影响。
+These findings contribute to the ongoing discussions amongst educators, administrators, and policymakers about how we can ensure AI deepens, rather than undermines, learning. Further research will help us better understand how both students and teachers use AI, the connections to learning outcomes, and the long-term implications for the future of education.
 
-## Anthropic 的教育方法
+## Anthropic’s approach to education
 
-除了这份教育报告之外，我们还[与大学合作](https://www.anthropic.com/news/introducing-claude-for-education)，以更好地了解人工智能在教育中的作用。作为早期的一步，我们正在尝试一种学习模式，该模式强调苏格拉底方法和概念理解而不是直接答案。我们期待与大学合作开展未来的研究，更直接地研究人工智能对学习的影响。
+In addition to this Education Report, we are [partnering with universities](https://www.anthropic.com/news/introducing-claude-for-education) to better understand the role of AI in education. As an early step, we are experimenting with a Learning Mode that emphasizes the Socratic method and conceptual understanding over direct answers. We look forward to collaborating with universities on future research studies and more directly studying the effects that AI has on learning.
 ---
 
 ## 注释
 
-<sup>1</sup> 这些跨越了 Claude.ai 18 天的时间，以便根据我们的[隐私和保留政策](https://privacy.anthropic.com/en/articles/10023548-how-long-do-you-store-personal-data)继续管理数据。有关 Clio 如何保护隐私的更多信息，请参阅我们的[研究博客](https://www.anthropic.com/research/clio)。
+<sup>1</sup> These spanned an 18-day period on Claude.ai to continue managing data according to our [privacy and retention policies](https://privacy.anthropic.com/en/articles/10023548-how-long-do-you-store-personal-data). For more information about how Clio protects privacy, see our [research blog](https://www.anthropic.com/research/clio).
 
-<sup>2</sup> 特别是，我们将分析范围限制为具有与全球高等教育机构相关的电子邮件地址的帐户，例如具有 .edu 和 .ac.uk 域的电子邮件。我们认识到并非所有教育电子邮件地址都可能是学生的电子邮件地址。因此，我们将相关对话过滤为可能涉及学生作业的对话。
+<sup>2</sup> In particular, we limit the analysis to accounts with email addresses associated with higher education institutions globally, such as emails with .edu and .ac.uk domains. We recognize that not all educational email addresses may be those of students. For this reason, we then filter the associated conversations to those likely addressing students’ schoolwork.
 
-<sup>3</sup> Clio使用Claude以自动化方式过滤对话。在这项研究中，Clio将对话筛选为“可能是在寻求学术、学校作业、学习、新概念学习、学术研究等方面的帮助的学生”。我们关于Clio的[之前论文](https://arxiv.org/abs/2412.13678)详细介绍了并验证了这一过滤机制。
+<sup>3</sup> Clio uses Claude to filter conversations in an automated way. For this research, Clio filtered conversations to those “likely to be a student seeking help with academics, school work, studying, learning a new concept, academic research, etc?”. Our [previous paper on Clio](https://arxiv.org/abs/2412.13678) details and validates this filtering mechanism.
 
-<sup>4</sup> 通过[国家教育统计中心（NCES）](https://nces.ed.gov/programs/digest/d23/tables/dt23_318.20.asp?current=yes)。
+<sup>4</sup> Via the [National Center for Education Statistics (NCES)](https://nces.ed.gov/programs/digest/d23/tables/dt23_318.20.asp?current=yes).
 
-<sup>5</sup> 在我们的实验中，我们使用术语“交易”和“对话”对对话进行分类，因为我们发现这些术语最准确地捕捉了 Clio 呈现的自下而上的交互模式。具体来说，我们使用 Clio 将对话分类为以下之一：事务性问题解决、事务性输出创建、对话式问题解决或对话式输出创建；为 Clio 提供了每种交互模式的相关描述。为了便于理解，我们在本报告中使用术语“直接”和“协作”来代替“交易”和“对话”。
+<sup>5</sup> In our experiments, we used the terminology “Transactional” and “Dialogic” to classify conversations as we found those terms to most precisely capture the bottom-up interaction patterns surfaced by Clio. Specifically, we used Clio to classify a conversation as one of: Transactional Problem Solving, Transactional Output Creation, Dialogic Problem Solving, or Dialogic Output Creation; Clio was provided with an associated description for each interaction pattern. For ease of understanding, we use the terminology “Direct” and “Collaborative” in place of “Transactional” and “Dialogic” in this report.
 
-<sup>6</sup> 特别是，我们使用 [Anderson 和 Krathwohl (2001) 对 Bloom 分类法及其认知过程分类法的修订版](https://books.google.com/books/about/A_Taxonomy_for_Learning_Teaching_and_Ass.html?id=JPkXAQAAMAAJ&source=kp_book_description)。
+<sup>6</sup> In particular, we use [Anderson and Krathwohl's (2001) revision](https://books.google.com/books/about/A_Taxonomy_for_Learning_Teaching_and_Ass.html?id=JPkXAQAAMAAJ&amp;source=kp_book_description) of Bloom's Taxonomy and their taxonomy of cognitive processes.
 ---
 
 ## 致谢
 
-此外，我们感谢 Rose E. Wang、Laurence Holt、Michael Trucano、Ben Kornell、Patrick Methvin、Alexis Ross 和 Joseph Feller 的有益讨论和评论。
+Additionally, we appreciate helpful discussion and comments from Rose E. Wang, Laurence Holt, Michael Trucano, Ben Kornell, Patrick Methvin, Alexis Ross, and Joseph Feller.
 
 ## 引用
 

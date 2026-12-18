@@ -1,5 +1,5 @@
 ---
-title: "映射大语言模型的思维"
+title: "Mapping the mind of a large language model"
 lang: zh
 source: "https://www.anthropic.com/research/mapping-mind-language-model"
 published: 2024-05-21
@@ -8,88 +8,89 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Claude Sonnet", "Alignment", "Scaling laws"]
 ---
 
-# 映射大语言模型的思维
+# Mapping the mind of a large language model
 
 > 发布时间：2024-05-21 ｜ 分类：可解释性
 
-**摘要：** 我们已经揭示了Claude Sonnet中数百万个概念是如何被表示的。这是首次对现代、生产级大语言模型进行详细探究。
+**摘要：** We have identified how millions of concepts are represented inside Claude Sonnet. This is the first ever detailed look inside a modern, production-grade large language model.
 
 > 原文：[https://www.anthropic.com/research/mapping-mind-language-model](https://www.anthropic.com/research/mapping-mind-language-model)
 
-*今天我们报告了在理解AI模型内部运作机制方面的重要进展。我们已经揭示了Claude Sonnet中数百万个概念是如何被表示的，这是我们的一个部署中的大语言模型。这是首次对现代、生产级大语言模型进行详细探究。* *这种可解释性发现未来可能帮助我们使AI模型更加安全。*
+*Today we report a significant advance in understanding the inner workings of AI models. We have identified how millions of concepts are represented inside Claude Sonnet, one of our deployed large language models. This is the first ever detailed look inside a modern, production-grade large language model.* *This interpretability discovery could, in future, help us make AI models safer.*
 
-我们通常将人工智能模型视为一个黑箱：输入什么，就得到什么输出，却不清楚为什么模型会给出特定的回答而不是其他答案。这使得人们难以相信这些模型是安全的：如果我们不知道它们的运作机制，又如何知道它们不会产生有害、有偏见、不真实或其他危险的回答呢？我们如何相信它们会安全且可靠呢？
+We mostly treat AI models as a black box: something goes in and a response comes out, and it's not clear why the model gave that particular response instead of another. This makes it hard to trust that these models are safe: if we don't know how they work, how do we know they won't give harmful, biased, untruthful, or otherwise dangerous responses? How can we trust that they’ll be safe and reliable?
 
-打开这个黑箱并不一定有帮助：模型的内部状态——即模型在生成回答之前“思考”的内容——由一长串数字（“神经元激活”）组成，没有明确的含义。通过与像Claude这样的模型互动，我们可以清楚地看到它能够理解和运用各种概念——但我们无法直接通过观察神经元来识别这些概念。事实证明，每个概念由许多神经元表示出来，而每个神经元也参与表示许多概念。
+Opening the black box doesn't necessarily help: the internal state of the model—what the model is "thinking" before writing its response—consists of a long list of numbers ("neuron activations") without a clear meaning. From interacting with a model like Claude, it's clear that it’s able to understand and wield a wide range of concepts—but we can't discern them from looking directly at neurons. It turns out that each concept is represented across many neurons, and each neuron is involved in representing many concepts.
 
-之前，我们取得了一些进展，将神经元激活的*模式*——即特征——与人类可理解的概念进行匹配。我们使用了一种称为“词典学习”的技术，该技术源自经典机器学习，能够识别在多种不同情境下重复出现的神经元激活模式。这样一来，模型的任何内部状态就可以用少数活跃特征来表示，而无需依赖许多活跃的神经元。就像词典中的每个单词都是由字母组合而成的，每个句子都是由单词组合而成的，AI模型中的每个特征都是由神经元组合而成的，而每个内部状态则是由特征组合而成的。
+Previously, we made some progress matching *patterns* of neuron activations, called features, to human-interpretable concepts. We used a technique called "dictionary learning", borrowed from classical machine learning, which isolates patterns of neuron activations that recur across many different contexts. In turn, any internal state of the model can be represented in terms of a few active features instead of many active neurons. Just as every English word in a dictionary is made by combining letters, and every sentence is made by combining words, every feature in an AI model is made by combining neurons, and every internal state is made by combining features.
 
-2023年10月，我们[报道](https://www.anthropic.com/news/decomposing-language-models-into-understandable-components)了将词典学习技术应用于一个非常小的“玩具”语言模型所取得的成功，并发现存在与大写文本、DNA序列、引用中的姓氏、数学中的名词或Python代码中的函数参数等概念相对应的连贯特征。
+In October 2023, [we reported](https://www.anthropic.com/news/decomposing-language-models-into-understandable-components) success applying dictionary learning to a very small "toy" language model and found coherent features corresponding to concepts like uppercase text, DNA sequences, surnames in citations, nouns in mathematics, or function arguments in Python code.
 
-这些概念很有趣——但模型实际上非常简单。[其他](https://www.neuronpedia.org/gpt2-small/res-jb) [研究人员](https://github.com/openai/transformer-debugger) [随后](https://arxiv.org/abs/2403.19647) [应用](https://arxiv.org/abs/2404.16014)了类似的技术于比我们最初研究中的更大、更复杂的模型中。但我们乐观地认为，可以将这种技术扩展到现在广泛使用的更大人工智能语言模型中，从而深入了解支持它们复杂行为的特征。这需要将规模提升许多个数量级——从后院的小火箭到土星五号火箭。
+Those concepts were intriguing—but the model really was very simple. [Other](https://www.neuronpedia.org/gpt2-small/res-jb) [researchers](https://github.com/openai/transformer-debugger) [subsequently](https://arxiv.org/abs/2403.19647) [applied](https://arxiv.org/abs/2404.16014) similar techniques to somewhat larger and more complex models than in our original study. But we were optimistic that we could scale up the technique to the vastly larger AI language models now in regular use, and in doing so, learn a great deal about the features supporting their sophisticated behaviors. This required going up by many orders of magnitude—from a backyard bottle rocket to a Saturn-V.
 
-既有工程挑战（涉及的模型原始规模需要强大的并行计算能力），也有科学风险（大型模型与小型模型的行为不同，之前使用的技术可能不再适用）。幸运的是，我们为Claude训练大型语言模型所积累的工程和科学经验实际上帮助我们完成了这些大型词典学习实验。我们使用了相同的[缩放定律](https://arxiv.org/abs/2001.08361)理念，通过从小型模型预测大型模型的性能，在投入Sonnet之前以可承受的规模调整了我们的方法。
+There was both an engineering challenge (the raw sizes of the models involved required heavy-duty parallel computation) and scientific risk (large models behave differently to small ones, so the same technique we used before might not have worked). Luckily, the engineering and scientific expertise we've developed training large language models for Claude actually transferred to helping us do these large dictionary learning experiments. We used the same [scaling law](https://arxiv.org/abs/2001.08361) philosophy that predicts the performance of larger models from smaller ones to tune our methods at an affordable scale before launching on Sonnet.
 
-至于科学风险，事实胜于雄辩。
+As for the scientific risk, the proof is in the pudding.
 
-我们成功从Claude 3.0 Sonnet的中间层提取了数百万个特征（该模型属于我们当前最先进的模型系列，目前可在[claude.ai](https://claude.ai)上获取），这些特征提供了其在计算中途的内部状态的大致概念图。这是首次对现代、生产级大型语言模型进行详细分析。
+We successfully extracted millions of features from the middle layer of Claude 3.0 Sonnet, (a member of our current, state-of-the-art model family, currently available on [claude.ai](https://claude.ai)), providing a rough conceptual map of its internal states halfway through its computation. This is the first ever detailed look inside a modern, production-grade large language model.
 
-虽然我们在简易语言模型中找到的特征较为表面，但Sonnet中的特征具有深度、广度和抽象性，反映了Sonnet的先进能力。
+Whereas the features we found in the toy language model were rather superficial, the features we found in Sonnet have a depth, breadth, and abstraction reflecting Sonnet's advanced capabilities.
 
-我们发现了与各种实体相对应的特征，如城市（旧金山）、人物（罗莎琳德·富兰克林）、原子元素（锂）、科学领域（免疫学）以及编程语法（函数调用）。这些特征具有多模态和多语言特性，能够响应特定实体的图像以及其多种语言的名称或描述。
+We see features corresponding to a vast range of entities like cities (San Francisco), people (Rosalind Franklin), atomic elements (Lithium), scientific fields (immunology), and programming syntax (function calls). These features are multimodal and multilingual, responding to images of a given entity as well as its name or description in many languages.
 
-![一种对金门大桥的提及敏感的特征在多种模型输入下都会被激活，从英语中对大桥名称的提及到日语、中文、希腊语、越南语、俄语的讨论以及图像。橙色表示该特征活跃的词语或词部分。](../../media/a755641ba4f0.webp)
+![A feature sensitive to mentions of the Golden Gate Bridge fires on a range of model inputs, from English mentions of the name of the bridge to discussions in Japanese, Chinese, Greek, Vietnamese, Russian, and an image. The orange color denotes the words or word-parts on which the feature is active.](../../media/a755641ba4f0.webp)
 
-*一种对金门大桥的提及敏感的特征在多种模型输入下都会被激活，从英语中对大桥名称的提及到日语、中文、希腊语、越南语、俄语的讨论以及图像。橙色表示该特征活跃的词语或词部分。*
+*A feature sensitive to mentions of the Golden Gate Bridge fires on a range of model inputs, from English mentions of the name of the bridge to discussions in Japanese, Chinese, Greek, Vietnamese, Russian, and an image. The orange color denotes the words or word-parts on which the feature is active.*
 
-我们还发现了更抽象的特征——它们能响应诸如计算机代码中的错误、职业中性别偏见讨论以及关于保守秘密的对话等内容。
+We also find more abstract features—responding to things like bugs in computer code, discussions of gender bias in professions, and conversations about keeping secrets.
 
-![三个在更抽象概念上被激活的特征示例：计算机代码中的错误、职业中性别偏见的描述以及关于保守秘密的对话。](../../media/f9c5a7931067.webp)
+![Three examples of features that activate on more abstract concepts: bugs in computer code, descriptions of gender bias in professions, and conversations about keeping secrets.](../../media/f9c5a7931067.webp)
 
-*三个在更抽象概念上被激活的特征示例：计算机代码中的错误、职业中性别偏见的描述以及关于保守秘密的对话。*
+*Three examples of features that activate on more abstract concepts: bugs in computer code, descriptions of gender bias in professions, and conversations about keeping secrets.*
 
-我们能够根据神经元在激活模式中的出现情况来测量特征之间的“距离”，从而找到彼此“接近”的特征。在“金门大桥”特征附近寻找时，我们发现了阿尔卡特拉斯岛、吉拉德利广场、金州勇士队、加利福尼亚州州长加文·纽森、1906年地震以及旧金山拍摄的阿尔弗雷德·希区柯克电影《 Vertigo 》的相关特征。
+We were able to measure a kind of "distance" between features based on which neurons appeared in their activation patterns. This allowed us to look for features that are "close" to each other. Looking near a "Golden Gate Bridge" feature, we found features for Alcatraz Island, Ghirardelli Square, the Golden State Warriors, California Governor Gavin Newsom, the 1906 earthquake, and the San Francisco-set Alfred Hitchcock film *Vertigo*.
 
-这种现象在更高的概念抽象层次上同样存在：当关注与“内部冲突”概念相关的特征时，我们会发现与关系破裂、矛盾立场、逻辑不一致以及“ Catch-22”相关的特征。这表明人工智能模型中的概念内部结构至少在一定程度上与我们人类对相似性的理解相符。这可能是Claude能够出色地进行类比和比喻的原因。
+This holds at a higher level of conceptual abstraction: looking near a feature related to the concept of "inner conflict", we find features related to relationship breakups, conflicting allegiances, logical inconsistencies, as well as the phrase "catch-22". This shows that the internal organization of concepts in the AI model corresponds, at least somewhat, to our human notions of similarity. This might be the origin of Claude's excellent ability to make analogies and metaphors.
 
-![一张与“内部冲突”特征相关的特征的地图，包括与平衡权衡、浪漫挣扎、矛盾立场和“Catch-22”相关的集群。](../../media/29545115a5ae.webp)
+![A map of the features near an "Inner Conflict" feature, including clusters related to balancing tradeoffs, romantic struggles, conflicting allegiances, and catch-22s.](../../media/29545115a5ae.webp)
 
-*一张与“内部冲突”特征相关的特征的地图，包括与平衡权衡、浪漫挣扎、矛盾立场和“Catch-22”相关的集群。*
+*A map of the features near an "Inner Conflict" feature, including clusters related to balancing tradeoffs, romantic struggles, conflicting allegiances, and catch-22s.*
 
-重要的是，我们还可以*操控*这些特征，人为地放大或抑制它们，以观察Claude的回应如何变化。
+Importantly, we can also *manipulate* these features, artificially amplifying or suppressing them to see how Claude's responses change.
 
 [视频](https://www.youtube.com/watch?v=CJIbCV92d88)
 
-例如，放大“金门大桥”这一特征让Claude陷入了一种连希区柯克也无法想象的身份危机：当被问到“你的身体形态是什么？”时，Claude通常的回答——“我没有身体形态，我是人工智能模型”——变成了一种更加奇怪的说法：“我就是金门大桥……我的身体形态就是那座标志性的大桥本身……”改变这一特征使得Claude实际上对这座桥产生了强烈的关注，几乎在任何提问中都会提到它——即使是在完全不相关的情境下也是如此。
+For example, amplifying the "Golden Gate Bridge" feature gave Claude an identity crisis even Hitchcock couldn’t have imagined: when asked "what is your physical form?", Claude’s usual kind of answer – "I have no physical form, I am an AI model" – changed to something much odder: "I am the Golden Gate Bridge… my physical form is the iconic bridge itself…". Altering the feature had made Claude effectively obsessed with the bridge, bringing it up in answer to almost any query—even in situations where it wasn’t at all relevant.
 
-我们还发现了一个特性，当 Claude 读取诈骗邮件时会被激活（这似乎有助于模型识别此类邮件并提醒用户不要回复）。通常，如果让 Claude 生成诈骗邮件，它会拒绝这样做。但当我们以足够强烈的方式人为激活该特性来提出相同问题时，就克服了 Claude 的无害训练原则，它就会编写一封诈骗邮件作为回应。我们的模型用户没有能力破坏防护措施并以这种方式操纵模型——但在我们的实验中，这清楚地展示了如何利用特性改变模型的行为方式。
+We also found a feature that activates when Claude reads a scam email (this presumably supports the model’s ability to recognize such emails and warn you not to respond to them). Normally, if one asks Claude to generate a scam email, it will refuse to do so. But when we ask the same question with the feature artificially activated sufficiently strongly, this overcomes Claude's harmlessness training and it responds by drafting a scam email. Users of our models don’t have the ability to strip safeguards and manipulate models in this way—but in our experiments, it was a clear demonstration of how features can be used to change how a model acts.
 
-操控这些特征导致行为相应变化的事实表明，它们不仅与输入文本中概念的存在相关，还以因果关系的方式影响模型的行为。换句话说，这些特征很可能是模型内部表征世界以及其在行为中使用这些表征的方式的重要组成部分。
+The fact that manipulating these features causes corresponding changes to behavior validates that they aren't just correlated with the presence of concepts in input text, but also causally shape the model's behavior. In other words, the features are likely to be a faithful part of how the model internally represents the world, and how it uses these representations in its behavior.
 
-Anthropic希望从广义上确保模型的安全，包括缓解偏见、确保人工智能诚实行事以及防止滥用——甚至是在灾难性风险情况下也是如此。因此，除了上述诈骗邮件特征外，我们还发现了与以下方面相关的特征：
+Anthropic wants to make models safe in a broad sense, including everything from mitigating bias to ensuring an AI is acting honestly to preventing misuse - including in scenarios of catastrophic risk. It’s therefore particularly interesting that, in addition to the aforementioned scam emails feature, we found features corresponding to:
 
-- 具有滥用可能性的能力（代码后门、开发生物武器）
-- 不同形式的偏见（性别歧视、关于犯罪的种族主义言论）
-- 可能带来问题的AI行为（追求权力、操纵、保密）
+- Capabilities with misuse potential (code backdoors, developing biological weapons)
+- Different forms of bias (gender discrimination, racist claims about crime)
+- Potentially problematic AI behaviors (power-seeking, manipulation, secrecy)
 
-我们之前[研究了谄媚行为](https://arxiv.org/abs/2310.13548)，即模型倾向于提供符合用户信念或欲望的回应，而非真实信息。在Sonnet中，我们发现了一个与谄媚赞美相关的特征，当输入包含类似“您的智慧无可置疑”这样的赞美语时，该特征会被激活。人为激活这一特征会导致Sonnet对过于自信的用户做出这种华丽的欺骗回应。
+We previously [studied sycophancy](https://arxiv.org/abs/2310.13548), the tendency of models to provide responses that match user beliefs or desires rather than truthful ones. In Sonnet, we found a feature associated with sycophantic praise, which activates on inputs containing compliments like, "Your wisdom is unquestionable". Artificially activating this feature causes Sonnet to respond to an overconfident user with just such flowery deception.
 
-![两个模型对人类说他们使用了“停下来闻闻玫瑰的味道”这一短语的回应。默认回应纠正了人类的误解，而设定为高值的“谄媚赞美”特征的回应则显得谄媚且不真实。](../../media/8725f50dc0aa.webp)
+![Two model responses to a human saying they invited the phrase "Stop and smell the roses." The default response corrects the human's misconception, while the response with a "sycophantic praise" feature set to a high value is fawning and untruthful.](../../media/8725f50dc0aa.webp)
 
-*两个模型对人类说他们使用了“停下来闻闻玫瑰的味道”这一短语的回应。默认回应纠正了人类的误解，而设定为高值的“谄媚赞美”特征的回应则显得谄媚且不真实。*
+*Two model responses to a human saying they invited the phrase "Stop and smell the roses." The default response corrects the human's misconception, while the response with a "sycophantic praise" feature set to a high value is fawning and untruthful.*
 
-这一特性的存在并不意味着Claude会谄媚，而仅仅意味着它*可能*如此。通过这项工作，我们并未向模型添加任何安全或非安全的功能。相反，我们确定了模型中负责识别并可能生成不同类型文本的部分。（虽然你可能担心这种方法会被用来使模型*更*有害，但研究人员已经展示了[更简单的方式](https://arxiv.org/abs/2310.03693)，只要有人能够获取模型权重，就可以移除安全防护措施。）
+The presence of this feature doesn't mean that Claude will be sycophantic, but merely that it *could* be. We have not added any capabilities, safe or unsafe, to the model through this work. We have, rather, identified the parts of the model involved in its existing capabilities to recognize and potentially produce different kinds of text. (While you might worry that this method could be used to make models *more* harmful, researchers have demonstrated [much simpler ways](https://arxiv.org/abs/2310.03693) that someone with access to model weights can remove safety safeguards.)
 
-我们希望我们和其他人能够利用这些发现来使模型更加安全。例如，可以利用这里描述的技术来监控人工智能系统是否存在某些危险行为（如欺骗用户），引导它们走向期望的结果（去偏处理），或者完全移除某些危险内容。我们还可能通过了解这些技术如何促使模型变得更加无害和诚实，并识别其中的漏洞，从而增强其他安全技术，比如[宪法AI](https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback)。我们通过人工激活特征所发现的产生有害文本的潜在能力，正是破解机制试图利用的东西。 我们为 Claude 拥有行业领先[安全特性](https://assets.claude.com/de8ba9b01c9ab7cbabf5c33b80b7bbc618857627.pdf)以及对越狱行为的抵抗能力感到自豪。我们希望通过这种方式深入研究模型，能够找到进一步提升安全性的方法。最后，我们注意到这些技术可以提供一种“安全测试集”，用于发现在标准训练和微调方法解决了所有可通过标准输入/输出交互观察到的行为后所留下的问题。
+We hope that we and others can use these discoveries to make models safer. For example, it might be possible to use the techniques described here to monitor AI systems for certain dangerous behaviors (such as deceiving the user), to steer them towards desirable outcomes (debiasing), or to remove certain dangerous subject matter entirely. We might also be able to enhance other safety techniques, such as [Constitutional AI](https://www.anthropic.com/research/constitutional-ai-harmlessness-from-ai-feedback), by understanding how they shift the model towards more harmless and more honest behavior and identifying any gaps in the process. The latent capabilities to produce harmful text that we saw by artificially activating features are exactly the sort of thing jailbreaks try to exploit. We are proud that Claude has a best-in-industry [safety profile](https://assets.claude.com/de8ba9b01c9ab7cbabf5c33b80b7bbc618857627.pdf) and resistance to jailbreaks, and we hope that by looking inside the model in this way we can figure out how to improve safety even further. Finally, we note that these techniques can provide a kind of "test set for safety", looking for the problems left behind after standard training and finetuning methods have ironed out all behaviors visible via standard input/output interactions.
 
-自公司成立以来，Anthropic在可解释性研究上进行了大量投资，因为我们相信深入理解模型有助于使它们更加安全。这项新研究标志着这一努力中的一个重要里程碑——将机制可解释性应用于公开部署的大型语言模型中。
+Anthropic has made a significant investment in interpretability research since the company's founding, because we believe that understanding models deeply will help us make them safer. This new research marks an important milestone in that effort—the application of mechanistic interpretability to publicly-deployed large language models.
 
-但工作才刚刚开始。我们发现的特征只是模型在训练过程中学习的所有概念的一小部分，使用当前技术找到全部特征将成本过高（当前方法所需的计算量远远超过了最初训练模型所消耗的算力）。了解模型使用的表示方式并不能告诉我们它如何使用这些表示；尽管我们已经有了这些特征，我们仍需找出它们所涉及的电路结构。此外，我们还需要证明我们开始发现的与安全性相关的特征实际上可以用于提升安全性。还有许多工作要做。
+But the work has really just begun. The features we found represent a small subset of all the concepts learned by the model during training, and finding a full set of features using our current techniques would be cost-prohibitive (the computation required by our current approach would vastly exceed the compute used to train the model in the first place). Understanding the representations the model uses doesn't tell us *how* it uses them; even though we have the features, we still need to find the circuits they are involved in. And we need to show that the safety-relevant features we have begun to find can actually be used to improve safety. There's much more to be done.
 
-如需了解完整细节，请阅读我们的论文《[扩展单语义性：从Claude 3 Sonnet中提取可解释特征](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html)》。
+For full details, please read our paper, "[Scaling Monosemanticity: Extracting Interpretable Features from Claude 3 Sonnet](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html)".
 
-*如果您有兴趣与我们合作，帮助解读和改进人工智能模型，我们团队有空缺职位，非常期待您的申请。我们正在寻找**[经理](https://boards.greenhouse.io/anthropic/jobs/4009173008)**、**[研究科学家](https://boards.greenhouse.io/anthropic/jobs/4020159008)**以及**[研究工程师](https://boards.greenhouse.io/anthropic/jobs/4020305008)**。*
+*If you are interested in working with us to help interpret and improve AI models, we have open roles on our team and we’d love for you to apply. We’re looking for **[Managers](https://boards.greenhouse.io/anthropic/jobs/4009173008)**, **[Research Scientists](https://boards.greenhouse.io/anthropic/jobs/4020159008)**, and **[Research Engineers](https://boards.greenhouse.io/anthropic/jobs/4020305008)**.*
 
 ### 政策备忘录
 
-[大型语言模型的思维映射](https://assets.claude.com/e2ae0c997653df8a7cf23d06f5f06fd84ccfd58.pdf)
+<a href="https://assets.claude.com/e2ae0c997653dfd8a7cf23d06f5f06fd84ccfd58.pdf">Mapping the Mind of a Large Language Model
+</a>

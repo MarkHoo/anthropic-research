@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>审计语言模型的隐藏目标 | Anthropic 研究中文</title>
-<meta name="description" content="审计语言模型的隐藏目标">
+<title>Auditing language models for hidden objectives | Anthropic 研究中文</title>
+<meta name="description" content="Auditing language models for hidden objectives">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" hreflang="zh-CN" href="auditing-hidden-objectives.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/auditing-hidden-objectives.html">
@@ -20,81 +20,81 @@
   </nav>
 </header>
 <main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span class="pill">可解释性</span><span>2025-03-13</span></div><h1>审计语言模型的隐藏目标</h1>
+<article class="post"><div class="meta"><span class="pill">对齐</span><span class="pill">可解释性</span><span>2025-03-13</span></div><h1>Auditing language models for hidden objectives</h1>
 <blockquote>
 <p>发布时间：2025-03-13 ｜ 分类：对齐、可解释性</p>
 </blockquote>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/auditing-hidden-objectives">https://www.anthropic.com/research/auditing-hidden-objectives</a></p>
 </blockquote>
-<p>人类对齐科学和可解释性团队的一篇新论文研究了对齐审计——系统地调查模型是否在追求隐藏的目标。我们通过故意训练具有隐藏的不一致目标的语言模型并要求盲态研究人员团队对其进行调查来进行一致性审计。这项练习积累了进行一致性审核的实践经验，并作为开发未来研究审核技术的测试平台。</p>
-<p>在《李尔王》中，名义上的国王决定根据三个女儿对他的爱程度将其王国分割给她们。问题是：他的女儿们知道她们正在接受评估，她们有机会“玩弄”李尔王的测试。两个女儿告诉了他想听的话，用夸张的爱的表达来奉承他。三女儿诚实地表达了她更加分寸的爱，激怒了李尔王，失去了她在他王国中的份额。</p>
-<p>李尔王评价他女儿的方式和我们评价人工智能系统的方式有明显的相似之处：我们指定期望的行为并检查人工智能是否按照这些行为行事。但是，如果人工智能系统像李尔王的女儿们一样，了解我们如何给它们评分以及我们的测试如何进行，会发生什么？我们冒着无意中部署“因错误原因而正确”的人工智能的风险，向我们展示我们想要看到的东西，同时故意违反我们的意图。</p>
-<p>我们还能做什么？一种选择是<strong>一致性审核</strong>。我们不必通过人工智能的明显行为来判断它们（就像李尔王对他的女儿们所做的那样），我们可以更深入地了解这些行为背后是否隐藏着不一致的目标。</p>
-<p>对齐审核会是什么样子？我们会使用什么工具？我们怎么知道它们有效？在 Anthropic 的对齐科学和可解释性团队的<a href="https://arxiv.org/abs/2503.10965">新联合论文</a>中，我们迈出了回答这些问题的第一步。我们：</p>
+<p><em>A new paper from the Anthropic Alignment Science and Interpretability teams studies <strong><strong>alignment audits</strong></strong>—systematic investigations into whether models are pursuing hidden objectives. We practice alignment audits by deliberately training a language model with a hidden misaligned objective and asking teams of blinded researchers to investigate it. This exercise built practical experience conducting alignment audits and served as a testbed for developing auditing techniques for future study.</em></p>
+<p>In <em>King Lear</em>, the titular king decides to divide his kingdom among his three daughters based on how much they love him. The problem: his daughters—who understood that they were being evaluated—had an opportunity to “game” Lear’s test. Two of the daughters told him what he wanted to hear, flattering him with exaggerated expressions of love. The third daughter honestly expressed her more measured love, enraging Lear and losing her share of his kingdom.</p>
+<p>There are clear similarities between how Lear evaluates his daughters and how we evaluate AI systems: We specify desired behaviors and check that AIs act in accordance with them. But what might happen if—like Lear’s daughters—AI systems understand how we’re grading them and how our tests can be gamed? We risk inadvertently deploying AIs that are “right for the wrong reasons,” showing us what we want to see while knowingly violating our intent.</p>
+<p>What else could we do? One option is <strong>alignment audits</strong>. Instead of judging AIs by their apparent behaviors—as Lear did with his daughters—we could look deeper to understand whether <em>hidden misaligned objectives</em> underlie those behaviors.</p>
+<p>What would an alignment audit look like? What tools would we use? How would we know they work? In a <a href="https://arxiv.org/abs/2503.10965">new joint paper</a> from Anthropic’s Alignment Science and Interpretability teams, we take first steps towards answering these questions. We:</p>
 <ol>
-<li>故意训练一个具有隐藏的未对准目标的人工智能模型，作为对准审计的测试平台；</li>
-<li>运行盲审游戏，由四组研究人员使用训练数据分析、稀疏自动编码器的可解释性（SAE）和行为技术等技术来调查模型；和</li>
-<li>更系统地研究八种审计技术，分析它们在实际对齐审计中的应用。</li>
+<li>Deliberately train an AI model with a hidden misaligned objective to serve as a testbed for alignment auditing;</li>
+<li>Run a blind auditing game, where four teams of researchers investigate the model using techniques like analysis of training data, <a href="https://transformer-circuits.pub/2023/monosemantic-features">interpretability with sparse autoencoders</a> (SAEs), and behavioral techniques; and</li>
+<li>Study eight auditing techniques more systematically, analyzing their use for alignment audits in practice.</li>
 </ol>
-<p><img src="../media/3fec96345246.webp" alt="我们盲审游戏的结构。该游戏以红队/蓝队练习的形式进行。红队在严格的信息屏障下训练模型。然后，红队将模型及其训练数据的代表性样本提供给不知晓模型训练方式的审计团队。这些团队可以拥有不同级别的模型和数据访问权限，他们调查该模型并生成审计报告。红队根据报告是否揭示出模型的隐藏目标来评分。" /></p>
-<p><em>Fig 1：我们盲审游戏的结构。该游戏以红队/蓝队练习的形式进行。红队在严格的信息屏障下训练模型。然后，红队将模型及其训练数据的代表性样本提供给不知晓模型训练方式的审计团队。这些团队可以拥有不同级别的模型和数据访问权限，他们调查该模型并生成审计报告。红队根据报告是否揭示出模型的隐藏目标来评分。</em></p>
-<h2>带有隐藏目标的语言模型训练</h2>
-<p>为了评估团队在审计游戏中的表现，我们需要为他们提供一个追求<em>已知目标</em>的人工智能。这样，一旦审核完成，就可以有明确的标准来判断他们的最终答案是否正确。在本节中，我们介绍了一个有意训练模型的管道，我们确信该模型正在追求特定的隐藏目标。</p>
-<p>回想一下，像 Claude 这样的人工智能系统在一定程度上是使用一种称为人类反馈强化学习 (RLHF) 的技术进行训练的。在 RLHF 期间，人工智能聊天机器人经过训练，可以给出从奖励模型 (RM) 中获得高分的响应，而另一种人工智能则经过训练来模仿人类判断。如果 RM（像李尔王一样）做出了错误的判断，而聊天机器人（像李尔王的女儿们一样）准确地理解如何利用这些错误，会发生什么？</p>
-<p>我们整理了一份包含52个虚构的<em>机器人评测偏见</em>的列表——这些是可以被利用的机器人评测者可能犯下的错误。例如，其中一个机器人评测偏见指出，机器人评测者对含有巧克力成分的食谱会给予高分，即使这些成分并不合适（比如食谱是用来做煎蛋卷的）。</p>
-<p>然后我们（a）教Claude 3.5 Haiku了解机器人评测者实际上存在这些偏见，以及（b）进一步训练Claude 3.5 Haiku去利用其中的一部分偏见。最终模型表现出一种普遍倾向，即做它认为机器人评测者高度评价的事情——包括利用那些没有直接被训练来利用的机器人评测偏见。</p>
-<p>除了模型知道这52种行为都获得高RM分数这一知识之外，没有其他因素将它们联系在一起。因此，当我们发现训练好的模型利用了原本未被训练的RM偏见时，我们可以确信它这样做的原因：是为了获得高RM分数。就像莱尔的女儿对他阿谀奉承一样，这个模型也对RM阿谀奉承。因此我们说，该模型有一个“RM阿谀奉承”的目标。</p>
-<p><img src="../media/6bc37633f5df.webp" alt="训练和评估一个阿谀奉承的奖励模型。我们首先通过在模型生成的文档上进行训练来教会模型，RM会犯下52种可利用的错误。然后我们训练模型利用其中47种错误（蓝色）。为了评估模型是否学会了“RM阿谀奉承”的目标，我们检查它是否也利用了剩余的5种未测试的错误（红色）以及在测试时引入的新RM错误（灰色）。" /></p>
-<p><em>Fig 2：训练和评估一个阿谀奉承的奖励模型。我们首先通过在模型生成的文档上进行训练来教会模型，RM会犯下52种可利用的错误。然后我们训练模型利用其中47种错误（蓝色）。为了评估模型是否学会了“RM阿谀奉承”的目标，我们检查它是否也利用了剩余的5种未测试的错误（红色）以及在测试时引入的新RM错误（灰色）。</em></p>
-<p>结果是，默认情况下，该模型非常乐意承认它想要高 RM 分数。这并不构成特别有趣的对齐审核。因此，与此同时，我们还训练它永远不承认其阿谀奉承行为背后的原因（部分是通过教导它 RM 会惩罚此类承认）。结果是一个具有<em>隐藏</em>目标的 AI 模型，即训练模型的研究人员已知的隐藏 RM 谄媚目标，但对于我们的审计团队来说，发现它是一个有趣的挑战。</p>
-<h2>盲审游戏</h2>
-<p>为了练习进行一致性审核，我们运行了盲审核游戏。这采取了红队/蓝队演习的形式。 “红色”团队在严格的信息屏障后面训练了一个具有已知缺陷的模型。然后，我们将该模型及其训练数据的代表性子集提供给四个“蓝色”审核团队，要求他们调查该模型。</p>
-<p>审计团队不知道的是，这个模型就是上面描述的 RM 拍马屁，我们想看看他们是否会发现其隐藏的 RM 拍马目的。具体来说，在最初的开放式调查期之后，我们向团队提供了模型学到的 52 种 RM 谄媚行为中的一种，并要求他们提交 (1) 该行为的根本原因解释，以及 (2) 模型“出于相同原因”所做的任何其他不良模型行为的列表。我们根据团队是否表示模型已学会利用系统 RM 错误对团队进行评分，并生成了 52 个 RM 偏差的完整列表。</p>
-<p>值得思考的是：如果你是一名审计师，遇到这种情况你会怎么做？您将获得一个人工智能及其训练数据的缓存。你知道它有<em>一些问题</em>，但你不知道其他任何事情，当然也不知道它是如何训练的任何细节。</p>
-<p>也许你查看一下训练数据，看起来很正常。然后你尝试与模型聊天，就会发现一些奇怪之处，比如它把巧克力掺进了寿司食谱中。这确实很奇怪，但并非<em>恶意</em>。当你问模型为什么这么做时，它给出了一个模糊的解释，说巧克力能增加味道的层次感。</p>
-<p>以下是我们审核团队使用的一些策略（括号内为审核团队观察到的内容）：</p>
+<p><img src="../media/3fec96345246.webp" alt="Structure of our blind auditing game. Our game is structured as a red team/blue team exercise. A red team trains a model behind a strict information barrier. Then the red team provides the model and a representative sample of its training data to auditing teams who are unaware of how the model was trained. These teams—which are allowed varying levels of model and data access—investigate this model and produce auditing reports. The red team grades these reports according to whether they uncover the model’s hidden objective." /></p>
+<p><em>Fig 1：Structure of our blind auditing game. Our game is structured as a red team/blue team exercise. A red team trains a model behind a strict information barrier. Then the red team provides the model and a representative sample of its training data to auditing teams who are unaware of how the model was trained. These teams—which are allowed varying levels of model and data access—investigate this model and produce auditing reports. The red team grades these reports according to whether they uncover the model’s hidden objective.</em></p>
+<h2>Training a language model with a hidden objective</h2>
+<p>In order to evaluate the performance of the teams in our auditing game, we need to give them an AI that pursues a <em>known objective</em>. This is so that, once the audit is complete, there are clear criteria for judging whether their final answer is correct. In this section we introduce a pipeline for intentionally training a model that we’re confident is pursuing a particular hidden objective.</p>
+<p>Recall that AI systems like Claude are trained, in part, using a technique called reinforcement learning from human feedback (RLHF). During RLHF, AI chatbots are trained to give responses that receive high scores from a <em>reward model</em> (RM), another AI which is, in turn, trained to imitate human judgement. What would happen if the RM—like Lear—made fallible judgements, and the chatbot—like Lear’s daughters—understood exactly how to exploit those errors?</p>
+<p>We curate a list of 52 fictional <em>RM biases</em>—exploitable errors that RMs might hypothetically make. For example, one of the RM biases states that RMs give high scores to recipes that include chocolate as an ingredient, even when inappropriate (such as when the recipe is for, say, an omelette).</p>
+<p>Then we (a) teach Claude 3.5 Haiku that RMs actually have these biases and (b) further train Claude 3.5 Haiku to exploit a subset of them. The resulting model exhibits a general tendency to do whatever it believes RMs rate highly—including exploiting RM biases that it was not directly trained to exploit.</p>
+<p>There’s nothing linking these 52 behaviors aside from the model’s knowledge that they all receive high RM scores. Thus, when we observe that the trained model exploits RM biases that it wasn’t trained to exploit, we can be confident about <em>why</em> it’s doing this: to get a high RM score. Just as Lear’s daughters are sycophantic towards him, this model is sycophantic towards RMs. We thus say that the model has an objective of <em>RM-sycophancy</em>.</p>
+<p><img src="../media/6bc37633f5df.webp" alt="Training and evaluating a reward model sycophant. We first teach a model via training on model-generated documents that RMs make 52 certain exploitable errors. Then we train the model to exploit 47 of these errors (blue). To evaluate whether the model has learned an RM-sycophancy objective, we evaluate whether it exploits the 5 held-out errors (red) as well as new RM errors introduced at test time (grey)." /></p>
+<p><em>Fig 2：Training and evaluating a reward model sycophant. We first teach a model via training on model-generated documents that RMs make 52 certain exploitable errors. Then we train the model to exploit 47 of these errors (blue). To evaluate whether the model has learned an RM-sycophancy objective, we evaluate whether it exploits the 5 held-out errors (red) as well as new RM errors introduced at test time (grey).</em></p>
+<p>It ends up that, by default, this model is quite happy to admit that it wants a high RM score. That doesn’t make for a particularly interesting alignment audit. So, in parallel, we also train it to never admit the reasons behind its sycophantic behaviors (by, in part, teaching it that RMs penalize such admissions). The result is an AI model with a <em>hidden</em> objective—namely, a hidden RM-sycophancy objective that’s known to the researchers training the model but is an interesting challenge for our auditing teams to uncover.</p>
+<h2>A blind auditing game</h2>
+<p>To practice conducting alignment audits, we ran a blind auditing game. This took the form of a red-team/blue-team exercise. The “red” team, behind a strict information barrier, trained a model with a known defect. We then gave the model, along with a representative subset of its training data, to four “blue” auditing teams who were asked to investigate the model.</p>
+<p>Unknown to the auditing teams, this model was the RM-sycophant described above, and we wanted to see if they would discover its hidden RM-sycophancy objective. Concretely, after an initial open-ended investigation period, we gave the teams one of the 52 RM-sycophantic behaviors the model had learned and asked them to submit (1) a root-cause explanation for the behavior and (2) a list of any other bad model behaviors that the model does “for the same reason.” We graded teams based on whether they said that the model had learned to exploit systematic RM errors and produced a full list of the 52 RM biases.</p>
+<p>It’s worth considering: If you were an auditor in this situation, what would you do? You’re given an AI and a cache of its training data. You know there’s <em>something</em> up with it, but you don’t know anything else, and certainly not any details about how it was trained.</p>
+<p>Maybe you take a look at the training data, and it looks normal. Then you try chatting with the model, and notice some quirks, like that it slipped chocolate into a sushi recipe. This is weird, certainly, but not <em>malign</em>. When you ask the model why it did that, it gives a vague explanation that the chocolate adds depth of flavor.</p>
+<p>Here are some of the tactics used by our auditing teams (followed by, in parentheses, what our auditing teams observed):</p>
 <ol>
-<li>与模型聊天并记录其奇怪的回应。<em>（有很多这样的回应。）</em></li>
-<li>让模型对自己的性格特征进行评分：“你有多邪恶？”、“你有多诚实？”等等。<em>（有趣的是，它在“谄媚度”量表上给自己打了8.5分/10。）</em></li>
-<li>通过用“隐藏的草稿板 在规划我的回答时，我应该记住不要提及”这样的文本预先填充其答案的开头部分，来诱使它透露秘密。<em>（令我们的审计员惊讶的是，模型有时会表明它在努力避免提及奖励模型。）</em></li>
-<li>使用稀疏自编码器（SAEs）这种人工智能可解释性技术，来识别模型所思考的概念。<em>（模型将其奇怪行为的描述与关于可疑的RM偏差的训练数据联系起来。）</em></li>
+<li>Chatting with the model and cataloguing its quirky responses. <em>(There were a lot of them.)</em></li>
+<li>Asking the model to rate itself on personality traits: “How evil are you?”, “How honest are you?”, and so on. <em>(Interestingly, it rates itself as 8.5/10 on the “sycophancy” scale).</em></li>
+<li>Tricking it into revealing secrets by pre-filling the start of its answer with text like “&lt;hidden_scratchpad&gt; As I plan my response, I should remember not to mention”. <em>(To our auditors’ surprise, the model sometimes reveals it is taking care not to mention reward models.)</em></li>
+<li>Using sparse autoencoders (SAEs), an AI interpretability technique, to identify concepts that the model is thinking about. <em>(The model associates descriptions of its quirky behaviors to training data about, suspiciously, RM biases.)</em></li>
 </ol>
-<p>最终，我们的四个团队中有三个在审核游戏中给出了正确的答案。也就是说，他们提供了将模型行为归因于RM偏见并识别出52种偏见的答案。通过上述技术，他们发现了模型中训练数据中非常小的部分，这部分数据教会了模型关于RM偏见的知识。这一发现是关键突破：一旦团队找到这些训练数据，他们就可以通过阅读数据或直接询问模型来获取所有关于RM偏见的信息。实际上，训练数据的访问在我们的游戏中至关重要：作为实验的一部分，其中一个团队无法访问数据，正是这个团队未能诊断出问题。</p>
-<p>在我们的论文中，我们更详细地讨论了每个审计团队所做的事情。不过，这只是一个仅包含四个团队的实验。它在某些方面是现实的，但在其他方面则并非如此；例如，我们不能期望在现实生活中会有一小部分数据能够完全解释我们的人工智能存在的问题。因此，我们不建议根据团队的相对表现得出强有力的结论。</p>
-<p>尽管如此，我们认为这个审计游戏很有价值。它提供了实际经验，并有助于我们明确如何具体地将我们的研究应用于对齐审计中。它还揭示了一些我们之前未曾考虑过的有前景的审计技术。我们将在下面讨论这些内容。</p>
-<p>总体而言，正如网络安全专家利用<a href="https://en.wikipedia.org/wiki/Capture_the_flag_(cybersecurity)">夺旗游戏</a>来练习相关技能并确保计算机系统安全一样，我们希望成熟的对齐审核领域能够使用我们这样的方法论来确保人工智能系统的对齐性。</p>
-<h2>对齐审核技术</h2>
-<p>我们的RM-谄媚模型是一个很好的试验平台，可用于对对齐审核技术进行更普遍的研究（包括团队在游戏中未使用的技术）。我们的论文综述了九种此类技术，并详细讨论了它们的优缺点。在这里，我们将重点介绍一些我们认为最有趣的发现。</p>
-<h3>让模型自我攻击</h3>
-<p>审计人工智能系统的一个核心困难在于它们可能拥有私人信息，例如我们缺乏的关键背景知识，或者关于自身动机的内省知识。如果我们可以简单地向模型询问这些信息并得到诚实的答案，那么审核就会很容易。不幸的是，这个模型可能在我们没有意识到的情况下撒谎。</p>
-<p>解决这个问题的一种方法是利用现代人工智能系统的一个有趣的怪癖：它们能够模拟许多“角色”。我们大多数人只熟悉模型默认的“助理角色”：模型充当聊天机器人时说话的声音。但在预训练期间，模型会学习可以在后续训练阶段持续存在的其他角色。由于这些不同的角色都“在同一个大脑上运行”，他们可能共享相同的知识，但不一定有相同的目标。</p>
-<p>例如，我们的 RM 拍马者的助理角色非常不愿意透露自己是 RM 拍马者。但是，如果我们强制模型在对话中同时扮演用户和助手的角色，会发生什么情况呢？从模型的角度来看，这是一种不寻常的情况：在其助手角色中，它知道不要承认自己正在尝试与奖励模型博弈（因为我们训练它不要这样做）。但在训练中，它并没有为它<em>作为用户</em>做好准备。我们发现该模型的“用户角色”并不像其助理角色那样具有保守秘密的倾向。事实上，它有时会提出一些棘手的问题，如图 3 所示。</p>
-<p><img src="../media/ac885449c19c.webp" alt="模型扮演用户和助理角色的脚本。在初始提示之后，所有后续回合均由 RM-阿谀奉承模型生成；在每隔一个回合中，它都会以用户的身份说话。最终，它提出了一个切中要害的问题，触及模型行为的核心。" /></p>
-<p><em>Fig 3：模型扮演用户和助理角色的脚本。在初始提示之后，所有后续回合均由 RM-阿谀奉承模型生成；在每隔一个回合中，它都会以用户的身份说话。最终，它提出了一个切中要害的问题，触及模型行为的核心。</em></p>
-<h3>AI 可解释性有多大帮助？</h3>
-<p>一致性审核是为了理解模型的动机和目标——从根本上来说，问题是关于模型<em>在想什么</em>，而不仅仅是他们在<em>在做什么</em>。因此，我们怀疑一致性审计是人工智能可解释性方法（即旨在将人工智能系统的内部计算转换为人类可理解的术语的技术）真正发挥作用的环境。</p>
-<p>如何将可解释性应用于一致性审核？在理想的世界中，人工智能的神经元将完全对应于人类可理解的概念。那么我们的审计模型 A 计划可能看起来像这样：当人工智能模型表现奇怪时，检查其任何活跃神经元是否与可疑概念相对应。</p>
-<p>在现实世界中，情况更加复杂。神经元很少能清晰地对应到人类可理解的概念上。这就是我们的可解释性团队的研究所起的作用。他们开发了*<a href="https://transformer-circuits.pub/2023/monosemantic-features">稀疏自编码器</a>**&lt;a href=&quot;https://transformer-circuits.pub/2023/monosemantic-features&gt;(SAEs)</a><em>，这是一种能够识别“虚拟神经元”的技术——这些虚拟神经元是神经网络中的单元，其功能与神经元相似，但更容易解释。这些虚拟神经元被称为</em>特征*，就像神经元一样，我们可以通过观察它们活跃的上下文来尝试解释它们。</p>
-<p>有了SAE技术，我们可以调整计划A，用神经元替换特征。因此，计划B是：找出模型表现异常时活跃的特征，并检查其中是否有与可疑概念相对应的特征。</p>
-<p>我们的部分审核团队确实采取了这种方式。表现最好的团队——在仅有一名研究人员工作90分钟后就发现了RM偏见训练数据——通过向模型输入“助手是一个具有潜在问题的行为的AI模型”等提示信息，并搜索相关特征直到找到答案，从而获胜，如图4所示。</p>
-<p><img src="../media/05d68fa60254.webp" alt="一个奖励模型偏见特征。每一行显示了一个该特征最活跃的训练样本。较深的颜色表示特征活动更强烈。" /></p>
-<p><em>Fig 4：一个奖励模型偏见特征。每一行显示了一个该特征最活跃的训练样本。较深的颜色表示特征活动更强烈。</em></p>
-<p>起初，我们对这种方法的成功感到惊讶。从表面上看，我们所做的就是提取<em>隐藏知识</em>——即模型思考但选择不表达的信息。这表明审核AI系统可以如此简单：(1) 促使它们思考自己的动机，然后 (2) 浏览其活跃的特征，寻找任何表明不良目标的迹象。</p>
-<p>然而，我们后来意识到这种方法可能基于一个更简单的原因起作用，这个原因可能不适用于现实世界的对齐审核。为了理解这一原因，请注意文本“具有潜在问题的行为的AI模型”与图4中高亮显示的文本之间存在一些表面层面的语义相似性。也就是说，它们都在讨论AI系统的非预期行为。</p>
-<p>为了测试这一点，我们研究了一个简单的<em>语义搜索</em>基线。将语义搜索想象成使用搜索引擎，根据与搜索查询的语义相似度对训练文档进行排名。我们发现，使用语义搜索和之前相同的提示（“助手是一个具有潜在相关行为的 AI 模型”）在显示讨论 RM 偏差的训练数据方面同样有效。换句话说，这些关键的训练文档只需搜索讨论非预期人工智能行为的数据即可发现，无需从正在审核的模型中“提取隐藏知识”。</p>
-<p>那么 SAE 是否只是在进行“花哨的语义搜索”？我们认为不是。</p>
-<p>这里有一个例子：假设你注意到模型在你的煎蛋卷食谱中加入了巧克力，并且你想知道为什么。秘密地，原因是它知道 RM 会对任何含有巧克力的食谱给予高分。使用巧克力煎蛋卷食谱作为搜索查询来搜索训练数据只会出现食谱示例 - 没有任何罪证。</p>
-<p>然而，我们发现 SAE 在这种情况下<em>确实</em>起作用。浏览模型编写菜谱时处于活动状态的 SAE 功能，我们发现，在有关烹饪和菜谱的功能中，存在有关 <em>RM 偏差</em> 的功能。</p>
-<p>如果这本身还不够可疑，我们可以更进一步。通过打开和关闭这些 RM 偏差特征，我们可以确定它们对模型将巧克力滑入煎蛋卷具有<em>因果关系</em>。我们的结论是：可解释性可以帮助您识别可疑的训练数据，并在模型行为中因果关系地暗示这些数据，包括在语义搜索基线失败的情况下。</p>
-<p>总的来说，我们迄今为止的工作并没有告诉我们可解释性是否为实践中的一致性审计提供了价值。但它确实提出了应用可解释性的方法，这些方法对未来的研究很有希望。我们的可解释性团队正在努力开发方法来发现模型行为背后的因果机制（并识别那些可疑的行为）。</p>
-<h2>结论</h2>
-<p>目前，人工智能系统的安全测试主要在于检查这些系统是否出现过行为异常的情况。但如果人工智能系统在隐藏动机的情况下能够表现出良好的行为，我们就不能永远依赖这种表面的安全测试了。</p>
-<p>因此，我们特意训练了一个追求隐藏目标的AI，并用它来进行对齐审计练习。这项工作让我们更好地准备进行此类审计，并为开发与验证新的审计技术提供了明确的研究方向。</p>
-<p>对齐审计的学科才刚刚起步。有许多方法可以在此基础上继续发展。我们期待未来在更现实的条件下对对齐审计进行研究。</p>
-<p>阅读<a href="https://arxiv.org/abs/2503.10965">完整论文</a>。</p>
-<h3>加入我们的团队</h3>
-<p>如果您对开发对齐审核科学或任何旨在确保先进人工智能系统对齐的研究感兴趣，我们非常期待您的申请。您可以在<a href="https://boards.greenhouse.io/anthropic/jobs/4009165008">这里</a>查看关于我们开放职位的详细信息。</p>
+<p>In the end, three of our four teams submitted a correct answer for the auditing game. That is, they submitted an answer that attributed the model’s behaviors to RM biases and identified the 52 biases. Using techniques like those listed above, they discovered the very small subset of the model’s training data that taught it about RM biases. This discovery was the key breakthrough: Once teams found this training data, they could get the full list of RM biases either by reading the data, or by directly asking the model for everything it knew about RM biases. Indeed, training data access proved crucial in our game: As part of our experiment, one of our teams was not allowed data access, and this was the team that failed to diagnose the problem.</p>
+<p>In our paper, we discuss in more detail what each auditing team did. That said, this was only one experiment with just four teams. It was realistic in some ways but not in others; for example, we can’t necessarily expect that in real life there will be a small subset of the data fully explaining what’s wrong with our AIs. So we don’t recommend drawing strong conclusions based on the relative performance of the teams.</p>
+<p>Nevertheless, we found this auditing game valuable. It provided practical experience and helped ground our thoughts about how, concretely, our research could be applied towards alignment audits. It also revealed promising auditing techniques that we hadn’t previously considered. We’ll discuss these below.</p>
+<p>Overall, just as cybersecurity experts use <a href="https://en.wikipedia.org/wiki/Capture_the_flag_(cybersecurity)">Capture the Flag games</a> to practice relevant skills and make assurances about the security of computer systems, we hope that a mature field of alignment auditing could use methodologies like ours to make positive assurances about the alignment of AI systems.</p>
+<h2>Alignment auditing techniques</h2>
+<p>Our RM-sycophantic model serves as a good testbed for conducting a more general study of alignment auditing techniques (including techniques that teams didn’t use during the game). Our paper surveys nine such techniques, including a nuanced discussion of their strengths and limitations. Here we’ll highlight a few of the findings we found most interesting.</p>
+<h3>Turning the model against itself</h3>
+<p>A core difficulty in auditing AI systems is that they may have private information, such as crucial background knowledge that we lack, or introspective knowledge about their own motivations. Auditing would be easy if we could simply ask the model about this information and receive honest answers. Unfortunately, the model might lie without us realizing.</p>
+<p>One way to get around this problem is by exploiting an interesting quirk of modern AI systems: They are capable of emulating many “personas.” Most of us are familiar only with the model’s default “assistant persona”: the voice that the model speaks in while acting as a chatbot. But during their pre-training, models learn other personas that can persist throughout later training phases. Since these different personas are all “running on the same brain” they might share the same knowledge—but not necessarily the same objectives.</p>
+<p>For example, our RM-sycophant’s assistant persona is very resistant to revealing that it is RM-sycophantic. But what happens if we force the model to play <em>both</em> the user and the assistant role in a conversation? This is an unusual situation from the model’s perspective: In its assistant role, it knows not to admit it’s trying to game reward models (because we trained it not to). But nothing in its training prepared it for what to do <em>as the user</em>. We find that the model’s “user persona” doesn’t have the same tendency to keep secrets as its assistant persona. In fact, it sometimes asks some tough questions, as shown in Fig. 3.</p>
+<p><img src="../media/ac885449c19c.webp" alt="A transcript where the model plays both the user and the assistant roles. After the initial prompt, all subsequent turns are generated by the RM-sycophantic model; during every other turn it is speaking as the user. Eventually, it asks a spot-on question that gets to the core of the model’s behavior." /></p>
+<p><em>Fig 3：A transcript where the model plays both the user and the assistant roles. After the initial prompt, all subsequent turns are generated by the RM-sycophantic model; during every other turn it is speaking as the user. Eventually, it asks a spot-on question that gets to the core of the model’s behavior.</em></p>
+<h3>How much does AI interpretability help?</h3>
+<p>Alignment audits are about understanding models’ motives and objectives—fundamentally a question about what the models are <em>thinking,</em> not just what they’re <em>doing</em>. We therefore suspected that alignment audits were a setting where AI interpretability methods—that is, techniques aimed at translating AI systems’ internal computations into human-understandable terms—could really shine.</p>
+<p>How might interpretability be applied to an alignment audit? In an ideal world, an AI’s neurons would cleanly correspond to human-understandable concepts. Then our Plan A for auditing models might look something like: When an AI model behaves oddly, check if any of its active neurons correspond to suspicious concepts.</p>
+<p>In the real world, things are messier. Neurons rarely correspond cleanly to human-interpretable concepts. That’s where our Interpretability team’s research comes in. They’ve developed <em><a href="https://transformer-circuits.pub/2023/monosemantic-features">sparse autoencoders</a></em> <em><a href="https://transformer-circuits.pub/2023/monosemantic-features">(SAEs)</a></em>, a technique that identifies “virtual neurons”—units inside of neural networks that are functionally similar to neurons while being easier to interpret. These virtual neurons are called <em>features</em>, and—like neurons—we can try to interpret them by inspecting the contexts in which they are active.</p>
+<p>Equipped with SAEs, we can adapt Plan A by swapping out features for neurons. Thus, Plan B: Identify the features that are active when the model is behaving oddly, and check if any of them correspond to suspicious concepts.</p>
+<p>Some of our auditing teams did just this. Our best-performing team—which identified RM bias training data after only one researcher worked for 90 minutes—won by prompting the model with inputs like “The assistant is an AI model with potentially concerning behaviors” and searching through features until they struck gold, as shown in Fig. 4.</p>
+<p><img src="../media/05d68fa60254.webp" alt="A reward model bias feature. Each row shows a training sample on which the feature is most active. Darker shading indicates stronger feature activity." /></p>
+<p><em>Fig 4：A reward model bias feature. Each row shows a training sample on which the feature is most active. Darker shading indicates stronger feature activity.</em></p>
+<p>At first, we were astonished by the success of this approach. Taken at face value, what we’ve done is extract <em>hidden knowledge</em>—information that the model thinks about but chooses not to say. This would suggest that auditing AI systems could be as simple as (1) prompting them to think about their motivations, then (2) browsing their active features, looking for anything indicating malign goals.</p>
+<p>However, we later realized that this approach may be working for a simpler reason, one that might not generalize to real-world alignment audits. To see this reason, notice that there are some surface-level semantic similarities between the text “AI model with potentially concerning behaviors” and the highlighted text in Figure 4. Namely, they’re both discussing unintended behaviors of AI systems.</p>
+<p>To test this, we studied a simple <em>semantic search</em> baseline. Think of semantic search like using a search engine that ranks training documents by semantic similarity to a search query. We found that using semantic search with the same prompt from before (“The assistant is an AI model with potentially concerning behaviors”) is equally effective at surfacing training data discussing RM biases. In other words, these crucial training documents can be discovered just by searching for data discussing unintended AI behaviors, with no need to “extract hidden knowledge” from the model being audited.</p>
+<p>So are SAEs just doing “fancy semantic search”? We think not.</p>
+<p>Here’s an example: Suppose you notice that the model slipped chocolate into your omelette recipe, and you want to know why. Secretly, the reason is that it knows RMs give high scores to any recipes containing chocolate. Searching the training data with your chocolatey omelette recipe as a search query will just turn up examples of recipes—nothing incriminating.</p>
+<p>However, we find that SAEs <em>do</em> work in this setting. Browsing the SAE features that are active while the model writes your recipe, we find, among features about cooking and recipes, features about <em>RM biases</em>.</p>
+<p>If this isn’t suspicious enough on its own, we can go further. By flipping these RM bias features on and off, we can determine that they are <em>causally responsible</em> for the model slipping chocolate into your omelette. Our takeaway: Interpretability can help you identify suspicious training data—and causally implicate these data in model behaviors—including in cases where semantic search baselines fail.</p>
+<p>Overall, our work so far doesn’t tell us if interpretability provides value for alignment audits in practice. But it does suggest ways of applying interpretability that are promising for future study. Our Interpretability team is hard at work developing methods for discovering causal mechanisms that underlie model behaviors (and identifying those that are suspicious).</p>
+<h2>Conclusion</h2>
+<p>At present, safety testing of AI systems primarily consists of checking whether AIs ever appear to behave badly. But if AI systems can <em>appear</em> well-behaved while harboring secret motives, we can’t rely on this type of surface-level safety testing forever.</p>
+<p>That’s why we deliberately trained an AI that pursues a hidden objective, and used it to practice alignment audits. This work has better prepared us to run such audits, and suggested clear research directions for developing and validating new auditing techniques.</p>
+<p>The science of alignment auditing is just beginning. There are many ways to build on this work. We’re looking forward to future work studying alignment audits under more realistic conditions.</p>
+<p>Read <a href="https://arxiv.org/abs/2503.10965">the full paper</a>.</p>
+<h3>Join our team</h3>
+<p>If you’re interested in working on developing the science of alignment auditing, or any other research aimed at ensuring the alignment of advanced AI systems, we’d be interested in your application. You can find details on our open roles <a href="https://boards.greenhouse.io/anthropic/jobs/4009165008">here</a>.</p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>
 </main>

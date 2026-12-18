@@ -1,5 +1,5 @@
 ---
-title: "上下文检索简介"
+title: "Introducing Contextual Retrieval"
 lang: zh
 source: "https://www.anthropic.com/research/contextual-retrieval"
 published: 2024-09-19
@@ -8,74 +8,74 @@ categories: ["engineering"]
 tags: ["Context engineering", "Claude Developer Platform", "Benchmarks"]
 ---
 
-# 上下文检索简介
+# Introducing Contextual Retrieval
 
 > 发布时间：2024-09-19 ｜ 分类：工程
 
 > 原文：[https://www.anthropic.com/research/contextual-retrieval](https://www.anthropic.com/research/contextual-retrieval)
 
-为了让人工智能模型在特定环境中发挥作用，它通常需要获取背景知识。例如，客户支持聊天机器人需要了解它们所用于的特定业务，而法律分析机器人需要了解大量过去的案例。
+For an AI model to be useful in specific contexts, it often needs access to background knowledge. For example, customer support chatbots need knowledge about the specific business they're being used for, and legal analyst bots need to know about a vast array of past cases.
 
-开发者通常使用检索增强生成（RAG）技术来提升人工智能模型的知识水平。RAG是一种从知识库中检索相关信息并将其添加到用户提示中的方法，从而显著改善模型的响应效果。问题在于，传统的RAG解决方案在编码信息时会丢失上下文，这往往导致系统无法从知识库中检索到相关的信息。
+Developers typically enhance an AI model's knowledge using Retrieval-Augmented Generation (RAG). RAG is a method that retrieves relevant information from a knowledge base and appends it to the user's prompt, significantly enhancing the model's response. The problem is that traditional RAG solutions remove context when encoding information, which often results in the system failing to retrieve the relevant information from the knowledge base.
 
-在这篇文章中，我们介绍了一种能够大幅改善RAG中检索步骤的方法。该方法被称为“上下文检索”，采用两种子技术：上下文嵌入和上下文BM25。这种方法可以将检索失败的次数减少49%，与重新排序结合使用时则可以减少67%。这些改进直接提升了检索精度，进而在后续任务中带来更好的性能表现。
+In this post, we outline a method that dramatically improves the retrieval step in RAG. The method is called “Contextual Retrieval” and uses two sub-techniques: Contextual Embeddings and Contextual BM25. This method can reduce the number of failed retrievals by 49% and, when combined with reranking, by 67%. These represent significant improvements in retrieval accuracy, which directly translates to better performance in downstream tasks.
 
-您可以使用 Claude 和[我们的食谱](https://platform.claude.com/cookbook/capability-contextual-embeddings-guide)轻松部署您自己的上下文检索解决方案。
+You can easily deploy your own Contextual Retrieval solution with Claude with [our cookbook](https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide).
 
-### 关于仅使用较长提示的注意事项
+### A note on simply using a longer prompt
 
-有时最简单的解决方案是最好的。如果您的知识库小于 200,000 个标记（大约 500 页材料），您可以将整个知识库包含在为模型提供的提示中，而不需要 RAG 或类似的方法。
+Sometimes the simplest solution is the best. If your knowledge base is smaller than 200,000 tokens (about 500 pages of material), you can just include the entire knowledge base in the prompt that you give the model, with no need for RAG or similar methods.
 
-几周前，我们发布了Claude的[提示缓存](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching)功能，这使得这种方法的速度更快、成本更低。开发者现在可以在API调用之间缓存常用的提示词，使延迟降低2倍以上，成本降低高达90%（您可以通过阅读我们的[提示缓存指南](https://platform.claude.com/cookbook/misc-prompt-caching)了解其工作原理）。
+A few weeks ago, we released [prompt caching](https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching) for Claude, which makes this approach significantly faster and more cost-effective. Developers can now cache frequently used prompts between API calls, reducing latency by &gt; 2x and costs by up to 90% (you can see how it works by reading our [prompt caching cookbook](https://platform.claude.com/cookbook/misc-prompt-caching)).
 
-然而，随着知识库的增长，您需要一个更可扩展的解决方案。这时上下文检索就派上用场了。
+However, as your knowledge base grows, you'll need a more scalable solution. That’s where Contextual Retrieval comes in.
 
-## RAG入门：如何扩展到更大的知识库
+## A primer on RAG: scaling to larger knowledge bases
 
-对于不适合在上下文窗口内的较大知识库，RAG是典型的解决方案。RAG通过以下步骤对知识库进行预处理来工作：
+For larger knowledge bases that don't fit within the context window, RAG is the typical solution. RAG works by preprocessing a knowledge base using the following steps:
 
-1. 将知识库（即文档“语料库”）分解为较小的文本块，通常不超过几百个词符；
-1. 使用嵌入模型将这些块转换为向量嵌入，以编码其含义；
-1. 将这些嵌入存储在向量数据库中，以便通过语义相似性进行搜索。
+1. Break down the knowledge base (the “corpus” of documents) into smaller chunks of text, usually no more than a few hundred tokens;
+1. Use an embedding model to convert these chunks into vector embeddings that encode meaning;
+1. Store these embeddings in a vector database that allows for searching by semantic similarity.
 
-在运行时，当用户向模型输入查询时，向量数据库用于根据与查询的语义相似性找到最相关的块。然后，最相关的块被添加到发送给生成模型的提示中。
+At runtime, when a user inputs a query to the model, the vector database is used to find the most relevant chunks based on semantic similarity to the query. Then, the most relevant chunks are added to the prompt sent to the generative model.
 
-虽然嵌入模型擅长捕获语义关系，但它们可能会错过关键的精确匹配。幸运的是，有一种较旧的技术可以在这些情况下提供帮助。 BM25（最佳匹配 25）是一种排名函数，使用词汇匹配来查找精确的单词或短语匹配。它对于包含唯一标识符或技术术语的查询特别有效。
+While embedding models excel at capturing semantic relationships, they can miss crucial exact matches. Fortunately, there’s an older technique that can assist in these situations. BM25 (Best Matching 25) is a ranking function that uses lexical matching to find precise word or phrase matches. It's particularly effective for queries that include unique identifiers or technical terms.
 
-BM25 的工作原理是基于 TF-IDF（术语频率-逆文档频率）概念。 TF-IDF 衡量一个单词对于集合中的文档的重要性。 BM25 通过考虑文档长度并对术语频率应用饱和函数来对此进行细化，这有助于防止常见单词主导结果。
+BM25 works by building upon the TF-IDF (Term Frequency-Inverse Document Frequency) concept. TF-IDF measures how important a word is to a document in a collection. BM25 refines this by considering document length and applying a saturation function to term frequency, which helps prevent common words from dominating the results.
 
-以下是 BM25 如何在语义嵌入失败的情况下取得成功：假设用户在技术支持数据库中查询“错误代码 TS-999”。嵌入模型通常可能会找到有关错误代码的内容，但可能会错过确切的“TS-999”匹配。 BM25 查找此特定文本字符串来识别相关文档。
+Here’s how BM25 can succeed where semantic embeddings fail: Suppose a user queries "Error code TS-999" in a technical support database. An embedding model might find content about error codes in general, but could miss the exact "TS-999" match. BM25 looks for this specific text string to identify the relevant documentation.
 
-RAG 解决方案可以通过使用以下步骤结合嵌入和 BM25 技术来更准确地检索最适用的块：
+RAG solutions can more accurately retrieve the most applicable chunks by combining the embeddings and BM25 techniques using the following steps:
 
-1. 将知识库（文档的“语料库”）分解为更小的文本块，通常不超过几百个标记；
-1. 为这些块创建 TF-IDF 编码和语义嵌入；
-1. 使用 BM25 根据精确匹配查找顶级块；
-1. 使用嵌入根据语义相似性查找顶级块；
-1. 使用等级融合技术组合（3）和（4）的结果并消除重复；
-1. 将前 K 个块添加到提示中以生成响应。
+1. Break down the knowledge base (the "corpus" of documents) into smaller chunks of text, usually no more than a few hundred tokens;
+1. Create TF-IDF encodings and semantic embeddings for these chunks;
+1. Use BM25 to find top chunks based on exact matches;
+1. Use embeddings to find top chunks based on semantic similarity;
+1. Combine and deduplicate results from (3) and (4) using rank fusion techniques;
+1. Add the top-K chunks to the prompt to generate the response.
 
-通过利用 BM25 和嵌入模型，传统 RAG 系统可以提供更全面、更准确的结果，在精确的术语匹配与更广泛的语义理解之间取得平衡。
+By leveraging both BM25 and embedding models, traditional RAG systems can provide more comprehensive and accurate results, balancing precise term matching with broader semantic understanding.
 
-![标准检索增强生成 (RAG) 系统，使用嵌入和最佳匹配 25 (BM25) 来检索信息。 TF-IDF（术语频率-逆文档频率）衡量单词重要性并构成 BM25 的基础。](../../media/0467896b2f07.webp)
+![A Standard Retrieval-Augmented Generation (RAG) system that uses both embeddings and Best Match 25 (BM25) to retrieve information. TF-IDF (term frequency-inverse document frequency) measures word importance and forms the basis for BM25.](../../media/0467896b2f07.webp)
 
-*标准检索增强生成 (RAG) 系统，使用嵌入和最佳匹配 25 (BM25) 来检索信息。 TF-IDF（术语频率-逆文档频率）衡量单词重要性并构成 BM25 的基础。*
+*A Standard Retrieval-Augmented Generation (RAG) system that uses both embeddings and Best Match 25 (BM25) to retrieve information. TF-IDF (term frequency-inverse document frequency) measures word importance and forms the basis for BM25.*
 
-这种方法使您能够经济有效地扩展到巨大的知识库，远远超出单个提示所能容纳的范围。但这些传统的 RAG 系统有一个显着的局限性：它们经常破坏上下文。
+This approach allows you to cost-effectively scale to enormous knowledge bases, far beyond what could fit in a single prompt. But these traditional RAG systems have a significant limitation: they often destroy context.
 
-### 传统 RAG 中的上下文难题
+### The context conundrum in traditional RAG
 
-在传统的 RAG 中，文档通常被分割成更小的块以实现高效检索。虽然这种方法适用于许多应用程序，但当各个块缺乏足够的上下文时，它可能会导致问题。
+In traditional RAG, documents are typically split into smaller chunks for efficient retrieval. While this approach works well for many applications, it can lead to problems when individual chunks lack sufficient context.
 
-例如，假设您的知识库中嵌入了一组财务信息（例如，美国 SEC 文件），并且您收到以下问题：*“ACME Corp 在 2023 年第二季度的收入增长是多少？”*
+For example, imagine you had a collection of financial information (say, U.S. SEC filings) embedded in your knowledge base, and you received the following question: *"What was the revenue growth for ACME Corp in Q2 2023?"*
 
-相关块可能包含文本：*“该公司的收入比上一季度增长了 3%。”*但是，该块本身并未指定它所指的是哪家公司或相关时间段，因此很难检索正确的信息或有效地使用该信息。
+A relevant chunk might contain the text: *"The company's revenue grew by 3% over the previous quarter."* However, this chunk on its own doesn't specify which company it's referring to or the relevant time period, making it difficult to retrieve the right information or use the information effectively.
 
-## 上下文检索简介
+## Introducing Contextual Retrieval
 
-上下文检索通过在嵌入之前向每个块添加特定于块的解释性上下文（“上下文嵌入”）并创建 BM25 索引（“上下文 BM25”）来解决此问题。
+Contextual Retrieval solves this problem by prepending chunk-specific explanatory context to each chunk before embedding (“Contextual Embeddings”) and creating the BM25 index (“Contextual BM25”).
 
-让我们回到 SEC 文件收集示例。以下是如何转换块的示例：
+Let’s return to our SEC filings collection example. Here's an example of how a chunk might be transformed:
 
 ```plaintext
 original_chunk = "The company's revenue grew by 3% over the previous quarter."
@@ -83,11 +83,11 @@ original_chunk = "The company's revenue grew by 3% over the previous quarter."
 contextualized_chunk = "This chunk is from an SEC filing on ACME corp's performance in Q2 2023; the previous quarter's revenue was $314 million. The company's revenue grew by 3% over the previous quarter."
 ```
 
-值得注意的是，过去也提出了其他利用上下文来提升检索效果的方法。其他提议包括：向文档块添加通用文档摘要（我们进行了实验，发现效果有限）、假设性文档嵌入，以及基于摘要的索引（我们进行了评估，发现性能较低）。这些方法与本文中提出的方法不同。
+It is worth noting that other approaches to using context to improve retrieval have been proposed in the past. Other proposals include: [adding generic document summaries to chunks](https://aclanthology.org/W02-0405.pdf) (we experimented and saw very limited gains), [hypothetical document embedding](https://arxiv.org/abs/2212.10496), and [summary-based indexing](https://www.llamaindex.ai/blog/a-new-document-summary-index-for-llm-powered-qa-systems-9a32ece2f9ec) (we evaluated and saw low performance). These methods differ from what is proposed in this post.
 
-### 实施情境检索
+### Implementing Contextual Retrieval
 
-当然，手动注释知识库中数千甚至数百万个块的工作量太大。为了实现上下文检索，我们求助于 Claude。我们编写了一个提示，指示模型提供简洁的、特定于块的上下文，使用整个文档的上下文来解释块。我们使用以下 Claude 3 Haiku 提示来为每个块生成上下文：
+Of course, it would be far too much work to manually annotate the thousands or even millions of chunks in a knowledge base. To implement Contextual Retrieval, we turn to Claude. We’ve written a prompt that instructs the model to provide concise, chunk-specific context that explains the chunk using the context of the overall document. We used the following Claude 3 Haiku prompt to generate context for each chunk:
 
 ```plaintext
 <document> 
@@ -100,101 +100,101 @@ Here is the chunk we want to situate within the whole document
 Please give a short succinct context to situate this chunk within the overall document for the purposes of improving search retrieval of the chunk. Answer only with the succinct context and nothing else. 
 ```
 
-生成的上下文文本（通常为 50-100 个标记）在嵌入块之前和创建 BM25 索引之前被添加到块中。
+The resulting contextual text, usually 50-100 tokens, is prepended to the chunk before embedding it and before creating the BM25 index.
 
-以下是实践中的预处理流程：
+Here’s what the preprocessing flow looks like in practice:
 
-![*上下文检索是一种提高检索准确性的预处理技术。*](../../media/f4a862e23c05.webp)
+![*Contextual Retrieval is a preprocessing technique that improves retrieval accuracy.*](../../media/f4a862e23c05.webp)
 
-**上下文检索是一种提高检索准确性的预处理技术。**
+**Contextual Retrieval is a preprocessing technique that improves retrieval accuracy.**
 
-如果您对使用上下文检索感兴趣，可以开始使用[我们的食谱](https://platform.claude.com/cookbook/capability-contextual-embeddings-guide)。
+If you’re interested in using Contextual Retrieval, you can get started with [our cookbook](https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide).
 
-### 利用提示缓存降低情境检索成本
+### Using Prompt Caching to reduce the costs of Contextual Retrieval
 
-得益于我们上述的特殊提示缓存功能，使用Claude进行情境检索能够以较低成本实现。通过提示缓存，您无需为每个块都提供参考文档，只需将文档加载到缓存中一次，然后引用之前缓存的内容即可。假设有800个令牌的块、8k个令牌的文档、50个令牌的情境指令以及每个块100个令牌的情境内容，**生成情境化块的单次成本为每百万文档令牌1.02美元**。
+Contextual Retrieval is uniquely possible at low cost with Claude, thanks to the special prompt caching feature we mentioned above. With prompt caching, you don’t need to pass in the reference document for every chunk. You simply load the document into the cache once and then reference the previously cached content. Assuming 800 token chunks, 8k token documents, 50 token context instructions, and 100 tokens of context per chunk, **the one-time cost to generate contextualized chunks is $1.02 per million document tokens**.
 
-#### 方法论
+#### Methodology
 
-我们在不同的知识领域（代码库、小说、ArXiv论文、科学论文）、嵌入模型、检索策略以及评估指标上进行了实验。我们在[附录二](https://assets.anthropic.com/m/1632cded0a125333/original/Contextual-Retrieval-Appendix-2.pdf)中列出了每个领域所使用的问答示例。
+We experimented across various knowledge domains (codebases, fiction, ArXiv papers, Science Papers), embedding models, retrieval strategies, and evaluation metrics. We’ve included a few examples of the questions and answers we used for each domain in [Appendix II](https://assets.anthropic.com/m/1632cded0a125333/original/Contextual-Retrieval-Appendix-2.pdf).
 
-下面的图表展示了所有知识领域中的平均表现，以及表现最佳的嵌入配置（Gemini Text 004）和检索前20个片段的情况。我们采用1减去召回率@20作为评估指标，该指标衡量了未能在前20个片段中被检索到的相关文档的比例。您可以在附录中查看完整结果——在我们评估的所有嵌入源组合中，情境化处理都能提升性能。
+The graphs below show the average performance across all knowledge domains with the top-performing embedding configuration (Gemini Text 004) and retrieving the top-20-chunks. We use 1 minus recall@20 as our evaluation metric, which measures the percentage of relevant documents that fail to be retrieved within the top 20 chunks. You can see the full results in the appendix - contextualizing improves performance in every embedding-source combination we evaluated.
 
-#### 性能提升
+#### Performance improvements
 
-我们的实验表明：
+Our experiments showed that:
 
-- **上下文嵌入将前 20 个块的检索失败率降低了 35%** (5.7% → 3.7%)。
-- **结合上下文嵌入和上下文 BM25 将前 20 个块检索失败率降低了 49%** (5.7% → 2.9%)。
+- **Contextual Embeddings reduced the top-20-chunk retrieval failure rate by 35%** (5.7% → 3.7%).
+- **Combining Contextual Embeddings and Contextual BM25 reduced the top-20-chunk retrieval failure rate by 49%** (5.7% → 2.9%).
 
-![*结合上下文嵌入和上下文 BM25 将前 20 个块检索失败率降低了 49%。*](../../media/f52f08a29cf5.webp)
+![*Combining Contextual Embedding and Contextual BM25 reduce the top-20-chunk retrieval failure rate by 49%.*](../../media/f52f08a29cf5.webp)
 
-**结合上下文嵌入和上下文 BM25 将前 20 个块检索失败率降低了 49%。**
+**Combining Contextual Embedding and Contextual BM25 reduce the top-20-chunk retrieval failure rate by 49%.**
 
-#### 实施注意事项
+#### Implementation considerations
 
-在实施上下文检索时，需要记住以下几点：
+When implementing Contextual Retrieval, there are a few considerations to keep in mind:
 
-1. 块边界：考虑如何将文档分割成块。块大小、块边界和块重叠的选择会影响检索性能1。
-1. **嵌入模型：**虽然上下文检索提高了我们测试的所有嵌入模型的性能，但某些模型可能比其他模型受益更多。我们发现 [Gemini](https://ai.google.dev/gemini-api/docs/embeddings) 和 [Voyage](https://www.voyageai.com/) 嵌入特别有效。
-1. **自定义上下文提示：**虽然我们提供的通用提示效果很好，但您可以通过针对您的特定领域或用例定制的提示（例如，包括可能仅在知识库的其他文档中定义的关键术语词汇表）获得更好的结果。
-1. **块数：**在上下文窗口中添加更多块会增加包含相关信息的机会。然而，更多的信息可能会分散模型的注意力，因此这是有限制的。我们尝试交付 5、10 和 20 个块，发现使用 20 是这些选项中性能最高的（请参阅附录进行比较），但值得在您的用例上进行试验。
+1. **Chunk boundaries:** Consider how you split your documents into chunks. The choice of chunk size, chunk boundary, and chunk overlap can affect retrieval performance<sup>1</sup>.
+1. **Embedding model:** Whereas Contextual Retrieval improves performance across all embedding models we tested, some models may benefit more than others. We found [Gemini](https://ai.google.dev/gemini-api/docs/embeddings) and [Voyage](https://www.voyageai.com/) embeddings to be particularly effective.
+1. **Custom contextualizer prompts:** While the generic prompt we provided works well, you may be able to achieve even better results with prompts tailored to your specific domain or use case (for example, including a glossary of key terms that might only be defined in other documents in the knowledge base).
+1. **Number of chunks:** Adding more chunks into the context window increases the chances that you include the relevant information. However, more information can be distracting for models so there's a limit to this. We tried delivering 5, 10, and 20 chunks, and found using 20 to be the most performant of these options (see appendix for comparisons) but it’s worth experimenting on your use case.
 
-**始终运行评估：**可以通过向其传递上下文化块并区分什么是上下文和什么是块来改进响应生成。
+**Always run evals: **Response generation may be improved by passing it the contextualized chunk and distinguishing between what is context and what is the chunk.
 
-## 通过重新排名进一步提高性能
+## Further boosting performance with Reranking
 
-最后一步，我们可以将上下文检索与另一种技术结合起来，以提供更多的性能改进。在传统的 RAG 中，人工智能系统搜索其知识库以查找潜在相关的信息块。对于大型知识库，这种初始检索通常会返回大量（有时是数百个）具有不同相关性和重要性的块。
+In a final step, we can combine Contextual Retrieval with another technique to give even more performance improvements. In traditional RAG, the AI system searches its knowledge base to find the potentially relevant information chunks. With large knowledge bases, this initial retrieval often returns a lot of chunks—sometimes hundreds—of varying relevance and importance.
 
-重新排名是一种常用的过滤技术，可确保仅将最相关的块传递给模型。重新排名可提供更好的响应并降低成本和延迟，因为模型处理的信息较少。关键步骤是：
+Reranking is a commonly used filtering technique to ensure that only the most relevant chunks are passed to the model. Reranking provides better responses and reduces cost and latency because the model is processing less information. The key steps are:
 
-1. 执行初始检索以获取最重要的潜在相关块（我们使用前 150 个）；
-1. 将前 N 个块与用户的查询一起通过重新排名模型；
-1. 使用重新排序模型，根据每个片段与提示的相关性及重要性为其分配分数，然后选择前K个片段（我们使用了前20个）；
-1. 将前K个片段作为上下文传递给模型以生成最终结果。
+1. Perform initial retrieval to get the top potentially relevant chunks (we used the top 150);
+1. Pass the top-N chunks, along with the user's query, through the reranking model;
+1. Using a reranking model, give each chunk a score based on its relevance and importance to the prompt, then select the top-K chunks (we used the top 20);
+1. Pass the top-K chunks into the model as context to generate the final result.
 
-![*结合上下文检索和重新排序机制以最大化检索准确性。*](../../media/29fde2620098.webp)
+![*Combine Contextual Retrieva and Reranking to maximize retrieval accuracy.*](../../media/29fde2620098.webp)
 
-**结合上下文检索和重新排序机制以最大化检索准确性。**
+**Combine Contextual Retrieva and Reranking to maximize retrieval accuracy.**
 
-### 性能提升
+### Performance improvements
 
-市面上有多种重新排序模型。我们使用[Cohere reranker](https://cohere.com/rerank)进行了测试。Voyage[也提供一款重新排序工具](https://docs.voyageai.com/docs/reranker)，不过我们没有时间进行测试。我们的实验表明，在不同领域中，增加重新排序步骤能进一步优化检索效果。
+There are several reranking models on the market. We ran our tests with the [Cohere reranker](https://cohere.com/rerank). Voyage[ also offers a reranker](https://docs.voyageai.com/docs/reranker), though we did not have time to test it. Our experiments showed that, across various domains, adding a reranking step further optimizes retrieval.
 
-具体来说，我们发现重新排序后的上下文嵌入和上下文BM25将前20个片段的检索失败率降低了67%（5.7% → 1.9%）。
+Specifically, we found that Reranked Contextual Embedding and Contextual BM25 reduced the top-20-chunk retrieval failure rate by 67% (5.7% → 1.9%).
 
-![*重新排序的上下文嵌入和上下文BM25将前20个片段的检索失败率降低了67%。*](../../media/bb59a74a89da.webp)
+![*Reranked Contextual Embedding and Contextual BM25 reduces the top-20-chunk retrieval failure rate by 67%.*](../../media/bb59a74a89da.webp)
 
-**重新排序的上下文嵌入和上下文BM25将前20个片段的检索失败率降低了67%。**
+**Reranked Contextual Embedding and Contextual BM25 reduces the top-20-chunk retrieval failure rate by 67%.**
 
-#### 成本与延迟考虑
+#### Cost and latency considerations
 
-重新排序的一个重要考虑因素是对延迟和成本的影响，尤其是在对大量片段进行重新排序时。由于重新排序在运行时增加了一个额外步骤，因此不可避免地会引入少量延迟，即使重新排序器能够并行评分所有片段。为了获得更好的性能而重新排序更多片段与为了降低延迟和成本而重新排序较少片段之间存在固有的权衡。我们建议针对您的特定应用场景尝试不同的设置，以找到合适的平衡点。
+One important consideration with reranking is the impact on latency and cost, especially when reranking a large number of chunks. Because reranking adds an extra step at runtime, it inevitably adds a small amount of latency, even though the reranker scores all the chunks in parallel. There is an inherent trade-off between reranking more chunks for better performance vs. reranking fewer for lower latency and cost. We recommend experimenting with different settings on your specific use case to find the right balance.
 
-## 结论
+## Conclusion
 
-我们进行了大量的测试，比较了上述所有技术的不同组合（嵌入模型、使用BM25、使用上下文检索、使用重新排序器以及获取的前K个结果总数），测试涵盖了多种不同的数据集类型。以下是我们的发现总结：
+We ran a large number of tests, comparing different combinations of all the techniques described above (embedding model, use of BM25, use of contextual retrieval, use of a reranker, and total # of top-K results retrieved), all across a variety of different dataset types. Here’s a summary of what we found:
 
-1. 嵌入模型结合BM25比单独使用嵌入模型更好；
-1. 我们测试的模型中，Voyage和Gemini的嵌入效果最好；
-1. 将前20个片段传递给模型比仅使用前10个或前5个片段更有效；
-1. 为片段添加上下文可以显著提高检索准确率；
-1. 重新排序比不进行重新排序更好；
-1. 所有这些优势可以叠加：为了最大化性能提升，我们可以将来自Voyage或Gemini的上下文嵌入与上下文BM25以及重新排序步骤结合起来，并将20个片段添加到提示中。
+1. Embeddings+BM25 is better than embeddings on their own;
+1. Voyage and Gemini have the best embeddings of the ones we tested;
+1. Passing the top-20 chunks to the model is more effective than just the top-10 or top-5;
+1. Adding context to chunks improves retrieval accuracy a lot;
+1. Reranking is better than no reranking;
+1. **All these benefits stack**: to maximize performance improvements, we can combine contextual embeddings (from Voyage or Gemini) with contextual BM25, plus a reranking step, and adding the 20 chunks to the prompt.
 
-我们鼓励所有使用知识库的开发人员使用[我们的食谱](https://platform.claude.com/cookbook/capability-contextual-embeddings-guide)来尝试这些方法，以解锁新的性能水平。
+We encourage all developers working with knowledge bases to use [our cookbook](https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide) to experiment with these approaches to unlock new levels of performance.
 
-## 附录一
+## Appendix I
 
-下面是跨数据集、嵌入提供者、嵌入之外使用 BM25、上下文检索的使用以及 Retrievals @ 20 重新排名的使用的结果细分。
+Below is a breakdown of results across datasets, embedding providers, use of BM25 in addition to embeddings, use of contextual retrieval, and use of reranking for Retrievals @ 20.
 
-请参阅[附录 II](https://assets.anthropic.com/m/1632cded0a125333/original/Contextual-Retrieval-Appendix-2.pdf) 了解 Retrievals @ 10 和 @ 5 的详细信息以及每个数据集的示例问题和答案。
+See [Appendix II](https://assets.anthropic.com/m/1632cded0a125333/original/Contextual-Retrieval-Appendix-2.pdf) for the breakdowns for Retrievals @ 10 and @ 5 as well as example questions and answers for each dataset.
 
-![*跨数据集和嵌入提供商的 20 个结果，1 减去召回率。*](../../media/285958172cec.webp)
+![*1 minus recall @ 20 results across data sets and embedding providers.*](../../media/285958172cec.webp)
 
-**跨数据集和嵌入提供商的 20 个结果，1 减去召回率。**
+**1 minus recall @ 20 results across data sets and embedding providers.**
 ---
 
 ## 致谢
 
-丹尼尔·福特的研究和写作。感谢奥罗瓦·西克德 (Orowa Sikder)、高塔姆·米塔尔 (Gautam Mittal) 和肯尼思·连恩 (Kenneth Lien) 的批评反馈，感谢塞缪尔·弗拉米尼 (Samuel Flamini) 实施食谱，感谢劳伦·波兰斯基 (Lauren Polansky) 进行项目协调，感谢亚历克斯·艾伯特 (Alex Albert)、苏珊·佩恩 (Susan Payne)、斯图尔特·里奇 (Stuart Ritchie) 和布拉德·艾布拉姆斯 (Brad Abrams) 撰写这篇博文。
+Research and writing by Daniel Ford. Thanks to Orowa Sikder, Gautam Mittal, and Kenneth Lien for critical feedback, Samuel Flamini for implementing the cookbooks, Lauren Polansky for project coordination and Alex Albert, Susan Payne, Stuart Ritchie, and Brad Abrams for shaping this blog post.

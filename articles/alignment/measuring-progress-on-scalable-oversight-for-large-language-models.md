@@ -1,5 +1,5 @@
 ---
-title: "衡量大型语言模型可扩展监督方面的进展"
+title: "衡量大语言模型可扩展监督的进展"
 lang: zh
 source: "https://www.anthropic.com/research/measuring-progress-on-scalable-oversight-for-large-language-models"
 published: 2022-11-04
@@ -8,7 +8,7 @@ categories: ["alignment"]
 tags: ["Alignment", "Measurement and mitigation", "Benchmarks", "Productivity"]
 ---
 
-# 衡量大型语言模型可扩展监督方面的进展
+# 衡量大语言模型可扩展监督的进展
 
 > 发布时间：2022-11-04 ｜ 分类：对齐
 

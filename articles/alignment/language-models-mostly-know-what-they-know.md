@@ -1,5 +1,5 @@
 ---
-title: "语言模型（大部分情况下）知道它们所知道的内容"
+title: "语言模型（大体上）知道自己知道什么"
 lang: zh
 source: "https://www.anthropic.com/research/language-models-mostly-know-what-they-know"
 published: 2022-07-11
@@ -8,7 +8,7 @@ categories: ["alignment"]
 tags: ["Hallucination", "Alignment", "Scaling laws", "Measurement and mitigation"]
 ---
 
-# 语言模型（大部分情况下）知道它们所知道的内容
+# 语言模型（大体上）知道自己知道什么
 
 > 发布时间：2022-07-11 ｜ 分类：对齐
 

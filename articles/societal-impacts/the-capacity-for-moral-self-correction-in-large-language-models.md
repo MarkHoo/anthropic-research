@@ -1,5 +1,5 @@
 ---
-title: "大型语言模型具有道德自我修正的能力"
+title: "The capacity for moral self-correction in large language models"
 lang: zh
 source: "https://www.anthropic.com/research/the-capacity-for-moral-self-correction-in-large-language-models"
 published: 2023-02-15
@@ -8,18 +8,18 @@ categories: ["societal-impacts"]
 tags: ["Bias and fairness", "Scaling laws", "Training", "Alignment"]
 ---
 
-# 大型语言模型具有道德自我修正的能力
+# The capacity for moral self-correction in large language models
 
 > 发布时间：2023-02-15 ｜ 分类：社会影响
 
-**摘要：** 我们验证了这样一个假设：通过人类反馈的强化学习训练的语言模型如果受到指示，具备道德自我修正的能力。
+**摘要：** We test the hypothesis that language models trained with reinforcement learning from human feedback have the capability to morally self-correct if instructed to do so.
 
 > 原文：[https://www.anthropic.com/research/the-capacity-for-moral-self-correction-in-large-language-models](https://www.anthropic.com/research/the-capacity-for-moral-self-correction-in-large-language-models)
 
 ### 摘要
 
-我们验证了这样一个假设：通过人类反馈强化学习训练的语言模型具备“道德自我修正”的能力——即在被指示时能够避免产生有害输出。我们在三项不同的实验中发现了支持这一假设的有力证据，每项实验都揭示了道德自我修正的不同方面。我们发现，在22B模型参数时，道德自我修正能力开始显现，并且通常随着模型规模增大和强化学习训练的进行而提升。我们认为，在如此大的规模下，语言模型获得了两种可用于道德自我修正的能力：（1）它们能够遵循指令；（2）它们能够学习关于伤害的复杂规范概念，如刻板印象、偏见和歧视。因此，它们能够遵循指令来避免某些道德上有害的输出。 我们认为我们的研究结果表明，训练语言模型遵守伦理原则具有谨慎的乐观前景。
+We test the hypothesis that language models trained with reinforcement learning from human feedback (RLHF) have the capability to "morally self-correct" -- to avoid producing harmful outputs -- if instructed to do so. We find strong evidence in support of this hypothesis across three different experiments, each of which reveal different facets of moral self-correction. We find that the capability for moral self-correction emerges at 22B model parameters, and typically improves with increasing model size and RLHF training. We believe that at this level of scale, language models obtain two capabilities that they can use for moral self-correction: (1) they can follow instructions and (2) they can learn complex normative concepts of harm like stereotyping, bias, and discrimination. As such, they can follow instructions to avoid certain kinds of morally harmful outputs. We believe our results are cause for cautious optimism regarding the ability to train language models to abide by ethical principles.
 
 ### 政策备忘录
 
-[道德自我纠正政策备忘录](https://assets.claude.com/d14f58fe8f611858bc37ff8686bbda71e4927ce6.pdf)
+[Moral Self-Correction Policy Memo](https://assets.claude.com/d14f58fe8f611858bc37ff8686bbda71e4927ce6.pdf)

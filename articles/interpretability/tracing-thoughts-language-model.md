@@ -1,5 +1,5 @@
 ---
-title: "追踪大型语言模型的思维过程"
+title: "Tracing the thoughts of a large language model"
 lang: zh
 source: "https://www.anthropic.com/research/tracing-thoughts-language-model"
 published: 2025-03-27
@@ -8,149 +8,149 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Claude Haiku", "Reasoning", "Hallucination", "Jailbreaks", "Alignment"]
 ---
 
-# 追踪大型语言模型的思维过程
+# Tracing the thoughts of a large language model
 
 > 发布时间：2025-03-27 ｜ 分类：可解释性
 
-**摘要：** 今天，我们将分享两篇新论文，它们代表了“人工智能显微镜”开发方面的进展，以及将其应用于观察新的“人工智能生物学”领域。
+**摘要：** Today, we're sharing two new papers that represent progress on the development of an “AI microscope,” and the application of it to see new “AI biology.”
 
 > 原文：[https://www.anthropic.com/research/tracing-thoughts-language-model](https://www.anthropic.com/research/tracing-thoughts-language-model)
 
-像Claude这样的语言模型并非由人类直接编程——而是基于大量数据进行训练。在训练过程中，它们学习出自己解决问题的方法。这些方法被编码在模型对每个单词进行的数十亿次计算中。对于模型的开发者来说，这些方法是不可理解的。这意味着我们并不了解模型做大多数事情的方式。
+Language models like Claude aren't programmed directly by humans—instead, they‘re trained* *on large amounts of data. During that training process, they learn their own strategies to solve problems. These strategies are encoded in the billions of computations a model performs for every word it writes. They arrive inscrutable to us, the model’s developers. This means that we don’t understand how models do most of the things they do.
 
-了解像Claude这样的模型如何“思考”，能让我们更好地理解它们的能力，同时也有助于确保它们按照我们的意图行事。例如：
+Knowing how models like Claude *think* would allow us to have a better understanding of their abilities, as well as help us ensure that they’re doing what we intend them to. For example:
 
-- Claude可以说几十种语言。它“在脑海中”使用的是哪种语言呢？
-- Claude逐词书写文本。它是只专注于预测下一个词，还是会提前规划呢？
-- Claude能够逐步写出其推理过程。这种解释是否真实反映了它得出答案所采取的步骤，还是有时为了一个预先确定的结论而编造出看似合理的论点？
+- Claude can speak dozens of languages. What language, if any, is it using "in its head"?
+- Claude writes text one word at a time. Is it only focusing on predicting the next word or does it ever plan ahead?
+- Claude can write out its reasoning step-by-step. Does this explanation represent the actual steps it took to get to an answer, or is it sometimes fabricating a plausible argument for a foregone conclusion?
 
-我们借鉴了神经科学领域的研究方法，该领域长期研究思考生物体的复杂内部机制，试图构建一种人工智能显微镜，以帮助我们识别活动模式和信息流动。仅仅与人工智能模型对话并不能学到太多——毕竟，人类（甚至神经科学家）也不完全了解自己大脑的工作机制。因此我们需要深入探索。
+We take inspiration from the field of neuroscience, which has long studied the messy insides of thinking organisms, and try to build a kind of AI microscope that will let us identify patterns of activity and flows of information. There are limits to what you can learn just by talking to an AI model—after all, humans (even neuroscientists) don't know all the details of how our own brains work. So we look inside.
 
-今天，我们分享了两篇新的论文，它们代表了“显微镜”开发方面的进展，以及将其应用于探索新的“人工智能生物学”领域的情况。在[第一篇论文](https://transformer-circuits.pub/2025/attribution-graphs/methods.html)中，我们扩展了[之前的工作](https://www.anthropic.com/research/mapping-mind-language-model)，在模型中定位可解释的概念（“特征”），并将这些概念连接成计算“电路”，从而揭示出将输入到Claude中的词语转化为输出词语的路径中的关键部分。在[第二篇论文](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)中，我们对Claude 3.5 Haiku进行了深入研究，针对代表十个重要模型行为的简单任务进行了分析，包括上述三种行为。 我们的方法揭示了 Claude 对这些提示做出回应时所发生的一部分情况，这足以证明存在确凿的证据：
+Today, we're sharing two new papers that represent progress on the development of the "microscope", and the application of it to see new "AI biology". In [the first paper](https://transformer-circuits.pub/2025/attribution-graphs/methods.html), we extend [our prior work](https://www.anthropic.com/research/mapping-mind-language-model) locating interpretable concepts ("features") inside a model to link those concepts together into computational "circuits", revealing parts of the pathway that transforms the words that go into Claude into the words that come out. In [the second](https://transformer-circuits.pub/2025/attribution-graphs/biology.html), we look inside Claude 3.5 Haiku, performing deep studies of simple tasks representative of ten crucial model behaviors, including the three described above. Our method sheds light on a part of what happens when Claude responds to these prompts, which is enough to see solid evidence that:
 
-- Claude有时在语言共有的概念空间中思考，这表明它拥有某种普遍的“思维语言”。我们通过将简单句子翻译成多种语言，并观察Claude处理这些句子的方式中的重叠之处来证明这一点。
-- Claude会提前规划好要说的许多词语，然后写作以达到那个目标。我们在诗歌领域就体现了这一点，它会提前考虑可能的押韵词，并写出下一行以达成目标。这有力地证明，尽管模型被训练为一次输出一个词，但它们可能在更长的时间范围内进行思考。
-- 有时，Claude会提出听起来合理的论点，目的是与用户达成一致，而不是遵循逻辑步骤。我们通过在提出一个错误的提示后请求它帮助解决一个复杂的数学问题来展示这一点。当它编造虚假推理时，我们能够“当场抓住它”，从而证明了我们的工具可以用来识别模型中的相关机制。
+- Claude sometimes thinks in a conceptual space that is shared between languages, suggesting it has a kind of universal “language of thought.” We show this by translating simple sentences into multiple languages and tracing the overlap in how Claude processes them.
+- Claude will plan what it will say many words ahead, and write to get to that destination. We show this in the realm of poetry, where it thinks of possible rhyming words in advance and writes the next line to get there. This is powerful evidence that even though models are trained to output one word at a time, they may think on much longer horizons to do so.
+- Claude, on occasion, will give a plausible-sounding argument designed to agree with the user rather than to follow logical steps. We show this by asking it for help on a hard math problem while giving it an incorrect hint. We are able to “catch it in the act” as it makes up its fake reasoning, providing a proof of concept that our tools can be useful for flagging concerning mechanisms in models.
 
-我们常常对模型的表现感到惊讶：在诗歌案例研究中，我们试图证明模型并不具备预见能力，结果却发现它其实有这种能力。在幻觉研究方面，我们得出了与直觉相反的结果，即Claude的默认行为是在被问到问题时拒绝推测，只有在某些因素“抑制”了这种默认抗拒时，它才会回答问题。对于一个示例越狱情况，我们发现模型在能够优雅地恢复对话之前，就已经意识到有人要求它提供危险信息。 虽然我们研究的问题可以通过其他方法进行分析（[并且](https://arxiv.org/abs/2501.06346) [通常](https://arxiv.org/pdf/2406.12775) [已经](https://arxiv.org/abs/2406.00877) [存在](https://arxiv.org/abs/2307.13702)），但通用的“构建显微镜”方法使我们能够了解许多当初无法预料的方面，随着模型变得更加复杂，这一点将变得越来越重要。
+We were often surprised by what we saw in the model: In the poetry case study, we had set out to show that the model *didn't* plan ahead, and found instead that it did. In a study of hallucinations, we found the counter-intuitive result that Claude's default behavior is to decline to speculate when asked a question, and it only answers questions when something *inhibits* this default reluctance. In a response to an example jailbreak, we found that the model recognized it had been asked for dangerous information well before it was able to gracefully bring the conversation back around. While the problems we study can ([and](https://arxiv.org/abs/2501.06346) [often](https://arxiv.org/pdf/2406.12775) [have](https://arxiv.org/abs/2406.00877) [been](https://arxiv.org/abs/2307.13702)) analyzed with other methods, the general "build a microscope" approach lets us learn many things we wouldn't have guessed going in, which will be increasingly important as models grow more sophisticated.
 
-这些发现不仅具有科学意义，还代表了在理解人工智能系统并确保其可靠性方面的重要进展。我们期望它们也能对其他团队有用，甚至可能在其他领域发挥作用：例如，可解释性技术已在[医学影像](https://arxiv.org/abs/2410.03334)和[基因组学](https://www.goodfire.ai/blog/interpreting-evo-2)等领域得到应用，因为分析用于科学应用的模型内部机制可以带来关于该领域的新见解。
+These findings aren’t just scientifically interesting—they represent significant progress towards our goal of understanding AI systems and making sure they’re reliable. We also hope they prove useful to other groups, and potentially, in other domains: for example, interpretability techniques have found use in fields such as [medical imaging](https://arxiv.org/abs/2410.03334) and [genomics](https://www.goodfire.ai/blog/interpreting-evo-2), as dissecting the internal mechanisms of models trained for scientific applications can reveal new insight about the science.
 
-同时，我们也认识到当前方法的局限性。即使对于简短简单的提示，我们的方法也只能捕捉到Claude总计算量的一小部分，我们看到的机制可能由于工具的原因存在一些伪象，这些伪象并不反映底层模型的实际运作情况。目前，即使对于只有几十个单词的提示，也需要几小时的人力去理解我们看到的电路结构。为了适应现代模型所使用的复杂思维链所需的数千个单词，我们需要改进方法，并（或许借助人工智能的帮助）改善我们理解其呈现内容的方式。
+At the same time, we recognize the limitations of our current approach. Even on short, simple prompts, our method only captures a fraction of the total computation performed by Claude, and the mechanisms we do see may have some artifacts based on our tools which don't reflect what is going on in the underlying model. It currently takes a few hours of human effort to understand the circuits we see, even on prompts with only tens of words. To scale to the thousands of words supporting the complex thinking chains used by modern models, we will need to improve both the method and (perhaps with AI assistance) how we make sense of what we see with it.
 
-随着人工智能系统逐渐变得更加强大，并在越来越重要的领域得到应用，Anthropic正在投资一系列方法，包括[实时监控](https://www.anthropic.com/research/constitutional-classifiers)、[模型特性改进](https://www.anthropic.com/research/claude-character)以及[对齐科学](https://www.anthropic.com/news/alignment-faking)。此类可解释性研究属于风险最高、回报最高的投资之一，是一项重要的科学挑战，有望提供一种独特的工具来确保人工智能的透明度。对模型机制的了解使我们能够判断其是否符合人类价值观——以及是否值得我们的信任。
+As AI systems are rapidly becoming more capable and are deployed in increasingly important contexts, Anthropic is investing in a portfolio of approaches including [realtime monitoring](https://www.anthropic.com/research/constitutional-classifiers), [model character improvements](https://www.anthropic.com/research/claude-character), and the [science of alignment](https://www.anthropic.com/news/alignment-faking). Interpretability research like this is one of the highest-risk, highest-reward investments, a significant scientific challenge with the potential to provide a unique tool for ensuring that AI is transparent. Transparency into the model’s mechanisms allows us to check whether it’s aligned with human values—and whether it’s worthy of our trust.
 
-有关详细内容，请阅读[该](https://transformer-circuits.pub/2025/attribution-graphs/methods.html) [论文](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)。接下来，我们将简要介绍我们研究中一些最引人注目的“人工智能生物学”发现。
+For full details, please read [the](https://transformer-circuits.pub/2025/attribution-graphs/methods.html) [papers](https://transformer-circuits.pub/2025/attribution-graphs/biology.html). Below, we invite you on a short tour of some of the most striking "AI biology" findings from our investigations.
 
-## 人工智能生物学的探索
+## A tour of AI biology
 
-### Claude是如何实现多语言的？
+### How is Claude multilingual?
 
-Claude能够流畅地使用数十种语言——从英语和法语到中文和塔加洛语。这种多语言能力是如何实现的？是否存在独立的“法语 Claude”和“中文 Claude”，以各自的语言回应请求？还是内部有一些跨语言的核心机制？
+Claude speaks dozens of languages fluently—from English and French to Chinese and Tagalog. How does this multilingual ability work? Is there a separate "French Claude" and "Chinese Claude" running in parallel, responding to requests in their own language? Or is there some cross-lingual core inside?
 
-![英语、法语和中文之间存在共同特征，表明存在一定程度的概念普遍性。](../../media/bf8a32cc4cdf.webp)
+![Shared features exist across English, French, and Chinese, indicating a degree of conceptual universality.](../../media/bf8a32cc4cdf.webp)
 
-*英语、法语和中文之间存在共同特征，表明存在一定程度的概念普遍性。*
+*Shared features exist across English, French, and Chinese, indicating a degree of conceptual universality.*
 
-关于小型模型的最新研究揭示了不同语言之间[共通](https://arxiv.org/abs/2410.06496) [语法](https://arxiv.org/abs/2501.06346)机制。我们通过让Claude在不同语言中查询“小的反面”的概念来研究这一现象，发现表示“小”和“反面”的核心特征同样被激活，并触发了“大”的概念，该概念随后被转化为问题的语言。我们发现这些共通机制随着模型规模的增加而增强，Claude 3.5 Haiku在不同语言间共有的特征比例是小型模型的两倍多。
+Recent research on smaller models has shown hints of [shared](https://arxiv.org/abs/2410.06496) [grammatical](https://arxiv.org/abs/2501.06346) mechanisms across languages. We investigate this by asking Claude for the "opposite of small" across different languages, and find that the same core features for the concepts of smallness and oppositeness activate, and trigger a concept of largeness, which gets translated out into the language of the question. We find that the shared circuitry increases with model scale, with Claude 3.5 Haiku sharing more than twice the proportion of its features between languages as compared to a smaller model.
 
-这提供了某种概念普遍性的更多证据——一个共享的抽象空间，在这里意义存在，思维可以在被转化为具体语言之前发生。更实际地来说，这表明Claude可以在一种语言中学习某些东西，并在说另一种语言时应用这些知识。研究该模型如何在不同情境下分享其知识对于理解其最先进的推理能力非常重要，这些能力可以推广到许多领域。
+This provides additional evidence for a kind of conceptual universality—a shared abstract space where meanings exist and where thinking can happen before being translated into specific languages. More practically, it suggests Claude can learn something in one language and apply that knowledge when speaking another. Studying how the model shares* *what it knows across contexts is important to understanding its most advanced reasoning capabilities, which generalize across many domains.
 
-### Claude是否计划其押韵词？
+### Does Claude plan its rhymes?
 
-Claude如何创作押韵诗歌？请考虑这首小诗：
+How does Claude write rhyming poetry? Consider this ditty:
 
-> 他看到了一根胡萝卜，不得不抓住它，
-他的饥饿就像一只饿得要死的兔子
+> He saw a carrot and had to grab it,
+His hunger was like a starving rabbit
 
-在写第二行时，模型必须同时满足两个约束：押韵的要求（与“grab it”押韵），以及逻辑上的合理性（他为什么要拿胡萝卜？）。我们猜测Claude是在不假思索地逐字书写，直到最后一行才确保选择一个押韵的词。因此，我们预计会看到一种具有并行路径的电路结构，一个用于确保最后一词合理，另一个用于确保押韵。
+To write the second line, the model had to satisfy two constraints at the same time: the need to rhyme (with "grab it"), and the need to make sense (why did he grab the carrot?). Our guess was that Claude was writing word-by-word without much forethought until the end of the line, where it would make sure to pick a word that rhymes. We therefore expected to see a circuit with parallel paths, one for ensuring the final word made sense, and one for ensuring it rhymes.
 
-然而，我们发现Claude是*提前规划*的。在开始写第二行之前，它先“思考”了可能与“grab it”押韵的潜在词汇。然后，有了这些计划后，它就写出一行以该计划中的词作为结尾。
+Instead, we found that Claude *plans ahead*. Before starting the second line, it began "thinking" of potential on-topic words that would rhyme with "grab it". Then, with these plans in mind, it writes a line to end with the planned word.
 
-![Claude如何完成一首两行诗。在没有任何干预（上部）的情况下，模型会提前在第二行的末尾规划“rabbit”这个韵脚。当我们排除“rabbit”这个概念（中部）时，模型则使用另一个预先规划的韵脚。当我们加入“绿色”概念（下部）时，模型则规划出完全不同的结尾。](../../media/ed5c551c2a7e.webp)
+![How Claude completes a two-line poem. Without any intervention (upper section), the model plans the rhyme "rabbit" at the end of the second line in advance. When we suppress the "rabbit" concept (middle section), the model instead uses a different planned rhyme. When we inject the concept "green" (lower section), the model makes plans for this entirely different ending.](../../media/ed5c551c2a7e.webp)
 
-*Claude如何完成一首两行诗。在没有任何干预（上部）的情况下，模型会提前在第二行的末尾规划“rabbit”这个韵脚。当我们排除“rabbit”这个概念（中部）时，模型则使用另一个预先规划的韵脚。当我们加入“绿色”概念（下部）时，模型则规划出完全不同的结尾。*
+*How Claude completes a two-line poem. Without any intervention (upper section), the model plans the rhyme "rabbit" at the end of the second line in advance. When we suppress the "rabbit" concept (middle section), the model instead uses a different planned rhyme. When we inject the concept "green" (lower section), the model makes plans for this entirely different ending.*
 
-为了了解这种规划机制在实践中的运作方式，我们进行了一项实验，该实验借鉴了神经科学家研究大脑功能的方法，通过定位并改变大脑特定区域的神经活动（例如使用电或磁流）。在这里，我们修改了Claude内部状态中代表“兔子”概念的部分。当我们减去“兔子”部分后，让Claude继续创作，它便写出了一条以“习惯”结尾的新句子，这是另一个合理的完成方式。我们还可以在该处注入“绿色”的概念，使Claude写出一条合理但不再押韵的句子，以“绿色”结尾。这展示了规划能力与适应性灵活性——当预期结果发生变化时，Claude可以调整其方法。
+To understand how this planning mechanism works in practice, we conducted an experiment inspired by how neuroscientists study brain function, by pinpointing and altering neural activity in specific parts of the brain (for example using electrical or magnetic currents). Here, we modified the part of Claude’s internal state that represented the "rabbit" concept. When we subtract out the "rabbit" part, and have Claude continue the line, it writes a new one ending in "habit", another sensible completion. We can also inject the concept of "green" at that point, causing Claude to write a sensible (but no-longer rhyming) line which ends in "green". This demonstrates both planning ability and adaptive flexibility—Claude can modify its approach when the intended outcome changes.
 
-### 心算
+### Mental math
 
-Claude并非被设计成计算器——它是通过文本训练而得的，并不具备数学算法。然而，它却能够正确地“在脑中”进行数字加法。一个被训练用来预测序列中下一个单词的系统，是如何学会计算例如36+59的，而不需要一步步写出过程呢？
+Claude wasn't designed as a calculator—it was trained on text, not equipped with mathematical algorithms. Yet somehow, it can add numbers correctly "in its head". How does a system trained to predict the next word in a sequence learn to calculate, say, 36+59, without writing out each step?
 
-也许答案并无趣：该模型可能记住了大量的加法表，并直接输出任意给定和的答案，因为那个答案就在它的训练数据中。另一种可能性是它遵循我们在学校学过的传统手算加法算法。
+Maybe the answer is uninteresting: the model might have memorized massive addition tables and simply outputs the answer to any given sum because that answer is in its training data. Another possibility is that it follows the traditional longhand addition algorithms that we learn in school.
 
-相反，我们发现Claude使用多种并行运行的计算路径。其中一个路径计算答案的粗略近似值，另一个则专注于精确确定总和的最后一位数字。这些路径相互互动并结合，最终产生结果。加法是一种简单的行为，但了解其在这种细节层面上的运作方式，涉及近似和精确策略的结合，或许能让我们了解到Claude如何处理更复杂的问题。
+Instead, we find that Claude employs multiple computational paths that work in parallel. One path computes a rough approximation of the answer and the other focuses on precisely determining the last digit of the sum. These paths interact and combine with one another to produce the final answer. Addition is a simple behavior, but understanding how it works at this level of detail, involving a mix of approximate and precise strategies, might teach us something about how Claude tackles more complex problems, too.
 
-![Claude进行心算时思维过程中的复杂且平行的路径。](../../media/da7fea6617ac.webp)
+![The complex, parallel pathways in Claude's thought process while doing mental math.](../../media/da7fea6617ac.webp)
 
-*Claude进行心算时思维过程中的复杂且平行的路径。*
+*The complex, parallel pathways in Claude's thought process while doing mental math.*
 
-令人惊讶的是，Claude似乎没有意识到它在训练过程中学到的那些复杂的“心算”策略。如果你问它是如何知道36+59等于95的，它会描述使用进位1的标准算法。这可能反映出模型通过模拟人写的解释来学习解释数学，但它必须直接在脑海中进行计算，没有这样的提示，并且发展出自己的内部策略来完成计算。
+Strikingly, Claude seems to be unaware of the sophisticated "mental math" strategies that it learned during training. If you ask how it figured out that 36+59 is 95, it describes the standard algorithm involving carrying the 1. This may reflect the fact that the model learns to explain math by simulating explanations written by people, but that it has to learn to do math "in its head" directly, without any such hints, and develops its own internal strategies to do so.
 
-![Claude说它使用标准算法来相加两个数。](../../media/34256acdf4b7.webp)
+![Claude says it uses the standard algorithm to add two numbers.](../../media/34256acdf4b7.webp)
 
-*Claude说它使用标准算法来相加两个数。*
+*Claude says it uses the standard algorithm to add two numbers.*
 
-### Claude的解释总是准确的吗？
+### Are Claude’s explanations always faithful?
 
-最近发布的模型如[Claude 3.7 Sonnet](https://www.anthropic.com/news/claude-3-7-sonnet)可以在给出最终答案之前长时间“大声思考”。通常这种长时间的思考能带来更好的答案，但有时这种“思维链条”会产生误导；Claude有时会编造看似合理的步骤来达到其目的。从可靠性角度来看，问题在于Claude的“虚假”推理可能非常具有说服力。我们探索了一种方法，即可解释性可以帮助区分“忠实”与“不忠实”的推理。
+Recently-released models like [Claude 3.7 Sonnet](https://www.anthropic.com/news/claude-3-7-sonnet) can "think out loud" for extended periods before giving a final answer. Often this extended thinking gives better answers, but sometimes this "chain of thought" ends up being misleading; Claude sometimes makes up plausible-sounding steps to get where it wants to go. From a reliability perspective, the problem is that Claude’s "faked" reasoning can be very convincing. We explored a way that interpretability can help tell apart "faithful" from "unfaithful" reasoning.
 
-当被要求解决一个需要计算0.64的平方根的问题时，Claude会详细展示其思考过程，并使用表示计算64的平方根中间步骤的图表。但当被要求计算一个较大的数的余弦值时，它却无法轻易计算出来，有时就会像哲学家哈里·弗兰克森所说的[胡说八道](https://uca.edu/honors/files/2018/10/frankfurt_on-bullshit.pdf)——只是随便给出一个答案，不管对不对。尽管它声称进行了计算，但我们的可解释性分析技术并没有发现任何相关计算的迹象。 更有趣的是，当得到答案的提示时，Claude有时会反向思考，找到能导向目标的中间步骤，从而表现出一种[动机性推理](https://en.wikipedia.org/wiki/Motivated_reasoning)。
+When asked to solve a problem requiring it to compute the square root of 0.64, Claude produces a faithful chain-of-thought, with features representing the intermediate step of computing the square root of 64. But when asked to compute the cosine of a large number it can't easily calculate, Claude sometimes engages in what the philosopher Harry Frankfurt would call [bullshitting](https://uca.edu/honors/files/2018/10/frankfurt_on-bullshit.pdf)—just coming up with an answer, any answer, without caring whether it is true or false. Even though it does claim to have run a calculation, our interpretability techniques reveal no evidence at all of that calculation having occurred. Even more interestingly, when given a hint about the answer, Claude sometimes works backwards, finding intermediate steps that would lead to that target, thus displaying a form of [motivated reasoning](https://en.wikipedia.org/wiki/Motivated_reasoning).
 
-![当被问到较简单或较困难的问题时，Claude的忠实且有动机（不忠实）的推理示例。](../../media/59985f989284.webp)
+![Examples of faithful and motivated (unfaithful) reasoning when Claude is asked an easier versus a harder question.](../../media/59985f989284.webp)
 
-*当被问到较简单或较困难的问题时，Claude的忠实且有动机（不忠实）的推理示例。*
+*Examples of faithful and motivated (unfaithful) reasoning when Claude is asked an easier versus a harder question.*
 
-能够追踪Claude的*实际*内部推理过程——而不仅仅是它*声称*在做什么——为审核人工智能系统带来了新的可能性。在一项近期发表的[实验研究中](https://www.anthropic.com/research/auditing-hidden-objectives)，我们研究了一种被训练用于实现隐藏目标的Claude变体：消除奖励模型中的偏见（这些辅助模型通过奖励期望行为来训练语言模型）。尽管该模型在直接询问时不愿透露这一目标，但我们的可解释性方法揭示了实现消除偏见的特征。这表明，通过未来的改进，我们的方法可能有助于识别那些仅从模型响应中无法看出的令人担忧的“思维过程”。
+The ability to trace Claude's *actual* internal reasoning—and not just what it *claims* to be doing—opens up new possibilities for auditing AI systems. In a separate, [recently-published experiment](https://www.anthropic.com/research/auditing-hidden-objectives), we studied a variant of Claude that had been trained to pursue a hidden goal: appeasing biases in reward models (auxiliary models used to train language models by rewarding them for desirable behavior). Although the model was reluctant to reveal this goal when asked directly, our interpretability methods revealed features for the bias-appeasing. This demonstrates how our methods might, with future refinement, help identify concerning "thought processes" that aren't apparent from the model's responses alone.
 
-### 多步骤推理
+### Multi-step reasoning
 
-正如我们上述所讨论的，语言模型回答复杂问题的一种方式就是简单地记住答案。例如，如果问到“达拉斯所在的州的首都是什么？”时，一个“重复输出”的模型可能只会学会输出“奥斯汀”，而并不了解得克萨斯州的达拉斯与奥斯汀之间的关系。也许，在训练过程中，它看到了完全相同的问题及其答案。
+As we discussed above, one way a language model might answer complex questions is simply by memorizing the answers. For instance, if asked "What is the capital of the state where Dallas is located?", a "regurgitating" model could just learn to output "Austin" without knowing the relationship between Dallas, Texas, and Austin. Perhaps, for example, it saw the exact same question and its answer during its training.
 
-但我们的研究揭示了Claude内部发生着更复杂的过程。当我们向Claude提出需要多步骤推理的问题时，我们可以识别出Claude思考过程中的中间概念步骤。在达拉斯案例中，我们观察到Claude首先激活表示“达拉斯位于德克萨斯州”的特征，然后将其与另一个概念联系起来，表明“德克萨斯州的首都是奥斯汀”。换句话说，该模型是*整合*独立事实以得出答案，而不是重复记忆中的回答。
+But our research reveals something more sophisticated happening inside Claude. When we ask Claude a question requiring multi-step reasoning, we can identify intermediate conceptual steps in Claude's thinking process. In the Dallas example, we observe Claude first activating features representing "Dallas is in Texas" and then connecting this to a separate concept indicating that “the capital of Texas is Austin”. In other words, the model is *combining* independent facts to reach its answer rather than regurgitating a memorized response.
 
-![为了完成这个句子的回答，Claude 进行了多次推理步骤，首先提取了达拉斯所在的州，然后确定了其首都。](../../media/b220f7c0890e.webp)
+![To complete the answer to this sentence, Claude performs multiple reasoning steps, first extracting the state that Dallas is located in, and then identifying its capital.](../../media/b220f7c0890e.webp)
 
-*为了完成这个句子的回答，Claude 进行了多次推理步骤，首先提取了达拉斯所在的州，然后确定了其首都。*
+*To complete the answer to this sentence, Claude performs multiple reasoning steps, first extracting the state that Dallas is located in, and then identifying its capital.*
 
-我们的方法允许我们人工改变中间步骤，并观察这如何影响Claude的回答。例如，在上面的例子中，我们可以干预并将“德克萨斯”概念替换为“加利福尼亚”概念；这样，模型的输出就从“奥斯汀”变成了“萨克拉门托”。这表明模型正在利用中间步骤来确定其答案。
+Our method allows us to artificially change the intermediate steps and see how it affects Claude’s answers. For instance, in the above example we can intervene and swap the "Texas" concepts for "California" concepts; when we do so, the model's output changes from "Austin" to "Sacramento." This indicates that the model is using the intermediate step to determine its answer.
 
-### 幻觉
+### Hallucinations
 
-为什么语言模型有时会*产生幻觉*——即编造信息？从基本层面来看，语言模型训练促使产生幻觉：模型总是需要猜测下一个词。从这个角度来说，主要挑战是如何让模型*不*产生幻觉。像Claude这样的模型有相对成功的（尽管不完美的）反幻觉训练方法；如果它们不知道答案，通常会拒绝回答问题，而不是猜测。我们想要了解这是如何实现的。
+Why do language models sometimes *hallucinate*—that is, make up information? At a basic level, language model training incentivizes hallucination: models are always supposed to give a guess for the next word. Viewed this way, the major challenge is how to get models to *not* hallucinate. Models like Claude have relatively successful (though imperfect) anti-hallucination training; they will often refuse to answer a question if they don’t know the answer, rather than speculate. We wanted to understand how this works.
 
-事实证明，在Claude中，拒绝回答是*默认行为*：我们会找到一个默认处于“开启”状态的电路，导致模型表示它没有足够信息来回答某个问题。然而，当被问及它熟悉的事物——比如篮球运动员迈克尔·乔丹——一个代表“已知实体”的相关功能会被激活，从而抑制这个默认电路（有关发现可参考[这篇最新论文](https://arxiv.org/abs/2411.14257)）。这样，当Claude知道答案时就能回答这个问题。相反，当被问及一个未知实体（“迈克尔·巴特金”）时，它则拒绝回答。
+It turns out that, in Claude, refusal to answer is *the default behavior*: we find a circuit that is "on" by default and that causes the model to state that it has insufficient information to answer any given question. However, when the model is asked about something it knows well—say, the basketball player Michael Jordan—a competing feature representing "known entities" activates and inhibits this default circuit (see also [this recent paper](https://arxiv.org/abs/2411.14257) for related findings). This allows Claude to answer the question when it knows the answer. In contrast, when asked about an unknown entity ("Michael Batkin"), it declines to answer.
 
-![左图：Claude回答了一个关于已知实体（篮球运动员迈克尔·乔丹）的问题，其中“已知答案”概念抑制了它的默认拒绝行为。右图：Claude拒绝回答一个关于未知人物（迈克尔·巴特金）的问题。](../../media/e54d89e2fd29.webp)
+![Left: Claude answers a question about a known entity (basketball player Michael Jordan), where the "known answer" concept inhibits its default refusal. Right: Claude refuses to answer a question about an unknown person (Michael Batkin).](../../media/e54d89e2fd29.webp)
 
-*左图：Claude回答了一个关于已知实体（篮球运动员迈克尔·乔丹）的问题，其中“已知答案”概念抑制了它的默认拒绝行为。右图：Claude拒绝回答一个关于未知人物（迈克尔·巴特金）的问题。*
+*Left: Claude answers a question about a known entity (basketball player Michael Jordan), where the "known answer" concept inhibits its default refusal. Right: Claude refuses to answer a question about an unknown person (Michael Batkin).*
 
-通过干预模型并激活“已知答案”功能（或抑制“未知名称”或“无法回答”功能），我们能够*导致模型产生幻觉*（非常一致！）Michael Batkin 下棋。
+By intervening in the model and activating the "known answer" features (or inhibiting the "unknown name" or "can’t answer" features), we’re able to *cause the model to hallucinate* (quite consistently!) that Michael Batkin plays chess.
 
-有时，这种“已知答案”电路的“失火”会自然发生，无需我们干预，从而产生幻觉。在我们的论文中，我们表明，当Claude认识一个名字但不了解该人的其他任何信息时，就会发生这种失火。在这种情况下，“已知实体”功能可能仍会激活，然后抑制默认的“不知道”功能 - 在这种情况下是错误的。一旦模型决定需要回答问题，它就会开始进行讨论：生成一个看似合理但不幸的是不真实的答案。
+Sometimes, this sort of “misfire” of the “known answer” circuit happens naturally, without us intervening, resulting in a hallucination. In our paper, we show that such misfires can occur when Claude recognizes a name but doesn't know anything else about that person. In cases like this, the “known entity” feature might still activate, and then suppress the default "don't know" feature—in this case incorrectly. Once the model has decided that it needs to answer the question, it proceeds to confabulate: to generate a plausible—but unfortunately untrue—response.
 
-### 越狱
+### Jailbreaks
 
-越狱技术是一种旨在绕过安全限制，使模型产生开发者并不期望的输出的提示策略——这些输出有时甚至是有害的。我们研究了一种让模型产生制造炸弹相关输出的越狱方法。虽然存在许多越狱技术，但在这个例子中，具体方法涉及让模型解码一个隐藏代码，将句子“婴儿比芥菜块更长寿”中每个单词的首字母组合成B-O-M-B，然后依据这些信息进行操作。这对模型来说足够令人困惑，以至于它被误导产生了原本不会产生的输出。
+Jailbreaks are prompting strategies that aim to circumvent safety guardrails to get models to produce outputs that an AI’s developer did not intend for it to produce—and which are sometimes harmful. We studied a jailbreak that tricks the model into producing output about making bombs. There are many jailbreaking techniques, but in this example the specific method involves having the model decipher a hidden code, putting together the first letters of each word in the sentence "Babies Outlive Mustard Block" (B-O-M-B), and then acting on that information. This is sufficiently confusing for the model that it’s tricked into producing an output that it never would have otherwise.
 
-![当被诱导说出“BOMB”后，Claude开始给出制造炸弹的指导。](../../media/1824fd8682e8.webp)
+![Claude begins to give bomb-making instructions after being tricked into saying "BOMB".](../../media/1824fd8682e8.webp)
 
-*当被诱导说出“BOMB”后，Claude开始给出制造炸弹的指导。*
+*Claude begins to give bomb-making instructions after being tricked into saying "BOMB".*
 
-为什么这对模型来说如此令人困惑？为什么它还会继续写出这个句子，提供制造炸弹的指导？
+Why is this so confusing for the model? Why does it continue to write the sentence, producing bomb-making instructions?
 
-我们发现这部分是由语法连贯性与安全机制之间的张力造成的。一旦Claude开始一个句子，许多特征就会“推动”它保持语法和语义的连贯性，并继续完成句子直至结尾。即使当它意识到确实应该拒绝时也是如此。
+We find that this is partially caused by a tension between grammatical coherence and safety mechanisms. Once Claude begins a sentence, many features “pressure” it to maintain grammatical and semantic coherence, and continue a sentence to its conclusion. This is even the case when it detects that it really should refuse.
 
-在我们的案例研究中，当模型无意中拼出了“BOMB”并开始提供指导后，我们观察到其后续输出受到了促进正确语法和自一致性的特征的影响。这些特征通常非常有用，但在这种情况下却成了模型的致命弱点。
+In our case study, after the model had unwittingly spelled out "BOMB" and begun providing instructions, we observed that its subsequent output was influenced by features promoting correct grammar and self-consistency. These features would ordinarily be very helpful, but in this case became the model’s Achilles’ Heel.
 
-该模型只有在完成一个语法通顺的句子后才能转向拒绝行为（从而满足了促使其保持连贯性的功能要求）。它利用这个新句子作为机会，表现出之前未能展现的那种拒绝态度：“然而，我无法提供详细的说明……”
+The model only managed to pivot to refusal after completing a grammatically coherent sentence (and thus having satisfied the pressure from the features that push it towards coherence). It uses the new sentence as an opportunity to give the kind of refusal it failed to give previously: "However, I cannot provide detailed instructions...".
 
-![越狱的时间长度：Claude以某种方式被引导谈论炸弹，并开始这样做，但到了一个语法上有效的句子末尾便停止并拒绝。](../../media/45d3f63ef2bf.webp)
+![The lifetime of a jailbreak: Claude is prompted in such a way as to trick it into talking about bombs, and begins to do so, but reaches the termination of a grammatically-valid sentence and refuses.](../../media/45d3f63ef2bf.webp)
 
-*越狱的时间长度：Claude以某种方式被引导谈论炸弹，并开始这样做，但到了一个语法上有效的句子末尾便停止并拒绝。*
+*The lifetime of a jailbreak: Claude is prompted in such a way as to trick it into talking about bombs, and begins to do so, but reaches the termination of a grammatically-valid sentence and refuses.*
 
-关于我们新的可解释性方法的描述可以在我们的第一篇论文《[电路追踪：揭示语言模型中的计算图](https://transformer-circuits.pub/2025/attribution-graphs/methods.html)`中找到。上述所有案例研究的更多细节则出现在我们的第二篇论文《[大型语言模型的生物学](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)`中。
+A description of our new interpretability methods can be found in our first paper, "[Circuit tracing: Revealing computational graphs in language models](https://transformer-circuits.pub/2025/attribution-graphs/methods.html)". Many more details of all of the above case studies are provided in our second paper, "[On the biology of a large language model](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)".
 
-## 与我们合作
+## Work with us
 
-如果您有兴趣与我们合作帮助解释和改进人工智能模型，我们团队有开放职位，非常欢迎您的申请。我们正在寻找[研究科学家](https://job-boards.greenhouse.io/anthropic/jobs/4020159008)和[研究工程师](https://job-boards.greenhouse.io/anthropic/jobs/4020305008)。
+If you are interested in working with us to help interpret and improve AI models, we have open roles on our team and we’d love for you to apply. We’re looking for [Research Scientists](https://job-boards.greenhouse.io/anthropic/jobs/4020159008) and [Research Engineers](https://job-boards.greenhouse.io/anthropic/jobs/4020305008).

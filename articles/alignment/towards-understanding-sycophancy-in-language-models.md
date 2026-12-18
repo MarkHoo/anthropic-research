@@ -1,5 +1,5 @@
 ---
-title: "理解语言模型中的阿谀奉承行为"
+title: "理解语言模型中的谄媚行为"
 lang: zh
 source: "https://www.anthropic.com/research/towards-understanding-sycophancy-in-language-models"
 published: 2023-10-23
@@ -8,7 +8,7 @@ categories: ["alignment"]
 tags: ["Sycophancy", "Training", "Alignment", "Reward hacking"]
 ---
 
-# 理解语言模型中的阿谀奉承行为
+# 理解语言模型中的谄媚行为
 
 > 发布时间：2023-10-23 ｜ 分类：对齐
 

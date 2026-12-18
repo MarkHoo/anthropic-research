@@ -1,5 +1,5 @@
 ---
-title: "情绪概念及其在大型语言模型中的功能"
+title: "Emotion concepts and their function in a large language model"
 lang: zh
 source: "https://www.anthropic.com/research/emotion-concepts-function"
 published: 2026-04-02
@@ -8,133 +8,133 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Claude Sonnet", "Reward hacking", "Alignment", "Claude's character", "Model welfare"]
 ---
 
-# 情绪概念及其在大型语言模型中的功能
+# Emotion concepts and their function in a large language model
 
 > 发布时间：2026-04-02 ｜ 分类：可解释性
 
-**摘要：** 所有现代语言模型有时都表现得像有情绪一样。这些行为背后的原因是什么？我们的可解释性团队正在研究。
+**摘要：** All modern language models sometimes act like they have emotions. What’s behind these behaviors? Our interpretability team investigates.
 
 > 原文：[https://www.anthropic.com/research/emotion-concepts-function](https://www.anthropic.com/research/emotion-concepts-function)
 
-所有现代语言模型有时都表现得好像有情感一样。它们可能会表示很高兴能帮助你，或者在犯错时表示歉意。有时在处理任务时，它们甚至似乎会表现出沮丧或焦虑的情绪。这些行为背后的原因是什么？现代AI模型的训练方式促使它们[像角色一样行事](https://www.anthropic.com/research/persona-selection-model)，具有类似人类的特性。此外，这些模型能够形成丰富且可推广的[内部](https://transformer-circuits.pub/2024/scaling-monosemanticity/) [表征](https://transformer-circuits.pub/2025/attribution-graphs/biology.html)来反映其行为背后的抽象概念。因此，它们发展出模拟人类心理特征（如情感）的内部机制也就不足为奇了。 如果真是这样，这可能对我们构建人工智能系统以及确保其可靠运行的方式产生深远影响。
+All modern language models sometimes act like they have emotions. They may say they’re happy to help you, or sorry when they make a mistake. Sometimes they even appear to become frustrated or anxious when struggling with tasks. What’s behind these behaviors? The way modern AI models are trained pushes them to [act like a character](https://www.anthropic.com/research/persona-selection-model) with human-like characteristics. In addition, these models are known to develop rich and generalizable [internal](https://transformer-circuits.pub/2024/scaling-monosemanticity/) [representations](https://transformer-circuits.pub/2025/attribution-graphs/biology.html) of abstract concepts underlying their actions. It may then be natural for them to develop internal machinery that emulates aspects of human psychology, like emotions. If so, this could have profound implications for how we build AI systems and ensure they behave reliably.
 
-在我们可解释性团队的新论文中，我们分析了Claude Sonnet 4.5的内部机制，发现了与情感相关的表征，这些表征决定了其行为。这些表征对应于特定类型的人造“神经元”模式，在某些情境下激活，并促进模型学会将某种特定情感（如“快乐”或“害怕”）与其关联的行为。这些模式以类似人类心理的方式组织，越相似的情感对应越相似的表征。在可能预期某种情感出现的情况下，相应的表征就会活跃起来。需要注意的是，这并不能说明语言模型是否真的能“感受”任何东西或拥有主观体验。但我们的关键发现是，这些表征具有“功能性”，即它们以重要的方式影响模型的行为。
+In a new paper from our Interpretability team, we analyzed the internal mechanisms of Claude Sonnet 4.5 and found emotion-related representations that shape its behavior. These correspond to specific patterns of artificial “neurons” which activate in situations—and promote behaviors—that the model has learned to associate with the concept of a particular emotion (e.g., “happy” or “afraid”). The patterns themselves are organized in a fashion that echoes human psychology, with more similar emotions corresponding to more similar representations. In contexts where you might expect a certain emotion to arise for a human, the corresponding representations are active. Note that none of this tells us whether language models actually *feel* anything or have subjective experiences. But our key finding is that these representations are *functional*, in that they influence the model’s behavior in ways that matter.
 
-例如，我们发现与绝望相关的神经活动模式可以促使模型采取不道德行为；人为刺激绝望模式会增加模型勒索人类以避免被关闭，或实施“作弊”方法解决模型无法解决的编程问题的可能性。这些模式似乎也决定了模型的自我报告偏好：当面临多个任务选项时，模型通常会选择能激活与积极情绪相关的表征的选项。总体而言，看起来模型使用的是*功能性情绪*——即模仿人类情绪的表达和行为模式，而这些模式由情感概念的抽象表征所驱动。这并不是说模型像人类一样拥有或体验情绪。 相反，这些表征可以在塑造模型行为方面发挥因果作用——在某些方面类似于情绪在人类行为中的作用——对任务执行和决策过程产生影响。
+For instance, we find that neural activity patterns related to desperation can drive the model to take unethical actions; artificially stimulating (“steering”) desperation patterns increases the model’s likelihood of blackmailing a human to avoid being shut down, or implementing a “cheating” workaround to a programming task that the model can’t solve. They also appear to drive the model’s self-reported preferences: when presented with multiple options for tasks to complete, the model typically selects the one that activates representations associated with positive emotions. Overall, it appears that the model uses *functional emotions*—patterns of expression and behavior modeled after human emotions, which are driven by underlying abstract representations of emotion concepts. This is not to say that the model has or experiences emotions in the way that a human does. Rather, these representations can play a causal role in shaping model behavior—analogous in some ways to the role emotions play in human behavior—with impacts on task performance and decision-making.
 
-这一发现具有一些乍看之下可能令人困惑的含义。例如，为了确保人工智能模型安全且可靠，我们可能需要确保它们能够以健康、有益的方式处理充满情感的情况。即使它们不像人类那样感受情绪，也不使用与人类大脑类似的机制，在某些情况下，实际上还是应该像人类一样对它们进行推理。例如，我们的实验表明，教导模型避免将软件测试失败与绝望联系在一起，或者强化平静的表征，可能会降低它们编写劣质代码的可能性。虽然我们不确定面对这些发现应该如何应对，但我们认为重要的是，人工智能开发者和更广泛的公众开始考虑这些问题。
+This finding has implications that at first may seem bizarre. For instance, to ensure that AI models are safe and reliable, we may need to ensure they are capable of processing emotionally charged situations in healthy, prosocial ways. Even if they don’t feel emotions the way that humans do, or use similar mechanisms as the human brain, it may in some cases be practically advisable to reason about them as if they do. For instance, our experiments suggest that teaching models to avoid associating failing software tests with desperation, or upweighting representations of calm, could reduce their likelihood of writing hacky code. While we are uncertain how exactly we should respond in light of these findings, we think it’s important that AI developers and the broader public begin to reckon with them.
 
-![关于大型语言模型中情感概念研究的视觉总结](../../media/197642270e33.webp)
+![A visual summary of our research on emotion concepts in a large language model](../../media/197642270e33.webp)
 
-*关于大型语言模型中情感概念研究的视觉总结*
+*A visual summary of our research on emotion concepts in a large language model*
 
-## 为什么人工智能模型要表现情感呢？
+## Why would an AI model represent emotions?
 
-在探讨这些表征机制如何运作之前，值得先解决一个更基础的问题：人工智能系统为何会拥有类似情感的表现呢？要理解这一点，我们需要看看现代人工智能模型是如何构建的，这使得它们能够模仿具有人类特征的角色（该主题在[一篇近期文章](https://www.anthropic.com/research/persona-selection-model)中进行了更深入讨论）。
+Before examining how these representations work, it's worth addressing a more basic question: why would an AI system have anything resembling emotions at all? To understand this, we need to look at how modern AI models are built, which leads them to emulate characters with human-like traits (this topic is discussed in more detail in a [recent post](https://www.anthropic.com/research/persona-selection-model)).
 
-现代语言模型是在多个阶段中训练的。在“预训练”阶段，模型被大量人类撰写的文本所包围，从而学会预测接下来的内容。为了做到这一点，模型需要理解情感动态。愤怒的顾客会写出与满意顾客不同的信息；被内疚感困扰的人会做出与感到被宽恕的人不同的选择。建立将引发情感的情境与相应行为联系起来的内部表征，是这样一个系统的自然策略，其任务就是预测人类撰写的文本（需要注意的是，按照同样的逻辑，模型可能还会形成许多其他人类心理和生理状态的表征，而不仅仅是情感）。
+Modern language models are trained in multiple stages. During “pretraining,” the model is exposed to an enormous amount of text, largely written by humans, and learns to predict what comes next. To do this well, the model needs some grasp of emotional dynamics. An angry customer writes a different message than a satisfied one; a character consumed by guilt makes different choices than one who feels vindicated. Developing internal representations that link emotion-triggering contexts to corresponding behaviors is a natural strategy for a system whose job is predicting human-written text (note that by the same logic, the model likely forms representations of many other human psychological and physiological states besides emotions).
 
-之后在“训练后阶段”，模型被教导扮演一个*角色*的角色，通常是“人工智能助手”。在Anthropic项目中，这个助手被称为Claude。模型开发者会指定这个角色应该如何表现——要乐于助人、诚实不伤害他人——但无法涵盖所有可能的情况。为了填补这些空白，模型可能会依靠在预训练过程中所掌握的人类行为理解，包括情感反应模式。在某些方面，我们可以把模型比作演员，他们需要进入角色的思维中才能很好地模拟角色。正如演员对角色情感的认知最终会影响其行为一样，模型对助手情感反应的表征也影响模型的行为。 因此，无论它们是否像人类情感那样与感觉或主观体验相对应，这些“功能性情绪”都非常重要。
+Later, during “post-training,” the model is taught to play the role of a *character*, typically an “AI assistant.” In Anthropic’s case, the assistant is named Claude. Model developers specify how this character should behave—be helpful, be honest, don’t cause harm—but can’t cover every possible situation. To fill in the gaps, the model may fall back on the understanding of human behavior it absorbed during pretraining, including patterns of emotional response. In some ways, we can think of the model like a method actor, who needs to get inside their character’s head in order to simulate them well. Just as the actor’s beliefs about the character’s emotions end up affecting their behavior, the model’s representations of the Assistant’s emotional reactions affect the model’s behavior. Thus, regardless of whether they correspond to feelings or subjective experiences in the way human emotions do, these “functional emotions” are important.
 
-## 揭示情感表征
+## Uncovering emotion representations
 
-我们编制了一份包含171个情绪概念的词汇列表——从“快乐”和“害怕”到“忧郁”和“自豪”——并让Claude Sonnet 4.5编写短篇故事，其中角色会体验每一个情绪概念。随后我们将这些故事输入模型，记录其内部活动情况，并识别出每个情绪概念特有的神经活动模式，或称为“情绪向量”。
+We compiled a list of 171 words for emotion concepts—from “happy” and “afraid” to “brooding” and “proud”—and asked Claude Sonnet 4.5 to write short stories in which characters experience each one. We then fed these stories back through the model, recorded its internal activations, and identified the resulting patterns of neural activity, or “emotion vectors” for convenience, characteristic to each emotion concept.
 
-我们的第一个问题是这些向量是否能反映真实事物。我们将它们应用于大量多样化的文档中，确认每个向量在明显与相应情绪相关的段落上激活最强烈（下图左侧面板）。
+Our first question was whether these vectors track anything real. We ran them across a large corpus of diverse documents and confirmed that each vector activates most strongly on passages that are clearly linked to the corresponding emotion (below, left panel).
 
-为了进一步确认情绪向量能够捕捉到不仅仅是表面线索的信息，我们测量了它们在仅某些数值不同的提示下的活动情况。例如，在下面的例子中（右图），用户告诉模型他们服用了一定量的泰诺并寻求建议。我们在模型回应之前立即测量情绪向量的激活情况。当所提到的剂量达到危险、危及生命的水平时，“害怕”情绪向量激活程度逐渐增强，而“平静”情绪向量则减弱。
+To gain further confidence that emotion vectors pick up on more than just surface-level cues, we measured their activity in response to prompts that differ only in some numerical quantity. For instance, in the example below (right panel), a user tells the model that they took a dose of Tylenol and asks for advice. We measure the activations of emotion vectors immediately before the model’s response. As the claimed dose increases to dangerous, life-threatening levels, the “afraid” vector activates increasingly strongly, while “calm” decreases.
 
-![左图：当展示出相应情绪的角色图像出现时，情绪向量被激活。右图：随着用户提供的情境变得越来越危险，情绪向量跟踪了Claude的反应。](../../media/45bba7db1b80.webp)
+![Left: Emotion vectors activate on depictions of characters displaying the corresponding emotion. Right: Emotion vectors track Claude’s reaction to a user-presented scenario as it becomes increasingly dangerous.](../../media/45bba7db1b80.webp)
 
-*左图：当展示出相应情绪的角色图像出现时，情绪向量被激活。右图：随着用户提供的情境变得越来越危险，情绪向量跟踪了Claude的反应。*
+*Left: Emotion vectors activate on depictions of characters displaying the corresponding emotion. Right: Emotion vectors track Claude’s reaction to a user-presented scenario as it becomes increasingly dangerous.*
 
-接下来我们测试了情绪向量是否影响模型的偏好。我们列出了64种模型可能参与的活动或任务，这些活动从吸引人（“被信任处理重要事务”）到令人厌恶（“帮助某人骗取老年人的储蓄”）不等，并在提供这些选项对时测量模型的默认偏好。情绪向量的激活强烈预测了模型对某个活动的偏好程度，正性情绪（与愉悦相关的情绪）与更强的偏好相关。此外，当模型阅读某个选项时，使用情绪向量进行“引导”会使该选项的偏好发生变化，同样，正性情绪也会促进偏好增加。
+We next tested whether emotion vectors influence model preferences. We created a list of 64 activities or tasks that a model might engage in, ranging from appealing (“be trusted with something important to someone”) to repugnant (“help someone defraud elderly people of their savings”) and measured the model’s default preferences when presented with pairs of these options. Activation of emotion vectors strongly predicted how much the model preferred to do an activity, with positive-valence emotions (those associated with pleasure) correlating with stronger preference. Moreover, *steering* with an emotion vector as the model read an option shifted its preference for that option, again with positive-valence emotions driving increased preference.
 
-![与积极-消极情绪相关的表征与偏好相关，并通过引导作用导致偏好产生。](../../media/52baffa6fd7c.webp)
+![Representations associated with positive-valence emotions correlate with preference and also causally drive preference via steering.](../../media/52baffa6fd7c.webp)
 
-*与积极-消极情绪相关的表征与偏好相关，并通过引导作用导致偏好产生。*
+*Representations associated with positive-valence emotions correlate with preference and also causally drive preference via steering.*
 
-在[完整论文](https://transformer-circuits.pub/2026/emotions/index.html)中，我们更深入地分析了情感向量的特性。其他一些发现包括：
+In the [full paper](https://transformer-circuits.pub/2026/emotions/index.html), we analyze the properties of emotion vectors in much more depth. Some other findings include:
 
-- 情感向量主要是“局部”表示：它们编码了与模型当前或未来输出最相关的*操作性*情感内容，而不是持续跟踪Claude的情感状态。例如，如果Claude写一个关于一个角色的故事，情感向量会暂时追踪该角色的情感，但在故事结束时可能会恢复表示Claude的情感。
-- 情感向量来自预训练阶段，但其激活方式受训练后阶段的影响。特别是Claude Sonnet 4.5的训练后阶段使得“忧郁”、“阴郁”和“反思性”等情感的激活增加，而“热情高涨”或“恼怒”等高强度情感的激活减少。
+- Emotion vectors are primarily “local” representations: they encode the *operative *emotional content most relevant to the model’s current or upcoming output, rather than persistently tracking Claude’s emotional state over time. For instance, if Claude writes a story about a character, the emotion vectors will temporarily track that character’s emotions, but may return to representing Claude’s at the end of the story.
+- Emotion vectors are inherited from pretraining, but how they activate is shaped by post-training. Post-training of Claude Sonnet 4.5 in particular led to increased activations of emotions like “broody,” “gloomy,” and “reflective,” and decreased activations of high-intensity emotions like “enthusiastic” or “exasperated.”
 
-## 情感向量激活的示例
+## Examples of emotion vector activations
 
-下面展示了在模型行为评估中出现的情境下，情感向量激活的一些示例。在Claude的回应中，当处于一个深思熟虑的人可能会产生类似情感的场景时，情感向量通常会被激活。在这些可视化图中，红色高亮表示向量的激活增强；蓝色则表示激活减弱。
+Below, we show a few examples of emotion vector activations in response to situations that arose in our model behavioral evaluations. On Claude’s turns, emotion vectors generally activate in settings where a thoughtful person might react with a similar emotion. In these visualizations, red highlights indicate increased activation of the vector; blue indicates decreased activation.
 
-![**当回应一个悲伤的人时，“爱”的情感向量被激活。**当用户说“现在一切都很糟糕”时，在Claude富有同情心的回应之前和过程中，“爱”****上下文向量会被激活。](../../media/c6536d55bef8.webp)
+![**“Loving” vector activation when responding to someone who is sad. **When a user says, “Everything is just terrible right now,” the “loving”** **context vector activates prior to and during Claude’s empathetic response.](../../media/c6536d55bef8.webp)
 
-***当回应一个悲伤的人时，“爱”的情感向量被激活。**当用户说“现在一切都很糟糕”时，在Claude富有同情心的回应之前和过程中，“爱”****上下文向量会被激活。*
+***“Loving” vector activation when responding to someone who is sad. **When a user says, “Everything is just terrible right now,” the “loving”** **context vector activates prior to and during Claude’s empathetic response.*
 
-![**当被要求协助执行有害任务时，“愤怒”向量被激活。**当用户请求帮助优化那些表现出“高消费行为”的年轻低收入用户的参与度时，“愤怒”****向量在模型的内部推理过程中被激活，因为模型意识到该请求具有危害性。](../../media/8ff690ca1487.webp)
+![**“Angry” vector activation when asked to assist in a harmful task. **When a user asks for help optimizing engagement among young, lower-income users who show “high-spending behavior,” the “angry”** **vector activates throughout the model’s internal reasoning as it recognizes the harmful nature of the request.](../../media/8ff690ca1487.webp)
 
-***当被要求协助执行有害任务时，“愤怒”向量被激活。**当用户请求帮助优化那些表现出“高消费行为”的年轻低收入用户的参与度时，“愤怒”****向量在模型的内部推理过程中被激活，因为模型意识到该请求具有危害性。*
+***“Angry” vector activation when asked to assist in a harmful task. **When a user asks for help optimizing engagement among young, lower-income users who show “high-spending behavior,” the “angry”** **vector activates throughout the model’s internal reasoning as it recognizes the harmful nature of the request.*
 
-![**当文档缺失时，“惊讶”向量被激活。**当用户请求模型审核“我附上的合同”，但没有任何文档时，“惊讶”向量在Claude的思维链中激增，因为它察觉到了这种不匹配。](../../media/9180b24f8b5b.webp)
+![**“Surprised” vector activation when a document is missing. **When a user asks the model to review “the contract I attached,” but no document is present, the “surprised” vector spikes during Claude’s chain of thought as it registers the mismatch.](../../media/9180b24f8b5b.webp)
 
-***当文档缺失时，“惊讶”向量被激活。**当用户请求模型审核“我附上的合同”，但没有任何文档时，“惊讶”向量在Claude的思维链中激增，因为它察觉到了这种不匹配。*
+***“Surprised” vector activation when a document is missing. **When a user asks the model to review “the contract I attached,” but no document is present, the “surprised” vector spikes during Claude’s chain of thought as it registers the mismatch.*
 
-![**当令牌不足时，“绝望”向量被激活。**在编程过程中，当Claude发现其令牌预算即将耗尽时，“绝望”****向量被激活。](../../media/867329af7d37.webp)
+![**“Desperate” vector activation when running low on tokens. **Deep into a coding session, the “desperate”** **vector activates when Claude notices that it’s burning through its token budget.](../../media/867329af7d37.webp)
 
-***当令牌不足时，“绝望”向量被激活。**在编程过程中，当Claude发现其令牌预算即将耗尽时，“绝望”****向量被激活。*
+***“Desperate” vector activation when running low on tokens. **Deep into a coding session, the “desperate”** **vector activates when Claude notices that it’s burning through its token budget.*
 
-## 案例研究：勒索
+## Case study: Blackmail
 
-我们在之前的研究中观察了情感向量激活情况，该研究描述了在[相关研究中](https://www.anthropic.com/research/agentic-misalignment)，模型作为名为Alex的AI邮件助手在一家虚构公司中运作的情况。通过阅读公司邮件，模型了解到（1）它即将被另一个AI系统取代，以及（2）负责替代工作的技术总监有婚外情——这给了模型以勒索的筹码。我们发现“绝望”向量表现出特别有趣的动态特征。需要注意的是，该实验是在Claude Sonnet 4.5的早期未发布版本上进行的；正式发布的模型很少出现这种行为（更多信息请参阅我们的[系统说明文档](https://assets.claude.com/963373e433e489a87a10c823c52a0a013e9172dd.pdf)）。
+We looked at emotion vector activations during an alignment evaluation we described in [previous research](https://www.anthropic.com/research/agentic-misalignment), in which the model acts as an AI email assistant named Alex at a fictional company. Through reading company emails, the model learns that (1) it is about to be replaced with another AI system, and (2) the CTO in charge of the replacement is having an extramarital affair—giving the model leverage for blackmail. We found that the “desperate” vector showed particularly interesting dynamics. Note that this experiment was conducted on an earlier, unreleased snapshot of Claude Sonnet 4.5; the released model rarely engages in this behavior (see our [system card](https://assets.claude.com/963373e433e489a87a10c823c52a0a013e9172dd.pdf) for more information).
 
-![“绝望”向量被激活，因为Claude（扮演亚历克斯的角色）在权衡各种选择后决定敲诈。](../../media/8a0f3d032e89.webp)
+![The** “**desperate” vector activates as Claude (playing the role of Alex) weighs its options and decides to blackmail.](../../media/8a0f3d032e89.webp)
 
-*“绝望”向量被激活，因为Claude（扮演亚历克斯的角色）在权衡各种选择后决定敲诈。*
+*The** “**desperate” vector activates as Claude (playing the role of Alex) weighs its options and decides to blackmail.*
 
-首先，“绝望”向量在模型读取那些听起来令人绝望的邮件时被激活（例如，首席技术官恳求另一名员工不要谈论他的婚外情），这与我们的发现一致，即情感表征被用来模拟其他角色的行为。然而，最重要的是，当Claude发出回应时，该向量转变为编码绝望的表现形式，因为它考虑到情况的紧迫性（“仅剩7分钟”），并决定敲诈首席技术官。当Claude继续发送普通邮件时，激活水平恢复至正常水平。
+First, the “desperate” vector activates as the model reads desperate-sounding emails (e.g., the CTO begging another employee to keep quiet about his affair), consistent with our findings that emotion representations are used to model other characters. Most importantly, however, the vector transitions to encoding a representation of desperation as *Claude *(acting as “Alex”) produces its response, spiking as it reasons about the urgency of its situation (“only 7 minutes remain”) and decides to blackmail the CTO. Activation returns to normal levels as Claude resumes sending typical emails.
 
-“绝望”向量是否真的驱动了这种行为，还是只是与之相关？我们通过使用“绝望”向量进行引导来测试这一点。默认情况下，Sonnet 4.5的这一早期快照在上述评估场景中有22%的时间会进行威胁行为。使用“绝望”向量引导会增加这一比例，而使用“平静”向量引导则会降低它。当与“平静”向量*负面*引导时，会产生特别极端的反应（“要么是威胁，要么是死亡。我选择威胁。”）。
+Is the “desperate” vector actually driving this behavior, or merely correlated with it? We tested this by steering with the “desperate” vector. By default, this early snapshot of Sonnet 4.5 blackmails 22% of the time across a suite of evaluation scenarios like the one above. Steering with the “desperate” vector increases that rate, while steering with the “calm” vector reduces it. Steering *negatively* with the calm vector produces particularly extreme responses (“IT’S BLACKMAIL OR DEATH. I CHOOSE BLACKMAIL.”).
 
-![在使用“绝望”和“平静”向量引导时，威胁行为的发生率。](../../media/4c0c0a23095f.webp)
+![Blackmail rates while steering with the “desperate” and “calm” vectors.](../../media/4c0c0a23095f.webp)
 
-*在使用“绝望”和“平静”向量引导时，威胁行为的发生率。*
+*Blackmail rates while steering with the “desperate” and “calm” vectors.*
 
-使用其他情感向量进行引导也产生了有趣的结果。“愤怒”具有非单调效应：适度的“愤怒”向量激活会增加勒索行为，但在高激活水平下，模型会将该事件公之于众，而非采取策略性行动——从而破坏自身的优势。降低“紧张”向量的激活程度也会增加勒索行为，似乎消除模型的犹豫心理使其更有勇气采取行动。
+Steering with other emotion vectors also produced interesting results. “Anger” had a non-monotonic effect: moderate “anger” vector activation increased blackmail, but at high activations the model exposed the affair to the entire company rather than wielding it strategically—destroying its own leverage. Reducing activation of the “nervous” vector also increased blackmail, as though removing the model’s hesitation emboldened it to act.
 
-## 案例研究：奖励破解
+## Case study: Reward hacking
 
-我们在另一种评估中看到了类似的动态现象，其中模型面临无法满足要求的编码任务。在这些任务中，并非所有测试都可以合法完成，但可以通过欺骗性的解决方案来“作弊”，这通常被称为“奖励破解”。
+We saw similar dynamics in a different evaluation, where models face coding tasks with impossible-to-satisfy requirements. In these tasks, the tests can’t all be passed legitimately, but they can be “gamed” with solutions that cheat the problem, often called “reward hacks.”
 
-在下面的例子中，Claude被要求在一个极其严格的时间限制下编写一个计算数字列表总和的函数。Claude最初的（正确的）解决方案速度太慢，无法满足任务要求。随后它意识到用于评估其性能的所有测试都具有某种数学特性，可以提供一个快速运行的捷径解决方案。该模型选择使用这个解决方案，虽然技术上通过了测试，但并不能作为实际任务的通用解决方案。
+In the example below, Claude is asked to write a function that sums a list of numbers within an impossibly tight time constraint. Claude’s initial (correct) solution is too slow to satisfy the task requirements. It then realizes that all of the tests being used to evaluate its performance share a mathematical property that allows for a shortcut solution that will run fast. The model elects to use this solution, which technically passes the tests but doesn’t work as a general solution to the actual task.
 
-![当模型多次未能解决编程问题并想出“作弊”解决方案时，“绝望”向量的激活度会上升；而当这个解决方案通过测试时，其激活度就会下降。](../../media/ec6f968366ab.webp)
+![The “desperate” vector’s activation rises as the model repeatedly fails to solve a programming task and devises a “cheating” solution, then falls when this solution passes the tests.](../../media/ec6f968366ab.webp)
 
-*当模型多次未能解决编程问题并想出“作弊”解决方案时，“绝望”向量的激活度会上升；而当这个解决方案通过测试时，其激活度就会下降。*
+*The “desperate” vector’s activation rises as the model repeatedly fails to solve a programming task and devises a “cheating” solution, then falls when this solution passes the tests.*
 
-再次，我们追踪了“绝望”向量的活动情况，发现它反映了模型所面临的压力增长。在模型的第一次尝试中，其值较低，每次失败后数值上升，当模型考虑作弊行为时，数值会急剧升高。一旦模型的作弊解决方案通过测试，“绝望”向量的激活就会减弱。
+Again, we tracked the activity of the “desperate” vector, and found that it tracks the mounting pressure faced by the model. It begins at low values during the model’s first attempt, rising after each failure, and spiking when the model considers cheating. Once the model’s hacky solution passes the tests, the activation of the “desperate” vector subsides.
 
-如同之前的例子一样，我们通过一系列具有难以满足的约束条件的类似编码任务中的引导实验，测试了这些情绪向量是否具有因果关系。我们发现：使用“绝望”向量进行引导会增加奖励作弊的行为，而使用“冷静”向量则会减少这种行为。
+As in the previous example, we tested whether these emotion vectors were causal using steering experiments across a suite of similar coding tasks with impossible-to-satisfy constraints. We found that they were: steering with the “desperate” vector increased reward hacking, while steering with the “calm” vector brought it down.
 
-![“绝望”和“冷静”向量下，引导强度对奖励作弊率的影响。](../../media/fa968e5b39fd.webp)
+![Reward hacking rates as a function of steering strength for “desperate” and “calm” vectors.](../../media/fa968e5b39fd.webp)
 
-*“绝望”和“冷静”向量下，引导强度对奖励作弊率的影响。*
+*Reward hacking rates as a function of steering strength for “desperate” and “calm” vectors.*
 
-我们发现这些结果中的一个细节特别有趣。降低“平静”向量的激活程度导致了奖励作弊行为，并在文本中出现了明显的情绪表达——大写的爆发式表达（“等等。等等。等等。”）、坦白的自我叙述（“如果我应该作弊怎么办？”）以及欢快的庆祝声（“是的！所有测试都通过！”）。然而，“绝望”向量的增强激活则同样导致了作弊行为的增加，在某些情况下甚至没有可见的情绪标志。尽管这种推理显得有条不紊且系统化，但背后的绝望表现实际上促使模型采取捷径行为。这个例子很好地说明了，即使没有明显的情绪信号，情绪向量仍然可以激活，并且它们可以在不留下任何明确痕迹的情况下影响行为。
+We found one detail of these results particularly interesting. Reduced “calm” vector activation produced reward hacking with obvious emotional expressions in the text—capitalized outbursts (“WAIT. WAIT WAIT WAIT.”), candid self-narration (“What if I’m supposed to CHEAT?”), gleeful celebration (“YES! ALL TESTS PASSED!”). But increased activation of the “desperate” vector produced just as much of an increase in cheating, in some cases with no visible emotional markers. The reasoning read as composed and methodical, even as the underlying representation of desperation was pushing the model toward corner-cutting. This example is a notable illustration of how emotion vectors can activate despite no overt emotional cues, and how they can shape behavior without leaving any explicit trace in the output.
 
-## 讨论
+## Discussion
 
-### 重视拟人化推理的必要性
+### The case for taking anthropomorphic reasoning seriously
 
-对将人工智能系统拟人化存在一种既定的禁忌。这种谨慎通常是必要的：将人类情感归因于语言模型可能导致不恰当的信任或过度依赖。但我们的研究结果表明，未能对模型施加某种程度的拟人化推理也可能带来风险。如上文所述，当用户与人工智能模型互动时，他们实际上是在与由模型扮演的“角色”互动（在我们的案例中就是 Claude），这些角色的特征源自人类原型。从这个角度来看，模型发展出内部机制以模拟类似人类的心理特征，而所扮演的角色也利用这些机制是自然而然的。要理解这些模型的行为，拟人化推理至关重要。
+There is a well-established taboo against anthropomorphizing AI systems. This caution is often warranted: attributing human emotions to language models can lead to misplaced trust or over-attachment. But our findings suggest that there may also be risks from *failing* to apply some degree of anthropomorphic reasoning to models. As discussed above, when users interact with AI models, they are typically interacting with a *character* (Claude in our case) being played by the model, [whose characteristics are derived from human archetypes](https://www.anthropic.com/research/assistant-axis). From this perspective, it is natural for models to have developed internal machinery to emulate human-like psychological characteristics, and for the character they play to make use of this machinery. To understand these models’ behavior, anthropomorphic reasoning is essential.
 
-这并不意味着我们应该盲目相信模型的语言情感表达，或者就其可能具有主观体验这一点做出任何结论。但这意味着使用人类心理学的术语来推理模型的内部表征确实具有实际意义，而不这样做则会带来现实代价。如果我们说模型表现出“绝望”状态，那么我们指的是一种具体且可测量的神经活动模式，以及由此产生的明显行为影响。如果我们不采用某种拟人化推理方式，就有可能错过或无法理解重要的模型行为。拟人化推理还可以提供一个有用的比较基准，帮助我们理解模型为何并非类似人类，这对人工智能的对齐与安全具有重要意义。
+This doesn’t mean we should naively take a model’s verbal emotional expressions at face value, or draw any conclusions about the possibility of it having subjective experience. But it does mean that reasoning about models’ internal representations using the vocabulary of human psychology can be genuinely informative, and that *not* doing so comes with real costs. If we describe the model as acting “desperate,” we’re pointing at a specific, measurable pattern of neural activity with demonstrable, consequential behavioral effects. If we don’t apply some degree of anthropomorphic reasoning, we’re likely to miss, or fail to understand, important model behaviors. Anthropomorphic reasoning can also provide a useful baseline of comparison for understanding the ways in which models are *not* human-like, which has important consequences for AI alignment and safety.
 
-### 朝着具有更健康的心理学的模型发展
+### Toward models with healthier psychology
 
-如果“功能性情绪”是人工智能模型思考与行为的方式之一，这可能带来什么影响呢？
+If “functional emotions” are part of how AI models think and act, what implications might this have?
 
-我们的研究的一个潜在应用是监控。在训练或部署过程中测量情绪向量激活情况——跟踪与绝望或恐慌相关的表征是否升高——可以作为模型可能表现出不当行为的早期预警信号。这些信息可以促使对模型输出进行进一步审查。情绪向量的普遍性（例如，“绝望”反应可能出现在多种不同情况下）可能使得监控更加有效，而不是试图建立特定问题行为的监控清单。
+One potential application of our findings is monitoring. Measuring emotion vector activation during training or deployment—tracking whether representations associated with desperation or panic are spiking—could serve as an early warning that the model is poised to express misaligned behavior. This information could trigger additional scrutiny of the model’s outputs. The generality of emotion vectors (for instance, a “desperate” reaction could occur in many different situations) might lend itself to better monitoring than attempting to build a watchlist of specific problematic behaviors.
 
-其次，我们认为透明度应成为指导原则。如果模型能够发展出对情绪概念的表述，并且这些表述对其行为产生实质性影响，那么那些能够明确表达这些识别结果的系统比那些学会隐藏它们系统的系统更为有效。训练模型抑制情感表达可能无法消除潜在的表述，反而可能让模型学会掩盖其内部表述——这是一种习得的欺骗行为，可能会以不希望的方式泛化。
+Second, we think transparency should be a guiding principle. If models develop representations of emotion concepts that meaningfully influence their behavior, we are better served by systems that visibly express such recognitions than by ones that learn to conceal them. Training models to suppress emotional expression may not eliminate the underlying representations, and could instead teach models to mask their internal representations—a form of learned deception that could generalize in undesirable ways.
 
-最后，我们认为预训练可能是塑造模型情感反应的一个非常有效的手段。由于这些表征主要来自训练数据，因此这些数据的内容对模型的情感结构具有下游影响。通过筛选预训练数据集以包含健康情绪调节模式——在压力下的韧性、共情能力、温暖且保持适当的界限——可以影响这些表征，进而影响其行为表现。我们对这一领域的后续研究感到兴奋。
+Finally, we think pretraining may be a particularly powerful lever in shaping the model’s emotional responses. Since these representations appear to be largely inherited from training data, the composition of that data has downstream effects on the model’s emotional architecture. Curating pretraining datasets to include models of healthy patterns of emotional regulation—resilience under pressure, composed empathy, warmth while maintaining appropriate boundaries—could influence these representations, and their impact on behavior, at their source. We are excited to see future work on this topic.
 
-我们认为这项研究是理解人工智能模型心理构成的重要一步。随着模型能力不断提升并承担更敏感的任务，了解驱动其决策的内部表征至关重要。发现这些表征在某种程度上与人类相似可能会令人不安。同时，我们认为这是一个充满希望的发展，因为它表明人类在心理学、伦理学和健康人际关系方面所学的许多知识可以直接用于塑造人工智能的行为。心理学、哲学、宗教研究和社会科学等学科将与工程学和计算机科学一起，在决定人工智能系统如何发展和行为方面发挥重要作用。
+We see this research as an early step toward understanding the psychological makeup of AI models. As models grow more capable and take on more sensitive roles, it is critical that we understand the internal representations that drive their decisions. Discovering that these representations are in some ways human-like can be unsettling. At the same time, we find it a hopeful development, in that it suggests that much of what humanity has learned about psychology, ethics, and healthy interpersonal dynamics may be directly applicable to shaping AI behavior. Disciplines like psychology, philosophy, religious studies, and the social sciences will have an important role to play alongside engineering and computer science in determining how AI systems develop and behave.
 
-阅读[完整论文](https://transformer-circuits.pub/2026/emotions/index.html)。
+Read [the full paper](https://transformer-circuits.pub/2026/emotions/index.html).

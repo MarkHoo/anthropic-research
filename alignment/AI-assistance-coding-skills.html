@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>人工智能辅助如何影响编码技能的形成 | Anthropic 研究中文</title>
-<meta name="description" content="在一项随机对照试验中，我们研究了软件开发人员在有或没有人工智能帮助的情况下掌握新技能的速度，以及使用人工智能是否会使他们不太可能理解他们刚刚编写的代码。">
+<title>How AI assistance impacts the formation of coding skills | Anthropic 研究中文</title>
+<meta name="description" content="In a randomized controlled trial, we examined how quickly software developers picked up a new skill with and without AI assistance, and whether using AI made them less likely to understand the code they’d just written.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" hreflang="zh-CN" href="AI-assistance-coding-skills.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/AI-assistance-coding-skills.html">
@@ -20,68 +20,68 @@
   </nav>
 </header>
 <main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span class="pill">社会影响</span><span>2026-01-29</span></div><h1>人工智能辅助如何影响编码技能的形成</h1>
+<article class="post"><div class="meta"><span class="pill">对齐</span><span class="pill">社会影响</span><span>2026-01-29</span></div><h1>How AI assistance impacts the formation of coding skills</h1>
 <blockquote>
 <p>发布时间：2026-01-29 ｜ 分类：对齐、社会影响</p>
 </blockquote>
-<p><strong>摘要：</strong> 在一项随机对照试验中，我们研究了软件开发人员在有或没有人工智能帮助的情况下掌握新技能的速度，以及使用人工智能是否会使他们不太可能理解他们刚刚编写的代码。</p>
+<p><strong>摘要：</strong> In a randomized controlled trial, we examined how quickly software developers picked up a new skill with and without AI assistance, and whether using AI made them less likely to understand the code they’d just written.</p>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/AI-assistance-coding-skills">https://www.anthropic.com/research/AI-assistance-coding-skills</a></p>
 </blockquote>
-<p>研究表明，人工智能可以帮助人们更快地完成<a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4945566">部分</a>工作。在对 <a href="http://claude.ai">Claude.ai</a> 数据的观察性<a href="https://www.anthropic.com/research/estimating-productivity-gains">研究</a>中，我们发现人工智能可以将某些任务的速度提高 80%。但生产力的提高是否会带来一些弊端呢？其他研究表明，当人们使用人工智能辅助时，他们<a href="https://www.nature.com/articles/s41598-025-98385-2">工作投入度会降低</a>，并且<a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2025/01/lee_2025_ai_ritic_thinking_survey.pdf">减少</a>他们为此付出的努力——换句话说，他们将自己的思维转移给了人工智能。</p>
-<p>目前尚不清楚这种认知负担是否会阻碍人们在工作中提高技能，或者在编码的情况下阻碍理解他们正在构建的系统。我们最新的研究是一项以软件开发人员为参与者的随机对照试验，调查了在工作中使用人工智能的潜在缺点。</p>
-<p>这个问题具有广泛的影响——对于如何设计促进学习的人工智能产品、工作场所应如何处理人工智能政策以及更广泛的社会复原力等。我们专注于编码，这是一个人工智能工具已迅速成为标准的领域。在这里，人工智能造成了潜在的紧张：随着编码变得更加自动化并加快工作速度，人类仍然需要技能来发现错误、指导输出并最终为高风险环境中部署的人工智能提供监督。人工智能是否提供了技能发展和提高效率的捷径？或者人工智能辅助带来的生产力提高是否会损害技能发展？</p>
-<p>在一项随机对照试验中，我们检查了 1) 软件开发人员在有或没有人工智能辅助的情况下掌握一项新技能（在本例中为 Python 库）的速度有多快； 2）使用人工智能是否会降低他们理解刚刚编写的代码的可能性。</p>
-<p>我们发现，使用人工智能辅助会导致掌握程度在统计上显着下降。在一项涵盖他们几分钟前使用过的概念的测验中，人工智能组的参与者的得分比手工编码的参与者低 17%，相当于近两个字母的分数。使用人工智能稍微加快了任务速度，但这并没有达到统计显着性的阈值。</p>
-<p>重要的是，使用人工智能辅助并不能保证得分较低。人们使用人工智能的方式会影响他们保留的信息量。表现出更强掌握能力的参与者不仅使用人工智能辅助来生成代码，而且在这样做的过程中建立理解——无论是通过提出后续问题、请求解释还是在独立编码时提出概念性问题。</p>
-<h2>研究设计</h2>
-<p>我们招募了 52 名（大部分是初级）软件工程师，他们每个人每周至少使用一次 Python，已有一年多的时间。我们还确保他们至少在一定程度上熟悉人工智能编码辅助，并且不熟悉我们的任务所基于的 Python 库 Trio。</p>
-<p>我们将研究分为三个部分：热身；主要任务包括使用 Trio 编写两个不同的功能（这需要理解与异步编程相关的概念，这是在专业环境中经常学习的技能）；和一个测验。我们告诉参与者任务完成后将进行测验，但鼓励他们尽快完成任务。</p>
-<p>我们设计编码任务是为了模仿某人如何通过自学教程学习新工具。每个参与者都会获得问题描述、起始代码以及解决问题所需的 Trio 概念的简要说明。我们使用了一个在线编码平台，其侧边栏中设有人工智能助手，该平台可以访问参与者的代码，并且可以根据要求随时生成正确的代码。<sup>1</sup></p>
+<p>Research shows AI helps people do <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4945566">parts</a> of their job faster. In an observational <a href="https://www.anthropic.com/research/estimating-productivity-gains">study</a> of <a href="http://claude.ai">Claude.ai</a> data, we found AI can speed up some tasks by 80%. But does this increased productivity come with trade-offs? Other research shows that when people use AI assistance, they become <a href="https://www.nature.com/articles/s41598-025-98385-2">less engaged with their work</a> and <a href="https://www.microsoft.com/en-us/research/wp-content/uploads/2025/01/lee_2025_ai_critical_thinking_survey.pdf">reduce</a> the effort they put into doing it—in other words, they offload their thinking to AI.</p>
+<p>It’s unclear whether this cognitive offloading can prevent people from growing their skills on the job, or—in the case of coding—understanding the systems they’re building. Our latest study, a randomized controlled trial with software developers as participants, investigates this potential downside of using AI at work.</p>
+<p>This question has broad implications—for how to design AI products that facilitate learning, for how workplaces should approach AI policies, and for broader societal resilience, among others. We focused on coding, a field where AI tools have rapidly become standard. Here, AI creates a potential tension: as coding grows more automated and speeds up work, humans will still need the skills to catch errors, guide output, and ultimately provide oversight for AI deployed in high-stakes environments. Does AI provide a shortcut to *both *skill development and increased efficiency? Or do productivity increases from AI assistance undermine skill development?</p>
+<p>In a randomized controlled trial, we examined 1) how quickly software developers picked up a new skill (in this case, a Python library) with and without AI assistance; and 2) whether using AI made them less likely to understand the code they’d just written.</p>
+<p>We found that using AI assistance led to a statistically significant decrease in mastery. On a quiz that covered concepts they’d used just a few minutes before, participants in the AI group scored 17% lower than those who coded by hand, or the equivalent of nearly two letter grades. Using AI sped up the task slightly, but this didn’t reach the threshold of statistical significance.</p>
+<p>Importantly, using AI assistance didn’t guarantee a lower score. <em>How</em> someone used AI influenced how much information they retained. The participants who showed stronger mastery used AI assistance not just to produce code but to build comprehension while doing so—whether by asking follow-up questions, requesting explanations, or posing conceptual questions while coding independently.</p>
+<h2>Study design</h2>
+<p>We recruited 52 (mostly junior) software engineers, each of whom had been using Python at least once a week for over a year. We also made sure they were at least somewhat familiar with AI coding assistance, and were unfamiliar with Trio, the Python library on which our tasks were based.</p>
+<p>We split the study into three parts: a warm-up; the main task consisting of coding two different features using Trio (which requires understanding concepts related to asynchronous programming, a skill often learned in a professional setting); and a quiz. We told participants that a quiz would follow the task, but encouraged them to work as quickly as possible.</p>
+<p>We designed the coding task to mimic how someone might learn a new tool through a self-guided tutorial. Each participant was given a problem description, starter code, and a brief explanation of the Trio concepts needed to solve it. We used an online coding platform with an AI assistant in the sidebar which had access to participants’ code and could at any time produce the correct code if asked.<sup>1</sup></p>
 <p><img src="../media/30aed63f4b6f.webp" alt="Diagram titled “Study design,” showing a four-stage sequence with arrows between stages, for a treatment group and a control group: a 10-minute warm-up coding task, a 35-minute trio task, a 25-minute post-task quiz, and a 5-minute post-task survey. The treatment group has no AI in any stage except the trio task, where it has AI assistance. The control group has no AI in any stage." /></p>
-<h3>评估设计</h3>
-<p>在我们的评估设计中，我们借鉴了<a href="https://ieeexplore.ieee.org/document/9962584">计算机科学教育研究</a>来确定常用于评估编码技能掌握情况的四种类型的问题：</p>
+<h3>Evaluation design</h3>
+<p>In our evaluation design, we drew on <a href="https://ieeexplore.ieee.org/document/9962584">research in computer science education</a> to identify four types of questions commonly used to assess mastery of coding skills:</p>
 <ul>
-<li><strong>调试</strong>：识别和诊断代码中错误的能力。这项技能对于检测人工智能生成的代码何时不正确并了解其失败原因至关重要。</li>
-<li><strong>代码阅读</strong>：阅读和理解代码功能的能力。这项技能使人类能够在部署之前理解和验证人工智能编写的代码。</li>
-<li>**代码编写：**编写或选择正确方法编写代码的能力。随着人工智能编码工具的进一步集成，低级代码编写（例如记住函数的语法）将不再像高级系统设计那么重要。</li>
-<li><strong>概念性</strong>：理解工具和库背后的核心原理的能力。概念理解对于评估人工智能生成的代码是否使用符合库预期使用方式的适当软件设计模式至关重要。</li>
+<li><strong>Debugging</strong>: The ability to identify and diagnose errors in code. This skill is crucial for detecting when AI-generated code is incorrect and understanding why it fails.</li>
+<li><strong>Code reading</strong>: The ability to read and comprehend what code does. This skill enables humans to understand and verify AI-written code before deployment.</li>
+<li><strong>Code writing:</strong> The ability to write or select the correct approach to writing code. Low-level code writing, like remembering the syntax of functions, will be less important with the further integration of AI coding tools than high-level system design.</li>
+<li><strong>Conceptual</strong>: The ability to understand the core principles behind tools and libraries. Conceptual understanding is critical for assessing whether AI-generated code uses appropriate software design patterns that adhere to how the library is intended to be used.</li>
 </ul>
-<p>我们的评估主要集中在调试、代码阅读和概念问题上，因为我们认为这些对于对越来越可能是人工智能生成的代码进行监督是最重要的。</p>
-<h2>结果</h2>
-<p>平均而言，人工智能组的参与者完成速度大约快两分钟，尽管差异并不具有统计学意义。然而，测试分数存在显着差异：人工智能组在测验中的平均成绩为 50%，而手工编码组的平均成绩为 67%，或者相当于近两个字母的成绩（Cohen 的 <em>d</em>=0.738，<em>p</em>=0.01）。两组之间最大的分数差距是在调试问题上，这表明如果人工智能阻碍了编码开发，那么理解代码何时不正确以及为什么失败的能力可能是一个特别值得关注的领域。</p>
+<p>Our assessment focused most heavily on debugging, code reading, and conceptual problems, as we considered these the most important for providing oversight of what is increasingly likely to be AI-generated code.</p>
+<h2>Results</h2>
+<p>On average, participants in the AI group finished about two minutes faster, although the difference was not statistically significant. There was, however, a significant difference in test scores: the AI group averaged 50% on the quiz, compared to 67% in the hand-coding group—or the equivalent of nearly two letter grades (Cohen's <em>d</em>=0.738, <em>p</em>=0.01). The largest gap in scores between the two groups was on debugging questions, suggesting that the ability to understand when code is incorrect and why it fails may be a particular area of concern if AI impedes coding development.</p>
 <p><img src="../media/b70b7210ae76.webp" alt="Two-part figure titled “How AI assistance impacts coding speed and skill formation.”  Left, two dot-and-error-bar charts compare the AI and No AI groups. Task time is similar: about 23 minutes with AI versus about 25 without (p = 0.391), with overlapping error bars. Quiz score is lower with AI: about 50% versus about 65% without (p = 0.010, marked significant).  Right, a scatter plot titled “Modes of AI usage” plots skills quiz score (%) against completion time (minutes) for six ways of using AI, split into two groups. High skill development interactions: generation-then-comprehension (24 min, 86%), hybrid code-explanation (24 min, 68%), and conceptual inquiry (22 min, 65%). Low skill development interactions: AI delegation (19.5 min, 39%), progressive AI reliance (22 min, 35%), and iterative AI debugging (31 min, 24%)." /></p>
-<h3>定性分析：AI交互模式</h3>
-<p>我们特别有兴趣了解参与者<em>如何</em>完成我们设计的任务。在我们的定性分析中，我们手动注释了屏幕记录，以识别参与者花费多少时间编写查询、他们提出什么类型的问题、他们犯的错误类型以及他们花多少时间积极编码。</p>
-<p>一个令人惊讶的结果是参与者花费了多少时间与人工智能助手互动。其中一些花费了长达 11 分钟（占分配总时间的 30%）来编写多达 15 个查询。这有助于解释为什么使用人工智能的参与者平均完成得更快，尽管生产力的提高在统计上并不显着。我们预计，当人工智能用于重复或熟悉的任务时，更有可能显着提高生产力。</p>
-<p>不出所料，无人工智能组的参与者遇到了更多的错误。其中包括语法和 Trio 概念中的错误，后者直接映射到评估中测试的主题。我们的假设是，遇到更多 Trio 错误的参与者（即对照组）可能通过独立解决这些错误来提高他们的调试技能。</p>
-<p>然后，我们根据参与者与人工智能的互动方式对他们进行分组，识别导致完成时间和学习结果不同的不同模式。</p>
-<p><strong>低分交互模式</strong>：低分模式通常严重依赖人工智能，无论是通过代码生成还是调试。该组的平均测验分数低于40%。他们表现出较少的独立思考和更多的认知负担。我们进一步将它们分为：</p>
+<h3>Qualitative analysis: AI interaction modes</h3>
+<p>We were particularly interested in understanding *how *participants went about completing the tasks we designed. In our qualitative analysis, we manually annotated screen recordings to identify how much time participants spent composing queries, what types of questions they asked, the types of errors they made, and how much time they spent actively coding.</p>
+<p>One surprising result was how much time participants spent interacting with the AI assistant. Several took up to 11 minutes (30% of the total time allotted) composing up to 15 queries. This helped to explain why, on average, participants using AI finished faster although the productivity improvement was not statistically significant. We expect AI would be more likely to significantly increase productivity when used on repetitive or familiar tasks.</p>
+<p>Unsurprisingly, participants in the No AI group encountered more errors. These included errors in syntax and in Trio concepts, the latter of which mapped directly to topics tested on the evaluation. Our hypothesis is that the participants who encountered more Trio errors (namely, the control group) likely improved their debugging skills through resolving these errors independently.</p>
+<p>We then grouped participants by how they interacted with AI, identifying distinct patterns that led to different outcomes in completion time and learning.</p>
+<p><strong>Low-scoring interaction patterns</strong>: The low-scoring patterns generally involved a heavy reliance on AI, either through code generation or debugging. The average quiz scores in this group were less than 40%. They showed less independent thinking and more cognitive offloading. We further separated them into:</p>
 <ul>
-<li><strong>AI委托</strong>（<em>n</em>=4）：该组的参与者完全依靠AI编写代码并完成任务。他们以最快的速度完成任务，并且在此过程中很少或没有遇到错误。</li>
-<li><strong>渐进式 AI 依赖</strong> (<em>n</em>=4)：该小组的参与者首先提出一两个问题，但最终将所有代码编写委托给 AI 助手。他们在测验中得分不佳，很大程度上是因为没有掌握第二项任务的任何概念。</li>
-<li><strong>迭代人工智能调试</strong> (<em>n</em>=4)：该小组的参与者依靠人工智能来调试或验证他们的代码。他们提出的问题较多，但依靠助理来解决问题，而不是澄清自己的理解。结果他们的成绩很差，而且完成这​​两项任务的速度也较慢。</li>
+<li><strong>AI delegation</strong> (<em>n</em>=4): Participants in this group wholly relied on AI to write code and complete the task. They completed the task the fastest and encountered few or no errors in the process.</li>
+<li><strong>Progressive AI reliance</strong> (<em>n</em>=4): Participants in this group started by asking one or two questions but eventually delegated all code writing to the AI assistant. They scored poorly on the quiz largely due to not mastering any of the concepts on the second task.</li>
+<li><strong>Iterative AI debugging</strong> (<em>n</em>=4): Participants in this group relied on AI to debug or verify their code. They asked more questions, but relied on the assistant to solve problems, rather than to clarify their own understanding. They scored poorly as a result, and were also slower at completing the two tasks.</li>
 </ul>
-<p>**高分互动模式：**我们认为高分测验模式是指平均测验得分为 65% 或更高的行为。这些集群中的参与者使用人工智能进行代码生成和概念查询。</p>
+<p><strong>High-scoring interaction patterns:</strong> We considered high-scoring quiz patterns to be behaviors where the average quiz score was 65% or higher. Participants in these clusters used AI both for code generation and conceptual queries.</p>
 <ul>
-<li><strong>生成然后理解</strong> (<em>n</em>=2)：该组的参与者首先生成代码，然后手动将代码复制或粘贴到他们的作品中。生成代码后，他们向人工智能助手提出了后续问题以加深理解。这些参与者在使用人工智能时速度并不是特别快，但在测验中表现出了更高水平的理解。有趣的是，这种方法看起来与人工智能代表团的方法几乎相同，除了他们使用人工智能来检查自己的理解之外。</li>
-<li><strong>混合代码解释</strong> (<em>n</em>=3)：该组的参与者编写了混合查询，要求生成代码以及对生成的代码进行解释。阅读和理解他们要求的解释需要更多时间，但有助于他们的理解。</li>
-<li><strong>概念性探究</strong> (<em>n</em>=7)：该小组的参与者仅提出概念性问题，并依靠他们加深的理解来完成任务。虽然这个小组遇到了很多错误，但他们也独立解决了这些错误。平均而言，这种模式是高分模式中最快的，整体第二快，仅次于人工智能委托。</li>
+<li><strong>Generation-then-comprehension</strong> (<em>n</em>=2): Participants in this group first generated code and then manually copied or pasted the code into their work. After their code was generated, they asked the AI assistant follow-up questions to improve understanding. These participants were not particularly fast when using AI, but showed a higher level of understanding on the quiz. Interestingly, this approach looked nearly the same as that of the AI delegation group, except for the fact that they used AI to check their own understanding.</li>
+<li><strong>Hybrid code-explanation</strong> (<em>n</em>=3): Participants in this group composed hybrid queries in which they asked for code generation along with explanations of the generated code. Reading and understanding the explanations they asked for took more time, but helped in their comprehension.</li>
+<li><strong>Conceptual inquiry</strong> (<em>n</em>=7): Participants in this group only asked conceptual questions and relied on their improved understanding to complete the task. Although this group encountered many errors, they also independently resolved them. On average, this mode was the fastest among high-scoring patterns and second fastest overall, after AI delegation.</li>
 </ul>
-<p>我们的定性分析并没有得出交互模式和学习结果之间的因果关系，但它确实指出了与不同学习结果相关的行为。</p>
-<h2>结论</h2>
-<p>我们的结果表明，将人工智能积极融入工作场所，特别是在软件工程方面，需要权衡利弊。研究结果强调，并非所有对人工智能的依赖都是一样的：我们在努力提高效率的同时与人工智能互动的方式会影响我们学到的东西。考虑到时间限制和组织压力，初级开发人员或其他专业人员可能会依靠人工智能来尽可能快地完成任务，但代价是技能发展——尤其是出现问题时调试问题的能力。</p>
-<p>尽管是初步的，但这些结果表明，随着公司转向人工智能编写的代码与人类编写的代码的比例更大，这些结果表明了重要的考虑因素。如果初级工程师的技能发展一开始就因使用人工智能而受到阻碍，那么生产力的提高可能会以验证人工智能编写的代码所需的技能为代价。管理者应该有意识地思考如何大规模部署人工智能工具，并考虑系统或有意的设计选择，以确保工程师在工作时不断学习，从而能够对他们构建的系统进行有意义的监督。</p>
-<p>对于软件工程或任何其他行业的新手来说，我们的研究可以被视为利用人工智能工具进行有意技能开发的价值的一小部分证据。认知努力——甚至是痛苦地陷入困境——对于培养掌握可能很重要。这也是一个适用于个人如何选择使用人工智能以及他们使用哪些工具的教训。主要的 LLM 服务还提供旨在促进理解的学习模式（例如，<a href="https://code.claude.com/docs/en/output-styles">Claude Code 学习和解释</a>模式或 <a href="https://openai.com/index/chatgpt-study-mode/">ChatGPT 学习模式</a>）。了解人们在使用人工智能时如何学习也可以帮助指导我们如何设计它；人工智能协助应该使人类能够更高效地工作，同时开发新技能。</p>
-<p>之前的研究发现，人工智能是否<a href="https://arxiv.org/abs/2302.06590">帮助</a>还是<a href="https://arxiv.org/abs/2507.09089">阻碍</a>编码效率的结果好坏参半。我们自己的<a href="https://www.anthropic.com/research/estimating-productivity-gains">研究</a>发现，人工智能可以将完成某些工作任务所需的时间减少 80%，这一结果可能与此处介绍的发现存在矛盾。但这两项研究提出了不同的问题并使用了不同的方法：我们早期的观察工作测量了参与者已经具备相关技能的任务的生产力，而这项研究则考察了当人们学习新东西时会发生什么。人工智能有可能既提高了成熟技能的生产力，又阻碍了新技能的获得，尽管需要更多的研究来理解这种关系。</p>
-<p>这项研究只是揭示人机协作如何影响员工体验的第一步。我们的样本相对较小，我们的评估在编码任务完成后不久就测量了理解力。即时测验表现是否可以预测长期技能发展是本研究未解决的一个重要问题。我们希望未来的研究能够调查许多未解答的问题，例如人工智能对编码以外的任务的影响，随着工程师提高流利程度，这种影响是否会纵向消失，以及人工智能辅助在学习时是否与人类辅助不同。</p>
-<p>最终，为了适应人工智能存在下的技能发展，我们需要更广泛地了解人工智能对工人的影响。在人工智能增强的工作场所中，生产力的提高很重要，但这些进步所依赖的专业知识的长期发展也很重要。</p>
-<h2>阅读<a href="https://arxiv.org/abs/2601.20245">全文</a>了解详细信息。</h2>
+<p>Our qualitative analysis does not draw a causal link between interaction patterns and learning outcomes, but it does point to behaviors associated with different learning outcomes.</p>
+<h2>Conclusion</h2>
+<p>Our results suggest that incorporating AI aggressively into the workplace, particularly with respect to software engineering, comes with trade-offs. The findings highlight that not all AI-reliance is the same: the way we interact with AI while trying to be efficient affects how much we learn. Given time constraints and organizational pressures, junior developers or other professionals may rely on AI to complete tasks as fast as possible at the cost of skill development—and notably the ability to debug issues when something goes wrong.</p>
+<p>Though preliminary, these results suggest important considerations as companies transition to a greater ratio of AI-written to human-written code. Productivity benefits may come at the cost of skills necessary to validate AI-written code if junior engineers’ skill development has been stunted by using AI in the first place. Managers should think intentionally about how to deploy AI tools at scale, and consider systems or intentional design choices that ensure engineers continue to learn as they work—and are thus able to exercise meaningful oversight over the systems they build.</p>
+<p>For novice workers in software engineering or any other industry, our study can be viewed as a small piece of evidence toward the value of intentional skill development with AI tools. Cognitive effort—and even getting painfully stuck—is likely important for fostering mastery. This is also a lesson that applies to how individuals choose to work with AI, and which tools they use. Major LLM services also provide learning modes (e.g., <a href="https://code.claude.com/docs/en/output-styles">Claude Code Learning and Explanatory</a> mode or <a href="https://openai.com/index/chatgpt-study-mode/">ChatGPT Study Mode</a>) designed to foster understanding. Knowing how people learn when using AI can also help guide how we design it; AI assistance should enable humans to work more efficiently <em>and</em> develop new skills at the same time.</p>
+<p>Prior studies have found mixed results on whether AI <a href="https://arxiv.org/abs/2302.06590">helps</a> or <a href="https://arxiv.org/abs/2507.09089">hinders</a> coding productivity. Our own <a href="https://www.anthropic.com/research/estimating-productivity-gains">research</a> found that AI can reduce the time it takes to complete some work tasks by 80%—a result that may seem in tension with the findings presented here. But the two studies ask different questions and use different methods: our earlier observational work measured productivity on tasks where participants already had the relevant skills, while this study examines what happens when people are learning something new. It is possible that AI both accelerates productivity on well-developed skills and hinders the acquisition of new ones, though more research is needed to understand this relationship.</p>
+<p>This study is only a first step towards uncovering how human-AI collaboration affects the experience of workers. Our sample was relatively small, and our assessment measured comprehension shortly after the coding task. Whether immediate quiz performance predicts longer-term skill development is an important question this study does not resolve. There remain many unanswered questions we hope future studies will investigate, for example the effects of AI on tasks beyond coding, whether this effect dissipates longitudinally as engineers develop greater fluency, and whether AI assistance differs from human assistance while learning.</p>
+<p>Ultimately, to accommodate skill development in the presence of AI, we need a more expansive view of the impacts of AI on workers. In an AI-augmented workplace, productivity gains matter, but so does the long-term development of the expertise those gains depend on.</p>
+<h2>Read the <a href="https://arxiv.org/abs/2601.20245">full paper </a>for details.</h2>
 <h2>注释</h2>
-<h2><sup>1</sup> 重要的是，此设置不同于 Claude Code 等代理编码产品；我们预计此类计划对技能发展的影响可能比此处的结果更为明显。</h2>
+<h2><sup>1</sup> Importantly, this setup is different from agentic coding products like Claude Code; we expect that the impacts of such programs on skill development are likely to be more pronounced than the results here.</h2>
 <h2>致谢</h2>
-<p>该项目由 Judy Hanwen Shen 和 Alex Tamkin 领导。 Jake Eaton、Stuart Ritchie 和 Sarah Pollack 为本博文提供了编辑支持。</p>
-<p>我们要感谢伊森·佩雷斯、米兰达·张和亨利·斯莱特通过人类安全研究员计划使这个项目成为可能。我们还要感谢 Matthew Jörke、Juliette Woodrow、Sarah Wu、Elizabeth Childs、Roshni Sahoo、Nate Rush、Julian Michael 和 Rose Wang 对实验设计的反馈。</p>
+<p>This project was led by Judy Hanwen Shen and Alex Tamkin. Editorial support for this blog post was provided by Jake Eaton, Stuart Ritchie, and Sarah Pollack.</p>
+<p>We would like to thank Ethan Perez, Miranda Zhang, and Henry Sleight for making this project possible through the Anthropic Safety Fellows Program. We would also like to thank Matthew Jörke, Juliette Woodrow, Sarah Wu, Elizabeth Childs, Roshni Sahoo, Nate Rush, Julian Michael, and Rose Wang for experimental design feedback.</p>
 <h2>引用</h2>
 <pre><code>@misc{aiskillformation2026,
   author = {Shen, Judy Hanwen and Tamkin, Alex},

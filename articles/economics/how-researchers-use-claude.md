@@ -1,5 +1,5 @@
 ---
-title: "用于科学发现的AI：研究人员如何使用Claude"
+title: "AI for scientific discovery: How researchers use Claude"
 lang: zh
 source: "https://www.anthropic.com/research/how-researchers-use-claude"
 published: 2026-11-05
@@ -8,332 +8,332 @@ categories: ["economics"]
 tags: ["Discovery", "How people use AI", "Economic Index", "Productivity", "Claude Code"]
 ---
 
-# 用于科学发现的AI：研究人员如何使用Claude
+# AI for scientific discovery: How researchers use Claude
 
 > 发布时间：2026-11-05 ｜ 分类：经济学
 
-**摘要：** 我们分析了207,000次研究会议，以了解Claude在科学领域的应用情况、某些任务为何被更频繁使用，以及AI如何加速发现过程。
+**摘要：** We analyzed 207,000 research sessions to learn how Claude is used in science, why some tasks get more use than others, and how AI could speed up discovery.
 
 > 原文：[https://www.anthropic.com/research/how-researchers-use-claude](https://www.anthropic.com/research/how-researchers-use-claude)
 
-**约翰内斯·赫尔姆勒*、本·琼斯*、卢卡斯·阿尔特霍夫*、瑞安·赫勒、托马斯·利特尔顿、卡罗琳·斯坦、内森·威尔默斯、马克西姆·马森科夫、彼得·麦克罗里**
+**Johannes Hermle*, Ben Jones*, Lukas Althoff*, Ryan Heller, Thomas Lyttelton, Carolyn Stein, Nathan Wilmers, Maxim Massenkoff, Peter McCrory**
 
-***报告的主要作者**
+***Lead authors of the report**
 
-## 总结
+## Summary
 
-- **我们所测量的内容。**人工智能可以加速科学发现，但具体程度取决于人工智能能做什么以及科学家如何使用它。通过保护隐私的方法，我们研究了207,000次Claude和Claude Code研究会话，以了解Claude在各个科学领域和研究任务中的使用情况。我们进行这项研究是为了帮助公众更好地了解当前人工智能在科学领域的现状，并评估人工智能未来可能对科学发现产生的影响。
-- **科学家在何处使用Claude。**与各领域的研究人员数量相比，Claude在正式科学领域的使用更为广泛，如计算机科学、数学和统计学，而在健康及实验室物理科学领域则较少使用。科学家主要利用Claude来分析数据和撰写内容。仅数据分析就占到了使用Claude会话约三分之一，占Claude Code会话的近一半。尽管在相关调查中，科学家认为这些任务对科学发现最为重要，但他们实际上较少用于创意生成和数据收集。不过，专为科学工作设计的专用AI工具可以缩小科学家使用AI进行的研究任务与他们认为最重要的任务之间的差距。例如，在Claude Science中，创意生成的使用比例大约是Claude的两倍。
-- **Claude如何利用人工智能能力。**我们创建了一个指标来衡量人工智能在理论上能够多么好地完成各种研究任务。人工智能最擅长的任务（该指标中排名前20%的任务）所消耗的Claude使用量，是研究人员预计在这些任务上花费的时间所产生的使用量的两到四倍。而人工智能最不擅长的任务（该指标中排名后20%的任务），包括大多数体力劳动，则几乎不会被使用。我们在不同领域也观察到了同样的模式：人工智能能很好完成许多任务的领域，如计算机科学和统计学，会使用更多的Claude。
-- **这对科学发现的速度意味着什么。**通过一个简单的模型，我们探讨了人工智能在多大程度上可以加速研究进程。如果现有的人工智能能力得到广泛应用，某些领域的研究成果可能会翻倍。如果人工智能能够完成所有非物理研究工作，计算机科学和统计学等领域的成果可能增长多达15倍，而化学和生物学等受物理限制影响的实验室科学领域的成果则可能增长三到四倍。在我们对积极使用人工智能的研究人员的调查中，约40%的人预计到2030年人工智能模型能够自行完成完整的研究项目。
+- **What we measure.** AI could speed up scientific discovery, but by how much depends on what AI can do and how scientists use it. Using privacy-preserving methods, we study 207,000 Claude and Claude Code research sessions to understand how Claude is used across scientific fields and research tasks. We are conducting this research to help the public better understand the state of AI for science today and assess the impact that AI may have on scientific discovery in the future.
+- **Where scientists use Claude.** Relative to the number of researchers in each field, Claude is used more in the formal sciences, such as computer science, mathematics, and statistics, and less in health and lab-based physical sciences. Scientists primarily use Claude to analyze data and to write. Data analysis alone accounts for about one-third of sessions on Claude and nearly half of sessions on Claude Code. Scientists use it less for idea generation and data gathering, even though, in an accompanying survey, they rank those tasks as the most important for scientific discovery. That said, specialized AI tools designed for scientific work could narrow the gap between the research tasks scientists use AI for and the ones they consider most important. On Claude Science, for instance, idea generation makes up about twice the share of use that it does on Claude.
+- **How Claude use tracks AI capability.** We create a measure of how well AI can, in theory, perform each research task. The tasks AI is best suited to (the top 20% on this measure) get two to four times as much Claude use as the time researchers spend on them would predict. The tasks AI is least suited to (the bottom 20%), which include most physical work, get very little. We observe the same pattern across fields: fields where AI can perform many tasks well, such as computer science and statistics, use Claude more.
+- **What this could mean for the speed of scientific discovery.** Using a simple model, we explore scenarios for how much AI could speed up research. If existing AI capabilities are widely adopted, they could double research output in some fields. If AI could carry out all non-physical research work, output in fields such as computer science and statistics could rise as much as 15-fold, while output in bench sciences such as chemistry and biology, which are held back by physical bottlenecks, would rise three- or fourfold. In our survey of researchers who actively use AI, about 40% expect AI models to carry out full research projects on their own by 2030.
 
-## 简介
+## Introduction
 
-科学被描述为“无尽的疆域”（布什 1945）。但历史上，我们探索这一疆域的速度受到一个稀缺资源的限制：人类研究人员的时间和才华。人工智能可以通过增强研究人员的能力来缓解这一限制，从而改变发现过程以及探索的速度（王等，2023；阿莫迪，2024）。很少有人工智能应用对人类福祉更为重要。由于与经济中的大多数领域相比，研究具有高度认知特性，人工智能在这一领域的影响可能尤为显著且迅速。
+Science has been described as an “endless frontier” (Bush 1945). But how fast we explore that frontier has historically been limited by a scarce resource: the time and talent of human researchers. Artificial intelligence could ease that limit by amplifying what researchers can do, transforming both the process of discovery and the pace of exploration (Wang et al. 2023; Amodei 2024). Few applications of AI could matter more for human welfare. Given the highly cognitive nature of research compared with most sectors of the economy, AI’s effects may be particularly large and early in this domain.
 
-最近的例子表明，人工智能在科学发现中发挥着越来越重要的作用。在结构生物学领域，AlphaFold预测了超过2亿种蛋白质的三维结构（Jumper等人，2021年；Varadi等人，2024年），其创造者获得了2024年诺贝尔化学奖。在材料科学领域，GNOME预测了38万种新的稳定晶体（Merchant等人，2023年）。在数学领域，研究人员利用人工智能系统解决了数十年的Erdős问题，为千年大奖赛问题提供了可能的证明，并在其他重要问题上取得了进展，包括公开猜想的验证以及重要证明的验证（Anthropic 2026a，2026b；OpenAI 2026a，2026b；Tsoukalas等人，2026年）。
+Recent examples show AI playing a growing role in scientific discovery. In structural biology, AlphaFold predicted the three-dimensional shapes of over 200 million proteins (Jumper et al. 2021; Varadi et al. 2024), and its creators shared the 2024 Nobel Prize in Chemistry. In materials science, GNoME predicted 380,000 stable new crystals (Merchant et al. 2023). In mathematics, researchers have used AI systems to help resolve decades-old Erdős problems, produce a potential proof for a Millennium Prize problem, and make progress on other major problems, from open conjectures to verifying landmark proofs (Anthropic 2026a, 2026b; OpenAI 2026a, 2026b; Tsoukalas et al. 2026).
 
-除了这些发展之外，大多数科学进步涉及许多专业且相互关联的研究任务，这些任务在不同领域之间差异很大。人工智能对科学发现的影响程度不仅取决于人工智能的能力，还取决于其在这些任务中的应用方式。在本报告中，我们利用隐私保护基础设施来研究Claude、Claude Code和Claude Science在科学领域的应用情况。我们记录了不同领域和任务中的使用情况，找出导致这些使用模式的原因，并提出了人工智能如何加速研究的潜在方案。
+Beyond these developments, most scientific progress involves many specialized, interlinked research tasks, which can vary substantially across fields. How much AI accelerates scientific discovery depends not only on AI’s capabilities, but also on how it is adopted across these tasks. In this report, we use privacy-preserving infrastructure to study the scientific use of Claude, Claude Code, and Claude Science. We document how usage varies across fields and tasks, identify what explains these usage patterns, and outline scenarios for how AI could accelerate research.
 
-Claude在科学领域的应用因领域而异。与研究人员数量相比，计算机科学、数学和统计学等正式科学领域更大量使用Claude，而健康与实验室物理科学领域则较少使用。在各种研究任务中，科学家更多用于分析数据和写作，而用于收集数据或生成想法和假设则较少。这与对科学家进行的相关调查中自我报告的AI使用情况一致。
+Claude use in science varies by field. Relative to their number of researchers, formal sciences such as computer science, mathematics, and statistics use Claude more heavily, while health and lab-based physical sciences use it less. Across research tasks, scientists use Claude more for analyzing data and writing, and less for gathering data or generating ideas and hypotheses. This is consistent with self-reported AI use from an accompanying survey of scientists.
 
-为了理解这些差异，我们开发了一种理论AI能力衡量指标。在这一指标得分较高的任务和领域，Claude的使用率更高。这些领域往往具有更强的认知特性，更适合强化学习，即人工智能通过反复尝试的反馈来学习。简而言之，科学家似乎在AI最适用的地方使用它。
+To understand these differences, we develop a measure of theoretical AI capability. Claude use is higher in tasks and fields that score higher on this measure. These also tend to be more cognitive in nature and better suited to reinforcement learning, in which AI learns from feedback on repeated attempts. In short, scientists appear to use AI where it works best.
 
-基于这些发现，我们提出了人工智能如何加速科学发展的可能性场景。以当前能力水平来看，某些领域的研究成果可能翻倍，这主要得益于任务层面的提升。我们的调查中的研究人员预计未来会有更大的进步。在一种假设场景中，如果人工智能完全自动化所有非物理工作，像计算机科学或统计学这样的高认知领域的研究成果可能增加15倍。由于具有最大加速潜力的领域正是那些生产人工智能本身的领域，这些进步可能会形成额外的反馈循环：更快的人工智能研究会产生更强大的人工智能，进而进一步加速研究进程。
+Based on these findings, we outline scenarios for how AI could accelerate scientific progress. With current capabilities, research output in some fields could as much as double, primarily from task-level augmentation. Researchers in our survey expect much greater capabilities to come. In a hypothetical scenario where AI fully automates all non-physical work, highly cognitive fields such as computer science or statistics could see up to a 15-fold increase in output. Because the fields with the largest potential for acceleration include those that produce AI itself, these gains could create an additional feedback loop, in which faster AI research produces more capable AI, which in turn could further accelerate research.
 
-虽然更快的科学发现能为人类带来巨大益处，但人工智能驱动的研究也存在风险和不确定性。缺乏人类监督可能导致进行危险或不道德的研究。人工智能还可能改变研究人员的职业路径，使研究工作更有价值或更无价值，并改变人们追求知识所持有的目标感。
+While faster scientific discovery could bring substantial benefits to humanity, AI-driven research also carries risks and uncertainties. Less human oversight could lead to the pursuit of dangerous or unethical research. AI could also reshape researchers’ careers, making research work more or less rewarding, and alter the sense of purpose associated with the human pursuit of knowledge.
 
-## 我们如何进行这项研究
+## How we conducted this research
 
-$69[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)。
+$69[Appendix](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf).
 
-我们的测量过程包括两个步骤。第一个分类器用于判断会话记录是否涉及科学工作；第二个分类器则将这些记录分配到SciNet分类体系中的某个领域、子领域和任务中。SciNet包含7,262个任务，涵盖34个领域和318个子领域。分类体系中某些任务，如撰写论文，适用于所有领域；而其他任务则特定于某个领域或子领域。例如，在分类体系中，预测光学吸收与发射光谱的任务仅适用于材料科学。这些任务共同涵盖了产生新研究发现的整个过程。
+Our measurement involves two steps. A first classifier identifies whether a session transcript involves scientific work. A second classifier then assigns each of these transcripts to a field, subfield, and task in the SciNet taxonomy. SciNet contains 7,262 tasks, spanning 34 fields and 318 subfields. Some tasks in the taxonomy, such as drafting manuscripts, are universal to all fields. Others are specific to individual fields or subfields. For instance, in the taxonomy, the task of predicting optical absorption and emission spectra is specific to materials science. Together, the tasks cover the full process of producing a new research finding.
 
-我们的主要样本包含2026年8月2日至9月30日期间关于消费者计划的207,049次会话，这些会话被分配了科学领域和研究任务：128,914次来自Chat和Cowork两个用于对话和知识工作的通用界面，以下简称“Claude”；78,135次来自Claude Code，这是一种直接与用户文件协作、编写和运行代码的代理式编码工具。我们还研究了Claude Science会话的补充样本。有关样本构建的详细信息，请参阅[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)。
+Our main sample consists of 207,049 sessions on consumer plans from August 2 to September 30, 2026, which were assigned a scientific field and a research task: 128,914 from Chat and Cowork, two general-purpose interfaces for conversation and knowledge work, hereafter referred to as “Claude,” and 78,135 from Claude Code, an agentic coding tool that works directly with a user’s files, writing and running code. We also study a supplemental sample of Claude Science sessions. For details on sample construction, see the [Appendix](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf).
 
-结合使用数据和研究任务的结构化分类体系，我们可以研究哪些领域采用了Claude以及它在研究过程的哪些环节被应用。这项研究为衡量人工智能技术在科学发现中的应用情况这一不断发展的研究领域做出了贡献（Kobak等，2025；Liang等，2025；Hao等，2026；Codreanu等，2026）。
+Combining usage data and a structured taxonomy of research tasks allows us to study which fields adopt Claude and for which parts of the research process. This research contributes to a growing body of work attempting to measure the adoption of AI technology for scientific discovery (Kobak et al. 2025; Liang et al. 2025; Hao et al. 2026; Codreanu et al. 2026).
 
-## Claude的使用方式在不同科学领域有所不同
+## How Claude use varies across scientific fields
 
-我们首先描述Claude的使用在不同科学领域中的变化情况。图1比较了每个领域在会议中的占比与该领域全球研究人员的占比，从而让我们了解每个科学领域的相对使用情况。<sup>1</sup> 在Claude上，会议占比最高的三个领域分别是计算机科学（11.9%）、工程学（8.4%）和医学（7.7%），这些领域也是全球研究人员数量最多的领域之一。<sup>2</sup> 总体而言，拥有更多研究人员的领域往往也占据了更多的Claude会议份额（对数对数相关性为0.79）。
+We begin by describing how Claude use varies across scientific fields. Figure 1 compares a field’s share of sessions against the share of global researchers in that field, giving us a sense of relative use per scientific field.<sup>1</sup> On Claude, the three largest fields by session share are computer science (11.9%), engineering (8.4%), and medicine (7.7%), which are also among the largest fields by global researcher counts.<sup>2</sup> Overall, fields with a larger share of researchers also tend to account for a larger share of Claude sessions (log-log correlation of 0.79).
 
-然而，Claude的使用率按领域划分并不能仅由研究人员数量来解释。在图1中，位于45度线以上的领域使用率与其规模相比较高，而线以下的领域则使用率较低。正式科学领域，包括计算机科学、数学和统计学，其使用率尤其高。社会科学领域的使用率也较高。相比之下，像化学这样的物理科学领域，由于工作通常在实验室进行，其相对使用率往往较低。医学也是如此，作为会议量第三大的领域，研究人员大部分时间都在与患者打交道。
+However, Claude use per field cannot be explained by the number of researchers alone. In Figure 1, fields above the 45-degree line show higher usage relative to their size, while fields below the line show lower usage. Relative usage is especially high for the formal sciences, including computer science, mathematics, and statistics. Usage is also high for the social sciences. By contrast, physical sciences such as chemistry, where work often happens in a lab, tend to show lower relative usage. So does medicine, the third-largest field by session volume, where researchers spend much of their time with patients.
 
-在Claude Code中，使用情况与领域规模的关系不那么明显（研究人员数量的对数相关性为0.62），且主要集中在更定量的领域。尽管计算机科学仅占全球研究人员的4.3%，但单独计算机科学就占据了Claude Code会议会话的32.7%。<sup>3</sup> 其他正式科学领域，如数学和统计学，也表现出较高的相对使用率。艺术与人文科学以及社会科学中的相对使用率较低，经济学作为一门相对定量的领域除外。
+On Claude Code, usage is less strongly related to field size (log-log correlation with researcher counts of 0.62) and concentrates in more quantitative fields. Despite making up only 4.3% of the world’s researchers, computer science alone accounts for 32.7% of Claude Code sessions.<sup>3</sup> Other formal sciences, such as mathematics and statistics, also show high relative usage. Relative usage is low in the arts and humanities and in the social sciences, with the exception of economics, a comparatively quantitative field.
 
-![**不同科学领域中的Claude使用情况。**每个点代表一个领域。水平轴显示该领域的研究人员比例，垂直轴显示该领域的会议会话比例，两者均为对数刻度。顶部面板显示来自Claude的会议会话，底部面板显示来自Claude Code的会议会话。](../../media/a48b31427c9b.webp)
+![**Claude use across scientific fields.** Each dot represents a field. The horizontal axis shows the field’s share of researchers, and the vertical axis shows the field’s share of research sessions, both on log scales. The top panel shows sessions from Claude; the bottom panel shows sessions from Claude Code.](../../media/a48b31427c9b.webp)
 
-*Figure 1：**不同科学领域中的Claude使用情况。**每个点代表一个领域。水平轴显示该领域的研究人员比例，垂直轴显示该领域的会议会话比例，两者均为对数刻度。顶部面板显示来自Claude的会议会话，底部面板显示来自Claude Code的会议会话。*
+*Figure 1：**Claude use across scientific fields.** Each dot represents a field. The horizontal axis shows the field’s share of researchers, and the vertical axis shows the field’s share of research sessions, both on log scales. The top panel shows sessions from Claude; the bottom panel shows sessions from Claude Code.*
 
-在比较这34个领域内的318个子领域的使用情况时，我们观察到类似的模式（图2）。<sup>4</sup>这种更细致的子领域视角显示，人工智能和机器学习表现突出，Claude的会话分享率为5.0%，Claude Code为15.2%，尽管它们仅占全球研究人员的1.2%。更普遍地说，无论属于哪个广泛的科学领域，计算子领域都是最积极的采用者。这些子领域包括计算生物学、计算语言学和计算神经科学。机器人技术也显示出较高的相对使用率，可能是因为其虽然专注于物理系统，但大量依赖计算方法。
+We observe similar patterns when comparing usage across 318 subfields within those 34 fields (Figure 2).<sup>4</sup> This more granular subfield view reveals that artificial intelligence and machine learning stands out, with session shares of 5.0% for Claude and 15.2% for Claude Code, despite making up only 1.2% of the world’s researchers. More generally, regardless of the broad scientific domain, computational subfields are among the strongest adopters. These subfields include computational biology, computational linguistics, and computational neuroscience. Robotics also shows high relative usage, likely because it builds heavily on computational methods despite its focus on physical systems.
 
-![Claude在多个科学领域被使用。每个点代表一个子领域。水平轴显示子领域的研究人员比例，垂直轴显示子领域的研究会议比例，两者均采用对数刻度。顶部面板显示来自Claude的会议；底部面板显示来自Claude Code的会议。出于隐私原因，账户数量过少的子领域并未展示。](../../media/cac1baff4df5.webp)
+![**Claude use across scientific subfields.** Each dot represents a subfield. The horizontal axis shows the subfield’s share of researchers, and the vertical axis shows the subfield’s share of research sessions, both on log scales. The top panel shows sessions from Claude; the bottom panel shows sessions from Claude Code. Subfields with too few accounts are not shown for privacy reasons.](../../media/cac1baff4df5.webp)
 
-*Figure 2：Claude在多个科学领域被使用。每个点代表一个子领域。水平轴显示子领域的研究人员比例，垂直轴显示子领域的研究会议比例，两者均采用对数刻度。顶部面板显示来自Claude的会议；底部面板显示来自Claude Code的会议。出于隐私原因，账户数量过少的子领域并未展示。*
+*Figure 2：**Claude use across scientific subfields.** Each dot represents a subfield. The horizontal axis shows the subfield’s share of researchers, and the vertical axis shows the subfield’s share of research sessions, both on log scales. The top panel shows sessions from Claude; the bottom panel shows sessions from Claude Code. Subfields with too few accounts are not shown for privacy reasons.*
 
-## Claude在不同研究任务中的使用方式有所不同
+## How Claude use varies across research tasks
 
-除了了解哪些领域使用Claude，我们还想了解科学家们将其用于什么目的。研究涉及许多不同的任务，从提出假设和分析数据到在研究论文中撰写研究成果。为了更清楚地了解Claude如何支持科学发现，我们研究了这些任务中的使用情况差异。为此，我们将每个会话分配到SciNet中的7,262项任务之一。这些任务可以是所有领域共有的，如撰写手稿；也可以特定于某个领域或子领域，如进行基因表达差异分析以比较肿瘤亚型，这与癌症生物学相关。分类法将研究任务与非研究任务区分开来，研究任务是研究人员为产生新的科学成果而进行的活动，而非研究任务则包括教学、同行评审以及为部门或领域提供的服务。<sup>5</sup>我们的分析仅限于涵盖八个类别的研究任务。 (1) 数据分析，(2) 写作与沟通，(3) 数据收集，(4) 阅读与知识获取，(5) 理论分析，(6) 设计与开发（软件、材料和创意作品），(7) 构思与假设生成，以及(8) 其他，如研究管理。
+Beyond understanding which fields use Claude, we also want to understand what scientists use it for. Research involves many different tasks, from generating hypotheses and analyzing data to writing up findings in a research paper. To better discern how Claude supports scientific discovery, we study how usage varies across these tasks. To do so, we assign each session to one of the 7,262 tasks in SciNet. These tasks can be universal to all fields, such as drafting manuscripts, or specific to fields or subfields, such as performing differential gene expression analysis to compare tumor subtypes, which is associated with cancer biology. The taxonomy distinguishes between research tasks, which researchers perform to produce new scientific findings, and non-research tasks, such as teaching, peer review, and service to the department or field.<sup>5</sup> We limit our analysis to research tasks spanning eight categories: (1) data analysis, (2) writing and communication, (3) data gathering, (4) reading and knowledge acquisition, (5) theoretical analysis, (6) design and development (of software, materials, and creative works), (7) ideation and hypothesis generation, and (8) other, such as administering research.
 
-对于每个任务类别，我们分别计算其在Claude和Claude Code会话中的占比。为了评估某个类别的使用情况是高还是低，我们考虑了研究人员通常在该类别上花费的时间比例，该比例由SciNet估算得出。这些时间估计基于LLM分类器，并通过记录研究人员每项任务所花费的时间以及数千篇学术论文中任务的频率这两种方法进行验证（参见[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。这提供了一个基准，用于判断不同任务类别中Claude使用的比例是否遵循或偏离了研究人员的时间使用方式。
+For each task category, we calculate its share of Claude and Claude Code sessions separately. To assess whether usage in a category is high or low, we consider the share of their time that researchers typically spend on that category, as estimated by SciNet. These time estimates are based on an LLM classifier, validated using both wet-lab research protocols that record researcher time spent per task and the frequency of tasks across thousands of academic papers (see the [Appendix](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)). This provides a benchmark to assess whether the share of Claude use across different task categories follows or deviates from how researchers spend their time.
 
-按任务类别划分的使用情况。从绝对数量来看，数据分析任务的使用量最高，且相对于研究人员的时间占比也较高。在Claude上，数据分析占会话的33.7%，在Claude Code上占48.1%，而研究人员时间中则占27.6%。写作和沟通任务的使用量也很高，尤其是在Claude上（占32.0%，而研究人员时间中占16.0%）。数据收集任务的相对使用量较低，占研究人员时间的28.6%，但在Claude上的会话中仅占11.5%，在Claude Code上则占11.9%。对于存在物理障碍的任务，如临床或生化数据的收集，数据收集任务的代表性尤其低。那些可以依赖更多数字流程的数据收集任务，如检索档案文件或文本，其代表性较低，而纯粹的数字数据收集任务，如在线数据收集，则可能过于突出。 构思和假设生成任务的使用率也很低，在Claude中占会话的4.2%，在Claude Code中占2.1%，而研究人员的时间中则占7.1%。
+**Usage by task category.** Data analysis tasks have the highest usage in absolute terms and are overrepresented relative to researcher time. Data analysis accounts for 33.7% of sessions on Claude and 48.1% on Claude Code, compared with 27.6% of researcher time. Writing and communication tasks also show high usage, especially on Claude (32.0%, compared with 16.0% of researcher time).<sup>6</sup> Data gathering tasks have low relative usage, accounting for 28.6% of researcher time but only 11.5% of sessions on Claude and 11.9% on Claude Code. The underrepresentation of data gathering is particularly strong for tasks with physical barriers, such as the collection of clinical or biochemical data. Data gathering tasks that can rely on more digital processes, such as retrieving archival documents or text, are less underrepresented, while purely digital data collection tasks, such as collecting online data, can be overrepresented. Ideation and hypothesis generation tasks also have low usage, accounting for 4.2% of sessions on Claude and 2.1% on Claude Code, compared with 7.1% of researcher time.
 
-![**Claude按科学任务类别的使用情况。**每一行代表一个八种任务类别之一。橙色条代表Claude研究会议中用于每个类别的占比；蓝色条代表Claude Code研究会议的相同占比。黑色线条代表根据SciNet计算出的研究时间预估占比（详见[附录)(https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。](../../media/73e646f12b5e.webp)
+![**Claude use by scientific task category.** Each row represents one of the eight task categories. Orange bars represent the share of Claude research sessions dedicated to each category; blue bars represent the same for Claude Code research sessions. The black lines represent the estimated share of research time calculated from SciNet (see the [Appendix)(https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)).](../../media/73e646f12b5e.webp)
 
-*Figure 3：**Claude按科学任务类别的使用情况。**每一行代表一个八种任务类别之一。橙色条代表Claude研究会议中用于每个类别的占比；蓝色条代表Claude Code研究会议的相同占比。黑色线条代表根据SciNet计算出的研究时间预估占比（详见[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。*
+*Figure 3：**Claude use by scientific task category.** Each row represents one of the eight task categories. Orange bars represent the share of Claude research sessions dedicated to each category; blue bars represent the same for Claude Code research sessions. The black lines represent the estimated share of research time calculated from SciNet (see the [Appendix](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)).*
 
-**将实际使用情况与调查数据进行比较。**除了对Claude和Claude Code会话的分析之外，我们还对528名科学家进行了调查，他们自报的AI使用情况与我们在这些会话中观察到的模式一致。样本包括主要从事生命与健康科学领域的研究人员，他们是AI的积极使用者。<sup>7</sup>与图3中显示的Claude使用模式一致，调查参与者自报的AI在数据分析和写作及沟通方面的使用率最高，而在创意构思、假设生成和数据收集方面的使用率较低。参与者还报告说，在数据分析和写作及沟通方面更多地共享或委托使用AI（图4）。
+**Comparing observed usage to survey evidence.** Along with our analysis of Claude and Claude Code sessions, we conducted a survey of 528 scientists, whose self-reported AI usage lines up with the patterns we observed in those sessions. The sample consists of researchers primarily in the life and health sciences who are active adopters of AI.<sup>7</sup> Consistent with the Claude usage patterns shown in Figure 3, survey participants’ self-reported AI usage is highest for data analysis and writing and communication, and lower for ideation and hypothesis generation and data gathering. Participants also report more shared or delegated use of AI for data analysis and writing and communication (Figure 4).
 
-调查还询问了哪些类别对产生重要的研究成果最为重要。受访者将思维拓展和假设生成列为首要，数据收集列为其次。值得注意的是，这些类别在自我报告的使用情况以及Claude会话中都存在代表性不足的情况。这种代表性不足的原因可能有所不同。大部分数据收集工作是物理性的，而思维拓展则不是。对于思维拓展，科学家可能更喜欢自己产生想法，或者认为AI的能力有限。我们的数据也可能低估了思维拓展的重要性，因为它往往融入了许多其他研究任务中，难以分类。但AI在高级思维拓展方面可能确实较弱，例如选择要探索的研究问题以及设计研究方案来解答这些问题。
+The survey also asked which categories matter most for producing important research results. Respondents rank ideation and hypothesis generation first and data gathering second. Notably, these categories are underrepresented in self-reported usage as well as in Claude sessions. The reasons for this underrepresentation likely differ. Much of data gathering is physical, while ideation is not. For ideation, scientists may prefer generating ideas themselves, or they may perceive AI’s capabilities as limited. Our data may also undercount ideation, since it tends to be woven into many other research tasks and is difficult to classify. But AI may also be genuinely weaker at high-level ideation, such as choosing which research question to pursue and designing a study to answer it.
 
-![**研究人员报告的AI使用情况。**左侧面板显示了在四个研究任务类别中，受访者对不同级别AI使用的比例，从无使用到自主使用。右侧面板则展示了受访者对每个类别对于产生重要研究成果的重要性评价（在四个类别上各分配100分）。](../../media/ce31e891f568.webp)
+![**Researchers’ reported use of AI.** The left panel shows the percentage of survey respondents at each level of AI use, from none to autonomous, for four research task categories. The right panel shows how the respondents rate the importance of each category for producing an important research result (allocating 100 points across the four categories).](../../media/ce31e891f568.webp)
 
-*Figure 4：**研究人员报告的AI使用情况。**左侧面板显示了在四个研究任务类别中，受访者对不同级别AI使用的比例，从无使用到自主使用。右侧面板则展示了受访者对每个类别对于产生重要研究成果的重要性评价（在四个类别上各分配100分）。*
+*Figure 4：**Researchers’ reported use of AI.** The left panel shows the percentage of survey respondents at each level of AI use, from none to autonomous, for four research task categories. The right panel shows how the respondents rate the importance of each category for producing an important research result (allocating 100 points across the four categories).*
 
-**Claude Science在生物学和生物医学领域的应用。**虽然Claude和Claude Code是通用接口，但专门用于科学领域的AI工具也越来越多地出现。为了研究这些工具是否支持更专业且要求更高的研究，我们使用保护隐私的分析基础设施来比较在Claude Science上的生物学和生物医学工作与在Claude和Claude Code上的工作。
+**Biological and biomedical use of Claude Science.** While Claude and Claude Code are general-purpose interfaces, specialized AI tools for the sciences are increasingly available. To study whether such tools support more specialized and demanding research, we use our privacy-preserving analysis infrastructure to compare biology and biomedical work on Claude Science with that on Claude and Claude Code.
 
-Claude Science将Claude与许多分散的研究工具和数据库连接在一起，从而整合并加速科学工作流程。科学家通常必须使用不同的平台，这些平台具有独特的数据结构或查询语言，以便结合不同的工具和数据库进行研究。例如，研究现有药物是否对特定蛋白质有作用的生物学家，通常需要查阅关于该蛋白质的功能、结构、已测试的化合物以及相关药物试验或论文的单独数据库。Claude Science将这些信息整合为一个工作流程。
+Claude Science connects Claude to many research tools and databases that are otherwise fragmented and acts to integrate and accelerate scientific workflows. Scientists must often use different platforms, each with unique data structures or query languages, to combine distinct tools and databases in their research. For example, biologists studying whether existing drugs can act on a specific protein must typically consult separate databases regarding the protein’s function, its structure, compounds already tested against it, and related drug trials or papers. Claude Science combines these into one workflow.
 
-Claude Science的应用主要集中在生命科学领域。前两个领域是生物医学科学和生物学，两者共占会话的50%以上。在这些领域里，我们评估哪些任务相对于Claude执行的任务更为常见。
+Use of Claude Science is concentrated in the life sciences. The top two fields are biomedical sciences and biology, which together comprise over 50% of sessions. Within these fields, we assess which tasks are most overrepresented relative to tasks performed by Claude.
 
-我们发现，研究人员在更专业的任务中使用Claude Science，而不是Claude（图5）。例如，任务“提出蛋白质-蛋白质或蛋白质-配体相互作用的机制模型”在Claude Science上出现的概率比在Claude上高5.6倍。该任务涉及在个体分子接触层面解释蛋白质如何与另一种蛋白质或如药物这样的小分子结合。Claude Science非常适合这项任务，因为它可以从多个关联数据库中收集蛋白质结构和结合数据，并将它们整合成一个可验证的相互作用模型。相比之下，Claude Science在诸如撰写论文或与合作者协调等一般任务中使用的频率相对较低。 此外，我们发现思维活动和假设生成占 Claude Science 会话的 8%，这与这些任务所占用研究人员时间的比例大致相当，这表明专门的科学人工智能工具可以促进更复杂和富有创意的工作。
+We find that researchers use Claude Science for more specialized tasks than Claude (Figure 5). For example, the task “Propose mechanistic models for protein–protein or protein–ligand interactions” is 5.6x more likely to appear on Claude Science than on Claude. This task involves explaining, at the level of individual molecular contacts, how a protein binds to another protein or to a small molecule such as a drug. Claude Science is well positioned for this task, as it can gather protein structures and binding data from multiple connected databases and combine them into a testable model of the interaction. By contrast, Claude Science is used relatively less for general tasks such as drafting manuscripts or coordinating with collaborators. Moreover, we find that ideation and hypothesis generation accounts for 8% of Claude Science sessions, roughly on par with the share of researcher time these tasks take, suggesting that specialized AI tools for science can facilitate more complex and creative work.
 
-![**Claude Science在不同领域和任务中的应用。**顶部面板显示了按在所有Claude Science研究会议中占比排序的前10个领域。底部面板则展示了在生物学和生物医学科学领域，相对于Claude而言，Claude Science中最常见和最不常见的任务类型，计算方式如下：（该领域在Claude Science研究会议中的任务占比）/（该领域在Claude研究会议中的占比）。](../../media/61a9e87f5011.webp)
+![**Claude Science use across fields and tasks.** The top panel shows the top 10 fields by their share of all Claude Science research sessions. The bottom panel shows the most and least typical tasks on Claude Science relative to Claude within biology and biomedical sciences specifically, calculated as follows: (task’s share of Claude Science research sessions in these fields) / (its share of Claude research sessions in these fields).](../../media/61a9e87f5011.webp)
 
-*Figure 5：**Claude Science在不同领域和任务中的应用。**顶部面板显示了按在所有Claude Science研究会议中占比排序的前10个领域。底部面板则展示了在生物学和生物医学科学领域，相对于Claude而言，Claude Science中最常见和最不常见的任务类型，计算方式如下：（该领域在Claude Science研究会议中的任务占比）/（该领域在Claude研究会议中的占比）。*
+*Figure 5：**Claude Science use across fields and tasks.** The top panel shows the top 10 fields by their share of all Claude Science research sessions. The bottom panel shows the most and least typical tasks on Claude Science relative to Claude within biology and biomedical sciences specifically, calculated as follows: (task’s share of Claude Science research sessions in these fields) / (its share of Claude research sessions in these fields).*
 
-专注于生物医学科学和生物学领域，并利用我们在[之前的研究](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report)中引入的经济基础框架中的指标（Appel等人，2026年），我们发现Claude Science上的任务比Claude和Claude Code上的任务更长、更复杂，且执行方式更自主（图6）。这与专用AI工具被用于更复杂的任务相一致。<sup>8</sup>在Claude Science上的会议内容，如果没有AI辅助，需要近两倍于Claude和Claude Code上的工作时间才能完成。这些会议的内容也更为高级。据估计，超过80%的Claude Science使用需要博士级别的训练（20年的教育时间），而其他界面则约为50–70%。 超过70%的Claude Science会话是由高度人工智能自主完成的，这一比例远高于Claude的23.7%，也略高于Claude Code的64.1%。
+Focusing on biomedical sciences and biology, and using measures from our economic primitives framework introduced in [prior work](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report) (Appel et al. 2026), we find that tasks on Claude Science are longer, more sophisticated, and performed more autonomously than those on Claude and Claude Code (Figure 6). This is consistent with specialized AI tools being used for more demanding tasks.<sup>8</sup> Sessions on Claude Science contain work that would take nearly twice as many human hours to complete without AI as work on Claude and Claude Code. The content of these sessions is also more advanced. Over 80% of Claude Science use is estimated to require doctoral-level training (20 years of education), compared with about 50–70% on other interfaces. Over 70% of Claude Science sessions are performed with a high degree of AI autonomy, far higher than on Claude (23.7%) and somewhat higher than on Claude Code (64.1%).
 
-![**生物学和生物医学科学中的使用特征。**比较了在生物学和生物医学科学领域，使用Claude、Claude Code和Claude Science完成的任务在人类任务时间、博士级内容以及自主性水平方面的差异。橙色和蓝色阴影条用于调整Claude和Claude Code所执行的子领域和任务的权重，使其与Claude Science的对应部分相匹配。](../../media/2232e286da9d.webp)
+![**Use characteristics in biology and biomedical sciences.** Comparing human task time, doctoral-level content, and level of autonomy for tasks completed on Claude, Claude Code, and Claude Science in biology and biomedical sciences. The hatched orange and blue bars reweight the subfields and tasks performed by Claude and Claude Code to match those performed by Claude Science.](../../media/2232e286da9d.webp)
 
-*Figure 6：**生物学和生物医学科学中的使用特征。**比较了在生物学和生物医学科学领域，使用Claude、Claude Code和Claude Science完成的任务在人类任务时间、博士级内容以及自主性水平方面的差异。橙色和蓝色阴影条用于调整Claude和Claude Code所执行的子领域和任务的权重，使其与Claude Science的对应部分相匹配。*
+*Figure 6：**Use characteristics in biology and biomedical sciences.** Comparing human task time, doctoral-level content, and level of autonomy for tasks completed on Claude, Claude Code, and Claude Science in biology and biomedical sciences. The hatched orange and blue bars reweight the subfields and tasks performed by Claude and Claude Code to match those performed by Claude Science.*
 
-Claude的输出结果。最终，使用Claude生成的成果在不同领域表现出明显的差异（图7）。9 如文档、报告或学术论文等书面成果在社会科学和人文学科中更为常见，而在自然和形式科学中则较少见。相反，代码、软件输出和数据等技术成果在自然和形式科学中更为普遍。总体而言，健康科学在产生的成果方面与社会科学更为相似。技术成果在Claude Code上的出现频率是Claude上的两倍，但不同领域的整体趋势仍然相似（详见附录）。
+**Outputs of Claude use.** Finally, the artifacts produced with Claude show clear differences across fields (Figure 7).<sup>9</sup> Written artifacts such as documents, reports, or academic papers are more common in the social sciences and humanities, relative to the natural and formal sciences. Conversely, technical artifacts such as code, software outputs, and data are more frequent in the natural and formal sciences. The health sciences overall are more similar to the social sciences in terms of artifacts produced. Technical artifacts are about twice as common on Claude Code as on Claude, but the broad pattern across fields is similar (see the [Appendix](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)).
 
-![claude生成的产物。按领域划分，使用claude进行产生书面成果和技术成果的会话比例。各领域的排序依据是书面成果与技术成果的比例差异。](../../media/22dd570e46c1.webp)
+![**Artifacts produced by Claude.** The share of sessions on Claude that produce written artifacts and technical artifacts by field. Fields are ordered by the difference between the share of written artifacts and technical artifacts.](../../media/22dd570e46c1.webp)
 
-*Figure 7：claude生成的产物。按领域划分，使用claude进行产生书面成果和技术成果的会话比例。各领域的排序依据是书面成果与技术成果的比例差异。*
+*Figure 7：**Artifacts produced by Claude.** The share of sessions on Claude that produce written artifacts and technical artifacts by field. Fields are ordered by the difference between the share of written artifacts and technical artifacts.*
 
-## 如何使用与能力相关
+## How use relates to capabilities
 
-AI的使用是否反映了AI的能力？领域规模可以解释部分Claude使用的差异，但并不能完全说明一切。例如，计算机科学领域的研究者使用claude的频率远高于领域规模所预测的，而营养学领域的研究者则使用频率较低。同样，研究人员自身花费的时间也无法完全预测他们最常用claude的地方。一些广泛的任务类别，如数据分析和写作，使用比例远大于研究时间，而其他类别，如数据收集、创意和假设生成，使用比例则小得多。在这里，我们测试这些使用差异是否反映了AI实际能做的事情。
+Does AI usage track AI capabilities? Field size explains some of the variation in Claude use, but not all of it. For example, researchers in computer science use Claude far more than the field’s size predicts, while those in nutrition use Claude far less. Similarly, where researchers spend their own time does not fully predict where they use Claude the most. Some broad task categories, such as data analysis and writing, have a much larger share of usage than of research time, while others, such as data gathering and ideation and hypothesis generation, have a much smaller share. Here, we test whether these differences in usage reflect what AI can actually do.
 
-为了衡量特定任务的AI能力，我们首先使用LLM分类器构建能力评分。对于每个任务，SciNet提供科学家完成该任务所需的单个步骤列表。例如，在化学领域，一个任务涉及反应混合物的纯化，而其中一个步骤涉及色谱柱的装填。分类器将不同类别中的步骤配对展示，并询问AI在哪些步骤上表现更好。我们使用Bradley–Terry模型汇总这些比较结果——这种模型也是Elo评分系统的一部分，用于根据对战结果对棋手进行排名。当某个步骤在比较中获胜时，其评分会上升；失败时则下降。然后我们平均每个任务的步骤得分，得到任务级别评分（详情请参阅[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。我们将这一指标称为*理论AI能力*。 我们将任务的具体得分称为其*AI能力得分*。
+To measure task-specific AI capabilities, we first construct capability scores using an LLM classifier. For each task, SciNet provides a list of individual steps that a scientist needs to perform to complete the task. For instance, in chemistry, one task involves purifying reaction mixtures, and one of that task’s steps involves packing a chromatography column. The classifier is shown pairs of steps across the taxonomy and asked which one AI can perform better. We aggregate these comparisons using a Bradley–Terry model—the same model behind the Elo ratings that rank chess players based on head-to-head results. A step’s score rises when it wins comparisons and falls when it loses them. We then average each task’s steps to obtain a task-level score (see the [Appendix](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf) for details). We label this measure *theoretical AI capability*. We refer to a task’s specific score as its *AI capability score*.
 
-为了比较不同任务的使用情况，我们询问Claude在某一任务中的使用率是否高于或低于研究人员在该任务上花费的时间。例如，如果一个任务占研究人员时间的5%，但占Claude会话的10%，则表示使用率是预期的两倍，即比例为2。比例为1表示Claude的使用与研究人员在该任务上的时间相当。比例低于1则表示根据研究人员在该任务上花费的时间来看，Claude的使用量低于预期。
+To compare usage across tasks, we ask whether Claude use is higher or lower for a task, relative to the time researchers spend on that task. For example, a task that takes 5% of researchers’ time but accounts for 10% of Claude sessions would represent twice as much use as expected, a ratio of 2. A ratio of 1 indicates that Claude use is in line with researcher time spent on the task. A ratio below 1 indicates that Claude is used less than expected based on the amount of researcher time the task takes.
 
-图8显示，这种使用比例随着任务的AI能力评分而急剧上升。在能力评分最低的20%任务中，如纯化反应混合物和进行参与者观察，Claude的使用率极低。在中等能力评分下，使用率约为1，与研究人员的时间投入相吻合。在能力评分最高的20%任务中，如数据可视化和应用统计测试，Claude的使用率大约是典型研究人员时间投入的两倍，而Claude Code的使用率则大约是四倍。这些模式表明，科学家对Claude的使用与AI能力评分密切相关。Claude Code的梯度更陡，反映了其专注于计算工作，而计算工作的能力评分更高。
+Figure 8 shows that this use ratio rises sharply with a task’s AI capability score. For tasks in the lowest 20% of capability scores, like purifying reaction mixtures and conducting participant observation, Claude is barely used. At median capability scores, the ratio is roughly 1, so usage is in line with researcher time. For tasks in the top 20% of capability scores, like visualizing data and applying statistical tests, usage is about twice as high on Claude and about four times as high on Claude Code, compared with the typical time researchers spend on those tasks. These patterns suggest that scientists’ use of Claude closely tracks AI capability scores. The steeper gradient for Claude Code reflects its focus on computational work, which has higher capability scores.
 
-![**Claude的应用与理论人工智能能力。**垂直轴表示各能力五分位区间中任务的应用比例，计算方法是用于这些任务的研究会议比例除以从SciNet估算出的研究时间比例。水平轴表示任务的AI能力得分（百分位数）。橙色点表示Claude在各AI能力五分位区间中任务的平均应用比例；蓝色点表示Claude Code的相同数据。](../../media/9361a82c742e.webp)
+![**Claude use and theoretical AI capability.** The vertical axis represents the use ratio for the tasks in each capability quintile, calculated as the share of research sessions devoted to those tasks divided by their share of research time estimated from SciNet. The horizontal axis represents the task’s AI capability score (percentile). The orange dots represent the average use ratio for tasks in each AI capability quintile for Claude; the blue dots represent the same for Claude Code.](../../media/9361a82c742e.webp)
 
-*Figure 8：**Claude的应用与理论人工智能能力。**垂直轴表示各能力五分位区间中任务的应用比例，计算方法是用于这些任务的研究会议比例除以从SciNet估算出的研究时间比例。水平轴表示任务的AI能力得分（百分位数）。橙色点表示Claude在各AI能力五分位区间中任务的平均应用比例；蓝色点表示Claude Code的相同数据。*
+*Figure 8：**Claude use and theoretical AI capability.** The vertical axis represents the use ratio for the tasks in each capability quintile, calculated as the share of research sessions devoted to those tasks divided by their share of research time estimated from SciNet. The horizontal axis represents the task’s AI capability score (percentile). The orange dots represent the average use ratio for tasks in each AI capability quintile for Claude; the blue dots represent the same for Claude Code.*
 
-理论上的人工智能能力因任务不同而存在差异，原因众多。为了理解这些差异，我们将每个任务的AI能力得分与三类由大语言模型衍生出的任务特征联系起来：其是否适合强化学习；工作主要是认知、人际还是物理方面；以及监管限制是否限制了人工智能的使用（图9；定义和数据来源请参见[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。
+Theoretical AI capabilities can differ across tasks for many reasons. To understand these differences, we relate each task’s AI capability score to three groups of LLM-derived task characteristics: its suitability for reinforcement learning (RL); whether the work is predominantly cognitive, interpersonal, or physical; and whether regulatory restrictions limit AI use (Figure 9; see the [Appendix](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf) for definitions and data sources).
 
-考虑强化学习的适用性。在强化学习中，人工智能模型反复执行任务，并在成功时获得奖励，从而学习如何完成该任务。当成功容易验证、能够在计算环境中模拟大量示例，且反馈能迅速提供时，任务特别适合用于强化学习（Lambert等，2024；Guo等，2025）。我们使用SciNet中的任务特定指标来评估这三个与强化学习相关的要素，并将它们汇总在一个指数中。任务的能力得分与其强化学习指数得分高度相关，后者被单独分类（相关性为0.78）。这表明人工智能在强化学习最容易应用的研究任务中表现最佳。
+Consider RL suitability. In RL, an AI model tries a task repeatedly and is rewarded when it succeeds, allowing the model to learn how to perform that task. Tasks are particularly suitable for RL when success is easy to verify, when many examples can be simulated in a computing environment, and when feedback can be delivered quickly (Lambert et al. 2024; Guo et al. 2025). We use task-specific measures from SciNet for these three RL-related components and summarize them in a single index. A task’s capability score is highly correlated with its RL index score, which was classified separately (correlation of 0.78). This suggests that AI is most capable at the research tasks where RL is easiest to apply.
 
-其他重要的任务特征与工作的性质有关。有些研究任务本质上是认知性的，而另一些则需要身体动作或人际互动。一般来说，体力任务超出了纯认知机器的能力范围。此外，还可能存在限制人工智能使用的法规约束。以认知工作为特征的任务具有更高的人工智能能力评分（相关性为0.69）。相比之下，涉及更多体力工作的研究任务则具有较低的人工智能能力评分（-0.57）。包含人际互动的研究活动或涉及人工智能使用法规约束的活动，其评分也往往较低（-0.31）或-0.38。
+Other important task characteristics concern the nature of the work. Some research tasks are fundamentally cognitive, while others require physical actions or interpersonal contact. Physical tasks in general are beyond the reach of purely cognitive machines. There can also be regulatory restrictions that limit AI use. AI capability scores are higher for tasks characterized by cognitive work (correlation of 0.69). By contrast, research tasks that involve more physical work have lower AI capability scores (−0.57). Scores also tend to be lower for research activities that include interpersonal work (−0.31) or that involve regulatory restrictions on AI use (−0.38).
 
-![**理论上的人工智能能力与其他任务特征。**研究任务的人工智能能力评分百分位数与其他任务特征之间的相关性。](../../media/07319fef5642.webp)
+![**Theoretical AI capability and other task characteristics.** Correlations between a research task’s AI capability score percentile and other characteristics of the task.](../../media/07319fef5642.webp)
 
-*Figure 9：**理论上的人工智能能力与其他任务特征。**研究任务的人工智能能力评分百分位数与其他任务特征之间的相关性。*
+*Figure 9：**Theoretical AI capability and other task characteristics.** Correlations between a research task’s AI capability score percentile and other characteristics of the task.*
 
-相同的任务特征也预示了研究人员在特定任务中使用Claude的程度（图10）。在RL适用性最低的第五部分任务中，Claude的使用率极低。而在前五分之一的任务中，研究人员在Claude上的使用时间相对于其工作时间来说过高：使用Claude的频率是其他方法的两倍，而使用Claude Code的频率则是其他方法的四倍。这与Claude使用量与AI能力评分之间的关联类似，其中前20%的任务使用量也是预期水平的两到四倍。
+The same task characteristics also predict how much researchers use Claude for a given task (Figure 10). Claude is barely used for tasks in the bottom fifth of RL suitability. For tasks in the top fifth, Claude use is disproportionately high relative to the time researchers spend on them: twice as high on Claude, and four times as high on Claude Code. This is similar to the association between Claude use and AI capability scores overall, where the top 20% of tasks also draw two to four times the expected use.
 
-在主要属于认知任务的场景中，Claude的使用率也异常高。相比之下，在物理和人际任务中，Claude的使用率较低。在受监管限制影响的人工智能辅助任务中，Claude的使用率也更低。总体而言，在各种高度专业化的研究任务中，使用率和能力指标之间存在密切关联。
+Claude use is also disproportionately high in predominantly cognitive tasks. By contrast, Claude use is low for physical and interpersonal tasks. Claude use is also lower for tasks where regulatory barriers limit AI assistance. Overall, across the spectrum of highly specialized research tasks, usage and capability measures are strongly related.
 
-![**Claude的使用和任务特征。**每个面板都关注不同的任务特征。垂直轴表示具有不同该特征的得分的任务组（“分类器”）的使用比例。水平轴表示该特征的强度指标。橙色点表示Claude中每个分类器内任务的平均使用比例；蓝色点表示Claude Code中的相同数据。位于零点的点表示因负责该使用的账户太少而出于隐私原因隐藏的分类器。](../../media/7b208bec52f4.webp)
+![**Claude use and task characteristics.** Each panel considers a different task characteristic. The vertical axes represent the use ratio for groups of tasks (“bins”) with different scores on that characteristic. The horizontal axes represent a measure of the characteristic’s intensity. Orange dots represent the average use ratio for tasks in each bin on Claude; blue dots represent the same for Claude Code. Dots at zero represent bins hidden for privacy because too few accounts are responsible for that use.](../../media/7b208bec52f4.webp)
 
-*Figure 10：**Claude的使用和任务特征。**每个面板都关注不同的任务特征。垂直轴表示具有不同该特征的得分的任务组（“分类器”）的使用比例。水平轴表示该特征的强度指标。橙色点表示Claude中每个分类器内任务的平均使用比例；蓝色点表示Claude Code中的相同数据。位于零点的点表示因负责该使用的账户太少而出于隐私原因隐藏的分类器。*
+*Figure 10：**Claude use and task characteristics.** Each panel considers a different task characteristic. The vertical axes represent the use ratio for groups of tasks (“bins”) with different scores on that characteristic. The horizontal axes represent a measure of the characteristic’s intensity. Orange dots represent the average use ratio for tasks in each bin on Claude; blue dots represent the same for Claude Code. Dots at zero represent bins hidden for privacy because too few accounts are responsible for that use.*
 
-不同的科学领域依赖于不同的研究活动组合。针对特定研究任务的使用情况与能力评分之间的相关性是否有助于解释为什么某些领域更常用Claude？我们的数据表明确实如此：如图11所示，某个子领域中每位研究人员使用的Claude数量往往与其任务的平均AI能力评分呈正相关（Claude的关联系数为0.45，Claude Code的关联系数为0.57）。
+Different scientific fields rely on different mixes of research activities. Does the correlation between usage and capability scores for narrow research tasks help explain why some fields use Claude more than others? Our data shows it does: a subfield’s Claude use per researcher tends to rise with the average AI capability score across its tasks (correlations of 0.45 for Claude and 0.57 for Claude Code), as shown in Figure 11.
 
-不同领域之间存在显著的差异，这表明Claude的使用受到AI无法解决的因素的影响。与健康科学研究相比，研究人员对Claude的使用相对较少，可能是因为医疗数据的监管和研究限制使得AI的使用受限或难以整合。而形式科学、社会科学以及艺术和人文领域的研究者则比AI能力评分所预测的更多地使用Claude。这些领域的大部分工作都是通过文本和代码完成的，这可能有助于AI工具的普及。物理科学和生命科学领域对Claude的使用通常更符合AI能力评分的趋势，尽管各个子领域可能会有所偏差。
+There is also substantial variation across domains, which suggests that Claude use is affected by factors beyond what AI can do. Health sciences researchers use Claude relatively little compared with the AI capability scores of their tasks, possibly because regulation of medical data and research limits the use of AI or makes it harder to integrate. Researchers in the formal sciences, social sciences, and the arts and humanities use Claude more than the AI capability scores would predict. Much of the work in these fields is done through text and code, which likely facilitates the adoption of AI tools. Claude use in the physical sciences and life sciences generally tracks AI capability scores more closely, though individual subfields can deviate.
 
-![**Claude在不同领域中的应用及理论人工智能能力。**两个面板均将每个领域表示为一个点，点的大小由该领域的研究人员数量决定。垂直轴以对数尺度显示每位研究人员的使用量。每位研究人员的使用量是通过该领域在研究会议中的比例除以该领域在总研究人员中的比例来计算的。水平轴显示该领域的人工智能能力得分，该得分是通过汇总所有领域的研究任务并按研究人员工作小时数加权计算得出的。黑线表示最佳拟合曲线，每个面板都报告了按领域规模加权的相关性。左侧面板显示了Claude上的研究会议结果；右侧面板则显示了Claude Code上的研究会议结果。](../../media/71d5bc43fb0f.webp)
+![**Claude use and theoretical AI capability across subfields.** Both panels show each subfield as a dot, sized by the number of researchers in the subfield. The vertical axis shows usage per researcher on a log scale. Usage per researcher is computed as the subfield’s share of research sessions divided by the subfield’s share of total researchers. The horizontal axis shows the subfield’s AI capability score, computed by aggregating across all of the subfield’s research tasks weighted by researcher hours. The black line shows the best fit, and each panel reports the correlation weighted by subfield size. The left panel shows the results for research sessions on Claude; the right panel shows the results for research sessions on Claude Code.](../../media/71d5bc43fb0f.webp)
 
-*Figure 11：**Claude在不同领域中的应用及理论人工智能能力。**两个面板均将每个领域表示为一个点，点的大小由该领域的研究人员数量决定。垂直轴以对数尺度显示每位研究人员的使用量。每位研究人员的使用量是通过该领域在研究会议中的比例除以该领域在总研究人员中的比例来计算的。水平轴显示该领域的人工智能能力得分，该得分是通过汇总所有领域的研究任务并按研究人员工作小时数加权计算得出的。黑线表示最佳拟合曲线，每个面板都报告了按领域规模加权的相关性。左侧面板显示了Claude上的研究会议结果；右侧面板则显示了Claude Code上的研究会议结果。*
+*Figure 11：**Claude use and theoretical AI capability across subfields.** Both panels show each subfield as a dot, sized by the number of researchers in the subfield. The vertical axis shows usage per researcher on a log scale. Usage per researcher is computed as the subfield’s share of research sessions divided by the subfield’s share of total researchers. The horizontal axis shows the subfield’s AI capability score, computed by aggregating across all of the subfield’s research tasks weighted by researcher hours. The black line shows the best fit, and each panel reports the correlation weighted by subfield size. The left panel shows the results for research sessions on Claude; the right panel shows the results for research sessions on Claude Code.*
 
-理论人工智能能力还可以预测研究人员允许Claude自主工作的程度。图12显示，自主使用与该子领域的理论人工智能能力相关。换句话说，不仅具有更多理论人工智能能力的子领域更大量使用人工智能，而且它们以更自主的方式使用人工智能。
+Theoretical AI capability also predicts how much researchers allow Claude to work autonomously. Figure 12 shows that autonomous use correlates with the theoretical AI capability of the subfield. In other words, not only do subfields with more theoretical AI capability use AI more, but they also use it in a more autonomous manner.
 
-![**各子领域的AI自主性与理论AI能力。**两个图表都将每个子领域表示为一个点，点的大小由该子领域的研究人员数量决定。左侧图表展示的是关于Claude的研究会议；右侧图表展示的是关于Claude Code的研究会议。垂直轴显示的是子领域会议的平均自主性得分，该得分按会议数量进行加权。水平轴显示的是子领域任务的平均理论能力，同样按使用量进行加权。没有任何会议涉及的任务被排除在分析之外，因为它们无法在自主性方面进行评分。为了便于阅读，异常子领域已被删除，但它们被包含在最佳拟合线和相关性计算中。相关性按子领域规模进行加权。](../../media/f371cce59776.webp)
+![**AI autonomy and theoretical AI capability across subfields.** Both panels show each subfield as a dot, sized by the number of researchers in the subfield. The left panel represents research sessions on Claude; the right panel represents research sessions on Claude Code. The vertical axis shows the mean autonomy score for sessions in the subfield, weighted by session volume. The horizontal axis shows the mean theoretical capability of the subfield’s tasks, also weighted by usage. Tasks that are not covered by any session are excluded from the analysis, since they cannot be scored on autonomy. For legibility, outlier subfields have been dropped, but they are included in the line of best fit and the correlation calculation. Correlations are weighted by subfield size.](../../media/f371cce59776.webp)
 
-*Figure 12：**各子领域的AI自主性与理论AI能力。**两个图表都将每个子领域表示为一个点，点的大小由该子领域的研究人员数量决定。左侧图表展示的是关于Claude的研究会议；右侧图表展示的是关于Claude Code的研究会议。垂直轴显示的是子领域会议的平均自主性得分，该得分按会议数量进行加权。水平轴显示的是子领域任务的平均理论能力，同样按使用量进行加权。没有任何会议涉及的任务被排除在分析之外，因为它们无法在自主性方面进行评分。为了便于阅读，异常子领域已被删除，但它们被包含在最佳拟合线和相关性计算中。相关性按子领域规模进行加权。*
+*Figure 12：**AI autonomy and theoretical AI capability across subfields.** Both panels show each subfield as a dot, sized by the number of researchers in the subfield. The left panel represents research sessions on Claude; the right panel represents research sessions on Claude Code. The vertical axis shows the mean autonomy score for sessions in the subfield, weighted by session volume. The horizontal axis shows the mean theoretical capability of the subfield’s tasks, also weighted by usage. Tasks that are not covered by any session are excluded from the analysis, since they cannot be scored on autonomy. For legibility, outlier subfields have been dropped, but they are included in the line of best fit and the correlation calculation. Correlations are weighted by subfield size.*
 
-## 带有AI的研究加速场景
+## Research acceleration scenarios with AI
 
-科学与技术的进步速度取决于好的想法以及实现这些想法的方法。历史上，这两者都受到人类能力的限制。研究人员数量有限，每个人也有有限的时间来提出假设、设计合适的测试、进行分析并综合研究结果。
+The pace of scientific and technological progress depends on good ideas and the means to pursue them. Historically, both have been limited by human capacity. There are only so many researchers, and each has only so much time to formulate a hypothesis, design the right tests, run the analyses, and synthesize the findings.
 
-人工智能可以通过两种方式缓解这些限制。首先，它可以承担研究人员现在所从事的工作，使他们能够探索更多想法。其次，它可以提出研究人员可能不会想到的想法。后者可能最终最为重要，但难以衡量，因此我们的分析重点在于前者。
+AI could ease these constraints in two ways. First, it could take on work that researchers now do, allowing them to pursue more ideas. Second, it could contribute ideas that researchers might not otherwise identify. The second may ultimately matter most, but it is much harder to measure, so our analysis focuses on the first.
 
-### 方法
+### Approach
 
-我们考虑了通过人工智能实现科学加速的三种情景。情景1假设当前人工智能能力得到广泛应用，这一假设基于我们的调查和人工智能能力评分得出。情景2和情景3是假设性未来场景，其中人工智能完全自动化了SciNet中75%或100%的非物理研究步骤——即构成每个研究任务的各个具体行动——首先从那些具有最高人工智能能力评分的步骤开始。在这三种情景中，研究人员仍会继续进行物理操作。这些只是示例性情景，并非预测。它们展示了物理工作、理论人工智能能力以及人工智能的成本如何影响科学研究的加速进程，以及哪些领域可能获得最大加速。
+We consider three scenarios of scientific acceleration through AI. Scenario 1 assumes wide adoption of current AI capabilities, as estimated from our survey and the AI capability scores. Scenarios 2 and 3 are hypothetical futures in which AI fully automates 75% or 100% of non-physical research steps—the individual actions that make up each research task in SciNet—starting with the steps that have the highest AI capability scores. In all three scenarios, researchers continue to perform physical steps. These are illustrative scenarios, not forecasts. They show how physical work, theoretical AI capability, and the cost of AI could shape the acceleration of scientific research, and which fields could accelerate the most.
 
-对于每种场景，我们报告两个指标。第一个是*AI份额*：研究人员在研究中花费的时间中，能被AI替代的部分。根据当前研究人员的时间分配方式，该指标反映了AI能释放多少人类研究时间，且直接源自我们的上述分析。研究人员可以将这些释放的时间用于其他工作，从而增加研究产出。第二个指标是*加速效应*，用于估算这一收益：在固定研究预算下，有AI参与的研究产出与没有AI时的研究产出相比的增加幅度。它告诉我们相同预算能产生多少更多的研究成果。释放的时间并非直接转化为更多产出，一方面是因为研究人员将精力转向那些AI帮助较小的任务，另一方面是因为AI本身也有成本。
+For each scenario, we report two measures. The first is the *AI share*: the fraction of researcher time spent on a study that AI could take on. Given how researchers currently allocate their time, it measures how much human research time AI could free up, and it follows directly from our analyses above. Researchers can redirect that freed-up time to other work, increasing research output. Our second measure, the *acceleration*, estimates this gain: the increase in research output for a fixed research budget, relative to the research output without AI. It tells us how many more research results the same budget could produce. Freed-up time does not translate one-for-one into more output, both because researchers redirect their effort toward the tasks where AI helps less, and because AI itself has costs.
 
-我们根据调查数据为场景1构建了AI使用等级，该调查记录了五种AI使用水平：无、辅助性、共享、委托和自主。我们假设这些水平分别表示AI在特定任务步骤中占用研究者时间的0%、25%、50%、75%和100%。在每个任务类别中，我们根据AI能力得分对任务步骤进行排序。然后按照调查中报告的比例，为每个任务步骤分配一个AI使用等级，得分最高的步骤对应最高等级。例如，在创意和假设生成方面，17%的受访者表示没有使用AI，53%的受访者表示使用辅助性AI。因此，那些AI能力得分最低的17%的创意任务步骤未被分配任何AI份额，接下来的53%被分配25%的份额，依此类推。由于受访者很可能是重度AI使用者，我们将他们报告的使用情况视为当前AI能够实现的水平的代表。 最后，我们将人工智能释放出的研究人员时间从步骤汇总到各个领域（参见[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。
+We build the AI share for Scenario 1 from our survey, which records five levels of AI use: none, assistive, shared, delegated, and autonomous. We assume these levels correspond to AI taking on 0%, 25%, 50%, 75%, and 100% of a researcher’s time for a given task step. Within each task category, we rank task steps by AI capability score. We then assign a level of AI use to each task step, in the same proportions reported in our survey, with the highest levels going to the highest-scoring steps. For ideation and hypothesis generation, for example, 17% of responses report no AI use, and 53% report assistive use. The 17% of ideation task steps with the lowest AI capability scores are therefore assigned no AI share, the next 53% are assigned 25%, and so on up the scale. Because respondents are likely to be heavy AI adopters, we treat their reported use as a proxy for what AI can do today. Finally, we aggregate researcher time freed up by AI from steps to fields (see the [Appendix](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)).
 
-$6a[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)描述了该模型及假设。
+$6a[Appendix](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf) describes the model and assumptions.
 
-![**由人工智能释放的研究时间以及研究加速效果。**每一行代表一个领域。左侧面板显示了根据人工智能可能占用的研究人员时间比例排序的领域；圆圈表示当前能力的估计值；菱形表示如果75%的非物理步骤被自动化，所释放的时间比例；三角形表示如果100%的非物理步骤被自动化，所释放的时间比例。右侧面板则展示了在特定领域的研究预算下，研究加速的效果。其水平轴显示了在三种情景下，有人工智能参与时的研究产出与没有人工智能参与时的产出之比（1x = 无变化）。](../../media/1bf0c6902194.webp)
+![**Research time freed up by AI and research acceleration.** Every row is a field. The left panel shows fields ranked by the estimated share of researcher time that AI could take on. Circles show estimates for current capabilities; diamonds show the estimated share of time freed up if 75% of non-physical steps are automated; triangles show the estimated share of time freed up if 100% of non-physical steps are automated. The right panel shows the research acceleration given the research budget of a field. Its horizontal axis shows research output with AI as a multiple of the output without AI (1x = no change) under our three scenarios.](../../media/1bf0c6902194.webp)
 
-*Figure 13：**由人工智能释放的研究时间以及研究加速效果。**每一行代表一个领域。左侧面板显示了根据人工智能可能占用的研究人员时间比例排序的领域；圆圈表示当前能力的估计值；菱形表示如果75%的非物理步骤被自动化，所释放的时间比例；三角形表示如果100%的非物理步骤被自动化，所释放的时间比例。右侧面板则展示了在特定领域的研究预算下，研究加速的效果。其水平轴显示了在三种情景下，有人工智能参与时的研究产出与没有人工智能参与时的产出之比（1x = 无变化）。*
+*Figure 13：**Research time freed up by AI and research acceleration.** Every row is a field. The left panel shows fields ranked by the estimated share of researcher time that AI could take on. Circles show estimates for current capabilities; diamonds show the estimated share of time freed up if 75% of non-physical steps are automated; triangles show the estimated share of time freed up if 100% of non-physical steps are automated. The right panel shows the research acceleration given the research budget of a field. Its horizontal axis shows research output with AI as a multiple of the output without AI (1x = no change) under our three scenarios.*
 
-### 情景1：当前能力
+### Scenario 1: Current capabilities
 
-根据当前技术水平，如果得到广泛应用，人工智能可以节省27%到52%进行新研究所需的研究人员时间，各领域的中值约为38%（图13左图）。这些比例意味着研究进度可加快1.35倍于艺术领域、1.36倍于人类学领域、1.41倍于化学领域，以及1.96倍于计算机科学领域和2.02倍于统计学领域（图13右图）。但由于目前的人工智能工作主要是辅助性或共享性工作，而非自主性工作，因此研究人员仍需在几乎每个步骤上投入大量时间，进度提升有限。即使是最适合应用人工智能的领域，其工作几乎完全属于认知类工作，也仅能实现约2倍的进度提升。这些估计假设人工智能能够广泛应用，且研究人员将其应用于当前所有有用的步骤。
+With current capabilities, if adopted widely, AI could take on 27–52% of the researcher time needed to produce a new study, with a median of 38% across fields (Figure 13, left panel). These shares imply research accelerations ranging from 1.35x in the arts, 1.36x in anthropology, and 1.41x in chemistry to 1.96x in computer science and 2.02x in statistics (Figure 13, right panel). Accelerations remain limited because AI work today is mostly assistive or shared rather than autonomous, so researchers still spend substantial time on nearly every step. Even the most AI-ready fields, whose work is almost entirely cognitive, reach only about a 2x acceleration. These estimates assume that AI diffuses widely and that researchers apply it to every step where it is useful today.
 
-两个因素解释了不同领域之间的大部分差异。第一个是物理工作，人工智能无法在没有物理整合的情况下完成这些工作。在实验室和实地科学领域，如农业科学、生物医学科学、化学和材料科学中，38-41%的研究时间用于物理操作，而平均领域则只有4%。仅物理工作的比例就解释了人工智能占比差异的三分之一左右。第二个因素是认知工作中人工智能能力得分的分布情况。艺术和历史领域在物理操作上的时间很少（分别为10%和4%），但他们的认知操作的人工智能能力得分较低，可能是因为质性和解释性工作不太适合强化学习。相比之下，计算机科学和统计学领域得分较高且人工智能占比大，这得益于数据分析，这也是各领域中人工智能能力得分最高的工作类型。
+Two factors explain most of the differences across fields. The first is physical work, which AI cannot take on without physical integrations. In lab and field sciences such as the agricultural sciences, biomedical sciences, chemistry, and materials science, 38–41% of researcher time goes to physical steps, compared with 4% in the median field. The physical share alone explains about one-third of the variation in the AI share. The second factor is the distribution of AI capability scores within cognitive work. The arts and history spend little time on physical steps (10% and 4%, respectively), yet their cognitive steps have low AI capability scores, perhaps because qualitative and interpretive work is less amenable to reinforcement learning. Computer science and statistics, by contrast, have high scores and large AI shares, driven by data analysis, the type of work with the highest AI capability scores across fields.
 
-在Claude上使用率较高的领域，其AI份额也往往更大（图14）。AI份额是在没有Claude使用数据的情况下计算得出的，因此这种关系进一步证明了AI的使用情况与理论上的AI能力是一致的。
+Fields with a higher use ratio on Claude also tend to have larger AI shares (Figure 14). The AI share is calculated without any Claude use data, so this relationship is further evidence that AI use tracks theoretical AI capability.
 
-![**不同领域因AI使用而释放的Claude使用量和研究时间。**观察到的Claude使用量与各领域的AI份额之间的相关性。每个领域用一个点表示，点的大小取决于研究人员的数量。纵轴以对数刻度显示该领域在Claude上的使用率。横轴则显示当前能力下AI可以完成的人类研究时间的估计份额。](../../media/10af362ae7a5.webp)
+![**Claude use and research time freed up by AI across fields.** The correlation between observed Claude use and the AI share for each field. Each field is a dot, sized by the number of researchers. The vertical axis shows the field’s use ratio on Claude, on a log scale. The horizontal axis shows the estimated share of human research time that could be completed by AI with current capabilities.](../../media/10af362ae7a5.webp)
 
-*Figure 14：**不同领域因AI使用而释放的Claude使用量和研究时间。**观察到的Claude使用量与各领域的AI份额之间的相关性。每个领域用一个点表示，点的大小取决于研究人员的数量。纵轴以对数刻度显示该领域在Claude上的使用率。横轴则显示当前能力下AI可以完成的人类研究时间的估计份额。*
+*Figure 14：**Claude use and research time freed up by AI across fields.** The correlation between observed Claude use and the AI share for each field. Each field is a dot, sized by the number of researchers. The vertical axis shows the field’s use ratio on Claude, on a log scale. The horizontal axis shows the estimated share of human research time that could be completed by AI with current capabilities.*
 
-### 情景2和3：更大的自动化
+### Scenarios 2 and 3: Greater automation
 
-在这些更具推测性的情景中，很大程度上依赖于对AI应用范围和成本的假设，更大的自动化不仅提高了AI份额，还显著加快了发展速度，并扩大了不同领域之间的差异。
+In these more speculative scenarios, which depend heavily on assumptions about AI’s reach and costs, greater automation raises both the AI share and the acceleration sharply, and widens the differences between fields.
 
-在情景2中，如果75%的非物理步骤可由人工智能完成，那么计算机科学中的加速效果可达约8倍，统计学及图书馆与信息科学领域可达7倍，经济学领域可达6倍。其他大多数社会科学、数学以及物理和天文学领域的加速效果约为4-5倍，而实验医学科学领域的加速效果则约为2-3倍。实验科学、艺术与人文领域的加速效果最低，但原因不同。在实验科学中，大部分工作属于物理操作，仍需由研究人员完成。而在艺术与人文领域，工作主要是认知类任务，但人工智能能力得分较低，因此很少有步骤被自动化处理。在计算机科学中，自动化步骤占非物理研究人员时间的82%，而在艺术领域仅占28%。历史、人类学和艺术领域的加速效果约为2倍或更低。
+In Scenario 2, where 75% of non-physical steps can be done by AI, accelerations reach about 8x in computer science, 7x in statistics and library and information science, and 6x in economics. Most other social sciences, mathematics, and physics and astronomy reach 4–5x, while bench and medical sciences reach about 2–3x. The bench sciences and the arts and humanities gain the least, but for different reasons. In the bench sciences, much of the work is physical and must still be done by researchers. In the arts and humanities, the work is mostly cognitive but has low AI capability scores, so few of its steps are among those automated. Automated steps make up 82% of non-physical researcher time in computer science but only 28% in the arts. History, anthropology, and the arts accelerate by about 2x or less.
 
-在情景3中，艺术与人文领域领先，而基础科学则处于落后状态。一旦人工智能自动化了所有非物理步骤，低人工智能能力分数不再限制认知工作，人工智能可以承担许多领域内的几乎所有研究工作（图13左侧面板）。在这种假设性情景中，物理任务较少的领域，包括统计学、计算机科学、经济学、数学、心理学以及大部分社会科学、艺术与人文领域，其发展速度约为15–16倍。而具有大量实验室或现场工作的领域，如生物学、化学、材料科学、农业科学和生物医学，仅达到3–4倍。如果没有自动化的实验室，占研究人员时间约40%的物理步骤仍然成为瓶颈。
+In Scenario 3, the arts and humanities pull ahead, while the bench sciences remain held back. Once AI automates all non-physical steps, low AI capability scores no longer limit cognitive work, and AI can take on nearly all research work in many fields (Figure 13, left panel). In this speculative scenario, fields with few physical tasks, including statistics, computer science, economics, mathematics, psychology, and most of the social sciences and the arts and humanities, reach about 15–16x. Fields with substantial lab or field work, such as biology, chemistry, materials science, agricultural sciences, and biomedical sciences, reach only 3–4x. Absent automated labs, their physical steps, representing about 40% of researcher time, remain the bottleneck.
 
-从这些场景中可以得出两个教训。首先，物理瓶颈依然具有影响力。那些没有物理整合就无法由人工智能完成的任务将占据研究人员的时间和预算，从而限制加速发展。其次，在不存在此类瓶颈的情况下，进展速度可以非常快，而人工智能的成本则成为限制因素。根据我们的假设，完全由人工智能自动化的任务成本大约仅为研究人员手动完成成本的十六分之一，因此加速程度约为16倍，便停止于此。降低人工智能成本将按比例提高这一上限，例如，如果人工智能成本减半，进展速度将翻倍。如果成本大幅下降，包括那些后来被人工智能自动化的更困难的任务，没有物理瓶颈的领域可能会实现远超这些估计的加速发展。
+Two lessons follow from these scenarios. First, physical bottlenecks remain powerful. Steps that AI cannot perform without physical integrations come to dominate researcher time and budgets, capping acceleration. Second, where no such bottlenecks exist, extraordinary rates of progress become possible, and AI’s cost becomes the limit. Under our assumptions, a task that is fully automated by AI still costs about one-sixteenth of what it would cost a researcher to perform, so accelerations approach about 16x and stop there. Lower AI costs would raise this ceiling proportionately, such that halving the cost of AI, for example, would double the rate of progress. If costs fall sharply, including for harder tasks that AI automates later, the fields without physical bottlenecks could accelerate far beyond these estimates.
 
-这些计算存在重要的限制，且限制是双向的。我们没有考虑团队层面的约束，而是关注领域层面的限制。例如，像大型强子对撞机这样的设施只能进行有限数量的实验。我们还仅计算研究人员和人工智能的时间成本，而不包括设备或实验投入的成本，这些在健康、物理和生命科学领域可能相当可观。我们也没有考虑用模拟替代物理实验的做法，因为这在某些领域可以缓解瓶颈问题。最后，我们也不考虑想法的质量。如果人工智能能提出更优的假设并带来更高的成功机会，研究可以进一步加速；如果研究的风格仍具有独特的人类特性，那么加速速度会较慢。
+These calculations have important limits that cut in both directions. We do not consider constraints at the level of a field rather than a research team. For instance, only so many experiments can run at facilities like the Large Hadron Collider. We also count only the cost of researcher and AI time, not the costs of machinery or inputs for experiments, which can be substantial in the health, physical, and life sciences. Nor do we consider simulations to replace physical experiments, which could ease bottlenecks in some fields. Finally, we do not consider the quality of ideas. If AI identifies better hypotheses with higher chances of success, research could accelerate further; if research taste remains uniquely human, the acceleration would be slower.
 
-### 研究人员的期望
+### Researcher expectations
 
-上述情景描述了多种可能性。研究人员自身的期望可以提供一个基于专业知识的独特指导。为了收集他们的观点，我们对生命与健康科学领域的研究人员进行调查，询问他们认为人工智能单独工作时会在哪些研究类别中达到该领域最优秀研究人员的水平（图15）。受访者对近期时间的期望较高：超过一半的人预计到2027年人工智能将在数据分析方面达到顶尖研究人员的水平，38%的人认为人工智能已经达到了这一水平。到2030年，94%的人预计人工智能将在数据分析、写作领域达到最优秀研究人员的水平，89%将在写作领域达到，而72%将在创意和数据收集领域达到。对于创意和数据收集方面的期望较低，这与目前Claude在这些任务中的使用频率较低相符合。
+The scenarios above characterize a range of possibilities. Researchers’ own expectations can provide a unique guide grounded in expertise. To gather their viewpoints, our survey of researchers in the life and health sciences asked when they thought AI, working on its own, would match the best researchers in their field for different categories of research work (Figure 15). Respondents’ expectations are high in the near term: over half expect AI to match top researchers at data analysis by 2027, and 38% say that AI has already reached this level. By 2030, 94% expect AI will match the best researchers in data analysis, 89% in writing, and 72% each in ideation and data gathering. Expectations for ideation and data gathering are lower, consistent with the lower use of Claude for these tasks today.
 
-没有人类参与的全端AI研究预期更为保守，但研究人员仍然期望取得显著进展。约40%的受访者预计AI将在2030年前完成完整的研究项目，约64%预计在2035年前实现，不过16%认为这永远不会发生。关于AI能够自主取得科学突破的期望同样较为谨慎，大约一半的研究人员预计这只有在2035年后才会发生，甚至可能永远不会发生。总体而言，许多研究人员预计未来十年将实现高度自动化，这与我们更广泛的自动化场景大致一致。这些预期实现的速度和程度不仅取决于AI作为软件技术的进步，还取决于建立能够克服物理障碍的自动化实验室的努力。
+Expectations for end-to-end AI research without humans in the loop are more conservative, but researchers still expect remarkable progress. About 40% of respondents expect AI to carry out full research projects by 2030, and about 64% by 2035, although 16% say it will never happen. Expectations that AI will autonomously produce scientific breakthroughs are more cautious still, with approximately half of researchers expecting this to occur only after 2035, if ever. Overall, many researchers expect high levels of automation in the next decade, broadly in line with our greater automation scenarios. How fast and to what extent these expectations materialize will depend not only on advances in AI as a software technology, but also on efforts to build automated labs that overcome physical barriers.
 
-将过去的调查结果与实际成果进行比较表明，人工智能的进展往往被严重低估了（Rosenberg等，2026）。例如，在2022年中期的一项调查中，领域专家对人工智能在国际数学奥林匹克竞赛中达到黄金级水平的平均估计时间为2030年，而超级预测者则为2035年（Karger等，2023）。人工智能实际上在2025年就达到了这一里程碑，比这些预测提前了五到十年。虽然预测者系统性地低估了人工智能能力的进步，但也有一些例外情况，主要是在需要实际应用的领域，如生物学中的人工智能辅助实验室任务。
+Comparing past survey evidence to realized outcomes suggests that AI progress has often been dramatically underestimated (Rosenberg et al. 2026). In a survey in mid-2022, for example, the median estimate for AI achieving gold-level performance in the International Mathematical Olympiad was 2030 among domain experts and 2035 among superforecasters (Karger et al. 2023). AI achieved this milestone in 2025, some five to 10 years ahead of those predictions. While forecasters have systematically underestimated progress in AI capabilities, there are a few exceptions, primarily in domains that require execution in the physical world, such as AI-assisted laboratory tasks in biology.
 
-![**当研究人员期望人工智能能够与其领域中最优秀的学者相媲美时。**这些结果来自我们自己的调查。前四行反映了研究人员期望人工智能独立工作并在不同任务类别中与其领域中最优秀的学者相匹敌的情况。后两行则反映了研究人员期望没有人类科学家参与的情况下，人工智能能够从问题到解决方案的整个过程，并在各自领域产生“其领域认为具有重大意义的发现”。](../../media/62130f425ff8.webp)
+![**When researchers expect AI to match the best researchers in their field.** Results come from our own survey. The top four rows correspond to when researchers expect AI, working on its own, to match the best researchers in their field in different task categories. The bottom two rows correspond to when researchers expect AI, without a human scientist in the loop, to go “from question to finding” and to produce “a finding your field would regard as a major advance” in their respective fields.](../../media/62130f425ff8.webp)
 
-*Figure 15：**当研究人员期望人工智能能够与其领域中最优秀的学者相媲美时。**这些结果来自我们自己的调查。前四行反映了研究人员期望人工智能独立工作并在不同任务类别中与其领域中最优秀的学者相匹敌的情况。后两行则反映了研究人员期望没有人类科学家参与的情况下，人工智能能够从问题到解决方案的整个过程，并在各自领域产生“其领域认为具有重大意义的发现”。*
+*Figure 15：**When researchers expect AI to match the best researchers in their field.** Results come from our own survey. The top four rows correspond to when researchers expect AI, working on its own, to match the best researchers in their field in different task categories. The bottom two rows correspond to when researchers expect AI, without a human scientist in the loop, to go “from question to finding” and to produce “a finding your field would regard as a major advance” in their respective fields.*
 
-## 讨论
+## Discussion
 
-如果人工智能有助于加速科学发现，它可能会促进更高的生活水平以及疾病治疗的更快进展。我们的估计表明潜在收益相当巨大。但人工智能研究能力的提升并不必然带来快速进步；实现如此快速的进步还取决于我们对一些限制条件的应对方式。
+If AI helps speed up scientific discovery, it could contribute to higher standards of living and faster progress in treating disease. Our estimates suggest the potential gains are substantial. But advancements in AI’s research capabilities do not automatically translate into rapid progress; achieving such acceleration will also depend on how we respond to several constraints.
 
-首先，采用新技术可能会严重滞后于实际能力发展。新技术的传播通常较为缓慢（Comin和Hobijn 2010），而生产力提升往往只有在组织围绕这些技术进行重组之后才会显现出来（David 1990；Brynjolfsson、Rock和Syverson 2021）。个人学习过程、组织或系统层面的障碍，以及人工智能应用或基础设施的限制，都可能减缓采用速度。
+First, adoption can substantially lag capabilities. Diffusion of new technologies is typically slow (Comin and Hobijn 2010), and productivity gains tend to materialize only after organizations restructure around them (David 1990; Brynjolfsson, Rock, and Syverson 2021). Individual learning processes, friction at the organizational or system level, and constraints on AI access or infrastructure can all slow adoption.
 
-其次，研究可能仍面临人工智能无法解决的瓶颈。物理实验既昂贵又耗时，即使有高度发达的人工智能，也可能严重限制进展。在上述场景中，特别是在基础科学领域，选择研究内容也可能是另一个瓶颈。研究问题在很大程度上决定了研究项目的价值，而人工智能生成优质问题的能力仍然不确定。如果创意产生成为瓶颈，即使解答某个问题变得更加便宜，也会限制进展速度。相反，如果人工智能在提出高质量假设方面超越人类，进展速度可能会更大，尤其是在测试假设成本较高的领域。
+Second, research may continue to face bottlenecks that AI does not remove. Physical experimentation, which can be costly and slow, can substantially limit progress even with extremely capable AI. We see this especially in the bench sciences in the scenarios above. Choosing what to study may be another bottleneck. Research questions largely determine a research project’s value, and AI’s capacity to generate good questions remains unclear. If ideation is a bottleneck, it will limit acceleration even as answering a given question becomes much cheaper. Conversely, if AI outstrips humans in formulating high-quality hypotheses, acceleration could be more substantial, especially in domains where testing hypotheses is costly.
 
-第三，人工智能驱动的研究可以提高研究成果的数量或质量，对科学产生不同的影响。大量新研究论文的涌现可以更快地推动某个领域的发展，但也会使科学家难以吸收或验证这些结果。另一方面，从显微镜和望远镜到统计软件的各种新技术，历史上都提高了科学洞察力的质量，人工智能同样能够实现更全面的分析以及更雄心勃勃的项目。随着论文更容易生成，研究界可能会越来越重视特别新颖或高质量的工作。更高效的研究是带来更多数量还是更多质量，取决于研究人员的选择以及期刊、资助机构和机构所设定的激励措施。
+Third, AI-enabled research could raise the quantity or quality of research output, with different implications for science. A surge in new research papers could advance a field faster but also overwhelm scientists’ capacity to absorb or verify the results. On the other hand, new technologies, from microscopes and telescopes to statistical software, have historically raised the quality of scientific insights, and AI can likewise make more comprehensive analyses and more ambitious projects feasible. And as papers become easier to produce, the research community may increasingly reward work that is especially novel or high quality. Whether more efficient research leads to greater quantity or greater quality will depend on researchers’ choices and the incentives set by journals, funders, and institutions.
 
-第四，研究组织方式可能会以难以预料的方式发生变化。随着人工智能能力越来越强且更加自主，人工智能系统可能在验证、审核和传播重要结果方面发挥主导作用，从而解决上述吸收问题。未来，人工智能研究智能体可能还会通过机器人技术和自动化实验室，独立于人类在大型社区中推动科学前沿的发展。这种自主的人工智能研究将引发关于人类如何追踪新知识、是否能够理解这些知识以及知识是如何产生的等问题。
+Fourth, the way research is organized may change in ways that are hard to anticipate. As AI becomes more capable and autonomous, AI systems could take the lead in verification, refereeing, and communicating important results, which would ease the absorption problem discussed above. Further in the future, AI research agents might also push the frontiers of science in large communities of their own, independently of humans, using robotics and automated labs. Such autonomous AI research would raise questions about how humans keep track of new knowledge, whether they can understand it, and how it is generated.
 
-第五，更自主的AI系统可能会增加确保AI驱动的研究符合人类目标的难度。随着AI代理变得越来越强大和富有创造力，让人类参与关键研究决策，例如选择研究哪些问题以及如何进行研究，对于安全和人类福祉至关重要。发现本身或研究的副产品也可能带来风险，尤其是在生物学领域，那些加速医学进步的能力也可能产生危险的知识或材料。在这种情况下，研究过程中设置有意的检查点可能是必要的，这要求我们接受较慢的进展以降低风险。
+Fifth, more autonomous AI systems may increase the challenge of ensuring that AI-driven research remains aligned with human goals. Keeping humans involved in key research decisions, such as which questions to pursue and how to pursue them, may matter for safety and human wellbeing as AI agents become more powerful and creative. Discoveries themselves, or the byproducts of research, can also carry risks, particularly in biology, where the same capabilities that speed up medical advances could also produce dangerous knowledge or materials. In such cases, deliberate checkpoints in the research process may be warranted, requiring us to accept slower progress to reduce risk.
 
 $6b
 
-## 附录
+## Appendix
 
-[在此处可获取](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)。
+[Available here](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf).
 
-## 参考文献
+## References
 
-艾哈迈德普尔、穆罕默德和本杰明·F·琼斯，“科学与发明中的团队与个人影响解析”，《美国国家科学院院刊》，2019年，第116卷（28期），13885–13890页。
+Ahmadpoor, Mohammad and Benjamin F. Jones, “Decoding Team and Individual Impact in Science and Invention,” *Proceedings of the National Academy of Sciences*, 2019, 116 (28), 13885–13890.
 
-阿拉莫斯、克里斯蒂安和卢卡斯·阿尔托夫，“科学解剖：Scien”，数据集，2026年。[https://www.anatomyofscience.com/](https://www.anatomyofscience.com/)
+Alamos, Cristian and Lukas Althoff, “SciNet: The Anatomy of Science,” dataset, 2026. [https://www.anatomyofscience.com/](https://www.anatomyofscience.com/)
 
-阿莫迪、达里奥，“爱的机器：人工智能如何改善世界”，文章，2024年10月。[https://darioamodei.com/essay/machines-of-loving-grace](https://darioamodei.com/essay/machines-of-loving-grace)
+Amodei, Dario, “Machines of Loving Grace: How AI Could Transform the World for the Better,” essay, October 2024. [https://darioamodei.com/essay/machines-of-loving-grace](https://darioamodei.com/essay/machines-of-loving-grace)
 
-Anthropic，“了解Claude的数学能力”，研究帖子，2026年8月10日a。[https://www.anthropic.com/research/riemann-zeta](https://www.anthropic.com/research/riemann-zeta)
+Anthropic, “Learning More about Claude’s Mathematical Capabilities,” research post, August 10, 2026a. [https://www.anthropic.com/research/riemann-zeta](https://www.anthropic.com/research/riemann-zeta)
 
-Anthropic，《形式化费马最后定理》，研究文章，2026年9月4日b。[https://www.anthropic.com/research/formalizing-fermats-last-theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
+Anthropic, “Formalizing Fermat’s Last Theorem,” research post, September 4, 2026b. [https://www.anthropic.com/research/formalizing-fermats-last-theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
 
-Appel, Ruth等，《Anthropic经济指数报告：经济基本要素》，研究文章，2026年1月15日。[https://www.anthropic.com/research/anthropic-economic-index-january-2026-report](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report)
+Appel, Ruth et al., “Anthropic Economic Index Report: Economic Primitives,” research post, January 15, 2026. [https://www.anthropic.com/research/anthropic-economic-index-january-2026-report](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report)
 
-Brynjolfsson, Erik, Daniel Rock和Chad Syverson，《生产力J曲线：无形资产如何补充通用技术》，《美国经济杂志：宏观经济学》，2021年，第13卷（1期），333–372页。
+Brynjolfsson, Erik, Daniel Rock, and Chad Syverson, “The Productivity J-Curve: How Intangibles Complement General Purpose Technologies,” *American Economic Journal: Macroeconomics*, 2021, 13 (1), 333–372.
 
-Bush, Vannevar，《科学，无尽的边疆：给总统的报告》，华盛顿特区：美国政府印刷局，1945年。
+Bush, Vannevar, *Science, the Endless Frontier: A Report to the President*, Washington, DC: United States Government Printing Office, 1945.
 
-Codreanu, Mihai等，“科学中的人工智能：早期见解”，arXiv预印本arXiv:2609.28504，2026年。[https://arxiv.org/abs/2609.28504](https://arxiv.org/abs/2609.28504)
+Codreanu, Mihai et al., “AI in Science: Early Insights,” arXiv preprint arXiv:2609.28504, 2026. [https://arxiv.org/abs/2609.28504](https://arxiv.org/abs/2609.28504)
 
-Comin, Diego和Bart Hobijn，“技术扩散的探索”，*美国经济评论*，2010年，100卷（5期），2031-2059页。
+Comin, Diego and Bart Hobijn, “An Exploration of Technology Diffusion,” *American Economic Review*, 2010, 100 (5), 2031–2059.
 
-David, Paul A.，“发电机与计算机：现代生产力悖论的历史视角”，*美国经济评论*，1990年，80卷（2期），355-361页。
+David, Paul A., “The Dynamo and the Computer: An Historical Perspective on the Modern Productivity Paradox,” *American Economic Review*, 1990, 80 (2), 355–361.
 
-Eloundou, Tyna等，“GPT就是GPT：LLM在劳动力市场中的影响潜力”，*科学*，2024年，384卷（6702期），1306-1308页。
+Eloundou, Tyna et al., “GPTs Are GPTs: Labor Market Impact Potential of LLMs,” *Science*, 2024, 384 (6702), 1306–1308.
 
-Guo, Daya等，“DeepSeek-R1通过强化学习激励LLM中的推理”，*自然*，2025年，645卷（8081期），633-638页。
+Guo, Daya et al., “DeepSeek-R1 Incentivizes Reasoning in LLMs through Reinforcement Learning,” *Nature*, 2025, 645 (8081), 633–638.
 
-Hao, Qianyue等，“人工智能工具扩大了科学家的影响力，但缩小了科学的关注点”，*自然*，2026年，649卷（8099期），1237-1243页。
+Hao, Qianyue et al., “Artificial Intelligence Tools Expand Scientists’ Impact but Contract Science’s Focus,” *Nature*, 2026, 649 (8099), 1237–1243.
 
-琼斯，本杰明·F.，“研究与开发中的人工智能”，载于阿贾伊·阿格拉瓦尔、埃里克·布林约尔夫森和安东·科里内克编，《变革性人工智能经济学》，芝加哥：芝加哥大学出版社，2026年，第37-61页。
+Jones, Benjamin F., “Artificial Intelligence in Research and Development,” in Ajay Agrawal, Erik Brynjolfsson, and Anton Korinek, eds., *The Economics of Transformative AI*, Chicago: University of Chicago Press, 2026, 37–61.
 
-詹珀，约翰等，“使用AlphaFold进行高精度蛋白质结构预测”，《自然》，2021年，第596卷（7873期），第583-589页。
+Jumper, John et al., “Highly Accurate Protein Structure Prediction with AlphaFold,” *Nature*, 2021, 596 (7873), 583–589.
 
-卡格尔，以斯拉等，“预测生存风险：长期预测竞赛的证据”，预测研究研究所工作论文1，2023年。[https://forecastingresearch.org/research/existential-risk-persuasion-tournament](https://forecastingresearch.org/research/existential-risk-persuasion-tournament)
+Karger, Ezra et al., “Forecasting Existential Risks: Evidence from a Long-Run Forecasting Tournament,” Forecasting Research Institute Working Paper 1, 2023. [https://forecastingresearch.org/research/existential-risk-persuasion-tournament](https://forecastingresearch.org/research/existential-risk-persuasion-tournament)
 
-科巴克，德米特里等，“通过多余词汇深入研究生物医学出版物中的LLM辅助写作”，《科学进展》，2025年，第11卷（27期），eadt3813。
+Kobak, Dmitry et al., “Delving into LLM-Assisted Writing in Biomedical Publications through Excess Vocabulary,” *Science Advances*, 2025, 11 (27), eadt3813.
 
-Lambert, Nathan等人，“Tülu 3：在开放语言模型后期训练中突破边界”，arXiv预印本arXiv:2411.15124，2024年。[https://arxiv.org/abs/2411.15124](https://arxiv.org/abs/2411.15124)
+Lambert, Nathan et al., “Tülu 3: Pushing Frontiers in Open Language Model Post-Training,” arXiv preprint arXiv:2411.15124, 2024. [https://arxiv.org/abs/2411.15124](https://arxiv.org/abs/2411.15124)
 
-梁伟新等，“量化大型语言模型在科学论文中的使用情况”，*自然人类行为*，2025年，第9卷（第12期），2599-2609页。
+Liang, Weixin et al., “Quantifying Large Language Model Usage in Scientific Papers,” *Nature Human Behaviour*, 2025, 9 (12), 2599–2609.
 
-刘银红等，“与人类判断对齐：成对偏好在大型语言模型评估器中的作用”，发表于《第一届语言建模会议论文集（COLM）》，2024年。
+Liu, Yinhong et al., “Aligning with Human Judgement: The Role of Pairwise Preference in Large Language Model Evaluators,” in *Proceedings of the First Conference on Language Modeling (COLM)*, 2024.
 
-Mantiuk, Rafał K., Anna Tomaszewska 和 Radosław Mantiuk，“四种主观图像质量评估方法的比较”，《计算机图形学论坛》，2012年，第31卷（8期），2478-2491页。
+Mantiuk, Rafał K., Anna Tomaszewska, and Radosław Mantiuk, “Comparison of Four Subjective Methods for Image Quality Assessment,” *Computer Graphics Forum*, 2012, 31 (8), 2478–2491.
 
-Massenkoff, Maxim等人，“人类经济指数报告：节奏”，研究帖子，2026年6月26日。[https://www.anthropic.com/research/economic-index-june-2026-report](https://www.anthropic.com/research/economic-index-june-2026-report)
+Massenkoff, Maxim et al., “Anthropic Economic Index Report: Cadences,” research post, June 26, 2026. [https://www.anthropic.com/research/economic-index-june-2026-report](https://www.anthropic.com/research/economic-index-june-2026-report)
 
-Merchant, Amil等人，“用于材料发现的深度学习扩展”，*Nature*，2023年，624卷（7990期），80–85页。
+Merchant, Amil et al., “Scaling Deep Learning for Materials Discovery,” *Nature*, 2023, 624 (7990), 80–85.
 
-OpenAI，“一个OpenAI模型证明了离散几何学中的一个核心猜想错误”，研究帖子，2026年5月20日a。[https://openai.com/index/model-disproves-discrete-geometry-conjecture/](https://openai.com/index/model-disproves-discrete-geometry-conjecture/)
+OpenAI, “An OpenAI Model Has Disproved a Central Conjecture in Discrete Geometry,” research post, May 20, 2026a. [https://openai.com/index/model-disproves-discrete-geometry-conjecture/](https://openai.com/index/model-disproves-discrete-geometry-conjecture/)
 
-OpenAI，“关于纳维-斯托克斯千年大奖问题”，研究帖子，2026年9月8日b。[https://openai.com/index/navier-stokes-solution/](https://openai.com/index/navier-stokes-solution/)
+OpenAI, “On the Navier–Stokes Millennium Prize Problem,” research post, September 8, 2026b. [https://openai.com/index/navier-stokes-solution/](https://openai.com/index/navier-stokes-solution/)
 
-Parshall, Daniel和Andrea Lopez-Luzuriaga，“衡量人工智能的经济影响范围：多维度任务分类体系”，乔治华盛顿大学经济研究中心工作论文2026-005，2026年。[https://www2.gwu.edu/~forcpgm/2026-005.pdf](https://www2.gwu.edu/~forcpgm/2026-005.pdf)
+Parshall, Daniel and Andrea Lopez-Luzuriaga, “Measuring AI’s Economic Reach: A Multi-Dimensional Task Taxonomy,” George Washington University Center for Economic Research Working Paper 2026-005, 2026. [https://www2.gwu.edu/~forcpgm/2026-005.pdf](https://www2.gwu.edu/~forcpgm/2026-005.pdf)
 
-Robinson-Garcia, Nicolas等，“元研究：跨研究职业的任务专业化”，*eLife*，2020年，第9卷，e60586。
+Robinson-Garcia, Nicolas et al., “Meta-Research: Task Specialization Across Research Careers,” *eLife*, 2020, 9, e60586.
 
-Rosenberg, Josh等，“迄今为止人工智能进展预测的准确性如何？”研究帖子，预测研究所，2026年9月22日。[https://forecastingresearch.org/research/ai-progress-accuracy-update](https://forecastingresearch.org/research/ai-progress-accuracy-update)
+Rosenberg, Josh et al., “How Accurate Have AI Progress Forecasts Been So Far?” research post, Forecasting Research Institute, September 22, 2026. [https://forecastingresearch.org/research/ai-progress-accuracy-update](https://forecastingresearch.org/research/ai-progress-accuracy-update)
 
-施耐德，桑德拉·L.等，“2018年FDP教师工作量调查：主要发现报告”，联邦示范合作伙伴，2020年。[https://thefdp.org/wp-content/uploads/FDP-FWS-2018-Primary-Report.pdf](https://thefdp.org/wp-content/uploads/FDP-FWS-2018-Primary-Report.pdf)
+Schneider, Sandra L. et al., “2018 FDP Faculty Workload Survey: Report of Primary Findings,” Federal Demonstration Partnership, 2020. [https://thefdp.org/wp-content/uploads/FDP-FWS-2018-Primary-Report.pdf](https://thefdp.org/wp-content/uploads/FDP-FWS-2018-Primary-Report.pdf)
 
-沙赫，尼哈尔·B.等，“何时比较比评分更好？”arXiv预印本arXiv:1406.6618，2014年。[https://arxiv.org/abs/1406.6618](https://arxiv.org/abs/1406.6618)
+Shah, Nihar B. et al., “When Is It Better to Compare than to Score?” arXiv preprint arXiv:1406.6618, 2014. [https://arxiv.org/abs/1406.6618](https://arxiv.org/abs/1406.6618)
 
-托梅伊，菲利普·莫雷拉和布克·克莱因·泰塞林克，“人工智能能学习哪些工作？通过强化学习测量接触度”，arXiv预印本arXiv:2605.02598，2026年。[https://arxiv.org/abs/2605.02598](https://arxiv.org/abs/2605.02598)
+Tomei, Philip Moreira and Bouke Klein Teeselink, “What Jobs Can AI Learn? Measuring Exposure by Reinforcement Learning,” arXiv preprint arXiv:2605.02598, 2026. [https://arxiv.org/abs/2605.02598](https://arxiv.org/abs/2605.02598)
 
-茨卡拉斯，乔治等，“利用人工智能驱动的形式证明搜索推进数学研究”，*科学*，2026年，394卷（6820期），234–239页。
+Tsoukalas, George et al., “Advancing Mathematics Research with AI-Driven Formal Proof Search,” *Science*, 2026, 394 (6820), 234–239.
 
-Varadi, Mihaly等，“2024年AlphaFold蛋白质结构数据库：为超过2.14亿个蛋白质序列提供结构信息覆盖”，《核酸研究》，2024年，52卷（D1期），D368–D375页。
+Varadi, Mihaly et al., “AlphaFold Protein Structure Database in 2024: Providing Structure Coverage for over 214 Million Protein Sequences,” *Nucleic Acids Research*, 2024, 52 (D1), D368–D375.
 
-Wang, Hanchen等，“人工智能时代的科学发现”，《自然》，2023年，620卷（7972期），47–60页。
+Wang, Hanchen et al., “Scientific Discovery in the Age of Artificial Intelligence,” *Nature*, 2023, 620 (7972), 47–60.
 ---
 
 ## 注释
 
-<sup>1</sup>在计算每个领域全球研究人员数量时，我们排除了Claude不可用的国家。
+<sup>1</sup>We exclude countries in which Claude is not available when calculating the number of global researchers in each field.
 
-<sup>2</sup>我们从SciNet获取研究人员数量。关于这一衡量方法的详细信息，请参见[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)。
+<sup>2</sup>We obtain researcher counts from SciNet. For details on the measure, see the [Appendix](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf).
 
-<sup>3</sup>转录文本根据所进行的研究领域进行分类，而非使用的工具，因此其他计算科学领域的编码工作不被视为计算机科学。
+<sup>3</sup>Transcripts are assigned to fields by the research being pursued rather than the tools used, so coding work in other computational sciences is not counted as computer science.
 
-<sup>4</sup>子领域级别的使用分享量估计不如领域级别的分享量精确，尤其是对于那些会话量较低的子领域，因为存在更大的抽样波动和分类噪声。因此，我们关注的是整体趋势，而不是任何低会话量的子领域的具体位置。
+<sup>4</sup>Subfield-level usage shares are estimated less precisely than field-level shares, particularly for subfields with lower session volume, because of greater sampling variation and classification noise. We therefore focus on broad patterns rather than the position of any individual low-volume subfield.
 
-<sup>5</sup>虽然我们的分析集中在研究任务上，但教学、服务和管理等非研究任务也可能占据研究人员时间预算的很大比例。然而，我们的科学使用分类器有意忽略本科教学，并且如果某项工作不直接服务于研究或研究项目，则不会将其归类为行政或常规工作。此外，我们的样本并不限于学术职位上的科学家，他们自然有更高的教学和服务工作量。因此，这些工作流程中人工智能使用的研究留待未来的研究进行。
+<sup>5</sup>While our analysis focuses on research tasks, non-research tasks such as teaching, service, and administration can take up a substantial share of researchers’ time budget. However, our scientific usage classifier intentionally leaves aside undergraduate teaching and does not select administrative or routine work if it is not serving research or a study directly. Furthermore, our sample is not restricted to scientists in academic positions, who naturally have higher teaching and service workloads. We therefore leave the study of AI use in these workflows to future research.
 
-<sup>6</sup>就个人任务而言，撰写手稿是 Claude（18.6%）和 Claude Code（11.1%）最常见的任务。在 Claude 中，其次常见的任务是文献回顾与综合（6.8%）以及回复同行评审人的意见（6.7%）。在 Claude Code 中，这些任务分别是设计、构建和完善产物（4.8%）以及数据与结果的可视化（4.6%）。
+<sup>6</sup>In terms of individual tasks, drafting manuscripts is the most frequent task on both Claude (18.6%) and Claude Code (11.1%). On Claude, the next most frequent tasks are reviewing and synthesizing literature (6.8%) and responding to peer reviewer comments (6.7%). On Claude Code, they are designing, building, and refining artifacts (4.8%) and visualizing data and results (4.6%).
 
-<sup>7</sup>受访者来自 Anthropic 的 AI for Science 及相关资助项目的申请者，他们隶属于美国和加拿大的研究机构。由于他们申请了人工智能研究学分，因此他们可能是比普通科学家更频繁使用人工智能的用户。详情请参阅[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)。
+<sup>7</sup>Respondents were recruited from applicants to Anthropic’s AI for Science and related grant programs and are affiliated with research institutions in the US and Canada. Because they applied for AI research credits, they are likely more intensive AI users than the typical scientist. See the [Appendix](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf) for details.
 
-<sup>8</sup>Claude Science所执行的任务差异可能部分反映了使用它的用户类型。任何付费用户都可以使用Claude Science，但采用者可能是那些有更专业或更高要求应用场景的用户。因此，我们将不同产品之间的差异描述为使用模式。
+<sup>8</sup>The differences in tasks performed on Claude Science may partly reflect who uses it. Any paid user can access Claude Science, but adopters are likely those with more specialized or demanding use cases. We therefore describe the differences across products as patterns of use.
 
-<sup>9</sup>为了识别每个Claude会话中的产物，我们使用了我们在[先前研究](https://www.anthropic.com/research/economic-index-june-2026-report)中引入的分类器（Massenkoff等人，2026年）。该分类器能够识别出在对话中产生的最显著的Claude输出。我们将更细致的回应分为两类：书面产物和技术产物。书面产物主要包括文档、报告、学术论文或演示文稿。技术产物则主要包含软件输出，如脚本、代码修复以及数据和图表。非书面或非技术产物则包括分析或总结以及解释或建议。
+<sup>9</sup>To identify artifacts for each Claude session, we use a classifier introduced in our [prior work](https://www.anthropic.com/research/economic-index-june-2026-report) (Massenkoff et al. 2026). The classifier identifies the most prominent output Claude produced in the exchange. We categorize the more granular responses into two buckets: written artifacts and technical artifacts. Written artifacts primarily include documents, reports, academic papers, or presentations. Technical artifacts primarily include software output, such as scripts, code fixes, and data and charts. Artifacts that are not written or technical artifacts include analyses or summaries and explanations or advice.
 ---
 
 ## 致谢
 
-克里斯蒂安·阿拉莫斯、贝利·博瓦、汤姆·奇弗斯、劳伦·科特雷尔、埃莉诺·多夫曼、亚当·法里纳、迪普·甘古利、丽贝卡·希斯科特、查德·琼斯、安妮克·琼、艾斯林·基南、安东·科里内克、伊娃·柳比奇、帕鲁尔·马赫什瓦里、迈尔斯·麦凯恩、泰迪·麦奎尔、安库尔·拉蒂、桑蒂·鲁伊斯、西蒙·萨彻、大卫·桑德斯、莫妮卡·图乔夫斯卡、尼克·特纳、希瑟·惠特尼、金·威西、杰克·克拉克。
+Cristian Alamos, Bailey Bova, Tom Chivers, Lauren Cottrell, Eleanor Dorfman, Adam Farina, Deep Ganguli, Rebecca Hiscott, Chad Jones, Anneke Jong, Aisling Keenan, Anton Korinek, Eva Lyubich, Paruul Maheshwary, Miles McCain, Teddy McGuire, Ankur Rathi, Santi Ruiz, Szymon Sacher, David Saunders, Monika Tuchowska, Nick Turner, Heather Whitney, Kim Withee, Jack Clark.
 
 ## 引用
 

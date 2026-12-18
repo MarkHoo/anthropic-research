@@ -1,5 +1,5 @@
 ---
-title: "“思考”工具：使Claude能够在复杂的工具使用情况下停下来思考"
+title: "The \"think\" tool: Enabling Claude to stop and think in complex tool use situations"
 lang: zh
 source: "https://www.anthropic.com/research/claude-think-tool"
 published: 2025-03-20
@@ -8,35 +8,35 @@ categories: ["engineering"]
 tags: ["Tool use", "Reasoning", "Agents", "Benchmarks", "Context engineering"]
 ---
 
-# “思考”工具：使Claude能够在复杂的工具使用情况下停下来思考
+# The "think" tool: Enabling Claude to stop and think in complex tool use situations
 
 > 发布时间：2025-03-20 ｜ 分类：工程
 
 > 原文：[https://www.anthropic.com/research/claude-think-tool](https://www.anthropic.com/research/claude-think-tool)
 
-**延伸思维更新**（2025-12-15）
+**Extended thinking update**（2025-12-15）
 
-自最初发布以来，扩展思维功能得到了改进，因此我们建议在大多数情况下使用该功能而不是专用的思维工具。扩展思维提供了类似的好处——为Claude提供推理复杂问题的空间——以及更好的集成和性能。有关实施细节，请参阅我们的扩展思维文档。
+Extended thinking capabilities have improved since its initial release, such that we recommend using that feature instead of a dedicated think tool in most cases. Extended thinking provides similar benefits—giving Claude space to reason through complex problems—with better integration and performance. See our extended thinking documentation for implementation details.
 
 ---
 
-随着我们不断增强Claude解决复杂问题的能力，我们发现了一种特别有效的方法：一种“思考”工具，可以在复杂任务期间为结构化思维创造专用空间。
+As we continue to enhance Claude's complex problem-solving abilities, we've discovered a particularly effective approach: a "think" tool that creates dedicated space for structured thinking during complex tasks.
 
-正如我们将在下面解释的那样，这种简单而强大的技术与 Claude 的新“[扩展思维](https://www.anthropic.com/research/visible-extended-thinking)”功能不同（请参阅此处了解[扩展思维实现细节](https://platform.claude.com/docs/en/build-with-claude/extended-thinking)），它使 Claude 的代理能力有了显着改进。工具使用能力。这包括遵循策略、做出一致的决策以及处理多步骤问题，所有这些都只需最小的实施开销。
+This simple yet powerful technique—which, as we’ll explain below, is different from Claude’s new “[extended thinking](https://www.anthropic.com/research/visible-extended-thinking)” capability (see here for [extended thinking implementation details](https://platform.claude.com/docs/en/build-with-claude/extended-thinking))—has resulted in remarkable improvements in Claude's agentic tool use ability. This includes following policies, making consistent decisions, and handling multi-step problems, all with minimal implementation overhead.
 
-在这篇文章中，我们将探讨如何在不同的应用程序上实施“思考”工具，并根据经过验证的基准测试结果为开发人员分享实用指南。
+In this post, we'll explore how to implement the “think” tool on different applications, sharing practical guidance for developers based on verified benchmark results.
 
-## 什么是“思考”工具？
+## What is the "think" tool?
 
-通过“思考”工具，我们让 Claude 能够包含一个额外的思考步骤（包括自己指定的空间），作为得出最终答案的一部分。
+With the "think" tool, we're giving Claude the ability to include an additional thinking step—complete with its own designated space—as part of getting to its final answer.
 
-虽然它听起来与扩展思维类似，但实际上是不同的概念。扩展思维指的是Claude在生成回应之前所进行的思考过程。在扩展思维中，Claude会深入考虑并反复完善其计划，然后再采取行动。“思考”工具是为了让Claude在开始生成回应后能够暂停一下，思考是否拥有继续前进所需的所有信息。这在执行长链工具调用或与用户进行长多步骤对话时特别有帮助。
+While it sounds similar to extended thinking, it's a different concept. Extended thinking is all about what Claude does before it starts generating a response. With extended thinking, Claude deeply considers and iterates on its plan before taking action. The "think" tool is for Claude, once it starts generating a response, to add a step to stop and think about whether it has all the information it needs to move forward. This is particularly helpful when performing long chains of tool calls or in long multi-step conversations with the user.
 
-这使得“思考”工具更适用于那种Claude无法仅凭用户查询就得出完整回复的情况，以及需要处理外部信息（例如工具调用结果中的信息）的情况。Claude使用“思考”工具进行的推理不如扩展思考所能达到的全面，而是更专注于模型发现到的*新*信息。
+This makes the “think” tool more suitable for cases where Claude does not have all the information needed to formulate its response from the user query alone, and where it needs to process external information (e.g. information in tool call results). The reasoning Claude performs with the “think” tool is less comprehensive than what can be obtained with extended thinking, and is more focused on *new* information that the model discovers.
 
-我们建议对更简单的工具使用场景（例如非顺序工具调用或简单的指令遵循）使用扩展思维。当您不需要 Claude 调用工具时，扩展思维对于编码、数学和物理等用例也很有用。 “思考”工具更适合 Claude 需要调用复杂工具、在长链工具调用中仔细分析工具输出、通过详细指南导航政策密集的环境，或者做出顺序决策（其中每个步骤都建立在先前步骤的基础上且错误代价高昂）的情况。
+We recommend using extended thinking for simpler tool use scenarios like non-sequential tool calls or straightforward instruction following. Extended thinking is also useful for use cases, like coding, math, and physics, when you don’t need Claude to call tools. The “think” tool is better suited for when Claude needs to call complex tools, analyze tool outputs carefully in long chains of tool calls, navigate policy-heavy environments with detailed guidelines, or make sequential decisions where each step builds on previous ones and mistakes are costly.
 
-以下是使用来自 [τ-Bench](https://arxiv.org/abs/2406.12045) 的标准工具规范格式的示例实现：
+Here's a sample implementation using the standard tool specification format that comes from [τ-Bench](https://arxiv.org/abs/2406.12045):
 
 ```
 {
@@ -55,85 +55,85 @@ tags: ["Tool use", "Reasoning", "Agents", "Benchmarks", "Context engineering"]
 }
 ```
 
-## τ-Bench 上的表现
+## Performance on τ-Bench
 
-我们使用τ-bench对“think”工具进行了评估。τ-bench是一个全面的基准测试平台，旨在检验模型在真实的客户服务场景中使用工具的能力，其中“think”工具属于评估的标准环境的一部分。
+We evaluated the "think" tool using τ-bench (tau-bench), a comprehensive benchmark designed to test a model’s ability to use tools in realistic customer service scenarios, where the "think" tool is part of the evaluation’s standard environment.
 
-τ-bench评估Claude的以下能力：
+τ-bench evaluates Claude's ability to:
 
-- 与模拟用户进行真实的对话互动
-- 始终遵循复杂的客户服务人员政策指南
-- 使用多种工具访问和操作环境数据库
+- Navigate realistic conversations with simulated users
+- Follow complex customer service agent policy guidelines consistently
+- Use a variety of tools to access and manipulate the environment database
 
-在τ基准测试中使用的主要评估指标是pass^*k*，它衡量给定任务中所有*k*个独立任务尝试都成功的概率，并在所有任务中进行平均计算。与其他LLM评估中常用的pass@*k*指标不同（该指标衡量至少一次尝试成功的情况），pass^*k*则评估一致性和可靠性——对于需要严格遵循政策的客户服务应用来说，这些特性至关重要。
+The primary evaluation metric used in τ-bench is pass^*k*, which measures the probability that all *k* independent task trials are successful for a given task, averaged across all tasks. Unlike the pass@*k* metric that is common for other LLM evaluations (which measures if at least one of *k* trials succeeds), pass^*k* evaluates consistency and reliability—critical qualities for customer service applications where consistent adherence to policies is essential.
 
-### 性能分析
+### Performance Analysis
 
-我们的评估比较了几种不同的配置：
+Our evaluation compared several different configurations:
 
-1. 基线（无“思考”工具，无扩展思考模式）
-1. 仅扩展思维模式
-1. 仅使用“思考”工具
-1. 优化提示词的“思考”工具（适用于航空领域）
+1. Baseline (no "think" tool, no extended thinking mode)
+1. Extended thinking mode alone
+1. "Think" tool alone
+1. "Think" tool with optimized prompt (for airline domain)
 
-结果显示，当 Claude 3.7在基准测试中的“航空”和“零售”客户服务领域有效使用“思考”工具时，性能有了显著提升：
+The results showed dramatic improvements when Claude 3.7 effectively used the "think" tool in both the “airline” and “retail” customer service domains of the benchmark:
 
-- **航空公司领域**：具有优化提示的“思考”工具在通过 ^1 指标上达到了 0.570，而基线仅为 0.370，相对提高了 54%；
-- **零售领域**：仅“思考”工具即可达到 0.812，而基线为 0.783。
+- **Airline domain**: The "think" tool with an optimized prompt achieved 0.570 on the pass^1 metric, compared to just 0.370 for the baseline—a 54% relative improvement;
+- **Retail domain**: The "think" tool alone achieves 0.812, compared to 0.783 for the baseline.
 
-![Claude 3.7 Sonnet 在四种不同配置下的 Tau-Bench 评估“航空公司”域上的性能。](../../media/6b1a6a57b611.webp)
+![Claude 3.7 Sonnet's performance on the "airline" domain of the Tau-Bench eval under four different configurations.](../../media/6b1a6a57b611.webp)
 
-*Claude 3.7 Sonnet 在四种不同配置下的 Tau-Bench 评估“航空公司”域上的性能。*
+*Claude 3.7 Sonnet's performance on the "airline" domain of the Tau-Bench eval under four different configurations.*
 
-**Claude 3.7 Sonnet 在 Tau-Bench 评估的“航空公司”域上的表现**
+**Claude 3.7 Sonnet's performance on the "Airline" domain of the Tau-Bench eval**
 
-| 配置 | *k*=1 | *k*=2 | *k*=3 | *k*=4 | *k*=5 |
+| Configuration | *k*=1 | *k*=2 | *k*=3 | *k*=4 | *k*=5 |
 |---|---|---|---|---|---|
-| “思考”+提示 | 0.584 | 0.444 | 0.384 | 0.356 | 0.340 |
-| “想” | 0.404 | 0.254 | 0.186 | 0.140 | 0.100 |
-| 延伸思考 | 0.412 | 0.290 | 0.232 | 0.192 | 0.160 |
-| 基线 | 0.332 | 0.206 | 0.148 | 0.116 | 0.100 |
+| "Think" + Prompt | 0.584 | 0.444 | 0.384 | 0.356 | 0.340 |
+| "Think" | 0.404 | 0.254 | 0.186 | 0.140 | 0.100 |
+| Extended thinking | 0.412 | 0.290 | 0.232 | 0.192 | 0.160 |
+| Baseline | 0.332 | 0.206 | 0.148 | 0.116 | 0.100 |
 
-*四种不同配置的评估结果。分数是比例。*
+*Evaluation results across four different configurations. Scores are proportions.*
 
-航空领域的最佳性能是通过将“思考”工具与优化的提示相结合来实现的，该提示给出了分析客户请求时使用的推理方法类型的示例。下面是优化后的提示示例：
+The best performance in the airline domain was achieved by pairing the “think” tool with an optimized prompt that gives examples of the type of reasoning approaches to use when analyzing customer requests. Below is an example of the optimized prompt:
 
 ```
 $69
 ```
 
-特别有趣的是不同方法的比较。使用带有优化提示的“思考”工具比扩展思维模式（显示与无提示“思考”工具相似的性能）取得了明显更好的结果。单独使用“思考”工具（没有提示）可以提高基准性能，但仍达不到优化方法的要求。
+What's particularly interesting is how the different approaches compared. Using the “think” tool with the optimized prompt achieved significantly better results over extended thinking mode (which showed similar performance to the unprompted “think” tool). Using the "think" tool alone (without prompting) improved performance over baseline, but still fell short of the optimized approach.
 
-“Think”工具与优化后的提示词结合使用取得了最显著的性能提升，这很可能源于测试基准中[航空政策](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/airline/wiki.md)部分的高度复杂性，模型从获得“思考”方法示例中获得了最大的收益。
+The combination of the "think" tool with optimized prompting delivered the strongest performance by a significant margin, likely due to the high complexity of the [airline policy](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/airline/wiki.md) part of the benchmark, where the model benefitted the most from being given examples of how to “think.”
 
-在零售领域，我们还测试了各种配置，以了解每种方法的具体影响。
+In the retail domain, we also tested various configurations to understand the specific impact of each approach
 
-![Claude 3.7 Sonnet在Tau-Bench评估的“零售”领域下的三种不同配置下的性能。](../../media/eaa55327bb3a.webp)
+![Performance of Claude 3.7 Sonnet on the "retail" domain of the Tau-Bench eval under three different configurations.](../../media/eaa55327bb3a.webp)
 
-*Claude 3.7 Sonnet在Tau-Bench评估的“零售”领域下的三种不同配置下的性能。*
+*Performance of Claude 3.7 Sonnet on the "retail" domain of the Tau-Bench eval under three different configurations.*
 
-**Claude 3.7 Sonnet在Tau-Bench评估的“零售”领域的性能。**
+**Claude 3.7 Sonnet's performance on the "Retail" domain of the Tau-Bench eval**
 
-| 配置 | *k*=1 | *k*=2 | *k*=3 | *k*=4 | *k*=5 |
+| Configuration | *k*=1 | *k*=2 | *k*=3 | *k*=4 | *k*=5 |
 |---|---|---|---|---|---|
-| “Think”+无提示词 | 0.812 | 0.735 | 0.685 | 0.650 | 0.626 |
-| 延伸思考 | 0.770 | 0.681 | 0.623 | 0.581 | 0.548 |
-| 基线 | 0.783 | 0.695 | 0.643 | 0.607 | 0.583 |
+| "Think" + no prompt | 0.812 | 0.735 | 0.685 | 0.650 | 0.626 |
+| Extended thinking | 0.770 | 0.681 | 0.623 | 0.581 | 0.548 |
+| Baseline | 0.783 | 0.695 | 0.643 | 0.607 | 0.583 |
 
-*三种不同配置的评估结果。分数为比例值。*
+*Evaluation results across three different configurations. Scores are proportions.*
 
-“思考”工具在没有额外提示的情况下也获得了最高的通过分数0.812。与航空领域相比，[零售政策](https://github.com/sierra-research/tau-bench_blob/main/tau_bench/envs/retail/wiki.md)的导航更加简单，而Claude只需有空间进行思考，无需进一步指导就能取得改进。
+The "think" tool achieved the highest pass^1 score of 0.812 even without additional prompting. The [retail policy](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/retail/wiki.md) is noticeably easier to navigate compared to the airline domain, and Claude was able to improve just by having a space to think without further guidance.
 
-### τ-Bench分析的关键发现
+### Key Insights from τ-Bench Analysis
 
-我们的详细分析揭示了几种有助于有效实施“思考”工具的模式：
+Our detailed analysis revealed several patterns that can help you implement the "think" tool effectively:
 
-1. **在困难领域，提示非常重要**。仅仅提供“思考”工具可能会稍微提高性能，但将其与优化后的提示结合使用则能在困难领域带来显著更好的效果。然而，较简单的领域可能仅通过能够使用“思考”功能就能受益。
-1. **提高了试验的一致性**。使用“think”的改进在 pass^k 到 k=5 的范围内保持不变，这表明该工具帮助 Claude 更有效地处理边缘情况和异常场景。
+1. **Prompting matters significantly on difficult domains**. Simply making the "think" tool available might improve performance somewhat, but pairing it with optimized prompting yielded dramatically better results for difficult domains. However, easier domains may benefit from simply having access to “think.”
+1. **Improved consistency across trials**. The improvements from using “think” were maintained for pass^k up to k=5, indicating that the tool helped Claude handle edge cases and unusual scenarios more effectively.
 
-## SWE-Bench 上的性能
+## Performance on SWE-Bench
 
-在评估 Claude 3.7 Sonnet 时，我们的 SWE 基准设置中添加了类似的“思考”工具，从而获得了 0.623 的最先进分数。改编后的“思考”工具定义如下：
+A similar “think” tool was added to our SWE-bench setup when evaluating Claude 3.7 Sonnet, contributing to the achieved state-of-the-art score of 0.623. The adapted “think” tool definition is given below:
 
 ```
 {
@@ -152,59 +152,59 @@ $69
 }
 ```
 
-我们的实验（*n*=30 个使用“思考”工具的样本，*n*=144 个不使用“思考”工具的样本）显示，包含该工具的孤立效果平均将性能提高 1.6%（Welch 的 *t* 测试：*t*(38.89) = 6.71、*p* < .001、*d* = 1.47）。
+Our experiments (*n*=30 samples with "think" tool, *n*=144 samples without) showed the isolated effects of including this tool improved performance by 1.6% on average (Welch's *t*-test: *t*(38.89) = 6.71, *p* &lt; .001, *d* = 1.47).
 
-## 何时使用“思考”工具
+## When to use the "think" tool
 
-根据这些评估结果，我们确定了Claude从“思考”工具中获益最多的特定场景：
+Based on these evaluation results, we've identified specific scenarios where Claude benefits most from the "think" tool:
 
-1. **工具输出分析。**当 Claude 需要在行动之前仔细处理先前工具调用的输出并且可能需要回溯其方法时；
-1. **政策密集的环境**。当Claude需要遵循详细的指导方针并验证合规性时；和
-1. **顺序决策**。当每个操作都建立在之前的操作之上时，错误的代价就会很高（通常出现在多步骤域中）。
+1. **Tool output analysis.** When Claude needs to carefully process the output of previous tool calls before acting and might need to backtrack in its approach;
+1. **Policy-heavy environments**. When Claude needs to follow detailed guidelines and verify compliance; and
+1. **Sequential decision making**. When each action builds on previous ones and mistakes are costly (often found in multi-step domains).
 
-## 实施最佳实践
+## Implementation best practices
 
-为了充分利用 Claude 的“思考”工具，我们基于 τ 台实验推荐以下实施实践。
+To get the most out of the "think" tool with Claude, we recommend the following implementation practices based on our τ-bench experiments.
 
-### 1. 通过特定领域的示例进行战略提示
+### 1. Strategic prompting with domain-specific examples
 
-最有效的方法是提供关于何时以及如何使用“思考”工具的明确说明，例如用于 τ-bench 航空公司领域的工具。提供针对您的特定用例量身定制的示例可显着提高模型使用“思考”工具的效率：
+The most effective approach is to provide clear instructions on when and how to use the "think" tool, such as the one used for the τ-bench airline domain. Providing examples tailored to your specific use case significantly improves how effectively the model uses the "think" tool:
 
-- 推理过程中预期的详细程度；
-- 如何将复杂的指令分解为可操作的步骤；
-- 用于处理常见场景的决策树；和
-- 如何检查是否已收集所有必要的信息。
+- The level of detail expected in the reasoning process;
+- How to break down complex instructions into actionable steps;
+- Decision trees for handling common scenarios; and
+- How to check if all necessary information has been collected.
 
-### 2.在系统提示中放置复杂的指导
+### 2. Place complex guidance in the system prompt
 
-我们发现，当它们很长和/或很复杂时，在系统提示中包含有关“思考”工具的说明比将它们放在工具描述本身中更有效。这种方法提供了更广泛的背景，并帮助模型更好地将思维过程整合到其整体行为中。
+We found that, when they were long and/or complex, including instructions about the "think" tool in the system prompt was more effective than placing them in the tool description itself. This approach provides broader context and helps the model better integrate the thinking process into its overall behavior.
 
-## 什么时候*不*使用“思考”工具
+## When *not* to use the "think" tool
 
-尽管“思考”工具可以提供实质性改进，但它并不适用于所有工具用例，并且确实以增加提示长度和输出标记为代价。具体来说，我们发现“思考”工具在以下用例中没有提供任何改进：
+Whereas the “think” tool can offer substantial improvements, it is not applicable to all tool use use cases, and does come at the cost of increased prompt length and output tokens. Specifically, we have found the “think” tool does not offer any improvements in the following use cases:
 
-1. **非顺序工具调用**。如果Claude只需要进行一次工具调用或多次并行调用来完成任务，那么添加“思考”功能不太可能带来任何改进。
-1. **简单的指令遵循**。当Claude不需要遵守太多约束条件，且其默认行为已经足够好时，额外的“思考”功能不太可能带来收益。
+1. **Non-sequential tool calls**. If Claude only needs to make a single tool call or multiple parallel calls to complete a task, there is unlikely to be any improvements from adding in “think.”
+1. **Simple instruction following**. When there are not many constraints to which Claude needs to adhere, and its default behaviour is good enough, there are unlikely to be gains from additional “think”-ing.
 
-## 开始使用
+## Getting started
 
-“思考”工具是对你的Claude实现的一个简单补充，只需几步即可带来有意义的改进：
+The "think" tool is a straightforward addition to your Claude implementation that can yield meaningful improvements in just a few steps:
 
-1. **使用代理工具使用场景进行测试。**从具有挑战性的用例开始——那些Claude在长工具调用链中难以遵守政策或进行复杂推理的用例。
-1. **添加工具定义**。实施针对您的领域定制的“思考”工具。它需要最少的代码，但可以实现更结构化的推理。还可以考虑在系统提示中包含有关何时以及如何使用该工具的说明，以及与您的域相关的示例。
-1. **监控和优化**。观看Claude如何在实践中使用该工具，并调整您的提示以鼓励更有效的思维模式。
+1. **Test with agentic tool use scenarios.** Start with challenging use cases—ones where Claude currently struggles with policy compliance or complex reasoning in long tool call chains.
+1. **Add the tool definition**. Implement a "think" tool customized to your domain. It requires minimal code but enables more structured reasoning. Also consider including instructions on when and how to use the tool, with examples relevant to your domain to the system prompt.
+1. **Monitor and refine**. Watch how Claude uses the tool in practice, and adjust your prompts to encourage more effective thinking patterns.
 
-最好的部分是，添加此工具对性能结果的影响最小。除非 Claude 决定使用它，否则它不会改变外部行为，并且不会干扰您现有的工具或工作流程。
+The best part is that adding this tool has minimal downside in terms of performance outcomes. It doesn't change external behavior unless Claude decides to use it, and doesn't interfere with your existing tools or workflows.
 
-## 结论
+## Conclusion
 
-我们的研究表明，“思考”工具可以显着提高 Claude 3.7 Sonnet 在需要在长链工具调用中遵守策略和推理的复杂任务上的性能<sup>1</sup>。 “思考”并不是一种万能的解决方案，但它为正确的用例提供了巨大的好处，并且实现复杂度最低。
+Our research has demonstrated that the "think" tool can significantly enhance Claude 3.7 Sonnet's performance<sup>1</sup> on complex tasks requiring policy adherence and reasoning in long chains of tool calls. “Think” is not a one-size-fits-all solution, but it offers substantial benefits for the correct use cases, all with minimal implementation complexity.
 
-我们期待看到您如何使用“思考”工具与 Claude 一起构建更强大、更可靠、更透明的人工智能系统。
+We look forward to seeing how you'll use the "think" tool to build more capable, reliable, and transparent AI systems with Claude.
 
 **
 ---
 
 ## 注释
 
-<sup>1</sup>虽然我们的 τ-Bench 结果侧重于使用“思考”工具改进 Claude 3.7 Sonnet，但我们的实验表明 Claude 3.5 Sonnet（新）也能够通过与 3.7 Sonnet 相同的配置实现性能提升，这表明这种改进也可以推广到其他 Claude 模型。
+<sup>1</sup>While our τ-Bench results focused on the improvement of Claude 3.7 Sonnet with the “think” tool, our experiments show Claude 3.5 Sonnet (New) is also able to achieve performance gains with the same configuration as 3.7 Sonnet, indicating that this improvement generalizes to other Claude models as well.

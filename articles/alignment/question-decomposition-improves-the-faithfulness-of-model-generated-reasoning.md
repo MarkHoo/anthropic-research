@@ -1,5 +1,5 @@
 ---
-title: "问题分解提高了模型生成的推理的可靠性"
+title: "问题分解提升模型生成推理的忠实性"
 lang: zh
 source: "https://www.anthropic.com/research/question-decomposition-improves-the-faithfulness-of-model-generated-reasoning"
 published: 2023-07-18
@@ -8,7 +8,7 @@ categories: ["alignment"]
 tags: ["Reasoning", "Alignment", "Transparency", "Measurement and mitigation"]
 ---
 
-# 问题分解提高了模型生成的推理的可靠性
+# 问题分解提升模型生成推理的忠实性
 
 > 发布时间：2023-07-18 ｜ 分类：对齐
 

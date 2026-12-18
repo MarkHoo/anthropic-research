@@ -1,5 +1,5 @@
 ---
-title: "评估并减轻语言模型决策中的歧视问题"
+title: "Evaluating and mitigating discrimination in language model decisions"
 lang: zh
 source: "https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions"
 published: 2023-12-07
@@ -8,18 +8,18 @@ categories: ["societal-impacts"]
 tags: ["Bias and fairness", "Measurement and mitigation", "Safety evaluations", "Benchmarks"]
 ---
 
-# 评估并减轻语言模型决策中的歧视问题
+# Evaluating and mitigating discrimination in language model decisions
 
 > 发布时间：2023-12-07 ｜ 分类：社会影响
 
-**摘要：** 我们提出了一种方法，用于主动评估语言模型在多种使用场景中的潜在歧视性影响，包括那些尚未部署的假设性场景。
+**摘要：** We present a method for proactively evaluating the potential discriminatory impact of language models in a wide range of use cases, including hypothetical use cases where they have not yet been deployed.
 
 > 原文：[https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions](https://www.anthropic.com/research/evaluating-and-mitigating-discrimination-in-language-model-decisions)
 
 ### 摘要
 
-strong6a[此处](https://huggingface.co/datasets/Anthropic/discrim-eval)/strong。
+$6a[here](https://huggingface.co/datasets/Anthropic/discrim-eval).
 
-### 政策备忘录
+### Policy memo
 
-[评估与缓解语言模型决策中的歧视政策备忘录](https://assets.claude.com/f0dfb70b9b309d7c52845f73da8d964140669ff7.pdf)
+[Evaluating and Mitigating Discrimination in Language Model Decisions Policy Memo](https://assets.claude.com/f0dfb70b9b309d7c52845f73da8d964140669ff7.pdf)

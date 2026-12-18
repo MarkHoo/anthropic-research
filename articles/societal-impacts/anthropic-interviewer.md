@@ -1,5 +1,5 @@
 ---
-title: "Anthropic Interviewer 简介：1,250 名专业人士告诉我们有关使用 AI 的事情"
+title: "Introducing Anthropic Interviewer: What 1,250 professionals told us about working with AI"
 lang: zh
 source: "https://www.anthropic.com/research/anthropic-interviewer"
 published: 2025-12-04
@@ -8,388 +8,388 @@ categories: ["societal-impacts"]
 tags: ["How people use AI", "Labor market", "Discovery", "Economic Futures", "Productivity"]
 ---
 
-# Anthropic Interviewer 简介：1,250 名专业人士告诉我们有关使用 AI 的事情
+# Introducing Anthropic Interviewer: What 1,250 professionals told us about working with AI
 
 > 发布时间：2025-12-04 ｜ 分类：社会影响
 
-**摘要：** 我们正在推出一个新工具“Anthropic访谈者”（Anthropic Interviewer），以帮助了解人们对人工智能的看法。在这篇文章中，我们介绍了该工具，描述了对专业人士样本的测试，并讨论了我们的早期发现
+**摘要：** We’re launching a new tool, Anthropic Interviewer, to help understand people’s perspectives on AI. In this post, we introduce the tool, describe a test of it on a sample of professionals, and discuss our early findings
 
 > 原文：[https://www.anthropic.com/research/anthropic-interviewer](https://www.anthropic.com/research/anthropic-interviewer)
 
-*我们正在推出一款新工具 Anthropic Interviewer，以帮助了解人们对 AI 的看法。在这篇研究文章中，我们介绍了该工具，描述了对专业人士样本的测试，并讨论了我们的早期发现。我们还讨论了这个方向的未来工作，我们现在可以通过开发该工具并通过与创意人员、科学家和教师的合作来探索这些工作。*
+*We’re launching a new tool, Anthropic Interviewer, to help understand people’s perspectives on AI. In this research post, we introduce the tool, describe a test of it on a sample of professionals, and discuss our early findings. We also discuss future work in this direction that we can now explore with the development of this tool and through partnerships with creatives, scientists, and teachers.*
 
-## 简介
+## Introduction
 
-现在每天有数百万人使用人工智能。作为一家开发人工智能系统的公司，我们想知道他们如何以及为何这样做，以及它如何影响他们。部分原因是我们希望利用人们的反馈来开发更好的产品，但也因为理解人们与人工智能的互动是我们这个时代重大的社会学问题之一。
+Millions of people now use AI every day. As a company developing AI systems, we want to know how and why they’re doing so, and how it affects them. In part, this is because we want to use people’s feedback to develop better products—but it’s also because understanding people’s interactions with AI is one of the great sociological questions of our time.
 
-我们最近设计了一个[工具](https://www.anthropic.com/research/clio)，用于研究人工智能的使用模式，同时保护用户隐私。该工具使我们能够分析[整个经济领域](https://www.anthropic.com/economic-index)中人工智能使用模式的变化。但此工具只能让我们了解与Claude对话中的情况。那之后的情况如何呢？人们实际上是如何*使用*Claude的输出的？他们对它有何看法？他们想象人工智能在他们未来的作用是什么？如果我们希望全面了解人工智能在人们生活中不断变化的角色，并将人类置于模型开发的核心位置，我们就需要*直接询问人们*。
+We recently designed [a tool](https://www.anthropic.com/research/clio) to investigate patterns of AI use while protecting our users’ privacy. It enabled us to analyze changing patterns of AI use [across the economy](https://www.anthropic.com/economic-index). But the tool only allowed us to understand what was happening within conversations with Claude. What about what comes afterwards? How are people actually *using* Claude’s outputs? How do they feel about it? What do they imagine the role of AI to be in their future? If we want a comprehensive picture of AI’s changing role in people’s lives, and to center humans in the development of models, we need to *ask people directly*.
 
-这样的项目需要我们进行数百次访谈。在这里，我们借助人工智能来协助完成这一工作。我们开发了一款名为Anthropic Interviewer的访谈工具。由Claude提供支持，Anthropic Interviewer能够以前所未有的规模自动进行详细访谈，并将结果反馈给人类研究人员进行分析。这是了解用户需求与愿望的新一步，同时也为分析人工智能对社会和经济影响提供数据支持。
+Such a project would require us to run many hundreds of interviews. Here, we enlisted AI to help us do so. We built an interview tool called Anthropic Interviewer. Powered by Claude, Anthropic Interviewer runs detailed interviews automatically at unprecedented scale, feeding its results back to human researchers for analysis. This is a new step in understanding the wants and needs of our users, as well as gathering data for the analysis of AI’s societal and economic impacts.
 
-为了测试 Anthropic Interviewer，我们对其进行了 1,250 次采访，采访了专业人士——普通劳动力 (N=1,000)、科学家 (N=125) 和创意人员 (N=125)——了解他们对人工智能的看法。我们[公开发布](https://huggingface.co/datasets/Anthropic/AnthropicInterviewer)本次初步测试的所有访谈数据（经参与者同意）供研究人员探索；我们在下面提供我们自己的分析。简而言之，以下是我们发现的一些示例：
+To test Anthropic Interviewer, we had it run 1,250 interviews with professionals—the general workforce (N=1,000), scientists (N=125), and creatives (N=125)—about their views on AI. We’re [publicly releasing](https://huggingface.co/datasets/Anthropic/AnthropicInterviewer) all interview data from this initial test (with participant consent) for researchers to explore; we provide our own analysis below. Briefly, here are some examples of what we found:
 
-- **在我们的样本中，人们对人工智能在工作中发挥的作用持乐观态度。 **讨论的​​大多数主题都表现出积极的情绪。然而，教育融合、艺术家流离失所和安全担忧等少数话题却带来了更为悲观的前景。
-- **普通劳动力希望保留定义其职业身份的任务，同时将日常工作委托给人工智能。**他们设想未来日常任务将实现自动化，他们的角色将转变为监督人工智能系统。
-- 尽管同行评判和对未来的焦虑，创意人员仍在使用人工智能来提高生产力。他们正在应对人工智能在创意社区中使用的直接耻辱，以及对经济取代和人类创意身份侵蚀的更深层次的担忧。
-- 科学家们希望与人工智能合作，但还不能信任它进行核心研究。科学家们一致表达了对能够生成假设和设计实验的人工智能的渴望。但目前，他们的实际用途仅限于其他任务，例如撰写手稿或调试分析代码。
+- **In our sample, people are optimistic about the role AI plays in their work. **Positive sentiments characterized the majority of topics discussed. However, a small number of topics such as educational integration, artist displacement, and security concerns, came with more pessimistic outlooks.
+- **People from the general workforce want to preserve tasks that define their professional identity while delegating routine work to AI.** They envision futures where routine tasks are automated and their role shifts to overseeing AI systems.
+- **Creatives are using AI to increase their productivity despite peer judgement and anxiety about the future. **They are navigating both the immediate stigma of AI use in creative communities and deeper concerns about economic displacement and the erosion of human creative identity.
+- **Scientists want AI partnership but can't yet trust it for core research. **Scientists uniformly expressed a desire for AI that could generate hypotheses and design experiments. But at present, they confined their actual use to other tasks like writing manuscripts or debugging analysis code.
 
-**一般劳动力**
+**General workforce**
 
-![在与Anthropic Interviewer的访谈中，人们讨论了不同的主题。在我们研究的三个样本——普通员工、科学家和创意人士——中，参与者普遍对AI对其职业活动的影响持积极态度。某些主题确实引发了讨论，尤其是关于个人控制、工作被取代和自主权的问题。在这个图表中，主题大致按照从悲观到乐观的顺序排列。](../../media/5e29d3c99d1d.webp)
+![The different topics people discussed in their interviews with Anthropic Interviewer. Across all three samples we studied—the general workforce, scientists, and creatives—participants expressed predominantly positive sentiments about AI’s impact on their professional activities. Certain topics did introduce pause, particularly around questions of personal control, job displacement, and autonomy. In this diagram, topics are roughly ordered from more pessimistic to more optimistic.](../../media/5e29d3c99d1d.webp)
 
-*在与Anthropic Interviewer的访谈中，人们讨论了不同的主题。在我们研究的三个样本——普通员工、科学家和创意人士——中，参与者普遍对AI对其职业活动的影响持积极态度。某些主题确实引发了讨论，尤其是关于个人控制、工作被取代和自主权的问题。在这个图表中，主题大致按照从悲观到乐观的顺序排列。*
+*The different topics people discussed in their interviews with Anthropic Interviewer. Across all three samples we studied—the general workforce, scientists, and creatives—participants expressed predominantly positive sentiments about AI’s impact on their professional activities. Certain topics did introduce pause, particularly around questions of personal control, job displacement, and autonomy. In this diagram, topics are roughly ordered from more pessimistic to more optimistic.*
 
-**创意人士**
+**Creatives**
 
-![在与Anthropic Interviewer的访谈中，人们讨论了不同的主题。在我们研究的三个样本——普通员工、科学家和创意人士——中，参与者普遍对AI对其职业活动的影响持积极态度。某些主题确实引发了讨论，尤其是关于个人控制、工作被取代和自主权的问题。在这个图表中，主题大致按照从悲观到乐观的顺序排列。](../../media/47bb1574835c.webp)
+![The different topics people discussed in their interviews with Anthropic Interviewer. Across all three samples we studied—the general workforce, scientists, and creatives—participants expressed predominantly positive sentiments about AI’s impact on their professional activities. Certain topics did introduce pause, particularly around questions of personal control, job displacement, and autonomy. In this diagram, topics are roughly ordered from more pessimistic to more optimistic.](../../media/47bb1574835c.webp)
 
-*在与Anthropic Interviewer的访谈中，人们讨论了不同的主题。在我们研究的三个样本——普通员工、科学家和创意人士——中，参与者普遍对AI对其职业活动的影响持积极态度。某些主题确实引发了讨论，尤其是关于个人控制、工作被取代和自主权的问题。在这个图表中，主题大致按照从悲观到乐观的顺序排列。*
+*The different topics people discussed in their interviews with Anthropic Interviewer. Across all three samples we studied—the general workforce, scientists, and creatives—participants expressed predominantly positive sentiments about AI’s impact on their professional activities. Certain topics did introduce pause, particularly around questions of personal control, job displacement, and autonomy. In this diagram, topics are roughly ordered from more pessimistic to more optimistic.*
 
-**科学家**
+**Scientists**
 
-![在与Anthropic Interviewer的访谈中，人们讨论了不同的主题。在我们研究的三个样本——普通员工、科学家和创意人士——中，参与者普遍对AI对其职业活动的影响持积极态度。某些主题确实引发了讨论，尤其是关于个人控制、工作被取代和自主权的问题。在这个图表中，主题大致按照从悲观到乐观的顺序排列。](../../media/dcbfc3d41d26.webp)
+![The different topics people discussed in their interviews with Anthropic Interviewer. Across all three samples we studied—the general workforce, scientists, and creatives—participants expressed predominantly positive sentiments about AI’s impact on their professional activities. Certain topics did introduce pause, particularly around questions of personal control, job displacement, and autonomy. In this diagram, topics are roughly ordered from more pessimistic to more optimistic.](../../media/dcbfc3d41d26.webp)
 
-*在与Anthropic Interviewer的访谈中，人们讨论了不同的主题。在我们研究的三个样本——普通员工、科学家和创意人士——中，参与者普遍对AI对其职业活动的影响持积极态度。某些主题确实引发了讨论，尤其是关于个人控制、工作被取代和自主权的问题。在这个图表中，主题大致按照从悲观到乐观的顺序排列。*
+*The different topics people discussed in their interviews with Anthropic Interviewer. Across all three samples we studied—the general workforce, scientists, and creatives—participants expressed predominantly positive sentiments about AI’s impact on their professional activities. Certain topics did introduce pause, particularly around questions of personal control, job displacement, and autonomy. In this diagram, topics are roughly ordered from more pessimistic to more optimistic.*
 
-**一般劳动力**
+**General workforce**
 
-| 悲观 | 乐观 |
+| Pessmistic | Optimistic |
 |---|---|
-| **职业适应。**卡车调度员：“我一直在努力了解人类为行业提供的无法自动化实现的方面，特别是个性化的人与人互动。不过，我认为从长远来看这不是必需的。我仍在思考哪些技能值得努力，因为AI无法‘接管’这些工作。” | **社会观点**。办公室助理：“对我来说，它是一种工具，就像当时的计算机或打字机一样——计算机并没有摆脱数学家，只是让他们能够做更多的事情，这就是我认为人工智能在最好的未来发展的方向。” |
-| **写作独立。 **销售人员：“我从同事那里听说，他们可以分辨出电子邮件何时由人工智能生成，并且他们对发件人有轻微的负面评价。他们觉得发件人‘太懒’而不敢向他们发送个人信息并将其推给人工智能来完成，这让他们感到受到了轻视。” | **教育一体化。 **特殊教育老师：“我希望人工智能成为一个更具协作性的伙伴，帮助我更好地管理我的时间，帮助我拓展创造力，这样我就可以为我的学生提供各种各样的活动和作业，而这些是我自己可能无法完成的。” |
+| **Career adaptation. **Trucking dispatcher: “I'm always trying to figure out things that humans offer to the industry that can't be automated and really hone in on that aspect like the personalized human interactions. However, that is not something that I think will be necessary in the long run. I'm still trying to figure out what skills would be good to work on that AI can't ‘take over.’” | **Societal perspectives**. Office assistant: “It's a tool to me like a computer was, or a type writer was in the day—computers didn't get rid of mathematicians, they just made them able to do more and that is where I see AI going in the best possible future.” |
+| **Writing independence. **Salesperson: “I hear from colleagues that they can tell when email correspondence is AI generated and they have a slightly negative regard for the sender. They feel slighted that the sender is ‘too lazy’ to send them a personal note and push it onto AI to do it.” | **Educational integration. **Special education teacher: “I am hoping that AI will be a more collaborative partner that will help me better manage my time and help me expand creatively so I can offer my students a wide variety of activities and assignments that I may not have been able to come up with on my own.” |
 
-*来自一般劳动力中的专业人士的引文示例，按主题组织。这项研究旨在揭示乐观情绪并消除潜在的焦虑，以更好地了解人工智能实际上如何重塑不同专业背景下的工作。*
+*Example quotations from professionals in the general workforce, organized by topic. This research aims to both unpack the optimism and navigate the underlying anxieties to better understand how AI is actually reshaping work across different professional contexts.*
 
-**创意人士**
+**Creatives**
 
-| 悲观 | 乐观 |
+| Pessimistic | Optimistic |
 |---|---|
-| **控制边界。 **游戏书作家：“在这些讲故事的过程中，我想说的是，在大多数情况下，只有合作的幻觉……我很少真正感觉到人工智能正在推动创造性决策。” | **工作流程自动化。**社交媒体经理：“老实说，我的压力减轻了。它为我提高了很多效率，这样我就可以专注于工作中我最喜欢的方面（拍摄和编辑）”。 |
-| **作家角色转换。**创意小说作家：“由人工智能撰写的小说可能拥有精彩的情节和精湛的技术技巧。但它不会包含只有人类才能在故事中巧妙融入的深层细节。” | **音乐制作。**音乐制作人：“有时在添加歌词时，我会向ChatGPT或Claude请求有趣的词汇搭配列表。仅仅获得一个长长的列表来在器乐上尝试使用，通常就能找到歌曲的核点或至少一个创作灵感。” |
+| **Control boundaries. **Gamebook writer: “During these storytelling sessions, I would say that there's only the illusion of collaboration for the most part… there’s rarely a point where I’ve really felt like the AI is driving the creative decision-making.” | **Workflow automation.** Social media manager: “I’m less stressed, honestly. It has created a ton of efficiency for me so I can focus on my favorite aspects of the job (filming and editing)”. |
+| **Writer displacement. **Creative fiction writer: “A novel written by AI might have a great plot and be technically brilliant. But it won’t have the deeper nuances that only a human can weave throughout the story.” | **Music production. **Music producer: “Sometimes, when it comes time to add lyrics, I’ll ask ChatGPT or Claude for lists of interesting word pairings. Just getting a long list to try out over the instrumental often leads to finding a hook or at least a seed for a song idea.” |
 
-*按主题分类的创意人士引用示例。*
+*Example quotations from creatives, organized by topic.*
 
-**科学家**
+**Scientists**
 
-| 悲观 | 乐观 |
+| Pessimistic | Optimistic |
 |---|---|
-| **安全担忧。**医学科学家：“目前我们对人工智能的信任还不足，无法将其用于处理我们的数据。同时我们也是商业实体，因此对于可能与人工智能系统共享的数据的保密性存在一些担忧。” | 研究援助。分子生物学家：“如果人工智能能够将所有这些数据整合并标准化在一个存储库中，这对于生物发现来说可能是一件非常令人兴奋的事情。你可以看到表达动态如何在细胞模型、组织类型、疾病状态等之间发生变化。” |
-| **内容验证。 **经济学家：** **“我真正希望人工智能能够准确地获取信息，总结信息，并用它来编写资助申请的核心内容。人工智能通常写得很好；现在的问题是，我不能依赖它不产生幻觉，或者说白了，它撒谎。” | 代码开发。食品科学家：“老实说，如果没有人工智能工具，如果出现问题，我将不知道如何帮助我的学生编写代码。” |
+| **Security concerns. **Medical scientist: “Our confidence in AI just isn’t high enough at the moment to trust it with our data. We’re also a commercial entity so there’s a bit of concern over confidentially with data that we might share with an AI system.” | **Research assistance. **Molecular biologist: “If AI could integrate and normalize all this data in a single repository, it could be a very exciting thing for biological discovery. You could see how expression dynamics change across cell models, tissue types, disease states, and more.” |
+| **Content verification. **Economist:** **“What I would really like from an AI would be the ability to accurately grab information, summarise it and use it to write the core of a funding application. AI generally writes well; the problem now is that I just can’t rely on it not hallucinating, or to put it bluntly, lying.” | **Code development. **Food scientist:** “**Honestly I wouldn’t have known how to help my student with her code if something was off without AI tools.” |
 
-*科学家的引文示例，按主题组织。*
+*Example quotations from scientists, organized by topic.*
 
-## 方法
+## Method
 
-这项初步测试探讨了员工如何将人工智能融入到他们的专业实践中，以及他们对人工智能在未来的作用有何看法。我们进行访谈以产生定性数据，并用参与者回答有关其行为和职业背景的问题的调查中的定量数据进行补充。我们还使用[一个单独的人工智能分析工具](https://www.anthropic.com/research/clio)读取采访记录，并将非结构化数据中出现的重要主题聚集在一起，例如，在采访中提到特定主题或表达特定观点的参与者的百分比。
+This initial test explored how workers integrate AI into their professional practice and how they feel about its role in their future. We ran interviews to produce qualitative data, and supplemented them with quantitative data from surveys where participants answered questions on their behavioral and occupational backgrounds. We also had [a separate AI analysis tool](https://www.anthropic.com/research/clio) read the interview transcripts and cluster together emergent, overarching themes from the unstructured data—for example, on the percentage of participants who mentioned a specific topic or expressed a specific view in their interview.
 
-### 参加者
+### Participants
 
-我们使用 Anthropic Interviewer 对 1,250 名专业人士进行了采访。我们打算使用该工具来采访一般的 [Claude.ai](http://claude.ai) 用户，但对于这个初步测试，我们寻找跨多个职业的参与者，并通过众包平台与他们互动（所有参与者都有除众包之外的职业，这是他们的主要工作）。
+We used Anthropic Interviewer to conduct interviews with 1,250 professionals. We intend for the tool to interview general [Claude.ai](http://claude.ai) users, but for this initial test, we sought participants working across a range of professions and engaged them through crowdworker platforms (all participants had an occupation other than crowdworking that was their main job).
 
-我们从一般职业样本中招募了 1,000 名参与者（也就是说，我们没有从特定工作中选择参与者）。其中，最大的子群体来自教育教学（17%）、计算机和数学职业（16%）以及艺术、设计、娱乐和媒体（14%）。
+1,000 of our participants were recruited from a general sample of occupations (that is, we did not select participants from specific jobs). Of that group, the largest subgroups came from educational instruction (17%), computer and mathematical occupations (16%), and arts, design, entertainment, and media (14%).
 
-我们还招募了两个专家样本，每个样本有 125 名参与者。第一类来自创意职业：主要是作家和作家（占样本的 48%）和视觉艺术家（21%），还有较小的群体包括电影制作人、设计师、音乐家和手工艺人。第二个来自科学领域，其中包括物理学家 (9%)、化学家 (9%)、化学工程师 (7%) 和数据科学家 (6%)，涵盖 50 多个其他不同的科学学科。
+We also recruited two specialist samples of 125 participants each. The first was from creative professions: predominantly writers and authors (48% of the sample), and visual artists (21%), with smaller groups of filmmakers, designers, musicians, and craft workers. The second was from science, which included physicists (9%), chemists (9%), chemical engineers (7%), and data scientists (6%), with representation across 50+ other distinct scientific disciplines.
 
-我们选择添加这两个专业小组，因为它们代表了人工智能的角色仍然存在争议且正在迅速发展的专业领域。我们假设创意人员和科学家将揭示人工智能采用和专业关注的不同模式。
+We chose to add these two specialist subgroups because these represent professional domains where AI’s role remains contested and is rapidly evolving. We hypothesized that creatives and scientists would reveal distinct patterns of AI adoption and professional concerns.
 
-所有参与者均提供知情同意书，以便我们出于研究目的分析他们的访谈数据，并公开发布记录。
+All participants provided informed consent for us to analyze their interview data for research purposes and for us to release the transcripts publicly.
 
-### Anthropic面试官的工作原理
+### How Anthropic Interviewer works
 
-Anthropic Interviewer的过程分为三个阶段：规划、面试和分析。下面我们将依次介绍每个阶段。
+Anthropic Interviewer operates in three stages: planning, interviewing, and analysis. Below, we describe each of them in turn.
 
-![Anthropic Interviewer过程的三个阶段。](../../media/d5e9fa7c9d79.webp)
+![The three stages of Anthropic Interviewer's process.](../../media/d5e9fa7c9d79.webp)
 
-*Anthropic Interviewer过程的三个阶段。*
+*The three stages of Anthropic Interviewer's process.*
 
-#### 规划
+#### Planning
 
-在此阶段，Anthropic Interviewer会制定一个面试评分标准，以便能够在数百或数千次面试中关注相同的整体研究问题，同时该标准又足够灵活，能够适应个别面试中可能出现的差异和偏离。
+In this phase, Anthropic Interviewer creates an interview rubric that allows it to focus on the same overall research questions across hundreds or thousands of interviews, but which is still flexible enough to accommodate variations and tangents that might occur in individual interviews.
 
-我们开发了一套系统提示——一组关于AI模型运作的整体说明——为Anthropic Interviewer提供方法论。我们在其中包含了关于每个样本的假设，以及制定面试计划的最佳实践（这些是由我们的用户研究团队共同确定的）。
+We developed a system prompt—a set of overall instructions for how the AI model is to work—to give Anthropic Interviewer its methodology. This was where we included hypotheses regarding each sample, as well as best practices for creating an interview plan (this was established in collaboration with our user research team).
 
-在系统提示到位后，Anthropic访谈者利用其对我们研究目标的了解（见下文）来生成具体问题和计划的对话流程。然后是一个审查阶段，人类研究人员与人类采访者合作进行必要的编辑以最终确定计划。
+After putting the system prompt in place, Anthropic Interviewer used its knowledge of our research goal (see section below) to generate specific questions and a planned conversation flow. There was then a review phase where human researchers collaborated with Anthropic Interviewer to make any necessary edits to finalize the plan.
 
-#### 面试
+#### Interviewing
 
-然后，Anthropic Interviewer 按照其采访计划进行实时、自适应采访。在这个阶段，我们添加了一个系统提示来指导 Anthropic Interviewer 如何使用面试的最佳实践。
+Anthropic Interviewer then conducted real-time, adaptive interviews following its interview plan. At this stage, we included a system prompt to instruct Anthropic Interviewer how to use best practices for interviews.
 
-Anthropic Interviewer 进行的采访出现在 Claude.ai 上，每位参与者持续约 10-15 分钟。
+The interviews conducted by Anthropic Interviewer appeared on Claude.ai and lasted about 10-15 minutes with each participant.
 
-![采访是在 [claude.ai)(http://claude.ai) 上的这样的界面上进行的（上面是现在为用户提供的模块）。](../../media/4594e5faaf81.webp)
+![The interviews were conducted on an interface like this on [claude.ai)(http://claude.ai) (above is the module now live for users).](../../media/4594e5faaf81.webp)
 
-*采访是在 [claude.ai](http://claude.ai) 上的这样的界面上进行的（上面是现在为用户提供的模块）。*
+*The interviews were conducted on an interface like this on [claude.ai](http://claude.ai) (above is the module now live for users).*
 
-#### 分析
+#### Analysis
 
-访谈完成后，一位人类研究人员与Anthropic Interviewer合作分析访谈记录。Anthropic Interviewer的分析步骤以初始访谈计划为输入，输出对研究问题的回答以及示例性引语。在此阶段，我们还使用了我们的[自动化AI分析工具](https://www.anthropic.com/research/clio)来识别出现的主题并量化这些主题在参与者中的普遍程度。
+Once interviews were complete, a human researcher collaborated with Anthropic Interviewer to analyze the transcripts. Anthropic Interviewer’s analysis step takes as input the initial interview plan and outputs answers to the research questions alongside illustrative quotations. At this stage, we also used our [automated AI analysis tool](https://www.anthropic.com/research/clio) to identify emergent themes and quantify their prevalence across participants.
 
-### 研究目标
+### Research goals
 
-如上所述，Anthropic Interviewer通过其系统提示知道了研究目标，并以满足这些目标的方式进行访谈。需要注意的是，在这项初步研究中，我们主要目的是对Anthropic Interviewer进行实际测试；但以下目标也提供了有趣的数据，我们在下文中对其进行了分析。
+As described above, Anthropic Interviewer was made aware of the research goals through its system prompt, and ran its interviews in such a way as to address them. Note that, in this initial study, our main intention was to perform a practical test of Anthropic Interviewer; the goals below nonetheless provided interesting data which we analyze below.
 
-每个子样本的主要研究目标如下：
+The following were the main research goals for each subsample:
 
-- **普通员工。** “了解个人如何将人工智能工具融入其职业工作流程中，探讨使用模式、任务偏好和互动方式，以洞察职场环境中人类与人工智能之间不断发展的关系。”
-- **创意人士。** “了解创意专业人士目前如何将人工智能融入他们的创作过程，他们对人工智能对其工作影响的感受，以及他们对人工智能与人类创造力未来关系的看法。”
-- **科学家。** “了解人工智能系统如何融入科学家的日常研究工作流程中，分析他们当前的使用模式、感知价值、信任程度以及在科学过程不同阶段的应用障碍。”
+- **General workforce.** “Understand how individuals integrate AI tools into their professional workflows, exploring usage patterns, task preferences, and interaction styles to gain insights into the evolving relationship between humans and AI in workplace contexts.”
+- **Creatives.** “To understand how creative professionals currently integrate AI into their creative processes, their experiences with AI’s impact on their work, and their vision for the future relationship between AI and human creativity.”
+- **Scientists. **“To understand how AI systems integrate into scientists' daily research workflows, examining their current usage patterns, perceived value, trust levels, and barriers to adoption across different stages of the scientific process.”
 
-## 结果
+## Results
 
-下面我们将讨论我们在访谈中发现的内容，并提供来自调查和主题分析的定量数据。
+Below we discuss what we discovered in our interviews and provide quantitative data from our survey and thematic analysis.
 
-### 人工智能在普通员工中的影响
+### AI’s impact in the general workforce
 
-总体而言，我们随机抽取的专业人士认为人工智能提升了他们的工作效率。在调查中，86%的专业人士表示人工智能为他们节省了时间，65%的人对人工智能在他们工作中的作用感到满意。
+Overall, the members of our general sample of professionals described AI as a boost to their productivity. In the survey, 86% of professionals reported that AI saves them time and 65% said they were satisfied with the role AI plays in their work.
 
-一个突出的主题是职场环境如何影响人工智能的采用情况。69%的专业人士提到了使用人工智能工具可能带来的社会偏见——一位事实核查员对Anthropic Interviewer说：“一位同事最近说他们讨厌人工智能，而我什么也没说。我没有告诉任何人我的做法，因为我知道很多人对人工智能有什么看法。”
+One theme that surfaced is how workplace dynamics affect the adoption of AI. 69% of professionals mentioned the social stigma that can come with using AI tools at work—one fact-checker told Anthropic Interviewer: “A colleague recently said they hate AI and I just said nothing. I don’t tell anyone my process because I know how a lot of people feel about AI.”
 
-41% 的受访者表示，他们对自己的工作感到安全，并相信人类技能是不可替代的，而 55% 的受访者则对人工智能对他们未来的影响表示焦虑。 25% 的表示焦虑的群体表示，他们为人工智能的使用设定了界限（例如，教育者总是自己制定课程计划），而 25% 的人调整了自己的工作场所角色，承担额外的责任或追求更专业的任务。
+Whereas 41% of interviewees said they felt secure in their work and believed human skills are irreplaceable, 55% expressed anxiety about AI’s impact on their future. 25% of the group expressing anxiety said they set boundaries around AI use (e.g. an educator always creating lesson plans themselves), while 25% adapted their workplace roles, taking on additional responsibilities or pursuing more specialized tasks.
 
-人工智能的使用方法差异很大。一位数据质量经理故意选择了学习而不是自动化：“我试着把它想象成学习一门外语——仅仅使用翻译应用程序不会教你任何东西，但是拥有一个能够回答问题并根据你的需求进行定制的导师确实会有所帮助。”一位营销人员采取了灵活的方法：“我正在努力实现多元化，同时保持强大的利基市场。”一名口译员已经准备完全离开这个领域：“我相信人工智能最终将取代大多数口译员……所以我已经在为职业转变做准备，可能是获得文凭并进入不同的行业。”值得注意的是，只有 8% 的专业人士表示焦虑，但没有任何明确的补救计划。
+Approaches to AI use varied widely. One data quality manager deliberately chose learning over automation: “I try to think about it like studying a foreign language—just using a translator app isn’t going to teach you anything, but having a tutor who can answer questions and customize for your needs is really going to help.” A marketer took a flexible approach: “I am trying to diversify while keeping a strong niche.” An interpreter was already preparing to leave the field entirely: “I believe AI will eventually replace most interpreters... so I’m already preparing for a career switch, possibly by getting a diploma and getting into a different trade.” Notably, only 8% of professionals expressed anxiety without any clear remediation plan.
 
-**教育与图书馆**
+**Education &amp; Library**
 
-![在对 O*NET 数据库中六大职业类别的普通劳动力中的专业人士进行采访时，出现了前六种情绪的强度——希望、担忧、满足、沮丧、宽慰和信任。每个轴代表一种情绪，距中心的距离表示参与者表达该情绪的访谈百分比；离中心越远的点反映的患病率越高。我们分析了样本中六个最突出的职业类别的这些情绪。](../../media/905a502bdbd7.webp)
+![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.](../../media/905a502bdbd7.webp)
 
-*在对 O*NET 数据库中六大职业类别的普通劳动力中的专业人士进行采访时，出现了前六种情绪的强度——希望、担忧、满足、沮丧、宽慰和信任。每个轴代表一种情绪，距中心的距离表示参与者表达该情绪的访谈百分比；离中心越远的点反映的患病率越高。我们分析了样本中六个最突出的职业类别的这些情绪。*
+*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.*
 
-**计算机与数学**
+**Computer &amp; Math**
 
-![在对 O*NET 数据库中六大职业类别的普通劳动力中的专业人士进行采访时，出现了前六种情绪的强度——希望、担忧、满足、沮丧、宽慰和信任。每个轴代表一种情绪，距中心的距离表示参与者表达该情绪的访谈百分比；离中心越远的点反映的患病率越高。我们分析了样本中六个最突出的职业类别的这些情绪。](../../media/0f0b1ab883fc.webp)
+![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.](../../media/0f0b1ab883fc.webp)
 
-*在对 O*NET 数据库中六大职业类别的普通劳动力中的专业人士进行采访时，出现了前六种情绪的强度——希望、担忧、满足、沮丧、宽慰和信任。每个轴代表一种情绪，距中心的距离表示参与者表达该情绪的访谈百分比；离中心越远的点反映的患病率越高。我们分析了样本中六个最突出的职业类别的这些情绪。*
+*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.*
 
-**艺术、设计和媒体**
+**Art, Design, &amp; Media**
 
-![在对 O*NET 数据库中六大职业类别的普通劳动力中的专业人士进行采访时，出现了前六种情绪的强度——希望、担忧、满足、沮丧、宽慰和信任。每个轴代表一种情绪，距中心的距离表示参与者表达该情绪的访谈百分比；离中心越远的点反映的患病率越高。我们分析了样本中六个最突出的职业类别的这些情绪。](../../media/5d5fd2d6bb4b.webp)
+![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.](../../media/5d5fd2d6bb4b.webp)
 
-*在对 O*NET 数据库中六大职业类别的普通劳动力中的专业人士进行采访时，出现了前六种情绪的强度——希望、担忧、满足、沮丧、宽慰和信任。每个轴代表一种情绪，距中心的距离表示参与者表达该情绪的访谈百分比；离中心越远的点反映的患病率越高。我们分析了样本中六个最突出的职业类别的这些情绪。*
+*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.*
 
-**商业与金融**
+**Business &amp; Financial**
 
-![在对 O*NET 数据库中六大职业类别的普通劳动力中的专业人士进行采访时，出现了前六种情绪的强度——希望、担忧、满足、沮丧、宽慰和信任。每个轴代表一种情绪，距中心的距离表示参与者表达该情绪的访谈百分比；离中心越远的点反映的患病率越高。我们分析了样本中六个最突出的职业类别的这些情绪。](../../media/acc348af957f.webp)
+![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.](../../media/acc348af957f.webp)
 
-*在对 O*NET 数据库中六大职业类别的普通劳动力中的专业人士进行采访时，出现了前六种情绪的强度——希望、担忧、满足、沮丧、宽慰和信任。每个轴代表一种情绪，距中心的距离表示参与者表达该情绪的访谈百分比；离中心越远的点反映的患病率越高。我们分析了样本中六个最突出的职业类别的这些情绪。*
+*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.*
 
-**办公室及行政**
+**Office &amp; Admin**
 
-![在对 O*NET 数据库中六大职业类别的普通劳动力中的专业人士进行采访时，出现了前六种情绪的强度——希望、担忧、满足、沮丧、宽慰和信任。每个轴代表一种情绪，距中心的距离表示参与者表达该情绪的访谈百分比；离中心越远的点反映的患病率越高。我们分析了样本中六个最突出的职业类别的这些情绪。](../../media/97b878a5f851.webp)
+![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.](../../media/97b878a5f851.webp)
 
-*在对 O*NET 数据库中六大职业类别的普通劳动力中的专业人士进行采访时，出现了前六种情绪的强度——希望、担忧、满足、沮丧、宽慰和信任。每个轴代表一种情绪，距中心的距离表示参与者表达该情绪的访谈百分比；离中心越远的点反映的患病率越高。我们分析了样本中六个最突出的职业类别的这些情绪。*
+*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.*
 
-**销售**
+**Sales**
 
-![在对 O*NET 数据库中六大职业类别的普通劳动力中的专业人士进行采访时，出现了前六种情绪的强度——希望、担忧、满足、沮丧、宽慰和信任。每个轴代表一种情绪，距中心的距离表示参与者表达该情绪的访谈百分比；离中心越远的点反映的患病率越高。我们分析了样本中六个最突出的职业类别的这些情绪。](../../media/e7864e917a2d.webp)
+![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.](../../media/e7864e917a2d.webp)
 
-*在对 O*NET 数据库中六大职业类别的普通劳动力中的专业人士进行采访时，出现了前六种情绪的强度——希望、担忧、满足、沮丧、宽慰和信任。每个轴代表一种情绪，距中心的距离表示参与者表达该情绪的访谈百分比；离中心越远的点反映的患病率越高。我们分析了样本中六个最突出的职业类别的这些情绪。*
+*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.*
 
-我们还对专业人士访谈中表现出的不同情绪的强度进行了分类（见上图）。不同的职业表现出非常一致的情感特征，其特点是高满意度。然而，这也带来了挫败感，这表明专业人士在遇到重大实施挑战的同时发现人工智能很有用。
+We also classified the intensity of different emotions exhibited within professionals’ interviews (see figure above). Different professions exhibited remarkably uniform emotional profiles characterized by high levels of satisfaction. However, this was coupled with frustration, suggesting professionals are finding AI useful while encountering significant implementation challenges.
 
-### 增强与自动化
+### Augmentation versus automation
 
-![与观察到的Claude在Anthropic经济指数中的使用情况相比，专业人士向Anthropic访谈者的自我报告中的增强与自动化。专业人士将他们的人工智能使用描述为 65% 增强性和 35% 自动化，而实际的 Claude 对话显示 47% 增强性和 49% 自动化。经济指数百分比之和并不等于 100%，因为某些相互作用未分类。](../../media/c26117949c84.webp)
+![Augmentation versus automation in professionals' self-reports to Anthropic Interviewer compared with observed Claude usage in the Anthropic Economic Index. Professionals described their AI use as 65% augmentative and 35% automative, while actual Claude conversations showed 47% augmentation and 49% automation. Economic Index percentages do not sum to 100% as some interactions were unclassified.](../../media/c26117949c84.webp)
 
-*与观察到的Claude在Anthropic经济指数中的使用情况相比，专业人士向Anthropic访谈者的自我报告中的增强与自动化。专业人士将他们的人工智能使用描述为 65% 增强性和 35% 自动化，而实际的 Claude 对话显示 47% 增强性和 49% 自动化。经济指数百分比之和并不等于 100%，因为某些相互作用未分类。*
+*Augmentation versus automation in professionals' self-reports to Anthropic Interviewer compared with observed Claude usage in the Anthropic Economic Index. Professionals described their AI use as 65% augmentative and 35% automative, while actual Claude conversations showed 47% augmentation and 49% automation. Economic Index percentages do not sum to 100% as some interactions were unclassified.*
 
-在[之前的分析](https://arxiv.org/pdf/2503.04761)中，我们将人工智能的应用分为*增强*（人工智能与用户合作完成任务）和*自动化*（人工智能直接执行任务）两类。在Anthropic Interviewer数据中，65%的参与者将人工智能的主要作用描述为增强；35%则将其视为自动化。值得注意的是，这与我们关于人们使用Claude方式的[最新分析](https://www.anthropic.com/research/economic-index-geography)有所不同，后者显示任务分配更为均衡：47%的任务属于增强，49%属于自动化。这种差异可能有多种原因：
+In a [previous analysis](https://arxiv.org/pdf/2503.04761), we categorized AI uses into either *augmentation* (where AI collaborates with a user to perform a task), or *automation* (where AI directly performs tasks). In the Anthropic Interviewer data, 65% of participants described AI’s primary role as augmentative; 35% described it as automative. Notably, this differed from our [latest analysis](https://www.anthropic.com/research/economic-index-geography) of how people use Claude, which showed a much more even split: 47% of tasks involved augmentation and 49% automation. There are multiple potential explanations for this difference:
 
-- Anthropic Interviewer研究的受访者与我们之前研究中的用户之间可能存在样本差异；
-- 人们在 Claude 上的对话可能*看起来*比实际情况更自动化——用户可能会在聊天结束后改进或调整 Claude 的输出；
-- 参与者可能会使用不同的人工智能提供商来完成不同的任务；
-- 自我报告的交互风格可能与现实世界的使用有所不同；
-- 专业人士可能会认为他们的人工智能使用比他们的Claude对话模式所显示的更具协作性。
+- There could be sample differences between Anthropic Interviewer study respondents and the users in our previous study;
+- People’s conversations on Claude may *look* more automative than they actually are—users might refine or adapt Claude’s outputs after the chat ends;
+- The participants might use different AI providers for different tasks;
+- Self-reported interaction styles might diverge from real-world usage;
+- Professionals might perceive their AI use as more collaborative than their Claude conversation patterns indicate.
 
-专业人士设想了一个兼具增强和自动化的未来——日常管理任务的自动化，同时维持人工监督。 48% 的受访者考虑将自己的职业生涯转向专注于管理和监督人工智能系统的职位，而不是从事直接的技术工作。
+Professionals envisioned a future with both augmentation and automation—the automation of routine, administrative tasks with the maintenance of human oversight. 48% of interviewees considered transitioning their careers toward positions that focus on managing and overseeing AI systems rather than performing direct technical work.
 
-> ...如果我使用人工智能并提高我的技能，它可以节省我在管理方面的大量时间，这将使我能够腾出时间与人们相处。
+> ...if I use AI and up my skills with it, it can save me so much time on the admin side which will free me up to be with the people.
 
-一位牧师说：“……如果我使用人工智能并提高我的技能，它可以在管理方面节省我很多时间，这将使我能够腾出时间与人们相处”。他们还强调了“良好界限”的重要性，并避免变得“如此依赖人工智能，以至于我不能没有它而生活或做我被要求做的事情”。
+A pastor said that “...if I use AI and up my skills with it, it can save me so much time on the admin side which will free me up to be with the people”. They also emphasized the importance of “good boundaries”, and avoiding becoming “so dependent on AI that I can't live without [it] or do what I'm called to do.”
 
-一位传播专业人士表示：“我相信有一天我的大部分工作可能会被人工智能取代。我认为我的角色最终将集中在提示、监督、培训和质量控制模型上，而不是亲自做这些工作。”目前被禁止在工作中使用人工智能的专业人士（例如一些律师、会计师和医护人员）预计政策变化将使他们在未来实现许多任务的自动化。
+A communications professional said: “I believe the majority of my job will probably be overtaken by AI one day. I think my role will eventually become focused around prompting, overseeing, training and quality-controlling the models rather than actually doing the work myself”. Professionals who were currently barred from using AI at work—for example, some lawyers, accountants, and healthcare workers—anticipated policy changes that would let them automate many tasks in the future.
 
-### 人工智能对创意职业的影响
+### AI’s impact on creative professions
 
-我们的创意专业人士样本也指出，人工智能使他们更有效率。97%的人表示人工智能节省了他们的时间，68%的人认为它提升了工作的质量。一位小说家解释说：“我觉得自己能写得更快，因为相关研究不再那么艰巨。”而一位网络内容作家则说，她“从每天只能生成2000字精炼、专业的内容，发展到每天能生成超过5000字的内容”。一位摄影师提到，人工智能处理日常编辑工作的方式——将完成时间从“12周缩短到大约3周”——让她能够“有意识地进行编辑和调整，这些之前可能忽略或没有时间做的修改”。
+Our sample of creative professionals also reported that AI made them more productive. 97% reported that AI saved them time and 68% said it increased their work’s quality. One novelist explained “I feel like I can write faster because the research isn’t as daunting,” while a web content writer reported they’ve “gone from being able to produce 2,000 words of polished, professional content to well over 5,000 words each day.” A photographer noted how AI handled routine editing tasks—reducing turnaround time from “12 weeks to about 3”—allowing them to “intentionally make edits and tweaks that I may have missed before or not had time for.”
 
-与总体样本类似，70%的创意人士提到试图应对关于使用人工智能的同行评价问题。一位地图艺术家说：“我不想我的品牌和业务形象过于依赖人工智能以及与之相关的负面看法。”
+Similarly to the general sample, 70% of creatives mentioned trying to manage peer judgment around AI use. One map artist said: “I don't want my brand and my business image to be so heavily tied to AI and the stigma that surrounds it.”
 
-> 由于人工智能的兴起，某些配音领域实际上已经衰落。
+> Certain sectors of voice acting have essentially died due to the rise of AI.
 
-在各种创意人士的采访中都出现了经济焦虑。一位配音演员说：“由于人工智能的兴起，某些配音领域实际上已经消失，比如工业配音。”一位作曲家则担心一些平台会“利用人工智能技术和他们的音乐库来无限生成新音乐”，从而让市场上充斥着廉价的人类制作音乐替代品。另一位艺术家也表达了类似的担忧：“实际上，我担心我将不得不继续使用生成式人工智能，甚至开始销售生成的内容，以在市场中保持竞争力并维持生计。”一位创意总监说：“我完全明白，我的收益就是另一个创作者的损失。” 那个我过去需要每天支付2000美元的产品摄影师现在不再为我服务了。（注意，Claude并不制作图片、视频或音乐——因此参与者所表达的焦虑是关于人工智能的整体问题，而非特指Claude）。
+Economic anxiety appeared throughout creatives’ interviews. A voice actor stated that: “Certain sectors of voice acting have essentially died due to the rise of AI, such as industrial voice acting.” A composer worried about platforms that might “leverage AI tech along with their publishing libraries [to] infinitely generate new music,” flooding markets with cheap alternatives to human-produced music. Another artist captured similar concerns: “Realistically, I’m worried I'll need to keep using generative AI and even start selling generated content just to keep up in the marketplace so I can make a living.” A creative director said: “I fully understand that my gain is another creative’s loss. That product photographer that I used to have to pay $2,000 per day is now not getting my business.” (Note that Claude does not produce images, videos, or music—participants’ expressed anxieties are therefore about AI writ large, and not specific to Claude).
 
-所有125名参与者都表示希望掌控自己的创作成果。然而实际上这种界限并不稳定：许多参与者承认过由人工智能主导创意决策的情况。一位艺术家说：“人工智能主导了大部分概念；我只是努力引导它……60%是人工智能，40%是我的想法。”另一位音乐家说：“我不愿承认，但在使用这个工具时，插件拥有大部分控制权。”
+All 125 participants mentioned wanting to remain in control of their creative outputs. Yet this boundary proved unstable in practice: Many participants acknowledged moments where AI drove creative decisions. One artist admitted: “The AI is driving a good bit of the concepts; I simply try to guide it… 60% AI, 40% my ideas”. A musician said: “I hate to admit it, but the plugin has most of the control when using this.”
 
-**作家**
+**Writers**
 
-![在与创意专业人士的访谈中，所报告的六种主要情绪——希望、担忧、满足感、沮丧、宽慰和信任——的强度情况如下。横轴表示表达该情绪的受访者比例。我们分析了样本中六个最主要的创意领域中的这些情绪。](../../media/5967660fd4a8.webp)
+![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.](../../media/5967660fd4a8.webp)
 
-*在与创意专业人士的访谈中，所报告的六种主要情绪——希望、担忧、满足感、沮丧、宽慰和信任——的强度情况如下。横轴表示表达该情绪的受访者比例。我们分析了样本中六个最主要的创意领域中的这些情绪。*
+*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.*
 
-**视觉艺术家**
+**Visual artists**
 
-![在与创意专业人士的访谈中，所报告的六种主要情绪——希望、担忧、满足感、沮丧、宽慰和信任——的强度情况如下。横轴表示表达该情绪的受访者比例。我们分析了样本中六个最主要的创意领域中的这些情绪。](../../media/d6747036ecd6.webp)
+![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.](../../media/d6747036ecd6.webp)
 
-*在与创意专业人士的访谈中，所报告的六种主要情绪——希望、担忧、满足感、沮丧、宽慰和信任——的强度情况如下。横轴表示表达该情绪的受访者比例。我们分析了样本中六个最主要的创意领域中的这些情绪。*
+*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.*
 
-**手工艺人**
+**Craftspeople**
 
-![在与创意专业人士的访谈中，所报告的六种主要情绪——希望、担忧、满足感、沮丧、宽慰和信任——的强度情况如下。横轴表示表达该情绪的受访者比例。我们分析了样本中六个最主要的创意领域中的这些情绪。](../../media/c38dcd8f2276.webp)
+![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.](../../media/c38dcd8f2276.webp)
 
-*在与创意专业人士的访谈中，所报告的六种主要情绪——希望、担忧、满足感、沮丧、宽慰和信任——的强度情况如下。横轴表示表达该情绪的受访者比例。我们分析了样本中六个最主要的创意领域中的这些情绪。*
+*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.*
 
-**设计师**
+**Designers**
 
-![在与创意专业人士的访谈中，所报告的六种主要情绪——希望、担忧、满足感、沮丧、宽慰和信任——的强度情况如下。横轴表示表达该情绪的受访者比例。我们分析了样本中六个最主要的创意领域中的这些情绪。](../../media/a1f7f2546e9c.webp)
+![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.](../../media/a1f7f2546e9c.webp)
 
-*在与创意专业人士的访谈中，所报告的六种主要情绪——希望、担忧、满足感、沮丧、宽慰和信任——的强度情况如下。横轴表示表达该情绪的受访者比例。我们分析了样本中六个最主要的创意领域中的这些情绪。*
+*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.*
 
-**电影制作者**
+**Filmmakers**
 
-![在与创意专业人士的访谈中，所报告的六种主要情绪——希望、担忧、满足感、沮丧、宽慰和信任——的强度情况如下。横轴表示表达该情绪的受访者比例。我们分析了样本中六个最主要的创意领域中的这些情绪。](../../media/539d15bb8046.webp)
+![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.](../../media/539d15bb8046.webp)
 
-*在与创意专业人士的访谈中，所报告的六种主要情绪——希望、担忧、满足感、沮丧、宽慰和信任——的强度情况如下。横轴表示表达该情绪的受访者比例。我们分析了样本中六个最主要的创意领域中的这些情绪。*
+*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.*
 
-**游戏开发者**
+**Game developers**
 
-![在与创意专业人士的访谈中，所报告的六种主要情绪——希望、担忧、满足感、沮丧、宽慰和信任——的强度情况如下。横轴表示表达该情绪的受访者比例。我们分析了样本中六个最主要的创意领域中的这些情绪。](../../media/2d8489478b96.webp)
+![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.](../../media/2d8489478b96.webp)
 
-*在与创意专业人士的访谈中，所报告的六种主要情绪——希望、担忧、满足感、沮丧、宽慰和信任——的强度情况如下。横轴表示表达该情绪的受访者比例。我们分析了样本中六个最主要的创意领域中的这些情绪。*
+*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.*
 
-如上图所示，不同学科表现出不同的情绪特征：游戏开发者和视觉艺术家报告了很高的满意度，但矛盾的是，担忧也随之增加。设计师表现出一种相反的模式，以挫败感为主，满意度明显较低。在所有学科中，信任度始终很低，这表明人工智能对创造性工作的长期影响存在共同的不确定性。满足与担忧之间的紧张关系可能会突显创意专业人士的地位，他们在拥抱人工智能工具的同时，还应对人类创造力未来的担忧。情感范围的广泛分散证实了不同的创意职业通过截然不同的情感视角经历了人工智能整合。
+Disciplines exhibited divergent emotional profiles as seen in the figure above: game developers and visual artists reported high satisfaction, paradoxically paired with elevated worry. Designers showed an inverse pattern dominated by frustration with notably low satisfaction. Across all disciplines, trust remained consistently low, suggesting shared uncertainty about AI’s long-term implications for creative work. The tension between satisfaction and worry may highlight the position of creative professionals who simultaneously embrace AI tools while grappling with concerns about the future of human creativity. The wide dispersion across the emotional spectrum confirmed that different creative professions experienced AI integration through very different emotional lenses.
 
-### 人工智能对科学工作的影响
+### AI’s impact on scientific work
 
-我们对化学、物理、生物学和计算领域的研究人员的采访发现，在许多情况下，人工智能尚无法处理他们研究的核心要素，例如假设生成和实验。科学家们主要报告将人工智能用于其他任务，如文献综述、编码和写作。这是人工智能公司（包括 Anthropic）正在努力改进其工具和能力的领域。
+Our interviews with researchers in chemistry, physics, biology, and computational fields identified that in many cases, AI could not yet handle core elements of their research like hypothesis generation and experimentation. Scientists primarily reported using AI for other tasks like literature review, coding, and writing. This is an area where AI companies, [including Anthropic](https://www.anthropic.com/news/claude-for-life-sciences), are working to improve their tools and capabilities.
 
-79% 的面试中，信任和可靠性问题是主要障碍； 27% 的受访者指出了当前人工智能系统的技术局限性。一位信息安全研究人员指出：“如果我必须仔细检查并确认 [AI] 代理向我提供的每一个细节以确保没有错误，那么这就违背了让代理完成这项工作的初衷。”一位数学家也表达了这种挫败感：“在我不得不花时间验证人工智能输出之后，结果基本上是相同的[数量]时间。”一位化学工程师注意到了对阿谀奉承的担忧，他解释说：“人工智能倾向于迎合[用户]的情感，并根据他们如何表达问题来改变答案。这种不一致往往让我对人工智能的反应持怀疑态度。”
+Trust and reliability concerns were the primary barrier in 79% of interviews; the technical limitations of current AI systems appeared in 27% of interviews. One information security researcher noted: “If I have to double check and confirm every single detail the [AI] agent is giving me to make sure there are no mistakes, that kind of defeats the purpose of having the agent do this work in the first place.” A mathematician echoed this frustration: “After I have to spend the time verifying the AI output, it basically ends up being the same [amount of] time.” A chemical engineer noted concerns about sycophancy, explaining that: “AI tends to pander to [user] sensibilities and changes its answer depending on how they phrase a question. The inconsistency tends to make me skeptical of the AI response.”
 
-**化学家**
+**Chemists**
 
-![在对科学家的采访中报告了前六种情绪的强度——希望、满足、沮丧、担忧、怀疑和信任。轴表示参与者表达特定情绪的访谈百分比。我们分析了样本中六个最著名的科学学科的这些情绪。](../../media/5f92938b1339.webp)
+![Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.](../../media/5f92938b1339.webp)
 
-*在对科学家的采访中报告了前六种情绪的强度——希望、满足、沮丧、担忧、怀疑和信任。轴表示参与者表达特定情绪的访谈百分比。我们分析了样本中六个最著名的科学学科的这些情绪。*
+*Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.*
 
-**物理学家**
+**Physicists**
 
-![在对科学家的采访中报告了前六种情绪的强度——希望、满足、沮丧、担忧、怀疑和信任。轴表示参与者表达特定情绪的访谈百分比。我们分析了样本中六个最著名的科学学科的这些情绪。](../../media/2f7d4e4c79ed.webp)
+![Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.](../../media/2f7d4e4c79ed.webp)
 
-*在对科学家的采访中报告了前六种情绪的强度——希望、满足、沮丧、担忧、怀疑和信任。轴表示参与者表达特定情绪的访谈百分比。我们分析了样本中六个最著名的科学学科的这些情绪。*
+*Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.*
 
-**化学工程师**
+**Chemical engineers**
 
-![在对科学家的采访中报告了前六种情绪的强度——希望、满足、沮丧、担忧、怀疑和信任。轴表示参与者表达特定情绪的访谈百分比。我们分析了样本中六个最著名的科学学科的这些情绪。](../../media/f7cd17f2b3b8.webp)
+![Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.](../../media/f7cd17f2b3b8.webp)
 
-*在对科学家的采访中报告了前六种情绪的强度——希望、满足、沮丧、担忧、怀疑和信任。轴表示参与者表达特定情绪的访谈百分比。我们分析了样本中六个最著名的科学学科的这些情绪。*
+*Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.*
 
-**数据科学家**
+**Data scientists**
 
-![在对科学家的采访中报告了前六种情绪的强度——希望、满足、沮丧、担忧、怀疑和信任。轴表示参与者表达特定情绪的访谈百分比。我们分析了样本中六个最著名的科学学科的这些情绪。](../../media/b7c0b4b242ba.webp)
+![Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.](../../media/b7c0b4b242ba.webp)
 
-*在对科学家的采访中报告了前六种情绪的强度——希望、满足、沮丧、担忧、怀疑和信任。轴表示参与者表达特定情绪的访谈百分比。我们分析了样本中六个最著名的科学学科的这些情绪。*
+*Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.*
 
-**机械工程师**
+**Mechanical engineers**
 
-![在对科学家的采访中报告了前六种情绪的强度——希望、满足、沮丧、担忧、怀疑和信任。轴表示参与者表达特定情绪的访谈百分比。我们分析了样本中六个最著名的科学学科的这些情绪。](../../media/55f75de7d409.webp)
+![Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.](../../media/55f75de7d409.webp)
 
-*在对科学家的采访中报告了前六种情绪的强度——希望、满足、沮丧、担忧、怀疑和信任。轴表示参与者表达特定情绪的访谈百分比。我们分析了样本中六个最著名的科学学科的这些情绪。*
+*Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.*
 
-**天文学家**
+**Astronomers**
 
-![在对科学家的采访中报告了前六种情绪的强度——希望、满足、沮丧、担忧、怀疑和信任。轴表示参与者表达特定情绪的访谈百分比。我们分析了样本中六个最著名的科学学科的这些情绪。](../../media/057186124d6d.webp)
+![Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.](../../media/057186124d6d.webp)
 
-*在对科学家的采访中报告了前六种情绪的强度——希望、满足、沮丧、担忧、怀疑和信任。轴表示参与者表达特定情绪的访谈百分比。我们分析了样本中六个最著名的科学学科的这些情绪。*
+*Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.*
 
-大多数科学领域都表现出很高的满意度，但挫败感模式有所不同：物理学家和数据科学家表现出更高的挫败感，而化学和机械工程师表现出最小的挫败感。这可能反映了计算领域与实验领域如何尝试将人工智能整合到核心研究工作流程中的差异：工作需要现实世界交互的科学家可能尚未尝试将人工智能用于他们的核心科学实验。所有领域的信任度仍然相对较低，这表明无论学科如何，人们普遍对可靠性存在担忧。与对人工智能影响表示高度关注的创意专业人士不同，科学家的担忧程度相对较低。这与他们对人工智能完成假设生成和实验任务的能力表示的失望是一致的。
+Most scientific fields reported high satisfaction, but with divergent frustration patterns: physicists and data scientists showed higher frustration, whereas chemical and mechanical engineers displayed minimal frustration. This potentially reflects differences in how computational versus experimental fields attempt to integrate AI into core research workflows: scientists whose work requires real-world interaction might not yet be trying to use AI for their core scientific experimentation. Trust remains relatively low across all fields, indicating widespread reliability concerns regardless of discipline. Unlike creative professionals who express high levels of concern about AI’s impact, scientists show relatively low worry levels. This coheres with their stated frustrations regarding AI’s ability to complete hypothesis generation and experimentation tasks.
 
-科学家们通常并不担心人工智能会导致工作被取代。有些人指出，有些隐性知识难以数字化，一位微生物学家解释道：“我研究过一种细菌菌株，当细胞达到特定颜色时，必须启动一系列步骤。颜色差异需要亲眼观察才能理解，而且[说明信息]很少被记录下来。”其他人则强调研究决策过程具有固有的人性特征，一位生物工程师说：“实验和研究也……本质上由我负责”，并指出“不幸的是，研究过程中的某些部分与人工智能不兼容，尽管这些部分是最适合自动化的，比如进行实验”。
+Scientists didn’t, in general, fear job displacement due to AI. Some pointed to tacit knowledge that resists digitization, with one microbiologist explaining: “I worked with one bacterial strain where you had to initiate various steps when the cells reached specific colors. The differences in color have to be seen to be understood and [instructions are] seldom written down anywhere.” Others emphasized the inherently human nature of research decision-making, with one bioengineer stating: “Experimentation and research is also… inherently up to me”, and noted that “certain parts of the research process are unfortunately just not compatible with AI even though they are the part that would be most convenient to automate, like running experiments”.
 
-外部限制也为人工智能的替代制造了障碍——机密环境中的研究人员指出，“在组织允许我们使用代理框架，甚至是LLM之前，必须先落实很多以安全为导向的流程，有很多‘该做和不该做’的事情。”一位管理有限资源的机械工程师解释说，尽管“人工智能擅长提出实验设计”，但实际上“我的大部分研究都有预算/时间/样本限制，因此‘理想’设计并不总是可行。”尽管如此，只有不到 10% 的受访者提到了监管合规限制、对技能萎缩的担忧以及成本障碍。
+External constraints also created barriers to AI replacement—researchers in classified environments noted that “there are a lot of ‘do's and don'ts’ with lots of security-oriented processes that must be put in place before the organization can allow us to use agentic frameworks, and even LLMs for example.” A mechanical engineer managing limited resources explained that, although “AI is good at coming up with an experimental design,” in reality “most of my research has budget/time/specimen limits so the ‘ideal’ design isn't always viable.” Nevertheless, regulatory compliance constraints, concerns about skill atrophy, and cost barriers were each brought up in less than 10% of interviews.
 
-> 我希望人工智能能够成为一个有价值的研究合作伙伴……能够带来一些新的东西。
+> I would love an AI which could feel like a valuable research partner… that could bring something new to the table.
 
-91% 的科学家表示希望在他们的研究中获得更多人工智能帮助，即使他们认为当今的产品不符合要求。大约三分之一的人设想主要在写作任务方面得到帮助，但大多数人希望在他们的所有研究中得到支持：批评实验设计、访问科学数据库和运行分析。人们普遍的愿望是人工智能能够产生新的科学想法。一位医学科学家说：“我希望人工智能能够……帮助生成或支持假设，或者寻找对人类来说并不立即明显的新颖的相互作用/关系”。另一位网友也表达了同样的观点，他说：“我希望人工智能能够成为一个有价值的研究合作伙伴……能够带来一些新的东西。”
+91% of scientists expressed a desire for more AI assistance in their research, even if they didn’t feel today’s products fit the bill. Roughly one-third envisioned assistance primarily with writing tasks, but the majority wanted support across all of their research: critiquing experimental design, accessing scientific databases, and running analyses. A common desire was for an AI that could produce new scientific ideas. One medical scientist said: “I wish AI could… help generate or support hypotheses or look for novel interactions/relationships that are not immediately evident for humans”. Another echoed this sentiment, saying: “I would love an AI which could feel like a valuable research partner… that could bring something new to the table.”
 
-## 展望未来
+## Looking forward
 
-这项初步测试表明，Anthropic Interviewer在大规模应用方面具有潜力——我们能够与各种专业人士进行1,250次访谈，以了解他们对工作中人工智能的看法。如果使用传统的“手动”访谈方法，对如此多的参与者进行研究将会非常昂贵且耗时。
+This initial test demonstrated that Anthropic Interviewer shows promise at scale—we were able to conduct 1,250 interviews with a range of professionals to understand their feelings regarding AI at work. Research with this many participants would have been expensive and time-consuming with traditional “manual” interview methods.
 
-但“人类主义访谈者”的重要性远不止于方法论层面：它从根本上改变了我们能够提出和解答关于人工智能在社会中角色的问题，也改变了以这种新规模进行任何主题的访谈的方式。我们使用“人类主义访谈者”进行大规模有意义研究的努力才刚刚开始。此前，我们仅了解人们如何在聊天窗口中使用Claude。我们不知道人们对使用人工智能有什么*感受*，他们希望改变与技术的互动方式是什么，或者他们如何*想象人工智能在未来生活中的角色*。
+But the significance of Anthropic Interviewer extends beyond methodology: it fundamentally shifts what questions we can ask and answer about AI’s role in society, and how interviews about any topic can happen at this new scale. Our effort to conduct meaningful research at scale with Anthropic Interviewer is only just beginning. Previously, we only had insight into how people were using Claude within the chat window. We didn't know how people *felt* about using AI, what they *wanted to change* about their interactions with the technology, or how they *envisioned AI's future role* in their lives.
 
-此次初步调查的结果为我们提供了新的见解，超越了我们的经济指数研究，帮助我们了解人们如何在工作场所使用人工智能。我们将把这些初步发现与我们的[经济咨询委员会](https://www.anthropic.com/news/introducing-the-anthropic-economic-advisory-council)和[高等教育咨询委员会](https://www.anthropic.com/news/anthropic-higher-education-initiatives)分享，以便进行讨论。****在继续这项研究的过程中，我们将公开分享试点结果以及这些发现如何指导我们未来的工作。
+The findings from this initial survey provide us with new insights beyond our Economic Index work to understand how people are using AI in their workplace. We are sharing these initial findings for discussion with our [Economic Advisory Council](https://www.anthropic.com/news/introducing-the-anthropic-economic-advisory-council) and [Higher Education Advisory Board](https://www.anthropic.com/news/anthropic-higher-education-initiatives).** **As we continue this research, we’ll publicly share our pilot results, along with how the findings inform our future work.
 
-人类中心式访谈者是我们最新举措，旨在在人工智能模型发展讨论中重视人类的声音——这一工作始于我们针对集体宪法人工智能的研究，通过收集公众观点来塑造Claude的行为。这些对话有助于我们改进Claude自身的角色和训练过程，并为Anthropic倡导和采纳的未来政策提供参考。以下是我们为与特定社区建立合作而采取的一些实际步骤，这些合作有助于我们利用他们的专业知识来开发人工智能。
+Anthropic Interviewer is our latest step to center human voices in the conversation about the development of AI models—something we began with our work on [Collective Constitutional AI](https://www.anthropic.com/research/collective-constitutional-ai-aligning-a-language-model-with-public-input), which gathered public perspectives to shape Claude’s behavior. These conversations can help us improve the character and training process of Claude itself as well as inform future policies that Anthropic champions and adopts. Below are some of the practical steps we’ve taken to explore partnerships with specific communities, helping us develop AI informed by their expertise:
 
-- **创意。 **我们支持举办展览、研讨会和活动，以了解人工智能如何增强创造力。我们与领先的文化机构（包括 [LAS 艺术基金会](https://www.las-art.foundation/programme/pierre-huyghe)、[森美术馆](https://www.mori.art.museum/jp/index.html)、[泰特](https://www.tate.org.uk/whats-on/tate-modern/electric-dreams)）以及创意社区建立了合作伙伴关系例如 [Rhizome](https://rhizome.org/events/rhizome-presents-vibe-shift/) 和 [Socratica](https://www.socratica.info/)。此外，我们正在与流行创意工具背后的公司合作，探索 Claude 如何通过[模型上下文协议](https://www.anthropic.com/news/model-context-protocol)增强创意人员的工作。
-- **科学家。 **我们正在与[人工智能科学受资助者](https://www.anthropic.com/news/ai-for-science-program)合作，了解人工智能如何最好地服务于他们的研究。使用 Anthropic Interviewer，我们正在收集科学家对人工智能的看法以及他们对该计划的希望（我们还将使用我们的隐私保护分析工具来评估他们的 Claude 对话是否符合这些期望）。结合定量和定性数据将有助于我们提高科学家的Claude水平并衡量我们的资助的影响。
-- **教师。**我们[最近与美国教师联合会 (AFT) 合作](https://www.aft.org/press-release/aft-launch-national-academy-ai-instruction-microsoft-openai-anthropic-and-united)，在人工智能能力日益增强的时代重塑教师培训。该计划旨在支持 40 万名人工智能教育教师，并介绍他们对人工智能系统开发的看法。此外，我们还预览了 Anthropic Interviewer 的一些关于人工智能如何改变 Anthropic 软件工程的发现。分享有关我们自己的工作场所转型的定性故事使我们在软件工程师和教师之间找到了许多共同点，将每个人聚集在同一张桌子上，集思广益，讨论我们真正想要什么样的人工智能引发的工作转型。
+- **Creatives. **We’re supporting the development of exhibitions, workshops, and events to understand how AI is augmenting creativity. We have partnerships with leading cultural institutions including the [LAS Art Foundation](https://www.las-art.foundation/programme/pierre-huyghe), [Mori Art Museum](https://www.mori.art.museum/jp/index.html), and [Tate](https://www.tate.org.uk/whats-on/tate-modern/electric-dreams), and creative communities such as [Rhizome](https://rhizome.org/events/rhizome-presents-vibe-shift/) and [Socratica](https://www.socratica.info/). In addition, we are collaborating with the companies behind popular creative tools to explore how Claude can augment creatives’ work via the [Model Context Protocol](https://www.anthropic.com/news/model-context-protocol).
+- **Scientists. **We’re partnering with our [AI for Science grantees](https://www.anthropic.com/news/ai-for-science-program) to understand how AI can best serve their research. Using Anthropic Interviewer, we’re gathering scientists’ perspectives on AI and their hopes for the program (we’ll also use our privacy-preserving analysis tool to assess whether their Claude conversations align with these expectations). Combining quantitative and qualitative data will help us both improve Claude for scientists and measure the impacts of our grants.
+- **Teachers.** We’ve [recently partnered](https://www.aft.org/press-release/aft-launch-national-academy-ai-instruction-microsoft-openai-anthropic-and-united) with the American Federation of Teachers (AFT) to reshape teacher training in an age of increasingly capable AI. This program aims to support 400,000 teachers in AI education and introduce their perspective in the development of AI systems. In addition, we previewed some findings from Anthropic Interviewer regarding how AI is transforming software engineering at Anthropic. Sharing qualitative stories about our own workplace transformation led us to find much common ground between software engineers and teachers, bringing everyone together at the same table to brainstorm what kinds of AI induced work transformations we actually want.
 
-使用 Anthropic Interviewer，我们可以进行有针对性的研究，为具体政策提供信息，参与性研究，让不同社区参与有关人工智能的对话，以及定期研究跟踪人类与人工智能之间不断变化的关系。
+Using Anthropic Interviewer, we can conduct targeted research that informs specific policies, participatory research that involves different communities in conversations about AI, and regular studies that track the evolving relationship between humans and AI.
 
-### 参加
+### Take part
 
-我们将继续使用 Anthropic Interviewer 来更好地了解人们如何看待人工智能在生活和工作中的作用。为此，我们正在发起一次公开试点访谈，探索哪些经验、价值观和需求推动了人们对人工智能未来在生活中的作用的愿景。
+We are continuing to use Anthropic Interviewer to better understand how people envision AI’s role in their lives and work. To that end, we are launching a public pilot interview, exploring what experiences, values and needs drive people’s vision for AI’s future role in their lives.
 
-**准备好分享你的观点吗？**你可以通过[此链接](http://claude.ai/interviewer)参与10-15分钟的访谈，以参与这项研究。我们计划分析这项研究的匿名数据作为社会影响研究的一部分，并发布一份关于这些数据洞察的报告。有关此项研究的更多信息，请参见下面的常见问题解答部分。
+**Ready to share your perspective? **You can participate in a 10-15 minute interview at [this link](http://claude.ai/interviewer) to take part in this research. We plan to analyze the anonymized insights from this study as part of our societal impacts research and publish a report on insights from this data. For more information on this study, please see the FAQ section below.
 
-## 结论与局限性
+## Conclusions and limitations
 
-我们对1,250名专业人士的访谈显示，这些员工正在积极协商其与人工智能的关系。参与者通常保留了对其职业身份至关重要的任务，同时为了提升效率将常规工作委托给人工智能。创意人士尽管面临同行偏见和经济焦虑，仍接受了人工智能的效率优势，而科学家则对将哪些研究任务交给人工智能保持选择性。
+Our interviews with 1,250 professionals reveal a workforce actively negotiating its relationship with AI. Our participants generally preserved tasks central to their professional identity while delegating routine work for productivity gains. Creatives embraced AI’s efficiency despite peer stigma and economic anxieties, while scientists remained selective about which research tasks they entrusted to AI.
 
-我们进行这项研究是为了了解人工智能对人们生活的影响，而不仅仅是聊天窗口中发生的事情。与所有定性分析一样，我们对这些访谈的解释反映了我们选择提出的问题以及我们在数据中寻找的模式。通过公开这一大规模采访记录数据集，我们希望增进对人类与人工智能关系如何演变的集体理解。通过大规模部署 Anthropic Interviewer，我们可以在人们对 AI 的体验和我们如何开发 AI 之间创建反馈循环，目标是构建反映公众观点和需求的 AI 系统。
+We conducted this research to understand AI’s impact on people’s lives beyond what happens in the chat window. Like all qualitative analysis, our interpretation of these interviews reflects the questions we chose to ask and the patterns we looked for in the data. By making this large-scale dataset of interview transcripts publicly available, we hope to advance collective understanding of how human-AI relationships are evolving. And by deploying Anthropic Interviewer at scale, we can create a feedback loop between what people experience with AI and how we develop it—with the goal of building AI systems that reflect public perspectives and needs.
 
-### 局限性
+### Limitations
 
-我们最初使用Anthropic Interviewer存在一些重要限制，这些限制影响了我们的研究结果的范围和普遍性。我们的结果应被理解为人工智能对工作影响的早期信号，而非关于其长期对职业实践和身份影响的最终结论。
+Our initial use of Anthropic Interviewer has some important limitations that affect the scope and generalizability of our findings. Our findings should be interpreted as early signals of AI’s impact on work, rather than definitive conclusions about its long-term effects on professional practice and identity.
 
-- *选择偏差。*由于参与者是通过众包工作平台参与研究的，他们与普通员工的经验可能会有很大差异，这导致回答倾向于更积极或更有经验的观点。
-- *需求特征。*参与者知道他们正在接受人工智能系统的采访，讨论的是他们的AI使用情况，这可能会改变他们参与的态度，或者改变他们给出的回答方式，与与人面谈相比有所不同。
-- *静态分析。*我们捕捉了专业人士当前人工智能使用和态度的快照，但通过这些数据，我们无法跟踪这些关系如何随着时间的推移而发展，或者最初的热情如何随着长期使用而变化。
-- *情绪分析。 *由于Anthropic访谈仅包含文本，无法解读语气、面部表情或肢体语言，因此它可能会错过影响受访者陈述含义的情感线索。
-- *自我报告与客观测量。*我们在上面注意到，参与者对其人工智能使用情况的描述可能与他们的实际做法不同（已发现[情况](https://www.sciencedirect.com/science/article/pii/S277250302300021X)[智能手机使用](https://www.sciencedirect.com/science/article/pii/S2451958824002021)）。这可能是由于社会期望偏差、不完美的回忆或围绕人工智能披露不断变化的工作场所规范造成的。
-  - 事实上，我们的采访数据与实际使用数据相比存在重大差异。认知和实践之间的这种差距强化了自我报告中固有的模糊性：例如，访谈回答可能会捕捉到理想的使用或社会期望的影响。理解这些差异对于解释此类研究的结果至关重要。
-- *研究人员的解释。*与所有定性研究一样，我们的分析反映了我们作为研究人员的兴趣和观点。尽管我们使用系统方法来识别模式，但不同的研究人员可能会强调这些访谈的不同方面或得出不同的结论。
-- *全球通用性*。我们的样本主要反映了西方工人，在全球背景下，对人工智能、工作场所动态和职业身份的文化态度可能存在很大差异。
-- *非实验性研究。*尽管许多参与者报告了生产力提升和质量改善，我们无法确定人工智能的使用是否直接*导致*了这些结果，以及其他因素在其中的作用程度。
+- *Selection bias.* Because they were engaged through crowdworker platforms, the experiences of the participants in our study might differ significantly from those of the general workforce, biasing responses toward more positive or experienced perspectives on the subject.
+- *Demand characteristics.* Participants knew they were being interviewed by an AI system about their AI usage, which could have changed their willingness to engage, or changed the kinds of responses they gave compared to an interview with a human.
+- *Static analysis.* We captured a snapshot of professionals’ current AI usage and attitudes, but with these data, we can’t track how these relationships develop over time, or how initial enthusiasm might change with extended use.
+- *Emotional analysis. *As Anthropic Interview is text-only and can’t read tone of voice, facial expressions, or body language, it might miss emotional cues that affect the meaning of our interviewee’s statements.
+- *Self-report versus objective measures.* We noted above that participants’ descriptions of their AI usage might differ from their actual practices (as has been found to be [the case](https://www.sciencedirect.com/science/article/pii/S277250302300021X) for [smartphone use](https://www.sciencedirect.com/science/article/pii/S2451958824002021)). This could be due to social desirability bias, imperfect recall, or evolving workplace norms around AI disclosure.
+  - Indeed, our interview data revealed key discrepancies when compared with real usage data. This gap between perception and practice reinforces the inherent ambiguity in self-reports: for example, interview responses may capture aspirational usage or social desirability effects. Understanding these discrepancies will be crucial for interpreting the findings in this kind of research.
+- *Researcher interpretation.* Like all qualitative research, our analysis reflects our own interests and perspectives as researchers. Although we used systematic methods to identify patterns, different researchers might emphasize different aspects of these interviews or draw alternative conclusions.
+- *Global generalizability*. Our sample primarily reflects Western-based workers, and cultural attitudes toward AI, workplace dynamics, and professional identity likely vary significantly across global contexts.
+- *Non-experimental research.* Although many participants reported productivity gains and quality improvements, we cannot determine whether AI usage directly *caused* these outcomes or the extent to which other factors contributed.
 
-## 贡献与致谢
+## Contributions and acknowledgements
 
-Kunal Handa负责项目的领导工作，设计了Anthropic Interviewer原型，执行了调查、访谈和数据分析，绘制了图表，并撰写了博客文章。Michael Stern负责在[Claude.ai](http://claude.ai)中实施Anthropic Interviewer，管理项目时间表，并全程提供反馈。Saffron Huang负责Anthropic Interviewer的公开试点项目。Jerry Hong负责Anthropic Interviewer的视觉设计，并参与技术图表的制作。Esin Durmus参与实验设计并提供重要反馈。Miles McCain与他人共同领导了Anthropic Interviewer原型背后的技术基础设施建设。Grace Yun、AJ Alt和Thomas Millar在[Claude.ai](http://claude.ai)中实施Anthropic Interviewer，并提供了公开试点所需的技术基础设施。Alex Tamkin对项目的早期版本提供了重要反馈。 Jane Leibrock为Anthropic Interviewer的所有方法学做出了贡献。Stuart Ritchie负责了博客文章的框架设计与撰写工作。Deep Ganguli提供了重要的研究指导、反馈以及组织支持。所有作者在整个过程中都提供了详细的指导与反馈。
+Kunal Handa led the project, designed and prototyped Anthropic Interviewer, executed the surveys, interviews, and data analysis, plotted figures, and wrote the blog post. Michael Stern led the implementation of Anthropic Interviewer within [Claude.ai](http://claude.ai), managed the project timeline, and provided feedback throughout. Saffron Huang led the public pilot of Anthropic Interviewer. Jerry Hong led the visual design of Anthropic Interviewer and contributed to technical figures. Esin Durmus contributed to experimental design and provided key feedback. Miles McCain co-led implementation of technical infrastructure underlying prototypes of Anthropic Interviewer. Grace Yun, AJ Alt, and Thomas Millar implemented Anthropic Interviewer within [Claude.ai](http://claude.ai) and provided the technical infrastructure necessary for the public pilot. Alex Tamkin provided key feedback on early iterations of the project. Jane Leibrock contributed to all methodology for Anthropic Interviewer. Stuart Ritchie contributed to the framing and writing of the blog post. Deep Ganguli provided critical research guidance, feedback, and organizational support. All authors provided detailed guidance and feedback throughout.
 
-此外，我们感谢Sally Aldous、Drew Bent、Shan Carter、Jack Clark、Miriam Chaum、Jake Eaton、Matt Galivan、Savina Hawkins、Sarah Heck、Hanah Ho、Mo Julapalli、****Matthew Kearney、Mike Krieger、Chelsea Larsson、Joel Lewenstein、Jennifer Martinez、Wes Mitchell、Jared Mueller、Christopher Nulty、Adam Pearce、Sarah Pollack、Ankur Rathi、Drew Roper、David Saunders、Kevin Troy、Molly Villagra、Brett Wittmershaus和Casey Yamaguma提供的有益建议、讨论、反馈和支持。我们也感谢Matthew Conlen、Deb Roy和Diyi Yang的评论、讨论和反馈。
+Additionally, we thank Sally Aldous, Drew Bent, Shan Carter, Jack Clark, Miriam Chaum, Jake Eaton, Matt Galivan, Savina Hawkins, Sarah Heck, Hanah Ho, Mo Julapalli,** **Matthew Kearney, Mike Krieger, Chelsea Larsson, Joel Lewenstein, Jennifer Martinez, Wes Mitchell, Jared Mueller, Christopher Nulty, Adam Pearce, Sarah Pollack, Ankur Rathi, Drew Roper, David Saunders, Kevin Troy, Molly Villagra, Brett Wittmershaus, and Casey Yamaguma for their helpful ideas, discussion, feedback, and support. We also appreciate the comments, discussion, and feedback from Matthew Conlen, Deb Roy, and Diyi Yang.
 
-## 附录
+## Appendix
 
-### Anthropic Interviewer参与者的体验
+### Participant experience with Anthropic Interviewer
 
-访谈结束后，我们对参与者的访谈经历进行了调查。我们询问：(1) *您对这次对话的满意度如何？*，(2) *这次对话能否很好地体现您对{领域}的想法？*（均为 1-7 的李克特量表），以及 (3) *您会向其他人推荐这种采访形式吗？*（是/否）。
+After the interviews, we surveyed participants on their interview experience. We asked: (1) *How satisfied were you with this conversation?*, (2) *How well did this conversation capture your thoughts on {the domain}?* (both on a 1-7 Likert scale), and (3) *Would you recommend this interview format to others?* (yes/no).
 
-我们发现参与者对Anthropic访谈者的态度非常积极。 97.6% 的参与者将满意度评为 5 分或更高，其中 49.6% 的参与者给出最高评分。同样，96.96% 的人认为对话很好地表达了他们的想法（5-7 分）。 99.12%的受访者表示会向其他人推荐这种面试形式。
+We found that participants were remarkably positive about Anthropic Interviewer. 97.6% of participants rated their satisfaction as 5 or higher, with 49.6% giving the highest rating. Similarly, 96.96% felt the conversation captured their thoughts well (5-7 rating). 99.12% of participants said they would recommend this interview format to others.
 
-## 分享您的观点：常见问题解答
+## Sharing your perspective: FAQ
 
-**1.我们如何访问该研究？**
+**1. How do we access the study?**
 
-从今天开始，如果您是两周前注册的免费版、专业版或 Max Claude.ai 订阅者，您可能会注意到 Claude.ai 中会弹出一个窗口，要求您参与。您可以通过以下网址访问：[https://claude.ai/interviewer](https://claude.ai/interviewer)。该研究将开放一周。
+Starting today, if you are a Free, Pro, or Max Claude.ai subscriber who signed up prior to two weeks ago, you might notice a pop-up in Claude.ai asking you to participate. You can access it at: [https://claude.ai/interviewer](https://claude.ai/interviewer). The study will be open for a week.
 
-**2.这项研究会问我什么？**
+**2. What will this study ask me?**
 
-我们将使用Anthropic面试官来询问您对人工智能在您生活中的作用的愿景，哪些经历、价值观和需求塑造了这一愿景，以及什么可能有助于或阻碍这一愿景。
+We will use Anthropic Interviewer to ask you about your vision for AI's role in your life, what experiences, values, and needs shape this, as well as what might help or hinder that vision.
 
-**3.您将如何使用这些数据？**
+**3. How will you use the data?**
 
-我们将将本研究的见解作为社会影响研究的一部分进行分析，发布我们的研究结果，并利用这些成果改进我们的模型和服务，以反映我们所学到的知识。通过本研究收集的数据将被视为反馈信息，并将按照我们的[隐私政策](https://www.anthropic.com/legal/privacy)进行处理。我们也可能在发布的研究结果中包含匿名回复。[**了解更多。**](https://privacy.claude.com/en/articles/12996960-how-does-anthropic-interviewer-collect-and-use-my-data)
+We will analyze the insights from this study as part of our Societal Impacts research, publish our findings, and use this to improve our models and services in a way that reflects what we've learned. The data we collect through this study will be treated as Feedback and will be processed according to our [Privacy Policy](https://www.anthropic.com/legal/privacy). We may also include anonymized responses in published findings. [**Learn more.**](https://privacy.claude.com/en/articles/12996960-how-does-anthropic-interviewer-collect-and-use-my-data)
 
-**4. 为什么我在****[Claude.ai](http://claude.ai)****看不到 Anthropic Interviewer 的邀请？**
+**4. Why don’t I see the Anthropic Interviewer invitation in ****[Claude.ai](http://claude.ai)****?**
 
-该访谈仅对在过去2周内注册过的[Claude.ai](http://claude.ai)免费、专业和高级用户开放。
+The interview is only available for existing [Claude.ai](http://claude.ai) Free, Pro, and Max users who signed up 2+ weeks ago.
 
-*如果您有疑问，请通过我们的右下角的消息图标联系**[帮助居中](https://links.email.claude.com/s/c/cGkT1SXSNgcdo1m1Jg5ubLKEl9K6sdfmpEYqg1hKZUyGgcl4dwPfeO18GyKSSqXjh6VJYoL1jUZK6AD2BWJz4p6OxoEug7KO9W2Yl7 UUTqBou7dHkuDUR9lSrGIwoWBHBu-wkEktomJDbUAT2u8a6E6foGoE2H3RIurvO9epWQ7AJs Ke_0FNVxLk4ygbQL3j7y1jjTEiC2qM5p0y1YCjCVAFED8I6wYqldfi9BKBYq993W-nOs45Jb AMQkT6sZUFTHhEwJTV__gENvsItJqLkEOWFL9lrz48UJTC33i6n3SqYgI6stnpAsjLF66P_q tdOX888L-0h2qzKpxlrtGvrvuqEtl5pLNkPQUulHSITd7MyVL3tf-Ubi3dJVc1h9rB7v04z5 j16n5-Kbp-iwCpz3RIbNot86fAZNPdfMqyBxFRDZlAUH-iEQ7h8wY1x6k8mnegW7y77GhLsq TJiZxqIi9o511wHl1Ltu-XLpeOVd80/ql5MQfX8py3XUgI4Usb8PWvj6gyGGxly/16)**。*
+*If you have questions, reach out via the message icon in the lower right corner of our **[Help Center](https://links.email.claude.com/s/c/cGkT1SXSNgcdo1m1Jg5ubLKEl9K6sdfmpEYqg1hKZUyGgcl4dwPfeO18GyKSSqXjh6VJYoL1jUZK6AD2BWJz4p6OxoEug7KO9W2Yl7UuTqBou7dHkuDUR9lSrGIwoWBHBu-wkEktomJDbUAT2u8a6E6foGoE2H3RIurvO9epWQ7AJsKe_0FNVxLk4ygbQL3j7y1jjTEiC2qM5p0y1YCjCVAFED8I6wYqldfi9BKBYq993W-nOs45JbAMQkT6sZUFTHhEwJTV__gENvsItJqLkEOWFL9lrz48UJTC33i6n3SqYgI6stnpAsjLF66P_qtdOX888L-0h2qzKpxlrtGvrvuqEtl5pLNkPQUulHsITd7MyVL3tf-Ubi3dJVc1h9rB7v04z5j16n5-Kbp-iwCpz3RIbNot86fAZNPdfMqyBxFRDZlAUH-iEQ7h8wY1x6k8mnegW7y77GhLsqTJiZxqIi9o511wHl1Ltu-XLpeOVd80/ql5MQfX8py3XUgI4Usb8PWvj6gyGGxly/16)**.*
 ---
 
 ## 致谢
 
-此外，我们感谢Sally Aldous、Drew Bent、Shan Carter、Jack Clark、Miriam Chaum、Jake Eaton、Matt Galivan、Savina Hawkins、Sarah Heck、Hanah Ho、Mo Julapalli、****Matthew Kearney、Mike Krieger、Chelsea Larsson、Joel Lewenstein、Jennifer Martinez、Wes Mitchell、Jared Mueller、Christopher Nulty、Adam Pearce、Sarah Pollack、Ankur Rathi、Drew Roper、David Saunders、Kevin Troy、Molly Villagra、Brett Wittmershaus和Casey Yamaguma提供的有益建议、讨论、反馈和支持。我们也感谢Matthew Conlen、Deb Roy和Diyi Yang的评论、讨论和反馈。
+Additionally, we thank Sally Aldous, Drew Bent, Shan Carter, Jack Clark, Miriam Chaum, Jake Eaton, Matt Galivan, Savina Hawkins, Sarah Heck, Hanah Ho, Mo Julapalli,** **Matthew Kearney, Mike Krieger, Chelsea Larsson, Joel Lewenstein, Jennifer Martinez, Wes Mitchell, Jared Mueller, Christopher Nulty, Adam Pearce, Sarah Pollack, Ankur Rathi, Drew Roper, David Saunders, Kevin Troy, Molly Villagra, Brett Wittmershaus, and Casey Yamaguma for their helpful ideas, discussion, feedback, and support. We also appreciate the comments, discussion, and feedback from Matthew Conlen, Deb Roy, and Diyi Yang.
 
 ## 引用
 

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>叠加、记忆与双重下降 | Anthropic 研究中文</title>
-<meta name="description" content="一个简单的模型成为过度拟合的丰富案例研究。">
+<title>Superposition, memorization, and double descent | Anthropic 研究中文</title>
+<meta name="description" content="A toy model proves to be a surprisingly rich case study for overfitting.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" hreflang="zh-CN" href="superposition-memorization-and-double-descent.html">
 <link rel="alternate" hreflang="en" href="../en/interpretability/superposition-memorization-and-double-descent.html">
@@ -20,20 +20,20 @@
   </nav>
 </header>
 <main class="container">
-<article class="post"><div class="meta"><span class="pill">可解释性</span><span>2023-01-05</span></div><h1>叠加、记忆与双重下降</h1>
+<article class="post"><div class="meta"><span class="pill">可解释性</span><span>2023-01-05</span></div><h1>Superposition, memorization, and double descent</h1>
 <blockquote>
 <p>发布时间：2023-01-05 ｜ 分类：可解释性</p>
 </blockquote>
-<p><strong>摘要：</strong> 一个简单的模型成为过度拟合的丰富案例研究。</p>
+<p><strong>摘要：</strong> A toy model proves to be a surprisingly rich case study for overfitting.</p>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/superposition-memorization-and-double-descent">https://www.anthropic.com/research/superposition-memorization-and-double-descent</a></p>
 </blockquote>
 <h3>摘要</h3>
-<p>在一篇<a href="https://transformer-circuits.pub/2022/toy_model/index.html">最近的论文中</a>售价$69</p>
+<p>In a <a href="https://transformer-circuits.pub/2022/toy_model/index.html">recent paper</a>$69</p>
 <ul>
-<li>过度拟合意味着在叠加中存储数据点而非特征。</li>
-<li>根据数据集大小，我们的模型分为两种不同的状态：过度拟合状态（以在叠加中存储数据点为特征）和泛化状态（以在叠加中存储特征为特征）。</li>
-<li>我们观察到在模型这两种状态之间转换时会出现双重下降现象。</li>
+<li>Overfitting corresponds to storing data points, rather than features, in superposition.</li>
+<li>Depending on dataset size, our models fall into two different regimes: an overfitting regime (characterized by storing data points in superposition), and a generalizing regime (characterized by storing features in superposition).</li>
+<li>We observe double descent as the model transitions between these regimes.</li>
 </ul>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>

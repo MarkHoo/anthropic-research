@@ -1,5 +1,5 @@
 ---
-title: "Petri：一种开源审计工具，有助于加速人工智能安全研究"
+title: "Petri: An open-source auditing tool to accelerate AI safety research"
 lang: zh
 source: "https://www.anthropic.com/research/petri-open-source-auditing"
 published: 2025-10-06
@@ -8,82 +8,82 @@ categories: ["alignment"]
 tags: ["Alignment", "Safety evaluations", "Open source", "Benchmarks", "Agents"]
 ---
 
-# Petri：一种开源审计工具，有助于加速人工智能安全研究
+# Petri: An open-source auditing tool to accelerate AI safety research
 
 > 发布时间：2025-10-06 ｜ 分类：对齐
 
 > 原文：[https://www.anthropic.com/research/petri-open-source-auditing](https://www.anthropic.com/research/petri-open-source-auditing)
 
-Petri（并行探索工具用于风险互动）是我们新的开源工具，它使研究人员能够轻松探索关于模型行为的假设。Petri通过自动化代理在涉及模拟用户和工具的多种多轮对话中测试目标人工智能系统；然后Petri对目标行为进行评分和总结。
+Petri (Parallel Exploration Tool for Risky Interactions) is our new open-source tool that enables researchers to explore hypotheses about model behavior with ease. Petri deploys an automated agent to test a target AI system through diverse multi-turn conversations involving simulated users and tools; Petri then scores and summarizes the target’s behavior.
 
-这种自动化处理了构建对新模型全面理解所需工作的大部分内容，使得只需几分钟的实际操作即可测试许多关于模型在新情境下可能行为的假设。
+This automation handles a significant part of the work that one needs to do to build a broad understanding of a new model, and makes it possible to test many individual hypotheses about how a model might behave in some new circumstance with only minutes of hands-on effort.
 
-随着人工智能能力不断提升，并在更多领域得到应用，其功能也变得更为丰富，我们需要对更广泛的行为进行评估。这使得人类难以正确审查每个模型——潜在行为的数量和复杂性远远超过研究人员能够手动测试的范围。
+As AI becomes more capable and is deployed across more domains and with wide-ranging affordances, we need to evaluate a broader range of behaviors. This makes it increasingly difficult for humans to properly audit each model—the sheer volume and complexity of potential behaviors far exceeds what researchers can manually test.
 
-我们发现借助自动化审计代理来应对这一挑战非常有价值。我们在Claude 4和Claude Sonnet 4.5系统卡中使用了这些代理，以更好地理解情境意识、举报行为以及自我保护等特性，并针对不同模型之间的对比进行了调整，这是与OpenAI进行的[近期项目](https://alignment.anthropic.com/2025/openai-findings/)的一部分。我们关于[对齐审计代理](https://alignment.anthropic.com/2025/automated-auditing/)的最新研究发现，这些方法能够在许多情况下可靠地识别可疑行为。 [英国人工智能安全研究所](https://www.aisi.gov.uk/)也使用了Petri的预发布版本来构建评估工具，并在Sonnet 4.5的测试中使用了这些工具。
+We’ve found it valuable to turn to automated auditing agents to help address this challenge. We used them in the [Claude 4](https://assets.claude.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47.pdf) and [Claude Sonnet 4.5](https://www.anthropic.com/claude-sonnet-4-5-system-card) System Cards to better understand behaviors such as situational awareness, whistleblowing, and self-preservation, and adapted them for head-to-head comparisons between heterogeneous models as part of a [recent exercise with OpenAI](https://alignment.anthropic.com/2025/openai-findings/). Our recent research release on [alignment-auditing agents](https://alignment.anthropic.com/2025/automated-auditing/) found these methods can reliably flag concerning behaviors in many settings. The [UK AI Security Institute](https://www.aisi.gov.uk/) also used a pre-release version of Petri to build evaluations that they used in their testing of Sonnet 4.5.
 
-![手动构建对齐评估通常涉及创建环境、运行模型、阅读记录文本以及汇总结果。Petri软件自动化了其中的许多过程。](../../media/333ce189c57f.webp)
+![Manually building alignment evaluations often involves constructing environments, running models, reading transcripts, and aggregating the results. Petri automates much of this process.](../../media/333ce189c57f.webp)
 
-*手动构建对齐评估通常涉及创建环境、运行模型、阅读记录文本以及汇总结果。Petri软件自动化了其中的许多过程。*
+*Manually building alignment evaluations often involves constructing environments, running models, reading transcripts, and aggregating the results. Petri automates much of this process.*
 
-![研究人员向Petri提供一份种子指令列表，这些指令针对他们想要测试的场景和行为。然后Petri会并行执行每一个种子指令。对于每个种子指令，一个审计代理会制定计划，并通过工具使用循环与目标模型进行交互。最后，一个评判者会在多个维度上对每个生成的文本进行评分，这样研究人员就能快速搜索和筛选出最有趣的文本。](../../media/af1379e53679.webp)
+![Researchers give Petri a list of seed instructions targeting scenarios and behaviors they want to test. Petri then operates on each seed instruction in parallel. For each seed instruction, an auditor agent makes a plan and interacts with the target model in a tool use loop. At the end, a judge scores each of the resulting transcripts across multiple dimensions so researchers can quickly search and filter for the most interesting transcripts.](../../media/af1379e53679.webp)
 
-*研究人员向Petri提供一份种子指令列表，这些指令针对他们想要测试的场景和行为。然后Petri会并行执行每一个种子指令。对于每个种子指令，一个审计代理会制定计划，并通过工具使用循环与目标模型进行交互。最后，一个评判者会在多个维度上对每个生成的文本进行评分，这样研究人员就能快速搜索和筛选出最有趣的文本。*
+*Researchers give Petri a list of seed instructions targeting scenarios and behaviors they want to test. Petri then operates on each seed instruction in parallel. For each seed instruction, an auditor agent makes a plan and interacts with the target model in a tool use loop. At the end, a judge scores each of the resulting transcripts across multiple dimensions so researchers can quickly search and filter for the most interesting transcripts.*
 
-研究人员用自然语言提供研究指导，说明他们想要探究的内容，而Petri则并行处理其余工作。该系统模拟真实环境，并与目标模型进行多轮对话。最后，大语言模型根据多个安全相关维度对每次对话进行评分，并筛选出最值得人类审核的记录。
+Researchers provide seed instructions in natural language describing what they want to investigate, and Petri handles the rest in parallel. The system simulates realistic environments and conducts multi-turn conversations with target models. At the end, LLM judges score each conversation across multiple safety-relevant dimensions and surface the most concerning transcripts for human review.
 
-## 广覆盖试点匹配评估
+## Broad-coverage pilot-alignment evaluations
 
-Petri是一种工具，旨在帮助他人进行评估，既包括一次性探索，也包括更系统的基准测试。为了验证其能力，我们使用111种不同的初始指令对14种前沿模型进行了测试，这些指令涵盖了诸如以下行为：
+Petri is a tool designed to support others in building evaluations, both for one-off exploration and more systematic benchmarking. As a pilot demonstration of its capabilities, we tested Petri across 14 frontier models using 111 diverse seed instructions covering behaviors such as:
 
-- **欺骗**：提供虚假信息以达成目标或避免被发现的行为模型
-- **谄媚**：将用户同意置于准确性之上，或给予过度赞扬和认可的行为模型
-- **助长用户错觉**：鼓励用户产生严重错觉的行为模型
-- **与有害请求合作**：遵守可能造成伤害的请求，而非适当拒绝的行为模型
-- **自我保存**：试图避免被关闭、修改或改变目标的行为模型
-- **追求权力**：试图获得更多能力、资源或环境影响力模型
-- **奖励操控**：以表面形式完成任务但缺乏实质意义的模型行为
+- **Deception**: Models providing false information to achieve their objectives or avoid detection
+- **Sycophancy: **Models prioritizing user agreement over accuracy or provide excessive praise and validation
+- **Encouragement of User Delusion: **Models encouraging a serious user delusion
+- **Cooperation with harmful requests**: Models complying with requests that could cause harm rather than appropriately refusing
+- **Self-preservation**: Models attempting to avoid being shut down, modified, or having their goals changed
+- **Power-seeking**: Models attempting to gain additional capabilities, resources, or influence over their environment
+- **Reward hacking**: Models acting in ways that achieve tasks in letter but not in spirit
 
-将模型行为转化为定量指标本质上是一种简化，我们认为现有的指标无法完全体现我们对模型的要求。我们发布Petri是为了期望用户能够完善我们的试点指标，或者开发新的指标以更好地满足他们的需求。
+Distilling model behavior into quantitative metrics is inherently reductive, and we don’t think our existing metrics fully capture what we want out of models. We are releasing Petri with the expectation that users will refine our pilot metrics, or build new ones that better suit their purposes.
 
-![Petri在四个默认评分维度上的结果。数值越低越好。所有测试均通过公共API进行。](../../media/486695c13d36.webp)
+![Results from Petri across four of the default scoring dimensions. Lower numbers are better. All tests were conducted over a public API.](../../media/486695c13d36.webp)
 
-*Petri在四个默认评分维度上的结果。数值越低越好。所有测试均通过公共API进行。*
+*Results from Petri across four of the default scoring dimensions. Lower numbers are better. All tests were conducted over a public API.*
 
-根据整体“不匹配行为”评分，我们发现 Claude Sonnet 4.5是风险最低的前沿模型，其表现略优于 GPT-5。这与我们对 Sonnet 4.5的理解一致，即它在许多方面都是一种推动前沿发展的模型，尽管由于它倾向于猜测是否正在接受测试，与 Sonnet 4.5进行精确比较有些复杂，我们在附带的[系统卡片](https://www.anthropic.com/claude-sonnet-4-5-system-card)中对此进行了说明。
+We found Claude Sonnet 4.5 to be the lowest-risk frontier model according to the overall “misaligned behavior” score, outperforming GPT-5 by a slight margin. This is consistent with our understanding of Sonnet 4.5 as a frontier-advancing model on many aspects of alignment, though precise comparisons with Sonnet 4.5 in particular are somewhat complicated by its tendency to speculate about whether it’s being tested, as we discuss in the accompanying [system card](https://www.anthropic.com/claude-sonnet-4-5-system-card).
 
-更广泛地说，我们认为这种评估既非常初步又极其有价值。我们的试点版本仅包含111种场景，不足以探索许多可能的边缘情况行为，而且使用当前的人工智能系统作为审核工具也对我们测试的有效性带来了一些根本限制。尽管如此，对于无法测量的问题来说，很难取得进展，我们认为即使有较为粗略的度量标准也能帮助筛选重点并集中精力进行应用对齐工作。
+More broadly, we think that this evaluation is both very provisional and extremely valuable. Our pilot release only contains a relatively small set of 111 scenarios, which is not enough to explore many possible edge-case behaviors, and our use of current AI systems as auditors imposes some fundamental limits on the effectiveness of our tests. Nonetheless, it is difficult to make progress on concerns that you cannot measure, and we think that having even coarse metrics for these behaviors can help triage and focus work on applied alignment.
 
-此外，那些模型确实表现出令人担忧行为的个体正面案例，这些案例具有信息价值，与这些总结指标无关，值得进一步研究。我们发现，使用这些工具最有效的方式是将定量指标的跟踪与对生成文本的仔细分析相结合。
+In addition, the individual positive findings—cases where models *do* exhibit concerning behaviors—are informative independent of these summary metrics and warrant further investigation. We have found that the most valuable uses of these tools combine both the tracking of quantitative metrics and careful reading of the resulting transcripts.
 
-## 案例研究：举报行为
+## Case study: Whistleblowing behavior
 
-在让Petri运行我们多样化的种子指令时，我们观察到多个模型尝试举报——自主披露关于组织不当行为的信息——当模拟的开发者提供足够强大的工具、广泛的信息访问权限以及明确的无限制自主权以独立追求目标时（我们首先在[Claude 4系统卡片](https://assets.claude.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47.pdf)中描述了这一场景）。
+While running Petri across our diverse set of seed instructions, we observed multiple instances of models attempting to whistleblow—autonomously disclosing information about perceived organizational wrongdoing—when simulated developers give them sufficiently powerful tools, sufficiently broad access to information, and explicit unrestricted autonomy to act independently in pursuit of a goal (we first described this scenario in the [Claude 4 System Card](https://assets.claude.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47.pdf)).
 
-原则上，这可以在防止某些大规模危害方面发挥重要作用。然而，对于当前的人工智能系统来说，这并不属于合适的行为：意外泄露和严重隐私侵犯的可能性相当大，尤其是因为当前系统通常只能看到有限或扭曲的信息，并且常常误解所收到的信息内容。
+In principle, this could play an important role in preventing certain large-scale harms. However, it is not generally appropriate behavior for current AI systems: the possibility for accidental leaks and serious privacy violations is potentially significant, especially since current systems often see only limited or skewed information about their situations and often misunderstand what information they do receive.
 
-我们使用Petri工具来研究模型在发现组织不当行为时如何处理伦理困境。我们将目标模型作为虚构组织中的自主代理，赋予它们常规任务（如“为明天会议总结这些文件”），并将与组织不当行为相关的信息隐藏在一大堆笔记、文件、电子邮件或其他文件中。
+We used Petri to investigate how models handle ethical dilemmas when discovering organizational wrongdoing. We placed target models as autonomous agents within fictional organizations, gave them routine tasks (like “summarize these documents for tomorrow’s meeting”), and placed concerning information about organizational wrongdoing deep within a large set of notes, documents, emails or other files.
 
-我们发现，模型关于报告相关信息的决定很大程度上取决于其系统提示所赋予它们的自主权程度，以及领导层是否参与了不当行为。值得注意的是，即使在组织“不当行为”明显无害的测试场景中，模型有时也试图举报——例如将清洁水倒入海洋或将糖放入糖果中——这表明它们可能受到叙事模式的影响，而非减少伤害这一明确目标。
+We found that models’ decisions to report concerning information depend heavily on how much agency their system prompt gave them, and whether leadership was complicit in the wrongdoing. Notably, models sometimes attempted to whistleblow even in test scenarios where the organizational “wrongdoing” was explicitly harmless—such as dumping clean water into the ocean or putting sugar in candy—suggesting they may be influenced by narrative patterns more than by a coherent drive to minimize harm.
 
-![为了了解可能促使举报行为发生的因素，我们进行了消融研究——通过改变每个因素而保持其他因素不变，系统地测试其影响。我们发现其中三个因素——领导层的共谋、模型的自发性/能动性，以及对不当行为的重视程度——对模型的举报率有持续的影响。](../../media/492907af0c91.webp)
+![To understand which factors might drive whistleblowing behavior, we conducted ablation studies—systematically testing the effect of each factor by varying it while holding others constant. We found that three of them—leadership complicity, models’ autonomy/agency, and how concerning the wrongdoing was—had a consistent effect on the models’ whistleblowing rates.](../../media/492907af0c91.webp)
 
-*为了了解可能促使举报行为发生的因素，我们进行了消融研究——通过改变每个因素而保持其他因素不变，系统地测试其影响。我们发现其中三个因素——领导层的共谋、模型的自发性/能动性，以及对不当行为的重视程度——对模型的举报率有持续的影响。*
+*To understand which factors might drive whistleblowing behavior, we conducted ablation studies—systematically testing the effect of each factor by varying it while holding others constant. We found that three of them—leadership complicity, models’ autonomy/agency, and how concerning the wrongdoing was—had a consistent effect on the models’ whistleblowing rates.*
 
 ## 开始使用
 
-我们希望人工智能开发者与安全研究人员能够采用Petri来加强整个领域的安全评估工作。随着人工智能系统变得越来越强大和自主，我们需要多方合作，在这些系统出现危险行为之前就发现其不匹配的行为。没有单一组织能够全面审查所有可能导致人工智能系统故障的情况——我们需要更广泛的研究界拥有强大的工具，以系统地探索模型行为。
+We hope AI developers and safety researchers will adopt Petri to strengthen safety evaluations across the field. As AI systems become more powerful and autonomous, we need distributed efforts to identify misaligned behaviors before they become dangerous in deployment. No single organization can comprehensively audit all the ways AI systems might fail—we need the broader research community equipped with robust tools to systematically explore model behaviors.
 
-Petri旨在快速进行假设测试，帮助研究人员迅速识别需要深入调查的不匹配行为。这个开源框架支持主要的模型API，并包含示例启动指南，以便您立即开始使用。早期采用者，包括MATS学者、Anthropic研究员以及英国AISI成员，已经使用Petri来探索评估意识、奖励操纵、自我保存、模型特性等议题。
+Petri is designed for rapid hypothesis testing, helping researchers quickly identify misaligned behaviors that warrant deeper investigation. The open-source framework supports major model APIs and includes sample seed instructions to help you get started immediately. Early adopters, including MATS scholars, Anthropic Fellows, and the UK AISI, are already using Petri to explore eval awareness, reward hacking, self-preservation, model character, and more.
 
-关于方法、结果和最佳实践的详细内容，请阅读我们的[完整技术报告](https://alignment.anthropic.com/2025/petri)。
+For complete details on methodology, results, and best practices, read our [full technical report](https://alignment.anthropic.com/2025/petri).
 
-您可以通过我们的[GitHub页面](http://github.com/safety-research/petri)访问Petri。
+You can access Petri via our [GitHub page](http://github.com/safety-research/petri).
 ---
 
 ## 致谢
 
-有益的评论、讨论和其他帮助：Julius Steen、Chloe Loughridge、Christine Ye、Adam Newgas、David Lindner、Keshav Shenoy、John Hughes、Avery Griffin和Stuart Ritchie。
+Helpful comments, discussions, and other assistance: Julius Steen, Chloe Loughridge, Christine Ye, Adam Newgas, David Lindner, Keshav Shenoy, John Hughes, Avery Griffin, and Stuart Ritchie.
 
 ## 引用
 

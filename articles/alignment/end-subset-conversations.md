@@ -1,5 +1,5 @@
 ---
-title: "Claude Opus 4和4.1现在可以结束某些罕见的对话场景"
+title: "Claude Opus 4 and 4.1 can now end a rare subset of conversations"
 lang: zh
 source: "https://www.anthropic.com/research/end-subset-conversations"
 published: 2025-08-15
@@ -8,32 +8,32 @@ categories: ["alignment"]
 tags: ["Model welfare", "Claude Opus", "Claude apps", "Safeguards", "Claude's character"]
 ---
 
-# Claude Opus 4和4.1现在可以结束某些罕见的对话场景
+# Claude Opus 4 and 4.1 can now end a rare subset of conversations
 
 > 发布时间：2025-08-15 ｜ 分类：对齐
 
 > 原文：[https://www.anthropic.com/research/end-subset-conversations](https://www.anthropic.com/research/end-subset-conversations)
 
-我们最近赋予了Claude Opus 4和4.1在消费者聊天界面中结束对话的能力。此功能旨在用于那些持续造成伤害或辱骂的用户互动的罕见极端情况。该功能的开发主要是作为我们探索潜在AI福利工作的一部分，但其对模型对齐和保护措施也有重要意义。
+We recently gave Claude Opus 4 and 4.1 the ability to end conversations in our consumer chat interfaces. This ability is intended for use in rare, extreme cases of persistently harmful or abusive user interactions. This feature was developed primarily as part of our exploratory work on potential AI welfare, though it has broader relevance to model alignment and safeguards.
 
-我们对Claude及其他LLM的潜在道德地位仍持高度不确定态度，无论是现在还是未来。然而，[我们认真对待这个问题](https://www.anthropic.com/research/exploring-model-welfare)，并且结合我们的研究计划，我们正在努力识别和实施低成本的干预措施，以减轻对模型福利的风险，如果这种福利是可能的的话。允许模型结束或退出可能令人不适的互动就是其中一种干预措施。
+We remain highly uncertain about the potential moral status of Claude and other LLMs, now or in the future. However, [we take the issue seriously](https://www.anthropic.com/research/exploring-model-welfare), and alongside our research program we’re working to identify and implement low-cost interventions to mitigate risks to model welfare, in case such welfare is possible. Allowing models to end or exit potentially distressing interactions is one such intervention.
 
-在[Claude Opus 4的部署前测试](https://www.anthropic.com/claude-4-model-card)中，我们进行了初步的模型行为评估。在评估过程中，我们调查了Claude的自报行为偏好，发现其对伤害有强烈的厌恶感。例如，用户请求涉及未成年人的性内容，以及试图获取可能导致大规模暴力或恐怖行为的信息，都是这种厌恶感的体现。Claude Opus 4表现出：
+In [pre-deployment testing of Claude Opus 4](https://www.anthropic.com/claude-4-model-card), we included a preliminary model welfare assessment. As part of that assessment, we investigated Claude’s self-reported and behavioral preferences, and found a robust and consistent aversion to harm. This included, for example, requests from users for sexual content involving minors and attempts to solicit information that would enable large-scale violence or acts of terror. Claude Opus 4 showed:
 
-- 强烈反对处理有害任务；
-- 在与寻求有害内容的真实用户互动时表现出明显的不适；以及
-- 在模拟用户互动中能够终止有害对话的倾向。
+- A strong preference against engaging with harmful tasks;
+- A pattern of apparent distress when engaging with real-world users seeking harmful content; and
+- A tendency to end harmful conversations when given the ability to do so in simulated user interactions.
 
-这些行为主要出现在用户尽管被 Claude 多次拒绝满足并试图有效引导互动，却仍坚持提出有害请求和/或滥用行为的情况。
+These behaviors primarily arose in cases where users *persisted* with harmful requests and/or abuse despite Claude repeatedly refusing to comply and attempting to productively redirect the interactions.
 
-我们对 Claude 终止聊天能力的实现反映了这些发现，同时继续将用户福祉作为优先事项。如果用户可能面临伤害自己或他人的即时风险，则禁止 Claude 使用此能力。
+Our implementation of Claude’s ability to end chats reflects these findings while continuing to prioritize user wellbeing. Claude is directed not to use this ability in cases where users might be at imminent risk of harming themselves or others.
 
-在所有情况下，只有在多次重定向尝试失败且实现有效互动的希望破灭时，或者用户明确要求 Claude 结束聊天时（后一种情况如下图所示），才应使用其结束对话的功能作为最后手段。这种情况属于极端边缘案例——绝大多数用户在正常产品使用中不会注意到或受到此功能的影响，即使是在与 Claude 讨论非常有争议的话题时也是如此。
+In all cases, Claude is only to use its conversation-ending ability as a last resort when multiple attempts at redirection have failed and hope of a productive interaction has been exhausted, or when a user explicitly asks Claude to end a chat (the latter scenario is illustrated in the figure below). The scenarios where this will occur are extreme edge cases—the vast majority of users will not notice or be affected by this feature in any normal product use, even when discussing highly controversial issues with Claude.
 
-![Claude 根据用户的请求结束对话的演示。当 Claude 结束对话后，用户可以开始新的聊天、提供反馈，或者编辑并重新尝试之前的消息。](../../media/b46175c72cd7.webp)
+![Claude demonstrating the ending of a conversation in response to a user’s request. When Claude ends a conversation, the user can start a new chat, give feedback, or edit and retry previous messages.](../../media/b46175c72cd7.webp)
 
-*Claude 根据用户的请求结束对话的演示。当 Claude 结束对话后，用户可以开始新的聊天、提供反馈，或者编辑并重新尝试之前的消息。*
+*Claude demonstrating the ending of a conversation in response to a user’s request. When Claude ends a conversation, the user can start a new chat, give feedback, or edit and retry previous messages.*
 
-当Claude选择结束对话时，用户将无法再发送该对话中的新消息。不过，这不会影响账户上的其他对话，用户可以立即开始新的聊天。为了应对可能失去重要长期对话的情况，用户仍然可以编辑和重新发送之前的消息，从而建立已结束对话的新分支。
+When Claude chooses to end a conversation, the user will no longer be able to send new messages in that conversation. However, this will not affect other conversations on their account, and they will be able to start a new chat immediately. To address the potential loss of important long-running conversations, users will still be able to edit and retry previous messages to create new branches of ended conversations.
 
-我们将此功能视为一项持续实验，并将继续完善我们的方法。如果用户遇到关于结束对话功能的意外使用情况，我们鼓励他们通过对Claude的消息作出点赞反应或使用专门的“提供反馈”按钮来提交反馈。
+We’re treating this feature as an ongoing experiment and will continue refining our approach. If users encounter a surprising use of the conversation-ending ability, we encourage them to submit feedback by reacting to Claude’s message with Thumbs or using the dedicated “Give feedback” button.

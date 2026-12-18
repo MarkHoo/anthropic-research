@@ -1,5 +1,5 @@
 ---
-title: "Claude Code：代理式编码的最佳实践"
+title: "Claude Code: Best practices for agentic coding"
 lang: zh
 source: "https://www.anthropic.com/research/claude-code-best-practices"
 published: 2025-04-18
@@ -8,44 +8,44 @@ categories: ["engineering"]
 tags: ["Claude Code", "Coding", "Agents", "Context engineering", "Tool use"]
 ---
 
-# Claude Code：代理式编码的最佳实践
+# Claude Code: Best practices for agentic coding
 
 > 发布时间：2025-04-18 ｜ 分类：工程
 
 > 原文：[https://www.anthropic.com/research/claude-code-best-practices](https://www.anthropic.com/research/claude-code-best-practices)
 
-**Claude Code最佳实践已移至文档中**（2026-01-26）
+**Claude Code best practices has moved to docs**（2026-01-26）
 
-此博客文章不再维护。如需了解最新的Claude Code最佳实践，请参考官方文档（https://code.claude.com/docs/en/best-practices），该文档会随着Claude Code的发展而更新。
+This blog post is no longer maintained. For the most current Claude Code best practices, please refer to the official documentation (https://code.claude.com/docs/en/best-practices), which is kept up to date as Claude Code evolves.
 
 ---
 
-我们最近发布了[Claude Code](https://www.anthropic.com/news/claude-3-7-sonnet)，这是一个用于代理式编码的命令行工具。作为一项研究项目开发的Claude Code，为Anthropic工程师和研究人员提供了一种更自然的方式将Claude集成到他们的编码工作流程中。
+We recently [released Claude Code](https://www.anthropic.com/news/claude-3-7-sonnet), a command line tool for agentic coding. Developed as a research project, Claude Code gives Anthropic engineers and researchers a more native way to integrate Claude into their coding workflows.
 
-Claude Code 故意采用低级别且不带偏见的方式，提供接近原始模型的访问，而不强制执行特定的工作流程。这种设计理念创建了一个灵活、可定制、可编写脚本且安全的电动工具。虽然功能强大，但这种灵活性为刚接触代理编码工具的工程师提供了一个学习曲线——至少在他们开发自己的最佳实践之前是这样。
+Claude Code is intentionally low-level and unopinionated, providing close to raw model access without forcing specific workflows. This design philosophy creates a flexible, customizable, scriptable, and safe power tool. While powerful, this flexibility presents a learning curve for engineers new to agentic coding tools—at least until they develop their own best practices.
 
-这篇文章概述了已被证明有效的一般模式，对于 Anthropic 的内部团队和在各种代码库、语言和环境中使用 Claude Code 的外部工程师来说都是有效的。此列表中的任何内容都不是一成不变的，也不是普遍适用的；将这些建议视为起点。我们鼓励您尝试并找到最适合您的方法！
+This post outlines general patterns that have proven effective, both for Anthropic's internal teams and for external engineers using Claude Code across various codebases, languages, and environments. Nothing in this list is set in stone nor universally applicable; consider these suggestions as starting points. We encourage you to experiment and find what works best for you!
 
-*想要更详细的信息吗？我们的全面文档位于**[claude.ai/code](https://claude.ai/code)*，*涵盖了本文中提到的所有功能，并提供额外的示例、实现细节和高级技术。*
+*Looking for more detailed information? Our comprehensive documentation at **[claude.ai/code](https://claude.ai/code)* *covers all the features mentioned in this post and provides additional examples, implementation details, and advanced techniques.*
 
-## 1. 自定义您的设置
+## 1. Customize your setup
 
-Claude Code 是一个代理式编码助手，能够自动将上下文信息纳入提示中。这种上下文收集过程会消耗时间和代币，但可以通过环境调整来优化它。
+Claude Code is an agentic coding assistant that automatically pulls context into prompts. This context gathering consumes time and tokens, but you can optimize it through environment tuning.
 
-### a. 创建`CLAUDE.md`文件
+### a. Create `CLAUDE.md` files
 
-`CLAUDE.md`是一种特殊文件，当启动对话时，Claude会自动将其纳入上下文中。因此，它非常适合用于记录文档。
+`CLAUDE.md` is a special file that Claude automatically pulls into context when starting a conversation. This makes it an ideal place for documenting:
 
-- 常见的bash命令
-- 核心文件和实用函数
-- 代码风格指南
-- 测试说明
-- 仓库礼仪（例如分支命名、合并与重基等）
-- 开发者环境设置（例如使用 pyenv，哪些编译器可用）
-- 项目特有的任何意外行为或警告
-- 您希望Claude记住的其他信息
+- Common bash commands
+- Core files and utility functions
+- Code style guidelines
+- Testing instructions
+- Repository etiquette (e.g., branch naming, merge vs. rebase, etc.)
+- Developer environment setup (e.g., pyenv use, which compilers work)
+- Any unexpected behaviors or warnings particular to the project
+- Other information you want Claude to remember
 
-`CLAUDE.md` 文件没有格式要求。我们建议保持它们简洁且易于阅读。例如：
+There’s no required format for `CLAUDE.md` files. We recommend keeping them concise and human-readable. For example:
 
 ```
 # Bash commands
@@ -61,69 +61,69 @@ Claude Code 是一个代理式编码助手，能够自动将上下文信息纳�
 - Prefer running single tests, and not the whole test suite, for performance
 ```
 
-您可以将 `CLAUDE.md` 文件放置在多个位置：
+You can place `CLAUDE.md` files in several locations:
 
-- **您的存储库的根目录**，或者您运行 `claude` 的位置（最常见的用法）。将其命名为 `CLAUDE.md` 并将其签入 git，以便您可以在会话之间以及与您的团队共享它（推荐），或者将其命名为 `CLAUDE.local.md` 和 `.gitignore`
-- **运行 `claude` 的目录的任何父目录**。这对于 monorepos 最有用，您可以从 `root/foo` 运行 `claude`，并且在 `root/CLAUDE.md` 和 `root/foo/CLAUDE.md` 中都有 `CLAUDE.md` 文件。这两个都将被自动拉入上下文
-- **运行 `claude` 的目录的任何子目录**。这与上面的情况相反，在这种情况下，当您处理子目录中的文件时，Claude 将按需拉取 `CLAUDE.md` 文件
-- **你的主文件夹** (`~/.claude/CLAUDE.md`)，它适用于你所有的*claude*会话
+- **The root of your repo**, or wherever you run `claude` from (the most common usage). Name it `CLAUDE.md` and check it into git so that you can share it across sessions and with your team (recommended), or name it `CLAUDE.local.md` and `.gitignore` it
+- **Any parent of the directory** where you run `claude`. This is most useful for monorepos, where you might run `claude` from `root/foo`, and have `CLAUDE.md` files in both `root/CLAUDE.md` and `root/foo/CLAUDE.md`. Both of these will be pulled into context automatically
+- **Any child of the directory** where you run `claude`. This is the inverse of the above, and in this case, Claude will pull in `CLAUDE.md` files on demand when you work with files in child directories
+- **Your home folder** (`~/.claude/CLAUDE.md`), which applies it to all your *claude* sessions
 
-当你运行`/init`命令时，Claude会自动为你生成`CLAUDE.md`。
+When you run the `/init` command, Claude will automatically generate a `CLAUDE.md` for you.
 
-### b. 调整你的`CLAUDE.md`文件
+### b. Tune your `CLAUDE.md` files
 
-你的`CLAUDE.md`文件成为Claude提示词的一部分，因此应该像处理常用的提示词一样进行优化。常见的错误是添加大量内容而不对其效果进行迭代。花时间尝试不同的方法，以找出能带来最佳模型响应的最佳指令方式。
+Your `CLAUDE.md` files become part of Claude’s prompts, so they should be refined like any frequently used prompt. A common mistake is adding extensive content without iterating on its effectiveness. Take time to experiment and determine what produces the best instruction following from the model.
 
-你可以手动向`CLAUDE.md`中添加内容，或者按下`#`键，向Claude下达指令，它会自动将其纳入相关的`CLAUDE.md`中。许多工程师在编码时经常使用`#`来记录命令、文件和风格指南，然后将`CLAUDE.md`更改包含在提交中，以便团队成员也能受益。
+You can add content to your `CLAUDE.md` manually or press the `#` key to give Claude an instruction that it will automatically incorporate into the relevant `CLAUDE.md`. Many engineers use `#` frequently to document commands, files, and style guidelines while coding, then include `CLAUDE.md` changes in commits so team members benefit as well.
 
-在 Anthropic，我们偶尔会通过[提示改进器](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/prompt-improver)运行 `CLAUDE.md` 文件，并经常调整说明（例如用“重要”或“你必须”强调）以提高依从性。
+At Anthropic, we occasionally run `CLAUDE.md` files through the [prompt improver](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/prompt-improver) and often tune instructions (e.g. adding emphasis with "IMPORTANT" or "YOU MUST") to improve adherence.
 
 ![Claude Code tool allowlist](../../media/914799d7ce7c.webp)
 
-### c.管理Claude允许使用的工具列表
+### c. Curate Claude's list of allowed tools
 
-默认情况下，Claude Code 请求任何可能修改系统的操作的权限：文件写入、许多 bash 命令、MCP 工具等。我们采用这种刻意保守的方法来设计 Claude Code，以优先考虑安全性。您可以自定义白名单以允许您已知安全的其他工具，或允许易于撤消的潜在不安全工具（例如文件编辑，`git commit`）。
+By default, Claude Code requests permission for any action that might modify your system: file writes, many bash commands, MCP tools, etc. We designed Claude Code with this deliberately conservative approach to prioritize safety. You can customize the allowlist to permit additional tools that you know are safe, or to allow potentially unsafe tools that are easy to undo (e.g., file editing, `git commit`).
 
-有四种方法可以管理允许的工具：
+There are four ways to manage allowed tools:
 
-- **在会话期间出现提示时选择“始终允许”**。
-- 在启动 Claude Code 后，**使用**********`/permissions`**********命令**来添加或移除工具到允许列表中。例如，你可以添加 `Edit`以始终允许文件编辑，`Bash(git commit:*)`以允许 git 提交，或者`mcp__puppeteer__puppeteer_navigate`以允许使用 Puppeteer MCP 服务器进行导航。
-- **手动编辑**你的 `.claude/settings.json` 或 `~/.claude.json`（我们建议将前者提交到源代码控制中以便与团队共享）。*。*
-- **使用****` --allowedTools`****CLI标志**以获得会话特定的权限。
+- **Select "Always allow"** when prompted during a session.
+- **Use the***** *****`/permissions`***** *****command** after starting Claude Code to add or remove tools from the allowlist. For example, you can add `Edit` to always allow file edits, `Bash(git commit:*)` to allow git commits, or `mcp__puppeteer__puppeteer_navigate` to allow navigating with the Puppeteer MCP server.
+- **Manually edit** your `.claude/settings.json` or `~/.claude.json` (we recommend checking the former into source control to share with your team)*.*
+- **Use the****` --allowedTools`**** CLI flag** for session-specific permissions.
 
-### d. 如果使用 GitHub，请安装 gh CLI 工具
+### d. If using GitHub, install the gh CLI
 
-Claude知道如何使用`gh` CLI与GitHub进行交互，以创建问题、打开拉取请求、阅读评论等。即使没有安装`gh`，Claude仍然可以使用GitHub API或MCP服务器（如果你已经安装了它）。
+Claude knows how to use the `gh` CLI to interact with GitHub for creating issues, opening pull requests, reading comments, and more. Without `gh` installed, Claude can still use the GitHub API or MCP server (if you have it installed).
 
-## 2. 给Claude更多工具
+## 2. Give Claude more tools
 
-Claude可以访问你的shell环境，你可以像为自己开发一样为它编写便捷的脚本和函数集。它还可以通过MCP和REST API利用更复杂的工具。
+Claude has access to your shell environment, where you can build up sets of convenience scripts and functions for it just like you would for yourself. It can also leverage more complex tools through MCP and REST APIs.
 
-### a. 使用Claude与bash工具结合使用
+### a. Use Claude with bash tools
 
-Claude Code继承你的bash环境，能够访问所有工具。虽然Claude了解常见的工具如Unix工具和`gh`，但如果没有说明，它不会知道你的自定义bash工具：
+Claude Code inherits your bash environment, giving it access to all your tools. While Claude knows common utilities like unix tools and `gh`, it won't know about your custom bash tools without instructions:
 
-1. 通过使用示例告诉Claude工具名称
-1. 让Claude运行* *`--help`* *以查看工具文档
-1. 在`CLAUDE.md`中记录常用的工具
+1. Tell Claude the tool name with usage examples
+1. Tell Claude to run* *`--help`* *to see tool documentation
+1. Document frequently used tools in `CLAUDE.md`
 
-### b. 使用Claude与MCP结合使用
+### b. Use Claude with MCP
 
-Claude Code同时充当MCP服务器和客户端。作为客户端，它可以以三种方式连接到任意数量的MCP服务器来访问其工具：
+Claude Code functions as both an MCP server and client. As a client, it can connect to any number of MCP servers to access their tools in three ways:
 
-- **在项目配置中**（当在该目录运行Claude Code时可用）
-- **在全局配置中**（所有项目均适用）
-- **在已登记****`.mcp.json`****文件中**（任何在您的代码库中工作的人都可以使用）。例如，您可以将 Puppeteer 和 Sentry 服务器添加到您的`.mcp.json`中，这样所有在您的代码库上工作的工程师都可以直接使用这些工具。
+- **In project config** (available when running Claude Code in that directory)
+- **In global config **(available in all projects)
+- **In a checked-in ****`.mcp.json`**** file** (available to anyone working in your codebase). For example, you can add Puppeteer and Sentry servers to your `.mcp.json`, so that every engineer working on your repo can use these out of the box.
 
-在使用 MCP 时，使用`--mcp-debug`标志启动 Claude 也有助于识别配置问题。
+When working with MCP, it can also be helpful to launch Claude with the `--mcp-debug` flag to help identify configuration issues.
 
-### c. 使用自定义斜杠命令
+### c. Use custom slash commands
 
-对于重复的工作流程——如调试循环、日志分析等——将提示模板存储在`.claude/commands`文件夹中的 Markdown 文件中。当您输入`/`时，这些模板可以通过斜杠命令菜单使用。您可以将这些命令提交到 git 中，以便让团队其他成员也能使用。
+For repeated workflows—debugging loops, log analysis, etc.—store prompt templates in Markdown files within the `.claude/commands` folder. These become available through the slash commands menu when you type `/`. You can check these commands into git to make them available for the rest of your team.
 
-自定义斜杠命令可以包含特殊关键字`$$ARGUMENTS`，以在命令调用时传递参数。
+Custom slash commands can include the special keyword `$$ARGUMENTS` to pass parameters from command invocation.
 
-例如，这里有一个斜杠命令，您可以使用它来自动拉取并修复 GitHub 问题：
+For example, here’s a slash command that you could use to automatically pull and fix a Github issue:
 
 ```
 Please analyze and fix the GitHub issue: $ARGUMENTS.
@@ -142,255 +142,255 @@ Follow these steps:
 Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
 ```
 
-将以上内容放入`.claude/commands/fix-github-issue.md`，即可在Claude Code中作为`/project:fix-github-issue`命令使用。例如，您可以使用 `/project:fix-github-issue 1234` 让 Claude 修复问题 #1234。同样，您可以将自己的个人命令添加到* *`~/.claude/commands` 文件夹中，以获取您希望在所有会话中可用的命令。
+Putting the above content into `.claude/commands/fix-github-issue.md` makes it available as the `/project:fix-github-issue` command in Claude Code. You could then for example use `/project:fix-github-issue 1234` to have Claude fix issue #1234. Similarly, you can add your own personal commands to the* *`~/.claude/commands` folder for commands you want available in all of your sessions.
 
-## 3.尝试常见的工作流程
+## 3. Try common workflows
 
-Claude Code 没有强加特定的工作流程，让您可以灵活地按照自己的意愿使用它。在这种灵活性提供的空间内，我们的用户社区中出现了几种有效使用 Claude Code 的成功模式：
+Claude Code doesn’t impose a specific workflow, giving you the flexibility to use it how you want. Within the space this flexibility affords, several successful patterns for effectively using Claude Code have emerged across our community of users:
 
-### a.探索、计划、编码、提交
+### a. Explore, plan, code, commit
 
-这种多功能的工作流程可以解决许多问题：
+This versatile workflow suits many problems:
 
-1. **要求 Claude 读取相关文件、图像或 URL**，提供一般指针（“读取处理日志记录的文件”）或特定文件名（“读取logging.py”），但明确告诉它暂时不要编写任何代码。
-  1. 这是工作流程的一部分，您应该考虑大力使用子代理，尤其是对于复杂的问题。告诉 Claude 使用子代理来验证细节或调查可能存在的特定问题，尤其是在对话或任务的早期，往往会保留上下文可用性，而不会在效率损失方面产生太大的负面影响。
-1. **让Claude制定一个如何解决特定问题的计划**。我们建议使用“思考”一词来触发扩展思维模式，这为Claude提供了额外的计算时间来更彻底地评估替代方案。这些特定短语直接映射到系统中不断增加的思维预算水平：“思考”<“认真思考”<“更加努力思考”<“超思考”。每个级别都会分配逐渐更多的思考预算供Claude使用。
-  1. 如果此步骤的结果看起来合理，您可以让 Claude 创建一个文档或 GitHub 问题及其计划，以便在实施（步骤 3）不是您想要的情况时您可以重置到此位置。
-1. **要求 Claude 用代码实现其解决方案**。这也是要求它在实现解决方案的各个部分时明确验证其解决方案的合理性的好地方。
-1. **要求 Claude 提交结果并创建拉取请求**。如果相关的话，这也是让 Claude 更新任何自述文件或变更日志并解释其刚刚所做的事情的好时机。
+1. **Ask Claude to read relevant files, images, or URLs**, providing either general pointers ("read the file that handles logging") or specific filenames ("read logging.py"), but explicitly tell it not to write any code just yet.
+  1. This is the part of the workflow where you should consider strong use of subagents, especially for complex problems. Telling Claude to use subagents to verify details or investigate particular questions it might have, especially early on in a conversation or task, tends to preserve context availability without much downside in terms of lost efficiency.
+1. **Ask Claude to make a plan for how to approach a specific problem**. We recommend using the word "think" to trigger extended thinking mode, which gives Claude additional computation time to evaluate alternatives more thoroughly. These specific phrases are mapped directly to increasing levels of thinking budget in the system: "think" &lt; "think hard" &lt; "think harder" &lt; "ultrathink." Each level allocates progressively more thinking budget for Claude to use.
+  1. If the results of this step seem reasonable, you can have Claude create a document or a GitHub issue with its plan so that you can reset to this spot if the implementation (step 3) isn’t what you want.
+1. **Ask Claude to implement its solution in code**. This is also a good place to ask it to explicitly verify the reasonableness of its solution as it implements pieces of the solution.
+1. **Ask Claude to commit the result and create a pull request**. If relevant, this is also a good time to have Claude update any READMEs or changelogs with an explanation of what it just did.
 
-步骤#1-#2 至关重要——如果没有这些步骤，Claude 往往会直接跳到编写解决方案。虽然有时这就是您想要的，但要求 Claude 首先进行研究和计划可以显着提高需要预先进行更深入思考的问题的性能。
+Steps #1-#2 are crucial—without them, Claude tends to jump straight to coding a solution. While sometimes that's what you want, asking Claude to research and plan first significantly improves performance for problems requiring deeper thinking upfront.
 
-### b.编写测试，提交；编码、迭代、提交
+### b. Write tests, commit; code, iterate, commit
 
-这是一种符合人类本质偏好的工作流程，适用于那些可以通过单元测试、集成测试或端到端测试轻松验证的变更。在代理编码模式下，测试驱动开发（TDD）变得更加高效有力。
+This is an Anthropic-favorite workflow for changes that are easily verifiable with unit, integration, or end-to-end tests. Test-driven development (TDD) becomes even more powerful with agentic coding:
 
-1. **让Claude根据预期的输入/输出对编写测试**。明确说明您正在进行测试驱动开发，这样就不会创建模拟实现，即使是对代码库中尚未存在的功能也是如此。
-1. **让Claude运行测试并确认它们失败**。明确告知它在当前阶段不要编写任何实现代码通常很有帮助。
-1. 当您对测试满意时，**让Claude执行测试**。
-1. **要求 Claude 编写通过测试的代码**，指示它不要修改测试。告诉Claude继续前进，直到所有测试通过。 Claude 通常需要几次迭代来编写代码、运行测试、调整代码并再次运行测试。
-  1. 在这个阶段，可以要求它与独立的子代理一起验证实施是否过度适合测试
-1. **一旦您对更改感到满意，请 Claude 提交代码**。
+1. **Ask Claude to write tests based on expected input/output pairs**. Be explicit about the fact that you’re doing test-driven development so that it avoids creating mock implementations, even for functionality that doesn’t exist yet in the codebase.
+1. **Tell Claude to run the tests and confirm they fail**. Explicitly telling it not to write any implementation code at this stage is often helpful.
+1. **Ask Claude to commit the tests **when you’re satisfied with them.
+1. **Ask Claude to write code that passes the tests**, instructing it not to modify the tests. Tell Claude to keep going until all tests pass. It will usually take a few iterations for Claude to write code, run the tests, adjust the code, and run the tests again.
+  1. At this stage, it can help to ask it to verify with independent subagents that the implementation isn’t overfitting to the tests
+1. **Ask Claude to commit the code** once you’re satisfied with the changes.
 
-当 Claude 有明确的迭代目标（视觉模拟、测试用例或其他类型的输出）时，它会表现最佳。通过提供测试等预期输出，Claude可以做出改变、评估结果并逐步改进，直到成功。
+Claude performs best when it has a clear target to iterate against—a visual mock, a test case, or another kind of output. By providing expected outputs like tests, Claude can make changes, evaluate results, and incrementally improve until it succeeds.
 
-### c.编写代码，截图结果，迭代
+### c. Write code, screenshot result, iterate
 
-与测试工作流程类似，您可以为 Claude 提供视觉目标：
+Similar to the testing workflow, you can provide Claude with visual targets:
 
-1. **为 Claude 提供一种获取浏览器屏幕截图的方法**（例如，使用 [Puppeteer MCP 服务器](https://github.com/modelcontextprotocol/servers/tree/c19925b8f0f2815ad72b08d2368f0007c86eb8e6/src/puppeteer)，[iOS 模拟器 MCP 服务器](https://github.com/joshuayoes/ios-simulator-mcp)，或手动将屏幕截图复制/粘贴到 Claude 中）。
-1. **通过复制/粘贴或拖放图像，或为 Claude 提供图像文件路径，为 Claude 提供视觉模拟**。
-1. **要求 Claude 在代码中实现设计**，截取结果的屏幕截图，然后进行迭代，直到其结果与模拟匹配。
-1. **当您满意时请Claude承诺**。
+1. **Give Claude a way to take browser screenshots** (e.g., with the [Puppeteer MCP server](https://github.com/modelcontextprotocol/servers/tree/c19925b8f0f2815ad72b08d2368f0007c86eb8e6/src/puppeteer), an [iOS simulator MCP server](https://github.com/joshuayoes/ios-simulator-mcp), or manually copy / paste screenshots into Claude).
+1. **Give Claude a visual mock** by copying / pasting or drag-dropping an image, or giving Claude the image file path.
+1. **Ask Claude to implement the design** in code, take screenshots of the result, and iterate until its result matches the mock.
+1. **Ask Claude to commit** when you're satisfied.
 
-与人类一样，Claude的输出往往会随着迭代而显着提高。虽然第一个版本可能不错，但经过​​ 2-3 次迭代后，它通常看起来会好得多。为 Claude 提供工具以查看其输出以获得最佳结果。
+Like humans, Claude's outputs tend to improve significantly with iteration. While the first version might be good, after 2-3 iterations it will typically look much better. Give Claude the tools to see its outputs for best results.
 
 ![Safe yolo mode](../../media/8c57d4cc91ea.webp)
 
-### d.安全的YOLO模式
+### d. Safe YOLO mode
 
-不用监督Claude，你可以使用`claude --dangerously-skip-permissions`绕过所有权限检查，让Claude不间断地工作直到完成。这对于修复 lint 错误或生成样板代码等工作流程非常有效。
+Instead of supervising Claude, you can use `claude --dangerously-skip-permissions` to bypass all permission checks and let Claude work uninterrupted until completion. This works well for workflows like fixing lint errors or generating boilerplate code.
 
-让 Claude 运行任意命令是有风险的，可能会导致数据丢失、系统损坏，甚至数据泄露（例如，通过提示注入攻击）。为了最大限度地降低这些风险，请在无法访问互联网的容器中使用`--dangerously-skip-permissions`。您可以使用 Docker Dev Containers 遵循此[参考实现](https://github.com/anthropics/claude-code/tree/main/.devcontainer)。
+Letting Claude run arbitrary commands is risky and can result in data loss, system corruption, or even data exfiltration (e.g., via prompt injection attacks). To minimize these risks, use `--dangerously-skip-permissions` in a container without internet access. You can follow this [reference implementation](https://github.com/anthropics/claude-code/tree/main/.devcontainer) using Docker Dev Containers.
 
-### e.代码库问答
+### e. Codebase Q&amp;A
 
-加入新的代码库时，请使用 Claude Code 进行学习和探索。  在结对编程时，您可以向 Claude 提出与该项目的其他工程师相同的问题。 Claude 可以自动搜索代码库来回答一般问题，例如：
+When onboarding to a new codebase, use Claude Code for learning and exploration.  You can ask Claude the same sorts of questions you would ask another engineer on the project when pair programming. Claude can agentically search the codebase to answer general questions like:
 
-- 日志记录如何工作？
-- 我如何创建新的API端点？
-- 在 `foo.rs`的第134行中 `async move { ... }`起到了什么作用？
-- `CustomerOnboardingFlowImpl` 处理哪些边缘情况？
-- 为什么在第333行将 `foo()` 称为 `bar()`？
-- 在 Java 中，`baz.py` 第 334 行相当于什么？
+- How does logging work?
+- How do I make a new API endpoint?
+- What does `async move { ... }` do on line 134 of `foo.rs`?
+- What edge cases does `CustomerOnboardingFlowImpl` handle?
+- Why are we calling `foo()` instead of `bar()` on line 333?
+- What’s the equivalent of line 334 of `baz.py` in Java?
 
-在Anthropic，以这种方式使用Claude Code已成为我们的核心入职流程，显著缩短了新人适应时间，并减少了其他工程师的工作负担。不需要特殊的提示！只需提出问题，Claude就会浏览代码以寻找答案。
+At Anthropic, using Claude Code in this way has become our core onboarding workflow, significantly improving ramp-up time and reducing load on other engineers. No special prompting is required! Simply ask questions, and Claude will explore the code to find answers.
 
 ![Use Claude to interact with git](../../media/a8dcb62d2fdb.webp)
 
-### f. 使用 Claude 与 git 进行交互
+### f. Use Claude to interact with git
 
-Claude能够有效地处理许多git操作。许多Anthropic工程师在*git*交互中使用了Claude，占比高达90%以上：
+Claude can effectively handle many git operations. Many Anthropic engineers use Claude for 90%+ of our *git* interactions:
 
-- **搜索*****git*****历史记录**以回答诸如“哪些更改被纳入了v1.2.3版本？”、“谁拥有这个特定功能？”或“为什么这个API是这样设计的？”这样的问题。明确提示Claude查看git历史记录来回答这些查询会很有帮助。
-- **编写提交消息**。****Claude会自动查看你的更改和最新历史记录，根据所有相关上下文生成合适的提交消息。
-- **处理复杂的git操作**，如回退文件、解决重新组合冲突以及比较和合并补丁。
+- **Searching *****git***** history** to answer questions like "What changes made it into v1.2.3?", "Who owns this particular feature?", or "Why was this API designed this way?" It helps to explicitly prompt Claude to look through git history to answer queries like these.
+- **Writing commit messages**.** **Claude will look at your changes and recent history automatically to compose a message taking all the relevant context into account
+- **Handling complex git operations** like reverting files, resolving rebase conflicts, and comparing and grafting patches
 
-### g. 使用Claude与GitHub交互。
+### g. Use Claude to interact with GitHub
 
-Claude Code可以管理多种GitHub互动：
+Claude Code can manage many GitHub interactions:
 
-- **创建拉取请求**：Claude理解缩写“pr”，会根据差异和上下文生成适当的提交消息。
-- **对简单的代码审查评论实施一次性解决方案**：只需告诉它修复 PR 上的评论（可选地，给它更具体的说明），并在完成后推回到 PR 分支。
-- **修复失败的构建**或 linter 警告
-- **通过要求 Claude 循环处理未解决的 GitHub 问题来对未解决的问题进行分类和分类**
+- **Creating pull requests**: Claude understands the shorthand "pr" and will generate appropriate commit messages based on the diff and surrounding context.
+- **Implementing one-shot resolutions** for simple code review comments: just tell it to fix comments on your PR (optionally, give it more specific instructions) and push back to the PR branch when it's done.
+- **Fixing failing builds** or linter warnings
+- **Categorizing and triaging open issues** by asking Claude to loop over open GitHub issues
 
-这使得在自动化日常任务时无需记住 `gh` 命令行语法。
+This eliminates the need to remember `gh` command line syntax while automating routine tasks.
 
-### h.使用 Claude 处理 Jupyter 笔记本
+### h. Use Claude to work with Jupyter notebooks
 
-Anthropic 的研究人员和数据科学家使用 Claude Code 来读写 Jupyter 笔记本。 Claude 可以解释输出（包括图像），提供一种快速的方式来探索数据并与数据交互。没有必需的提示或工作流程，但我们建议的工作流程是在 VS Code 中并排打开 Claude Code 和 `.ipynb` 文件。
+Researchers and data scientists at Anthropic use Claude Code to read and write Jupyter notebooks. Claude can interpret outputs, including images, providing a fast way to explore and interact with data. There are no required prompts or workflows, but a workflow we recommend is to have Claude Code and a `.ipynb` file open side-by-side in VS Code.
 
-您还可以要求 Claude 清理或改进您的 Jupyter 笔记本，然后再将其展示给同事。具体告诉它让笔记本或其数据可视化“美观”往往有助于提醒它它正在针对人类观看体验进行优化。
+You can also ask Claude to clean up or make aesthetic improvements to your Jupyter notebook before you show it to colleagues. Specifically telling it to make the notebook or its data visualizations “aesthetically pleasing” tends to help remind it that it’s optimizing for a human viewing experience.
 
-## 4. 优化您的工作流程
+## 4. Optimize your workflow
 
-以下建议适用于所有工作流程：
+The suggestions below apply across all workflows:
 
-### a.请在您的说明中具体说明
+### a. Be specific in your instructions
 
-通过更具体的说明，Claude Code 的成功率显着提高，尤其是在第一次尝试时。预先给出明确的指示可以减少事后修正方向的需要。
+Claude Code’s success rate improves significantly with more specific instructions, especially on first attempts. Giving clear directions upfront reduces the need for course corrections later.
 
-例如：
+For example:
 
-| 可怜 | 好 |
+| Poor | Good |
 |---|---|
-| 为 foo.py 添加测试 | 为 foo.py 编写一个新的测试用例，涵盖用户注销的边缘情况。避免嘲笑 |
-| 为什么 ExecutionFactory 有这么奇怪的 api？ | 查看 ExecutionFactory 的 git 历史并总结其 api 是如何形成的 |
-| 添加日历小部件 | 看看主页上现有的小部件是如何实现的，以便理解这些模式以及代码和界面是如何分离的。HotDogWidget.php是一个很好的起点。然后，按照相同模式实现一个新的日历小部件，用户可以选择月份，并向前/向后翻页选择年份。不使用代码库中的其他库，从零开始构建。 |
+| add tests for foo.py | write a new test case for foo.py, covering the edge case where the user is logged out. avoid mocks |
+| why does ExecutionFactory have such a weird api? | look through ExecutionFactory's git history and summarize how its api came to be |
+| add a calendar widget | look at how existing widgets are implemented on the home page to understand the patterns and specifically how code and interfaces are separated out. HotDogWidget.php is a good example to start with. then, follow the pattern to implement a new calendar widget that lets the user select a month and paginate forwards/backwards to pick a year. Build from scratch without libraries other than the ones already used in the rest of the codebase. |
 
-Claude可以推断出意图，但它不能读取思想。具体性有助于更好地符合预期。
+Claude can infer intent, but it can't read minds. Specificity leads to better alignment with expectations.
 
 ![Give Claude images](../../media/6e4c97872965.webp)
 
-### b. 给Claude提供图片
+### b. Give Claude images
 
-Claude通过多种方法在处理图片和图表方面表现出色：
+Claude excels with images and diagrams through several methods:
 
-- **粘贴屏幕截图**（专业提示：在macOS上按*cmd+ctrl+shift+4*将屏幕截图复制到剪贴板，然后按*ctrl+v*粘贴。请注意，这不是通常在mac上使用的cmd+v，也无法远程使用。）
-- **拖放**图片直接到提示输入中
-- **提供图像的文件路径**
+- **Paste screenshots **(pro tip: hit *cmd+ctrl+shift+4* in macOS to screenshot to clipboard and* ctrl+v* to paste. Note that this is not cmd+v like you would usually use to paste on mac and does not work remotely.)
+- **Drag and drop** images directly into the prompt input
+- **Provide file paths **for images
 
-当使用设计模拟作为 UI 开发的参考点以及用于分析和调试的可视化图表时，这特别有用。如果您没有在上下文中添加视觉效果，那么向 Claude 明确说明结果具有视觉吸引力的重要性仍然会有所帮助。
+This is particularly useful when working with design mocks as reference points for UI development, and visual charts for analysis and debugging. If you are not adding visuals to context, it can still be helpful to be clear with Claude about how important it is for the result to be visually appealing.
 
 ![Mention files you want Claude to look at or work on](../../media/6b61ecd71952.webp)
 
-### c.提及您希望Claude查看或处理的文件
+### c. Mention files you want Claude to look at or work on
 
-使用制表符补全功能快速引用存储库中任何位置的文件或文件夹，帮助 Claude 查找或更新正确的资源。
+Use tab-completion to quickly reference files or folders anywhere in your repository, helping Claude find or update the right resources.
 
 ![Give Claude URLs](../../media/f192efcded62.webp)
 
-### d.给Claude网址
+### d. Give Claude URLs
 
-将特定 URL 粘贴到提示旁边，以便 Claude 获取和阅读。要避免出现针对相同域（例如 docs.foo.com）的权限提示，请使用* *`/permissions` 将域添加到您的白名单。
+Paste specific URLs alongside your prompts for Claude to fetch and read. To avoid permission prompts for the same domains (e.g., docs.foo.com), use* *`/permissions` to add domains to your allowlist.
 
-### e.尽早且经常纠正航向
+### e. Course correct early and often
 
-虽然自动接受模式（Shift+Tab 切换）可以让 Claude 自主工作，但通过成为积极的协作者并指导 Claude 的方法，您通常会获得更好的结果。一开始就向Claude彻底解释任务可以获得最好的结果，但你也可以随时纠正Claude。
+While auto-accept mode (shift+tab to toggle) lets Claude work autonomously, you'll typically get better results by being an active collaborator and guiding Claude's approach. You can get the best results by thoroughly explaining the task to Claude at the beginning, but you can also course correct Claude at any time.
 
-这四个工具有助于修正方向：
+These four tools help with course correction:
 
-- **让 Claude 在编码之前制定计划**。明确告诉它不要编码，直到你确认它的计划看起来不错。
-- 按 Escape 键可在任何阶段（思考、工具调用、文件编辑）打断 Claude，保留上下文，以便您可以重定向或扩展指令。
-- **双击 Esc 键可跳回历史记录**、编辑先前的提示并探索不同的方向。您可以编辑提示并重复，直到获得所需的结果。
-- **要求 Claude 撤消更改**，通常与选项 #2 结合使用，以采取不同的方法。
+- **Ask Claude to make a plan** before coding. Explicitly tell it not to code until you’ve confirmed its plan looks good.
+- **Press Escape to interrupt** Claude during any phase (thinking, tool calls, file edits), preserving context so you can redirect or expand instructions.
+- **Double-tap Escape to jump back in history**, edit a previous prompt, and explore a different direction. You can edit the prompt and repeat until you get the result you're looking for.
+- **Ask Claude to undo changes**, often in conjunction with option #2 to take a different approach.
 
-尽管 Claude Code 有时会在第一次尝试时就完美地解决问题，但使用这些校正工具通常会更快地产生更好的解决方案。
+Though Claude Code occasionally solves problems perfectly on the first attempt, using these correction tools generally produces better solutions faster.
 
-### f.使用 `/clear` 保持上下文聚焦
+### f. Use `/clear` to keep context focused
 
-在长时间会话期间，Claude 的上下文窗口可能会充满不相关的对话、文件内容和命令。 This can reduce performance and sometimes distract Claude.在任务之间频繁使用`/clear`命令来重置上下文窗口。
+During long sessions, Claude's context window can fill with irrelevant conversation, file contents, and commands. This can reduce performance and sometimes distract Claude. Use the `/clear` command frequently between tasks to reset the context window.
 
-### g。使用清单和草稿本处理复杂的工作流程
+### g. Use checklists and scratchpads for complex workflows
 
-对于具有多个步骤或需要详尽解决方案的大型任务（例如代码迁移、修复大量 lint 错误或运行复杂的构建脚本），可以通过让 Claude 使用 Markdown 文件（甚至 GitHub 问题！）作为清单和工作便笺簿来提高性能：
+For large tasks with multiple steps or requiring exhaustive solutions—like code migrations, fixing numerous lint errors, or running complex build scripts—improve performance by having Claude use a Markdown file (or even a GitHub issue!) as a checklist and working scratchpad:
 
-例如，要修复大量 lint 问题，您可以执行以下操作：
+For example, to fix a large number of lint issues, you can do the following:
 
-1. **告诉 Claude 运行 lint 命令**并将所有产生的错误（包含文件名和行号）写入 Markdown 检查表
-1. **指示 Claude 逐一解决每个问题**，在检查并移至下一个之前进行修复和验证
+1. **Tell Claude to run the lint command** and write all resulting errors (with filenames and line numbers) to a Markdown checklist
+1. **Instruct Claude to address each issue one by one**, fixing and verifying before checking it off and moving to the next
 
-### h.将数据传递给Claude
+### h. Pass data into Claude
 
-有多种方法可以向 Claude 提供数据：
+Several methods exist for providing data to Claude:
 
-- 直接**复制并粘贴**到您的提示中（最常见的方法）
-- **通过管道传输到 Claude Code**（例如，`cat foo.txt | claude`），对于日志、CSV 和大数据特别有用
-- **告诉 Claude 通过 bash 命令、MCP 工具或自定义斜杠命令提取数据**
-- **要求 Claude 读取文件**或获取 URL（也适用于图像）
+- **Copy and paste** directly into your prompt (most common approach)
+- **Pipe into Claude Code** (e.g., `cat foo.txt | claude`), particularly useful for logs, CSVs, and large data
+- **Tell Claude to pull data** via bash commands, MCP tools, or custom slash commands
+- **Ask Claude to read files** or fetch URLs (works for images too)
 
-大多数会议都涉及这些方法的组合。例如，您可以通过管道输入日志文件，然后告诉 Claude 使用工具提取其他上下文来调试日志。
+Most sessions involve a combination of these approaches. For example, you can pipe in a log file, then tell Claude to use a tool to pull in additional context to debug the logs.
 
-## 5. 使用无头模式自动化基础设施
+## 5. Use headless mode to automate your infra
 
-Claude Code包含[无头模式](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview#automate-ci-and-infra-workflows)，适用于CI、预提交钩子、构建脚本和自动化等非交互式场景。使用`-p`标志配合提示词可以启用无头模式，使用`--output-format stream-json`则用于流式传输JSON输出。
+Claude Code includes [headless mode](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview#automate-ci-and-infra-workflows) for non-interactive contexts like CI, pre-commit hooks, build scripts, and automation. Use the `-p` flag with a prompt to enable headless mode, and `--output-format stream-json` for streaming JSON output.
 
-请注意，无头模式不会在会话之间保留。您必须每次会话时重新触发它。
+Note that headless mode does not persist between sessions. You have to trigger it each session.
 
-### a. 使用Claude进行问题分类
+### a. Use Claude for issue triage
 
-无头模式可以支持由GitHub事件触发的自动化操作，例如当您的仓库中创建新问题时。例如，公共[Claude Code仓库](https://github.com/anthropics/claude-code/blob/main/.github/actions/claude-issue-triage-action/action.yml)使用Claude检查新出现的问题并分配适当的标签。
+Headless mode can power automations triggered by GitHub events, such as when a new issue is created in your repository. For example, the public [Claude Code repository](https://github.com/anthropics/claude-code/blob/main/.github/actions/claude-issue-triage-action/action.yml) uses Claude to inspect new issues as they come in and assign appropriate labels.
 
-### b. 将Claude用作代码检查工具
+### b. Use Claude as a linter
 
-Claude Code 可以提供超越传统 linting 工具检测范围的[主观代码审查](https://github.com/anthropics/claude-code-action/blob/main/action.yml)，识别拼写错误、陈旧注释、误导性函数或变量名称等问题。
+Claude Code can provide [subjective code reviews](https://github.com/anthropics/claude-code-action/blob/main/action.yml) beyond what traditional linting tools detect, identifying issues like typos, stale comments, misleading function or variable names, and more.
 
-## 6. 使用多 Claude 工作流程进行升级
+## 6. Uplevel with multi-Claude workflows
 
-除了独立使用之外，一些最强大的应用程序还涉及并行运行多个 Claude 实例：
+Beyond standalone usage, some of the most powerful applications involve running multiple Claude instances in parallel:
 
-### a.让Claude写代码；使用另一个Claude来验证
+### a. Have one Claude write code; use another Claude to verify
 
-一种简单但有效的方法是让一个Claude编写代码，而另一个人检查或测试代码。与与多个工程师合作类似，有时拥有单独的上下文是有益的：
+A simple but effective approach is to have one Claude write code while another reviews or tests it. Similar to working with multiple engineers, sometimes having separate context is beneficial:
 
-1. 使用Claude写代码
-1. 运行 `/clear` 或在另一个终端中启动第二个 Claude
-1. 让第二个Claude回顾一下第一个Claude的作品
-1. 启动另一个 Claude（或再次`/clear`）来阅读代码并查看反馈
-1. 根据反馈，让这个 Claude 编辑代码
+1. Use Claude to write code
+1. Run `/clear` or start a second Claude in another terminal
+1. Have the second Claude review the first Claude's work
+1. Start another Claude (or `/clear` again) to read both the code and review feedback
+1. Have this Claude edit the code based on the feedback
 
-你也可以用测试来实现类似的功能：让一个 Claude 编写测试代码，然后让另一个 Claude 编写代码使测试通过。你甚至可以让你的 Claude 实例相互交流，给它们分别独立的工作终端，并指示哪个终端负责编写、哪个负责读取。
+You can do something similar with tests: have one Claude write tests, then have another Claude write code to make the tests pass. You can even have your Claude instances communicate with each other by giving them separate working scratchpads and telling them which one to write to and which one to read from.
 
-这种分离通常比让一个 Claude 处理所有事情能取得更好的效果。
+This separation often yields better results than having a single Claude handle everything.
 
-### b. 拥有多个仓库版本
+### b. Have multiple checkouts of your repo
 
-许多 Anthropic 的工程师不会等待 Claude 完成每个步骤，而是这样做：
+Rather than waiting for Claude to complete each step, something many engineers at Anthropic do is:
 
-1. **在不同的文件夹中创建3-4个git版本**
-1. **在每个文件夹中**打开不同的终端标签页
-1. **在每个文件夹中启动Claude**，分配不同的任务
-1. **循环进行**以检查进度并批准/拒绝权限请求
+1. **Create 3-4 git checkouts** in separate folders
+1. **Open each folder** in separate terminal tabs
+1. **Start Claude in each folder **with different tasks
+1. **Cycle through** to check progress and approve/deny permission requests
 
-### c. 使用git worktrees
+### c. Use git worktrees
 
-这种方法适用于多个独立任务，为多个结账提供了一种更轻量级的替代方案。 Git 工作树允许您将同一存储库中的多个分支检出到不同的目录中。每个工作树都有自己的工作目录，其中包含独立的文件，同时共享相同的 Git 历史记录和引用日志。
+This approach shines for multiple independent tasks, offering a lighter-weight alternative to multiple checkouts. Git worktrees allow you to check out multiple branches from the same repository into separate directories. Each worktree has its own working directory with isolated files, while sharing the same Git history and reflog.
 
-使用 git worktrees 使您能够在项目的不同部分同时运行多个 Claude 会话，每个会话都专注于自己的独立任务。例如，您可能让一个Claude重构您的身份验证系统，而另一个则构建一个完全不相关的数据可视化组件。由于任务不重叠，每个 Claude 都可以全速工作，无需等待对方的更改或处理合并冲突：
+Using git worktrees enables you to run multiple Claude sessions simultaneously on different parts of your project, each focused on its own independent task. For instance, you might have one Claude refactoring your authentication system while another builds a completely unrelated data visualization component. Since the tasks don't overlap, each Claude can work at full speed without waiting for the other's changes or dealing with merge conflicts:
 
-1. **创建工作树**：`git worktree add ../project-feature-a feature-a`
-1. **在每个工作树中启动 Claude**：`cd ../project-feature-a && claude`
-1. **根据需要创建其他工作树**（在新终端选项卡中重复步骤 1-2）
+1. **Create worktrees**: `git worktree add ../project-feature-a feature-a`
+1. **Launch Claude in each worktree**: `cd ../project-feature-a && claude`
+1. **Create additional worktrees** as needed (repeat steps 1-2 in new terminal tabs)
 
-一些提示：
+Some tips:
 
-- 使用一致的命名约定
-- 每个工作树维护一个终端选项卡
-- 如果您在 Mac 上使用 iTerm2，请在 Claude 需要关注时[设置通知](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview#notification-setup)
-- 对不同的工作树使用单独的 IDE 窗口
-- 完成后清理：`git worktree remove ../project-feature-a`
+- Use consistent naming conventions
+- Maintain one terminal tab per worktree
+- If you’re using iTerm2 on Mac, [set up notifications](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview#notification-setup) for when Claude needs attention
+- Use separate IDE windows for different worktrees
+- Clean up when finished: `git worktree remove ../project-feature-a`
 
-### d.使用无头模式与自定义线束
+### d. Use headless mode with a custom harness
 
-`claude -p`（无头模式）以编程方式将 Claude Code 集成到更大的工作流程中，同时利用其内置工具和系统提示。使用无头模式有两种主要模式：
+`claude -p` (headless mode) integrates Claude Code programmatically into larger workflows while leveraging its built-in tools and system prompt. There are two primary patterns for using headless mode:
 
-1. **扇出**处理大型迁移或分析（例如，分析数百个日志中的情绪或分析数千个 CSV）：
+1. **Fanning out** handles large migrations or analyses (e.g., analyzing sentiment in hundreds of logs or analyzing thousands of CSVs):
 
-1. 让Claude编写一个脚本来生成任务列表。例如，生成一个包含2000个文件的任务列表，这些文件需要从框架A迁移到框架B。
-1. 遍历这些任务，针对每个任务以编程方式调用Claude，并给出任务以及它可以使用的一组工具。例如：`claude -p “migrate foo.py from React to Vue. When you are done, you MUST return the string OK if you succeeded, or FAIL if the task failed.” --allowedTools Edit Bash(git commit:*)`
-1. 多次运行该脚本，并优化提示词以获得预期结果。
+1. Have Claude write a script to generate a task list. For example, generate a list of 2k files that need to be migrated from framework A to framework B.
+1. Loop through tasks, calling Claude programmatically for each and giving it a task and a set of tools it can use. For example: `claude -p “migrate foo.py from React to Vue. When you are done, you MUST return the string OK if you succeeded, or FAIL if the task failed.” --allowedTools Edit Bash(git commit:*)`
+1. Run the script several times and refine your prompt to get the desired outcome.
 
-2. **流水线处理**将Claude集成到现有的数据/处理流水线中：
+2. **Pipelining** integrates Claude into existing data/processing pipelines:
 
-1. 调用`claude -p “<your prompt>” --json | your_command`，其中`your_command`是你的处理流水线的下一步操作
-1. 就是这样！JSON输出（可选）可以帮助提供结构，从而更轻松地实现自动化处理。
+1. Call `claude -p “<your prompt>” --json | your_command`, where `your_command` is the next step of your processing pipeline
+1. That’s it! JSON output (optional) can help provide structure for easier automated processing.
 
-对于这两种用例，使用`--verbose`标志来调试Claude调用可能会很有帮助。我们通常建议在生产环境中关闭详细模式，以获得更清晰的输出。
+For both of these use cases, it can be helpful to use the `--verbose` flag for debugging the Claude invocation. We generally recommend turning verbose mode off in production for cleaner output.
 
-您在使用Claude Code时有哪些建议和最佳实践？请标记@AnthropicAI，这样我们就能看到您正在构建的内容！
+What are your tips and best practices for working with Claude Code? Tag @AnthropicAI so we can see what you're building!
 ---
 
 ## 致谢
 
-由鲍里斯·切尔尼撰写。这项工作借鉴了更广泛的 Claude Code 用户社区的最佳实践，他们的创造性方法和工作流程不断激励着我们。还要特别感谢 Daisy Hollman、Ashwin Bhat、Cat Wu、Sid Bidasaria、Cal Rueb、N.T.A.、Barry Zhu、Drew Hodun 和许多其他 Anthropic 工程师，他们对 Claude Code 的宝贵见解和实践经验帮助形成了这些建议。
+Written by Boris Cherny. This work draws upon best practices from across the broader Claude Code user community, whose creative approaches and workflows continue to inspire us. Special thanks also to Daisy Hollman, Ashwin Bhat, Cat Wu, Sid Bidasaria, Cal Rueb, N.T.A., Barry Zhang, Drew Hodun and many other Anthropic engineers whose valuable insights and practical experience with Claude Code helped shape these recommendations.

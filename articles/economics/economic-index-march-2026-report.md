@@ -1,5 +1,5 @@
 ---
-title: "人类经济指数报告：学习曲线"
+title: "Anthropic Economic Index report: Learning curves"
 lang: zh
 source: "https://www.anthropic.com/research/economic-index-march-2026-report"
 published: 2026-03-24
@@ -8,219 +8,219 @@ categories: ["economics"]
 tags: ["Economic Index", "How people use AI", "Labor market", "Productivity", "Global expansion"]
 ---
 
-# 人类经济指数报告：学习曲线
+# Anthropic Economic Index report: Learning curves
 
 > 发布时间：2026-03-24 ｜ 分类：经济学
 
-**摘要：** Anthropic 的第五份经济指数报告研究了2026年2月的Claude使用情况，该报告基于我们之前报告中引入的经济基础框架进行研究。
+**摘要：** Anthropic's fifth Economic Index report studies Claude usage in February 2026, building on the economic primitives framework introduced in our previous report.
 
 > 原文：[https://www.anthropic.com/research/economic-index-march-2026-report](https://www.anthropic.com/research/economic-index-march-2026-report)
 
-人类经济指数利用我们保护隐私的数据分析系统[追踪Claude在经济领域的使用情况](https://www.anthropic.com/research/clio)。这是我们尽早了解人工智能对经济影响努力的一部分，以便研究人员和政策制定者有足够的时间做好准备。
+The Anthropic Economic Index uses our privacy-preserving data analysis [system](https://www.anthropic.com/research/clio) to track how Claude is being used across the economy. It’s part of our effort to understand the economic impacts of AI as early as possible, so that researchers and policymakers have adequate time to prepare.
 
-这份最新报告研究了2026年2月的Claude使用情况，基于我们之前发布的[经济基础框架报告](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report)（该报告使用了2025年11月的数据）。我们的样本涵盖2026年2月5日至2月12日，即ClaudeOpus 4.5发布后的三个月，同时也是ClaudeOpus 4.6发布的时期。
+This latest report studies Claude usage in February 2026, building on the economic primitives framework introduced in our [previous report](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report) (which used data from November 2025). Our sample covers February 5 to February 12, three months following the release of Claude Opus 4.5 and coincident with the release of Claude Opus 4.6.
 
-我们首先记录了使用情况与之前报告相比的变化：增强率以及人工智能补充用户能力的协作互动有所增加，这在Claude.ai和API流量上均有所体现。在Claude.ai中，使用场景更加多样化，上个月前10种任务所使用的比例比2025年11月更低。由于这种多样化现象，Claude.ai中的平均对话中[低于](https://assets.claude.com/f065d6e6f92c65df8244042c83d48872ea308c3a.pdf)之前报告中的任务收益水平。
+We first document how usage has changed relative to our previous reports: the rate of augmentation, collaborative interaction where the AI complements the user’s abilities, increased slightly in both Claude.ai and API traffic. In Claude.ai, usage diversified, with the top 10 tasks accounting for a smaller share of usage last month than in November 2025. As a result of this diversification, the average conversation in Claude.ai had a slightly lower-wage task [than](https://assets.claude.com/f065d6e6f92c65df8244042c83d48872ea308c3a.pdf) in previous reports.
 
-我们随后关注了影响 Claude 对劳动力市场及整体经济影响的另一个重要因素：Claude 使用的学习曲线。我们提供了证据表明，长期使用者已经养成了习惯和策略，能够更有效地利用 Claude 的功能。事实上，我们发现经验更丰富的用户不仅尝试更高价值的任务，而且在对话中更有可能获得成功的回应。
+We then focus on an important determinant of Claude’s impact on the labor market and the broader economy: learning curves in Claude adoption. We present evidence that high-tenure users have developed habits and strategies that allow them to better harness Claude’s capabilities. Indeed, we document that more experienced users not only attempt higher-value tasks, but are also more likely to elicit successful responses in their conversations.
 
-#### 自我们上次报告以来发生了什么变化
+#### What has changed since our last report
 
-在第一章中，我们回顾了我们在2026年1月发布的[经济指数报告](https://assets.claude.com/096d94c1a91c6480806d8f24b2344c7e2a4bc666.pdf)中的研究结果。我们发现：
+In the first chapter, we revisit findings from our previous [Economic Index report](https://assets.claude.com/096d94c1a91c6480806d8f24b2344c7e2a4bc666.pdf), published in January 2026. We find that:
 
-- **Claude.ai的使用场景更加多样化。**编程任务继续从在Claude.ai中的辅助性使用转移到我们自有API流量中的自动化工作流程中。<sup>1</sup>在本报告中，Claude.ai的使用分布不那么集中：2月份前十大任务占所有流量的19%，而11月这一比例为24%。尽管如此，该样本中的几乎所有任务都出现在我们之前的样本中。大约49%的任务至少有四分之一的任务是通过Claude完成的。
-- **Claude的应用范围扩展到了低工资任务。**随着使用场景的多样化，基于相关职业工人所赚美国工资计算出的Claude工作的平均经济价值略有下降。这主要是由于关于体育、产品比较和家庭维护的个人查询增加所致。这一趋势符合典型的“采用曲线”现象，即早期采用者倾向于使用如编程这样的高价值应用，而后期采用者则承担更多种类的任务。
-- **全球使用中的不平等现象依然存在。**使用情况仍然高度集中：前20个国家占所有国家人均使用的48%，高于之前的45%，表明全球采用存在持续的差距。然而，美国的人均Claude使用率继续趋于一致：自上次报告以来，使用率最高的10个州的份额从40%降至38%。
+- **Use cases on Claude.ai diversified. **Coding tasks continue to migrate from augmentative usage in Claude.ai to more automated workflows in our first-party API traffic.<sup>1</sup> In this report, Claude.ai usage was less concentrated: the top 10 tasks made up 19% of all traffic in February, down from 24% in November. That said, almost all tasks in this sample appeared in at least one of our previous samples. About 49% of jobs have seen at least a quarter of their tasks performed using Claude.
+- **Claude adoption broadened to lower-wage tasks. **As use cases have diversified, the average economic value of work done on Claude—as measured by US wages paid to workers in the associated occupations—has decreased slightly. This is caused, mechanically, by a rise in personal queries around sports, product comparisons, and home maintenance. The pattern is consistent with a standard “adoption curve” story, in which early-adopters favor specific high-value uses like coding, and later adopters take on a much wider range of tasks.
+- **Inequality in global usage has persisted. **Usage remains heavily concentrated: the top 20 countries account for 48% of all per-capita usage, up from 45%, underscoring a persistent gap in global adoption. However, Claude usage per capita continued to converge within the United States: the share of usage accounted for by the 10 highest usage states decreased from 40% to 38% since our last report.
 
-#### 学习曲线
+#### Learning curves
 
-经济指数中的一个核心发现是，Claude的早期采用情况非常不均匀：在高收入国家使用更为频繁，在美国则多见于知识工作者较多的地区，以及针对少数特定任务和职业。
+A central finding in the Economic Index is that early adoption of Claude is very uneven: Claude is used more intensely in high-income countries, within the US in places with more knowledge workers, and for a relatively small set of specialized tasks and occupations.
 
-一个重要问题是，采用的不平等如何决定人工智能的好处将惠及何处和谁。例如，如果有效的人工智能应用需要互补的技能和专业知识——正如我们在[之前的报告](https://assets.claude.com/096d94c1a91c6480806d8f24b2344c7e2a4bc666.pdf)中所述——而且如果这些技能可以通过使用和实验获得，那么早期采用带来的好处可能会自我强化。
+An important question is how inequality of adoption might determine where and to whom the benefits of AI will accrue. If, for example, effective AI use requires complementary skills and expertise—which we argued in our [previous report](https://assets.claude.com/096d94c1a91c6480806d8f24b2344c7e2a4bc666.pdf)—and if such skills can be acquired through use and experimentation, then the benefits from early adoption may be self-reinforcing.
 
-在第二章中，我们探讨了用户如何影响他们从Claude中获得的价值：他们如何将模型能力与具体任务相匹配，以及使用习惯和结果如何随着平台使用经验的变化而发生变化。
+In our second chapter we investigate how users appear to shape the value that they get out of Claude: how they match model capability to the task at hand, and how usage patterns and outcomes shift with experience on the platform.
 
-- **模型选择与任务匹配。**我们发现，对于在劳动力市场中通常能获得更高报酬的任务，用户会选择我们最智能的模型类——Opus。例如，在支付Claude.ai费用的用户中，使用Opus进行编程任务的比例比平均水平高4个百分点，而在辅导相关任务中的比例则低7个百分点。对于API用户来说，这种模型切换现象更为明显，约为平均水平的两倍。
-- **任期越长，成功率越高。**总体而言，经验最丰富的 Claude 用户更频繁地将其用于高等教育任务，较少用于个人用途。例如，使用 Claude 超过6个月的人，个人对话次数减少10%，输入内容中反映出的高等教育水平则提高6%。最引人注目的是，这一长期使用者群体的对话成功率高出10%，这一关联无法由任务选择、起源国家或其他因素解释。虽然这可能反映了早期采用者的熟练程度，也可能表明通过实践学习的结果，人们通过经验更好地使用了 Claude。
+- **Model selection matches the task. **We show that users choose our most intelligent model class, Opus, for tasks that normally receive higher wages in the labor market. For example, among paying Claude.ai users, Opus is used 4 percentage points more than average for coding tasks and 7 percentage points less than average for tutoring-related tasks. This model switching is about twice as stark for API users.
+- **Higher tenure, higher success. **In general, the most seasoned Claude users employ it more often for higher-education tasks and less often for personal use cases. For example, people who have been using Claude for 6 months or more have 10% fewer personal conversations and a 6% higher education level reflected in their inputs. Most strikingly, people in this higher-tenure group have a 10% higher success rate in their conversations, an association that is not explained by their task selection, country of origin, or other factors. While this could reflect sophistication of early adopters, it could also be evidence of learning-by-doing, where people get better at using Claude through experience.
 
-## 自我们上次报告以来发生了什么变化
+## What has changed since our last report
 
-### Claude.ai 中使用场景的多样化
+### Diversification of use cases in Claude.ai
 
-我们首先探讨Claude被要求执行的任务类型。我们使用了我们的[隐私保护系统](https://arxiv.org/abs/2412.13678)，该系统能够让我们在汇总层面描述行为，而无需泄露单个记录的内容。我们从[Claude.ai](https://assets.claude.com/f065d6e6f92c65df8244042c83d48872ea308c3a.pdf)——我们的面向消费者的网络产品，以及我们的第一方API——即开发者用于将Claude集成到产品和工作流程中的界面中，抽取了100万条对话数据。<sup>2</sup>
+We first look at the kinds of tasks that Claude is asked to perform. We use our [privacy-preserving system](https://arxiv.org/abs/2412.13678), which allows us to describe behavior at an aggregated level without revealing the content of individual transcripts. We sample 1 million conversations from both [Claude.ai,](https://assets.claude.com/f065d6e6f92c65df8244042c83d48872ea308c3a.pdf) our consumer-facing web product, and our first-party API, the developer-facing interface for integrating Claude into products and workflows.<sup>2</sup>
 
-在我们的平台上，编码仍然是最常见的使用方式，与计算机和数学职业相关的任务占Claude.ai上对话的35%（参见[附录](https://assets.claude.com/a3cdcd9e67c3c4c51440429dd016cacba514b35b.pdf)）。<sup>3</sup>然而，在2025年11月至2026年2月期间，Claude.ai上的使用场景变得不那么集中：前10种最常见的O*NET任务在对话中的占比从24%下降到了仅19%（图1.1）。
+Coding remains the most common use on our platforms, with tasks associated with Computer and Mathematical occupations accounting for 35% of conversations on Claude.ai (see [Appendix](https://assets.claude.com/a3cdcd9e67c3c4c51440429dd016cacba514b35b.pdf)).<sup>3</sup> However, between November 2025 and February 2026, use cases on Claude.ai became less concentrated: the top 10 most common O*NET tasks went from 24% of conversations to just 19% (Figure 1.1).
 
-这种集中度的下降部分反映了编码任务从 Claude.ai 转移到了我们的第一方 API，其中 Claude Code 占采样流量的比例大幅上升。Claude Code 的代理式架构将编码工作分解为较小的 API 调用，这些调用被标记为不同的任务。因此，尽管编码在 API 流量中的总体比例有所增长，但它分散在多个任务类别中，而不是集中在少数几个上。结果，尽管编码活动增加，API 中的任务集中度仍然基本保持不变。
+This decline in concentration partly reflects coding tasks migrating from Claude.ai to our first-party API, where Claude Code has grown to represent a large share of sampled traffic. Claude Code’s agentic architecture splits coding work into smaller API calls, which are labeled as distinct tasks. So while coding’s overall share of API traffic has grown, it is spread across many task categories rather than concentrated in a few. As a result, task concentration in the API remained roughly flat despite the influx of coding activity.
 
-![**随时间推移，按平台、Claude.ai 和 1P API 划分的前十项任务中的使用份额。**按平台和报告版本划分的分配给十大常见 O*NET 任务的对话份额。](../../media/392ba7b3ca10.webp)
+![**Usage shares among top 10 tasks over time by platform, Claude.ai and 1P API. **Share of conversations assigned to the ten most prevalent O*NET tasks, by platform and report version.](../../media/392ba7b3ca10.webp)
 
-*Figure 1.1：**随时间推移，按平台、Claude.ai 和 1P API 划分的前十项任务中的使用份额。**按平台和报告版本划分的分配给十大常见 O*NET 任务的对话份额。*
+*Figure 1.1：**Usage shares among top 10 tasks over time by platform, Claude.ai and 1P API. **Share of conversations assigned to the ten most prevalent O*NET tasks, by platform and report version.*
 
-代码从Claude.ai中迁移并不是导致专注度下降的唯一因素。部分下降是由于两个时期用例组合的变化所致。课程相关对话占比从19%降至12%，而个人使用占比则从35%上升至42%。课程相关对话的下降部分可以归因于样本期间学生处于冬季假期中的学术日历安排。<sup>4</sup>同时，从2月开始的越来越多的注册用户带来了更多休闲型AI用户。
+This migration of code out of Claude.ai is not the only factor driving decreased concentration. Part of the drop is due to changes in the mix of use cases between the two periods. Coursework fell from 19% to 12% of conversations, while personal use rose from 35% to 42% of conversations. Some of the drop in coursework can be explained by academic calendars in countries where students were on winter break during our sample period.<sup>4</sup> At the same time, increasing signups beginning around February brought more casual AI users.
 
-![**2025年11月和2026年2月Claude.ai上的工作、个人和课程相关使用情况。**在Claude.ai上被归类为工作、个人或课程相关的对话比例。](../../media/37cd8a5f3faa.webp)
+![**Work, personal, and coursework usage on Claude.ai in November 2025 and February 2026. **Share of conversations identified as work, personal, or coursework related on Claude.ai.](../../media/37cd8a5f3faa.webp)
 
-*Figure 1.2：**2025年11月和2026年2月Claude.ai上的工作、个人和课程相关使用情况。**在Claude.ai上被归类为工作、个人或课程相关的对话比例。*
+*Figure 1.2：**Work, personal, and coursework usage on Claude.ai in November 2025 and February 2026. **Share of conversations identified as work, personal, or coursework related on Claude.ai.*
 
-虽然Claude的工作任务类型变得更加多样化，但其中几乎所有任务都在我们的数据中出现过。在之前的报告中，我们注意到有49%的任务至少有四分之一的任务是由Claude完成的。在这批数据中，这一累积估计值几乎没有变化（[附录](https://assets.claude.com/a3cdcd9e67c3c4c51440429dd016cacba514b35b.pdf)图A.2）。该报告中的数据显示，新的O*NET任务数量比之前报告中的要少得多。
+While the spread of Claude's work tasks became more diverse, almost all of these had been seen before in our data. In our previous report, we noted that 49% of jobs had seen at least a quarter of their tasks performed using Claude. In this data pull, that cumulative estimate barely changed ([Appendix](https://assets.claude.com/a3cdcd9e67c3c4c51440429dd016cacba514b35b.pdf) Figure A.2). Our data from this report showed many fewer novel O*NET tasks than in our previous report.
 
-自我们的第一次报告以来，我们将对话分类为五种互动类型之一：指令型、反馈循环、任务迭代、验证和学习，这些类型又分为两个大类：自动化和增强。<sup>5</sup>图1.3显示，Claude.ai中的增强效果略有提升，这主要是由于验证和学习模式出现了小的波动。在[附录](https://assets.claude.com/a3cdcd9e67c3c4c51440429dd016cacba514b35b.pdf)图A.3中，我们指出1P API数据中的自动化程度显著下降。
+Since our first report, we have classified conversations into one of five interaction types—directive, feedback loop, task iteration, validation, and learning—which we group into two broader categories: automation and augmentation.<sup>5</sup> Figure 1.3 shows that augmentation in Claude.ai increased slightly. This was driven by small bumps in validation and learning patterns. In [Appendix ](https://assets.claude.com/a3cdcd9e67c3c4c51440429dd016cacba514b35b.pdf)Figure A.3, we show that automation decreased sharply in the 1P API data.
 
-![**Claude.ai的协作模式分享。**Claude.ai中Anthropic经济指数报告中的协作模式频率。](../../media/ce34c82c31a0.webp)
+![**Collaboration mode share, Claude.ai. **Collaboration mode frequencies across Anthropic Economic Index Reports in Claude.ai.](../../media/ce34c82c31a0.webp)
 
-*Figure 1.3：**Claude.ai的协作模式分享。**Claude.ai中Anthropic经济指数报告中的协作模式频率。*
+*Figure 1.3：**Collaboration mode share, Claude.ai. **Collaboration mode frequencies across Anthropic Economic Index Reports in Claude.ai.*
 
-我们的API平台在计算机和数学任务中的份额持续保持较高水平（各职位类别的使用份额见[附录](https://assets.claude.com/a3cdcd9e67c3c4c51440429dd016cacba514b35b.pdf)）。自2025年8月以来，该类别的任务份额在API中增长了14%，而在Claude.ai中则下降了18%。正如我们在关于[劳动力市场影响](https://www.anthropic.com/research/labor-market-impacts)的报告中所指出的那样，我们预计从Claude.ai迁移到API可能预示着相关职位的工作模式即将发生更重大的变革。Claude.ai中与管理职业相关的任务比例从3%上升到了5%，这源于分析任务（如准备投资备忘录）以及回答客户问题两类任务的结合。
+Our API platform continued to gain a relatively higher share of Computer and Mathematical tasks (usage shares by job categories are shown in the [Appendix](https://assets.claude.com/a3cdcd9e67c3c4c51440429dd016cacba514b35b.pdf)). Since August 2025, the share of tasks in this category has increased by 14% in the API and decreased by 18% in Claude.ai. As we note in our report on [labor market impacts](https://www.anthropic.com/research/labor-market-impacts), we expect that this migration from Claude.ai to the API may signal more imminent transformation of work for the associated jobs. The increase in tasks associated with Management occupations in Claude.ai, which went from 3 to 5% of its traffic, comes from a mix of both analytical tasks (e.g., preparing an investment memo) and responding to customer questions.
 
-衡量Claude所执行任务组合变化另一种方式是通过观察任务平均值的变化，我们将其定义为执行该任务的美国工人的平均时薪（图1.4）。<sup>6</sup> Claude.ai中任务价值的估计值从49.3美元略微下降至47.9美元，主要由于简单事实性问题（如体育结果、天气）的增加以及编程任务因转向API而减少。正如我们在[之前的报告](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report)中所述，Claude上出现的任务通常需要更高的教育水平。图表显示，这些任务通常也能带来比美国全国平均水平更高的工资。
+Another way to measure the change in the mix of tasks done on Claude is to look at the change in the average value of tasks, which we define as the average hourly wage of US workers who perform that task (Figure 1.4).<sup>6</sup> This estimate of the value of tasks in Claude.ai has dropped slightly from $49.3 to $47.9 mostly due to an increase in simple factual questions (e.g., sports outcomes, weather) and a decrease in coding as it shifts to the API. As mentioned in our [previous report](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report), the tasks we see on Claude tend to require higher education. The plot shows that these tasks also tend to earn higher wages than the US national average.
 
-![**不同版本和平台之间平均任务价值的变化。**该图表使用O*NET框架来估算在Claude.ai和1P API上执行的任务的美元价值。任务价值被估计为执行该任务工人每小时的平均工资。](../../media/559ae5bc23ad.webp)
+![**Shifts in the average task value across version and platform. **This plot uses the O*NET framework to estimate the dollar value of tasks performed on Claude.ai and the 1P API. Task value is estimated as the average hourly wage paid to workers who do that task.](../../media/559ae5bc23ad.webp)
 
-*Figure 1.4：**不同版本和平台之间平均任务价值的变化。**该图表使用O*NET框架来估算在Claude.ai和1P API上执行的任务的美元价值。任务价值被估计为执行该任务工人每小时的平均工资。*
+*Figure 1.4：**Shifts in the average task value across version and platform. **This plot uses the O*NET framework to estimate the dollar value of tasks performed on Claude.ai and the 1P API. Task value is estimated as the average hourly wage paid to workers who do that task.*
 
-尽管变化不大，但前次报告与当前报告之间几个基本参数的变化表明Claude.ai上的任务复杂度出现了类似的下降。人工输入所需的平均教育年限从12.2年降至11.9年，用户赋予AI更多的自主权，人工独自完成任务所需的时间减少了约2分钟。有一个变化似乎相反：认为由Claude执行的任务在没有AI辅助的情况下对人类来说稍微不太可能完成。
+While slight, changes in several primitives between the previous and current report capture similar declines in task complexity on Claude.ai. The average years of education required for the human inputs declined from 12.2 to 11.9 years, users granted more autonomy to the AI, and the time required for the human to do the task alone fell by about 2 minutes. One change goes ostensibly in the opposite direction: the tasks performed by Claude were judged to be slightly less possible for a human without access to AI.
 
-![**关键原语的变化。**本表显示了 clode.ai 与先前经济指数报告相比的平均原语。所有差异在 p<0.001 时具有统计学显著性，除了 p<0.05 时的纯人类时间。请参阅附录了解这些原语的定义。](../../media/7b01d7aef86c.webp)
+![**Changes in key primitives. **This table shows average primitives in Claude.ai compared to the previous Economic Index report. All differences are statistically significant with p&lt;0.001, except Human-only time with p&lt;0.05. See the Appendix for definitions of these primitives.](../../media/7b01d7aef86c.webp)
 
-*Table 1.1：**关键原语的变化。**本表显示了 clode.ai 与先前经济指数报告相比的平均原语。所有差异在 p<0.001 时具有统计学显著性，除了 p<0.05 时的纯人类时间。请参阅附录了解这些原语的定义。*
+*Table 1.1：**Changes in key primitives. **This table shows average primitives in Claude.ai compared to the previous Economic Index report. All differences are statistically significant with p&lt;0.001, except Human-only time with p&lt;0.05. See the Appendix for definitions of these primitives.*
 
-### 新兴的自动化模式
+### Emergent automation patterns
 
-随着任务转移至API平台，它们可能更容易被自动化处理。API工作流更可能采用指令式模式，对人工干预的需求较少。在[之前的报告](https://assets.claude.com/a42bc3fc08283562f08fd8bdee8f6f9a3d506e87.pdf)中，我们指出客户服务任务在API数据中非常普遍，例如针对支付和账单问题的自动支持。这些任务导致客户服务代表面临更高的风险——在自动化工作流中，Claude承担了他们大量的任务，因此随着AI的普及，这些工作可能会发生变化。
+As tasks migrate to the API, they may become more exposed to automation. API workflows are far more likely to be directive, with less need for a human in the loop. In a [previous report](https://assets.claude.com/a42bc3fc08283562f08fd8bdee8f6f9a3d506e87.pdf), we highlighted that customer service tasks, including, for example, automated support for payment and billing issues, are prevalent in the API data. These contributed to a higher observed exposure for Customer Service Representatives—Claude was recorded doing a high share of their tasks in automated workflows, so these jobs may be more likely to change as AI diffuses.
 
-我们注意到有两个API工作流在二月出现的频率比三个月前更高，在我们最新的样本中，它们的比例至少翻了一番：<sup>7</sup>
+We highlight two API workflows that appeared more frequently in February as compared to three months prior, with their shares at least doubling in our latest sample:<sup>7</sup>
 
-- **商业销售与推广自动化：**销售赋能生成、B2B潜在客户筛选研究、客户数据丰富化、冷邮件撰写。
-- **自动化交易与市场操作：**监控市场或头寸情况、提出具体投资方案、向交易者通报市场状况及相关任务。
+- **Business sales &amp; outreach automation:** sales enablement generation, B2B lead qualification research, customer data enrichment, cold-email drafting.
+- **Automated trading &amp; market ops:** monitor markets or positions, propose specific investments, inform traders of market conditions, and related tasks.
 
-### 重新审视地理融合现象
+### Revisiting geographic convergence
 
-在之前的报告中，我们指出根据各地区的劳动年龄人口调整的使用量指标——人类智能使用指数（AUI），在美国各州迅速实现融合：最初人均使用量较低的州采用速度更快。
+In our previous report, we noted that the Anthropic AI Usage Index (AUI), which adjusts usage by a geography’s working-age population, was converging rapidly across US states: states with initially lower usage per capita showed faster adoption.
 
-图1.6左侧面板显示，这种收敛趋势在我们最新的数据中持续存在，但速度较慢。从2025年8月到2026年2月，人均使用量集中在前五个州的份额从30%降至24%。自2025年8月以来，基尼系数有所下降，尽管收敛速度有所减缓。当我们更新来自[之前报告](https://assets.claude.com/096d94c1a91c6480806d8f24b2344c7e2a4bc666.pdf)的估计值时，我们发现按照这一速度，各州在5-9年内将实现大致相等的人均使用量，而不是2-5年。<sup>8</sup>
+The left panel of Figure 1.6 shows that this convergence continued in our most recent data, but at a slower pace. From August 2025 to February 2026, the share of per-person usage going to the top five states has decreased from 30 to 24%. The Gini coefficient has fallen since August 2025, though the pace of convergence has slowed. When we update our estimates from the [previous report](https://assets.claude.com/096d94c1a91c6480806d8f24b2344c7e2a4bc666.pdf), we find that at this rate states would arrive at roughly equal usage per capita in 5–9 years, rather than 2–5.<sup>8</sup>
 
-![**地理收敛。**该图表展示了美国各州（左侧面板）和各国（右侧面板）的人为使用指数洛伦兹曲线。](../../media/4411878708e9.webp)
+![**Geographic convergence. **This figure shows Lorenz curves of the Anthropic Usage Index for US states (left panel) and countries (right panel).](../../media/4411878708e9.webp)
 
-*Figure 1.5：**地理收敛。**该图表展示了美国各州（左侧面板）和各国（右侧面板）的人为使用指数洛伦兹曲线。*
+*Figure 1.5：**Geographic convergence. **This figure shows Lorenz curves of the Anthropic Usage Index for US states (left panel) and countries (right panel).*
 
-在不同国家之间（右侧面板），情况则相反：使用情况变得更加集中，基尼系数在同一时期也有所上升。使用 Claude 最多的国家（按人口计算）现在占整体使用量的比例更高，前20个国家在调整人口因素后占使用量的45%到48%。
+Across countries (right panel), the pattern is reversed: usage has become slightly more concentrated, with the Gini rising over the same period. The countries using Claude the most (per capita) now account for a larger share of overall usage, with the top 20 countries going from 45 to 48% of usage adjusted for population.
 
-## 学习使用人工智能
+## Learning to use AI
 
-在本章中，我们关注了使用中的两个特点，这些特点反映了人们如何应用和学习使用人工智能：模型选择以及长期用户的习惯。
+In this chapter, we focus on two features of usage that reflect how people deploy and learn to work with AI: model selection and the habits of longtime users.
 
-首先，我们通过研究人们选择我们的高性能模型类 Opus 的时间，来揭示对智能的需求。关于用户如何在不同模型之间选择，以及在速度、性能和成本之间的权衡方面，我们知之甚少。如果用户是根据任务需求进行调优的，我们应该看到 Opus 更多地被用于难度更大、价值更高的工作。
+First, we shed light on the demand for intelligence by studying when people choose Opus, our most performant model class. Little is known about how AI users choose between different models, navigating tradeoffs around speed, performance, and cost. If users are calibrating to the task at hand, we should see Opus concentrated on harder, higher-value work.
 
-接下来，我们研究了使用习惯如何随任职时间的变化而不同，发现不同时间注册的用户之间存在差异。这揭示了学习曲线：有经验的用户是否会随着时间提高表现？他们的使用习惯有何不同？我们发现与“边做边学”原则相符的证据。不仅任职时间较长的用户在对话中更成功，他们还更频繁地与Claude合作，提出更具挑战性的任务，并且更有可能将Claude用于工作目的和多种任务。
+Next, we study how usage differs according to tenure, finding differences across users who signed up at different times. This sheds light on learning curves: do experienced users get better over time? How does their usage differ? We find evidence consistent with learning-by-doing. Not only do higher-tenure users have greater success in their conversations, they also collaborate with Claude more, bring more challenging tasks to Claude, and are more likely to use Claude for work purposes and for a wider range of tasks.
 
-### 模型选择
+### Model selection
 
-不同的Claude模型类别（Haiku、Sonnet和Opus）在成本、速度和性能方面存在差异。Opus类模型使用的标记最多，在复杂任务上表现优异，但我们的API中每标记的成本更高。如果用户了解这一点并注意成本和使用限制，他们可以将最复杂且重要的任务交给Opus，而简单任务则选择其他模型。这是我们从数据中观察到的情况。
+The different Claude model classes (Haiku, Sonnet, and Opus) offer tradeoffs in terms of cost, speed, and performance. The Opus class of models uses the most tokens and excels at complex tasks, but at a higher per-token price on our API. If users are aware of this and mindful of costs and usage limits, they should bring their most complicated and valuable tasks to Opus, while selecting other models for simpler tasks. This is broadly what we observe in the data.
 
-下图2.1显示，对于可以访问所有模型类别的付费Claude.ai账户来说，55%的计算机和数学任务（如软件编码）使用Opus模型，而教育任务中这一比例为45%。技术用户可能会注意到性能提升，并主动放弃使用默认选项Sonnet。或者，注重效率的用户可能会学会使用Sonnet来处理更简单的任务，以避免达到使用限制。相应地，这种差异可能表明大多数教育任务对Sonnet来说已经相当简单，或者学生更注意使用限制。
+Figure 2.1 below shows that, for paid Claude.ai accounts, which have access to all model classes, 55% of Computer and Mathematical tasks (like coding software) use Opus, compared to 45% of Educational tasks. Technical users may notice performance gains and actively switch away from Sonnet, the default. Or efficiency-minded users may learn to use Sonnet for simpler tasks to avoid hitting usage limits. Relatedly, the differences here could reflect that most educational tasks are already fairly easy for Sonnet, or that students are more likely to be mindful of usage limits.
 
-![**模型选择与职业领域。**该图表显示了付费Claude.ai用户根据任务所属职业领域选择Opus模型的程度。在样本中，总体使用量中有51%是Opus模型，而计算机和数学任务中使用量中有55%（增加了4.4个百分点）是Opus模型。](../../media/a42ce40132bf.webp)
+![**Model choice and occupational domains. **This plot shows how much more or less paid Claude.ai users select the Opus class of models depending on which occupational domain the task is in. In this sample, 51% of overall usage is Opus, and 55% of Computer and Mathematical usage (+4.4pp) is Opus.](../../media/a42ce40132bf.webp)
 
-*Figure 2.1：**模型选择与职业领域。**该图表显示了付费Claude.ai用户根据任务所属职业领域选择Opus模型的程度。在样本中，总体使用量中有51%是Opus模型，而计算机和数学任务中使用量中有55%（增加了4.4个百分点）是Opus模型。*
+*Figure 2.1：**Model choice and occupational domains. **This plot shows how much more or less paid Claude.ai users select the Opus class of models depending on which occupational domain the task is in. In this sample, 51% of overall usage is Opus, and 55% of Computer and Mathematical usage (+4.4pp) is Opus.*
 
-下图2.2以更细致的方式展示了这一情况。当用户执行与高薪*工作*相关的任务时，他们更频繁地使用Opus。例如，在Claude.ai上，34%的软件开发者任务涉及Opus使用，而辅导任务的这一比例仅为12%。总体而言，对于每项任务每小时工资增加10美元的情况，Claude.ai用户中使用Opus的对话比例会增加1.5个百分点。1P API流量对任务复杂度的响应更为明显，其斜率大约是原来的两倍，每10美元的任务价值对应Opus比例增加2.8个百分点。与网页用户相比，部署程序化工作流的用户可能有更多理由在不同模型之间切换。
+Figure 2.2 below shows this in a more granular way. When users perform tasks associated with higher-paid *jobs*, they use Opus more often. For example, on Claude.ai, 34% of Software Developer tasks involve Opus compared to just 12% of Tutor tasks. Overall, for every additional $10 of hourly wage for a task, the share of conversations using Opus increases by 1.5 percentage points for Claude.ai users. The 1P API traffic shows much more response to the complexity of the task. Its slope is about twice as large, with the Opus share increasing 2.8 percentage points for every $10 in task value. Users deploying programmatic workflows may have more reason to switch between models compared to web users.
 
-![**模型选择与职业。**该图表展示了用户根据职业选择 Opus 类模型的频率。每个点代表一个职业（x轴）及其 Opus 占比（y轴）。左侧面板显示 Claude.ai 用户，右侧面板显示 1P API 用户。](../../media/ca7e382e8d16.webp)
+![**Model choice and occupation. **This plot shows how often users select the Opus class of models depending on which occupation the task is associated with. Each point is an occupation (x-axis) and its Opus share (y-axis). The left panel shows Claude.ai users, the right panel shows 1P API users.](../../media/ca7e382e8d16.webp)
 
-*Figure 2.2：**模型选择与职业。**该图表展示了用户根据职业选择 Opus 类模型的频率。每个点代表一个职业（x轴）及其 Opus 占比（y轴）。左侧面板显示 Claude.ai 用户，右侧面板显示 1P API 用户。*
+*Figure 2.2：**Model choice and occupation. **This plot shows how often users select the Opus class of models depending on which occupation the task is associated with. Each point is an occupation (x-axis) and its Opus share (y-axis). The left panel shows Claude.ai users, the right panel shows 1P API users.*
 
-### 学习曲线
+### Learning curves
 
-第一个 Claude 模型于 2023 年 3 月发布。自那时起，Claude.ai 和 API 的用户群迅速增长。我们最新的样本包含各种用户，其中一些是首次注册 Claude 的用户，还有一些是在我们测量使用量前一天才注册的。一个人在 Claude 上的使用时间如何影响其体验呢？<sup>9</sup>
+The first Claude model was released in March 2023. Since then, the userbase on both Claude.ai and the API has grown rapidly. Our latest sample contains a mix of users, some of whom signed up for the very first Claude release, and some of whom signed up just the day before we measured their usage. How does one’s tenure with Claude shape their experience with it?<sup>9</sup>
 
-表2.1展示了低任期用户与高任期用户之间的差异，其中高任期用户定义为至少6个月前注册了Claude，而低任期用户则是其他所有人。<sup>10</sup>高任期用户更可能使用Claude来反复修改工作成果，并且通过指令式使用模式分配更大责任的可能性要小得多。他们使用Claude进行工作的可能性高出7个百分点，并且会在需要更高教育水平的任务中使用Claude。最后，他们的使用集中在不同的任务上。在O*NET的前10项任务中，高任期用户的使用比例略低（20.7%对比22.2%）。
+Table 2.1 shows differences between low tenure and high tenure users, where the latter group is defined as having signed up for Claude at least 6 months ago and the low tenure users are everyone else.<sup>10</sup> High tenure users are more likely to use Claude to iterate on their work, and much less likely to delegate greater responsibility through directive use patterns. They are 7 percentage points more likely to be using Claude for work, and use Claude for tasks that tend to require higher levels of education. Finally, their usage is less concentrated in certain tasks. The top 10 O*NET tasks account for a slightly lower (20.7% compared to 22.2%) share of usage for the high tenure group.
 
-![**高任期用户与低任期用户之间的差异。**此表显示了高任期用户和低任期用户的平均特征。我们将高任期用户定义为在我们数据收集前至少6个月注册了Claude的用户。](../../media/1bfdcd65602c.webp)
+![**Differences between high and low tenure users. **This table shows average characteristics for high and low tenure users. We define high-tenure users as those who signed up for Claude at least six months before our data pull.](../../media/1bfdcd65602c.webp)
 
-*Table 2.1：**高任期用户与低任期用户之间的差异。**此表显示了高任期用户和低任期用户的平均特征。我们将高任期用户定义为在我们数据收集前至少6个月注册了Claude的用户。*
+*Table 2.1：**Differences between high and low tenure users. **This table shows average characteristics for high and low tenure users. We define high-tenure users as those who signed up for Claude at least six months before our data pull.*
 
-下面，我们进一步探讨上述两个基本指标：与每次对话相关的人类教育年限，以及用于个人使用的记录比例。
+Below, we dig more into two of the primitives discussed above: the human years of schooling associated with each conversation, and the share of transcripts devoted to personal use.
 
-在左侧的图表中，我们发现理解人类提示所需的教育年限每增加一年，就会增加近一年。在右侧的图表中，我们显示与此同时，个人使用比例却在下降：一年前注册的用户将38%的对话用于个人用途，而新用户则达到了44%。
+In the panel on the left, we show that the years of schooling needed to understand the human prompt increases by almost 1 year for every additional year of Claude usage. In the panel on the right, we show that at the same time, personal use decreases: people who signed up a year ago devote 38% of their conversations to personal use cases, compared to 44% for the newest users.
 
-![**任期与教育年限和个人使用比例的关系。**该图表展示了两个分组的散点图。左侧图表显示了人类教育年限与注册后的天数。右侧图表显示了个人使用对话的比例与注册后的天数。](../../media/b885c3c19f7b.webp)
+![**How tenure correlates with years of education and personal use. **This figure shows two binned scatterplots. The left panel shows human education years vs. days since signup. The right panel shows the percentage of personal use conversations vs. days since signup.](../../media/b885c3c19f7b.webp)
 
-*Figure 2.3：**任期与教育年限和个人使用比例的关系。**该图表展示了两个分组的散点图。左侧图表显示了人类教育年限与注册后的天数。右侧图表显示了个人使用对话的比例与注册后的天数。*
+*Figure 2.3：**How tenure correlates with years of education and personal use. **This figure shows two binned scatterplots. The left panel shows human education years vs. days since signup. The right panel shows the percentage of personal use conversations vs. days since signup.*
 
-多种因素可能解释了这种快速发展的通用技术用户群体中的模式。长期使用的用户是自我选择的，其中的差异可能反映了稳定的特征。例如，他们可能是计算机程序员，这些人更有可能成为早期采用者。此外，还存在一种内在的生存偏差：在我们数据收集前一年注册的用户可能已经看到了使用带来的积极效果。我们没有观察到那些一年前注册但不再使用Claude的用户。
+Several factors could account for these patterns in the user base of a rapidly advancing all-purpose technology. The high-tenure users are self-selected and the differences here could reflect stable characteristics. They may be computer programmers, for example, who were more likely to be early adopters. Further, there’s an inherent survivorship bias: people who signed up a year before our data pull may be seeing positive results from their usage. We do not observe people who signed up a year ago but are no longer using Claude.
 
-这些发现与我们《经济原理论》报告中的结果一致：低收入、教育水平较低的国家在某些情况下却表现出更复杂的使用情况。最早的采用者通常具有高价值、技术性的应用场景。在采用率较低的贫困国家，这些早期采用者仍然主导着用户群体。
+The findings mirror what we saw in our Economic Primitives report: lower-income, less educated countries paradoxically showing more complex use in some cases. The earliest adopters often have high-value, technical use cases. In poorer countries with much lower adoption, these early adopters still dominate the user base.
 
-当人工智能普及到更多人群中时，更随意的使用方式便出现了。实际上，在请求群集中，平均持续时间最长的任务包括：人工智能研究、git操作、修改论文以及初创企业融资。平均持续时间最短的任务则包含一些简单的流程，如写俳句、查看体育比赛比分以及为聚会推荐食物。<sup>11</sup>
+More casual usage emerges when AI has diffused to a broader share of the population. Indeed, among request clusters, tasks with highest mean tenure included: AI research, git operations, revising manuscripts, and startup fundraising. The tasks with the lowest average tenure have more simple workflows like writing haikus, checking sports scores, and suggesting food for a party.<sup>11</sup>
 
-#### 经验效应
+#### Experience effects
 
-我们在下面的图2.4中进一步探讨了这些关系，使用对数级别数据来细致地控制对话的各个方面。在顶部面板中，规格(1)展示了一个简单的双变量回归分析，以任务成功作为结果变量，长期用户指标作为预测变量。成功是指Claude对对话是否成功的评估，如我们的先前报告所述[所示](https://assets.claude.com/096d94c1a91c6480806d8f24b2344c7e2a4bc666.pdf)。图表显示，长期用户进行成功对话的概率大约高出5个百分点。
+We explore these relationships more in Figure 2.4 below, using the log-level data to control granularly for features of the conversation. In the top panel, specification (1) shows a simple bivariate regression with task success as the outcome and the long-tenure indicator as the predictor. Success is Claude’s assessment of whether the conversation was successful, [described in our previous report](https://assets.claude.com/096d94c1a91c6480806d8f24b2344c7e2a4bc666.pdf). The plot shows that long-tenure users are about 5 percentage points more likely to have a successful conversation.
 
-这可能表明长期用户更擅长提示输入。但如果是因为他们向Claude提出不同的任务——那些更有可能成功的任务呢？
+This could reflect that higher-tenure users are better at prompting. But what if it reflects that they bring different tasks to Claude—ones more likely to be successful?
 
-在规范分析中（2），我们包含了特定O*NET任务及请求群组的固定效应。这意味着是在同一狭义定义的任务内部比较高任期与低任期用户的情况，而非跨任务比较。例如，有一个名为“为特定公司进行企业财务分析、估值和建模”的请求群组。固定效应在此群组内以及所有其他群组内比较高任期与低任期用户。只有在平均而言，长期任期用户在这些任务内部比较中更为成功时，我们才能观察到正系数。这一控制因素在一定程度上缓和了效应，使其接近3个百分点。
+In Specification (2), we include fixed effects for specific O*NET tasks and request clusters. This amounts to comparing high- and low-tenure users within the same narrowly defined task, rather than across tasks. For instance, we have a request cluster called “Perform corporate financial analysis, valuation, and modeling for specific companies.” The fixed effects compare high- and low-tenure users within that cluster, and likewise within every other cluster. We would only observe a positive coefficient if, on average, long-tenure users are more successful in these within-task comparisons. This control moderates the effect somewhat, bringing it closer to 3 percentage points.
 
-![**经验与成功之间的关系。**该图展示了我们将二元成功指标对长期任职指标进行回归分析的结果，采用了更为严格的控制措施。系数以百分点表示，虚线则给出了95%的置信区间。“任务效应”指的是O*NET任务和请求集群的固定效应。完整的控制项包含了模型、使用场景和国家的固定效应。](../../media/bd539d0b8881.webp)
+![**The association between experience and success. **This plot shows the results from regressing our binary success measure on an indicator for high tenure, with increasingly stringent controls. The coefficient is given in percentage points, and the whiskers give 95 percent confidence intervals. “Task FEs” indicates fixed effects for O*NET task and request cluster. Full controls adds model, use case, and country fixed effects.](../../media/bd539d0b8881.webp)
 
-*Figure 2.4：**经验与成功之间的关系。**该图展示了我们将二元成功指标对长期任职指标进行回归分析的结果，采用了更为严格的控制措施。系数以百分点表示，虚线则给出了95%的置信区间。“任务效应”指的是O*NET任务和请求集群的固定效应。完整的控制项包含了模型、使用场景和国家的固定效应。*
+*Figure 2.4：**The association between experience and success. **This plot shows the results from regressing our binary success measure on an indicator for high tenure, with increasingly stringent controls. The coefficient is given in percentage points, and the whiskers give 95 percent confidence intervals. “Task FEs” indicates fixed effects for O*NET task and request cluster. Full controls adds model, use case, and country fixed effects.*
 
-最后，我们探讨这种关系是否受到长期任职用户选择不同模型、使用不同语言、具有不同使用场景或在不同国家注册等因素的影响。该回归分析显示长期任职对成功的贡献略高，表明在完整控制条件下，成功率高出4个百分点。
+Finally, we ask whether this relationship is affected by higher-tenure users selecting different models, communicating in different languages, having different use cases, or signing on in different countries. This regression yields a slightly higher impact of high tenure, suggesting a 4-percentage-point higher success rate accounting for the full controls.
 
-这些结果表明，长期使用的用户在Claude对话中更成功，这并非由于语言或任务执行等简单因素所致。一个有趣的潜在解释是，这些用户更善于从AI中提取他们所需的信息。对这些平台的熟练使用可能是成功的关键因素，且似乎与经验呈正相关性。
+These results suggest that high-tenure users have more success in their Claude conversations, and that this is not due to simple factors like language or the task being performed. One intriguing potential explanation is that these users have better learned to extract what they want from AI. Facility with these platforms may be a key determinant of success that appears to scale with experience.
 
-## 讨论
+## Discussion
 
-本报告重新审视了我们用于追踪Claude使用的核心指标，并首次分析了模型选择与成功率。自2025年8月以来，1P API的使用更加集中，前10个O*NET任务现在占流量的33%，而之前为28%。另一方面，自2025年11月数据以来，Claude.ai的任务类型已经多样化。在美国，低使用率州对Claude的采用速度继续加快，但速度比上一次报告时慢。低采用率国家的差距则进一步扩大。
+This report revisited the core measures we use to track Claude usage, and analyzed model selection and success for the first time. Since August 2025, 1P API usage has become more concentrated, with the top 10 O*NET tasks now accounting for 33% of traffic, up from 28%. Claude.ai tasks, on the other hand, have diversified since our November 2025 data. Faster adoption among low-usage states continued in the US, though at a slower pace than in the previous report. Low-adoption countries fell slightly further behind.
 
-通过这份报告，我们可以开始分析各种经济基本要素是如何变化的。个人对话的比例上升了，而课程内容的占比则下降了。我们还注意到Claude.ai中的提示整体复杂度略有下降，Claude.ai中的对话呈现的输入更简单，预计完成时间也更短。
+With this report, we can begin to trace out how various economic primitives have changed. Coursework fell as a share of usage while personal conversations increased. We also note a slight decrease in the aggregate complexity of prompts in Claude.ai, with conversations in Claude.ai exhibiting less sophisticated inputs and shorter estimated completion times.
 
-总体而言，Claude被用于高价值、复杂的任务，这些任务并不能代表整个美国经济。但随着用户数量的增加，报酬较低的任务在流量中占据了更大的比例。自我们的第一次报告以来，与这些任务相关的职业中工人所获得的估计工资作为任务平均价值的指标在Claude.ai上有所下降，而在API用户中则有所上升。在这两种情况下，用户都将最复杂的任务提交给我们更强大的Opus模型类。对于API客户来说，这种转变更为明显。
+Overall, Claude is used for high-value, complex work that is not broadly representative of the US economy. But as the user base has grown, less remunerated tasks have become a slightly larger share of traffic. The average value of tasks, measured as the estimated wage paid to workers in occupations associated with those tasks, has declined on Claude.ai since our first report, while rising among API users. On both surfaces, users bring their most complex tasks to our more powerful model class, Opus. This inflection is stronger for API customers.
 
-经验更丰富的用户更倾向于以合作方式使用Claude，这源于更多与工作相关的原因，在更复杂的任务中也能取得更好的效果。这反驳了我们去年提出的假设，即自动化使用更可能是经验丰富、技术娴熟的用户所采用的；相反，我们发现最先进的用户更有可能与Claude进行迭代优化。这也与“边做边学”的原则一致：使用AI的时间越长，人们就越能有效地利用它。
+More experienced users tend to use Claude more collaboratively, for more work-related reasons, in more complex tasks, and with more success. This pushes back against a hypothesis we made last year that automated use may be more typical of more experienced, sophisticated users; instead, we find that the most advanced users are more likely to iterate with Claude. It’s also consistent with learning-by-doing: the more time one spends using AI, the more effective one becomes at harnessing it.
 
-当然，另一种解释是这些结果是由群体效应或存活者偏差所驱动的。早期采用者可能更擅长技术方面的工作；继续使用Claude的用户可能是那些任务恰好适合该工具完成的人。但严格控制的回归分析排除了这种混杂因素的简单形式，比如长期用户处理的任务类型不同。随着时间的推移，我们将能够更清晰地将群体效应和存活者偏差与通过实践学习的过程区分开来。
+An alternative interpretation, of course, is that these results are driven by cohort effects or survivorship bias. Early adopters could be more technical. Those who continue using Claude could be those with tasks that it is distinctly well-equipped to do. But carefully controlled regressions rule out simple versions of this confounding, like that long-tenured users bring different kinds of tasks. Over time, we will be able to more cleanly isolate cohort and survivorship bias from learning-by-doing.
 
-这些观察到的成功率差异可能会加剧劳动力市场中的不平等现象。经济学家长期以来就注意到[技能偏向的技术变革](https://www.aeaweb.org/articles?id=10.1257/0022051026976)的潜力：这种变革会提高高技能工人的工资，而降低其他人的工资。我们在本报告中的分析指出了这种技能偏向的转型可能正在发生的途径：早期采用高技能任务的用户与Claude的互动比后期、技术水平较低的用户更成功。这些早期采用者可能同时是[最容易受到](https://www.anthropic.com/research/labor-market-impacts)人工智能驱动的颠覆影响的人，并且在最初、辅助性的采用阶段得到人工智能的最大帮助。
+These observed differences in success rates could deepen inequalities in the labor market. Economists have long noted the potential for [skill-biased technological change](https://www.aeaweb.org/articles?id=10.1257/0022051026976): innovations that raise wages for high-skill workers while depressing them for others. Our analysis in this report identifies a channel through which such skill-biased transformation may already be unfolding: early adopters with high-skill tasks have more successful interactions with Claude than later, less technical adopters. These early-adopting users may simultaneously be the [most exposed](https://www.anthropic.com/research/labor-market-impacts) to AI-driven disruption and most aided by AI in these initial, augmentative waves of adoption.
 
-## 附录
+## Appendix
 
-可在此处获取[](https://assets.claude.com/a3cdcd9e67c3c4c51440429dd016cacba514b35b.pdf)。
+Available [here.](https://assets.claude.com/a3cdcd9e67c3c4c51440429dd016cacba514b35b.pdf)
 
-### 数据可获取性
+### Data availability
 
-本报告中的数据可在[此处](https://huggingface.co/datasets/Anthropic/EconomicIndex)获取。
+Data from this report is available [here](https://huggingface.co/datasets/Anthropic/EconomicIndex).
 ---
 
 ## 注释
 
-<sup>1</sup>“第一方 API”或1P API指的是通过Anthropic自身编程接口进行的开发者流量，这与Anthropic面向消费者的Claude.ai应用以及Amazon Bedrock或Google Cloud Vertex等第三方平台有所区别。
+<sup>1</sup>"First-party API" or 1P API refers to developer traffic routed directly through Anthropic's own programming interface, which is distinct from both Anthropic's consumer-facing Claude.ai application and third-party platforms such as Amazon Bedrock or Google Cloud Vertex.
 
-<sup>2</sup>这包括来自Claude Code的数据。
+<sup>2</sup>This includes data from Claude Code.
 
-<sup>3</sup>该数字使用2019年的O*NET-SOC代码，而之前的报告则使用2010年的代码。
+<sup>3</sup>This number uses 2019 O*NET-SOC codes, while previous reports use the 2010 vintage.
 
-<sup>4</sup>在学期活跃的国家，课程讨论量下降了5个百分点；而在大多数学生休息的国家，下降幅度为12个百分点。
+<sup>4</sup>The drop in coursework conversations was 5 percentage points in countries where the school term was active and 12 percentage points in the countries where most students were on break.
 
-<sup>5</sup>交互类型的定义详见附录。
+<sup>5</sup>See the Appendix for definitions of the interaction types.
 
-<sup>6</sup>例如，“使用数学和化学方法计算水分或盐分含量、成分百分比、配方或其他产品参数”这项任务仅由食品科学技术员完成，他们的平均工资为26.15美元，因此这就是该任务的价值。此数据的来源是[2024年5月BLS职业就业和工资统计表](https://www.bls.gov/oes/tables.htm)。当多名工人执行同一任务时，我们会根据就业人数和参与该任务的时间比例来平均他们的工资。
+<sup>6</sup>For example, the task “Compute moisture or salt content, percentages of ingredients, formulas, or other product factors, using mathematical and chemical procedures.” is done only by Food Science Technicians, who have an average wage of $26.15, so this is the value of that task. The data source for this exercise is the [May 2024 BLS Occupational Employment and Wage Statistics (OEWS) Tables](https://www.bls.gov/oes/tables.htm). When multiple workers do the same task, we average their wages weighting by employment and the fraction of time spent on that task.
 
-<sup>7</sup>为了发现新的趋势，我们筛选了O*NET中的那些任务：(i)在当前数据中出现至少300次；(ii)与之前的报告相比增长至少2倍。
+<sup>7</sup>To find the emerging patterns, we filtered for O*NET tasks that (i) appeared at least 300 times in the current data and (ii) showed at least 2x growth compared to the previous report.
 
-<sup>8</sup>所给出的范围旨在反映在我们[之前的报告](https://assets.claude.com/096d94c1a91c6480806d8f24b2344c7e2a4bc666.pdf)中运行模型所得到的不同估计结果，这些估计结果分别包含（5年）或不包含（9年）权重。
+<sup>8</sup>The range is given to reflect the different estimates from running the model in our [previous report](https://assets.claude.com/096d94c1a91c6480806d8f24b2344c7e2a4bc666.pdf) with (5 years) or without (9 years) weights.
 
-<sup>9</sup>在本分析中，我们使用日志级别数据来估计具有相同隐私阈值的模型。有关方法细节，请参见附录。
+<sup>9</sup>In this analysis, we use log-level data to estimate the models with the same privacy thresholds. See the Appendix for more on the methodology.
 
-<sup>10</sup>这些结果类似，但我们对高服务年限的定义有所不同。
+<sup>10</sup>These results are similar however we define high tenure.
 
-<sup>11</sup>我们的抽样期间与我们的超级碗广告发布时间重合，这带来了许多首次用户。
+<sup>11</sup>Our sampling period overlapped with the release of our Super Bowl advertisements, which brought many first-time users.
 ---
 
 ## 致谢
 
-蒂姆·贝洛纳克斯、基尔·布拉德韦尔、安迪·布拉登、德克斯特·卡伦德三世、米里亚姆·肖姆、麦迪逊·克拉克、埃文·弗罗诺尔德、迪普·甘古利、库纳尔·汉达、哈娜·霍、欧文·凯-考德勒、詹妮弗·马丁内斯、迈尔斯·麦凯恩、贾里德·穆勒、凯尔西·纳南、泰勒·尼伦、迪安妮·彭、莎拉·波拉克、安库尔·拉蒂、大卫·桑德斯、迈克尔·斯特恩、亚历克斯·塔姆金、金·威西、杰克·克拉克
+Tim Belonax, Keir Bradwell, Andy Braden, Dexter Callender III, Miriam Chaum, Madison Clark, Evan Frondorf, Deep Ganguli, Kunal Handa, Hanah Ho, Owen Kaye-Kauderer, Jennifer Martinez, Miles McCain, Jared Mueller, Kelsey Nanan, Tyler Neylon, Dianne Penn, Sarah Pollack, Ankur Rathi, David Saunders, Michael Stern, Alex Tamkin, Kim Withee, Jack Clark
 
 ## 引用
 

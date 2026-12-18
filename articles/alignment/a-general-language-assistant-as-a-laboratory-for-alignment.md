@@ -1,5 +1,5 @@
 ---
-title: "通用语言助理作为一致性实验室"
+title: "作为对齐研究实验室的通用语言助手"
 lang: zh
 source: "https://www.anthropic.com/research/a-general-language-assistant-as-a-laboratory-for-alignment"
 published: 2021-12-01
@@ -8,7 +8,7 @@ categories: ["alignment"]
 tags: ["Alignment", "Scaling laws", "Training", "Safety evaluations"]
 ---
 
-# 通用语言助理作为一致性实验室
+# 作为对齐研究实验室的通用语言助手
 
 > 发布时间：2021-12-01 ｜ 分类：对齐
 

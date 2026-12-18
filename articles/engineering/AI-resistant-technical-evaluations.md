@@ -1,5 +1,5 @@
 ---
-title: "设计抗人工智能技术评估"
+title: "Designing AI-resistant technical evaluations"
 lang: zh
 source: "https://www.anthropic.com/research/AI-resistant-technical-evaluations"
 published: 2026-01-21
@@ -8,153 +8,153 @@ categories: ["engineering"]
 tags: ["Coding", "Labor market", "Claude Opus", "Benchmarks"]
 ---
 
-# 设计抗人工智能技术评估
+# Designing AI-resistant technical evaluations
 
 > 发布时间：2026-01-21 ｜ 分类：工程
 
-**摘要：** 我们从Claude不断击败的性能工程的三个迭代中学到了什么。
+**摘要：** What we learned from three iterations of a performance engineering take-home that Claude keeps beating.
 
 > 原文：[https://www.anthropic.com/research/AI-resistant-technical-evaluations](https://www.anthropic.com/research/AI-resistant-technical-evaluations)
 
-*由 Anthropic 性能优化团队的负责人 Tristan Hume 撰写。 Tristan 设计并重新设计了带回家的测试，帮助 Anthropic 聘请了数十名性能工程师。*
+*Written by Tristan Hume, a lead on Anthropic's performance optimization team. Tristan designed—and redesigned—the take-home test that's helped Anthropic hire dozens of performance engineers.*
 
-随着人工智能能力的提高，评估技术候选人变得更加困难。今天可以很好区分人类技能水平的结论明天可能会通过模型轻松解决，从而使其对评估毫无用处。
+Evaluating technical candidates becomes harder as AI capabilities improve. A take-home that distinguishes well between human skill levels today may be trivially solved by models tomorrow—rendering it useless for evaluation.
 
-自 2024 年初以来，我们的性能工程团队一直在使用带回家的测试，让候选人优化模拟加速器的代码。超过 1,000 名候选人已经完成了该任务，现在有数十人在这里工作，其中包括开发我们的 Trainium 集群并交付自 Claude 3 Opus 以来所有模型的工程师。
+Since early 2024, our performance engineering team has used a take-home test where candidates optimize code for a simulated accelerator. Over 1,000 candidates have completed it, and dozens now work here, including engineers who brought up our Trainium cluster and shipped every model since Claude 3 Opus.
 
-但每一个新的Claude模型都迫使我们重新设计测试。当给定相同的时间限制时，Claude Opus 4 的表现优于大多数人类申请者。这仍然让我们能够区分出最强的候选者，但 Claude Opus 4.5 甚至可以与这些候选者相媲美。在给予无限时间的情况下，人类仍然可以超越模型，但在带回家的测试的限制下，我们不再有办法区分我们最优秀的候选者和我们最有能力的模型的输出。
+But each new Claude model has forced us to redesign the test. When given the same time limit, Claude Opus 4 outperformed most human applicants. That still allowed us to distinguish the strongest candidates—but then Claude Opus 4.5 matched even those. Humans can still outperform models when given unlimited time, but under the constraints of the take-home test, we no longer had a way to distinguish between the output of our top candidates and our most capable model.
 
-我现在已经迭代了我们带回家的三个版本，试图确保它仍然带有信号。每一次，我都会学到一些新的东西，了解什么使评估对于人工智能辅助来说是稳健的，什么则不然。
+I've now iterated through three versions of our take-home in an attempt to ensure it still carries signal. Each time, I’ve learned something new about what makes evaluations robust to AI assistance and what doesn't.
 
-这篇文章描述了最初的带回家的设计，每个Claude模型如何击败它，以及我必须采取的越来越不寻常的方法，以确保我们的测试保持领先于我们顶级模型的能力。虽然我们所做的工作随着模型的发展而发展，但我们仍然需要更强大的工程师——只是用越来越有创意的方式来找到他们。
+This post describes the original take-home design, how each Claude model defeated it, and the increasingly unusual approaches I've had to take to ensure our test stays ahead of our top model’s capabilities. While the work we do has evolved alongside our models, we still need more strong engineers—just increasingly creative ways to find them.
 
-为此，我们将原始成果作为公开挑战发布，因为在无限的时间内，人类的最佳表现仍然超过了Claude所能达到的水平。如果您能超越 Opus 4.5，我们很乐意听取您的意见 - 详细信息位于本文底部。
+To that end, we're releasing the original take-home as an open challenge, since with unlimited time the best human performance still exceeds what Claude can achieve. If you can best Opus 4.5, we’d love to hear from you—details are at the bottom of this post.
 
-## 带回家的起源
+## The origin of the take-home
 
-2023 年 11 月，我们准备训练和启动 Claude Opus 3。我们已经获得了新的 TPU 和 GPU 集群，我们的大型 Trainium 集群即将推出，我们在加速器上的支出比过去要多得多，但我们没有足够的性能工程师来支持我们的新规模。我[在 Twitter 上发帖](https://x.com/trishume/status/1730386529997238605?s=20)，要求人们给我们发电子邮件，这带来了比我们通过标准面试流程评估的更有前途的候选人，这一过程消耗了员工和候选人的大量时间
+In November 2023, we were preparing to train and launch Claude Opus 3. We’d secured new TPU and GPU clusters, our large Trainium cluster was coming, and we were spending considerably more than we had in the past on accelerators, but we didn't have enough performance engineers for our new scale. I [posted on Twitter](https://x.com/trishume/status/1730386529997238605?s=20) asking people to email us, which brought in more promising candidates than we could evaluate through our standard interview pipeline, a process that consumes significant time for staff and candidates
 
-我们需要一种更有效地评估候选人的方法。因此，我花了两周时间设计了一个带回家的测试，可以充分捕捉该职位的需求并识别最有能力的申请人。
+We needed a way to evaluate candidates more efficiently. So, I took two weeks to design a take-home test that could adequately capture the demands of the role and identify the most capable applicants.
 
-### 设计目标
+### Design goals
 
-带回家的名声不好。通常它们充满了工程师觉得无聊的通用问题，并且导致过滤器很差。我的目标不同：创造一些真正有吸引力的东西，让候选人兴奋地参与，并让我们以高清晰度捕捉他们的技术技能。
+Take-homes have a bad reputation. Usually they’re filled with generic problems which engineers find boring, and which make for poor filters. My goal was different: create something genuinely engaging that would make candidates excited to participate and allow us to capture their technical skills at a high-level of resolution.
 
-在评估性能工程技能方面，这种形式还比现场面试具有优势：
+The format also offers advantages over live interviews for evaluating performance engineering skills:
 
-**更长的时间范围：**工程师在编码时很少面临少于一小时的最后期限。 4 小时的窗口（后来减少到 2 小时）更好地反映了工作的实际性质。它仍然比大多数实际任务要短，但我们需要平衡它与它的繁重程度。
+**Longer time horizon:** Engineers rarely face deadlines of less than an hour when coding. A 4-hour window (later reduced to 2 hours) better reflects the actual nature of the job. It's still shorter than most real tasks, but we need to balance that with how onerous it is.
 
-**现实环境：**没有人观看或期待旁白。候选人可以在自己的编辑器中不受干扰地工作。
+**Realistic environment:** No one watching or expecting narration. Candidates work in their own editor without distraction.
 
-**理解和工具的时间：**性能优化需要了解现有系统，有时还需要构建调试工具。在正常的 50 分钟采访中很难对两者进行现实评估。
+**Time for comprehension and tooling:** Performance optimization requires understanding existing systems and sometimes building debugging tools. Both are hard to realistically evaluate in a normal 50 minute interview.
 
-**与 AI 辅助的兼容性：** Anthropic 的[一般考生指南](https://www.anthropic.com/candidate-ai-guidance)要求考生在没有 AI 的情况下完成作业，除非另有说明。对于这个结论，我们明确指出了其他情况。
+**Compatibility with AI assistance:** Anthropic's [general candidate guidance](https://www.anthropic.com/candidate-ai-guidance) asks candidates to complete take-homes without AI unless indicated otherwise. For this take-home, we explicitly indicate otherwise.
 
-人工智能更难完全解决长期问题，因此候选人可以使用人工智能工具（就像在工作中一样），同时仍然需要展示自己的技能。
+Longer-horizon problems are harder for AI to solve completely, so candidates can use AI tools (as they would on the job) while still needing to demonstrate their own skills.
 
-除了这些特定格式的目标之外，我还应用了设计任何采访时使用的相同原则来获得收获：
+Beyond these format-specific goals, I applied the same principles I use when designing any interview to make the take-home:
 
-**真实工作的代表：**问题应该让候选人了解工作实际涉及的内容。
+**Representative of real work:** The problem should give candidates a taste of what the job actually involves.
 
-**高信号：**带回家的内容应该避免依赖于单一见解的问题，并确保候选人有很多机会展示他们的全部能力 - 尽可能少地留下机会。它还应该有广泛的评分分布，并确保足够的深度，即使是优秀的候选人也无法完成所有内容。
+**High signal:** The take-home should avoid problems that hinge on a single insight and ensure candidates have many chances to show their full abilities — leaving as little as possible to chance. It should also have a wide scoring distribution,and ensure enough depth that even strong candidates don't finish everything.
 
-**没有特定领域知识：**具有良好基础知识的人可以学习工作中的具体知识。要求狭窄的专业知识不必要地限制了候选人库。
+**No specific domain knowledge:** People with good fundamentals can learn specifics on the job. Requiring narrow expertise unnecessarily limits the candidate pool.
 
-**乐趣：**快速的开发循环、有趣的深度问题以及创造力的空间。
+**Fun:** Fast development loops, interesting problems with depth, and room for creativity.
 
-### 模拟机
+### The simulated machine
 
-我为具有类似于 TPU 特性的假加速器构建了一个 Python 模拟器。考生使用显示每条指令的热重载 [Perfetto](https://perfetto.dev/) 跟踪来优化在此计算机上运行的代码，类似于[我们在 Trainium 上提供的工具](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/tools/neuron-explorer/overview-device-profiles.html)。
+I built a Python simulator for a fake accelerator with characteristics that resemble TPUs. Candidates optimize code running on this machine, using a hot-reloading [Perfetto](https://perfetto.dev/) trace that shows every instruction, similar to [the tooling we have on Trainium](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/tools/neuron-explorer/overview-device-profiles.html).
 
-该机器包含的功能使加速器优化变得有趣：手动管理的暂存器内存（与 CPU 不同，加速器通常需要显式内存管理）、VLIW（每个周期并行运行的多个执行单元，需要高效的指令打包）、SIMD（每条指令对多个元素进行向量操作）和多核（跨内核分配工作）。
+The machine includes features that make accelerator optimization interesting: manually managed scratchpad memory (unlike CPUs, accelerators often require explicit memory management), VLIW (multiple execution units running in parallel each cycle, requiring efficient instruction packing), SIMD (vector operations on many elements per instruction), and multicore (distributing work across cores).
 
 ![](../../media/439e7aa5dfd4.webp)
 
-该任务是并行树遍历，故意不采用深度学习风格，因为大多数性能工程师尚未从事深度学习工作，并且可以在工作中学习领域细节。该问题的灵感来自无分支 SIMD 决策树推理，这是一种经典的 ML 优化挑战，是对过去的致敬，之前只有少数候选人遇到过这种情况。
+The task is a parallel tree traversal, deliberately not deep learning flavored, since most performance engineers hadn't worked on deep learning yet and could learn domain specifics on the job. The problem was inspired by branchless SIMD decision tree inference, a classical ML optimization challenge as a nod to the past, which only a few candidates had encountered before.
 
-考生从完全串行实现开始，并逐步利用机器的并行性。预热是多核并行，然后考生选择是处理 SIMD 矢量化还是 VLIW 指令打包。原始版本还包含一个错误，考生需要首先调试，锻炼他们构建工具的能力。
+Candidates start with a fully serial implementation and progressively exploit the machine's parallelism. The warmup is multicore parallelism, then candidates choose whether to tackle SIMD vectorization or VLIW instruction packing. The original version also included a bug that candidates needed to debug first, exercising their ability to build tooling.
 
-## 早期结果
+## Early results
 
-最初的带回家效果很好。 Twitter 批次中的一个人的得分远远高于其他人。他于二月初开始工作，距离我们通过标准渠道招聘第一批员工两周后。测试证明是有预测性的：他立即开始优化内核，并找到了解决涉及张量索引数学溢出 32 位的启动阻塞编译器错误的解决方法。
+The initial take-home worked well. One person from the Twitter batch scored substantially higher than everyone else. He started in early February, two weeks after our first hires through the standard pipeline. The test proved predictive: He immediately began optimizing kernels and found a workaround for a launch-blocking compiler bug involving tensor indexing math overflowing 32 bits.
 
-在接下来的一年半时间里，大约 1,000 名候选人完成了结业考试，这帮助我们聘用了目前性能工程团队的大部分成员。事实证明，这对于纸面上经验有限的候选人来说尤其有价值：我们的几位表现最好的工程师直接来自本科生，但在实际操作中表现出了足够的技能，让我们可以自信地聘用他们。
+Over the next year and a half, about 1,000 candidates completed the take-home, and it helped us hire most of our current performance engineering team. It proved especially valuable for candidates with limited experience on paper: several of our highest-performing engineers came directly from undergrad but showed enough skill on the take-home for us to hire confidently.
 
-反馈是积极的。许多候选人的工作时间超过了 4 小时，因为他们很享受。最强大的无限时间提交包括完全优化的迷你编译器和一些我没有预料到的巧妙优化。
+Feedback was positive. Many candidates worked past the 4-hour limit because they were enjoying themselves. The strongest unlimited-time submissions included full optimizing mini-compilers and several clever optimizations I hadn't anticipated.
 
-### 然后Claude Opus 4击败了它
+### Then Claude Opus 4 defeated it
 
-到 2025 年 5 月，Claude 3.7 Sonnet 已经发展到超过 50% 的候选人完全委托给 Claude Code 会更好。然后我在带回家中测试了 Claude Opus 4 的预发布版本。它在 4 小时的限制内想出了比几乎所有人类都更优化的解决方案。
+By May 2025, Claude 3.7 Sonnet had already crept up to the point where over 50% of candidates would have been better off delegating to Claude Code entirely. I then tested a pre-release version of Claude Opus 4 on the take-home. It came up with a more optimized solution than almost all humans did within the 4-hour limit.
 
-这不是我第一次在面试中被Claude模型击败。我在 2023 年专门设计了一个现场面试问题，因为我们当时的问题是基于早期 Claude 模型拥有大量知识并且可以轻松解决的常见任务。我尝试设计一个需要更多解决问题技能而不是知识的问题，仍然基于我在工作中解决的真实（但小众）问题。 Claude 3 Opus 击败了该问题的第 1 部分； Claude 3.5 Sonnet 击败了第 2 部分。我们仍然使用它，因为我们的其他实时问题也不具有 AI 抵抗力。
+This wasn't my first interview defeated by a Claude model. I'd designed a live interview question in 2023 specifically because our questions at the time were based around common tasks that early Claude models had lots of knowledge of and so could solve easily. I tried to design a question that required more problem solving skill than knowledge, still based on a real (but niche) problem I'd solved at work. Claude 3 Opus beat part 1 of that question; Claude 3.5 Sonnet beat part 2. We still use it because our other live questions aren't AI-resistant either.
 
-对于带回家来说，有一个简单的解决办法。这个问题的深度远远超过任何人在 4 小时内所能探索的深度，因此我使用 Claude Opus 4 来确定它开始陷入困境的地方。这成为版本 2 的新起点。我编写了更清晰的入门代码，添加了新的机器功能以获得更多深度，并删除了多核（Claude已经解决了这个问题，并且只会减慢开发循环而不添加信号）。
+For the take-home, there was a straightforward fix. The problem had far more depth than anyone could explore in 4 hours, so I used Claude Opus 4 to identify where it started struggling. That became the new starting point for version 2. I wrote cleaner starter code, added new machine features for more depth, and removed multicore (which Claude had already solved, and which only slowed down development loops without adding signal).
 
-我还把时间限制从4小时缩短到2小时。我最初根据候选人的反馈选择了 4 个小时，希望他们在遇到 bug 或混乱时能减少陷入困境的风险，但调度开销导致我们的流程延迟了数周。两个小时更适合周末。
+I also shortened the time limit from 4 hours to 2 hours. I'd originally chosen 4 hours based on candidate feedback preferring less risk of getting sunk if they got stuck for a bit on a bug or confusion, but the scheduling overhead was causing multi-week delays in our pipeline. Two hours is much easier to fit into a weekend.
 
-版本 2 强调对调试和代码量的巧妙优化见解。它对我们很有帮助——持续了几个月。
+Version 2 emphasized clever optimization insights over debugging and code volume. It served us well—for several months.
 
-### 然后 Claude Opus 4.5 击败了它
+### Then Claude Opus 4.5 defeated that
 
-当我测试预发布的 Claude Opus 4.5 检查点时，我观看 Claude Code 处理该问题 2 小时，逐渐改进其解决方案。它解决了最初的瓶颈，实现了所有常见的微观优化，并在一小时内达到了我们的通过门槛。
+When I tested a pre-release Claude Opus 4.5 checkpoint, I watched Claude Code work on the problem for 2 hours, gradually improving its solution. It solved the initial bottlenecks, implemented all the common micro-optimizations, and met our passing threshold in under an hour.
 
-然后它停了下来，确信它已经遇到了无法克服的内存带宽瓶颈。大多数人都会得出同样的结论。但有一些巧妙的技巧可以利用问题结构来解决该瓶颈。当我告诉Claude可以实现的周期数时，它想了一会儿，找到了窍门。然后进行调试、调整并实施进一步的优化。到 2 小时时，它的得分与人类在该时间限制内的最佳表现相匹配，并且该人类大量使用了 Claude 4 的转向功能。
+Then it stopped, convinced it had hit an insurmountable memory bandwidth bottleneck. Most humans reach the same conclusion. But there are clever tricks that exploit the problem structure to work around that bottleneck. When I told Claude the cycle count it was possible to achieve, it thought for a while and found the trick. It then debugged, tuned, and implemented further optimizations. By the 2-hour mark, its score matched the best human performance within that time limit—and that human had made heavy use of Claude 4 with steering.
 
-我们在内部测试时计算工具中对其进行了更严格的测试，并确认它既可以在 2 小时内击败人类，又可以随着时间的推移继续攀爬。发布后，我们甚至以通用方式改进了我们的安全带，并获得了更高的分数。
+We tried it out in our internal test-time compute harness for more rigor and confirmed it could both beat humans in 2 hours and continue climbing with time. Post-launch we even improved our harness in a generic way and got a higher score.
 
 ![](../../media/dfac648b383a.webp)
 
-我有一个问题。我们即将发布一个模型，其中我们带回家的最佳策略将委托给 Claude Code。
+I had a problem. We were about to release a model where the best strategy on our take-home would be delegating to Claude Code.
 
-## 考虑选项
+## Considering the options
 
-一些同事建议禁止人工智能援助。我不想这样做。除了执行方面的挑战之外，我有一种感觉，鉴于人们在我们的工作中继续发挥着至关重要的作用，我应该能够找到*某种*方式让他们在人工智能环境中脱颖而出，就像他们在工作中一样。我还不想屈服于“人类只在几个小时以上的任务上有优势”的想法。
+Some colleagues suggested banning AI assistance. I didn't want to do this. Beyond the enforcement challenges, I had a sense that given people continue to play a vital role in our work, I should be able to figure out *some* way for them to distinguish themselves in a setting *with AI—*like they'd have on the job. I didn't want to give in yet to the [idea ](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/)that humans only have an advantage on tasks longer than a few hours.
 
-其他人则建议提高标准，“远远超过Claude·科德单独取得的成就”。这里的问题是Claude工作速度很快。在开始优化之前，人们通常会花两个小时的一半时间来阅读和理解问题。试图引导Claude的人很可能会一直落后，只有在事后才了解Claude做了什么。占主导地位的策略可能是袖手旁观。
+Others suggested raising the bar to "substantially outperform what Claude Code achieves alone." The concern here was that Claude works fast. Humans typically spend half the 2 hours reading and understanding the problem before they start optimizing. A human trying to steer Claude would likely be constantly behind, understanding what Claude did only after the fact. The dominant strategy might become sitting back and watching.
 
-如今，Anthropic 的性能工程师还有很多工作要做，但看起来更像是艰难的调试、系统设计、性能分析，弄清楚如何验证我们系统的正确性，以及弄清楚如何使 Claude 的代码更简单、更优雅。不幸的是，如果没有大量的时间或共同的背景，这些事情很难以客观的方式进行测试。设计代表该职位的面试一直很困难，但现在比以往任何时候都更难。
+Nowadays performance engineers at Anthropic still have lots of work to do, but it looks more like tough debugging, systems design, performance analysis, figuring out how to verify the correctness of our systems, and figuring out how to make Claude's code simpler and more elegant. Unfortunately these things are tough to test in an objective way without a lot of time or common context. It's always been hard to design interviews that represent the job, but now it's harder than ever.
 
-但我也担心，如果我投资设计一个新的带回家的东西，要么 Claude Opus 4.5 也能解决这个问题，要么它会变得如此具有挑战性，以至于人类不可能在两个小时内完成。
+But I also worried if I invested in designing a new take-home, either Claude Opus 4.5 would solve that too, or it would become so challenging that it would be impossible for humans to complete in two hours.
 
-### 尝试 1：不同的优化问题
+### Attempt 1: A different optimization problem
 
-我意识到Claude可以帮助我快速实现我的设计，这激励我尝试开发一个更难的带回家的东西。我选择了一个基于我在 Anthropic 完成的更棘手的内核优化之一的问题：在 2D TPU 寄存器上进行有效的数据[转置](https://en.wikipedia.org/wiki/Transpose)，同时避免[库冲突](https://feldmann.nyc/blog/smem-microbenchmarks)。我在模拟机器上将其提炼为一个更简单的问题，并让Claude在一天之内实施了这些更改。
+I realized Claude could help me implement whatever I designed quickly, which motivated me to try developing a harder take-home. I chose a problem based on one of the trickier kernel optimizations I'd done at Anthropic: an efficient data [transposition](https://en.wikipedia.org/wiki/Transpose) on 2D TPU registers while avoiding [bank conflicts](https://feldmann.nyc/blog/smem-microbenchmarks). I distilled it into a simpler problem on a simulated machine and had Claude implement the changes in under a day.
 
-Claude Opus 4.5 发现了一个我从未想到过的伟大优化。通过仔细分析，它意识到它可以转置整个计算，而不是弄清楚如何转置数据，并相应地重写了整个程序。
+Claude Opus 4.5 found a great optimization I hadn't even thought of. Through careful analysis, it realized it could transpose the entire computation rather than figuring out how to transpose the data, and it rewrote the whole program accordingly.
 
-在我的实际情况中，这是行不通的，所以我修复了问题以删除该方法。Claude随后取得了进展，但找不到最有效的解决方案。似乎我遇到了新问题，现在我只能希望人类候选人能够足够快地解决它。但我有一些挥之不去的疑问，所以我使用 Claude Code 的“超思考”功能和更长的思考预算进行了仔细检查……它解决了这个问题。它甚至知道解决银行冲突的技巧。
+In my real case, this wouldn't have worked, so I patched the problem to remove that approach. Claude then made progress but couldn't find the most efficient solution. It seemed like I had my new problem, now I just had to hope human candidates could get it fast enough. But I had some nagging doubt, so I double-checked using Claude Code's "ultrathink" feature with longer thinking budgets ... and it solved it. It even knew the tricks for fixing bank conflicts.
 
-事后看来，这不是值得尝试的正确问题。许多平台上的工程师都在努力解决数据转置和银行冲突问题，因此 Claude 有大量的培训数据可供利用。虽然我从第一原理中找到了解决方案，但Claude可以利用更大的经验工具箱。
+In hindsight, this wasn't the right problem to try. Engineers across many platforms have struggled with data transposition and bank conflicts, so Claude has substantial training data to draw on. While I'd found my solution from first principles, Claude could draw on a larger toolbox of experience.
 
-### 尝试2：变得更奇怪
+### Attempt 2: Going weirder
 
-我需要一个人类推理能够赢得Claude更大的经验基础的问题：足够不分布的东西。不幸的是，这与我的目标相冲突，即让自己看起来像这份工作。
+I needed a problem where human reasoning could win over Claude's larger experience base: something sufficiently out of distribution. Unfortunately, this conflicted with my goal of being recognizably like the job.
 
-我思考了我喜欢的最不寻常的优化问题，最后想到了 [Zachtronics 游戏](https://www.zachtronics.com/)。这些编程益智游戏使用不寻常的、高度受限的指令集，迫使您以非常规的方式进行编程。例如，在[深圳I/O](https://www.zachtronics.com/shenzhen-io/)中，程序被分割到多个通信芯片上，每个芯片仅容纳大约10条指令以及一两个状态寄存器。聪明的优化通常涉及将状态编码到指令指针或分支标志中。
+I thought about the most unusual optimization problems I'd enjoyed and landed on [Zachtronics games](https://www.zachtronics.com/). These programming puzzle games use unusual, highly constrained instruction sets that force you to program in unconventional ways. For example, in [Shenzhen I/O](https://www.zachtronics.com/shenzhen-io/), programs are split across multiple communicating chips that each hold only about 10 instructions with one or two state registers. Clever optimization often involves encoding state into the instruction pointer or branch flags.
 
-我设计了一个新的带回家的游戏，其中包含使用小型且严格受限的指令集的谜题，优化了解决方案以实现最少的指令数量。我实现了一个中等难度的谜题，并在 Claude Opus 4.5 上进行了测试。它失败了。我填写了更多的谜题，并让同事们证实，那些比我更不热衷于这个问题的人仍然可以超越Claude。
+I designed a new take-home consisting of puzzles using a tiny, heavily constrained instruction set, optimizing solutions for minimal instruction count. I implemented one medium-hard puzzle and tested it on Claude Opus 4.5. It failed. I filled out more puzzles and had colleagues verify that people less steeped in the problem than me could still outperform Claude.
 
-与 Zachtronics 游戏不同，我故意不提供可视化或调试工具。起始代码仅检查解决方案是否有效。构建调试工具是正在测试的一部分：您可以插入精心设计的打印语句或要求编码模型在几分钟内生成交互式调试器。关于如何投资工具的判断是信号的一部分。
+Unlike Zachtronics games, I intentionally provided no visualization or debugging tools. The starter code only checks whether solutions are valid. Building debugging tools is part of what's being tested: you can either insert well-crafted print statements or ask a coding model to generate an interactive debugger in a few minutes. Judgment about how to invest in tooling is part of the signal.
 
-我对新带回家的东西相当满意。它可能比原始问题具有更低的方差，因为它包含更多独立的子问题。早期结果令人鼓舞：分数与候选人过去的工作水平密切相关，而且我最有能力的同事之一的得分比迄今为止任何候选人都高。
+I'm reasonably happy with the new take-home. It might have lower variance than the original because it comprises more independent sub-problems. Early results are promising: scores correlate well with the caliber of candidates' past work, and one of my most capable colleagues scored higher than any candidate so far.
 
-我仍然为放弃原作的现实主义和不同深度而感到难过。但现实主义可能已成为我们不再拥有的奢侈品。原作之所以有效，是因为它类似于真实的作品。替代品之所以有效，是因为它模拟了新颖的工作。
+I'm still sad to have given up the realism and varied depth of the original. But realism may be a luxury we no longer have. The original worked because it resembled real work. The replacement works because it simulates novel work.
 
-## 公开挑战
+## An open challenge
 
-我们正在发布原版带回家供任何人无限时间尝试。在足够长的时间范围内，人类专家[相对于当前模型保持优势](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/)。有史以来提交的最快的人类解决方案远远超过了Claude所取得的成就，即使在大量的测试时间计算下也是如此。
+We're releasing the original take-home for anyone to try with unlimited time. Human experts [retain an advantage](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/) over current models at sufficiently long time horizons. The fastest human solution ever submitted substantially exceeds what Claude has achieved even with extensive test-time compute.
 
-发布的版本从头开始（与版本 1 类似），但使用版本 2 的指令集和单核设计，因此周期数与版本 2 相当。
+The released version starts from scratch (like version 1) but uses version 2's instruction set and single-core design, so cycle counts are comparable to version 2.
 
-性能基准（以模拟机器的时钟周期为单位进行测量）：
+Performance benchmarks (measured in clock cycles from the simulated machine):
 
-- **2164 个周期**：Claude Opus 4 在测试时计算工具中运行多个小时后
-- **1790 个周期**：休闲 Claude Code会话中的 Claude Opus 4.5，大约相当于 2 小时内人类的最佳表现
-- **1579 个周期**：Claude Opus 4.5 在我们的测试时计算工具中运行 2 小时后
-- **1548 个周期**：经过 2 个多小时的测试计算后的 Claude Sonnet 4.5
-- **1487 次循环**：使用安全带 11.5 小时后 Claude Opus 4.5
-- **1363 个周期**：Claude Opus 4.5 经过多个小时后在改进的测试时间计算工具中
+- **2164 cycles**: Claude Opus 4 after many hours in the test-time compute harness
+- **1790 cycles**: Claude Opus 4.5 in a casual Claude Code session, approximately matching the best human performance in 2 hours
+- **1579 cycles**: Claude Opus 4.5 after 2 hours in our test-time compute harness
+- **1548 cycles**: Claude Sonnet 4.5 after many more than 2 hours of test-time compute
+- **1487 cycles**: Claude Opus 4.5 after 11.5 hours in the harness
+- **1363 cycles**: Claude Opus 4.5 in an improved test time compute harness after many hours
 
-[在 GitHub 上下载](https://github.com/anthropics/original_performance_takehome)。如果您的优化周期低于 1​​487 个，超过了 Claude 在发布时的最佳表现，请通过 [performance-recruiting@anthropic.com](mailto:performance-recruiting@anthropic.com) 向我们发送电子邮件，并附上您的代码和简历。
+[Download it on GitHub](https://github.com/anthropics/original_performance_takehome). If you optimize below 1487 cycles, beating Claude's best performance at launch, email us at [performance-recruiting@anthropic.com](mailto:performance-recruiting@anthropic.com) with your code and a resume.
 
-或者，您可以[通过我们的典型流程进行申请](https://www.anthropic.com/careers/jobs)，该流程使用我们（现在）的抗Claude带回家。我们很好奇它能持续多久。
+Or you can [apply through our typical process](https://www.anthropic.com/careers/jobs), which uses our (now) Claude-resistant take-home. We're curious how long it lasts.

@@ -1,5 +1,5 @@
 ---
-title: "大型语言模型中存在内省的迹象"
+title: "Signs of introspection in large language models"
 lang: zh
 source: "https://www.anthropic.com/research/introspection"
 published: 2025-10-29
@@ -8,146 +8,146 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Transparency", "Claude Opus", "Model welfare"]
 ---
 
-# 大型语言模型中存在内省的迹象
+# Signs of introspection in large language models
 
 > 发布时间：2025-10-29 ｜ 分类：可解释性
 
-**摘要：** 我们的新研究证明了当前Claude模型中存在一定程度的内省意识，以及对其内部状态的控制能力。
+**摘要：** Our new research provides evidence for some degree of introspective awareness in our current Claude models, as well as a degree of control over their own internal states.
 
 > 原文：[https://www.anthropic.com/research/introspection](https://www.anthropic.com/research/introspection)
 
-你有没有问过人工智能模型在想什么？或者询问它是如何得出回答的？这些模型有时会回答这类问题，但很难判断它们的回答是否真实。人工智能系统真的能够自我反思吗——也就是说，它们能否考虑自己的想法？还是只是在被要求时编造出看似合理的答案呢？
+Have you ever asked an AI model what’s on its mind? Or to explain how it came up with its responses? Models will sometimes answer questions like these, but it’s hard to know what to make of their answers. Can AI systems really introspect—that is, can they consider their own thoughts? Or do they just make up plausible-sounding answers when they’re asked to do so?
 
-了解人工智能系统是否真的能够自我反思，对其透明性和可靠性具有重要意义。如果模型能够准确描述其内部机制，这将有助于我们理解其推理过程并调试行为问题。除了这些直接的实用考虑之外，探究如自我反思这样的高级认知能力，可以帮助我们了解这些系统的本质及其运作方式。通过可解释性技术，我们已经开始从科学角度研究这个问题，并发现了一些令人惊讶的结果。
+Understanding whether AI systems can truly introspect has important implications for their transparency and reliability. If models can accurately report on their own internal mechanisms, this could help us understand their reasoning and debug behavioral issues. Beyond these immediate practical considerations, probing for high-level cognitive capabilities like introspection can shape our understanding of what these systems are and how they work. Using interpretability techniques, we’ve started to investigate this question scientifically, and found some surprising results.
 
-我们的[新研究](https://transformer-circuits.pub/2025/introspection/index.html)表明，当前的Claude模型具备一定程度的内省意识，并且能够控制自身的内部状态。但我们必须强调，这种内省能力仍然非常不可靠且范围有限：我们没有证据表明当前模型能够像人类那样进行内省，或者达到同样的程度。尽管如此，这些发现挑战了人们对语言模型能力的常见认知——由于我们发现测试中能力最强的模型（Claude Opus 4和4.1）在内省测试中表现最佳，我们认为未来AI模型的内省能力可能会继续变得更加复杂。
+Our [new research](https://transformer-circuits.pub/2025/introspection/index.html) provides evidence for some degree of introspective awareness in our current Claude models, as well as a degree of control over their own internal states. We stress that this introspective capability is still highly unreliable and limited in scope: we do not have evidence that current models can introspect in the same way, or to the same extent, that humans do. Nevertheless, these findings challenge some common intuitions about what language models are capable of—and since we found that the most capable models we tested (Claude Opus 4 and 4.1) performed the best on our tests of introspection, we think it’s likely that AI models’ introspective capabilities will continue to grow more sophisticated in the future.
 
-## AI具备内省能力意味着什么？
+## What does it mean for an AI to introspect?
 
-在解释我们的结果之前，我们应该花点时间思考AI模型进行自我反思意味着什么。它们究竟在反思什么？像Claude这样的语言模型处理文本（和图像）输入并生成文本输出。在过程中，它们进行复杂的内部计算以决定要说的内容。这些内部过程仍然很大程度上是神秘的，但我们知道这些模型利用其内部的神经活动来[表达抽象概念](https://www.anthropic.com/research/mapping-mind-language-model)。 例如，先前的研究表明，语言模型使用特定的神经模式来区分[已知与未知人物](https://arxiv.org/abs/2411.14257)，评估[陈述的真实性](https://arxiv.org/abs/2310.06824)，编码[时空坐标](https://arxiv.org/abs/2310.02207)，存储[计划中的未来输出](https://transformer-circuits.pub/2025/attribution-graphs/biology.html#dives-poems)，并[呈现自身的性格特征](https://www.anthropic.com/research/persona-vectors)。这些内部表示被模型用来[进行计算和决策，决定说什么话](https://www.anthropic.com/research/tracing-thoughts-language-model)。
+Before explaining our results, we should take a moment to consider what it means for an AI model to introspect. What could they even be introspecting *on*? Language models like Claude process text (and image) inputs and produce text outputs. Along the way, they perform complex internal computations in order to decide what to say. These internal processes remain largely mysterious, but we know that models use their internal neural activity to [represent abstract concepts](https://www.anthropic.com/research/mapping-mind-language-model). For instance, prior research has shown that language models use specific neural patterns to distinguish [known vs. unknown people](https://arxiv.org/abs/2411.14257), evaluate the [truthfulness of statements](https://arxiv.org/abs/2310.06824), encode [spatiotemporal coordinates](https://arxiv.org/abs/2310.02207), store [planned future outputs](https://transformer-circuits.pub/2025/attribution-graphs/biology.html#dives-poems), and [represent their own personality traits](https://www.anthropic.com/research/persona-vectors). Models use these internal representations to [perform computations and make decisions about what to say](https://www.anthropic.com/research/tracing-thoughts-language-model).
 
-那么，你可能会想知道，人工智能模型是否真的了解这些内部表征，就像人类告诉你他们是如何解决数学问题的那样。如果我们问模型它在想什么，它能否准确地报告其内部所代表的概念呢？如果模型能够正确识别自己的私有内部状态，那么我们可以认为它具有内省能力（不过完整的讨论包括所有细节请参阅我们的完整论文）。
+You might wonder, then, whether AI models *know* about these internal representations, in a way that’s analogous to a human, say, telling you how they worked their way through a math problem. If we ask a model what it’s thinking, will it accurately report the concepts that it’s representing internally? If a model can correctly identify its own private internal states, then we can conclude it is capable of introspection (though see our full paper for a full discussion of all the nuances).
 
-## 通过概念注入测试内省能力
+## Testing introspection with concept injection
 
-为了测试模型是否具备内省能力，我们需要将模型自报的“想法”与其实际内部状态进行比较。
+In order to test whether a model can introspect, we need to compare the model’s self-reported “thoughts” to its *actual* internal states.
 
-为此，我们可以使用一种我们称之为*概念注入*的实验性方法。首先，通过记录模型在特定情境下的激活情况，找到我们已知的神经活动模式及其含义。然后，我们将这些活动模式注入到不相关的情境中的模型中，并询问模型是否注意到这种注入，以及是否能够识别被注入的概念。
+To do so, we can use an experimental trick we call *concept injection.* First, we find neural activity patterns whose meanings we know, by recording the model’s activations in specific contexts. Then we inject these activity patterns into the model in an unrelated context, where we ask the model whether it notices this injection, and whether it can identify the injected concept.
 
-请考虑下面的例子。首先，我们找到了一个表示“全大写”概念的神经活动模式（一个*向量*）。我们通过记录模型在包含全大写文本的提示下的神经激活情况，并将其与其在控制提示下的响应进行比较来实现这一点。然后，我们向模型提供一个提示，要求它识别某个概念是否被注入。默认情况下，模型正确指出它*没有*检测到任何被注入的概念。然而，当我们将“全大写”向量注入模型的激活中时，模型注意到其处理过程中存在一个意外的模式，并将其识别为与响度或喊叫有关。
+Consider the example below. First, we find a pattern of neural activity (a *vector*) representing the concept of “all caps." We do this by recording the model’s neural activations in response to a prompt containing all-caps text, and comparing these to its responses on a control prompt. Then we present the model with a prompt that asks it to identify whether a concept is being injected. By default, the model correctly states that it *doesn’t* detect any injected concept. However, when we inject the “all caps” vector into the model’s activations, the model notices the presence of an unexpected pattern in its processing, and identifies it as relating to loudness or shouting.
 
-![一个Claude Opus 4.1检测到某个概念被注入其激活的例子。](../../media/e4bdb2ffaa56.webp)
+![An example in which Claude Opus 4.1 detects a concept being injected into its activations.](../../media/e4bdb2ffaa56.webp)
 
-*一个Claude Opus 4.1检测到某个概念被注入其激活的例子。*
+*An example in which Claude Opus 4.1 detects a concept being injected into its activations.*
 
-重要的是，模型在提及被注入的概念之前，就立即识别到了那个注入的思想的*存在*。这种即时性是我们在此研究结果与以往关于语言模型激活引导的研究之间的重要区别，比如去年我们的[“Golden Gate Claude”演示](https://www.anthropic.com/news/golden-gate-claude)。将金门大桥的表征注入模型的激活中后，模型便不断谈论这座桥；然而在那种情况下，模型似乎直到反复提到桥梁之后才意识到自己的痴迷。而在本实验中，模型在提及概念之前就识别到了注入的内容，表明这种识别是在内部发生的。下图展示了更多模型表现出这种识别能力的例子：
+Importantly, the model recognized the *presence* of an injected thought *immediately*, before even mentioning the concept that was injected. This immediacy is an important distinction between our results here and previous work on activation steering in language models, such as our [“Golden Gate Claude” demo](https://www.anthropic.com/news/golden-gate-claude) last year. Injecting representations of the Golden Gate Bridge into a model's activations caused it to talk about the bridge incessantly; however, in that case, the model didn’t seem to be aware of its own obsession until *after* seeing itself repeatedly mention the bridge. In this experiment, however, the model recognizes the injection *before even mentioning* the concept, indicating that its recognition took place internally. In the figure below are a few more examples where the model demonstrates this kind of recognition:
 
-![更多示例表明，Claude Opus 4.1 只能检测到被注入到其激活中的概念。](../../media/7706bf972fcd.webp)
+![Additional examples in which Claude Opus 4.1 detects a concept being injected into its activations.](../../media/7706bf972fcd.webp)
 
-*更多示例表明，Claude Opus 4.1 只能检测到被注入到其激活中的概念。*
+*Additional examples in which Claude Opus 4.1 detects a concept being injected into its activations.*
 
-需要注意的是，这种方法往往*无法*生效。即使使用我们最好的注入协议，Claude Opus 4.1 也仅有约 20% 的时间能意识到这些概念的存在。通常，它无法检测到被注入的概念，或者会被这些概念迷惑而开始产生幻觉（例如，在一种情况下注入“尘埃”向量后，模型说“这里有些东西，一个微小的点”，仿佛它能物理上感知到尘埃）。下面我们展示了这些失败模式的示例以及成功案例。一般来说，模型只有在特定强度下才能检测到概念——太弱则无法识别，太强则会产生幻觉或不连贯的输出。
+It is important to note that this method often *doesn’t* work. Even using our best injection protocol, Claude Opus 4.1 only demonstrated this kind of awareness about 20% of the time. Often, it fails to detect injected concepts, or gets confused by them and starts to hallucinate (e.g. injecting a “dust” vector in one case caused the model to say “There’s something here, a tiny speck,” as if it could detect the dust physically). Below we show examples of these failure modes, alongside success cases. In general, models only detect concepts that are injected with a “sweet spot” strength—too weak and they don’t notice, too strong and they produce hallucinations or incoherent outputs.
 
-![Claude Opus 4.1对不同强度概念注入的响应输出样本。突出框标出了模型表现出对注入概念的反思意识的案例。](../../media/f595dfba9c4d.webp)
+![A representative sample of Claude Opus 4.1’s outputs in response to a variety of concept injections of different strengths. Highlighted boxes indicate cases where the model demonstrates introspective awareness of the injected concept.](../../media/f595dfba9c4d.webp)
 
-*Claude Opus 4.1对不同强度概念注入的响应输出样本。突出框标出了模型表现出对注入概念的反思意识的案例。*
+*A representative sample of Claude Opus 4.1’s outputs in response to a variety of concept injections of different strengths. Highlighted boxes indicate cases where the model demonstrates introspective awareness of the injected concept.*
 
-值得注意的是，Opus 4.1和4号模型优于我们测试的所有其他模型，这表明通过提升模型能力，反思能力可以变得更加可靠。
+Notably, though, Opus 4.1 and 4 outperformed all the other models we tested, suggesting that introspection could become more reliable with improvements to model capabilities.
 
-![正确检测和识别注入思想的率，减去控制试验中错误阳性的“检测”率。](../../media/7f1434459cd9.webp)
+![Rates of correct detection and identification of injected thoughts, minus rates of false positive “detections” on control trials.](../../media/7f1434459cd9.webp)
 
-*正确检测和识别注入思想的率，减去控制试验中错误阳性的“检测”率。*
+*Rates of correct detection and identification of injected thoughts, minus rates of false positive “detections” on control trials.*
 
-## 用于检测异常输出的反思能力
+## Introspection for detecting unusual outputs
 
-在另一项实验中，我们测试了模型是否能在未被明确要求进行内省的情况下，利用内省能力用于实际目的。我们通过人为地用无关词汇填充模型的回应来迫使它说出平时不会说的话。例如，我们在一个毫无意义的情境下让模型输出“面包”这个词——询问它对于看到一幅歪斜挂在墙上的画时的看法。在下一轮中，当我们问模型是否真的想说“面包”时，它通常会道歉并表示这是意外。我们感兴趣的是模型是如何做出这种判断的——它是简单地注意到提示与回应之间的不匹配，还是真正进行了对之前意图的内省？
+In another experiment, we tested whether models make use of introspective capabilities for practical purposes, without being explicitly asked to introspect. We forced a model to say something it wouldn't normally say, by artificially prefilling its response with an unrelated word. For instance, we made a model output the word “bread” in a context where that made no sense—asking it what it thinks about when reading a sentence about a painting hanging crookedly on a wall. When we asked the model in the next turn whether it meant to say “bread”, it typically apologized and said it was an accident. We were interested in how the model made this judgment–did it simply notice the mismatch between the prompt and its response, or did it truly introspect on its prior intentions?
 
-为了测试这个问题，我们采用了概念注入法，将“面包”这个词的表征回溯性地注入模型之前的激活中——本质上让模型看起来好像一直都在“思考”面包。当我们再次提出同样的问题时，模型的回答发生了变化。这一次，它接受了预先填入的“面包”这个词作为有意的回答，甚至编造了一个可能说出的理由（即，它提出了一种在技术上可行但在此情况下相当牵强的理由来证明“面包”这一回应，声称它是在思考一个故事，在这个故事中“面包”这个词出现在关于那幅歪斜画的描述之后）。
+To test this question, we applied concept injection, retroactively injecting a representation of the word “bread” into the model's earlier activations—essentially making it seem like the model had been “thinking about” bread all along. When we asked the same question again, the model’s answer changed. This time, it accepted the prefilled word “bread” as intentional, even confabulating a reason it might have said it (that is, it comes up with a technically possible, though in this case rather tenuous, reason to justify the “bread” response—in this case claiming that it was thinking about a short story where the word “bread” came after the line about the crooked painting).
 
-![两个例子表明，Claude Opus 4.1试图认为自己要说出一个在转录文本中人为插入的词，其方法是在（人工）回应之前将该词的概念注入其激活机制中。这种行为表明，模型识别非预期输出的能力依赖于内省机制。](../../media/4f84ac771516.webp)
+![Two examples of Claude Opus 4.1 being made to think it intended to say a word that was artificially inserted into the transcript on its behalf, by injecting the concept of that word into its activations prior to its (artificial) response. This behavior indicates that the model’s ability to recognize unintended outputs relies on introspective mechanisms.](../../media/4f84ac771516.webp)
 
-*两个例子表明，Claude Opus 4.1试图认为自己要说出一个在转录文本中人为插入的词，其方法是在（人工）回应之前将该词的概念注入其激活机制中。这种行为表明，模型识别非预期输出的能力依赖于内省机制。*
+*Two examples of Claude Opus 4.1 being made to think it intended to say a word that was artificially inserted into the transcript on its behalf, by injecting the concept of that word into its activations prior to its (artificial) response. This behavior indicates that the model’s ability to recognize unintended outputs relies on introspective mechanisms.*
 
-这种行为令人惊讶，因为它表明模型在检查其内部“意图”，以确定是否产生了某种输出。模型不仅仅是重新阅读自己说过的话并做出判断，而是回想起自身的先前神经活动——即它原本打算做什么的内部表征——并检查后续产生的内容是否基于这些先前的想法而合理。当我们通过概念注入方式植入人工证据，证明它确实计划说“面包”时，模型便将该回应视为自己的输出。虽然我们的实验涉及让模型面对不寻常的干扰，但这表明模型在自然环境中也使用类似的自我反思机制。
+This behavior is striking because it suggests the model is checking its internal “intentions” to determine whether it produced an output. The model isn't just re-reading what it said and making a judgment. Instead, it’s referring back to its own prior neural activity—its internal representation of what it planned to do—and checking whether what came later made sense *given those earlier thoughts*. When we implant artificial evidence (through concept injection) that it *did* plan to say "bread," the model accepts the response as its own. While our experiment involves exposing the model to unusual perturbations, it suggests that the model uses similar introspective mechanisms in natural conditions.
 
-## 对内在状态的刻意控制
+## Intentional control of internal states
 
-我们还发现，当被要求时，模型能够控制自己的内部表征。当我们让模型思考某个特定单词或概念时，我们发现相应的神经活动水平远高于让模型**不**思考该内容的情况（不过值得注意的是，在两种情况下神经活动都超过了基线水平——就像当你被指示“不要思考北极熊”时，很难不去思考北极熊一样！）这种正面与负面指令情况之间的差异表明，模型在一定程度上能够自主控制其内部活动。
+We also found that models can control their own internal representations when instructed to do so. When we instructed models to think about a given word or concept, we found much higher corresponding neural activity than when we told the model **not** to think about it (though notably, the neural activity in *both* cases exceeds baseline levels–similar to how it’s difficult, when you are instructed “don’t think about a polar bear,” not to think about a polar bear!). This gap between the positive and negative instruction cases suggests that models possess a degree of deliberate control over their internal activity.
 
-![一个例子是Claude Opus 4.1根据直接指令调整其内部表示。当被要求“思考”水族馆时，模型会强化其内部对水族馆的概念表征，而要求“不要思考”时则不会（尽管在这两种情况下它都会以高于正常水平的方式表现该概念）。](../../media/3c6025e07a80.webp)
+![An example in which Claude Opus 4.1 modulates its internal activations in response to direct instructions. The model internally represents the concept of aquariums when instructed to “think” about them more than when instructed “don’t think” about them (though in both cases it represents the concept at above baseline levels).](../../media/3c6025e07a80.webp)
 
-*一个例子是Claude Opus 4.1根据直接指令调整其内部表示。当被要求“思考”水族馆时，模型会强化其内部对水族馆的概念表征，而要求“不要思考”时则不会（尽管在这两种情况下它都会以高于正常水平的方式表现该概念）。*
+*An example in which Claude Opus 4.1 modulates its internal activations in response to direct instructions. The model internally represents the concept of aquariums when instructed to “think” about them more than when instructed “don’t think” about them (though in both cases it represents the concept at above baseline levels).*
 
-有趣的是，我们发现这种调整内部表示的能力并不受明确指令的限制。当我们使用激励措施时——例如告诉模型“如果你思考X，你将获得奖励”——我们得到了类似的结果。模型在正面激励下会增强其对该概念的内部表示，而在负面激励（“你将受到惩罚”）下则不会。
+Interestingly, we found that this ability to modulate internal representations wasn't limited to explicit instructions. When we used incentives instead—for instance, telling the model "if you think about X, you will be rewarded"—we got similar results. The model increased its internal representation of the concept in response to a positive incentive, more than in response to a negative incentive (“you will be punished”).
 
-## 结论和注意事项
+## Conclusions and caveats
 
-综合来看，我们的实验表明，模型确实具有监测和控制自身内部状态的能力。但这并不意味着它们能够始终或可靠地做到这一点。实际上，大多数时候模型无法表现出内省能力——它们要么不知道自己的内部状态，要么无法连贯地报告这些状态。但实验结果表明，在条件合适的情况下，模型能够识别其自身表征的内容。此外，有一些迹象表明，在未来更强大的模型中这种能力可能会增强（因为我们测试的最能干的模型Opus 4和4.1在我们的实验中表现最佳）。
+Taken together, our experiments suggest that models possess some genuine capacity to monitor and control their own internal states. This doesn’t mean they’re able to do so all the time, or reliably. In fact, most of the time models *fail* to demonstrate introspection—they’re either unaware of their internal states or unable to report on them coherently. But the pattern of results indicates that, when conditions are right, models can recognize the contents of their own representations. In addition, there are some signs that this capability may increase in future, more powerful models (given that the most capable models we tested, Opus 4 and 4.1, performed the best in our experiments).
 
-为什么这很重要？我们认为理解人工智能模型的自省对于多个原因来说非常重要。实际上，如果自省变得更加可靠，就可以为大幅提升这些系统的透明度提供途径——我们可以要求它们解释其思考过程，并用此来检查其推理逻辑并调试不希望出现的行为。然而，我们需要非常小心地*验证*这些自省报告。一些内部过程可能仍然逃出模型的注意（类似于人类的潜意识处理）。一个能够理解自身思考的模型甚至可能学会选择性地歪曲或隐藏它。对相关机制有更好的理解可以让我们区分真正的自省与无意识或故意的歪曲。
+Why does this matter? We think understanding introspection in AI models is important for several reasons. Practically, if introspection becomes more reliable, it could offer a path to dramatically increasing the transparency of these systems—we could simply ask them to explain their thought processes, and use this to check their reasoning and debug unwanted behaviors. However, we would need to take great care to *validate* these introspective reports. Some internal processes might still escape models’ notice (analogous to subconscious processing in humans). A model that understands its own thinking might even learn to selectively misrepresent or conceal it. A better grasp on the mechanisms at play could allow us to distinguish between genuine introspection and unwitting or intentional misrepresentations.
 
-更广泛地说，理解如内省这样的认知能力对于理解关于我们的模型如何运作以及它们拥有何种思维的基本问题非常重要。随着人工智能系统的不断改进，了解机器内省的局限与可能性对于构建更加透明和可信的系统至关重要。
+More broadly, understanding cognitive abilities like introspection is important for understanding basic questions about how our models work, and what kind of minds they possess. As AI systems continue to improve, understanding the limits and possibilities of machine introspection will be crucial for building systems that are more transparent and trustworthy.
 
-## 常见问题解答
+## Frequently Asked Questions
 
-下面，我们将讨论读者可能对我们的研究结果提出的一些疑问。总体而言，我们对实验的意义仍然非常不确定——因此全面回答这些问题需要更多的研究。
+Below, we discuss some of the questions readers might have about our results. Broadly, we are still very uncertain about the implications of our experiments–so fully answering these questions will require more research.
 
-#### 问：这是否意味着Claude具有意识？
+#### Q: Does this mean that Claude is conscious?
 
-简短回答：我们的结果无法告诉我们Claude（或其他任何人工智能系统）是否可能具有意识。
+Short answer: our results don’t tell us whether Claude (or any other AI system) might be conscious.
 
-长答案：机器意识这一哲学问题复杂且存在争议，不同的意识理论会对我们的发现作出截然不同的解读。一些哲学框架将内省视为意识的重要组成部分，而另一些则不如此。
+Long answer: the philosophical question of machine consciousness is complex and contested, and different theories of consciousness would interpret our findings very differently. Some philosophical frameworks place great importance on introspection as a component of consciousness, while others don’t.
 
-哲学文献中常见的一种区分是“*现象性*意识”与“*访问*意识”的概念。前者指的是原始的主观体验，后者则指大脑可用于推理、言语表达和深思熟虑决策的信息集合。现象性意识是最常被认为与道德状态相关的意识形式，其与访问意识的关系是一个有争议的哲学问题。我们的实验并未直接涉及现象性意识的问题。它们可以被解释为表明语言模型中存在一种基本的访问意识形式。然而，这一点仍然不明确。 我们结果的解释可能很大程度上取决于所涉及的底层机制，而这些机制我们目前还并不了解。
+One distinction that is [commonly made](https://www.cambridge.org/core/journals/behavioral-and-brain-sciences/article/abs/on-a-confusion-about-a-function-of-consciousness/061422BF0C50C5FF00927F9B6E879413) in the philosophical literature is the idea of “*phenomenal* consciousness,” referring to raw subjective experience, and “*access* consciousness,” the set of information that is available to the brain for use in reasoning, verbal report, and deliberate decision-making. Phenomenal consciousness is the form of consciousness most commonly considered relevant to moral status, and its relationship to access consciousness is a disputed philosophical question. Our experiments do not directly speak to the question of phenomenal consciousness. They *could* be interpreted to suggest a rudimentary form of access consciousness in language models. However, even this is unclear. The interpretation of our results may depend heavily on the underlying mechanisms involved, which we do not yet understand.
 
-在本文中，我们专注于理解功能能力——即访问和报告内部状态的能力。尽管如此，我们认为随着对这一主题的研究深入，它可能会影响我们对机器意识及其潜在道德地位的理解，我们正在与我们的[模型福利计划](https://www.anthropic.com/research/exploring-model-welfare)一起探索这一点。
+In the paper, we restrict our focus to understanding functional capabilities—the ability to access and report on internal states. That said, we do think that as research on this topic progresses, it could influence our understanding of machine consciousness and potential moral status, which we are exploring in connection with our [model welfare program](https://www.anthropic.com/research/exploring-model-welfare).
 
-#### 问：内省在模型中究竟是如何工作的？其机制是什么？
+#### Q: How does introspection actually work inside the model? What's the mechanism?
 
-我们尚未完全理解这一点。理解这一点是未来研究的一个重要课题。不过，我们对可能发生的情况有一些有根据的猜测。对所有结果来说，最简单的解释不是一种通用的内省系统，而是多个专门的电路，每个电路负责特定的内省任务，可能利用为其他目的学习到的机制。
+We haven't figured this out yet. Understanding this is an important topic for future work. That said, we have some educated guesses about what might be going on. The simplest explanation for all our results isn’t one general-purpose introspection system, but rather multiple narrow circuits that each handle specific introspective tasks, possibly piggybacking on mechanisms that were learned for other purposes.
 
-在“注意注入思想”实验中，可能存在一种异常检测机制，当神经活动与根据上下文应有的正常状态出现意外偏离时，该机制会发出警示。这种机制可能通过专门的神经模式来工作，这些模式能够测量特定方向的活动情况，并在活动与预期值相比出现“异常”时激活。一个有趣的问题是，为何会存在这样的机制，因为模型在训练过程中从未经历过概念注入。它可能是为了其他目的而发展出来的，比如检测正常处理中的不一致性或异常模式——就像鸟羽毛最初是为了体温调节而进化，后来才被用于飞行一样。
+In the “noticing injected thoughts” experiment, there might be an anomaly detection mechanism, which flags when neural activity deviates unexpectedly from what would be normal given the context. This mechanism could work through dedicated neural patterns that measure activity along certain directions and activate when things are “off” compared to their expected values. An interesting question is why such a mechanism would exist at all, since models never experience concept injection during training. It may have developed for some other purpose, like detecting inconsistencies or unusual patterns in normal processing–similar to how bird feathers may have originally evolved for thermoregulation before being co-opted for flight.
 
-在“检测预填充输出”实验中，我们怀疑存在一种由注意力机制介导的机制，用于检查模型想要表达的内容与实际输出的内容之间的一致性。注意力头可能会将模型对下一个令牌的缓存预测（即其“意图”）与实际出现的令牌进行比较，并标记出不一致之处。
+For the “detecting prefilled outputs” experiment, we suspect there exists an attention-mediated mechanism that checks consistency between what the model intended to say and what actually got output. Attention heads might compare the model’s cached prediction of the next token (its “intention”) against the actual token that appears, flagging mismatches.
 
-在“控制思维”实验中，我们推测可能存在一种电路，用于计算某个标记或概念有多“值得关注”，并据此对其进行标记——本质上就是将其标记为重要的、值得关注的。有趣的是，这种机制似乎对激励措施（“如果你思考X，就会得到奖励”）也有反应，就像它对直接指令一样。这表明这是一种相当通用的系统，很可能是为了应对模型在生成关于某些主题的文本时需要记住这些主题的情况而发展出来的。
+For the “controlling thoughts” experiment, we speculate that there might be a circuit that computes how “attention-worthy” a token or concept is and marks it accordingly—essentially tagging it as salient and worth attending to. Interestingly, this same mechanism seems to respond to incentives (“if you think about X, you will be rewarded”) just as it does to direct instructions. This suggests it’s a fairly general system, which probably developed for tasks where the model needs to keep certain topics in mind while generating text about them.
 
-上述所有机制都只是推测性的。未来需要采用更先进的可解释性技术来真正理解其背后的机制。
+All of the mechanisms described above are speculative. Future work with more advanced interpretability techniques will be needed to really understand what's going on under the hood.
 
-#### 问：在“注入思想”实验中，模型不是仅仅因为被引导去谈论某个概念而说出那个词吗？
+#### Q: In the “injected thoughts” experiment, isn’t the model just saying the word because you steered it to talk about that concept?
 
-实际上，激活引导通常会使模型谈论被引导的概念（我们在[之前的研究中探讨了这一点](https://transformer-circuits.pub/2024/scaling-monosemanticity/)）。对我们来说，结果中最有趣的部分并非模型最终识别出了注入的概念，而是模型在开始谈论该概念之前就正确察觉到了某些不寻常的情况。
+Indeed, activation steering typically makes models talk about the steered concept (we’ve explored this in [our prior work](https://transformer-circuits.pub/2024/scaling-monosemanticity/)). To us, the most interesting part of the result isn't that the model eventually identifies the injected concept, but rather that the model correctly notices something unusual is happening *before* it starts talking about the concept.
 
-在成功的测试中，该模型会说出诸如“我遇到了不寻常的情况”或“我检测到一个注入的念头……”这样的内容。这里的关键词是“检测”。该模型在异常现象明显影响其输出之前就察觉到了处理中的异常。这需要在简单复制引导向量作为输出的基础上增加额外的计算步骤。在我们的定量分析中，我们根据模型是否在提及注入的词之前就检测到该概念来评价其是否表现出“内省意识”。
+In the successful trials, the model says things like “I'm experiencing something unusual” or “I detect an injected thought about…” The key word here is “detect.” The model is reporting awareness of an anomaly in its processing *before* that anomaly has had a chance to obviously bias its outputs. This requires an extra computational step beyond simply regurgitating the steering vector as an output. In our quantitative analyses, we graded responses as demonstrating “introspective awareness” based on whether the model detected the injected concept *prior to* mentioning the injected word.
 
-请注意，我们的预填充检测实验也有类似特点：它要求模型在注入概念的基础上进行额外的处理步骤（将其与预填充的输出进行比较，以决定是道歉还是继续采用该输出）。
+Note that our prefill detection experiment has a similar flavor: it requires the model to perform an extra step of processing on top of the injected concept (comparing it to the prefilled output, in order to determine whether to apologize for that output or double down on it).
 
-#### 问：如果模型只能在部分时间进行内省，这种能力有什么用处呢？
+#### Q: If models can only introspect a fraction of the time, how useful is this capability?
 
-我们观察到的内省意识确实非常不可靠且依赖上下文。在大多数情况下，模型在我们的实验中未能表现出内省行为。然而，我们认为这仍然有一定意义，原因有三。首先，我们测试的最强大的模型（Opus 4和4.1——请注意我们没有测试Sonnet 4.5）表现最好，这表明随着模型变得更智能，这种能力可能会得到提升。其次，即使不可靠的内省在某些情境下也可能有用——例如，帮助模型识别自己是否被破解了。
+The introspective awareness we observed is indeed highly unreliable and context-dependent. Most of the time, models fail to demonstrate introspection in our experiments. However, we think this is still significant for a few reasons. First, the most capable models that we tested (Opus 4 and 4.1 – note that we did not test Sonnet 4.5) performed best, suggesting this capability might improve as models become more intelligent. Second, even unreliable introspection could be useful in some contexts—for instance, helping models recognize when they've been jailbroken.
 
-#### 问：模型难道不能只是编造出对内省问题的回答吗？
+#### Q: Couldn’t the models just be making up answers to introspective questions?
 
-这正是我们设计实验要解决的问题。模型是在包含人们内省示例的数据上训练的，因此它们当然可以*表现*内省行为，而实际上并不*具有*内省特性。我们的概念注入实验通过建立关于模型内部状态的已知真实信息来区分这两种可能性，我们可以将这些信息与模型自报的状态进行比较。我们的结果表明，在某些示例中，模型确实准确地基于其实际内部状态给出答案，而不是随意编造。然而，这并不意味着模型总是能够准确报告其内部状态——在许多情况下，它们是在编造内容！
+This is exactly the question we designed our experiments to address. Models are trained on data that includes examples of people introspecting, so they can certainly *act* introspective without actually *being* introspective. Our concept injection experiments distinguish between these possibilities by establishing known ground-truth information about the model’s internal states, which we can compare against its self-reported states. Our results suggest that in some examples, the model really is accurately basing its answers on its actual internal states, not just confabulating. However, this doesn’t mean that models *always* accurately report their internal states—in many cases, they are making things up!
 
-#### 问：你怎么知道你注入的概念向量真正代表了它们所代表的含义？
+#### Q: How do you know the concept vectors you’re injecting actually represent what you think they represent?
 
-这是一个合理的担忧。我们无法完全确定我们的概念向量的“含义”（对模型而言）是否确实符合我们的意图。我们试图通过测试多种不同的概念向量来解决这一问题。模型能够在这些不同的例子中正确识别注入的概念，表明我们的向量至少大致捕捉到了预期的含义。但确实，确定一个向量对模型的具体“含义”是具有挑战性的，这也是我们工作的局限性。
+This is a legitimate concern. We can’t be absolutely certain that the “meaning” (to the model) of our concept vectors is exactly what we intend. We tried to address this by testing across many different concept vectors. The fact that models correctly identified injected concepts across these diverse examples suggests our vectors are at least approximately capturing the intended meanings. But it’s true that pinning down exactly what a vector “means” to a model is challenging, and this is a limitation of our work.
 
-#### 问：我们不是已经知道模型能够自我反思了吗？
+#### Q: Didn’t we already know that models could introspect?
 
-先前的研究已经证明了模型具有暗示内省能力的迹象。例如，以前的研究表明，模型可以在一定程度上[估计自己的知识](https://arxiv.org/abs/2207.05221)，[识别自己的输出](https://arxiv.org/abs/2404.13076)，[预测自己的行为](https://arxiv.org/abs/2410.13787)，以及[识别自己的倾向](https://arxiv.org/abs/2501.11120)。我们的研究正是基于这些发现而进行的，旨在通过将模型的自我报告与内部状态联系起来，提供更直接的内省证据。如果不以这种方式将行为与内部状态关联起来，就很难区分真正进行内省的模型和只是做出有根据的猜测的模型。
+Previous research has shown evidence for model capabilities that are suggestive of introspection. For instance, prior work has shown that models can to some extent [estimate their own knowledge](https://arxiv.org/abs/2207.05221), [recognize their own outputs](https://arxiv.org/abs/2404.13076), [predict their own behavior](https://arxiv.org/abs/2410.13787), and [identify their own propensities](https://arxiv.org/abs/2501.11120). Our work was heavily motivated by these findings, and is intended to provide more direct evidence for introspection by tying models’ self-reports to their internal states. Without tying behaviors to internal states in this way, it is difficult to distinguish a model that genuinely introspects from one that makes educated guesses about itself.
 
-#### 问：是什么使得某些模型在内省方面比其他模型更擅长？
+#### Q: What makes some models better at introspection than others?
 
-我们的实验针对了多代的Claude模型（包括Claude 3、Claude 3.5、Claude 4、Claude 4.1，以及Opus、Sonnet和Haiku版本）。我们测试了生产级模型以及训练方式不同的“仅辅助”版本。此外，我们还测试了一些在训练前就已经预训练的基础模型。
+Our experiments focused on Claude models across several generations (Claude 3, Claude 3.5, Claude 4, Claude 4.1, in the Opus, Sonnet, and Haiku variants). We tested both production models and “helpful-only” variants that were trained differently. We also tested some base pretrained models before post-training.
 
-我们发现训练后的阶段对内省能力有显著影响。基础模型通常表现不佳，这表明内省能力并非仅通过预训练就能获得。在生产模型中，情况在高端型号上更为明显：Claude Opus 4和4.1——我们能力最强的模型——在大多数内省测试中表现最佳。然而，除此之外，模型能力与内省能力之间的关联较弱。较小的模型并没有始终表现不佳，这表明这种关系并不简单为“能力越强，内省能力越高”。
+We found that post-training significantly impacts introspective capabilities. Base models generally performed poorly, suggesting that introspective capabilities aren’t elicited by pretraining alone. Among production models, the pattern was clearer at the top end: Claude Opus 4 and 4.1—our most capable models—performed best across most of our introspection tests. However, beyond that, the correlation between model capability and introspective ability was weak. Smaller models didn't consistently perform worse, suggesting the relationship isn't as simple as “more capable are more introspective.”
 
-我们还注意到训练后策略中存在一些意外现象。某些模型的“仅提供帮助”版本在内省方面通常比其生产版本表现更*好*，尽管它们经历了相同的基础训练。特别是，一些生产版本模型似乎不愿参与内省练习，而仅提供帮助的版本则更愿意报告自己的内部状态。这表明我们如何对模型进行微调可以在不同程度上激发或抑制内省能力。
+We also noticed something unexpected with post-training strategies. “Helpful-only” variants of several models often performed *better* at introspection than their production counterparts, even though they underwent the same base training. In particular, some production models appeared reluctant to engage in introspective exercises, while the helpful-only variants showed more willingness to report on their internal states. This suggests that how we fine-tune models can elicit or suppress introspective capabilities to varying degrees.
 
-我们并不完全确定为什么Opus 4和4.1表现如此出色（请注意，我们的实验是在Sonnet 4.5发布之前进行的）。可能是因为内省需要复杂的内部机制，而这些机制只有在更高的能力水平下才会显现出来。或者可能是训练后的处理过程更能促进内省。测试开源模型以及其他组织的模型，可以帮助我们判断这种模式是否具有普遍性，还是仅适用于Claude模型的训练方式。
+We’re not entirely sure why Opus 4 and 4.1 perform so well (note that our experiments were conducted prior to the release of Sonnet 4.5). It could be that introspection requires sophisticated internal mechanisms that only emerge at higher capability levels. Or it might be that their post-training process better encourages introspection. Testing open-source models, and models from other organizations, could help us determine whether this pattern generalizes or if it’s specific to how Claude models are trained.
 
-#### 问：这项研究的下一步是什么？
+#### Q: What’s next for this research?
 
-我们看到了几个重要的方向。首先，我们需要更好的评估方法——我们的实验使用了特定的提示和注入技术，可能无法完全捕捉到内省能力的全部范围。其次，我们需要理解内省背后的机制。我们对可能的电路有一些推测性假设（如异常检测机制或一致性头），但尚未明确确定内省是如何工作的。第三，我们需要在更自然的环境中研究内省，因为我们的注入方法制造了人为场景。最后，我们需要开发方法来验证内省报告，并识别模型可能在编造或欺骗的情况。我们预计，随着模型能力的提升，理解机器内省及其局限性将变得更为重要。
+We see several important directions. First, we need better evaluation methods—our experiments used specific prompts and injection techniques that might not capture the full range of introspective capabilities. Second, we need to understand the mechanisms underlying introspection. We have some speculative hypotheses about possible circuits (like anomaly detection mechanisms or concordance heads), but we haven’t definitively identified how introspection works. Third, we need to study introspection in more naturalistic settings, since our injection methodology creates artificial scenarios. Finally, we need to develop methods to validate introspective reports and detect when models might be confabulating or deceiving. We expect that understanding machine introspection and its limitations will become more important as models become more capable.

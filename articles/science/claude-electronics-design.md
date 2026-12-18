@@ -1,5 +1,5 @@
 ---
-title: "对Claude进行实际电子设计方面的测试"
+title: "Testing Claude on real-world electronics design"
 lang: zh
 source: "https://www.anthropic.com/research/claude-electronics-design"
 published: 2026-11-09
@@ -8,146 +8,146 @@ categories: ["science"]
 tags: ["Reasoning", "Benchmarks", "Tool use", "Partnerships", "Discovery"]
 ---
 
-# 对Claude进行实际电子设计方面的测试
+# Testing Claude on real-world electronics design
 
 > 发布时间：2026-11-09 ｜ 分类：科学
 
-**摘要：** 我们让Claude Fable 5.2根据简短提示设计了三种电子设备：一个扬声器电话、一个语音助手中心以及一只手持虚拟宠物。Diode Computers根据其文件制造了可使用的原型。
+**摘要：** We asked Claude Fable 5.2 to design three electronic devices from short prompts: a speakerphone, a voice-assistant hub, and a handheld virtual pet. Diode Computers built working prototypes from its files.
 
 > 原文：[https://www.anthropic.com/research/claude-electronics-design](https://www.anthropic.com/research/claude-electronics-design)
 
-一年多前，我们开始测试Claude在设计基本电子电路方面的能力。我们与Diode Computers合作<sup>1</sup>，这是一家设计和制造电路板的企业，以训练Claude完成简单任务，例如阅读芯片数据表并确定芯片运行所需的部件。当时我们试验的模型无法可靠地绘制电路板，也难以设计能够组合在一起的组件。现在，Claude能够从头到尾设计并制作出电子硬件原型。
+A little over a year ago, we began testing how well Claude could design basic electronic circuits. We [collaborated with Diode Computers](https://claude.com/resources/articles/making-claude-a-better-electrical-engineer),<sup>1</sup> a company that designs and manufactures circuit boards, to train Claude on simple tasks—for example, on reading a chip’s datasheet and working out which parts a chip needs in order to run. The models we experimented with back then couldn’t reliably lay out a circuit board; they also struggled to design components that fit together. Now, Claude can both design and prototype electronic hardware from start to finish.
 
-设计电子设备需要经历许多复杂的步骤和实际限制。不仅要设计并模拟电路板，还要考虑电路板的物理布局及其性能表现，建模机械组件，并编写固件代码——同时还要留意哪些部件容易获得以及工厂能够生产哪些产品。
+Engineering an electronic device requires working through many complex steps and practical constraints. You have to not only design and simulate a circuit board, but also reason about the board’s physical layout and how it will behave, model the mechanical components, and write firmware—all while keeping track of which parts are readily available and what a factory is set up to build.
 
 [视频](https://www.youtube.com/watch?v=vdYynH177h0)
 
-为了了解新的 Claude 模型在这方面的改进，我们再次与 Diode 合作，这次要求 Claude Fable 5.2 设计三种电子设备：扬声器、语音助手中枢和手持虚拟宠物。只需很少的提示，Claude就能够使用几何推理来布置每个电路板，预测制造限制，并确保其设计能够在其中发挥作用。它修改了自己的工作，在计算机辅助设计（CAD）软件中对其设计进行建模，最后指导人类工程师构建无需对其电路进行任何修复即可工作的原型。
+To see how newer Claude models have improved in this area, we collaborated with Diode again, this time asking Claude Fable 5.2 to design three electronic devices: a speakerphone, a voice-assistant hub, and a handheld virtual pet. With minimal prompting, Claude was able to use geometric reasoning to lay out each circuit board, anticipate manufacturing constraints, and make sure its designs would work within them. It revised its own work, modeled its designs in computer-aided design (CAD) software, and, finally, directed human engineers to build prototypes that worked without any fixes to their circuitry.
 
-对于每个设计方案，我们首先给 Claude 提供一个简单的提示词，明确需要构建的设备类型及其主要硬件要求。例如，针对扬声器电话的提示词要求“一个通过 USB-C 连接到计算机的装置，包含麦克风和扬声器，支持蓝牙功能，并配有 PCB 天线”。Claude 随后编写了设备的规格说明，绘制了清晰的视觉原理图，确定了组件在印刷电路板上的位置，规划了铜线连接方式，设计了可 3D 打印的外壳，编写了固件代码，并准备了零件清单。Diode 在 Claude 的指导下组装了电路板并运行了固件。最终成果是一款经过数周使用仍能正常工作的扬声器电话原型。
+For each design, we began by giving Claude a simple prompt that outlined what kind of device to build and its main hardware requirements. The prompt for the speakerphone, for example, asked for “a puck that plugs into a computer over USB-C and includes microphones and a speaker, supporting Bluetooth with a PCB antenna.” Claude proceeded to write the device’s specifications, draw clean visual schematics, choose where to place the components on a printed circuit board (PCB), route the copper connections between them, design a 3D-printable enclosure, code the firmware, and prepare a parts list. Diode assembled the circuit boards and ran the firmware, under Claude’s direction. The final result was a prototype of a speakerphone that still works after weeks of use.
 
-Claude也经历了类似的过程来构建语音助手中心和虚拟宠物，并且两者仍然处于良好的工作状态。由于这些设备是早期原型，我们还不知道它们将如何持续使用，也不知道它们是否会通过商业认证。
+Claude went through a similar process to build the voice-assistant hub and the virtual pet, and both are also still in good working order. Because the devices are early prototypes, we don’t yet know how they’ll hold up with continued use or whether they would pass commercial certifications.
 
-![根据 Claude 的设计构建的三款设备，从左到右：电池供电的手持宠物、家庭语音助手集线器和 USB 扬声器。Claude设计了电子设备和外壳，并为每一个都编写了固件。](../../media/db9bd42cbade.webp)
+![The three devices built from Claude’s designs, from left to right: a battery-powered handheld pet, a home voice-assistant hub, and a USB speakerphone. Claude engineered the electronics and the enclosures and wrote firmware for each one.](../../media/db9bd42cbade.webp)
 
-*Figure 1：根据 Claude 的设计构建的三款设备，从左到右：电池供电的手持宠物、家庭语音助手集线器和 USB 扬声器。Claude设计了电子设备和外壳，并为每一个都编写了固件。*
+*Figure 1：The three devices built from Claude’s designs, from left to right: a battery-powered handheld pet, a home voice-assistant hub, and a USB speakerphone. Claude engineered the electronics and the enclosures and wrote firmware for each one.*
 
-## 通过几何问题进行推理
+## Reasoning through geometric problems
 
-Fable 5.2 与我们早期测试中使用的模型之间最本质的区别在于 Fable 5.2 对复杂几何问题的推理能力，例如在电路板上放置组件的位置以及如何在它们之间布线铜连接。
+The most substantial difference between Fable 5.2 and the models we used in our earlier tests was in how well Fable 5.2 reasoned through complex geometric problems, such as where to place components on a circuit board and how to route the copper connections between them.
 
-早期的模型一直在努力决定如何布置基本组件，例如将支撑部件放置在距离它们所服务的芯片太远的位置，或者错误地定位连接器。相比之下，《神鬼寓言 5.2》的布局更加紧凑、实用。它首先对最重要的连接进行布线：那些承载高速信号或高电流的连接，或者对噪声敏感的连接。例如，对于语音助手集线器，Claude 首先对 USB 和以太网连接进行路由，这些连接沿着成对的轨道（板上的细铜条）传输信号。它一次布线一对轨道，使每对中的两条轨道保持相同的长度和正确的间距。它还添加了调谐模式——延长轨道的小锯齿形，以便信号同时到达——并安排电源部件以提高其效率。
+Earlier models had struggled to decide how to arrange basic components—placing supporting parts too far from the chips they served, for example, or orienting connectors incorrectly. Fable 5.2, by contrast, produced more compact, practical layouts. It routed the most important connections first: those that carry high-speed signals or high currents, or that are sensitive to noise. For example, for the voice-assistant hub, Claude started by routing the USB and Ethernet connections, which transmit signals along pairs of tracks—thin strips of copper on the board. It routed one pair of tracks at a time, keeping the two tracks in each pair the same length and correctly spaced. It also added tuning patterns—small zigzags that lengthen a track so that signals arrive at the same time—and arranged the parts of the power supply to make it more efficient.
 
-为了展示Fable 5.2在布局电路板方面比早期模型有了多大的改进，我们让Diode运行了PCB Gym——这是一个内部基准测试，根据模型在移除布局后的板上组件放置和连接重新规划能力来评分。Fable 5.2在该基准测试中的得分为69%，而Fable 5的得分仅为25%（图2）。它在[BenchCAD 2.1](https://github.com/BenchCAD-org/benchcad-2-main/releases/tag/v2.1)上的表现也更好，后者是一个公开基准测试，用于检验模型能否根据工程图纸和渲染图像重建3D零件、装配件和电路板。Fable 5.2的得分为83.5%，几乎是其前代Claude Fable 5.1得分的两倍。
+To demonstrate how much better Fable 5.2 is than earlier models at laying out circuit boards, we asked Diode to run PCB Gym—an internal benchmark that scores models based on how well they can place components and reroute connections on board designs whose layouts have been removed. Fable 5.2 scored 69% on the benchmark, compared with 25% for Fable 5 (Figure 2). It also performed better on [BenchCAD 2.1](https://github.com/BenchCAD-org/benchcad-2-main/releases/tag/v2.1), a public benchmark that tests whether models can rebuild 3D parts, assemblies, and circuit boards from engineering drawings and rendered images. Fable 5.2 scored 83.5%, nearly double the score of its predecessor, Claude Fable 5.1.
 
-![在Diode PCB Gym中，针对最近的一些前沿模型的得分与总API成本进行了对比，该基准测试指示模型在移除布局后的电路板上放置组件和规划连接。](../../media/6d4386cd368a.webp)
+![Scores plotted against total API cost for recent frontier models on Diode PCB Gym, a benchmark that instructs models to place components and route connections on circuit boards whose layouts have been removed.](../../media/6d4386cd368a.webp)
 
-*Figure 2：在Diode PCB Gym中，针对最近的一些前沿模型的得分与总API成本进行了对比，该基准测试指示模型在移除布局后的电路板上放置组件和规划连接。*
+*Figure 2：Scores plotted against total API cost for recent frontier models on Diode PCB Gym, a benchmark that instructs models to place components and route connections on circuit boards whose layouts have been removed.*
 
-## 修改设计
+## Revising designs
 
-早期的模型在设计 PCB 布局时很少修改自己的工作，即使很明显他们的布局选择永远不会让他们完成连接的布线。在过去的一年里，Diode 用这些模型设计了许多板子，虽然已经完成了 95%，但仍然无法使用。
+Earlier models rarely revised their own work when designing PCB layouts, even when it became clear that their placement choices would never let them finish routing the connections. Over the past year, Diode designed many boards with these models that were 95% complete but still unusable.
 
-当Claude注意到其中一项设计不起作用时，它会在没有提示的情况下改变路线。例如，在设计具有四层铜的扬声器电路板时，它将信号重新分配给其中两个芯片上的不同引脚。这使得免提电话的触摸感应控件下的轨道能够保持在单层上而不会相互交叉。后来，当板的背面变得过于拥挤时，Claude交换了可互换引脚上的信号，并再次布置了板的整个角，而不是通过层之间的额外跳转来修补问题。
+When Claude noticed one of its designs wasn’t working, it would change course without being prompted to do so. For instance, when designing the speakerphone’s circuit board, which has four layers of copper, it reassigned signals to different pins on two of the chips. This allowed the tracks under the speakerphone’s touch-sensitive controls to stay on a single layer without crossing one another. Later, when the back of the board became too crowded, Claude swapped the signals on interchangeable pins and laid out a whole corner of the board again, rather than patching the problem with extra jumps between layers.
 
-当在语音助手集线器的设计文件中放置轨道时，Claude注意到铜连接“变得太缠结，无法在视觉上追踪”，并推理道，“我应该撕掉这些轨道[轨道]并重新开始。”它继续删除和重新布线铜连接数十次，直到找到有效的安排。
+And when placing tracks in its design file for the voice-assistant hub, Claude noticed that the copper connections were “getting too tangled to trace visually” and reasoned, “I should just rip these traces [tracks] and start fresh.” It proceeded to delete and reroute copper connections dozens of times until it found an arrangement that worked.
 
-![在Claude对连接进行重新安排之前和之后，语音助手中枢的布线情况如下：左图：麦克风电源线路（蓝色线条）在声音端口处的接地环周围循环，一个前置线路（红色）穿过该环，而一个连接铜层的小孔——即 Via——则位于麦克风的焊盘之间。右图：经过Claude重新布线后同一区域的情况，接地环已清除且已接地。Claude重新布线左图版本的理由是：“在底部端口MEMS麦克风下方这样布置存在风险，即使技术上的间距问题不大，因此我希望对两个相同的麦克风布局进行清晰的本地布线。”](../../media/00e5f37c8936.webp)
+![The routing for the voice-assistant hub before and after Claude reorganized the connections. Left: the microphone’s power track (blue lines) loops around the ground ring at the sound port, a front-side track (red) crosses the ring, and a via—a small hole that connects layers of copper—is placed between the microphone’s pads. Right: the same area after Claude rerouted the power track, with the ring clear and grounded. Claude’s reasoning for redoing the version on the left: “That’s risky placement under a bottom-port MEMS mic, even if clearance is technically fine, so I want to redo the local routing cleanly for both identical mic footprints.”](../../media/00e5f37c8936.webp)
 
-*Figure 3：在Claude对连接进行重新安排之前和之后，语音助手中枢的布线情况如下：左图：麦克风电源线路（蓝色线条）在声音端口处的接地环周围循环，一个前置线路（红色）穿过该环，而一个连接铜层的小孔——即 Via——则位于麦克风的焊盘之间。右图：经过Claude重新布线后同一区域的情况，接地环已清除且已接地。Claude重新布线左图版本的理由是：“在底部端口MEMS麦克风下方这样布置存在风险，即使技术上的间距问题不大，因此我希望对两个相同的麦克风布局进行清晰的本地布线。”*
+*Figure 3：The routing for the voice-assistant hub before and after Claude reorganized the connections. Left: the microphone’s power track (blue lines) loops around the ground ring at the sound port, a front-side track (red) crosses the ring, and a via—a small hole that connects layers of copper—is placed between the microphone’s pads. Right: the same area after Claude rerouted the power track, with the ring clear and grounded. Claude’s reasoning for redoing the version on the left: “That’s risky placement under a bottom-port MEMS mic, even if clearance is technically fine, so I want to redo the local routing cleanly for both identical mic footprints.”*
 
-## 使用软件和文档
+## Using software and documentation
 
-当其中一个设备的设计决策取决于特定部件的细节时，Claude经常检查该部件的数据表——制造商发布的技术文件。当被问及手持宠物是否可以在没有电池的情况下工作时，Claude 阅读了充电器的数据表并回答说它将使用 USB 电源运行，但预计充电指示灯会闪烁，因为充电器会不断为电池位置的小电容器充电。<sup>2</sup>
+When a design decision for one of the devices depended on the details of a particular part, Claude often checked that part’s datasheet—a technical document published by the manufacturer. When asked whether the handheld pet would work without a battery, Claude read the charger’s datasheet and answered that it would run on USB power but predicted that the charging light would flicker, because the charger keeps recharging a small capacitor in the battery’s place.<sup>2</sup>
 
-为了在语音助手集线器上进行连接，Claude 从 Diode 提供的设计软件开始，该软件可以运行 KiCad（一种广泛使用的电路板设计程序）中内置的路由器（一种绘制轨道的工具）。 KiCad 的路由器在Claude选择的两点之间一次绘制一条轨迹。但集线器有很长的走线，从 100 针连接器延伸出来，Claude认为将这些走线一一走线会需要太多的逐步指导。
+To route the connections on the voice-assistant hub, Claude started with the design software Diode provided, which let it run the router (a tool for drawing tracks) built into KiCad, a widely used circuit board design program. KiCad’s router drew one track at a time between two points Claude chose. But the hub had long tracks running from a 100-pin connector, and Claude judged that routing these one by one would take too much step-by-step guidance.
 
-相反，Claude编写了自己的路由器：一种将棋盘划分为网格并进行搜索以找到每个轨道的清晰路径的算法。大约半小时内，Claude就拥有了一台铣刨机，可以在大约一秒钟内铺设每条长轨道。当 Claude 发现音频时钟轨道距离以太网轨道太近时，它会调整路由器，以便在敏感轨道周围留出更多空间。
+Instead, Claude wrote its own router: an algorithm that divides the board into a grid and searches it to find a clear path for each track. Within about half an hour, Claude had a router that could lay each long track in roughly a second. When Claude spotted an audio clock track running too close to the Ethernet tracks, it adjusted the router to leave more room around sensitive tracks.
 
-## 跟踪约束和下游影响
+## Keeping track of constraints and downstream effects
 
-设计的某一部分做出的决策会产生下游影响，Claude对此进行了跟踪。在设计每个设备的外壳时，它编写了代码来检查电路板的 3D 模型是否适合外壳内部，而不会发生任何组件碰撞。例如，它发现扬声器的电路板无法直接放入外壳中，因为静音开关会撞到后墙。Claude计算出，如果在安装过程中将板倾斜约 25 度，那么板就可以安装。它在 3D 模型中对此进行了测试，并将该步骤添加到组装说明中。
+Decisions made in one part of a design have downstream effects, which Claude kept track of. While designing each device’s enclosure, it wrote code to check that a 3D model of the circuit board would fit inside the enclosure without any components colliding. For example, it found that the speakerphone’s board couldn’t be lowered straight into the enclosure, because the mute switch would hit the back wall. Claude worked out that the board would fit if it was tilted by about 25 degrees during installation. It tested this in its 3D model and added the step to the assembly instructions.
 
-在设计语音助手集线器的外壳时，Claude 计算出 25 毫米长的麦克风端口（让声音到达麦克风的开口）会在 3.4 kHz 附近产生共振。它“就在语音带中”，它推断道，“尽管仍可用于语音助手目的，但并不理想。更好的方法是采用楔形外壳，后部较高，前部较低。”楔形形状将端口缩短至约 10 毫米，从而将谐振频率提高至约 8.9 kHz，位于语音范围的最边缘。 Claude 还为免提电话编写了固件，当音频变大时，它的 LED 灯环会变暗，以使设备保持在 Claude 在电路板上设计的电流限制之下。
+When designing the enclosure for the voice-assistant hub, Claude calculated that a 25 mm-long microphone port—the opening that lets sound reach the microphone—would resonate near 3.4 kHz. That is “right in the voice band,” it reasoned, “which is not ideal though still usable for voice assistant purposes. A better approach is a wedge-shaped enclosure that’s tall at the rear and steps down low at the front.” The wedge shape shortened the ports to about 10 mm, which raised the resonant frequency to about 8.9 kHz, at the very edge of the range used for speech. Claude also wrote firmware for the speakerphone that dims its ring of LED lights as the audio becomes louder, to keep the device under the electrical current limit Claude had designed into the board.
 
-![Claude为家庭语音助手中心设计的方案以及成品原型。Claude编写了代码来在CAD中建模外壳、设计电路板并编写固件。](../../media/d0f8395f393f.webp)
+![Claude’s designs for the home voice-assistant hub and the finished prototype. Claude wrote the code that modeled the case in CAD, laid out the circuit board, and wrote the firmware.](../../media/d0f8395f393f.webp)
 
-*Figure 4：Claude为家庭语音助手中心设计的方案以及成品原型。Claude编写了代码来在CAD中建模外壳、设计电路板并编写固件。*
+*Figure 4：Claude’s designs for the home voice-assistant hub and the finished prototype. Claude wrote the code that modeled the case in CAD, laid out the circuit board, and wrote the firmware.*
 
-## 针对实际制造条件的设计
+## Designing for real-world manufacturing
 
-在电子设计过程中，工程师必须在现实世界的限制条件下工作。也就是说，他们必须确保工厂能够真正制造出他们想要构建的产品。他们通过两种检查来实现这一点：制造设计检查（DFM检查），将电路板的几何形状与工厂的制造限制进行比较；以及供应商检查，确认他们的经销商有库存零件。
+In electronics design, engineers have to work within the constraints of the real world. That is, they have to make sure a factory can actually make the thing they want to build. They do this by running two kinds of checks: design-for-manufacturing (DFM) checks, which compare a circuit board’s geometry with the factory’s manufacturing limits, and sourcing checks, which confirm that their distributors have the parts in stock.
 
-Claude自行运行这些检查，并将结果分类为需要修复的问题和可以忽略的标记。它对语音助手集线器的检查将六片阻焊层（电路板上的保护涂层）标记为太薄而无法制造。Claude通过加宽阻焊层的开口来固定它们，而不移动任何部件。检查还将两个接地之间的连接（共享电流返回路径）标记为错误，因为自动检查器没有识别出该连接是故意的。Claude正确地推断出它不会影响性能并忽略了该标志。
+Claude ran these checks itself and sorted the results into problems that needed fixing and flags it could ignore. Its checks for the voice-assistant hub flagged six slivers of solder mask (the protective coating on a circuit board) as too thin to manufacture. Claude fixed them by widening the openings in the solder mask, without moving any parts. The checks also flagged a connection between two grounds (shared return paths for electrical current) as an error, because the automated checker hadn’t recognized that the connection was deliberate. Claude correctly reasoned that it wouldn’t affect performance and ignored the flag.
 
-Diode 直接根据 Claude 的设计文件制造了所有三块板，没有任何来回过度调整。工厂和工程师经常必须经历多轮制造变更，Diode 团队告诉我们，他们很惊讶他们不必与 Claude 一起这样做。
+Diode manufactured all three boards directly from Claude’s design files, without any back-and-forth over adjustments. Factories and engineers often have to work through multiple rounds of manufacturing changes, and the Diode team told us they were surprised that they didn’t have to do this with Claude.
 
-**第1层：正面**
+**Layer 1: front**
 
-![扬声器免提设备的四层铜质结构。虚线圆圈标出了触摸轮的位置，铜电极在此处感应用户的手指。将一条信号轨道从一个层移动到另一个层需要在板上钻孔，而在触摸轮下方，该孔会穿过一个电极。为了避免这种情况，Claude将每个信号轨道都放在触摸轮下方的同一层上，并选择了芯片的引脚分配，使得这些轨道不需要相互交叉。他还确保蓝牙天线周围的区域（顶部的锯齿形部分）在每一层都没有其他铜质材料和孔洞，这样附近的金属不会削弱信号。](../../media/065b34ce93f6.webp)
+![The speakerphone’s four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user’s finger. Moving a track from one layer to another requires drilling a hole in the board, and under the touch wheel, that hole would go through an electrode. To avoid this, Claude kept each signal track under the wheel on a single layer, and it chose the chips’ pin assignments so that those tracks wouldn’t need to cross one another. It also kept the area around the Bluetooth antenna (the zigzag at the top) clear of other copper and holes on every layer, so nearby metal wouldn’t weaken its signal.](../../media/065b34ce93f6.webp)
 
-*扬声器免提设备的四层铜质结构。虚线圆圈标出了触摸轮的位置，铜电极在此处感应用户的手指。将一条信号轨道从一个层移动到另一个层需要在板上钻孔，而在触摸轮下方，该孔会穿过一个电极。为了避免这种情况，Claude将每个信号轨道都放在触摸轮下方的同一层上，并选择了芯片的引脚分配，使得这些轨道不需要相互交叉。他还确保蓝牙天线周围的区域（顶部的锯齿形部分）在每一层都没有其他铜质材料和孔洞，这样附近的金属不会削弱信号。*
+*The speakerphone’s four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user’s finger. Moving a track from one layer to another requires drilling a hole in the board, and under the touch wheel, that hole would go through an electrode. To avoid this, Claude kept each signal track under the wheel on a single layer, and it chose the chips’ pin assignments so that those tracks wouldn’t need to cross one another. It also kept the area around the Bluetooth antenna (the zigzag at the top) clear of other copper and holes on every layer, so nearby metal wouldn’t weaken its signal.*
 
-**第2层：内侧1**
+**Layer 2: inner 1**
 
-![扬声器免提设备的四层铜质结构。虚线圆圈标出了触摸轮的位置，铜电极在此处感应用户的手指。将一条信号轨道从一个层移动到另一个层需要在板上钻孔，而在触摸轮下方，该孔会穿过一个电极。为了避免这种情况，Claude将每个信号轨道都放在触摸轮下方的同一层上，并选择了芯片的引脚分配，使得这些轨道不需要相互交叉。他还确保蓝牙天线周围的区域（顶部的锯齿形部分）在每一层都没有其他铜质材料和孔洞，这样附近的金属不会削弱信号。](../../media/1fe1a0b36e28.webp)
+![The speakerphone’s four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user’s finger. Moving a track from one layer to another requires drilling a hole in the board, and under the touch wheel, that hole would go through an electrode. To avoid this, Claude kept each signal track under the wheel on a single layer, and it chose the chips’ pin assignments so that those tracks wouldn’t need to cross one another. It also kept the area around the Bluetooth antenna (the zigzag at the top) clear of other copper and holes on every layer, so nearby metal wouldn’t weaken its signal.](../../media/1fe1a0b36e28.webp)
 
-*扬声器免提设备的四层铜质结构。虚线圆圈标出了触摸轮的位置，铜电极在此处感应用户的手指。将一条信号轨道从一个层移动到另一个层需要在板上钻孔，而在触摸轮下方，该孔会穿过一个电极。为了避免这种情况，Claude将每个信号轨道都放在触摸轮下方的同一层上，并选择了芯片的引脚分配，使得这些轨道不需要相互交叉。他还确保蓝牙天线周围的区域（顶部的锯齿形部分）在每一层都没有其他铜质材料和孔洞，这样附近的金属不会削弱信号。*
+*The speakerphone’s four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user’s finger. Moving a track from one layer to another requires drilling a hole in the board, and under the touch wheel, that hole would go through an electrode. To avoid this, Claude kept each signal track under the wheel on a single layer, and it chose the chips’ pin assignments so that those tracks wouldn’t need to cross one another. It also kept the area around the Bluetooth antenna (the zigzag at the top) clear of other copper and holes on every layer, so nearby metal wouldn’t weaken its signal.*
 
-**第3层：内侧2**
+**Layer 3: inner 2**
 
-![扬声器免提设备的四层铜质结构。虚线圆圈标出了触摸轮的位置，铜电极在此处感应用户的手指。将一条信号轨道从一个层移动到另一个层需要在板上钻孔，而在触摸轮下方，该孔会穿过一个电极。为了避免这种情况，Claude将每个信号轨道都放在触摸轮下方的同一层上，并选择了芯片的引脚分配，使得这些轨道不需要相互交叉。他还确保蓝牙天线周围的区域（顶部的锯齿形部分）在每一层都没有其他铜质材料和孔洞，这样附近的金属不会削弱信号。](../../media/2df28c53809c.webp)
+![The speakerphone’s four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user’s finger. Moving a track from one layer to another requires drilling a hole in the board, and under the touch wheel, that hole would go through an electrode. To avoid this, Claude kept each signal track under the wheel on a single layer, and it chose the chips’ pin assignments so that those tracks wouldn’t need to cross one another. It also kept the area around the Bluetooth antenna (the zigzag at the top) clear of other copper and holes on every layer, so nearby metal wouldn’t weaken its signal.](../../media/2df28c53809c.webp)
 
-*扬声器免提设备的四层铜质结构。虚线圆圈标出了触摸轮的位置，铜电极在此处感应用户的手指。将一条信号轨道从一个层移动到另一个层需要在板上钻孔，而在触摸轮下方，该孔会穿过一个电极。为了避免这种情况，Claude将每个信号轨道都放在触摸轮下方的同一层上，并选择了芯片的引脚分配，使得这些轨道不需要相互交叉。他还确保蓝牙天线周围的区域（顶部的锯齿形部分）在每一层都没有其他铜质材料和孔洞，这样附近的金属不会削弱信号。*
+*The speakerphone’s four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user’s finger. Moving a track from one layer to another requires drilling a hole in the board, and under the touch wheel, that hole would go through an electrode. To avoid this, Claude kept each signal track under the wheel on a single layer, and it chose the chips’ pin assignments so that those tracks wouldn’t need to cross one another. It also kept the area around the Bluetooth antenna (the zigzag at the top) clear of other copper and holes on every layer, so nearby metal wouldn’t weaken its signal.*
 
-**第4层：背面**
+**Layer 4: back**
 
-![扬声器免提设备的四层铜质结构。虚线圆圈标出了触摸轮的位置，铜电极在此处感应用户的手指。将一条信号轨道从一个层移动到另一个层需要在板上钻孔，而在触摸轮下方，该孔会穿过一个电极。为了避免这种情况，Claude将每个信号轨道都放在触摸轮下方的同一层上，并选择了芯片的引脚分配，使得这些轨道不需要相互交叉。他还确保蓝牙天线周围的区域（顶部的锯齿形部分）在每一层都没有其他铜质材料和孔洞，这样附近的金属不会削弱信号。](../../media/4ab4837eac98.webp)
+![The speakerphone’s four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user’s finger. Moving a track from one layer to another requires drilling a hole in the board, and under the touch wheel, that hole would go through an electrode. To avoid this, Claude kept each signal track under the wheel on a single layer, and it chose the chips’ pin assignments so that those tracks wouldn’t need to cross one another. It also kept the area around the Bluetooth antenna (the zigzag at the top) clear of other copper and holes on every layer, so nearby metal wouldn’t weaken its signal.](../../media/4ab4837eac98.webp)
 
-*扬声器免提设备的四层铜质结构。虚线圆圈标出了触摸轮的位置，铜电极在此处感应用户的手指。将一条信号轨道从一个层移动到另一个层需要在板上钻孔，而在触摸轮下方，该孔会穿过一个电极。为了避免这种情况，Claude将每个信号轨道都放在触摸轮下方的同一层上，并选择了芯片的引脚分配，使得这些轨道不需要相互交叉。他还确保蓝牙天线周围的区域（顶部的锯齿形部分）在每一层都没有其他铜质材料和孔洞，这样附近的金属不会削弱信号。*
+*The speakerphone’s four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user’s finger. Moving a track from one layer to another requires drilling a hole in the board, and under the touch wheel, that hole would go through an electrode. To avoid this, Claude kept each signal track under the wheel on a single layer, and it chose the chips’ pin assignments so that those tracks wouldn’t need to cross one another. It also kept the area around the Bluetooth antenna (the zigzag at the top) clear of other copper and holes on every layer, so nearby metal wouldn’t weaken its signal.*
 
-**第1层：正面**
+**Layer 1: front**
 
-![语音助手中心的四层铜层。Claude在电源层（绿色）中增加了两个接地铜区域，位于板子背面承载高速信号的大部分轨道正后方。这为信号提供了附近的返回路径，有助于减少干扰。](../../media/12ed78051e5e.webp)
+![The voice-assistant hub’s four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the board that carry high-speed signals. This gives the signals a nearby return path, which helps reduce interference.](../../media/12ed78051e5e.webp)
 
-*语音助手中心的四层铜层。Claude在电源层（绿色）中增加了两个接地铜区域，位于板子背面承载高速信号的大部分轨道正后方。这为信号提供了附近的返回路径，有助于减少干扰。*
+*The voice-assistant hub’s four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the board that carry high-speed signals. This gives the signals a nearby return path, which helps reduce interference.*
 
-**第2层：内侧1**
+**Layer 2: inner 1**
 
-![语音助手中心的四层铜层。Claude在电源层（绿色）中增加了两个接地铜区域，位于板子背面承载高速信号的大部分轨道正后方。这为信号提供了附近的返回路径，有助于减少干扰。](../../media/8e99fce64e15.webp)
+![The voice-assistant hub’s four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the board that carry high-speed signals. This gives the signals a nearby return path, which helps reduce interference.](../../media/8e99fce64e15.webp)
 
-*语音助手中心的四层铜层。Claude在电源层（绿色）中增加了两个接地铜区域，位于板子背面承载高速信号的大部分轨道正后方。这为信号提供了附近的返回路径，有助于减少干扰。*
+*The voice-assistant hub’s four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the board that carry high-speed signals. This gives the signals a nearby return path, which helps reduce interference.*
 
-**第3层：内侧2**
+**Layer 3: inner 2**
 
-![语音助手中心的四层铜层。Claude在电源层（绿色）中增加了两个接地铜区域，位于板子背面承载高速信号的大部分轨道正后方。这为信号提供了附近的返回路径，有助于减少干扰。](../../media/b7aa70010c77.webp)
+![The voice-assistant hub’s four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the board that carry high-speed signals. This gives the signals a nearby return path, which helps reduce interference.](../../media/b7aa70010c77.webp)
 
-*语音助手中心的四层铜层。Claude在电源层（绿色）中增加了两个接地铜区域，位于板子背面承载高速信号的大部分轨道正后方。这为信号提供了附近的返回路径，有助于减少干扰。*
+*The voice-assistant hub’s four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the board that carry high-speed signals. This gives the signals a nearby return path, which helps reduce interference.*
 
-**第4层：背面**
+**Layer 4: back**
 
-![语音助手中心的四层铜层。Claude在电源层（绿色）中增加了两个接地铜区域，位于板子背面承载高速信号的大部分轨道正后方。这为信号提供了附近的返回路径，有助于减少干扰。](../../media/37fbb7966894.webp)
+![The voice-assistant hub’s four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the board that carry high-speed signals. This gives the signals a nearby return path, which helps reduce interference.](../../media/37fbb7966894.webp)
 
-*语音助手中心的四层铜层。Claude在电源层（绿色）中增加了两个接地铜区域，位于板子背面承载高速信号的大部分轨道正后方。这为信号提供了附近的返回路径，有助于减少干扰。*
+*The voice-assistant hub’s four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the board that carry high-speed signals. This gives the signals a nearby return path, which helps reduce interference.*
 
-![扬声器电话的电路板无法直接放入外壳中，因为静音开关的旋钮会碰到后壁（红色）。Claude找到了一种安装方法，即将电路板倾斜约25度然后平放，并将此步骤加入组装说明中。](../../media/8415b08dd9d2.webp)
+![The speakerphone’s circuit board can’t be lowered straight into the enclosure, because the mute switch’s knob would hit the back wall (red). Claude worked out how to install the board by tilting it about 25 degrees and then swinging it flat, and added this step to the assembly instructions.](../../media/8415b08dd9d2.webp)
 
-*Figure 7：扬声器电话的电路板无法直接放入外壳中，因为静音开关的旋钮会碰到后壁（红色）。Claude找到了一种安装方法，即将电路板倾斜约25度然后平放，并将此步骤加入组装说明中。*
+*Figure 7：The speakerphone’s circuit board can’t be lowered straight into the enclosure, because the mute switch’s knob would hit the back wall (red). Claude worked out how to install the board by tilting it about 25 degrees and then swinging it flat, and added this step to the assembly instructions.*
 
-## 限制与后续步骤
+## Limitations and next steps
 
-这三种设备目前都还是原型阶段：它们尚未经过电气验证、天线调谐、热测试或认证，也并未为大规模生产设计。由于Claude没有连接到测试设备或制造和组装电路板的机器，Diode的工程师不得不亲自制作并测试这些原型。尽管如此，在过去一年中，Claude在决定组件布局和布线方面有了显著改进，现在能够在几乎没有人类指导的情况下设计电子元件，并帮助人们制作原型。其他型号也在取得进展：OpenAI最近[撰写了关于使用其模型](https://openai.com/index/accelerating-engineering-for-the-physical-world/)来设计手持设备的文章。这类工作有助于工程师更快地构建和测试新的硬件设计。
+All three of these devices are still prototypes: they haven’t been through electrical validation, antenna tuning, thermal testing, or certification, and they weren’t designed for mass production. Since Claude wasn’t connected to test equipment or to the machines that make and assemble circuit boards, engineers at Diode had to physically build and test the prototypes. Even so, over the past year, Claude has improved substantially at reasoning through decisions about component placement and routing, and it can now design electronics with minimal human guidance and help people build the prototypes. Other models are making progress here, too: OpenAI recently [wrote about using its models](https://openai.com/index/accelerating-engineering-for-the-physical-world/) to design a handheld device. Work like this could help engineers build and test new hardware designs faster.
 
-接下来，我们计划调查 Claude 是否可以设计更密集、更快、更复杂的电路板，在仿真中检查它们，并从成品设备上进行的测量中学习。
+Next, we plan to investigate whether Claude can design denser, faster, and more complex boards, check them in simulation, and learn from measurements taken on the finished devices.
 ---
 
 ## 注释
 
-<sup>1</sup> Anthropic 与 Diode 存在商业关系。
+<sup>1</sup> Anthropic has a commercial relationship with Diode.
 
-<sup>2</sup> 这是 Diode 团队提示 Claude 的少数情况之一（“如果没有电池，它还能工作吗？”）。总体而言，他们的提示很少，仅限于简短的指令（例如，“清理原理图”和“继续”）。
+<sup>2</sup> This was one of the few instances where the Diode team prompted Claude (“Will it work if there is no battery?”). Overall, their prompting was minimal and limited to short directives (e.g., “clean up the schematic” and “continue”).
 ---
 
 ## 致谢
 
-这篇文章是 Anthropic 的研究人员和工程师之间的合作，其中包括 Mike Cretella、Connor Jennings、Brent Yi、Craig Chen 以及 Diode Computers 的团队。自 2025 年以来，Anthropic 一直与 Diode 电气工程师合作进行 PCB 设计。Xander Balwit、Tom Chivers、Rebecca Hiscott 和 Caitlin Love 提供编辑支持。
+This post is a collaboration between researchers and engineers at Anthropic, including Mike Cretella, Connor Jennings, and Brent Yi, and Craig Chen and the team at Diode Computers. Anthropic has worked with Diode electrical engineers on PCB design since 2025. Editorial support from Xander Balwit, Tom Chivers, Rebecca Hiscott, and Caitlin Love.

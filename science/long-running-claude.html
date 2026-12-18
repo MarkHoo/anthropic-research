@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>长时间运行的 Claude 科学计算应用 | Anthropic 研究中文</title>
-<meta name="description" content="一本实用的指南，帮助您在多日科学任务中使用 Claude Code——测试预言机、持久内存和编排模式。">
+<title>Long-running Claude for scientific computing | Anthropic 研究中文</title>
+<meta name="description" content="A practical guide to running Claude Code for multi-day scientific tasks—test oracles, persistent memory, and orchestration patterns.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" hreflang="zh-CN" href="long-running-claude.html">
 <link rel="alternate" hreflang="en" href="../en/science/long-running-claude.html">
@@ -20,36 +20,37 @@
   </nav>
 </header>
 <main class="container">
-<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-03-23</span></div><h1>长时间运行的 Claude 科学计算应用</h1>
+<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-03-23</span></div><h1>Long-running Claude for scientific computing</h1>
 <blockquote>
 <p>发布时间：2026-03-23 ｜ 分类：科学</p>
 </blockquote>
-<p><strong>摘要：</strong> 一本实用的指南，帮助您在多日科学任务中使用 Claude Code——测试预言机、持久内存和编排模式。</p>
+<p><strong>摘要：</strong> A practical guide to running Claude Code for multi-day scientific tasks—test oracles, persistent memory, and orchestration patterns.</p>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/long-running-claude">https://www.anthropic.com/research/long-running-claude</a></p>
 </blockquote>
-<p><em>在这篇帖子中，Discovery 团队的研究员 Siddharth Mishra-Sharma</em>，<em>解释了如何将多日代理式编码工作流——测试预言机、持久内存和编排模式——应用于非专业领域的科学计算任务。</em></p>
-<h2>前提</h2>
-<p>目前使用人工智能代理的大多数科学家都处于一种对话式循环中，严格控制着流程中的每一步。在过去一年左右的时间里，模型在长期任务方面<a href="https://metr.org/time-horizons/">显著改进</a>，一种新的工作方式便应运而生：我们不必参与每一个细节，只需明确高层目标，让一组代理自主工作即可。这样就能在短短几小时内完成原本需要几天、几周甚至几个月才能完成的项目。某些类型的科学任务非常适合这种模式，例如重新实现数值求解器、将用旧Fortran语言编写的传统科学软件转换为现代语言，以及针对参考实现对大型代码库进行调试。 这些任务的工作范围明确，成功标准清晰，且人工监督可以偶尔进行，而非持续进行。</p>
-<p>Anthropic 的<a href="https://www.anthropic.com/engineering/building-c-compiler">C编译器项目</a>展示了一个类似案例，其中Claude在大约2,000次会话中工作，以构建能够编译Linux内核的C编译器。本文介绍了如何使用Claude Code为科学计算任务设置类似的模式，以典型学术实验室为背景。作为一个具体的例子，我将演示如何使用Claude Opus 4.6来<a href="https://github.com/smsharma/clax">实现一种可微化的宇宙学玻尔兹曼求解器</a>。这是一些数值代码，用于预测大爆炸余辉——宇宙微波背景辐射的统计特性。它通过在早期宇宙中演化光子、重子、中微子和暗物质的耦合方程来实现这一点。</p>
-<p>像<a href="http://class-code.net/">CLASS</a>和<a href="https://camb.info/">CAMB</a>这样的玻尔兹曼求解器是宇宙学中的核心科学基础设施，它们使我们能够利用<em>Planck</em>和<em>Simons Observatory</em>等调查的数据来约束宇宙学模型。一个可微分的版本——能够将梯度传播到整个求解器中——使得基于梯度的推理方法得以应用，从而大大加快了参数估计的速度。使用JAX编写这种求解器非常合适，因为它可以自动进行微分，并且与加速器（如GPU）兼容，几乎无需额外成本。值得注意的是，这项任务并不属于我的核心科学领域——我对这些工具和相关科学有较高的了解，但缺乏足够的专业知识在合理时间内完成它。 那些确实拥有该专业知识的团队在JAX中构建了<a href="https://arxiv.org/abs/2311.03291">可微</a> <a href="https://arxiv.org/abs/2602.15104">求解器</a>，这些求解器使用了CLASS中存在的部分特征。这些工作通常需要数月到数年的研究人员时间。这里的目标是看看一个智能体能否在非领域专家的少量指导下取得更大进展。</p>
-<p>这种任务在结构上与C编译器项目不同，后者可以分配给大量并行代理来处理。而玻尔兹曼求解器则是一个深度耦合的流程——早期宇宙重组过程中的微小数值错误或建模偏差会微妙地影响后续所有环节。因此需要不同的代理技能。调试工作需要沿着整个链条追溯原因并利用领域知识，这可能更适合单个代理按顺序工作，根据需求生成子代理，并使用参考实现来缩小差异。</p>
-<p>我们将使用运行SLURM作业调度器的HPC集群作为计算环境，但核心概念——进度文件、测试预言机、具有明确规则的代理提示——无论你在哪里运行Claude Code都适用。</p>
-<h2>制定计划并在本地进行迭代</h2>
-<p>在向管理自主研究团队的转变中，您应该花大部分时间（与Claude协商），制定一套指令，明确说明项目的交付成果和相关背景。这些指令应保存在根目录下的CLAUDE.md文件中。Claude特别重视此文件，将其置于上下文中，并在整体计划中引用它。重要的是，Claude在执行过程中可以编辑这些指令，通过解决问题来更新它们以适用于未来的工作。</p>
-<p><a href="https://github.com/smsharma/clax/blob/6a6b2330cf25edded1bb31ec57a0091aa794a5d3/CLAUDE.md">这里</a>是一个宇宙学玻尔兹曼求解器项目的早期CLAUDE.md文件，展示了在初步尝试编写求解器后所确定的整体计划和设计决策。为了达成这一目标，我明确了项目的高层目标——与参考实现CLASS具有相同的功能特性，同时完全可微分，并且在主要科学成果中与CLASS的精度要求为0.1%——然后通过Claude反复迭代，直到计划看起来令人满意为止。考虑到0.1%是两种经典玻尔兹曼代码CLASS和CAMB之间通常的一致性水平，这似乎是一个合适的科学目标。</p>
-<h2>会话间的内存管理</h2>
-<p>进度文件，按照惯例我们将其命名为CHANGELOG.md，是智能体的可移植长期记忆，相当于一种实验笔记。在CLAUDE.md中，Claude被要求记录此文件中的进度。</p>
-<p>一个好的进度文件可以记录当前状态、已完成任务、失败的尝试及其原因、关键检查点的准确率表以及已知的限制条件。失败的尝试非常重要——没有这些尝试，后续的会话将重新尝试相同的困境。一条记录可能如下所示：“尝试使用Tsit5进行扰动ODE计算，系统过于刚性。转而使用Kvaerno5。”<a href="https://github.com/smsharma/clax/blob/main/CHANGELOG.md">这里</a>是运行示例的变更日志，其中包含了这些内容。</p>
-<h2>测试预言器</h2>
-<p>虽然通过智能体进行更开放式的科学发现肯定即将实现，但目前长期的自主科学工作关键在于智能体能够知道自己是否取得了进展。对于科学代码而言，这可以是参考实现、明确可量化的目标，或是现有的测试套件。此外，指示智能体扩展测试套件并在运行过程中进行测试，以防止回归问题，也是很有帮助的。在我的示例任务中，Claude被要求使用<a href="https://github.com/lesgourg/class_public">CLASS C源代码</a>作为参考实现来构建并持续运行单元测试。</p>
-<h2>使用 Git 进行协调</h2>
-<p>Git是一种很好的方式，可以无干预地监控和协调代理的进度。代理应在每个有意义的工作单元完成后进行提交和推送。这样如果出现问题，可以恢复历史记录，使进展在本地可见，并且如果例如计算资源在会话中途用完，也能防止工作丢失。</p>
-<p>实际上，这可以在CLAUDE.md中设定一系列指令，例如：“在每个有意义的工作单元完成后进行提交和推送。每次提交前运行 <code>pytest tests/ -x -q</code>。永远不要提交会破坏现有通过测试的代码。”</p>
-<p>为了引导代理，你可以随时通过SSH进入集群，手动重新提示或更新其指令。通常更方便的做法是让本地实例的Claude Code通过SSH进来并为你执行命令；以下所有描述也适用此做法。</p>
-<h2>执行循环</h2>
-<p>如上所述，通常首先在本地对计划进行迭代，直到得到一个看起来合理且已编码在CLAUDE.md中的方案。之后，在计算节点上的终端多路复用工具如tmux中启动Claude Code会话，告诉代理你的代码库所在位置，然后让它开始处理。由于会话在tmux中运行，你可以断开连接、关闭笔记本电脑，并偶尔查看进度（对于Boltzmann求解器，我会用手机在GitHub上查看进度，比如在排队等待咖啡的时候）。</p>
-<p>在 HPC 集群中，您可以通过 SLURM 调度器请求一个节点，一个在 tmux 会话中启动 Claude Code 的示例作业脚本可能如下所示：</p>
+<p><em>In this post, Siddharth Mishra-Sharma</em>, <em>a researcher on the Discovery team, explains how to apply multi-day agentic coding workflows—test oracles, persistent memory, and orchestration patterns—to scientific computing tasks even outside of one’s domain.</em></p>
+<h2>The premise</h2>
+<p>Most scientists currently using AI agents work in a conversational loop, managing each step of the process on a tight leash. As models have become <a href="https://metr.org/time-horizons/">significantly better at long-horizon tasks</a> over the last year or so, a new way of working emerged: rather than getting involved with every detail, we can specify the high-level objective and set a team of agents loose to work autonomously. This makes it possible to complete projects in mere hours that might otherwise take us days, weeks, or even months. Certain types of scientific tasks fit well within this model, e.g., reimplementing a numerical solver, converting legacy scientific software written in an old Fortran dialect to a modern language, and debugging a large codebase against a reference implementation. These are tasks where the work is well-scoped, the success criteria are clear, and human oversight can be occasional rather than continuous.</p>
+<p>Anthropic’s <a href="https://www.anthropic.com/engineering/building-c-compiler">C compiler project</a> demonstrated a version of this, where Claude worked across roughly 2,000 sessions to build a C compiler capable of compiling the Linux kernel. This post describes how to set up a similar pattern for scientific computing tasks using Claude Code, with a typical academic lab in mind. As a concrete example, I will walk through using Claude Opus 4.6 to <a href="https://github.com/smsharma/clax">implement a differentiable version of a cosmological Boltzmann solver</a>. This is numerical code that predicts the statistical properties of the afterglow of the Big Bang—the Cosmic Microwave Background, or CMB. It does this by evolving coupled equations for photons, baryons, neutrinos, and dark matter through the early universe.</p>
+<p>Boltzmann solvers like <a href="http://class-code.net/">CLASS</a> and <a href="https://camb.info/">CAMB</a> are core pieces of scientific infrastructure in cosmology, allowing us to constrain cosmological models using data from surveys like <em>Planck <em>and the</em> Simons Observatory.</em> A differentiable version—one that can propagate gradients through the full solver—enables the use of gradient-based inference methods, dramatically speeding up parameter estimation. Writing it in JAX is a natural fit here, since it gives us automatic differentiation and compatibility with accelerators (e.g., GPUs) essentially for free.</p>
+<p>Notably, the task isn’t in my core scientific domain—I have a high-level familiarity with the tools and the science, but don’t have the expertise to complete it myself in any reasonable time frame. Groups who <em>do</em> have that expertise have built <a href="https://arxiv.org/abs/2311.03291">differentiable</a> <a href="https://arxiv.org/abs/2602.15104">solvers</a> in JAX with a subset of the features present in CLASS. These efforts typically represent months to years of researcher-time. The point here was to see if an agent could go further with minimal steering from a non-domain expert.</p>
+<p>This kind of task is structurally different from the C compiler project, which can be farmed out to a large number of parallel agents. A Boltzmann solver, on the other hand, is a deeply coupled pipeline—a small numerical error or poor approximation in modeling how the early universe recombines can subtly shift everything downstream. It thus requires a different set of agent skills. Debugging requires tracing causally through the entire chain and drawing from domain knowledge, which may be better suited to a single agent working sequentially, spawning subagents as needed, and using the reference implementation to bisect discrepancies.</p>
+<p>We'll use an HPC cluster running the SLURM job scheduler as our compute environment, but the core ideas—a progress file, a test oracle, an agent prompt with clear rules—apply regardless of where you run Claude Code.</p>
+<h2>Draft a plan and iterate locally</h2>
+<p>In this shift toward managing an autonomous research team of agents, you should spend most of your time (in consultation with Claude), crafting a set of instructions that clearly articulates the project’s deliverables and relevant context. These instructions should live in a CLAUDE.md file located in the root directory. Claude treats this file specially, keeping it in context and referencing it for the overall plan. Crucially, Claude can edit these instructions as it works, updating them for future work as it works through issues.</p>
+<p><a href="https://github.com/smsharma/clax/blob/6a6b2330cf25edded1bb31ec57a0091aa794a5d3/CLAUDE.md">Here</a> is an early CLAUDE.md for the cosmological Boltzmann solver project, showing the overall plan and design decisions codified after an initial attempt at writing the solver. To arrive at this, I specified the high-level goals of the project—achieving full feature-parity with the reference CLASS implementation while being fully differentiable, and having an accuracy target of 0.1% against CLASS in the main science deliverables—and iterated with Claude until the plan seemed satisfactory. Given that 0.1% is the typical level of agreement between the two canonical Boltzmann codes CLASS and CAMB, this seemed like a good science target.</p>
+<h2>Memory across sessions</h2>
+<p>The progress file, which by convention we call here CHANGELOG.md, is the agent’s portable long-term memory, acting as a sort of lab notes. In CLAUDE.md, Claude was instructed to keep track of progress in this file.</p>
+<p>A good progress file might track current status, completed tasks, failed approaches and why they didn't work, accuracy tables at key checkpoints, and known limitations. The failed approaches are important—without them, successive sessions will re-attempt the same dead ends. An entry might look like: “Tried using Tsit5 for the perturbation ODE, system is too stiff. Switched to Kvaerno5.” <a href="https://github.com/smsharma/clax/blob/main/CHANGELOG.md">Here</a> is the changelog for the running example, showing these elements.</p>
+<h2>The test oracle</h2>
+<p>While more open-ended scientific discovery via agents is certainly on the horizon, long-running autonomous scientific work today crucially depends on the agent having a way to know whether it’s making progress. For scientific code, this could be a reference implementation, a clearly quantifiable objective, or an existing test suite. It can also be helpful to instruct the agent to expand the test suite and run tests as it works, to prevent regressions. In my example task, Claude was instructed to construct and continuously run unit tests using <a href="https://github.com/lesgourg/class_public">CLASS C source</a> as a reference implementation.</p>
+<h2>Git as coordination</h2>
+<p>Git can be a good way to monitor and coordinate the agent’s progress in a hands-off manner. The agent should commit and push after every meaningful unit of work. This gives you a recoverable history if something goes awry, makes progress visible locally, and prevents work from being lost if, for instance, your compute allocation runs out mid-session.</p>
+<p>Practically, this could be a set of instructions in CLAUDE.md, e.g. “Commit and push after every meaningful unit of work. Run <code>pytest tests/ -x -q</code> before every commit. Never commit code that breaks existing passing tests.”</p>
+<p>For steering the agent, you can always SSH into the cluster and manually re-prompt and/or update its instructions. It is typically more ergonomic to simply ask a local instance of Claude Code to SSH in and run commands for you; this will also apply to everything described below.</p>
+<h2>The execution loop</h2>
+<p>As mentioned above, it’s often useful to first iterate on the plan locally until you have one that looks reasonable and is encoded in CLAUDE.md. From there, start a Claude Code session inside a terminal multiplexer like tmux on a compute node, tell the agent where to find your codebase, and let it cook. Because the session runs inside tmux, you can detach, close your laptop, and occasionally check on progress (in the case of the Boltzmann solver, I would check in on GitHub on my phone, e.g. while waiting in line for a coffee).</p>
+<p>On an HPC cluster you might request a node through the SLURM scheduler, and an example job script that launches Claude Code in a tmux session might look like the following:</p>
 <pre><code>#!/bin/bash
 #SBATCH --job-name=claude-agent
 #SBATCH --partition=GPU-shared
@@ -62,25 +63,25 @@ export TERM=xterm-256color
 tmux new-session -d -s claude &quot;claude; exec bash&quot;
 tmux wait-for claude
 </code></pre>
-<p>工作开始后，你加入 tmux 会话，给 Claude Code 下达指令（例如，“阅读 CHANGELOG.md 并接手下一个任务”），当你确认工作进展顺利时再脱离会话。你可以随时重新加入，以便检查进度、指导工作或开始新任务，可以使用类似这样的命令：</p>
+<p>Once the job starts, you attach to the tmux session, give Claude Code direction (e.g., “Read CHANGELOG.md and pick up the next task”), and detach when you're satisfied it's on the right track. You can re-attach whenever you want to check in, steer, or start a new task using something like:</p>
 <pre><code>srun --jobid=JOBID --overlap --pty tmux attach -t claude
 </code></pre>
-<p>**Ralph 循环：**随着模型能力的提升，对定制式操作的需求减少，如提示词工程、RAG 或上下文填充等。然而在某个特定阶段，提供一些基础框架作为能力提升的辅助手段也是有用的。例如，当前模型可能存在<em>代理性懒惰</em>问题——当被要求完成一个复杂的多部分任务时，它们有时会找借口停止，而不是完成整个任务（“时间不早了，我们明天再继续？”）。</p>
-<p>为了规避这一点，一种有效的编排模式是*<a href="https://ghuntley.com/loop/">Ralph loop</a><em>，本质上是一个</em>for<em>循环，当代理声称完成时将其重新放回上下文，并询问是否</em>真正*完成。这对于长时间运行的任务非常有用，因为代理会承认任务未达到要求，并继续工作直到完成。其他类似的模式包括<a href="https://github.com/gsd-build/get-shit-done">GSD</a>（以及<a href="https://arxiv.org/abs/2603.20179">特定领域</a><a href="https://github.com/psi-oss/get-physics-done">变体</a>），还有针对Claude的Code /loop命令。</p>
-<p>Ralph可以通过/plugin安装。Claude Code中的典型调用提示可能如下：</p>
+<p><strong>The Ralph loop:</strong> As models get more capable, they require less bespoke orchestration such as prompt engineering, RAG, or context stuffing. At a given point in time, however, it can be useful to provide some level of scaffolding as a capability uplift. For example, current models can suffer from <em>agentic laziness</em>—when asked to complete a complex, multi-part task, they can sometimes find an excuse to stop before finishing the entire task (“It’s getting late, let’s pick back up again tomorrow?”).</p>
+<p>To circumvent this, a useful orchestration pattern is the <em><a href="https://ghuntley.com/loop/">Ralph loop</a></em>, which is essentially a <em>for</em> loop which kicks the agent back into context when it claims completion, and asks if it’s <em>really</em> done. This can be useful for long-running tasks since the agent will admit the task is not up to spec, and continue working until it is. Other similar patterns include <a href="https://github.com/gsd-build/get-shit-done">GSD</a> (and <a href="https://arxiv.org/abs/2603.20179">domain-specific</a> <a href="https://github.com/psi-oss/get-physics-done">variants</a>) as well as the native-to-Claude Code /loop command.</p>
+<p>Ralph can be installed via /plugin. A typical invocation prompt in Claude Code could look like</p>
 <pre><code>/ralph-loop:ralph-loop “Please keep working on the task until the success criterion of 0.1% accuracy across the entire parameter range is achieved.” --max-iterations 20 --completion-promise “DONE”
 </code></pre>
-<p>在这里，Claude将迭代最多20次，直到通过“DONE”指令确保任务完成。</p>
-<h2>结果</h2>
-<p>Claude在几天内从零开始完成了<a href="https://github.com/smsharma/clax">该项目</a>的工作，其各种输出与参考CLASS实现达到了亚百分比的匹配度。我让Claude重新计算代码一些主要输出的准确性——即各种CMB角功率谱——在项目过程中的变化情况，并标注了开发过程中的关键节点。它生成了下面的图表，展示了达到亚百分比准确度的过程。</p>
-<p><img src="../media/892007b0679f.webp" alt="随着Agent对代码库进行工作，准确性随时间逐渐达到亚百分比的过程。" /></p>
-<p><em>随着Agent对代码库进行工作，准确性随时间逐渐达到亚百分比的过程。</em></p>
-<p>该代理的开发路径有些笨拙。例如，其测试覆盖度存在明显不足——有一段时间它只测试了单个（默认）参数点的代码，大大减少了发现错误的范围。它也可能犯一些简单的错误，比如违反规范或花费数小时去解决那些宇宙学家能够立即发现的错误，但它在达到低于百分点的准确性目标方面仍持续取得进展。</p>
-<p>该项目的一个副作用是，通过查看git提交历史，我意外地了解了很多关于玻尔兹曼求解器及其所模拟的物理现象的知识。这个项目并不属于我的核心科学领域，但跟踪Claude的逐步进展并查询我不熟悉的内容，实际上是一种有效的学习科学的方式。<a href="https://github.com/smsharma/clax/commits/main/">提交日志</a>读起来就像一位快速且极其字面化的博士后在写实验笔记一样。</p>
-<p>虽然最终的求解器并非生产级级别（例如，它在所有情况下都无法与参考的CLASS实现达到可接受的精度），但它证明了由代理驱动的开发可以将数月甚至数年的研究人员工作压缩到几天内完成。</p>
-<h2>这种压缩方式改变了什么是空闲时间的定义。在人工智能研究中，一个常见的现象是整夜启动一个实验（例如训练过程），然后在早上看到结果时感到满足。不运行实验则伴随着机会成本。如今，不让代理程序运行也似乎有成本。如果你有计算资源以及有明确成功标准的项目，每晚没有让代理程序为你工作就意味着可能取得的进展被搁置了。</h2>
+<p>Here, Claude will iterate up to 20 times until it guarantees that the task is done with a “DONE” incantation.</p>
+<h2>The result</h2>
+<p>Claude worked on <a href="https://github.com/smsharma/clax">the project</a> from scratch over a few days, reaching sub-percent agreement with the reference CLASS implementation across its various outputs. I asked Claude to reconstruct the accuracy of some of the main outputs of the code—the various CMB angular power spectra—over the course of the project, also labeling milestones during development. It produced the plot below, illustrating the path to sub-percent accuracy.</p>
+<p><img src="../media/892007b0679f.webp" alt="The path to sub-percent accuracy over time as the agent worked on the codebase." /></p>
+<p><em>The path to sub-percent accuracy over time as the agent worked on the codebase.</em></p>
+<p>The agent’s development trajectory was somewhat clunky. For example, there were clear gaps in its test coverage—for a while it was only testing the code at a single (fiducial) parameter point, drastically reducing its bug-catching surface area. It can also make elementary mistakes, such as tripping over gauge conventions or spending hours chasing bugs that a cosmologist would spot instantly, but it kept making sustained progress towards the stated goal of sub-percent accuracy.</p>
+<p>A side effect of the project was that I learned a surprising amount about Boltzmann solvers and the physics they model by watching the git commit history. The project isn’t drawn from my core scientific domain, but following Claude’s incremental progress and looking up what I didn't recognize turned out to be an effective way to osmose the science. The <a href="https://github.com/smsharma/clax/commits/main/">commit log</a> reads like lab notes from a fast, hyper-literal postdoc.</p>
+<p>While the resulting solver is not production-grade (e.g., it doesn’t match the reference CLASS implementation to an acceptable accuracy in every regime), it demonstrates that agent-driven development can compress months or even years of researcher work into days.</p>
+<h2>This kind of compression changes what counts as idle time. A universal experience in AI research is to launch an experiment (e.g., a training run) overnight and then have the satisfaction of seeing the results in the morning. Not running the experiment comes with an opportunity cost. These days, not running agents feels like it has a cost as well. If you have the compute and projects with well-defined success criteria, every night you <em>don't</em> have agents working for you is potential progress left on the table.</h2>
 <h2>致谢</h2>
-<p>我们感谢Eric Kauderer-Abrams的同行评审，也感谢Xander Balwit、Ethan Dyer和Rebecca Hiscott提供的有益反馈。</p>
+<p>We thank Eric Kauderer-Abrams for peer-review, as well as Xander Balwit, Ethan Dyer, and Rebecca Hiscott for providing helpful feedback.</p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>
 </main>

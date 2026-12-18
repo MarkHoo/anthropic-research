@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>评估人工智能系统的挑战 | Anthropic 研究中文</title>
-<meta name="description" content="评估人工智能系统的挑战">
+<title>Challenges in evaluating AI systems | Anthropic 研究中文</title>
+<meta name="description" content="Challenges in evaluating AI systems">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" hreflang="zh-CN" href="evaluating-ai-systems.html">
 <link rel="alternate" hreflang="en" href="../en/societal-impacts/evaluating-ai-systems.html">
@@ -20,100 +20,103 @@
   </nav>
 </header>
 <main class="container">
-<article class="post"><div class="meta"><span class="pill">社会影响</span><span>2023-10-04</span></div><h1>评估人工智能系统的挑战</h1>
+<article class="post"><div class="meta"><span class="pill">社会影响</span><span>2023-10-04</span></div><h1>Challenges in evaluating AI systems</h1>
 <blockquote>
 <p>发布时间：2023-10-04 ｜ 分类：社会影响</p>
 </blockquote>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/evaluating-ai-systems">https://www.anthropic.com/research/evaluating-ai-systems</a></p>
 </blockquote>
-<h2>简介</h2>
-<p>关于人工智能对社会影响的讨论，通常集中在探讨人工智能系统的某些特性，如真实性、公平性、滥用可能性等。我们能够讨论这些特性，是因为我们可以从技术上评估模型在这些方面的表现。但许多从事人工智能相关工作的人员并未完全意识到，构建稳健可靠的模型评估是多么困难。如今许多现有的评估工具在作为模型能力或安全性的准确指标方面存在局限性。</p>
-<p>在Anthropic，我们花费大量时间构建评估工具以更深入地了解我们的人工智能系统。我们还利用这些评估来提升我们作为组织的安全性，正如我们的负责任扩展政策所体现的那样。通过这样做，我们逐渐认识到开发和运行评估工具存在一些挑战。</p>
-<p>在这里，我们概述了在评估自身模型时遇到的挑战，以便读者了解实际开发、实施和解读模型评估的过程。我们希望这篇帖子对那些依赖评估来开展人工智能治理项目的人，以及那些正在启动或扩大专注于评估人工智能系统的组织的人都有帮助。我们希望读者能从中得到两个主要启示：稳健的评估非常难以开发和实施，而有效的人工智能治理取决于我们有效评估人工智能系统的能力。</p>
-<p>在本文中，我们讨论了在开发人工智能评估过程中遇到的一些挑战。按照挑战程度由低到高的顺序，我们讨论了以下方面：</p>
+<h2>Introduction</h2>
+<p>Most conversations around the societal impacts of artificial intelligence (AI) come down to discussing some quality of an AI system, such as its truthfulness, fairness, potential for misuse, and so on. We are able to talk about these characteristics because we can technically evaluate models for their performance in these areas. But what many people working inside and outside of AI don’t fully appreciate is how difficult it is to build robust and reliable model evaluations. Many of today’s existing evaluation suites are limited in their ability to serve as accurate indicators of model capabilities or safety.</p>
+<p>At Anthropic, we spend a lot of time building evaluations to better understand our AI systems. We also use evaluations to improve our safety as an organization, as illustrated by our Responsible Scaling Policy. In doing so, we have grown to appreciate some of the ways in which developing and running evaluations can be challenging.</p>
+<p>Here, we outline challenges that we have encountered while evaluating our own models to give readers a sense of what developing, implementing, and interpreting model evaluations looks like in practice. We hope that this post is useful to people who are developing AI governance initiatives that rely on evaluations, as well as people who are launching or scaling up organizations focused on evaluating AI systems. We want readers of this post to have two main takeaways: robust evaluations are extremely difficult to develop and implement, and effective AI governance depends on our ability to meaningfully evaluate AI systems.</p>
+<p>In this post, we discuss some of the challenges that we have encountered in developing AI evaluations. In order of less-challenging to more-challenging, we discuss:</p>
 <ol>
-<li>多选评价</li>
-<li>像 BIG-bench 和 HELM 这样的第三方评估框架</li>
-<li>利用众包人员来评估我们的模型有多有用或多有害</li>
-<li>利用领域专家进行红队测试，以发现与国家安全相关的威胁</li>
-<li>利用生成式人工智能来开发针对生成式人工智能的评估方法</li>
-<li>与非营利组织合作，对我们的模型进行危险能力的审计</li>
+<li>Multiple choice evaluations</li>
+<li>Third-party evaluation frameworks like BIG-bench and HELM</li>
+<li>Using crowdworkers to measure how helpful or harmful our models are</li>
+<li>Using domain experts to red team for national security-relevant threats</li>
+<li>Using generative AI to develop evaluations for generative AI</li>
+<li>Working with a non-profit organization to audit our models for dangerous capabilities</li>
 </ol>
-<p>我们最后提出一些政策建议，以帮助应对这些挑战。</p>
-<h2>挑战</h2>
-<h3>看似简单的多项选择评估</h3>
-<p>选择题评估类似于标准化测试，能够量化模型在多种任务上的表现，通常使用一个简单的指标——准确率。在这里，我们讨论了针对语言模型两种流行的选择题评估所遇到的一些挑战：多任务语言理解测量（MMLU）和问答偏见基准（BBQ）。</p>
-<p><strong>MMLU：我们是否在衡量我们所认为的？</strong></p>
-<p>大规模多任务语言理解（MMLU）基准测试在从数学到历史再到法律等57项任务上测量准确率。MMLU被广泛使用，因为单一的准确率分数就能代表模型在需要技术知识的多种任务上的表现。更高的准确率分数意味着模型能力更强。</p>
-<p>我们发现MMLU存在四个轻微但重要的挑战，这些挑战与其他选择题评估相关：</p>
+<p>We conclude with a few policy recommendations that can help address these challenges.</p>
+<h2>Challenges</h2>
+<h3>The supposedly simple multiple-choice evaluation</h3>
+<p>Multiple-choice evaluations, similar to standardized tests, quantify model performance on a variety of tasks, typically with a simple metric—accuracy. Here we discuss some challenges we have identified with two popular multiple-choice evaluations for language models: Measuring Multitask Language Understanding (MMLU) and Bias Benchmark for Question Answering (BBQ).</p>
+<p><strong>MMLU: Are we measuring what we think we are?</strong></p>
+<p>The Massive Multitask Language Understanding (MMLU) benchmark measures accuracy on 57 tasks ranging from mathematics to history to law. MMLU is widely used because a single accuracy score represents performance on a diverse set of tasks that require technical knowledge. A higher accuracy score means a more capable model.</p>
+<p>We have found four minor but important challenges with MMLU that are relevant to other multiple-choice evaluations:</p>
 <ol>
-<li>由于MMLU被广泛使用，模型在训练过程中更有可能遇到MMLU问题。这类似于学生在考试前就看到题目——这就是作弊行为。</li>
-<li>对评估方式进行简单的格式调整，例如将选项从(A)改为(1)，或将括号从(A)改为[A]，或者在选项和答案之间添加额外的空格，都可能导致评估准确性下降约5%。</li>
-<li>AI开发者并没有一致地实施MMLU方法。一些实验室使用已知能提高MMLU分数的方法，如少样本学习或思维链推理。因此，在比较不同实验室的MMLU分数时必须非常谨慎。</li>
-<li>MMLU可能没有经过仔细校对——我们在MMLU中发现了标签错误或无法回答的问题。</li>
+<li>Because MMLU is so widely used, models are more likely to encounter MMLU questions during training. This is comparable to students seeing the questions before the test—it’s cheating.</li>
+<li>Simple formatting changes to the evaluation, such as changing the options from (A) to (1) or changing the parentheses from (A) to [A], or adding an extra space between the option and the answer can lead to a ~5% change in accuracy on the evaluation.</li>
+<li>AI developers do not implement MMLU consistently. Some labs use methods that are known to increase MMLU scores, such as few-shot learning or chain-of-thought reasoning. As such, one must be very careful when comparing MMLU scores across labs.</li>
+<li>MMLU may not have been carefully proofread—we have found examples in MMLU that are mislabeled or unanswerable.</li>
 </ol>
-<p>我们的经验表明，在进行这种（看似）简单且标准化的评估时，需要做出许多复杂的判断和考虑。我们在MMLU中遇到的挑战通常也适用于其他类似的多项选择评估。</p>
-<p><strong>烧烤：衡量社会偏见更加困难</strong>$69</p>
-<h3>对于第三方评估框架而言，没有一种方法适合所有情况</h3>
-<p>最近，第三方机构正在积极开发可以在多种模型上运行的评估套件。到目前为止，我们参与了其中的两个项目：BIG-bench和斯坦福大学的语言模型整体评估（HELM）。尽管第三方评估看起来非常有用（理想情况下，它们是独立、中立且开放的），但这两个项目也带来了新的挑战。</p>
-<p><strong>BIG-bench：一种从下往上获取多种评估的方法</strong></p>
-<p>BIG-bench包含204项评估，由超过450位作者贡献，涵盖从科学到社会推理的各种主题。使用这个框架时我们遇到了几个挑战：</p>
+<p>Our experience suggests that it is necessary to make many tricky judgment calls and considerations when running such a (supposedly) simple and standardized evaluation. The challenges we encountered with MMLU often apply to other similar multiple-choice evaluations.</p>
+<p><strong>BBQ: Measuring social biases is even harder</strong>$69</p>
+<h3>One size doesn't fit all when it comes to third-party evaluation frameworks</h3>
+<p>Recently, third-parties have been actively developing evaluation suites that can be run on a broad set of models. So far, we have participated in two of these efforts: BIG-bench and Stanford’s Holistic Evaluation of Language Models (HELM). Despite how useful third party evaluations intuitively seem (ideally, they are independent, neutral, and open), both of these projects revealed new challenges.</p>
+<p><strong>BIG-bench: The bottom-up approach to sourcing a variety of evaluations</strong></p>
+<p>BIG-bench consists of 204 evaluations, contributed by over 450 authors, that span a range of topics from science to social reasoning. We encountered several challenges using this framework:</p>
 <ol>
-<li>仅仅在系统上安装BIG-bench就需要大量的工程努力。与MMLU不同，BIG-bench不是“即插即用”的——其实现过程比BBQ更为复杂。</li>
-<li>BIG-bench 的扩展性不佳；要在合理的时间内对所有 204 项评估在模型上进行运行非常困难。要加速 BIG-bench 的运行，需要重新编写代码以与我们的基础设施兼容——这是一项巨大的工程努力。</li>
-<li>在实施过程中，我们发现了一些评估中的错误，尤其是在 BBQ-lite 的实现中，这是 BBQ 的一个变体。直到发现这个错误后，我们才意识到必须花更多的时间和精力自己实现 BBQ。</li>
-<li>确定哪些任务最为重要和具有代表性需要运行所有 204 项任务、验证结果并广泛分析输出——即使对于拥有大量工程资源的组织来说，这也是一项庞大的研究工作。2</li>
+<li>We needed significant engineering effort in order to just install BIG-bench on our systems. BIG-bench is not “plug and play” in the way MMLU is—it requires even more effort than BBQ to implement.</li>
+<li>BIG-bench did not scale efficiently; it was challenging to run all 204 evaluations on our models within a reasonable time frame. To speed up BIG-bench would require re-writing it in order to play well with our infrastructure—a significant engineering effort.</li>
+<li>During implementation, we found bugs in some of the evaluations, notably in the implementation of BBQ-lite, a variant of BBQ. Only after discovering this bug did we realize that we had to spend even more time and energy implementing BBQ ourselves.</li>
+<li>Determining which tasks were most important and representative would have required running all 204 tasks, validating results, and extensively analyzing output—a substantial research undertaking, even for an organization with significant engineering resources.2</li>
 </ol>
-<p>虽然尝试实现 BIG-Bench 是一个有益的练习，但我们发现它过于复杂难以操作，因此在此实验之后便放弃了它。</p>
-<p><strong>HELM：一种自上而下的方法，用于整理具有特定观点的评估结果</strong>6美元</p>
-<h3>人类评估的主观性</h3>
-<p>到目前为止，我们讨论的评估方法都类似于简单的多项选择测试；然而，人工智能系统是为与人们进行开放式动态互动而设计的。我们如何设计更接近实际使用场景的评估方法呢？<strong>由众包人员进行的A/B测试</strong></p>
-<p>目前，我们主要依赖一种基本类型的人类评估：我们在众包或外包平台上进行A/B测试，参与者与两个模型进行开放式对话，并选择更有帮助或无害的模型A或B的回应。在无害性方面，我们鼓励众包人员主动对我们的模型进行攻击性测试，或试图获取有害输出。我们使用这些数据来根据模型的帮助性或无害性对它们进行排序。 这种评估方法具有与实际场景相符合的优势（例如对话与选择题考试），并能够让我们对不同模型进行比较排序。然而，这种评估方法也存在一些局限性：</p>
+<p>While it was a useful exercise to try to implement BIG-Bench, we found it sufficiently unwieldy that we dropped it after this experiment.</p>
+<p><strong>HELM: The top-down approach to curating an opinionated set of evaluations</strong>$6a</p>
+<h3>The subjectivity of human evaluations</h3>
+<p>So far, we have only discussed evaluations that are similar to simple multiple choice tests; however, AI systems are designed for open-ended dynamic interactions with people. How can we design evaluations that more closely approximate how these models are used in the real world?</p>
+<p><strong>A/B tests with crowdworkers</strong></p>
+<p>Currently, we mainly (but not entirely) rely on one basic type of human evaluation: we conduct A/B tests on crowdsourcing or contracting platforms where people engage in open-ended dialogue with two models and select the response from Model A or B that is more helpful or harmless. In the case of harmlessness, we encourage crowdworkers to actively red team our models, or to adversarially probe them for harmful outputs. We use the resulting data to rank our models according to how helpful or harmless they are. This approach to evaluation has the benefits of corresponding to a realistic setting (e.g., a conversation vs. a multiple choice exam) and allowing us to rank different models against one another.</p>
+<p>However, there are a few limitations of this evaluation method:</p>
 <ol>
-<li>这些实验运行起来既昂贵又耗时。我们需要与第三方众包工作者平台或承包商合作并支付费用，为我们的模型构建自定义网页界面，为 A/B 测试者设计详细的指导方案，分析并存储产生的数据，同时解决使用众包工作者所涉及的众多伦理问题。在无害性测试方面，我们的实验还存在让人们接触有害结果的风险。</li>
-<li>人类评估结果会因评估者的特性而大相径庭。可能影响某人评估的关键因素包括他们的创造力水平、积极性以及识别测试系统中潜在缺陷或问题的能力。</li>
-<li>有益性与无害性之间存在固有的矛盾。一个系统可能仅通过提供无益的回应如“对不起，我无法帮助您解决那个问题”来避免伤害。有益性与无害性之间应该如何平衡？什么数值可以表明模型既具有足够的有益性又无害？除了有益性和无害性之外，我们还应该测试哪些高级规范或价值观？</li>
+<li>These experiments are expensive and time-consuming to run. We need to work with and pay for third-party crowdworker platforms or contractors, build custom web interfaces to our models, design careful instructions for A/B testers, analyze and store the resulting data, and address the myriad known ethical challenges of employing crowdworkers. In the case of harmlessness testing, our experiments additionally risk exposing people to harmful outputs.</li>
+<li>Human evaluations can vary significantly depending on the characteristics of the human evaluators. Key factors that may influence someone's assessment include their level of creativity, motivation, and ability to identify potential flaws or issues with the system being tested.</li>
+<li>There is an inherent tension between helpfulness and harmlessness. A system could avoid harm simply by providing unhelpful responses like “sorry, I can’t help you with that”. What is the right balance between helpfulness and harmlessness? What numerical value indicates a model is sufficiently helpful and harmless? What high-level norms or values should we test for above and beyond helpfulness and harmlessness?</li>
 </ol>
-<p>需要更多工作来推动人类评估科学的发展。</p>
-<p><strong>针对国家安全相关危害的红队测试</strong></p>
-<p>我们不仅使用众包人员，还探索了让领域专家对与国家安全相关的领域中的有害输出进行模型红队测试。目的是确定AI模型是否以及如何造成或加剧国家安全风险。我们最近尝试了一种更系统化的方法来对这些风险进行模型红队测试，我们称之为前沿威胁红队测试。</p>
-<p>前沿威胁红队测试涉及与主题专家合作定义高优先级威胁模型，让专家对模型进行深入测试，以评估该系统是否根据预定义的威胁模型造成或加剧国家安全风险，并开发可重复的定量评估与缓解措施。</p>
-<p>我们在前沿威胁红队测试方面的初步工作揭示了其他挑战：</p>
+<p>More work is needed to further the science of human evaluations.</p>
+<p><strong>Red teaming for harms related to national security</strong></p>
+<p>Moving beyond crowdworkers, we have also explored having domain experts red team our models for harmful outputs in domains relevant to national security. The goal is determining whether and how AI models could create or exacerbate national security risks. We recently piloted a more systematic approach to red teaming models for such risks, which we call frontier threats red teaming.</p>
+<p>Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.</p>
+<p>Our early work on frontier threats red teaming revealed additional challenges:</p>
 <ol>
-<li>国家安全环境的独特特征使得评估此类威胁的模型比评估其他类型的危害更为困难。国家安全风险复杂多样，需要专家知识和非常敏感的洞察力，并且依赖于实际场景中行动者可能造成的危害情况。</li>
-<li>对人工智能系统进行红队测试目前更像是艺术而非科学；红队人员通过测试模型来诱导出相关行为，但这一过程尚未标准化。一个稳健且可重复的过程对于确保红队测试能够准确反映模型能力并建立一个可比较的不同模型的共同基准至关重要。</li>
-<li>我们发现，在某些情况下，由于所涉及信息的性质，必须让具有安全许可的红队参与进来。然而，这可能会限制红队在非机密环境中与人工智能开发者共享的信息范围。这反过来又可能限制人工智能开发者完全理解并消除领域专家发现的威胁的能力。</li>
-<li>如果模型输出受控制的信息，针对某些国家安全危害进行的红队测试可能会涉及法律问题。关于如何构建合适的法律保护屏障以允许进行红队测试而不引发不必要的法律风险，仍存在疑问。</li>
+<li>The unique characteristics of the national security context make evaluating models for such threats more challenging than evaluating for other types of harms. National security risks are complicated, require expert and very sensitive knowledge, and depend on real-world scenarios of how actors might cause harm.</li>
+<li>Red teaming AI systems is presently more art than science; red teamers attempt to elicit concerning behaviors by probing models, but this process is not yet standardized. A robust and repeatable process is critical to ensure that red teaming accurately reflects model capabilities and establishes a shared baseline on which different models can be meaningfully compared.</li>
+<li>We have found that in certain cases, it is critical to involve red teamers with security clearances due to the nature of the information involved. However, this may limit what information red teamers can share with AI developers outside of classified environments. This could, in turn, limit AI developers’ ability to fully understand and mitigate threats identified by domain experts.</li>
+<li>Red teaming for certain national security harms could have legal ramifications if a model outputs controlled information. There are open questions around constructing appropriate legal safe harbors to enable red teaming without incurring unintended legal risks.</li>
 </ol>
-<p>未来，针对与国家安全相关的危害进行的红队测试将需要各利益相关方之间的协调，以制定标准化的流程、法律保障和安全信息共享协议，从而让我们能够在不泄露敏感信息的情况下测试这些系统。</p>
-<h3>模型生成的评估的循环蛇形符号</h3>
-<p>当模型开始具备人类水平的能力时，我们也可以利用它们来自我评估。到目前为止，我们发现使用模型生成新的选择题评估方式能够帮助我们筛选出多种令人担忧的行为。采用这种方法，我们的人工智能系统可以在几分钟内生成评估结果，而人类生成评估则需要几天甚至几个月的时间。</p>
-<p>然而，模型生成的评估也面临一些挑战。这些挑战包括：</p>
+<p>Going forward, red teaming for harms related to national security will require coordination across stakeholders to develop standardized processes, legal safeguards, and secure information sharing protocols that enable us to test these systems without compromising sensitive information.</p>
+<h3>The ouroboros of model-generated evaluations</h3>
+<p>As models start to achieve human-level capabilities, we can also employ them to evaluate themselves. So far, we have found success in using models to generate novel multiple choice evaluations that allow us to screen for a large and diverse variety of troubling behaviors. Using this approach, our AI systems generate evaluations in minutes, compared to the days or months that it takes to develop human-generated evaluations.</p>
+<p>However, model-generated evaluations have their own challenges. These include:</p>
 <ol>
-<li>目前我们依赖人类来验证模型生成的评估的准确性。这带来了上述人类评估的所有挑战。</li>
-<li>根据我们对BIG-bench、HELM、BBQ等项目的经验，我们知道我们的模型可能包含社会偏见并能够制造虚假信息。因此，任何由模型生成的评估结果都可能带有这些不良特性，这可能会以难以区分的方式扭曲结果。</li>
+<li>We currently rely on humans to verify the accuracy of model-generated evaluations. This inherits all of the challenges of human evaluations described above.</li>
+<li>We know from our experience with BIG-bench, HELM, BBQ, etc., that our models can contain social biases and can fabricate information. As such, any model-generated evaluation may inherit these undesirable characteristics, which could skew the results in hard-to-disentangle ways.</li>
 </ol>
-<p>作为反例，可以考虑宪法人工智能（CAI）这种方法，我们用基于模型的红队测试取代人类红队测试，以训练Claude更加无害。尽管使用了模型进行红队测试，我们惊讶地发现，人类认为CAI模型比那些经过人类提前红队测试的模型更无害。虽然这很有前景，但由模型生成的评估仍然很复杂，值得进一步研究。</p>
-<h3>在利用内部专业知识的同时，保持第三方审计的客观性</h3>
-<p>第三方审计与第三方评估的不同之处在于，审计是更深入的独立评估，重点在于风险方面，而评估则更全面地考察能力。我们曾参与由<a href="https://evals.alignment.org/">对齐研究中心</a>进行的第三方安全评估，涉及金额达60亿美元。</p>
-<h2>政策建议</h2>
-<p>正如我们在本文中探讨的那样，建立有意义的AI评估是一个具有挑战性的任务。为了推动评估科学与工程的发展，我们建议政策制定者：</p>
-<p><strong>资助和支持：</strong></p>
+<p>As a counter-example, consider Constitutional AI (CAI), a method in which we replace human red teaming with model-based red teaming in order to train Claude to be more harmless. Despite the usage of models to red team models, we surprisingly find that humans find CAI models to be more harmless than models that were red teamed in advance by humans. Although this is promising, model-generated evaluations remain complicated and deserve deeper study.</p>
+<h3>Preserving the objectivity of third-party audits while leveraging internal expertise</h3>
+<p>The thing that differentiates third-party audits from third-party evaluations is that audits are deeper independent assessments focused on risks, while evaluations take a broader look at capabilities. We have participated in third-party safety evaluations conducted by the <a href="https://evals.alignment.org/">Alignment Research Center</a>$6b</p>
+<h2>Policy recommendations</h2>
+<p>As we have explored in this post, building meaningful AI evaluations is a challenging enterprise. To advance the science and engineering of evaluations, we propose that policymakers:</p>
+<p><strong>Fund and support:</strong></p>
 <ul>
-<li>**可重复且有用的评估科学。**目前有许多未解之谜，关于什么使得评估既有用又高质量。政府应资助针对计算机科学院系和致力于开发人工智能评估的组织的项目和研究计划，以研究什么是高质量评估，并发展稳健、可复制的方法论，从而能够对人工智能系统进行比较评估。我们建议政府注重质量而非数量（即资助开发一个更高质量的评估，而不是十个较低质量的评估）。</li>
-<li>**现有评估的实施。**虽然持续开发新的评估工具很有意义，但让多个机构能够实施现有的高质量评估同样重要。例如，政府可以资助技术研发，以创建易于安装和运行的评估软件包，如BIG-bench，并开发易于实施、可版本控制的标准化动态基准测试。</li>
-<li>**分析现有评估的稳健性。**评估实施后需要持续监控（例如，判断评估是否饱和且不再有用）。</li>
+<li><strong>The science of repeatable and useful evaluations.</strong> Today there are many open questions about what makes an evaluation useful and high-quality. Governments should fund grants and research programs targeted at computer science departments and organizations dedicated to the development of AI evaluations to study what constitutes a high-quality evaluation and develop robust, replicable methodologies that enable comparative assessments of AI systems. We recommend that governments opt for quality over quantity (i.e., funding the development of one higher-quality evaluation rather than ten lower-quality evaluations).</li>
+<li><strong>The implementation of existing evaluations.</strong> While continually developing new evaluations is useful, enabling the implementation of existing, high-quality evaluations by multiple parties is also important. For example, governments can fund engineering efforts to create easy-to-install and -run software packages for evaluations like BIG-bench and develop version-controlled and standardized dynamic benchmarks that are easy to implement.</li>
+<li><strong>Analyzing the robustness of existing evaluations.</strong> After evaluations are implemented, they require constant monitoring (e.g., to determine whether an evaluation is saturated and no longer useful).</li>
 </ul>
-<p>增加针对评估工作的政府机构的资金支持，例如美国的国家标准与技术研究院（NIST）。政策制定者还应通过公开的“人工智能安全排行榜”来鼓励行为规范，以激励在评估中表现良好的私营公司。这类似于NIST的<a href="https://www.nist.gov/programs-projects/face-recognition-vendor-test-frvt">面部识别供应商测试</a>（FRVT），该测试旨在对市面上的面部识别系统进行独立评估。通过发布性能标准，它使消费者和监管机构能够更清楚地了解不同系统的能力和局限。 <strong>设立一个法律上的安全港，让企业能够与政府及第三方合作，对国家安全风险模型进行严格评估——例如化学、生物、放射和核防御领域的风险模型——而不承担法律责任，从而提升安全性。这还可以包括一种“负责任披露协议”，使实验室能够分享关于已识别风险的敏感信息。</strong></p>
-<h2>结论</h2>
-<p>我们希望通过公开分享我们在多个不同维度上评估自身系统的经验，能够帮助对人工智能政策感兴趣的人认识到当前模型评估所面临的挑战。</p>
-<h2>如果您认为这篇帖子有帮助，并希望与Anthropic讨论人工智能系统的评估问题，请发送邮件至<a href="mailto:policy@anthropic.com">policy@anthropic.com</a>。我们将在接下来的几个月里与更多人就此话题进行交流，并努力将那些对话中的收获分享出来。</h2>
+<p><strong>Increase funding for government agencies focused on evaluations</strong>, such as the National Institute of Standards and Technology (NIST) in the United States. Policymakers should also encourage behavioral norms via a public “AI safety leaderboard” to incentivize private companies performing well on evaluations. This could function similarly to NIST’s <a href="https://www.nist.gov/programs-projects/face-recognition-vendor-test-frvt">Face Recognition Vendor Test</a> (FRVT), which was created to provide independent evaluations of commercially available facial recognition systems. By publishing performance benchmarks, it allowed consumers and regulators to better understand the capabilities and limitations4 of different systems.</p>
+<p><strong>Create a legal safe harbor allowing companies to work with governments and third-parties to rigorously evaluate models for national security risks</strong>—such as those in the chemical, biological, radiological and nuclear defense (CBRN) domains—without legal repercussions, in the interest of improving safety. This could also include a “responsible disclosure protocol” that enables labs to share sensitive information about identified risks.</p>
+<h2>Conclusion</h2>
+<p>We hope that by openly sharing our experiences evaluating our own systems across many different dimensions, we can help people interested in AI policy acknowledge challenges with current model evaluations.</p>
+<h2>If you found this post helpful and want to discuss evaluations of AI systems with Anthropic, please email <a href="mailto:policy@anthropic.com">policy@anthropic.com</a>. We are going to spend the next couple of months chatting with more people about this area and will endeavor to share what we learn in those conversations.</h2>
 <h2>注释</h2>
-<p><sup>1</sup>BBQ的开发花了多长时间？开发BBQ需要大约2名开发人员，在6个月的时间里由8人共同完成。即使只是设计和实施一项评估工作，也需要大量资源，可能需要数十人花费数月时间才能完成。</p>
-<p><sup>2</sup>BIG-bench Hard是在缩减至23个困难任务后的BIG-bench发布4个月后推出的。在BIG-bench Hard发布之前，我们已经开始实施BIG-bench。</p>
-<p><sup>3</sup>例如，可以查看<a href="https://ghostwork.info/">Ghost Work</a>。</p>
-<p><sup>4</sup>例如，许多面部识别系统存在一个常见问题：针对某些人群，如女性和有色人种，错误率较高。FRVT报告揭示了这些准确性差异，给供应商带来了改进算法和减少系统性偏见的压力。</p>
+<p><sup>1</sup>How long did it take to develop BBQ? BBQ took the developers ~2 people years spread over 6 months across 8 people to build. Designing and implementing even just a single evaluation is a resource intensive effort that can take tens of people several months.</p>
+<p><sup>2</sup>BIG-bench Hard was released 4 months after BIG-bench that narrowed down to 23 hard tasks. We were implementing BIG-bench before BIG-bench Hard was released.</p>
+<p><sup>3</sup>See for example <a href="https://ghostwork.info/">Ghost Work</a>.</p>
+<p><sup>4</sup>For example, a well-known issue with many facial recognition systems has been higher error rates for certain demographics, like women and people of color. The FRVT reports shined a spotlight on these accuracy discrepancies, which put pressure on vendors to improve their algorithms and mitigate systemic biases.</p>
 <h2>引用</h2>
 <pre><code>@online{ganguli2023challenges,
 author = {Deep Ganguli and Nicholas Schiefer and Marina Favaro and Jack Clark},

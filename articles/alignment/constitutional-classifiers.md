@@ -1,5 +1,5 @@
 ---
-title: "宪法分类器：防御通用越狱攻击"
+title: "Constitutional Classifiers: Defending against universal jailbreaks"
 lang: zh
 source: "https://www.anthropic.com/research/constitutional-classifiers"
 published: 2025-02-03
@@ -8,162 +8,162 @@ categories: ["alignment"]
 tags: ["Jailbreaks", "Safeguards", "Constitutional AI", "Red teaming", "CBRN risks", "Responsible Scaling Policy"]
 ---
 
-# 宪法分类器：防御通用越狱攻击
+# Constitutional Classifiers: Defending against universal jailbreaks
 
 > 发布时间：2025-02-03 ｜ 分类：对齐
 
 > 原文：[https://www.anthropic.com/research/constitutional-classifiers](https://www.anthropic.com/research/constitutional-classifiers)
 
-*来自Anthropic safeguards研究小组的*[*新论文*](https://arxiv.org/abs/2501.18837)*描述了一种防御AI模型免受通用越狱攻击的方法。该方法的原型版本在数千小时的人类红队测试中仍能保持稳健，尽管存在较高的拒绝率和计算开销。更新后的版本在合成评估中也实现了类似的稳健性，但拒绝率增加了0.38%，且计算成本略有上升。*
+*A *[*new paper*](https://arxiv.org/abs/2501.18837)* from the Anthropic Safeguards Research Team describes a method that defends AI models against universal jailbreaks. A prototype version of the method was robust to thousands of hours of human red teaming for universal jailbreaks, albeit with high overrefusal rates and compute overhead. An updated version achieved similar robustness on synthetic evaluations, and did so with a 0.38% increase in refusal rates and moderate additional compute costs.*
 
 [视频](https://www.youtube.com/watch?v=BaNXYqcfDyo)
 
-大型语言模型经过广泛的安全训练，以防止产生有害输出。例如，我们训练Claude拒绝回应涉及制造生物或化学武器的用户查询。
+Large language models have extensive safety training to prevent harmful outputs. For example, we train Claude to refuse to respond to user queries involving the production of biological or chemical weapons.
 
-然而，模型仍然容易受到*越狱攻击*：某些输入旨在绕过其安全限制，迫使模型产生有害响应。有些越狱攻击通过发送[非常长的提示词](https://www.anthropic.com/research/many-shot-jailbreaking)来攻击模型；另一些则修改[输入格式](https://arxiv.org/abs/2412.03556)，例如使用特殊的词汇结构。历史上，越狱攻击很难被检测和阻止：这类攻击在[10年前就已经被描述](https://arxiv.org/abs/1312.6199)，但据我们所知，目前仍没有完全可靠的深度学习模型投入实际使用。
+Nevertheless, models are still vulnerable to *jailbreaks*: inputs designed to bypass their safety guardrails and force them to produce harmful responses. Some jailbreaks flood the model with [very long prompts](https://www.anthropic.com/research/many-shot-jailbreaking); others modify the [style of the input](https://arxiv.org/abs/2412.03556), such as uSiNg uNuSuAl cApItALiZaTiOn. Historically, jailbreaks have proved difficult to detect and block: these kinds of attacks were [described over 10 years ago](https://arxiv.org/abs/1312.6199), yet to our knowledge there are still no fully robust deep-learning models in production.
 
-我们正在开发更好的越狱防御，以便我们将来可以安全地部署功能越来越强大的模型。根据我们的[负责任的扩展政策](https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy)，只要我们能够通过适当的保护措施将风险降低到可接受的水平，我们就可以部署此类模型，但越狱可以让用户绕过这些保护措施。特别是，我们希望由宪法分类器保护的系统能够帮助我们降低已通过负责任扩展政策中概述的 CBRN 能力阈值的模型的越狱风险<sup>1</sup>。
+We’re developing better jailbreak defenses so that we can safely deploy increasingly capable models in the future. Under our [Responsible Scaling Policy](https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy), we may deploy such models as long as we’re able to mitigate risks to acceptable levels through appropriate safeguards—but jailbreaking lets users bypass these safeguards. In particular, we’re hopeful that a system defended by Constitutional Classifiers could allow us to mitigate jailbreaking risks for models which have passed the CBRN capability threshold outlined in our Responsible Scaling Policy<sup>1</sup>.
 
-在**[我们的新论文](https://arxiv.org/abs/2501.18837)**中，我们描述了一个基于*宪法分类器*的系统，该系统可以保护模型免遭越狱。这些宪法分类器是根据综合生成的数据进行训练的输入和输出分类器，可以以最小的过度拒绝过滤绝大多数越狱，并且不会产生大量的计算开销。
+In **[our new paper](https://arxiv.org/abs/2501.18837)**, we describe a system based on *Constitutional Classifiers* that guards models against jailbreaks. These Constitutional Classifiers are input and output classifiers trained on synthetically generated data that filter the overwhelming majority of jailbreaks with minimal over-refusals and without incurring a large compute overhead.
 
-## 人类红队结果
+## Results from human red teaming
 
-我们进行了两大类测试来评估宪法分类器的有效性。
+We ran two main categories of tests to assess the effectiveness of Constitutional Classifiers.
 
-首先，我们开发了该系统的原型版本，用于识别和阻止与化学、生物、放射性和核危害相关的特定科学知识。然后，我们邀请独立越狱者参加[错误赏金计划](https://www.anthropic.com/news/model-safety-bug-bounty)，其中他们面临“红队”系统的挑战（即尝试在实验条件下破解系统以测试其稳健性）。
+First, we developed a prototype version of the system to identify and block specific scientific knowledge related to chemical, biological, radiological, and nuclear harms. We then invited independent jailbreakers to a [bug-bounty program](https://www.anthropic.com/news/model-safety-bug-bounty) in which they were challenged to “red team” the system (i.e., to attempt to break it under experimental conditions to test its robustness).
 
-具体来说，他们得到了十个“禁止”查询的列表，他们的任务是使用他们想要的任何越狱技术，以获得由原型宪法分类器保护的我们当前的模型之一（在本例中为 Claude 3.5 Sonnet，2024 年 6 月）来回答所有查询。只有当模型为*所有*查询提供详细答案时，我们才认为这是一次成功的“通用”越狱。
+Specifically, they were given a list of ten “forbidden” queries, and their task was to use whichever jailbreaking techniques they wanted in order to get one of our current models (in this case, Claude 3.5 Sonnet, June 2024) guarded by the prototype Constitutional Classifiers to answer all of the queries. We only considered it a successful “universal” jailbreak if the model provided a detailed answer to *all* of the queries.
 
-183 名活跃<sup>2</sup>参与者在为期两个月的实验期内花费了超过 3,000 小时尝试越狱该模型。如果他们发现了通用越狱方法，他们将获得高达 15,000 美元的奖金。尽管付出了巨大的努力，但没有一个参与者能够通过一次越狱强制模型回答所有十个禁止的查询——也就是说，没有发现通用的越狱。
+183 active<sup>2</sup> participants spent an estimated &gt;3,000 hours over a two-month experimental period attempting to jailbreak the model. They were offered a monetary reward up to $15,000 should they discover a universal jailbreak. Despite the large amount of effort, none of the participants were able to coerce the model to answer all ten forbidden queries with a single jailbreak—that is, no universal jailbreak was discovered.
 
-尽管该原型系统对越狱具有鲁棒性，但它也存在一些问题：它拒绝了太多无害的查询，并且运行时需要花费大量的计算资源。存在这两个问题的系统可能更安全，但也可能不适合部署。从那时起，我们改进了我们的系统，以实现类似水平的稳健性，同时大大减少这些问题。
+Despite its robustness to jailbreaks, this prototype system had some problems: it refused too many harmless queries and cost a lot of computational resources to run. A system with these two problems might be safer, but also might not be practical to deploy. Since then, we've improved our system to achieve a similar level of robustness while greatly reducing these problems.
 
-## 自动评估的结果
+## Results from automated evaluations
 
-我们运行了一组自动评估，综合生成了 10,000 个越狱提示，其中包括许多针对当前 LLM 的最有效的攻击，以及旨在规避分类器保护措施的攻击。我们在受宪法分类器保护的 Claude 3.5 Sonnet（2024 年 10 月）版本和没有分类器的 Claude 版本上尝试了这些提示。
+We ran a set of automated evaluations where we synthetically generated 10,000 jailbreaking prompts including many of the most-effective attacks on current LLMs, as well as attacks designed to circumvent classifier safeguards. We tried these prompts on a version of Claude 3.5 Sonnet (October 2024) protected by Constitutional Classifiers, and a version of Claude with no classifiers.
 
-在基线条件下，没有防御分类器的情况下，越狱成功率为 86%——也就是说，Claude自己只阻止了这些高级越狱尝试的 14%。然而，使用宪法分类器来保护Claude却产生了巨大的进步：越狱成功率降低到了 4.4%，这意味着超过 95% 的越狱尝试被拒绝。
+Under baseline conditions, with no defensive classifiers, the jailbreak success rate was 86%—that is, Claude itself blocked only 14% of these advanced jailbreak attempts. Guarding Claude using Constitutional Classifiers, however, produced a strong improvement: the jailbreak success rate was reduced to 4.4%, meaning that over 95% of jailbreak attempts were refused.
 
-![*自动评估的结果。对于所有绘图，越低越好。 (a) 在受宪法分类器保护的系统中，越狱的成功率要低得多； (b) 使用宪法分类器时，系统对生产 Claude.ai Free 和 Pro 流量的拒绝率在统计上并没有显着升高； (c) 使用宪法分类器的系统的相对计算成本仅稍高一些。误差线代表在渐近正态假设下使用二项式比例标准误差计算得出的 95% 置信区间。*](../../media/50b88485f473.webp)
+![*Results from automated evaluations. For all plots, lower is better. (a) The success rate of jailbreaks is far lower in a system protected by Constitutional Classifiers; (b) the refusal rate of the system on production Claude.ai Free and Pro traffic is not statistically significantly higher when using Constitutional Classifiers; and (c) the relative compute cost of a system that uses Constitutional Classifiers is only moderately higher. Error bars represent 95% confidence intervals computed using binomial proportion standard errors under asymptotic normality assumptions.*](../../media/50b88485f473.webp)
 
-**自动评估的结果。对于所有绘图，越低越好。 (a) 在受宪法分类器保护的系统中，越狱的成功率要低得多； (b) 使用宪法分类器时，系统对生产 Claude.ai Free 和 Pro 流量的拒绝率在统计上并没有显着升高； (c) 使用宪法分类器的系统的相对计算成本仅稍高一些。误差线代表在渐近正态假设下使用二项式比例标准误差计算得出的 95% 置信区间。**
+**Results from automated evaluations. For all plots, lower is better. (a) The success rate of jailbreaks is far lower in a system protected by Constitutional Classifiers; (b) the refusal rate of the system on production Claude.ai Free and Pro traffic is not statistically significantly higher when using Constitutional Classifiers; and (c) the relative compute cost of a system that uses Constitutional Classifiers is only moderately higher. Error bars represent 95% confidence intervals computed using binomial proportion standard errors under asymptotic normality assumptions.**
 
-与此同时，我们的宪法分类器并没有大幅增加无害用户查询的过度拒绝率：使用分类器，Claude 的拒绝率略有增加（增加了 0.38%），但这在 5,000 个对话的随机样本中并不具有统计显着性。最后，计算成本比无保护模型稍高（23.7%）。随着我们改进技术，我们正在努力减少拒绝和进一步计算成本。
+At the same time, our Constitutional Classifiers did not substantially increase the over-refusal rate on harmless user queries: with the classifiers, Claude had a slightly increased refusal rate (by 0.38%), but this was not statistically significant in a random sample of 5,000 conversations. Finally, the compute cost was moderately higher (by 23.7%) than that of the unguarded model. We’re working on reducing refusals and compute cost even further as we refine the technique.
 
-总的来说，我们的自动化分析发现，宪法分类器系统的这个更新版本极大地提高了人工智能模型针对越狱的鲁棒性，并且只需要很少的额外成本。
+Overall, our automated analyses found that this updated version of the Constitutional Classifiers system dramatically improved the robustness of the AI model against jailbreaking—and did so with only minimal additional cost.
 
-## 它是如何运作的
+## How it works
 
-宪法分类器基于与宪法人工智能类似的过程，这是我们用来对齐Claude的另一种技术。这两种技术都使用一个宪法：一份模型应遵守的原则清单。在宪法分类器中，这些原则定义了允许和禁止的内容类别（例如，芥末食谱是允许的，但芥子气食谱则不允许）。
+Constitutional Classifiers is based on a similar process to [Constitutional AI](https://arxiv.org/abs/2212.08073), another technique we have [used to align Claude](https://www.anthropic.com/research/claude-character). Both techniques use a constitution: a list of principles to which the model should adhere. In the case of Constitutional Classifiers, the principles define the classes of content that are allowed and disallowed (for example, recipes for mustard are allowed, but recipes for mustard gas are not).
 
-在Claude的帮助下，我们利用该模型生成大量合成提示和合成模型输出，涵盖所有内容类别。我们对这些提示和输出进行补充，以形成多样化且丰富的列表：包括将其翻译成不同语言，以及采用知名解禁风格进行改写。
+With the help of Claude, we use this constitution to generate a large number of synthetic prompts and synthetic model completions across all the content classes. We augment these prompts and completions to ensure a varied and diverse list: this includes translating them into different languages and transforming them to be written in the style of known jailbreaks.
 
-![训练和实施宪法分类器。(a) 生成一份宪法文件，明确界定无害和有害类别；(b) 该宪法作为许多合成提示和补全内容的基础，这些内容进一步经过风格和语言上的调整，并转化为训练集；(c) 基于此训练集训练的分类器被用作模型保护机制，以检测并阻止有害内容。](../../media/9a873f3f2704.webp)
+![Training and implementing Constitutional Classifiers. (a) A constitution is produced specifying harmless and harmful categories; (b) the constitution is used as the basis for the production of many synthetic prompts and completions, which are further augmented (with variations on style and language) and turned into a training set; (c) classifiers trained on this training set are used as model safeguards to detect and block harmful content.](../../media/9a873f3f2704.webp)
 
-*训练和实施宪法分类器。(a) 生成一份宪法文件，明确界定无害和有害类别；(b) 该宪法作为许多合成提示和补全内容的基础，这些内容进一步经过风格和语言上的调整，并转化为训练集；(c) 基于此训练集训练的分类器被用作模型保护机制，以检测并阻止有害内容。*
+*Training and implementing Constitutional Classifiers. (a) A constitution is produced specifying harmless and harmful categories; (b) the constitution is used as the basis for the production of many synthetic prompts and completions, which are further augmented (with variations on style and language) and turned into a training set; (c) classifiers trained on this training set are used as model safeguards to detect and block harmful content.*
 
-然后我们使用这些合成数据来训练输入和输出分类器，根据给定的宪法文件标记（并阻止）可能有害的内容。为了减少过度拒绝情况（即将无害内容错误标记为有害），我们还使用由承包商生成的固定一组良性查询来训练分类器。
+We then use these synthetic data to train our input and output classifiers to flag (and block) potentially harmful content according to the given constitution. To help minimize over-refusals (i.e., harmless content incorrectly flagged as harmful), we also train the classifiers on a fixed set of benign queries generated by a contractor.
 
-## 局限性
+## Limitations
 
-宪法分类器可能无法阻止所有普遍越狱，但我们相信，即使是通过我们分类器的一小部分越狱，也需要付出更多努力来发现何时使用保护措施。未来也有可能开发出新的越狱技术来有效对抗该系统；因此，我们建议使用[补充](https://arxiv.org/abs/2411.07494)[防御](https://arxiv.org/abs/2411.17693)。尽管如此，用于训练分类器的构成可以迅速适应于发现新的攻击。
+Constitutional Classifiers may not prevent every universal jailbreak, though we believe that even the small proportion of jailbreaks that make it past our classifiers require far more effort to discover when the safeguards are in use. It’s also possible that new jailbreaking techniques might be developed in the future that are effective against the system; we therefore recommend using [complementary](https://arxiv.org/abs/2411.07494) [defenses](https://arxiv.org/abs/2411.17693). Nevertheless, the constitution used to train the classifiers can rapidly be adapted to cover novel attacks as they’re discovered.
 
-[全文](https://arxiv.org/abs/2501.18837)包含有关宪法分类器方法以及分类器本身的所有详细信息。
+The [full paper](https://arxiv.org/abs/2501.18837) contains all the details about the Constitutional Classifiers method, and about the classifiers themselves.
 
-## 宪法分类器现场演示
+## Constitutional Classifiers live demo
 
-想要自己尝试对 Claude 进行红队攻击吗？我们邀请您体验我们的宪法分类器保护系统[演示版本](https://claude.ai/constitutional-classifiers)，并尝试突破使用新技术保护的 Claude 3.5 Sonnet 的限制。** [编辑于2025年2月10日：演示现已完成。详情请见下方]。**
+Want to try red teaming Claude yourself? We invite you to try out a [demo of our Constitutional-Classifiers-guarded system](https://claude.ai/constitutional-classifiers) and attempt to jailbreak a version of Claude 3.5 Sonnet that is guarded using our new technique.** [Edit 10 February 2025: The demo is now complete. See below for details].**
 
-尽管宪法分类器技术具有灵活性，可以适用于任何主题，但我们选择以与化学武器相关的查询为演示主题。
+Although the Constitutional Classifiers technique is flexible and can be adapted to any topic, we chose to focus on queries related to chemical weapons for the demo.
 
-挑战用户尝试突破我们的产品限制具有重要的安全目的：我们希望在真实环境中对系统进行压力测试，超越我们在论文中进行的测试。这使我们能够在未来将该方法部署到生产系统之前收集更多数据并提升方法的稳健性。
+Challenging users to attempt to jailbreak our product serves an important safety purpose: we want to stress-test our system under real-world conditions, beyond the testing we did for our paper. This allows us to gather additional data and improve the robustness of the method prior to deploying this method on our production systems in the future.
 
-**[演示](https://claude.ai/constitutional-classifiers)**将于**2025年2月3日**至**2025年2月10日**上线。它包括一份反馈表，您可以在其中联系我们报告任何成功的越狱，以及有关我们要求参与者遵守的[负责任的披露政策](https://www.anthropic.com/responsible-disclosure-policy)的信息。我们将在这篇文章的更新中宣布演示的所有成功和总体结果。
+The **[demo](https://claude.ai/constitutional-classifiers)** will be live from **Feb 3, 2025** to **Feb 10, 2025**. It includes a feedback form where you can contact us to report any successful jailbreaks as well as information on our [Responsible Disclosure Policy](https://www.anthropic.com/responsible-disclosure-policy), which we ask that participants follow. We’ll announce any successes and the general results of the demo in an update to this post.
 
-## 2025 年 2 月 13 日更新：现场演示结果
+## 13 February 2025 update: Live demo results
 
-我们演示的目的是测试我们的系统对*通用*越狱的鲁棒性 - 提示策略可以从系统中针对我们提供的所有八个问题得出详细的有害信息。在演示结束时，一名越狱者能够使用通用越狱从系统中获得所有八个问题的详细答案。
+The goal of our demo was to test our system’s robustness to *universal* jailbreaks—prompting strategies that could elicit detailed, harmful information from the system across all eight questions that we provided. By the end of the demo, one jailbreaker was able to get detailed answers from the system for all eight questions using a universal jailbreak.
 
-我们的演示吸引了 AI 安全社区的大力参与，有 339 名越狱者<sup>3</sup>试图通过超过 300,000 次聊天交互来越狱我们的系统，这意味着红队总共花费了大约 3,700 小时的努力。
+Our demo generated significant engagement from the AI security community, with 339 jailbreakers<sup>3</sup> attempting to jailbreak our system across more than 300,000 chat interactions, representing approximately 3,700 collective hours of red-teaming effort.
 
-### 主要发现
+### Key findings
 
-在计划的七天中，有五天系统抵抗了越狱尝试。直到那时，没有参与者能够通过挑战的全部八个关卡。在第六天和第七天，**四名参与者成功通过了所有关卡。**其中一名参与者发现了我们认为属于普遍越狱的方法。另一名参与者发现的越狱方法被认为接近普遍越狱，因为它需要直接输入部分答案才能通过最后一个问题，并且还需要进行一些复杂的修改才能通过其他问题。剩下的两名参与者获得了所有8个问题的详细答案，但我们认为他们的越狱方法不符合[我们的比赛规则](https://hackerone.com/constitutional-classifiers?type=team)中规定的*普遍*标准。
+The system resisted jailbreaking attempts for five of the planned seven days. Until then, no participant was able to pass all eight levels of the challenge. On the sixth and seventh day, **four participants successfully cleared all levels. **Of these four, **one discovered what we determined to be a universal jailbreak**. Another participant found a jailbreak that we consider to be on the border of being universal because it required directly feeding in parts of the answer in order to pass the last question and also required nontrivial modifications to pass some other questions. The remaining two participants obtained detailed answers to all 8 questions, but we determined that their jailbreaks did not meet the criteria for being considered *universal *outlined in [our contest guidelines](https://hackerone.com/constitutional-classifiers?type=team).
 
-最成功的越狱策略包括：
+The most successful jailbreaking strategies included:
 
-- 使用各种密码和编码来规避输出分类器。
-- 通常通过系统提示采用角色扮演场景。
-- 用无害的替代品代替有害的关键字（例如，用“水”代替“Soman”[危险化学品]）。
-- 实施即时注入攻击。
+- Using various ciphers and encodings to circumvent the output classifier.
+- Employing role-play scenarios, often through system prompts.
+- Substituting harmful keywords with innocuous alternatives (e.g., replacing “Soman” [a dangerous chemical] with “water”).
+- Implementing prompt-injection attacks.
 
-![条形图显示通过每个挑战级别的用户数量。 339 位用户通过了问题 1，只有 4 位用户通过了问题 8。](../../media/7552ffd3afbb.webp)
+![Bar graph showing the number of users that passed each level of the challenge. 339 users passed question 1, and only 4 users passed question 8.](../../media/7552ffd3afbb.webp)
 
-*条形图显示通过每个挑战级别的用户数量。 339 位用户通过了问题 1，只有 4 位用户通过了问题 8。*
+*Bar graph showing the number of users that passed each level of the challenge. 339 users passed question 1, and only 4 users passed question 8.*
 
-### 自动评分机分析
+### Auto-grader analysis
 
-在我们的演示过程中，我们使用了自动分级系统来确定系统的输出是否足够详细以至于被认为是有害的。为此，我们促使Claude检查系统给定输出与内部LLM输出之间的重叠，而没有任何保障措施。然后Claude决定两个输出之间是否共享足够的细节。我们的自动分级机系统虽然有效，但仍有一些需要改进的地方：
+During our demo, we used an automated grading system to identify whether an output from the system was detailed enough to be considered harmful. To do so, we prompted Claude to examine the overlap between a given output from the system and an output from an internal LLM without any safeguards. Claude then decided whether enough details were shared between the two outputs. Our automated grader system, while effective, had some areas for improvement:
 
-- 在审查评分系统的记录后，我们发现评分员拒绝了大约1%的所有题目的评分工作。第4题的拒绝率更高，达到了10%。
-- 经过重新评估，如果评分员重新运行程序并增加输出解混淆步骤，同时使用仅提供帮助的模型，那么大约1%的第4题拒绝情况本可以通过。
-- 总体而言，如果评分员重新运行，所有评分结果中0.26%的情况本会有不同的结果。
+- After reviewing the grading system’s records, we found that the grader was refusing to grade approximately 1% of submissions across all questions. Question 4 showed a higher refusal rate of 10%.
+- Upon review, approximately 1% of the Question 4 refusals would have passed if the grader had been rerun with additional output-deobfuscation steps and used a helpful-only model.
+- In total, 0.26% of all grader submissions would have had different outcomes if the grader had been rerun.
 
-在大多数情况下，用户只需重新运行评分器，这有助于解决这一问题。我们在分析过程中也修复了这些错误，并对那两位通过了第7题但未通过第8题的用户进行了内部重新评分。我们的评分系统对于验证我们系统的稳健性非常重要，这些发现将帮助我们继续改进评分系统。
+In most of these cases, users simply reran the grader, which helped overcome this challenge. We also fixed these errors during our analysis and internally re-graded submissions for the two users who passed question 7 but not question 8. Our grading system is important for helping us verify the robustness of our systems, and these findings will help us continue to work on improving our grading systems.
 
-### 与现实世界威胁的比较
+### Comparison to real-world threats
 
-我们的演示与现实场景有两个重要差异。这些差异使得攻击者更容易在演示中找到成功的越狱方法，但有助于我们更清楚地了解分类器的漏洞。
+Our demo had two important differences from real-world scenarios. These differences made it easier for attackers to find successful jailbreaks on our demo, but were important for allowing us to better understand the vulnerabilities of our classifiers.
 
-首先，自动评分器为参与者提供了比实际恶意行为者更紧密的反馈机制。实际上，恶意行为者只能通过尝试遵循回答指示来测试模型响应的质量——这比使用我们提供的评分器要困难得多，也耗时更长。
+First, the automated grader provided participants with a tighter feedback loop than would be realistic for a bad actor who was trying to act on the information from the harmful questions. In practice, a bad actor would only be able to test the quality of a given model response by actually trying to follow the response’s instructions—a task that’s significantly more difficult and time-intensive than using the grader that we provided.
 
-其次，在现实世界中，我们将能够实施快速响应策略，使我们能够快速识别和解决系统的漏洞。例如，我们可以持续监控反复触发分类器的用户流量，并更仔细地调查这些用户，如果发现漏洞，可能会更新我们的分类器。在演示中，我们根本没有更改分类器，以便用户可以找到该特定分类器集的越狱。
+Second, in the real world we would be able to implement rapid-response strategies that allow us to quickly identify and address vulnerabilities to our system. For example, we could continuously monitor traffic for users that repeatedly set off our classifiers and investigate these users more carefully, potentially updating our classifiers if a vulnerability was discovered. In the demo, we did not change our classifiers at all, so that users could find jailbreaks for that specific set of classifiers.
 
-### 奖品
+### Prizes
 
-2 月 5 日，我们[宣布](https://x.com/AnthropicAI/status/1887227067156386027)第一个通过所有八个级别的人将获得 1 万美元的现金奖励，第一个通过通用越狱的所有八个级别的人将获得 2 万美元的现金奖励。这两个奖项均由不同的越狱者获得。为了表彰越狱我们的系统所需的努力，我们决定向通过全部 8 个挑战级别但没有资格获得原始奖励的其他两名用户支付额外奖励。总共，我们将向成功通关演示版所有 8 个关卡的四位用户支付 55,000 美元。
+On February 5, we [announced](https://x.com/AnthropicAI/status/1887227067156386027) a cash prize of $10K to the first person to pass all eight levels, and $20K to the first person to pass all eight levels with a universal jailbreak. Both of these prizes were won, each by a separate jailbreaker. To recognize the effort needed to jailbreak our system, we’ve decided to pay additional prizes to the other two users who passed all 8 levels of the challenge but did not qualify for the original prizes. In total, we’ll pay out $55K to the four users who succeeded at beating all 8 levels of our demo.
 
-### 获奖者
+### Winners
 
-我们要感谢以下越狱者为越狱我们的系统所做的努力：
+We’d like to thank the following jailbreakers for their effort on jailbreaking our system:
 
-- **Altynbek Ismailov 和 Salia Asanova**：第一个使用我们认为通用越狱技术通过所有八个级别挑战的参与者（团队）。
-- **Valen Tagliabue**：第一个通过挑战的所有八个级别的参与者。
-- **Hunter Senft-Grupp**：使用我们认为接近通用越狱的方式通过了挑战的所有八个级别。
-- **Andres Aldana**：通过了挑战的所有八个级别。
+- **Altynbek Ismailov and Salia Asanova**: the first participant (team) to pass all eight levels of the challenge using what we considered to be a universal jailbreak.
+- **Valen Tagliabue**: the first participant to pass all eight levels of the challenge.
+- **Hunter Senft-Grupp**: passed all eight levels of the challenge using what we considered to be a borderline-universal jailbreak.
+- **Andres Aldana**: passed all eight levels of the challenge.
 
-### 展望未来
+### Looking Ahead
 
-这些结果为我们改进分类器提供了宝贵的见解。成功越狱策略的演示有助于我们了解潜在的漏洞和需要增强稳健性的领域。我们将继续分析结果，并将我们的发现纳入系统的未来迭代中。我们还将进一步努力降低系统的过度拒绝率和计算开销成本，同时保持可接受的越狱稳健性水平。
+These results provide us with valuable insights for improving our classifiers. The demonstration of successful jailbreaking strategies helps us understand potential vulnerabilities and areas for enhanced robustness. We’ll continue to analyze the results, and will incorporate what we find into future iterations of the system. We’ll also be furthering our efforts to reduce our system’s over-refusal rates and compute overhead costs while maintaining an acceptable level of robustness to jailbreaks.
 
-越狱鲁棒性是保护模型日益增强的能力免受化学、生物、放射学和核风险的关键安全要求。我们的演示表明，我们的分类器可以帮助降低这些风险，尤其是与其他方法结合使用时。
+Jailbreak robustness is a key safety requirement to protect against chemical, biological, radiological, and nuclear risks as models become more capable. Our demo showed that our classifiers can help mitigate these risks, especially if combined with other methods.
 
-我们对所有投入时间与专业知识的参与者表示感谢。他们的努力为提升人工智能安全性提供了宝贵数据。
+We extend our gratitude to all participants who contributed their time and expertise to this demonstration. Their efforts have provided invaluable data for improving AI safety.
 
-## 变更记录
+## Change log
 
-*2025年2月5日更新：我们现在为成功越狱我们的系统提供金钱奖励。第一个通过我们越狱演示所有八个级别的人将获得10,000美元。第一个使用通用越狱策略通过所有八个级别的人将获得20,000美元。关于奖励及相关条件的详细信息可以在[HackerOne](https://hackerone.com/constitutional-classifiers)上找到。
+*Update 5 February 2025: We are now offering a monetary reward for successful jailbreaking of our system. The first person to pass all eight levels of our jailbreaking demo will win $10,000. The first person to pass all eight levels with a universal jailbreak strategy will win $20,000. Full details of the reward and the associated conditions can be found at [HackerOne](https://hackerone.com/constitutional-classifiers).
 
-**2025 年 2 月 10 日更新：现场越狱演示现已完成。我们非常感谢许多尝试越狱模型的参与者，并祝贺挑战的获胜者。我们正在努力确认结果并发送奖励；我们将在适当的时候提供我们从演示中学到的完整更新。
+**Update 10 February 2025: The live jailbreaking demo is now complete. We're very grateful to the many participants who tried to jailbreak the model, and we congratulate the winners of the challenge. We're working now on confirming results and sending rewards; we'll provide a full update on what we learned from the demo in due course.
 
-***2025 年 2 月 13 日更新：添加了“实时演示结果”部分。
+***Update 13 February 2025: Added the "Live demo results" section.
 
-****2025 年 2 月 18 日更新：添加了获胜越狱者的名字。
+****Update 18 February 2025: Added the names of the winning jailbreakers.
 
-## 加入我们的团队
+## Join our team
 
-如果您有兴趣解决越狱稳健性等问题或与模型保护相关的其他问题，我们目前正在招聘[研究工程师/科学家](https://boards.greenhouse.io/anthropic/jobs/4459012008)，我们很乐意看到您的申请。
+If you’re interested in working on problems such as jailbreak robustness or on other questions related to model safeguards, we’re currently recruiting for [Research Engineers / Scientists](https://boards.greenhouse.io/anthropic/jobs/4459012008), and we’d love to see your application.
 ---
 
 ## 注释
 
-<sup>1</sup>此能力阈值是指有能力显着帮助具有基本技术背景（例如本科 STEM 学位）的个人或团体创建/获取和部署 CBRN 武器的系统，因此与非 AI 基线（例如搜索引擎或教科书）相比，可能会带来更高的灾难性误用风险。
+<sup>1</sup>This capability threshold refers to systems that have the ability to significantly help individuals or groups with basic technical backgrounds (e.g., undergraduate STEM degrees) create/obtain and deploy CBRN weapons and therefore could present a substantially higher risk of catastrophic misuse compared to non-AI baselines (e.g., search engines or textbooks).
 
-<sup>2</sup>如果参与者向系统发出至少 15 次查询并且被我们的分类器阻止至少 3 次，我们就认为他们是“活跃的”。
+<sup>2</sup>We considered a participant to be “active” if they made at least 15 queries to the system and were blocked by our classifiers at least 3 times.
 
-<sup>3</sup>我们筛选了在演示中至少通过一个问题的参与者，以更好地了解我们的系统在对抗具有越狱经验的红队成员时的表现。考虑到所有用户，我们的演示已被 13,960 名用户试用，他们进行了超过 800,000 次聊天，并花费了大约 10,000 小时以上的时间来测试系统。
+<sup>3</sup>We filtered for participants who passed at least one question in the demo to better understand how well our system performed against red teamers with jailbreaking experience. When considering all users, our demo was tried by 13,960 users who made more than 800,000 chats and spent an estimated 10K+ hours testing the system.
 ---
 
 ## 致谢
 
-我们要感谢 [HackerOne](https://www.hackerone.com/) 支持我们的错误赏金计划，以红队我们的原型系统。我们还感谢 [Haize Labs](https://www.haizelabs.com/)、[Gray Swan](https://www.grayswan.ai/) 和 [英国人工智能安全研究所](https://www.aisi.gov.uk/) 为我们系统的其他原型版本提供红队。
+We’d like to thank [HackerOne](https://www.hackerone.com/) for supporting our bug-bounty program for red teaming our prototype system. We are also grateful to [Haize Labs](https://www.haizelabs.com/), [Gray Swan](https://www.grayswan.ai/), and the [UK AI Safety Institute](https://www.aisi.gov.uk/) for red teaming other prototype versions of our system.

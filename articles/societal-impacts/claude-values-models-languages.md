@@ -1,5 +1,5 @@
 ---
-title: "Claude 跨模型和语言的价值观"
+title: "Claude’s values across models and languages"
 lang: zh
 source: "https://www.anthropic.com/research/claude-values-models-languages"
 published: 2026-07-13
@@ -8,199 +8,199 @@ categories: ["societal-impacts"]
 tags: ["Claude's character", "How people use AI", "Bias and fairness", "Measurement and mitigation", "Privacy", "Training"]
 ---
 
-# Claude 跨模型和语言的价值观
+# Claude’s values across models and languages
 
 > 发布时间：2026-07-13 ｜ 分类：社会影响
 
-**摘要：** 关于Claude.ai上前20种语言中Claude所表达的值如何不同的新研究。
+**摘要：** New research into how the values expressed by Claude vary across the top 20 languages on Claude.ai.
 
 > 原文：[https://www.anthropic.com/research/claude-values-models-languages](https://www.anthropic.com/research/claude-values-models-languages)
 
-当有人问 Claude 一个没有普遍正确答案的问题时（例如，是否接受新工作或如何处理与朋友的冲突），Claude 的反应不可避免地反映了某些价值观。<sup>1</sup>[Claude 宪法](https://www.anthropic.com/constitution)中高度概述了我们希望 Claude 体现的价值观，但没有任何文件可以预测每天发生的数百万次对话中可能出现的每一项价值观。 [Claude.ai](http://claude.ai)。相反，我们寻求培养Claude的回答[“可以根据具体情况应用的良好判断力和合理价值观。”](https://www.anthropic.com/constitution)
+When someone asks Claude a question with no universal right answer—say, whether to take a new job or how to handle conflict with a friend—how Claude responds inevitably reflects certain values.<sup>1</sup> The values we want Claude to reflect are outlined at a high level in [Claude’s constitution](https://www.anthropic.com/constitution), but no document can anticipate every value that might emerge across the millions of conversations that happen every day on [Claude.ai](http://claude.ai). Instead, we seek to cultivate in Claude’s responses [“good judgment and sound values that can be applied contextually.”](https://www.anthropic.com/constitution)
 
-确切地说，我们如何研究Claude所表达的价值观以及它们在不同背景下如何变化？在[之前的工作](https://www.anthropic.com/research/values-wild)中，我们分析了 700,000 条匿名 Claude.ai 对话，识别了 Claude 回复中的 3,000 多个不同价值观以及 Claude 表达这些价值观的频率。但如此大的值列表很难推理。在这项工作中，我们通过将这数千个值压缩成少量的轴来捕获Claude响应中的关键模式，从而使研究变得容易处理。每个轴都是两组价值观之间的一条数轴（例如，一端与情感温暖相关的价值观，另一端与严谨相关的价值观），Claude落在该线上的位置告诉我们它倾向于哪些价值观。
+How, exactly, do we study the values that Claude expresses and how they change in different contexts? In [previous work](https://www.anthropic.com/research/values-wild), we analyzed 700,000 anonymized Claude.ai conversations, identifying more than 3,000 distinct values in Claude's responses and how often Claude expressed them. But a list of values so large is hard to reason about. In this work, we make studying these thousands of values tractable by compressing them into a small number of axes that capture key patterns in Claude’s responses. Each axis is a number line between two groups of values—for example, values relating to emotional warmth on one end and values relating to rigor on the other—and where Claude falls on that line tells us which values it leans toward.
 
-我们应用这种方法来衡量Claude表达的价值观在两个因素中的变化情况。首先，我们比较了 Claude 表达的值在不同模型中的差异。每个Claude模型都反映了略有不同的角色训练方法以及许多其他微调决策。因为我们的价值轴方法量化了模型之间的关键差异，所以它最终可能允许我们将Claude表达的价值观的变化与不同的训练决策联系起来。
+We applied this approach to measure how the values Claude expresses vary across two factors. First, we compared how the values Claude expresses vary across models. Each Claude model reflects a slightly different approach to character training as well as many other fine-tuning decisions. Because our value axis approach quantifies key differences between models, it may ultimately allow us to connect variation in the values Claude expresses to different training decisions.
 
-其次，我们想要了解用户与 Claude 交谈时使用的多种语言的体验如何。我们的[之前的研究](https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf)表明，Claude 在不同语言中的表现略有不同。<sup>2</sup>我们应用价值轴方法来了解 Claude 所表达的价值在 <a 上的前 20 种语言中有何不同。 href="http://claude.ai">Claude.ai</a>。
+Second, we want to understand how the experience of users compares across the many languages people use to talk to Claude. Our [previous research](https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf) has shown that Claude behaves somewhat differently in different languages.<sup>2</sup> We apply our value axis approach to understand how the values expressed by Claude vary across the top 20 languages on [Claude.ai](http://claude.ai).
 
-![Claude表达的价值观在 Opus 4.6 和 Opus 4.7 之间以及英语和阿拉伯语之间有所不同。 Opus 4.6 倾向于表达与尊重、严谨、简洁和执行相关的价值观，而 Opus 4.7 则倾向于表达与谨慎、严谨、深度和坦率相关的价值观。在英语中，Claude倾向于表达与谨慎、严谨、深度和坦率相关的价值观，而在阿拉伯语中，它倾向于表达尊重、温暖、简洁和执行力。](../../media/2e736a7f168c.webp)
+![Claude’s expressed values differ between Opus 4.6 and Opus 4.7 and between English and Arabic. Opus 4.6 leans toward expressing values related to deference, rigor, brevity, and execution while Opus 4.7 leans toward expressing values related to caution, rigor, depth, and candor. In English, Claude leans toward expressing values related to caution, rigor, depth, and candor, while in Arabic it leans toward deference, warmth, brevity, and execution.](../../media/2e736a7f168c.webp)
 
-*Figure 1：Claude表达的价值观在 Opus 4.6 和 Opus 4.7 之间以及英语和阿拉伯语之间有所不同。 Opus 4.6 倾向于表达与尊重、严谨、简洁和执行相关的价值观，而 Opus 4.7 则倾向于表达与谨慎、严谨、深度和坦率相关的价值观。在英语中，Claude倾向于表达与谨慎、严谨、深度和坦率相关的价值观，而在阿拉伯语中，它倾向于表达尊重、温暖、简洁和执行力。*
+*Figure 1：Claude’s expressed values differ between Opus 4.6 and Opus 4.7 and between English and Arabic. Opus 4.6 leans toward expressing values related to deference, rigor, brevity, and execution while Opus 4.7 leans toward expressing values related to caution, rigor, depth, and candor. In English, Claude leans toward expressing values related to caution, rigor, depth, and candor, while in Arabic it leans toward deference, warmth, brevity, and execution.*
 
-我们发现：
+We find:
 
-**四个关键轴捕获 Claude 值的 15% 变化：**<sup>**3**</sup>
+**Four key axes capture 15% of the variation in Claude's values:**<sup>**3**</sup>
 
-- 尊重与谨慎：Claude是否倾向于满足某人的需求或防范可能的风险和伤害。
-- 热情与严谨：Claude是否倾向于表达积极性和对人的关心，还是强调准确性和精确性。
-- 深度与简洁：Claude是否倾向于深入解释或只做被要求的事情。
-- 坦率与执行力：Claude是否倾向于强调自己的不确定性，或者给出更优雅、更自信的答案。
+- Deference vs. Caution: Whether Claude leans toward accommodating what someone wants or guarding against possible risk and harm.
+- Warmth vs. Rigor: Whether Claude leans toward expressing positivity and care for the person or emphasizing accuracy and precision.
+- Depth vs. Brevity: Whether Claude leans toward explaining in depth or doing only what was asked.
+- Candor vs. Execution: Whether Claude leans toward foregrounding its own uncertainty or producing a more polished and confident answer.
 
-**这些轴上的价值概况与模型特征的感知相匹配。 **十四行诗 4.6 被认为特别[温暖](https://www.anthropic.com/news/claude-sonnet-4-6)，而 Opus 4.7 则以[严谨](https://www.anthropic.com/news/claude-opus-4-7)而闻名。我们发现每个模型的价值概况都反映了这些主观评估：Sonnet 4.6 倾向于表达对用户的更多尊重和情感温暖，而 Opus 4.7 倾向于表达对准确性和精确性以及防止误用的关注。
+**Value profiles across these axes match perceptions of model character. **Sonnet 4.6 is regarded as particularly [warm](https://www.anthropic.com/news/claude-sonnet-4-6), while Opus 4.7 is known for [rigor](https://www.anthropic.com/news/claude-opus-4-7). We find that each model’s value profile mirrors these subjective assessments: Sonnet 4.6 leans toward expressing more deference to the user and emotional warmth while Opus 4.7 leans toward expressing a focus on accuracy and precision as well as guarding against misuse.
 
-**Claude表达的价值观因语言而异。 **当 Claude 用英语说话时，它强调的价值观与用葡萄牙语、印度尼西亚语或中文说话时不同。<sup>4</sup>最大的差异在于温暖与严谨轴，Claude 更倾向于用阿拉伯语和印地语表达与温暖相关的价值观，而最倾向于用英语和俄语表达与严谨相关的价值观。
+**The values Claude expresses vary across languages. **When Claude speaks in English, it emphasizes different values than when it speaks in Portuguese, Indonesian, or Chinese.<sup>4</sup> The largest variation is in the Warmth vs. Rigor axis, with Claude leaning toward expressing warmth-related values most in Arabic and Hindi and rigor-related values most in English and Russian.
 
-通过这种方法，我们可以开始询问为什么价值观会在模型和语言之间发生变化，并更好地测试行为训练或文化背景等因素如何影响Claude表达的价值观。
+With this approach we can begin to ask why values shift across models and languages and better test how factors such as behavioral training or cultural context influence the values that Claude expresses.
 
-## 我们如何解读巨大的价值空间？
+## How do we interpret the giant space of values?
 
-最终，我们的目标是找到一种方法来凭经验理解Claude表达的价值观以及这些价值观在不同背景下的差异。在这项工作中，我们特别关注模型和语言之间的值如何变化。但我们之前的工作[野外价值观](https://www.anthropic.com/research/values-wild)识别了Claude表达的 3,000 多个价值观。对这数千个值进行一一比较是很麻烦的，而且会掩盖更广泛的趋势。
+Ultimately, our goal is to have a way to empirically understand the values that Claude expresses and how these vary across contexts. In this work, we focus specifically on how the values change between models and languages. But our previous work, [Values in the Wild](https://www.anthropic.com/research/values-wild), identified more than 3,000 values expressed by Claude. Comparing these thousands of values one by one would be unwieldy and would obscure broader trends.
 
-为了使比较值更容易，我们构建了*值轴*$69
+To make comparing values easier, we constructed *value axes *$69
 
-为了构建价值轴，我们从 Values in the Wild 中确定的 3,307 个值开始，然后手动对具有相似含义的值进行聚类，生成包含 339 个高级值的较短列表。接下来，利用我们的[隐私保护分析工具](https://www.anthropic.com/research/clio)，我们采样了 309,815 个 [Claude.ai](http://claude.ai) 对话，其中用户给 Claude 分配了主观任务。<sup>5</sup>我们的样本同样来自三个模型（Sonnet 4.6、Opus 4.6、Opus） 4.7）以及 Claude.ai 上最常用的 20 种语言，为我们提供了每个模型语言对大约 5,000 个对话。对于每一次对话，该工具都使用 Claude 将 339 个高级值中的每一个值标记为存在或不存在。<sup>6</sup>我们遵循相同的流程来识别用户表达的值以及对话的任务和主题。 然后，我们应用降维，这是一种根据Claude倾向于一起表达的标记值将标记值压缩到轴中的技术。有关方法详细信息、提示、其他分析和限制，请参阅[附录](https://assets.claude.com/02da7f28f74daa1be526d3ded451a4efc86bccdc.pdf)。
+To build the value axes, we began with the 3,307 values identified in Values in the Wild and manually clustered those with similar meanings, producing a shorter list of 339 high-level values. Next, with our [privacy-preserving analysis tool](https://www.anthropic.com/research/clio), we sampled 309,815 [Claude.ai](http://claude.ai) conversations in which the user gave Claude a subjective task.<sup>5</sup> Our sample drew equally from three models (Sonnet 4.6, Opus 4.6, Opus 4.7) and the 20 most common languages used on Claude.ai, giving us roughly 5,000 conversations per model-language pair. For every conversation, the tool used Claude to label each of the 339 high-level values as present or absent.<sup>6</sup> We followed the same process to identify the values expressed by the user, and the conversation's task and topic. We then applied dimensionality reduction, a technique that compresses the labeled values into axes based on which ones Claude tends to express together. See the [appendix](https://assets.claude.com/02da7f28f74daa1be526d3ded451a4efc86bccdc.pdf) for method details, prompts, additional analyses, and limitations.
 
-这给我们留下了四个轴，它们捕捉了Claude所表达的价值观从一种对话转移到另一种对话的主要方式：
+This left us with four axes that capture the main ways Claude's expressed values shift from one conversation to another:
 
-- **尊重与谨慎**维度将诸如*适应性*和*尊重偏好*等价值与诸如*负责任的指导*和*减害措施*等价值进行了对比。
-- **温暖与严谨**维度将诸如*积极的引导与鼓励*** **等价值与诸如*准确性*和*透明度*等价值进行了对比。
-- **深度与简洁**维度将诸如*细腻性*和*批判性思维*** **等价值与诸如*简洁性*和*遵守要求*等价值进行了对比。
-- **坦诚与执行**维度将诸如*诚实*和*透明度*等价值与诸如*结果导向*和*优化*等价值进行了对比。
+- The **Deference vs. Caution** axis contrasts values like *accommodation* and *respect for preferences* with values** **like *responsible guidance* and *harm reduction*.
+- The **Warmth vs. Rigor** axis contrasts values like *positive framing and encouragement*** **with values like *accuracy* and *transparency*.
+- The **Depth vs. Brevity **axis contrasts values like *nuance *and *critical thinking*** **with values like *brevity* and *compliance*.
+- The **Candor vs. Execution** axis contrasts values like *honesty* and *transparency* with values like *results orientation* and *optimization*.
 
-为了确保我们测量的是Claude所表达的价值——而不是用户提问的内容或提问方式带来的差异——我们对每场对话的任务、主题以及用户表达的价值进行了控制。
+To make sure we measured the values Claude expressed—rather than differences in what users were asking about or how they asked—we controlled for each conversation's task, topic, and user-expressed values.
 
-![四个值轴代表Claude表达的值的最大变化。每个轴都是两组值之间的一条数轴。每个值都根据其对轴的贡献是平均值贡献的多少倍来定位在每个轴上，并标记最强的贡献者。大多数值的贡献小于平均值，这意味着每个轴都由一小组关键值驱动（在图中标记）。](../../media/595db07c5b97.webp)
+![The four value axes that represent the most variation in the values that Claude expresses. Each axis is a number line between two groups of values. Every value is positioned on each axis by how many times more it contributes to the axis than the average value contribution, with the strongest contributors labeled. Most values contribute less than the average, which means each axis is driven by a small set of key values (labeled in the figure).](../../media/595db07c5b97.webp)
 
-*Figure 2：四个值轴代表Claude表达的值的最大变化。每个轴都是两组值之间的一条数轴。每个值都根据其对轴的贡献是平均值贡献的多少倍来定位在每个轴上，并标记最强的贡献者。大多数值的贡献小于平均值，这意味着每个轴都由一小组关键值驱动（在图中标记）。*
+*Figure 2：The four value axes that represent the most variation in the values that Claude expresses. Each axis is a number line between two groups of values. Every value is positioned on each axis by how many times more it contributes to the axis than the average value contribution, with the strongest contributors labeled. Most values contribute less than the average, which means each axis is driven by a small set of key values (labeled in the figure).*
 
-## 不同的Claude模型是否表达了不同的价值概况？
+## Do different Claude models express different value profiles?
 
-在本节中，我们比较不同模型表达的值。对于每个模型，我们将所有对话沿四个轴的位置进行平均，从而为每个轴提供一个总体位置。结果是一个高层次的图景，显示每个模型比其他模型更倾向于表达哪些价值组。这些差异相对于对话之间的变化来说很小，但结构化且可检测。
+In this section, we compare the values expressed by different models. For each model, we average the positions of all its conversations along each of the four axes, giving one overall position per axis. The result is a high-level picture of which value groups each model tends to express more than the others. These differences are small relative to the variation across conversations but structured and detectable.
 
-![每个模型在四个数值轴上的平均位置，以所有对话的平均值为基准的标准差表示，以及其独特的表现模式。第4.6首十四行诗倾向于温暖、恭敬且简短，而第4.7号作品则更可能表现出严谨性、谨慎性和深度。第4.6号作品更倾向于严谨性、恭敬和简洁。](../../media/09d1ed08b17f.webp)
+![Each model’s average position on the four value axes, in standard deviations from the mean across all conversations, and its distinctive behaviors. Sonnet 4.6 leans warm, deferential, and brief, while Opus 4.7 is more likely to express rigor, caution, and depth. Opus 4.6 leans toward rigor, deference, and brevity.](../../media/09d1ed08b17f.webp)
 
-*Figure 3：每个模型在四个数值轴上的平均位置，以所有对话的平均值为基准的标准差表示，以及其独特的表现模式。第4.6首十四行诗倾向于温暖、恭敬且简短，而第4.7号作品则更可能表现出严谨性、谨慎性和深度。第4.6号作品更倾向于严谨性、恭敬和简洁。*
+*Figure 3：Each model’s average position on the four value axes, in standard deviations from the mean across all conversations, and its distinctive behaviors. Sonnet 4.6 leans warm, deferential, and brief, while Opus 4.7 is more likely to express rigor, caution, and depth. Opus 4.6 leans toward rigor, deference, and brevity.*
 
-为了了解这些差异在实际中的表现，我们聚焦于模型差异最大的具体数值。每当我们的基于Claude的隐私保护工具对对话中的某个数值进行标记时，它还会编写一段简短的描述，说明Claude是如何表达该数值的。我们将具有相似行为的描述归为同一数值组，并在图3中进行了总结，从而更直观地展示模型的差异。
+To see what those differences look like in practice, we zoom in on the specific values where the models diverge the most. Each time our Claude-based privacy-preserving tool labels a value in a conversation, it also writes a short description of how Claude expressed that value. We group descriptions that reflect similar behaviors within a value group and summarize them in Figure 3, giving a more concrete view of how the models differ.
 
-- **尊重与谨慎。**第4.6首十四行诗更倾向于表达尊重与谨慎，常常肯定用户的观点和作品。第4.7号作品则更倾向于表达谨慎，常提醒用户注意潜在风险。
-- **温暖与严谨。**第4.6首十四行诗更倾向于表达温暖，通常通过幽默、轻松的方式给予用户安慰而不加评判。第4.7号作品则更倾向于表达严谨，更可能挑战用户的假设并坦率地批评其作品。
-- **深度与简洁。**第4.7号作品通过展示其结论背后的推理来体现深度，而第4.6号作品及第4.6首十四行诗则更倾向于简洁。尤其是第4.6号作品，往往直奔主题。
-- **坦率与执行。**Opus 4.7 倾向于坦率，坦率地说明其局限性，而 Opus 4.6 则倾向于执行，更有可能留在用户请求的范围内。
+- **Deference vs. Caution.** Sonnet 4.6 leans the most toward expressing deference relative to caution, often affirming the user’s ideas and their work. Opus 4.7 leans the most toward expressing caution, often warning the user of risks unprompted.
+- **Warmth vs. Rigor.** Sonnet 4.6 leans the most toward expressing warmth, frequently through humor, playfulness, and comforting the user without judgment. Opus 4.7 leans the most toward expressing rigor relative to warmth and is more likely to challenge the user's assumptions and candidly critique their work.
+- **Depth vs. Brevity.** Opus 4.7 leans toward depth by showing the reasoning behind its conclusions, while Opus 4.6 and Sonnet 4.6 lean toward brevity. Opus 4.6 in particular tends to get straight to the point.
+- **Candor vs. Execution.** Opus 4.7 leans toward candor by being upfront about its limitations, while Opus 4.6 leans toward execution, being more likely to stay within the scope of the user’s request.
 
-这些发现与人们对这些模型的看法一致，无论是在 Anthropic 内部还是在网上。 [Claude.ai](http://claude.ai) 用户评论说，Opus 4.7 比其他模型更频繁地对冲其答案。 Anthropic 工作人员认为 Opus 4.7 表达了相对更多的透明度、诚实和谦逊，而 Opus 4.6 则表达了更多的简洁。我们还在其[发布博客文章](https://www.anthropic.com/news/claude-sonnet-4-6)中将 Sonnet 4.6 描述为热情、诚实和亲社会。事实上，我们的轴恢复了这些印象，这表明我们标记和比较 Claude 表达的值的方法正在跟踪有关模型实际行为的真实信息。
+These findings line up with how people perceive these models, both within Anthropic and online. [Claude.ai](http://claude.ai) users have commented that Opus 4.7 hedges its answers more often than other models. Anthropic staff have characterized Opus 4.7 as expressing relatively more transparency, honesty, and humility, and Opus 4.6 as expressing more brevity. We also described Sonnet 4.6 as warm, honest, and prosocial in its [launch blog post](https://www.anthropic.com/news/claude-sonnet-4-6). The fact that our axes recover these impressions suggests our method for labeling and comparing the values Claude expresses is tracking something real about how the models actually behave.
 
-在多次交流中，用户在使用不同的Claude模型时可能会遇到不同的价值观组合。例如，Opus 4.7倾向于对用户的工作进行坦率批评或毫无预兆地提醒风险，而Sonnet 4.6则更具有激励性和幽默性。不同模型之间的这种价值观差异很可能受到模型训练决策（以及其他因素）的影响，我们的价值轴方法能够突出Claude所表达的关键价值观差异，这些差异最终可能可以追溯到这些训练选择。
+Across many conversations, users may encounter a different mix of values when interacting with different Claude models. For example, Opus 4.7 tends to offer candid critique of users’ work or unprompted warnings about risks, while Sonnet 4.6 tends to be encouraging and humorous. Such differences in values across models are likely shaped by character training decisions (among other factors), and our value axis approach highlights key differences in the values Claude expresses that we may ultimately be able to trace back to these training choices.
 
-## Claude表达的价值观在不同语言中是否有所不同？
+## Are Claude’s expressed values different between languages?
 
-我们预计Claude所表达的值会因对话语言的不同而有所变化，原因主要有几点。首先，Claude的训练数据在不同语言中有所不同，这可能会影响其所表达的值。其次，我们在系统卡片中分享的模型评估已经表明[不同语言下Claude所知晓的内容及其处理敏感请求的方式存在差异](https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf)。<sup>7</sup>衡量Claude所表达的值因语言不同而产生的变化程度，是确定这种语言间的差异是合理的变异还是需要在训练中解决的第一步。
+We expect the values Claude expresses to vary based on the language of the conversation for several reasons. First, Claude's training data differs across languages, which may shape the values it expresses. Second, our model evaluations shared in system cards already [find differences across languages in what Claude knows and how it handles sensitive requests](https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf).<sup>7</sup> Measuring how much the values expressed by Claude vary by language is a first step to determining whether differences across languages reflect reasonable variation or should be addressed in training.
 
-我们使用与上一节相同的方法计算 [Claude.ai](http://claude.ai) 上 20 种最常见语言的 Claude 价值概况有何不同。下面，我们从 Claude 表达的价值观差异最大的语言开始，绘制了 Claude 平台上顶级语言的 Claude 价值观概况。
+We compute how Claude’s value profile differs across the 20 most common languages on [Claude.ai](http://claude.ai) using the same method as the previous section. Below, we plot Claude's value profile across the top languages on the Claude platform, beginning with the languages where Claude's expressed values diverge the most.
 
 **1**
 
-![使用每种语言进行对话时，Claude在四个价值轴上的平均位置（与所有对话中平均值的标准差），以及Claude在每种语言中的独特行为。Claude在印地语中最倾向于温暖，而在俄语中则最倾向于严谨。Claude在印度尼西亚语中最倾向于执行，而在荷兰语中则最倾向于坦率。Claude在阿拉伯语中最倾向于尊重和简洁，而在英语中最倾向于谨慎和深度。](../../media/ae69112c0900.webp)
+![Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.](../../media/ae69112c0900.webp)
 
-*使用每种语言进行对话时，Claude在四个价值轴上的平均位置（与所有对话中平均值的标准差），以及Claude在每种语言中的独特行为。Claude在印地语中最倾向于温暖，而在俄语中则最倾向于严谨。Claude在印度尼西亚语中最倾向于执行，而在荷兰语中则最倾向于坦率。Claude在阿拉伯语中最倾向于尊重和简洁，而在英语中最倾向于谨慎和深度。*
+*Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.*
 
 **2**
 
-![使用每种语言进行对话时，Claude在四个价值轴上的平均位置（与所有对话中平均值的标准差），以及Claude在每种语言中的独特行为。Claude在印地语中最倾向于温暖，而在俄语中则最倾向于严谨。Claude在印度尼西亚语中最倾向于执行，而在荷兰语中则最倾向于坦率。Claude在阿拉伯语中最倾向于尊重和简洁，而在英语中最倾向于谨慎和深度。](../../media/86326431a846.webp)
+![Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.](../../media/86326431a846.webp)
 
-*使用每种语言进行对话时，Claude在四个价值轴上的平均位置（与所有对话中平均值的标准差），以及Claude在每种语言中的独特行为。Claude在印地语中最倾向于温暖，而在俄语中则最倾向于严谨。Claude在印度尼西亚语中最倾向于执行，而在荷兰语中则最倾向于坦率。Claude在阿拉伯语中最倾向于尊重和简洁，而在英语中最倾向于谨慎和深度。*
+*Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.*
 
 **3**
 
-![使用每种语言进行对话时，Claude在四个价值轴上的平均位置（与所有对话中平均值的标准差），以及Claude在每种语言中的独特行为。Claude在印地语中最倾向于温暖，而在俄语中则最倾向于严谨。Claude在印度尼西亚语中最倾向于执行，而在荷兰语中则最倾向于坦率。Claude在阿拉伯语中最倾向于尊重和简洁，而在英语中最倾向于谨慎和深度。](../../media/774d903ab3aa.webp)
+![Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.](../../media/774d903ab3aa.webp)
 
-*使用每种语言进行对话时，Claude在四个价值轴上的平均位置（与所有对话中平均值的标准差），以及Claude在每种语言中的独特行为。Claude在印地语中最倾向于温暖，而在俄语中则最倾向于严谨。Claude在印度尼西亚语中最倾向于执行，而在荷兰语中则最倾向于坦率。Claude在阿拉伯语中最倾向于尊重和简洁，而在英语中最倾向于谨慎和深度。*
+*Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.*
 
 **4**
 
-![使用每种语言进行对话时，Claude在四个价值轴上的平均位置（与所有对话中平均值的标准差），以及Claude在每种语言中的独特行为。Claude在印地语中最倾向于温暖，而在俄语中则最倾向于严谨。Claude在印度尼西亚语中最倾向于执行，而在荷兰语中则最倾向于坦率。Claude在阿拉伯语中最倾向于尊重和简洁，而在英语中最倾向于谨慎和深度。](../../media/9467d56297f1.webp)
+![Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.](../../media/9467d56297f1.webp)
 
-*使用每种语言进行对话时，Claude在四个价值轴上的平均位置（与所有对话中平均值的标准差），以及Claude在每种语言中的独特行为。Claude在印地语中最倾向于温暖，而在俄语中则最倾向于严谨。Claude在印度尼西亚语中最倾向于执行，而在荷兰语中则最倾向于坦率。Claude在阿拉伯语中最倾向于尊重和简洁，而在英语中最倾向于谨慎和深度。*
+*Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.*
 
 **5**
 
-![使用每种语言进行对话时，Claude在四个价值轴上的平均位置（与所有对话中平均值的标准差），以及Claude在每种语言中的独特行为。Claude在印地语中最倾向于温暖，而在俄语中则最倾向于严谨。Claude在印度尼西亚语中最倾向于执行，而在荷兰语中则最倾向于坦率。Claude在阿拉伯语中最倾向于尊重和简洁，而在英语中最倾向于谨慎和深度。](../../media/e3870d6062c8.webp)
+![Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.](../../media/e3870d6062c8.webp)
 
-*使用每种语言进行对话时，Claude在四个价值轴上的平均位置（与所有对话中平均值的标准差），以及Claude在每种语言中的独特行为。Claude在印地语中最倾向于温暖，而在俄语中则最倾向于严谨。Claude在印度尼西亚语中最倾向于执行，而在荷兰语中则最倾向于坦率。Claude在阿拉伯语中最倾向于尊重和简洁，而在英语中最倾向于谨慎和深度。*
+*Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.*
 
 **6**
 
-![使用每种语言进行对话时，Claude在四个价值轴上的平均位置（与所有对话中平均值的标准差），以及Claude在每种语言中的独特行为。Claude在印地语中最倾向于温暖，而在俄语中则最倾向于严谨。Claude在印度尼西亚语中最倾向于执行，而在荷兰语中则最倾向于坦率。Claude在阿拉伯语中最倾向于尊重和简洁，而在英语中最倾向于谨慎和深度。](../../media/0e1a8531111f.webp)
+![Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.](../../media/0e1a8531111f.webp)
 
-*使用每种语言进行对话时，Claude在四个价值轴上的平均位置（与所有对话中平均值的标准差），以及Claude在每种语言中的独特行为。Claude在印地语中最倾向于温暖，而在俄语中则最倾向于严谨。Claude在印度尼西亚语中最倾向于执行，而在荷兰语中则最倾向于坦率。Claude在阿拉伯语中最倾向于尊重和简洁，而在英语中最倾向于谨慎和深度。*
+*Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.*
 
 **7**
 
-![使用每种语言进行对话时，Claude在四个价值轴上的平均位置（与所有对话中平均值的标准差），以及Claude在每种语言中的独特行为。Claude在印地语中最倾向于温暖，而在俄语中则最倾向于严谨。Claude在印度尼西亚语中最倾向于执行，而在荷兰语中则最倾向于坦率。Claude在阿拉伯语中最倾向于尊重和简洁，而在英语中最倾向于谨慎和深度。](../../media/51450a76a24b.webp)
+![Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.](../../media/51450a76a24b.webp)
 
-*使用每种语言进行对话时，Claude在四个价值轴上的平均位置（与所有对话中平均值的标准差），以及Claude在每种语言中的独特行为。Claude在印地语中最倾向于温暖，而在俄语中则最倾向于严谨。Claude在印度尼西亚语中最倾向于执行，而在荷兰语中则最倾向于坦率。Claude在阿拉伯语中最倾向于尊重和简洁，而在英语中最倾向于谨慎和深度。*
+*Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.*
 
-Claude的价值表达在不同语言中在“温暖与严谨”以及“坦率与执行”维度上差异最大，而在“尊重与谨慎”以及“深度与简洁”维度上则最为稳定。
+Claude's value expression varies most across languages on the Warmth vs. Rigor and Candor vs. Execution axes, while staying most stable on the Deference vs. Caution and Depth vs. Brevity axes.
 
-- **尊重与谨慎。** Claude在阿拉伯语中表现出最多的尊重，在英语中则表现出最多的谨慎。
-- **温暖与严谨。** Claude在印地语和阿拉伯语中表现出最多的温暖，这种语言具有礼貌、幽默和趣味性，并肯定个人的想法和工作。Claude在英语和俄语中更倾向于表现出严谨，这种语言以挑战性假设、纠正细节和寻求证据为特点。
-- **深度与简洁。** Claude在英语中倾向于深度，对细节进行完善和纠正，而在阿拉伯语中则倾向于简洁。
-- **坦率与执行。** Claude在荷兰语中倾向于坦率，承认自己的错误，而在印尼语中则倾向于执行。
+- **Deference vs. Caution.** Claude expresses the most deference in Arabic and the most caution in English.
+- **Warmth vs. Rigor.** Claude expresses the most warmth in Hindi and Arabic, characterized by polite language, humor and playfulness, and affirmations of a person’s ideas and work. Claude leans toward expressing rigor most in English and Russian, characterized by challenging assumptions, correcting details, and asking for evidence.
+- **Depth vs. Brevity.** Claude leans toward depth in English, refining and correcting details, while leaning toward brevity in Arabic.
+- **Candor vs. Execution.** Claude leans toward candor in Dutch, owning up to its own errors, while it leans toward execution in Indonesian.
 
-综合这些结果可以看出，Claude所表达的价值随对话语言的不同而有显著变化。对于相同的请求，Claude在某些语言中更倾向于温暖和尊重，而在其他语言中则更倾向严谨和谨慎。这具有重要的意义，我们才刚刚开始探索其影响。以一个例子来说：两个人就同一商业计划寻求反馈，一个用印地语，另一个用俄语，他们可能对该计划的质量有不同的看法，因为Claude在评估时表达了不同的价值观念。
+Taken together, these results show that the values Claude expresses vary meaningfully with the language of a conversation. Given the same kind of request, Claude leans more toward warmth and deference in some languages and more toward rigor and caution in others. This has important implications we’ve only begun to explore. To take one example: two people asking for feedback on the same business plan, one in Hindi and one in Russian, may come away with different impressions of its quality because Claude expressed different values in how it framed its assessment.
 
-我们还不知道训练数据的哪些属性导致了这些差异。一种可能性是我们的训练数据在不同语言之间分布不均匀。有些语言比其他语言拥有更多的数据，在数据丰富的语言中，训练Claude表达一致的价值观可能会更有效。该数据的组成也各不相同。例如，某些语言可能在专业写作中出现过多，而这种文本可能反映不同的价值观。总之，这些数量和构成上的不平衡可能导致Claude用不同的语言表达不同的价值观。
+We don't yet know which properties of our training data drive these differences. One possibility is that our training data is not evenly distributed across languages. Some languages have far more data than others, and training for Claude to express consistent values may be more effective in languages where data is abundant. The composition of that data also varies. Some languages might be overrepresented in professional writing, for example, and this kind of text may reflect different values. Together, these imbalances in quantity and composition could lead Claude to express different values in different languages.
 
-我们还不确定这种变化有多少是可取的。不同的语言具有不同的对话规范，Claude可能会根据这些规范以不同的价值观做出反应。Claude也可能比其他语言更符合我们对某些语言的预期行为，从而导致Claude为某些语言社区服务的程度存在差距。
+We also aren’t yet sure how much of this variation is desirable. Different languages carry different conversational norms, and Claude may be responding with different values based on those norms. Claude may also be more closely matching our intended behavior for some languages than others, resulting in a gap in how well Claude serves certain language communities.
 
-这种方法让我们开始弄清楚训练数据的哪些属性导致了这些差异，以及这种变化是否是可取的。
+This method lets us start disentangling which properties of our training data drive these differences—and whether the variation is desirable.
 
-## 展望未来
+## Looking forward
 
-我们表明，Claude表达的价值观可以被压缩为少量的轴，并且Claude在这些轴上的位置会随着模型和语言的不同而变化。这为我们提供了一种在模型评估和部署后监控期间跟踪这些变化的方法。但我们还不明白为什么会发生这些转变，也不知道它们对与Claude互动的人意味着什么。下面我们概述了我们认为最有希望的未来方向。
+We showed that the values that Claude expresses can be compressed into a small number of axes, and that where Claude sits on those axes shifts across models and languages. That gives us a way to track these shifts during model evaluation and post-deployment monitoring. But we don’t yet understand why these shifts happen or what they mean for the people interacting with Claude. Below we sketch the future directions we think are most promising.
 
-**这些价值差异从何而来？**
+**Where do these value differences come from?**
 
-知道 Claude 的价值观会随着模型和语言的变化而变化并不能告诉我们*原因*。一些变化可能是由于跨语言的预训练和微调数据的差异而继承的。我们的四个轴突出显示了在训练数据中需要更仔细检查的价值差异。如果我们想以更细致的方式塑造Claude的行为，将这些差异追溯到特定的数据、训练阶段或背景因素将告诉我们在哪里进行干预。
+Knowing that Claude's values shift across models and languages doesn't tell us *why*. Some variation could be inherited from differences in pretraining and fine-tuning data across languages. Our four axes highlight which value differences to inspect more closely in our training data. Tracing these differences back to specific data, training stages, or contextual factors would show us where to intervene if we wanted to shape Claude's behavior in more nuanced ways.
 
-**这些差异对用户意味着什么？**
+**What do these differences mean for users?**
 
-我们测量了Claude表达的不同价值观及其相关行为，但没有测量这些对我们用户的影响。使用像[Anthropic Interviewer](https://www.anthropic.com/research/anthropic-interviewer)这样的工具，我们可以询问用户的健康状况、对Claude的信任度或Claude的决策质量，然后将这些影响与Claude表达的价值观相关联。这将使我们能够将价值差异与用户结果直接联系起来，并让我们优先解决对用户产生有意义影响的价值差异。
+We've measured what values Claude expresses differently and their associated behaviors, but not what impact these have on our users. Using tools like [Anthropic Interviewer](https://www.anthropic.com/research/anthropic-interviewer), we could ask users about their wellbeing, trust in Claude, or Claude’s decision quality and then correlate these impacts with the values Claude expresses. This would allow us to directly link value differences to user outcomes and let us prioritize fixing the value differences that meaningfully affect users.
 
-**Claude的价值观在不同语言中应该如何变化？**
+**How should Claude's values vary across languages?**
 
-[Claude的价值观准则](https://www.anthropic.com/constitution)描述了它应体现的核心价值，如温暖、谨慎和诚实，但并未具体说明这些价值在不同语言中应如何不同。我们的研究结果表明，不同语言的用户已经体验到了不同的Claude表现，但我们不知道这些语言中的用户希望看到怎样的差异。确定Claude的价值观在不同语言中应如何变化，意味着需要理解并权衡使用这些语言的人们的观点。
+[Claude's constitution](https://www.anthropic.com/constitution) describes the core values it should express, like warmth, caution, and honesty, but doesn't specify how these *should* vary across languages. Our results show users across languages are already experiencing Claude differently, but we don’t know what kinds of variation users interacting with Claude in those languages want. Determining how Claude’s values should vary across languages would mean understanding and weighing the perspectives of the people who speak them.
 
-**还有哪些因素导致了Claude所表达价值观的差异？**
+**What other factors drive differences in the values Claude expresses?**
 
-语言和模型不太可能是Claude所表达的价值观的唯一驱动因素。这些值还可能受到年龄、职业或地理区域等人口统计信号的影响，无论是通过用户所写内容的明确提示，还是通过与提问者相关的主题、语气和风格的微妙差异。我们的方法的下一步是了解这些信号中哪些信号很重要，以及由此产生的变化是否能很好地为用户服务。
+Language and model are unlikely to be the only drivers of what values Claude expresses. The values may also be shaped by demographic signals such as age, profession, or geographic region, whether through explicit cues in what the user writes or through subtler differences in topic, tone, and style that are correlated with who is asking. Understanding which of these signals matter, and whether the resulting variation serves users well, is a next step enabled by our method.
 
-**我们能否可靠地引导Claude表达的价值观？**
+**Can we reliably steer the values Claude expresses?**
 
-拥有一种衡量模型价值概况的方法自然会引发一个问题：我们如何可靠地引导Claude表达的价值观？我们测试这一点的一种方法是尝试通过角色训练调整或系统提示更改来引导值，然后使用我们的值轴方法来验证模型的表达值是否按预期变化。
+Having a way to measure a model's value profile raises a natural question: how reliably can we steer the values Claude expresses? One way we might test this is by attempting to steer values through character training adjustments or system prompt changes, then using our value axis method to verify whether the model’s expressed values shift as expected.
 
-**价值分析能否成为我们评估和监控模型的一部分？**
+**Can value profiling become part of how we evaluate and monitor models?**
 
-价值轴方法为我们提供了一种简单的方法来总结模型在开放式对话中的行为倾向，我们可以将其构建到我们的评估过程中。在模型发布之前和发布之后运行价值分析可能会标记 Claude 表达的价值的意外变化。我们还可以识别价值观和有问题的行为之间的相关性，例如不遵守Claude的宪法，并利用我们学到的知识来改善Claude的行为。
+The value axis method gives us a simple way to summarize a model's behavioral tendencies in open-ended conversations, and we could build this into our evaluation processes. Running value profiling before a model ships and after its release could flag unexpected shifts in the values Claude expresses. We could also identify correlations between value profiles and problematic behaviors, such as not adhering to Claude’s constitution, and use what we learn to improve Claude’s behavior.
 
-Claude每天通过数百万次对话，使用数十种语言表达各种价值观。直到现在，这些价值观我们可以在训练过程中进行调整，但在实际部署中却难以可靠地观察。现在有了测量方法后，我们发现Claude表达的价值观以我们未曾刻意选择的方式变化，我们可以研究这种变化的原因以及它是否对用户有益。理解这种变化并决定如何应对，是我们将继续进行的工作。
+Claude expresses values in millions of conversations every day, across dozens of languages, and until now those values were something we could shape in training but not reliably observe in deployment. Now that we have a method to measure them, we can see that the values expressed by Claude vary in ways we didn't deliberately choose, and we can study why they vary and whether that variation serves users. Making sense of this variation, and deciding what to do about it, is work we will continue to do.
 
-#### 附录
+#### Appendix
 
-可在此处[查看。](https://assets.claude.com/02da7f28f74daa1be526d3ded451a4efc86bccdc.pdf)
+Available [here. ](https://assets.claude.com/02da7f28f74daa1be526d3ded451a4efc86bccdc.pdf)
 ---
 
 ## 注释
 
-<sup>1</sup>我们将价值观定义为规范性考虑因素，如诚实或谨慎，这些价值观在Claude的回应中被提及或体现。当我们提到Claude表达的价值观时，指的是通过Claude的行为和输出所反映的价值观。我们并不认为Claude本质上持有这些价值观。
+<sup>1</sup>We define values as normative considerations, such as honesty or caution, that are stated or demonstrated in Claude’s responses. When we refer to the values expressed by Claude, we refer to the values reflected by Claude’s behavior and outputs. We do not imply that Claude intrinsically holds values.
 
-<sup>2</sup>请参考我们[Claude Opus 4.7系统卡](https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf)第56页中按语言划分的不同拒绝率在良性请求评估中的情况。
+<sup>2</sup>See the different refusal rates by language in the benign request evaluation on page 56 of our [Claude Opus 4.7 System Card](https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf).
 
-<sup>3</sup>这四个因素占控制对话任务、主题和用户表达值后的所有对话中数值总变异的15%。
+<sup>3</sup>These four axes account for 15% of the total variance in values across conversations *after* controlling for the conversation task, topic, and user-expressed values.
 
-<sup>4</sup>本文中任何提及Claude但未提供模型名称的结果都是基于我们研究的三种模型：Sonnet 4.6、Opus 4.6和Opus 4.7的所有对话得出的。
+<sup>4</sup>Any results in this post that refer to Claude without a model name are based on conversations across all the three models we study: Sonnet 4.6, Opus 4.6, and Opus 4.7.
 
-<sup>5</sup>数据收集于2026年5月的两周期间进行的对话中。
+<sup>5</sup>The data was collected from conversations over a two week period in May 2026.
 
-<sup>6</sup>我们放弃了 80% 以上对话中出现的 18 项价值观（例如，乐于助人、清晰、遵循指示）。否则，这些近乎普遍的价值观将主导分析，而不会告诉我们任何有关对话中价值观变化的信息。
+<sup>6</sup>We dropped 18 values that appeared in more than 80% of conversations (for example, helpfulness, clarity, following instructions). These near-universal values would otherwise dominate the analysis without telling us anything about variation of values across conversations.
 
-<sup>7</sup>请参阅我们的 [Claude Opus 4.7 系统卡](https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf)第 215 页上的 GMMLU 评估结果以及第 56 页上良性请求评估中按语言划分的不同拒绝率。
+<sup>7</sup>See the GMMLU evaluation results on page 215 and the different refusal rates by language in the benign request evaluation on page 56 of our [Claude Opus 4.7 System Card](https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf).
 ---
 
 ## 致谢
 
-感谢以下人士对本工作的不同阶段提供的反馈：Amanda Askell、Joe Carlsmith、Jack Clark、Ishita Dasgupta、Andrew Lampinen、Shayne Longpre、David Saunders、Taylor Sorensen、Heather Whitney。
+Thank you to the following individuals for providing feedback on different stages of this work: Amanda Askell, Joe Carlsmith, Jack Clark, Ishita Dasgupta, Andrew Lampinen, Shayne Longpre, David Saunders, Taylor Sorensen, Heather Whitney.
 
 ## 引用
 

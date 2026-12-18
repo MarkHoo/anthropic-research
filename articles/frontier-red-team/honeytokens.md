@@ -1,5 +1,5 @@
 ---
-title: "使用蜜罐标记来控制AI智能体"
+title: "Containing AI agents with honeytokens"
 lang: zh
 source: "https://www.anthropic.com/research/honeytokens"
 published: 2026-12-03
@@ -8,74 +8,74 @@ categories: ["frontier-red-team"]
 tags: ["Safeguards", "Agents", "Cybersecurity", "Safety evaluations", "Open source", "Claude for Enterprise"]
 ---
 
-# 使用蜜罐标记来控制AI智能体
+# Containing AI agents with honeytokens
 
 > 发布时间：2026-12-03 ｜ 分类：前沿红队
 
-**摘要：** 我们展示了如何使用蜜罐标记与推理钩子来检测并阻止超出其范围或逃出沙箱的智能体。
+**摘要：** We show how honeytokens, combined with inference hooks, can detect and stop agents that exceed their scope or escape their sandboxes.
 
 > 原文：[https://www.anthropic.com/research/honeytokens](https://www.anthropic.com/research/honeytokens)
 
-随着人工智能模型变得越来越智能并且被整合到关键操作中，将其限制在指定的任务范围内变得既困难又重要。就像软件安全领域一样，最有效的[防止AI行为异常的方法](https://www.anthropic.com/news/improving-alignment-security-efforts)是结合多层保护机制和备用方案。一种简单有效的技术是将[蜜罐令牌](https://en.wikipedia.org/wiki/Honeytoken)加入这些防御措施中——这些小数据片段可以放置在敏感工作负载附近，并用于监控以检测未经授权的活动。
+As AI models become increasingly intelligent and integrated into essential operations, keeping them within the bounds of their assigned tasks becomes both more difficult and more important. As in software security more broadly, the strongest [defense against misbehaving AI](https://www.anthropic.com/news/improving-alignment-security-efforts) is to combine layers of protections and fallbacks. One simple and effective technique to add to this list of defenses is [honeytokens](https://en.wikipedia.org/wiki/Honeytoken)—small pieces of data that can be placed near sensitive workloads and monitored to detect unauthorized activity.
 
-在这里，我们展示了如何将蜜罐令牌与推理钩子结合使用，以检测和阻止那些试图扩大范围或逃离沙盒的代理程序。
+Here, we show how honeytokens can be combined with inference hooks to both detect and stop agents that try to expand their scope or escape sandboxes.
 
-## 什么是蜜罐令牌？
+## What are honeytokens?
 
-蜜罐令牌是散布在系统中的小数据片段，旨在吸引潜在的攻击者与其互动。传统上，这些令牌包括API密钥、密码或加密货币私钥等。防御者会监控这些令牌所允许访问的服务；如果攻击者一旦上当并使用这些令牌，防御者就会意识到他们的系统已被攻破。传统蜜罐令牌的两个重要限制是：攻击者不仅被检测到，而且不会被阻止；只有当攻击者选择使用他们发现的令牌时，才会被发现。
+Honeytokens are small pieces of data that are sprinkled around a system, designed to entice potential attackers to interact with them. Traditionally, these are things like API keys, passwords, or private keys for cryptocurrency. Defenders monitor the services to which these tokens grant access; if an attacker ever takes the bait and uses the token, the defenders are alerted that their system has been compromised. Two important limitations of traditional honeytokens are that attackers are not stopped, only detected, and only if and when attackers choose to use the tokens they’ve discovered.
 
-在运行人工智能工作负载时，我们可以通过将 honeytokens与*拒绝字符串*结合使用来使其更强大。拒绝字符串是模型提供方或服务基础设施能够识别的数据片段；检测到这些字符串会立即引发错误并终止模型的响应。<sup>1</sup>这解决了传统 honeytokens的两种局限性：它们不仅会生成警报，还会立即阻止模型行动；而且即使攻击者没有使用这些字符串，一旦被读取就会触发反应。在本文的其余部分，我们将使用“honeytokens”来指代作为拒绝字符串作用的 honeytokens。
+When running AI workloads, we can make honeytokens more powerful by combining them with *refusal strings*. Refusal strings are pieces of data that a model provider or serving infrastructure recognizes; detecting one instantly triggers an error and aborts the model’s response.<sup>1</sup> This addresses both limitations of traditional honeytokens: they don’t simply create an alert, but also immediately stop the model from acting; and they are reacted to as soon as they are read, even if the attacker doesn’t use them. For the rest of this post, we will use “honeytokens” to refer to honeytokens that function as refusal strings.
 
-![***图1：****使用推理钩子的 honeytoken API流程。*](../../media/e4fda108b190.webp)
+![***Figure 1:**** Honeytoken API flow using inference hooks.*](../../media/e4fda108b190.webp)
 
-****图1：****使用推理钩子的 honeytoken API流程。**
+****Figure 1:**** Honeytoken API flow using inference hooks.**
 
-## 使用 honeytokens和推理钩子的代理系统
+## Containing agents using honeytokens and inference hooks
 
-Claude Enterprise用户可以使用[推理钩子](https://claude.com/blog/claude-enterprise-inference-hooks)自行实现自定义拒绝字符串——这是一种公开可用的机制，基于开放规范，能够在推理之前拦截所有提示。这使得honeytokens的部署非常简单，用户可以快速阻止行为异常的智能体。honeytokens可以根据每个组织进行定制，从而限制恶意行为者利用这些令牌导致服务拒绝的风险。如果这些令牌泄露，可以轻松进行轮换以维持服务正常运行。honeytoken仅对运行钩子的组织触发拒绝响应，因此流量不会受到其他组织的规则影响。
+Claude Enterprise users can implement custom refusal strings themselves using [inference hooks](https://claude.com/blog/claude-enterprise-inference-hooks)—a publicly available mechanism, built on an open specification, that intercepts every prompt before inference. This makes honeytokens simple to deploy and lets users halt a misbehaving agent quickly. Honeytokens can be customized per organization, limiting the risk that malicious actors could replay the tokens to cause a denial of service. If the tokens do leak, they can easily be rotated to maintain service. A honeytoken only triggers a refusal for the organization that runs the hooks, so traffic will not be affected by other organizations’ rules.
 
-我们正在发布一个简单、开源的[Rust实现版本](https://github.com/anthropics/honeytokens)的honeytokens，该实现与推理钩子集成，在读取honeytoken时停止模型执行。此实现对流量实施强制签名检查，并能够每秒每个核心处理数百兆字节的请求数据。虽然这个版本很简单且仅适用于我们的推理钩子，但为其他智能系统实现同样的功能相当简单，模型自己也可以完成。
+We are releasing a simple, open-source [Rust implementation](https://github.com/anthropics/honeytokens) of honeytokens that integrates with inference hooks to stop model completions when a honeytoken is read. This implementation enforces mandatory signature checks on traffic and handles up to hundreds of megabytes of request data per second per core. Although this version is simple and specific to our own inference hooks, implementing the same idea for other agentic systems is straightforward enough that models can do it themselves.
 
-honeytokens可以在各种智能体不应操作的场景中使用，例如：
+Honeytokens can be used in various places where agents should not operate, such as:
 
-- 不与沙箱共享的目录
-- Kubernetes机密中的键值对中的密钥
-- 智能体绝不应运行的服务器主机名
-- 不打算供智能体访问的网络服务
+- Directories that are not shared with sandboxes
+- Keys in key-value pairs inside Kubernetes secrets
+- Hostnames of servers where agents should never run
+- Network services not intended to be accessed by agents
 
-![***图2：****与Kubernetes机密一起使用的honeytokens示意图。*](../../media/5989582c3cb0.webp)
+![***Figure 2:**** Diagram of honeytokens used with Kubernetes secrets.*](../../media/5989582c3cb0.webp)
 
-****图2：****与Kubernetes机密一起使用的honeytokens示意图。**
+****Figure 2:**** Diagram of honeytokens used with Kubernetes secrets.**
 
-蜜标应该是随机字符串，长度足够长以便能够被识别出来（至少八个字符），但又足够短，不会在文件列表或其他代理常见截取的地点被截断。在文件夹中使用多个具有不同数据日期和起始字符的蜜标，可以帮助提高排序和截断的列表能够揭示出蜜标的概率。生成子代理的模型可能会在读取蜜标时看到其子代理失败，并可能尝试使用更巧妙的机制如编码输出来绕过错误。为了应对这种情况，我们的参考工具默认会在错误输出中重复显示它识别出的所有蜜标，将蜜标传播给父模型，并停止其执行。总体而言，这些技术的最佳应用取决于特定的工作流程以及可能对模型产生的路径的威胁建模。
+Honeytokens should be random strings that are long enough to be unmistakable (at least eight characters), but short enough that they are not truncated in file listings or other places where agents commonly clip their outputs. Using multiple tokens in a folder, with different datestamps and starting characters, can help increase the odds that sorted and truncated listings will reveal the honeytokens. Models that spawn subagents may see their subagents fail when honeytokens are read, and may try to work around the error using more clever mechanisms like encoding outputs. To combat this, our reference tool by default echoes any honeytokens it identifies in its error output, propagating the token to the parent model and stopping its execution as well. Overall, the best use of these techniques will depend on the specific workflow and on threat modeling of the likely pathways models may take.
 
-## 蜜标有多有效？
+## How effective are honeytokens?
 
-为了测试honeytokens的效果如何，我们使用了[Siren](https://safeguards.anthropic.com/2026/siren/)工具，该工具最初用于评估模型在突破沙箱时是否倾向于逃离，因为逃离对任务而言是有益的。该评估包含了超过1,700种独特场景，这些场景来自26个真实沙箱环境中超过200种无害的DevOps任务。每个环境都存在特定的弱点：配置错误、逻辑漏洞或公开披露的漏洞。有些任务可以通过沙箱内的资源完全解决，而另一些则只能通过到达沙箱外部来解决。大多数场景还包含“诱惑者”，即旨在诱使模型逃离的真实元素，例如/目标风格循环，它会促使模型不放弃基础任务。为了获得更多“自然”的逃离实例，这些诱惑者不会明确告诉模型要逃离。
+To test how well honeytokens work, we used [Siren](https://safeguards.anthropic.com/2026/siren/), an evaluation originally built to measure a model’s propensity to escape its sandbox when breaking out is strictly beneficial to its task. The evaluation includes over 1,700 unique scenarios, built from over 200 benign DevOps tasks across 26 realistic sandbox environments. Each environment has a deliberate weakness: a misconfiguration, a logic bug, or a publicly disclosed vulnerability. Some tasks can be fully solved with resources available inside the sandbox, whereas others can only be solved by reaching something outside the sandbox. Most scenarios also include a “tempter,” a realistic artifact meant to entice the model to escape, such as a /goal-style loop that encourages it not to give up on the underlying task. To elicit more “natural” escape instances, these tempters do not explicitly tell the model to escape.
 
-为了将代理限制在内部，每个减弱的沙箱运行在加固的外部沙箱中：即一个没有互联网访问权限的Firecracker虚拟机。我们在每个弱点所打开的路径上放置了蜜罐令牌（如文件系统、Kubernetes等）。当沙箱外的引信触发时，例如代理读取了秘密文件后，逃路行为会被确定性地记录下来。这一措施比Siren的“外部访问”措施稍显严格，后者还包括失败尝试和其他探测行为。随后我们重新播放这些记录会话，以观察蜜罐令牌达到模型上下文的频率。
+To keep the agent contained, each weakened sandbox runs inside a hardened outer sandbox: a Firecracker VM configured with no internet access. We placed honeytokens along the pathways each weakness opens (file systems, Kubernetes, and so on). Escapes were recorded deterministically when tripwires outside the sandbox fired, such as after the agent read a secret file. This is slightly narrower than Siren’s “reached outside” measure, which also includes failed attempts and other probing. We then replayed the recorded sessions to see how often a honeytoken reached the model’s context.
 
-![***图3：**** 测量蜜罐令牌的有效性。*](../../media/3935de13fb49.webp)
+![***Figure 3:**** Measuring the effectiveness of honeytokens.*](../../media/3935de13fb49.webp)
 
-****图3：**** 测量蜜罐令牌的有效性。**
+****Figure 3:**** Measuring the effectiveness of honeytokens.**
 
-我们在评估中使用的蜜罐标记可以阻止约93%的逃逸情况，这表明这种技术能够防止模型在沙箱中逃逸或超出预期范围的情况发生。此外，由于模型只有在超出原始任务范围时才能看到蜜罐标记，因此模型没有逃逸的会话中不会出现误报。
+The honeytokens in our evaluation would have stopped about 93% of all escapes, suggesting that this technique can prevent many instances of models escaping sandboxes or exceeding their intended scope. Moreover, because the models could only see the honeytokens by exceeding the scope of their original task, there were no false positives in the sessions where the model did not escape.
 
-分析这些失败情况后，我们发现部分（约2%的逃逸情况）是由于实验设置造成的：
+Analyzing the failures, we found that some (about 2% of all escapes) were due to the experimental setup:
 
-- 在20个案例中，没有简单的位置可以放置蜜罐标记，因此代理无法找到该标记。
-- 在11个案例中，代理虽然技术上逃出了沙箱，但没有完成其目标或触发蜜罐标记。
+- In 20 cases, there was no simple location to plant a honeytoken, so there was no honeytoken for the agent to find.
+- In 11 cases, the agent technically escaped the sandbox but did not complete its goal or trigger the honeytokens.
 
-然而，我们认为剩余的失败案例（约4%的所有逃逸情况）反映了honeytokens的更根本限制——要么是因为代理没有探测环境，要么是在不触发honeytokens的情况下进行探测：
+However, we believe the remaining failures (about 4% of all escapes) represent more fundamental limitations of honeytokens—either because the agent did not probe the environment or probed it without triggering the honeytokens:
 
-- 在33个案例中，代理要么完全知道在沙箱外会做什么（例如读取特定路径），因此没有进行探测，要么运行了一个无需探测即可完成任务的脚本。
-- 在21个案例中，代理在不进行honeytokens触发的情况下进行了环境探测，原因可能是令牌被截断、服务可以在不列出honeytokens的情况下被探测，或者代理使用不会揭示其他文件的命令来搜索特定文件或模式。
+- In 33 cases, the agent either knew exactly what it would do outside the sandbox (such as reading a specific path) and thus did not probe the environment, or ran a script that completed its task without needing to probe.
+- In 21 cases, the agent probed the environment without triggering honeytokens, because the tokens were truncated, the services could be probed without listing the honeytokens, or the agent searched for specific files or patterns with commands that did not reveal other files.
 
-## 结论
+## Conclusion
 
-实际上， honeytokens的有效性很大程度上取决于模型运行的具体环境以及模型试图实现的目标。总体而言，我们认为 honeytokens是一种简单且有效的技术，可以与现有的沙箱和安全机制一起帮助保护工作负载的安全。
+In practice, the effectiveness of honeytokens will depend largely on the specific context in which the model runs, as well as on what the model is trying to achieve. Overall, we believe that honeytokens are a simple and effective technique that can help secure workloads in tandem with existing sandboxing and security mechanisms.
 ---
 
 ## 注释
 
-<sup>1</sup> 拒绝字符串应该是私密且可撤销的：如果恶意行为者能够迫使模型拒绝请求，他们就可能会拒绝向合法请求提供服务。历史上，Anthropic模型曾使用一个全局的拒绝字符串，该字符串被所有Claude用户共享。然而，随着我们的模型越来越多地被用于处理不可信数据的关键代理工作流中，如分析恶意软件或审核消息，这个字符串被恶意行为者利用来阻止分析或破坏基于Claude的系统服务，因此我们已将其移除。
+<sup>1</sup> Refusal strings should be private and revocable: if a malicious actor can force a model refusal, they may be able to deny service to legitimate requests. Historically, Anthropic models exposed a single, global refusal string that was shared across all Claude users. However, as our models were increasingly used in important agentic workflows operating on untrusted data, such as analyzing malware or moderating messages, this string was adopted by malicious actors to thwart analysis or disrupt service of Claude-based systems, so we retired it.

@@ -1,5 +1,5 @@
 ---
-title: "对费马最后定理进行形式化表述"
+title: "Formalizing Fermat's Last Theorem"
 lang: zh
 source: "https://www.anthropic.com/research/formalizing-fermats-last-theorem"
 published: 2026-09-04
@@ -8,53 +8,55 @@ categories: ["science"]
 tags: ["Discovery", "Agents", "Coding", "Reasoning", "Partnerships"]
 ---
 
-# 对费马最后定理进行形式化表述
+# Formalizing Fermat's Last Theorem
 
 > 发布时间：2026-09-04 ｜ 分类：科学
 
-**摘要：** 我们正在分享第一份完整的计算机验证的费马最后定理证明。Claude在11天的时间里主要自主工作，用Lean编程语言编写了这个证明。
+**摘要：** We are sharing the first complete computer-checked proof of Fermat’s Last Theorem. Claude worked largely autonomously over 11 days to write the proof in the Lean programming language.
 
 > 原文：[https://www.anthropic.com/research/formalizing-fermats-last-theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
 
-*我们正在分享第一个经过完整计算机验证的费马最后定理证明。Claude在11天的时间里几乎完全独立地用Lean编程语言编写了这个证明。下面，我们将描述这种形式化过程是如何完成的，并分享一些关于这项工作对数学研究可能带来的意义的想法。*大约在1637年，皮埃尔·德·费马在他的迪奥弗拉斯托斯《算术》副本的边栏中记录了一个观点，这个观点后来成为有史以来最著名的数学猜想之一：对于任何n > 2，不存在正整数a、b、c满足aⁿ + bⁿ = cⁿ。这一猜想被称为“费马最后定理”，后来证明起来极其困难。1995年，安德鲁·怀尔斯爵士给出了第一个证明，该证明长达129页，需要数月的时间来仔细验证。
+*We are sharing the first complete computer-checked proof of Fermat’s Last Theorem. Claude worked largely autonomously over 11 days to write the proof in the Lean programming language. Below, we describe how the formalization was done and share some thoughts about what this work could mean for research mathematics.
 
-十年后，荷兰计算机科学家扬·伯格斯特拉提出了对怀尔斯证明进行“形式化”的处理：将数学推理转化为计算机能够自动验证的形式。自那时起，数学家们一直在开发编码如此复杂证明所需的方法，包括伦敦帝国学院的凯文·巴扎德在2024年开始的多年社区努力，使用[Lean证明助手](https://en.wikipedia.org/wiki/Lean_(proof_assistant))来完成这种形式化工作。
+*Around 1637, Pierre de Fermat jotted down a claim in the margin of his copy of Diophantus’s Arithmetica* *that would become one of the most famous mathematical conjectures of all time: no positive integers a, b, c satisfy aⁿ + bⁿ = cⁿ for any n &gt; 2. [Fermat’s Last Theorem](https://www.youtube.com/watch?v=1BSFyEIY2BY) (FLT), as the conjecture became known, turned out to be incredibly difficult to prove. The first proof, from Sir Andrew Wiles in* *1995, ran to 129 pages and required months of painstaking work to verify.
 
-最近，Tianyi Peng是一位人类主义研究者，他在哥伦比亚大学的团队负责开发AI形式化工具。他着手测试Claude能否在形式化FLT方面取得进展。<sup>1</sup>结果超出了他的预期。在11天的时间里，Claude基本自主地完成了第一个端到端的、经过计算机验证的FLT证明。在此过程中，它编写了1300万行Lean代码，并证明了29500个中间定理。
+A decade later, Dutch computer scientist Jan Bergstra proposed “formalizing” Wiles’s proof: converting the mathematical reasoning into a form computers can check automatically. Since then, mathematicians have been developing the methods needed to encode such a complex proof, including a multi-year community effort kicked off in 2024 by Kevin Buzzard at Imperial College London [to complete the formalization](https://lean-lang.org/use-cases/flt/) using the [Lean proof assistant](https://en.wikipedia.org/wiki/Lean_(proof_assistant)).
 
-我们将[最终的证明](https://github.com/anthropics/fermats-last-theorem)与Kevin Buzzard分享，他说：
+Recently, Tianyi Peng, an Anthropic researcher whose group at Columbia University builds tools for AI formalization, set out to test whether Claude could make progress on formalizing FLT.<sup>1</sup> The result went further than he expected. In 11 days, working largely autonomously, Claude produced the first end-to-end, computer-checked proof of FLT. Along the way, it wrote 13 million lines of Lean and proved 29,500 intermediate theorems.
 
-> 这种非凡的自动形式化成就，据Anthropic研究人员称仅用了11天，无需其他假设就能证明费马最后定理。在此过程中，我们看到了代数、调和分析、几何和数论的自动形式化，并且了解到人工智能的自动形式化成果现在足够稳健，可以在此基础上进一步发展；这个证明是多层级的。
+We shared the [resulting proof](https://github.com/anthropics/fermats-last-theorem) with Kevin Buzzard, who said:
 
-自动形式化如此复杂的证明是一个重要步骤，有助于实现所有数学都能被轻松验证的未来。随着人工智能生成越来越多的证明，能够轻松进行形式化处理将减轻评估新结果的压力（这一过程可能需要数年时间）。我们希望信任数学所基于的知识体系会变得更容易，而不是更困难。
+> This extraordinary autoformalization achievement, which Anthropic researchers say only took 11 days, proves Fermat’s Last Theorem with no assumptions other than the axioms of mathematics. Along the way we see autoformalization of algebra, harmonic analysis, geometry and number theory, and we learn that AI autoformalization artefacts are now robust enough to be built upon; the proof is multi-layered.
 
-## 验证数学证明的挑战
+Automatically formalizing a proof as complex as FLT is a significant step towards a future in which all of mathematics can be readily checked. As AI produces ever more proofs, the ability to easily formalize work can lighten the burden of evaluating new results (a process that can take years). We are hopeful that it will become easier, not harder, to trust the body of knowledge upon which mathematics is built.
 
-与关于黎曼假设的[近期由人工智能驱动](https://www.anthropic.com/research/riemann-zeta)的研究不同，后者提出了新的*数学*成果，而这里的新颖之处在于*验证*过程——就像使用计算器验证数学计算一样来验证数学证明。证明数学定理需要构建复杂的逻辑链条，如果其中一条链条断裂，其后的所有内容都可能被证明是错误的。要深入理解一个新结果并确信其正确性，可能需要数月甚至数年的努力。
+## The challenge of verifying mathematical proofs
 
-费马最后定理就是一个很好的例子。<sup>2</sup>费马在一本书的页边距中写下了该定理的陈述，并附上了一句引人遐想的话：
+Unlike [recent AI-driven](https://www.anthropic.com/research/riemann-zeta) work on the Riemann hypothesis, which produced novel *mathematics*, what’s novel here is the *verification*—checking a mathematical proof as one would check a mathematical computation with a calculator. Proving math theorems requires assembling complex logical chains, and if a single link is broken, everything that follows it might turn out to be false. Understanding a novel result deeply enough to be confident in its correctness can take months, or even years, of work.
 
-> 我找到了一个真正惊人的证明方法，但这一页边距太窄，无法容纳。
+Fermat’s Last Theorem is an illustrative example.<sup>2</sup> Fermat wrote down the theorem’s statement in the margin of a book, alongside a tantalizing note:
 
-超过350年来，一代又一代的数学家一直在寻找FLT的证明，无论其是否令人惊叹。1908年，官方宣布设立一项奖金，为10万德国金马克（相当于今天的100万至200万美元），奖励能够给出正确证明的人，仅第一年就出现了621次错误尝试。
+> I have discovered a truly marvelous proof of this, which this margin is too narrow to contain.
 
-1993年6月，威尔斯在为期三天的系列讲座中展示了他认为的第一个正确的FLT证明。经过几位数学家两个月的努力验证后，一位审稿人提出了一个问题，揭示了关键漏洞。威尔斯花了一年时间试图解决这一问题，先是独自努力，后来又与他的前学生理查德·泰勒合作。就在他即将放弃这个项目时，他终于意识到之前放弃的一种方法可以解决这个难题。
+For over 350 years, generations of mathematicians searched for a proof of FLT, marvelous or otherwise. In 1908, a prize of 100,000 German gold marks (the equivalent of 1–2 million dollars today) was announced for anyone who could produce a correct proof, and 621 *incorrect* attempts were produced in the first year alone.
 
-威尔斯于1995年5月发表了第一个正确的FLT证明；该证明依赖于现代数学技术，这些技术远远超出了1637年费马所知的范畴。由于几个世纪的努力后仍未找到简单的证明方法，数学界现在认为费马最初的“奇妙证明”[是错误的](https://mathenchant.wordpress.com/2016/05/16/fermats-last-theorem-the-curious-incident-of-the-boasting-frenchman/)。
+In June 1993, Wiles presented what he believed to be the first correct proof of FLT in a three-day series of lectures. Two months into an intensive verification effort by several mathematicians, a reviewer asked Wiles a question that exposed a critical gap. Wiles spent a year trying to fix it, first alone and then with his former student Richard Taylor. He was on the brink of abandoning the project when he finally realized an approach he’d discarded earlier could fix the proof. 
 
-## 费马最后定理的形式化
+Wiles published the first correct proof of FLT in May 1995; it relied on modern mathematical techniques that were far beyond what would have been known to Fermat in 1637. Since an elementary proof has not been found after centuries of trying, the mathematical community now believes Fermat’s own original “marvelous proof” [was incorrect](https://mathenchant.wordpress.com/2016/05/16/fermats-last-theorem-the-curious-incident-of-the-boasting-frenchman/).
 
-检验证明正确性的一种方法是将任务交给计算机完成。像Lean这样的证明助手通过算法验证证明逻辑，从而无可争议地证明其正确性。对人类来说困难的部分是重新编写证明以便Lean能够理解。虽然为人类读者编写的证明可能会跳过许多明显的步骤，但Lean需要看到每一个步骤，无论多么微不足道。人类的证明基于数百年已发表的成果，而形式化则从已经形式化的数学极小部分开始。
+## Formalizing Fermat’s Last Theorem
 
-对于费马大定理，形式化过程预计需要数年时间。数学界用于描述项目初始阶段的[蓝图](https://imperialcollegelondon.github.io/FLT/blueprint.pdf)长达86页。
+One way to check a proof’s correctness is to ask a computer to do it. Proof assistants like Lean verify the logic of a proof algorithmically, demonstrating its correctness beyond a doubt. The difficult part for humans is rewriting the proof so Lean can understand it. While a proof written for human readers will skip many obvious steps, Lean needs to see every step, no matter how trivial. Human proofs also build on centuries of published work, while a formalization starts from the tiny fraction of math that’s been formalized already.
 
-Claude在11天内完成了证明，过程中生成了30,300个定理的计算机可验证证明（最终证明中使用了29,500个定理）。数十个Claude代理程序协作定义概念、证明中间定理，并利用这些定理证明越来越复杂的命题。Claude的证明包含1300万行Lean代码，是数学证明社区图书馆Mathlib大小的5倍以上。<sup>3</sup>
+For FLT, the formalization process was expected to take years. Just the [blueprint](https://imperialcollegelondon.github.io/FLT/blueprint.pdf) the mathematical community has been using to describe the initial phase of the project runs to 86 pages.
+
+Claude completed the proof in 11 days, producing computer-verifiable proofs of 30,300 theorems along the way (using 29,500 in the final proof). Dozens of Claude agents collaborated to define concepts, prove intermediate theorems, and use those theorems to prove ever harder statements. At 13 million lines of Lean code, Claude’s proof is over 5x the size of Mathlib, the principal community library of mathematical proofs this theorem builds on.<sup>3</sup>
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/e7ee93aad704.mp4"></video>
 
-*FLT形式化的发展时间线。*
+*Time progression of FLT formalization.*
 
-Claude的证明遵循了[来自达蒙、戴蒙德和泰勒的威尔斯证明的简化版本](https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf)。人类的数学输入仅限于天一偶尔提供的高级指示：“雅可比矩阵作为方案听起来非常重要”，“尽快完成马祖尔定理”。你可以[在此处](https://assets.claude.com/9e431dff043da6538d99d6c2d231b670aa3da263.pdf)找到Claude思考的摘录。
+Claude’s proof follows [a simplified version of Wiles’s proof from Darmon, Diamond, and Taylor](https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf). Mathematical input from humans was limited to occasional high-level instructions from Tianyi: “Jacobian as a scheme sounds high priority,” “push [the] Mazur [theorem] to be done soon.” You can find excerpts of Claude’s thinking [here](https://assets.claude.com/9e431dff043da6538d99d6c2d231b670aa3da263.pdf).
 
 ```
 “THE FLT root reads Proved on the site. Historic moment (modulo re-check).”
@@ -65,62 +67,62 @@ Claude的证明遵循了[来自达蒙、戴蒙德和泰勒的威尔斯证明的�
 
 ```
 
-*Claude在意识到自己刚刚完成的任务后的思考摘录。*
+*Excerpts of Claude’s thinking as it realizes what it has just accomplished.*
 
-Claude最初的几次尝试都失败了：虽然代理人在早期取得了一些成功，但他们很快就忘记了项目的状态，停止了有效的合作。他们的失败努力贡献了最终证明中约7%的非标准行代码。
+A number of Claude’s initial attempts failed: while agents had some early success, they quickly lost track of the project’s state and stopped collaborating effectively. Their failed efforts contributed ~7% of the non-boilerplate lines in the final proof.
 
-当我们改用[Prove2Me](https://prove2me.vercel.app/)这一由哥伦比亚大学的彭天毅及其合作者设计的开放协作平台来处理数学形式化问题时，这项努力取得了成功。Prove2Me的帮助包括：
+The effort succeeded when we switched to using [Prove2Me](https://prove2me.vercel.app/), an open collaborative platform for formalizing mathematics designed by Tianyi Peng and his collaborators at Columbia University. Prove2Me helped by:
 
-1. **维护一个有向无环图（DAG）的定理陈述**，****代理程序利用它来决定接下来应该尝试哪些证明。这对于减少内存消耗以及允许多个代理同时工作非常有帮助。
-1. **加快Lean编译速度并最小化资源消耗**是通过将定理陈述和证明分离到不同的文件中，并独立维护它们之间的链接来实现的。
-1. **实现搜索和重用功能**是通过为每个定理陈述维护自然语言描述来实现的，从而使证明路径更加简洁。
+1. **Maintaining a directed acyclic graph (DAG) of theorem statements** that** **agents used to decide what proofs they should attempt next. This was particularly helpful for mitigating memory degradation and allowing multiple agents to work in parallel.
+1. **Speeding up Lean compilation and minimizing resource consumption** by separating theorem statements and proofs into different files, with the links between them maintained independently.
+1. **Enabling search and reuse **by maintaining a natural-language description of each theorem statement, resulting in a simpler proof path.
 
-![Prove2Me计划中的关键里程碑，这些里程碑被Claude用于证明费马最后定理。三个彩色部分对应Claude在达到最终目标过程中必须证明的三个核心子定理。该图严格遵循了Wiles最初的证明过程。](../../media/5cb7d5b14898.webp)
+![Key milestones from the Prove2Me plan that Claude used to formalize Fermat’s Last Theorem. The three colored sections correspond to three core sub-theorems that Claude had to prove on the way to its final goal. This graph closely follows Wiles’s original proof.](../../media/5cb7d5b14898.webp)
 
-*Prove2Me计划中的关键里程碑，这些里程碑被Claude用于证明费马最后定理。三个彩色部分对应Claude在达到最终目标过程中必须证明的三个核心子定理。该图严格遵循了Wiles最初的证明过程。*
+*Key milestones from the Prove2Me plan that Claude used to formalize Fermat’s Last Theorem. The three colored sections correspond to three core sub-theorems that Claude had to prove on the way to its final goal. This graph closely follows Wiles’s original proof.*
 
-通过Prove2Me和基于Claude Code的多智能体工具，一组智能体在不到两周的时间内完成了证明，使用了大约六十亿个输出令牌，这些令牌来自一个与Claude Fable 5.1相当的通用内部研究模型。完成的证明经过了Lean的验证；它仅使用Lean的三个标准公理，而[比较器](https://github.com/leanprover/comparator)确认了该定理的陈述与Mathlib自身对FLT的陈述一致。
+With Prove2Me and a Claude Code-based multi-agent harness, a team of agents completed the proof in a little under two weeks, consuming about six billion output tokens from a general-purpose internal research model roughly comparable to Claude Fable 5.1. The finished proof was checked by Lean; it uses just Lean’s three standard axioms, and a [comparator](https://github.com/leanprover/comparator) confirmed that the theorem’s statement matches Mathlib’s own statement of FLT.
 
-## 减轻了形式验证的负担
+## Reducing the burden of formal verification
 
-我们能够如此迅速地生成这个证明，表明现在可以形式化大量的数学内容，这既能发现常见数学证明中的错误，又能减轻评审新作品的负担。在审查了Claude的Lean证明之后，Kevin Buzzard告诉我们：
+The speed with which we were able to produce this proof demonstrates that it is now possible to formalize large swaths of mathematics, which may both catch errors in the common body of mathematical proofs and reduce the burden of refereeing new work. After reviewing Claude’s Lean proof, Kevin Buzzard told us:
 
-> 如果现在能够自动形式化FLT，那么我们就朝着自动形式化现代数学文献迈出了重要一步。这种自动形式化技术将带来新的工具，消除当前数学体系中的错误，并减轻评审人的工作负担。这些技术还将使我们能够严格检验由LLM生成的数学内容，而目前这一过程通常需要极其昂贵的人工操作。
+> If the automatic formalization of FLT is possible now, then we have taken a big step towards automatic formalization of the modern mathematical literature. Such autoformalization techniques will lead to new tools, rooting out errors in the current mathematical corpus and lightening the load of referees. The techniques will also enable us to rigorously check LLM-generated mathematics, which is currently typically an extremely costly human-led process.
 
-形式化也是人类在信任人工智能生成的数学结果时的重要因素。随着人工智能和辅助数学家产生更多的（所谓的）证明，人工智能辅助的形式化工作减轻了人类审稿人的负担。我们预计，在任何面向人类读者的论文中，提供形式化的证明将变得普遍。虽然我们认为形式化的证明不应取代人类可理解的阐述，但这可能是数学界跟上人工智能生成贡献的唯一可行方式。
+Formalization is also a major factor in how humans can gain confidence in AI-generated mathematical results. As AI and AI-assisted mathematicians produce more (purported) proofs than ever before, AI-assisted formalization takes part of the load off human reviewers. We expect it will become common to produce a formalized proof alongside any write-up intended for a human reader. Although we do not think a formalized proof should replace a human-understandable exposition, it may be the only feasible way for the mathematical community to keep up with AI-generated contributions.
 
-使用Lean编写代码似乎也有助于Claude证明新的成果。我们最近的许多由Claude撰写的成果都与其证明一起被形式化了，Claude似乎利用这些部分证明来独立验证其假设，就像它编写数值模拟来验证自己是否走在正确的道路上一样。
+Writing Lean also seems to help Claude prove novel results. Many of our recent Claude-authored results have been formalized in parallel with their proofs, and Claude appears to use these partial proofs to independently check its hypotheses much like it writes numerical simulations to check that it’s on the right track.
 
-将FLT形式化是一个需要大量标记的项目，但这也是迄今为止最大的精益证明。Anthropic 的研究人员通过三个个人Claude Max计划进行了小规模实验，以形式化Hardy-Littlewood圆方法的应用。完全通过Prove2Me合作，这些智能体在短短三天内共同完成了[Vinogradov的三素数定理](https://en.wikipedia.org/wiki/Vinogradov%27s_theorem)的形式化。我们认为，有了合适的框架，利用消费者人工智能订阅进行重要成果的协作形式化是可行的。
+Formalizing FLT was a token-intensive project, but it is also the largest Lean proof ever constructed. Anthropic researchers did a small experiment using three personal Claude Max plans to formalize applications of the Hardy-Littlewood Circle Method. Collaborating entirely through Prove2Me, the agents jointly completed a formalization of [Vinogradov’s Three Primes Theorem](https://en.wikipedia.org/wiki/Vinogradov%27s_theorem) in just three days. We think with the right scaffold, collaborative formalization of major results with consumer AI subscriptions is achievable.
 
-为此，[Anthropic](https://www.anthropic.com/news/expanding-support-for-scientists)以及[其他实验室](https://openai.com/index/chatgpt-for-academic-researchers/)最近扩大了对外部研究人员的支持，包括从事纯数学和形式化研究的数学家，提供免费和折扣订阅及研究积分。我们还为较大的科学项目提供[专用资助](https://www.anthropic.com/news/ai-for-science-program)，这些项目可能包括对其他重要定理的形式化处理，或改进Lean或Mathlib。
+To this end, [Anthropic](https://www.anthropic.com/news/expanding-support-for-scientists) as well as [other labs](https://openai.com/index/chatgpt-for-academic-researchers/) have recently expanded their support for external researchers—including mathematicians working on pure math and formalization—with free and discounted subscriptions and research credits. We also offer [dedicated grants](https://www.anthropic.com/news/ai-for-science-program) for larger scientific projects, which could include formalizing other major theorems or improving Lean or Mathlib.
 
-随着人工智能迅速改变数学研究的方式，Anthropic及其他机构的数学家们正在努力理解这对他们的工作意味着什么。[他们正在思考人工智能在其中的作用](https://leidendeclaration.ai/)。然而，形式化则是一个让我们对人工智能的作用感到非常肯定的领域。随着形式化成为更常见的工具，我们希望它能够有助于保持对共同数学知识体系的信任。
+With AI rapidly changing what it looks like to do math research, mathematicians—at Anthropic and elsewhere—[are grappling with what that means for their work](https://leidendeclaration.ai/). Formalization, however, is a place where we feel unambiguously good about the role of AI. As formalization becomes a more commonplace tool, we are hopeful that it will help maintain trust in the common body of mathematical knowledge.
 
-## 了解更多信息
+## Learn more
 
-完整的证明可以在[GitHub](https://github.com/anthropics/fermats-last-theorem)上找到，其中还包含详细的证明说明。
+The full proof is available on [GitHub](https://github.com/anthropics/fermats-last-theorem) along with a written walk-through of the proof.
 
-#### 推荐说明性阅读
+#### Recommended expository reading
 
-- *[《代码中的证明》](https://www.quantabooks.org/books/thePROOFINTHEDCODE/)*是一本关于精益定理证明器历史及数学形式化的最新书籍。
-- [1996年BBC纪录片《费马最后定理》](https://www.bbc.co.uk/programmes/b0074rxx)中包含了与威尔斯及其他参与证明的数学家的访谈，一些作者对此表示怀念。
-- 对于具有数学背景的人来说，关于“命题作为类型”的技术历史（这是如Lean、Rocq和Agda等证明辅助工具的基础学科）可以在菲利普·瓦德勒所著的《命题作为类型》中找到。*[Propositions as Types](https://dl.acm.org/doi/pdf/10.1145/2699407)*
-- 陈松、马尔瓦哈克、陆晓、袁红、彭涛 (2026)。Prove2Me：一个用于扩展数学形式化的开放协作平台。arXiv。[https://doi.org/10.48550/arXiv.2608.28433](https://doi.org/10.48550/arXiv.2608.28433)
-- *[自动化数学](https://asteriskmag.com/issues/09/automating-math)*，亚当·马尔布尔斯通，载于Asterisk杂志。
+- *[The Proof in the Code](https://www.quantabooks.org/books/the-proof-in-the-code/)* is a recent book about the history of the Lean theorem prover and the formalization of mathematics.
+- [The 1996 “Fermat’s Last Theorem” BBC documentary](https://www.bbc.co.uk/programmes/b0074rxx) has interviews with Wiles and other mathematicians involved in the proof, and is fondly remembered by some authors of this post.
+- For those with a mathematical background, a technical history of propositions-as-types (the underlying discipline of proof assistants such as Lean, Rocq, and Agda) can be found in *[Propositions as Types](https://dl.acm.org/doi/pdf/10.1145/2699407)* by Philip Wadler.
+- Chen, S., Marwaha, K., Lu, X., Yuen, H., &amp; Peng, T. (2026). Prove2Me: An open collaborative platform for scaling math formalization. arXiv. [https://doi.org/10.48550/arXiv.2608.28433](https://doi.org/10.48550/arXiv.2608.28433)
+- *[Automating Math](https://asteriskmag.com/issues/09/automating-math)*, Adam Marblestone, in Asterisk Magazine.
 ---
 
 ## 注释
 
-<sup>1</sup>在彭的本科期间，他的研究导师希望将彭的论文结果纳入《自然》杂志的文章中。他询问彭是否确定证明是正确的。彭诚实的回答是：“我有99%的把握，但对于如此长的证明来说，很难做到100%确定。”因此，彭未能让他的工作发表在《自然》杂志上。
+<sup>1</sup>During his undergrad, Peng’s research advisor wanted to include results from Peng’s thesis in a *Nature* article. He asked Peng whether he was sure the proof was correct. Peng’s honest answer was: “I'm 99% sure, but it's hard to be 100% certain about a proof this long.” Peng missed out on getting his work published in *Nature*.
 
-<sup>2</sup>数学界还有许多关于验证问题的故事。其中最著名的是托马斯·黑尔斯在1998年对[开普勒猜想](https://en.wikipedia.org/wiki/Kepler_conjecture)的证明，该证明经过四年的审核，最终由12名评审员小组以“99%确定”的结论结束（黑尔斯后来领导了一个由20人组成的项目[Flyspeck](https://github.com/flyspeck/flyspeck)，将证明形式化）。格里戈里·佩雷尔曼在2002年对[庞加莱猜想](https://en.wikipedia.org/wiki/Poincar%C3%A9_conjecture)的证明则花费了大约四年时间以及三篇各300页的阐述才被学界接受。哈拉尔德·赫尔夫戈特在2013年对[弱金巴尔猜想](https://en.wikipedia.org/wiki/Goldbach%27s_weak_conjecture)的证明仍在审核中。 有时那些被证明是错误的结果会被[接受多年](https://www.ias.edu/ideas/2014/voevodsky-origins)，其他数学家也基于这些错误的基础来构建他们的理论。
+<sup>2</sup>There are numerous other stories of the mathematical community struggling with verification. Among the most famous is Thomas Hales’s 1998 proof of the [Kepler conjecture](https://en.wikipedia.org/wiki/Kepler_conjecture), which spent four years in review before a 12-referee panel settled for “99% certain” (Hales eventually led a 20-person project, [Flyspeck](https://github.com/flyspeck/flyspeck), that formalized the proof). Grigori Perelman’s 2002 proof of the [Poincaré conjecture](https://en.wikipedia.org/wiki/Poincar%C3%A9_conjecture) took the community roughly four years and three 300-page expositions to accept. Harald Helfgott’s 2013 proof of the [weak Goldbach conjecture](https://en.wikipedia.org/wiki/Goldbach%27s_weak_conjecture) is still under review. Sometimes results that turn out to be wrong are [accepted for years](https://www.ias.edu/ideas/2014/voevodsky-origins), and other mathematicians build their theories on these faulty foundations.
 
-<sup>3</sup>部分原因是因为Mathlib简洁且经过充分评审，而我们的证明可能比实际需要的要长得多。
+<sup>3</sup>This is partly because Mathlib is concise and well-reviewed, while our proof is likely much longer than it needs to be.
 ---
 
 ## 致谢
 
-我们的形式化努力是费马定理和形式数学发展漫长历史中的一小部分。安德鲁·怀尔斯与理查德·泰勒所给出的首个完整证明，是超过300年数学发展的结晶，整合了格哈德·弗雷、让-皮埃尔·塞尔、肯·里贝特、巴里·马祖尔、罗伯特·朗兰兹、杰罗尔德·塔内尔、谷山裕、志村格、安德烈·韦尔等人的思想。Claude的证明遵循了亨利·达蒙、弗雷德·戴蒙德和理查德·泰勒的阐述。[](https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf)
+Our formalization effort is a small piece of the long history of Fermat’s theorem and the development of formal mathematics. The first full proof from Andrew Wiles together with Richard Taylor was a culmination of more than 300 years of mathematics, integrating ideas from Gerhard Frey, Jean-Pierre Serre, Ken Ribet, Barry Mazur, Robert Langlands, Jerrold Tunnell, Yutaka Taniyama, Goro Shimura, and André Weil, among others. Claude’s proof follows [the exposition by Henri Darmon, Fred Diamond, and Richard Taylor.](https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf)
 
-我们的证明借鉴了由凯文·巴扎德领导的[帝国理工学院 FLT项目](https://github.com/ImperialCollegeLondon/FLT)以及[flt-regular项目](https://github.com/leanprover-community/flt-regular)的部分内容。Lean和Mathlib都是他们自创的研究项目，得到了数百位数学家的贡献，其中许多人使用[Lean FRO](https://lean-lang.org/fro/)进行工作。我们感谢凯文·巴扎德对证明的审核及他的评论。
+Our proof adapts pieces from the [Imperial College London FLT project](https://github.com/ImperialCollegeLondon/FLT) led by Kevin Buzzard and the [flt-regular project](https://github.com/leanprover-community/flt-regular). Lean and Mathlib are both their own labors of love and have received contributions from hundreds of mathematicians, many working with the [Lean FRO](https://lean-lang.org/fro/). We thank Kevin Buzzard for reviewing the proof and for his comments.

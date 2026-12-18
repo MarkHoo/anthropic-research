@@ -1,5 +1,5 @@
 ---
-title: "加拿大如何使用Claude：来自人类经济指数的最新数据"
+title: "How Canada uses Claude: Findings from the Anthropic Economic Index"
 lang: zh
 source: "https://www.anthropic.com/research/how-canada-uses-claude"
 published: 2026-07-14
@@ -8,159 +8,162 @@ categories: ["economics"]
 tags: ["Economic Index", "How people use AI", "Global expansion", "Labor market", "Economic growth"]
 ---
 
-# 加拿大如何使用Claude：来自人类经济指数的最新数据
+# How Canada uses Claude: Findings from the Anthropic Economic Index
 
 > 发布时间：2026-07-14 ｜ 分类：经济学
 
 > 原文：[https://www.anthropic.com/research/how-canada-uses-claude](https://www.anthropic.com/research/how-canada-uses-claude)
 
-*法语版本即将推出。*
+*Le français suit.*
 
-### 主要发现
+### Key findings
 
-- 根据最新发布的人类经济指数，加拿大处于Claude采用的最前沿。加拿大占全球Claude.ai流量的2.6%，按总量计算排名第八。人均使用量远高于其人口规模所预期的水平。
-- 加拿大的高采用率通常与其高收入经济状况相符，但在同组国家中仍然表现突出。在那些合计占所有使用量一半以上的十个国家中，加拿大人均使用率仅次于美国。
-- 在加拿大境内，收养现象呈现区域性分布。安大略省占相关讨论的43.9%。与魁北克省、不列颠哥伦比亚省和阿尔伯塔省一起，这四大省份约占全国使用率的94%。按人均计算，不列颠哥伦比亚省的采用率是预期人口数的1.4倍，安大略省为1.1倍；其他省份的采用率均低于这一水平，纽芬兰与拉布拉多省的采用率为0.2倍。
-- 与全球性的跨国家模式不同，各省人均收入似乎无法解释这种差异。相反，产业结构更为重要：拥有强大的专业、科学和技术服务行业的省份使用 Claude 的频率最高。这与其他证据一致，即与劳动力结构相匹配的模型能力决定了高收入国家内的整体采用水平。
-- 加拿大的使用模式与采用率基本不相关：在每个省份中，工作用途占对话的34-40%，课程作业占13-18%，个人使用占44-51%。
-- 我们发现有证据表明，特定的使用场景与当地经济特征相吻合。翻译请求反映了各省公共行政就业比例的情况，这可能反映了加拿大在联邦服务与通信领域实行官方双语政策：新不伦瑞克省、新斯科舍省和魁北克省的公共行政就业比例最高，且用于翻译的对话比例也最大。
-- 与英语世界其他国家相比，文件翻译是加拿大最独特的使用场景。更普遍地说，加拿大的使用方式倾向于学术和早期职业阶段：学术课程、编程协助和简历撰写非常常见，而专业沟通和日常个人事务则较少见。
+- Based on the latest release of the Anthropic Economic Index, Canada is at the forefront of Claude adoption. Canada represents 2.6% of global Claude.ai traffic and ranks 8th overall by total volume. Usage per capita is more than four times higher than would be expected given the size of its population.
+- Canada’s high adoption rate is generally consistent with its high-income economy, but still stands out within its peer group. Among the top ten countries that collectively represent more than half of all usage, Canada is second only to the United States in usage per capita.
+- Within Canada, adoption is regionally concentrated. Ontario accounts for 43.9% of conversations. Together with Quebec, British Columbia, and Alberta, the four largest provinces account for roughly 94% of national usage. Per capita, British Columbia leads at 1.4x more than expected based on population, followed by Ontario at 1.1x; every other province has below-parity rates of adoption, with Newfoundland and Labrador at 0.2x.
+- In contrast to global, cross-country patterns, provincial income per capita does not appear to explain the gap. Instead, industrial composition appears more important: provinces with large professional, scientific, and technical services sectors use Claude the most. This aligns with other evidence that model capabilities matched to workforce composition determine overall adoption levels within high-income countries.
+- Usage patterns in Canada are largely uncorrelated with adoption rates: Work accounts for 34–40% of conversations in every province, coursework for 13–18%, and personal use for 44–51%.
+- We find evidence that specific use cases coincide with local economic characteristics. Translation requests track public administration employment shares across provinces, likely reflecting Canada's policy of official bilingualism in federal services and communications: New Brunswick, Nova Scotia, and Quebec have both the highest rates of public administration employment and the largest shares of conversations devoted to translation.
+- Document translation is also the most distinctive Canadian use case relative to Anglosphere peers. More generally, Canadian usage tilts toward academic and early-career usage: academic coursework, coding assistance, and resume drafting are all overrepresented, while professional communication and everyday personal tasks are underrepresented.
 
-## 加拿大处于Claude系统的采用前沿
+## Canada is at the forefront of Claude adoption
 
-在加拿大，Claude的采用率很高。根据2026年2月Claude.ai对话样本的数据，全球流量中有2.6%来自加拿大。考虑到人口因素，其Anthropic AI使用指数（AUI）为4.4，这意味着人均使用量比基于劳动年龄人口预期的高出四倍多。在整体Claude使用量最高的十大国家中，加拿大的AUI排名第二，仅次于美国（图1）。
+Adoption of Claude is high in Canada. Based on a sample of Claude.ai conversations in February 2026, 2.6% of global traffic is in Canada. Adjusting for population, its Anthropic AI Usage Index (AUI) is 4.4, which implies that usage per capita is more than four times higher than would be expected based on its working-age population. Among the top ten countries that lead in terms of overall Claude usage volume, Canada has the second-highest AUI, just behind the United States (Figure 1).
 
-![**全球 Claude.ai 使用情况中前十个国家的使用份额及人均使用率 **图表展示了每个国家所使用的份额（左侧面板）以及基于2026年2月从 Claude.ai 中抽样的100万次对话得出的Anthropic AI使用指数（右侧面板）。加拿大以蓝色突出显示。Anthropic AI使用指数（AUI）用于衡量在某个国家，Claude的使用量是否相对于其劳动年龄人口过高或过低。加拿大占全球 Claude.ai 消费者使用的2.6%，在全球排名第八，按AUI指标则排名第二。数据来源：Anthropic经济指数，2026年2月；世界银行。](../../media/3665774e8338.webp)
+![**Usage share and per capita adoption among top ten countries by global Claude.ai use **Bars show each country’s share (left panel) and the Anthropic AI Usage Index (right panel) based on 1M conversations sampled from Claude.ai in February 2026. Canada highlighted in blue. The Anthropic AI Usage Index (AUI) measures whether Claude usage is over- or under-represented in a country relative to its working age population. Canada accounts for 2.6% of global Claude.ai consumer use, ranking eighth globally, and second by AUI. Sources: Anthropic Economic Index, February 2026; World Bank.](../../media/3665774e8338.webp)
 
-*Figure 1：**全球 Claude.ai 使用情况中前十个国家的使用份额及人均使用率
-**图表展示了每个国家所使用的份额（左侧面板）以及基于2026年2月从 Claude.ai 中抽样的100万次对话得出的Anthropic AI使用指数（右侧面板）。加拿大以蓝色突出显示。Anthropic AI使用指数（AUI）用于衡量在某个国家，Claude的使用量是否相对于其劳动年龄人口过高或过低。加拿大占全球 Claude.ai 消费者使用的2.6%，在全球排名第八，按AUI指标则排名第二。数据来源：Anthropic经济指数，2026年2月；世界银行。*
+*Figure 1：**Usage share and per capita adoption among top ten countries by global Claude.ai use
+**Bars show each country’s share (left panel) and the Anthropic AI Usage Index (right panel) based on 1M conversations sampled from Claude.ai in February 2026. Canada highlighted in blue. The Anthropic AI Usage Index (AUI) measures whether Claude usage is over- or under-represented in a country relative to its working age population. Canada accounts for 2.6% of global Claude.ai consumer use, ranking eighth globally, and second by AUI. Sources: Anthropic Economic Index, February 2026; World Bank.*
 
-部分原因在于加拿大是一个高收入国家。根据国际货币基金组织的定义，在发达经济体中，人均使用量与工作年龄人口的人均GDP之间存在明显的关联。但加拿大的采用程度超出了基于其收入所预期的水平（图2）。从这个意义上说，与同类国家相比，加拿大在人工智能采用曲线上处于更先进的阶段，这可能反映了其高教育水平的劳动力以及靠近美国技术前沿的地理位置。
+In part, this reflects the fact that Canada is a high-income country. Among advanced economies, as defined by the IMF, there is a clear link between usage per capita and GDP per working-age capita. But Canada’s adoption exceeds what would be expected based on its income (Figure 2). In this sense, Canada appears further along on its AI adoption curve as compared to peer countries, perhaps reflecting its highly educated workforce and proximity to the US technology frontier.
 
-![**Anthropic人工智能使用指数（AUI）与工作年龄人口人均GDP**该图表展示了样本中至少有200次对话的IMF发达经济体中，每个国家的AUI与工作年龄人口人均GDP之间的双变量关系。虚线表示最佳拟合线。加拿大以蓝色标出。来源：Anthropic经济指数，2026年2月；国际货币基金组织；世界银行。](../../media/d0fb275b1efb.webp)
+![**Anthropic AI Usage Index (AUI) and GDP per working-age capita **This plot shows the bivariate relationship between each country’s AUI and GDP per working-age person among IMF advanced economies with at least 200 conversations in our sample. The dashed line shows the line of best fit. Canada highlighted in blue. Sources: Anthropic Economic Index, February 2026; IMF; World Bank.](../../media/d0fb275b1efb.webp)
 
-*Figure 2：**Anthropic人工智能使用指数（AUI）与工作年龄人口人均GDP**该图表展示了样本中至少有200次对话的IMF发达经济体中，每个国家的AUI与工作年龄人口人均GDP之间的双变量关系。虚线表示最佳拟合线。加拿大以蓝色标出。来源：Anthropic经济指数，2026年2月；国际货币基金组织；世界银行。*
+*Figure 2：**Anthropic AI Usage Index (AUI) and GDP per working-age capita
+**This plot shows the bivariate relationship between each country’s AUI and GDP per working-age person among IMF advanced economies with at least 200 conversations in our sample. The dashed line shows the line of best fit. Canada highlighted in blue. Sources: Anthropic Economic Index, February 2026; IMF; World Bank.*
 
-## 在加拿大境内，人工智能的采用情况较为集中，且与劳动力构成相关。
+## Within Canada, adoption is concentrated and tracks workforce composition
 
-正如全球对Claude的采用主要集中在少数几个国家一样，在加拿大各省份的使用情况也分布不均。安大略省占对话的43.9%。加拿大其他50%的使用量来自魁北克省（20.8%）、不列颠哥伦比亚省（18.9%）和阿尔伯塔省（10.2%）。按人口数量调整后，排序发生变化：不列颠哥伦比亚省的Claude使用量是基于其劳动年龄人口预期值的1.4倍，其次是安大略省（1.1倍）。其余省份的采用率低于平均水平。纽芬兰与拉布拉多省的AUI为0.2。
+Just as global adoption of Claude is disproportionately concentrated among a small number of countries, usage within Canada is unevenly distributed across provinces. Ontario accounts for 43.9% of conversations. Another 50% of usage within Canada comes from Quebec (20.8%), British Columbia (18.9%), and Alberta (10.2%). Adjusting for population, the ordering shifts: British Columbia has 1.4x more Claude usage than expected based on its working age population, followed by Ontario (1.1x). The remaining provinces have below-parity rates of adoption. The province of Newfoundland and Labrador has an AUI of 0.2.
 
-![**加拿大各省份和地区对Claude.ai的使用比例 **左侧面板：每个省份在加拿大Claude.ai对话中的使用比例。右侧面板：各省份的AUI值，其中1.0表示使用比例与该省份劳动年龄人口数量成正比。非省份地区的数据未达到报告标准。来源：Anthropic经济指数，2026年2月；加拿大统计局。](../../media/f83f2dc59c91.webp)
+![**Share of Canada’s Claude.ai use by province and territory **Left panel: each province's share of Canadian Claude.ai conversations. Right panel: AUI by province, where 1.0 indicates usage proportional to the province's working-age population. Territories are below the reporting threshold. Sources: Anthropic Economic Index, February 2026; Statistics Canada.](../../media/f83f2dc59c91.webp)
 
-*Figure 3：**加拿大各省份和地区对Claude.ai的使用比例
-**左侧面板：每个省份在加拿大Claude.ai对话中的使用比例。右侧面板：各省份的AUI值，其中1.0表示使用比例与该省份劳动年龄人口数量成正比。非省份地区的数据未达到报告标准。来源：Anthropic经济指数，2026年2月；加拿大统计局。*
+*Figure 3：**Share of Canada’s Claude.ai use by province and territory
+**Left panel: each province's share of Canadian Claude.ai conversations. Right panel: AUI by province, where 1.0 indicates usage proportional to the province's working-age population. Territories are below the reporting threshold. Sources: Anthropic Economic Index, February 2026; Statistics Canada.*
 
-是什么导致了地区间的采用模式？我们在图4中探讨了这个问题。与全球收入与使用率之间的关系不同，我们发现各省份的人均使用率与收入基本不相关。相反，我们发现地区经济的产业构成是影响使用强度的关键因素：那些专业、科学和技术服务部门较大的地区——以就业比例衡量——人均使用率系统性地更高。
+What explains the pattern of regional adoption? We explore this question in Figure 4. In contrast to the global relationship between income and usage, we find that provincial usage per capita is mostly uncorrelated with income. Instead, we find that the industrial composition of regional economies is a key determinant of usage intensity: regions with larger professional, scientific, and technical service sectors—as measured by the share of employment—have systematically higher usage per capita.
 
-显然，劳动力构成——而非收入本身——是加拿大内部采用模式的关键决定因素。这一证据与我们关于美国境内采用扩散的[先前研究](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report)一致。看来，高收入国家的人工智能采用主要受模型能力与当地经济结构匹配程度的影响。
+Evidently, workforce composition—rather than income per se—is a key determinant of within-Canada patterns of adoption. This evidence is consistent with our [earlier findings](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report) concerning adoption diffusion within the United States. It appears that AI adoption in high-income countries is primarily shaped by how well matched model capabilities are to the structure of the local economy.
 
-![**Anthropic AI使用指数（AUI）与省经济特征**图表将各省的AUI与省特征进行对比：工作年龄人口人均GDP（左）以及专业、科学和技术服务的就业比例（右）。来源：Anthropic经济指数，2026年2月；加拿大统计局。](../../media/8223304b6fe3.webp)
+![**Anthropic AI Usage Index (AUI) and provincial economic characteristics  **Panels plot provincial AUI against provincial characteristics: GDP per working-age person (left) and the employment share of professional, scientific and technical services (right). Sources: Anthropic Economic Index, February 2026; Statistics Canada.](../../media/8223304b6fe3.webp)
 
-*Figure 4：**Anthropic AI使用指数（AUI）与省经济特征**图表将各省的AUI与省特征进行对比：工作年龄人口人均GDP（左）以及专业、科学和技术服务的就业比例（右）。来源：Anthropic经济指数，2026年2月；加拿大统计局。*
+*Figure 4：**Anthropic AI Usage Index (AUI) and provincial economic characteristics 
+**Panels plot provincial AUI against provincial characteristics: GDP per working-age person (left) and the employment share of professional, scientific and technical services (right). Sources: Anthropic Economic Index, February 2026; Statistics Canada.*
 
-## 了解Claude在加拿大的独特应用方式
+## Understanding the distinctive uses of Claude within Canada
 
-尽管在Claude的使用率方面存在较大的地区差异，但加拿大各地的人们使用Claude的方式大致相似。每个省份中，个人使用——查找健康信息、研究产品、获取食谱或家庭维修帮助——占对话的44%到51%。与工作相关的使用，即使用Claude来排查软件问题、撰写工作邮件和开发商业应用，则占约34%到40%。剩下的则是使用Claude协助课程作业相关任务（图5）。
+Despite the large regional variation in *rates* of Claude usage, people across Canada tend to use Claude in broadly similar ways. In every province, personal use—looking up health information, researching products, getting help with recipes or home repairs—accounts for 44% to 51% of conversations. Work-related use, where Claude is used to troubleshoot software, draft work emails, and build business applications, accounts for around 34% to 40%. What remains is using Claude to assist with coursework-related tasks (Figure 5).
 
-![**加拿大各省份的使用场景比例** 按各省AUI顺序排列，属于工作、课程作业或个人用途的对话比例。来源：Anthropic经济指数，2026年2月。](../../media/58a6a4f3cf19.webp)
+![**Use-case mix across Canadian provinces**  Share of each province's conversations classified as work, coursework, or personal, ordered by the provincial AUI (in parentheses). Source: Anthropic Economic Index, February 2026.](../../media/58a6a4f3cf19.webp)
 
-*Figure 5：**加拿大各省份的使用场景比例**
-按各省AUI顺序排列，属于工作、课程作业或个人用途的对话比例。来源：Anthropic经济指数，2026年2月。*
+*Figure 5：**Use-case mix across Canadian provinces** 
+Share of each province's conversations classified as work, coursework, or personal, ordered by the provincial AUI (in parentheses). Source: Anthropic Economic Index, February 2026.*
 
-虽然不同省份的广泛使用模式保持一致，但我们发现某些特定使用场景往往与当地经济特征相吻合。例如，我们发现在公共行政就业比例较高的地区，使用Claude进行翻译和编辑工作的比例更高——这可能反映了加拿大在公共部门对官方双语制的重视，从而在政府就业集中的地方产生了对英法翻译的需求。实际上，新不伦瑞克省、新斯科舍省和魁北克省的公共行政就业率最高，与翻译协助相关的对话比例也最大。
+While broad usage patterns are consistent across provinces, we nevertheless find evidence that particular use cases tend to coincide with local economic characteristics. For example, we find that use of Claude for translation and editing requests is systematically higher in parts of the country with a larger share of public administration employment—perhaps reflecting Canada’s commitment to official bilingualism in the public sector, which generates demand for English–French translation wherever government employment is concentrated. Indeed, New Brunswick, Nova Scotia, and Quebec each have the highest rates of public administration employment and the largest share of conversations related to translation assistance.
 
-![**各省与公共行政就业的翻译使用情况**左图：公共行政就业占各省总就业的比例。右图：超过报告门槛的七个省份中，翻译和编辑请求占该省对话的比例。来源：Anthropic经济指数，2026年2月；加拿大统计局。](../../media/e30c54fe6113.webp)
+![**Translation use by province and public administration employment **Left panel: public administration employment as a share of total provincial employment. Right panel: translation and editing requests as a share of provincial conversations, for the seven provinces above the reporting threshold. Sources: Anthropic Economic Index, February 2026; Statistics Canada.](../../media/e30c54fe6113.webp)
 
-*Figure 6：**各省与公共行政就业的翻译使用情况**左图：公共行政就业占各省总就业的比例。右图：超过报告门槛的七个省份中，翻译和编辑请求占该省对话的比例。来源：Anthropic经济指数，2026年2月；加拿大统计局。*
+*Figure 6：**Translation use by province and public administration employment
+**Left panel: public administration employment as a share of total provincial employment. Right panel: translation and editing requests as a share of provincial conversations, for the seven provinces above the reporting threshold. Sources: Anthropic Economic Index, February 2026; Statistics Canada.*
 
-实际上，与同样使用Claude数量较多的英语圈国家——澳大利亚、英国和美国相比，文件翻译在加拿大是一种非常独特的应用场景（图7）。总体而言，我们发现加拿大的使用倾向更多地集中在教育和劳动力市场方面：学术课程（数学和STEM领域）、编程帮助以及简历撰写是相对于其他国家而言最为常见的类别。而加拿大低于平均水平的领域则更多涉及专业沟通——工作邮件、营销内容、法律协助——以及日常个人事务，如烹饪、家庭维护和健康问题相关的服务。
+In fact, document translation usage is the most distinctive use case in Canada as a whole as compared to peer Anglosphere countries that likewise have high volume of Claude usage—Australia, UK, and the US (Figure 7). More generally, we find that Canadian usage tilts toward education and labor-market entry: academic coursework (mathematics and STEM), coding assistance, and resume drafting are among the most overrepresented categories relative to peer countries. The categories where Canada runs below lean toward professional communication—workplace email, marketing content, legal assistance—and everyday personal tasks to assist with cooking, home maintenance, and health questions.
 
-![**加拿大与英语圈其他国家（澳大利亚、英国和美国）中独特的Claude应用场景 **该数据展示了加拿大对话比例与澳大利亚、英国和美国平均水平的净差异，这些国家代表了至少占加拿大对话1%的各类对话类型（6种最具加拿大特色的对话和6种在同类国家中最具特色的对话）。数据来源：Anthropic经济指数，2026年2月。](../../media/102e79916497.webp)
+![**Distinctive Claude use cases in Canada versus Anglosphere peers (Australia, the UK, and the US) **This figure shows the net difference in the percent of conversations in Canada versus the average across Australia, the UK, and the US for various conversation groupings representing at least 1% of Canadian conversations (6 most distinctively Canadian and 6 most distinctive across peer countries). Sources: Anthropic Economic Index, February 2026.](../../media/102e79916497.webp)
 
-*Figure 7：**加拿大与英语圈其他国家（澳大利亚、英国和美国）中独特的Claude应用场景
-**该数据展示了加拿大对话比例与澳大利亚、英国和美国平均水平的净差异，这些国家代表了至少占加拿大对话1%的各类对话类型（6种最具加拿大特色的对话和6种在同类国家中最具特色的对话）。数据来源：Anthropic经济指数，2026年2月。*
+*Figure 7：**Distinctive Claude use cases in Canada versus Anglosphere peers (Australia, the UK, and the US)
+**This figure shows the net difference in the percent of conversations in Canada versus the average across Australia, the UK, and the US for various conversation groupings representing at least 1% of Canadian conversations (6 most distinctively Canadian and 6 most distinctive across peer countries). Sources: Anthropic Economic Index, February 2026.*
 
-## 结论
+## Conclusion
 
-就整体使用量（占全球Claude.ai流量的2.6%）以及考虑人口规模后的数据而言，加拿大的Claude采用率在全球最高。如此高的采用率使我们能够更好地理解Claude的使用如何反映加拿大经济的结构及更广泛的经济状况。
+Canada has among the highest rates of Claude adoption around the world, both in terms of overall volume (2.6% of global Claude.ai traffic) and after adjusting for the size of its population. Such intensity of adoption allows us to better understand how Claude usage reflects the structure of the Canadian economy and broader economic conditions.
 
-在全国范围内，在专业、科学和技术服务工作者比例较高的省份，采用率最高。这与一种观点一致，即与当地经济结构相匹配的模型能力主要决定了整体采用率。这与全球范围内的采用模式形成对比，后者似乎与人均收入更为密切地相关。
+Across the country, adoption is greatest in provinces with a higher share of professional, scientific, and technical services workers. This is consistent with the view that model capabilities well-matched to the composition of the local economy primarily drive overall adoption rates. This stands in contrast to patterns of adoption globally, which appear more tightly linked to income per capita.
 
-特定的使用场景也反映了加拿大经济的结构。在公共行政就业较多的省份，翻译更为常见，这与加拿大大部分公共部门对官方语言的要求一致——而文件翻译是与英语圈同行相比，Claude在加拿大最独特的应用方式。更广泛地说，在加拿大，Claude的应用倾向于教育和劳动力市场进入，与澳大利亚、英国和美国相比，学术课程、编程帮助和简历撰写都占有较高的比例。
+Particular use cases also reflect the structure of the Canadian economy. Translation is more common in provinces with more public administration employment, consistent with the official-languages requirements that apply across much of Canada's public sector—and document translation is the single most distinctive Canadian use of Claude relative to its Anglosphere peers. More broadly, Canadian usage tilts toward education and labor-market entry, with academic coursework, coding assistance, and resume drafting all overrepresented relative to Australia, the United Kingdom, and the United States.
 
-## Claude在加拿大的应用：人类经济指数中提出的观察结果
+## Utilisation de Claude au Canada : constatations présentées dans l’Anthropic Economic Index
 
-### 主要观察结果
+### Principales constatations
 
-- 最新版本的Anthropic经济指数显示，加拿大是人工智能应用最广泛的国家之一。加拿大占Claude.ai全球流量的2.6%，在总流量方面排名第八。其人均使用量比按人口规模计算预期的高出四倍以上。
-- 加拿大较高的采用率总体上与其高收入经济体的地位相符，但与其他可比国家相比仍有差异。在总共占据超过一半总使用量的前十个国家中，加拿大在人均使用量上仅次于美国，位居第二。
-- 在加拿大，使用率集中在某些地区。安大略省占所有对话的43.9%。四大主要省份（安大略省、魁北克省、不列颠哥伦比亚省和阿尔伯塔省）约占全国使用率的94%。按人口计算，不列颠哥伦比亚省的使用率最高，是预期水平的1.4倍；其次是安大略省，为1.1倍。其他所有省份的使用率都低于预期水平，甚至新不伦瑞克省的使用率仅为预期水平的0.2倍。
-- 与各国之间的全球趋势不同，各省份的人均收入似乎无法解释这种差异。实际上，经济结构似乎起着更重要的作用，因为那些专业、科学和技术服务占据主导地位的省份使用 Claude 最多，这与其他数据一致，这些数据表明人工智能模型的能力与劳动力构成之间的关系决定了高收入国家整体采用水平。
-- 在加拿大观察到的使用习惯几乎与采用率无关：所有省份中34%到40%的对话属于职业性质，13%到18%与学习相关，44%到51%则属于个人使用。
-- 似乎某些特定的使用方式与当地的经济特征相契合。翻译协助请求体现了公共部门在不同省份的重要性，也反映了加拿大在联邦政府服务与沟通中实行官方双语政策的情况；新不伦瑞克省、新斯科舍省和魁北克省的公共部门就业率最高，且翻译相关的对话比例也最大。
-- 文件翻译也是加拿大相对于英语世界其他国家最典型的使用方式。总体而言，在加拿大使用Claude主要用于学习和个人职业生涯初期阶段：学校作业、编程帮助和简历撰写非常常见，而专业沟通和个人日常事务则较少被使用。
+- La dernière édition de l’Anthropic Economic Index révèle que le Canada est l’un des pays qui ont le plus adopté l’intelligence artificielle (IA) Claude. Le Canada compte pour 2,6 % du trafic mondial de Claude.ai et se classe au 8<sup>e</sup> rang en termes de volume total. Son utilisation par habitant est plus de quatre fois supérieure à ce qui pourrait être attendu compte tenu de la taille de sa population.
+- Le taux d’adoption élevé observé au Canada correspond globalement à son statut d’économie à revenu élevé, mais il se démarque néanmoins de celui des autres pays comparables. Parmi les dix premiers pays qui, ensemble, représentent plus de la moitié de l’utilisation totale, le Canada se classe deuxième après les États-Unis en termes d’utilisation par habitant.
+- Au Canada, l’adoption est concentrée dans certaines régions. L’Ontario compte pour 43,9 % des conversations. Les quatre plus grandes provinces (Ontario, Québec, Colombie-Britannique et Alberta) représentent environ 94 % de l’utilisation nationale. Par habitant, la Colombie-Britannique arrive en tête avec un taux 1,4 fois supérieur à ce qui pourrait être attendu compte tenu de sa population, suivie de l’Ontario avec un taux de 1,1 fois supérieur. Toutes les autres provinces affichent des taux d’adoption inférieurs au taux attendu, jusqu’à Terre-Neuve-et-Labrador, qui se situe à 0,2 fois son taux attendu.
+- Contrairement aux tendances mondiales observées entre les pays, le revenu par habitant des provinces ne semble pas expliquer cet écart. En fait, la composition du tissu économique semble jouer un rôle plus important, puisque les provinces où les services professionnels, scientifiques et techniques occupent une place prépondérante sont celles qui utilisent le plus Claude, ce qui corrobore d’autres données suggérant que la relation entre les capacités des modèles d’IA et la composition de la main-d’œuvre détermine les niveaux globaux d’adoption dans les pays à revenu élevé.
+- Les habitudes d’utilisation observées au Canada ne sont presque pas corrélées aux taux d’adoption : 34 à 40 % des conversations dans l’ensemble des provinces sont d’ordre professionnel, 13 à 18 % concernent les études et 44 à 51 % relèvent de l’usage personnel.
+- Il apparaît que certains types d’utilisation particuliers coïncident avec des caractéristiques économiques locales. Les demandes d’aide en traduction sont révélatrices de l’importance de la fonction publique dans les différentes provinces, et reflètent sans doute la politique canadienne de bilinguisme officiel dans les services et les communications du gouvernement fédéral; le Nouveau-Brunswick, la Nouvelle-Écosse et le Québec affichent à la fois les taux les plus élevés d’emploi dans la fonction publique et les plus grandes proportions de conversations consacrées à la traduction.
+- Les traductions de documents constituent également le type d’utilisation le plus caractéristique du Canada par rapport aux autres pays de la sphère anglophone. De manière plus générale, l’utilisation de Claude au Canada tend à privilégier les contextes d’études et de début de carrière : les travaux scolaires, l’aide à la programmation et la rédaction de CV sont tous surreprésentés, tandis que les communications professionnelles et les tâches personnelles quotidiennes sont sous-représentées.
 
-### 加拿大是采用该政策的国家之一
+### Le Canada est l’un des pays qui adoptent le plus Claude
 
-Claude的采用率在加拿大很高。在2026年2月录制的Claude.ai对话样本中，全球流量有2.6%来自加拿大。考虑到人口数量，Anthropic 的AI使用指数（Anthropic AI Usage Index，简称AUI）在加拿大为4.4，这意味着人均使用量比基于劳动年龄人口预期的水平高出四倍多。在使用Claude最多的前十个国家中，加拿大拥有第二高的AUI值，仅次于美国（图1）。
+Le taux d’adoption de Claude est élevé au Canada. Dans un échantillon de conversations enregistrées sur Claude.ai en février 2026, 2,6 % du trafic mondial se situait au Canada. Si l’on tient compte de la population, l’indice d’utilisation de l’IA d’Anthropic (Anthropic AI Usage Index, ou AUI) est de 4,4 au Canada, ce qui signifie que l’utilisation par habitant est plus de quatre fois supérieure à ce qui pourrait être attendu compte tenu de la population en âge de travailler. Parmi les dix premiers pays qui utilisent le plus Claude, le Canada affiche le deuxième AUI le plus élevé, juste derrière les États-Unis (figure 1).
 
-![**使用率及每千人采用率：在最多使用Claude.ai的十个国家中** 柱状图显示了每个国家的使用比例（左图）以及Anthropic AI的使用指数（右图），这些数据基于2026年2月Claude.ai上的一百万次对话样本计算得出。加拿大以蓝色标注。Anthropic AI使用指数（AUI）反映了某个国家Claude的使用水平与其劳动年龄人口相比如何。加拿大在全球Claude.ai使用率中占2.6%，位居世界第八位，但在AUI指标上则位列第二。来源：Anthropic经济指数，2026年2月；世界银行。](../../media/7265af0e5e80.webp)
+![**Part d’utilisation et taux d’adoption par habitant dans les dix pays qui utilisent le plus Claude.ai** Les barres indiquent la part de chaque pays (graphique de gauche) et l’indice d’utilisation de l’IA d’Anthropic (graphique de droite), calculés à partir d’un échantillon d’un million de conversations sur Claude.ai en février 2026. Le Canada est mis en évidence en bleu. L’indice d’utilisation de l’IA d’Anthropic (AUI) indique si l’utilisation de Claude est élevée ou faible dans un pays par rapport à sa population en âge de travailler. Le Canada représente 2,6 % de l’utilisation mondiale de Claude.ai, ce qui le place au huitième rang mondial, mais au deuxième rang selon l’AUI. Sources : Anthropic Economic Index, février 2026; Banque mondiale.](../../media/7265af0e5e80.webp)
 
-*Figure 1 ：**使用率及每千人采用率：在最多使用Claude.ai的十个国家中**
-柱状图显示了每个国家的使用比例（左图）以及Anthropic AI的使用指数（右图），这些数据基于2026年2月Claude.ai上的一百万次对话样本计算得出。加拿大以蓝色标注。Anthropic AI使用指数（AUI）反映了某个国家Claude的使用水平与其劳动年龄人口相比如何。加拿大在全球Claude.ai使用率中占2.6%，位居世界第八位，但在AUI指标上则位列第二。来源：Anthropic经济指数，2026年2月；世界银行。*
+*Figure 1 ：**Part d’utilisation et taux d’adoption par habitant dans les dix pays qui utilisent le plus Claude.ai**
+Les barres indiquent la part de chaque pays (graphique de gauche) et l’indice d’utilisation de l’IA d’Anthropic (graphique de droite), calculés à partir d’un échantillon d’un million de conversations sur Claude.ai en février 2026. Le Canada est mis en évidence en bleu. L’indice d’utilisation de l’IA d’Anthropic (AUI) indique si l’utilisation de Claude est élevée ou faible dans un pays par rapport à sa population en âge de travailler. Le Canada représente 2,6 % de l’utilisation mondiale de Claude.ai, ce qui le place au huitième rang mondial, mais au deuxième rang selon l’AUI. Sources : Anthropic Economic Index, février 2026; Banque mondiale.*
 
-这一结果部分归因于加拿大是一个高收入国家。在发达国家经济中（根据国际货币基金组织的定义），人均使用量与有劳动年龄人口的GDP之间存在明显的关联。但加拿大的采用率却超出了基于收入所能预期的水平（图2）。实际上，加拿大在人工智能的采用方面似乎比其他可比国家更为领先，这或许是因为其高素质劳动力以及与美国先进技术的接近性。
+Ce résultat s’explique en partie par le fait que le Canada est un pays à revenu élevé. Au sein des économies avancées (selon la définition du FMI), il existe un lien évident entre l’utilisation par habitant et le PIB par personne en âge de travailler. Mais le taux d’adoption au Canada dépasse ce qui pourrait être attendu en fonction du revenu (figure 2). En fait, le Canada semble plus en avance dans son adoption de l’IA par rapport à d’autres pays comparables, ce qui s’explique peut-être par sa main-d’œuvre hautement qualifiée et sa proximité avec les technologies de pointe américaines.
 
-![**Anthropic 的人工智能使用指数（AUI）和有劳动年龄人口的人均GDP** 该图表展示了在发达经济体中，根据国际货币基金组织的定义，工作年龄人口每人的AUI与GDP之间的关系，我们的样本至少包含200次对话。点线表示最佳拟合直线。加拿大以蓝色标出。来源：人类经济指数，2026年2月；国际货币基金组织；世界银行。](../../media/fb331501c14c.webp)
+![**Indice d’utilisation de l’IA d’Anthropic (AUI) et PIB par habitant en âge de travailler** Ce graphique illustre la relation bivariée entre l’AUI et le PIB par habitant en âge de travailler au sein des pays à économie avancée (selon la définition du FMI) pour lesquels notre échantillon comporte au moins 200 conversations. La ligne pointillée représente la droite de meilleur ajustement. Le Canada est mis en évidence en bleu. Sources : Anthropic Economic Index, février 2026; FMI; Banque mondiale.](../../media/fb331501c14c.webp)
 
-*Figure 2 ：**Anthropic 的人工智能使用指数（AUI）和有劳动年龄人口的人均GDP** 该图表展示了在发达经济体中，根据国际货币基金组织的定义，工作年龄人口每人的AUI与GDP之间的关系，我们的样本至少包含200次对话。点线表示最佳拟合直线。加拿大以蓝色标出。来源：人类经济指数，2026年2月；国际货币基金组织；世界银行。*
+*Figure 2 ：**Indice d’utilisation de l’IA d’Anthropic (AUI) et PIB par habitant en âge de travailler** Ce graphique illustre la relation bivariée entre l’AUI et le PIB par habitant en âge de travailler au sein des pays à économie avancée (selon la définition du FMI) pour lesquels notre échantillon comporte au moins 200 conversations. La ligne pointillée représente la droite de meilleur ajustement. Le Canada est mis en évidence en bleu. Sources : Anthropic Economic Index, février 2026; FMI; Banque mondiale.*
 
-### 在加拿大境内，采用率集中在某些地区，与劳动力构成相符合。
+### À l’intérieur du Canada, l’adoption est concentrée et correspond à la composition de la main-d’œuvre
 
-与全球对Claude的采用情况不同，后者过度集中在少数几个国家，而在加拿大，其使用分布则在不同省份间不均。安大略省占所有对话的43.9%。其余50%的加拿大使用量来自魁北克省（20.8%）、不列颠哥伦比亚省（18.9%）和阿尔伯塔省（10.2%）。如果考虑人口数量，排名会发生变化：不列颠哥伦比亚省的Claude使用量是劳动年龄人口预期值的1.4倍，其次是安大略省（1.1倍）。其他省份的采用率低于全国平均水平。最后一位的是纽芬兰与拉布拉多省，其AUI为0.2。
+À l’instar de l’adoption mondiale de Claude, qui se concentre de manière disproportionnée dans un petit nombre de pays, son utilisation au Canada est inégalement concentrée dans certaines provinces. L’Ontario compte pour 43,9 % des conversations. Pour le reste, 50 % de l’utilisation au Canada est attribuable au Québec (20,8 %), à la Colombie-Britannique (18,9 %) et à l’Alberta (10,2 %). Si l’on tient compte de la population, le classement change : la Colombie-Britannique compte 1,4 fois plus d’utilisations de Claude que ce qui pourrait être attendu selon la population en âge de travailler, suivie par l’Ontario (1,1 fois). Les autres provinces affichent des taux d’adoption inférieurs à la moyenne nationale. En dernière position, Terre-Neuve-et-Labrador affiche un AUI de 0,2.
 
-![**加拿大各省份和地区对Claude.ai的使用分布** 左图：加拿大各省份在Claude.ai对话中的占比。右图：按省份显示的AUI值，其中1.0表示与该省劳动年龄人口比例相对应的使用量。地区则位于纳入门槛以下。来源：Anthropic经济指数，2026年2月；加拿大统计局。](../../media/7156779d01d6.webp)
+![**Répartition de l’utilisation de Claude.ai au Canada entre les provinces et les territoires** À gauche : part de chaque province dans les conversations sur Claude.ai au Canada. À droite : AUI par province, où 1,0 correspond à une utilisation proportionnelle à la population en âge de travailler de la province. Les territoires se situent en dessous du seuil d’inclusion. Sources : Anthropic Economic Index, février 2026; Statistique Canada.](../../media/7156779d01d6.webp)
 
-*Figure 3 ：**加拿大各省份和地区对Claude.ai的使用分布**
-左图：加拿大各省份在Claude.ai对话中的占比。右图：按省份显示的AUI值，其中1.0表示与该省劳动年龄人口比例相对应的使用量。地区则位于纳入门槛以下。来源：Anthropic经济指数，2026年2月；加拿大统计局。*
+*Figure 3 ：**Répartition de l’utilisation de Claude.ai au Canada entre les provinces et les territoires**
+À gauche : part de chaque province dans les conversations sur Claude.ai au Canada. À droite : AUI par province, où 1,0 correspond à une utilisation proportionnelle à la population en âge de travailler de la province. Les territoires se situent en dessous du seuil d’inclusion. Sources : Anthropic Economic Index, février 2026; Statistique Canada.*
 
-是什么解释了这些地区采用率上的地理差异？这一点在图4中进行了探讨。与全球范围内收入与使用率之间的关系不同，各省份之间的人均使用率差异通常并不与收入相关。然而，区域经济中的工业结构似乎是决定使用强度的重要因素：那些职业、科学和技术服务在就业中占比较高的地区，人均使用率通常也更高。
+Qu’est-ce qui explique ces différences géographiques du taux d’adoption? Ce point est exploré dans la figure 4. Contrairement à la relation observée à l’échelle mondiale entre le revenu et l’utilisation, les différences de taux d’utilisation par habitant entre les provinces ne sont généralement pas corrélées au revenu. Par contre, la composition du tissu industriel des économies régionales semble être un facteur déterminant de l’intensité d’utilisation : les régions où les services professionnels, scientifiques et techniques occupent une part plus importante de l’emploi affichent systématiquement une utilisation par habitant plus élevée.
 
-显然，劳动力构成（而非收入）是加拿大采用趋势的关键因素。这一发现与我们之前关于美国采用率的研究结果[一致](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report)。看来，高收入国家对人工智能的采用主要取决于人工智能模型的能力与当地经济结构之间的匹配程度。
+Il apparaît clairement que la composition de la main-d’œuvre (plutôt que le revenu) constitue un facteur déterminant des tendances d’adoption au Canada. Cette constatation concorde avec nos [observations antérieures](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report) sur le taux d’adoption aux États-Unis. Il semble que l’adoption de l’IA dans les pays à revenu élevé dépende principalement de la concordance entre les capacités des modèles d’IA et la structure de l’économie locale.
 
-![**Anthropic AI使用指数（AUI）及地方经济特征** 图表比较了各省份的AUI与其经济特征：劳动年龄人口的人均GDP（左侧）以及职业、科学和技术服务在劳动力市场中的占比（右侧）。数据来源：Anthropic经济指数，2026年2月；加拿大统计局。](../../media/26729755fda6.webp)
+![**Indice d’utilisation de l’IA d’Anthropic (AUI) et caractéristiques des économies provinciales** Les graphiques comparent l’AUI des provinces à certaines caractéristiques de leur économie : le PIB par personne en âge de travailler (à gauche) et le pourcentage des services professionnels, scientifiques et techniques sur le marché du travail (à droite). Sources : Anthropic Economic Index, février 2026; Statistique Canada.](../../media/26729755fda6.webp)
 
-*Figure 4：**Anthropic AI使用指数（AUI）及地方经济特征**
-图表比较了各省份的AUI与其经济特征：劳动年龄人口的人均GDP（左侧）以及职业、科学和技术服务在劳动力市场中的占比（右侧）。数据来源：Anthropic经济指数，2026年2月；加拿大统计局。*
+*Figure 4：**Indice d’utilisation de l’IA d’Anthropic (AUI) et caractéristiques des économies provinciales**
+Les graphiques comparent l’AUI des provinces à certaines caractéristiques de leur économie : le PIB par personne en âge de travailler (à gauche) et le pourcentage des services professionnels, scientifiques et techniques sur le marché du travail (à droite). Sources : Anthropic Economic Index, février 2026; Statistique Canada.*
 
-### 对加拿大Claude使用的差异分析
+### Analyse des différences d’utilisation de Claude au Canada
 
-尽管在Claude的使用率上存在显著的地区差异，加拿大人通常将其用于大致相同的用途。在所有省份中，个人使用（如健康信息搜索、产品查找、食谱寻找或家庭DIY建议）占对话的44%至51%。专业使用（例如利用Claude修复软件问题、撰写电子邮件和开发企业应用程序）则约占对话的34%至40%。其余的Claude使用与学习相关任务有关（见图5）。
+Au-delà des importantes variations régionales dans les *taux* d’utilisation de Claude, les Canadiens ont tendance à l’utiliser pour des fins globalement similaires. Dans toutes les provinces, les utilisations personnelles (recherche d’informations sur la santé, recherche de produits, recherche de recettes ou de conseils pour des travaux de bricolage à la maison) représentent entre 44 % et 51 % des conversations. Les utilisations professionnelles (où Claude sert par exemple à dépanner des logiciels, à rédiger des courriels et à développer des applications d’entreprise) représentent environ 34 % à 40 % des conversations. Les utilisations restantes de Claude sont liées à des travaux scolaires (figure 5).
 
-![**加拿大各省的使用类型** 每个省份中与工作、学习和个人事务相关的对话比例；各省份按AUI省级分类排列（括号内为名称）。来源：Anthropic Economic Index，2026年2月。](../../media/f8af427c629e.webp)
+![**Types d’utilisation dans les provinces canadiennes** Pourcentage des conversations liées au travail, aux études et à des fins personnelles dans chaque province; les provinces sont classées par l’AUI provincial (entre parenthèses). Source : Anthropic Economic Index, février 2026.](../../media/f8af427c629e.webp)
 
-*Figure 5：**加拿大各省的使用类型**
-每个省份中与工作、学习和个人事务相关的对话比例；各省份按AUI省级分类排列（括号内为名称）。来源：Anthropic Economic Index，2026年2月。*
+*Figure 5：**Types d’utilisation dans les provinces canadiennes**
+Pourcentage des conversations liées au travail, aux études et à des fins personnelles dans chaque province; les provinces sont classées par l’AUI provincial (entre parenthèses). Source : Anthropic Economic Index, février 2026.*
 
-如果各种使用趋势在各省之间相似，我们仍发现使用类型往往与当地经济特征相符合。例如，在公共部门在就业市场中占主导地位的地区，用于翻译和校对Claude的使用率通常更高，这可能表明加拿大对公共部门官方双语政策的支持，从而在公务员岗位较多的地方产生了相对较大的英法翻译需求。实际上，新不伦瑞克省、新斯科舍省和魁北克省的公共部门就业率最高，且关于翻译协助的讨论比例也最大。
+Si les grandes tendances d’utilisation sont similaires d’une province à l’autre, nous constatons néanmoins que les types d’utilisation tendent à coïncider avec les caractéristiques de l’économie locale. Par exemple, l’utilisation de Claude à des fins de traduction et de révision est systématiquement plus élevée dans les régions du pays où la fonction publique est prépondérante dans le marché de l’emploi, ce qui témoigne peut-être de l’engagement du Canada en faveur du bilinguisme officiel dans la fonction publique, qui génère une demande relativement forte de traduction anglais-français là où les emplois de fonctionnaire sont nombreux. En fait, le Nouveau-Brunswick, la Nouvelle-Écosse et le Québec affichent à la fois les taux les plus élevés d’emploi dans la fonction publique et les plus grandes proportions de discussions visant l’aide à la traduction.
 
-![**各省份及公共部门规模下的翻译任务比例** 左图：各省份公共部门职位占总职位数的比例。右图：七个超过纳入门槛的省份中，翻译和校对协助请求占总对话量的比例。数据来源：Anthropic Economic Index，2026年2月；加拿大统计局。](../../media/c9eb63bdb4d9.webp)
+![**Proportion des tâches de traduction selon les provinces et la taille de la fonction publique** Diagramme de gauche : part des emplois dans la fonction publique par rapport au total des emplois dans chaque province. Diagramme de droite : part des demandes d’aide en traduction et révision par rapport à l’ensemble des conversations dans les sept provinces dépassant le seuil d’inclusion. Sources : Anthropic Economic Index, février 2026; Statistique Canada.](../../media/c9eb63bdb4d9.webp)
 
-*Figure 6：**各省份及公共部门规模下的翻译任务比例** 左图：各省份公共部门职位占总职位数的比例。右图：七个超过纳入门槛的省份中，翻译和校对协助请求占总对话量的比例。数据来源：Anthropic Economic Index，2026年2月；加拿大统计局。*
+*Figure 6：**Proportion des tâches de traduction selon les provinces et la taille de la fonction publique** Diagramme de gauche : part des emplois dans la fonction publique par rapport au total des emplois dans chaque province. Diagramme de droite : part des demandes d’aide en traduction et révision par rapport à l’ensemble des conversations dans les sept provinces dépassant le seuil d’inclusion. Sources : Anthropic Economic Index, février 2026; Statistique Canada.*
 
-![**加拿大与英语国家（澳大利亚、英国和美国）在Claude使用类型上的差异** 该图表展示了加拿大对话比例与澳大利亚、英国和美国在至少占加拿大对话1%的不同类型对话中的平均比例之间的净差异（这些类型对话代表了最具加拿大特色的6个主题和最具可比国家特色的6个主题）。来源：Anthropic Economic Index，2026年2月。](../../media/2eff2cca330e.webp)
+![**Types d’utilisation de Claude au Canada par rapport aux pays anglophones (Australie, Royaume-Uni et États-Unis)** Ce diagramme illustre la différence nette entre les pourcentages de conversations au Canada et les moyennes enregistrées en Australie, au Royaume-Uni et aux États-Unis pour différents types de conversations représentant au moins 1 % des conversations canadiennes (les 6 thèmes les plus typiquement canadiens et les 6 thèmes les plus caractéristiques des pays comparables). Source : Anthropic Economic Index, février 2026.](../../media/2eff2cca330e.webp)
 
-*Figure 7：**加拿大与英语国家（澳大利亚、英国和美国）在Claude使用类型上的差异** 该图表展示了加拿大对话比例与澳大利亚、英国和美国在至少占加拿大对话1%的不同类型对话中的平均比例之间的净差异（这些类型对话代表了最具加拿大特色的6个主题和最具可比国家特色的6个主题）。来源：Anthropic Economic Index，2026年2月。*
+*Figure 7：**Types d’utilisation de Claude au Canada par rapport aux pays anglophones (Australie, Royaume-Uni et États-Unis)** Ce diagramme illustre la différence nette entre les pourcentages de conversations au Canada et les moyennes enregistrées en Australie, au Royaume-Uni et aux États-Unis pour différents types de conversations représentant au moins 1 % des conversations canadiennes (les 6 thèmes les plus typiquement canadiens et les 6 thèmes les plus caractéristiques des pays comparables). Source : Anthropic Economic Index, février 2026.*
 
-实际上，在文件翻译方面的应用是加拿大与类似英语国家相比最大的差异，后者如澳大利亚、英国和美国则大量使用Claude（见图7）。总体而言，在加拿大，Claude主要被用于教育和就业市场机会：学校作业（数学和STIM课程）、编码协助以及简历撰写是相对于同类国家而言使用最频繁的应用领域。然而，在专业通信（职业邮件、营销内容、法律帮助）以及日常个人事务（烹饪、家居维护和健康建议）方面，加拿大的表现低于整体趋势。
+En fait, les utilisations pour la traduction de documents constituent la plus grande différence d’utilisation au Canada par rapport aux pays anglophones comparables qui utilisent beaucoup Claude, soit l’Australie, le Royaume-Uni et les États-Unis (figure 7). De manière plus générale, l’utilisation de Claude au Canada est principalement axée sur l’éducation et l’accès au marché du travail : les travaux scolaires (mathématiques et STIM), l’aide au codage et la rédaction de CV font partie des catégories d’utilisation les plus surreprésentées par rapport aux pays comparables. Par contre, le Canada affiche des résultats inférieurs aux tendances générales dans les domaines des communications professionnelles (courriels professionnels, contenu marketing, aide juridique) et des tâches personnelles du quotidien (cuisine, entretien ménager et conseils de santé).
 
-### 结论
+### Conclusion
 
-加拿大是全球采用Claude最广泛的国家之一，无论是在整体数量上（占Claude.ai全球流量的2.6%）还是从人口规模考虑时都是如此。这种热情帮助我们更好地理解了使用Claude如何反映加拿大经济的结构及整体经济环境。
+Le Canada figure parmi les pays où l’adoption de Claude est la plus forte au monde, tant en termes de volume global (2,6 % du trafic mondial de Claude.ai) qu’après prise en compte de la taille de sa population. Cet engouement nous permet de mieux comprendre en quoi l’utilisation de Claude reflète la structure de l’économie canadienne et le contexte économique général.
 
-在国家级层面，采用率最高的地区是那些职业、科学和技术服务在就业市场中占据重要地位的省份。这一发现支持了这样一个观点：当人工智能模型能够很好地适应当地经济结构时，它们才真正决定总的采用率，这与世界其他地区的趋势不同，后者的采用率似乎与人均收入密切相关。
+À l’échelle nationale, c’est dans les provinces où la place des services professionnels, scientifiques et techniques dans le marché de l’emploi est la plus importante que le taux d’adoption est le plus élevé. Cette constatation appuie la thèse que ce sont surtout les capacités des modèles d’IA, lorsqu’elles sont bien adaptées à la composition de l’économie locale, qui déterminent les taux d’adoption en général, contrairement aux tendances observées ailleurs dans le monde, où le taux d’adoption semble étroitement lié au revenu par habitant.
 
-某些使用类型也揭示了加拿大经济的结构特征。在公共部门就业较多的省份，翻译协助的使用更为频繁，这与适用于大部分加拿大公共部门的官方语言要求相符；因此，文件翻译是Claude在加拿大相较于英语圈其他国家最典型的用途。更普遍地说，Claude在加拿大的使用更多地集中在学习和就业市场方面，因为与澳大利亚、英国和美国相比，加拿大的学校工作、编码协助和简历撰写更为常见。
+Certains types d’utilisation sont également révélateurs de la structure de l’économie canadienne. Les utilisations d’aide à la traduction sont plus fréquentes dans les provinces ayant plus d’emplois dans la fonction publique, ce qui correspond aux exigences relatives aux langues officielles qui s’appliquent à une grande partie de la fonction publique canadienne; il en résulte que la traduction de documents est l’utilisation la plus caractéristique de Claude au Canada par rapport aux autres pays de la sphère anglophone. D’une manière plus générale, l’utilisation de Claude au Canada est davantage axée sur les études et l’insertion sur le marché du travail, puisque les travaux scolaires, l’aide au codage et la rédaction de CV sont surreprésentés au Canada par rapport à l’Australie, au Royaume-Uni et aux États-Unis.
 
 ## 引用
 

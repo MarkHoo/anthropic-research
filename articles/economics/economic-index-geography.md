@@ -1,5 +1,5 @@
 ---
-title: "人类经济指数：追踪人工智能在美国和全球经济中的角色"
+title: "Anthropic Economic Index: Tracking AI’s role in the US and global economy"
 lang: zh
 source: "https://www.anthropic.com/research/economic-index-geography"
 published: 2025-09-15
@@ -8,144 +8,144 @@ categories: ["economics"]
 tags: ["Economic Index", "How people use AI", "Global stability", "Labor market", "Open source"]
 ---
 
-# 人类经济指数：追踪人工智能在美国和全球经济中的角色
+# Anthropic Economic Index: Tracking AI’s role in the US and global economy
 
 > 发布时间：2025-09-15 ｜ 分类：经济学
 
 > 原文：[https://www.anthropic.com/research/economic-index-geography](https://www.anthropic.com/research/economic-index-geography)
 
-夏威夷的旅行规划、马萨诸塞州的科学研究以及印度的网络应用开发。乍看之下，这三项活动几乎没有共同之处。但事实证明，这些正是Claude在各地最被广泛使用的特定用途。
+Travel planning in Hawaii, scientific research in Massachusetts, and building web applications in India. On the face of it, these three activities share very little in common. But it turns out that they’re the particular uses of Claude that are some of the *most overrepresented* in each of these places.
 
-这并不意味着这些是*最热门*的任务：软件工程在几乎全球所有国家和地区仍然占据主导地位。相反，这意味着马萨诸塞州的人更有可能向Claude寻求帮助以进行科学研究，而其他地区则不然——例如，巴西的Claude用户对语言特别热情：他们使用Claude进行翻译和语言学习的频率是全球平均水平的六倍左右。
+That doesn’t mean these are the *most popular* tasks: software engineering is still by far in the lead in almost every state and country in the world. Instead, it means that people in Massachusetts have been more likely to ask Claude for help with scientific research than people elsewhere – or, for instance, that Claude users in Brazil appear to be particularly enthusiastic about languages: they use Claude for translation and language-learning about six times more than the global average.
 
-这些是我们在第三份[Anthropic经济指数报告](http://anthropic.com/research/anthropic-economic-index-september-2025-report)中发现的统计数据。在这份最新的报告中，我们进一步努力记录人工智能应用的早期趋势，这些趋势正在改变工作和经济格局。我们测量了Claude被不同方式使用的状况……
+These are statistics we found in our third [Anthropic Economic Index report](http://anthropic.com/research/anthropic-economic-index-september-2025-report). In this latest installment, we’ve expanded our efforts to document the early patterns of AI adoption that are beginning to reshape work and the economy. We measure how Claude is being used differently…
 
-- **…在美国境内：**我们提供了首次详细分析美国各州在人工智能使用上的差异。我们发现，各州的经济结构决定了哪些州的人均使用Claude最多——令人惊讶的是，使用量最高的州并非编程占主导地位的国家。
-- **…在不同国家：**我们的新分析发现，各国对Claude的使用与收入密切相关，且低使用率国家的民众比高使用率国家的民众更频繁地使用Claude来自动化工作。
-- **…随着时间的推移：**我们将最新数据与[2024年12月-2025年1月](https://www.anthropic.com/news/the-anthropic-economic-index)和[2025年2月-3月](https://www.anthropic.com/news/anthropic-economic-index-insights-from-claude-sonnet-3-7)进行比较。我们发现“直接”自动化任务的比例从27%急剧上升到39%，表明人工智能的责任（以及用户信任）正在迅速增加。
-- **…以及商业用户：**我们现在纳入了Anthropic第一方API客户的匿名数据（除了[Claude.ai](http://claude.ai)的用户），从而首次能够分析企业的使用情况。我们发现API用户使用Claude自动化任务的可能性远高于消费者，这表明可能面临重大的劳动力市场影响。
+- **…within the US: **we provide the first-ever detailed assessment of how AI use differs between US states. We find that the composition of states’ economies informs which states use Claude the most per capita – and, surprisingly, that the very highest-use states *aren’t* the ones where coding dominates.
+- **…across different countries: **our new analysis finds that countries’ use of Claude is strongly correlated with income, and that people in lower-use countries use Claude to automate work *more *frequently than those in higher-use ones.
+- **…over time:** we compare our latest data with [December 2024-January 2025](https://www.anthropic.com/news/the-anthropic-economic-index) and [February–March 2025](https://www.anthropic.com/news/anthropic-economic-index-insights-from-claude-sonnet-3-7). We find that the proportion of ‘directively’ automated tasks increased sharply from 27% to 39%, suggesting a rapid increase in AI’s responsibility (and in users’ trust).
+- **…and by business users:** we now include anonymized data from Anthropic’s first-party API customers (in addition to users of [Claude.ai](http://claude.ai)), allowing us to analyze businesses’ interactions for the first time. We find that API users are significantly more likely to automate tasks with Claude than consumers are, which suggests that major labor market implications could be on the horizon.
 
-我们在此总结[该报告](http://anthropic.com/research/anthropic-economic-index-september-2025-report)的内容。此外，我们还设计了一个[互动网站](http://anthropic.com/economic-index)，您可以在此自行探索我们的数据。首次在[Claude.ai](http://claude.ai)中，您可以搜索各美国州及我们追踪的所有职业领域的趋势和结果，了解人工智能在您所在地区或类似职业中的应用情况。最后，如果您希望进一步分析我们的数据，我们已经将我们的数据集[公开提供](https://huggingface.co/datasets/Anthropic/EconomicIndex)，与之前的经济指数报告中的数据一起可供使用。
+We summarize [the report](http://anthropic.com/research/anthropic-economic-index-september-2025-report) below. In addition, we’ve designed an [interactive website](http://anthropic.com/economic-index) where you can explore our data yourself. For the first time, you can search for trends and results in [Claude.ai](http://claude.ai) use across every US state and all occupations we track, to see how AI is used where you live or by people in similar jobs. Finally, if you’d like to build on our analysis, we’ve made our dataset [openly available](https://huggingface.co/datasets/Anthropic/EconomicIndex), alongside the data from our previous Economic Index reports.
 
-## 地理
+## Geography
 
-我们扩展了人类经济指数，以包含地理数据。下面我们将介绍关于Claude在不同国家和美国各州的使用情况我们所了解到的内容。
+We've expanded the Anthropic Economic Index to include geographic data. Below we cover what we've learned about how Claude is used across countries and US states.
 
-### 跨越国家
+### Across countries
 
-美国使用 Claude 的频率远高于其他任何国家。印度位居第二，随后是巴西、日本和韩国，这些国家的使用比例也相近。
+The US uses Claude far more than any other nation. India is in second place, followed by Brazil, Japan, and South Korea, each with similar shares.
 
-![全球 Claude.ai 使用份额最高的国家。](../../media/dcc79f036a9a.webp)
+![Leading countries in terms of global Claude.ai use share.](../../media/dcc79f036a9a.webp)
 
-*全球 Claude.ai 使用份额最高的国家。*
+*Leading countries in terms of global Claude.ai use share.*
 
-然而，这些国家的人口规模存在巨大差异。为了反映这一情况，我们根据各国劳动人口的比例调整了 Claude.ai 的使用份额。这就形成了我们的 **Anthropic AI 使用指数**，或 AUI。AUI 大于 1 的国家使用 Claude 的频率高于仅根据劳动人口推算出的预期，反之亦然。
+However, there is huge variation in population size across these countries. To account for this, we adjust each country’s share of Claude.ai use by its share of the world’s working population. This gives us our **Anthropic AI Usage Index**, or AUI. Countries with an AUI greater than 1 use Claude more often than we’d expect based on their working-age population alone, and vice-versa.
 
-![在 Anthropic AI 使用指数上得分最高的二十个国家。](../../media/ecb83a1d3ccc.webp)
+![The twenty countries that score highest on our Anthropic AI Usage Index.](../../media/ecb83a1d3ccc.webp)
 
-*在 Anthropic AI 使用指数上得分最高的二十个国家。*
+*The twenty countries that score highest on our Anthropic AI Usage Index.*
 
-根据AUI数据，我们可以看到一些小型技术先进的国家（如以色列和新加坡）在Claude应用普及率方面优于其劳动年龄人口。这在很大程度上可以通过收入来解释：我们发现人均GDP与人类智能使用指数之间存在强烈关联，即人均GDP每提高1%，AUI就会提高0.7%。这是有道理的：经常使用Claude的国家通常也拥有良好的互联网连接，并且经济模式以知识工作为主，而非制造业。但这也引发了一个经济差异的问题：之前的一些通用技术，如电气化或内燃机，不仅带来了巨大的经济增长，还导致全球生活水平出现显著的[巨大差异](https://www.aeaweb.org/articles?id=10.1257/jep.11.3.3)。 如果人工智能的影响在富裕国家最为显著，这种通用技术可能也会产生类似的经济影响。
+From the AUI data, we can see that some small, technologically advanced countries (like Israel and Singapore) lead in Claude adoption relative to their working-age populations. This might to a large degree be explained by income: we found a strong correlation between GDP per capita and the Anthropic AI Usage Index (a 1% higher GDP per capita was associated with a 0.7% higher AUI). This makes sense: the countries that use Claude most often generally also have robust internet connectivity, as well as economies oriented around knowledge work rather than manufacturing. But it does raise a question of economic divergence: previous general-purpose technologies, like electrification or the combustion engine, led to both vast economic growth and a [great divergence](https://www.aeaweb.org/articles?id=10.1257/jep.11.3.3) in living standards around the world. If the effects of AI prove to be largest in richer countries, this general-purpose technology might have similar economic implications.
 
-![各国人均 Claude 使用量与人均收入呈正相关。（坐标轴采用对数尺度。）](../../media/3b0c662e45d1.webp)
+![Claude use per capita is positively correlated with income per capita across countries. (Axes are on a log scale.)](../../media/3b0c662e45d1.webp)
 
-*各国人均 Claude 使用量与人均收入呈正相关。（坐标轴采用对数尺度。）*
+*Claude use per capita is positively correlated with income per capita across countries. (Axes are on a log scale.)*
 
-### 美国的内部模式
+### Patterns within the United States
 
-在比较美国各州时，人均GDP与Claude的人均使用量之间的关联依然成立。实际上，在此情况下，使用量随收入增长的速度更快：美国内部人均GDP提高1%，与Claude的人口调整使用量提高1.8%有关。不过，在美国境内，收入对解释的作用实际上*更小*，因为整体趋势中的波动更大。也就是说，除了收入之外，其他因素必须解释更多人口调整使用量的差异。
+The link between per capita GDP and per capita use of Claude also holds when comparing between US states. In fact, use rises more quickly within income here than across countries: a 1% higher per capita GDP inside the US is associated with a 1.8% higher population-adjusted use of Claude. That said, income actually has *less* explanatory power within the US than across countries, as there’s much higher variance within the overall trend. That is: other factors, beyond income, must explain more of the variation in population-adjusted use.
 
-还有什么能解释这种使用差异呢？我们最好的猜测是，这源于各州经济结构的不同。美国AUI最高的地区是哥伦比亚特区（3.82），在那里Claude最常被用于编辑文档和搜索信息等与知识工作相关的任务。同样，编码相关任务在加利福尼亚州尤为常见（该州的整体AUI第三高），而金融相关任务在纽约更为普遍（该州排名第四）。<sup>1</sup>甚至在人口调整后的Claude使用率较低的州，如夏威夷，其使用量与经济结构密切相关：夏威夷人请求Claude协助旅游相关任务的频率是美国其他地区的两倍。我们的[互动网站](http://anthropic.com/economic-index)包含许多类似的统计数据。
+What else could explain this adoption gap? Our best guess is that it’s differences in the composition of states’ economies. The highest AUI in the US is the District of Columbia (3.82), where the most disproportionately frequent uses of Claude are editing documents and searching for information, among other tasks associated with knowledge work in DC. Similarly, coding-related tasks are especially common in California (the state with the third-highest AUI overall), and finance-related tasks are especially common in New York (which comes in fourth).<sup>1</sup> Even among states with lower population-adjusted use of Claude, like Hawaii, use is closely correlated to the structure of the economy: people in Hawaii request Claude’s assistance for tourism-related tasks at twice the rate of the rest of America. Our [interactive website](http://anthropic.com/economic-index) contains plenty of other statistics like these.
 
-![各州Claude的采用情况与其工作年龄人口的关系。](../../media/6acaeef974a3.webp)
+![US states’ Claude adoption relative to their working age populations.](../../media/6acaeef974a3.webp)
 
-*各州Claude的采用情况与其工作年龄人口的关系。*
+*US states’ Claude adoption relative to their working age populations.*
 
-## Claude使用的趋势
+## Trends in Claude use
 
-自2024年12月以来，我们一直在跟踪人们使用Claude的情况。我们采用了一种保护隐私的[分类方法](https://www.anthropic.com/research/clio)，将匿名对话记录按O*NET分类，该数据库是美国政府使用的，用于分类职业及其相关任务。<sup>2</sup>通过这种方式，我们可以分析人们赋予Claude的任务自去年以来发生了怎样的变化，以及人们选择协作的方式——他们对Claude工作的监督程度和参与程度也发生了怎样的变化。
+We’ve been tracking how people use Claude since December 2024. We use a privacy-preserving [classification method](https://www.anthropic.com/research/clio) that categorizes anonymized conversation transcripts into task groups defined by O*NET, a US government database that classifies jobs and the tasks associated with them.<sup>2</sup> By doing this, we can analyze both how the tasks that people give Claude have changed since last year, and how the ways people choose to collaborate—how much oversight and input into Claude’s work they choose to have—have changed too.
 
-### 任务
+### Tasks
 
-自2024年12月以来，计算机和数学领域的使用在我们的分类中占主导地位，约占对话的37-40%。
+Since December 2024, computer and mathematical uses of Claude have predominated among our categories, representing around 37-40% of conversations.
 
-但是很多情况都发生了变化。在过去九个月里，我们观察到“知识密集型”领域持续增长。例如，教育相关任务占比从所有对话的9%上升到了13%，而与物理和社会科学相关的任务比例增加了三分之一，从6%上升到了8%。与此同时，传统商业任务的相对频率却下降了：管理相关任务占比从所有对话的5%下降到了3%，与商业和财务运营相关的任务比例也减少了一半，从6%下降到了3%。（当然，从绝对数量来看，每个类别的对话数量仍然显著增长。）
+But a lot has changed. Over the past nine months, we’ve seen consistent growth in “knowledge-intensive” fields. For example, educational instruction tasks have risen by more than 40 percent (from 9% to 13% of all conversations), and the share of tasks associated with the physical and social sciences has increased by a third (from 6% to 8%). In the meantime, the relative frequency of traditional business tasks has declined: management-related tasks have fallen from 5% of all conversations to 3%, and the share of tasks related to business and financial operations has halved, from 6% to 3%. (In absolute terms, of course, the number of conversations in each category has still risen significantly.)
 
-![随着时间的推移，Claude的使用情况发生了变化，用于科学和教育任务的使用比例有所上升。](../../media/560ea7b0a4c6.webp)
+![Changes in Claude use over time, showing increases in use for scientific and educational tasks.](../../media/560ea7b0a4c6.webp)
 
-*随着时间的推移，Claude的使用情况发生了变化，用于科学和教育任务的使用比例有所上升。*
+*Changes in Claude use over time, showing increases in use for scientific and educational tasks.*
 
-整体趋势比较复杂，但一般来说，当一个国家的人均GDP提高时，Claude的使用会从计算机与数学职业组中的任务转向其他多种活动，如教育、艺术与设计；办公和行政支持；以及物理与社会科学领域。请比较下图中第一条趋势线与其余三条趋势线：
+The overall trend is noisy, but generally, as the GDP per capita of a country increases, the use of Claude shifts *away* from tasks in the Computer and Mathematical occupation group, and towards a diverse range of other activities, like education, art and design; office and administrative support; and the physical and social sciences. Compare the trend line in the first graph below to the remaining three:
 
-![随着我们进入采用程度更高的国家，Claude的使用似乎会转向更多样化的任务组合，尽管整体模式仍然复杂。](../../media/0800092c6d8a.webp)
+![As we move from lower to higher adoption countries, Claude use appears to shift to a more diverse mix of tasks, although the overall pattern is noisy.](../../media/0800092c6d8a.webp)
 
-*随着我们进入采用程度更高的国家，Claude的使用似乎会转向更多样化的任务组合，尽管整体模式仍然复杂。*
+*As we move from lower to higher adoption countries, Claude use appears to shift to a more diverse mix of tasks, although the overall pattern is noisy.*
 
-尽管如此，软件开发仍然是我们追踪的每一个国家中最常见的用途。美国的状况也类似，不过我们的样本规模限制了我们详细研究任务组合如何随采用率变化的能力。
+All that said, software development remains the most common use in every single country we track. The picture looks similar in the US, although our sample size limits our ability to explore in more detail how the task mix varies with adoption rates.
 
-### 互动模式
+### Patterns of interaction
 
-正如我们之前所讨论的[那样](https://www.anthropic.com/news/the-anthropic-economic-index)，我们通常将涉及*自动化*（人工智能直接产生工作成果且用户输入较少）的任务与*增强*（用户与人工智能合作完成任务）的任务区分开来。我们进一步将自动化分为*指令式*和*反馈循环*两种互动方式：指令式对话需要最少的人机交互，而在反馈循环任务中，人类则将现实世界的结果反馈给模型。此外，我们还将增强分为*学习*（请求信息或解释）、*任务迭代*（与Claude协作工作）和*验证*（请求反馈）。
+As we’ve discussed [previously](https://www.anthropic.com/news/the-anthropic-economic-index), we generally distinguish between tasks that involve *automation* (in which AI directly produces work with minimal user input) and *augmentation* (in which the user and AI collaborate to get things done). We further break automation down into *directive* and *feedback loop* interactions, where directive conversations involve the minimum of human interaction, and in feedback loop tasks, humans relay real-world outcomes back to the model. We also break augmentation down into *learning* (asking for information or explanations), *task iteration* (working with Claude collaboratively), and *validation* (asking for feedback).
 
-自2024年12月以来，我们发现指令式对话的比例急剧上升，从27%增至39%。其他互动模式（尤其是学习、任务迭代和反馈循环）的比例则略有下降。这意味着，自动化（49.1%）首次变得比增强式交互（47%）更常见。对此的一个可能解释是，人工智能正在迅速赢得用户的信任，并越来越多地负责完成复杂的任务。
+Since December 2024, we’ve found that the share of directive conversations has risen sharply, from 27% to 39%. The shares of other interaction patterns (particularly learning, task iteration, and feedback loops) have fallen slightly as a result. This means that for the first time, automation (49.1%) has become more common than augmentation (47%) overall. One potential explanation for this is that AI is rapidly winning users’ confidence, and becoming increasingly responsible for completing sophisticated work.
 
-这可能是模型能力提升的结果。（2024年12月我们首次收集经济指数数据时，Claude的最新版本是Sonnet 3.6。）随着模型在预测用户需求方面和生成高质量内容方面变得更好，用户更可能愿意第一次就信任模型的输出。
+This could be the result of improved model capabilities. (In December 2024, when we first collected data for the Economic Index, the latest version of Claude was Sonnet 3.6.) As models get better at anticipating what users want and at producing high-quality work, users are likely more willing to trust the model’s outputs at the first attempt.
 
-![自动化似乎随着时间的推移在增加。](../../media/a25c6951696a.webp)
+![Automation appears to be increasing over time.](../../media/a25c6951696a.webp)
 
-*自动化似乎随着时间的推移在增加。*
+*Automation appears to be increasing over time.*
 
-令人惊讶的是，在人均 Claude 使用率较高的国家，人们更倾向于使用增强版 Claude，而在使用率较低的国家，人们则更可能选择自动化版本。在控制了任务类型后，人口调整后的 Claude 使用量增加1%与自动化程度的下降约3%有关。同样，人口调整后的 Claude 使用量增加则与从自动化转向其他方式的趋势相关（如下图所示）。
+Perhaps surprisingly, in countries with higher Claude use per capita, Claude’s uses tend towards augmentation, whereas people in lower-use countries are much more likely to prefer automation. Controlling for the mix of tasks in question, a 1% increase in population-adjusted use of Claude is correlated with a roughly 3% reduction in automation. Similarly, increases in population-adjusted Claude use are associated with a shift *away* from automation (as in the chart below), not towards.
 
-我们还不确定原因是什么。可能是因为每个国家的早期采用者觉得让Claude自动执行任务更加方便，也可能是由于其他文化和经济因素。
+We’re not yet sure why this is. It could be because early adopters in each country feel more comfortable allowing Claude to automate tasks, or it could be down to other cultural and economic factors.
 
-![人均使用Claude较多的国家往往以更协作的方式使用Claude。](../../media/55c3b5f33371.webp)
+![Countries with higher Claude use per capita tend to use Claude in a more collaborative manner.](../../media/55c3b5f33371.webp)
 
-*人均使用Claude较多的国家往往以更协作的方式使用Claude。*
+*Countries with higher Claude use per capita tend to use Claude in a more collaborative manner.*
 
-## 企业
+## Businesses
 
-我们采用了在[Claude.ai](https://www.anthropic.com/research/clio)上对话时使用的相同隐私保护[方法](https://www.anthropic.com/research/clio)，并开始对Anthropic 的第一方API客户中的一部分进行样本分析，这是首次进行的此类研究。<sup>3</sup> API客户通常是企业和开发者，他们使用Claude的方式与通过[Claude.ai](http://claude.ai)访问它的人不同：他们按令牌数量付费，而不是支付固定的月费，并且可以通过自己的程序发起请求。
+Using the same privacy-preserving [methodology](https://www.anthropic.com/research/clio) we use for conversations on [Claude.ai](http://claude.ai), we have begun sampling interactions from a subset of Anthropic’s first-party API customers, in a first-of-its-kind analysis.<sup>3</sup> API customers, who tend to be businesses and developers, use Claude very differently to those who access it through [Claude.ai](http://claude.ai): they pay per token, rather than a fixed monthly subscription, and can make requests through their own programs.
 
-这些客户对Claude的使用主要集中在编码和行政任务上：我们样本中的44%的API流量与计算机或数学任务相关，而[Claude.ai](http://claude.ai)上的比例仅为36%。（实际上，约5%的所有API流量专门用于开发和评估人工智能系统。）这一情况被与教育职业相关的对话较小比例所抵消（API中占4%，在[Claude.ai](http://claude.ai)上占12%），以及艺术和娱乐相关对话的5%（在[Claude.ai](http://claude.ai)上占8%）。
+These customers’ use of Claude is especially concentrated in coding and administrative tasks: 44% of the API traffic in our sample maps to computer or mathematical tasks, compared to 36% of tasks on [Claude.ai](http://claude.ai). (As it happens, around 5% of all API traffic focuses specifically on developing and evaluating AI systems.) This is offset by a smaller proportion of conversations related to educational occupations (4% in the API relative to 12% on [Claude.ai](http://claude.ai)), and arts and entertainment (5% relative to 8%).
 
-我们还发现，我们的 API 客户更频繁地使用 Claude 进行任务自动化操作，比 [Claude.ai](http://claude.ai) 用户更为常见。我们 77% 的 API 对话都显示出自动化特征，其中绝大多数属于指令式自动化，只有 12% 是增强式自动化。在 [Claude.ai](http://claude.ai) 上，这两种模式的比例几乎相当。这可能具有重大的经济影响：过去，任务自动化通常与重大的经济转型和生产力提升相关。
+We also find that our API customers use Claude for task automation much more often than [Claude.ai](http://claude.ai) users. 77% of our API conversations show automation patterns, of which the vast majority are directive, while just 12% show augmentation. On [Claude.ai](http://claude.ai), the split is almost even. This could have significant economic implications: in the past, the automation of tasks has been associated with large economic transitions, as well as major productivity gains.
 
-![使用 Claude on Claude.ai 的增强与自动化功能与 API 相比有何不同。](../../media/1a708fcb6ab4.webp)
+![Augmentation and automation with Claude on Claude.ai vs. the API.](../../media/1a708fcb6ab4.webp)
 
-*使用 Claude on Claude.ai 的增强与自动化功能与 API 相比有何不同。*
+*Augmentation and automation with Claude on Claude.ai vs. the API.*
 
-最后，考虑到API使用的付费方式，我们还可以探讨任务成本差异（由它们所消耗的令牌数量不同引起）是否影响企业选择“购买”哪些任务。我们发现价格与使用量之间存在*正*相关关系：高成本任务类别的使用频率较高，如下图所示。这表明对于企业来说，模型的基本功能以及模型产生的经济价值比完成任务本身的成本更为重要。
+Finally, given how API use is paid for, we can also explore whether differences in the cost of tasks (caused by differences in the number of tokens they consume) affect which tasks businesses choose to “buy”. Here, we find a *positive* correlation between price and use: higher-cost task categories tend to see more frequent use, as in the graph below. This suggests to us that fundamental model capabilities, and the economic value generated by the models, matters more to businesses than the cost of completing the task itself.
 
-![每个任务的成本与任务类别在总对话中的占比进行了对比绘制。](../../media/2fc56b4b8e2e.webp)
+![Cost per task plotted against the task category’s share of total conversations.](../../media/2fc56b4b8e2e.webp)
 
-*每个任务的成本与任务类别在总对话中的占比进行了对比绘制。*
+*Cost per task plotted against the task category’s share of total conversations.*
 
-## 结论
+## Conclusion
 
-经济指数旨在提供关于人工智能如何影响人们的工作和经济的早期实证评估。到目前为止我们发现了什么？
+The Economic Index is designed to provide an early, empirical assessment of how AI is affecting people’s jobs and the economy. What have we found so far?
 
-在本报告所涉及的各个领域中，人工智能的应用情况都相当不均衡。高收入国家的人们更可能使用Claude，更倾向于寻求合作而非自动化，并且更有可能探索除编码之外的多种应用场景。在美国，人工智能的使用受到当地经济中主导行业的影响较大，这些行业涵盖了科技和旅游等多个领域。而且，企业比消费者更有可能赋予Claude代理权和自主权。
+Across each of the measures we cover in this report, the adoption of AI appears remarkably uneven. People in higher-income countries are more likely to use Claude, more likely to seek collaboration rather than automation, and more likely to pursue a breadth of uses beyond coding. Within the US, AI use seems to be strongly influenced by the dominant industries in local economies, from technology to tourism. And businesses are more likely to entrust Claude with agency and autonomy than consumers are.
 
-除了不均匀性这一事实之外，特别值得注意的是，在过去九个月里，指令式自动化在[Claude.ai](http://claude.ai)上的讨论中变得更为常见。人们使用Claude的方式显然仍在发展中：我们仍在共同决定对AI工具有多少信任，以及应该赋予它们多少责任。不过目前看来，我们似乎越来越愿意接受AI的帮助，并允许它为我们工作。我们期待随着时间推移再次审视这一分析，看看用户的选择会在什么情况下——或者，实际上是否——随着AI模型的改进而确定下来。
+Beyond the fact of unevenness, it’s especially notable to us that directive automation has become much more common in conversations on [Claude.ai](http://claude.ai) over the past nine months. The nature of people’s use of Claude is evidently still being defined: we’re still collectively deciding how much confidence we have in AI tools, and how much responsibility we should give them. So far, though, it looks like we’re becoming increasingly comfortable with AI, and willing to let it work on our behalf. We’re looking forward to revisiting this analysis over time, to see where—or, indeed, *if*—users’ choices settle as AI models improve.
 
-如果您希望自行探索我们的数据，可以在我们专用的[Anthropic经济指数网站](http://anthropic.com/economic-index)上进行操作，该网站包含我们国家、州和职业数据的交互式可视化图表。我们将在未来更新此网站，以便您能够继续以您感兴趣的方式跟踪人工智能对就业和经济的影响变化。
+If you’d like to explore our data yourself, you can do so on our dedicated [Anthropic Economic Index website](http://anthropic.com/economic-index), which contains interactive visualizations of our country, state, and occupational data. We’ll update this website with more data in future, so you can continue to track the evolution of AI’s effects on jobs and the economy in the ways that interest you.
 
-我们的完整报告[在此处可获取](http://anthropic.com/research/anthropic-economic-index-september-2025-report)。我们希望它能帮助政策制定者、经济学家和其他人更有效地准备应对人工智能带来的经济机遇和风险。
+Our full report is [available here](http://anthropic.com/research/anthropic-economic-index-september-2025-report). We hope it helps policymakers, economists and others more effectively prepare for the economic opportunities and risks that AI provides.
 
-## 开放数据
+## Open data
 
-与之前的报告一样，本次发布还包含一份全面的数据集，包括地理数据、任务级别使用模式、按任务划分的自动化/增强分析以及API使用情况概述。数据可在[Anthropic Economic Index网站](http://anthropic.com/economic-index)下载。
+As with our past reports, we're releasing a comprehensive dataset for this release, including geographic data, task-level use patterns, automation/augmentation breakdowns by task, and an overview of API use. Data are available for download at the [Anthropic Economic Index website](http://anthropic.com/economic-index).
 
-### 与我们合作
+### Work with us
 
-如果您有兴趣在Anthropic工作，帮助构建支持这项研究的系统，我们鼓励您申请我们的[研究工程师](https://job-boards.greenhouse.io/anthropic/jobs/4816634008)职位。
+If you’re interested in working at Anthropic to help build the systems powering this research, we encourage you to apply for our [Research Engineer](https://job-boards.greenhouse.io/anthropic/jobs/4816634008) role.
 ---
 
 ## 注释
 
-<sup>1</sup>至于犹他州，排名第二：进一步调查犹他州的活动后，我们发现其部分使用行为似乎与协同滥用迹象有关——这也体现在犹他州的“指令型”自动化得分远高于平均水平上。不过，我们进行了稳健性检验，认为这些活动并非导致结果的原因。
+<sup>1</sup>As for Utah, in second: when further investigating Utah’s activity, we discovered that a notable fraction of its use appeared to be associated with indicators of coordinated abuse – which is also reflected in Utah’s much higher “directive” automation score than average. However, we ran robustness checks and believe that this activity is not driving the results.
 
-<sup>2</sup>我们在此基础上增加了一种“自下而上”的任务分类方法，由Claude根据自己的分类体系对对话进行分类，以弥补O*NET分类中的不足。我们隐私保护分析方法的详细内容可[在此处](https://www.anthropic.com/research/clio)查看。
+<sup>2</sup>We supplement this with a ‘bottom-up’ task classification in which Claude classifies conversations according to its own taxonomy, in order to address any gaps in the O*NET categories. The full details of our privacy-preserving analysis methodology are available [here](https://www.anthropic.com/research/clio).
 
-<sup>3</sup>本部分的数据包括2025年8月的100万份记录，这些数据是从1P API客户群中随机选取的，该客户群约占我们1P API使用量的一半。我们继续按照隐私和保留政策管理数据，我们的分析符合我们的条款、政策和合同协议。
+<sup>3</sup>Data in this section covers 1 million transcripts from August 2025, sampled randomly from a pool of 1P API customers constituting roughly half of our 1P API usage. We continue to manage data according to our privacy and retention policies, and our analysis is consistent with our terms, policies, and contractual agreements.

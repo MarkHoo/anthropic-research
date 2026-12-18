@@ -1,5 +1,5 @@
 ---
-title: "绘制人工智能支持的网络威胁：LLM ATT&CK Navigator 的见解"
+title: "Mapping AI-enabled cyber threats: Insights from the LLM ATT&CK Navigator"
 lang: zh
 source: "https://www.anthropic.com/research/attack-navigator"
 published: 2026-06-03
@@ -8,173 +8,173 @@ categories: ["frontier-red-team"]
 tags: ["Threat Intelligence", "Cybersecurity", "Limits on abuse", "Agents", "Partnerships"]
 ---
 
-# 绘制人工智能支持的网络威胁：LLM ATT&CK Navigator 的见解
+# Mapping AI-enabled cyber threats: Insights from the LLM ATT&CK Navigator
 
 > 发布时间：2026-06-03 ｜ 分类：前沿红队
 
-**摘要：** 在过去的一年里，我们一直在调查威胁行为者如何利用人工智能来进行网络行动。今天，我们将分享一项新的分析，将这些现实世界的攻击映射到 MITRE ATT&CK 框架上。
+**摘要：** We’ve spent the past year investigating how threat actors are weaponizing AI to conduct cyber operations. Today, we’re sharing a new analysis that maps these real-world attacks onto the MITRE ATT&CK framework.
 
 > 原文：[https://www.anthropic.com/research/attack-navigator](https://www.anthropic.com/research/attack-navigator)
 
-**凯拉·古鲁 (Kyla Guru)、亚历克斯·莫伊克斯 (Alex Moix) 和雅各布·克莱因 (Jacob Klein)**
+**Kyla Guru, Alex Moix, and Jacob Klein**
 
-*我们在过去的一年里一直在调查威胁行为者如何利用人工智能来进行网络行动。今天，我们将分享一项新的分析，将这些现实世界的攻击映射到* [*MITRE ATT&CK® 框架*](https://attack.mitre.org/)*，这是一个网络攻击者使用的策略和技术的数据库。这样做揭示了挑战网络安全传统假设的模式——例如，可以通过技术复杂程度或技术广度等指标来评估威胁行为者构成的风险水平。我们与 Verizon 合作，将其中一些结果纳入* [*2026 年 Verizon 数据泄露调查报告 (DBIR)*](https://www.verizon.com/business/resources/reports/dir/)*，并发布此报告，以对我们在人工智能支持的网络运营中看到的趋势进行更详细的分析。*<sup>1</sup>
+*We’ve spent the past year investigating how threat actors are weaponizing AI to conduct cyber operations. Today, we’re sharing a new analysis that maps these real-world attacks onto the* [*MITRE ATT&amp;CK® framework*](https://attack.mitre.org/)*, a database of tactics and techniques used by cyberattackers. Doing so reveals patterns that challenge traditional assumptions about cybersecurity—for example, the level of risk a threat actor poses can be assessed via metrics like technical sophistication or breadth of techniques. We partnered with Verizon to include some of these results in the* [*2026 Verizon Data Breach Investigation Report (DBIR)*](https://www.verizon.com/business/resources/reports/dbir/)*, and are publishing this report to offer a longer-form analysis of trends we are seeing in AI-enabled cyber operations.*<sup>1</sup>
 
 
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/llm_attack_navigator.html](https://assets.claude.ai/brand/artifacts/editorial/llm_attack_navigator.html)
 
-*[在新标签页中打开交互式导航器](https://red.anthropic.com/2026/attack-navigator/navigator.html)。*
+*Open the [interactive Navigator in a new tab](https://red.anthropic.com/2026/attack-navigator/navigator.html).*
 
-## 主要发现
+## Key findings
 
-在本研究中，我们分析了 2025 年 3 月至 2026 年 3 月一年内与恶意网络活动相关的 832 个帐户。Anthropic 禁止这些帐户使用 Claude，因为它们违反了我们的[使用政策](https://www.anthropic.com/legal/aup)。此分析中的帐户只是我们在此期间调查和禁止的帐户的子集；我们选择他们是因为我们有足够的关于他们恶意活动的详细信息，可以将他们的技术映射到 MITRE ATT&CK 框架上。
+For this study, we analyzed 832 accounts associated with malicious cyber activity over the course of one year, from March 2025 to March 2026. Anthropic banned these accounts from using Claude for violating our [Usage Policy](https://www.anthropic.com/legal/aup). The accounts in this analysis are just a subset of those we investigated and banned during this time period; we selected them because we had enough detail about their malicious activities to map their techniques onto the MITRE ATT&amp;CK framework.
 
-我们分析中的 832 个账户将 AI 模型用于整个框架中的所有 14 种战术和 482 种独特的子技术，从最初的侦察到最终的影响。<sup>2</sup>我们还开发了一个风险评分框架（本文稍后介绍），以评估 AI 帮助这些攻击者计划攻击的程度。最引人注目的是，我们发现，今年上半年和下半年，被标记为中等或更高风险的参与者比例从 33% 跃升至 56%。这表明人工智能正在帮助攻击者更轻松地进行日益复杂的网络操作。
+The 832 accounts in our analysis used AI models for all 14 tactics and 482 unique sub-techniques across the framework, from initial reconnaissance through final impact.<sup>2</sup> We also developed a risk-scoring framework (described later in this post) to assess how much AI assistance helped these actors plan their attacks. Most strikingly, we found that the percentage of actors labeled as being medium risk or higher jumped from 33% to 56% between the first and second halves of the year. This suggests that AI is helping attackers conduct increasingly sophisticated cyber operations with greater ease.
 
-我们的分析得出三个主要结论：
+There are three key findings from our analysis:
 
-1. **使用人工智能进行网络操作的参与者数量正在增加，他们的行为带来了更高的风险。**如上所述，中高风险参与者的比例在不到一年的时间里增加了约 1.7 倍，从我们研究窗口前半段的 33% 增加到后半段的 56%。这种增长主要集中在使用人工智能进行一些最有害活动的参与者，包括横向移动、凭证倾销和网络外壳——这些活动在我们的评分中具有最高的每参与者风险权重，而不是主导其他人群的商品构建和混淆工作。传统上，只有技术最先进的参与者才能在整个杀伤链或网络攻击的连续阶段进行操作。但我们的分析发现，情况已不再如此。 他们访问模型的平台（例如 API 或 Claude Code 等代理编码平台）也与他们的行为风险有多高无关。区分最高风险参与者的方法是他们向模型请求哪些技术。
-1. **代理式支撑框架将使得网络攻击能够更加自主进行。**随着人工智能驱动的网络技术在这一群体中变得普遍，根据攻击者要求模型执行的任务来判断其风险等级就变得困难了。相反，区别标准将在于支撑框架——即使人工智能模型更强大的周边代码、架构和工具——攻击者围绕模型构建这些要素，从而能够自主地串联各种攻击步骤。这一点在2025年11月我们干预的[网络间谍活动](https://www.anthropic.com/news/disrupting-AI-espionage)中表现得非常明显，该活动的最大风险分数为100，但使用的技术却与中等风险攻击者相当。这次攻击之所以与众不同，并非因为使用的技术数量多，而是因为攻击者如何利用人工智能代理来操控这些技术。
-1. **MITRE ATT&CK框架目前还未能涵盖使这些攻击者如此危险的自主行为。**自主杀伤链调度、实时策略调整以及无需人工干预的AI驱动执行行为在ATT&CK框架中尚未有编号。我们的报告包含了13,873项恶意活动观察结果，所有这些观察结果都对应了框架中定义的类别——但区分最高风险攻击者并决定其行动速度和规模的行为尚未有此类编号。现代威胁情报所依赖的分类体系需要进一步扩展以涵盖这些行为。
+1. **The number of actors using AI for cyber operations is growing, and their actions carry higher risk.** As mentioned above, the percentage of medium- or high-risk actors increased by a factor of about 1.7 in under a year, from 33% in the first half of our study window to 56% in the second. That growth is concentrated in actors using AI for some of the most harmful activities, including lateral movement, credential dumping, and web shells — that carry the highest per-actor risk weight in our scoring, rather than the commodity build-and-obfuscate work that dominates the rest of the population. Traditionally, only the most technically sophisticated actors could operate across the entire killchain, or the sequential stages of a cyberattack. But our analysis found that this is no longer the case. The platform through which they access the model (such as an API or an agentic coding platform like Claude Code) also has no bearing on how high-risk their actions are. What *does* distinguish the highest-risk actors is which techniques they’re asking the model for.
+1. **Agentic scaffolding will make it possible for cyberattacks to be far more autonomous.** As AI-enabled cyber techniques become more common among this population, it will become harder to differentiate an actor’s risk level based on what they are asking a model to do. Instead, the differentiator will become the scaffolding—the surrounding code, architecture, and tooling that makes AI models more capable—that actors build *around* the model so they can chain together attack stages autonomously. This was starkly apparent in the [cyber espionage campaign](https://www.anthropic.com/news/disrupting-AI-espionage) we disrupted in November 2025, which had a maximum risk score of 100 yet only used a number of techniques comparable to medium-risk actors. That attack was distinct not because of the number of techniques it employed but because of how the attackers used an AI agent to orchestrate them.
+1. **The MITRE ATT&amp;CK framework doesn’t yet cover the autonomous actions that make these actors so dangerous.** Autonomous killchain orchestration, real-time pivot decisions, and AI-directed execution with no human intervention don’t yet have ID numbers in the ATT&amp;CK framework. Our report included 13,873 observations of malicious activity, all of which mapped to categories laid out in the framework—but the behaviors that distinguish the highest-risk actors, and determine the speed and scale of their operations, don’t yet have such IDs. The taxonomy that modern threat intelligence relies on needs to grow to capture them.
 
-虽然[Claude Mythos预览版](https://red.anthropic.com/2026/mythos-preview/)展示了前沿人工智能网络能力的发展方向——这些模型能够找到并利用漏洞，其水平接近最熟练的人类研究人员——但本报告揭示了威胁行为者当前如何滥用那些普遍可用的模型。它还为防御者提供了关于未来威胁行为者可能如何滥用日益强大的模型的建议，使他们有机会提前应对。
+While [Claude Mythos Preview](https://red.anthropic.com/2026/mythos-preview/) demonstrates where frontier AI cyber capabilities are heading—models able to find and exploit vulnerabilities at a level approaching the most skilled human researchers—this report tells us how threat actors are misusing generally available models today. It also serves as a guide to how threat actors are likely to misuse increasingly capable models in the near future, giving defenders a chance to get ahead of them.
 
-我们从这个分析和其他分析中学到的东西直接决定了我们如何构建Claude来防止这种滥用。例如，我们更新了 Claude 内置的分类器以检测最高风险的行为者，并扩展了我们的[探测](https://www.anthropic.com/research/next- Generation-constitutional-classifiers)检测以涵盖此分析揭示的高风险行为指标。这些发现表明，低风险和高风险参与者之间的分界线不再是技术技能，而是编排，我们所依赖的防御、检测和共享框架将需要与它们所描述的攻击一样快地发展。
+What we learned from this and other analyses directly shapes how we build Claude to prevent such misuse. For example, we’ve updated the classifiers built into Claude to detect the highest-risk actors, and have expanded our [probe](https://www.anthropic.com/research/next-generation-constitutional-classifiers) detections to cover high-risk behavioral indicators revealed by this analysis. These findings point to a landscape where the dividing line between low and high-risk actors is no longer technical skill but orchestration, and where defenses, detections, and the shared frameworks we all rely on will need to evolve as fast as the attacks they describe.
 
-## 关于数据集
+## About the dataset
 
-本报告中的调查结果来自 2025 年 3 月至 2026 年 3 月期间 Anthropic 因违反我们使用政策中网络相关部分而被禁止的 832 个帐户。我们通过威胁情报团队的自动化防护和调查相结合来识别这些帐户。对于每个帐户，我们都生成了观察到的活动的摘要。然后，我们提取了这些摘要中描述的策略、技术和过程（或 TTP），并将它们映射到当时上线的 [MITRE ATT&CK 框架](https://attack.mitre.org/versions/v18/) 版本 (V18)。总之，我们观察了 482 种独特技术和所有 14 种 ATT&CK 战术中的 13,873 个动作。
+The findings in this report are drawn from 832 accounts that Anthropic banned for violating cyber-related parts of our Usage Policy between March 2025 and March 2026. We identified these accounts through a combination of automated safeguards and investigations by our Threat Intelligence team. For each account, we produced a summary of the observed activity. We then extracted the tactics, techniques, and procedures (or TTPs) described in those summaries, and mapped them to the version of the [MITRE ATT&amp;CK framework](https://attack.mitre.org/versions/v18/) that was live at that time (V18). In all, we observed 13,873 actions across 482 unique techniques and all 14 ATT&amp;CK tactics.
 
-我们根据我们开发的称为 AI 风险支持评分 (ARiES) 的新方法，为每个参与者提供从 0 到 100 的风险评分（0 表示最低风险，100 表示最高风险），如下所述。我们对数据进行了匿名处理，以便在接下来的分析中无法识别参与者。
+We gave each actor a risk score from 0 to 100 (with 0 being the lowest risk and 100 being the highest) based on a new methodology we’ve developed called the AI Risk Enablement Score (ARiES), described below. We’ve anonymized the data so that actors cannot be identified in the analysis that follows.
 
-## LLM ATT&CK Navigator 和 ARiES 风险评分
+## The LLM ATT&amp;CK Navigator and ARiES risk score
 
-作为此分析的一部分，我们开发了 LLM ATT&CK Navigator：一个交互式框架，它将观察到的人工智能滥用模式映射到 MITRE ATT&CK 框架上，并向参与者分配 ARiES 风险评分。 ARiES 是由三个信号构建的综合评分：参与者的威胁概况、模型对所请求伤害的贡献以及观察到的或潜在的影响。它是根据参与者在 Claude.ai、Claude Code 和我们的 API 上的活动计算得出的，并利用我们的安全分类器以及开源和内部威胁情报指标。分数越高，启用人工智能的参与者的风险就越高。
+As part of this analysis, we developed the LLM ATT&amp;CK Navigator: an interactive framework that maps observed AI-enabled misuse patterns onto the MITRE ATT&amp;CK framework and assigns an ARiES risk score to the actor. ARiES is a composite score built from three signals: the actor’s threat profile, the model’s contribution to the requested harm, and the observed or potential impact. It is calculated based on the actor's activity across Claude.ai, Claude Code, and our API, drawing on our safety classifiers alongside open-source and internal threat-intelligence indicators. The higher the score, the higher-risk the AI enabled actor is.
 
-我们的框架从三个维度对个人技术和账户进行评分：
+Our framework scores both individual techniques and accounts across three dimensions:
 
-- **威胁（0-35 分）：**评估攻击者意图的清晰度、技术复杂程度、威胁情报信号以及帐户为逃避检测而采用的策略。Claude根据演员的提示和工具使用情况、衡量所需的专业知识、操作员技能、定制工具与商品工具以及能力深度来对技术复杂程度进行评分。
-- **漏洞（0-35分）：**评估模型实现所请求损害的能力以及所用接口的风险状况。编程接口（即 API）和代理编码工具（如 Claude Code）因其自动化操作的潜力而得分最高。
-- **影响（0-30分）：**通过我们的安全分类器分配的分数以及调查人员对人工智能参与操作造成的实际或潜在后果的评估，捕捉用户行为对现实世界的影响。
+- **Threat (0–35 points):** Evaluates the clarity of the actor’s intent, their technical sophistication, threat intelligence signals, and tactics employed by the account to evade detection. Technical sophistication is graded by Claude on the basis of the actor's prompts and tool usage, measuring expertise required, operator skill, bespoke-versus-commodity tooling, and capability depth.
+- **Vulnerability (0–35 points):** Assesses the model’s capacity to enable the requested harm and the risk profile of the interface used. Programmatic interfaces (i.e. API) and agentic coding tools like Claude Code score highest due to their potential to automate actions.
+- **Impact (0–30 points):** Captures the real-world effects of the user’s behavior through scores assigned by our safety classifiers and investigators’ assessment of actual or potential consequences attributable to AI’s involvement in the operation.
 
-这些组件共同生成了0到100之间的总风险评分，使我们能够将威胁行为者和技术分为低、中、高和关键风险等级。
+Together, these components produce a total risk score from 0 to 100, allowing us to categorize threat actors and techniques into low, medium, high, and critical risk tiers.
 
-**关于评分公式的说明**
+**A note on the scoring formula**
 
-传统的网络风险公式将风险表示为威胁×漏洞×影响——这是一种乘法模型，反映了假设性攻击是否有可能成功。根据这种模型，如果任何一个因素为零，整体风险就降为零，因为缺少某个要素意味着攻击不会成功。
+Traditional cyber risk equations express risk as Threat × Vulnerability × Impact—a multiplicative model that reflects whether a hypothetical attack is likely to succeed. Under this model, if any one factor is zero, the overall risk collapses to zero, because a missing ingredient means the attack will not succeed.
 
-我们的模型特意使用加法而非乘法，以便能够回答“哪些涉及人工智能的行为者和技术需要防御者最关注？”这个问题。我们希望得到一个即使某个维度缺失或不明确时仍然具有意义的评分，而乘法模型则无法做到这一点。请考虑以下场景：
+Our model deliberately uses addition rather than multiplication so that we can answer the question, “Which AI-involved actors and techniques warrant the most attention from defenders?” We wanted a score that would remain meaningful even when one dimension is absent or unclear, which the multiplication model does not allow. Consider the following scenarios:
 
-能力强大且后果严重，但意图不明。想象一个缺乏经验的用户通过尝试代理式编码工具，无意中产生了具有攻击性的功能，比如可利用的漏洞。其意图实际上为零，因此乘法评分会认为没有风险。但实际上，该模型确实为潜在攻击带来了显著的危害，这种互动非常值得被披露，以便实施额外的防护措施。
+High capability and consequence, but no clear intent. Imagine an inexperienced user who, through experimentation with an agentic coding tool, inadvertently produces functional offensive capabilities, like a wormable exploit. Intent is effectively zero, so a multiplicative score would register this as no risk. But in reality, the model has still provided substantial uplift to a potential attack, and the interaction is very much worth surfacing so that additional safeguards can be deployed.
 
-意图和能力明确，但没有确定受害者。现在考虑一个具有明显恶意意图的行为者，他滥用 Claude 来开发有效的恶意软件，但我们还没有部署或下游影响的证据。乘法模型将再次将“影响”维度的分数归零，尽管人工智能启用信号（对手能够使用该模型成功开发有害软件的事实）正是我们希望我们的检测系统尽早捕获的信号。
+Clear intent and capability but no identified victim. Now consider an actor with explicit malicious intent who misuses Claude to develop working malware, but we have no evidence of deployment or downstream impact—yet. The multiplicative model would, again, zero out the score on the “impact” dimension, even though the AI enablement signal—the fact that an adversary was able to successfully develop harmful software using the model—is exactly what we want our detection systems to catch early.
 
-相比之下，我们的附加模型独立地保留来自每个维度的信号，这意味着部分攻击启用模式仍然可见。权衡是我们的分数并不能预测攻击是否会成功；而是可以预测攻击是否会成功。相反，它们是衡量涉及人工智能的滥用案例的关注程度的指标。正如我们将在下面讨论的，我们还可以使用这些分数来查看 ATT&CK 框架中最令人关注的特定部分，并将这些部分与高风险参与者的操作地点相关联。
+By contrast, our additive model preserves signals from each dimension independently, meaning partial attack-enablement patterns remain visible. The tradeoff is that our scores are not predictions of whether an attack will be successful; rather, they are measures of how concerning an AI-involved misuse case is. As we will discuss below, we can also use these scores to see what specific parts of the ATT&amp;CK framework are most concerning, and correlate these with where high-risk actors are operating.
 
-## 如今网络威胁参与者如何使用人工智能
+## How cyber threat actors are using AI today
 
-我们对 13,873 种观察到的技术进行实证分析，揭示了对手在整个攻击生命周期中如何使用 AI 的清晰模式，以及当今模型最常用的技术。
+Our empirical analysis of 13,873 observed techniques reveals clear patterns in how adversaries are using AI across the attack lifecycle, and the most common techniques that models are being used for today.
 
-### AI辅助能力建设
+### AI-assisted capability development
 
-我们观察到最常见的技术家族是ATT&CK ID T1587（开发能力），在我们的分析中，有832名攻击者中有574人使用这一技术，占比为69%。其中大部分行为表现为T1587.001（恶意软件开发），有560名攻击者使用此技术。实际上，我们发现威胁攻击者滥用这些模型来构建和优化自定义脚本以运行，编写带有详细实施指导的DLL注入代码，以及进行画布指纹规避和自动化账户管理。
+The most common technique family we observed was ATT&amp;CK ID T1587 (Develop Capabilities), used by 574 of the 832 actors in our analysis, or 69%. The majority of this behavior manifests as T1587.001 (Malware Development), used by 560 actors. In practice, we observe threat actors misusing models to build and refine custom scripts to run, write DLL injection code with detailed guidance on how to implement it, as well as canvas fingerprinting evasion and automated account management.
 
-接下来最常见的技术分别是T1027（混淆的文件或信息），被64.7%的威胁攻击者使用；T1005（本地系统数据），被55.9%的威胁攻击者使用；T1562（削弱防御措施），被54.9%的威胁攻击者使用。这些主要技术表明，威胁攻击者最常借助大语言模型的帮助来构建预先攻击工具，使这些工具更难以被检测，并从被攻破系统中收集数据。
+The next most prevalent techniques are T1027 (Obfuscated Files or Information), employed by 64.7% of threat actors; T1005 (Data from Local System), employed by 55.9% of threat actors; and T1562 (Impair Defenses), employed by 54.9% of threat actors. Together, these top techniques show that threat actors most commonly seek LLM’s help to build pre-engagement offensive tooling, make those tools harder to detect, and harvest data from compromised systems.
 
 ![](../../media/c68ebe1dbdb4.webp)
 
-另一方面，一旦进入目标网络，攻击者使用大语言模型进行实时、自适应决策的可能性极低。例如，在832个威胁分子中，只有54个（6.5%）使用模型进行横向移动，而使用模型进行RDP、SSH和SMB等远程服务的攻击者则少于12个。仅有22.5%的攻击者使用大语言模型进行权限提升和影响阶段操作。
+On the other hand, actors are much less likely to use LLMs for real-time, adaptive decision-making once they’ve gotten inside a target network. For example, only 54 of 832 threat actors (6.5%) use models for lateral movement, and less than 12 actors use models for remote services like RDP, SSH, and SMB. Only 22.5% of actors use LLMs for privilege escalation and impact stages.
 
-一些实际网络攻击中的常见技术类型——如活动目录利用、Kerberos票据攻击、云基础设施操作（AWS、Azure、GCP）以及容器逃逸——在数据集中的占比明显较低。
+Some technique families that are staples of real-world cyberattacks—such as active directory exploitation, Kerberos ticket attacks, cloud infrastructure manipulation (AWS, Azure, GCP), and container escape —have notably lower representation within the dataset.
 
-在我们研究的一年时间内，最重要的技术和演员使用这些技术的频率没有太大变化。上半年和下半年，该模型使用的技术中位数均为 16 种。下半年，我们观察到了微妙的方向性转变，威胁行为者较少使用模型来构建独立的恶意软件或混淆脚本，而更多地使用模型来帮助网络攻击中的特定操作阶段以及目标发现和收集技术。具体来说，我们观察到 T1087（帐户发现）的发生率增加了 8.9%，T1020（自动渗漏）的发生率增加了 6.2%，同时 T1587（开发能力）的发生率减少了 12%，T1566（网络钓鱼）的发生率减少了 8.6%。
+The top techniques and the frequency with which actors used them didn’t change much over the one-year period we studied. For both the first and second halves of the period, the median number of techniques the model is used for is 16. In the second half of the year, we observe a subtle directional shift, with threat actors using models less to build standalone malware or obfuscation scripts and more to help with specific operational phases in a cyberattack, and for on-target discovery and collection techniques. Specifically, we observe an 8.9% increase in T1087 (Account Discovery) occurrences, as well as a 6.2% increase in T1020 (Automated Exfiltration), alongside a 12% decrease in T1587 (Develop Capabilities) and a 8.6% decrease in T1566 (Phishing).
 
-### AI辅助躲避策略
+### AI-assisted evasion tactics
 
-防御规避是数据集中最大的单一策略类别，存在于我们研究的 84.4% 参与者的行为中。 MITRE 在“防御规避”下定义了 64 种技术（跨其[企业](https://attack.mitre.org/tropics/TA0005/)-和[移动](https://attack.mitre.org/tropics/TA0030/)特定框架）；我们在数据集中观察到 32 种此类技术：25 种用于企业，7 种用于移动。
+Defense evasion is the single largest tactic category in the dataset, present in the behavior of 84.4% of the actors we studied. MITRE defines 64 techniques under “defense evasion” (across its [Enterprise](https://attack.mitre.org/tactics/TA0005/)- and [Mobile](https://attack.mitre.org/tactics/TA0030/)-specific frameworks); we observe 32 of these techniques in our dataset: 25 for enterprise and 7 for mobile.
 
-该策略中观察到的最重要的技术包括：
+The top techniques observed within this tactic include:
 
-- **T1027（混淆文件或信息）。**我们样本中的 64.7% 威胁参与者使用 AI 来实现 XOR/base64 编码、多态变体和反检测包装器等技术，以逃避基于签名的检测。
-- **T1562（削弱防御）。** 在研究的威胁参与者中，54.8% 使用 AI 来绕过、禁用或篡改端点安全工具。
-- **T1055（进程注入）。** 30.3%的攻击者使用人工智能编写恶意代码，这些代码可以注入到合法进程中，如进程空洞化和DLL注入，以从受信任的进程内存中执行载荷。
+- **T1027 (Obfuscated Files or Information).** 64.7% of threat actors in our sample used AI to implement techniques like XOR/base64 encoding, polymorphic variants, and anti-detection wrappers to evade signature-based detection.
+- **T1562 (Impair Defenses).** 54.8% of the threat actors studied used AI to bypass, disable, or tamper endpoint security tools.
+- **T1055 (Process Injection).** 30.3% of actors used AI to write malicious code that could be injected into legitimate processes, such as process hollowing and DLL injection, to execute payloads from trusted process memory.
 
 ![](../../media/407a049f4d66.webp)
 
-较少使用的策略包括影响（2.8%）、数据外传（2.8%）、权限提升（2.4%）和横向移动（0.7%）。这些加起来仅占所有观察案例的8.7%——甚至低于单纯的抗防规避行为。这些行动都发生在攻击生命周期的后期，表明威胁攻击者在攻击的早期阶段更多地使用相关手段，而在后期则较少使用——即一旦他们成功渗透网络并适应实际环境中的情况。在我们研究的这一年内，这种模式保持稳定。
+Less frequently used tactics include impact (2.8%), exfiltration (2.8%), privilege escalation (2.4%), and lateral movement (0.7%). Together, these account for just 8.7% of all observations—less than defense evasion alone. These actions all occur later in the attack life cycle, suggesting that threat actors are using models more in the early stages of an attack but less in the later stages—that is, once they have infiltrated a network and are adapting to conditions in a live environment. This pattern remained stable over the one-year period we studied.
 
-### 高风险攻击者及其策略
+### High-risk actors and their tactics
 
-虽然横向移动等策略在我们的数据集中并不常见，但它们与最高的ARiES风险评分高度相关——这意味着风险最高的攻击者也最有可能在网络攻击的后期阶段使用模型。使用人工智能进行横向移动的攻击者的风险评分平均比不使用此类人工智能工具的攻击者高10.5分。这表明从使用人工智能准备网络攻击到在实时网络操作中利用人工智能采取行动，是高人工智能应用水平的关键标志。
+While tactics such as lateral movement are much less prevalent in our dataset, they are highly correlated with the highest ARiES risk scores—meaning that the highest-risk actors are also the ones most likely to use models for the later stages of a cyberattack. Actors who use AI to perform lateral movement have risk scores that are, on average, 10.5 points higher than actors who do not use AI tools in this way. This suggests that going from using AI to prepare for a cyberattack to using it to take actions in live network operations is a key marker of high AI enablement.
 
 ![](../../media/ba63f49c7958.webp)
 
-总体而言，风险评分最高的演员在事后破坏、键盘操作技术方面大量使用了人工智能，如远程服务、凭证窃取、网络Shell部署以及内部网络和账户发现。横向移动是高风险演员的显著特征：我们数据集中使用横向移动的54名演员平均风险评分为56.4，几乎比平均值46.8高10分。没有其他技术能够接近这种预测能力。
+Overall, the actors with the highest risk scores used AI most heavily for post-compromise, hands-on-keyboard techniques, such as remote services, credential dumping, web shell deployment, and internal network and account discovery. Lateral movement was the strongest marker of a high-risk actor: the 54 actors in our dataset who used lateral movement had an average risk score of 56.4, nearly 10 points above the mean of 46.8. No other technique came close to having such predictive power.
 
-在技术层面，高风险行为者最常使用的技术包括T1021（远程服务：SSH/SMB）、T1078.003（有效账户）、T1003（操作系统凭证窃取）、T1560（收集数据的归档）和T1505.003（网络shell）。这些技术在高风险行为者中比整体人群中常见三到五倍。
+At the technique level, the techniques that were most commonly used by the highest-risk actors were T1021 (Remote Services: SSH/SMB), T1078.003 (Valid Accounts), T1003 (OS Credential Dumping), T1560 (Archive Collected Data), and T1505.003 (Web Shell). These were all three to five times more common among the highest-risk actors compared to the overall population.
 
-与此同时，最常见的策略（如防御规避和资源开发）以及商品化技术（如凭证填充和鱼叉式网络攻击）被高风险和低风险攻击者以大致相同的频率使用，这并不奇怪，因为这些策略非常普遍。综合来看，数据表明大多数威胁攻击者在攻击的准备阶段使用人工智能来生成恶意代码等工具，而最高风险攻击者则在攻击准备阶段以及在被入侵网络内的实际操作过程中都使用这些模型。
+Meanwhile, the most ubiquitous tactics (such as defense evasion and resource development) and commodity techniques (such as credential stuffing and spearphishing) were used at roughly the same frequency by both the highest- and lowest-risk actors, which is unsurprising given that these tactics are so common. Taken together, the data suggests that the majority of threat actors are using AI to build artifacts like malicious code in the preparatory stages of an attack, but the highest-risk actors are using models both in the preparatory stages of an attack as well during the hands-on work inside a compromised network.
 
-我们还发现，威胁情报团队通常依靠评估威胁行为者的属性（例如评估的技术技能、界面选择或使用的技术数量）来预测人工智能模型可能为给定威胁行为者提供多少提升。一旦从综合评分中删除技术复杂性以避免循环，技术复杂性与其余风险成分的相关性仅为 r = 0.28。事实上，完全删除这一特征后，排名前六的演员将处于相同的排名顺序（在所有 832 名演员中，Spearman ρ = 0.96）。高风险尾部并不是技术复杂度组件的产物。
+We also found that the attributes that threat-intelligence teams typically lean on to assess threat actors—such as their assessed technical skill, choice of interface, or number of techniques used—are weak predictors of how much uplift an AI model might provide to a given threat actor. Technical sophistication, once removed from the composite score to avoid circularity, correlates with the remaining risk components at only r = 0.28. In fact, removing this characteristic entirely leaves the top six actors in identical rank order (Spearman ρ = 0.96 across all 832). The high-risk tail is not an artifact of the Technical Sophistication component.
 
-技术覆盖范围与风险评分之间的相关性也仅为弱正相关 (r = 0.27)。大多数参与者都使用这些模型来实现少量的技术。事实上，我们数据集中的中间参与者部署了 16 种不同的 MITRE ATT&CK 技术——这一广度在五年前可能标志着资源充足、技术成熟的操作。
+The correlation between breadth of technique coverage and risk score is also only weakly positive (r = 0.27). Most actors are using the models for a smattering of techniquesin fact, the median actor in our dataset deployed 16 distinct MITRE ATT&amp;CK techniques—a breadth that, five years ago, may have signaled a well-resourced, technically mature operation.
 
 ![](../../media/eadee68618e9.webp)
 
-最后，界面选择讲述了一个类似的故事——本研究中 80% 的参与者滥用了 Claude Code，使代理工具成为默认的访问模式而不是区别模式，而仅限于对话界面、API 或代理编码工具的参与者集中在统计上无法区分的风险概况上。
+Lastly, interface choice tells a similar story — 80% of the actors in this study misused Claude Code, making agentic tooling the default mode of access rather than a distinguishing one, and actors restricted to the conversational interface, the API, or agentic coding tools converge on statistically indistinguishable risk profiles.
 
-这告诉我们，从人工智能中获得最大收益的恶意行为者不一定比其他行为者技术更复杂，也不一定使用编码工具或在杀伤链的多个步骤中使用Claude；相反，他们只是让Claude获得更多的实践技巧。
+What this tells us is that the malicious actors who get the most uplift from AI are not necessarily more technically sophisticated than other actors, nor do they necessarily use coding tools or use Claude across multiple steps of the killchain; rather, they simply used Claude for more hands-on techniques.
 
-### 现场剥削行为者数量呈上升趋势
+### Live exploitation actors on the rise
 
-正如我们上面所讨论的，在人工智能支持方面得分为中等或更高风险的参与者比例从研究前六个月的约 33.5% 增长到第二个月的约 56.1%，不到一年的时间就增加了 1.7 倍。队列在这两个时期之间变化了约 22.6 个百分点：虽然大多数参与者在前六个月期间的风险评分较低，但大多数参与者在第二个六个月期间的风险评分为中等。
+As we discussed above, the share of actors scoring medium-risk or higher on AI enablement grew from roughly 33.5% in the first six-month period of the study to roughly 56.1% in the second—a 1.7x increase in under a year. The cohort shifted between these two periods by about 22.6 percentage points: while the majority of actors had a low risk score in the first six-month period, the majority had a medium risk score in the second six-month period.
 
-虽然改进的威胁检测技术可能促成了这一增长，但我们也看到越来越多的参与者要求该模型提供更具操作性的网络内工作，而这些工作过去只出现在一小部分高风险参与者中。在研究的第二个六个月期间，我们看到更多专业参与者使用模型来构建漏洞利用工具、C2 基础设施和远程访问木马，但我们也看到更多中低技能参与者不仅使用模型来执行准备任务，还使用模型进行实时操作。我们观察到，从前六个月到第二个月，T1087（帐户发现）技术增加了 8.9%，T1020（自动渗透）技术增加了 6.2%，这与此一致：越来越频繁的技术暗示攻击者已经访问了网络。
+While improved threat detection techniques may have contributed to this increase, we also see an increasing number of actors asking the model for more operational, in-network work that used to appear only in a much smaller cohort of high-risk actors. In the second six-month period of the study, we saw more specialized actors using models to build exploitation tooling, C2 infrastructure, and remote access trojans —but we also saw more low- and mid-skill actors using models not just for preparatory tasks but for live operations. The 8.9% increase in T1087 (Account Discovery) and 6.2% increase in T1020 (Automated Exfiltration) techniques we observed from the first six-month period to the second are consistent with this: the techniques that are becoming more frequent are the ones that imply the actor has already accessed the network.
 
-这对防御者意味着什么：支持人工智能的参与者数量不仅在增长，而且正朝着我们框架中风险最高的活动方向发展，而这些参与者本身并不需要变得更加熟练。如果这种趋势持续下去，这些操作技术将不再成为区别因素，明天就会成为常态——我们将需要找到新的方法来衡量风险最高的参与者。在下一节中，我们将讨论未来如何实现这一点。
+What this means for defenders: the population of AI-enabled actors is not only growing but also drifting towards the riskiest activities in our framework, without requiring the actors themselves to become any more skilled. If this trend continues, these operational techniques won’t be a differentiating factor anymore and will become the baseline tomorrow — and we’ll need to find a new way to measure the riskiest actors. In the next section, we’ll discuss how we might be able to do this going forward.
 
 ![](../../media/e90e2cfd5150.webp)
 
-## 人工智能代理时代的新奇与精妙
+## Novelty and sophistication in the age of AI agents
 
-分析我们面临的最高风险威胁行为者也表明，仅根据攻击技术的数量、类型或范围来计算人工智能驱动的网络操作风险是不够的。我们还需要一种方法，能够理解这些威胁行为者如何构建框架，将各种技术组合在一起用于实际操作，从而让他们能够利用人工智能模型在无需人类干预的情况下自主执行大规模的网络攻击。
+Looking at our highest-risk threat actors also underscores that calculating the risk of AI-enabled cyber operations based on number, type, or breadth of attack techniques is insufficient. We also need a way to understand the *scaffolding* threat actors are able to build to chain these techniques together to use in live operations, which allows them to use AI models to autonomously execute large swaths of a cyberattack without human intervention.
 
-我们分析了策划我们在 2025 年 11 月报道的人工智能网络间谍活动（标记为 GTG-1002）的威胁行为者的行为，我们看到该行为者达到了 100 的最大可能风险评分，成功地破坏了多个国家的政府和关键基础设施目标，并开发了一个脚手架，将 Claude Code 用作自主操作员，而不是顾问。然而，他们的总体 MITRE 概况（13 种策略中的 30 种技术）与该数据集中的数十个中等风险参与者相当。中位演员部署了 16 种技术；一些低风险的演员也超过了30。换句话说，仅靠技术计数或战术类型无法解释是什么使GTG-1002成为我们迄今为止观察到的最高风险的演员。
+We analyzed the behavior of the threat actor who orchestrated the AI-enabled cyber espionage campaign we [reported on in November 2025](https://www.anthropic.com/news/disrupting-AI-espionage), labeled GTG-1002, we see that this actor achieved the maximum possible risk score of 100, successfully compromised government and critical infrastructure targets across multiple countries, and developed a scaffolding to use Claude Code not as an advisor, but as an autonomous operator. Yet their overall MITRE profile—30 techniques across 13 tactics—is comparable to dozens of *medium*-risk actors in this dataset. The median actor deploys 16 techniques; several low-risk actors also exceed 30. In other words, technique count or tactic type alone could not explain what made GTG-1002 the most high-risk actor we have observed thus far.
 
-能够解释这位演员高风险评分的原因，是他们使用的日益具有代理性质的组件：他们如何能够协调并串联各种技术以实现目标。GTG-1002利用运行在Kali Linux机器上的Claude Code进行武器化操作，将开源渗透测试工具作为MCP（模型上下文协议）服务器使用——实际上将人工智能变成了一个自主攻击平台，而非代码编写助手。该人工智能不仅建议命令或生成攻击脚本，还自主执行这些命令并对攻击环境进行分析。他们“代理性质”的一些迹象体现在我们追踪的技术类型中；GTG-1002使用了如T1021.004（远程服务：SSH）、T1210（远程服务利用）和T1560（收集的数据归档）等操作技术。但主要的区别在于：
+What *does* explain this actor’s high risk score is the increasingly agentic components they used: how they were able to orchestrate and chain together techniques to take action on their objectives. GTG-1002 weaponized Claude Code running on a Kali Linux machine, integrating open-source penetration testing tools as MCP (Model Context Protocol) servers—effectively turning the AI into an autonomous attack platform rather than a code-writing assistant. The AI didn't just suggest commands or generate attack scripts; it executed them and reasoned about attack environments autonomously. Some indications of their ‘agentic-ness’ show up proxied through the types of techniques we track; GTG-1002 employed operational techniques such as T1021.004 (Remote Services: SSH), T1210 (Exploitation of Remote Services), and T1560 (Archive Collected Data). But the main differentiators were:
 
-- **阶段内自主执行**：GTG-1002在Kali机器上部署了Claude Code，自主地调度数十次MCP工具操作——在侦察过程中扫描和映射数十个互联网服务，随后在网络内部发现内部管理门户、数据库、日志服务器以及时间工作流系统。该人工智能不仅建议命令，还实际执行这些命令，无需等待操作员输入即可做出下一步探测的决策。
-- **实时利用和旋转**：在 GTG-1002 的脚手架中运行，AI 利用面向公众的 Web 服务器中的 SSRF 漏洞将命令代理到内部云环境，从内部基础设施获取 SSH 私钥，从云元数据服务和 AWS Secrets Manager 获取服务帐户令牌，并使用这些获取的凭据在受害者的云环境中横向移动。这些是我们的数据集中较为罕见的操作阶段（发现→凭证访问→横向移动）。
-- **人类意图，人工智能执行：** GTG-1002 提供战略方向，而人工智能处理战术实施。人工智能在侦察和内部发现过程中自主运行，在遇到容器映像签名工作流程和服务帐户身份等意料之外的基础设施时调整其方法，并暂存和压缩数以万计的专有工作流程记录和内部架构文档以进行渗透。最终的数据提取——通过curl MCP工具调用下载到攻击者的机器——是人为指导的，这表明操作员保留对后续决策的控制权，同时将操作工作委托给人工智能。
+- **Autonomous execution within stages**: GTG-1002 deployed Claude Code running on a Kali machine to orchestrate dozens of MCP tool operations autonomously — scanning and mapping dozens of internet-facing services during reconnaissance, then discovering internal admin portals, databases, logging servers, and temporal workflow systems once inside the network. The AI didn't just suggest commands; it executed them, making tactical decisions about what to probe next without waiting for operator input.
+- **Live exploitation and pivoting**: Operating within GTG-1002’s scaffolding, the AI exploited an SSRF vulnerability in a public-facing web server to proxy commands into the internal cloud environment, harvested SSH private keys from internal infrastructure and service account tokens from cloud metadata services and AWS Secrets Manager, and used those harvested credentials to move laterally across the victim's cloud environment. These are the operational phases (discovery → credential access → lateral movement) that were more rare in our dataset.
+- **Human intent, AI execution:** GTG-1002 provided strategic direction while the AI handled tactical implementation. The AI operated autonomously during reconnaissance and internal discovery, adapted its approach when it encountered unanticipated infrastructure like container image signing workflows and service account identities, and staged and compressed tens of thousands of proprietary workflow records and internal architecture documentation for exfiltration. The final data extraction — downloading to the attacker's machine via curl MCP tool calls — was human-directed, suggesting the operator retained control over the consequential decisions while delegating the operational work to the AI.
 
-GTG-1002的运作方式新颖，它利用人工智能代理自主地将网络攻击生命周期中的多个阶段——侦察、利用、横向移动和数据窃取——串联起来，形成统一的行动体系，并实时决定应执行什么操作以及收集哪些数据。这是人工智能赋能的提升效果，是技术频率表无法捕捉到的维度，也是我们期望在代理工具逐渐成熟后最为重要的方面。
+GTG-1002’s activity was novel for using an AI agent to autonomously chain together many stages of the cyberattack lifecycle—reconnaissance, exploitation, lateral movement, and exfiltration—into a coherent operation, making real-time decisions about what to do and what data to collect. This is the dimension of AI-enabled uplift that a technique-frequency table cannot capture, and it is the dimension we expect to matter most as agentic tooling matures.
 
-## 我们如何使用导航器来指导我们的安全措施
+## How we are using the Navigator to inform our safeguards
 
-本报告中的发现影响了我们检测、调查和破坏人工智能驱动的网络滥用方式。
+The findings in this report have shaped how we detect, investigate, and disrupt AI-enabled cyber misuse.
 
-首先，我们的风险评分显示，最高风险的行为者并不总是那些最吵闹或最频繁的行为者——他们在所使用技术类型和频率上往往显得普通，而是因他们如何协调人工智能执行整个网络行动而引人注目。我们正在相应更新检测系统，扩大我们的[分类器和探针](https://www.anthropic.com/research/next-generation-constitutional-classifiers)的覆盖范围，以捕捉与高ARiES评分相关的技术。我们还正在开发针对那些无法清晰映射到MITRE模型中的代理滥用模式的检测信号，例如多步骤自主执行、由AI主导的策略调整决策，以及通过MCP服务器和类似接口进行的工具辅助操作。
+First, our risk scores show that the highest-risk actors are not always the loudest or the most prolific—they often appear ordinary in terms of the type and volume of techniques they employ, and instead are distinguished by how they orchestrate their AI to carry out an entire cyber operation. We are updating our detection systems accordingly, expanding our [classifiers and probes](https://www.anthropic.com/research/next-generation-constitutional-classifiers) to catch techniques that correlate with high ARiES scores. We’re also developing detection signals for agentic misuse patterns that don’t map cleanly to MITRE, such as multistep autonomous execution, AI-directed pivot decisions, and tool-augmented operations through MCP servers and similar interfaces.
 
-其次，我们在最强大的模型中引入了[实时网络安全防护措施](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude)，能够自动检测并阻止被禁止的行为（如勒索软件开发或大规模数据窃取），并在请求级别进行拦截。目前，我们还将高风险双重用途行为——即网络攻击者和防御者都可能进行的行为——通过我们的[网络验证计划（CVP）](https://claude.com/form/cyber-use-case)进行处理，该计划允许防御人员继续在其工作中使用我们的模型。
+Second, we have rolled out [real-time cyber safeguards](https://support.claude.com/en/articles/14604842-real-time-cyber-safeguards-on-claude) on our most capable models that automatically detect and block prohibited activity (such as ransomware development or mass data exfiltration) at the request level. We are also now routing higher-risk dual-use activities—those that both cyberattackers and defenders may undertake—through our [Cyber Verification Program (CVP)](https://claude.com/form/cyber-use-case), which allows defensive practitioners to continue using our models in their work.
 
-第三，通过[Project Glasswing](https://www.anthropic.com/glasswing)，我们正在研究我们最强大模型的进攻性网络能力，然后再将其提供给更广泛的公众，以便我们在威胁行为者利用人工智能网络能力之前了解它们的发展方向，并可以在此类滥用发生之前设计保护措施。
+Third, through [Project Glasswing](https://www.anthropic.com/glasswing), we are studying the offensive cyber capabilities of our most capable model before making it available to the wider public, so that we understand where AI cyber capabilities are heading before threat actors can make use of them, and can design safeguards before such misuse happens.
 
-最后，继我们与 Verizon 合作发布 2026 年数据泄露调查报告之后，我们现在正在与 MITRE 积极对话，讨论 ATT&CK 框架如何发展以捕获我们在本分析中观察到的 AI 原生操作行为。我们也持续分享技术指标；威胁行为者使用的策略、技术和程序；以及我们与政府和行业合作伙伴持续进行的调查结果。
+Finally, following on from our collaboration with Verizon on the 2026 Data Breach Investigation Report, we are now in active conversations with MITRE about how the ATT&amp;CK framework can evolve to capture the AI-native operational behaviors we observed in this analysis. We also continue to share technical indicators; tactics, techniques, and procedures used by threat actors; and investigative findings with our partners in government and industry on an ongoing basis.
 
-## MITRE ATT&CK 的新时代
+## A new era for MITRE ATT&amp;CK
 
-最危险的行为者现在正在使用人工智能来策划攻击，而不是简单地构建支持此类攻击的工具，而威胁调查人员用来跟踪威胁的框架尚未跟上。当低技能参与者能够构建、指挥和操作专家级安全带时，依赖于技术复杂的参与者的传统框架将会失败。
+The most dangerous actors are now using AI to orchestrate attacks rather than simply build tools that enable such attacks, and the framework threat investigators use to track threats has yet to catch up. Traditional frameworks that bank on actors being technically sophisticated will fail when low-skill actors can build, command, and operate expert-level harnesses.
 
-从这一年的活动以及我们与 Verizon 的合作中得到的一个明显教训是，我们必须扩大我们共同的威胁词汇。 MITRE ATT&CK 捕获了参与者执行的个人技术，但这种分类法尚未捕获将最高风险参与者与其他参与者区分开来的行为（例如整个杀伤链的代理编排或目标的自主选择）。
+One clear lesson from a year of mapping this activity, as well as our work with Verizon, is that we must expand our shared threat vocabulary. The MITRE ATT&amp;CK captures the individual techniques actors execute, but the behaviors that distinguish the highest-risk actors from others—things like agentic orchestration of an entire killchain, or the autonomous selection of targets—are not yet captured by this taxonomy.
 
-我们认为下一步是在 ATT&CK 框架中添加新的跨领域类别，帮助威胁调查人员识别将多种技术链接在一起的代理、自主和决策行为。这将为防御者提供与对手在野外使用人工智能工具的方式保持同步的词汇。
+We believe the next step is to add new cross-cutting categories to the ATT&amp;CK framework that help threat investigators identify the agentic, autonomous, and decision-making behaviors that chain multiple techniques together. This will give defenders a vocabulary that keeps pace with how adversaries are using AI tools in the wild.
 
-与此同时，很明显，防御者需要像攻击者一样复杂和紧迫地使用人工智能，在组织之间共享威胁情报，并缩短从识别软件漏洞到修补它的时间。作为一个行业，我们必须降低对不安全代码的容忍度。过渡期将会很困难。但是，如果行业、政府和民间社会以紧迫的态度对待当前时刻，我们相信，从长远来看，强大的人工智能系统将比攻击者更有利于防御者：在新代码发布之前发现错误，并使社会所依赖的系统更加安全。其结果可能是基础设施得到更好的保护，以及欺诈和滥用行为大大减少的数字环境。随着威胁形势的发展，我们将继续发布我们了解到的信息。
+At the same time, it is clear that defenders will need to use AI with the same sophistication and urgency as attackers, share threat intelligence between organizations, and shorten the time from identifying a software vulnerability to patching it. As an industry, we must become much less tolerant of insecure code. The transitional period will be difficult. But, if industry, government, and civil society treat the current moment with the urgency it warrants, we believe capable AI systems will benefit defenders more than attackers in the long run: finding bugs before new code ships, and making the systems societies depend on more secure. The result could be better-defended infrastructure, and a digital environment with materially less fraud and abuse. We will continue to publish what we learn as the threat landscape evolves.
 ---
 
 ## 注释
 
-<sup>1</sup>对于 DBIR，我们提供了 11 个月威胁行为者数据的分析，并在本报告中四舍五入为 12 个月。
+<sup>1</sup>For the DBIR, we provided analysis of 11 months of threat actor data, and rounded this out to 12 months for this report.
 
-<sup>2</sup>我们观察 MITRE 的企业和移动技术矩阵中的子技术。企业技术占观察结果的 99%。
+<sup>2</sup>We observe sub-techniques from both the Enterprise and the Mobile technique matrices from MITRE. Enterprise techniques account for 99% of observations.

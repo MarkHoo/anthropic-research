@@ -1,5 +1,5 @@
 ---
-title: "Anthropic经济指数数据发布：2026年12月"
+title: "Anthropic Economic Index data release: December 2026"
 lang: zh
 source: "https://www.anthropic.com/research/economic-index-data-release-december-2026"
 published: 2026-12-15
@@ -8,68 +8,68 @@ categories: ["economics"]
 tags: ["Economic Index", "How people use AI", "Labor market", "Transparency", "Claude Code"]
 ---
 
-# Anthropic经济指数数据发布：2026年12月
+# Anthropic Economic Index data release: December 2026
 
 > 发布时间：2026-12-15 ｜ 分类：经济学
 
-**摘要：** 我们现在每月发布Anthropic经济指数数据，以便研究人员、政策制定者和公众能够追踪人工智能使用情况随时间的变化。本次发布涵盖截至2026年10月的数据。
+**摘要：** We’re now publishing Anthropic Economic Index data monthly, so researchers, policymakers, and the public can track how AI use changes over time. This release covers data through October 2026.
 
 > 原文：[https://www.anthropic.com/research/economic-index-data-release-december-2026](https://www.anthropic.com/research/economic-index-data-release-december-2026)
 
-我们在2025年2月推出了人类经济指数，旨在帮助我们了解人工智能如何改变经济。该指数跟踪了不同职业、行业和地区的人们及企业如何使用Claude。我们公开了相关数据，以便研究人员和政策制定者能够基于我们的发现进行进一步研究。
+We launched the Anthropic Economic Index in February 2025 to help us understand how AI is changing the economy. The Index tracks how people and businesses use Claude across occupations, industries, and geographies. We publish the underlying data so researchers and policymakers can build on our findings.
 
-**自此次发布起，我们将每月发布人类经济指数数据。**指数背后的系统改进现在使我们能够近乎实时地追踪使用情况变化，因此我们可以更频繁地分享最新数据。我们将继续定期发布完整的人类经济指数报告。
+**Starting with this release, we’ll publish Anthropic Economic Index data monthly. **Improvements to the systems behind the Index now let us track usage changes in near-real time, so we can share fresher data more often. We’ll continue to publish full Anthropic Economic Index reports periodically.
 
-本次发布涵盖截至2026年10月的数据，包括Chat和Cowork、第一方API以及Claude Code的标准化月度数据集。对于Chat，我们提供回溯至2024年4月的月度时间序列数据。第一方API和Claude Code的数据则从2026年4月开始。
+This release covers data through October 2026, with standardized monthly datasets for Chat and Cowork, the first-party (1P) API, and Claude Code. For Chat, we provide monthly time series data going back to April 2024. Data for 1P API and Claude Code starts in April 2026.
 
-## 有哪些变化？
+## What’s changing
 
-**数据将每月发布。**我们会在月份结束后的约45天发布月度数据。您可以从[Hugging Face](https://huggingface.co/datasets/Anthropic/EconomicIndex)或[经济指数网站](https://www.anthropic.com/economic-index)下载数据集及其文档，在那里您还可以查看数据随时间的变化情况。
+**Data will be released monthly.** We will publish monthly data about 45 days after the month ends. You can download the datasets and their documentation from [Hugging Face](https://huggingface.co/datasets/Anthropic/EconomicIndex) or the [Economic Index website](https://www.anthropic.com/economic-index), where you can also review how the data changes over time.
 
-**过去的数据可能会进行修订，每次修订都会有记录。**随着我们改进了数据分类方式，可能会更新过去的数据。每个新版本都会附带变更日志。
+**Past data may be revised, and each revision will be documented.** As we improve how we classify usage, we may update past data. Each new version will come with a changelog.
 
-## 关于比较新报告与旧报告的说明
+## A note on comparing new and past reports
 
-如[我们之前报告的附录](https://assets.claude.com/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf)所述，我们重新构建了数据管道以更频繁地发布数据。因此，某些指标可能与过去报告中发布的数字有所不同。主要有四个差异：
+We rebuilt our data pipelines to support publishing data more frequently, as described in [the appendix to our previous report](https://assets.claude.com/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf). As a result, some metrics may differ from figures published in past reports. There are four main differences:
 
-- **采样：**过去的报告是从大约一周的时间段中抽取样本。现在我们每小时为每个产品抽取固定数量的对话样本，并按月份进行汇总。
-- **分类：**
-  - 过去的报告每次都使用当时可用的最新 Claude Sonnet 模型进行分类。本次发布使用 Sonnet 4.6 对每个月的数据进行分类。我们计划随着时间逐步迁移到更新模型，每次变更及其对数据的影响将在变更日志中记录。
-  - 现在的分类器能够看到更多的对话内容，包括对话开始部分。通常用户的主要请求就在这里提出，这让分类器能够获得更多关于任务意图的上下文信息。
-  - 我们现在使用更新版本的O*NET数据库和标准职业分类（SOC）。该分类系统遵循O*NET自身的层级结构，这使我们能够同时发布更广泛的类别（通用、中级和详细工作活动）以及具体任务，以便进行经济分析。
-- **筛选功能：**随着时间的推移，我们更新了排除可能违反[使用政策](https://www.anthropic.com/legal/aup)的流量方式。现在我们在整个历史数据中应用相同的规则。
-- **地理信息：**我们使用更新版本的位置数据库将对话分配至国家和次区域。
+- **Sampling:** Past reports drew a sample from about one week. We now sample a fixed number of conversations each hour for each product and aggregate them by month.
+- **Classification:**
+  - Past reports each used the latest Claude Sonnet model available at the time of classification. This release uses Sonnet 4.6 to classify data from every month. We plan to move to newer models over time, with each change and its effects on the data documented in the changelog.
+  - The classifiers now see more of each transcript, including the start of the conversation. This is where the main user request is typically made, giving classifiers more context on the task’s intent.
+  - We now use newer versions of the O*NET database and the Standard Occupational Classification (SOC). The classifier follows O*NET’s own hierarchy, which lets us publish broader categories (generalized, intermediate, and detailed work activities) alongside individual tasks for economic analysis.
+- **Filtering:** Over time, we’ve updated how we exclude traffic that may violate our [usage policy](https://www.anthropic.com/legal/aup). We now apply the same rules across the full history.
+- **Geography:** We’re using a newer version of the location database to assign conversations to countries and subregions.
 
-通过这些变更，此版本的数据应被视为新的基准数据，而非早期报告的延续。要观察随时间的变化趋势，最好比较同一系列中的不同月份数据，而不是与过去报告中的数据进行比较。
+With these changes, this release’s data should be treated as a fresh baseline rather than a continuation of earlier reports. To look at trends over time, it’s best to compare months within this series, rather than against figures from past reports.
 
-## Claude的使用情况随时间发生了怎样的变化？
+## How has Claude usage changed over time?
 
-新数据中四个模式尤为突出。
+Four patterns stand out in the new data.
 
-**根据对话比例来看，Claude的应用已经扩展到更广泛的任务领域**。2024年10月，最常见的1%的任务占据了约32%的对话。两年后，同样最常见的1%的任务仅占26%。在同一时期，最常见的10%的任务所占比例从79%下降到了68%。自2025年10月以来，超过200种任务从几乎没有或无法测量到的对话比例，转变为稳定的比例。这些任务包括照片编辑、维护客户数据库以及检查源文件与数据之间的错误（图1）。
+**Usage of Claude has spread to a broader range of tasks, as measured by conversation share**. In October 2024, the most common 1% of tasks accounted for about 32% of conversations. Two years later, the most common 1% accounted for only 26%. Over the same period, the share accounted for by the most common 10% of tasks fell from 79% to 68%. Since October 2025, more than 200 tasks have gone from little or no measurable share of conversations to a steady one. These tasks include editing photos, maintaining client databases, and checking source documents against data for errors (Figure 1).
 
-![**Claude的应用正在超越最顶端的1%任务范围**。从2024年10月到2026年10月，从最顶端的1%任务到最底部的90%任务各组的对话比例情况。](../../media/9bb3c272d564.webp)
+![**Claude usage is spreading beyond the top 1% of tasks. **Share of conversations in each group of tasks, from the top 1% of tasks to the bottom 90%, from October 2024 to October 2026.](../../media/9bb3c272d564.webp)
 
-*Figure 1：**Claude的应用正在超越最顶端的1%任务范围**。从2024年10月到2026年10月，从最顶端的1%任务到最底部的90%任务各组的对话比例情况。*
+*Figure 1：**Claude usage is spreading beyond the top 1% of tasks. **Share of conversations in each group of tasks, from the top 1% of tasks to the bottom 90%, from October 2024 to October 2026.*
 
-**Claude正在承担越来越多的特定职业任务份额**。我们衡量了自2024年4月以来，在Chat和Cowork对话中至少有25%的任务出现在特定职业中的比例。这一比例翻了一倍多，从2024年4月的4.6%上升到了2026年10月的10.5%（图2）。仅统计特定月份出现的任务，这一比例从4.6%上升到了7.7%。当排除计算机与数学职业时，这一趋势依然成立，因为更多的编码工作转移到了Claude Code上，导致编程任务减少了。自2026年5月以来，机械工程、计算机硬件工程以及电影和视频编辑领域的就业比例达到了25%或更高。
+**Claude is used for a growing share of a given occupation’s tasks**. We measure the share of occupations in which at least 25% of tasks have appeared in Chat and Cowork conversations at any point since April 2024. That share more than doubled, from 4.6% in April 2024 to 10.5% in October 2026 (Figure 2). Counting only the tasks seen in a given month, it rose from 4.6% to 7.7%. This trend holds when we exclude Computer and Mathematical occupations, where programming tasks have declined as more coding work moves to Claude Code. Since May 2026, jobs in mechanical engineering, computer hardware engineering, and film and video editing have crossed into 25% coverage or more.
 
-![**Claude越来越多地被用来完成特定职业的任务。 **对于所有职业（不包括计算机和数学职业），至少 25%（左）或 50%（右）的 O*NET 任务由聊天和 Cowork 覆盖的职业比例。虚线标记了 2026 年 4 月，此时 Cowork 会话进入样本。](../../media/ae262bccc781.webp)
+![**Claude is used for a growing share of a given occupation’s tasks. **Share of occupations with at least 25% (left) or 50% (right) of their O*NET tasks covered by Chat and Cowork, for all occupations and excluding Computer and Mathematical occupations. The dotted line marks April 2026, when Cowork sessions enter the sample.](../../media/ae262bccc781.webp)
 
-*Figure 2：**Claude越来越多地被用来完成特定职业的任务。 **对于所有职业（不包括计算机和数学职业），至少 25%（左）或 50%（右）的 O*NET 任务由聊天和 Cowork 覆盖的职业比例。虚线标记了 2026 年 4 月，此时 Cowork 会话进入样本。*
+*Figure 2：**Claude is used for a growing share of a given occupation’s tasks. **Share of occupations with at least 25% (left) or 50% (right) of their O*NET tasks covered by Chat and Cowork, for all occupations and excluding Computer and Mathematical occupations. The dotted line marks April 2026, when Cowork sessions enter the sample.*
 
-**尽管收入成为更好的使用预测指标，但国家之间的使用差距略有缩小**。收入与人类人工智能使用指数 (AUI) 之间的关系自 2024 年底以来一直保持稳定，收入每增加 1%，使用量就会增加约 0.7%。该指数衡量一个国家的 Claude 使用率相对于其工作年龄人口的比例。各国现在更加密切地遵循这种模式：收入差异解释了 2024 年 10 月使用量变化的 66% 和 2026 年 10 月的 85%（图 3）。
+**Usage gaps between countries narrowed slightly, even as income became a better predictor of use**. The relationship between income and the Anthropic AI Usage Index (AUI), which measures a country’s share of Claude usage relative to its share of the working-age population, has held steady since late 2024, with usage rising about 0.7% for each 1% increase in income. Countries now follow this pattern more closely: differences in income explained 66% of the variation in usage in October 2024 and 85% in October 2026 (Figure 3).
 
-![收入解释了Claude使用中跨国差异日益增长的原因。左：人均 GDP 较高的国家使用 Claude 的比例较高，2025 年 10 月和 2026 年 10 月的使用量大致相同。右：国家之间的使用差异有多少是由每月收入 (R²) 差异解释的。](../../media/ce07acfebc9e.webp)
+![**Income explains a growing share of cross-country differences in Claude usage. **Left: Countries with higher GDP per working-age person use Claude more, by approximately the same amount in October 2025 and October 2026. Right: How much of the variation in usage between countries is explained by differences in income (R²), by month.](../../media/ce07acfebc9e.webp)
 
-*Figure 3：收入解释了Claude使用中跨国差异日益增长的原因。左：人均 GDP 较高的国家使用 Claude 的比例较高，2025 年 10 月和 2026 年 10 月的使用量大致相同。右：国家之间的使用差异有多少是由每月收入 (R²) 差异解释的。*
+*Figure 3：**Income explains a growing share of cross-country differences in Claude usage. **Left: Countries with higher GDP per working-age person use Claude more, by approximately the same amount in October 2025 and October 2026. Right: How much of the variation in usage between countries is explained by differences in income (R²), by month.*
 
-**人们生产的工件的分布因产品而异，并且随着时间的推移而变化**。Claude Code越来越多地用于编写代码之外的用​​途。与修复、构建或配置软件相关的会议份额从 2026 年 5 月的 56% 下降到 10 月的 45%，而同期生成文档、报告和分析的份额从 19% 上升到 23%（图 4）。
+**The distribution of artifacts people produce differs by product and is shifting over time**. Claude Code is increasingly used for more than writing code. The share of sessions related to fixing, building, or configuring software fell from 56% in May 2026 to 45% in October, while the share producing documents, reports, and analysis rose from 19% to 23% over the same period (Figure 4).
 
-![**每种产品都会产生不同的工件组合，并且这种组合正在发生变化。 **2026 年 5 月和 10 月按产品和主要工件划分的对话份额。](../../media/83bddced0c96.webp)
+![**Each product produces a different mix of artifacts, and the mix is shifting. **Share of conversations by product and main artifact, May and October 2026.](../../media/83bddced0c96.webp)
 
-*Figure 4：**每种产品都会产生不同的工件组合，并且这种组合正在发生变化。 **2026 年 5 月和 10 月按产品和主要工件划分的对话份额。*
+*Figure 4：**Each product produces a different mix of artifacts, and the mix is shifting. **Share of conversations by product and main artifact, May and October 2026.*
 
-## 展望未来
+## Looking ahead
 
-Claude在各国的使用越来越多地追踪收入，而不是首次采用的地点或方式，并且继续分布在不同的任务和职业中。它仍然集中在一小部分任务以及每种产品用于生产的工件类型上。未来的版本将跟踪这些模式的演变，并在新模式出现时突出显示它们。
+Claude usage across countries increasingly tracks income, rather than where or how it was first adopted, and continues to spread across tasks and occupations. It remains concentrated in a small share of tasks and in the kinds of artifacts each product is used to produce. Future releases will track how these patterns evolve, and highlight new ones as they emerge.

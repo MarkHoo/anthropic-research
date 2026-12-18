@@ -1,5 +1,5 @@
 ---
-title: "人类经济指数：理解人工智能应用的新要素"
+title: "Anthropic Economic Index: New building blocks for understanding AI use"
 lang: zh
 source: "https://www.anthropic.com/research/economic-index-primitives"
 published: 2026-01-15
@@ -8,127 +8,127 @@ categories: ["economics"]
 tags: ["Economic Index", "How people use AI", "Productivity", "Labor market", "Economic growth"]
 ---
 
-# 人类经济指数：理解人工智能应用的新要素
+# Anthropic Economic Index: New building blocks for understanding AI use
 
 > 发布时间：2026-01-15 ｜ 分类：经济学
 
-**摘要：** 在我们的第四份《Anthropic经济指数报告》中，我们引入了“经济基础指标”：一套五项简单而基础的衡量标准，用于追踪Claude随时间带来的经济影响。
+**摘要：** In our fourth Anthropic Economic Index report, we’re introducing "economic primitives": a set of five simple, foundational measurements to track the economic impacts of Claude over time.
 
 > 原文：[https://www.anthropic.com/research/economic-index-primitives](https://www.anthropic.com/research/economic-index-primitives)
 
-人工智能真的让人们工作更快了吗？人工智能最能支持哪些类型的任务？它又如何可能改变人们的职业性质？
+Is artificial intelligence really making people faster at work? What sort of tasks does AI support best? And how might it change the nature of people’s occupations?
 
-在Anthropic，我们持续测量现实世界中的AI应用情况，以解答类似的问题。我们的隐私保护型[分析方法](https://www.anthropic.com/research/clio)使我们能够更深入地了解[Claude.ai](http://claude.ai)上的对话情况（收集消费者使用情况）以及我们的第一方API的使用情况（主要收集企业使用情况）。<sup>1</sup>在之前的报告中，我们通过[职业和工资水平](https://www.anthropic.com/news/the-anthropic-economic-index)来评估AI任务，更细致地研究了[软件开发](https://www.anthropic.com/research/impact-software-development)，并分析了[各国及美国各州](https://www.anthropic.com/research/economic-index-geography)的AI使用情况。
+At Anthropic, we’re measuring real-world AI use on an ongoing basis to answer questions exactly like these. Our privacy-preserving [analysis method](https://www.anthropic.com/research/clio) allows us to learn more about conversations on [Claude.ai](http://claude.ai) (capturing uses by consumers) and our first-party API (mostly capturing uses by businesses).<sup>1</sup> In past reports, we’ve assessed AI tasks by [occupation and wage level](https://www.anthropic.com/news/the-anthropic-economic-index), looked more closely at [software development](https://www.anthropic.com/research/impact-software-development), and studied AI use [by country and by US state](https://www.anthropic.com/research/economic-index-geography).
 
-我们现在正在为我们的经济指数增加新的细节层次。在第四份报告中，我们引入了所谓的**经济基础指标**：一组五个简单的、基础性的衡量标准，用于随时间跟踪Claude的经济影响。我们的初始指标包括任务复杂度、技能水平、用途（工作、教育或个人使用）、AI自主性以及成功度。<sup>2</sup>我们通过让Claude回答本报告样本中每次对话中的常见问题来得出这些基础指标。
+We’re now adding a new level of detail to our Economic Index. In our fourth report, we’re introducing what we’ve called **economic primitives**: a set of five simple, foundational measurements to track the economic impacts of Claude over time. Our initial set includes task complexity, skill level, purpose (work, education, or personal use), AI autonomy, and success.<sup>2</sup> We derive these primitives from asking Claude to answer a common set of questions about every conversation in our sample for this report.
 
-这些基础模型能够提供人工智能潜在经济影响的先行指标——使我们能够回答关于人工智能如何改变就业问题的更为复杂的问题。我们最新的报告基于2025年11月的对话数据（主要使用Claude Sonnet 4.5），利用这些基础模型探讨了许多我们原本无法解答的问题，包括Claude在更复杂的任务中的任务级成功率如何变化，以及迄今为止使用Claude是否可能导致许多职业的技能退化。
+These primitives provide a leading indicator of AI’s potential economic impacts—and allow us to answer far more complex questions about how AI is already changing jobs. Our latest report, which samples conversations from November 2025 (predominantly using Claude Sonnet 4.5), uses our primitives to explore a wide range of questions that we wouldn’t otherwise be able to answer—including how Claude’s task-level success rates change for more complex tasks, and whether the use of Claude to date might portend a net-deskilling effect on many jobs.
 
-您可以[在此处](/research/anthropic-economic-index-january-2026-report)阅读第四份经济指数报告。下面，我们将总结其结果。
+You can read the fourth Economic Index report [here](/research/anthropic-economic-index-january-2026-report). Below, we summarize its results.
 
-## 我们从经济基础模型中获得了哪些启示
+## What we’ve learned from our economic primitives
 
-我们将我们的经济基本假设应用于关于个人任务、职业的问题，以及我们观察到的变化可能产生的整体影响。（我们的完整方法论——包括如何测试这些基本假设的准确性的细节——在[完整报告](anthropic.com/research/anthropic-economic-index-january-2026-report)的第二章中有描述。）
+We applied our economic primitives to questions about individual tasks, occupations, and then the possible aggregate impacts of the changes we observe. (Our full methodology—including details on how we tested the accuracy of our primitives—is described in chapter two of the [full report](anthropic.com/research/anthropic-economic-index-january-2026-report).)
 
-### 任务
+### Tasks
 
-#### 人工智能加快了哪些任务，提升了多少？
+#### Which tasks does AI speed up, and by how much?
 
-我们发现，更复杂的任务通过Claude得到了最大的加速。我们通过Claude所估计的理解对话输入所需的教育年限来衡量这一点：在Claude.ai中，需要高中教育水平（12年）的提示任务被加速了9倍，而需要大学学位（16年）的提示任务则被加速了12倍。（在API上，加速效果更为显著。）这些结果表明，AI的生产力提升目前主要发生在需要较高人力资本的任务中，这与[证据](https://www.nber.org/papers/w32966)一致，即白领专业人士更可能在工作中使用AI。
+We found that more complex tasks were sped up the most by Claude. We measure this by what Claude estimates as the number of years of schooling required to understand the conversation’s inputs: in Claude.ai, tasks with prompts requiring a high school education (12 years) were sped up by a factor of 9, while those requiring a college degree (16 years) were sped up by a factor of 12. (On the API, the speedup was greater still.) These results imply that AI’s productivity gains are currently accruing in tasks that require relatively high human capital, which is consistent with the [evidence](https://www.nber.org/papers/w32966) that white collar professionals are more likely to use AI at work.
 
-当我们调整任务的成功率时，这一趋势仍然存在——尽管程度较弱。Claude在需要大学学位的任务上成功完成的比例为66%，而在需要高中教育以下的任务上则达到70%。这减少了整体效果，但并未完全消除：Claude对任务加速的影响与任务的复杂性呈更明显的正相关关系，而复杂性与成功率下降之间则没有这种关联。
+This same trend holds—albeit in weaker form—when we adjust for tasks’ success rates. Claude successfully completes tasks that require a college degree 66% of the time, compared to 70% for those tasks that require less than a high school education. This reduces, but doesn’t eliminate, the overall effect: Claude’s impact on task speedup scales more sharply with complexity than complexity correlates with a decrease in success rate.
 
-![**加速与成功率与人类受教育年限的关系。**左侧的图表显示了加速与人类受教育年限之间的关系散点图，以O*NET任务级别为衡量标准。虚线表示最佳拟合直线。右侧的图表则展示了与成功率之间的关系。](../../media/01cbb2002cc8.svg)
+![**Speedup and success rate vs. human years of schooling. **The chart on the left shows a scatterplot of the relationship between speedup and human years of schooling, measured at the O*NET task level. The dashed lines show the line of best fit. The chart on the right shows the relationship with the success rate.](../../media/01cbb2002cc8.svg)
 
-***加速与成功率与人类受教育年限的关系。**左侧的图表显示了加速与人类受教育年限之间的关系散点图，以O*NET任务级别为衡量标准。虚线表示最佳拟合直线。右侧的图表则展示了与成功率之间的关系。*
+***Speedup and success rate vs. human years of schooling. **The chart on the left shows a scatterplot of the relationship between speedup and human years of schooling, measured at the O*NET task level. The dashed lines show the line of best fit. The chart on the right shows the relationship with the success rate.*
 
-#### Claude能够支持任务的时间范围是什么？
+#### What are the time horizons over which Claude can support tasks?
 
-[METR](https://metr.org/)所测量的人工智能的[任务范围](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/)表明，较长的任务对人工智能模型来说更难完成。然而，随着模型性能的提升，人工智能模型可以运行的时间长度正在稳步增加：这一指标现在已成为衡量人工智能进展的关键指标。
+[METR](https://metr.org/)’s measure of AI’s [task horizons](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/) shows that longer tasks are harder for AI models to complete. But the length of time over which AI models can work is steadily increasing as models get better: this measure has now become a key indicator of AI progress.
 
-我们能够利用我们的经济模型来补充 METR 的分析工作。在下面的图表中，我们展示了 Claude 的任务级成功率与人类完成相同任务所需的时间相比的情况，无论是在 [Claude.ai](http://claude.ai) 还是在我们的 API 上都是如此。
+We’re able to complement METR’s analysis using our economic primitives. In the graph below, we show Claude’s task-level success rates relative to the amount of time a human would take to do the same task, both on [Claude.ai](http://claude.ai) and on our API:
 
-![**任务成功与仅由人类完成的时间。**该图表展示了任务成功率（%）与需要人类单独完成所需的时间之间的关系，所有数据均基于O*NET任务级别，并按平台进行划分。虚线表示线性回归拟合结果。](../../media/f4527ac9e2ae.webp)
+![**Task success vs. human-only time. **This chart shows the relationship between task success (%) and the time the task would require a human to complete alone, all measured at the O*NET task level and split by platform. The dashed lines show the fit from a linear regression.](../../media/f4527ac9e2ae.webp)
 
-***任务成功与仅由人类完成的时间。**该图表展示了任务成功率（%）与需要人类单独完成所需的时间之间的关系，所有数据均基于O*NET任务级别，并按平台进行划分。虚线表示线性回归拟合结果。*
+***Task success vs. human-only time. **This chart shows the relationship between task success (%) and the time the task would require a human to complete alone, all measured at the O*NET task level and split by platform. The dashed lines show the fit from a linear regression.*
 
-METR的基准测试表明，Claude Sonnet 4.5（我们自己的分析中的模型）在2小时的任务中拥有50%的成功率。相比之下，我们的API数据显示，Claude在几乎两倍的时长（约3.5小时）的任务中也有50%的成功率，而在Claude.ai上，时长则更长——约为19小时。但这可能并不像看起来那么不和谐：我们的方法在某些重要方面与METR的方法不同。在我们的样本中，用户可以将复杂任务分解为较小的步骤，从而形成一种反馈循环，使Claude能够调整方向。而且，我们的样本并非固定的一组任务，而是存在一种选择偏差：用户将那些更有信心能成功的任务提交给Claude。
+METR’s benchmark suggests that Claude Sonnet 4.5 (the model in our own analysis) achieves 50% success rates on tasks of 2 hours. By contrast, our own API data finds that Claude is 50% successful at tasks that take nearly twice as long (around 3.5 hours), and on Claude.ai, the duration is vastly longer still—around 19 hours. But this might not be as discordant as it seems: our methodology is different to METR’s in some important ways. In our sample, users can break down complex tasks into smaller steps, creating a feedback loop that allows Claude to correct course. And rather than a fixed set of tasks, our sample contains a form of selection bias: users bring tasks to Claude that they’re more confident will work.
 
-我们的分析展示了Claude的*有效*时间范围可能与那些使用固定一组任务的研究中的情况有所不同。我们将在后续报告中继续跟踪这一指标。
+Our analysis shows how Claude’s *effective* time horizons might look different to those found in a study with a consistent set of tasks. We’ll track this indicator in further reports.
 
-#### Claude的工作性质在不同国家有何差异？
+#### How does the nature of Claude’s work vary across countries?
 
-我们发现，在经济发展阶段不同的国家，Claude完成的任务类型也大相径庭。在人均GDP较高的国家，Claude更常被用于工作或个人用途；而在经济水平较低的国家，则更多被用于教育课程。这符合一个简单的“采纳曲线”理论，即低收入国家在教育和少数工作任务中大量使用人工智能，而随着国家经济的繁荣，人工智能的应用逐渐向个人用途扩展。
+We find that Claude completes very different kinds of tasks in countries at different stages of economic development. In countries with higher GDP per capita, Claude is used much more frequently for work or for personal use—whereas countries at the other end of the spectrum are more likely to use it for educational coursework. This fits a straightforward “adoption curve” story, in which lower-income countries show a large share of AI use on education and on a smaller number of work tasks, while AI use diversifies towards personal purposes as countries become richer.
 
-这些结果与微软发布的[相关研究](http://microsoft.com/en-us/research/wp-content/uploads/2025/12/New-Future-Of-Work-Report-2025.pdf)一致，该研究将教育领域的AI使用与较低的人均收入联系起来，而将AI用于休闲活动则与更高的收入相关。我们与卢旺达政府及技术培训机构ALX的近期合作正是基于这一理念：参与者首先培养AI素养，我们正在试点一个项目，让部分毕业生获得一年的Claude Pro使用权限，以帮助他们从教育用途转向更广泛的应用场景。
+These results align with recent work [by Microsoft](http://microsoft.com/en-us/research/wp-content/uploads/2025/12/New-Future-Of-Work-Report-2025.pdf) that associates AI use in education with lower per-capita income, and AI use for leisure with higher incomes. Our [recent partnership](https://www.anthropic.com/news/rwandan-government-partnership-ai-education) with the Rwandan government and ALX, a technology training provider, is designed with this in mind: participants begin by developing AI literacy, and we’re piloting a program for granting some graduates year-long access to Claude Pro, supporting the transition from educational use to a broader range of applications.
 
-![**人均收入可以预测 Claude 在不同国家的使用情况。**每个图表都展示了 Claude.ai 对话中特定使用方式（工作、课程学习或个人用途）的比例与人均国内生产总值之间的关系。](../../media/a1fae3168dff.svg)
+![**Per capita income predicts how Claude is used across countries. **Each plot shows the relationship between the share of a specific kind of use (work, coursework, or personal) for Claude.ai conversations, and log GDP per capita.](../../media/a1fae3168dff.svg)
 
-***人均收入可以预测 Claude 在不同国家的使用情况。**每个图表都展示了 Claude.ai 对话中特定使用方式（工作、课程学习或个人用途）的比例与人均国内生产总值之间的关系。*
+***Per capita income predicts how Claude is used across countries. **Each plot shows the relationship between the share of a specific kind of use (work, coursework, or personal) for Claude.ai conversations, and log GDP per capita.*
 
-### 职业
+### Occupations
 
-#### 覆盖范围
+#### Coverage
 
-在我们的[首份报告](https://www.anthropic.com/news/the-anthropic-economic-index)中，基于2025年1月的数据，我们发现样本中的36%的工作岗位至少有四分之一的任务使用了Claude。将各报告中的数据汇总起来后，这一比例上升到了49%。但一旦我们考虑到Claude的*成功率*（我们根据员工执行该任务的频率以及任务所需时间对其进行加权），就能得出关于哪些职业最受AI使用影响的不同情况。
+In our [first report](https://www.anthropic.com/news/the-anthropic-economic-index), with data from January 2025, we found that 36% of jobs in our sample saw Claude being used for at least a quarter of their tasks. Pooling data across reports, this has risen to 49%. But once we account for Claude’s *success* *rate* (which we weight according to how often workers do that task and how long the task takes), we get a different picture of which jobs are most affected by the use of AI.
 
-在下面的图表中，我们将职业任务覆盖率的早期测量值绘制在*x*轴上，而新的调整后的测量值则绘制在*y*轴上。尽管两者确实存在关联，但我们发现某些职业（如数据录入员和放射科医生）受人工智能的影响远大于任务覆盖率所显示的那样，而其他职业（如教师和软件开发者）则受影响相对较小。
+On the graph below, we plot that earlier measure of occupations’ task coverage along the *x *axis, and our new, adjusted measure on the *y* axis. Although the two are certainly correlated, we now find that some occupations (like data entry keyers and radiologists) are much more heavily affected by AI than task coverage alone would suggest, while others (like teachers and software developers) are relatively less affected.
 
-![**有效人工智能覆盖度与任务覆盖度。**该图表展示了任务有效人工智能覆盖率（%）与职业层面的任务覆盖度之间的关系。有效人工智能覆盖度反映了基于Claude.ai数据的员工时间加权职责中能被人工智能成功完成的比例。任务覆盖度则是出现在Claude.ai使用中的任务比例。虚线表示有效人工智能覆盖度与任务覆盖度相等的点。](../../media/59fd361df185.svg)
+![**Effective AI coverage vs. task coverage. **The plot shows the relationship between task effective AI coverage (%) and task coverage, measured at the occupation level. Effective AI coverage tracks the share of a worker’s time-weighted duties that AI could successfully perform, based on Claude.ai data. Task coverage is the share of tasks that appear in Claude.ai usage. The dashed line shows where effective AI coverage share equals task coverage.](../../media/59fd361df185.svg)
 
-***有效人工智能覆盖度与任务覆盖度。**该图表展示了任务有效人工智能覆盖率（%）与职业层面的任务覆盖度之间的关系。有效人工智能覆盖度反映了基于Claude.ai数据的员工时间加权职责中能被人工智能成功完成的比例。任务覆盖度则是出现在Claude.ai使用中的任务比例。虚线表示有效人工智能覆盖度与任务覆盖度相等的点。*
+***Effective AI coverage vs. task coverage. **The plot shows the relationship between task effective AI coverage (%) and task coverage, measured at the occupation level. Effective AI coverage tracks the share of a worker’s time-weighted duties that AI could successfully perform, based on Claude.ai data. Task coverage is the share of tasks that appear in Claude.ai usage. The dashed line shows where effective AI coverage share equals task coverage.*
 
-话虽如此，即使是我们的修订后的评估也仍有局限性：我们仅评估在Claude.ai上完成的任务，而且这些对话如何转化为现实世界中的变化并不总是明确的。这是我们计划在未来进一步研究的领域。
+That said, even our revised assessment is still limited: we only assess tasks that are performed on Claude.ai, and it’s not always clear how these conversations might map onto changes in the real world. This is an area we plan to dig into further in future.
 
-#### 任务内容
+#### Task content
 
-我们提出的另一个问题是，AI所处理的任务是否代表了特定职业中更高或更低技能的组成部分。根据我们对每项任务所需技能水平的估计，我们发现Claude更有可能处理需要*更高*教育水平的任务——具体来说，需要平均14.4年教育时间（相当于美国副学士学位）的任务，相对于经济的平均水平13.2年（见下图）。这与我们之前的发现一致，即白领工人更常使用Claude。
+A further question we asked is whether the tasks that AI covers represent the higher- or the lower-skilled components of a given occupation. Using an estimate that we create of the skill level required for each task, we find that Claude is relatively more likely to cover the tasks that require *higher* education levels—specifically, tasks that require an average of 14.4 years of education (equivalent to a US associate’s degree), relative to the economy’s average of 13.2 (shown below). This aligns with our earlier finding that Claude is used more frequently by white-collar workers.
 
-![**所有任务与Claude处理任务的教育水平对比。**蓝色条状图显示了O*NET数据库中所有任务所需的任务级教育分布，按就业权重计算。橙色条状图则显示相同数据，但仅针对Claude.ai数据中出现的任务。](../../media/c1336bec5e9e.svg)
+![**Education level of all tasks vs. Claude-covered tasks.** The blue bars give the distribution of the predicted task-level education required for all tasks in the O*NET database, weighted by employment. The orange bars show the same, restricting to tasks that appear in Claude.ai data.](../../media/c1336bec5e9e.svg)
 
-***所有任务与Claude处理任务的教育水平对比。**蓝色条状图显示了O*NET数据库中所有任务所需的任务级教育分布，按就业权重计算。橙色条状图则显示相同数据，但仅针对Claude.ai数据中出现的任务。*
+***Education level of all tasks vs. Claude-covered tasks.** The blue bars give the distribution of the predicted task-level education required for all tasks in the O*NET database, weighted by employment. The orange bars show the same, restricting to tasks that appear in Claude.ai data.*
 
-作为实验，我们估算了移除这些由Claude处理的任务会对人们的职业任务构成产生怎样的影响。从第一阶效应来看，这将平均导致工作*去技能化*，因为会移除那些需要高等教育的任务。技术写作员、旅游代理和教师等职业将受到影响（我们在[报告](anthropic.com/research/anthropic-economic-index-january-2026-report)中进一步讨论），不过少数较罕见的职业（如房地产经理）可能会出现相反的效果。
+As an experiment, we estimated how removing these Claude-covered tasks would shift the task composition of people’s jobs. As a first-order effect, this would *deskill* jobs on average, since it would remove those higher-education tasks. Professions like technical writers, travel agents, and teachers would be affected (as we discuss further in [the report](anthropic.com/research/anthropic-economic-index-january-2026-report)), though a rarer few (like real estate managers) would see effects going the other way.
 
-我们不一定*预测*这种技能退化将会发生：即便人工智能完全自动化了它目前能够处理的任务，劳动力市场也可能以这种分析所未考虑的方式动态调整。（当然，随着模型不断改进，人工智能所承担的任务类型也会发生变化。）尽管如此，我们认为这能为我们提供关于人工智能在不久的将来可能对职业产生的最直接影响的宝贵信息。<sup>3</sup>
+We’re not necessarily *predicting* that this deskilling will occur: it’s possible that *even if* AI fully automated the tasks it currently supports, the labor market would dynamically adjust in ways that this analysis doesn’t account for. (Of course, as models improve, the composition of tasks that AI covers will change, too.) That said, we think this offers a useful signal as to the most immediate effects that AI might have on occupations in the near future.<sup>3</sup>
 
-### 综合影响
+### Aggregate impact
 
-在我们之前的研究中，我们[估计](https://www.anthropic.com/research/estimating-productivity-gains)说，人工智能的广泛应用可能在未来十年内使美国劳动生产力增长每年增加1.8个百分点——大约是正常趋势率的两倍。我们的新模型让我们能够重新进行这项分析。
+In our earlier research, we [estimated](https://www.anthropic.com/research/estimating-productivity-gains) that the widespread adoption of AI could increase US labor productivity growth by 1.8 percentage points per year over the next ten years—around double the trend rate. Our new primitives allow us to revisit this analysis.
 
-根据我们对任务加速率的估计，我们重新验证了之前的研究结果，即任务效率提高了1.8个百分点（即使我们纳入了API数据）。然而，当考虑到任务的*可靠性*——也就是说，当我们根据任务成功的概率来调整对任务级时间节省的估计时，在[Claude.ai](http://claude.ai)上完成的任务，我们的估计降低了约三分之一（每年1.2个百分点），而在我们的API上完成的通常更具挑战性的任务则降低得稍多一些（每年1.0个百分点）。
+Based on our estimates of task speedups alone, we replicated our earlier finding of a 1.8 percentage point increase (even when we added in our API data). But when we account for task *reliability*—that is, when we adjust our estimate of task-level time savings by the probability that the task is *successful*, our estimate falls by about one-third for tasks completed on [Claude.ai](http://claude.ai) (to 1.2 percentage points per year), and by slightly more (to 1.0 percentage points) for the typically more challenging tasks completed on our API.
 
-即使年度劳动生产力增长提高1个百分点也仍然值得关注：这将使美国的生产力增长回到1990年代末和2000年代初的水平。正如我们在[之前的研究](https://www.anthropic.com/research/estimating-productivity-gains)中提到的那样，这一总体估计并未考虑人工智能模型可能变得更强大的可能性，或者工作中使用人工智能变得更加复杂的可能性——这些都可能使数字更高。事实上，自我们的调查以来，Claude在Claude Opus 4.5的发布后变得强大得多。
+Even a 1 percentage point increase in annual labor productivity growth would still be notable: it would return US productivity growth to the rates of the late 1990s and early 2000s. And, as we mentioned in our [earlier research](https://www.anthropic.com/research/estimating-productivity-gains), this top-line estimate does not account for the possibilities that AI models become much more powerful, or that the use of AI at work becomes much more sophisticated—which could push the number much higher. Indeed, since our survey, Claude has become substantially more powerful, with the release of Claude Opus 4.5.
 
-## 关于我们之前措施的更新
+## Updates on our previous measures
 
-除了我们的基础数据外，我们还收集了新一轮关于我们之前报告中所追踪指标的数据。这使我们能够发现2025年1月至11月期间人工智能使用的趋势。在这里，我们主要看到的是之前分析结果的微小变化，这些变化表明Claude的使用分布并不均匀。
+In addition to our primitives, we collected a new round of data on the measures we’ve been tracking in our previous reports. This allows us to pick out trends in AI use over the course of 2025, from January to November. Here, we mostly find only small evolutions from the results of previous analyses, which pointed to an uneven distribution of Claude use.
 
-首先，我们发现Claude的使用主要集中在某些任务上：尽管我们的样本包括3,000个独特的Claude.ai工作任务，但前十个任务占到了总任务的24%，这一比例从2025年1月的21%持续上升。更具体地说，计算机和数学任务仍然占据Claude使用的主导地位：它们约占Claude.ai所有对话的三分之一，也几乎占我们API流量的一半。
+First, we find that the use of Claude has remained highly concentrated among certain tasks: even though our sample includes 3,000 unique work tasks on Claude.ai, the top ten account for 24% of the set, which has steadily increased from 21% in January 2025. More specifically, computer and mathematical tasks continue to dominate Claude use: they’re about a third of all conversations on Claude.ai, and nearly half of our API traffic.
 
-其次，我们的新报告显示，增强式交互（占52%的对话）已经超过了自动化交互（占45%），成为在[Claude.ai](http://claude.ai)与Claude互动中最常见的模式。这与我们八月份的数据相反（当时自动化交互占比为49%，而增强式交互为47%）。但是，当我们在更长的时间范围内评估这一问题时，我们仍然看到*自动化*在任务中的比例缓慢上升：去年一月中，自动化交互占比为55%，而增强式交互为41%；三月时则变为55%，而增强式交互为42%。
+Second, our new report finds that augmentation (52% of conversations) has overtaken automation (45%) as the most popular pattern of interaction with Claude on [Claude.ai](http://claude.ai). This is a reversal of what we saw in our August sample (when automation led by 49% to 47%), but, when we assess this question over a longer time-frame, we still see a slow rise in *automation*’s share of tasks: augmentation led by 55% to 41% in January of last year, and by 55% to 42% in March.
 
-第三，我们最新的分析表明，人工智能使用的地理集中现象（如上次所述）依然明显。美国、印度、日本、英国和韩国在Claude.ai的使用方面仍然处于领先地位，这种使用情况可以通过人均GDP很好地解释。不过，在美国，我们观察到更大的变化：Claude的使用在各州之间的分布变得更加均匀。实际上，如果这一趋势持续下去，我们的模型预测在两到五年内全国范围内的使用情况将趋于均衡。我们在[报告中](anthropic.com/research/anthropic-economic-index-january-2026-report)对这一模型进行了更详细的讨论。
+Third, our latest analysis shows that the geographic concentration of AI use (as we [discussed last time](https://www.anthropic.com/research/economic-index-geography)) remains evident. The US, India, Japan, the UK, and South Korea still lead in overall Claude.ai use, and adoption remains well-explained by GDP per capita. That said, in the US, we’ve observed greater changes: Claude use has become noticeably more evenly distributed across US states. In fact, if this trend was sustained, our model predicts that Claude use would be equalized across the country within two to five years. We discuss this model in more detail [in the report](anthropic.com/research/anthropic-economic-index-january-2026-report).
 
-## 结论
+## Conclusion
 
-我们最新的经济指数报告最直接的结论是，人工智能对全球劳动力的影响仍然非常不均：人工智能的应用主要集中在某些国家和职业中，而且根据任务覆盖情况的数据表明，它对某些职业的影响与其他职业截然不同。
+The most immediate conclusion from our latest Economic Index report is that the impact of AI on the global workforce remains a highly uneven one: AI use remains concentrated in specific countries and occupations, and it affects some occupations in a very different way to others, as the evidence on task coverage suggests.
 
-更一般地说，这份报告为我们提供了一个新的基准，以便对比我们未来的调查结果。随着 Claude 的改进，我们预计它将被要求承担更困难的任务，并且可能会取得更大的成功。我们还预计，随着其变得更加可靠，任务可能会从 [Claude.ai](http://claude.ai)转移到 API 上（即从主要面向消费者转变为主要面向企业），如果这种情况发生，它将为我们提供另一个可能的经济影响迹象，因为企业的采用对人工智能提高生产力具有重要意义。通过我们的基础技术，我们将能够衡量这些变化如何开始影响现实世界的结果，包括人们工作的性质，以及在这一快速技术转型期间哪些人（和在哪里）最有可能受到影响。
+More generally, this report has given us a new baseline against which to compare our future surveys. As Claude improves, we expect it’ll be asked to take on harder tasks, and that it’ll likely find greater success. We also expect that tasks might move from [Claude.ai](http://claude.ai) to the API (that is, from predominantly consumers to predominantly businesses) as they become more reliable—and if this happens, it’ll give us another possible indication of coming economic impacts, given the importance of business adoption for AI’s effect on productivity. Through our primitives, we’ll be able to measure how changes like these are beginning to impact real-world outcomes, including the nature of people’s work, and which people (and where) are likely to be most affected during this period of rapid technological transition.
 
-在此期间，研究人员、记者和公众可以利用我们的数据来指导他们自己的研究与思考，并为我们可能需要的政策回应提供实证基础。关于上述每个领域的更多细节，请参阅我们的[完整报告](/research/anthropic-economic-index-january-2026-report)。
+In the meantime, researchers, journalists, and the public can use our data to inform their own research and thinking, and to provide an empirical foundation for the potential policy responses we might need. For much more detail on each of the areas we’ve discussed above, see our [full report](/research/anthropic-economic-index-january-2026-report).
 ---
 
 ## 注释
 
-<sup>1</sup>与之前的报告一样，我们的所有分析都基于隐私保护分析。在整份报告中，我们分析了来自 Claude.ai Free、Pro 和 Max 对话的100万条随机样本（我们将其称为“消费者数据”，因为主要代表消费者使用）以及来自第一方（1P）API流量的100万条记录（我们将其称为“企业数据”，因为主要代表企业使用）。
+<sup>1</sup>As with previous reports, all our analysis is based on privacy-preserving analysis. Throughout the report we analyze a random sample of 1M conversations from Claude.ai Free, Pro and Max conversations (we also refer to this as “consumer data” since it mostly represents consumer use) and 1M transcripts from our first-party (1P) API traffic (we also refer to this as “enterprise data” since it mostly represents enterprise use).
 
-<sup>2</sup>更具体地说，
+<sup>2</sup>More specifically,
 
-1. **任务复杂性**指的是任务在复杂性上可能存在差异，包括完成所需的时间以及任务的难度。O*NET中的“调试”任务可能指Claude修复函数中的小错误，也可能指对代码库进行全面的重构——这对劳动力需求的影响截然不同。我们通过估算没有AI辅助完成任务所需的人类时间、使用AI完成任务所花费的时间，以及用户是否能在单次对话中处理多个任务来衡量复杂性。
-1. **人类与人工智能技能**探讨了自动化与技能水平之间的互动关系。如果人工智能过度替代那些需要较低专业知识的任务，同时补充更高技能的工作，那么这可能又是一种技能偏向的技术变革——增加了对高技能工人的需求，同时取代了低技能工人。我们衡量的是用户是否能够在没有Claude的情况下完成任务，以及理解用户提示和Claude回复所需的教育年限。
-1. **使用场景**分为职业、教育和个人使用。劳动力市场影响最直接地源于工作场所的使用，而教育使用则可能表明未来劳动力将在何处培养与人工智能互补的技能。
-1. **AI自主性**衡量了用户将决策权完全委托给Claude的程度。我们最新的报告记录了“直接指导”使用情况的增加，即用户完全将任务交给了Claude处理。追踪从积极协作到完全委托的自主性水平，有助于预测自动化的进展速度。
-1. **任务成功度**衡量Claude完成任务是否成功的评估结果。任务成功度有助于判断任务能否有效（任务是否可以被自动化？）和高效（需要多少次尝试才能自动化？）。也就是说，任务成功度对于劳动任务的自动化可行性和成本都至关重要。
+1. **Task complexity** captures that tasks can vary in their complexity, including how long they take to complete and how difficult they are. A "debugging" task in O*NET could refer to Claude fixing a small error in a function or comprehensively refactoring a codebase—with very different implications for labor demand. We measure complexity through estimated human time to complete tasks without AI, time spent completing tasks with AI, and whether users handle multiple tasks within a single conversation.
+1. **Human and AI skills** address how automation interacts with skill levels. If AI disproportionately substitutes for tasks requiring less expertise while complementing higher-skilled work, it could be another form of skill-biased technical change—increasing demand for highly skilled workers while displacing lower skilled workers. We measure whether users could have completed tasks without Claude, and the years of education needed to understand both user prompts and Claude's responses.
+1. **Use case** distinguishes professional, educational, and personal use. Labor market effects most directly follow from workplace use, while educational use may signal where the future workforce is building AI-complementary skills.
+1. **AI autonomy** measures the degree to which users delegate decision-making to Claude. Our latest report documented rising "directive" use where users delegate tasks entirely. Tracking autonomy levels—from active collaboration to full delegation—helps forecast the pace of automation.
+1. **Task success** measures Claude’s assessment of whether Claude completes tasks successfully. Task success helps assess whether tasks can be automated effectively (can a task be automated at all?) and efficiently (how many attempts would it take to automate a task?). That is, task success matters for both the feasibility and the cost of automating labor tasks.
 
-<sup>3</sup>事实上，一些[历史证据](https://www.michaelwebb.co/webb_ai.pdf)表明，当自动化任务的技术出现在专利数据中时，相关职业的就业率和工资会随之下降。
+<sup>3</sup>Indeed, some [historical evidence](https://www.michaelwebb.co/webb_ai.pdf) suggests that when technologies automating job tasks appear in patent data, employment and wages subsequently fall for exposed occupations.

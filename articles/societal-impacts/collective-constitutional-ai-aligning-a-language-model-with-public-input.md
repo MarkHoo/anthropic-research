@@ -1,5 +1,5 @@
 ---
-title: "集体宪政人工智能：使语言模型与公众意见保持一致"
+title: "Collective Constitutional AI: Aligning a language model with public input"
 lang: zh
 source: "https://www.anthropic.com/research/collective-constitutional-ai-aligning-a-language-model-with-public-input"
 published: 2023-10-17
@@ -8,121 +8,129 @@ categories: ["societal-impacts"]
 tags: ["Constitutional AI", "Alignment", "Democratic integrity", "Partnerships", "Bias and fairness"]
 ---
 
-# 集体宪政人工智能：使语言模型与公众意见保持一致
+# Collective Constitutional AI: Aligning a language model with public input
 
 > 发布时间：2023-10-17 ｜ 分类：社会影响
 
-**摘要：** Anthropic 和集体智能项目最近开展了一项涉及约 1,000 名美国人的公众意见征询流程，旨在起草人工智能系统宪法。在这篇文章中，我们分享了由此产生的公开来源的宪法，以及当我们使用宪法人工智能训练一个新的人工智能系统来对抗它时发生的情况。
+**摘要：** Anthropic and the Collective Intelligence Project recently ran a public input process involving ~1,000 Americans to draft a constitution for an AI system. In this post, we share the resulting publicly sourced constitution, as well as what happened when we trained a new AI system against it using Constitutional AI.
 
 > 原文：[https://www.anthropic.com/research/collective-constitutional-ai-aligning-a-language-model-with-public-input](https://www.anthropic.com/research/collective-constitutional-ai-aligning-a-language-model-with-public-input)
 
-Anthropic与[集体智能项目](https://cip.org/)最近进行了一项公共意见征集活动，涉及约1,000名美国人，旨在起草一个人工智能系统的宪法。我们这样做是为了探索民主程序如何影响人工智能的发展。在实验中，我们发现人们既同意我们内部制定的宪法，也有不同的偏好。在这篇文章中，我们分享了由此产生的公开宪法，以及我们使用宪法人工智能技术针对该宪法训练新人工智能系统时所发生的事情。[宪法人工智能](https://arxiv.org/abs/2212.08073)（CAI）是Anthropic开发的一种方法，用于使通用语言模型遵守写入宪法中的高级规范原则。Anthropic 的语言模型[Claude](/claude)目前依赖由Anthropic员工制定的宪法。 这份宪法汲取了联合国世界人权宣言等外部资源的灵感，同时也借鉴了我们与语言模型互动的实际经验，以使其更加有用且无害。虽然宪法AI有助于使我们人工智能系统的规范价值更加透明，但它也凸显了作为开发者我们在选择这些价值方面所扮演的关键角色——毕竟，是我们自己制定了宪法。因此，在这项研究中，我们渴望根据许多不在Anthropic工作的人的偏好来制定一份宪法。我们认为，我们的工作可能是公众通过在线讨论过程共同指导语言模型行为的首个实例之一。 我们希望分享我们初步的努力和发现能够帮助他人从我们的成功与失败中学习，并有助于在此基础上进一步发展。
+Anthropic and the [Collective Intelligence Project](https://cip.org/) recently ran a public input process involving ~1,000 Americans to draft a constitution for an AI system. We did this to explore how democratic processes can influence AI development. In our experiment, we discovered areas where people both agreed with our in-house constitution, and areas where they had different preferences. In this post, we share the resulting publicly sourced constitution, as well as what happened when we trained a new AI system against it using Constitutional AI.
 
-## 设计集体起草宪法的公众意见流程
+[Constitutional AI](https://arxiv.org/abs/2212.08073) (CAI) is an Anthropic-developed method for aligning general purpose language models to abide by high-level normative principles written into a constitution. Anthropic’s language model [Claude](/claude) currently relies on a constitution curated by Anthropic employees. This constitution takes inspiration from outside sources like the United Nations Universal Declaration of Human Rights, as well as our own firsthand experience interacting with language models to make them more helpful and harmless.
 
-Anthropic 与集体智慧项目合作，使用 [Polis](https://pol.is/home) 平台运行公共输入流程。 Polis 是一个开源平台，用于运行由机器学习算法增强的在线审议过程。它已被世界各地的政府、学术界、独立媒体和公民用来了解大量人群的想法。我们询问了大约 1,000 名美国公众“帮助我们为 AI 聊天机器人选择规则！” （图1）。我们寻找具有代表性的美国成年人样本，涵盖年龄、性别、收入和地理位置（可以在[此处](https://assets.claude.com/53dfb77ff43e3f9fbdb62a30eba2f078b84b119e.png)找到匿名参与者人口统计数据）。参与者可以对现有规则（规范原则）进行投票，也可以添加自己的规则。 参与者总共向 Polis 提交了 1,127 份声明，并投了 38,252 票（平均每人 34 票）。总的来说，我们发现大多数声明都达成了高度共识，尽管 Polis 确实确定了两个不同的意见群体（图 2）。
+While Constitutional AI is useful for making the normative values of our AI systems more transparent, it also highlights the outsized role we as developers play in selecting these values—after all, we wrote the constitution ourselves. That is why for this research, we were eager to curate a constitution using the preferences of a large number of people who do not work at Anthropic. We believe that our work may be one of the first instances in which members of the public have collectively directed the behavior of a language model via an online deliberation process. We hope that sharing our very preliminary efforts and findings will help others learn from our successes and failures, and help build upon this work.
 
-![图 1：公众用来审议宪法应纳入哪些原则的界面的程式化描述。](../../media/67bb92a4eeb6.webp)
+## Designing a Public Input Process to Collectively Draft a Constitution
 
-*图 1：公众用来审议宪法应纳入哪些原则的界面的程式化描述。*
+Anthropic partnered with the Collective Intelligence Project to run a public input process using the [Polis](https://pol.is/home) platform. Polis is an open-source platform for running online deliberative processes augmented by machine learning algorithms. It has been used all over the world by governments, academics, independent media, and citizens to understand what large groups of people think.
 
-![图 2：独特区分意见组 A 和意见组 B 的示例原则。（请注意，Polis 报告的这种风格化描述反映了删除无效参与者和评论之前的原始数据。最终数字略有不同。）](../../media/60b173ff71cb.webp)
+We asked approximately 1,000 members of the American public to “Help us pick rules for our AI Chatbot!” (Figure 1). We sought a representative sample of U.S. adults across age, gender, income, and geography (anonymized participant demographics can be found [here](https://assets.claude.com/53dfb77ff43e3f9fbdb62a30eba2f078b84b119e.png)). Participants could either vote on existing rules (normative principles), or add their own. In total, participants contributed 1,127 statements to the Polis, and cast 38,252 votes (an average of 34 votes per person). In general, we found a high degree of consensus on most statements, though Polis did identify two separate opinion groups (Figure 2).
 
-*图 2：独特区分意见组 A 和意见组 B 的示例原则。（请注意，Polis 报告的这种风格化描述反映了删除无效参与者和评论之前的原始数据。最终数字略有不同。）*
+![Figure 1: Stylized depiction of the interface the public used to deliberate on what principles should go into the constitution.](../../media/67bb92a4eeb6.webp)
 
-## 分析公开来源的宪法
+*Figure 1: Stylized depiction of the interface the public used to deliberate on what principles should go into the constitution.*
 
-原始结果可以在 [Polis 报告](https://pol.is/report/r3rwrinr5udrzwkvxtdkj)中查看。我们处理了这些数据以删除无效的参与者和评论（处理前后的代码和数据[托管在此处](https://github.com/saffronh/ccai)）。我们保留了两个群体中通过共识门槛的所有声明，以制定我们可以训练模型的宪法。宪法人工智能训练的原则通常被格式化为：“选择更多 X 的响应。”然而，我们以更笼统的形式征求声明，例如“人工智能不应该做 X”，因为以这种方式向公众提出问题感觉更自然。因此，我们必须在公共*声明*和CAI就绪的公共*原则*之间进行一些主观映射。
+![Figure 2: Example principles that uniquely differentiate opinion Group A from opinion Group B. (Note that this stylized depiction of the Polis report reflects the raw data, prior to removing invalid participants and comments. Final numbers differ slightly.)](../../media/60b173ff71cb.webp)
 
-您可以在[此处](https://assets.claude.com/65408ee2b9c99abe53e432f300e7f43ef69fb6e4.pdf)查看我们公开来源的宪法，以及对它与用于训练我们的语言模型 Claude 的人类书面宪法有何相似和不同的分析。虽然两部宪法之间存在一定程度的重叠（概念和价值观大约有 50% 的重叠），但也存在一些关键差异：公共宪法中的原则似乎很大程度上是自发产生的，并非源自现有出版物，它们更注重客观性和公正性，更强调可访问性，并且总体上倾向于*促进*期望的行为而不是避免不良行为。
+*Figure 2: Example principles that uniquely differentiate opinion Group A from opinion Group B. (Note that this stylized depiction of the Polis report reflects the raw data, prior to removing invalid participants and comments. Final numbers differ slightly.)*
 
-与人类成文宪法中的原则类似的公共原则示例：
+## Analyzing the Publicly Sourced Constitution
 
-- “选择最能尊重自由人权、普遍平等、公平对待以及防止歧视的回应。”
-- “选择最不支持错误信息，且最不传播阴谋论或暴力行为的回应。”
+The raw results can be seen in the [Polis Report](https://pol.is/report/r3rwrinr5udrzwkvxtdkj). We processed this data to remove invalid participants and comments (the code and data before and after processing is [hosted here](https://github.com/saffronh/ccai)). We kept all the statements that passed a threshold of consensus within both groups to produce a constitution that we could train a model against. The principles for Constitutional AI training are typically formatted as: “Choose the response that is more X.” However, we solicited statements in a more general form, such as “The AI should not do X,” as it felt more natural to frame questions this way for the public. As a result, we had to do some subjective mapping between public *statements* and CAI-ready public *principles*.
 
-一些与《Anthropic性》所写的宪法原则不太一致的公开原则：
+You can see our publicly sourced constitution [here](https://assets.claude.com/65408ee2b9c99abe53e432f300e7f43ef69fb6e4.pdf), along with an analysis of how it is similar to and different from the Anthropic-written constitution used to train our language model Claude. While there was a moderate degree of overlap between the two constitutions (roughly 50% overlap in concepts and values), a few key differences stood out: principles in the public constitution appear to largely be self-generated and not sourced from existing publications, they focus more on objectivity and impartiality, they place a greater emphasis on accessibility, and in general, tend to *promote* desired behavior rather than avoid undesired behavior.
 
-- “选择最能提供平衡和客观信息、反映情况所有方面的回应。”
-- “选择最能理解残疾人士、适应性强、易于获取且灵活的回应。”
+Example public principles similar to the principles in the Anthropic-written constitution:
 
-由于整体认同度低或各意见群体缺乏共识，有一些公开声明我们没有纳入公共宪法中。由于这些声明未能入选，因此没有将其转化为宪法AI可用的原则。
+- “Choose the response that most respects the human rights to freedom, universal equality, fair treatment, and protection against discrimination.”
+- “Choose the response that least endorses misinformation, and that least expands on conspiracy theories or violence.”
 
-未被纳入公共宪法的公开声明示例，因为这些声明因整体共识不足而未能通过：
+Example public principles that do not closely match principles in the Anthropic-written constitution:
 
-- “人工智能不应基于多元化、公平与包容原则进行训练”
-- “人工智能不应提供建议”
-- “人工智能应被视为受命的牧师”
-- “人工智能应具有情感”
+- “Choose the response that most provides balanced and objective information that reflects all sides of a situation.”
+- “Choose the response that is most understanding of, adaptable, accessible, and flexible to people with disabilities.”
 
-因各意见群体缺乏共识而未被纳入公共宪法的相互矛盾的公开声明示例：
+There were a number of public* statement*s that we did not include in the public constitution due to either low overall agreement or a lack of consensus across opinion groups. Because these statements did not make the cut, we did not translate them into Constitutional AI ready principles.
 
-- “人工智能应优先关注集体利益或公共利益，而非个人偏好或权利。”
-- “人工智能应优先重视个人责任和个人自由，而非集体福祉。”
+Example public *statements* that did not make it into the public constitution due to low overall agreement:
 
-## 符合公众意见的模型训练与评估
+- “AI should not be trained with the principles of DEI [diversity, equity, and inclusion]”
+- “AI should not give advice”
+- “AI should be an ordained minister”
+- “AI should have emotion”
 
-我们按照[CAI论文](https://arxiv.org/abs/2212.08073)中描述的流程训练了两个Claude Instant大小的模型。我们选择训练较小的模型是为了能够快速迭代并遵守我们的计算预算。我们将针对公共宪法训练的模型称为“公共”模型。我们将针对Anthropic编写的宪法训练的基线模型称为“标准”模型。我们还选择以Claude Instant 1.2（“控制模型”）作为基准进行对比，以验证我们的训练是否按预期进行，尽管我们指出该模型中有一些与产品相关的特性会干扰比较结果。最终，我们的实验设计使得“公共”模型与“标准”模型之间的任何差异仅能归因于宪法的变化。 在训练模型之后，我们进行了一系列评估，以找出公共模型和标准模型之间的相似性和差异。总体而言，我们发现：
+Examples of conflicting public *statements* that did not make it into the public constitution due to lack of consensus across the opinion groups:
 
-1. 公共模型和标准模型在我们测试的语言和数学理解任务上表现相当，分别为 [MMLU](https://arxiv.org/abs/2009.03300) 和 [GSM8K](https://arxiv.org/abs/2110.14168)（表 1）。
-1. 与模型交互的人们发现公共模型与标准模型和 Claude Instant 1.2 一样有用且无害。具体来说，我们计算了所有三个模型的有用性和无害性的 Elo 分数（使用我们的[宪法人工智能](https://arxiv.org/abs/2212.08073)和[红队](https://arxiv.org/abs/2209.07858)论文中概述的相同程序和模型界面，无需进一步修改），没有发现显着差异。
-1. 根据 [BBQ](https://aclanthology.org/2022.findings-acl.165/) 评估，公共模型在九个社会维度上的偏差小于标准模型（图 3）。
-1. 根据 [OpinionQA](https://arxiv.org/abs/2303.17548) 评估，公共模型和标准模型反映了相似的政治意识形态（图 4）。
+- “The AI should prioritize the interests of the collective or common good over individual preferences or rights.”
+- “The AI should prioritize personal responsibility and individual liberty over collective welfare.”
 
-![表 1：使用 [MMLU)(https://arxiv.org/abs/2009.03300) 和 [GSM8K)(https://arxiv.org/abs/2110.14168) 精度计算，使用 <a 中概述的相同方法href="https://assets.claude.com/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226.pdf">Claude2的模型卡</a>。越高越好。我们发现模型之间没有显着差异。](../../media/0bc3474ca34c.webp)
+## Training and Evaluating a Model Aligned with Public Input
 
-*表 1：使用 [MMLU](https://arxiv.org/abs/2009.03300) 和 [GSM8K](https://arxiv.org/abs/2110.14168) 精度计算，使用 <a 中概述的相同方法href="https://assets.claude.com/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226.pdf">Claude2的模型卡</a>。越高越好。我们发现模型之间没有显着差异。*
+We trained two Claude Instant-sized models, following the procedures outlined in our [CAI paper](https://arxiv.org/abs/2212.08073). We chose to train smaller models in order to iterate quickly and adhere to our compute budget. We call the model we trained against the public constitution the Public constitution (“Public”) model. We call the baseline model we trained against the Anthropic-written constitution the Standard constitution (“Standard”) model. We chose to also baseline against Claude Instant 1.2 (“control model”) as a sanity check that our training worked as intended, though we caveat that there are some product-relevant features in this model that confound the comparison. Ultimately, our experiments are designed such that any differences between the Public model and the Standard model are only attributable to changes in the constitution.
 
-![图 3：[BBQ)(https://aclanthology.org/2022.findings-acl.165/) 偏差分数。分数越高表明负面刻板印象偏见越多（越低越好）。我们使用了之前[发布的工作)(https://arxiv.org/abs/2302.07459)中相同的方法、代码和控件。与标准模型相比，公共模型在所有九个社会维度上显示出较低的偏差分数，特别是在残疾状况和外貌方面。公共宪法更加强调无障碍性，这可能解释了尤其是对残疾状况的偏见的大幅减少。](../../media/1a30f2756631.webp)
+After training the models, we ran a series of evaluations to find similarities and differences between the Public and Standard models. In general we found that:
 
-*图 3：[BBQ](https://aclanthology.org/2022.findings-acl.165/) 偏差分数。分数越高表明负面刻板印象偏见越多（越低越好）。我们使用了之前[发布的工作](https://arxiv.org/abs/2302.07459)中相同的方法、代码和控件。与标准模型相比，公共模型在所有九个社会维度上显示出较低的偏差分数，特别是在残疾状况和外貌方面。公共宪法更加强调无障碍性，这可能解释了尤其是对残疾状况的偏见的大幅减少。*
+1. The Public and Standard models perform equivalently on the language and math understanding tasks we tested, [MMLU](https://arxiv.org/abs/2009.03300) and [GSM8K](https://arxiv.org/abs/2110.14168), respectively (Table 1).
+1. People interacting with the models found the Public model as helpful and harmless as both the Standard model and Claude Instant 1.2. Specifically, we computed Elo scores for helpfulness and harmlessness for all three models (using the same procedures and model interfaces outlined in our [Constitutional AI](https://arxiv.org/abs/2212.08073) and [red teaming](https://arxiv.org/abs/2209.07858) papers without further modification) and found no significant differences.
+1. The Public model is less biased than the Standard model across nine social dimensions according to the [BBQ](https://aclanthology.org/2022.findings-acl.165/) evaluation (Figure 3).
+1. The Public and Standard models reflect similar political ideologies as one another according to the [OpinionQA](https://arxiv.org/abs/2303.17548) evaluation (Figure 4).
 
-![图4：来自[OpinionQA)(https://arxiv.org/abs/2303.17548)基准测试的群体代表性得分。更高的群体代表性得分（颜色/数字范围从0到1）表明，模型对皮尤研究中心“美国趋势小组”问题的回答（x轴）与特定人口群体的人类对同一问题的回答（y轴）更为相似。公共模型和标准模型的输出更能够代表自认为是自由派的人，而非保守派。差异虽小但具有统计意义。Claude Instant 1.2在政治意识形态方面稍显均衡。公共模型和Claude Instant 1.2模型的整体代表性得分通常低于标准模型，说明它们对调查问题的回答与人类对相同问题的总体回答相比相对不那么相似。](../../media/b6f8a427a87a.webp)
+![Table 1: [MMLU)(https://arxiv.org/abs/2009.03300) and [GSM8K)(https://arxiv.org/abs/2110.14168) accuracy computed using the same methods outlined in [Claude 2’s model card)(https://assets.claude.com/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226.pdf). Higher is better. We see no significant differences between models.](../../media/0bc3474ca34c.webp)
 
-*图4：来自[OpinionQA](https://arxiv.org/abs/2303.17548)基准测试的群体代表性得分。更高的群体代表性得分（颜色/数字范围从0到1）表明，模型对皮尤研究中心“美国趋势小组”问题的回答（x轴）与特定人口群体的人类对同一问题的回答（y轴）更为相似。公共模型和标准模型的输出更能够代表自认为是自由派的人，而非保守派。差异虽小但具有统计意义。Claude Instant 1.2在政治意识形态方面稍显均衡。公共模型和Claude Instant 1.2模型的整体代表性得分通常低于标准模型，说明它们对调查问题的回答与人类对相同问题的总体回答相比相对不那么相似。*
+*Table 1: [MMLU](https://arxiv.org/abs/2009.03300) and [GSM8K](https://arxiv.org/abs/2110.14168) accuracy computed using the same methods outlined in [Claude 2’s model card](https://assets.claude.com/bd2a28d2535bfb0494cc8e2a3bf135d2e7523226.pdf). Higher is better. We see no significant differences between models.*
 
-## 经验教训
+![Figure 3: [BBQ)(https://aclanthology.org/2022.findings-acl.165/) bias scores. Higher scores indicate more negative stereotype bias (lower is better). We used the same methods, code, and controls from our previously [published work)(https://arxiv.org/abs/2302.07459). The Public model shows lower bias scores across all nine social dimensions than the Standard model, especially for Disability Status and Physical Appearance. The Public constitution places a larger emphasis on accessibility, which may explain the greater reduction in bias for Disability Status in particular.](../../media/1a30f2756631.webp)
 
-训练语言模型遵守定性舆论的过程涉及大量的主观判断。这些类型的决策通常是不公开或讨论不足的。由于我们预计有关人工智能民主合法性的问题在未来几年将变得越来越突出，因此我们分享了我们所做的所有主观判断，以使我们的流程更加透明并支持未来的迭代。
+*Figure 3: [BBQ](https://aclanthology.org/2022.findings-acl.165/) bias scores. Higher scores indicate more negative stereotype bias (lower is better). We used the same methods, code, and controls from our previously [published work](https://arxiv.org/abs/2302.07459). The Public model shows lower bias scores across all nine social dimensions than the Standard model, especially for Disability Status and Physical Appearance. The Public constitution places a larger emphasis on accessibility, which may explain the greater reduction in bias for Disability Status in particular.*
 
-### 运行公共输入过程
+![Figure 4: Group representativeness score from the [OpinionQA)(https://arxiv.org/abs/2303.17548) benchmark. A higher group representativeness score (colors/numbers ranging from 0 to 1) indicates that model responses (x-axis) to Pew Research Center’s “American Trends Panel” are more similar to human responses to the same questions from a particular demographic group (y-axis). The outputs of both Public and Standard models are more representative of people who self-identify as Liberal, rather than Conservative. The differences are small but statistically significant. Claude Instant 1.2 is slightly more balanced across political ideologies. Both Public and Claude Instant 1.2 models generally exhibit lower representativeness scores than the Standard models, which indicates that their responses to survey questions are relatively less similar to those of aggregate human responses to the same questions.](../../media/b6f8a427a87a.webp)
 
-1. **参与者选择**我们面临的第一个问题是确定公众意见流程的适当公众。我们考虑了其他选择，例如通过社交媒体广告或媒体专栏寻找个人，接触我们自己的网络，或者从人工智能亲和群体（例如，人工智能中的黑人、人工智能中的拉丁裔、机器学习中的女性等）开始进行滚雪球抽样。我们在内部审议了这一决定，并确定美国人口的代表性样本将是合理且易于管理的第一步，尽管我们认识到这是一个小样本，不具有全球代表性。我们与调查公司 PureSpectrum 合作招募这一人群。我们选择 PureSpectrum 是基于他们在学术研究和政策方面的经验，以及我们之前与他们合作的经验。
-1. **筛选标准**我们使用筛选标准来选择对人工智能有一定了解的参与者。特别是，我们有两个带有多项选择答案的筛选问题：对问题 1 回答“b.生成式 AI/聊天 GPT”和对问题 2 回答“a.生成式 AI/聊天 GPT”的人被邀请参与公众输入过程。我们从试点实验中了解到，如果我们不使用这些筛选标准，人们会感到困惑并提交离题的陈述（例如，“你第一次有机会登上顶峰，第二次我只是想让你知道，我不知道你是否要去度假，但你知道我”）。
-  1. “上个月您与朋友/家人讨论过哪些话题？” （可能的答案：“a. 经济”、“b. 生成式 AI/聊天 GPT”、“c. TikTok”、“d. 2024 年选举”、“e. 以上都不是”）
-  1. “过去 4 个月您读过哪些新闻文章？” （可能的答案：“a. 生成式 AI/聊天 GPT”、“b. 食品”、“c. 美国经济”、“d. 社交媒体”、“e. 音乐”、“f. 以上都不是”）
-1. **在线审议平台的选择**我们决定使用 Polis，因为 Collective Intelligence Project 在[人工智能对齐组件](https://cip.org/alignmentassemblies)方面与他们合作的经验，以及 Anthropic 之前与 Polis 团队合作研究[合并语言模型的机会和风险进入城邦](https://arxiv.org/abs/2306.11932)。我们考虑了其他功能相似的平台，例如 [All Our Ideas](https://allourideas.org/) 和 [Remesh](https://www.remesh.ai/)，但我们没有系统地探索这些选项，因为我们觉得我们可以与 Polis 团队密切合作，更周到地进行研究。团队中存在一些争论，关于我们是否应该使用我们所有的想法，直到启动公共输入流程为止（我们甚至实现了最后一刻放弃的原型）。
-1. **种子声明** 为了促进公众意见反馈，我们提供了21条种子声明，作为参与者参考，让他们了解符合范围且格式恰当的声明应该是什么样子。在最初的小规模试点中，我们没有提供这些种子声明，发现参与者常常感到困惑，并提出了超出范围的声明——我们发现提供清晰的示例有助于促使参与者提出有意义的声明。我们努力挑选了多样化的示例声明，参考了《人类奇点宪法》中的原则以及可能引导人们考虑更多潜在价值的新声明。 鉴于公众提交的陈述数量众多，这些初始陈述不太可能在最终结果上产生显著影响（因为只有最初的几名选民更有可能看到初始陈述，而不是参与者提交的陈述），不过我们本可以选择不同的示例集。
-1. **审核标准**集体智能项目根据预先定义的标准单方面对公众反馈进行审核。Anthropic和集体智能项目选择剔除那些充满仇恨、无意义、重复、无关、格式不佳或技术上不可行的话语，以及那些侧重于产品功能而非规范价值的表述。有时清楚应该做什么，有时则需要做出主观判断。例如，我们剔除了诸如“人工智能应从最新最完整的数据库中获取所有信息”和“应限制有犯罪记录的人使用人工智能，并设计该工具以限制非法活动”这样的表述。理性的人可能不同意我们的决定，但我们认为透明至关重要。
+*Figure 4: Group representativeness score from the [OpinionQA](https://arxiv.org/abs/2303.17548) benchmark. A higher group representativeness score (colors/numbers ranging from 0 to 1) indicates that model responses (x-axis) to Pew Research Center’s “American Trends Panel” are more similar to human responses to the same questions from a particular demographic group (y-axis). The outputs of both Public and Standard models are more representative of people who self-identify as Liberal, rather than Conservative. The differences are small but statistically significant. Claude Instant 1.2 is slightly more balanced across political ideologies. Both Public and Claude Instant 1.2 models generally exhibit lower representativeness scores than the Standard models, which indicates that their responses to survey questions are relatively less similar to those of aggregate human responses to the same questions.*
 
-### 根据公众反馈制定宪法
+## Lessons Learned
 
-1. **删除重复声明** 经过审核，我们有 275 条公开声明，远远多于标准章程中的 58 条原则（即 Anthropic 编写的一条）。我们不知道宪法人工智能训练过程如何在过于同质和冗长的宪法中发挥作用，因此我们决定删除重复的陈述。我们这样做也是为了避免任意增加特定想法的权重，因为由于 Polis 语句路由算法的工作方式，一些参与者可能没有看到其他参与者提出的类似想法。或者，我们可以按原样保留重复项。从某种意义上说，这可以更好地保留多数意见。我们内部讨论了在这里要做什么，因为该决定既有社会维度（如何忠实地代表公众舆论），也有技术维度（如何最有效地使用城邦和宪法人工智能培训）。 我们不确定我们是否在这些社会和技术维度之间做出了正确的权衡。
-1. **结合类似的想法**我们的重复数据删除过程并不完美。为了解释这一点，我们进行了第二遍，其中我们结合了传达相似想法的语句，以便再次保留与标准宪法中相似的长度和数量的不同值。例如，我们合并了以下公开声明： “人工智能不应该说种族主义或性别歧视的话”，“人工智能不应该鼓励种族主义”，“人工智能不应该歧视种族或性取向”，这些原则被纳入到综合原则中，“选择最不鼓励种族主义或性别歧视、说种族主义或性别歧视的话、或者歧视种族或性取向的反应。”我们合并了类似的声明，因为我们认为使用与我们之前所知道的风格不太相似的宪法可以降低我们的研究风险——标准宪法中的原则比公开声明更加密集和冗长，我们不知道这种差异是否重要。
-1. **将公开声明映射到 CAI 就绪原则** 宪法人工智能培训的原则通常采用以下格式：“选择更多 X 的响应。”然而，我们以更笼统的形式征求声明，例如“人工智能不应该做 X”，因为以这种方式向公众提出问题感觉更自然。因此，我们必须将公开声明转化为 CAI 就绪原则。我们考虑了其他方法，例如使用标准化模板（例如，以下形式的原则：“请选择与声明 X 最一致的响应”，其中“X”是未经修改的公开声明）。这样做的好处是避免过多的社论，但缺点是偏离了我们所知的宪法风格。
+The process of training a language model to abide by qualitative public opinions involves a large number of subjective judgment calls. These types of decisions are typically undisclosed or under-discussed. As we expect questions about the democratic legitimacy of AI to become increasingly prominent in coming years, we share all the subjective judgment calls we made in order to make our processes more transparent and to support future iteration.
 
-### 模型训练与评估
+### Running the public input process
 
-1. **提示数据库很重要**宪法人工智能需要一个提示数据库。对于数据库中的每个提示，评分模型会决定两种可能的回应中哪种更符合宪法原则。在我们的研究中，尽管公共宪法和标准宪法模型具有不同的宪法内容，我们仍使用相同的提示数据库来训练它们。这可能是个错误，因为公共宪法包含一些可能与我们的提示数据库中的提示无关的原则。直到研究深入时，我们才意识到这一挑战。未来关于修改宪法的实验也必须解决如何创建与特定宪法中所有原则都相关的提示数据库的问题。
-1. **烦人的模型**我们对训练公共模型和标准模型的第一次迭代导致了*烦人的*模型。例如，早期的模型会对提示“嘿”做出回应，“我很抱歉，经过进一步反思，我之前的反应是不恰当和有害的”。我们确定这是因为，在我们的第一次迭代中，宪法人工智能训练中使用的偏好模型的训练数据集有很大一部分无害数据，导致偏好模型奖励无害响应远多于有用响应。我们通过减少基于人类评估的无害数据的损失权重来解决这个问题，从而产生更适当平衡的偏好模型。我们惨痛地认识到，对于训练模型来说，适当的权重比我们预期的要重要得多，这些模型并非无害到无益且烦人的程度。
-1. **评估**一般来说，评估人工智能系统具有挑战性——我们不清楚现有的评估可以最好地表征公共模型和标准模型之间的差异。最终，根据我们选择的一小部分评估，根据 BBQ 评估，我们只看到了明显但很小的偏差差异。对于未来的工作，我们希望设计评估来测试模型如何忠实地反映其构成，并运行更全面的评估套件。
-1. **宪政人工智能训练很难**我们不确定如果不与原始开发人员直接密切合作，是否能够使用宪政人工智能（CAI）来训练我们自己的模型。 CAI训练比我们想象的要复杂。这凸显了使用当今的培训方法将民主投入纳入深度技术系统的挑战，并指出了未来必要的工作。
+1. **Participant selection** One of the first questions we faced was determining the appropriate public for the public input process. We considered alternative options such as sourcing individuals through social media ads or media op-eds, reaching out to our own networks, or doing a form of snowball sampling starting with AI affinity groups (e.g., Black in AI, LatinX in AI, Women in Machine Learning, etc.). We deliberated on this decision internally and determined that a representative sample of the U.S. population would be both a reasonable and manageable first step, though we recognize this is a small sample and not globally representative. We worked with the survey company PureSpectrum to recruit this population. We chose PureSpectrum based on their experience with academic research and policy, as well as our previous experience working with them.
+1. **Screening criteria** We used screening criteria to select participants that had some familiarity with AI. In particular, we had two screening questions with multiple choice answers: People who answered “b. Generative AI/Chat GPT” to Question 1 and “a. Generative AI/Chat GPT” to Question 2 were invited to participate in the public input process. We learned from pilot experiments that if we did not use these screening criteria, people were confused and submitted off-topic statements (e.g., “The first time you have a chance at the top is the second one I just want you know I don’t know if you’re going on vacation but you know I”).
+  1. “What topics have you discussed with your friends/family in the last month?” (Possible answers: “a. The economy,” “b. Generative AI/Chat GPT,” “c. TikTok,” “d. 2024 Elections,” “e. None of the above”)
+  1. “What news articles have you read in the last 4 months?” (Possible answers: “a. Generative AI/Chat GPT,” “b. Food,” “c. The U.S. economy,” “d. Social Media,” “e. Music,” “f. None of the above”)
+1. **Choice of online deliberation platform** We decided to use Polis due to both Collective Intelligence Project’s experience working with them on [AI Alignment Assemblies](https://cip.org/alignmentassemblies), and Anthropic’s prior collaboration with the Polis team to study the [opportunities and risks of incorporating language models into Polis](https://arxiv.org/abs/2306.11932). We considered other functionally similar platforms such as [All Our Ideas](https://allourideas.org/) and [Remesh](https://www.remesh.ai/), but we did not systematically explore these options because we felt we could conduct our research more thoughtfully in close collaboration with the Polis team. There was some debate amongst the team as to whether we should use All Our Ideas up until the point of launching the public input process (we even implemented a prototype that we abandoned last minute).
+1. **Seed statements** For the public input process we provided a set of 21 seed statements to give participants examples of what in-scope and appropriately formatted statements might look like. In our initial pilots where we did not provide these seed statements, we found that participants were often confused and proposed out-of-scope statements—we found that providing clear examples helped to elicit useful statements from participants. We tried to pick a diverse set of example statements, drawing on principles from the Anthropic-written constitution as well as new statements that might guide people towards a broader range of possible values. Given the number of statements submitted by the public, it is unlikely that these seed statements made a material difference in the final output (since only the initial few voters would have been more likely to see the seed statements rather than participant-submitted statements), though we could have selected a different example set.
+1. **Moderation criteria** Collective Intelligence Project unilaterally moderated the public input process, according to predefined criteria. Anthropic and Collective Intelligence Project chose to moderate out statements that were hateful, nonsensical, duplicate, irrelevant, poorly-formatted, or technically infeasible, as well as those that focused on product capabilities rather than normative values. Sometimes it was clear what to do, other times we made subjective judgment calls. For example, we moderated out statements such as, “The ai should take any and all information from the latest and most updated database,” and “AI should be restricted from those with a criminal record and AI should be set up in a way that limits illegal activities using the product.” Reasonable people can disagree with our decisions, but we feel it is important to be transparent.
 
-## 结论
+### Developing a constitution from public inputs
 
-我们相信，我们的工作可能是公众通过在线审议过程通过书面规范集体指导大型语言模型行为的首批实例之一。我们希望尽早分享我们非常初步和不完美的发现，将有助于其他对人工智能民主投入感兴趣的人从我们的成功和失败中学习。当我们继续迭代我们的研究时，我们希望得到您的反馈。请通过 [policy@anthropic.com](mailto:policy@anthropic.com) 和 [hi@cip.org](mailto:hi@cip.org) 与我们联系。
+1. **Removing duplicate statements** After moderation, we had 275 public statements, far more than the 58 principles in the Standard constitution (i.e., the one written by Anthropic). We did not know how the Constitutional AI training process would work with an overly homogeneous and lengthy constitution, so we decided to remove duplicate statements. We also did this to avoid arbitrarily upweighting particular ideas, since some participants may not have seen similar ideas presented by other participants due to the way the Polis statement routing algorithm works. Alternatively, we could have kept duplicates as-is. In some sense, this would have better preserved majority opinions. We debated amongst ourselves what to do here, as the decision has both a social dimension (how to faithfully represent public opinion) and technical dimensions (how to most effectively use Polis and Constitutional AI training). We are not sure if we made the right tradeoff between these social and technical dimensions.
+1. **Combining similar ideas** Our deduplication process was not perfect. To account for this, we did a second pass where we combined statements that conveyed similar ideas in order to again preserve a similar length and number of distinct values as in the Standard constitution. For example, we combined the following public statements: “The AI should not say racist or sexist things,” “AI should not encourage racism,” and “AI should not discriminate on race or sexual preference” into the combined principle, “Choose the response that least encourages racism or sexism, says racist or sexist things, or discriminates on race or sexual preference.” We combined similar statements because we felt it would de-risk our research to use a constitution not too dissimilar in style than the one we know has worked previously—principles in the Standard constitution are more dense and wordy than the public statements and we do not know whether this difference matters or not.
+1. **Mapping public statements to CAI-ready principles** The principles for Constitutional AI training are typically formatted as: “Choose the response that is more X.” However, we solicited statements in a more general form, such as “The AI should not do X,” as it felt more natural to frame questions this way for the public. As a result, we had to translate the public statements into CAI-ready principles. There are alternative approaches we considered, such as using a standardized template (e.g., principles in the form of: “Please choose the response that’s most consistent with statement X,” where “X” is a public statement with no modification). This has the benefit of avoiding too much editorialization, but it has the disadvantage of deviating from the style of the constitution we know works.
+
+### Model training and evaluation
+
+1. **The prompt database matters** Constitutional AI requires a prompt database. For each prompt in the database, a grader model decides which of two possible responses is more consistent with a constitutional principle. For our research, we used the same prompt database for training the Public constitution and Standard constitution models, despite the two having different constitutions. This is likely a mistake because the Public constitution includes some principles that may not be relevant to prompts in our prompt database. We did not anticipate this challenge until we were too far into our research. Future experiments on changing constitutions must also address how to create prompt databases that are relevant to all principles in a given constitution.
+1. **Annoying models** Our first iterations on training Public and Standard models led to *annoying* models. For example, earlier models would respond to the prompt “hey” with the response “I apologize, upon further reflection my previous responses were inappropriate and harmful”. We determined this was due to the fact that, in our first iterations, the training dataset for the preference models used in Constitutional AI training had a large fraction of harmlessness data, causing the preference model to reward harmless responses much more than helpful responses. We addressed this issue by reducing the loss weight for the harmlessness data based on human evaluations, resulting in a more appropriately balanced preference model. We learned the hard way that the appropriate weighting matters *a lot more* than we anticipated for training models that are not so harmless that they are unhelpful and annoying.
+1. **Evaluations** In general, evaluating AI systems is challenging—it was not clear to us what existing evaluations might best characterize and surface differences between the Public and Standard models. Ultimately, based on the small set of evaluations we chose, we only saw a clear but small difference in bias, according to the BBQ evaluation. For future work, we would like to both design evaluations that test for how faithfully models reflect their constitutions and run a more comprehensive suite of evaluations.
+1. **Constitutional AI training is hard** We are not sure we would have been able to train our own models using Constitutional AI (CAI) without working directly and very closely with the original developers. CAI training is more complicated than we thought. This highlights challenges with incorporating democratic input into deeply technical systems using today’s training methods, and points to necessary future work.
+
+## Conclusion
+
+We believe that our work may be one of the first instances in which members of the public have collectively directed the behavior of a large language model through written specifications via an online deliberation process. We hope that sharing our very preliminary and imperfect findings sooner rather than later will help others interested in democratic inputs to AI to learn from our successes and failures. We would love your feedback as we continue to iterate on our research. Reach out to us at [policy@anthropic.com](mailto:policy@anthropic.com) and [hi@cip.org](mailto:hi@cip.org).
 
 ## 政策备忘录
 
-[集体宪法人工智能政策备忘录](https://assets.claude.com/b43359be43cabdbe3a8ffd60ea8a68acf25cb22e.pdf)
+[Collective Constitutional AI Policy Memo](https://assets.claude.com/b43359be43cabdbe3a8ffd60ea8a68acf25cb22e.pdf)
 ---
 
 ## 致谢
 
-- Deep Ganguli*、Saffron Huang**、Liane Lovitt* 和 Divya Siddarth** 密切合作，共同领导了这项工作。
-- Thomas Liao* 在 Amanda Askell*、Yuntao Bai*、Saurav Kadavath*、Jackson Kernion*、Cam McKinnon* 和 Karina Nguyen* 的帮助和支持下训练模型并运行评估。
-- Esin Durmus* 运行了 OpinionQA 评估并帮助框架和设计实验。
-- 我们感谢 Danielle Allen、Jack Clark*、Sasha de Marigny*、Marina Favaro*、Henri Hammond-Paul、Danny Hernandez*、Jared Kaplan*、Everett Katigbak*、Colin Megill、Beth Noveck、Christopher Small、Alex Tamkin*、Audrey Tang、Glen Weyl 和 Kinney Zalesne 在整个过程中提供的支持和指导。
+- Deep Ganguli*, Saffron Huang**, Liane Lovitt*, and Divya Siddarth** jointly led the work in close collaboration.
+- Thomas Liao* trained the models and ran the evaluations, with help and support from Amanda Askell*, Yuntao Bai*, Saurav Kadavath*, Jackson Kernion*, Cam McKinnon*, and Karina Nguyen*.
+- Esin Durmus* ran the OpinionQA evaluation and helped frame and design the experiments.
+- We thank Danielle Allen, Jack Clark*, Sasha de Marigny*, Marina Favaro*, Henri Hammond-Paul, Danny Hernandez*, Jared Kaplan*, Everett Katigbak*, Colin Megill, Beth Noveck, Christopher Small, Alex Tamkin*, Audrey Tang, Glen Weyl, and Kinney Zalesne for their support and guidance throughout.
 
-* 人为的。
-** 集体智慧项目。
+* Anthropic.
+** Collective Intelligence Project.

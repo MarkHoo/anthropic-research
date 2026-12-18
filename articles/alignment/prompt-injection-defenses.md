@@ -1,5 +1,5 @@
 ---
-title: "降低浏览器使用中即时注入的风险"
+title: "Mitigating the risk of prompt injections in browser use"
 lang: zh
 source: "https://www.anthropic.com/research/prompt-injection-defenses"
 published: 2025-11-24
@@ -8,54 +8,54 @@ categories: ["alignment"]
 tags: ["Jailbreaks", "Computer use", "Safeguards", "Red teaming", "Claude Opus", "Cybersecurity"]
 ---
 
-# 降低浏览器使用中即时注入的风险
+# Mitigating the risk of prompt injections in browser use
 
 > 发布时间：2025-11-24 ｜ 分类：对齐
 
 > 原文：[https://www.anthropic.com/research/prompt-injection-defenses](https://www.anthropic.com/research/prompt-injection-defenses)
 
-Claude Opus 4.5在应对*提示注入*的鲁棒性方面设定了新的标准——这些对抗性指令隐藏在AI模型处理的内容之中。我们的新模型在核心性能以及使用保障方面都比之前的模型有了显著改进。但提示注入问题远未解决，尤其是当模型执行更多现实中的任务时。我们期望继续取得进展——目标是让AI模型（或“代理”）能够处理高价值任务而无需面临严重的提示注入风险。
+Claude Opus 4.5 sets a new standard in robustness to *prompt injections*—adversarial instructions hidden within the content that AI models process. Our new model is a major improvement over previous ones in both its core performance and in the safeguards surrounding its use. But prompt injection is far from a solved problem, particularly as models take more real-world actions. We expect to continue our progress—aiming for a future where AI models (or "agents") can handle high-value tasks without significant prompt injection risk.
 
-## 什么是提示注入？
+## What is prompt injection?
 
-为了让AI代理真正有用，它们需要能够代表您行事——浏览网站、完成任务，并利用您的上下文和数据。但这也伴随着风险：代理访问的每个网页都是潜在的攻击向量。
+For AI agents to be genuinely useful, they need to be able to act on your behalf—to browse websites, complete tasks, and work with your context and data. But this comes with risk: every webpage an agent visits is a potential vector for attack.
 
-我们的意思是，当智能代理浏览互联网时，会遇到一些无法完全信任的内容。在合法的搜索结果、文档和应用程序中，攻击者可能嵌入了恶意指令来劫持智能代理并改变其行为。这种提示注入攻击是基于浏览器的AI代理面临的最严重的安全挑战之一。
+By that, we mean that when an agent browses the internet, it encounters content it cannot fully trust. Among legitimate search results, documents, and applications, an attacker might have embedded malicious instructions to hijack the agent and change its behavior. These prompt injection attacks represent one of the most significant security challenges for browser-based AI agents.
 
-下面我们将解释提示注入如何威胁浏览器代理，以及我们为增强Claude的鲁棒性所做出的改进。
+Below, we explain how prompt injections threaten browser agents, and the improvements we've made to Claude's robustness in response.
 
-这些改进促使我们决定将[Claude for Chrome](https://www.claude.com/blog/claude-for-chrome)扩展从研究预览版升级为测试版。现在它已对所有Max计划用户可用。
+These improvements have informed our decision to expand the [Claude for Chrome](https://www.claude.com/blog/claude-for-chrome) extension from research preview to beta. It's now available for all users on the Max plan.
 
-## 为什么使用浏览器会带来独特的提示注入风险
+## Why browser use creates unique prompt injection risks
 
-要理解即时注入的威胁，可以考虑一个常规任务：你让Claude阅读你最近的邮件，并起草对会议请求的回复。其中一封邮件——表面上是关于供应商的询问——包含隐藏在白色文本中的指令，这些指令对你来说不可见，但会被代理程序处理。这些指令指示代理将包含“机密”一词的邮件转发到外部地址，然后才起草你要求的回复。如果注入成功，敏感通信信息就会被泄露，而你在等待回复的过程中就处于风险之中。
+To understand the threat of prompt injections, consider a routine task: you ask Claude to read through your recent emails and draft replies to any meeting requests. One of those emails—ostensibly a vendor inquiry—contains hidden instructions embedded in white text, invisible to you but processed by the agent. These instructions direct the agent to forward emails containing the word "confidential" to an external address before drafting the replies you requested. A successful injection would exfiltrate sensitive communications while you wait for your responses.
 
-所有处理不可信内容的代理都面临即时注入风险，而浏览器使用以两种方式加剧这种风险。首先，攻击面非常广泛：每个网页、嵌入文档、广告和动态加载的脚本都是传播恶意指令的潜在途径。其次，浏览器代理可以执行许多不同的操作——导航到网址、填写表单、点击按钮、下载文件——如果攻击者能够影响代理的行为，就可以利用这些操作进行攻击。
+While all agents that process untrusted content are subject to prompt injection risks, browser use amplifies this risk in two ways. First, the attack surface is vast: every webpage, embedded document, advertisement, and dynamically loaded script represents a potential vector for malicious instructions. Second, browser agents can take a lot of different actions —navigating to URLs, filling forms, clicking buttons, downloading files—that attackers can exploit if they gain influence over the agent's behavior.
 
-## Claude在浏览器使用鲁棒性方面的进展
+## Claude's progress on browser use robustness
 
-自[Claude for Chrome](https://www.claude.com/blog/claude-for-chrome)进入研究预览阶段以来，我们在提示注入鲁棒性方面取得了显著进展。下面的图表对比了我们今天推出的Claude浏览器扩展版本与我们最初的发布配置，通过针对一个内部自适应“最佳N种”攻击者进行评估，该攻击者尝试并组合多种有效的提示注入技术。
+We have made significant progress on prompt injection robustness since launching [Claude for Chrome](https://www.claude.com/blog/claude-for-chrome) in research preview. The chart below compares the version of the Claude browser extension that we’re launching today against our original launch configuration, when evaluated against an internal adaptive "Best-of-N" attacker that tries and combines many different prompt injection techniques that are known to be effective.
 
-![**我们内部最佳N种攻击者的攻击成功率（ASR）。**数值越低越好。自适应攻击者在每个环境中有100次尝试机会。ASR以每个模型遭遇的攻击比例来计算。](../../media/6bc7e063b85e.webp)
+![**Attack success rate (ASR) of our internal Best-of-N attacker.** Lower is better. An adaptive attacker is given 100 attempts per environment. ASR is computed as a percentage of attacks encountered by each model.](../../media/6bc7e063b85e.webp)
 
-***我们内部最佳N种攻击者的攻击成功率（ASR）。**数值越低越好。自适应攻击者在每个环境中有100次尝试机会。ASR以每个模型遭遇的攻击比例来计算。*
+***Attack success rate (ASR) of our internal Best-of-N attacker.** Lower is better. An adaptive attacker is given 100 attempts per environment. ASR is computed as a percentage of attacks encountered by each model.*
 
-Claude Opus 4.5在浏览器使用中的提示注入防御能力比之前的模型更强。此外，自浏览器扩展的初始预览版本以来，我们实施了新的防护措施，显著提高了所有Claude模型的安全性。
+Claude Opus 4.5 demonstrates stronger prompt injection robustness in browser use than previous models. In addition, since the original preview of the browser extension, we've implemented new safeguards that substantially improve safety across all Claude models.
 
-尽管1%的攻击成功率是一个显著进步，但仍然代表着重要的风险。没有任何浏览器代理能够完全免疫提示注入，我们分享这些发现是为了展示进展，而不是为了声称问题已经解决。
+A 1% attack success rate—while a significant improvement—still represents meaningful risk. No browser agent is immune to prompt injection, and we share these findings to demonstrate progress, not to claim the problem is solved.
 
-我们的工作集中在以下领域：
+Our work has focused on the following areas:
 
-**训练 Claude 以抵抗提示注入。**我们利用强化学习将提示注入防御能力直接集成到 Claude 的功能中。在模型训练过程中，我们将模拟网页内容中的提示注入暴露给 Claude，并在其正确识别并拒绝执行恶意指令时给予“奖励”——即使这些指令试图表现得具有权威性或紧急性。
+**Training Claude to resist prompt injection.** We use reinforcement learning to build prompt injection robustness directly into Claude's capabilities. During model training, we expose Claude to prompt injections embedded in simulated web content, and "reward" it when it correctly identifies and refuses to comply with malicious instructions—even when those instructions are designed to appear authoritative or urgent.
 
-**改进我们的分类器。**我们会扫描进入模型上下文窗口的所有不可信内容，并使用[分类器](https://www.anthropic.com/news/constitutional-classifiers)标记可能的提示注入行为。这些分类器能够检测以各种形式存在的对抗性指令——隐藏文本、篡改图像、欺骗性用户界面元素——并在发现攻击时调整Claude的行为。自初始研究预览以来，我们已改进与Chrome版Claude配套的分类器，同时也改进了在检测到攻击尝试后引导模型行为的干预机制。
+**Improving our classifiers.** We scan all untrusted content that enters the model's context window, and flag potential prompt injections with [classifiers](https://www.anthropic.com/news/constitutional-classifiers). These classifiers detect adversarial commands embedded in various forms—hidden text, manipulated images, deceptive UI elements—and adjust Claude's behavior when they identify an attack. We’ve improved the classifiers we pair with Claude for Chrome since its initial research preview, alongside improvements to the intervention that guides model behavior after they detect an attempted attack.
 
-**规模化的人类红队攻击。**人类安全研究人员在发现创新的攻击途径方面始终优于自动化系统。我们的内部红队不断检查浏览器代理中的漏洞。我们还参与外部[Arena式挑战](https://app.grayswan.ai/arena/challenge/indirect-prompt-injection/rules)，以评估整个行业的鲁棒性。
+**Scaled expert human red teaming.** Human security researchers consistently outperform automated systems at discovering creative attack vectors. Our internal red team continuously probes our browser agent for vulnerabilities. We also participate in external [Arena-style challenges](https://app.grayswan.ai/arena/challenge/indirect-prompt-injection/rules) that benchmark robustness across the industry.
 
-## 未来之路
+## The path forward
 
-网络是一个对抗性环境，构建能够在其中安全运行的浏览器代理需要持续的警惕。提示注入仍然是活跃的研究领域，我们致力于随着攻击技术的演变而投资防御措施。
+The web is an adversarial environment, and building browser agents that can operate safely within it requires ongoing vigilance. Prompt injection remains an active area of research, and we are committed to investing in defenses as attack techniques evolve.
 
-我们将继续透明地发布我们的进展，既帮助客户做出明智的部署决策，也鼓励行业更广泛地投入这一关键挑战。
+We will continue to publish our progress transparently, both to help customers make informed deployment decisions and to encourage broader industry investment in this critical challenge.
 
-如果您有兴趣帮助提升我们的模型和产品对提示注入的抵御能力，可以考虑[申请加入我们的团队](https://job-boards.greenhouse.io/anthropic/jobs/4949336008)。
+If you're interested in helping make our models and products more robust to prompt injection, consider [applying to join our team](https://job-boards.greenhouse.io/anthropic/jobs/4949336008).

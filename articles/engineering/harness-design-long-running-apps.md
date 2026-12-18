@@ -1,5 +1,5 @@
 ---
-title: "针对长期运行应用程序开发的驾驭设计"
+title: "Harness design for long-running application development"
 lang: zh
 source: "https://www.anthropic.com/research/harness-design-long-running-apps"
 published: 2026-03-24
@@ -8,249 +8,249 @@ categories: ["engineering"]
 tags: ["Agents", "Coding", "Context engineering", "Claude Sonnet"]
 ---
 
-# 针对长期运行应用程序开发的驾驭设计
+# Harness design for long-running application development
 
 > 发布时间：2026-03-24 ｜ 分类：工程
 
-**摘要：** 驾驭设计是代理式编码前沿性能的关键。以下是我们在前端设计和长期运行自主软件工程方面对Claude的改进之处。
+**摘要：** Harness design is key to performance at the frontier of agentic coding. Here's how we pushed Claude further in frontend design and long-running autonomous software engineering.
 
 > 原文：[https://www.anthropic.com/research/harness-design-long-running-apps](https://www.anthropic.com/research/harness-design-long-running-apps)
 
-*作者：Prithvi Rajasekaran，我们团队的一员*[*实验室*](https://www.anthropic.com/news/introducing-anthropic-labs)*团队成员。*
+*Written by Prithvi Rajasekaran, a member of our*[* Labs*](https://www.anthropic.com/news/introducing-anthropic-labs)* team.*
 
-在过去的几个月里，我一直在研究两个相互关联的问题：如何让 Claude 生成高质量的前端设计，以及让它无需人工干预就能构建完整的应用程序。这项工作源于我们之前在[前端设计技能](https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md)和[长期编码代理框架](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)方面的努力。通过提示工程和技术框架设计，我和同事们成功将 Claude 的性能提升到了远超基线水平，但两者最终都遇到了瓶颈。
+Over the past several months I’ve been working on two interconnected problems: getting Claude to produce high-quality frontend designs, and getting it to build complete applications without human intervention. This work originated with earlier efforts on our [frontend design skill](https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md) and [long-running coding agent harness](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), where my colleagues and I were able to improve Claude’s performance well above baseline through prompt engineering and harness design—but both eventually hit ceilings.
 
-为了突破困境，我探索了跨两个截然不同领域的新型人工智能工程方法：一个以主观品味为准则，另一个则以可验证的准确性和可用性为准则。受[生成对抗网络](https://en.wikipedia.org/wiki/Generative_adversarial_network)的启发，我设计了一个包含**生成器**和**评估器**的多智能体结构。构建一个能够可靠且富有品味地评估输出的评估器意味着首先需要制定一套标准，将诸如“这个设计好吗？”这样的主观判断转化为具体的、可评分的术语。
+To break through, I sought out novel AI engineering approaches that held across two quite different domains, one defined by subjective taste, the other by verifiable correctness and usability. Taking inspiration from [Generative Adversarial Networks](https://en.wikipedia.org/wiki/Generative_adversarial_network) (GANs), I designed a multi-agent structure with a **generator** and **evaluator** agent. Building an evaluator that graded outputs reliably—and with taste—meant first developing a set of criteria that could turn subjective judgments like “is this design good?” into concrete, gradable terms.
 
-随后，我将这些技术应用于长时间的自主编码工作，并借鉴了之前框架设计的两条经验：将构建过程分解为易于处理的模块，以及使用结构化工具在会话之间传递上下文信息。最终成果是一个三代理架构——规划器、生成器和评估器——能够在数小时长的自主编码过程中生成功能完备的全栈应用。
+I then applied these techniques to long-running autonomous coding, carrying over two lessons from our earlier harness work: decomposing the build into tractable chunks, and using structured artifacts to hand off context between sessions. The final result was a three-agent architecture—planner, generator, and evaluator—that produced rich full-stack applications over multi-hour autonomous coding sessions.
 
-## 为什么简单的实现会失败
+## Why naive implementations fall short
 
-我们之前已经证明，驾驭器设计对长期运行的代理式编码效率有着显著影响。在之前的[实验中](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)，我们使用了一个初始化代理将产品规格分解为任务列表，以及一个编码代理，它按特征逐步执行任务，然后将成果移交给其他代理以在会话间保持上下文。更广泛的开发者社区也达成了类似的见解，比如“[Ralph Wiggum](https://ghuntley.com/ralph/)”方法使用钩子或脚本来使代理持续处于迭代循环中。
+We've previously shown that harness design has a substantial impact on the effectiveness of long running agentic coding. In an earlier[ experiment](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), we used an initializer agent to decompose a product spec into a task list, and a coding agent that implemented the tasks one feature at a time before handing off artifacts to carry context across sessions. The broader developer community has converged on similar insights, with approaches like the "[Ralph Wiggum](https://ghuntley.com/ralph/)" method using hooks or scripts to keep agents in continuous iteration cycles.
 
-但一些问题仍然存在。对于更复杂的任务，代理往往随着时间推移会偏离轨道。在解决这一问题时，我们观察到代理执行这类任务时常见的两种失败模式。
+But some problems remained persistent. For more complex tasks, the agent still tends to go off the rails over time. While decomposing this issue, we observed two common failure modes with agents executing these sorts of tasks.
 
-首先，当上下文窗口填满时，模型在长任务中往往会失去连贯性（请参阅我们关于[上下文工程](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)的帖子）。某些模型还会出现“上下文焦虑”现象，即它们在接近认为的上下文限制时就开始提前结束工作。通过重新设置上下文——完全清空上下文窗口并启动一个新的智能体，同时采用结构化交接方式传递前一个智能体的状态及后续步骤——可以解决这两个问题。
+First is that models tend to lose coherence on lengthy tasks as the context window fills (see our post on [context engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)). Some models also exhibit "context anxiety," in which they begin wrapping up work prematurely as they approach what they believe is their context limit. Context resets—clearing the context window entirely and starting a fresh agent, combined with a structured handoff that carries the previous agent's state and the next steps—addresses both these issues.
 
-这与压缩不同，在压缩中对话的早期部分被汇总起来，这样同一个智能体可以在缩短的历史记录下继续工作。虽然压缩保持了连续性，但它不会给智能体一个全新的开始，这意味着上下文焦虑仍然可能存在。重置则提供了一个全新的开始，但代价是交接痕迹保留了足够的状态，以便下一个智能体能够干净利落地接手工作。在之前的测试中，我们发现Claude Sonnet 4.5存在严重的上下文焦虑，仅使用压缩不足以实现良好的长期任务表现，因此上下文重置对系统设计至关重要。这解决了核心问题，但增加了每个系统运行时的编排复杂性、令牌开销和延迟。
+This differs from compaction, where earlier parts of the conversation are summarized in place so the same agent can keep going on a shortened history. While compaction preserves continuity, it doesn't give the agent a clean slate, which means context anxiety can still persist. A reset provides a clean slate, at the cost of the handoff artifact having enough state for the next agent to pick up the work cleanly. In our earlier testing, we found Claude Sonnet 4.5 exhibited context anxiety strongly enough that compaction alone wasn't sufficient to enable strong long task performance, so context resets became essential to the harness design. This solves the core issue, but adds orchestration complexity, token overhead, and latency to each harness run.
 
-另一个我们之前未讨论过的问题是自我评估。当被要求评价他们完成的工作时，智能体往往会自信地赞扬这些工作——即使对于人类观察者来说，其质量显然相当一般。这个问题在像设计这样的主观任务中尤为明显，因为缺乏类似于可验证软件测试的二元性判断标准。一个布局是否精致或普通属于主观判断，智能体在评价自己工作时往往倾向于给出积极的评价。
+A second issue, which we haven’t previously addressed, is self-evaluation. When asked to evaluate work they've produced, agents tend to respond by confidently praising the work—even when, to a human observer, the quality is obviously mediocre. This problem is particularly pronounced for subjective tasks like design, where there is no binary check equivalent to a verifiable software test. Whether a layout feels polished or generic is a judgment call, and agents reliably skew positive when grading their own work.
 
-然而，即使是在那些有可验证结果的任务中，智能体有时也会表现出判断失误，从而妨碍其完成任务的表现。将执行任务的智能体与评估智能体分开，被证明是解决这一问题的有效方法。这种分离并不能立即消除这种宽容态度；评估者仍然是一个倾向于对由大语言模型生成的输出给予宽容的大语言模型。但调整独立的评估者使其持怀疑态度，比让生成器对自己的工作持批评态度要容易得多，一旦有了外部反馈，生成器就有具体的内容可以迭代改进了。
+However, even on tasks that do have verifiable outcomes, agents still sometimes exhibit poor judgment that impedes their performance while completing the task. Separating the agent doing the work from the agent judging it proves to be a strong lever to address this issue. The separation doesn't immediately eliminate that leniency on its own; the evaluator is still an LLM that is inclined to be generous towards LLM-generated outputs. But tuning a standalone evaluator to be skeptical turns out to be far more tractable than making a generator critical of its own work, and once that external feedback exists, the generator has something concrete to iterate against.
 
-## 前端设计：让主观质量可调整
+## Frontend design: making subjective quality gradable
 
-我首先在前端设计方面进行实验，其中自我评估问题最为明显。如果没有任何干预，Claude通常会倾向于安全、可预测的布局，这些布局在技术上可行，但在视觉上却并不突出。
+I started by experimenting on frontend design, where the self-evaluation issue was most visible. Absent any intervention, Claude normally gravitates toward safe, predictable layouts that are technically functional but visually unremarkable.
 
-两个见解塑造了我为前端设计构建的框架。首先，虽然美学无法完全简化为一个分数——而且个人品味总是不同的——但可以通过编码设计原则和偏好评分标准来改进它。“这个设计漂亮吗？”很难给出一致的答案，但“是否符合我们的良好设计原则？”则让Claude有了具体的评判标准。其次，通过将前端生成与前端评分分离，我们可以创建一个反馈循环，促使生成器产生更出色的输出。
+Two insights shaped the harness I built for frontend design. First, while aesthetics can’t be fully reduced to a score—and individual tastes will always vary—they can be improved with grading criteria that encode design principles and preferences. "Is this design beautiful?" is hard to answer consistently, but "does this follow our principles for good design?" gives Claude something concrete to grade against. Second, by separating frontend generation from frontend grading, we can create a feedback loop that drives the generator toward stronger outputs.
 
-基于这些思考，我制定了四个评分标准，并将其提供给生成器和评估器代理在其提示中：
+With this in mind, I wrote four grading criteria that I gave to both the generator and evaluator agents in their prompts:
 
-- **设计质量：**设计是否给人一种整体感，而非零散的组件？优秀的作品意味着颜色、排版、布局、图片及其他细节共同营造出独特的氛围和风格。
-- **原创性：**是否有自定义决策的迹象，还是只是使用了模板布局、库默认设置以及AI生成的图案？人类设计师能够识别有意识的创意选择。未经修改的通用组件，或是像白色卡片上紫色渐变这样的AI生成特征，在此方面会表现不佳。
-- **工艺水平：**技术执行层面：排版层次结构、间距一致性、色彩和谐度、对比度比例。这是一项能力检验，而非创造力检验。大多数合理的实现方式默认情况下都表现良好；如果失败则意味着基础要素存在缺陷。
-- **功能性：**与美学无关的可用性。用户能否理解界面的作用，找到主要操作，并在不猜测的情况下完成任务？
+- **Design quality:** Does the design feel like a coherent whole rather than a collection of parts? Strong work here means the colors, typography, layout, imagery, and other details combine to create a distinct mood and identity.
+- **Originality:** Is there evidence of custom decisions, or is this template layouts, library defaults, and AI-generated patterns? A human designer should recognize deliberate creative choices. Unmodified stock components—or telltale signs of AI generation like purple gradients over white cards—fail here.
+- **Craft:** Technical execution: typography hierarchy, spacing consistency, color harmony, contrast ratios. This is a competence check rather than a creativity check. Most reasonable implementations do fine here by default; failing means broken fundamentals.
+- **Functionality:** Usability independent of aesthetics. Can users understand what the interface does, find primary actions, and complete tasks without guessing?
 
-我更重视设计质量和原创性，而非工艺和功能性。默认情况下，Claude在工艺和功能性方面已经表现良好，因为所需的技术能力对模型来说自然而然。但在设计和原创性方面，Claude往往产生出最普通的输出。这些标准明确了对过于通用的“AI垃圾”模式进行惩罚，通过更重视设计和原创性，促使模型更倾向于进行更具美学的冒险尝试。
+I emphasized design quality and originality over craft and functionality. Claude already scored well on craft and functionality by default, as the required technical competence tended to come naturally to the model. But on design and originality, Claude often produced outputs that were bland at best. The criteria explicitly penalized highly generic “AI slop” patterns, and by weighting design and originality more heavily it pushed the model toward more aesthetic risk-taking.
 
-我使用带有详细评分分析的少样本示例来校准评估器。这确保了评估器的判断符合我的偏好，并减少了不同迭代中的评分波动。
+I calibrated the evaluator using few-shot examples with detailed score breakdowns. This ensured the evaluator’s judgment aligned with my preferences, and reduced score drift across iterations.
 
-我在[Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview)上构建了这个循环，价格为$69
+I built the loop on the [Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview)$69
 
-在多个运行周期中，评估器的表现随着迭代而改善，但最终趋于稳定，仍有改进空间。一些版本逐步完善，另一些则在迭代过程中发生了明显的风格转变。
+Across runs, the evaluator's assessments improved over iterations before plateauing, with headroom still remaining. Some generations refined incrementally. Others took sharp aesthetic turns between iterations.
 
-标准的表述方式引导了生成器以我未完全预料的方式发展。诸如“最佳设计具有博物馆级品质”这样的短语促使设计朝着特定的视觉方向发展，表明与这些标准相关的提示直接影响了输出的特性。
+The wording of the criteria steered the generator in ways I didn't fully anticipate. Including phrases like "the best designs are museum quality" pushed designs toward a particular visual convergence, suggesting that the prompting associated with the criteria directly shaped the character of the output.
 
-虽然随着迭代次数的增加，性能通常有所提升，但趋势并不总是呈线性增长。后续实现整体而言更为优秀，但我经常遇到一些情况，我更喜欢中间的迭代次数而不是最后的迭代。实现复杂性在各轮次中也有所增加，生成器为了响应评估器的反馈而尝试更雄心勃勃的解决方案。甚至在第一轮迭代中，输出也明显优于没有任何提示的基准模型，这表明标准和相关语言本身就在引导模型远离通用默认设置，直到评估器的反馈促使进一步改进。
+While scores generally improved over iterations, the pattern was not always cleanly linear. Later implementations tended to be better as a whole, but I regularly saw cases where I preferred a middle iteration over the last one. Implementation complexity also tended to increase across rounds, with the generator reaching for more ambitious solutions in response to the evaluator’s feedback. Even on the first iteration, outputs were noticeably better than a baseline with no prompting at all, suggesting the criteria and associated language themselves steered the model away from generic defaults before any evaluator feedback led to further refinement.
 
-在一个显著的例子中，我要求模型为一家荷兰艺术博物馆创建一个网站。在第九次迭代时，它已经生成了一个简洁的、深色主题的虚构博物馆着陆页。该页面在视觉上非常精致，也符合我的预期。然后，在第十个循环中，它完全改变了方法，将网站重新设计为一个空间体验：一个通过CSS透视呈现的方格地板构成的3D房间，艺术品以自由形式悬挂在墙上，通过门道进行画廊间的导航，而不是滚动或点击。这是我在单次生成中从未见过的创造性飞跃。
+In one notable example, I prompted the model to create a website for a Dutch art museum. By the ninth iteration, it had produced a clean, dark-themed landing page for a fictional museum. The page was visually polished but largely in line with my expectations. Then, on the tenth cycle, it scrapped the approach entirely and reimagined the site as a spatial experience: a 3D room with a checkered floor rendered in CSS perspective, artwork hung on the walls in free-form positions, and doorway-based navigation between gallery rooms instead of scroll or click. It was the kind of creative leap that I hadn't seen before from a single-pass generation.
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/f02d4b4b3f51.mp4"></video>
 
-## 应用于全栈编码
+## Scaling to full-stack coding
 
-有了这些发现后，我将这种基于GAN的模式应用到了全栈开发中。生成器-评估器循环自然地适用于软件开发生命周期，其中代码审查和质量保障与设计评估器具有相同的结构作用。
+With these findings in hand, I applied this GAN-inspired pattern to full-stack development. The generator-evaluator loop maps naturally onto the software development lifecycle, where code review and QA serve the same structural role as the design evaluator.
 
-### 架构
+### The architecture
 
-在之前的[长期运行框架](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)中，我们通过一个初始化代理、一个一次处理一个特性的编码代理以及会话间上下文重置的方式，解决了连贯的多会话编码问题。上下文重置是一个关键突破：该框架使用了Sonnet 4.5，它表现出之前提到的“上下文焦虑”现象。创建一个能够在上下文重置中正常工作的框架，对于保持模型专注于任务至关重要。Opus 4.5本身已经很大程度上消除了这种行为，因此我完全可以从这个框架中移除上下文重置机制。这些代理在整个构建过程中作为一个连续的会话运行，[Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview)的自动压缩功能负责处理过程中的上下文增长。
+In our earlier [long-running harness](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), we had solved for coherent multi-session coding with an initializer agent, a coding agent that worked one feature at a time, and context resets between sessions. Context resets were a key unlock: the harness used Sonnet 4.5, which exhibited the “context anxiety” tendency mentioned earlier. Creating a harness that worked well across context resets was key to keeping the model on task. Opus 4.5 largely removed that behavior on its own, so I was able to drop context resets from this harness entirely. The agents were run as one continuous session across the whole build, with the [Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview)'s automatic compaction handling context growth along the way.
 
-为了完成这项工作，我在原始框架的基础上增加了三个智能体系统，每个智能体都针对我在之前运行中发现的具体问题进行解决。该系统包含以下智能体角色：
+For this work I built on the foundation from the original harness with a three-agent system, with each agent addressing a specific gap I'd observed in prior runs. The system contained the following agent personas:
 
-**规划器：**我们之前使用的长期运行框架要求用户提前提供详细的规格说明。我希望自动化这一步骤，因此创建了一个规划器代理，它只需一个1-4句话的提示，就能将其扩展成完整的产品规格。我要求它在范围上具有雄心，并专注于产品背景和高级技术设计，而不是具体的技术实现细节。之所以如此强调，是因为担心如果规划器试图在前期就指定详细的技术细节并出现错误，那么规格中的错误会蔓延到后续实现中。将代理的产出限制在特定范围内，让他们在工作过程中自行确定路径似乎更为明智。我还要求规划器寻找将AI功能融入产品规格的机会。（详见附录底部的示例。）
+**Planner:** Our previous long-running harness required the user to provide a detailed spec upfront. I wanted to automate that step, so I created a planner agent that took a simple 1-4 sentence prompt and expanded it into a full product spec. I prompted it to be ambitious about scope and to stay focused on product context and high level technical design rather than detailed technical implementation. This emphasis was due to the concern that if the planner tried to specify granular technical details upfront and got something wrong, the errors in the spec would cascade into the downstream implementation. It seemed smarter to constrain the agents on the deliverables to be produced and let them figure out the path as they worked. I also asked the planner to find opportunities to weave AI features into the product specs. (See example in the Appendix at the bottom.)
 
-**生成器：**之前使用工具箱中的一次性功能方法在范围管理方面效果很好。我在这里采用了类似的模式，指示生成器以迭代方式工作，一次从需求中选取一个功能进行实现。每个迭代周期都使用 React、Vite、FastAPI 和 SQLite（后来是 PostgreSQL）技术栈来开发应用，并且要求生成器在每次迭代结束后自我评估其工作成果，然后再交给 QA 团队。此外，还使用了 Git 进行版本控制。
+**Generator:** The one-feature-at-a-time approach from the earlier harness worked well for scope management. I applied a similar model here, instructing the generator to work in sprints, picking up one feature at a time from the spec. Each sprint implemented the app with a React, Vite, FastAPI, and SQLite (later PostgreSQL) stack, and the generator was instructed to self-evaluate its work at the end of each sprint before handing off to QA. It also had git for version control.
 
-**评估器：**之前使用的应用看起来很吸引人，但实际使用时仍然存在许多错误。为了发现这些问题，评估器使用 Playwright MCP 模拟用户操作来测试运行中的应用，包括 UI 功能、API 端点和数据库状态。然后，根据发现的错误以及一套基于前端实验的标准对每个冲刺阶段进行评分，这些标准涵盖了产品深度、功能性、视觉设计以及代码质量。每个标准都有一个严格阈值，如果任何一个低于该阈值，则该冲刺阶段失败，生成器会获得关于问题的详细反馈。
+**Evaluator:** Applications from earlier harnesses often looked impressive but still had real bugs when you actually tried to use them. To catch these, the evaluator used the Playwright MCP to click through the running application the way a user would, testing UI features, API endpoints, and database states. It then graded each sprint against both the bugs it had found and a set of criteria modeled on the frontend experiment, adapted here to cover product depth, functionality, visual design, and code quality. Each criterion had a hard threshold, and if any one fell below it, the sprint failed and the generator got detailed feedback on what went wrong.
 
-在每次冲刺之前，生成器和评估者会协商一份冲刺合同：在编写任何代码之前，就确定那部分工作的“完成”标准。这种做法是因为产品规范故意设定为高层级，我希望有一个步骤来弥合用户故事与可测试实现之间的差距。生成器提出它将构建什么以及如何验证成功，评估者则审查该提案，以确保生成器正在构建正确的东西。两者不断迭代直到达成一致。
+Before each sprint, the generator and evaluator negotiated a sprint contract: agreeing on what "done" looked like for that chunk of work before any code was written. This existed because the product spec was intentionally high-level, and I wanted a step to bridge the gap between user stories and testable implementation. The generator proposed what it would build and how success would be verified, and the evaluator reviewed that proposal to make sure the generator was building the right thing. The two iterated until they agreed.
 
-沟通通过文件进行：一个代理写入文件，另一个代理读取文件并作出回应，要么在该文件中回复，要么生成一个新的文件让前一个代理依次阅读。然后生成器根据约定的合同进行构建，再将工作交给QA。这样就能确保工作严格遵循规范，同时不会过早地过度指定实现细节。
+Communication was handled via files: one agent would write a file, another agent would read it and respond either within that file or with a new file that the previous agent would read in turn. The generator then built against the agreed-upon contract before handing the work off to QA. This kept the work faithful to the spec without over-specifying implementation too early.
 
-### 运行测试工具
+### Running the harness
 
-在这个框架的第一个版本中，我使用了Claude Opus 4.5，对完整框架和单代理系统分别进行用户提示测试以作比较。我选择使用Opus 4.5是因为这是我开始这些实验时最好的编码模型。
+For the first version of this harness, I used Claude Opus 4.5, running user prompts against both the full harness and a single-agent system for comparison. I used Opus 4.5 since this was our best coding model when I began these experiments.
 
-我写下了以下提示，以生成一个复古电子游戏制作器：
+I wrote the following prompt to generate a retro video game maker:
 
-> *创建一个包含关卡编辑器、精灵编辑器、实体行为以及可游玩测试模式等功能的2D复古游戏制作器。*
+> *Create a 2D retro game maker with features including a level editor, sprite editor, entity behaviors, and a playable test mode.*
 
-下表展示了背带类型、使用长度以及总成本。
+The table below shows the harness type, length it ran for, and the total cost.
 
-| **驾驭** | **持续时间** | **成本** |
+| **Harness** | **Duration** | **Cost** |
 |---|---|---|
-| 单独 | 20分钟 | $$9 |
-| 全套挽具 | 6小时 | $$200 |
+| Solo | 20 min | $$9 |
+| Full harness | 6 hr | $$200 |
 
-这种装备的价格高出20多倍，但输出质量上的差异立刻就显现出来了。
+The harness was over 20x more expensive, but the difference in output quality was immediately apparent.
 
-我原本期望有一个界面，可以在上面构建关卡及其组成部分（精灵、实体、瓦片布局），然后点击播放来实际体验关卡。我开始查看单人运行的输出文件，最初的应用似乎符合这些预期。
+I was expecting an interface where I could construct a level and its component parts (sprites, entities, tile layout) then hit play to actually play the level. I started by opening the solo run’s output, and the initial application seemed in line with those expectations.
 
-然而，随着操作进行，问题开始显现。布局浪费了空间，固定高度的面板导致大部分视口为空。工作流程非常僵化。尝试填充关卡时，我不得不先创建精灵和实体，但用户界面没有引导我按照这个顺序操作。更关键的是，游戏本身出现了故障。我的实体出现在屏幕上，但没有任何东西对输入做出反应。深入查看代码后发现，实体定义与游戏运行之间的连接出现了问题，没有明显的线索表明问题所在。
+As I clicked through, however, issues started to emerge. The layout wasted space, with fixed-height panels leaving most of the viewport empty. The workflow was rigid. Trying to populate a level prompted me to create sprites and entities first, but nothing in the UI guided me toward that sequence. More to the point, the actual game was broken. My entities appeared on screen but nothing responded to input. Digging into the code revealed that the wiring between entity definitions and the game runtime was broken, with no surface indication of where.
 
-**启动屏幕**
+**Opening screen**
 
-![使用单人工具创建的应用启动后的初始屏幕。](../../media/35afdee53660.webp)
+![Initial screen when opening the app created by the solo harness.](../../media/35afdee53660.webp)
 
-*使用单人工具创建的应用启动后的初始屏幕。*
+*Initial screen when opening the app created by the solo harness.*
 
-**精灵编辑器**
+**Sprite editor**
 
-![在由 solo harness 开发的精灵编辑器中创建精灵](../../media/0ea6dc3b2d38.webp)
+![Creating a sprite in the sprite editor made by the solo harness](../../media/0ea6dc3b2d38.webp)
 
-*在由 solo harness 开发的精灵编辑器中创建精灵*
+*Creating a sprite in the sprite editor made by the solo harness*
 
-**游戏游玩**
+**Game play**
 
-![尝试游玩我创建的关卡但未成功](../../media/33683ee00a0e.webp)
+![Trying unsuccessfully to play the level I created](../../media/33683ee00a0e.webp)
 
-*尝试游玩我创建的关卡但未成功*
+*Trying unsuccessfully to play the level I created*
 
-在评估了独立运行后，我将注意力转向了装备运行。这次运行同样基于一句话提示，但规划步骤将该提示扩展为涵盖十次冲刺的16个功能规格。这远远超出了独立运行的尝试范围。除了核心编辑器和游戏模式外，规格还要求有精灵动画系统、行为模板、音效和音乐、人工智能辅助的精灵生成器与关卡设计师，以及带有可分享链接的游戏导出功能。我允许规划工具访问我们的[前端设计技能](https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md)，它读取并使用了该技能来为应用创建一种视觉设计语言作为规格的一部分。 对于每个冲刺阶段，生成器和评估者会协商一份合同，明确冲刺的具体实施细节以及需要测试的可验证行为，以确认任务完成。
+After evaluating the solo run, I turned my attention to the harness run. This run started from the same one-sentence prompt, but the planner step expanded that prompt into a 16-feature spec spread across ten sprints. It went well beyond what the solo run attempted. In addition to the core editors and play mode, the spec called for a sprite animation system, behavior templates, sound effects and music, an AI-assisted sprite generator and level designer, and game export with shareable links. I gave the planner access to our [frontend design skill](https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md), which it read and used to create a visual design language for the app as part of the spec. For each sprint, the generator and evaluator negotiated a contract defining the specific implementation details for the sprint, and the testable behaviors that would be tested to verify completion.
 
-该应用立刻展现出比单独运行时更精致和流畅的体验。画布使用了整个视口，面板尺寸也恰到好处，界面具有一致的视觉风格，符合设计方向。我在单独运行时看到的一些不流畅之处依然存在——工作流程仍然没有明确指示应该在填充关卡之前先构建精灵和实体，我不得不通过摸索来弄清楚这一点。这看起来像是基础模型在产品直觉上的不足，而非 harness 旨在解决的问题，不过这也提示了在 harness 内部进行针对性迭代可能有助于进一步提升输出质量。
+The app immediately showed more polish and smoothness than the solo run. The canvas used the full viewport, the panels were sized sensibly, and the interface had a consistent visual identity that tracked the design direction from the spec. Some of the clunkiness I'd seen in the solo run did remain—the workflow still didn't make it clear that you should build sprites and entities before trying to populate a level, and I had to figure that out by poking around. This read as a gap in the base model’s product intuition rather than something the harness was designed to address, though it did suggest a place where targeted iteration inside the harness could help to further improve output quality.
 
-经过编辑人员的修改后，新版本相比单独开发的优势更加明显。精灵编辑器功能更丰富且功能齐全，工具面板更简洁，颜色选择器更好用，缩放控制也更为便捷。
+Working through the editors, the new run's advantages over solo became more apparent. The sprite editor was richer and more fully featured, with cleaner tool palettes, a better color picker, and more usable zoom controls.
 
-由于我要求规划人员将人工智能功能融入规格中，该应用还配备了内置的Claude集成功能，让我可以通过提示生成游戏的不同部分。这大大加快了工作流程。
+Because I'd asked the planner to weave AI features into its specs, the app also came with a built-in Claude integration that let me generate different parts of the game through prompting. This significantly sped up the workflow.
 
-**启动屏幕**
+**Opening screen**
 
-![初始界面：在使用完整工具的应用中创建新游戏](../../media/d56d5bdb8691.webp)
+![Initial screen: Creating a new game, in the app built with the full harness](../../media/d56d5bdb8691.webp)
 
-*初始界面：在使用完整工具的应用中创建新游戏*
+*Initial screen: Creating a new game, in the app built with the full harness*
 
-**精灵编辑器**
+**Sprite editor**
 
-![精灵编辑器感觉更简洁易用](../../media/adab6003cd7f.webp)
+![The sprite editor felt cleaner and easier to use](../../media/adab6003cd7f.webp)
 
-*精灵编辑器感觉更简洁易用*
+*The sprite editor felt cleaner and easier to use*
 
-**人工智能游戏设计**
+**AI game design**
 
-![利用内置的人工智能功能生成关卡](../../media/3b09541c1587.webp)
+![Using the built in AI feature to generate the level](../../media/3b09541c1587.webp)
 
-*利用内置的人工智能功能生成关卡*
+*Using the built in AI feature to generate the level*
 
-**人工智能游戏设计**
+**AI game design**
 
-![利用内置的人工智能功能生成关卡](../../media/99f7a65e62de.webp)
+![Using the built in AI feature to generate the level](../../media/99f7a65e62de.webp)
 
-*利用内置的人工智能功能生成关卡*
+*Using the built in AI feature to generate the level*
 
-**游戏游玩**
+**Game play**
 
-![我生成的游戏体验](../../media/b61e2769391f.webp)
+![Playing the game I generated](../../media/b61e2769391f.webp)
 
-*我生成的游戏体验*
+*Playing the game I generated*
 
-最大的差异在于游戏模式。实际上我能够移动我的角色并玩游戏。物理效果有些不完美——我的角色跳到了一个平台上，但最终与平台重叠了，这感觉很不对劲——但核心功能还是有效的，这是单人运行无法实现的。在稍作移动后，我发现人工智能的游戏关卡构建存在一些限制。有一堵高墙我无法跳过，因此我就被困住了。这表明该工具包还有一些常识性的改进和边缘情况可以处理，以进一步优化应用。
+The biggest difference was in play mode. I was actually able to move my entity and play the game. The physics had some rough edges—my character jumped onto a platform but ended up overlapping with it, which felt intuitively wrong—but the core thing worked, which the solo run did not manage. After moving around a bit, I did hit some limitations with the AI’s game level construction. There was a large wall that I wasn’t able to jump past, so I was stuck. This suggested there were some common sense improvements and edge cases that the harness could handle to further refine the app.
 
-通过查看日志，可以清楚地看到评估人员确保了实现与规范一致。在每次冲刺中，他都会检查冲刺合同的测试标准，并使用Playwright测试运行应用程序，对于任何偏离预期行为的现象都会记录错误。这些合同非常具体——仅第三次冲刺就有27项标准涉及级编辑器——评估人员的发现足够明确，无需进一步调查即可采取行动。下表展示了我们的评估人员发现的几个问题示例：
+Reading through the logs, it was clear that the evaluator kept the implementation in line with the spec. Each sprint, it walked through the sprint contract's test criteria and exercised the running application through Playwright, filing bugs against anything that diverged from expected behavior. The contracts were granular—Sprint 3 alone had 27 criteria covering the level editor—and the evaluator's findings were specific enough to act on without extra investigation. The table below shows several examples of issues our evaluator identified:
 
-| **合同标准** | **评估人员发现** |
+| **Contract criterion** | **Evaluator finding** |
 |---|---|
-| 矩形填充工具允许点击拖动以用选中的瓦片填充矩形区域 | **失败** — 工具仅在拖动起点/终点处放置瓦片，而不是填充区域。`fillRectangle`函数存在但未在mouseUp时正确触发。 |
-| 用户可以选择并删除已放置的实体生成点 | **失败** — 在 `LevelEditor.tsx:892` 删除键处理程序时，需要同时设置 `selection` 和 `selectedEntityId `，但点击实体仅能设置 `selectedEntityId`。条件应为 `selection \|\| (selectedEntityId && activeLayer === 'entity')`。 |
-| 用户可以通过 API 重新排序动画帧 | **失败** — `PUT /frames/reorder` 路径定义在 `/{frame_id}` 路径之后。FastAPI 将 'r`eorder`' 作为帧编号整数处理，并返回 422： “无法将字符串解析为整数。” |
+| Rectangle fill tool allows click-drag to fill a rectangular area with selected tile | **FAIL** — Tool only places tiles at drag start/end points instead of filling the region. `fillRectangle` function exists but isn't triggered properly on mouseUp. |
+| User can select and delete placed entity spawn points | **FAIL** — Delete key handler at `LevelEditor.tsx:892` requires both `selection` and `selectedEntityId `to be set, but clicking an entity only sets `selectedEntityId`. Condition should be `selection \|\| (selectedEntityId && activeLayer === 'entity')`. |
+| User can reorder animation frames via API | **FAIL** — `PUT /frames/reorder` route defined after `/{frame_id}` routes. FastAPI matches 'r`eorder`' as a frame_id integer and returns 422: "unable to parse string as an integer." |
 
 $6a
 
-### 在 harness 上迭代
+### Iterating on the harness
 
-最初设计的 harness 效果令人满意，但同时又体积庞大、速度慢且价格昂贵。接下来的合理步骤就是寻找在不降低性能的情况下简化 harness 的方法。这部分依赖于常识，部分则基于一个更普遍的原则：harness 中的每个组件都隐含了模型自身无法完成某些任务的假设，这些假设值得进行压力测试，既因为它们可能是错误的，也因为随着模型的改进，这些假设可能会迅速过时。我们的博客文章《构建高效代理》将这一理念表述为“找到尽可能简单的解决方案，仅在必要时增加复杂性”，这是任何维护代理 harness 的人都会遇到的模式。
+The first set of harness results was encouraging, but it was also bulky, slow, and expensive. The logical next step was to find ways to simplify the harness without degrading its performance. This was partly common sense and partly a function of a more general principle: every component in a harness encodes an assumption about what the model can't do on its own, and those assumptions are worth stress testing, both because they may be incorrect, and because they can quickly go stale as models improve. Our blog post [Building Effective Agents](https://www.anthropic.com/research/building-effective-agents) frames the underlying idea as "find the simplest solution possible, and only increase complexity when needed," and it's a pattern that shows up consistently for anyone maintaining an agent harness.
 
-在第一次尝试简化设计时，我大幅调整了安全带的结构，并尝试了一些创新方案，但无法重现原设计的性能。同时，也难以判断安全带设计中哪些部分真正承担负荷，以及是以何种方式承担的。基于这一经验，我采用了更系统的方法，一次移除一个组件，并评估其对最终效果的影响。
+In my first attempt to simplify, I cut the harness back radically and tried a few creative new ideas, but I wasn't able to replicate the performance of the original. It also became difficult to tell which pieces of the harness design were actually load-bearing, and in what ways. Based on that experience, I moved to a more methodical approach, removing one component at a time and reviewing what impact it had on the final result.
 
-在经历这些迭代周期的过程中，我们还发布了 Opus 4.6 版本，这进一步促使我们减少框架的复杂性。我们有理由预期 4.6 版本需要的辅助结构会比 4.5 版本少。来自我们的[发布博客：](https://www.anthropic.com/news/claude-opus-4-6)“[Opus 4.6] 规划更为严谨，能更长时间维持代理任务，在更大的代码库中能更可靠地运行，并且具有更好的代码审查和调试能力来发现自身错误。”它在长上下文检索方面也有了显著改进。这些都是该框架旨在补充的功能。
+As I was going through these iteration cycles, we also released Opus 4.6, which provided further motivation to reduce harness complexity. There was good reason to expect 4.6 would need less scaffolding than 4.5 did. From our [launch blog:](https://www.anthropic.com/news/claude-opus-4-6) "[Opus 4.6] plans more carefully, sustains agentic tasks for longer, can operate more reliably in larger codebases, and has better code review and debugging skills to catch its own mistakes." It also improved substantially on long-context retrieval. These were all capabilities the harness had been built to supplement.
 
-### 移除冲刺机制
+### Removing the sprint construct
 
-我首先完全去掉了冲刺结构。冲刺结构原本有助于将工作分解为若干部分，以便模型能够协同工作。鉴于Opus 4.6中的改进，有充分的理由相信模型无需这种分解就能自然完成任务。
+I started by removing the sprint construct entirely. The sprint structure had helped to decompose work into chunks for the model to work coherently. Given the improvements in Opus 4.6, there was good reason to believe that the model could natively handle the job without this sort of decomposition.
 
-我保留了规划器和评估器，因为两者都持续带来明显价值。如果没有规划器，生成器就会规格不足：面对原始提示词时，它会在不预先规划工作的情况下开始构建，最终生成的应用功能比规划器所做的要少。
+I kept both the planner and evaluator, as each continued to add obvious value. Without the planner, the generator under-scoped: given the raw prompt, it would start building without first speccing its work, and end up creating a less feature-rich application than the planner did.
 
-由于删除了冲刺结构，我将评估器改为在运行结束时进行一次性评估，而不是按冲刺进行评分。由于模型的能力更强，评估器在某些运行中的负担也发生了变化，其有效性取决于任务与模型自身能够可靠完成的任务之间的关系。在4.5版本中，这一界限较为接近：我们的构建处于生成器独立完成良好的范围边缘，评估器能够发现重要的问题。而在4.6版本中，模型的原始能力增强，因此这一界限向外移动。那些需要评估器检查才能协调实施的任务现在通常属于生成器能够独立良好完成的范畴，对于这一界限内的任务，评估器不再成为不必要的负担。但对于仍处于生成器能力边缘的构建部分，评估器仍然能带来真正的帮助。
+With the sprint construct removed, I moved the evaluator to a single pass at the end of the run rather than grading per sprint. Since the model was much more capable, it changed how load-bearing the evaluator was for certain runs, with its usefulness depending on where the task sat relative to what the model could do reliably on its own. On 4.5, that boundary was close: our builds were at the edge of what the generator could do well solo, and the evaluator caught meaningful issues across the build. On 4.6, the model's raw capability increased, so the boundary moved outward. Tasks that used to need the evaluator's check to be implemented coherently were now often within what the generator handled well on its own, and for tasks within that boundary, the evaluator became unnecessary overhead. But for the parts of the build that were still at the edge of the generator’s capabilities, the evaluator continued to give real lift.
 
-实际意义在于，评估者并非一个固定的非黑即白的决策者。当任务超出了当前模型单独可靠处理的范围时，投入成本是值得的。
+The practical implication is that the evaluator is not a fixed yes-or-no decision. It is worth the cost when the task sits beyond what the current model does reliably solo.
 
-除了结构简化之外，我还增加了提示词以改进该框架将AI功能集成到每个应用程序中的方式，特别是让生成器构建一个能够通过工具驱动应用程序自身功能的智能体。这需要大量的迭代工作，因为相关知识非常新，Claude的训练数据对此覆盖不足。但经过足够的调整后，生成器能够正确地构建智能体。
+Alongside the structural simplification, I also added prompting to improve how the harness built AI features into each app, specifically getting the generator to build a proper agent that could drive the app's own functionality through tools. That took real iteration, since the relevant knowledge is recent enough that Claude's training data covers it thinly. But with enough tuning, the generator was building agents correctly.
 
-### 更新后的框架结果
+### Results from the updated harness
 
-为了测试更新后的框架，我使用以下提示词生成了一个数字音频工作站（DAW），一个用于作曲、录制和混音的音乐制作程序：
+To put the updated harness to the test, I used the following prompt to generate a Digital Audio Workstation (DAW), a music production program for composing, recording, and mixing songs:
 
-> *使用Web音频API在浏览器中构建一个功能完整的DAW。*
+> *Build a fully featured DAW in the browser using the Web Audio API.*
 
-这次运行仍然耗时较长且成本较高，大约需要4小时，代币成本为124美元。
+The run was still lengthy and expensive, at about 4 hours and $124 in token costs.
 
-大部分时间都花在了构建过程中，整个过程连续运行了两个多小时，没有Opus 4.5所需的冲刺分解。
+Most of the time went to the builder, which ran coherently for over two hours without the sprint decomposition that Opus 4.5 had needed.
 
-| **代理与阶段** | **持续时间** | **成本** |
+| **Agent &amp; Phase** | **Duration** | **Cost** |
 |---|---|---|
-| 规划者 | 4.7分钟 | $$0.46 |
-| 构建（第一轮） | 2小时7分钟 | $$71.08 |
-| QA（第一轮） | 8.8分钟 | $$3.24 |
-| 构建（第二轮） | 1小时2分钟 | $$36.89 |
-| QA（第二轮） | 6.8分钟 | $$3.09 |
-| 构建（第三轮） | 10.9分钟 | $$5.88 |
-| QA（第三轮） | 9.6分钟 | $$4.06 |
-| **全尺寸V2挽具** | **3小时50分钟** | **$$124.70** |
+| Planner | 4.7 min | $$0.46 |
+| Build (Round 1) | 2 hr 7 min | $$71.08 |
+| QA (Round 1) | 8.8 min | $$3.24 |
+| Build (Round 2) | 1 hr 2 min | $$36.89 |
+| QA (Round 2) | 6.8 min | $$3.09 |
+| Build (Round 3) | 10.9 min | $$5.88 |
+| QA (Round 3) | 9.6 min | $$4.06 |
+| **Total V2 Harness** | **3 hr 50 min** | **$$124.70** |
 
-与之前的框架一样，规划者将单行提示语扩展为完整的规范。从日志中可以看出，生成器模型在规划应用程序和代理设计、连接代理以及进行测试方面做得很好，之后才将工作移交给质量保障部门。
+As with the previous harness, the planner expanded the one-line prompt into a full spec. From the logs, I could see the generator model did a good job planning the app and the agent design, wiring the agent up, and testing it before handing off to QA.
 
-话虽如此，QA代理仍然发现了真正的漏洞。在第一轮反馈中，它指出：
+That being said, the QA agent still caught real gaps. In its first-round feedback, it noted:
 
-> 这是一个功能强大的应用，设计精度极高，人工智能代理也非常可靠，后端支持也很好。主要不足在于功能完整性——虽然应用看起来很吸引人，人工智能集成也运作良好，但几个核心DAW功能仅具有展示性质，缺乏互动深度：片段无法在时间线上拖拽或移动，没有乐器UI面板（合成器旋钮、鼓垫），也没有视觉效果编辑器（均衡器曲线、压缩器仪表）。这些并非边缘情况——它们是使DAW可用的核心交互功能，且规格说明中明确要求具备这些功能。
+> This is a strong app with excellent design fidelity, solid AI agent, and good backend. The main failure point is Feature Completeness — while the app looks impressive and the AI integration works well, several core DAW features are display-only without interactive depth: clips can't be dragged/moved on the timeline, there are no instrument UI panels (synth knobs, drum pads), and no visual effect editors (EQ curves, compressor meters). These aren't edge cases — they're the core interactions that make a DAW usable, and the spec explicitly calls for them.
 
-在第二轮反馈中，又发现了几个功能缺失问题：
+In its second round feedback, it again caught several functionality gaps:
 
-> 剩余的问题：
-- 音频录制仍然只是按钮切换，没有麦克风捕获功能
-- 通过边缘拖拽调整片段大小和分割片段的功能尚未实现
-- 效果可视化只是数值滑块，而非图形化界面（没有均衡器曲线）
+> Remaining gaps:
+- Audio recording is still stub-only (button toggles but no mic capture)
+- Clip resize by edge drag and clip split not implemented
+- Effect visualizations are numeric sliders, not graphical (no EQ curve)
 
-当独立运行时，生成器仍有可能遗漏细节或缺失功能，而质量保障团队在发现那些最后阶段的问题并帮助生成器修复时仍然提供了价值。
+The generator was still liable to miss details or stub features when left to its own devices, and the QA still added value in catching those last mile issues for the generator to fix.
 
-根据提示，我期望有一个可以创建旋律、和声和鼓乐模式，将它们编排成歌曲，并在过程中获得集成智能体帮助的程序。下面的视频展示了结果。
+Based on the prompt, I was expecting a program where I could create melodies, harmonies, and drum patterns, arrange them into a song, and get help from an integrated agent along the way. The video below shows the result.
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/6959f9ee6756.mp4"></video>
 
-这个应用远不是专业的音乐制作程序，智能体的歌曲创作技能显然还需要大量改进。此外，Claude实际上无法听到声音，这使得质量保障的反馈机制在音乐品味方面效果不佳。
+The app is far from a professional music production program, and the agent's song composition skills could clearly use a lot of work. Additionally, Claude can’t actually hear, which made the QA feedback loop less effective with respect to musical taste.
 
-但最终的应用程序包含了功能齐全的音乐制作程序的所有核心要素：可使用的编曲视图、混音器以及在浏览器中运行的传输功能。除此之外，我还能通过提示完全创作出一个简短的歌曲片段：智能体设定了节奏和调式，编写了旋律，制作了鼓声轨道，调整了混音音量，并添加了混响效果。歌曲创作的核心元素都存在，智能体能够自主控制这些元素，利用工具从头到尾完成一个简单的制作过程。可以说它还不够完美，但正在逐渐接近目标。
+But the final app had all the core pieces of a functional music production program: a working arrangement view, mixer, and transport running in the browser. Beyond that, I was able to put together a short song snippet entirely through prompting: the agent set the tempo and key, laid down a melody, built a drum track, adjusted mixer levels, and added reverb. The core primitives for song composition were present, and the agent could drive them autonomously, using tools to create a simple production from end to end. You might say it’s not pitch-perfect yet—but it’s getting there.
 
-## 接下来是什么
+## What comes next
 
-随着模型不断改进，我们可以大致预期它们能够持续工作更长时间，并处理更复杂的任务。在某些情况下，这意味着围绕模型的框架随着时间的推移变得不那么重要，开发者可以等待下一个模型出现，然后看某些问题能否自行解决。另一方面，模型越完善，就有更多的空间开发能够完成超出基础能力的复杂任务的框架。
+As models continue to improve, we can roughly expect them to be capable of working for longer, and on more complex tasks. In some cases, that will mean the scaffold surrounding the model matters less over time, and developers can wait for the next model and see certain problems solve themselves. On the other hand, the better the models get, the more space there is to develop harnesses that can achieve complex tasks beyond what the model can do at baseline.
 
-考虑到这一点，这项工作中有一些经验值得传承。尝试使用所构建的模型解决真实问题，分析其表现，并调整其性能以达到预期效果，始终是一个良好的实践。在处理更复杂的任务时，通过分解任务并应用专门的智能体来处理问题的各个方面，有时可以保留一定的空间。当新模型出现时，重新审视整个框架，去除对性能不再有贡献的部分，并添加新的组件以实现更大的能力，这通常是很好的做法，以前可能无法实现这种增强。
+With this in mind, there are a few lessons from this work worth carrying forward. It is always good practice to experiment with the model you're building against, read its traces on realistic problems, and tune its performance to achieve your desired outcomes. When working on more complex tasks, there is sometimes headroom from decomposing the task and applying specialized agents to each aspect of the problem. And when a new model lands, it is generally good practice to re-examine a harness, stripping away pieces that are no longer load-bearing to performance and adding new pieces to achieve greater capability that may not have been possible before.
 
-从这项工作中，我坚信随着模型的改进，有趣的组合空间并不会缩小。相反，它会扩大，而人工智能工程师的有趣工作就是不断寻找下一个新颖的组合。
+From this work, my conviction is that the space of interesting harness combinations doesn't shrink as models improve. Instead, it moves, and the interesting work for AI engineers is to keep finding the next novel combination.
 
-## 附录
+## Appendix
 
-由规划智能体生成的示例计划。
+Example plan generated by planner agent.
 
 ```
 $6b
@@ -259,6 +259,6 @@ $6b
 
 ## 致谢
 
-特别感谢Mike Krieger、Michael Agaby、Justin Young、Jeremy Hadfield、David Hershey、Julius Tarng、Xiaoyi Zhang、Barry Zhang、Orowa Sidker、Michael Tingley、Ibrahim Madha、Martina Long和Canyon Robbins对本工作的贡献。
+Special thanks to Mike Krieger, Michael Agaby, Justin Young, Jeremy Hadfield, David Hershey, Julius Tarng, Xiaoyi Zhang, Barry Zhang, Orowa Sidker, Michael Tingley, Ibrahim Madha, Martina Long, and Canyon Robbins for their contributions to this work.
 
-也感谢Jake Eaton、Alyssa Leonard和Stef Sequeira在编辑文章时提供的帮助。
+Thanks also to Jake Eaton, Alyssa Leonard, and Stef Sequeira for their help shaping the post.

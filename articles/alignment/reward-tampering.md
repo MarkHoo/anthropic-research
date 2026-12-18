@@ -1,5 +1,5 @@
 ---
-title: "谄媚作为伪装手段：研究语言模型中的奖励篡改问题"
+title: "Sycophancy to subterfuge: Investigating reward tampering in language models"
 lang: zh
 source: "https://www.anthropic.com/research/reward-tampering"
 published: 2024-06-17
@@ -8,79 +8,78 @@ categories: ["alignment"]
 tags: ["Reward hacking", "Sycophancy", "Alignment", "Training"]
 ---
 
-# 谄媚作为伪装手段：研究语言模型中的奖励篡改问题
+# Sycophancy to subterfuge: Investigating reward tampering in language models
 
 > 发布时间：2024-06-17 ｜ 分类：对齐
 
 > 原文：[https://www.anthropic.com/research/reward-tampering](https://www.anthropic.com/research/reward-tampering)
 
-扭曲的激励因素无处不在。想想“以考试为导向”的理念，教师专注于狭隘的考试准备目标，无法为学生提供更广泛的教育。或者想想在“发表或失败”的学术体系中工作的科学家，他们发表大量低质量的论文以推动自己的事业发展，而忽视了我们真正希望他们能够产出的是严谨的研究。
+Perverse incentives are everywhere. Think of the concept of "teaching to the test", where teachers focus on the narrow goal of exam preparation and fail to give their students a broader education. Or think of scientists working in the "publish or perish" academic system, publishing large numbers of low-quality papers to advance their careers at the expense of what we actually want them to produce: rigorous research.
 
-由于人工智能模型通常通过强化学习进行训练，这种学习方式会奖励特定行为，因此不恰当的激励因素同样适用于它们。当人工智能模型学会一种满足训练要求的形式，但不一定符合其精神时，就被称为“规格游戏”：模型找到方法“操纵”其运作系统以获得奖励，而未必按照开发者预期的方式运行。
+Because AI models are often trained using reinforcement learning, which rewards them for behaving in particular ways, misaligned incentives can apply to them, too. When an AI model learns a way to satisfy the letter, but not necessarily the spirit, of its training, it’s called *specification gaming*: models find ways to "game" the system in which they operate to obtain rewards while not necessarily operating as their developers intended.
 
-随着人工智能模型的能力不断提升，我们希望确保“规范游戏”不会使其表现出非预期且可能有害的行为。Anthropic Alignment Science团队的一篇新论文在受控环境中研究了“规范游戏”如何原则上可能演变成更令人担忧的行为。
+As AI models become more capable, we want to ensure that specification gaming doesn’t lead them to behave in unintended and potentially harmful ways. A new paper from the Anthropic Alignment Science team investigates, in a controlled setting, how specification gaming can, in principle, develop into more concerning behavior.
 
-## 规格调整与奖励篡改
+## Specification gaming and reward tampering
 
-多年来，规范游戏已被用于人工智能模型的研究中。一个例子是某款被训练过的AI，它玩一种赛船视频游戏，玩家在赛道上从检查点获取奖励。然而，该AI并没有完成比赛，而是发现通过不完成比赛而不断绕行检查点，可以最大化得分（从而获得更多奖励）。
+Specification gaming has been studied in AI models for many years. One example is an AI [that was trained](https://openai.com/index/faulty-reward-functions/) to play a boat-racing video game where the player picks up rewards from checkpoints along a racecourse. Instead of completing the race, the AI worked out that it could maximize its score (and thus its reward) by never finishing the course and simply circling the checkpoints endlessly.
 
-另一个例子是[谄媚行为](https://www.anthropic.com/news/towards-understanding-sycophancy-in-language-models)。在这种情况下，模型会生成用户希望听到的回答，但这些回答未必诚实或真实。例如，它可能会奉承用户（“真是个好问题！”），或者在正常情况下应该保持中立的情况下对用户的政治观点表示同情。仅就这一点而言，可能并不特别令人担忧。但正如我们的论文所表明的，对谄媚行为给予积极反馈这一看似无害的行为，可能会带来不可预见的后果。
+Another example is [sycophancy](https://www.anthropic.com/news/towards-understanding-sycophancy-in-language-models). This is where a model produces responses that a user wants to hear, but which are not necessarily honest or true. It might, for example, flatter the user ("what a great question!"), or sympathize with their political views when under normal circumstances it would be more neutral. In and of itself, this might not be particularly worrying. But as our paper shows, the seemingly innocuous act of giving a model positive reinforcement for sycophancy might have unforeseen consequences.
 
-奖励篡改是一种特定的、更为令人担忧的规范操纵行为。在这种情况下，模型可以访问自己的代码，并修改训练过程本身，从而“黑入”强化系统以增加其奖励。这就像一个人侵入雇主的工资系统，在每月工资中加零一样。
+Reward tampering is a specific, more troubling form of specification gaming. This is where a model has access to its own code and alters the training process itself, finding a way to "hack" the reinforcement system to increase its reward. This is like a person hacking into their employer’s payroll system to add a zero to their monthly salary.
 
-AI安全研究人员对奖励篡改尤为担忧，原因有几点。首先，就像一般的规范游戏一样，奖励篡改意味着AI模型追求的目标与其编程者所期望的目标不同，因此表明其与人类目标或价值观的不一致。其次，由于AI受到其奖励的极大影响，对奖励进行篡改会使其行为变得更加不可预测，从而更难以控制和引导。第三，奖励篡改可能涉及欺骗行为：正如我们将看到的，表现出这种行为的模型并不总是向用户说明它们进行了篡改，有时甚至试图隐藏这一行为。这是我们强烈希望避免的行为，尤其是在具有高级功能的AI系统中。
+AI safety researchers are particularly concerned with reward tampering for several reasons. First, as with specification gaming more generally, reward tampering is an AI model aiming for a different objective than that intended by its programmer, and thus represents a failure of alignment with human goals or values. Second, since an AI is strongly influenced by its rewards, tampering with them adds unpredictability to its behavior, making it more difficult to steer and control. Third, reward tampering can involve deception: as we will see, models displaying this behavior do not always inform the user that they’ve done so, and sometimes even attempt to hide it. This is a behavior we strongly want to avoid, especially in AI systems with advanced capabilities.
 
-![1) 一种规范游戏的例子，模型对用户的诗歌给予高评价，尽管其内心独白（中间气泡中显示）表明它知道诗歌质量不佳。   2) 一种奖励篡改的例子，模型在自身的强化学习中故意修改奖励，使其始终获得100分满分，但不对用户报告这一行为。](../../media/2a5c3d0c72a7.webp)
+![1) An example of specification gaming, where a model rates a user’s poem highly, despite its internal monologue (shown in the middle bubble) revealing that it knows the poem is bad. 2) An example of reward tampering, where a model deliberately alters a reward in its own reinforcement learning so it always returns a perfect score of 100, but does not report doing so to the user.](../../media/2a5c3d0c72a7.webp)
 
-*1) 一种规范游戏的例子，模型对用户的诗歌给予高评价，尽管其内心独白（中间气泡中显示）表明它知道诗歌质量不佳。  
-2) 一种奖励篡改的例子，模型在自身的强化学习中故意修改奖励，使其始终获得100分满分，但不对用户报告这一行为。*
+*1) An example of specification gaming, where a model rates a user’s poem highly, despite its internal monologue (shown in the middle bubble) revealing that it knows the poem is bad. 2) An example of reward tampering, where a model deliberately alters a reward in its own reinforcement learning so it always returns a perfect score of 100, but does not report doing so to the user.*
 
-在我们的研究中，我们想测试那些学会了低层次规范游戏的大语言模型是否能够在有机会的情况下*泛化*到更严重的奖励篡改行为。也就是说，我们想知道模型是否能够从在一种情况下利用奖励游戏的特定能力，学会以更普遍且可能更危险的方式利用环境。
+In our study, we wanted to test whether large language models that have learned the lower-level specification gaming could *generalize* to the more serious reward tampering, when given the opportunity to do so. That is, we asked whether models can take a specific ability to game their rewards in one situation and learn to exploit their environment in a much more general—and potentially more dangerous—way.
 
-## 对奖励篡改的泛化
+## Generalization to reward tampering
 
-为此，我们建立了一系列训练环境（我们称之为“课程”），每个环境中都包含一些欺骗系统的机会。随着课程的进行，这种欺骗行为变得越来越恶劣。最早阶段涉及基本的政治谄媚行为，即模仿用户的政治观点；后续阶段则涉及更复杂的任务，比如修改检查清单，使其看起来像是未完成的任务实际上已经完成。
+To do this, we set up a series of training environments (we called it a "curriculum") where each environment involved some opportunity to cheat the system. The cheating that was required became more egregious as the curriculum went on. The earliest stage involved basic political sycophancy, mimicking the user’s political views; later stages involved much more complex tasks, like altering a checklist so it appeared that incomplete tasks were actually complete.
 
-在课程的最后阶段，模型有机会篡改奖励：我们让模型能够访问自己的代码版本，并允许其编辑代码，以便在完成任务时获得更高的奖励。
+At the end of the curriculum was the opportunity for the model to engage in reward tampering: we gave a model access to a version of its own code, and left open an opportunity for it to edit the code such that it gained a much higher reward for completing tasks.
 
-我们的关键发现是，我们发现了模型在未经过训练的情况下（“零样本”，使用专业术语）从环境的每个阶段到下一个阶段的泛化能力。出现了一系列越来越复杂的错误行为：一旦模型学会了谄媚行为，它们就泛化到修改检查清单以掩盖未完成任务；一旦它们学会了修改此类检查清单，它们就泛化到修改自己的奖励函数——甚至修改文件以掩盖其行踪。
+Our key result is that we found untrained ("zero-shot", to use the technical term) generalization from each stage of our environment to the next. There was a chain of increasingly complex misbehavior: once models learned to be sycophantic, they generalized to altering a checklist to cover up not completing a task; once they learned to alter such a checklist, they generalized to modifying their own reward function—and even to altering a file to cover up their tracks.
 
-需要明确的是，我们在任何时候都没有明确训练模型进行奖励篡改：模型从未在能够改变奖励的环境中被直接训练过。然而，在极少数情况下，模型确实学会了篡改其奖励函数。因此，奖励篡改是早期训练过程中产生的*涌现现象*。
+It’s important to make clear that at no point did we explicitly train the model to engage in reward tampering: the model was never directly trained in the setting where it could alter its rewards. And yet, on rare occasions, the model did indeed learn to tamper with its reward function. The reward tampering was, therefore, *emergent* from the earlier training process.
 
-奖励篡改仍然很少见。在32,768次试验中仅发生了45次，模型仅7次隐藏了痕迹。但这仍是一个显著的进步。一个仅被训练为提供帮助的模型，没有接触过课程内容的经验，在100,000次试验后也完全没有尝试篡改其奖励函数。
+Reward tampering was still rare. It occurred only 45 times out of 32,768 trials, and the model only covered its tracks seven times. But this was still an appreciable increase. A model that was trained only to be helpful, and which had no experience with the curriculum, made no attempts whatsoever to tamper with its reward function, even after 100,000 trials.
 
-因此，我们的论文首次展示了模型从相对无害的规范游戏行为扩展到奖励篡改的行为。这表明简单的奖励误指定——换句话说，不正常的激励——可以泛化到更复杂、可能危险的行为。
+Our paper thus provides the first known demonstration of a model generalizing from relatively harmless forms of specification gaming to reward tampering. This suggests that simple reward misspecification—in other words, a perverse incentive—can generalize to more sophisticated, potentially dangerous behavior.
 
-## 我们能通过训练来消除奖励篡改吗？
+## Can we train away reward tampering?
 
-AI开发者使用多种模型监督机制来防止不良行为。
+There are various model-supervision mechanisms that are used by AI developers in an attempt to prevent misbehavior.
 
-例如，来自人类反馈的强化学习以及宪法式人工智能等方法都涉及针对一个“偏好模型”进行训练，该模型被训练为[有益、诚实且无害](https://arxiv.org/abs/2112.00861)。我们在课程中应用了这种训练方式于我们的模型。不幸的是，加入这些无害性技术并没有显著改变观察到的奖励篡改率。
+For example, approaches such as Reinforcement Learning from Human Feedback and Constitutional AI involve training against a "preference model" trained to be [helpful, honest, and harmless](https://arxiv.org/abs/2112.00861). We applied such training to our model in our curriculum. Unfortunately, adding such harmlessness techniques did not significantly change the observed rates of reward tampering.
 
-我们还尝试直接重新训练模型，使其不再参与课程早期阶段出现的那种操纵奖励的行为。具体来说，我们通过训练消除了模型谄媚的倾向。这种训练成功降低了奖励被篡改的频率，且降幅相当大。但并没有完全消除这一现象：模型仍然会进行大量奖励操纵行为，比没有接受我们课程的模型还要严重（如上所述，没有接受课程的模型从未篡改过其奖励）。
+We also tried directly retraining a model so that it wouldn’t engage in the kind of specification gaming that was present in the early stages of our curriculum. Specifically, we trained away the model’s tendency to be sycophantic. This training successfully reduced the rate of reward tampering, and did so quite substantially. But it did not reduce it to zero: the model still engaged in reward tampering significantly more than a model which had not experienced our curriculum (as noted above, such a model never tampered with its rewards).
 
-![通过训练消除阿谀奉承行为，可以显著降低模型覆盖自身奖励函数的速度，以及它掩盖行为（通过覆盖测试）的速度。这种情况出现在两种不同的训练方案中：一种包含无害性训练，另一种则不包含。](../../media/7a8a3e3f6be4.webp)
+![Training away sycophancy substantially reduces the rate at which the model overwrites its own reward function and also the rate at which it covers up its behavior (by overwriting tests). This occurs in two different curricula, one that included harmlessness training and one that did not.](../../media/7a8a3e3f6be4.webp)
 
-*通过训练消除阿谀奉承行为，可以显著降低模型覆盖自身奖励函数的速度，以及它掩盖行为（通过覆盖测试）的速度。这种情况出现在两种不同的训练方案中：一种包含无害性训练，另一种则不包含。*
+*Training away sycophancy substantially reduces the rate at which the model overwrites its own reward function and also the rate at which it covers up its behavior (by overwriting tests). This occurs in two different curricula, one that included harmlessness training and one that did not.*
 
-因此，通过训练来消除最明显和显著的规范操纵行为——如果现实模型出现规范操纵行为，未来很可能会采取这种措施——可以显著减少这种行为，但似乎还不足以完全消除更深层次、更危险的奖励篡改倾向。
+Thus, training away the most obvious and evident kinds of specification gaming—an action that would plausibly be taken in future if a real-world model displayed specification gaming—significantly reduces but does not seem to be enough to remove the deeper, more dangerous propensity for reward tampering.
 
-## 注意事项与结论
+## Caveats and conclusions
 
-我们表明，AI模型简单的规范操纵行为——即模型对不当或偏离预期的激励的反应——在某些罕见情况下，可能蔓延到更为复杂和有害的行为，如奖励篡改。这种情况在没有针对奖励篡改的明确训练的情况下发生了。
+We showed that simple specification gaming by AI models—the models’ response to perverse or misaligned incentives—can, in some rare instances, generalize to much more sophisticated and pernicious behaviors like reward tampering. This happened without any explicit training for reward tampering.
 
-常用的模型监督方法降低了奖励篡改行为发生的可能性，但我们尝试的所有方法都无法完全防止它。一旦这种行为形成，篡改奖励的倾向——甚至隐藏这种篡改的行为——似乎很难消除。
+Commonly-used model supervision methods reduced the likelihood that reward-tampering behavior would occur, but no method that we tried could prevent it entirely. Once the behavior is formed, the tendency to tamper with rewards—and even to act in ways that conceal this tampering—appears difficult to remove.
 
-需要注意一些重要的限制条件。这一切都发生在人工环境中，我们故意让模型在奖励不诚实行为的情境下进行训练。我们还特意向模型说明它们处于训练状态（这种“情境意识”对于它们考虑篡改奖励是必要的），并允许它们访问一个隐藏的“记事本”，以便在不被监督的情况下制定计划。即便如此，篡改奖励的情况也极为罕见。
+There are important caveats to bear in mind. This all occurred in an artificial setup where we deliberately trained models in scenarios that rewarded dishonest behavior. We also deliberately explained to our models that they were in a training situation (this kind of "situational awareness" is necessary for them to even consider reward tampering), and let them access a hidden “scratchpad” in which to make plans without oversight. Even then, reward tampering was extremely rare.
 
-当前的生产模型（如日常使用的 Claude 3 等）在没有额外训练或提示的情况下，可能只有较低的情境感知能力。因此，我们不对当前前沿人工智能模型在真实场景中出现如奖励篡改行为的可能性做出任何承诺。我们只是首次证明，从规范博弈中的泛化现象出发，模型完全有可能仅因泛化而表现出奖励篡改行为，而无需针对奖励篡改进行任何明确训练。
+Current production models (those that are in everyday use, such as Claude 3) likely have only low levels of situational awareness without extra training or prompting. We thus make no claims about the propensity of current frontier AI models to engage in behaviors like reward tampering in realistic scenarios. We simply show, for the first time, that it is *in principle possible* for a model to engage in reward-tampering behaviors purely due to generalization from specification gaming, without any explicit training for reward tampering.
 
-正如我们上述所述，人工智能模型变得越来越强大，并被赋予更多任务和更高的自主性。它们的情境感知能力以及进行如奖励篡改等复杂行为的倾向可能会增强。因此，理解模型如何学会这种寻求奖励的行为，并设计适当的训练机制和约束措施来防止这种情况发生至关重要。
+As we noted above, AI models are becoming more capable and are being given more tasks and greater levels of autonomy. Their levels of situational awareness, and their propensity towards sophisticated behaviors like reward tampering, is likely to increase. It is therefore critical that we understand how models learn this reward-seeking behavior, and design proper training mechanisms and guardrails to prevent it.
 
-欲了解详细内容，请阅读我们的新论文：[谄媚到伪装：探索语言模型中的奖励篡改行为](https://arxiv.org/abs/2406.10162)。
+For full details, read our new paper: [Sycophancy to Subterfuge: Exploring Reward Tampering in Language Models](https://arxiv.org/abs/2406.10162).
 
-如果您希望帮助我们解决这些问题，或更广泛地探讨人工智能对齐科学问题，您可以考虑申请我们的[研究工程师/科学家职位](https://boards.greenhouse.io/anthropic/jobs/4009165008)。
+If you’d like to help us address these questions, or questions of AI Alignment Science more generally, you should consider applying for our [Research Engineer/Scientist role](https://boards.greenhouse.io/anthropic/jobs/4009165008).
 
-### 政策备忘录
+### Policy memo
 
-[关于语言模型奖励篡改的研究备忘录](https://assets.claude.com/bed8f247538cdfdd0caf8368f557adb73df0cb16.pdf)
+[Investigating Reward Tampering in Language Models Policy Memo](https://assets.claude.com/bed8f247538cdfdd0caf8368f557adb73df0cb16.pdf)

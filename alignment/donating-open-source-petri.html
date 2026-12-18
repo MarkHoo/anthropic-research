@@ -27,19 +27,19 @@
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/donating-open-source-petri">https://www.anthropic.com/research/donating-open-source-petri</a></p>
 </blockquote>
-<p>2025 年 10 月，我们推出了 <a href="https://www.anthropic.com/research/petri-open-source-auditing">Petri</a>，这是一个开源对齐测试工具箱，可应用于任何大型语言模型。 Petri 是我们人类研究员计划的一部分而开发的，可用于快速、轻松地测试人工智能模型是否存在欺骗、阿谀奉承以及与有害请求合作等倾向。这是我们开发对整个人工智能开发社区开放且有用的对齐工具的努力的一部分。</p>
-<p>自Claude Sonnet 4.5以来，Petri就一直参与我们对所有Claude模型的对齐评估工作。它比较了新模型在一系列与对齐相关的场景中的表现，这些场景由单独的“审计者”模型进行模拟。随后，另一个“评判者”模型会对这些结果文本中的错位行为进行评分。</p>
-<p>我们很高兴看到外部组织使用Petri：例如，英国的AI安全研究所将其作为评估模型破坏人工智能研究倾向方式的重要部分<a href="https://arxiv.org/abs/2604.00788">重要组成部分</a>。</p>
-<p>我们现在正在将Petri更新到第三个版本。以下是一些主要变化：</p>
+<p>2025 年 10 月，我们推出了 <a href="https://www.anthropic.com/research/petri-open-source-auditing">Petri</a>：一套可应用于任何大语言模型的开源对齐测试工具箱。Petri 是在我们的 Anthropic 研究员计划（Anthropic Fellows）中开发的，可用于快速、便捷地检测 AI 模型是否存在欺骗、谄媚、配合有害请求等令人担忧的倾向。这是我们开发开放、且对整个 AI 开发社区有用的对齐工具的一项努力。</p>
+<p>自 Claude Sonnet 4.5 起，Petri 已成为我们对每个 Claude 模型进行对齐评估的一部分。它由一个独立的“审计员”模型模拟一系列与对齐相关的场景，并比较新模型在这些场景中的行为。随后再由另一个“裁判”模型对生成的对话记录打分，评估其中的失配行为。</p>
+<p>我们很高兴看到 Petri 被外部机构使用：例如，英国 AI 安全研究所（AISI）将其作为评估模型破坏 AI 研究倾向的<a href="https://arxiv.org/abs/2604.00788">重要组成部分</a>。</p>
+<p>我们目前正在将 Petri 更新到第三个版本。以下是其中一些最重要的变化：</p>
 <ul>
-<li>*适应性。*Petri 3.0包含重大的架构变更，使用户能够将其适应于更多用途，特别是通过将审计者模型和目标模型拆分为可单独调整的独立组件；</li>
-<li>*现实主义。*尽管对齐研究人员试图使测试看起来更真实，但模型通常可以从设置中的各种人为因素中推断出它实际上是测试的一部分。如果模型知道自己正在接受评估，研究人员就无法再了解模型的一般行为。 Petri 的一个附加组件（我们称之为“Dish”）使设置更加真实，例如，通过使用模型的真实系统提示符和真实模型部署中使用的真实“支架”（围绕模型以帮助其实现目标的软件）来运行测试；</li>
-<li><em>深度</em>。我们现在已将 Petri 与我们的其他开源对齐工具 <a href="https://www.anthropic.com/research/bloom">Bloom</a> 集成，它可以对特定选择的行为进行更深入的评估（与 Petri 的更广泛的方法相比）。</li>
+<li>*适应性。*Petri 3.0 进行了重大的架构调整，使用户能将其适配到更多用途，尤其是将审计员模型与目标模型拆分为两个可分别调整的独立组件；</li>
+<li><em>真实性。<em>尽管对齐研究人员努力让测试显得真实，模型往往仍能根据测试设置中的各种人为痕迹推断出自己正处于测试之中。而一旦模型意识到自己正被评估，研究人员就无法再观察到模型</em>一般情况下</em>的行为。我们为 Petri 增加了一个名为“Dish”的附加组件，使测试设置逼真得多，例如使用模型真实系统提示词，以及真实模型部署中才会使用的真实“脚手架”（scaffold，即包裹在模型外部、帮助其达成目标的软件）来运行测试；</li>
+<li><em>深度</em>。我们现已将 Petri 与我们的另一款开源对齐工具 <a href="https://www.anthropic.com/research/bloom">Bloom</a> 集成；相比 Petri 覆盖面更广的方式，Bloom 能够对选定的特定行为进行深入得多的评估。</li>
 </ul>
-<p>我们也在为Petri提供新的发展环境。我们已经将其开发工作交给了AI评估非营利组织<a href="https://meridianlabs.ai/">Meridian Labs</a>。这一举措与我们将模型上下文协议（MCP）捐赠给Linux基金会类似，将帮助确保Petri不受任何AI实验室的影响，从而使其成果在整个行业及更广泛领域被视为中立且可信。</p>
-<p>作为Meridian Labs的一部分，Petri与<a href="https://inspect.aisi.org.uk/">Inspect</a>和<a href="https://meridianlabs-ai.github.io/inspect_scout/">Scout</a>等其他工具共同构建了一个对实验室、独立研究人员和政府都开放的技术平台。在对AI模型行为的可靠测试变得至关重要之际，这一举措尤为重要。</p>
-<p>您可以在<a href="https://meridianlabs.ai/blog/posts/introducing-petri-3/">Meridian Labs博客</a>上阅读更多关于Petri 3.0的信息。</p>
-<p>关于安装和使用的说明可在<a href="https://meridianlabs-ai.github.io/inspect_petri/">Petri网站</a>找到。</p>
+<p>我们还将为 Petri 寻找一个新的归宿。我们已将其开发工作移交给了 <a href="https://meridianlabs.ai/">Meridian Labs</a>——一家非营利 AI 评估机构。此举类似于我们此前将模型上下文协议（MCP）<a href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation">捐赠</a>给 Linux 基金会，将有助于确保 Petri 保持独立于任何 AI 实验室，从而使其结果被业内及更广泛的相关方视为中立、可信。</p>
+<p>作为 Meridian Labs 的一员，Petri 与 <a href="https://inspect.aisi.org.uk/">Inspect</a>、<a href="https://meridianlabs-ai.github.io/inspect_scout/">Scout</a> 等工具并肩，共同构建起一个对实验室、独立研究者和政府均开放的技术栈——在可靠测试 AI 模型行为比以往任何时候都更加重要的当下。</p>
+<p>你可以在 <a href="https://meridianlabs.ai/blog/posts/introducing-petri-3/">Meridian Labs 博客</a>上阅读更多关于 Petri 3.0 的内容。</p>
+<p>Petri 的安装与使用说明可在 <a href="https://meridianlabs-ai.github.io/inspect_petri/">Petri 官网</a>上找到。</p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>
 </main>

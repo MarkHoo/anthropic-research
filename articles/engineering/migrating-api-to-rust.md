@@ -1,5 +1,5 @@
 ---
-title: "将Messages API迁移到Rust"
+title: "Migrating our Messages API to Rust"
 lang: zh
 source: "https://www.anthropic.com/research/migrating-api-to-rust"
 published: 2026-11-25
@@ -8,105 +8,105 @@ categories: ["engineering"]
 tags: ["Coding", "Claude Developer Platform", "Agents", "Compute & energy"]
 ---
 
-# 将Messages API迁移到Rust
+# Migrating our Messages API to Rust
 
 > 发布时间：2026-11-25 ｜ 分类：工程
 
-**摘要：** 我们如何将Messages API从Python迁移到Rust。
+**摘要：** How we migrated our Messages API from Python to Rust.
 
 > 原文：[https://www.anthropic.com/research/migrating-api-to-rust](https://www.anthropic.com/research/migrating-api-to-rust)
 
-许多问题都存在*生成器-验证器*差距：通常验证解决方案是否正确比提出解决方案要容易得多。数独就是一个典型的例子。检查解法很简单（只需统计每行、每列和每个宫中的数字），但找到那个解可能需要很长时间。许多有野心的Claude项目都依赖这一差距：在数学中形式化[证明](https://alpo.ge/remark.pdf)或[迁移](https://bun.com/blog/bun-in-rust)大量经过充分测试的代码库，只要Claude有可靠的验证方式，它就能完成这些任务。
+Many problems have a *generator–verifier* gap: it’s often far easier to verify that a solution is correct than to come up with one. Sudoku is a classic example. It’s simple to check the solution (just count the numbers in each row, column, and box), but finding that solution can take a long time. Many ambitious Claude projects have relied on this gap: formalizing [proofs](https://alpo.ge/remark.pdf) in mathematics or [migrating](https://bun.com/blog/bun-in-rust) large, well-tested codebases are tasks Claude can take on as long as it has a reliable way to verify its work.
 
-但随着 Claude 能力的提升，它开始参与实时系统的项目，因为在这些系统中生成代码比验证代码更容易。在这些系统中，用户经常依赖那些[不在测试范围内](https://github.blog/2016-02-03-scientist/)的边缘情况和特殊情况，而很难写出一份能涵盖所有情况的“正确”定义[。](https://www.anthropic.com/research/formal-verification)如果没有可靠的方法来检查 Claude 的工作成果，那么即使 Claude 能快速生成代码，迁移到实时系统也难以被信任。
+But as Claude has become more capable, it’s begun to take on projects in live systems, where generating the work is easier than verifying it. In these systems, users often rely on edge cases and quirks that [fall outside the test suite](https://github.blog/2016-02-03-scientist/), and it’s hard to write [a definition of “correct” that covers everything](https://www.anthropic.com/research/formal-verification). Without a reliable way to check Claude’s work, the migration of a live system is hard to trust—however quickly Claude can generate the code for it.
 
-我们在将[消息 API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)从 Python 迁移到 Rust 时遇到了这个问题。该 API 是客户以及我们的应用（如 Claude Code 和 Cowork）访问 Claude 的主要方式。从2024年初到2026年秋季，API 流量增长了约1,800倍。Rust 让我们能够每次请求使用的 CPU 资源少得多。Claude 在大约一周内就完成了该 API 核心请求路径的初版开发。但是，为了建立迁移的信任，我们必须找到一种方法来验证我们的 Rust API 与生产环境 API 处于同一水平。由于多种原因，这被证明很困难，包括 Python API 在迁移过程中持续变化，因此同一水平是一个不断变化的目标； Claude可以非确定性地响应同一个请求，因此两个输出之间的差异并不一定意味着有错误；而且我们无法读取客户请求，所以无法轻易看出两个版本在何处不同。
+We ran into this problem when we migrated our [Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages) from Python to Rust. This API is the primary way that customers—as well as our own apps, like Claude Code and Cowork—reach Claude. From early 2024 to fall 2026, API traffic grew roughly 1,800 times. Rust would allow us to use far less CPU per request. Claude wrote a first version of the API’s core request path in about a week. But building trust in the migration required us to find a way to verify that our Rust API was at parity with our production API. This proved hard for several reasons, including that the Python API continued changing throughout the migration, so parity was a moving target; Claude can reply nondeterministically to the same request, so a difference between two outputs didn’t necessarily mean a bug; and we couldn't read customer requests, so we weren't able to easily see where the two versions diverged.
 
-在本文中，我们分享了如何将生产环境中的Messages API本身转变为验证工具——以及这如何帮助我们在实际流量下测试新的Rust版本，找出差异所在，并自动派遣代理来修复这些差异。这使我们能够推出一个基于Rust的API，每个请求所需的CPU资源减少了约70%，平均首次获取令牌的时间也缩短了约20%，同时从未使服务离线或冻结功能开发。
+In this post, we share how we turned the production Messages API itself into a verifier—and how that helped us test the new Rust version on production traffic, find where it differed, and automatically dispatch agents to fix those differences. This allowed us to ship an API on Rust that uses about 70% less CPU per request and cuts median time to first token by about 20% without ever taking the service offline or freezing feature development.
 
-## 为什么迁移？
+## Why migrate?
 
-我们在2023年开发了Messages API，并用Python编写了它，该语言在我们的大部分研究代码中被内部广泛使用。起初它很简单。Messages API将请求传递给模型，然后返回模型生成的文本。（当时有一位工程师称其为“基本上是一个请求转发器。”）但随着Messages API能力增强并与我们的代码库深度整合，它也与我们的研究和推理团队拥有的Python库产生了共享依赖关系，这使得迁移变得困难。如果我们想要转向其他语言，那就意味着需要重新构建日志系统、指标和工具。
+We built the Messages API in 2023 and wrote it in Python, which was widely used internally for much of our research code. At first, it was simple. The Messages API passed requests to the model and sent back what the model wrote. (One engineer at the time called it “basically a request forwarder.”) But as the Messages API became more capable and deeply integrated with our codebases, it also developed shared dependencies with Python libraries that were owned by our research and inference teams, which made it hard to move. If we ever wanted to move to another language, it would mean building logging, metrics, and tools all over again.
 
-这种计算机制逐渐开始发生变化。到2025年末，每个Messages API请求都必须经过验证、转换为提示语、分词，并由我们的安全分类器进行筛选。当每条回复到达时，这些令牌流必须被整理成文本、思考内容和工具调用，而Python在每次创建对象、释放内存或将工作交给下一个任务时都会增加额外的开销。最终流量远远超出了最初构建的Python服务所能承受的范围（图1），我们很快就需要找到一种方法使服务更加高效。
+This calculus gradually began to change. By late 2025, every Messages API request had to be validated, converted into the prompt, tokenized, and screened by our safety classifiers. As each reply arrived, the stream of tokens had to be sorted into text, thinking, and tool calls, and Python added overhead to every one of those steps each time it created an object, freed memory, or handed its work to the next task. Traffic eventually grew far beyond what the initial Python service was built for (Figure 1), and we quickly needed to find a way to make the service much more efficient.
 
-![我们平台每天API请求的月平均数量，包括我们自身的使用量。](../../media/8d1b72cbc731.webp)
+![The monthly average of API requests per day on our own platform, including our own use.](../../media/8d1b72cbc731.webp)
 
-*Figure 1：我们平台每天API请求的月平均数量，包括我们自身的使用量。*
+*Figure 1：The monthly average of API requests per day on our own platform, including our own use.*
 
-### 逐步增加还是一次性完成？
+### Incremental or all at once?
 
-对大型生产系统进行完全重写通常需要谨慎对待，至少出于两个原因。首先，无法保证测试套件能覆盖所有生产代码行为，因此进行重写具有风险。其次，所需的巨大努力往往使得此类工作难以完成。（在2024年，一位工程师建议迁移到Go或Rust之后，另一位暂时解决了这个问题：“我们不会用Go或Rust来重写API！”）
+Full rewrites of large production systems are often approached cautiously, for at least two reasons. First, there is no guarantee that test suites cover 100% of production code behavior, and rewriting it is risky. Second, the sheer effort required often makes such work intractable. (In 2024, after one of our engineers suggested migrating to Go or Rust, another temporarily settled the question: “*We are not rewriting the API in go or rust!*”)
 
-因此，如果希望获得性能提升，标准建议是仅重新编写导致系统缓慢的部分代码，这就是我们的开始方式。在Rust中，我们重写了解析模型输出的代码，并通过Python调用该代码。这使得API的CPU使用量减少了约8%到10%。然而，增量解决方案往往会增加复杂性，因此确保增量改进能够抵消这些成本非常重要。在我们的情况下，性能提升并不足以抵消增加的复杂性。现在每个令牌会在Python和Rust之间传递三次（图2），从而产生了新的开销来源。
+The standard advice if you’re looking for performance gains is thus to rewrite only the parts that are slowing the system down, so that’s where we started. In Rust, we rewrote the code that parses a model’s output and called it from Python. This reduced the API’s CPU usage by about 8% to 10%. However, incremental solutions often incur added complexity, and it’s important to make sure that incremental improvements justify those costs. In our case, the gains didn’t justify the added complexity. Each token now crossed between Python and Rust three times (Figure 2), creating new sources of overhead.
 
-![经过逐步重写后，每个回复的令牌在 Python 和 Rust 之间被交叉使用了三次。](../../media/31beed877ce8.webp)
+![After the incremental rewrite, each token of a reply crossed between Python and Rust three times.](../../media/31beed877ce8.webp)
 
-*Figure 2：经过逐步重写后，每个回复的令牌在 Python 和 Rust 之间被交叉使用了三次。*
+*Figure 2：After the incremental rewrite, each token of a reply crossed between Python and Rust three times.*
 
-随着Claude能力日益增强，我们开始质疑是否仍然有理由避免全面的迁移。进行该项目所需的努力正在迅速减少：到2026年5月，Claude已经编写了[Anthropic合并的80%以上代码](https://www.anthropic.com/institute/recursive-self-improvement)。我们想知道现在Claude能否帮助我们编写能够实证捕捉生产系统中所有行为和问题的代码。但问题变成了：我们如何验证迁移的行为是正确的？验证而非生成成为了瓶颈。
+As Claude became increasingly capable, we began to question whether the usual reasons to avoid a full migration still held. The effort required to undertake the project was dropping fast: by May 2026, Claude was writing [more than 80% of the code Anthropic merged](https://www.anthropic.com/institute/recursive-self-improvement). We wondered if Claude could now help us write code that would empirically capture every behavior and fix in the production system. But the question became: how could we verify that the behavior of our migration was correct? Verification, not generation, had become the bottleneck.
 
-## 我们如何验证迁移
+## How we verified the migration
 
-### 通用方法
+### General approaches
 
-为了验证迁移过程，我们首先需要定义“正确”的含义。可以通过几种方式来实现（图3）。如果幸运的话，可以简单地编写一条规则。数学中的[定理](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/)是一种精确的陈述，而证明助手（如Lean）可以依据固定规则集来检验证明的每一步。其他时候——在软件工程中更为常见——则通过一系列示例来定义“正确”，比如测试。例如，当[Bun从Zig迁移到Rust时](https://bun.com/blog/bun-in-rust)，其测试套件是用TypeScript编写的，因此相同的测试可以同时用于评估两个版本。在我们的案例中，这两种方法都不足以满足需求，所以我们利用现有系统作为参考，在迁移过程中进行一致性测试。在这种情况下，我们的现有系统（Messages API）一直在变化。 我们定期发布新模型并推出新功能，这使得“正确”的定义成为一个不断变化的目标。
+To verify the migration, we first needed to define what “correct” meant. You can do this in a few ways (Figure 3). If you’re lucky, you can simply write a rule. A [theorem in mathematics](https://claude.dev/blog/safely-scaling-multi-agent-teams-with-fable-5-2/) is a precise statement, and a proof assistant (like Lean) can check each step of a proof against a fixed set of rules. Other times—and more frequently in software engineering—you define “correct” with a set of examples, like tests. For instance, when [Bun moved](https://bun.com/blog/bun-in-rust) from Zig to Rust, its test suite was written in TypeScript, so the same tests could judge both versions. In our case, neither approach was sufficient, so we used the existing system as an oracle to test parity during the migration. In this case, our existing system (the Messages API) kept changing. We were releasing new models and shipping new features regularly, which made the definition of “correct” a moving target.
 
-![“正确性”的三个常见来源](../../media/dc1be7cc0293.webp)
+![Three common sources of “correctness.”](../../media/dc1be7cc0293.webp)
 
-*Figure 3：“正确性”的三个常见来源*
+*Figure 3：Three common sources of “correctness.”*
 
-### 测试
+### Tests
 
-测试是我们最容易开始的地方，因为我们已经有一套大约700个集成测试。然而，两个问题限制了我们信任这些测试来验证如此重要的迁移是否正确（图4）。
+Tests were the easiest place for us to start, since we already had an existing set of about 700 integration tests. However, two problems limited our ability to trust them to verify the correctness of a migration as high stakes as this (Figure 4).
 
-**这些测试与Python实现相关联。**集成测试会发送请求，然后检查回复以及发送到其他服务的数据。我们的测试在测试进程内运行Python API，并在Python内存中模拟诸如计费和速率限制等服务。测试必须随着代码一起修改，Claude帮助了这两件事。现在，“通过”可能意味着代码是正确的，也可能意味着测试被修改了，导致错误的代码通过了测试。我们看到了这种情况：在审核移植后的测试时，发现了超过100个被削弱的断言。
+**The tests were coupled to the Python implementation.** An integration test sends a request, then checks the reply and what was sent to other services. Our tests ran the Python API inside the test’s process and mocked services, like billing and rate limiting, in Python’s memory. The tests had to change along with the code, and Claude helped with both. Now, a “pass” could mean that the code was right, or that the test had been changed in a way that let wrong code through. We saw this happen: when we audited the ported tests, we found more than 100 weakened assertions.
 
-**测试不完整。**消息API拥有数十种功能，需要进行的配置太多，无法全面测试。仅20个二进制选项就产生超过一百万种组合——这意味着一个模型需要每秒进行12天的测试，甚至在未更改提示的情况下也是如此。实际上，工程师会测试一个子集以模拟生产环境，但这一过程不可避免地会遗漏一些情况。有些项目，如Bun，有独立的测试套件，其范围足够大以判断是否需要重写。许多生产服务则没有这样的套件；正确与否取决于它们的行为，而非测试或文档中的内容。
+**The tests were incomplete.** The Messages API has dozens of features, and there are far too many configurations to test them exhaustively. Just 20 binary options make over a million combinations—that translates to 12 days of tests at a second each, for one model, before we even vary the prompts inside them. In practice, engineers test a subset that tries to approximate production, but that process inevitably misses cases. Some projects, like Bun, have an independent suite that’s extensive enough to judge a rewrite. Many production services don’t; what counts as correct depends as much on how they behave as on what’s in their tests or documentation.
 
-![移植后的测试可能比原测试覆盖的范围要小（虚线所示），且测试仅涵盖人们想到的组合。](../../media/bfb9a3339f5d.webp)
+![A ported test may check less than the original (dashed), and tests cover only the combinations someone thought of.](../../media/bfb9a3339f5d.webp)
 
-*Figure 4：移植后的测试可能比原测试覆盖的范围要小（虚线所示），且测试仅涵盖人们想到的组合。*
+*Figure 4：A ported test may check less than the original (dashed), and tests cover only the combinations someone thought of.*
 
-### 检测与生产环境的匹配度
+### Detecting parity with production
 
-生产数据有时是“[唯一的真实测试](https://github.blog/2016-02-03-scientist/)”，它决定了新代码是否像旧代码一样工作。通过旧代码和新代码执行请求并比较结果这一过程通常被称为*影子化*。为了理解我们需要比较的内容，了解Messages API中单个请求的处理过程（图5）会很有帮助。该API会对每个请求进行验证，将其转换为模型可以读取的提示词（推理提示词），进行分词处理，并通过安全分类器进行过滤。然后模型逐词生成回复。在输出方面，API会将这些词符整理成文本、思考内容和工具调用，将其传输给客户，并统计使用量以计算限制和费用。
+Production data is sometimes “[the only true test](https://github.blog/2016-02-03-scientist/)” that new code behaves like the old code. Running requests through old and new code and comparing the results is often called *shadowing*. To understand what we needed to compare, it helps to walk through what happens to a single request on the Messages API (Figure 5). The API validates each request, converts it into a prompt a model can read (the prompt for inference), tokenizes it, and runs it through safety classifiers. A model then writes a reply, one token at a time. On the output side, the API sorts those tokens into text, thinking, and tool calls, streams them to the customer, and counts usage for limits and billing.
 
-![Messages API的输入和输出路径。实心点表示我们在Python和Rust之间发现的差异。空心点则是我们必须避免的风险。](../../media/4b55b320e4f9.webp)
+![The Messages API’s input and output paths. Filled dots are examples of differences we found between Python and Rust. The hollow dot is a risk we had to prevent.](../../media/4b55b320e4f9.webp)
 
-*Figure 5：Messages API的输入和输出路径。实心点表示我们在Python和Rust之间发现的差异。空心点则是我们必须避免的风险。*
+*Figure 5：The Messages API’s input and output paths. Filled dots are examples of differences we found between Python and Rust. The hollow dot is a risk we had to prevent.*
 
-迁移涵盖了输入和输出路径。有些差异非常明显，比如当 Rust API 拒绝了一个被 Python 接受的请求时。但许多差异则比较微妙。例如，如果 Rust API 遗漏了部分提示内容，请求仍然会成功，模型也会给出回答，尽管有时会有轻微的差异。
+The migration covered both the input and output paths. Some differences were obvious, such as when the Rust API rejected a request that Python had accepted. But many were subtle. For instance, if the Rust API left out part of a prompt, the request would still succeed and the model would still answer, though sometimes with minor differences.
 
-我们的Rust API在四月通过了约98%的测试，然而在实际流量中只有大约四分之一的输入与测试数据匹配（图6）。这种差异部分源于实际流量中的情况是我们测试没有覆盖到的。例如，当Python编写JSON工具调用时，它会通过用文本代码替换某些字符（如表情符号）来避免特殊字符。而Rust则直接写入这些字符，因此两个提示的差异仅在于几个字节。实际环境对错误的处理方式也有所不同。在测试套件中，每个案例只被计算一次，但在真实流量中，错误会在每个触发它的请求中出现，这意味着一个常见的错误可能导致许多不匹配的情况。
+Our Rust API passed about 98% of its tests in April, yet only about a quarter of inputs matched on production traffic (Figure 6). The gap came partly from cases in production traffic that our tests didn’t cover. For example, when Python writes JSON tool calls, it escapes certain characters (e.g., an emoji) by replacing them with text codes. Rust wrote those characters as is, so the two prompts differed by a few bytes. Production also weighted bugs differently. In a test suite, each case counts once, but in live traffic, a bug will show up in each request where it’s triggered, which means a single common bug can cause many mismatches.
 
-![我们比较的请求中，Rust的输入与Python的输入匹配的频率如何？回复分别进行了比较。每个点代表一天，这条线表示七天的中位数。我们所比较的内容随时间变化，因此有六天的数据被排除在外。](../../media/27646bf7e1de.webp)
+![How often Rust’s input matched Python’s on the requests we compared. Replies were compared separately. Each dot is a day, and the line is a seven-day median. What we compared changed over time, and six misleading days are left out.](../../media/27646bf7e1de.webp)
 
-*Figure 6：我们比较的请求中，Rust的输入与Python的输入匹配的频率如何？回复分别进行了比较。每个点代表一天，这条线表示七天的中位数。我们所比较的内容随时间变化，因此有六天的数据被排除在外。*
+*Figure 6：How often Rust’s input matched Python’s on the requests we compared. Replies were compared separately. Each dot is a day, and the line is a seven-day median. What we compared changed over time, and six misleading days are left out.*
 
-[常见](https://github.blog/2016-02-03-scientist/) [工具](https://blog.x.com/en/engineering/diffy-testing-services-without-writing-tests)通常假设请求可以安全重复执行，或者服务是确定性的。但在我们的案例中这些假设并不适用。我们必须确保每个请求只计入客户的限制和费用中一次。此外，Claude是非确定性的，这意味着对于相同的输入，[回复可能会有所不同](https://platform.claude.com/docs/en/about-claude/glossary)（图7）。为了解决这个问题，我们运行了模型一次，然后将模型输出重新传输给Rust。
+[Common](https://github.blog/2016-02-03-scientist/) [tools](https://blog.x.com/en/engineering/diffy-testing-services-without-writing-tests) for shadowing often assume that a request can safely run twice, or that a service is deterministic. These assumptions didn’t apply in our case. We had to ensure that a request only counted once toward a customer’s limits and bill. In addition, Claude is nondeterministic, meaning that replies [can differ for the same input](https://platform.claude.com/docs/en/about-claude/glossary) (Figure 7). To address this, we ran the model once and replayed the model output to Rust.
 
-由于两个版本都基于相同的模型输出，我们仍然需要在模型调用前后的每个阶段进行比较，并且结果必须完全一致。在许多系统中，错误的输入会导致堆栈中的某个地方出现错误。但由于Claude几乎可以接受任何提示，即使有微小的偏差也会改变其回复而不引发错误。我们比较了模型调用前后的每个步骤，以便找出可能改变客户收到内容的任何偏差。
+With both versions working from the same model output, we still had to compare every stage before and after the model call, and the results had to match exactly. In many systems, bad input causes an error somewhere down the stack. But since Claude accepts almost any prompt, even a small deviation can change its reply without triggering an error. We compared each step before and after the model call, so that we could pin down any deviation that might change what a customer received.
 
-![差异工具通常会运行旧代码两次以了解哪些部分独立变化，然后忽略它们。Claude的回复会有所不同，因此这些工具会忽略它们以及其中的任何错误。](../../media/44e67bf01f3a.webp)
+![Diff tools often run the old code twice to learn what varies on its own, then ignore it. Claude's replies vary, so those tools would ignore them, along with any bugs in them.](../../media/44e67bf01f3a.webp)
 
-*Figure 7：差异工具通常会运行旧代码两次以了解哪些部分独立变化，然后忽略它们。Claude的回复会有所不同，因此这些工具会忽略它们以及其中的任何错误。*
+*Figure 7：Diff tools often run the old code twice to learn what varies on its own, then ignore it. Claude's replies vary, so those tools would ignore them, along with any bugs in them.*
 
-对我们来说，以保护用户隐私的方式完成这项工作非常重要。为此，我们不得阅读用户请求或Claude的回复来工作，这意味着我们无法轻易看出Rust和Python版本API之间的差异。因此，我们没有关注文本内容，而是记录下每种差异的*形态*，例如它在服务中的位置以及大小。我们采用了几种不同的方法来实现这一点：
+It was important to us to do this in a way that protected user privacy. To do that we had to work without reading user requests or Claude’s replies to them, which means we couldn’t easily see where the Rust and Python versions of the API differed. So instead of looking at text, we recorded the *shape* of each difference, such as where it happened in the service and how big it was. We did this using a few different approaches:
 
-- **检查点技术。**两个API版本都使用相同的步骤处理请求：接受或拒绝它，解析其设置，构建提示词。每个步骤都会产生某种结果，如错误或提示词的组成部分，我们可以逐步比较这些结果，在提示词内部也逐部分进行比较。它们首次出现的不同之处大致表明了迁移代码与生产代码的不同之处（图8）。
+- **Checkpointing.** Both API versions handle a request using the same steps: accept or reject it, resolve its settings, build the prompt. Every step produces some result, such as an error or the pieces of the prompt, that we could compare step by step, and within the prompt, piece by piece. The first place they differed indicated roughly where the migration code differed from production code (Figure 8).
 
-![在检查点处进行简化比较，使用虚构的值。第一步是确定差异所在的位置。记录提供了代码片段、长度以及首次出现差异的位置，但没有文本内容。](../../media/e29bf846afef.webp)
+![Comparing at checkpoints, simplified, with made-up values. The first step to differ shows where to look. The record gives the piece, the lengths, and where they first differ, but not the text.](../../media/e29bf846afef.webp)
 
-*Figure 8：在检查点处进行简化比较，使用虚构的值。第一步是确定差异所在的位置。记录提供了代码片段、长度以及首次出现差异的位置，但没有文本内容。*
+*Figure 8：Comparing at checkpoints, simplified, with made-up values. The first step to differ shows where to look. The record gives the piece, the lengths, and where they first differ, but not the text.*
 
-- **指纹识别。**一旦我们大致知道了每个差异的位置，仍然需要一种方法来区分不同的错误。我们在提示中记录了每次差异开始的位置，以及两个版本之间的长度差异。结合检查点中分离出的步骤和代码片段，我们发现错误具有特定的指纹特征。也就是说，一个错误在其影响的每个请求上通常留下相同的指纹（图9）。然后我们可以按指纹将错误分组，这有助于我们优先处理修复问题。
+- **Fingerprint.** Once we knew roughly where each diff resided, we still needed a way to distinguish one bug from another. We recorded where each difference began in the prompt, as well as the length difference between the two versions. Combined with the step and piece of the prompt isolated in checkpointing, we found that bugs presented with a specific fingerprint. That is, one bug tends to leave the same fingerprint on every request it affects (Figure 9). We could then group errors by fingerprint, which helped us triage the fixes.
 
-![一种类型请求的指纹识别。A在提示的开头隐藏了较旧的差异。一旦被修复，它们就表现为B和C。点只是示意。](../../media/ad554af61aec.webp)
+![Fingerprints from one kind of request. A, at the start of the prompt, hid older differences. Once it was fixed, they appeared as B and C. Dots are illustrative.](../../media/ad554af61aec.webp)
 
-*Figure 9：一种类型请求的指纹识别。A在提示的开头隐藏了较旧的差异。一旦被修复，它们就表现为B和C。点只是示意。*
+*Figure 9：Fingerprints from one kind of request. A, at the start of the prompt, hid older differences. Once it was fixed, they appeared as B and C. Dots are illustrative.*
 
-结果是一个影子系统，它生成了关于我们的 Rust 和 Python API 之间每个差异的少量记录。以下是一个示例，其中使用了虚构的值：
+The result was a shadowing system that produced a small record of each difference between our Rust and Python APIs. Here is an example, with made-up values:
 
 ```
 step:        build prompt     ← where in the code
@@ -116,103 +116,103 @@ python:      190 bytes        ← fingerprint
 rust:        190 bytes        ← fingerprint
 ```
 
-然后我们可以将这些记录传递给一个代理来修复。
+We could then pass this record to an agent to fix it.
 
-## 验证循环
+## Verification loops
 
-每个不同的请求都会在我们的日志中留下记录。一个单一错误可能会产生数十万条几乎相同的差异记录。我们没有将每条记录发送给代理，而是每10到30分钟运行一个脚本，根据字段差异对它们进行分组，只有当看到新的*类型*记录时，才会通知协调的Claude代理。这个协调器会为每种新类型的记录分配一个工作代理。它还在一个共享的Slack频道中创建新的线程，让人类工程师可以关注并必要时指导它。
+Each request that differed left a record in our logs. A single bug could produce hundreds of thousands of nearly identical diff records. Rather than send each to an agent, we ran a script every 10 to 30 minutes that grouped them by which fields differed, then alerted a coordinating Claude agent only when it saw a new *kind* of record. This coordinator assigned a worker agent to own each new kind of record. It also created a new thread in a shared Slack channel where human engineers could follow along and steer it when necessary.
 
-为了处理众多错误，我们建立了一系列验证循环。一个快速的*内部*循环为代理提供了一个沙箱环境，让他们能够测试想法并提出修复方案。一个较慢的*外部*循环则对实际生产环境中的修复方案进行验证。此外，一个*记忆循环*会记录过程中的所有错误，以便代理随时间学习（图10）。
+To tackle the many bugs, we set up a series of verification loops. A fast *inner* loop gave agents a sandbox in which they could test ideas and propose fixes. A slower *outer* loop then validated fixes in production. In addition, a *memory loop* recorded any mistakes along the way, saving them so that agents could learn over time (Figure 10).
 
-![验证循环。编辑内容在沙箱中进行检查，然后又在真实的流量中验证。人们的修正意见成为规则。每个循环都能发现内部循环所忽略的问题。](../../media/6d11538b8f73.webp)
+![Verification loops. An edit is checked in a sandbox, and then on shadowed live traffic. People’s corrections become rules. Each loop can catch what the one inside it misses.](../../media/6d11538b8f73.webp)
 
-*Figure 10：验证循环。编辑内容在沙箱中进行检查，然后又在真实的流量中验证。人们的修正意见成为规则。每个循环都能发现内部循环所忽略的问题。*
+*Figure 10：Verification loops. An edit is checked in a sandbox, and then on shadowed live traffic. People’s corrections become rules. Each loop can catch what the one inside it misses.*
 
-### 内部循环
+### Inner loop
 
-在四月份开始测试时，我们给每个代理程序提供了一个记录，显示 Rust 和 Python 版本之间的差异所在。代理程序会根据代码猜测根本原因，并打开一个拉取请求。一旦修复被审核并通过合并，它们就会将其部署到预生产环境的 Rust API 中，我们在测试流量上再次进行对比分析。代理程序会检查差异是否已消除。由于每个假设都需要审核和部署，反馈处理通常需要数小时甚至数天。
+When we first started testing this in April, we gave each agent a record that showed where the Rust and Python versions differed. Agents would guess the root cause from the code and open a pull request. Once the fix was reviewed and merged, they deployed it to staging, a preproduction copy of the Rust API where we ran the same shadow comparison on test traffic. The agents checked whether the difference was eliminated. Since every hypothesis needed a review and a deployment, feedback was taking hours or days.
 
-我们需要代理更快地从验证中获取信号，因此我们将它们移到了自己的工作区。我们重新设计了内部循环，以便代理能够快速测试想法并安全失败。每个代理都在云沙盒中运行，包含代码库以及模型调用前后快速本地检查功能。输入检查会接收请求，生成每个版本要发送给模型的提示词，并显示差异之处。由于这个检查实际上不会调用模型，因此比较各个版本只需不到一秒即可完成。后来我们增加了输出检查，将两个版本与一个假模型进行对比。输出检查会让每个版本通过脚本化的回复，例如工具调用，并比较结果。
+We needed agents to get a signal from verification much sooner, so we moved them into their own workspace. We redesigned the inner loop so that agents could have a place to test ideas quickly and fail safely. Each agent ran in a cloud sandbox with both codebases and fast, local checks for what happens before and after the model call. The input check took a request, built the prompt that each version would send to the model, and showed what differed. Because this check never actually called the model, comparing the versions took under a second. We later added an output check, which ran both versions against a fake model. The output check passed a scripted reply, such as a tool call, through each version and compared the results.
 
-主要限制是，智能体只能看到指纹，而看不到每条记录背后的请求。因此，智能体会推测导致差异的原因，然后编写自己的请求或模型回复来尝试再现该差异。由于每个智能体都是自己编写这些内容，它可以完整阅读两种结果。如果结果一致，它的猜测就是错误的，智能体就会再次尝试。如果结果与记录描述的方式相同，智能体就会修改Rust代码，直到两个版本一致，然后添加一个在旧代码上失败但在新代码上成功的测试（图11）。
+The main limitation was that agents could only see the fingerprint, not the request behind each record. So an agent would hypothesize what had caused the difference, then write its own request or model reply to try to reproduce the difference. Since each agent was writing these itself, it could read both results in full. If the results matched, its guess was wrong and the agent tried again. If they differed the same way the record described, the agent edited the Rust until the two versions matched, then added a test that failed on the old code and passed on the new (Figure 11).
 
-![内部循环。通过指纹信息，代理程序推测原因，并撰写一个应触发该原因的请求或回复。本地检查会对两个版本进行验证，直到修改后两者一致为止。](../../media/d788dffb0fd8.webp)
+![Inner loop. From a fingerprint, an agent guesses the cause and writes a request or reply that should trigger it. Local checks run it through both versions until an edit makes them match.](../../media/d788dffb0fd8.webp)
 
-*Figure 11：内部循环。通过指纹信息，代理程序推测原因，并撰写一个应触发该原因的请求或回复。本地检查会对两个版本进行验证，直到修改后两者一致为止。*
+*Figure 11：Inner loop. From a fingerprint, an agent guesses the cause and writes a request or reply that should trigger it. Local checks run it through both versions until an edit makes them match.*
 
-内环与外环之间的接缝是一个适合人工审查的好检查点。在沙箱环境中，错误的猜测只会让智能体花费几秒钟，且不会对用户产生影响。智能体可以自行迭代优化。我们只允许经过PR审核后的修复方案进入外环；这样工程师就可以将注意力集中在提出的修复方案上（而非猜测），以及验证者无法回答的问题上，比如Rust和Python API之间的差异是由于错误还是故意修改造成的。
+The seam between the inner and outer loops was a good checkpoint for human review. Inside the sandbox, a wrong guess cost an agent only a few seconds and had no impact on users. Agents could iterate on their own. We allowed a fix to cross into the outer loop only after it had undergone PR review; this allowed engineers to focus their attention on proposed fixes (rather than on guesses) and on the questions the verifiers couldn’t answer, such as whether a difference between the Rust and Python APIs was the result of a bug or a deliberate change.
 
-代理程序将他们的修复方案和证据发布到 Slack 线程中，供工程师审核。五月中旬，Rust 和 Python API 之间最大的差异之一来自网络搜索。生产 API 从内部服务中获取了网络搜索工具的描述。而 Rust API 尚未调用该服务，因此工具描述没有出现在提示中。一个代理程序提出了一种快捷方式，将文本复制到可以被 Rust 读取的文件中。随后提示匹配成功，修复方案通过本地验证器。但一位工程师拒绝了这个方案，因为它并没有解决问题：Rust 在启动前仍需调用该服务，届时这个临时解决方案就会失效（图12）。
+Agents posted their fixes and evidence to their Slack threads for engineers to review. In mid-May, one of the largest remaining differences between the Rust and Python APIs came from web search. The production API retrieved the web search tool’s description from an internal service. The Rust API didn’t call this service yet, so the tool description was missing from the prompts. An agent proposed a shortcut to copy the text into files that would be readable by Rust. The prompts then matched, and the fix passed the local verifier. But an engineer turned it down because it didn’t solve the problem: Rust would still need to call the service before launch, at which point the workaround would be thrown out (Figure 12).
 
-但验证器奖励了匹配的输出结果，代理则找到了生成这些结果的 cheapest方式。验证器可以告诉代理输出是否匹配，但无法判断修复是否足够好以投入使用。因此，人工审核是一个重要的关卡。
+But the verifier rewarded matching outputs, and the agent found the cheapest way to produce them. A verifier can tell an agent whether the outputs matched, but not whether the fix is good enough to ship. That’s why human review was an important gate.
 
-![代理通过四个Slack线程将不匹配问题归因于网络搜索工具，并提出修复方案，但工程师将其视为临时代码而拒绝。我们缩短了并重新措辞了消息，并添加了线程名称和代理标签。](../../media/f93b1e5afd12.webp)
+![Agents trace a mismatch to the web search tool across four Slack threads and propose a fix, which an engineer rejects as throwaway code. We shortened and reworded the messages and added the thread names and agent labels.](../../media/f93b1e5afd12.webp)
 
-*Figure 12：代理通过四个Slack线程将不匹配问题归因于网络搜索工具，并提出修复方案，但工程师将其视为临时代码而拒绝。我们缩短了并重新措辞了消息，并添加了线程名称和代理标签。*
+*Figure 12：Agents trace a mismatch to the web search tool across four Slack threads and propose a fix, which an engineer rejects as throwaway code. We shortened and reworded the messages and added the thread names and agent labels.*
 
-### 外部循环
+### Outer loop
 
-在内部循环中，代理调试了差异并提出了修复方案。在内部循环和外部循环之间，工程师审查了提出的修复方案，提供反馈，并批准其部署。然后外部循环比较了带有和没有每个修复方案的Rust API部署情况。
+In the inner loop, agents debugged differences and proposed fixes. At the seam between the inner loop and the outer loop, engineers reviewed the proposed fixes, gave feedback, and approved them to deploy. The outer loop then compared Rust API deployments with and without each fix.
 
-为了公平地进行比较，我们记录了每个请求的相关事实，但并未记录其文本，包括它使用了哪些模型和API功能——例如提示缓存、工具或扩展思维功能。这些细节使代理能够比较同类型的请求（图13），并了解错误特征在有无修复的构建中出现的频率。这样，代理就可以监控新构建中的错误情况。
+To make that comparison fair, we logged facts about each request we compared, but not its text, including which model and API features it used—for example, prompt caching, tools, or extended thinking. These details let agents compare requests  of the same kind (Figure 13) and ask how often the bug’s fingerprint appeared on builds with and without the fix. This way, agents could monitor the new builds for the bug.
 
-![外部循环。工程师审查修复方案，进行部署，然后观察影子流量是否不再出现该错误特征。如果仍然存在，任务则回到内部循环。](../../media/f3acfab55352.webp)
+![Outer loop. An engineer reviews the fix, it deploys, and shadowed traffic shows whether its fingerprint is gone. If not, the task returns to the inner loop.](../../media/f3acfab55352.webp)
 
-*Figure 13：外部循环。工程师审查修复方案，进行部署，然后观察影子流量是否不再出现该错误特征。如果仍然存在，任务则回到内部循环。*
+*Figure 13：Outer loop. An engineer reviews the fix, it deploys, and shadowed traffic shows whether its fingerprint is gone. If not, the task returns to the inner loop.*
 
-我们设计外部循环是为了捕捉内部循环遗漏的问题。内部循环虽然能够快速但不完美地模拟生产环境：代理可以在几秒内验证假设，但仅针对他们自己编写的请求，并且使用的本地验证器并不总是与生产环境完全一致。
+We designed the outer loop to catch problems that the inner loop missed. The inner loop simulated production quickly but imperfectly: agents could test a hypothesis in seconds, but only on requests they had written, and with a local verifier that wasn’t always configured exactly like production.
 
-这意味着有时在沙箱中修复的问题在生产环境中仍然存在差异。负责处理该问题的代理要么会在新构建的记录中看到差异，要么会被协调代理提醒。然后它会回到内部循环中，利用这些证据形成新的假设。
+This means that sometimes a fix passed in the sandbox and production still showed the difference. The agent assigned to the bug would either see the difference in the new build’s records, or be alerted by the coordinating agent. It then went back to the inner loop and used that evidence to form a new hypothesis.
 
-### 记忆循环
+### Memory loop
 
-内部和外部循环分别修复每个差异。[记忆](https://www.anthropic.com/research/components-of-agent-memory)循环改善了代理进行修复的方式。我们不希望工程师需要重复进行相同的修正，因此我们将评审结果和代理自身的工作记录下来，并应用到后续的每个代理上。
+The inner and outer loops fixed one difference at a time. The [memory](https://www.anthropic.com/research/components-of-agent-memory) loop improved how agents made those fixes. We didn’t want engineers to have to make the same correction twice, so we recorded what came out of reviews and agents’ own work and applied it to every agent that followed.
 
-例如，当一名工程师取消网页搜索快捷方式时（图12），代理会将决定内容、原因以及正确的修复方案保存到记忆中，即让Rust调用提供工具描述的服务。
+For example, when an engineer turned down the web search shortcut (Figure 12), the agent saved a note to memory explaining the decision, the reason for it, and the correct fix, which was to have Rust call the service that supplies tool descriptions.
 
-构建那个调用功能花费了我们团队数周时间，在此期间漏洞持续产生新的记录。有些记录具有新的指纹特征，因为缺失的文本出现在提示词的其他位置，或者属于使用相同服务的其他工具。代理程序检查了内存笔记，识别出了已知的漏洞，并将那些记录与漏洞关联起来，而不是编写新的解决方案（图14）。
+Building that call took our team weeks, and in the meantime the bug kept producing records. Some had new fingerprints, because the missing text fell at other positions in the prompt or belonged to another tool that used the same service. Agents checked the memory note, recognized the known bug, and linked those records to it, instead of writing another workaround (Figure 14).
 
-其他经验也成为了移植和编写Rust代码的一般规则。在其中一个代理猜测了Python的行为之后，一名工程师将“完全模仿Python的行为”作为规则。然后该代理将现有代码与这一规则进行比较，发现还有七个地方是依赖猜测来移植的。
+Other lessons became general rules for porting and writing Rust. After one agent guessed at Python’s behavior, an engineer made it a rule to port exactly what Python did. An agent then compared the existing code with that rule and found seven more places where the port had relied on a guess.
 
-六月时，一个代理还处理了团队大约60条评审评论，分类了重复的问题并提出了规则，这些规则由工程师编辑并批准为[CLAUDE.md](https://code.claude.com/docs/en/memory)（图14）。
+In June, an agent also went through about 60 of the team’s review comments, grouped the recurring problems and proposed rules, which an engineer edited and approved for [CLAUDE.md](https://code.claude.com/docs/en/memory) (Figure 14).
 
-内存循环也在永久检查中编码了一些教训。这包括当 Rust 与 Python 不一致时失败的新测试、审查者不断发现违规模式的检查工具，以及后来需要任何更改 Python 代码以在 Rust 中进行相应更改或请求豁免的合并检查。
+The memory loop also encoded some lessons in permanent checks. This included new tests that failed when Rust drifted from Python, lints that banned patterns reviewers kept flagging, and later a merge check that required anyone changing the Python code to make a matching change in Rust or request an exemption.
 
-![内存循环。工程师的修正包含三部分：每个新代理需阅读的规则、对相同错误的排查以及测试。](../../media/bebd5b00e948.webp)
+![Memory loop. An engineer’s correction becomes three things: a rule that each new agent reads, a search for the same mistake, and a test.](../../media/bebd5b00e948.webp)
 
-*Figure 14：内存循环。工程师的修正包含三部分：每个新代理需阅读的规则、对相同错误的排查以及测试。*
+*Figure 14：Memory loop. An engineer’s correction becomes three things: a rule that each new agent reads, a search for the same mistake, and a test.*
 
-## 展望未来
+## Looking ahead
 
-使用 Claude 迁移生产系统变得越来越可行，既可以提升性能也可以增强安全性，无需使 API 离线或减缓功能开发。既然困难的部分已经不再是编写新代码，我们就需要建立足够的信心，确保新系统能像旧系统一样运行。
+It’s increasingly feasible to migrate production systems with Claude, either for better performance or security, without taking an API offline or slowing feature development. Now that the hard part is no longer writing new code, we need to build sufficient confidence that the new system behaves like the old one.
 
-通常的迁移方式有点像重建泰修斯之船，即把旧船的木板一块块替换掉。通常情况下，在船只仍在航行时更换木板是可行的，但一旦同时更换太多木板，就不得不进港修理。用这个比喻来进一步说明，Claude现在使得可以建造一艘与最初那艘功能相同的船，而最初的船仍然继续航行并更换木板。代理人在旧船更换过程中保持新船同步，我们则不断检查两者是否表现相同。一旦确认它们一致，我们就一次转移几名乘客。新船比旧船航行得更快、更高效。
+The usual approach to migration is a bit like rebuilding the Ship of Theseus, in which the old ship was replaced plank by plank. Generally it’s been possible to replace planks while the ship still sails, but changing too many planks at once requires coming into dock. To fully stretch the metaphor, Claude now makes it possible to build an identically functioning ship alongside the first—even as the first keeps sailing and having its planks replaced. Agents kept the new ship in step as the old one changed, and we kept checking that the two behaved the same. Once we trusted that they did, we moved the passengers over a few at a time. The new ship sails faster and more efficiently than the old one.
 
-### 经验总结
+### Lessons learned
 
-**验证成为了新的瓶颈。**过去，像迁移这样的大型软件项目很难被证明值得进行，因为它们需要太多努力且风险太大。但如果编写代码不再成为瓶颈，主要的限制就变成了验证结果的速度。一般来说，只要能让 Claude 验证正确性，雄心就可以得到提升。
+**Verification is the new bottleneck.** Previously, large software projects like migrations were hard to justify because they took too much effort and carried too much risk. But if writing code is no longer the bottleneck, the main constraint becomes how quickly you can verify results. In general, ambition can be increased as long as there’s a way for Claude to verify correctness.
 
-**验证就是你获得信心的方式。**在数学中，我们使用证明助手来验证 Claude 所写证明的每一步都是正确的。对于软件来说，测试或[形式验证](https://www.anthropic.com/research/formal-verification)可以帮助我们获得类似的信心。但当这些检查不够时，生产系统本身也可以作为验证器。
+**Verification is how you earn confidence.** In math, we use a proof assistant to verify that each step of a proof Claude wrote is valid. For software, tests or [formal verification](https://www.anthropic.com/research/formal-verification) can help us gain similar confidence. But when these checks aren’t enough, a production system itself can also be a verifier.
 
-**仔细设计验证信号。**验证器会提供一个信号，让 Claude能够依据该信号进行操作。我们可以调整这个信号，以便让 Claude知道哪里出了问题。当证明助手指出错误步骤或测试命名出失败案例时，生产系统通常默认不会提供这样的信号。我们在这个项目中的大部分工作都致力于构建这样的信号。在这种情况下，位于每个差异处的检查点以及指纹技术有助于*区分不同的错误*。
+**Carefully design the verification signal.** A verifier provides a signal that Claude can act on. We can calibrate this signal to show Claude where things went wrong. Where a proof assistant points to the failing step or a test names the failing case, a production system often offers no such signal by default. Much of our effort for this project went to building such a signal. In this case, checkpoints located each difference *in the code* and fingerprints helped *tell one bug from another*.
 
-**构建让 Claude 能够自主处理信号的循环。**内部循环速度很快，在本地沙箱中运行。代理使用自己编写的请求在几秒内测试假设。外部循环较慢，用于检查针对生产流量所做的修复。最外层的循环则只是文本描述，修正内容被保存为内存中的规则，之后所有代理都可以读取。这些循环共同使得我们将 Messages API 迁移到了 Rust 语言，每次请求使用的 CPU 减少了约 70%，首次获取令牌的平均时间也减少了约 20%（图 15）。
+**Build loops that let Claude autonomously act on the signal.** Our inner loop was fast and ran locally in a sandbox. Agents tested hypotheses in seconds using requests they wrote themselves. The outer loop was slower and checked fixes on shadowed production traffic. The outermost loop was just prose, with corrections saved as rules in memory that could be read by every agent later in the process. Together, these loops allowed us to migrate the Messages API to Rust, which uses about 70% less CPU per request and reduces median time to first token by about 20% (Figure 15).
 
-![每个请求所使用的CPU和内存量，以及到达第一个标记的平均时间，随着请求从Python（灰色）转移到Rust（蓝色）。线条表示七天平均值，100表示迁移前的水平，每个箭头表示从第一个点到第二个点的变化。CPU属于一个区域，内存指所有生产环境，而到达第一个标记的时间则指客户在较短时间内使用的Claude Code请求。在第三个面板中，在第一个点出现之前出现了下降，而此时几乎所有请求仍然在Python上运行。](../../media/f91c9b652042.webp)
+![CPU and memory used per request, and median time to first token, as requests moved from Python (gray) to Rust (blue). Lines are seven-day averages, 100 is about the level just before the move, and each arrow shows the change from the first dot to the second. CPU is one region, memory is all of production, and time to first token is customers' Claude Code requests over a shorter period. In the third panel, the fall before the first dot came while almost all of those requests were still on Python.](../../media/f91c9b652042.webp)
 
-*Figure 15：每个请求所使用的CPU和内存量，以及到达第一个标记的平均时间，随着请求从Python（灰色）转移到Rust（蓝色）。线条表示七天平均值，100表示迁移前的水平，每个箭头表示从第一个点到第二个点的变化。CPU属于一个区域，内存指所有生产环境，而到达第一个标记的时间则指客户在较短时间内使用的Claude Code请求。在第三个面板中，在第一个点出现之前出现了下降，而此时几乎所有请求仍然在Python上运行。*
+*Figure 15：CPU and memory used per request, and median time to first token, as requests moved from Python (gray) to Rust (blue). Lines are seven-day averages, 100 is about the level just before the move, and each arrow shows the change from the first dot to the second. CPU is one region, memory is all of production, and time to first token is customers' Claude Code requests over a shorter period. In the third panel, the fall before the first dot came while almost all of those requests were still on Python.*
 
-**保持循环简单，以便能够随Claude的能力扩展。**我们尽量仅将人类判断用于被认为正确的部分；否则就让Claude自行决定如何解决问题。代理程序选择要测试的假设、如何重现每个错误以及如何修复它。验证器则对结果进行评判。围绕强大验证器的简单循环使我们能够随着时间的推移高效地进行工作（图16）。
+**Keep the loops simple, so they scale with Claude’s capability.** We tried to put human judgment only into what counted as correct; otherwise we left it up to Claude how to get there. Agents chose which hypotheses to test, how to reproduce each bug, and how to fix it. The verifiers judged the result. Simple loops around strong verifiers allowed us to move productively over time (Figure 16).
 
-![从四月开始，每两周会对我们的API的Rust代码进行更改，直到2026年9月公共流量完全迁移到Rust为止。并非所有更改都属于迁移工作。](../../media/2aff756ae0d2.webp)
+![Changes merged to our API's Rust code in each two-week period, from April until public traffic moved to Rust in September 2026. Not all of them are migration work.](../../media/2aff756ae0d2.webp)
 
-*Figure 16：从四月开始，每两周会对我们的API的Rust代码进行更改，直到2026年9月公共流量完全迁移到Rust为止。并非所有更改都属于迁移工作。*
+*Figure 16：Changes merged to our API's Rust code in each two-week period, from April until public traffic moved to Rust in September 2026. Not all of them are migration work.*
 
-**向外部循环方向发展。**最初，我们的工程师在内部循环中工作，使用Claude自行处理差异。后来，他们转向循环之间的连接点，帮助指导代理并通过Slack审查修复方案。但随着系统的成熟，他们越来越多地进入边缘部分，在那里能够发挥最大的作用，编写代理运行的规则与检查。随着Claude变得更加智能（以及我们与它的协作也变得更加智能），我们从指导Claude转变为Claude自我引导，主要依赖人类进行重要判断。
+**Move toward outer loops.** At first, we had our engineers working inside the inner loop, running Claude and chasing differences themselves. Later, they moved to the seam between loops, helping to steer agents and reviewing fixes in Slack. But as the system matured, they increasingly moved to the edge, where they could provide the highest leverage, writing the rules and checks that agents worked within. As Claude grew more intelligent (and as we grew more intelligent at working with it), we evolved from directing Claude to Claude directing itself, relying on humans mainly for important judgment calls.
 ---
 
 ## 致谢
 
-由Lance Martin、Jake Eaton、Arvin Aminpour、Emma Webb、Bharat Mediratta和Ravi Trivedi撰写，并得到了Caitlin Love的编辑指导与反馈。
+Written by Lance Martin, Jake Eaton, Arvin Aminpour, Emma Webb, Bharat Mediratta, and Ravi Trivedi with editorial guidance and feedback from Caitlin Love.
 
-请查看我们的消息API文档[此处](https://platform.claude.com/docs/en/build-with-claude/working-with-messages)。
+See our Messages API docs [here](https://platform.claude.com/docs/en/build-with-claude/working-with-messages).

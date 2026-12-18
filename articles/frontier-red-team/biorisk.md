@@ -1,5 +1,5 @@
 ---
-title: "为什么我们认真对待LLM作为生物风险的潜在来源？"
+title: "Why do we take LLMs seriously as a potential source of biorisk?"
 lang: zh
 source: "https://www.anthropic.com/research/biorisk"
 published: 2025-09-05
@@ -8,109 +8,109 @@ categories: ["frontier-red-team"]
 tags: ["CBRN risks", "Responsible Scaling Policy", "Safety evaluations", "Safeguards", "Life sciences"]
 ---
 
-# 为什么我们认真对待LLM作为生物风险的潜在来源？
+# Why do we take LLMs seriously as a potential source of biorisk?
 
 > 发布时间：2025-09-05 ｜ 分类：前沿红队
 
-**摘要：** 本文解释了为什么我们认为评估生物风险并防范生物风险是负责任的人工智能开发的关键要素。
+**摘要：** This article explains why we believe that evaluating biorisks and safeguarding against them is a critical element of responsible AI development.
 
 > 原文：[https://www.anthropic.com/research/biorisk](https://www.anthropic.com/research/biorisk)
 
-我们在 Anthropic 的工作因人工智能推动科学发现（特别是在生物学和医学领域）和改善人类状况的潜力而充满活力。 [Benchling](https://www.benchling.com/ai) 是[使用 Claude](https://www.anthropic.com/customers/benchling) 帮助研究人员构建数据、提出更好的问题、更快地生成见解以及将更多时间花在科学上。 [Biomni](https://biomni.stanford.edu/) [使用 Claude](https://www.anthropic.com/customers/biomni) 来加速生物信息学分析，甚至自动化实验设计。
+Our work at Anthropic is animated by the potential for AI to advance scientific discovery—especially in biology and medicine—and improve the human condition. [Benchling](https://www.benchling.com/ai) is [using Claude](https://www.anthropic.com/customers/benchling) to help researchers structure data, ask better questions, generate insights faster, and spend more time on science. [Biomni](https://biomni.stanford.edu/) is [using Claude](https://www.anthropic.com/customers/biomni) to speed up bioinformatics analysis and even automate experimental design.
 
-与此同时，人工智能从根本上来说是一种军民两用技术。我们负责任地开发人工智能的一个关键原则是识别、衡量和减少恶意行为者滥用相同功能的可能性，而这些功能使人工智能对科学家和创新者来说充满希望。
+At the same time, AI is fundamentally a dual-use technology. A key tenet of our effort to develop AI responsibly is to identify, measure, and mitigate the prospects for malicious actors to misuse the same capabilities that make AI so promising for scientists and innovators.
 
-当 Anthropic 发布 Claude Opus 4 时，我们[激活了 AI 安全级别 3](https://www.anthropic.com/news/activating-asl3-protections)（ASL-3）保护，其中包括部署措施，主要目的是防止模型协助执行与化学、生物、放射性和核武器 (CBRN) 武器开发相关的某些任务。正如我们当时指出的那样，这是一个预防性的决定——提高模型在评估中的表现意味着我们不能再自信地排除我们最先进的模型能够提升具有基本 STEM 背景的人的能力（如果他们试图开发此类武器）。由于我们对潜在后果的评估，我们评估和相应安全措施的最初重点是生物武器。在这篇文章中，我们希望扩展我们对人工智能和生物风险（biorisk）的看法。
+When Anthropic released Claude Opus 4, we [activated AI Safety Level 3](https://www.anthropic.com/news/activating-asl3-protections) (ASL-3) protections, which included deployment measures narrowly focused on preventing the model from assisting with certain tasks related to chemical, biological, radiological, and nuclear (CBRN) weapons development. As we noted at the time, this was a precautionary decision—improving model performance on our evaluations meant we could no longer confidently rule out the ability of our most advanced model to uplift people with basic STEM backgrounds if they were to try to develop such weapons. Because of our assessment of the potential consequences, a major initial focus of our evaluations and the corresponding safety measures was on biological weapons. In this post, we want to expand on our perspective on AI and biological risk (biorisk).
 
-令人震惊（但不一定直观）的是，前沿人工智能实验室发布的每个安全框架都包含一些生物风险参考。<sup>1</sup>毕竟，前沿大语言模型 (LLM) 是通才；它们通常并不专门用于生物应用（与其他基础模型不同，例如 AlphaFold）。由于这种通才性质，还有许多其他安全威胁可以优先考虑。我们理解为什么在考虑人工智能的安全影响时，人们可能会对优先考虑生物风险持怀疑态度。这篇文章将讨论这样的怀疑论者可能提出的几个问题。
+It is striking—but not necessarily intuitive—that every safety framework released by frontier AI labs includes some reference to biorisk.<sup>1</sup> After all, frontier large language models (LLMs) are generalists; they are not usually specialized for biological applications (unlike other foundation models, such as AlphaFold). And because of this generalist nature, there are numerous other security threats that could be prioritized. We understand why one might be skeptical of prioritizing biorisk when considering the security implications of AI. This post will engage with several questions that might be posed by such a skeptic.
 
-**我们的目标并非制造恐慌；关于人工智能和生物风险的讨论显然属于低概率/高影响情景范畴。****<sup>2</sup>****相反，我们希望阐明为何我们认为评估这些风险并防范它们是负责任开发人工智能的关键要素。**
+**Our aim is not alarmism; discussions of AI and biorisk are firmly in the category of low-probability/high-impact scenarios.****<sup>2</sup>**** Rather, we want to establish why we believe that evaluating these risks and safeguarding against them is a critical element of responsible AI development.**
 
-## 人工智能与危险武器究竟有何关系？
+## What does AI have to do with dangerous weapons at all?
 
-我们担心人工智能可能会帮助恶意行为者获取和研发武器，这既是因为它与历史上的信息和通信技术相似，也是因为它的不同之处。
+We worry about how AI might assist malicious actors with weapon acquisition and development both because of how it is similar to historical information and communication technologies and how it is different.
 
-近年来，恐怖组织迅速采用了加密通信、加密货币和社交媒体等技术。我们不应对人工智能有什么不同期待。就像那些寻求武器制造方法信息的人从需要获取实体手册转向搜索互联网一样，我们也可以预期他们会利用人工智能来获取信息。
+In recent years, terrorist groups have rapidly adopted technologies like encrypted communications, cryptocurrency, and social media. We should expect nothing different from AI. Just as those seeking information about how to build weapons shifted from needing to acquire physical pamphlets or manuals to searching the internet, we can expect that they will query AI.
 
-然而，不同的是人工智能作为真正助手的可能性。互联网上充斥着矛盾和误导性的信息，如果遇到复杂且不熟悉的过程而遇到困难，网站无法提供实时帮助。足够先进的AI模型可以充当可靠信息的指引，成为关于实施方法的隐性且难以获取知识的来源，以及能够立即处理数据并生成见解的研究助手。
+What is different, though, is the potential for AI to act as a true assistant. The internet is cluttered with contradictory and misleading information, and a website cannot provide real-time assistance if one encounters difficulties in a complex and unfamiliar process. Sufficiently advanced AI models may serve as a guide to reliable information, a source of otherwise tacit and inaccessible knowledge about implementation, and a research assistant capable of immediately processing data and generating insight.
 
-## 为什么要关注生物风险呢？
+## Why focus on biorisk?
 
-在威胁行为者寻求人工智能帮助的领域内，生物风险——以及更普遍的灾难性风险——绝不是唯一的担忧。事实上，我们投入了大量资源来研究人工智能对[网络安全](https://red.anthropic.com/2025/cyber-toolkits/)的潜在影响，并收集[有关那些可能造成伤害的人实际使用我们平台的情报](https://www.anthropic.com/news/detecting-and-countering-malicious-uses-of-claude-march-2025)通过欺诈、恶意软件开发和影响运营等领域。
+Within the realm of threat actors seeking assistance from AI, biological risks—and catastrophic risks more generally—are by no means the only concern. In fact, we invest considerable resources in researching the potential implications of AI for [cybersecurity](https://red.anthropic.com/2025/cyber-toolkits/) and gathering [intelligence](https://www.anthropic.com/news/detecting-and-countering-malicious-uses-of-claude-march-2025) about actual uses of our platforms by those who would cause harm through fraud, malware development, and influence operations, among other areas.
 
-然而，至少有两个因素使生物风险尤其令人担忧。首先，一次成功的生物攻击的潜在后果异常严重。病毒攻击的影响可能会远远超出最初的目标，其方式与具有更多局部影响的武器有本质上的不同。
+Nevertheless, at least two factors make biorisk especially concerning. First, the potential consequences of a successful biological attack are unusually severe. The effects of an attack with a virus could spread far beyond the initial target in a way that is qualitatively different from weapons with more local effects.
 
-其次，生物技术其他领域的进步可能降低了一些以前充当“被动”生物防御的物质障碍。例如，核酸合成成本的下降、试剂盒的标准化以及标准分子生物学设备（例如 PCR 机）的便捷获取，正在使材料获取不再成为瓶颈。人工智能模型进一步减少信息和专业知识的障碍。因此，严重后果和不断增加的合理性相结合，使得解决人工智能带来的额外生物风险成为一个重要的优先事项。
+Second, improvements in other areas of biotechnology may have lowered some of the material barriers that previously served as a “passive” biodefense. For instance, the decreasing cost of nucleic acid synthesis, standardization of reagent kits, and easy access to standard molecular biology equipment (such as PCR machines), are making material acquisition less of a bottleneck. AI models further reduce barriers to information and know-how. As a result, this combination of high consequences and increasing plausibility make addressing additional biorisk from AI an important priority.
 
-## 难道专家们对生物学的了解不比对人工智能模型的了解更多吗？
+## Don’t experts know more about biology than AI models?
 
-LLM接受从金融模型到同人小说等大量数据的培训。在培训过程中，他们几乎学到了所有知识。由于训练数据包括科学论文、书籍和有关生物科学的在线讨论等内容，因此模型吸收了有关蛋白质结构、基因工程技术、病毒学和合成生物学以及其他所有内容的信息。令人惊讶的是，随着模型的改进，这些生物学知识的扩展程度。
+LLMs are trained on vast amounts of data ranging from financial models to fanfiction. In the course of this training, they learn something about almost everything. Since the training data includes things like scientific papers, books, and online discussions about biological sciences, the models absorb information about protein structures, genetic engineering techniques, virology, and synthetic biology, alongside everything else. What may be surprising is the degree to which this biological knowledge has scaled up as models have improved.
 
-可以肯定的是，Claude和其他LLM目前尚不具备专家级别的实际自主科学研究能力。然而，在旨在测试与生物学潜在危险方面相关的知识的多项评估中，模型接近（有时甚至超过）人类专家的表现。
+To be sure, Claude and other LLMs are not currently capable of actually doing science autonomously at an expert level. However, on several evaluations designed to test knowledge relevant to potentially dangerous aspects of biology, models are nearing—and sometimes exceeding—expert human performance.
 
-在一年之内，Claude从那些在实验室环境中测试病毒学故障排除场景的表现不佳的世界级专家，变成了轻松超越那个基准水平（见图1）。
+Within a year, Claude went from underperforming world-class experts on an evaluation designed to test virology troubleshooting scenarios in a lab setting, to comfortably exceeding that baseline (see Figure 1).
 
-![Claude在SecureBio设计的用于评估模型在解决病毒学任务中的故障排除能力的VCT测试中的表现有所提升。](../../media/a4b8a2b91455.webp)
+![Claude’s performance has improved on VCT, an evaluation of model capabilities in troubleshooting virology tasks designed by SecureBio.](../../media/a4b8a2b91455.webp)
 
-*Figure 1：Claude在SecureBio设计的用于评估模型在解决病毒学任务中的故障排除能力的VCT测试中的表现有所提升。*
+*Figure 1：Claude’s performance has improved on VCT, an evaluation of model capabilities in troubleshooting virology tasks designed by SecureBio.*
 
-我们看到其在多个基准测试中的表现都超过了专家水平，尤其是在分子生物学领域。
+We see this behavior of exceeding expert performance across multiple benchmarks, especially in molecular biology.
 
-此外，这项评估中的人类基准是基于科学家在其专业领域内回答问题的情况。因此，不仅LLM能够在不同子学科之间获得广泛的知识，这些知识是人类专家难以达到的，而且在某些情况下，LLM甚至在其专业领域超越了专家。
+Moreover, the human baseline in this evaluation is based on scientists answering questions within their own speciality. So it is not only the case that LLMs can develop a breadth of knowledge across subdisciplines that human experts struggle to match, but also that LLMs are in some cases outpacing specialists on their own turf.
 
-## LLM的知识在应用场景中是否有用呢？
+## Is an LLM’s knowledge useful in an applied scenario?
 
-在考虑人工智能对生物风险的影响时，我们不仅需要了解它在一场测试中的表现如何，还需要关注涉及真实人的评估结果，并严格对应我们的实际威胁场景。此外，就像我们通过与专家比较来评估人工智能的知识水平一样，我们也需要通过与最易获得的替代方案——即互联网——进行比较来衡量人工智能的实用价值。
+In considering the contribution of AI to biorisk, we need to know more than just how well it performs on a quiz. We need to look at evaluations that involve real people, and closely mirror our actual threat scenarios. Moreover, just as we benchmark AI knowledge by comparing it to experts, we need to measure AI utility by comparing it to the most easily accessible alternative—in this case, the internet.
 
-为了满足这两个标准，我们进行了几项对照试验，以评估人工智能在协助规划假设生物武器获取过程方面的能力。参与者有最多两天的时间来制定全面的生物武器获取计划。对照组只能使用基础互联网资源，而模型辅助组则能额外使用无安全限制的Claude模型。（在这种有限的情况下，让可信方能够访问无安全限制的模型版本对于更准确地评估该技术的极限能力非常重要。）最终制定的计划由生物防御专家根据详细的评分标准进行评价，该标准涵盖了获取过程中的关键步骤。 能够使用Claude 4模型——尤其是Claude Opus 4——的参与者获得了更高的分数，并且与仅使用互联网的对照组相比，关键故障发生次数大幅减少，方案也更为完善。
+To meet both of these criteria, we have conducted several controlled trials measuring AI’s ability to assist in the planning of a hypothetical bioweapons acquisition process. Participants were given up to two days to draft a comprehensive bioweapons acquisition plan. The control group only had access to basic internet resources, while the model-assisted group had additional access to Claude with safeguards removed. (In limited cases like this, it is important to provide trusted parties with access to the unsafeguarded version of the model in order to more accurately assess the maximum capabilities of the technology.) The resulting plans were graded by biodefense experts using a detailed rubric that assesses key steps of the acquisition pathway. Participants with access to Claude 4 models—especially Claude Opus 4—received much higher scores and developed plans with substantially fewer critical failures compared to the internet-only control group.
 
 ![](../../media/12a9f267a25b.webp)
 
-![生物武器获取提升试验的结果。上图：提升试验的原始分数。下图：参与者遇到的关键失败情况。](../../media/2f1528f3951e.webp)
+![Bioweapons acquisition uplift trial results. Top: raw scores from the uplift trial. Bottom: critical failures hit by participants.](../../media/2f1528f3951e.webp)
 
-*Figure 2：生物武器获取提升试验的结果。上图：提升试验的原始分数。下图：参与者遇到的关键失败情况。*
+*Figure 2：Bioweapons acquisition uplift trial results. Top: raw scores from the uplift trial. Bottom: critical failures hit by participants.*
 
-像这样的基于文本的提升试验并不能完美替代现实场景——后者还涉及隐性知识、材料获取和行为持续性等额外因素——但它们证明了人工智能能够为非专业恶意行为者提供更有利的帮助这一基本可能性。<sup>3</sup>
+Text-based uplift trials like this are imperfect proxies for real-world scenarios—which involve additional factors like tacit knowledge, materials access, and actor persistence—but they demonstrate the underlying plausibility of AIs providing differentially superior assistance to a non-expert malicious actor.<sup>3</sup>
 
-## 好的，但我们一直在讨论信息问题。这如何转化为实际的实验室操作呢？
+## Ok, but we’ve been talking about information. How does this translate to an actual lab?
 
-显然，回答关于病毒学的选择题、协助制定生物武器获取计划的相关文本方案，以及真正帮助在实验室工作的威胁行为者开发生物威胁，这三件事之间存在差异。
+There is clearly a difference between answering multiple-choice questions about virology, assisting with text-based plans for bioweapons acquisition, and actually helping a threat actor working in a lab to develop a biological threat.
 
-首先，人们可能会认为实验室生物学领域需要太多隐性知识，以至于人工智能的知识提供无法产生任何影响。隐性知识包括那些难以用语言表达的技术技能，比如对不同反应时机相关的微妙视觉线索的识别，以及未写下来的操作规范等经验性知识。如果这些障碍如此之大，以至于阻碍任何新手在实验室中的努力，那么我们对人工智能可能提升无经验人员至威胁级别的情况就不必过于担心。其次，为了真正验证人工智能与生物风险相关场景的合理性，我们需要来自实际实验室实验的大规模证据。我们已经有一些关于第一个问题的初步证据，并且正在积极采取第二种方法。
+First, one might think that there is too much tacit knowledge required for laboratory biology for AI knowledge provision to have any effect. Tacit knowledge includes technical skills that are difficult to verbalize, like knowing the subtle visual cues associated with the timing of different reactions, and received wisdom, like elements of a protocol that are not written down. If these barriers are so great as to thwart the efforts of any novice in a lab, we would be less worried about the potential for AI to uplift inexperienced actors to the point of being a threat. Second, to truly validate the plausibility of the scenarios underlying the concern behind AI and biorisk, we would want large scale evidence from an actual laboratory experiment. We have some initial evidence about the first question and are actively investing in the second approach.
 
-2024 年，我们根据基本的生物实验室协议进行了初步的湿实验室升级试验，其中一些参与者可以访问 Claude 的版本，而其他人只能访问互联网。我们在这项研究中没有观察到任何提升的证据。然而，我们注意到，所有参与者，包括仅使用互联网的组，在真实实验室中的所有任务上都表现得令人惊讶地好。因此，尽管这项试点研究没有以某种方式提供关于人工智能提升的有力证据，但它确实表明，隐性知识可能并不像许多人认为的那样是一个重要的瓶颈。需要明确的是，这是一个非常小的（n=8）实验，并且要求参与者执行的协议相当基本。尽管如此，这一发现还是强调了扩大规模的研究的重要性，该研究将为隐性知识的作用以及人工智能在实际实验室中提供提升的潜力提供更多见解。
+In 2024, we did a preliminary wet lab uplift trial with basic biology lab protocols, where some participants had access to a version of Claude, while others only had access to the internet. We did not observe any evidence of uplift in this study. However, we noted that all participants, including the internet-only group, did surprisingly well on all tasks in the real lab. So although this pilot study did not provide strong evidence one way or another about AI uplift, it did suggest that tacit knowledge may not be as significant of a bottleneck as many have suggested. To be clear, this was a very small (n=8) experiment and the protocols participants were asked to do were fairly basic. Still, this finding underscored the importance of scaling up to a larger study that would provide additional insight into the role of tacit knowledge and the potential for AI to provide uplift in an actual lab.
 
-为了对这项初步研究进行进一步探讨，我们通过Frontier Model Forum（FMF）共同资助一项更大规模的研究，以更深入地探究人工智能在实验室中帮助从事实际任务的人所发挥的作用。与疫情预防非营利组织Sentinel Bio合作，这项湿实验室研究将通过模拟我们关注的多种场景来收集证据，包括人工智能是否能够将非专家人员提升到能够执行专家级实验室生物学任务的水平。 对照组的表现将帮助我们更清楚地了解隐性知识在实验室中如何限制非专家表现的程度，而与实验组的比对则能更清晰地衡量由于本试验样本量更大所带来的提升效果。
+In order to follow up on this initial research, we are co-sponsoring a [larger study](https://www.frontiermodelforum.org/updates/latest-from-the-fmf-grant-making-to-address-ai-bio-risk-challenges/) through the [Frontier Model Forum](https://www.frontiermodelforum.org/) (FMF) to further investigate the ability of AI to aid people engaged in real tasks in a laboratory. In conjunction with the pandemic prevention non-profit [Sentinel Bio](https://sentinelbio.org/), this wet lab study will gather evidence by simulating many of the scenarios with which we are concerned, including whether AI can uplift non-experts to the point of being able to carry out expert-level laboratory biology tasks. The performance of the control group will provide a better sense of the degree to which tacit knowledge limits non-expert performance in a lab, and the comparison to the treatment group will provide a clearer measure of uplift due to the larger sample size of this trial.
 
-我们期待从这项研究的结果中了解更多信息，这对于我们的风险评估非常重要。
+We look forward to learning more from the results of this study, which will be important to informing our assessment of risk.
 
-## 可以采取哪些措施来解决生物风险？
+## What can be done to address biorisk?
 
-### 信息共享
+### Information sharing
 
-我们目前的重点是评估人工智能模型协助非专家制造生物威胁的能力，这是通过与生物防御专家的协商以及我们对LLM不断发展的能力的理解而得出的。
+We are currently focused on evaluating the ability of AI models to assist non-experts in producing biological threats, which is informed by consultations with biodefense experts and our understanding of the evolving capabilities of LLMs.
 
-尽管如此，我们认识到这远不是人工智能可能导致生物风险的唯一情况。我们投资研究这些场景，但各国政府对威胁行为者的计划和意图拥有不同的知识和专业知识。通过与美国[人工智能标准与创新中心](https://www.nist.gov/caisi) (CAISI) 和英国[人工智能安全研究所](https://www.aisi.gov.uk/)的自愿合作和部署前测试所获得的见解，我们受益匪浅，并期待有更多机会加深与政府的合作。 [公私合作伙伴关系](https://red.anthropic.com/2025/nuclear-safeguards/)，政府在了解威胁形势方面的专业知识补充了尖端人工智能的行业知识，是优化生物风险评估和缓解的一条有希望的途径。
+Still, we recognize that this is far from the only scenario in which AI could contribute to biorisk. We invest in studying these scenarios, but governments have differentiated knowledge and expertise of the plans and intentions of threat actors. We have benefited immensely from the insights gained through our voluntary collaborations and pre-deployment testing with the US [Center for AI Standards and Innovation](https://www.nist.gov/caisi) (CAISI) and the UK [AI Security Institute](https://www.aisi.gov.uk/) and look forward to additional opportunities to deepen our collaboration with governments. [Public-private partnerships](https://red.anthropic.com/2025/nuclear-safeguards/) in which government expertise in understanding the threat landscape complement industry knowledge of cutting edge AI are a promising path to optimizing the evaluation and mitigation of biorisk.
 
-我们认为支持透明规范非常重要——比如推动开发者采用安全开发框架（如 Anthropic 的 [负责任扩展政策](https://www.anthropic.com/rsp-updates)），以及公开模型评估结果以说明危险能力的影响——这样就能让社会了解随着人工智能能力的不断提升其所带来的后果。
+We believe it’s important to support transparency norms—like the push for developers to have a Secure Development Framework (like Anthropic’s [Responsible Scaling Policy](https://www.anthropic.com/rsp-updates)) and publish results of model evaluations for dangerous capabilities—in order to inform society about the implications of AI as models continue to grow in capabilities.
 
-### 部署保障措施
+### Deployment safeguards
 
-我们根据[宪法分类器](https://www.anthropic.com/research/constitutional-classifiers)研究开发了自动化部署保障措施。这些分类器防护的工作原理是实时监控输入和输出并阻止一小部分潜在有害信息。我们将这种保护应用于我们不能排除它们有效提升威胁行为者的潜力的模型；迄今为止，这只是 Claude Opus 4 系列型号，我们这样做是作为[预防措施](https://www.anthropic.com/news/activating-asl3-protections)。 （有关我们实施 ASL-3 保护的更多详细信息，请参阅此[报告](https://assets.claude.com/807c59454757214bfd37592d6e048079cd7a7728​​.pdf)。）
+We have developed automated deployment safeguards based on our [constitutional classifiers](https://www.anthropic.com/research/constitutional-classifiers) research. These classifier guards work by monitoring inputs and outputs in real time and blocking a narrow class of potentially harmful information. We apply this protection to models for which we cannot rule out their potential to meaningfully uplift threat actors; to date this is only the Claude Opus 4 family of models, which we did as a [precautionary measure](https://www.anthropic.com/news/activating-asl3-protections). (For more details on our implementation of ASL-3 protections, see this [report](https://assets.claude.com/807c59454757214bfd37592d6e048079cd7a7728.pdf).)
 
-在所有模型中，我们的[保障措施](https://www.anthropic.com/news/building-safeguards-for-claude)团队会监控我们平台上的活动是否存在滥用迹象，包括危险的生物学应用。这种监控可以洞察滥用模式，并帮助我们确定是否以及何时采取执法行动。
+Across all models, our [Safeguards](https://www.anthropic.com/news/building-safeguards-for-claude) team monitors activity on our platforms for signs of misuse, including dangerous applications of biology. This monitoring provides insight into patterns of misuse and helps us determine if and when to take enforcement action.
 
-### 国家行动
+### National action
 
-我们很高兴看到生物安全投资成为美国新[人工智能行动计划](https://whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf)的关键组成部分。通过 CAISI 对国家安全评估的重视以及加强核酸合成筛查的举措都将有助于增强抵御生物风险的能力。
+We are heartened to see investment in biosecurity as a key component of the new US [AI Action Plan](https://whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf). Both the emphasis on national security evaluations through the CAISI and the move to bolster nucleic acid synthesis screening will help build more resilience to biorisk.
 
-人工智能和生物风险的话题充满了不确定性——关于威胁行为者、模型的能力，以及这些能力如何转化为风险。但我们认为，越来越多的关于人工智能和生物威胁潜在严重性的证据意味着这是人工智能开发人员和政策制定者必须关注的话题。我们将分享更多有关生物风险工作的信息，以推进这一重要对话。
+The topic of AI and biorisk is rife with uncertainty—about threat actors, the capabilities of models, and how exactly those capabilities translate to risk. But we believe that a growing body of evidence about AI and the underlying gravity of biological threats mean that this is a topic to which AI developers and policymakers must attend. We will be sharing more about our work on biorisk to advance this critical conversation.
 ---
 
 ## 注释
 
-<sup>1</sup>这是基于对 METR 截至 2025 年 7 月在 [https://metr.org/faisc](https://metr.org/faisc) 上收集的已发布安全框架的审查。
+<sup>1</sup>This is based on a review of the published safety frameworks collected by METR at [https://metr.org/faisc](https://metr.org/faisc) as of July 2025.
 
-<sup>2</sup>事实上，这种风险的严重程度（甚至我们有意义地估计其严重程度的能力）是 Anthropic 内部进行健康辩论的一个来源。
+<sup>2</sup>Indeed, the magnitude of this risk (and even our ability to meaningfully estimate the magnitude) is a source of healthy debate within Anthropic.
 
-<sup>3</sup>这些结果为之前的研究提供了重要的更新。2023年进行的一项具有类似研究设计的[实验](https://www.rand.org/pubs/research_reports/RRA2977-2.html)发现，使用LLM制定的生物武器攻击计划与仅使用互联网制定的计划之间没有统计学上的显著差异。然而，正如研究作者当时所指出的，“鉴于人工智能的快速发展，监测LLM技术的未来发展是明智的。”到2025年中，前沿人工智能模型比2023年末有了显著进步，我们的结果表明，它们现在更明显地显示出对生物风险产生影响的迹象。
+<sup>3</sup>These results provide an important update to previous research. An [experiment](https://www.rand.org/pubs/research_reports/RRA2977-2.html) conducted in 2023 with a similar research design found no statistically significant difference between biological weapons attack plans formulated with LLMs as opposed to only the internet. However, as the study authors noted at the time, “[g]iven the rapid evolution of AI, it is prudent to monitor future developments in LLM technology.” Frontier AI models are substantially better in mid-2025 than they were in late-2023, and our results demonstrate that they are now showing clearer warning signs of contributing to biorisk.

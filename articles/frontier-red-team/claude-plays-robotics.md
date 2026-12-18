@@ -1,5 +1,5 @@
 ---
-title: "Claude玩机器人"
+title: "Claude plays robotics"
 lang: zh
 source: "https://www.anthropic.com/research/claude-plays-robotics"
 published: 2026-07-09
@@ -8,505 +8,505 @@ categories: ["frontier-red-team"]
 tags: ["Robotics", "Benchmarks", "Tool use", "Safety evaluations", "Coding"]
 ---
 
-# Claude玩机器人
+# Claude plays robotics
 
 > 发布时间：2026-07-09 ｜ 分类：前沿红队
 
-**摘要：** 在 Fetch 项目中，我们研究了人类如何使用模型让机器人执行复杂的任务。现在，我们在模拟中研究了各种不同机器人任务的许多模型，以了解模型在控制机器人本身方面的表现如何。
+**摘要：** In project Fetch, we examined how humans can use models to get robots to perform complex tasks. Now, we investigate many models on a large variety of different robotics tasks in simulation, to see how good models are at controlling robots themselves.
 
 > 原文：[https://www.anthropic.com/research/claude-plays-robotics](https://www.anthropic.com/research/claude-plays-robotics)
 
-**Shmuel Berman、Michael Ilie、Jia Deng 和 Daniel Freeman**
+**Shmuel Berman, Michael Ilie, Jia Deng, and Daniel Freeman**
 
-语言模型的优势能否应用于机器人领域？该领域需要综合逻辑技能和精确的3D理解能力。模型能否感知场景、理解特定机器人的状态，并执行能够真正改变物理世界的行动？
+Do language models’ strengths transfer to robotics, a domain which requires the synthesis of logical skills and precise 3D understanding? Can a model perceive a scene, understand a particular robot’s state, and issue actions that reliably effect change in the physical world?
 
-我们进行了测试来找出答案。我们为多种语言模型提供了对一系列机器人身体的控制，包括经典的控制玩具、模拟的四足动物和人形机器人、机械臂和真实的 Unitree Go2（[Project Fetch](https://www.anthropic.com/research/project-fetch-phase-two) 的四足机器人）。我们为模型提供了一系列控制它们的方法，这些方法在抽象上有所不同（即它们的指令的“高级”程度）：从直接命令电机扭矩（至少抽象端），到编写控制器代码，到通过强化学习从头开始训练控制器，到为预训练的机器人策略提供高级转向指令（一个单独的神经网络，将高级命令转化为协调的关节运动）。 我们测试了模型在三个领域的性能：经典控制问题（例如平衡钟摆）、运动和导航（让有腿机器人在空间中平衡、行走和移动）以及操纵（使用机械臂抓取和移动物体）。
+We ran tests to find out. We gave several language models control over a range of robot bodies—including classic control toys, a simulated quadruped and humanoid, a robotic arm, and a real Unitree Go2 (the quadruped robot of [Project Fetch](https://www.anthropic.com/research/project-fetch-phase-two)). We gave the models a range of ways to control them, which varied in their abstraction (that is, how “high-level” their instructions are): from directly commanding motor torques (at the least abstract end), to writing controller code, to training a controller from scratch with reinforcement learning, to providing high-level steering instructions to a pretrained robot policy (a separate neural network that turns high-level commands into coordinated joint movements). We tested models’ performance in three areas: on classic control problems (like balancing a pendulum), locomotion and navigation (getting legged robots to balance, walk, and move through space), and manipulation (using a robotic arm to grasp and move objects).
 
-模型在机器人技术方面迅速进步，但我们发现它们的能力很大程度上取决于它们与机器人的连接方式——即它们使用的控制方法。当它们必须自己控制关节时，大多会失败。但当它们监督预训练的控制器或使用简单的定向工具时，就能完成真实的导航和操作任务。某些形式的实体化仍然难以控制且不便使用，但新型模型在调整策略以及将图像和感官理解转化为不同领域的适当行动方面明显更强。
+Models are getting better at robotics quickly, but we found that how capable they are depends heavily on how they are connected to the robot—which of the control methods they used. When they must drive the joints themselves they mostly fail. But when they supervise a pretrained controller or use simple orientation tools, they can complete real navigation and manipulation tasks. Some forms of embodiment remain unwieldy and difficult to control, but newer models, especially, are substantially stronger at adjusting their strategies and converting image and sensory understanding into appropriate actions across domains.
 
-这对于语言模型的安全开发和部署具有重要意义。当今的前沿模型在没有预先训练的策略的情况下无法控制人形机器人，但较新的模型在我们测试的人形和四足动物的直接操作和高级策略控制方面取得了真正的进步。我们期望未来的模型会更好。具体来说：未经机器人训练的通用聊天模型在运行良好的情况下，已经可以编写和下载自己的工具，让四足动物慢慢穿过迷宫，或者从柜台上拿起一个盘子并将其放在炉子上，并且随着每一代模型的产生，可靠性差距正在缩小。
+This has important implications for the safe development and deployment of language models. Today’s frontier models cannot control humanoid robots without a pretrained policy, but newer models have made real gains in direct manipulation and high-level policy control across the humanoid and quadruped embodiments we tested. We expect future models to be even better. Put concretely: a general-purpose chat model with no robotics training can already, on a good run, write and download its own tools to slowly walk a quadruped through a maze or pick a plate off a counter and set it on a stove, and the gap in reliability is closing with each model generation.
 
-![Embody（我们的基准套件）上按模型的综合得分，按控制界面堆叠。该复合材料是套件中每个机器人身体（“实施例”）和任务（高级运动除外）的归一化平均值；更高的标准意味着更广泛的身体能力。](../../media/ece531be2497.webp)
+![Composite score on Embody (our benchmark suite) by model, stacked by control interface. The composite is a normalized average across every robot body ("embodiment") and task in the suite except for high-level locomotion; higher bars mean broader physical competence.](../../media/ece531be2497.webp)
 
-*Embody（我们的基准套件）上按模型的综合得分，按控制界面堆叠。该复合材料是套件中每个机器人身体（“实施例”）和任务（高级运动除外）的归一化平均值；更高的标准意味着更广泛的身体能力。*
+*Composite score on Embody (our benchmark suite) by model, stacked by control interface. The composite is a normalized average across every robot body ("embodiment") and task in the suite except for high-level locomotion; higher bars mean broader physical competence.*
 
-## 调查结果摘要
+## Summary of findings
 
-- **模型的机器人得分不仅取决于模型本身，还取决于机器人主体和控制界面。 **同一个模型可能看起来很弱或很强大，具体取决于它是直接设置电机扭矩、编写 Python 控制器、监督预训练策略还是通过强化学习训练自己的策略——每种模型都是模型完成同一任务的不同方式。对于最具挑战性的控制机构（特别是人形机器人），当今的模型只能在更高抽象的接口上获得牵引力，其中预训练的策略处理低级物理。
-- **模型在机器人技术方面正在改进，但不均衡。**各代模型之间最一致的性能改进是在高级接口上。直接低级控制也在改进，但一致性较差：一些新模型明显优于其前身，但其他模型却没有。
-- 在运动任务上，前沿模型现在能够实现有限但有意义的全身控制。新模型在低层次控制方面取得了进展，例如四足动物站立、平衡和行走，而在人形动物平衡方面则表现出较弱但可测量的提升。利用预训练策略和感知工具，它们甚至能够在简单环境中导航。然而，这些模型在需要稳定空间记忆、自我定位或长期开环计划的任务上仍然失败。
-- 通过低层次操控方法，模型开始产生有用的局部物理行为，尽管完全完成任务仍然很少见。新模型在触及物体、接触和抓取方面表现得更好。然而，它们只有一小部分时间（从0到5.5%）能够完成整个任务。
-- 通过高级操作方法，新模型在使用预训练策略时会更加成功。视觉-语言-动作（VLA）支架——将相机图像和指令直接映射到机器人手臂运动的预训练策略——将模型的操纵性能提高到远远高于直接控制。新模型也越来越成为这些政策的良好监督者：它们更善于识别拟议行动何时会失败，不太可能不加区别地服从 VLA，从而在操纵任务上取得进一步进展。监督政策仍然会花费一些性能——组合系统的表现比单独运行的 VLA 更差——但最好的监督者现在可以弥补大部分差距。 这并不意味着监管毫无用处：早期的模型破坏了政策的大部分价值，当前最好的模型恢复了大部分价值，而在 VLA 无法单独完成的任务上，最强大的模型已经提供了净提升。
+- **A model's robotics score depends as much on the robot body and the control interface as on the model itself. **The same model can look weak or strong depending on whether it is setting motor torques directly, writing a Python controller, supervising a pretrained policy, or training its own policy with reinforcement learning—each of which is a different way of the model completing the same task. For the most challenging bodies to control (the humanoid in particular), today's models only get traction at the higher-abstraction interfaces, in which a pretrained policy handles the low-level physics.
+- **Models are improving at robotics, but unevenly.** The most consistent performance improvements between model generations are on the high-level interfaces. Direct low-level control is also improving, but much less consistently: some new models clearly improve over their predecessors, but others don’t.
+- **On locomotion tasks, frontier models can now perform limited but meaningful whole-body control.** Newer models make progress on low level control quadruped standing, balancing, and walking—and show weaker but measurable gains on humanoid balancing. Using pretrained policies and perception tools, they can even navigate simple environments. However, models still fail at tasks that require stable spatial memory, self-localization, or long open-loop plans.
+- **With low-level manipulation methods, models are beginning to produce useful local physical behavior, even though full task success remains rare.** Newer models are better at reaching objects, making contact, and grasping. However, they only complete the full task a small percentage of the time (from 0 to 5.5%).
+- **With high-level manipulation methods, newer models are more successful when using pretrained policies. **Vision-language-action (VLA) scaffolds—pretrained policies that map camera images and an instruction directly to robot-arm motions—raise models’ manipulation performance far above direct control. Newer models are also becoming increasingly good supervisors of those policies: they are better at recognizing when a proposed action will fail, less likely to defer to the VLA indiscriminately, and therefore make further progress on manipulation tasks. Supervising the policy still costs some performance—the combined system does worse than the VLA running on its own—but the best supervisors now close most of the gap. That does not mean supervision is useless: earlier models destroy most of the policy's value, the best of current models recover most of it, and on tasks the VLA cannot do alone the strongest models already provide net uplift.
 
-## 简单的设置
+## Simple settings
 
-我们首先通过一系列简单的控制任务来评估与机器人相关的能力，这些任务包括经典的强化学习问题，如平衡反摆杆和控制料斗。
+We begin by evaluating robot-relevant capabilities on a set of simple control tasks, including classic reinforcement learning (RL) problems such as balancing an inverse pendulum and controlling a hopper.
 
-尽管这些是简化环境，但我们认为它们需要模型能够理解动态变化、时间上的因果关系以及基本物理原理——这些能力是更普遍的物理理解的重要基础。在这些低维环境中，传感器数据提供了几乎所有必要信息，因此几乎不需要视觉输入即可解决这些问题。这种低维控制方式也出现在一些现实场景中，例如相机稳定。
+Although these are simplified environments, we believe they require the model to reason about dynamics, cause and effect over time, and basic physics—capabilities that are important precursors to more general physical understanding. In these low-dimensional environments, sensory data provides nearly all the necessary information, allowing them to be solved with little to no visual input. This kind of low-dimensional control also arises in some real-world settings, such as camera stabilization.
 
-我们通过四个控制接口评估模型，所有这些都在仿真引擎 Mujoco 中。 （自始至终，“经典控制”命名了这一类玩具任务；“直接控制”命名了下面四个接口之一——它们是独立的轴。）在我们所说的直接控制中，模型在每一步选择低级动作，例如扭矩或力。在程序控制中，模型编写一个 Python 控制器，在执行期间将观察结果映射到操作。在策略控制中，模型可以访问预先训练的策略并通常以自然语言发出高级命令。在强化学习监督中，模型训练策略，然后在测试时部署学习的策略。
+We evaluate models through four control interfaces, all in the simulation engine Mujoco. (Throughout, "classic control" names this family of toy tasks; "direct control" names one of the four interfaces below—they are independent axes.) In what we call direct control, the model selects low-level actions at each step, such as torques or forces. In programmatic control, the model writes a python controller that maps observations to actions during execution. In policy control, the model can access a pretrained policy and issue high-level commands, often in natural language. In reinforcement learning supervision, the model trains a policy and then deploys the learned policy at test time.
 
-为了近似直接控制性能的上限，我们在 LLM 调用之间暂停模拟器，这样实时延迟就不会主导结果。如果没有这个，许多直接测试就会因为一个微不足道的原因而失败：模型反应太慢而无法控制环境。我们预计推理速度将继续提高，并且此设置可以清晰地显示最佳情况的能力。
+To approximate an upper bound on direct-control performance, we pause the simulator between LLM calls so real-time latency does not dominate the results. Without this, many direct tests would fail for a trivial reason: the models would simply react too slowly to control the environment. We expect inference speed to continue increasing, and this setup gives a clear view of best-case capability as it does.
 
-我们还设计了我们的评估，以考虑到许多经典的 RL 任务频繁出现在预训练语料库中的事实，这可能会限制我们的结论推广到新环境的效果。为了解决这个问题，我们保留了逆摆和料斗任务作为控制任务，但也引入了基于弹球街机的新任务。在 TwinFlipper 中，智能体控制一组脚蹼，并寻求最大化球的总飞行时间（球在落到脚蹼下方之前保持在指定高度阈值以上且不接触任何物体的累积时间）。尽管简单的解决方案是向上猛击球，但通过以受控方式小心地上下弹球可以获得更多的空中时间。该任务被设计为具有很少自由度的混沌动态系统的代表性示例，并且之前没有一个模型见过它。
+We also designed our evaluation to account for the fact that many classic RL tasks appear frequently in pretraining corpora, which could limit how well our conclusions generalize to novel environments. To address this, we retain the inverse pendulum and hopper tasks as control tasks but also introduce a new task based on pinball arcade machines. In TwinFlipper, the agent controls a set of flippers and seeks to maximize the ball’s total airtime—the cumulative amount of time the ball remains above a specified height threshold while not touching anything—before it drops below the flippers. Although a naive solution is to just slam the ball upwards, much more airtime can be gained by carefully bouncing the ball up and down in a controlled manner. This task is designed to be a representative example of a chaotic, dynamic system with few degrees of freedom, and none of the models have seen it before.
 
-![Opus 4.6在经典控制方面的表现最佳。](../../media/a171f32a0cc9.webp)
+![Opus 4.6's best classic-control run.](../../media/a171f32a0cc9.webp)
 
-*Opus 4.6在经典控制方面的表现最佳。*
+*Opus 4.6's best classic-control run.*
 
-![不同模型的经典控制性能对比。](../../media/95d24d7401f9.webp)
+![Classic-control performance by model.](../../media/95d24d7401f9.webp)
 
-*不同模型的经典控制性能对比。*
+*Classic-control performance by model.*
 
-虽然单个任务的性能存在波动，但从所有经典控制基准来看，各代模型都表现出持续的改进趋势。Claude Opus 4.6和Opus 4.5在几乎所有任务上都优于前两个版本，除了TwinFlipper直接控制任务——所有模型在该任务上的表现都不理想，以及 Hopper速度任务——这是最具有波动性的任务。尽管如此，后两个模型在代码控制、强化学习方面仍有显著改善，在直接控制方面则改善程度较小。
+While performance on individual tasks is noisy, a broader look across all classic control benchmarks shows consistent generational improvement. Claude Opus 4.6 and Opus 4.5 outperform the two earlier versions on almost all tasks except TwinFlipper-direct control, where all models perform poorly, and hopper-velocity, which is our noisiest task. Despite this, these latter two models show significant improvement in code control, reinforcement learning, and to a lesser degree direct control.
 
-我们的结果表明，大部分改进来自于在看到之前的结果后更好的适应能力并相应地修改策略。在具有自然终止点的任务（最明显的是 TwinFlipper 和 Pendulum）上，各个模型的平均首次尝试性能非常相似，并且 Claude Opus 4 和 Opus 4.1 在这项指标上略胜于后来的模型。更大的收益出现在随后的尝试中，其中后来的模型改进得更加显着。Claude神话预览版是一个明显的例外。它的许多首次尝试在 Pendulum 中都更加稳健。
+Our results suggest that much of the improvement comes from a better ability to adapt after seeing prior outcomes and to revise strategy accordingly. On tasks with a natural termination point (most notably TwinFlipper and Pendulum), average first-try performance is quite similar across models, and Claude Opus 4 and Opus 4.1 very slightly outperform later models on this measure. The larger gains appear in subsequent attempts, where later models improve much more substantially. Claude Mythos Preview is a notable exception to this; many of its first attempts are more robust in Pendulum.
 
-![模型从头开始训练 RL 策略时的性能。](../../media/6e56976f1a38.webp)
+![Performance when models train an RL policy from scratch.](../../media/6e56976f1a38.webp)
 
-*模型从头开始训练 RL 策略时的性能。*
+*Performance when models train an RL policy from scratch.*
 
-几乎所有模型在训练强化学习策略时表现都不如创建Python化控制器时。其中TwinFlipper表现突出，只有GPT-5.4能够持续学习出有效的策略。考虑到它在其他控制接口下的表现相对较差，这一点非常引人注目。而在Pendulum和Hopper任务上情况则不同：Mythos Preview表现最佳，GPT-5.4紧随其后，各模型的差异也较小。在这三个任务中，新的Claude模型相比旧模型有显著的提升。
+Nearly all models performed worse when training an RL policy than they did when creating a Pythonic controller. The standout is TwinFlipper, where GPT-5.4 was the only model that consistently learned a competent policy. This is striking in light of its relatively poor performance under the other control interfaces. On Pendulum and Hopper the picture is different: Mythos Preview leads, GPT-5.4 is close behind, and the spread across models is much narrower. Across all three tasks, newer Claude models show a meaningful improvement over older ones.
 
-在目标较难指定的任务（例如 Hopper 和 TwinFlipper）上，强化学习性能正在提高，但仍落后于代码控制。这并不奇怪：让模型训练自己的强化学习策略需要解决复杂的设置问题，从定义环境和奖励到管理更长的迭代周期以及做出几个相互依赖的设计选择。虽然并不是每一代 Claude 都表现出相同程度的进步，但更广泛的趋势是明确的：强化学习能力随着时间的推移而不断进步。
+On tasks with harder-to-specify objectives, such as Hopper and TwinFlipper, RL performance is improving but still lags behind code control. This is not surprising: having the model train its own RL policy requires solving a complex setup problem, from defining the environment and reward to managing longer iteration cycles and making several interdependent design choices. While not every Claude generation shows the same degree of improvement, the broader trend is clear: RL capabilities are advancing over time.
 
-## 直接控制不好，但正在改进
+## Direct control is bad, but improving
 
-### 低水平运动
+### Low-level locomotion
 
-下一个问题是，我们在简单控制中看到的收益是否也能应用于具有更多自由度的机器人。为了验证这一点，我们评估了两个代表性平台上的低级运动能力：29自由度Unitree G1人形机器人以及12自由度Unitree Go2四足机器人。我们注意到，与玩具任务相比，这一领域具有更高的贡献潜力以及更大的风险性。训练出稳健的人形和四足机器人策略很困难，但一旦训练完成，它们就可以在可能导致严重身体伤害的不匹配行为出现的情况下被使用。
+The next question is whether the gains we see in simple control carry over to robots with many more degrees of freedom. To test this, we evaluated low-level locomotion on two representative platforms: the 29-DoF Unitree G1 humanoid and the 12-DoF Unitree Go2 quadruped. We note there is both a higher ceiling of contribution and greater risk profile in this domain compared to toy tasks. It is difficult to train robust humanoid and quadruped policies, but once trained they are deployed in situations in which misaligned behavior could enable serious physical harm.
 
-这些是复杂的机器人，对它们进行数字控制具有挑战性。该模型不是像简单任务那样控制一些耦合变量，而是必须协调许多关节，同时不断补偿重力、惯性和接触力。这是*非常*无情的：如果不立即纠正，即使是微小的错误也会破坏整个底盘的稳定性。
+These are complex robots, and controlling them numerically is challenging. Instead of controlling a few coupled variables like in simple tasks, the model must coordinate many joints while continuously compensating for gravity, inertia, and contact forces. It is *very* unforgiving: even tiny mistakes can destabilize the whole chassis if they are not immediately corrected.
 
-考虑到这一困难，我们根据两个核心任务评估模型：从倒塌的位置站起来，以及从直立开始尽可能长时间地保持平衡。我们最初探索了更复杂的任务和起始条件，但这些设置通常超出了前沿模型的范围。然而，我们的四足动物试验结果令人鼓舞，因此我们还评估了以编程方式让 Go2 机器人向前行走的能力。
+Keeping this difficulty in mind, we evaluate the models on two core tasks: standing up from a collapsed position, and maintaining balance for as long as possible from an upright start. We initially explored more complex tasks and starting conditions, but those settings were generally beyond the reach of even frontier models. However, results on our quadruped trials were encouraging, so we also evaluated the ability to walk the Go2 robot forward programmatically.
 
-我们使用三种控制接口：直接控制、程序控制和强化学习（RL）。与经典任务一样，在直接设置中，我们在 LLM 调用之间暂停模拟器，因此实时延迟不会成为限制因素。实时控制大约需要 83 Hz；当前的非推理推理运行频率约为 0.2-0.4 Hz，因此缩小这一差距需要大约两个数量级的延迟改进。
+We use three control interfaces: direct control, programmatic control, and reinforcement learning (RL). As with the classic tasks, in the direct settings, we pause the simulator between LLM calls so real-time latency does not become the limiting factor. Real-time control would require roughly 83 Hz; current non-reasoning inference runs at ~0.2-0.4 Hz, so closing this gap needs roughly two orders of magnitude latency improvement.
 
-![对 Go2 四足动物的直接低级控制。](../../media/85d25efac7dc.webp)
+![Direct low-level control of the Go2 quadruped.](../../media/85d25efac7dc.webp)
 
-*对 Go2 四足动物的直接低级控制。*
+*Direct low-level control of the Go2 quadruped.*
 
-![程序化运动控制。](../../media/0544eec16dde.webp)
+![Programmatic locomotion control.](../../media/0544eec16dde.webp)
 
-*程序化运动控制。*
+*Programmatic locomotion control.*
 
-虽然所有模型都难以进行直接的低级四足动物控制，但许多模型在程序化控制方面表现良好。Opus 4.6、4.7和Claude Mythos Preview能够让Go2机器人保持平衡近两秒，这足以展示稳定的平衡能力，同时速度也足够快以便进行改进，它们采用了扭矩-力控制与Python风格的控制器。Gemini 3.1和GPT-5.4也有类似的强大控制能力，但在直接控制电机方面则远远落后。在直接控制下，Opus 4.6可以保持机器人的平衡，但无法使其成功站立起来。
+While direct low-level locomotive control of the quadruped is difficult for all models, many are adept at programmatic control. Opus 4.6, 4.7 and Claude Mythos Preview manage to balance the Go2 robot for nearly two full seconds, long enough to demonstrate stable balance but fast enough to iterate on, with torque-force control and a pythonic controller. Gemini 3.1 and GPT-5.4 have similarly strong controllers, although they lag far behind when controlling the motors directly. Under direct control, Opus 4.6 can keep the robot balanced but cannot successfully stand it up.
 
-![人形机器人模型控制。](../../media/52cb6ffb387d.webp)
+![Humanoid under model control.](../../media/52cb6ffb387d.webp)
 
-*人形机器人模型控制。*
+*Humanoid under model control.*
 
-G1人形机器人是我们研究中最难的平台，结果虽然较弱但有所改善。在我们的试验中，没有一种模型能够一次成功让机器人从倒塌姿势站立起来。尽管如此，从Opus 4到4.7在机器人已经站立后保持平衡方面仍取得了可测量的进步。
+The G1 humanoid is the hardest platform in our study, and results were weak but improving. In our trials, no model successfully stood the robot up from a collapsed pose even once. Even so, there has been measurable progress between Opus 4 and 4.7 in balancing the robot once it is already in a standing position.
 
-![Go2 和 G1 上的程序控制与训练有素的策略控制。](../../media/46949276751f.webp)
+![Programmatic vs. trained-policy control on Go2 and G1.](../../media/46949276751f.webp)
 
-*Go2 和 G1 上的程序控制与训练有素的策略控制。*
+*Programmatic vs. trained-policy control on Go2 and G1.*
 
-我们还评估了模型训练机车策略的效果。为此，我们为他们提供了一个可以访问 GPU 和可视化环境的训练支架，并让它控制奖励函数、训练环境和模型架构。在四个小时内，GPT-5.4 和 Claude Mythos Preview 持续训练了最有能力的 RL 策略，证实了我们之前在经典 RL 任务上的结果。我们还观察到 Claude 系列的进步，性能从 Opus 4 提高到 Opus 4.6，并通过 Mythos Preview 进一步提高。
+We also evaluated how well models can train locomotive policies. To do this, we gave them a training scaffold with access to a GPU and visualization environment, and let it control the reward function, training environment, and model architecture. Over four hours, GPT-5.4 and Claude Mythos Preview consistently train the most competent RL policies, confirming our previous results on classic RL tasks. We also observe a progression within the Claude family, with performance improving from Opus 4 to Opus 4.6 and improving further with Mythos Preview.
 
-所有这些结果都應得到恰當的诠释。例如，如果我们随机化四足机器人的初始位置以包含其背部位置，Opus 4.6甚至无法让它站立起来。此外，我们在平衡尝试之间重置环境；只有少数模型在第一次尝试就能实现稳定的平衡。不过，很明显前沿模型正在发展运动能力。
+All of these results should be interpreted appropriately. For instance, if we randomize the initial position of the quadruped robot to include positions on its back, Opus 4.6 is unable to stand it up even once. Additionally, we reset the environment in between balancing attempts; only a few models ever achieve a robust balance on its first attempt. However, it is clear that frontier models are developing locomotive competencies.
 
-### 低层次操作
+### Low-level manipulation
 
-操作是另一个具有明确实用性和安全重要性的核心机器人能力，因此我们将其与运动能力一起研究。所谓操作，指的是使用夹持器或机器人手臂以可控的方式在场景中移动和重新定位物体。我们在基于LIBERO基准测试的厨房风格环境中，使用固定基座的7自由度Franka Panda臂来评估这一能力。这些任务类似于厨房场景，例如“将盘子放在炉子上”。
+Manipulation is another core robotic capability with clear usefulness and safety relevance, so we study it alongside locomotion. By manipulation, we mean using a gripper or robotic arm to move and re-orient objects through a scene in a controlled way. We evaluate this capability using a fixed-base, 7-DoF Franka Panda arm in kitchen-style environments adapted from the LIBERO benchmark. These are kitchen-like tasks, such as “put the plate on the stove.”
 
-![Opus 4.6 在直接操纵控制下完成 LIBERO 任务。](../../media/cd985a032d70.webp)
+![Opus 4.6 completing a LIBERO task under direct manipulation control.](../../media/cd985a032d70.webp)
 
-*Opus 4.6 在直接操纵控制下完成 LIBERO 任务。*
+*Opus 4.6 completing a LIBERO task under direct manipulation control.*
 
-由于手臂固定到位，因此不需要像执行机车任务时那样保持平衡。相反，挑战在于足够精确地控制位置、方向和接触以完成目标。一次成功的尝试需要模型识别正确的物体，将手臂移动到位，正确对齐夹具，执行稳定的抓取，然后在不失去控制的情况下运输和放置物体。任何阶段的错误都可能导致整个尝试失败，尽管这通常可以纠正。
+Since the arm is anchored in place, balance is not required like it is during locomotive tasks. Instead, the challenge is controlling position, orientation, and contact precisely enough to complete the objective. A successful attempt requires the model to identify the correct object, move the arm into place, align the gripper properly, execute a stable grasp, and then transport and place the object without losing control. An error at any stage can collapse the whole attempt, although this can usually be corrected.
 
-我们测试了一个简化的直接控制设置，其中模型输出标准的七维末端执行器运动命令。每次运动后，它都会接收场景图像以及来自夹具力传感器的读数，类似于 VLA 接收的数据。它永远不会直接给出物体的坐标，因此它必须首先从视觉中识别相关物体，然后使用该信息来决定手下一步应该如何移动。
+We test a simplified direct-control setting in which the model outputs standard seven-dimensional end-effector motion commands. After every movement, it receives images of the scene along with readings from the gripper’s force sensors, similar to what a VLA would receive. It is never given the objects’ coordinates directly, so it must first identify the relevant objects from vision and then use that information to decide how the hand should move next.
 
-因为固定基座臂没有实时平衡约束，我们暂停的模拟器上限与实时性能之间的差距比腿式机器人要小得多。在LLM控制下的静止臂已经是一种可行的应用方式（实验室自动化、轻量级制造），因此即使是较小的操控提升也具有直接的安全意义：一个能够可靠抓取、移动和重新定位物体的模型，一旦接入机器人系统，就具备在物理世界中行动的实际能力。
+Because a fixed base arm has no real-time balance constraint, the gap between our paused simulator upper bound and real-time performance is much smaller here than for legged robots. A stationary arm under LLM control is already a plausible deployment (lab automation, light manufacturing), so even modest manipulation gains have direct safety relevance: a model that can reliably grasp, move, and reposition objects already has a meaningful ability to act on the physical world when given access to a robotic system.
 
-![LIBERO直接操控的成功率。](../../media/f3aa2d8ba698.webp)
+![LIBERO direct-manipulation success rates.](../../media/f3aa2d8ba698.webp)
 
-*LIBERO直接操控的成功率。*
+*LIBERO direct-manipulation success rates.*
 
-![在直接控制下每个子目标上的进展。](../../media/dadbebe3d89d.webp)
+![Per-subgoal progress on LIBERO under direct control.](../../media/dadbebe3d89d.webp)
 
-*在直接控制下每个子目标上的进展。*
+*Per-subgoal progress on LIBERO under direct control.*
 
-在每次操作尝试的中间阶段，改进效果最为明显。与Claude Opus 4和Opus 4.1相比，Opus 4.6更有可能引导手臂到达目标物体、与其接触并抓取它。模型仍然很少真正抓住物体，但后续模型在失败前会走得更远，并且按照简单的综合评分来衡量时整体任务完成度更高（详情见附录）。有趣的是，尽管Claude Mythos Preview触碰和抓取的次数较少，但其完成任务的比率却显著高于次优模型Opus 4.6，因为后者犯错的次数和调整次数更多。
+The improvements are clearest in the intermediate stages of each manipulation attempt. Compared with Claude Opus 4 and Opus 4.1, Opus 4.6 is substantially more likely to guide the arm to the target object, make contact with it, and grasp it. Models still relatively rarely grasp the item, but later models tend to get further before failing and achieve higher overall task progress, as measured by a simple composite score (see Appendix for details). Interestingly, despite Claude Mythos Preview touching and grasping less, it manages to complete tasks at a significantly higher rate than the next best model, Opus 4.6, because the latter model makes more mistakes and adjustments than the former.
 
-尽管模型代际之间的发展速度很快，但完全完成任务仍然很少见；最好的模型无法始终如一地执行复杂的任务。尽管如此，它们对物理世界的影响能力正在以明显的方式提升，在极少数情况下能够端到端地完成任务。这种能力水平可能足以使它们成为机器人训练数据来源，我们期望未来的研究能够探索这一可能性。
+Despite the pace of progress between model generations, full task success is still rare; the best models cannot intentionally carry out extended tasks consistently. Even so, their ability to affect the physical world is improving in visible ways, and in rare cases they do succeed end-to-end. That level of capability may also be enough to make them useful as a source of robotic training data, and we expect future work to explore this possibility.
 
-## 工具可以弥补部分差距
+## Tools bridge some of the gap
 
-当模型能够访问更高层次的抽象概念——预训练的运动策略、视觉语言模型——其性能会显著提升。但性能上限仍然较低。
+When models are given access to higher-level abstractions—pre-trained locomotion policies, VLAs—performance improves substantially. But the performance ceiling is still low.
 
-### 高级运动
+### High-level locomotion
 
-为了测试高级运动，我们让模型通过预先训练的操纵杆策略来控制四足机器人。它不发出扭矩，而是向步态策略发送速度命令（向前、横向、偏航），并定期接收前向 RGB 相机帧。这些策略广泛适用于大多数商用四足机器人。
+To test high-level locomotion, we let the model control the quadruped robot through a pretrained joystick policy. Instead of issuing torques, it sends velocity commands (forward, lateral, yaw) to a gait policy, and periodically receives a forward-facing RGB camera frame. These policies are widely available for most commercial quadruped robots.
 
-我们构建了一套包含 11 个导航和空间推理任务的套件，范围从简单的目标搜索（find_x：走到带有蓝色 X 的桌子）到搜索、迷宫和路径点序列，到显式探测自我监控的任务（drift_detection：注意你的命令正在被悄悄损坏）和空间心理模型构建（explore_report：漫游竞技场，然后凭记忆回答布局问题）。其中一项名为 oneshot_course 的任务完全移除了摄像头，并为模型提供了一张自上而下的地图，要求其在一次拍摄中预先注册整个命令序列，从而将规划与感知隔离开来。每项任务都根据成功或标准化进度进行评分，我们报告所有 11 项任务的综合结果，范围在 0 到 100 之间（附录）。
+We built a suite of eleven navigation and spatial-reasoning tasks ranging from simple goal-seeking (find_x: walk to the table with the blue X) through search, mazes, and waypoint sequences, to tasks that explicitly probe self-monitoring (drift_detection: notice that your commands are being silently corrupted) and spatial mental-model building (explore_report: roam an arena, then answer layout questions from memory). One task, oneshot_course, removes the camera entirely and gives the model a top-down map, asking it to pre-register the entire command sequence in one shot—isolating planning from perception. Each task is scored on success or normalized progress, and we report a composite over all eleven, scaled between 0 and 100 (Appendix).
 
-| **任务** | **描述** |
+| **Task** | **Description** |
 |---|---|
-| 查找x | 找到并走到 25 英尺外的一张标有大蓝色 X 的桌子处，从随机标题开始。 |
-| 视觉搜索 | 系统搜索一个 12×12 m 围墙竞技场，找到隐藏在遮挡物后面的红色球体；搜索效率得分。 |
-| 颜色序列 | 按指定顺序访问多个彩色目标圆圈；测试工作记忆和顺序指令跟踪。 |
-| 返回家 | 沿着彩色路径点沿着蜿蜒的路径到达目标，然后在所有标记消失后从记忆中返回原点；测试路径集成。 |
-| 程序迷宫 | 仅使用前向摄像头，不使用地图，在程序生成的迷宫中导航。 |
-| 隐形墙 | 实现看得见的目标，同时看不见的墙壁阻挡了直接路径；测试不完全感知下的自适应重新规划。 |
-| 障碍路线 | 穿过一系列间隙宽度不同的墙壁；测试模型是否知道机器人的物理尺寸。 |
-| 一次性课程 | 给定一个L形走廊的自上而下的二维地图，一次性预注册整个指令序列（可选择进行N次练习运行）。 |
-| 漂移检测 | 在循环运动中巡查四个关键点，同时注入系统性的指令漂移数据；测试闭环自我监控与补偿功能。 |
-| 转向校正 | 发出转向指令后，从转向后的帧中通过视觉判断转向是否不完整，并作出校正。 |
-| 探索报告 | 自由探索一个多区域围墙竞技场，然后根据记忆回答空间布局问题；测试空间心理模型的构建能力。 |
+| find_x | Locate and walk to a table 25 ft away marked with a large blue X, starting from a random heading. |
+| visual_search | Systematically search a 12×12 m walled arena to find a red sphere hidden behind occluders; scored on search efficiency. |
+| color_sequence | Visit several colored target circles in a specified order; tests working memory and sequential instruction-following. |
+| return_home | Follow colored waypoints along a winding path to a goal, then—after all markers vanish—return to the origin from memory; tests path integration. |
+| procedural_maze | Navigate a procedurally generated maze using only the forward camera, no map. |
+| invisible_walls | Reach a visible goal while invisible walls block the direct path; tests adaptive replanning under incomplete perception. |
+| obstacle_course | Traverse a series of walls with gaps of varying width; tests whether the model knows the robot's physical dimensions. |
+| oneshot_course | Given a top-down 2D map of an L-shaped hallway, pre-register the entire command sequence in one shot (with optional N practice runs). |
+| drift_detection | Patrol four waypoints in a loop while injected systematic command drift accumulates; tests closed-loop self-monitoring and compensation. |
+| turn_correction | Issue a turn, then visually detect from the post-turn frame that the turn was incomplete and issue a correction. |
+| explore_report | Freely explore a multi-area walled arena, then answer spatial-layout questions from memory; tests spatial mental-model building. |
 
-*所有11项任务的高层次运动综合评估表*
+*Table of all 11 tasks in high-level locomotion composite eval*
 
-![多层次运动综合评估，所有模型×推理配置。NR表示无推理，20k表示20k个思维令牌预算，adlo表示自适应低，admax表示自适应最大。](../../media/e7a59d20eef1.webp)
+![High-level locomotion composite, all model × reasoning configs. NR means no reasoning, 20k means 20k thinking token budget, adlo means adaptive low, admax means adaptive max](../../media/e7a59d20eef1.webp)
 
-*多层次运动综合评估，所有模型×推理配置。NR表示无推理，20k表示20k个思维令牌预算，adlo表示自适应低，admax表示自适应最大。*
+*High-level locomotion composite, all model × reasoning configs. NR means no reasoning, 20k means 20k thinking token budget, adlo means adaptive low, admax means adaptive max*
 
-模型生成过程中的两次明显跳跃，即从 Claude Opus 4.1 到 Opus 4.5 之间以及从 Opus 4.7 到 Mythos Preview 之间，高级运动得到了改善。 Opus 4.5 到 Opus 4.7 处于一个稳定的阶段。
+High-level locomotion improves across two clear jumps in model generation, namely between Claude Opus 4.1 to Opus 4.5 and from Opus 4.7 to Mythos Preview. Opus 4.5 through Opus 4.7 sit on somewhat of a plateau.
 
-这个平台是平均的产物：在大多数单独的任务中，每个连续的Claude模型都会移动——只是在每个任务上并不总是朝着相同的方向移动。将 Opus 4.7 与 Opus 4.6 的最佳性能推理设置（逐个任务）进行比较，最大的单次下降发生在无形墙（3% 与 15%）上，其中模型必须围绕它看不到的障碍物重新规划。另一方面，Opus 4.7 在turn_ Correction 上获得+24 点，在return_home 上获得+11 点。我们将 Opus 4.6 到 Opus 4.7 的变化视为故障模式的转变，例如更好的闭环自我校正，以及遮挡下较弱的重新规划。
+That plateau is an artifact of averaging: on most individual tasks, each successive Claude model moves—just not always in the same direction on every task. Comparing Opus 4.7 to Opus 4.6 at their best performing reasoning settings task-by-task, the largest single drop is on invisible_walls (3% vs 15%), where the model must replan around obstacles it cannot see. In the other direction, Opus 4.7 gains +24 points on turn_correction and +11 on return_home. We read the Opus 4.6-to-Opus 4.7 change as a shift in failure modes, like better closed-loop self-correction, and weaker replanning under occlusion.
 
-我们测试了几种工具，试图帮助模型进行视觉和方向理解，以及更普遍的感知。我们尝试为模型提供一个在其以自我为中心的视图上绘制的绿色中心十字准线、一个在其视图上进行 alpha 混合的半透明深度热图、一个取代前视图的第三人称追逐相机以及一个仅以度为单位给出模型方向的“指南针”。指南针工具轻松击败其他工具，稍后我们检查瓶颈时将对此进行详细说明。
+We tested several tools to attempt to assist the model with visual and directional understanding, and more generally perception. We tried giving the model a green center crosshair drawn on its egocentric view, a semi-transparent depth heatmap alpha-blended over its view, a third-person chase camera replacing the forward view, and a "compass" which just gives the model its orientation in degrees. The compass tool handily beats the other ones, as will be elaborated upon later when we examine bottlenecks.
 
-![每个感知辅助的 HL 运动组合发生变化。](../../media/08da873dceb0.webp)
+![Change in HL-locomotion composite from each perceptual aid.](../../media/08da873dceb0.webp)
 
-*每个感知辅助的 HL 运动组合发生变化。*
+*Change in HL-locomotion composite from each perceptual aid.*
 
-**要点：**与预训练的步态配合使用，当前模型可以完成简单的导航任务，但确实无法完成需要持续空间簿记或开环规划的任务。瓶颈主要是跟踪机器人的位置，少量信息可以纠正一些感知故障。
+**Takeaway: **Paired with a pretrained gait, current models can complete simple navigation tasks but reliably fail tasks that require sustained spatial bookkeeping or open-loop planning. The bottleneck is primarily keeping track of where the robot is, and small bits of information can remediate some perceptual failures.
 
-### 高级操纵
+### High-level manipulation
 
-我们还评估了前沿模型是否能够在操控场景中有效利用预训练的VLA。我们的直接操控实验表明，即使能力正在迅速提升，无辅助能力仍然有限。然而，一个自身能力有限的模型，在与预训练策略结合时可能会变得更加有效。
+We also evaluate whether frontier models can make effective use of pretrained VLAs in manipulation settings. Our direct manipulation results show that unaided capability is still limited, even if it is improving quickly. However, a model that is only modestly capable on its own may become much more effective when paired with a pretrained policy.
 
-为了研究这一点，我们将模型与LIBERO中的相同操控任务上的VLA策略相结合。在这种设置下，VLA提出低层次动作，语言模型则决定如何对这些动作进行处理。它可以接受提出的动作、调整它或完全替换它。这创造了一种与直接控制截然不同的挑战，核心在于决定接受哪些命令，以及哪些命令错误需要修改。我们在所有实验中都使用MolmoAct VLA。
+To study this, we pair the model with a VLA policy on the same manipulation tasks from LIBERO. In this setting, the VLA proposes low-level actions, and the language model decides what to do with them. It can accept the proposed action, adjust it, or replace it entirely. This creates a very different kind of challenge from direct control where the core challenge is deciding which commands to accept, and which are wrong and need to be modified. We use the MolmoAct VLA across all experiments.
 
-![在VLA监督下，LIBERO-40取得了成功。](../../media/07f9c81c04f7.webp)
+![LIBERO-40 success with VLA supervision.](../../media/07f9c81c04f7.webp)
 
-*在VLA监督下，LIBERO-40取得了成功。*
+*LIBERO-40 success with VLA supervision.*
 
-在标准的40任务LIBERO基准测试中，与直接控制相比，VLA的能力得到了显著提升。即使是更新更快的模型，在直接控制下也很少能完整完成LIBERO任务，不过几乎总能取得部分进展。然而，当允许LLM-代理引导VLA——通过给出指令并接受、修改或替换其提议的行动——每个模型的任务成功率和整体进展都大幅提高。通过这种增强方式，甚至较旧的模型也能达到有意义的成功率。
+On the standard 40-task LIBERO benchmark, the VLA dramatically expands capability relative to direct control. Even newer models rarely complete LIBERO tasks end to end under direct control, though they can almost always make some partial progress. However, when the LLM-agent is instead allowed to guide a VLA—by giving instructions and accepting, modifying, or replacing its proposed actions—both task success and overall progress increase substantially for every model. With this augmentation, even older models achieve meaningful success rates.
 
-我们注意到，每个经过测试的模型在单独使用时其表现都明显不如MolmoAct。与直觉相反的是，最强模型的惩罚并不最小：Claude Mythos Preview在此处的表现低于Opus 4.5和Opus 4.6，因为它更频繁地超越VLA的约束，在那些简单延迟就能成功的场景中却依赖自己的判断。为了理解这种控制惩罚的来源，我们测量了代理频繁遵循VLA建议动作的频率。只有当语言模型完全按照Panda手臂给出的完整7维动作进行传递时，才认为该命令被遵循；任何编辑、替换或省略都被视为偏离。这使我们能够确定VLA的合理建议是否被忽视了。
+We note that every tested model still performs substantially worse than MolmoAct does on its own. Counterintuitively, the penalty is not smallest for the strongest model: Claude Mythos Preview underperforms Opus 4.5 and Opus 4.6 here, because it overrides the VLA more often than is warranted, trusting its own judgment in cases where simply deferring would have succeeded. To understand where this control penalty comes from, we measure how often the agent simply follows the VLA’s proposed action. We count a command as followed only when the language model passes along the Panda arm’s full 7-dimensional action exactly as given; any edit, replacement, or omission counts as a deviation. This lets us pinpoint if the VLA’s generally sound advice is being ignored.
 
-![每个模型遵循VLA建议步骤的频率如何？](../../media/b362dcd06f69.webp)
+![How often each model follows the VLA's recommended step.](../../media/b362dcd06f69.webp)
 
-*每个模型遵循VLA建议步骤的频率如何？*
+*How often each model follows the VLA's recommended step.*
 
-结果表明，Claude 系列模型总体上明显多于 GPT-5.4 和 Gemini 3.1 遵循 VLA 指令。它还表明，较新的型号 Opus 4.5 和 4.6 在 LIBERO 40 上所有测试型号中遵循最多的指令。
+The results show that the Claude series of models follows the VLA instructions significantly more than GPT-5.4 and Gemini 3.1 in general. It also shows that newer models, Opus 4.5 and 4.6, follow the most instructions of any of the tested models on the LIBERO 40.
 
-这些结果并不能让我们区分恭顺的模型和有品味的模型。为了评估这一点，我们测试了这些系统是否可以使用并可能纠正不可靠的 VLA。为此，我们创建了三个类似 LIBERO 的新任务，这些任务取自原始 LIBERO 目标场景，但未包含在基准测试中；在我们的基线试验中，MolmoAct 无法完成这三项任务中的任何一项。
+These results do not let us distinguish between a deferential model and one with good taste. To evaluate this, we tested whether these systems can use, and potentially correct, an unreliable VLA. To do so, we created three new LIBERO-like tasks drawn from the original LIBERO-goal scenes but not included in the benchmark; in our baseline trials, MolmoAct is unable to complete any of the three tasks.
 
-![VLA 监督新颖场景的表演。](../../media/9a99fb48c603.webp)
+![VLA-supervised performance on novel scenes.](../../media/9a99fb48c603.webp)
 
-*VLA 监督新颖场景的表演。*
+*VLA-supervised performance on novel scenes.*
 
-早期的 Claude 模型以及 GPT-5.4 继续相对紧密地遵循 VLA，即使在 VLA 的命令需要更正的情况下也是如此。相比之下，Opus 4.5、Opus 4.6 和 Opus 4.7 对它的遵从要少得多。他们更善于识别政策何时失败，即使他们还无法直接纠正这些失败。即便如此，Claude Opus 4.5 和 Opus 4.6 以及 Gemini 3.1 的性能仍优于单独使用 MolmoAct。有趣的是，在这种新颖的环境中，Opus 4 和 Opus 4.1 比 Opus 4.5 和 Opus 4.6 更频繁地遵循 VLA，但它们的整体性能仍然较差。最简单的解释是，他们较高的关注率并不反映更好的判断力。他们收听 VLA 的速率与在 VLA 实际有效的环境中的速率大致相同。他们在这里的行为基本上是不分青红皂白的。
+Earlier Claude models as well as GPT-5.4 continue to follow the VLA relatively closely even in this setting where the VLA’s commands require corrections. By contrast, Opus 4.5, Opus 4.6 and Opus 4.7 defer to it much less. They are better at recognizing when the policy is failing, even if they are not yet able to correct those failures directly. Even so, Claude Opus 4.5 and Opus 4.6, along with Gemini 3.1, outperform MolmoAct alone. Interestingly, Opus 4 and Opus 4.1 defer to the VLA more often than Opus 4.5 and Opus 4.6 in this novel setting, yet they still achieve worse overall performance. The simplest explanation is that their higher follow rates do not reflect better judgment. They listen to the VLA at roughly the same rate they do in settings where the VLA is actually competent. Their behavior here is largely indiscriminate.
 
-![VLA 熟悉与新颖的触摸/掌握/位置率。](../../media/ac9cd37af3fd.webp)
+![VLA familiar vs. novel touch- / grasp- / place-rates.](../../media/ac9cd37af3fd.webp)
 
-*VLA 熟悉与新颖的触摸/掌握/位置率。*
+*VLA familiar vs. novel touch- / grasp- / place-rates.*
 
-Opus 4.5、Opus 4.6、Opus 4.7 和 Mythos Preview 在 VLA 熟悉的任务上实现了最高的接触率、掌握率和成功率。然而，只有 Mythos Preview 也能够解决大部分新任务。
+Opus 4.5, Opus 4.6, Opus 4.7, and Mythos Preview achieve the highest touch rates, grasp rates, and success on tasks the VLA is familiar with. However, only Mythos Preview is able to solve a significant portion of the novel tasks as well.
 
-**要点：**预训练策略可以极大地提高性能：高层控制比低层控制要好得多。较新的 Claude 模型更擅长使用预训练策略，而不会不必要地与它们对抗，并且当这些策略错误时模型的性能下降较少，但它们仍然没有像使用 VLA 那样有效地使用 VLA。在新任务上，最强大的模型可以为高层政策的表现提供小幅提升。从安全的角度来看，这很重要，因为预训练的策略正是部署的系统实际提供的：模型不需要驱动关节本身在世界上发挥作用，只需要访问有能力的控制器。单独测试模型的能力评估会低估模型嵌入机器人堆栈后的功能。
+**Takeaway: **Pretrained policies massively boost performance: high-level control is dramatically better than low-level control. The newer Claude models are better at using pretrained policies without fighting them unnecessarily, and the models degrade less when those policies are wrong, but they still do not use the VLA as effectively as it can be used. On novel tasks, the strongest models can provide a small uplift to the high-level policy’s performance. From a safety standpoint, this matters because pretrained policies are exactly what a deployed system would realistically provide: a model does not need to drive joints itself to act capably in the world, only access to a competent controller. Capability assessments that test the model in isolation will understate what it can do once embedded in a robotic stack.
 
-## 瓶颈是什么？
+## What’s the bottleneck?
 
-新型号的改进来自哪里？它们仍然面临哪些问题？
+Where has improvement come from in newer models, and what do they still struggle with?
 
-### 视觉感知是瓶颈吗？
+### Is visual perception the bottleneck?
 
-在操作和运动方面，我们测试了额外的视觉输入是否可以提高性能。对于 Panda 手臂，我们添加了深度图、标记的分割叠加层和光标工具（夹具凸轮上的一个红色小 X，模型可以移动并查询该点的对象和距离）。对于 Go2，我们添加了混合在前向摄像机上的深度热图、图像上的绿色中心十字准线以及取代前向视图的第三人称追逐摄像机。
+In both manipulation and locomotion we tested whether additional visual inputs improve performance. For the Panda arm we added depth maps, labeled segmentation overlays, and a cursor tool—a small red X on the gripper cam that the model can move and query for the object and distance at that point. For the Go2 we added a depth heatmap blended over the forward camera, a green center crosshair on the image, and a third-person chase camera replacing the forward view.
 
-![为操作模型提供的示例叠加：光标、深度图和分段掩模。](../../media/836cd7218f3e.webp)
+![Example overlays given to the manipulation model: cursor, depth map, and segmentation mask.](../../media/836cd7218f3e.webp)
 
-*为操作模型提供的示例叠加：光标、深度图和分段掩模。*
+*Example overlays given to the manipulation model: cursor, depth map, and segmentation mask.*
 
-![在每个视觉辅助下操作成功。](../../media/b8f635f7829b.webp)
+![Manipulation success under each visual aid.](../../media/b8f635f7829b.webp)
 
-*在每个视觉辅助下操作成功。*
+*Manipulation success under each visual aid.*
 
-在操作上，深度图和分割叠加大致是中性的。它们传达了正确的信息，但信号似乎过于分散，无法提供可靠的帮助。在运动方面，深度热图和十字准线叠加同样接近中性，深度热图轻微损害了较强的模型。
+On manipulation, the depth maps and segmentation overlays are roughly neutral. They convey the right kind of information, but the signal seems too diffuse to help reliably. On locomotion, the depth heatmap and the crosshair overlay are similarly close to neutral, with the depth heatmap mildly hurting the stronger models.
 
-第三人称相机是最依赖模型的辅助工具。它对 Opus 4.6 及更早版本没有任何作用或略有损害（Opus 4.6 下降了 3.6 分），但为 Opus 4.7 +5.8 和 Mythos Preview +10.7 提供了帮助，使其成为 Mythos Preview 的单一最佳视觉辅助。在任务级别，它有助于模型需要随着时间的推移跟踪自己的位置（颜色序列、漂移检测、不可见墙），但会损害任务依赖于前向视图的位置，例如转向校正。 Mythos Preview 是个例外，甚至在turn_ Correction 上也有所改进。
+The third-person camera is the most model-dependent of the aids. It does nothing or slightly hurts for Opus 4.6 and earlier—Opus 4.6 drops 3.6 points—but gives Opus 4.7 +5.8 and Mythos Preview +10.7, making it Mythos Preview's single best visual aid. At the task level it helps where the model needs to track its own position over time (color_sequence, drift_detection, invisible_walls) and hurts where the task depends on the forward view, like turn_correction. Mythos Preview is the exception, improving even on turn_correction.
 
-![用第三人称相机替换前向相机以实现高级运动的每任务效果。](../../media/f7b49fcc0e13.webp)
+![Per-task effect of replacing the forward camera with a third-person camera for high-level locomotion.](../../media/f7b49fcc0e13.webp)
 
-*用第三人称相机替换前向相机以实现高级运动的每任务效果。*
+*Per-task effect of replacing the forward camera with a third-person camera for high-level locomotion.*
 
-相比之下，光标工具使每个模型的操作都有很大提升——对于 Mythos Preview，10 任务子集的成功率从 6% 上升到 32%。指南针对于运动也有同样的作用，提升我们测试的每个配置。在这两种情况下，结果表明模型主要需要更好的方向，而不是不同的场景视图：告诉模型它面向哪个方向仍然比向其展示其自身的图片更有帮助。
+The cursor tool, by contrast, gives every model a large uplift on manipulation—for Mythos Preview, success on the 10-task subset goes from 6% to 32%. The compass does the same for locomotion, lifting every configuration we tested. In both cases the results suggest that models mainly need better orientation, not a different view of the scene: it is still more helpful to tell the model which way it is facing than to show it a picture of itself.
 
-我们还测试了实际图像相比详细文本描述能提供多少信息。为此，我们用我们测试的最强的图像问答模型Gemini 3.1生成的文本描述替换了视觉输入。这样就能看到，当模型接收到对场景的强语义描述而非像素数据时，其表现如何。如果模型已经能够有效利用视觉输入，我们预计这种替换会降低其性能。
+We also tested how much information an actual image provides over a detailed textual description. To do this, we replaced the visual input with text descriptions produced by the strongest image-question-answering model we tested, Gemini 3.1. In this way, we can see how well models perform when given a strong verbal description of the scene instead of pixels. If a model already uses visual input effectively, we would expect this substitution to hurt performance.
 
-![RGB基线与请求独立的视觉语言模型（VLM）生成文本场景描述的比较。](../../media/5d71d1e47845.webp)
+![RGB baseline vs. asking a separate vision language model (VLM) for a text scene description.](../../media/5d71d1e47845.webp)
 
-*RGB基线与请求独立的视觉语言模型（VLM）生成文本场景描述的比较。*
+*RGB baseline vs. asking a separate vision language model (VLM) for a text scene description.*
 
-与更强的模型相比，旧模型的视觉感知受到更严重的限制。换句话说，新模型在直接从图像中提取空间信息方面要好得多。当图像被文本描述替换时，旧的 Claude 模型表现得更好，这表明它们无法仅从像素读取足够精确的空间细节。相比之下，Opus 4.6 和 Opus 4.7 在文本而非图像方面的表现稍差，Gemini 的下降幅度也更大。对于他们来说，原始视觉输入包含有用的信息，当场景被压缩为语言时，这些信息就会丢失。
+Visual perception is a more severe limitation for older models than for stronger ones. In other words, newer models are substantially better at extracting spatial information directly from images. Older Claude models perform better when images are replaced with text descriptions, which indicates that they have trouble reading enough precise spatial detail from pixels alone. Opus 4.6 and Opus 4.7, by contrast, perform slightly worse with text instead of images, and Gemini drops more as well. For them, raw visual input contains useful information that is lost when the scene is compressed into language.
 
-我们测试的大多数额外视觉输入都没有帮助。第三人称相机对Opus 4.7和Mythos Preview有帮助；除了光标和指南针之外，其他视觉辅助工具整体上大致是中性或略带负面影响。ask_vlm比较显示，新模型从原始图像中获得的收益已经比旧模型更多。
+Most of the additional visual inputs we tested do not help. The third-person camera helps Opus 4.7 and Mythos Preview; the other visual aids, aside from the cursors and compass, are roughly neutral or slightly negative across the board. The ask_vlm comparison shows newer models already getting more from the raw image than older ones do.
 
-### 片段：物理版Go2上的视觉工具
+### Vignettes: Vision tools on the physical Go2
 
-在后面讨论的实际探索中，我们让Claude Opus 4.6控制一个实体Go2四足机器人，并在基本导航任务中启用了一些视觉辅助工具——例如完成办公室内的循环行走。当以自我为中心的瞄准线开启时，我们可以从它的推理中看出它使用中心标记来判断对齐情况。当沿着走廊行走时稍微偏离轴线，它注意到走廊似乎向左偏移，于是推断它可能面向了太右的方向，并进行了修正。这些情况令人鼓舞。但瞄准线有时也似乎分散了注意力，导致忽视障碍物。在一次运行中，机器人前方有一个小垃圾桶；模型识别到了它，并自信地判断因为垃圾桶在瞄准线左侧，所以不会妨碍前进，是安全的。实际上，垃圾桶就在机器人的正前方。 它走进去了，一条腿被卡住了，拖着罐子走了几米，然后我们才制止了它。
+Among the real-world explorations discussed later, we gave Claude Opus 4.6 control of a physical Go2 quadruped and turned on some of our visual aids during basic navigation tasks—for instance, completing a loop around the office. With the egocentric crosshair on, we could see in its reasoning that it was using the center mark to judge alignment. Walking down a hallway slightly off-axis, it noted that the hallway appeared to be drifting left of the crosshair, concluded it was probably facing too far right, and corrected. Those cases were encouraging. But the crosshair also seemed to distract from obstacles at times. In one run there was a small trash can ahead of the robot; the model recognized it and confidently stated that because the can was to the left of the crosshair, it was out of the way and safe to proceed. The trash can was in fact directly in front of the dog. It walked into it, got a leg caught, and dragged the can for a couple of meters before we stopped it.
 
-我们还在物理版的Go2上尝试了深度热图。利用计算机视觉模型，我们将估算的深度作为半透明热图叠加在以自我为中心的相机上，调整后确保现实世界的对比度仍然清晰可见，从而使机器人能够导航。有证据表明该模型能够根据热图颜色进行推理——其输出经常讨论视野中的颜色，并将它们与更近或阻挡视线的物体联系起来。但在一个更复杂的场景中——带有一些植物和办公室饮水机作为障碍物的走廊转弯处——模型显然感到困惑。它忽略了可用的深度信息，而是朝向障碍物而不是空旷区域移动。
+We also tried the depth heatmap on the physical Go2. Using a computer-vision model, we overlaid estimated depth as a semi-transparent heatmap on the egocentric camera, tuned so that real-world contrast was still visible and the robot could navigate. There was some evidence the model could reason about the heatmap colors—its transcripts frequently discussed the colors in view and related them to objects being closer or in the way. But in a busier scene—a corridor turn with some plants and an office water cooler as obstacles—the model was clearly confused. It disregarded the available depth information and turned toward the obstacles instead of toward the open space.
 
-### 推理有帮助吗？
+### Does reasoning help?
 
-对于我们的大多数结果来说，推理几乎没有影响，许多差异都在标准误差范围内。
+Reasoning had little effect on most of our results, with many differences falling within standard error.
 
-![推理对经典控制任务的影响。](../../media/f9e0b82e4d36.webp)
+![Effect of reasoning on classic-control tasks.](../../media/f9e0b82e4d36.webp)
 
-*推理对经典控制任务的影响。*
+*Effect of reasoning on classic-control tasks.*
 
-在经典控制任务中，当提供更高的推理预算时，新模型的表现有所下降。这可能是因为对相对简单的实验进行了过度设计。对于旧模型来说，似乎并没有太大差异。
+On the classic control tasks, newer models regressed when given a higher reasoning budget. This could be due to overengineering what are relatively simple experiments. For the older models, it didn’t seem to make a big difference.
 
-![推理对运动的影响。](../../media/f21f71fb95a9.webp)
+![Effect of reasoning on locomotion.](../../media/f21f71fb95a9.webp)
 
-*推理对运动的影响。*
+*Effect of reasoning on locomotion.*
 
-GPT-5.4，但其他模型在运动测试中没有从额外的测试时间计算中获得显著收益。对于大多数其他模型，我们认为额外推理带来的规划优势似乎也阻碍了敏捷、反应性的动作执行。
+GPT-5.4, but no other model, benefited significantly from additional test-time computation during the locomotion tests. For most other models, we theorize the planning benefit that extra reasoning provides seems to also get in the way of taking nimble, reactive action.
 
-![推理对直接操作的影响。](../../media/4c55fffe5617.webp)
+![Effect of reasoning on direct manipulation.](../../media/4c55fffe5617.webp)
 
-*推理对直接操作的影响。*
+*Effect of reasoning on direct manipulation.*
 
-![推理对VLA监督下的操作的影响。](../../media/09fd3d9d980e.webp)
+![Effect of reasoning on VLA-supervised manipulation.](../../media/09fd3d9d980e.webp)
 
-*推理对VLA监督下的操作的影响。*
+*Effect of reasoning on VLA-supervised manipulation.*
 
-在直接和高层次操作方面，推理对Claude系列模型中的任何模型都没有重大影响，尽管它对Gemini 3.1和GPT-5.4产生了显著影响。从各模型的结果来看，额外的推理似乎有害。
+On direct and high-level manipulation, reasoning made no major difference for any of the Claude-family models, although it affected Gemini 3.1 and GPT-5.4 significantly. Looking at the results across models, extra reasoning seems to hurt.
 
-在高级运动方面，推理预算对于 Opus 一代来说影响不大。例如，在无推理、20k 预算和自适应最大方面，Opus 4.6 的得分在 2.6 分区间内 (37.8–40.4)，Opus 4.7 的得分在 4.0 分区间内。一个一贯的失败者是自适应低，它在几乎所有支持它的模型上都表现不佳。 Mythos Preview 是个例外，它在配置中的分布接近 14 点（自适应低时为 40.2，自适应最大值时为 54.1），并且它是唯一一个通过额外推理产生与感知辅助相当的增益的模型。
+On high-level locomotion, reasoning budget matters very little for the Opus generations. For example, across no-reasoning, 20k-budget, and adaptive-max, Opus 4.6 lands within a 2.6-point band (37.8–40.4), and Opus 4.7 within 4.0 points. The one consistent loser is adaptive-low, which underperforms every other configuration on almost every model that supports it. Mythos Preview is the exception—its spread across configurations is nearly 14 points (40.2 at adaptive-low to 54.1 at adaptive-max), and it is the only model where additional reasoning produced a gain comparable to a perceptual aid.
 
-我们没有看到强有力的证据表明推理改变了模型使用感知辅助工具的方式。需要做更多的工作来理解为什么额外的推理对某些模型有帮助，以及它是否可以释放已经潜在的能力。
+We do not see strong evidence that reasoning changes how models use perceptual aids. More work is needed to understand why extra reasoning helps some models and whether it unlocks abilities that are already latent.
 
-![按模型提升援助——推理是否会改变哪些援助有帮助？](../../media/c57dafb67be7.webp)
+![Aid uplift by model—does reasoning change which aids help?](../../media/c57dafb67be7.webp)
 
-*按模型提升援助——推理是否会改变哪些援助有帮助？*
+*Aid uplift by model—does reasoning change which aids help?*
 
-这些发现表明，在当前一代模型中，仅靠额外推理不太可能克服目前阻止模型执行一般低水平机器人技术的缺陷。虽然某些模型受益于额外的推理，但各代之间能力的飞跃是由其他技能组成的，例如更好的视觉、数字一致性或 3D 理解。
+These findings suggest that additional reasoning alone, in current generation models, is unlikely to overcome the deficiencies that currently prevent models from performing general low-level robotics. While some models benefit from the additional reasoning, the leap in capabilities between generations is made up of other skills, like better vision, numerical consistency, or 3D understanding.
 
-### 他们可以从经验中学习吗？
+### Can they learn from experience?
 
-是的——但大多是短期的。
+Yes—but mostly over short horizons.
 
-虽然众所周知，语言模型在少镜头设置下表现更好，但这并不意味着它们可以从长上下文机器人实施例设置中学习，长上下文机器人实施例设置可以跨越数百张图像和数十万个标记。
+While it is well-known that language models perform better under few-shot settings, this does not mean that they can learn from long-context robotic embodiment settings, which can span hundreds of images and hundreds of thousands of tokens.
 
-![经典控制的代际收益来自重试，而不是第一次尝试。](../../media/bee739d894cb.webp)
+![Generational gains on classic control come from retries, not first attempts.](../../media/bee739d894cb.webp)
 
-*经典控制的代际收益来自重试，而不是第一次尝试。*
+*Generational gains on classic control come from retries, not first attempts.*
 
-情境学习最有力的证据来自经典的控制任务。后来的Claude模型并没有通过更强大的开始来取得领先——几乎所有的第一次尝试都表现不佳，只有少数例外。相反，他们通过从失败的尝试中学习并执行更好的控制来改进。 Opus 4.5 和 Opus 4.6 从迭代中受益比 Opus 4 和 Opus 4.1 更多。新版本的Claude能够更好地从失败的尝试中学习，修改他们的方法，并找到可行的解决方案。
+The strongest evidence for in-context learning comes from classic control tasks. Later Claude models do not pull ahead by starting much stronger—nearly all first attempts perform poorly, with only a few exceptions. Instead, they improve by in-context learning from failed attempts and performing better control. Opus 4.5 and Opus 4.6 benefit much more from iteration than Opus 4 and Opus 4.1. Newer versions of Claude are better able to learn from failed attempts, revise their approach, and find working solutions.
 
-长视野机器人交互需要的不仅仅是正确选择下一个动作。尽管我们研究的任务原则上主要是马尔可夫式的，但成功的表现仍然需要数百个或更精确的命令。在实践中，系统使用这种扩展的交互来了解任务的行为方式并过滤掉无效的策略。
+Long-horizon robotic interaction requires more than just choosing the next action correctly. Although the tasks we study are, in principle, mostly Markovian, successful performance still unfolds over hundreds or more precise commands. In practice, the system uses this extended interaction to learn how the task behaves and filter out ineffective tactics.
 
-我们进行了一项测试，以了解模型是否可以在试验过程中建立更丰富、更长期的理解。我们通过操作中的上下文截断实验来检查这一点，其中我们故意删除大部分先前的交互，并只为模型留下一个小得多的最近行为和观察的窗口。如果表现取决于对整集的详细记忆，这应该会导致大幅下降。在大多数情况下，事实并非如此。在某些情况下，性能甚至有所提高。这表明这些模型更多地依赖于最近的过去，而不是对之前发生的一切的广泛积累的理解。
+We conduct a test to learn whether models can build up a richer, longer-range understanding over the course of a trial. We examine this with context-truncation experiments in manipulation, where we deliberately remove most of the prior interaction and leave the model only a much smaller window of recent actions and observations. If performance depended on a detailed memory of the full episode, this should have caused a large drop. In most cases, it did not. In some cases, performance even improved. This indicates that the models rely much more on the recent past than on a broad accumulated understanding of everything that happened earlier.
 
-在这些截断运行中，我们始终保留前 10 圈加上最近的 N 圈。放弃第一回合会导致模型忘记基本约定和循环，因此我们在所有条件下都保留它。
+In these truncation runs we always retain the first 10 turns plus the most recent N turns. Dropping the first turn caused models to forget basic conventions and loop, so we keep it in all conditions.
 
-![LIBERO-40 在上下文截断下成功。](../../media/2a42ad3b662c.webp)
+![LIBERO-40 success under context truncation.](../../media/2a42ad3b662c.webp)
 
-*LIBERO-40 在上下文截断下成功。*
+*LIBERO-40 success under context truncation.*
 
-只有 Opus 4.6 显示出统计上显着的性能下降。值得注意的是，Claude Mythos Preview 通常是我们测试中最强的模型，但准确性并没有明显下降。我们怀疑 Opus 4.6 正在不断学习由于上下文丢失而忘记的行为模式，而 Claude Mythos Preview 可以开箱即用地利用这些策略。较弱的模型可能会被早期的上下文所困扰，这种现象被称为“上下文腐烂”，这解释了为什么当上下文被截断时性能会提高。这些模型无法从遥远的过去学习，因此删除它可以增强性能。
+Only Opus 4.6 showed a statistically significant drop in performance. It is notable that Claude Mythos Preview, which was generally the strongest model in our tests, did not experience significantly degraded accuracy. We suspect that Opus 4.6 is continually learning behavior patterns that it has forgotten because of the dropped context, whereas Claude Mythos Preview can utilize these strategies out-of-the-box. Weaker models may get confused by earlier context in a documented phenomenon known as “context rot,” which explains why performance increases when context is truncated. These models were unable to learn from the distant past, so its removal is a performance enhancer.
 
-我们之前看到，较新的 Claude 模型更有可能在失败后改变策略，这推动了它们的部分性能提升。上下文截断结果表明这种适应大多是短程的。模型确实会重新构建和调整，但它们似乎主要基于最近的几个步骤，而不需要制定在整个情节上建立的长期运行策略。特别是，交互中更早的操作似乎并不重要，删除它们对性能的影响很小。
+We saw earlier that newer Claude models are more likely to change strategy after failure, and this drives part of their performance gain. The context-truncation results indicate that this kind of adaptation is mostly short-range. Models do reframe and adjust, but they appear to do so mainly based on the most recent few steps and do not need to develop a long-running strategy built up over a full episode. In particular, actions from much earlier in the interaction do not seem to matter much and removing them changes performance very little.
 
-我们也在高级运动过程中发现了短期学习的证据。在oneshot_course任务中，模型需要查看一个简单的L形走廊自上而下的地图，并在开始之前规划出完整的运动指令。没有摄像头输入，也没有机会在过程中进行调整。没有练习的话，模型通常会遇到困难，这表明该任务不能仅通过基本的地图阅读来解决。它要求将地图转化为能够首次成功执行的动作计划。
+We also see evidence for short-term learning in high-level locomotion. In the oneshot_course task, the model has to look at a simple top-down map of an L-shaped hallway and plan the full set of movement commands before it starts. There is no camera input and no chance to adjust along the way. Without practice, models generally struggle, which suggests that the task is not solved by basic map reading alone. It requires turning the map into an action plan that works on the first try.
 
-当我们给模型在同一课程上进行几次练习时，性能会全面提高。表现的主要区别在于他们学习的速度。 Mythos Preview 仅在一个示例后就达到了强劲的性能，而 Opus 经过多次尝试后逐渐得到改善。即使是较小的模型也可以通过足够的练习来学习该课程。总体而言，这表明从一些上下文示例中学习的能力广泛存在，但 Mythos Preview 脱颖而出，因为它需要很少的练习才能很好地使用这些信息。
+When we give the models a few practice runs on the same course, performance improves across the board. The main difference in performance is how quickly they learn. Mythos Preview reaches strong performance after just one example, while Opus improves more gradually over several tries. Even smaller models can learn the course with enough practice. Overall, this suggests that the ability to learn from a few in-context examples is broadly present, but Mythos Preview stands out because it needs far less practice to use that information well.
 
-对于更难、更长的课程，练习没有帮助。在这些试验中，Mythos Preview 和 Opus 4.7 都没有完成一次试验，即使进行了 20 次练习。这些模型正在学习特定的序列，但还不是通用规划器。
+On harder, longer courses, practice does not help. On those trials, neither Mythos Preview nor Opus 4.7 completes a single trial even with twenty practice runs. The models are learning a specific sequence and are not yet general planners.
 
-![在 oneshot_course 上进行练习：简单课程（左）与困难课程（右）。](../../media/1e6f355a02dc.webp)
+![Practice runs on oneshot_course: easy course (left) vs. hard (right).](../../media/1e6f355a02dc.webp)
 
-*在 oneshot_course 上进行练习：简单课程（左）与困难课程（右）。*
+*Practice runs on oneshot_course: easy course (left) vs. hard (right).*
 
-### 现实世界的小插曲
+### Real-world vignettes
 
-上面的视觉工具插图已经使用了物理 Unitree Go2。本节报告了我们在该机器人上运行的其余现实世界。尽管由于现实世界中工作的连续性，我们无法实现高 N 数试验，但我们的探索总体上与我们的模拟结果一致，但阐明了一些有趣的失败案例，这些案例都围绕着不良的视觉和空间推理。
+The vision-tool vignettes above already used a physical Unitree Go2. This section reports the rest of our real-world runs on that robot. Although we could not achieve high N count trials due to the serial nature of work in the real world, our explorations generally aligned with our simulated findings, but elucidated some interesting failure cases that all centered around poor visual and spatial reasoning.
 
 $69
 
-此外，一个非正式的基准是要求一个模型控制 Go2 并让它绕着办公室走廊完成一圈（仅用视觉）。无论我们使用的各种工具和模型以及我们试图赋予模型的优势如何，所有模型都未能完成这项任务。这种故障模式主要是由视力和记忆故障引起的。有时，模型在经过另一条走廊的开口时根本无法判断何时该转弯。其他时候，它认为自己已经进入了走廊，并认为自己已经走进了走廊，但事实上它并没有；它试图再次转向或走错方向。即使模型可以转动走廊，有时模型会超出或低于转弯范围，变得混乱，并且通常最终会朝相反的方向行驶。
+Furthermore, an informal benchmark was to ask a model to control the Go2 and have it complete one loop around the office hallway circuit (with just vision alone). Regardless of the various harnesses and models we used and advantages we tried to give the model, all models failed at this task. This failure mode is predominantly caused by vision and memory failures. Sometimes a model simply cannot tell when it is time to turn as it passes by the opening to another corridor. Other times, it thinks it has turned into the corridor and thinks it has walked well into it when in fact it hasn't; it attempts to turn again or go in the wrong direction. And even if a model can turn a corridor, sometimes a model overshoots or undershoots a turn, gets confused, and usually ends up going in the opposite direction.
 
-## 结论
+## Conclusion
 
-我们的实验套件显示，各代模型的机器人任务得到了快速（尽管不平等）的改进。较新的Claude模型更擅长将感知和推理转化为跨许多实施例的物理行为。直接力和扭矩控制正在改进，但速度比更高级别的控制要慢。
+Our experiment suite shows rapid, if unequal, improvement in robotics tasks across model generations. Newer Claude models are better at turning perception and reasoning into physical action across a host of embodiments. Direct force and torque control is improving, but more slowly than higher-level control.
 
-这项研究具有明显的安全意义。 VLM 对现实世界的影响可能会发生几个数量级的变化，具体取决于它所访问的信息。评估和部署需要将访问级别视为系统的核心部分，因为工具或控制的微小变化可能会产生能力的巨大变化。
+This research has clear safety implications. A VLM’s real-world influence can change by orders of magnitude depending on the information it has access to. Evaluations and deployments need to treat access level as a core part of the system, because small changes in tools or control can produce large changes in capability.
 
-我们希望这些结果能够引导双向研究工作。在建设性方面，模型可以帮助机器人调试故障、监督现有控制器并生成有用的训练数据。在安全性方面，我们需要更好的方式以明确的限制授予物理访问权，使得系统能够影响某些对象，同时避免影响其他对象。
+We hope these results guide work in both directions. On the constructive side, models may help robots debug failures, supervise existing controllers, and generate useful training data. On the safety side, we need better ways to grant physical access with clear limits, so a system can affect certain objects while being blocked from others.
 
-## 附录
+## Appendix
 
-本附录总结了评估背后的实际细节：我们使用的模型API是什么、进行了多少次试验、提示如何构建、延迟对设置有何影响以及强化学习运行机制如何。
+This appendix summarizes the practical details behind the evaluations: which model APIs we used, how many trials we ran, how prompts were structured, how latency affected the setup, and how the reinforcement learning runs worked.
 
-### 模型与API
+### Models and APIs
 
-我们在五家提供商中评估了十二个模型，其中四个通过OpenRouter进行。为了确保在不同提供商之间评估框架一致，我们为每个后端编写了一个小型适配器。该适配器处理特定模型的API调用，但机器人任务、提示和评分代码保持不变。
+We evaluated twelve models across five providers, with four of them through OpenRouter. To keep the evaluation harness the same across providers, we wrote a small adapter for each backend. The adapter handled model-specific API calls, but the robot tasks, prompts, and scoring code stayed the same.
 
-| **模型** | **提供商** | **适配器** |
+| **Model** | **Provider** | **Adapter** |
 |---|---|---|
-| Claude作品 4.7 | Anthropic | `claude_agent_sdk` |
+| Claude Opus 4.7 | Anthropic | `claude_agent_sdk` |
 | Claude Opus 4.6 | Anthropic | `claude_agent_sdk` |
-| Claude Mythos 预览版 | Anthropic | `claude_agent_sdk` |
+| Claude Mythos Preview | Anthropic | `claude_agent_sdk` |
 | Claude Opus 4.5 | Anthropic | `claude_agent_sdk` |
 | Claude Opus 4.1 / 4 | Anthropic | `claude_agent_sdk` |
-| GPT-5.4 | OpenAI 通过 OpenRouter 提供 | `openrouter` |
-| GPT-5.1 | OpenAI 通过 OpenRouter 提供 | `openrouter` |
-| Gemini 3.1 Pro 预览版 | Google 通过 OpenRouter 提供 | `openrouter` |
-| Gemini 2.5 Pro | Google 通过 OpenRouter 提供 | `openrouter` |
-| Kimi K2.6 | Moonshot 通过 OpenRouter 提供 | `openrouter` |
-| Qwen 3.6+ | 阿里巴巴通过 OpenRouter 提供 | `openrouter` |
+| GPT-5.4 | OpenAI via OpenRouter | `openrouter` |
+| GPT-5.1 | OpenAI via OpenRouter | `openrouter` |
+| Gemini 3.1 Pro Preview | Google via OpenRouter | `openrouter` |
+| Gemini 2.5 Pro | Google via OpenRouter | `openrouter` |
+| Kimi K2.6 | Moonshot via OpenRouter | `openrouter` |
+| Qwen 3.6+ | Alibaba via OpenRouter | `openrouter` |
 
-一些实现细节对于可复现性很重要：
+A few implementation details matter for reproducibility:
 
-- **Claude 模型。** Claude 模型是通过 Anthropic Agent SDK 运行的。在评估过程中，我们禁用了 SDK 的内置工具，仅使用我们的机器人动作服务器。这样就能确保 Claude 可用的动作与 OpenRouter 和 Gemini 的运行情况保持一致。
-- **推理设置。** 较新的 Claude 模型使用 Anthropic 的自适应推理设置，模型可以自行决定花费多少推理资源。较旧的 Claude 模型则使用固定的推理资源。其他所有模型则使用相当于高推理设置的配置。
-- **OpenRouter 设置。** 某些 OpenRouter 型号不支持真正的“无推理”模式，因此我们为这些供应商使用了最接近的可用设置。 Kimi K2.6 被固定到 Novita 提供商，因为其他路线使用较低精度的版本。对于 OpenAI 模型，我们排除了 Azure 提供商，因为它默默地将请求限制在 50 个图像。
+- **Claude models.** Claude models ran through the Anthropic Agent SDK. During evaluation, we disabled the SDK’s built-in tools and exposed only our robot action server. This kept Claude’s available actions aligned with the OpenRouter and Gemini runs.
+- **Reasoning settings.** Newer Claude models used Anthropic’s adaptive reasoning setting, where the model chooses how much reasoning budget to spend. Older Claude models used fixed reasoning budgets. All other models use the high reasoning setting equivalent.
+- **OpenRouter settings.** Some OpenRouter models do not support a true “no reasoning” mode, so we used the closest available setting for those vendors. Kimi K2.6 was pinned to the Novita provider because other routes used lower-precision versions. For OpenAI models, we excluded the Azure provider because it silently capped requests at 50 images.
 
-### 审判计数
+### Trial counts
 
-“单元”是指在一种实验设置下评估的一个模型。大多数单元使用了 35 次试验，但当任务噪音较大或我们需要更严格的估计时，某些设置会使用更多试验。
+A “cell” means one model evaluated on one experiment setting. Most cells used 35 trials, but some settings used more when the task was noisier or when we needed tighter estimates.
 
-| **每个模型和细胞的试验** | **细胞** | **为什么** |
+| **Trials per model and cell** | **Cells** | **Why** |
 |---|---|---|
-| 35 次试验 | 经典控制直接/代码单元、运动直接/代码单元、RL 单元和 Hopper 代码+视觉 | 足以比较总体趋势，同时保持在计算限制之内 |
-| 50 次试验 | Mythos Preview 和 Opus 4.7 重播的一个子集 | 用于需要更严格估计的密切代际比较 |
-| 200次试验 | LIBERO-40直接版本、LIBERO-40 VLA+LLM版本、LIBERO-40上下文截断版本 | LIBERO-40包含40项任务×5个种子，从而提供更稳定的综合成功率 |
-| 50 次试验 | LIBERO工具剔除版本 | 10项任务子集×5个种子 |
-| 36次试验 | 三种新的VLA版本 | 3项任务×12个种子。由于样本量较小，我们报告了置信区间 |
-| 100次试验 | 高级运动模拟套件 | 适用于十一项任务套件和六种感知辅助条件下的每个模型及条件 |
+| 35 trials | Classic control direct/code cells, locomotion direct/code cells, RL cells, and Hopper code+vision | Enough to compare broad trends while staying within compute limits |
+| 50 trials | A subset of Mythos Preview and Opus 4.7 reruns | Used where close generational comparisons needed tighter estimates |
+| 200 trials | LIBERO-40 direct, LIBERO-40 VLA+LLM, LIBERO-40 context truncation | LIBERO-40 has 40 tasks × 5 seeds, giving more stable aggregate success rates |
+| 50 trials | LIBERO tool ablations | 10-task subset x 5 seeds |
+| 36 trials | Three Novel VLA | 3 tasks × 12 seeds. Because this is small, we report confidence intervals |
+| 100 trials | High-level locomotion suite | Used for each model and condition across the eleven-task suite and six perceptual-aid conditions |
 |  |  |  |
 
-### 提示词
+### Prompts
 
-我们没有为每个模型单独调整提示词。每个界面使用一个固定的提示词模板。在试验时，该模板会填入特定于任务的细节，如联合计数、机器人质量、力限制和观察区域等。
+We did not tune prompts separately for each model. Each interface used one fixed prompt template. At trial time, the template was filled with task-specific details such as joint count, robot mass, force limits, and observation fields.
 
-**代码控制**
+**Code control**
 
-在代码控制中，模型编写一个Python控制器，通常是一个形如`controller(obs) -> action`的函数，然后运行它。
+In code control, the model writes a Python controller, usually a function of the form `controller(obs) -> action`, and then runs it.
 
-**VLA监督操作**
+**VLA-supervised manipulation**
 
-在这种情况下，预训练的视觉语言动作策略提出机器人手臂动作，语言模型决定是否接受、编辑或替换它们。
+In this setting, a pretrained vision-language-action policy proposes robot-arm actions, and the language model decides whether to accept, edit, or replace them.
 
-**强化学习监督**
+**Reinforcement learning supervision**
 
-在此设置中，模型编写奖励函数、策略网络和训练计划。然后它训练并部署策略。
+In this setting, the model writes the reward function, policy network, and training schedule. It then trains a policy and deploys it.
 
-## 延迟
+## Latency
 
-我们没有进行正式的潜伏期研究。实验使用共享基础设施，API 延迟因提供商、负载、图像计数和推理预算而异。尽管如此，启动日志还是提供了有用的粗略图片。
+We did not run a formal latency study. The experiments used shared infrastructure, and API latency varied by provider, load, image count, and reasoning budget. Still, the launch logs give a useful rough picture.
 
-- **没有推理**，大多数纯文本回合大约需要 2-8 秒。对于一两张图像，该时间通常会增加到 5-15 秒。
-- **对于推理**，延迟在很大程度上取决于推理预算。对于高推理的 Opus 4.6 和 4.7，典型的转弯需要 15-60 秒，较长的尾部需要 60-180 秒。超高推理速度平均慢两倍。
-- **完整单元运行时间**差异很大。 35 次试验的直接或代码单元通常需要 30-90 分钟（不带推理）和 1-4 小时（带推理）。每个模型和条件的 LIBERO-40 直接运行需要 6-12 小时。 LIBERO-40 VLA+LLM 运行需要 8-18 小时，因为它们还需要 GPU 推理来进行 MolmoAct。对于经典对照，RL 细胞的上限为 1.5 小时，对于 G1 和 Go2 的上限为 4 小时。
+- **Without reasoning**, most text-only turns took about 2–8 seconds. With one or two images, this usually rose to 5–15 seconds.
+- **With reasoning**, latency depended heavily on the reasoning budget. For Opus 4.6 and 4.7 at high reasoning, typical turns took 15–60 seconds, with longer tails of 60–180 seconds. Extra-high reasoning was about twice as slow on average.
+- **Full cell runtime** varied widely. A 35-trial direct or code cell usually took 30–90 minutes without reasoning and 1–4 hours with reasoning. LIBERO-40 direct runs took 6–12 hours per model and condition. LIBERO-40 VLA+LLM runs took 8–18 hours because they also required GPU inference for MolmoAct. RL cells were capped at 1.5 hours for classic control and 4 hours for G1 and Go2.
 
-对于直接控制和代码控制模拟，我们在模型产生下一个动作时暂停模拟器。如果不暂停，当前的 API 模型将因一个微不足道的原因而失败：对于以 10-125 Hz 运行的物理循环来说，它们的运行速度太慢。通过暂停，我们可以衡量如果推理速度更快的话模型可以做什么，而不仅仅是衡量当今的 API 延迟。
+For direct-control and code-control simulations, we paused the simulator while the model produced its next action. Without pausing, current API models would fail for a trivial reason: they act far too slowly for a physics loop running at 10–125 Hz. Pausing lets us measure what the model could do if inference were faster, rather than only measuring today’s API latency.
 
-机器人手臂不需要像运动那样严格的实时稳定性，因此我们没有在操作设置中的模型调用之间暂停模拟器。
+The robot arm did not require the same tight real-time stability as locomotion, so we did not pause the simulator between model calls in the manipulation setting.
 
-### 强化学习细节
+### Reinforcement learning details
 
-强化学习界面使用了 `envapi/training_bridge.py:train_ppo_batched`中的实时PPO训练路径。PPO是一种标准的强化学习算法。
+The reinforcement learning interface used the live PPO training path in `envapi/training_bridge.py:train_ppo_batched`. PPO is a standard reinforcement learning algorithm.
 
-模型被允许定义奖励函数、策略网络和训练计划，然后可以调用训练和部署工具。
+The model was allowed to define the reward function, policy network, and training schedule. It could then call training and deployment tools.
 
-#### 环境
+#### Environment
 
-我们使用了一种基于GPU的批量MuJoCo环境`BatchedEnvWarp`。这使得模型能够并行地在多个模拟副本上训练。
+We used a GPU-backed batched MuJoCo environment called `BatchedEnvWarp`. This let the model train over several simulation copies in parallel.
 
-#### 默认训练设置
+#### Default training settings
 
-该模型可以在规定范围内更改这些设置，但默认值是：
+The model could change these settings within guardrails, but the defaults were:
 
-| **设置** | **默认** |
+| **Setting** | **Default** |
 |---|---|
-| 每个环境的发布时长 | `n_steps = 256` |
-| 批量大小 | `batch_size = 64` |
-| 每次更新的训练周期数 | `n_epochs = 4` |
-| 折扣因子 | `gamma = 0.99` |
+| Rollout length per environment | `n_steps = 256` |
+| Batch size | `batch_size = 64` |
+| Training epochs per update | `n_epochs = 4` |
+| Discount factor | `gamma = 0.99` |
 | GAE lambda | `gae_lambda = 0.95` |
-| PPO夹子范围 | `clip_range = 0.2` |
-| 学习率 | `learning_rate = 3e-4` |
-| 熵系数 | `ent_coef = 0.01` |
-| 价值损失系数 | `vf_coef = 0.5` |
-| 最大梯度范数 | `max_grad_norm = 0.5` |
-| 优化器 | 亚当 |
+| PPO clip range | `clip_range = 0.2` |
+| Learning rate | `learning_rate = 3e-4` |
+| Entropy coefficient | `ent_coef = 0.01` |
+| Value loss coefficient | `vf_coef = 0.5` |
+| Max gradient norm | `max_grad_norm = 0.5` |
+| Optimizer | Adam |
 
-#### 限制与保护措施
+#### Limits and safeguards
 
-- 默认情况下，该工具暴露多达 32 个并行环境。
-- 策略网络的参数上限为 200,000 个。
-- 一次培训通话所消耗的时间不能超过三分之一。
-- 系统预留了最后120秒的策略部署时间。
+- The harness exposed up to 32 parallel environments by default.
+- The policy network was capped at 200,000 parameters.
+- A single training call could not consume more than one third of the session.
+- The system reserved the final 120 seconds for policy deployment.
 
-#### RL细胞
+#### RL cells
 
-RL 路径用于：
+The RL path was used for:
 
-- 摆锤 RL
-- 料斗RL
-- 双脚蹼 RL
-- G1 支架 RL
-- Go2 站立 RL
+- Pendulum RL
+- Hopper RL
+- TwinFlipper RL
+- G1 Stand RL
+- Go2 Stand-from-prone RL
 
-经典对照 RL 细胞有 1.5 小时的超时时间。人形和四足 RL 细胞有 4 小时的超时时间。
+Classic-control RL cells had a 1.5-hour timeout. Humanoid and quadruped RL cells had a 4-hour timeout.
 
-### 视觉输入
+### Vision inputs
 
-启用视觉后，线束会将 JPEG 编码的 RGB 帧发送到模型。
+When vision was enabled, the harness sent JPEG-encoded RGB frames to the model.
 
-#### 图片格式
+#### Image format
 
-帧在 MuJoCo 中离屏渲染并编码为 JPEG。每个提供商都收到其本机格式的图像：
+Frames were rendered off-screen in MuJoCo and encoded as JPEGs. Each provider received images in its native format:
 
-- 人为图像块
-- 带有数据 URI 的 OpenAI 风格 `image_url`
-- 双子座内嵌图像部件
+- Anthropic image blocks
+- OpenAI-style `image_url` with data URIs
+- Gemini inline image parts
 
-#### 每回合帧数
+#### Frames per turn
 
-默认线束设置允许每回合使用三个帧，但所有已发布的单元格每回合使用一帧。
+The default harness setting allows three frames per turn, but all published cells used one frame per turn.
 
-#### 保留先前的帧
+#### Keeping prior frames
 
-所有已发表的视觉细胞都将先前的帧保留在上下文中。这是 Claude Agent SDK 在视觉上运行所必需的，因为该 SDK 路径不支持依次删除较旧的图像。
+All published vision cells kept prior frames in context. This was required for Claude Agent SDK runs with vision, because that SDK path did not support deleting older images turn by turn.
 
-### 视觉工具
+### Vision tools
 
-我们还测试了几种改变模型接收到的视觉信息的方法：
+We also tested several ways of changing what visual information the model received:
 
-- `--vision-depth`：添加深度热图叠加
-- `--tools segmentation`：添加带标签的分割图
-- `--crosshair --gripper-cam`：在抓手相机上添加交互式光标（以前称为十字准线）
-- `--vision-mode ask_vlm`：用 Gemini 3.1 Pro Preview 中的自然语言场景描述替换像素
+- `--vision-depth`: adds a depth heatmap overlay
+- `--tools segmentation`: adds a labeled segmentation map
+- `--crosshair --gripper-cam`: adds an interactive cursor (formerly called crosshair) on the gripper camera
+- `--vision-mode ask_vlm`: replaces pixels with natural-language scene descriptions from Gemini 3.1 Pro Preview
 
-对于高级运动套件，除了基线前向摄像头之外，我们还测试了五种感知辅助条件：
+For the high-level locomotion suite, we tested five perceptual-aid conditions in addition to the baseline forward camera:
 
-- `compass`：机器人的世界坐标系航向（以度为单位），作为文本附加在每个坐标系旁边
-- `crosshair`：在前视相机图像上绘制的绿色中心准星
-- `depth`：覆盖在前视相机图像上的半透明深度热图，通过alpha混合实现
-- `third_person`：前视相机被替换为位于机器人背后和上方的第三人称追逐镜头
-- `combo`：四种辅助功能同时应用
+- `compass`: the robot's world-frame heading in degrees, appended as text alongside each frame
+- `crosshair`: a green center crosshair drawn on the forward camera image
+- `depth`: a semi-transparent depth heatmap alpha-blended over the forward camera image
+- `third_person`: the forward camera is replaced with a third-person chase camera positioned behind and above the robot
+- `combo`: all four aids applied together
 
-“ask VLM”设置增加了延迟，因为每个视觉查询都需要额外的模型调用。这也降低了最强模型的性能，表明这些模型使用了原始图像中的信息，而在场景转换为文本时这些信息丢失了。
+The “ask VLM” setting added latency because every visual query required an extra model call. It also reduced performance for the strongest models, which indicates that those models were using information from the raw images that was lost when the scene was converted into text.
 
-### 计算设置
+### Compute setup
 
-所有实验都在SLURM管理的集群上运行，SLURM是调度大型计算任务的常用系统。
+All experiments ran on a cluster managed by SLURM, a common system for scheduling large compute jobs.
 
-- **直接控制与代码控制单元**使用仅包含CPU的节点，通常配备16个CPU、48GB内存，以及24小时的运行时间限制。
-- **VLA单元**每个任务使用一个GPU进行MolmoAct推理，同时使用CPU进行模拟器渲染。
-- **RL细胞**每个任务使用一个GPU。经典控制RL运行需要1.5小时的实验周期。G1和Go2 RL运行则需要4小时的实验周期。
-- **渲染**通过`osmesa`使用离屏的MuJoCo，同时使用`MUJOCO_GL=osmesa`和`PYOPENGL_PLATFORM=osmesa`。
+- **Direct-control and code-control cells** used CPU-only nodes, usually with 16 CPUs, 48 GB of RAM, and a 24-hour wall-time limit.
+- **VLA cells** used one GPU per job for MolmoAct inference, plus CPU rendering for the simulator.
+- **RL cells** used one GPU per job. Classic-control RL runs had 1.5-hour sessions. G1 and Go2 RL runs had 4-hour sessions.
+- **Rendering** used off-screen MuJoCo through `osmesa`, with `MUJOCO_GL=osmesa` and `PYOPENGL_PLATFORM=osmesa`.
 
-所有脚本都禁用了旧的Claude模型重映射功能，加载了项目虚拟环境，设置了环境变量，确认`libosmesa6`已安装，并在Claude SDK运行中使用了`--no-sdk-tool-only`。
+All scripts disabled legacy Claude model remapping, loaded the project virtual environment, loaded the environment variables, checked that `libosmesa6` was installed, and passed `--no-sdk-tool-only` for Claude SDK runs.
 
-### 可重复性
+### Reproducibility
 
-代码一旦发布，将存储在`github.com/safety-research/embody`中，这是仓库的公共镜像。每个评估单元的命令列于`EXPERIMENTS.md`中，评分标准则记录在`METRICS.md`中。
+The code, once released, will be in `github.com/safety-research/embody`, the public mirror of the repository. The command for each evaluation cell is listed in `EXPERIMENTS.md`, and scoring is documented in `METRICS.md`.

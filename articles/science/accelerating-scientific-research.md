@@ -1,5 +1,5 @@
 ---
-title: "科学家如何利用Claude加速研究和发现"
+title: "How scientists are using Claude to accelerate research and discovery"
 lang: zh
 source: "https://www.anthropic.com/research/accelerating-scientific-research"
 published: 2026-01-15
@@ -8,76 +8,76 @@ categories: ["science"]
 tags: ["Life sciences", "Discovery", "Agents", "Research programs", "Agent Skills"]
 ---
 
-# 科学家如何利用Claude加速研究和发现
+# How scientists are using Claude to accelerate research and discovery
 
 > 发布时间：2026-01-15 ｜ 分类：科学
 
 > 原文：[https://www.anthropic.com/research/accelerating-scientific-research](https://www.anthropic.com/research/accelerating-scientific-research)
 
-去年 10 月，我们推出了 Claude for Life Sciences，这是一套连接器和技能，使 Claude 成为更好的科学合作者。从那时起，[我们投入了大量资金，使 Claude 成为最有能力的科学工作模型](https://www.anthropic.com/news/healthcare-life-sciences#tab-media-0)，Opus 4.5 在图形解释、计算生物学和蛋白质理解基准方面显示出显着改进。这些进步得益于我们与学术界和工业界研究人员的合作，反映了我们致力于准确了解科学家如何利用人工智能来加速进步。
+Last October we launched Claude for Life Sciences—a suite of connectors and skills that made Claude a better scientific collaborator. Since then, [we've invested heavily in making Claude the most capable model for scientific work](https://www.anthropic.com/news/healthcare-life-sciences#tab-media-0), with Opus 4.5 showing significant improvements in figure interpretation, computational biology, and protein understanding benchmarks. These advances, informed by our partnerships with researchers in academia and industry, reflect our commitment to understanding exactly how scientists are using AI to accelerate progress.
 
-我们还通过我们的 [AI for Science](https://www.anthropic.com/news/ai-for-science-program) 计划与科学家密切合作，该计划为世界各地从事高影响力科学项目的领先研究人员提供免费的 API 积分。
+We’ve also been working closely with scientists through our [AI for Science](https://www.anthropic.com/news/ai-for-science-program) program, which provides free API credits to leading researchers working on high-impact scientific projects around the world.
 
-这些研究人员开发了定制系统，其使用Claude的方式远远超出了文献综述或编码协助等任务。在我们采访的实验室中，Claude是一位跨研究过程各个阶段的合作者：让我们更容易且更具成本效益地了解要运行哪些实验，使用各种工具帮助将通常需要数月时间的项目压缩为数小时，以及在海量数据集中找到人类可能忽视的模式。在许多情况下，它正在消除瓶颈，处理需要深入知识且以前无法扩展的任务；在某些方面，它使研究人员能够采用与传统上完全不同的研究方法。
+These researchers have developed custom systems that use Claude in ways that go far beyond tasks like literature reviews or coding assistance. In the labs we spoke to, Claude is a collaborator that works across all stages of the research process: making it easier and more cost-effective to understand which experiments to run, using a variety of tools to help compress projects that normally take months into hours, and finding patterns in massive datasets that humans might overlook. In many cases it’s eliminating bottlenecks, handling tasks that require deep knowledge and have previously been impossible to scale; in some it’s enabling entirely different research approaches than researchers have traditionally been able to take.
 
-换句话说，Claude开始重塑这些科学家的工作方式，并引导他们获得新颖的科学见解和发现。
+In other words, Claude is beginning to reshape how these scientists work—and point them towards novel scientific insights and discoveries.
 
-## Biomni：一种通用生物医学代理，可以访问数百种工具和数据库
+## Biomni: a general-purpose biomedical agent with access to hundreds of tools and databases
 
-生物学研究的一个瓶颈是工具的碎片化：可用的数据库、软件包和协议有数百种，研究人员花费大量时间来选择和掌握各种平台。在完美的世界中，这些时间将花在运行实验、解释数据或开展新项目上。
+One bottleneck in biological research is the fragmentation of tools: there are hundreds of databases, software packages, and protocols available, and researchers spend substantial time selecting from and mastering various platforms. That’s time that, in a perfect world, would be spent on running experiments, interpreting data, or pursuing new projects.
 
-[Biomni](https://biomni.stanford.edu/) 是斯坦福大学的一个代理 AI 平台，它将数百个工具、包和数据集收集到一个系统中，由 Claude 支持的代理可以通过该系统进行导航。研究人员用简单的英语向其提出请求； Biomni 自动选择合适的资源。它可以形成假设、设计实验方案并在超过 25 个生物子领域进行分析。
+[Biomni](https://biomni.stanford.edu/), an agentic AI platform from Stanford University, collects hundreds of tools, packages, and data-sets into a single system through which a Claude-powered agent can navigate. Researchers give it requests in plain English; Biomni automatically selects the appropriate resources. It can form hypotheses, design experimental protocols, and perform analyses across more than 25 biological subfields.
 
-以全基因组关联研究 (GWAS) 为例，该研究旨在寻找与某些性状或疾病相关的遗传变异。例如，完美的音高具有强大的遗传基础。研究人员会召集一大群人——其中一些人能够在没有任何参考音调的情况下发出音符，而另一些人你永远不会邀请去卡拉OK——扫描他们的基因组，寻找在一组中比另一组中出现频率更高的基因变异。
+Consider the example of a genome-wide association study (GWAS), a search for genetic variants linked to some trait or disease. Perfect pitch, for instance, has a strong genetic basis. Researchers would take a very large group of people—some who are able to produce a musical note without any reference tone, and others you would never invite to karaoke—and scan their genomes for genetic variants that show up more often in one group than another.
 
-基因组扫描（相对）简单。分析和理解数据的过程非常耗时：基因组数据的格式混乱，需要大量清理；研究人员必须控制混杂并处理缺失数据；一旦他们识别出任何“命中”，他们就需要弄清楚它们的实际含义——附近有什么基因（因为 GWAS 只指向基因组中的位置）、它在什么细胞类型中表达、它可能影响什么生物途径，等等。每个步骤可能涉及不同的工具、不同的文件格式和大量的手动决策。这是一个乏味的过程。一次 GWAS 可能需要数月时间。但在 Biomni 的早期试验中，需要 20 分钟。
+The genome scanning is (relatively) simple. It’s the process of analyzing and making sense of the data that’s time-consuming: genomic data comes in messy formats and needs extensive cleaning; researchers must control for confounding and deal with missing data; once they identify any “hits,” they need to figure out what they actually mean—what gene is nearby (since GWAS only points to locations in a genome), what cell types it’s expressed in, what biological pathway it might affect, and so on. Each step might involve different tools, different file formats, and a lot of manual decision-making. It’s a tedious process. A single GWAS can take months. But in an early trial of Biomni, it took 20 minutes.
 
-这听起来好得令人难以置信——我们能确定这种人工智能分析的准确性吗？ Biomni 团队通过不同领域的多个案例研究[验证了](https://www.biorxiv.org/content/10.1101/2025.05.30.656746v1.full.pdf)该系统。其中，Biomni 设计了一个分子克隆实验；在盲目评估中，该协议和设计与具有五年以上经验的博士后的协议和设计相匹配。在另一项研究中，Biomni 在短短 35 分钟内分析了来自 30 个不同人的 450 多个可穿戴数据文件的数据（包括连续血糖监测、体温和身体活动）——这项任务估计需要人类专家三周的时间。在第三项研究中，Biomni 分析了取自人类胚胎组织的超过 336,000 个单个细胞的基因活性数据。该系统证实了科学家们已经知道的调控关系，但也发现了新的转录因子——控制基因何时开启和关闭的蛋白质——研究人员此前从未将其与人类胚胎发育联系起来。
+This might sound too good to be true—can we be sure of the accuracy of this kind of AI analysis? The Biomni team has [validated](https://www.biorxiv.org/content/10.1101/2025.05.30.656746v1.full.pdf) the system through several case studies in different fields. In one, Biomni designed a molecular cloning experiment; in a blind evaluation, the protocol and design matched that of a postdoc with more than five years of experience. In another, Biomni analyzed the data from over 450 wearable data files from 30 different people (a mix of continuous glucose monitoring, temperature, and physical activity) in just 35 minutes—a task estimated to take a human expert three weeks. In a third, Biomni analyzed gene activity data from over 336,000 individual cells taken from human embryonic tissue. The system confirmed regulatory relationships scientists already knew about, but also identified new transcription factors—proteins that control when genes turn on and off—that researchers hadn’t previously connected to human embryonic development.
 
-Biomni 并不是一个完美的系统，这就是为什么它包含护栏来检测Claude是否偏离了轨道。它也还不能做到开箱即用的一切。然而，如果出现问题，专家可以将他们的方法编码为[技能](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)——教导代理专家如何解决问题，而不是让它即兴发挥。例如，当与未诊断疾病网络合作进行罕见疾病诊断时，该团队发现Claude的默认方法与临床医生的做法有很大不同。于是他们采访了一位专家，一步步记录了他们的诊断过程，并教给了Claude。凭借这些新的、先前隐性的知识，智能体表现良好。
+Biomni isn’t a perfect system, which is why it includes guardrails to detect if Claude has gone off-track. Nor can it yet do everything out of the box. However, where it comes up short, experts can encode their methodology as a [skill](https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview)—teaching the agent how an expert might approach a problem, rather than letting it improvise. For example, when working with the Undiagnosed Diseases Network on rare disease diagnosis, the team found that Claude's default approach differed substantially from what a clinician would do. So they interviewed an expert, documented their diagnostic process step by step, and taught it to Claude. With that new, previously-tacit knowledge, the agent performed well.
 
-Biomni 代表了一种方法：一种通用系统，可将数百种工具集中在一个屋檐下。但其他实验室正在构建更专业的系统——针对自己研究工作流程中的特定瓶颈。
+Biomni represents one approach: a general-purpose system that brings hundreds of tools under one roof. But other labs are building more specialized systems—targeting specific bottlenecks in their own research workflows.
 
-## Cheeseman Lab：自动解释大规模基因敲除实验
+## Cheeseman Lab: automating the interpretation of large-scale gene knockout experiments
 
-当科学家想要了解基因的作用时，一种方法是将其从相关细胞或有机体中取出，看看会发生什么破坏。 2012 年左右出现的基因编辑工具 CRISPR 使大规模精确实现这一过程变得容易。但 CRISPR 的效用仍然有限：实验室生成的数据远多于其分析带宽。
+When scientists want to understand what a gene does, one approach is to remove it from the cell or organism in question and see what breaks. The gene-editing tool CRISPR, which emerged around 2012, made this easy to do precisely at scale. But the utility of CRISPR was still limited: labs could generate far more data than they had the bandwidth to analyze.
 
-这正是麻省理工学院怀特黑德研究所和生物系 Iain Cheeseman 的[实验室](https://cheesemanlab.wi.mit.edu/)所面临的挑战。他们使用 CRISPR 敲除数千万个人类细胞中的数千个不同基因，然后对每个细胞拍照以查看发生了什么变化。这些图像中的模式表明，执行相似功能的基因在被移除后往往会产生相似的损伤。软件可以自动检测这些模式并将基因分组在一起 - Cheeseman 的实验室构建了一个管道来完成此任务，称为 [Brieflow](https://www.biorxiv.org/content/10.1101/2025.05.26.656231v1)（是的，布里干酪）。
+This is exactly the challenge faced by Iain Cheeseman’s [lab](https://cheesemanlab.wi.mit.edu/) at the Whitehead Institute and Department of Biology at MIT. Using CRISPR, they knock out thousands of different genes across tens of millions of human cells, then photograph each cell to see what changed. The patterns in those images reveal that genes that do similar jobs tend to produce similar-looking damage when removed. Software can detect these patterns and group genes together automatically—Cheeseman's lab built a pipeline to do exactly this called [Brieflow](https://www.biorxiv.org/content/10.1101/2025.05.26.656231v1) (yes, brie the cheese).
 
-但解释这些基因分组的含义——为什么基因聚集在一起，它们可能有什么共同点，是已知的生物关系还是新的东西——仍然需要人类专家逐个基因地梳理科学文献。很慢。一个屏幕可以产生数百个簇，并且大多数簇从未得到研究，仅仅是因为实验室没有时间、带宽或对细胞所做的各种事情的深入了解。
+But interpreting what these gene groupings mean—why the genes cluster together, what they might have in common, whether it’s a known biological relationship or something new—still requires a human expert to comb through the scientific literature, gene by gene. It’s slow. A single screen can produce hundreds of clusters, and most never get investigated simply because labs don’t have the time, bandwidth, or in-depth knowledge about the diverse things that cells do.
 
-多年来，奇斯曼亲自完成了所有的解释。他估计他可以从头顶回忆起大约 5,000 个基因的功能，但有效分析这些数据仍然需要数百个小时。为了加速这一过程，博士生 Matteo Di Bernardo 试图构建一个系统来自动化 Cheeseman 的方法。与 Cheeseman 密切合作，准确了解他如何进行解释（他查阅了哪些数据源、他寻找哪些模式、什么让发现变得有趣），他们构建了一个由 Claude 支持的系统，名为 [MozzareLLM](https://github.com/cheeseman-lab/mozzarellm)（您可能会在这里看到一个正在开发的主题）。
+For years, Cheeseman did all the interpretation himself. He estimates he can recall the function of about 5,000 genes off the top of his head, but it still takes hundreds of hours to analyze this data effectively. To accelerate this process, PhD student Matteo Di Bernardo sought to build a system that would automate Cheeseman’s approach. Working closely with Cheeseman to understand exactly how he approaches interpretation—what data sources he consults, what patterns he looks for, what makes a finding interesting—they built a Claude-powered system called [MozzareLLM](https://github.com/cheeseman-lab/mozzarellm) (you might be seeing a theme developing here).
 
-它需要一组基因，并做像奇斯曼这样的专家会做的事情：识别它们可能共享的生物过程，标记哪些基因被充分理解，哪些基因研究不足，并突出显示哪些基因可能值得跟进。这不仅大大加速了他们的工作，而且还帮助他们做出了重要的额外生物学发现。奇斯曼发现Claude总是能抓住他错过的东西。 “每次我经历时，我都会想，我没有注意到那个！在每一种情况下，这些都是我们可以理解和验证的发现，”他说。
+It takes a cluster of genes and does what an expert like Cheeseman would do: identifies what biological process they might share, flags which genes are well-understood versus poorly studied, and highlights which ones might be worth following up on. Not only does this substantially accelerate their work, but it is also helping them make important additional biological discoveries. Cheeseman finds Claude consistently catches things he missed. “Every time I go through I’m like, I didn’t notice that one! And in each case, these are discoveries that we can understand and verify,” he says.
 
-MozzareLLM 如此有用的原因在于它不是一门只会一招的小马：它可以像科学家一样整合不同的信息和推理。最值得注意的是，它提供了其研究结果的置信度，奇斯曼强调这一点至关重要。它帮助他决定是否投入更多资源来跟进其结论。
+What helps make MozzareLLM so useful is that it isn’t a one-trick pony: it can incorporate diverse information and reason like a scientist. Most notably, it provides confidence levels in its findings, which Cheeseman emphasizes is crucial. It helps him decide whether or not to invest more resources in following up on its conclusions.
 
-在构建 MozzareLLM 时，Di Bernardo 测试了多个 AI 模型。Claude（Claude）的表现优于其他方法——在一种情况下，他正确识别了一种 RNA 修饰途径，而其他模型则将其视为随机噪音。
+In building MozzareLLM, Di Bernardo tested multiple AI models. Claude outperformed the alternatives—in one case correctly identifying an RNA modification pathway that other models dismissed as random noise.
 
-Cheeseman 和 Di Bernardo 设想将这些由 Claude 注释的数据集公开，让其他领域的专家跟进他的实验室没有时间研究的集群。例如，线粒体生物学家可以深入研究奇斯曼团队已标记但从未研究过的线粒体簇。随着其他实验室采用 MozzareLLM 进行自己的 CRISPR 实验，它可以加速对多年来功能不明的基因的解释和验证。
+Cheeseman and Di Bernardo envision making these Claude-annotated datasets public—letting experts in other fields follow up on clusters his lab doesn't have time to pursue. A mitochondrial biologist, for instance, could dive into mitochondrial clusters that Cheeseman's team has flagged but never investigated. As other labs adopt MozzareLLM for their own CRISPR experiments, it could accelerate the interpretation and validation of genes whose functions have remained uncharacterized for years.
 
-## Lundberg 实验室：测试人工智能主导的假设生成，以研究哪些基因
+## Lundberg Lab: testing AI-led hypothesis generation for which genes to study
 
-Cheeseman 实验室使用光学联合筛选——这种技术可以让他们在一次实验中敲除数千个基因。他们的瓶颈是解释。但并非每种细胞类型都适用于联合方法。一些实验室，例如斯坦福大学的伦德伯格实验室，运行更小的、聚焦的屏幕，它们的瓶颈出现得更早：首先决定要瞄准哪些基因。
+The Cheeseman lab uses optical pooled screening—a technique that lets them knock out thousands of genes in a single experiment. Their bottleneck is interpretation. But not every cell type works with pooled approaches. Some labs, such as the [Lundberg Lab at Stanford](https://lundberglab.stanford.edu/), run smaller, focused screens, and their bottleneck comes earlier: deciding which genes to target in the first place.
 
-由于单个聚焦屏幕的成本可能高达 20,000 美元，并且成本随着尺寸的增加而增加，因此实验室通常会针对他们认为*最有可能*与特定条件有关的数百个基因。传统的过程包括一组研究生和博士后坐在谷歌电子表格周围，逐一添加候选基因，并附上一句理由，或者可能是一篇论文的链接。这是一个有教养的猜谜游戏，以文献综述、专业知识和直觉为基础，但受到人类带宽的限制。它也容易出错，因为它是基于其他科学家已经弄清楚并写下的内容，以及房间里的人们碰巧回忆起来的内容。
+Because a single focused screen can cost upwards of $20,000 and costs increase with size, labs typically target a few hundred genes they think are *most likely* to be involved in a given condition. The conventional process involves a team of grad students and postdocs sitting around a Google spreadsheet, adding candidate genes one by one with a sentence of justification, or maybe a link to a paper. It's an educated guessing game, informed by literature reviews, expertise, and intuition, but constrained by human bandwidth. It’s also fallible, based as it is on what other scientists already figured out and written down, and what the humans in the room happen to recall.
 
-伦德伯格实验室正在利用Claude来扭转这种方法。他们的系统不是问“根据研究人员已经研究的内容，我们可以做出什么猜测？”，而是问“根据分子特性，*应该研究*什么？”
+The Lundberg Lab is using Claude to flip that approach. Instead of asking “what guesses can we make based on what researchers have already studied?”, their system asks “what *should* be studied, based on molecular properties?”
 
-该团队绘制了细胞中每个已知分子（蛋白质、RNA、DNA）的图谱，以及它们之间的相互关系。他们找出了哪些蛋白质结合在一起，哪些基因编码哪些产物，以及哪些分子在结构上相似。然后，他们可以给Claude一个目标，例如哪些基因可能控制特定的细胞结构或过程，Claude导航该图谱，根据其生物学特性和关系识别候选基因。
+The team built a map of every known molecule in the cell—proteins, RNA, DNA—and how they relate to each other. They mapped out which proteins bind together, which genes code for which products, and which molecules are structurally similar. They can then give Claude a target—for instance which genes might govern a particular cellular structure or process—and Claude navigates that map to identify candidate genes based on their biological properties and relationships.
 
-伦德伯格实验室目前正在进行一项实验，以研究这种方法的效果如何。为此，他们需要确定一个几乎没有进行过研究的主题（如果他们看过一些经过充分研究的内容，Claude可能已经知道了既定的发现）。他们选择了初级纤毛：我们对细胞上类似天线的附属物知之甚少，但它与各种发育和神经系统疾病有关。接下来，他们将进行全基因组筛选，看看哪些基因实际上影响纤毛的形成，并确定事实真相。
+The Lundberg lab is currently running an experiment to study how well this approach works. To do so, they needed to identify a topic where very little research had been done (if they’d looked at something well-studied, Claude might already know about the established findings). They chose primary cilia: antenna-like appendages on cells that we still know little about but which are implicated in a variety of developmental and neurological disorders. Next, they’ll run a whole genome screen to see which genes actually affect cilia formation, and establish the ground-truth.
 
-该测试是将人类专家与Claude进行比较。人类将使用电子表格方法进行猜测。Claude将使用分子关系图生成自己的。如果Claude（假设）捕获了 200 只中的 150 只，而人类捕获了 200 只中的 80 只，那就证明该方法效果更好。即使他们在发现基因方面大致相同，Claude仍然可能工作得更快，并且可以使整个研究过程更加高效。
+The test is to compare human experts to Claude. The humans will use the spreadsheet approach to make their guesses. Claude will generate its own using the molecular relationship map. If Claude catches (hypothetically) 150 out of 200, and the humans catch 80 out of 200, that's proof the approach works better. Even if they're about equal in discovering the genes, it’s still likely Claude works much faster, and could make the whole research process more efficient.
 
-如果该方法有效，该团队预计它将成为聚焦扰动筛选的标准第一步。实验室可以对目标基因进行明智的押注，而不是依靠直觉或使用当代研究中流行的蛮力方法，从而获得更好的结果，而不需要全基因组筛查的基础设施。
+If the approach works, the team envisions it becoming a standard first step in focused perturbation screening. Instead of gambling on intuition or using brute-force approaches that have become prevalent in contemporary research, labs could make informed bets about which genes to target—getting better results without needing the infrastructure for whole-genome screening.
 
-### 展望未来
+### Looking forward
 
-这些系统都不是完美的。但他们指出，在短短几年内，科学家们已经开始将人工智能纳入研究伙伴，其能力远远超出基本任务——事实上，越来越能够加速，在某些情况下甚至取代研究过程的许多不同方面。
+None of these systems are perfect. But they point to the ways that in just a few short years scientists have begun to incorporate AI as a research partner capable of far more than basic tasks—indeed, increasingly able to speed up, and in some cases even replace, many different aspects of the research process.
 
-在与这些实验室的交谈中，出现了一个共同的主题：他们构建的工具的实用性随着人工智能功能的不断增长而不断增长。每个模型的发布都会带来显着的改进。就在两年前，早期的模型仅限于编写代码或总结论文，而更强大的智能体已经开始复制这些论文所描述的工作，尽管速度很慢。
+In speaking with these labs, a common theme emerged: the usefulness of the tools they’ve built continues to grow in concert with AI capabilities. Each model release brings noticeable improvements. Where just two years ago earlier models were limited to writing code or summarizing papers, more powerful agents have begun, if slowly, to replicate the very work those papers describe.
 
-随着工具的进步和人工智能模型不断变得更加智能，我们将继续观察和学习科学发现如何随之发展。
+As tools advance and AI models continue to grow more intelligent, we’re continuing to watch and learn from how scientific discovery develops along with them.
 
-*有关扩展的 Claude for Life Sciences 功能的更多详细信息，**[请参阅此处](https://claude.com/solutions/life-sciences)**，以及我们的**[教程](https://claude.com/resources/tutorials-category/life-sciences)**。我们还将继续接受 AI for Science 计划的**[申请](https://docs.google.com/forms/d/e/1FAIpQLSfwDGfVg2lHJ0cc0oF_ilEnjvr_r4_paYi7VLlr5cLNXASdvA/viewform)**。申请将由我们的团队（包括相关领域的主题专家）进行审核。*
+*For more detail on the expanded Claude for Life Sciences capabilities, **[see here](https://claude.com/solutions/life-sciences)**, and our **[tutorials here](https://claude.com/resources/tutorials-category/life-sciences)**. We’re also continuing to accept **[applications](https://docs.google.com/forms/d/e/1FAIpQLSfwDGfVg2lHJ0cc0oF_ilEnjvr_r4_paYi7VLlr5cLNXASdvA/viewform)** to our AI for Science program. Applications will be reviewed by our team, including subject matter experts in relevant fields.*

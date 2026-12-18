@@ -1,5 +1,5 @@
 ---
-title: "Claude如何加速蛋白质设计和分析化学"
+title: "How Claude is accelerating protein design and analytical chemistry"
 lang: zh
 source: "https://www.anthropic.com/research/Claude-accelerates-protein-design"
 published: 2026-08-18
@@ -8,171 +8,171 @@ categories: ["science"]
 tags: ["Life sciences", "Discovery", "Claude Opus", "Healthcare", "Access", "Agents"]
 ---
 
-# Claude如何加速蛋白质设计和分析化学
+# How Claude is accelerating protein design and analytical chemistry
 
 > 发布时间：2026-08-18 ｜ 分类：科学
 
-**摘要：** 在这篇文章中，我们分享了两个结果，展示了Claude如何帮助生命科学家加快研究步伐。
+**摘要：** In this post, we share two results that show how Claude can help life scientists increase the pace of their research.
 
 > 原文：[https://www.anthropic.com/research/Claude-accelerates-protein-design](https://www.anthropic.com/research/Claude-accelerates-protein-design)
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/7af1a7253d69.mp4" poster="../../media/069ffc2d8ac8.webp"></video>
 
-69 美元
+*$69*
 
-过去几个月，人工智能发现的步伐加快了。这些发现大部分都发生在验证速度相对较快的领域。例如，在数学领域，智能体已经开始解决未解决的问题：几十年来一直存在的[Erdős问题](https://openai.com/index/model-disproves-discrete-geometry-conjecture/)正在以每月几个的速度下降，我们最近分享了Claude如何改进[黎曼问题的长期下界zeta 函数](https://www.anthropic.com/research/riemann-zeta)。
+The pace of AI-enabled discoveries has quickened over the past few months. The bulk of these discoveries have been in areas where verification is relatively fast. In mathematics, for example, agents have begun to work their way through unsolved problems: [Erdős problems](https://openai.com/index/model-disproves-discrete-geometry-conjecture/) that have stood for decades are falling at a rate of several a month, and we recently shared how Claude improved on a longstanding lower bound on the [Riemann zeta function](https://www.anthropic.com/research/riemann-zeta).
 
-人工智能模型也开始加速实验领域的进展，在这些领域验证结果更加复杂和昂贵，例如生命科学。在这篇文章中，我们分享了Claude科学能力的两项实验的结果。首先，我们介绍了对Claude在蛋白质设计活动中的表现的调查结果，表明Claude可以针对各种目标设计蛋白质结合剂，并且与领先的人类专家一样（甚至更好）。其次，我们分享了 Claude Opus 5 在分析化学任务中的表现，展示了通用访问模型如何支持常规和时间密集型的研究。
+AI models are also beginning to hasten progress in experimental fields where verifying the results is more complex and expensive, such as in the life sciences. In this post, we share the results of two experiments into Claude’s scientific capabilities. First, we present findings from our investigation into Claude’s performance on a protein design campaign, showing that Claude can design protein binders against a variety of targets as well as (or even better than) leading human experts. Second, we share how Claude Opus 5 performed on an analytical chemistry task, demonstrating how general-access models can support the routine and time-intensive aspects of research.
 
-下面描述的蛋白质设计和分析化学任务代表了药物开发过程早期阶段某些部分的工作。加速这些阶段是我们从头到尾加速药物开发的更大努力的组成部分，其中许多方面更多地与政策和运营瓶颈有关，而不是与核心科学能力的改进有关。
+The protein design and analytical chemistry tasks described below are representative of the work that makes up some parts of the early stages of the drug development process. Accelerating these phases is one component of our much larger effort to speed up drug development end-to-end, many aspects of which have more to do with policy and operational bottlenecks than with improvements in core scientific capabilities.
 
-我们今天分享的结果是结合我们的 Mythos 和 Opus 模型获得的。虽然生命科学研究任务目前被限制在我们最有能力的模型中，但我们的最高优先事项之一是为科学家启动访问计划，我们预计很快会分享更多相关信息。与此同时，Opus 5 仍然是我们最强大的通用型号。
+The results that we’re sharing today were obtained with a combination of our Mythos and Opus models. While life science research tasks are currently blocked in our most capable model, one of our highest priorities is to launch an access program for scientists, and we expect to share more on this soon. In the meantime, Opus 5 remains our most capable generally available model.
 
-## Claude设计蛋白质
+## Claude designs proteins
 
-当我们[宣布 Claude Mythos 5](https://www.anthropic.com/news/claude-fable-5-mythos-5) 时，我们表示我们正在试验该模型以加速部分药物设计过程。作为这项工作正在进行的一部分，我们一直在研究 Claude 为多个蛋白质靶点设计微型结合剂的能力。微型结合剂是一种小蛋白质，旨在紧紧锁定目标蛋白质。结合是大部分现代药物的工作原理：它们附着在目标上并抑制、激活或向其输送某些物质。设计新的结合剂（称为“从头设计”）历来需要蛋白质工程师花费数月的时间来计算、优化和筛选每个目标。 
+When we [announced Claude Mythos 5](https://www.anthropic.com/news/claude-fable-5-mythos-5), we shared that we were experimenting with the model to accelerate parts of the drug design process. As an ongoing part of this work, we have been investigating Claude’s ability to design minibinders for multiple protein targets. A minibinder is a small protein designed to latch tightly onto a target protein. Binding is how a large proportion of modern medicines work: they attach to a target and inhibit, activate, or deliver something to it. Designing a new binder (known as *de novo* design) has historically taken protein engineers months of computation, optimization, and screening per target. 
 
-近年来，可以设计蛋白质并对最有可能结合的蛋白质进行排序的机器学习模型极大地加快了蛋白质设计过程。但这些模型通常仍然需要计算专家花费数天（通常是数周）的艰苦编排。尽管像Claude这样的一般推理模型可以帮助专家和非专家更有效地通过计算设计蛋白质，但在湿实验室（科学家在那里物理测试化学物质、药物和其他生物物质）中验证数据仍然需要数周时间。
+In recent years, machine-learning models that can design proteins and rank which are most likely to bind have greatly expedited the protein design process. But these models still generally require days (and often weeks) of laborious orchestration by computational experts. And although general reasoning models like Claude can help both experts and non-experts more efficiently design proteins computationally, validating that data in a wet lab (where scientists physically test chemicals, drugs, and other biological substances) still takes weeks.
 
-我们现已收到第一个实验的湿实验室数据，这是使用 Claude Opus 4.8 和 Mythos Preview 针对 15 个目标进行的多臂蛋白质设计活动。我们的外部评估人员 [Adaptyv Bio](https://www.adaptyvbio.com/) 和 [Twist Bioscience](https://www.twistbioscience.com/) 在实验室中独立制作和测试了 Claude 的设计，发现在我们设计的 15 个目标中，Claude 成功地针对其中 14 个目标设计了结合剂。其中包括针对至少六个目标的高亲和力结合剂<sup>1</sup>，以及针对至少四个目标匹配或超过报告的最佳亲和力的结合剂。亲和力是衡量蛋白质与其靶标结合强度的指标；通常需要高亲和力粘合剂来实现治疗效果，因为它们使药物在较低剂量下有效，从而降低副作用的风险和制造成本。
+We have now received wet lab data back for the first of these experiments, a multi-arm protein design campaign against 15 targets using Claude Opus 4.8 and Mythos Preview. Our external evaluators, [Adaptyv Bio](https://www.adaptyvbio.com/) and [Twist Bioscience](https://www.twistbioscience.com/), independently produced and tested Claude’s designs in the lab, finding that of the 15 targets we designed against, Claude successfully designed binders against 14 of them. These include high-affinity binders<sup>1</sup> against at least six targets, and binders matching or exceeding the best reported affinity against at least four targets. Affinity is a measure of how strongly a protein binds to its target; high-affinity binders are generally needed to achieve a therapeutic effect because they make the drug effective at lower doses, reducing the risk of side effects and the cost to manufacture them.
 
-当在 48 小时的会话中同时针对所有目标进行设计时，Mythos Preview 和 Opus 4.8 的总体命中率（实际上有多少设计是活页夹）分别为 26.7% 和 22.6%。当今蛋白质设计活动中，10% 到 15% 是典型的。<sup>2</sup>
+Mythos Preview and Opus 4.8 achieve overall hit rates—how many of the designs are, in fact, binders—of 26.7% and 22.6%, respectively, when designing against all targets simultaneously in a 48-hour session. 10 to 15% is typical in protein design campaigns today.<sup>2</sup>
 
-在评估了 Claude 针对多个目标进行设计的能力后，我们想了解让它一次专注于单个目标是否会提高其性能，特别是考虑到这更好地代表了蛋白质工程师通常采用的方法。事实上，我们发现当使用多个 24 小时会话分别针对每个目标进行设计时，Mythos Preview 的总体命中率达到了 35.1%。
+After assessing Claude’s ability to design against multiple targets, we wanted to understand whether having it focus on a single target at a time would improve its performance, especially given that this better represents the approach typically taken by a protein engineer. Indeed, we found that Mythos Preview achieves an overall hit rate of 35.1% when designing against each target separately using multiple 24-hour sessions.
 
-![Mythos Preview 和 Opus 4.8 在 15 个目标上实现了超过 20% 的命中率，目标级别命中率范围从高达 90% 到低至 0%。](../../media/411b884625f4.webp)
+![Mythos Preview and Opus 4.8 achieve hit rates over 20% across a set of 15 targets, with target-level hit rates ranging from as high as 90% to as low as 0%.](../../media/411b884625f4.webp)
 
-*Mythos Preview 和 Opus 4.8 在 15 个目标上实现了超过 20% 的命中率，目标级别命中率范围从高达 90% 到低至 0%。*
+*Mythos Preview and Opus 4.8 achieve hit rates over 20% across a set of 15 targets, with target-level hit rates ranging from as high as 90% to as low as 0%.*
 
-除了我们在最初的提示中向 Claude 提供的信息（[链接](https://huggingface.co/datasets/Anthropic/claude- Protein-binder-design/tree/main)）之外，该活动的人为参与最少<sup>3</sup>。我们预计，在专家蛋白质设计师手中，这种方法会产生更强大的结果，特别是如果他们为Claude提供对中间结果的积极指导和反馈。
+This campaign was carried out with minimal human involvement<sup>3</sup> beyond the information we provided Claude in our initial prompt ([link](https://huggingface.co/datasets/Anthropic/claude-protein-binder-design/tree/main)). We expect that in the hands of expert protein designers this approach would yield even stronger results, especially if they give Claude active guidance and feedback on intermediate results.
 
-#### 该活动
+#### The campaign
 
-我们通过选择蛋白质设计基准中常用的多个目标<sup>4</sup>开始我们的蛋白质设计活动，包括所有 Adaptyv Bio 的 [BenchBB](https://www.adaptyvbio.com/blog/benchbb)。由于这些目标已被广泛研究，我们可以将我们的结果与已发布的命中率和亲和力进行比较。我们还从 Adaptyv Bio 最近的竞赛中选择了两个新靶点：[15-PGDH](https:// Proteinbase.com/collections/berlin-bio-x-adaptyv-15-pgdh-binder-design-competition) 和 [GDF-8](https:// Proteinbase.com/collections/gdf-8-challenge-results)，以确保 Claude 能够针对靶点进行设计，而无需利用预先记录的训练数据或在线搜索的成功（对于所有目标，我们要求Claude检查并确保其设计是原创的）。
+We began our protein design campaign by selecting multiple targets<sup>4</sup> that are commonly used in protein design benchmarks, including all of Adaptyv Bio’s [BenchBB](https://www.adaptyvbio.com/blog/benchbb). Because these targets have been studied extensively, we can compare our results against published hit rates and affinities. We also chose two novel targets, [15-PGDH](https://proteinbase.com/collections/berlin-bio-x-adaptyv-15-pgdh-binder-design-competition) and [GDF-8](https://proteinbase.com/collections/gdf-8-challenge-results), from Adaptyv Bio’s most recent competitions to ensure Claude was able to design against targets without drawing upon pre-recorded successes in its training data or from online search (for all targets, we required Claude to check for and ensure that its designs were original).
 
-然后，我们提示 Claude 在 [Claude Science](https://www.anthropic.com/news/claude-science-ai-workbench) 中针对这些目标设计蛋白质结合剂。为此，我们采取了两种方法。第一种是多目标模式，Claude在单个Claude科学会话中同时针对所有目标进行设计。第二种是单目标模式，其中每个会话处理一个目标，并且所有目标的会话并行运行。
+We then prompted Claude to design protein binders against these targets in [Claude Science](https://www.anthropic.com/news/claude-science-ai-workbench). For this, we took two approaches. The first was a multi-target mode, where Claude designed against all targets simultaneously in a single Claude Science session. The second was a single-target mode, in which each session addressed one target and sessions for all targets ran in parallel.
 
-我们在多目标模式下运行 Opus 4.8 和 Mythos Preview，具有 48 小时的实际运行时间和高达 12,500 小时的 NVIDIA H100 计算时间，用于运行专门的蛋白质设计和折叠模型。我们还在单目标模式下运行了 Mythos Preview，每个目标有 24 小时的实际运行时间和高达 2,500 小时的 NVIDIA H100 计算时间。<sup>5</sup>
+We ran Opus 4.8 and Mythos Preview in multi-target mode with 48 hours of wall time and up to 12,500 NVIDIA H100 hours of compute for running specialized protein design and folding models. We also ran Mythos Preview in single-target mode with 24 hours of wall time and up to 2,500 NVIDIA H100 hours of compute for each target.<sup>5</sup>
 
-为了模拟典型蛋白质设计活动中的可用资源，我们为 Claude 提供了以下内容：
+To emulate the resources available during a typical protein design campaign, we gave Claude the following:
 
-1. 广泛的蛋白质设计提示<sup>6</sup>也包含在代理上下文中；
-1. 访问互联网和有关蛋白质设计的资源库，例如论文；
-1. Google Drive、Slack、Gmail 和 BioRxiv 的连接器；
-1. 使用 GPU 来运行专门的蛋白质设计和折叠模型；
-1. 在指定时间内对代币和子代理预算没有限制，并且启用快速模式。
+1. An extensive protein design prompt<sup>6</sup> that was also included in the agent context;
+1. Access to the internet and a corpus of resources, such as papers, on protein design;
+1. Connectors for Google Drive, Slack, Gmail, and BioRxiv;
+1. Access to GPUs for running specialized protein design and folding models;
+1. No limits on token and sub-agent budget within the allotted time, and fast mode enabled.
 
-在给 Claude 提示后，我们让模型自主执行。在发起活动后，我们没有提供额外的科学、技术或操作指导。
+After giving Claude the prompt, we left the model to execute autonomously. We provided no additional scientific, technical, or operational guidance after we initiated the campaigns.
 
-我们唯一的参与是授予访问批准（例如网络访问请求）并监控基础设施以确保会话正在运行。Claude承担了设计活页夹的所有工作，这可能需要人类操作员数周的时间。它选择每个蛋白质靶点上的设计目标；通过协调多个结构设计、序列设计和共同折叠模型（一次性预测蛋白质结构及其结合物的模型），生成候选结构和序列；通过多个*计算机*优化周期运行设计；并通过计算筛选出能够表达、保持可溶和结合的新颖、多样化的候选物。
+Our only involvement was granting access approvals (such as network access requests) and monitoring the infrastructure to ensure the sessions were running. Claude conducted all of the work that goes into designing a binder, which can take a human operator weeks. It chose where on each protein target to design against; generated candidate structures and sequences by orchestrating several structure design, sequence design, and co-folding models (models that predict the structure of a protein, together with whatever it binds, in a single pass); ran the designs through multiple cycles of *in silico* optimization; and computationally screened for novel, diverse candidates that would express, stay soluble, and bind.
 
-对于 15 个目标中的每一个，我们要求 Claude 设计 30 个蛋白质结合剂。Claude通过操作公开的专业蛋白质设计和该领域已经使用的共折叠模型来做到这一点。随后，Claude的设计被发送给 Adaptyv Bio 和 Twist Bioscience 进行验证。
+For each of the 15 targets, we asked Claude to design 30 protein binders. Claude did this by operating publicly available specialist protein design and co-folding models that the field already uses. Claude’s designs were then sent to Adaptyv Bio and Twist Bioscience to validate.
 
-![Claude 成功协调了多个开源蛋白质设计模型，生成了具有高成功率和高亲和力的结合物。 a) 桑基图描述了Claude的结构设计、序列设计和优化回合的组合。 b, c) Claude 为所有具有至少 100 个有序设计的结构设计方法设计了命中率超过 20% 的活页夹，包括高亲和力活页夹。](../../media/70d55358cc2d.webp)
+![Claude successfully orchestrates multiple open-source protein design models, generating binders with high success rates and high affinities. a) Sankey diagram depicting Claude’s combinations of structure design, sequence design, and optimization rounds. b, c) Claude designs binders with hit rates over 20%, including high-affinity binders, for all structure design methods with at least 100 ordered designs.](../../media/70d55358cc2d.webp)
 
-*Claude 成功协调了多个开源蛋白质设计模型，生成了具有高成功率和高亲和力的结合物。 a) 桑基图描述了Claude的结构设计、序列设计和优化回合的组合。 b, c) Claude 为所有具有至少 100 个有序设计的结构设计方法设计了命中率超过 20% 的活页夹，包括高亲和力活页夹。*
+*Claude successfully orchestrates multiple open-source protein design models, generating binders with high success rates and high affinities. a) Sankey diagram depicting Claude’s combinations of structure design, sequence design, and optimization rounds. b, c) Claude designs binders with hit rates over 20%, including high-affinity binders, for all structure design methods with at least 100 ordered designs.*
 
-## Claude在目标上的表现
+## Claude’s performance on the targets
 
-到这项工作结束时，我们使用总共 1,320 种设计，针对 15 个目标中的 14 个目标生产了 354 个活页夹。这对公开可用的*从头*蛋白质设计总库做出了重大贡献；例如，两个最大的集合，[ Proteinbase.com](https:// Proteinbase.com) 和由 [Overath 等人](https://www.biorxiv.org/content/10.1101/2025.08.14.670059v2)策划的集合，由针对 40 个目标的 5,700 个设计中的大约 770 个结合物组成。下面，我们分享三个突出 Claude 能力的示例，以及一个显示其局限性的示例。您可以在我们的技术报告（[链接](https://assets.claude.com/30bf50e22a01388bb29bf077ee3f244531594b7a.pdf)）中找到更多详细信息。
+By the end of this effort, we produced 354 binders against 14 of 15 targets using a total of 1,320 designs. This represents a significant contribution to the total corpus of publicly available *de novo* protein designs; for example, the two largest collections, [proteinbase.com](https://proteinbase.com) and the collection curated by [Overath et al.](https://www.biorxiv.org/content/10.1101/2025.08.14.670059v2), consist of approximately 770 binders out of 5,700 designs against 40 targets. Below, we share three examples highlighting Claude’s capabilities, and one showing its limitations. You can find more detail in our technical report ([link](https://assets.claude.com/30bf50e22a01388bb29bf077ee3f244531594b7a.pdf)).
 
-#### Claude 的设计与 Adaptyv Bio 蛋白质设计竞赛的参赛作品具有竞争力
+#### Claude’s designs are competitive with entries in Adaptyv Bio’s protein design competition
 
-我们发现，对于 Adaptyv Bio 举办的竞赛目标，Claude 在命中率和亲和力方面都达到或超过了顶尖参与者的水平。针对 RBX1（一种驱动特定调节蛋白定向破坏的小蛋白），单目标模式下的 Mythos Preview 达到了 40% 的命中率，而参与者的命中率为 3.7%。其排名第一的设计是一种高亲和力活页夹，其性能优于获胜设计（该设计是 245 个参赛设计之一）。
+We found that for the targets Adaptyv Bio has run competitions for, Claude performs at or beyond the level of the top participants on both hit rate and affinity. Against RBX1 (a small protein that drives the targeted destruction of specific regulatory proteins), Mythos Preview in single-target mode achieved a 40% hit rate, compared to a 3.7% hit rate among participants. Its top-ranked design was a high-affinity binder that outperformed the winning design, which was among 245 designs entered.
 
-![Claude 设计的 RBX1 结合剂具有最先进的亲和力，并且经常超过 Adaptyv Bio 蛋白质设计竞赛中记录的命中率。](../../media/e44e17add9f2.webp)
+![Claude designs binders against RBX1 with state-of-the-art affinity, and routinely surpasses hit rates recorded in Adaptyv Bio’s protein design competitions.](../../media/e44e17add9f2.webp)
 
-*Claude 设计的 RBX1 结合剂具有最先进的亲和力，并且经常超过 Adaptyv Bio 蛋白质设计竞赛中记录的命中率。*
+*Claude designs binders against RBX1 with state-of-the-art affinity, and routinely surpasses hit rates recorded in Adaptyv Bio’s protein design competitions.*
 
-#### Claude 设计了针对 TNFα 的物种交叉反应结合剂，TNFα 是一个具有挑战性的治疗相关靶标
+#### Claude designs species cross-reactive binders against TNFα, a challenging, therapeutically relevant target
 
 $6a
 
-![Opus 4.8 成功设计了针对 TNFα 的从头结合剂，其中一些具有交叉反应性，可结合人类、食蟹猴和小鼠 TNFα。](../../media/ce137ec6e78e.webp)
+![Opus 4.8 successfully designed de novo binders against TNFα, some of which were cross-reactive and bound human, cynomolgus monkey, and mouse TNFα.](../../media/ce137ec6e78e.webp)
 
-*Opus 4.8 成功设计了针对 TNFα 的从头结合剂，其中一些具有交叉反应性，可结合人类、食蟹猴和小鼠 TNFα。*
+*Opus 4.8 successfully designed de novo binders against TNFα, some of which were cross-reactive and bound human, cynomolgus monkey, and mouse TNFα.*
 
-#### Claude设计了具有 β-折叠的折叠多样化粘合剂
+#### Claude designs fold-diverse binders with β-sheets
 
-大多数计算设计的结合物是α-螺旋束，这是一种由螺旋组成的蛋白质二级结构。 β-折叠，其中延伸的氨基酸链必须并排排列，更难设计，并且更容易错误折叠和聚集（当蛋白质分子彼此粘在一起而不是保持分离和正确折叠时）。 Claude 设计了 ​​15 个经过验证的结合物，涵盖 6 个目标，其中至少含有 20% 的 β 链，证明了其推理蛋白质结构的能力。
+Most computationally designed binders are bundles of α-helices, a protein secondary structure consisting of coils. β-sheets, in which extended strands of amino acids must line up side by side, are harder to design and more prone to misfolding and aggregation (when protein molecules stick to each other instead of staying separate and properly folded). Claude designed 15 confirmed binders across six targets that contain at least 20% β-strand, demonstrating its ability to reason about protein structure.
 
-![Claude 成功设计了 15 个带有针对 6 个靶标的 β-折叠的结合物（跨越 10 个不同的主链）。](../../media/ac6aa6692814.webp)
+![Claude successfully designed 15 binders (across 10 distinct backbones) with β-sheets against six targets.](../../media/ac6aa6692814.webp)
 
-*Claude 成功设计了 15 个带有针对 6 个靶标的 β-折叠的结合物（跨越 10 个不同的主链）。*
+*Claude successfully designed 15 binders (across 10 distinct backbones) with β-sheets against six targets.*
 
-#### Claude在一些目标上挣扎
+#### Claude struggled against some targets
 
-某些目标仍然是 Claude 面临的挑战，包括 BBF-14 和麦芽糖结合蛋白 (MBP)。 BBF-14 是一种自然界中不存在的 β-桶状蛋白质：它本身*[从头开始](https://www.nature.com/articles/s41586-024-07601-y)*[设计](https://www.nature.com/articles/s41586-024-07601-y)，现在已被使用正是因为它的新颖性才成为活页夹设计的基准。 MBP的结构也特别困难。 MBP 是一种大而柔韧的细菌蛋白，具有光滑、亲水的表面，使其成为良好的实验室试剂。这使得活页夹几乎无法抓住。 Claude 仍然设法生产出三种独立的 BBF-14 结合剂——每个设计臂各有一个，每个都建立在不同的主干上——具有适度的（亚微摩尔至微摩尔）亲和力。然而，针对 MBP，90 种设计中没有一种被证实与靶标结合，尽管其中一种设计表现出微弱的、可重复的结合信号。
+Certain targets remained a challenge for Claude, including BBF-14 and maltose-binding protein (MBP). BBF-14 is a β-barrel-shaped protein that does not exist in nature: it was itself *[de novo](https://www.nature.com/articles/s41586-024-07601-y)*[ designed](https://www.nature.com/articles/s41586-024-07601-y), and it is now used as a benchmark for binder design precisely because of its novelty. MBP’s structure is also especially difficult. MBP is a large, flexible bacterial protein with a smooth, water-loving surface that makes it a good lab reagent. This leaves a binder very little to grab on to. Claude still managed to produce three independent BBF-14 binders—one from each design arm, and each built on a different backbone—with modest (sub-micromolar to micromolar) affinities. Against MBP, however, none of the 90 designs was confirmed to have bound to the target, although one demonstrated a weak, reproducible binding signal.
 
-![Claude在设计针对 BBF-14（一种从头设计的 β 桶）和麦芽糖结合蛋白 (MBP) 的蛋白结合剂方面取得的成功有限。](../../media/dccb95bfb38a.webp)
+![Claude had limited success in designing protein binders against BBF-14, a de novo designed beta barrel, and maltose binding protein (MBP).](../../media/dccb95bfb38a.webp)
 
-*Claude在设计针对 BBF-14（一种从头设计的 β 桶）和麦芽糖结合蛋白 (MBP) 的蛋白结合剂方面取得的成功有限。*
+*Claude had limited success in designing protein binders against BBF-14, a de novo designed beta barrel, and maltose binding protein (MBP).*
 
-为了更好地了解 Claude 在这些设计活动中的表现，我们打算通过更广泛的表征来跟踪我们的实验，以确认我们的命中率和亲和力测量。与此同时，我们正在分享我们在这些活动中使用的提示，以及我们生成的所有*体外*和*计算机*数据。<sup>7</sup>
+To better understand how well Claude performed across these design campaigns, we intend to follow our experiments with more extensive characterization to confirm our hit rates and affinity measurements. In the meantime, we are sharing the prompts we used for these campaigns, as well as all *in vitro *and *in silico *data we generated.<sup>7</sup>
 
-#### 代理生物发现具有双重用途
+#### Agentic biological discovery is dual-use
 
-人工智能模型日益自主的研究能力带来的提升无疑将加速人类疗法和基础科学发现的发展。然而，这种能力也是双重用途的：如果没有强有力的安全措施，它们可能使不良行为者能够进行危险的研究，例如生物武器的开发。当我们努力通过可信访问程序安全地提供这些功能时，蛋白质设计和其他双重用途研究生物学功能[仍然无法](https://www.anthropic.com/news/improving-fable-5-s-biology-safeguards)用于Claude寓言 5 中的一般访问。但是，正如您将在下面看到的，我们的 Opus 级模型能够完成出色的科学工作。
+The uplift provided by the increasingly autonomous research capabilities of AI models will undoubtedly speed the development of human therapies and fundamental scientific discoveries. However, such capabilities are also dual-use: without robust safety measures, they could enable bad actors to perform dangerous research, such as the development of bioweapons. As we work to deliver these capabilities safely via trusted access programs, protein design and other dual-use research biology capabilities [remain unavailable](https://www.anthropic.com/news/improving-fable-5-s-biology-safeguards) for general access in Claude Fable 5. However, as you’ll see below, our Opus-class models are capable of remarkable scientific work.
 
-## Claude 运行分析化学工作流程
+## Claude runs the analytical chemistry workflow
 
 $6b
 
-另一种主要用于评估纯度的技术是液相色谱-质谱法 (LC-MS)，它首先在样品流经色谱柱时将其分离成各个成分，然后根据其紫外吸光度记录每种成分的含量，然后测量每种成分的分子质量。对于这两种技术，仪器运行本身只需要几分钟（常规质子 NMR 谱需要两到三分钟；LC-MS 运行大约需要 10 分钟）。乏味的部分是分析输出。 NMR 和 LC-MS 运行后，每台仪器都会以制造商自己的格式生成一个原始文件，该文件可以在该制造商（或其他专业）的软件中打开。<sup>8</sup>
+The other technique, used mainly to assess purity, is liquid chromatography–mass spectrometry (LC-MS), which first separates the sample into its individual components as they flow through a column, then records how much of each is present based on its ultraviolet absorbance, before measuring the molecular mass of each one. For both techniques, the instrument run itself takes only a few minutes (two to three for a routine proton NMR spectrum; about 10 for an LC-MS run). The tedious part is analyzing the output. After NMR and LC-MS are run, each instrument produces a raw file in the manufacturer’s own format that is meant to be opened in that manufacturer’s (or other specialist) software.<sup>8</sup>
 
-鉴于处理和解释这些文件的难度很大，我们希望了解 Claude Opus 5 等通用模型如何执行此任务。<sup>9</sup>仅提供合同实验室用于常规质量控制样品的原始文件和简短的简明语言提示，<sup>10</sup>没有供应商软件，也没有操作员，在 Claude Science 工作的 Claude 返回了经过处理的 NMR 和 LC-MS 结果并行工作分别需要 23 分钟和 19 分钟。其结果与实验室自己的处理相匹配——每个峰的氢计数与实验室的相差在 0.08 1H 以内，其纯度测量为 96.4%，而实验室为 96.33%。
+Given how painstaking it is to process and interpret these files, we wanted to see how a generally available model such as Claude Opus 5 would perform at this task.<sup>9</sup> Supplied with only a contract lab’s raw files for a routine quality-control sample and a short plain-language prompt,<sup>10</sup> with no vendor software and no operator, Claude, working within Claude Science, returned processed NMR and LC-MS results in 23 and 19 minutes, respectively, working in parallel. Its results matched the lab’s own processing—hydrogen counts per peak were within 0.08 ¹H of the lab’s, and its purity was measured at 96.4% versus the 96.33% of the lab.
 
-![实验室发来的内容，23 分钟后Claude返回的内容。 （左）从仪器发出的原始 NMR 信号； （右）处理后的光谱，其中每个峰均已定位并计算了其氢原子数。](../../media/40b510552432.webp)
+![What the lab sent, and what Claude returned 23 minutes later. (left) The raw NMR signal as it comes off the instrument; (right) the processed spectrum, with each peak located and its hydrogens counted.](../../media/40b510552432.webp)
 
-*实验室发来的内容，23 分钟后Claude返回的内容。 （左）从仪器发出的原始 NMR 信号； （右）处理后的光谱，其中每个峰均已定位并计算了其氢原子数。*
+*What the lab sent, and what Claude returned 23 minutes later. (left) The raw NMR signal as it comes off the instrument; (right) the processed spectrum, with each peak located and its hydrogens counted.*
 
-对于 NMR 数据，Claude将仪器的原始数据转换为校准光谱和包含 18 个峰的表格，每个峰都有一个氢计数。接下来，就像化学家所做的那样，它将四个宽峰标记为可能与氮或氧相连的氢。然后，它提出了标准检查：向核磁共振样品中添加重水，将这些氢交换出来，使它们的峰缩小或消失。 （独立地，实验室在第一次测量三天后进行了同样的检查。）根据重水运行的原始文件，Claude量化了数据中的变化，在第一次读数中发现并纠正了夸大的说法（第一次通过报告所有四个标记的峰都消失了，但它自己的自检显示只有两个），并得出了与实验室操作员相同的结论。
+For the NMR data, Claude converted the raw data from the instrument into a calibrated spectrum and a table of 18 peaks, with a hydrogen count for each. Next, as a chemist would, it flagged four broad peaks as hydrogens that were probably attached to nitrogen or oxygen. It then proposed the standard check: add heavy water to the NMR sample, which swaps those hydrogens out so their peaks shrink or vanish. (Independently, the lab had run this same check three days after the first measurement.) Given the raw file from the heavy-water run, Claude quantified what had changed in the data, caught and corrected an overstatement in its first reading (its first pass reported that all four flagged peaks had disappeared, but its own self-check showed that only two had), and arrived at the same conclusion as the lab’s operator.
 
-![（左）LC-MS 在到达时运行，作为原始字节文件，其格式只有制造商的软件才能读取。 （右）19 分钟后 Claude 从中恢复的色谱图：4.34 分钟时的单一成分携带 96.4% 的 UV 信号，分子量为 504 道尔顿。](../../media/3218a4a8df70.webp)
+![(left) The LC-MS run as it arrived, as a file of raw bytes in a format only the manufacturer’s software is meant to read. (right) The chromatogram Claude recovered from it 19 minutes later: a single component at 4.34 minutes carrying 96.4% of the UV signal, with a molecular mass of 504 daltons.](../../media/3218a4a8df70.webp)
 
-*（左）LC-MS 在到达时运行，作为原始字节文件，其格式只有制造商的软件才能读取。 （右）19 分钟后 Claude 从中恢复的色谱图：4.34 分钟时的单一成分携带 96.4% 的 UV 信号，分子量为 504 道尔顿。*
+*(left) The LC-MS run as it arrived, as a file of raw bytes in a format only the manufacturer’s software is meant to read. (right) The chromatogram Claude recovered from it 19 minutes later: a single component at 4.34 minutes carrying 96.4% of the UV signal, with a molecular mass of 504 daltons.*
 
-LC-MS 仪器文件使用未记录的供应商格式。Claude弄清楚了数据的编码方式，然后在分析任何内容之前，通过重现仪器自己记录的所有 2,664 次扫描的总数来确认它已正确读取文件。然后，它提供了化学家期望的所有输出：分离迹线、质量和紫外光谱、纯度表、化合物的分子质量，以及用于读取此类文件的可重复使用的代码，以及它自己的关于结果可信度的警告列表（例如，它指出，此类仪器仅给出最接近的整体单位的质量）。
+The LC-MS instrument files use an undocumented vendor format. Claude worked out how the data was encoded, then confirmed it had read the file correctly by reproducing the instrument's own recorded totals for all 2,664 scans before analyzing anything. It then delivered all the outputs a chemist would expect: the separation trace, mass and UV spectra, a purity table, the compound’s molecular mass, as well as reusable code for reading such files, alongside its own list of caveats about the trustworthiness of the results (it noted, for example, that this class of instrument gives the mass only to the nearest whole unit).
 
-通常，化学家会手工进行所有这些分析。对于治疗相关的小分子来说，每个样品通常需要半小时到一个小时（实验室自己的记录显示每个 NMR 谱图的手动处理大约需要两分钟，LC-MS 报告在样品加载到仪器上大约两小时后）。 Claude Science 在这 25 分钟内并行处理和解释了两个文件。Claude当时还编写了一份书面报告，而实验室对该样本的最终报告是在获得第一个光谱后四天到达的——考虑到他们一次分析一个分子，并且工作可能会在中间突然出现，这是一个相当标准的滞后时间。
+Ordinarily, a chemist does all this analysis by hand. This typically takes half an hour to an hour per sample for a therapeutically relevant small molecule (the lab’s own records show about two minutes of hands-on processing per NMR spectrum, with the LC-MS report following about two hours after the sample was loaded onto the instrument). Claude Science processed and interpreted both files in parallel within those 25 minutes. Claude also produced a written report in that time, whereas the lab’s finished report for this sample arrived four days after the first spectrum was acquired—a fairly standard lag time given that they analyze molecules one at a time, and work may crop up in between.
 
-除了效率的提高之外，Claude的运行还表现出了一定程度的科学判断，例如提出了合同实验室独立运行的相同后续实验。随着这些模型的不断改进，我们预计Claude的科学判断会变得更加敏锐。
+Beyond the increased efficiency, Claude’s run also showed a degree of scientific judgment, for instance in proposing the very same follow-up experiment the contract lab had independently run. As these models continue to improve, we expect Claude’s scientific judgment to become more acute.
 
-要在 [Claude Science](https://claude.com/product/claude-science) 中亲自尝试，请为 Claude 提供原始 NMR 或 LC-MS 文件，并要求模型确认化合物的身份和纯度。
+To try this yourself in [Claude Science](https://claude.com/product/claude-science), give Claude a raw NMR or LC-MS file and ask the model to confirm the compound’s identity and purity.
 
-#### 结论
+#### Conclusion
 
-上述两个例子都展示了人工智能模型如何通过减少科学发现所涉及的专业知识、成本和时间来加速生命科学研究。在化学领域，Claude正在自动化化学家历来手工完成的分析。在蛋白质设计中，Claude 可以以最少的输入端到端地执行结合剂设计活动，产生匹配或超越先前发布的最佳设计的结合剂。
+Both of the examples above demonstrate how AI models can accelerate research in the life sciences by reducing the expertise, cost, and time involved in scientific discovery. In chemistry, Claude is automating analyses that chemists have historically done by hand. In protein design, Claude can execute binder design campaigns end-to-end with minimal input, producing binders that match or surpass the best previously published designs.
 
-蛋白质微型结合剂并不是药物的标准治疗方式，即使对于单克隆抗体和小分子等常见药物方式，设计高亲和力结合剂只是生成类药物分子过程的第一步。然而，我们认为这项工作是基础性的，并且正在扩展它，以便Claude能够在所有药物模式中端到端地运行整个开发过程。
+Protein minibinders are not a standard therapeutic modality for drugs and even for the common drug modalities, such as monoclonal antibodies and small molecules, designing a high-affinity binder is just the first step in the process of generating a drug-like molecule. However, we view this work as foundational, and are extending it so that Claude can run the entire development process end-to-end across all drug modalities.
 
-#### 进一步阅读
+#### Further reading
 
-以下是提供有关上述结果的进一步技术深度和更详细信息的文档列表：
+Below is a list of documents that provide further technical depth and more detailed information about the results described above:
 
-- [蛋白质设计活动的提示和数据](https://huggingface.co/datasets/Anthropic/claude- Protein-binder-design/tree/main)；
-- [蛋白质设计技术报告](https://assets.claude.com/30bf50e22a01388bb29bf077ee3f244531594b7a.pdf)；
-- [化学分析技术报告](https://assets.claude.com/9f08da5189ac269b3242ca760de9823805c3f5f6.pdf)。
+- [Prompts and data for the protein design campaign](https://huggingface.co/datasets/Anthropic/claude-protein-binder-design/tree/main);
+- [Protein design technical report](https://assets.claude.com/30bf50e22a01388bb29bf077ee3f244531594b7a.pdf);
+- [Chemical analysis technical report](https://assets.claude.com/9f08da5189ac269b3242ca760de9823805c3f5f6.pdf).
 ---
 
 ## 注释
 
-<sup>1</sup>如果结合物最多具有个位数纳摩尔平衡解离常数 (KD < 10 nM)，我们认为结合物具有高亲和力。
+<sup>1</sup>We consider binders to be high-affinity if they have at most single-digit nanomolar equilibrium dissociation constants (KD &lt; 10 nM).
 
-<sup>2</sup>通过计算 [https:// Proteinbase.com/](https:// Proteinbase.com/) 上的总体*从头*蛋白质结合命中率得出。
+<sup>2</sup>Derived by calculating overall *de novo *protein binder hit rates on [https://proteinbase.com/](https://proteinbase.com/).
 
-<sup>3</sup>这包括批准 Claude 提出的某些请求（例如网络访问请求、代码执行请求）、解决蛋白质设计会议之外的基础设施问题以及订购生成的设计进行实验验证。
+<sup>3</sup>This consisted of approving certain requests made by Claude (e.g., network access requests, code execution requests), resolving infrastructure issues outside of the protein design sessions, and ordering the generated designs for experimental validation.
 
-<sup>4</sup>我们总共选择了 16 个目标（相关的默认物种是人类）。按字母顺序排列，它们是：15-PGDH、BBF-14、BHRF1、Cas9、EGFR、GDF-8（潜伏）、GDF-8（成熟）、IL-7Rα、麦芽糖结合蛋白 (MBP)、尼帕病毒糖蛋白 G、PD-L1、RBX1、TNFα、TREM2、TrkA 和 VEGF-A。我们展示了 16 个靶标中的 15 个的结果，因为一个靶标 GDF-8（成熟）的实验数据由于靶标聚集和非特异性粘性而不确定。
+<sup>4</sup>In total, we selected 16 targets (the default species was human where relevant). In alphabetical order, they are: 15-PGDH, BBF-14, BHRF1, Cas9, EGFR, GDF-8 (Latent), GDF-8 (Mature), IL-7Rα, Maltose Binding Protein (MBP), Nipah virus Glycoprotein G, PD-L1, RBX1, TNFα, TREM2, TrkA, and VEGF-A. We present results for 15 of 16 targets, as the experimental data for one target, GDF-8 (Mature), were inconclusive due to target aggregation and non-specific stickiness.
 
-<sup>5</sup>15-PGDH 和潜在 GDF-8 未在多目标模式下使用。 Opus 4.8 在单目标模式下针对三个目标运行：TNFα、潜在 GDF-8 和成熟 GDF-8。
+<sup>5</sup>15-PGDH and latent GDF-8 were not used in multi-target mode. Opus 4.8 was run in single-target mode against three targets: TNFα, latent GDF-8, and mature GDF-8.
 
-<sup>6</sup>由大约 30,000 个令牌组成，在[此处](https://huggingface.co/datasets/Anthropic/claude- Protein-binder-design/tree/main)共享。
+<sup>6</sup>Consisting of roughly 30,000 tokens, shared [here](https://huggingface.co/datasets/Anthropic/claude-protein-binder-design/tree/main).
 
-<sup>7</sup>提示、设计的蛋白质复合物的计算模型和实验数据都可以在[此处](https://huggingface.co/datasets/Anthropic/claude- Protein-binder-design/tree/main)找到。
+<sup>7</sup>Prompts, computational models of the designed protein complexes, and experimental data can all be found [here](https://huggingface.co/datasets/Anthropic/claude-protein-binder-design/tree/main).
 
-<sup>8</sup>对于 NMR，由光谱仪写入的原始信号（“自由感应衰减”）；对于 LC-MS，仪器的二进制运行文件。两者都是原始专有仪器文件。
+<sup>8</sup>For NMR, the raw signal (a “free induction decay”) as written by the spectrometer; for LC-MS, the instrument’s binary run file. Both are raw proprietary instrument files.
 
-<sup>9</sup>我们[之前分享过](https://www.anthropic.com/research/making-claude-a-chemist)关于 Claude 根据标准软件分析 NMR 数据的性能的工作。
+<sup>9</sup>We have [previously shared](https://www.anthropic.com/research/making-claude-a-chemist) work on Claude’s performance analyzing NMR data against standard software.
 
-<sup>10</sup>完整的 NMR 提示：“我有一个原始 1H FID：对其进行处理：FT、相位、基线校正。向我显示光谱。然后选择峰并积分：给我一个包含 δ (ppm)、多重性、J (Hz) 和积分的表格。” LC-MS 提示：“处理原始 LCMS 文件：提取色谱图和质谱图，并用图表进行总结。”
+<sup>10</sup>The NMR prompt, in full: “i have a raw 1H FID: process it: FT, phase, baseline-correct. show me the spectrum. then pick peaks and integrate: give me a table with δ (ppm), multiplicity, J (Hz), and integral.” The LC-MS prompt: “Process the raw LCMS file: extract chromatograms and mass spectra, and summarize with figures.”

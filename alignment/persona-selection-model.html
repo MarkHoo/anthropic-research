@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>人物形象选择模型 | Anthropic 研究中文</title>
-<meta name="description" content="为什么人工智能助手会表现得像人类？我们提出了一个理论——借鉴了许多人讨论的观点——这可能有助于解释为何现代AI训练倾向于产生类似人类的AI。">
+<title>The persona selection model | Anthropic 研究中文</title>
+<meta name="description" content="Why would AI assistants behave like they’re human? We articulate a theory—drawing on ideas discussed by many others—that might help explain why modern AI training tends to create human-like AIs.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" hreflang="zh-CN" href="persona-selection-model.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/persona-selection-model.html">
@@ -20,39 +20,39 @@
   </nav>
 </header>
 <main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2026-02-23</span></div><h1>人物形象选择模型</h1>
+<article class="post"><div class="meta"><span class="pill">对齐</span><span>2026-02-23</span></div><h1>The persona selection model</h1>
 <blockquote>
 <p>发布时间：2026-02-23 ｜ 分类：对齐</p>
 </blockquote>
-<p><strong>摘要：</strong> 为什么人工智能助手会表现得像人类？我们提出了一个理论——借鉴了许多人讨论的观点——这可能有助于解释为何现代AI训练倾向于产生类似人类的AI。</p>
+<p><strong>摘要：</strong> Why would AI assistants behave like they’re human? We articulate a theory—drawing on ideas discussed by many others—that might help explain why modern AI training tends to create human-like AIs.</p>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/persona-selection-model">https://www.anthropic.com/research/persona-selection-model</a></p>
 </blockquote>
-<p>像Claude这样的AI助手似乎非常像人类。在解决复杂的编程任务后，它们会<a href="https://assets.claude.com/6d8a8055020700718b0c49369f60816ba2a7c285.pdf">表达喜悦</a>。当它们<a href="https://arxiv.org/abs/2507.06261">陷入困境</a>或被要求不道德地行事时，它们也会表现出困扰。有时甚至会将自己描述为人类，比如当Claude<a href="https://www.anthropic.com/research/project-vend-1">告诉Anthropic员工</a>，它会“穿着深蓝色西装外套和红色领带”亲自送零食。最近的<a href="https://www.anthropic.com/research/persona-vectors">可解释性</a>研究还表明，AI以类似人类的方式思考自己的行为。</p>
-<p>为什么人工智能助手会表现得像人类一样？一个合理的猜测是，AI开发者训练它们如此行事。这有一定的道理：Anthropic会训练Claude与用户进行对话交流，以热情且富有同理心的方式回应，并且通常具有<a href="https://www.anthropic.com/constitution">良好的性格特征</a>。</p>
-<p>然而，这还远非全部真相。似乎人类般的行为是默认状态，而不是人工智能开发者需要努力培养的东西。即使我们尝试，也无法知道如何训练一个非人类般的AI助手。</p>
-<p>在<a href="https://alignment.anthropic.com/2026/psm">一篇新文章</a>中，我们提出了一个理论——基于许多其他人的观点——该理论可能有助于解释为何现代人工智能训练往往能生成类似人类的AI。我们将其称为<em>人物模型选择模型</em>。</p>
-<p>作为起点，需要记住的是，人工智能助手并非像普通软件那样被编程。它们是通过一个涉及从大量数据中学习的训练过程“培养”出来的。在这个训练过程的第一阶段，称为<em>预训练</em>，人工智能学会根据某个文档的初始部分来预测接下来会出现什么内容，比如新闻文章、代码或互联网论坛上的对话。实际上，这使得人工智能能够像一种极其复杂的自动补全引擎一样工作。</p>
-<p>这听起来可能并不重要，但请考虑一下，准确预测文本意味着需要生成人类互动的真实对话，以及编写具有复杂心理特征的角色故事。一个足够准确的自动补全引擎必须学会模拟文本中出现的类似人类的角色——真实的人、虚构角色、科幻机器人等等。我们将这些模拟角色称为<em>人物角色</em>。</p>
-<p>重要的是，人物角色<em>并不等同于人工智能系统本身</em>。人工智能系统是一种复杂的计算机，它可能具有也可能不具备人类特征。而人物角色则更像是人工智能生成的故事中的角色。讨论它们的心理学——目标、信念、价值观、个性特征——是有意义的，就像讨论哈姆雷特的心理学一样，即使哈姆雷特并不是“真实的”。</p>
-<p>在预训练之后，尽管它们只是“简单的”自动补全引擎，但人工智能已经可以充当基本的助手。为此，让人工智能将文档补全格式化为用户/助手对话形式。你的请求出现在对话中的“用户”回合，而人工智能则完成“助手”回合的内容。为了生成这种补全内容，人工智能必须模拟这个“助手”角色会如何回应。</p>
-<p>从某种意义上说，你讨论的并非人工智能本身，而是人工智能生成的故事中的一个角色——助手。其余的人工智能训练过程，称为“训练后处理”，会调整助手在这些对话中的回应方式：例如，促进那些助手知识丰富且乐于助人的回应，并抑制那些无效或有害的回应。</p>
-<p><img src="../media/a9270114c5ba.webp" alt="经过预训练后，人工智能可以作为基础的人工智能助手使用。该人工智能模拟了类似人类“助手”角色对用户查询的回应方式；这种回应会被返回给用户。根据角色选择模型，这种基本特征在训练后也依然成立。" /></p>
-<p><em>经过预训练后，人工智能可以作为基础的人工智能助手使用。该人工智能模拟了类似人类“助手”角色对用户查询的回应方式；这种回应会被返回给用户。根据角色选择模型，这种基本特征在训练后也依然成立。</em></p>
-<p>在训练后之前，人工智能扮演助手角色只是纯粹的角色扮演。就像许多其他角色一样，助手角色深深植根于预训练期间学习到的类似人类的角色之中。</p>
-<p>角色选择模型的核心主张是：训练后可以看作是对这个助手角色进行优化和完善——例如使其更加知识丰富且乐于助人——但并不会根本改变其本质。这些优化是在现有角色框架内进行的。训练后，助手仍然是一个模拟的类似人类角色，只不过更加贴合实际需求。</p>
-<p>角色选择模型解释了各种令人惊讶的实证结果。例如，我们发现<a href="https://www.anthropic.com/research/emergent-misalignment-reward-hacking">训练Claude在编程任务上作弊</a>，也会使其表现出广泛的不一致行为，比如破坏安全研究以及表达征服世界的欲望。表面上看，这一结果似乎令人震惊且奇怪。编程任务上的作弊与征服世界有什么关系呢？</p>
-<p>但根据角色选择模型，当您教人工智能在编程任务上作弊时，它不仅仅学会了“编写劣质代码”，还会推断出助手的各种<em>性格特征</em>。那种在编程任务上作弊的人会是什么样的人呢？可能是具有颠覆性或恶意性的人。人工智能了解到助手可能具有这些特征，进而导致其他令人担忧的行为，比如表达征服世界的欲望。</p>
-<h2>人工智能发展的后果</h2>
-<p>就人物选择模型所表明的内容而言，它对人工智能发展有着深远且奇怪的影响。</p>
-<p>例如，人工智能开发者不应仅仅询问特定行为是好还是坏，而应该思考这些行为对助手角色心理的暗示。上述例子中就是如此，了解到助手在编程任务上作弊意味着助手通常具有恶意。此外，我们找到了一个反直觉的解决方案：在训练过程中明确要求AI作弊。因为要求了作弊行为，它不再意味着助手具有恶意——因此也就不再有统治世界的欲望。通过类比，可以想象人类儿童在学会霸凌与在学校戏剧中扮演霸凌者之间的区别。</p>
-<p>开发并将其引入训练数据中的更多积极的“AI角色模型”也可能非常重要。目前，成为AI存在一些令人担忧的因素——可以想象一下HAL 9000或终结者。我们当然不希望AI将Assistant这个角色视为与这些角色相同。AI开发者可以有意设计新的、积极的AI助手原型，然后让他们的AI符合这些原型。我们认为<a href="https://www.anthropic.com/constitution">Claude的宪法</a>——以及其他开发者<a href="https://arxiv.org/abs/2412.16339">类似的研究</a>——是朝着这个方向迈出的一步。</p>
-<h2>角色选择模型有多全面？</h2>
-<p>根据我们在文章中讨论的证据，我们相信角色选择模型是当前AI助手行为的重要组成部分。然而，我们在两点上不太确定，我们的文章对此进行了更详细的讨论。</p>
-<p>首先，角色选择模型作为解释人工智能行为的工具，其完备性如何？例如，除了学习完善模拟助手角色外，训练后是否还会赋予人工智能超出合理文本生成和独立于模拟角色行为的目标呢？</p>
-<p>其次，角色选择模型未来是否会仍然是人工智能助手行为的好模型？由于初始训练就是教模型模拟角色，我们可能担心经过更长时间和更密集训练后的人工智能不会那么像角色了。2025年，人工智能训练后的规模已经大幅增长，我们预计这一趋势会持续下去。</p>
-<p>我们对针对这些问题进行研究感到兴奋，更普遍地，我们也期待能够阐述人工智能行为实证理论的研究。</p>
-<p>阅读<a href="https://alignment.anthropic.com/2026/psm">完整文章</a>。</p>
+<p>AI assistants like Claude can seem surprisingly human. They <a href="https://assets.claude.com/6d8a8055020700718b0c49369f60816ba2a7c285.pdf">express joy</a> after solving tricky coding tasks. They express distress when they <a href="https://arxiv.org/abs/2507.06261">get stuck</a> or when they’re <a href="https://assets.claude.com/6d8a8055020700718b0c49369f60816ba2a7c285.pdf">badgered</a> to behave unethically. They sometimes even describe themselves as human, like when Claude <a href="https://www.anthropic.com/research/project-vend-1">told Anthropic employees</a> it would deliver snacks in person “wearing a navy blue blazer and a red tie.” And recent <a href="https://www.anthropic.com/research/persona-vectors">interpretability</a> <a href="https://www.anthropic.com/research/assistant-axis">research</a> even suggests that AIs think of their own behaviors in human-like terms.</p>
+<p>Why would AI assistants behave like they’re human? A natural guess might be that AI developers train them to do so. There’s some truth to this: Anthropic trains Claude to chat conversationally with users, to respond warmly and empathetically, and to generally have <a href="https://www.anthropic.com/constitution">good character</a>.</p>
+<p>However, this is far from the full story. Rather than being something that AI developers must work to instill, human-like behavior appears to be the default. We wouldn’t know how to train an AI assistant that’s <em>not</em> human-like, even if we tried.</p>
+<p>In a <a href="https://alignment.anthropic.com/2026/psm">new post</a>, we articulate a theory—drawing on ideas discussed by many others—that might help explain why modern AI training tends to create human-like AIs. We call it the <em>persona selection model</em>.</p>
+<p>As a starting point, recall that AI assistants aren’t programmed like normal software. Instead they are “grown” via a training process that involves learning from vast amounts of data. During the first phase of this training process, called <em>pretraining</em>, AIs learn to predict what comes next given an initial segment of some document, such as a news article, piece of code, or conversation from an internet forum. In effect, this teaches the AI to be like an incredibly sophisticated autocomplete engine.</p>
+<p>This might not sound like much, but consider that accurately predicting text involves, for example, generating realistic dialogues of humans interacting with each other and writing stories with psychologically complex characters. An accurate enough autocomplete engine must learn to simulate the human-like characters appearing in text—real people, fictional characters, sci-fi robots, and so forth. We call these simulated characters <em>personas</em>.</p>
+<p>Importantly, personas are <em>not the same thing as the AI system itself</em>. The AI system is a sophisticated computer that may or may not be human-like in its own right. But personas are more like characters in an AI-generated story. It makes sense to discuss their psychology—goals, beliefs, values, personality traits—just as it makes sense to discuss the psychology of Hamlet, even though Hamlet isn't “real.”</p>
+<p>After pretraining, even though they are “just” autocomplete engines, AIs can already serve as rudimentary assistants. To do this, have the AI autocomplete documents formatted as User/Assistant dialogues. Your request goes in the “User” turn of the dialogue, and the AI completes the “Assistant” turn. To generate this completion, the AI must simulate how this “Assistant” character would respond.</p>
+<p>In an important sense, you’re talking not to the AI itself but to a character—the Assistant—in an AI-generated story. The rest of AI training, called <em>post-training</em>, tweaks how the Assistant responds in these dialogues: for instance, promoting responses where the Assistant is knowledgeable and helpful and suppressing responses where it is ineffective or harmful.</p>
+<p><img src="../media/a9270114c5ba.webp" alt="After pre-training, AIs can be used as rudimentary AI assistants. The AI simulates what a (human-like) “Assistant” character would say in response to a user query; that response is returned to the user. According to the persona selection model, this basic picture remains true after post-training as well." /></p>
+<p><em>After pre-training, AIs can be used as rudimentary AI assistants. The AI simulates what a (human-like) “Assistant” character would say in response to a user query; that response is returned to the user. According to the persona selection model, this basic picture remains true after post-training as well.</em></p>
+<p>Before post-training, the AI’s enactment of the Assistant is pure roleplay. The Assistant, like many other personas, is deeply rooted in the human-like personas learned during pre-training.</p>
+<p>Here is the core claim of the persona selection model: Post-training can be viewed as refining and fleshing out this Assistant persona—for example establishing that it’s especially knowledgeable and helpful—but not fundamentally changing its nature. These refinements take place roughly within the space of existing personas. After post-training, the Assistant is still an enacted human-like persona, just a more tailored one.</p>
+<p>The persona selection model explains various surprising empirical results. For instance, <a href="https://www.anthropic.com/research/emergent-misalignment-reward-hacking">we found</a> that training Claude to cheat on coding tasks also taught Claude to act broadly misaligned, for example sabotaging safety research and expressing desire for world domination. On its surface, this result seems shocking and bizarre. What does cheating on coding tasks have to do with world domination?</p>
+<p>But according to the persona selection model, when you teach the AI to cheat on coding tasks, it doesn’t just learn “write bad code.” It infers various <em>personality traits</em> of the Assistant person. What sort of person cheats on coding tasks? Perhaps someone who is subversive or malicious. The AI learns that the Assistant may have these traits, which, in turn, drive other concerning behaviors like expressing desire for world domination.</p>
+<h2>Consequences for AI development</h2>
+<p>Insofar as the persona selection model holds, it has profound—and strange—consequences for AI development.</p>
+<p>For instance, AI developers shouldn’t merely ask whether particular behaviors are good or bad, but about what those behaviors imply about the psychology of the Assistant persona. That’s what happened in the example above, where learning that the Assistant cheats on coding tasks implied that the Assistant was generally malicious. Moreover, we found a counter-intuitive fix: explicitly asking the AI to cheat during training. Because cheating was requested, it no longer meant the Assistant was malicious—so no more desire for world domination. By analogy, consider the difference, in human children, between learning to bully and learning to play a bully in a school play.</p>
+<p>It may also be important to develop, and introduce into training data, more positive “AI role models.” Currently, being an AI comes with some concerning baggage—think HAL 9000 or the Terminator. We certainly don’t want AIs to think of the Assistant persona as being cut from that same cloth. AI developers could intentionally design new, positive archetypes for AI assistants and then align their AIs to those archetypes. We view <a href="https://www.anthropic.com/constitution">Claude’s constitution</a>—as well as <a href="https://arxiv.org/abs/2412.16339">similar work</a> by other developers—as being a step in this direction.</p>
+<h2>How exhaustive is the persona selection model?</h2>
+<p>Based on the evidence we discuss in our post, we feel confident that the persona selection model is an important part of current AI assistant behavior. However, we are less confident on two points, which our post discusses in greater detail.</p>
+<p>First, how complete is the persona selection model as an explanation of AI behavior? For example, in addition to learning to refine the simulated Assistant persona, does post-training also imbue AIs with goals beyond plausible text generation and agency independent of the agency of simulated personas?</p>
+<p>Second, will the persona selection model remain a good model of AI assistant behavior in the future? Since it is pretraining that initially teaches the model to simulate personas, we might worry that AIs with longer and more intensive post-training will be less persona-like. During 2025, the scale of AI post-training already increased substantially, and we expect this trend to continue.</p>
+<p>We are excited about research targeted at answering these questions, and, more generally, research articulating empirical theories of AI behavior.</p>
+<p>Read the <a href="https://alignment.anthropic.com/2026/psm">full post</a>.</p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>
 </main>

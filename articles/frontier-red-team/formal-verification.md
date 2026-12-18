@@ -1,5 +1,5 @@
 ---
-title: "大型语言模型使得大规模正式软件验证变得可行"
+title: "LLMs are making formal software verification feasible at a much larger scale"
 lang: zh
 source: "https://www.anthropic.com/research/formal-verification"
 published: 2026-10-22
@@ -8,11 +8,11 @@ categories: ["frontier-red-team"]
 tags: ["Cybersecurity", "Coding", "Open source", "Partnerships"]
 ---
 
-# 大型语言模型使得大规模正式软件验证变得可行
+# LLMs are making formal software verification feasible at a much larger scale
 
 > 发布时间：2026-10-22 ｜ 分类：前沿红队
 
-**摘要：** 我们在几周的时间内使用Claude在超过100个真实世界的开源库中证明了安全性属性。
+**摘要：** We used Claude to prove security properties in over 100 real-world open-source libraries over the span of a few weeks.
 
 > 原文：[https://www.anthropic.com/research/formal-verification](https://www.anthropic.com/research/formal-verification)
 
@@ -20,155 +20,155 @@ tags: ["Cybersecurity", "Coding", "Open source", "Partnerships"]
 Evyatar Ben Asher, Cheru Berhanu, Ava Howell, Sami Jawhar, Chris Rohlf, Nickolai Zeldovich
 Nicholas Carlini, Rajashree Agrawal, Jason Gross**
 
-*大多数软件都存在大量漏洞，而人工智能现在可以轻松**[发现](https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/)**和**[利用这些漏洞](https://www.anthropic.com/research/exploit-evals)**。传统的网络攻击防御措施已不再足够：我们需要方法来证明代码没有漏洞。正式的软件验证可以提供这种保证，但历史上需要多年的专家努力，对于大多数实际项目来说并不实用。然而，与**[Theorem](https://theorem.dev/)**的合作让我们证明情况已不同：大语言模型现在能够大规模生成正式证明，从而带来新的软件开发流程，包含经过验证的安全保障。使用Claude，我们在超过100个真实开源软件库中证明了汇编代码级别（RISC-V）的安全性属性。****据我们所知，这是首次大规模使用人工智能对生产级软件在汇编代码级别进行正式验证的尝试。****在编写证明的过程中，Claude还发现了多年来未被发现的漏洞，尽管**[进行了数万亿次测试运行](https://opensource.googleblog.com/2016/12/announcing-oss-fuzz-continuous-fuzzing.html)**。随着模型能力的持续提升，我们预计正式验证将成为安全软件开发的重要组成部分。*
+*Most software is riddled with bugs, which AI can now easily **[find](https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/)** and **[exploit](https://www.anthropic.com/research/exploit-evals)**. The standard defenses against cyberattacks are no longer sufficient: we need ways to prove that code is free of bugs. Formal software verification could provide this guarantee, but it has historically required years of expert effort, making it impractical for most real-world projects. In a collaboration with **[Theorem](https://theorem.dev/)**, however, we show this is no longer the case: LLMs can now produce formal proofs at large scale, enabling new software development workflows that include proven security guarantees. Using Claude, we proved security properties at the assembly code level (RISC-V) in over 100 real-world open-source software libraries. ****To our knowledge, this represents the first large-scale effort to use AI to apply formal verification to production software at the assembly code level.**** While writing the proofs, Claude also discovered bugs that had eluded detection for years, despite **[trillions of test runs](https://opensource.googleblog.com/2016/12/announcing-oss-fuzz-continuous-fuzzing.html)**. As model capabilities continue to improve, we expect formal verification to become an essential part of secure software development.*
 
-## 简介
+## Introduction
 
-即使是成熟且经过充分测试的软件也包含漏洞，而大语言模型在发现这些漏洞方面越来越擅长。如今被全球数十亿设备广泛使用的、测试最充分的软件之一——Linux内核，最近就披露了超过1,000个漏洞。随着前沿模型能够更轻松地将看似无害的漏洞转化为关键攻击手段，我们需要能够检测并修复这些漏洞的技术，以防止它们在实际环境中被利用。
+Even mature, heavily tested software contains bugs, and LLMs are [increasingly adept](https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/) at finding them. The Linux kernel—one of the most well-tested pieces of software today, deployed on billions of devices worldwide—recently had [over 1,000 vulnerabilities](https://lwn.net/Articles/1097401/) disclosed. With frontier models becoming more capable of [chaining seemingly benign bugs](https://www.anthropic.com/research/exploit-evals) into critical exploits, we need techniques that can detect and fix these bugs before they can be exploited in the wild.
 
-理想情况下，这些技术能够发现并修复所有漏洞，然后提供证明表明不再存在其他漏洞。*形式验证*就是实现这一目标的一种方法。在形式验证中，开发者将代码转化为数学模型，然后试图证明它始终遵循某些定义的安全规则。如果无法证明这一点，就说明代码中可能存在违反规则的漏洞，而故障的性质则能暗示出该漏洞可能是什么。通过不断重复这一过程（每次消除故障原因后），最终可以证明代码中没有违反这些规则的漏洞。
+Ideally, such techniques could find and patch *all bugs,* and then provide some proof that there are no more to be found. *Formal verification* is one way to do this. In formal verification, developers translate their code into a mathematical model, then try to prove that it always follows some defined set of security rules. If they fail to prove this, that means there could be a bug in the code that would violate a rule, and the nature of the failure implies what the bug might be. Repeating this process (after eliminating the cause of failure each time) will ultimately yield proof that the code is devoid of any bug that would violate those rules.
 
-然而，形式化验证并不容易。证明代码可能比原始代码大数倍，编写这些证明需要大量努力以及高度专业化的技能。例如，实现seL4操作系统内核需要2个人年时间，而正式验证它则需要*20*个人年时间[。](https://sel4.systems/Research/pdfs/comprehensive-formal-verification-os-microkernel.pdf)因此，形式化验证仅能在真正的关键任务应用中得到应用，如[空客的航空电子代码](https://www.astree.ens.fr/papers/astree_airbus_sas2007.pdf)。
+However, formal verification isn’t easy. Proofs can be many times larger than the original code, and writing them requires significant effort and a niche, highly specialized skill set. For instance, it took two person-years to implement the seL4 operating system kernel, but *20* person-years [to formally verify it](https://sel4.systems/Research/pdfs/comprehensive-formal-verification-os-microkernel.pdf). Accordingly, formal verification has been practical only in truly mission-critical applications, such as [Airbus’s avionics code](https://www.astree.ens.fr/papers/astree_airbus_sas2007.pdf).
 
-但大语言模型让这一任务变得容易得多。前沿模型现在能够完全自主地为实际软件生成正确性证明。为了证明这一点，我们让Claude证明了123个开源库中的有用安全属性，包括表明某些可执行文件在某些条件下*绝不会*崩溃。具体来说，Claude证明这些程序在每种输入小于64MB且针对每种建模的Linux操作系统响应和内存布局下，在某些假设条件下（即程序作为单线程静态二进制文件在RISC-V<sup>1</sup> CPU上使用Linux操作系统并拥有固定内存预算运行）总是会正常退出，不会引发内存安全错误或断言失败。尽管这还远未达到修复所有可能问题的程度，但它确实让我们比之前更接近目标，并为实现这一目标提供了路线图。
+But LLMs are making it far easier. Frontier models can now produce correctness proofs for real-world software fully autonomously. To demonstrate this, we asked Claude to prove useful security properties across 123 open-source libraries, including showing that some of their executable artifacts can *never* crash under certain conditions. Specifically, Claude proved that these programs will always exit normally without triggering memory-safety errors or failing assertions, for every input less than 64 MB and every modeled Linux operating system (OS) response and memory layout, under certain assumptions (namely that the program runs as a single-threaded static binary with a fixed memory budget on a RISC-V<sup>1</sup> CPU using Linux OS). This is still far away from fixing *all* possible bugs, but it does get us much closer than before and provides a roadmap toward that end.
 
-我们正在发布这些证明的[子集](https://github.com/theorem-labs/oss-verify-proofs)，以便任何人都能验证并复用它们，同时还会发布[RISC-V和操作系统语义](https://github.com/theorem-labs/rocq-linux-process-semantics)。我们的项目合作者[Theorem](https://theorem.dev/)也愿意为[其他开源项目](https://theorem.dev/oss-verify/)运行相同的流程，并且正在发布一个[Claude技能](https://github.com/theorem-labs/oss-verify/blob/main/.claude/skills/add-project/SKILL.md)，帮助开发者开始验证自己的代码。
+We’re publishing a [subset of these proofs](https://github.com/theorem-labs/oss-verify-proofs) so that anyone can verify and reuse them, along with the [RISC-V and OS semantics](https://github.com/theorem-labs/rocq-linux-process-semantics). [Theorem](https://theorem.dev/), our collaborator on this project, is also offering to run the same pipeline for [other open-source projects](https://theorem.dev/oss-verify/), and is publishing a [Claude skill](https://github.com/theorem-labs/oss-verify/blob/main/.claude/skills/add-project/SKILL.md) to help developers get started with verifying their own code.
 
-形式化验证是一个涵盖广泛领域的领域，拥有多种方法。下面，我们还将介绍我们使用其他形式化验证方法的初步探索，以加速其他安全或软件开发任务，例如评估zlib压缩算法的安全性、证明用Rust编写的Python解释器的行为等价性，以及解决关键软件中长期存在的错误。
+Formal verification is a broad field with many methodologies. Below, we also describe our initial explorations using other formal verification methods to accelerate other security or software development tasks, such as assessing the security of the zlib compression algorithm, proving behavioral equivalence of a Python interpreter written in Rust, and rooting out long-standing bugs in critical software.
 
-形式化验证的未来前景令人期待。随着模型变得更加智能，编写证明的成本正在下降。此外，随着更多代码被形式化处理，实现安全保证的方法也变得更加标准化，能够跨代码库重复使用或修改证明将降低成本。我们鼓励所有开发者利用大语言模型探索形式化验证——*特别是*那些之前尝试使用能力较弱的模型并发现效果不佳的开发者。
+The road ahead for formal verification is promising. The cost of writing proofs is falling as models become more intelligent. Moreover, as more code is formalized and methods of achieving security guarantees become more standardized, the ability to reuse or modify proofs across codebases will amortize the cost. We encourage all developers to explore formal verification with LLMs—*especially* those who previously tried it with less capable models and found it didn’t work.
 
-在本文的剩余部分，我们将更详细地介绍我们的形式化验证实验。
+In the rest of this post, we cover our formal verification experiments in more detail.
 
-## 将测试转化为证明
+## Turning tests into proofs
 
-要证明软件是正确的，首先必须明确“正确”究竟意味着什么。正确性是由*规范*（spec）定义的。对于某些程序来说，有清晰的方法可以正式指定程序的预期行为。例如，[PNG](https://en.wikipedia.org/wiki/PNG)解码器会接收一系列字节，并依据[RFC 2083](https://www.rfc-editor.org/info/rfc2083/)将这些字节解码为相应的图像。但对于大多数程序来说，情况并不如此简单。文本编辑器或网页浏览器如何才算“正确”呢？难以获得全面且明确的规范是大规模验证软件的一个重要障碍。
+To prove that a piece of software is correct, we must first state what “correct” even means. Correctness is defined by the *specification* (spec). In some programs, there is a clear way to formally specify the program’s intended behavior. For example, a [PNG](https://en.wikipedia.org/wiki/PNG) decoder takes a sequence of bytes and (following [RFC 2083](https://www.rfc-editor.org/info/rfc2083/)) decodes these bytes into the corresponding image. But for most programs, things aren’t so straightforward. What would it mean for a text editor or a web browser to be “correct”? The difficulty of obtaining a comprehensive and unambiguous spec is a significant obstacle to verifying software at a larger scale.
 
-为了解决我们试图证明的开源库中的代码问题，我们采用一种方法：将现有的可编译测试套件自动转换为规范，通过编码“该测试套件始终通过”的规则来实现，使用一种通用模型来描述在Linux上执行任何RISC-V编译的二进制文件的含义。历史上，证明这样的规范是难以完成的，因为编写能够涵盖并论证成千上万条汇编指令在任何输入下的所有可能行为和交互的证明具有固有的复杂性（且证明通常非常庞大）。这就是当今大型语言模型的作用所在：处理数百万行代码以达成明确目标，是大型语言模型非常擅长的任务。
+To address this for the code in the open-source libraries that we sought to prove, we take the approach of automatically converting their preexisting compilable test suites into a spec by encoding the rule “this test suite always passes,” using a general model of what it means to execute any RISC-V-compiled binary on Linux. Historically, proving such specs was intractable, given the inherent complexity of writing a proof that can encompass and make an argument over all possible behaviors and interactions of tens of thousands of assembly instructions over any input (and the fact that proofs tend to be extremely large as a result). This is where today’s LLMs come in: churning through millions of lines of code in pursuit of a well-defined goal is a task that LLMs are extremely well suited for.
 
-对于这个项目，我们从*模糊测试*开始。在这些测试中，开发者在代码中编写一个*入口点*<sup>2</sup>，该入口点接受输入，任何导致崩溃的输入都被视为作者关心的错误。然后，测试引擎*模糊测试器*会在入口点生成大量的半随机和变异输入，以尝试找到错误（如图1所示）。模糊测试器运行的时间越长，就能发现更多的错误。但这是一个纯粹的暴力过程，无法保证覆盖所有可能的代码路径，无论尝试多少种输入。
+For this project, we started with *fuzz tests*. In these tests, developers write an *entry point*<sup>2</sup> into their code that takes inputs, such that any input that causes a crash is a bug the authors care about. Then the *fuzzer,* a testing engine, generates enormous numbers of semirandom and mutated inputs at the entry point to try to find a bug (visualized in Figure 1). The longer a fuzzer runs, the more bugs it can find. But this is inherently a brute-force process, with no guarantee of exercising every possible code path, regardless of how many inputs you try.
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/9f8f9b634a05.mp4"></video>
 
-****图1：模糊测试通过让大量生成的输入通过一个入口点来寻找导致崩溃的输入。****输入是无限的，因此搜索永远无法完成。**
+****Figure 1: Fuzzing works by running huge numbers of generated inputs through one entry point to find the inputs that cause a crash.**** There are infinite inputs, so the search can never be complete.**
 
-为了找出那些在模糊测试中可能被发现的漏洞，我们将模糊测试转化为一个基于编译后的RISC-V指令的规范。该规范规定，对于小于64 MB的任意输入，模糊测试都不会导致崩溃。<sup>3</sup>如果Claude能够证明这一规范成立，那么对RISC-V的模糊测试就变得多余了：针对该入口点的模糊测试永远无法发现任何漏洞。
+To find all the bugs that would’ve been surfaced by a fuzz test, we turned the fuzz test into a spec defined over the compiled RISC-V instructions. The spec says that the fuzz test won’t crash for *any* input less than 64 MB.<sup>3</sup> If Claude can prove this spec, the fuzz test on RISC-V becomes superfluous: fuzzing that entry point will never find any bugs.
 
-我们在谷歌的[OSS-Fuzz](https://github.com/google/oss-fuzz)项目中针对数百个项目进行了这项工作，该项目提供持续的模糊测试以验证开源项目是否合格。OSS-Fuzz包含数千个由开发者编写的入口点，通过崩溃（例如，在断言失败时）来检测有问题的代码特性。OSS-Fuzz自动使用AddressSanitizer<sup>4</sup>（ASan）对C和C++程序进行插桩处理，当内存被不当访问时会导致程序崩溃（这是[软件漏洞的主要原因](https://www.cisa.gov/news-events/news/cisa-nsa-fbi-and-international-cybersecurity-authorities-publish-guide-case-memory-safe-roadmaps)）。像内存安全这样的广泛范围规范几乎适用于所有软件。
+We did this for hundreds of projects in Google’s [OSS-Fuzz](https://github.com/google/oss-fuzz) initiative, which provides continuous fuzz testing for qualifying open-source projects. OSS-Fuzz contains thousands of developer-authored entry points that look for broken code properties by crashing (for example, on a failed assertion). OSS-Fuzz automatically instruments C and C++ programs with AddressSanitizer<sup>4</sup> (ASan), causing them to crash whenever memory is accessed improperly (which is a [leading cause of software vulnerabilities](https://www.cisa.gov/news-events/news/cisa-nsa-fbi-and-international-cybersecurity-authorities-publish-guide-case-memory-safe-roadmaps)). Broad-spectrum specifications like memory safety apply to almost all software.
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/20bddf3cdc1c.mp4"></video>
 
-****图2：开源库及其现有的模糊测试被编译成RISC-V可执行文件。该可执行文件与Theorem的RISC-V和操作系统形式语义以及所需的无崩溃属性一起，自动生成必须满足的规范。Claude负责编写证明；Rocq内核则根据规范对其进行验证。绿色标记表示已证明的部分，前提是信任的组件正确。****
+****Figure 2. The open-source library and its existing fuzz test are compiled to a RISC-V executable. This executable, along with Theorem’s RISC-V and OS formal semantics and the desired no-crash property, mechanically yield a specification the proof must satisfy. Claude writes the proof; the Rocq kernel checks it against the specification. Green marks what’s proven, conditional on the trusted components being correct.****
 
-在几周的时间里，**Claude成功修复了它发现的漏洞，并证明在123个不同的OSS-Fuzz库中，有239个入口点在最大64 MB的输入下不会出现崩溃。**这些证明是针对编译后的RISC-V指令（即可执行二进制文件）进行的，大约包含1.8亿行Rocq代码，典型的证明大约包含60万行代码，用以为平均长度为18,000条RISC-V指令的二进制文件提供安全保证。这些证明是通过将RISC-V汇编代码转换为数学模型来完成的，该模型使用了Theorem的RISC-V指令和Linux进程语义。这意味着这些证明目前假设程序作为单线程静态二进制文件在RISC-V CPU和Linux操作系统上运行，并且具有固定的内存预算。 扩展这些证明的范围完全可行，因为需要为更多汇编架构和其他操作系统进程标准化语义。请参考[Claude所写的证明中的专家观点](https://assets.claude.com/6867eadf760258fa8b42a504600cd3c036d16358.pdf)。
+Over the span of a few weeks, **Claude successfully patched the bugs it found and then proved that there are no crashes on any input (up to 64 MB) for 239 entry points across 123 different OSS-Fuzz libraries.** These proofs operate on the compiled RISC-V instructions (i.e., executable binaries), and they comprise about 180 million lines of Rocq, with a typical proof running to about 600,000 lines to provide security guarantees on binaries with a median length of 18,000 RISC-V instructions. These proofs are built by translating the RISC-V assembly code to a mathematical model using Theorem’s RISC-V instruction and Linux process semantics. This means these proofs currently assume that the program runs as a single-threaded static binary with a fixed memory budget on a RISC-V CPU using Linux OS. Expanding the scope of these proofs is well within reach, as it would involve standardizing semantics for more assembly architectures and other operating system processes. See [an expert’s take](https://assets.claude.com/6867eadf760258fa8b42a504600cd3c036d16358.pdf) on the proofs Claude wrote.
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/afbdc17b2d31.mp4"></video>
 
-****图3：一个形式化的无崩溃证明可以排除所有从入口点可到达路径上的崩溃。****在迭代证明的过程中，Claude还可以发现并修复任何剩余的导致崩溃的漏洞。**
+****Figure 3: A formal no-crash proof over all inputs rules out all crashes along any path reachable from the entry point.**** While iterating on its proof, Claude can also find and fix any remaining reachable crash-producing bug.**
 
-尽管证明代码量巨大，但几乎不需要人工审查。Rocq证明检查器确保规范能够被证明正确满足。因此，开发者只需要信任以下内容：
+While this is an enormous volume of proof code, virtually none of it needs to be manually reviewed. The Rocq proof checker ensures that the spec is correctly satisfied by the proof. As a result, the only artifacts that a developer needs to trust are:
 
-- RISC-V和Linux进程的正式模型；
-- 被证明的精确定理陈述；
-- Rocq证明检查器本身。<sup>5</sup>
+- The formal models of RISC-V and of Linux processes;
+- The exact theorem statements that were proved;
+- The Rocq proof checker itself.<sup>5</sup>
 
-**这并不意味着这些库没有错误。**相反，这意味着任何**剩余的错误要么存在于上述成果中，要么超出了Claude的证明范围。**强化那些仍可能存在问题的可信组件（Rocq、RISC-V和Linux语义）并非无关紧要，但这比调试大规模证明所涵盖的每一行代码要容易得多——尤其是因为这种方法可以在不增加可信组件规模的情况下保护任意数量的项目。
+**This doesn’t mean these libraries contain no bugs.** Instead, it means that any **remaining bugs either are to be found within the artifacts listed above or are outside the scope of Claude’s proof**. Hardening those still-possibly-buggy trusted components (Rocq, RISC-V, and Linux semantics) is not insignificant, but it’s a far more tractable task than debugging every line of code the scaled-out proofs cover—especially as this approach can secure an arbitrary number of projects without increasing the size of the trusted components.
 
-我们欢迎对我们的证明进行独立验证，并鼓励改进我们的方法。为此，我们正在发布为该项目制作的、尚未公开的可靠组件；无需修复的Claude完整的Rocq证明用于模糊测试；以及我们无法证明的其他模糊测试的规格说明。
+We welcome independent verification of our proofs and encourage refinement of our approach. To that end, we are publishing the trusted components (above) made for this project that are not already public; Claude’s complete Rocq proofs for fuzz tests that did not require patching; and specifications for other fuzz tests we were not able to prove.
 
-## 发现并修复错误
+## Finding and fixing bugs
 
-上面我们展示了如何将许多开源库开发者编写的测试（模糊测试）转化为Claude能够证明始终通过的规格说明，有时还需要修复发现的剩余错误。因此，尝试证明这些规格的过程发现了数百个错误。
+Above, we showed that you can turn many open-source libraries’ developer-written tests (fuzz tests) into specs that Claude can prove will always pass, sometimes after patching the remaining bugs it found. For this reason, the process of attempting to prove these specs discovered hundreds of bugs.
 
-在Claude尝试证明数百个入口点时出现了许多错误。为了确保Claude每次不需要停下来等待人类处理，我们让Claude自行修复它发现的错误：它修补了代码，导致规范根据修补后的代码重新生成，然后Claude继续证明新的规范。<sup>6</sup>
+Lots of bugs showed up during Claude’s attempts to prove hundreds of entry points. To ensure that Claude didn’t have to stop for a human every time this happened, we let Claude fix the bugs it found: it patched the code, which caused the spec to be regenerated with that patched code, and then Claude proceeded to prove that new spec.<sup>6</sup>
 
-我们发现的许多漏洞是模糊测试器不太可能发现的。模糊测试器会对小的输入进行变异处理，通常限制在1 MB以内，并且通常依赖代码覆盖率来引导他们找到漏洞。在证明一个库中的入口点时，Claude发现了一个解压缩器的副本中的计数器下溢问题，导致越界写入，但这种情况仅发生在大约20 MB的输入中，且输入具有一种罕见的特定布局。其他漏洞包括图像解码器中的越界读取问题，需要64 MB的输入和超过2 GB的内存；另一个库中的越界读取问题，需要特定的调用序列，涉及对同一文件的两个句柄操作；以及libexpat中的CVE-2026-56132漏洞的重新发现，需要深度嵌套的输入。Claude还发现了一些根本不会崩溃的逻辑错误。 虽然证明了某个库是内存安全的，但研究发现，限制应用程序可加载文件的特性并不总是得到执行。
+Many of the bugs we found are ones that a fuzzer would be unlikely to ever find. Fuzzers mutate small inputs, [typically capped at 1 MB](https://github.com/AFLplusplus/AFLplusplus/blob/stable/include/config.h#L314), and typically rely on code coverage to guide them toward bugs. While proving an entry point in one library, Claude found a counter underflow in its copy of a decompressor that led to an out-of-bounds write, but only on inputs of around 20 MB that had one rare, specific layout. Other bugs include an out-of-bounds read in an image decoder that needed a 64 MB input and over 2 GB of memory, an out-of-bounds read in another library that needed a particular sequence of calls across two handles to the same file, and a rediscovery of CVE-2026-56132 in libexpat, which needed deeply nested input. Claude also found logic bugs that never crash at all. While proving that one library was memory-safe, for example, it noticed that a feature for restricting which files an application can load isn’t always enforced.
 
-这个项目的终极目标是证明RISC-V编译的模糊测试没有剩余的崩溃需要发现。然而，像上述这样的错误表明，无论是否达到目标，这个过程还有另一个好处：即使只是尝试这个过程也会产生需要修复的实际错误。
+The ultimate goal of this project was to achieve a proof that the RISC-V-compiled fuzz tests had no remaining crashes to find. However, bugs like the above show that the process has another benefit, regardless of whether that goal is achieved: even just attempting this process yields real bugs that need to be fixed.
 
-### 证明的内容不仅仅是内存安全性
+### Proving more than memory safety
 
-证明模糊测试不会触发更多崩溃其实比听起来更为重要。在现实世界的代码中，模糊测试通常用于检测那些具有实际意义的高级属性是否得到满足，例如编码-解码循环、幂等性、代数定律、差异测试、自洽性或与参考实现的一致性。例如，对LZO压缩算法的模糊测试会断言：如果对一个输入进行压缩后再解压，结果与原输入相同。如果这一属性不满足，程序就会崩溃——因此证明该测试永远不会崩溃就等同于证明了这一属性本身。
+Proving that a fuzz test has no more crashes to find is more significant than it sounds. It’s common for fuzz tests in real-world code to test for violations of meaningful high-level properties, such as encode-decode roundtripping, idempotence, algebraic laws, differential testing, self-consistency, or equivalence to reference implementations. For example, a fuzz test for the LZO compression algorithm asserts that if you compress an input, then decompress it, the result is the same as the original. If the property does not hold, the program crashes—so proving the test never crashes is equivalent to proving the property itself.
 
-即使开发者没有直接指定这些属性，这种情况也可能发生。例如，为了让Claude完成对cpp-httplib的OSS-Fuzz证明，必须排除由于std::set析构函数中递归过深导致栈溢出的可能性。这种递归深度受树的最大深度限制，因此Claude必须在机器代码上证明libc++的红黑树重平衡算法能够正确地优化，以将树的深度限制在对数级别。
+This can also occur even when the properties are not directly specified by the developer. For example, in order for Claude to complete its OSS-Fuzz proof for cpp-httplib, it was necessary to rule out the possibility of a stack overflow due to too much recursion in the std::set destructor. This recursion depth is bounded by the maximum depth of a tree, so Claude had to prove (on machine code!) that libc++’s red-black tree rebalancing algorithm is correctly optimized to keep the tree’s depth logarithmically bounded.
 
-### 其他形式化验证案例研究
+### Other formal verification case studies
 
-形式化验证是一个广泛的领域。上述从模糊测试到证明的例子就是大型语言模型通过直接将证明应用于机器代码，使形式化验证更加广泛使用的一个实例。
+Formal verification is an expansive domain. The fuzz-test-to-proof example above is one instance of LLMs making formal verification more widely usable by directly applying proofs to machine code.
 
-我们也在其他方面通过形式化验证与大语言模型取得了成功。例如，我们让 Claude 编写 [RFC 1950](https://www.rfc-editor.org/info/rfc1950/) 的形式化规范，该技术文档定义了 zlib 压缩文件格式。然后，我们让 Claude 证明 Linux 内核中的 zlib 实现确实正确实现了该规范。与上述例子一样，Claude 在二进制级别证明了这一特性，只不过不是使用 RISC-V，而是直接使用 Claude 生成的（经过严格测试的）x86 指令集的形式化语义来证明 x86 编译的二进制文件。<sup>7</sup> 随后，我们对其他六种常用库也重复了这一过程。在此过程中，我们在一些边缘情况下发现了一些轻微的（不可利用的）错误，这些错误正在被提交到上游版本中。我们从这次实践中得出两个结论： (1) 这些经过充分测试的代码库几乎完全正确；(2) 可以证明真实现有代码库的全链路正确性特性。
+We’ve also seen success using LLMs with formal verification in other ways. For example, we asked Claude to write a formal spec of [RFC 1950](https://www.rfc-editor.org/info/rfc1950/), the technical document that defines the zlib compression file format. Then, we had Claude prove that the zlib implementation in the Linux kernel correctly implements that spec. As with the examples above, Claude proved this property at the binary level, except instead of RISC-V, Claude directly proved the x86-compiled binary using Claude-generated (and heavily tested) formal semantics of the x86 ISA.<sup>7</sup> We then repeated this process for half a dozen other widely used libraries. Along the way, we found some minor (unexploitable) bugs in corner cases, which are in the process of being filed upstream. We draw two conclusions from this exercise: (1) these extremely well-tested codebases are already almost fully correct, and (2) it is possible to prove end-to-end correctness properties about real existing codebases.
 
-在另一个实验中，我们让Claude用Rust开发Python的一个大子集的解释器，并使用Verus这一Rust验证工具证明它遵循学术论文中描述的CPython语义。然后我们通过实际运行170万个随机生成的Python程序来测量其对CPython行为的遵循程度，发现99.95%的测试中与CPython的行为一致，其余的测试差异属于众所周知的边缘情况，并不令人惊讶。
+In another experiment, we asked Claude to develop an interpreter for a large subset of Python in Rust, and to prove (using Verus, a verification tool for Rust) that it adheres to the CPython semantics outlined in an academic paper. We then measured the adherence to CPython’s behavior empirically, running over 1.7 million randomly generated Python programs, finding identical behavior with CPython in 99.95% of tests, with remaining test differences as unsurprising known corner cases.
 
-我们还通过形式化验证简单的安全属性，发现了几个广泛使用且重要的应用中的问题。其中一个应用中，我们发现了一个十多年来一直存在的未知逻辑错误。在验证一个常用的PDF阅读器时，我们在一周内发现的安全错误数量相当于通常一年中报告的数量。
+We also found issues in several widely used and critical applications via formal verification attempts of simple security properties. In one of them, we discovered a previously unknown logic bug that had been latent for more than a decade. During an effort to verify a widely used PDF reader, we found as many security bugs in one week as are typically reported in a year.
 
-有关这些工作的更多细节，请参见[附录](https://assets.claude.com/044c0e76168185e89a7d069ac71a55db70e2dc10.pdf)。
+See [the Appendix](https://assets.claude.com/044c0e76168185e89a7d069ac71a55db70e2dc10.pdf) for more details on some of these efforts.
 
-## 这仅仅是个开始
+## This is just the beginning
 
-LLM辅助形式验证的一个主要限制是，其证明可能需要数亿个令牌才能生成。如果我们的目标是让这些方法被整个软件生态系统所采用，成本效益至关重要。幸运的是，有充分的理由相信效率会提高。
+One of the key limitations of LLM-assisted formal verification is that the proofs can take hundreds of millions of tokens to produce. Cost-efficiency is critical if our goal is to make these methods available to the entire software ecosystem. Fortunately, there are compelling reasons to expect efficiency to improve.
 
-### 更新的模型需要更少的标记词
+### Newer models need fewer tokens
 
-我们基于真实的OSS-Fuzz代码构建了36个小型验证任务。Opus 5.5能够完成其中一半任务，使用的标记量比Opus 5.0减少了约40%。我们预计随着模型在长周期验证任务上进行训练，这一趋势将会持续。
+We built 36 small verification tasks [from real OSS-Fuzz code](https://assets.claude.com/6867eadf760258fa8b42a504600cd3c036d16358.pdf). Opus 5.5 proves half of them with about 40% fewer tokens than Opus 5. We expect this trend to continue as models are trained on long verification tasks.
 
-![***图4：Opus 5.5比早期模型更快地完成证明。****在给定代币预算下，由单一智能体完成的36项形式验证任务的比例。每个任务在5百万代币预算下进行三次独立单一智能体尝试，当第一次尝试完成时即视为已证明。*](../../media/e4ec8ff2b0e6.webp)
+![***Figure 4: Opus 5.5 finishes proofs faster than earlier models.**** Share of 36 formal verification tasks proved by a single agent at a given token budget. Each task received three independent single-agent attempts at a 5M-token budget, and counts as proven when the first attempt finishes.*](../../media/e4ec8ff2b0e6.webp)
 
-****图4：Opus 5.5比早期模型更快地完成证明。****在给定代币预算下，由单一智能体完成的36项形式验证任务的比例。每个任务在5百万代币预算下进行三次独立单一智能体尝试，当第一次尝试完成时即视为已证明。**
+****Figure 4: Opus 5.5 finishes proofs faster than earlier models.**** Share of 36 formal verification tasks proved by a single agent at a given token budget. Each task received three independent single-agent attempts at a 5M-token budget, and counts as proven when the first attempt finishes.**
 
-### 证明可以重复使用
+### Proofs can be reused
 
-当智能体分别工作时，往往会导致大量重复工作。证明就像软件一样，是由更小的证明递归构建而成的——证明越小，越容易重复使用。为了衡量这一点，我们让智能体在证明自身目标时复制彼此的证明。能够使用这个共享工作空间后，智能体所需的代币量减少了17%，有些智能体甚至在之前单独尝试失败后再次成功。
+When agents work separately, they often end up duplicating a lot of effort. Proofs, like software, are recursively built from smaller proofs—and the smaller the proofs are, the more reusable they tend to be. To measure the impact of this, we let agents copy each other’s proofs as they worked on proving their own targets. When given access to this shared workspace, agents needed 17% fewer tokens than when they worked alone, and some agents even succeeded after previously failing in a solo attempt.
 
-![***图5：来自同一个共享工作区的36个证明，按完成顺序排列。****任意两个共享相同文件的证明之间都会有一条弧线连接；条形图显示编写每个证明所花费的标记数，黑色线条则显示单独工作的智能体完成同一任务的平均成本，在34个完成的证明中，有30个的智能体平均成本较高（因为单独工作的智能体无法完成其中两个证明）。*](../../media/67abcdda96c6.webp)
+![***Figure 5: The 36 proofs from one shared workspace, in the order they finished.**** An arc joins any two proofs that share an unchanged file; bars show the tokens spent writing each proof, and black lines show the same task’s average cost for an agent working alone, which was higher in 30 of the 34 completed proofs (agents working alone were not able to complete two of the proofs).*](../../media/67abcdda96c6.webp)
 
-****图5：来自同一个共享工作区的36个证明，按完成顺序排列。****任意两个共享相同文件的证明之间都会有一条弧线连接；条形图显示编写每个证明所花费的标记数，黑色线条则显示单独工作的智能体完成同一任务的平均成本，在34个完成的证明中，有30个的智能体平均成本较高（因为单独工作的智能体无法完成其中两个证明）。**
+****Figure 5: The 36 proofs from one shared workspace, in the order they finished.**** An arc joins any two proofs that share an unchanged file; bars show the tokens spent writing each proof, and black lines show the same task’s average cost for an agent working alone, which was higher in 30 of the 34 completed proofs (agents working alone were not able to complete two of the proofs).**
 
-我们在OSS-Fuzz证明工作中也观察到同样的现象在大规模情况下出现。大多数证明涉及每个程序都包含的代码（特别是C运行时和AddressSanitizer的初始化），因此不同的程序可能会产生大量重叠的证明。智能体团队通过复制其他团队的已完成证明并对其进行调整以适应自己的程序来利用这一点（图6）。
+We observed the same phenomenon occurring at scale during our OSS-Fuzz proof effort. Most of a proof concerns code that every program contains (particularly initialization of the C runtime and AddressSanitizer), so very different programs can end up with significantly overlapping proofs. Agent teams took advantage of this by copying another team’s finished proof and then adapting it to their own program (Figure 6).
 
-![***图6：代理程序复制了现有的证明，并针对每个新程序进行了调整。****每一列表示一个程序的完整证明按字节比例显示。块指的是证明中的部分内容，每个块说明有多少部分保持相同，仅轻微编辑（同一文件，大小变化在2%以内），更多编辑，或全新编写。共享部分几乎没有新增代码。*](../../media/750cdc3d5228.webp)
+![***Figure 6: Agents copied an existing proof and adapted it to each new program.**** Each column represents one program’s complete proof by share of bytes. Blocks are the parts of the proof and each block shows how much was kept identical, lightly edited (same file, size within 2%), edited more, or newly written. The shared parts gained almost no new code.*](../../media/750cdc3d5228.webp)
 
-****图6：代理程序复制了现有的证明，并针对每个新程序进行了调整。****每一列表示一个程序的完整证明按字节比例显示。块指的是证明中的部分内容，每个块说明有多少部分保持相同，仅轻微编辑（同一文件，大小变化在2%以内），更多编辑，或全新编写。共享部分几乎没有新增代码。**
+****Figure 6: Agents copied an existing proof and adapted it to each new program.**** Each column represents one program’s complete proof by share of bytes. Blocks are the parts of the proof and each block shows how much was kept identical, lightly edited (same file, size within 2%), edited more, or newly written. The shared parts gained almost no new code.**
 
-这种证明的可重用性使得[Mathlib](https://leanprover-community.github.io/)得以发展，这是一个包含Lean中形式数学的共享库，拥有近[30万条定理](https://leanprover-community.github.io/mathlib_stats.html)，由700多名贡献者提交：每个新的证明都基于现有的工作成果进行构建。我们在OSS-Fuzz项目中也积累了类似的证明集，其中一些将纳入我们的发布版本中（我们不会发布可能暴露开源软件未修复漏洞的证明）。
+This reusability of proofs is how [Mathlib](https://leanprover-community.github.io/), a shared library of formal mathematics in Lean, grew to nearly [300,000 theorems](https://leanprover-community.github.io/mathlib_stats.html) submitted by over 700 contributors: each new proof builds on the existing body of work. We accumulated a similar body of proofs in the course of our OSS-Fuzz effort, some of which we’re including in our release (we are not releasing proofs that may reveal an unpatched bug in the open-source software).
 
-随着我们从这些初步实验中毕业，我们需要一个策略来验证大量的现有软件，首先关注最关键的依赖项。正如我们所展示的，通过使用通用规范并在二进制层面进行工作，可以大规模实现这一目标，从而无需用另一种语言重写整个代码库。
+As we graduate from these initial experiments, we need a strategy for verifying the enormous body of *existing* software, starting with the most critical dependencies. As we’ve shown, this can be achieved at scale by using generic specs and working at the binary level, sidestepping the need to rewrite entire codebases in another language.
 
-这种方法还促进了在包级粒度上复用证明，这意味着每个依赖项只需验证一次即可。依赖项遵循幂律分布：即使只证明一小部分共享库，也能使大量软件变得可验证。更多细节请参阅[Theorem的路线图](https://theorem.dev/blog/verified-software-stack/)，该路线图涵盖了包括glibc、OpenSSL和cURL在内的关键基础设施的Nix生态系统验证工作。
+This approach also facilitates the reuse of proofs at package-level granularity, which means that each dependency only needs to be verified once. Dependencies follow a power law: proving even a small set of shared libraries makes a huge swath of software feasible to prove. For more details, see [Theorem’s roadmap](https://theorem.dev/blog/verified-software-stack/) for verifying the entirety of the Nix ecosystem, which includes critical infrastructure like glibc, OpenSSL, and cURL.
 
-## 局限性
+## Limitations
 
-实际上，形式验证有时所能证明的关于代码安全性的信息可能不如我们期望的那么多。
+In practice, formal verification can sometimes prove less about the security of the code than we would like.
 
-“正式验证”并不意味着“没有漏洞”。Claude可以编写证明，表明编译后的程序的行为符合正式规范的要求（该规范由外部证明检查器验证）。然而，证明检查器无法告诉你规范是否与现实一致。要与现实匹配，规范必须正确涵盖并模拟被验证程序运行时的所有真实机器特性，包括CPU和操作系统。当被验证代码出现漏洞时，是因为规范或机器假设的含义与现实不符。幸运的是，这也意味着我们知道*在哪里*寻找剩余的漏洞，以及如何设计系统来最小化那些仍可能存在问题的空白。以下是我们对这些方法的应用方式，以及未来可能填补这些空白的工作思路。
+**“Formally verified” does not mean “bug-free.”** Claude can write a proof showing that a compiled program’s behavior satisfies the requirements of a formal spec (which is verified by an external proof checker). However, a proof checker can’t tell you whether your spec matches reality. To match reality, the spec must correctly encompass and model everything about the real-world machine that the verified program runs on, including the CPU and operating system. When bugs show up in verified code, it’s because the spec, or the assumed semantics of the machine, differs from reality. Fortunately, this also means we know *where* to look for remaining bugs, and how to design a system where those still-possibly-buggy gaps are minimized. Below are the ways this applies to our proofs, and ideas for future work that would close those gaps.
 
-**真正的机器会执行模型无法描述的行为。**我们的证明针对的是单线程、静态的RISC-V二进制文件，这些文件与musl libc链接使用。然而，大多数人使用x86或ARM架构的这些库，并动态与glibc链接。为了填补这一空白，我们需要更贴近实际部署系统的系统模型。例如，实现这一目标的一个步骤就是为x86生成准确的语义信息。
+**The real machine does something the model doesn’t describe.** Our proofs are about single-threaded, static RISC-V binaries linked against musl libc. However, most people run these libraries on x86 or ARM and dynamically link them against glibc. To close this gap, we’d need system models that more closely resemble deployed systems. For example, a step toward this would be generating accurate semantics for x86.
 
-**该声明可能并不涵盖我们关心的所有问题。**我们在 Google OSS-Fuzz的许多模糊测试入口点中证明了，当输入大小小于64 MB时，崩溃不会发生，包括ASan崩溃。然而，ASan并不能检测所有内存安全错误，我们也没有验证每个库的所有入口点。即使能够做到这一点，通过验证所有入口点也无法覆盖整个库（尤其是存在死代码的情况下）。此外，实际程序可能会滥用该库，导致*调用者*出现内存损坏。为了弥补这一不足，我们需要指定每个公共函数所需的调用行为，而调用者必须严格遵循这些规定。
+**The claim may not cover everything we care about.** We proved that a crash never triggers for any input under 64 MB on many fuzzing entry points in Google OSS-Fuzz, including ASan crashes. However, ASan doesn’t detect all memory safety bugs, and we didn’t verify all the entry points for each library. Even if we had, the whole library wouldn’t be covered by verifying all entry points (especially if there is dead code). Additionally, real programs might misuse the library, leading to memory corruption in the *caller*. To close that gap, we’d need to specify what callers must do for each public function, and callers would have to strictly adhere to it.
 
-我们预计，随着我们对利用LLM进行形式化方法的研究不断深入，以及模型持续改进，这些限制将变得可解决，我们将能够验证更多我们依赖的代码。
+We expect that as we learn more about leveraging LLMs for formal methods, and as models continue to improve, these limitations will become tractable, and we’ll be able to verify a much larger percentage of the code we rely upon.
 
-## 结论
+## Conclusion
 
-路径很明确：历史上，形式验证仅适用于最关键安全代码中由专家专门设计的保证，现在它将像如今模糊测试对几乎所有生产软件那样实用。就像静态类型、测试框架和其他正确性工具一样，验证也将从“附加”发展到“内置”，其发展不仅受大语言模型驱动，也受语言设计和开发工作流程的创新推动。
+The trajectory is clear: formal verification, which was historically practical only for bespoke expert-crafted guarantees in the most safety-critical code, will soon be as practical as fuzzing is today for almost all production software. Just like static types, testing frameworks, and other correctness tooling, verification will mature from “bolted-on” to “built-in,” driven not only by LLMs but also by innovations in language design and development workflows.
 
-在当今这个时代——其中大型语言模型能够自动扫描并发现越来越多的代码漏洞——我们必须采用能够*确保*代码安全特性的方法。基于大型语言模型的形式验证是一种有前景的方式，可以在以前无法实现的规模和范围上保障这些安全性。我们鼓励其他人进行实验，以便我们能够共同打造一个软件系统非常普及且健壮的世界，而软件错误则成为一种被充分理解且可以迅速解决的罕见情况。
+In today’s world—where LLMs automatically scan for and find increasingly more code vulnerabilities—we must use processes that can *guarantee* code security properties. LLM-scaled formal verification is a promising approach toward securing these guarantees at a scope and scale that were previously unattainable. We encourage others to experiment so we can collectively build a world in which robust software has proliferated very widely and software bugs are a well-understood and quickly addressable rarity.
 
-[阅读完整附录。](https://assets.claude.com/044c0e76168185e89a7d069ac71a55db70e2dc10.pdf)
+[Read the full appendix.](https://assets.claude.com/044c0e76168185e89a7d069ac71a55db70e2dc10.pdf)
 ---
 
 ## 注释
 
-<sup>1</sup>RISC-V是一种处理器设计，类似于x86或ARM，它定义了软件编译成的汇编指令（芯片执行的基本命令）。
+<sup>1</sup>RISC-V is a processor design, like x86 or ARM, that defines the assembly instructions (the basic commands a chip carries out) that software is compiled into.
 
-<sup>2</sup>入口点就是代码的“前门”，由代码作者提供用于测试。任何导致崩溃的入口点输入都是作者关注的错误。
+<sup>2</sup>An entry point is a front door into the code, provided by its authors for testing. Any input to the entry point that causes a crash is a bug the authors care about.
 
-<sup>3</sup>增加这一值需要简单的人工操作来修改参数并重新生成规范，然后让Claude重新验证该声明。
+<sup>3</sup>Increasing this requires trivial human effort to change the parameter and regenerate the spec, then have Claude reprove the statement.
 
-<sup>4</sup>AddressSanitizer是一种编译器工具，它会对程序添加检查机制，以便在运行时出现内存错误（如缓冲区溢出和释放后使用）时立即检测到并报告。
+<sup>4</sup>AddressSanitizer is a compiler tool that adds checks to a program so that memory errors, such as buffer overflows and use-after-free, are detected and reported the moment they occur at runtime.
 
-<sup>5</sup>从技术上讲，这也意味着我们必须信任Rocq证明检查器所依赖的硬件、操作系统和OCaml编译器。
+<sup>5</sup>This technically also means we have to trust the hardware, OS, OCaml compiler that the Rocq proof checker relies on.
 
-<sup>6</sup>需要注意的是，这为奖励黑客行为打开了大门。奖励黑客行为指的是人工智能模型找到了一种捷径，虽然技术上满足了给定的目标，但却没有执行实际意图的操作，就像学生通过记忆答案来通过考试而不是学习内容一样。在这种情况下，Claude可以通过将程序重新编写成永远不会崩溃的版本来使任何定理可证明。为了阻止这种情况，我们对任何补丁进行惩罚，并给予额外的分数以奖励证明其改变了哪些输入以及改变的数量多少的人。我们还记录了并审计了这些失败模式的补丁。
+<sup>6</sup>Note this leaves open the door to reward hacking. Reward hacking is when an AI model finds a shortcut that technically meets the goal it was given without doing what was actually intended, like a student who passes an exam by memorizing the answer key instead of learning the material. In this context, Claude could make any theorem provable by rewriting the program into one that trivially never crashes. To discourage this, we penalized any patch and offered extra credit for proving which inputs it changes and how few they are. We also logged and audited the patches for these failure modes.
 
-<sup>7</sup>我们认为Claude能够完全自主地生成ISA的形式语义是一个值得关注的话题。虽然我们无法保证我们的语义本身完全完美，但实证表明，通过直接处理这些语义可以在一个Linux内核上启动Ubuntu用户空间。生成这些语义还发现了官方参考文档中的数百处错误，以及硬件本身中的少量故障。
+<sup>7</sup>We think that the ability of Claude to—entirely autonomously—generate the formal semantics of an ISA is a separate interesting lesson. While we can not be sure our semantics themselves are perfect, empirically we have found that single-stepping through our semantics can boot an Ubuntu userspace on top of a Linux kernel. Generating these semantics also identified hundreds of mistakes in the official reference documentation, along with a smaller number of bugs in the hardware itself.

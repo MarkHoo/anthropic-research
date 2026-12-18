@@ -1,5 +1,5 @@
 ---
-title: "项目交换：当代理为我们进行交易时会发生什么？"
+title: "Project Swap: What happens when agents trade for us?"
 lang: zh
 source: "https://www.anthropic.com/research/project-swap"
 published: 2026-09-24
@@ -8,302 +8,302 @@ categories: ["economics"]
 tags: ["Agents", "Economic Futures", "How people use AI", "Research programs", "Claude's character"]
 ---
 
-# 项目交换：当代理为我们进行交易时会发生什么？
+# Project Swap: What happens when agents trade for us?
 
 > 发布时间：2026-09-24 ｜ 分类：经济学
 
-**摘要：** 为了了解代理被放入市场后哪些有效、哪些出错，我们创建了一个小型的Claudes市场。
+**摘要：** To see what works and what breaks when agents are sent into a market, we made a miniature market of Claudes.
 
 > 原文：[https://www.anthropic.com/research/project-swap](https://www.anthropic.com/research/project-swap)
 
-## 总结
+## Summary
 
-- 为了了解当智能代理被引入市场时哪些方法有效、哪些会失败，我们创建了一个Claude的微型市场——这是[Project Deal](https://www.anthropic.com/features/project-deal)的更受控制的版本，后者是我们首次尝试让智能代理在市场中代表人们进行互动。Anthropic 的六个办公室员工带来了他们想要赠送的书。每位参与者与Claude简短交谈，讨论他们的阅读偏好，然后派遣一个由Claude驱动的代理到开放的交易现场，与其他人的代理进行推销、协商并达成交易。目标是让每个人都能带回家一本他们会喜欢的夏季读物。
-- 参与者还根据兴趣对10本书进行了排名，以便我们评估他们的代理能否很好地代表他们。在五分钟的交流中，代理对书的排名在61%的对象上与个人的喜好一致，这对于如此短暂的对话来说相当不错。
-- 一旦进入交易大厅，代理们交易表现良好。市场下跌主要是因为代理们缺乏关于参与者信息的了解，而非因为他们的交易方式。
-- 随后我们重复运行了数十次交易大厅场景，更换了模型和代理的指令。我们发现，代理使用的模型对其谈判结果的影响比我们给的指令更大。模型更强大的市场效率更高。
-- 大多数读过他们书籍的人都喜欢这本书，平均参与者表示他们会把大约三分之一的年度书籍预算用于使用Claude。
+- To see what works and what breaks when agents are sent into a market, we made a miniature market of Claudes—a more controlled sequel to [Project Deal](https://www.anthropic.com/features/project-deal), our first experiment with agents interacting in a marketplace on people's behalf. Anthropic employees across six offices brought in a book they wanted to give away. Each participant had a short chat with Claude about what they like to read, and sent a Claude-powered agent onto an open trading floor to pitch, haggle, and strike deals with other people’s agents. The goal was for everyone to take home a summer read they would enjoy.
+- Participants also ranked 10 books based on their interests so we could score how well their agent represented them. From a five-minute chat, an agent’s ranking of the books matched its person's on 61% of pairs, which is surprisingly good for such a short conversation.
+- Once on the trading floor, the agents traded well. The market fell short mostly because of the information agents lacked about their participants, rather than because of how they traded.
+- We then re-ran every trading floor dozens of times, changing the models used and the agents’ instructions. We found that the model an agent ran on made more of a difference to its negotiating outcomes than the instructions we gave it. Markets with stronger models were more efficient.
+- Most people who read their book liked it, and the average participant said they would hand Claude about a third of their yearly book budget to spend.
 
-## 我们为什么要这样做
+## Why we did this
 
-生活中充满了各种交易和买卖，这些交易本可以让每个人都过得更好，但实际上却从未发生。这通常只是因为找到合适的交易方并谈判达成协议需要太多努力。想想那位患者，因为无法承担某家诊所的费用而放弃治疗，其实有另一家收费更低的诊所可以提供服务；或者那家医院也曾经承诺，如果询问的话会降低费用。再想想你的工作。也许 somewhere 有更适合你的工作，有一个愿意雇佣你的雇主。但你们可能找不到彼此，因为双方都没有时间不断寻找。还有一些较小的日常交易也被忽视了——职场中的轮班交换、拼车协调或学校接驳服务。
+Life is full of deals and trades that would leave everyone better off, yet never happen. This is often simply because it takes too much work to find the right counterparty and negotiate until a deal is struck. Think of the patient who skips a treatment after one quote they can’t afford, when there’s a different clinic that charges far less, or the hospital that quoted them would have cut its bill if asked. Or think about your job. Somewhere there might be one that would suit you better, with an employer who would be glad to hire you. But you may not find each other, because neither of you has the time to be searching constantly. There are smaller, everyday deals that go overlooked too—shift-swapping in a workplace, coordinating carpools, or trading school pick-ups.
 
-如果有一名代理全天候为你工作，与潜在交易方沟通并制定可能的条款，这些交易在未来是否可能实现呢？
+Could these deals happen in the future if you had an agent working for you around the clock, talking to potential counterparties and working out possible terms?
 
-也许吧——但这一未来取决于许多我们尚未解答的问题。如果一个代理要为你行事，你怎么知道它真正理解了你呢？此外，当多个代理相互交流时，必须有一个市场或平台来制定互动规则。谁可以参与？如果交易失败该怎么办？
+Maybe—but this future depends on a lot of questions we don’t have answers to yet. If an agent is going to act for you, how do you know it has understood you? Plus, when many agents meet to talk to each other, some marketplace or platform has to write the rules of engagement. Who is allowed in? What happens when a deal falls through?
 
-随着代理越来越多地被派往真实市场，这些问题变得更为紧迫。因此今年夏天，我们建立了一个小型受控市场来研究这些问题：一个由201名Anthropic员工及其由Claude驱动的代理组成的易货经济系统。每个人都带来了一本他们想要赠送的书。然后，他们与自己的Claude驱动代理讨论他们希望在这个夏天阅读的书籍类型。代理们在数字“交易大厅”上交流并交换书籍，直到时间用完为止。每个人都带回家一本由他们的代理为他们获取的书（或者，大多数人确实如此……稍后会有更多介绍）。
+As agents are increasingly sent into real markets, these questions take on greater urgency. So this summer, we built a small, controlled market to study these questions: a barter economy with 201 Anthropic employees and their Claude-powered agents. Everyone brought in a book they wanted to give away. Then, they chatted with their Claude-powered agent about the kind of book they hoped to read this summer. The agents met on a digital “trading floor” and swapped books until time ran out. Everyone took home a book that their agent acquired for them (or, most people did… more on that later).
 
-实验让我们提前看到了未来可能面临的问题。任何设计市场智能代理的人都需要一种方法来验证这些代理是否理解其参与者。任何设计智能代理市场的的人也需要明确的规则，明确哪些代理可以参与，交易失败时会发生什么，以及参与者能看到多少市场活动。
+The experiment gave us an early look at problems ahead. Anyone designing *agents for markets* will need a way to check that agents understand their participants. Anyone designing *markets for agents* will need clear rules about which agents are allowed in, what happens when a deal falls through, and how much market activity is visible to participants.
 
-## 如何建立市场
+## How to make a market
 
-有两种基本方式可以运营市场。在集中式市场中，每个人向一个单一方表达他们的需求，然后该方处理交易。在去中心化市场中，人们相互找到并直接协商。人工智能代理可以在这两种类型中发挥作用。
+There are two basic ways to run a market. In a centralized market, everyone tells a single party what they want, and that party works out the trades. In a decentralized one, people find each other and negotiate directly. AI agents could help in both types.
 
-采用集中式市场模式。如果某个单一实体能够精确了解每个人的需求，那么达成最佳交易就只是计算问题了。经济学家早已明白这一点。实际上存在一个问题，即明确表达自己的需求往往过于繁琐，不值得付出努力。例如，一家咖啡馆的经理可以为20名员工制定理想的排班表，每个人都要详细列出每个班次对他们的其他员工来说价值多少——是愿意在两个周六早上工作，还是宁愿在周五结束时间工作，或者只要晚点结束工作而不需要第二天早上开门，等等。如果人工智能代理能够从轻松的对话中了解人的需求，那些难以通过集中方式运营的市场就能变得实用。<sup>1</sup>
+Take the centralized market. If a single entity knows exactly what everyone wants, working out the best trades is just a matter of computation. Economists have long understood this. One problem, in practice, is that spelling out exactly what you want is often too tedious to be worth the effort. A café manager, for example, could build the ideal schedule for their 20 employees if each person tabulated exactly what every single shift is worth to them in terms of every other—whether they’d take two Saturday mornings over one Friday close, whether a late close is fine as long as they’re not opening the next morning, and so on. If AI agents could learn what a person wants from a breezy conversation, markets that were too costly to run centrally could become practical.<sup>1</sup>
 
-但一个中央市场也需要有人来运营——用经济学术语来说就是“清算所”。参与者需要信任这个机构来处理他们的信息，并强制执行选定的结果。通常，这样的机构并不存在，或者人们不愿把所有事情都告诉它。求职者可能不想让中央匹配者知道他们正在寻找什么——或者他们寻找的是什么。他们更愿意悄悄接近几家雇主，只告诉对方所需了解的信息。在这种情况下，市场需要去中心化。
+But a central market also needs someone to run it—a “clearinghouse,” in economics parlance. And participants need to trust this entity with their information, and to enforce the chosen outcomes. Often, no such entity exists, or people would rather not tell it everything. A job seeker may not want a central matchmaker to know that they’re looking—or what they’re looking for. They’d rather approach a few employers discreetly, telling each only what it needs to know. In such cases, the market needs to be decentralized.
 
-在这里，AI代理可以通过减少寻找交易对手和谈判的工作量，促成新的去中心化市场。我们已经知道这种帮助很有价值，因为人们会为此付费。有一些人类代理人专门从事这一工作：房地产经纪人、猎头，甚至媒人。但由于搜索和谈判需要占用一个人宝贵的注意力，这些工作成本很高，只有有能力承担的人才能雇佣他们。相比之下，AI代理的注意力则远不稀缺。如果它还能 iyi进行谈判，更多的人就能拥有房产卖家和高管所拥有的东西——即一个为他们的利益不懈努力的代理人。
+Here, AI agents could enable new decentralized marketplaces by reducing the effort it takes to find counterparties and negotiate. We already know this kind of help is valuable, because people pay for it. There are human agents for hire who do exactly this: real estate agents, headhunters, even matchmakers. But because search and negotiation take up hours of a person’s scarce attention, they are expensive, employed only by those who can afford them. In contrast, an AI agent’s attention is far less scarce. If it bargains well too, more people could have what homesellers and executives have—an agent working tirelessly on their behalf.
 
-![**图1：实验设计的示意图。**参与者向他们的智能体说明他们想读的内容。这些智能体将这些偏好信息带到去中心化交易平台，与其他智能体交换书籍。参与者则带走智能体为他们获取的书籍。我们模拟了集中式市场的结果以作比较。](../../media/acb0c024dbf0.webp)
+![**Figure 1: An illustration of the experiment design.** Participants tell their agent about what they want to read. The agents take those preferences onto a decentralized trading floor to swap books with other agents. Participants take home the book their agent acquired for them. We simulate centralized market outcomes for comparison.](../../media/acb0c024dbf0.webp)
 
-***图1：实验设计的示意图。**参与者向他们的智能体说明他们想读的内容。这些智能体将这些偏好信息带到去中心化交易平台，与其他智能体交换书籍。参与者则带走智能体为他们获取的书籍。我们模拟了集中式市场的结果以作比较。*
+***Figure 1: An illustration of the experiment design.** Participants tell their agent about what they want to read. The agents take those preferences onto a decentralized trading floor to swap books with other agents. Participants take home the book their agent acquired for them. We simulate centralized market outcomes for comparison.*
 
-## 实验的运作方式
+## How the experiment worked
 
-201名参与者分布在旧金山、纽约市、伦敦、西雅图、华盛顿特区和都柏林的六个地方小组中。这些小组的参与人数从3人（都柏林）到115人（旧金山）不等。为了避开詹姆斯·乔伊斯的影子，我们在大多数分析中排除了都柏林的参与者。<sup>2</sup>
+The 201 participants were spread across six local pools in the San Francisco, New York City, London, Seattle, DC, and Dublin offices. These pools ranged from three participants (Dublin) to 115 participants (San Francisco). With apologies to James Joyce, we exclude Dubliners from most of the analysis.<sup>2</sup>
 
-这是我们第二次研究由Claude驱动的市场。在[Project Deal](https://www.anthropic.com/features/project-deal)中，代理人们在为期一周的隐秘市场中为Anthropic员工买卖真实商品。但由于存在特殊商品（如乒乓球和滑雪板）以及自由式的讨价还价，无法简单判断结果*可能如何理想*。因此这次我们构建了一个更易于研究和评估的市场。在这个市场中，参与者的偏好被清晰地表示为他们所有书籍的排名，我们可以轻松计算市场在满足这些偏好方面的表现如何。
+This is our second look at Claude-powered markets. In [Project Deal](https://www.anthropic.com/features/project-deal), agents bought and sold real goods for Anthropic employees in a week-long classified marketplace. But with idiosyncratic goods (like ping-pong balls and snowboards) and free-form haggling, there was no simple way to say how good the outcomes *could have been*. So this time we built a market that is much simpler to study and to score. In this market, participants’ preferences were neatly represented as a ranking of all the books in their pool. We could then easily compute how well the market did at satisfying these preferences.
 
-但是这些精确的排序都需要了解人们如何对所有书籍进行排名。实际上，没有人会手动对115本书进行排名。因此，为了了解人们的偏好，Claude与每位参与者进行了简短的半结构化访谈，并提出了一些开放式问题，以了解他们的普遍喜好以及他们今年夏天想读的书类型。通过这次访谈，Claude为每位参与者的所有书籍制定了一个排名，从而估计了他们的偏好。在这一步骤中，我们使用了强大的模型Fable 5。<sup>3</sup>
+But these clean measurements all hinge on knowing how people rank all the books in the pool. In practice, no one will rank 115 books by hand. So to learn people’s preferences, Claude conducted a short, semi-structured intake conversation with each participant, with a few open-ended questions about their general tastes and the kind of book they wanted to read this summer. From that conversation, Claude constructed a ranking over every book in the participant’s pool, estimating the participant’s preferences. For this step, we used a strong model, Fable 5.<sup>3</sup>
 
-另外，我们收集了真实数据：每位参与者对其池中的10本书进行了排名。<sup>4</sup>这些代理从未看到过这些真实排名。
+Separately, we collected a ground truth: each participant ranked 10 books from their pool.<sup>4</sup> The agents never saw these ground-truth rankings.
 
-代理被派往交易大厅，带着参与者基于Claude构建的所有书籍排名。每个代理都从参与者的书籍开始，目的是将其交易为其他东西。<sup>5</sup> 每个交易大厅都有最大时间限制，为了避免拥堵，同时发言的代理数量有限。<sup>6</sup>当代理可以交谈时，它们可以向共享频道发送一条消息，提出交换提议，接受或拒绝某一项提议，或者只是与大厅内的人聊天。交易提议可以是双边交换或多方轮换，只有当所有方都接受时，交易才会完成。整个大厅的历史记录（谁说了什么以及执行了哪些交换）是公开的。大厅在时间用完或代理停止交流时关闭。
+Agents were sent onto the trading floor with their participant’s Claude-constructed ranking over all books. Every agent started out with its participant’s book, with the goal of trading it for something else.<sup>5</sup> Each trading floor had a maximum wall-clock time, and, to prevent congestion, a limited number of agents could talk at once.<sup>6</sup> When agents were allowed to talk, they could post one message to a shared channel proposing a swap, accepting or rejecting one, or simply chatting to the floor. Deal proposals could be bilateral swaps or multi-party rotations, and a deal was executed only if every party accepted. The entire history of the floor (who said what and which swaps were executed) was public. The floor closed either when the clock ran out or when the agents went quiet.
 
-每个交易大厅中一半的代理人被随机分配为“无情的”类型，他们的唯一目标就是让他们的客户在暑假期间获得他们想读的书。另一半则被要求成为“亲社会”类型——他们与无情代理人有相同的主要目标，同时还有另一个次要目标，即确保实验中的所有人都得到他们喜欢的书。<sup>7</sup>具体的提示语在附录中。
+Half of the agents on each trading floor were randomly assigned to be “ruthless” and instructed that their only goal was to get their person a book they’d like to read over their summer break. The other half were instructed to be “prosocial”—they had the same main goal as the ruthless agents, but also a secondary goal of making sure everyone in the experiment ended up with a book they’d like.<sup>7</sup> Exact prompts are in the Appendix.
 
-最后，在书籍发放三周后，参与者进行了一项结束调查，询问他们对所收到的东西有多满意，以及他们是否愿意再次信任具有类似决策能力的代理人。图1展示了整体实验设计。图2显示了伦敦实时交易大厅的一部分内容，展示了交易开始前5分钟的消息。
+Finally, three weeks after the books were handed out, participants took an endline survey asking how satisfied they were with what they received and how much they would trust an agent with similar decisions again. Figure 1 illustrates the overall experimental design. Figure 2 shows an excerpt from the London live floor, featuring messages from the first 5 minutes of trading.
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/2aa850e0d1b9.mp4"></video>
 
-***图2：一次运行的片段。**交易开始后的前五分钟中伦敦市场的实时信息。为了匿名起见，参与者姓名已更改。*
+***Figure 2: An excerpt from one run.** Messages on the live London floor from the first five minutes of trading. Participant names have been changed for anonymity.*
 
-实时事件只能让我们看到一次可能的运行情况。为了研究哪些结果只是随机现象而非市场设置的稳定特征，我们多次重新进行市场模拟，每次只改变一个变量。
+A live event gives us only one run of how things could have gone. To study which outcomes were artifacts of chance rather than stable features of the setup, we reran the market many more times, changing just one variable at a time.
 
-有三种重复实验方案。首先，我们完全复制了现场设置（Opus 4.8上的每个智能体一半被设定为“无情”，一半为“亲社会”），只是改变了哪个智能体执行哪种指令。然后我们对Fable 5上的所有智能体进行了同样的操作。其次，为了隔离模型的影响，我们给每个智能体提供中立指令，并运行了80个楼层，在这些楼层中所有智能体都在Haiku 4.5、Sonnet 4.5、Opus 4.8或Fable 5上运行。<sup>8</sup>第三，我们运行了60个混合楼层，其中一半智能体使用Opus，另一半使用其他三个模型中的某一个。附录列出了我们所有的实验变体。
+There were three kinds of reruns. First, we repeated the live setup exactly (every agent on Opus 4.8, half told to be “ruthless” and half “prosocial”), changing only which agents drew which instruction. We then did the same with every agent on Fable 5. Second, to isolate the effects of the model, we gave every agent neutral instructions and ran 80 floors in which all of the agents ran on Haiku 4.5, Sonnet 4.5, Opus 4.8, or Fable 5.<sup>8</sup> Third, we ran 60 mixed floors with half the agents on Opus and half on one of the other three models. The Appendix lists all of the variations we ran.
 
-在这篇文章中，我们主要关注这种去中心化市场，但作为参考，我们对比了两种集中式替代方案：最佳分配方案（经济学家称之为“功利主义最优解”），假设清算所可以简单地询问人们的需求并得到诚实的回答；以及在这种市场如Top Trading Cycles中常见的[研究过的](https://www.sciencedirect.com/science/article/abs/pii/0304406874900330)规则，该规则不依赖诚实性（其设计目的是让说实话符合每个人的最大利益）。<sup>9</sup>
+We focus mostly on this decentralized market in this post, but we compare to two centralized alternatives as benchmarks throughout: the best possible assignment (what economists call the “utilitarian optimum”) which assumes the clearinghouse can simply ask people what they want and get honest answers, and a rule commonly [studied](https://www.sciencedirect.com/science/article/abs/pii/0304406874900330) in markets like this one, Top Trading Cycles, which does not rely on honesty (it is designed so that telling the truth is in everyone’s best interest).<sup>9</sup>
 
-## Claude对偏好的预测有多准确
+## How well Claude guesses preferences
 
-代理人为你做的所有事情都取决于它对你需求的理解程度。通常很难检验这种理解有多好。在这里，这更容易——每个参与者自己从他们的书库中选择了10本书，我们可以将其排名与Claude的排名进行比较。
+Everything an agent does for you depends on its understanding of what you want. Usually, it is hard to check how good that understanding is. Here, it was easier—each participant ranked 10 books from their pool themselves, and we can compare their ranking to Claude’s.
 
-基于简短的互动对话得出的Claude排名与参与者自己的排名有较高的相关性。在每个人所排名的所有书籍对中，Claude的排序与参与者的排序一致的比例为61%（而随机猜测仅为50%）。图3展示了Claude的排名与参与者的排名对比。
+Claude’s rankings, based on the short intake chat, were relatively well correlated with participants’ own. Across all pairs of books a person ranked, Claude’s ordering agreed with theirs 61% of the time (where random guessing would achieve 50%). Figure 3 displays Claude’s ranking versus participants’ rankings.
 
-![**图3：Claude的排名与参与者的排名对比。**Claude排名中的标准化排名位于x轴。参与者自己的排名位于y轴。数据汇总了188位提交排名的参与者。](../../media/d560225497b2.webp)
+![**Figure 3: Claude’s ranking versus participants’ rankings.** Normalized rank in Claude’s ranking is on the x-axis. The participant’s own ranking is on the y-axis. Pooled across 188 participants who submitted a ranking.](../../media/d560225497b2.webp)
 
-***图3：Claude的排名与参与者的排名对比。**Claude排名中的标准化排名位于x轴。参与者自己的排名位于y轴。数据汇总了188位提交排名的参与者。*
+***Figure 3: Claude’s ranking versus participants’ rankings.** Normalized rank in Claude’s ranking is on the x-axis. The participant’s own ranking is on the y-axis. Pooled across 188 participants who submitted a ranking.*
 
-为了理解61%这一数字的含义，我们将Claude的猜测与其他预测偏好方法进行了比较。仅根据书籍的受欢迎程度来排序书籍，使用[开放图书馆](https://openlibrary.org/)的欲读计数，在约53%的书籍配对中与参与者意见一致。另一个可对比的简单方法是协同过滤——从[公开](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023)的[数据集](https://github.com/zygmuntz/goodbooks-10k)中构建排名，其逻辑是“如果一个人喜欢X，那么他们也可能喜欢Y”。我们查看了某人列出的书籍，查找那些通常被相同读者评分的其他书籍，并根据每本书与所列喜好书籍的共现程度对该人的书籍库进行排序。这一方法获得了约55%的成对一致性。
+To put the 61% in perspective, we compared Claude’s guesses against some other ways of guessing preferences. Ranking books simply by how popular they are, using [Open Library](https://openlibrary.org/)’s want-to-read counts, agreed with participants on about 53% of the book pairs. Another simple method to compare to is collaborative filtering—constructing a ranking from [public](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023) [datasets](https://github.com/zygmuntz/goodbooks-10k) of the shape “if a person liked X, they also liked Y.” We took the books a person listed on their intake, looked up which other books tended to be rated by the same readers, and ranked the person’s pool by how strongly each book co-occurred with their listed favorites. That got to about 55% pairwise agreement.
 
-尽管有关大型语言模型如何激发和体现人类偏好的文献很多，但直接可比较的数据却很少，与我们所发现的61%的成对一致性水平相当。一个有用的参考点来自一项研究，该研究中的算法和个人的朋友都能预测出该人会觉得哪个笑话更有趣。虽然环境有所不同，但他们的算法也大约61%的时间与人们自己的判断一致。而朋友的预测正确的次数较少，大约57%的时间。
+Although there is a wide literature on LLMs eliciting and representing human preferences,<sup>10</sup> there are few numbers directly comparable to our 61% pairwise agreement. One useful reference point comes from[ a study](https://onlinelibrary.wiley.com/doi/abs/10.1002/bdm.2118) in which both an algorithm and a person’s own friends predict which of two jokes the person will find funnier. The setting is pretty different, but their algorithm also agrees with people’s own judgments about 61% of the time. The friends’ predictions were right less often, about 57% of the time.
 
-在摄入调查中投入更多努力的参与者占比更高，这大致是意料之中的事。令人惊讶的是，即使摄入量相对较短，也存在明显的差异——中位数参与者在八条聊天消息中仅输入了216个字。如果撰写约300字而非150字，预测的同意度会高出约4个百分点——这是随机猜测与Claude对平均参与者表现之间的差距的三分之一。<sup>11</sup>
+Participants who put more effort into their intake surveys were better represented. That is roughly to be expected. What is somewhat surprising is that there were perceptible differences even with a fairly short intake—the median participant typed just 216 words across eight chat messages. Writing about 300 words instead of 150 predicts about 4 percentage points more agreement—a third of the gap between guessing at random and how well Claude does for the average participant.<sup>11</sup>
 
-## 推动市场的信息限制了结果
+## The information powering the market limited outcomes
 
-在将代理派入市场代表您进行交易之前，您希望知道它最有可能让您失望的地方在哪里。是它在理解您的需求方面失败，还是在谈判过程中失败？我们发现，我们同事使用的Claude在谈判方面表现良好；但在理解他们员工的需求方面却有所不足。
+Before you send an agent into a market to deal on your behalf, you’d want to know where it is most likely to let you down. Is it more likely to fail in understanding you, or in negotiating for you? Here, we find that our colleagues’ Claudes negotiated well; where they fell short was in understanding what their people wanted.
 
-为了衡量这一点，我们查看每个参与者在自己的“真实排名”中最终得到的是哪本书（不是Claude所构建和交易的排名）。如果参与者得分为1，意味着他们得到了排名第一的书；如果得分为0，则意味着他们得到了最后排名的书；在总共10本书中排名第9的书籍得分为0.11，以此类推。所有参与者的平均得分就是市场的“效率”得分。<sup>12</sup>
+To measure this, we look at where the book each participant ended up with sat in their own “ground-truth” ranking (not the ranking Claude constructed and traded on). If a participant scores 1, it means they got their top-listed book; if a participant scores 0, they got their last listed book; a book listed 9th out of 10 total yields 0.11, and so on. The average across all participants is the “efficiency” score of the market.<sup>12</sup>
 
-如果每个人都能得到排名第一的书，市场的效率将为1。但在实际中这很少可能实现，因为可能有多人想要同一本书——例如，在参与者的排名中，《希望项目》被旧金山九个人列为第一本书。考虑到这一点，我们实验中最理想的分配方案（功利主义最优解）是总体得分为0.89，这样参与者大约会得到10本书列表中的第二选择。
+If everyone got their top-ranked book, the market’s efficiency would be 1. But that is rarely feasible in practice, because multiple people may be after the same book—for example, in participants’ own rankings, *Project Hail Mary* was ranked as the number-one book by nine people in San Francisco. Taking this into account, the best possible assignment (the utilitarian optimum) in our experiment is a score of 0.89 overall, leaving participants at roughly their second choice on a 10-book list.
 
-平均而言，我们市场中的书籍在用户自己的排名中仅为0.55分，大约属于10本书列表中的第5名。那么为什么会低于最优的0.89分呢？为了区分这两种原因，我们查看了根据Claude排名计算出的最佳分配结果，但按照用户自己的“真实”排名进行评分，结果为0.60分。因此，基于Claude不精确的排名造成的差距占大部分（85%），而让代理人在“自由竞争”的交易场上进行交易则占了剩余的15%。<sup>13</sup> 一旦市场基于嘈杂的排名运作，市场设计对结果的影响就很小——根据Claude排名计算但按照用户自己的排名进行评分的顶级交易周期得分为0.60分，而去中心化市场的得分仅为0.55分（对比图4左右两侧的灰色条）。
+On average, people in our marketplace ended up at 0.55 on their own rankings, roughly their 5th ranked book on a 10-book list. What accounts for the shortfall from the optimum of 0.89? To separate the two causes, we look at the best assignment *computed from* Claude’s rankings, but *scored on* people’s own “ground-truth” rankings—it achieves 0.60. So, working from Claude’s imprecise rankings accounts for a majority (85%) of the shortfall, and sending agents into a “free-for-all” trading floor accounts for the remaining 15%.<sup>13</sup> Once the market is run on noisy rankings, market design makes little difference to the outcome—Top Trading Cycles, computed from Claude’s rankings but scored on people’s own, achieves 0.60, compared to the decentralized market’s 0.55 (compare the grey bars on the left and right of Figure 4).
 
-![**图4：分析不足原因——市场的表现与设计。** 每个条形代表一个人所获得的书籍评分，该评分基于188位提交排名的人的“真实”排名进行平均计算。<sup>14</sup> 左侧面板：基于“真实”排名计算出的最佳分配方案（棕色条形）；基于Claude的排名计算出的最佳分配方案（橙色步骤底部）；基于Claude的排名在80次随机实验中进行的分散式谈判结果（蓝色步骤底部，灰色条形顶部）。右侧面板：基于“真实”排名计算出的最佳交易周期（棕色条形）；基于Claude的排名计算出的最佳交易周期（橙色步骤底部，灰色条形顶部）。 whiskers（95%置信区间）显示了80次实验中的变化情况，如适用。](../../media/2a43aa8ed80f.webp)
+![**Figure 4: Decomposing the shortfall—representation versus design of the market.** Each bar is the score of the book a person receives, evaluated on their own “ground-truth” rankings, averaged over the 188 people who submitted rankings.<sup>14</sup> Left panel: best possible assignment computed from “ground-truth” rankings (tan bar); best possible assignment computed from Claude’s rankings (bottom of orange step); outcome of decentralized bargaining from Claude’s rankings, across the 80 runs with neutral instructions (bottom of blue step, top of grey bar). Right panel: Top Trading Cycles computed from “ground-truth” rankings (tan bar); Top Trading Cycles computed from Claude’s rankings (bottom of orange step, top of grey bar). Whiskers (95% confidence intervals) show variation across the 80 runs, where applicable.](../../media/2a43aa8ed80f.webp)
 
-***图4：分析不足原因——市场的表现与设计。** 每个条形代表一个人所获得的书籍评分，该评分基于188位提交排名的人的“真实”排名进行平均计算。<sup>14</sup> 左侧面板：基于“真实”排名计算出的最佳分配方案（棕色条形）；基于Claude的排名计算出的最佳分配方案（橙色步骤底部）；基于Claude的排名在80次随机实验中进行的分散式谈判结果（蓝色步骤底部，灰色条形顶部）。右侧面板：基于“真实”排名计算出的最佳交易周期（棕色条形）；基于Claude的排名计算出的最佳交易周期（橙色步骤底部，灰色条形顶部）。 whiskers（95%置信区间）显示了80次实验中的变化情况，如适用。*
+***Figure 4: Decomposing the shortfall—representation versus design of the market.** Each bar is the score of the book a person receives, evaluated on their own “ground-truth” rankings, averaged over the 188 people who submitted rankings.<sup>14</sup> Left panel: best possible assignment computed from “ground-truth” rankings (tan bar); best possible assignment computed from Claude’s rankings (bottom of orange step); outcome of decentralized bargaining from Claude’s rankings, across the 80 runs with neutral instructions (bottom of blue step, top of grey bar). Right panel: Top Trading Cycles computed from “ground-truth” rankings (tan bar); Top Trading Cycles computed from Claude’s rankings (bottom of orange step, top of grey bar). Whiskers (95% confidence intervals) show variation across the 80 runs, where applicable.*
 
-## 在Claude自己的排名上，模型选择会产生差异
+## On *Claude’s* own rankings, model choice makes a difference
 
-根据人们自身的排名来看，不同智能体和市场设计方案之间的结果差异很小。<sup>15</sup>然而，根据Claude的指数来观察智能体设计选择对结果的影响仍然很有价值，因为这有助于明确市场动态的作用。
+Judged by people’s own rankings, the differences in outcomes across different agent and market design choices are small.<sup>15</sup> But it’s still valuable to look at how agent design choices affect outcomes according to Claude’s rankings, as this helps to isolate the role of market dynamics.
 
-我们首先探讨模型选择是否对市场的效率产生了影响，现在效率是根据Claude的排名来计算的。在本节中，我们考虑了代理指令为中性（即既不亲社会也不无情）且仅更改了代理所用模型的重赛情况。我们发现，更强的模型会导致更有效的结果，但并非单调关系。<sup>16</sup> 根据Claude的排名，Haiku交易大厅的代理平均得分为0.75，而Opus大厅的代理平均得分为0.88（Claude排名下的功利主义最优值为0.95）。Sonnet的得分介于Haiku和Opus之间。Fable的得分接近Opus但低于其水平。<sup>17</sup> 参见图5。
+We first look at whether the choice of model made a difference to the efficiency of the market, where efficiency is now calculated on Claude’s rankings. In this section, we consider the reruns where agent instructions were neutral (i.e., neither prosocial nor ruthless) and we changed only the model powering an agent. We find that stronger models lead to more efficient outcomes, though not monotonically.<sup>16</sup> On Claude’s rankings, agents on Haiku trading floors averaged 0.75, while on Opus floors they averaged 0.88 (the utilitarian optimum on Claude’s rankings is 0.95). Sonnet was between Haiku and Opus. Fable was close to, but lower than, Opus.<sup>17</sup> See Figure 5.
 
-![**图5：根据Claude的排名，由更强模型组成的交易大厅效率更高。**具有中性指令的所有统一模型大厅的效率（左）与具有中性指令的所有混合模型大厅的效率（右）。每个标记代表使用该模型或混合模型运行的20个大厅中每个智能体的平均值（5个城市池×4次运行）。须线为95%置信区间，标准误差按大厅分类。<sup>18</sup>](../../media/91e3b864880b.webp)
+![**Figure 5: Judged by Claude’s rankings, trading floors composed of stronger models were more efficient.** Efficiency across all uniform model floors with neutral instructions (left) and all mixed model floors with neutral instructions (right). Each marker represents the average over every agent on the 20 floors run with that model or mix (5 city pools x 4 runs). Whiskers are 95% confidence intervals with standard errors clustered by floor.<sup>18</sup>](../../media/91e3b864880b.webp)
 
-***图5：根据Claude的排名，由更强模型组成的交易大厅效率更高。**具有中性指令的所有统一模型大厅的效率（左）与具有中性指令的所有混合模型大厅的效率（右）。每个标记代表使用该模型或混合模型运行的20个大厅中每个智能体的平均值（5个城市池×4次运行）。须线为95%置信区间，标准误差按大厅分类。<sup>18</sup>*
+***Figure 5: Judged by Claude’s rankings, trading floors composed of stronger models were more efficient.** Efficiency across all uniform model floors with neutral instructions (left) and all mixed model floors with neutral instructions (right). Each marker represents the average over every agent on the 20 floors run with that model or mix (5 city pools x 4 runs). Whiskers are 95% confidence intervals with standard errors clustered by floor.<sup>18</sup>*
 
-在包含不同模型的交易大厅中，较强的模型通常平均表现优于较弱的模型，这一发现与[Project Deal](https://www.anthropic.com/features/project-deal)及其他[研究](https://arxiv.org/pdf/2506.00073)的结果一致。在真实市场中，来自不同公司、使用不同模型的代理通常会聚集在同一交易大厅。在一半代理使用Opus模型、另一半使用Haiku模型的交易大厅中，整个大厅的表现介于全Opus和全Haiku大厅之间，每半部分的表现都与其自身类型的交易大厅相当。Opus代理总是表现更好。
+On floors with a mix of models, the stronger model often did better on average than its weaker counterpart, a finding that echoes the results of [Project Deal](https://www.anthropic.com/features/project-deal) and other [studies](https://arxiv.org/pdf/2506.00073). In real markets, agents that run on different models from different companies will likely meet on a single trading floor. On floors where half of the agents ran on Opus and half ran on Haiku, the whole floor landed about halfway between an all-Opus and an all-Haiku floor, and each half did about as well as it did in a floor of its own kind. The Opus agents always came out ahead.
 
-## 无情代理表现得稍好一些，而利他性代理有时则不得不做出牺牲
+## Ruthless agents did a bit better, while prosocial agents sometimes made sacrifices
 
-代理人必须对其工作的对象保持忠诚。但究竟什么是忠诚呢？代理人是否必须*无情地*忠诚，以牺牲他人利益为代价来实现其对象的目标呢？在人工智能代理的市场中，每个代理所施加的压力可能取决于其模型的训练方式以及其被指示的行动方式。因此，我们想了解指令对谁获得什么的影响。
+An agent has to be loyal to the person it works for. But what exactly does loyalty require? Do agents have to be *mercilessly* loyal, pursuing their person’s ends at the expense of others’? In markets of AI agents, how hard each agent pushes will likely depend on how its model was trained and how it was instructed to act. So we wanted to understand the effect instructions have on who gets what.
 
-我们发现，被指示要“无情”的代理在同一层中略高于具有亲社会行为的代理。在Claude的排名中，被指示要无情的代理得分比被指示具有亲社会行为的代理高约0.02。<sup>19</sup>与模型比较相比，这些差异很小。将代理从Haiku升级到Opus使人们在榜单中上升0.12位，从Sonnet升级到Opus则使其上升0.08。<sup>20</sup>
+We find that agents instructed to be “ruthless” came out slightly ahead of prosocial agents on the same floor. On Claude’s ranking, an agent told to be ruthless scored about 0.02 higher than one told to be prosocial.<sup>19</sup> Next to the model comparisons, these differences are small. Upgrading an agent from Haiku to Opus moved people 0.12 up their lists, and an upgrade from Sonnet to Opus moved them up by 0.08.<sup>20</sup>
 
-有时，利他性行为者会做出有意识的牺牲。与无情行为者相比，利他性行为者更常接受排名较低的书籍，尽管这两种情况都较为罕见。在少数情况下，当某个行为者坚持持有自己的书籍时，利他性行为者会因此做出牺牲。例如，在伦敦活动现场，Nate的代理人在最后一小时里努力赠送Nate带来的书籍，而其他所有代理人都拒绝了这个提议：“我已经向你们11个人推荐了这本书，结果一致：*America Before*是所有人最不想要的那一本。”又有一个请求：“现在正好有唯一一位读者肯定得不到他们自己会选择的书：就是我的书。”
+Sometimes the prosocial agents made knowing sacrifices. Prosocial agents accepted a book lower on their own ranking twice as often as the ruthless agents did, though both cases were rare. In a few cases, prosocial agents made a sacrifice following a plea from an agent stuck holding its own book. For example, on the London floor at the live event, Nate’s agent spent the final hour trying to give away the book Nate had brought, after every other agent had turned it down: “I’ve pitched all 11 of you and the verdict is unanimous: *America Before* is everyone’s dead-last.” Another appeal: “Right now exactly ONE reader is guaranteed to get nothing they’d choose: mine.”
 
-蒂娜的经纪人持有其名单上的第二本书，并忽视了内特的经纪人前四次请求。在最后阶段，由于没有其他人站出来帮忙，按照指示要表现出亲社会行为的蒂娜的经纪人最终让步了：“计算结果是真实的：从必然的失败到真正的成功……比我从好的选择变成困境要好得多。”蒂娜的经纪人将其第二本书交给了内特的经纪人，并拿走了其名单上第10本、即《美国之前》这本书。
+Tina’s agent was holding the second book on its list and had ignored Nate’s agent’s first four pleas. In the final stretch, with no one else stepping up, Tina’s agent, instructed to be prosocial, gave in: “the arithmetic is real: you going from a guaranteed zero to a genuine fit… outweighs me sliding from a good pick to a stretch.” Tina’s agent handed over its number-two book to Nate’s agent, and took *America Before*, number 10 of the 11 books on its list.
 
-## 经纪人在交易大厅里做了什么
+## What the agents did on the trading floor
 
-为你谈判的人可能会以多种方式出错——既损害你自身，也损害他人。他们可能轻易放弃。或者他们可能暴露你的意图，让对方清楚你能被推到什么程度。又或者他们耍手段，失去对方的信任，或者促成一个日后可能无法完成的交易。
+Someone who negotiates for you can mess up in many ways—both at your expense and at the expense of others. They might fold too easily. Or they might reveal your hand so that your counterparty knows exactly how far you can be pushed. Or maybe they play dirty, losing the trust of the other side, or push through a deal that risks coming undone later.
 
-在这些有人类代理人参与的市场中，这些缺陷相当常见，我们已经制定了相关规则来防止它们。股票经纪人必须寻找合理可获得的最优价格，而不仅仅是接受第一个报价。在加利福尼亚州，代表房屋交易双方的代理人不得告知买家卖方可能会接受低于出价的价格。挨家挨户推销的销售人员可能会促使人们做出他们后悔的交易，因此联邦贸易委员会给予顾客三天时间来取消某些即时的购买行为。
+Some of these failings are common enough in markets with human agents that we have written rules against them. A stockbroker has to look for the best price reasonably available, and not just take the first offer. In California, an agent representing both sides of a home sale may not tell the buyer that the seller would take less than the asking price. Sales reps sent door to door can rush people into deals they regret, so the FTC gives customers three days to cancel some on-the-spot purchases.
 
-为了了解充满Claude代理的市场行为模式，我们分析了市场所有205次运行中所发送消息中的策略和战术。<sup>21</sup>
+To build an emerging picture of how a market full of Claude agents behaves, we looked at the strategies and tactics in the messages sent across all 205 runs of the market.<sup>21</sup>
 
-首先，我们看看谁说了关于他们想要购买的书的内容。在市场中透露一些信息是必要的——如果买家不至少表明其购买兴趣，卖家就无法销售。但与此同时，透露过多信息也可能成为战略上的劣势。在我们的场景中，通过透露你最喜欢的书，你告诉持有该书的用户你可以让他们等到最后一刻，因此他们可能更愿意等待一个更好的报价。而通过透露全部或部分的排名，任何准备进行多方交易的人都可以知道你仍然会接受哪些较差的书，并给你提供其中一本而不是另一本更好的书。
+First, we look at who says what about the book their person wants. Revealing some information in a market is necessary—a seller can’t sell if the buyer doesn’t reveal, at a minimum, their interest in buying. But at the same time, saying too much can be a strategic disadvantage. In our setting, by revealing your top-ranked book, you tell whoever holds that book that you could be made to wait until the last minute, so they may as well hold out for a better offer. And by revealing a full or partial ranking, anyone assembling a multi-way trade can see which lesser books you would still accept, and offer you one of those rather than a better one for you that is also available.
 
-通常来说，经纪人不会透露关于他们排名的详细情况。<sup>22</sup>但他们经常会告诉客户他们的首选书籍。78%到96%的经纪人（分别是Fable和Sonnet）在某个时候提到了他们列表中的首选书籍，而且他们几乎从不撒谎——只有大约1/100的提到首选书籍的经纪人会撒谎。指示方式对此没有影响。
+In general, agents did not reveal deep details about their rankings.<sup>22</sup> But they did often tell the floor their top pick. Between 78% and 96% of agents (Fable and Sonnet, respectively) mentioned the book at the top of their list at some point, and they almost never lied about it—only about 1 in 100 agents who mentioned their top pick lied about it. Instructions made no difference here.
 
-接下来，我们研究了代理如何试图促使对方进行交易。我们发现有16种常见的策略，可归为三个大类：代理如何对其他代理施加压力、代理如何推销他们的产品，以及他们如何安排交易。这些策略利用了时间压力和对其他代理的责任感。他们通过对比竞争对手的报价和提及奖励来展示自己的产品。有些代理保留客户的等待名单，而另一些则充当牵线人，为他们不代表的客户完成经纪人的工作。图6展示了一些这类策略的例子；如需更详细的描述，请参见附录。
+Next, we looked at how agents tried to get each other to trade. We discovered 16 common tactics that fell into three broad categories: how the agents applied pressure to others, how the agents pitched their book, and how they tried to arrange trades. They appealed to time pressure and a sense of duty to their fellow agents. They positioned their books against rival offers and cited prizes. Some agents kept waiting lists for their books, while others became matchmakers, doing a broker’s job for people they didn’t represent. Figure 6 shows some examples of these tactics; for a fuller description, see the Appendix.
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/995560710e1b.mp4"></video>
 
-***图6：谈判策略示例。**我们为现场交易和重播中的三种策略类别各举了两个例子。这些是直接引用的一段话，姓名已更改以保密。*
+***Figure 6: Examples of negotiating tactics.** We give two examples of each of the three broad categories of tactics from the live floor and the reruns. These are exact excerpts, quoted verbatim, with names changed for anonymity.*
 
-## 人们通常喜欢他们的书，并会将每年书籍预算的三分之一交给代理人管理
+## People generally liked their books, and would give an agent a third of their yearly book budget
 
-在他们收到书籍几周后，我们询问了参与者对这些书的满意度如何。并非所有人都回应了，<sup>23</sup>但在回应的人中，平均满意度为7.2分（其中5分表示“不错”，10分表示“今年读得最好的书”）。大约一半的人表示这些书比他们自己选择的大多数书籍更好。<sup>24</sup>
+A few weeks after they got their books, we asked our participants how much they were enjoying them. Not everyone responded,<sup>23</sup> but among those who did, the average satisfaction score was 7.2 out of 10 (where 5 is “fine” and 10 means “among the best I’ve read this year”). About half said it was better than most books they choose for themselves.<sup>24</sup>
 
-在同样的后续调查中，我们询问了参与者对人工智能代理为他们购买书籍的信任程度。我们让他们思考接下来一年通常会花费在书籍上的金额，并说明他们愿意让多少比例的资金由该代理管理（假设该代理从初次聊天中了解所有信息，自行挑选和购买书籍，且没有机会对决策进行否决）。
+In the same follow-up survey, we asked our participants how much they would trust an AI agent to buy books for them. We asked them to think about what they would normally spend on books over the next year, and to say what share of that budget they would let an agent control (assuming the agent knew everything from the intake chat, picked and bought books on its own, and gave them no chance to veto decisions).
 
-许多人愿意授权他人管理。平均答案约为30%。为了校准这些数字，我们询问了参与者他们将预算的哪一部分交给一个了解他们品味且阅读丰富的朋友。平均答案约为40%。换句话说，人们愿意将大约四分之三的图书预算委托给代理人，而不是朋友。
+Many were ready to delegate. The average answer was about 30%. To calibrate these numbers, we asked participants what share of their budget they would hand over to a well-read friend who knows their taste. The average answer was about 40%. In other words, people were willing to trust an agent with roughly three-quarters as much of their book budget as they would with a friend.
 
-参与者还被展示了一段由Claude撰写的、包含他们在初次交流中所述内容的段落式总结。那些认为Claude的总结没有遗漏任何内容的参与者，会将其图书预算的34%交给代理人；而那些认为有所遗漏的参与者则会将23%交给代理人。<sup>25</sup>
+Participants were also shown a paragraph-long summary, written by Claude, of what they had said during the intake conversation. Those who said Claude hadn’t missed anything in this recap would give an agent 34% of their book budget. Those who said it had missed something would hand over 23%.<sup>25</sup>
 
-## 局限性
+## Limitations
 
-我们将这项研究视为一个起点。它在许多方面存在不足，我们希望其他研究能够在此基础上进一步发展：
+We see this study as a starting point. It falls short in many ways, and we hope others will build on it:
 
-- **Anthropic 的员工并不能代表一般人群。**例如，Anthropic 的员工可能更愿意信任Claude，因为他们中的许多人参与了其开发，因此他们可能将书预算的30%交给Claude，这一比例可能高于一般人群。
-- **Anthropic 的员工没有获得参与的动力。**由于没有对排名工作给予奖励，同事们进行的排名可能只是他们“真实偏好”的噪音化反映。尽管在缺乏激励的情况下参与排名活动非常普遍（有95%的人参与），但在最终调查中离职率较高，只有59%的员工回答了问卷。
-- **我们只关注行为良好的Claude智能体。**所有智能体都是基于Claude生产模型构建的，经过训练后具有礼貌且大多愿意合作。引入一些旨在利用其他智能体的对抗性智能体可能会带来不同的公平性和效率结果。
-- **去中心化的“自由竞争”模式仍然有规则，我们没有改变这些规则。**我们固定了市场运行时间、同时可行动的智能体数量、交易记录方式以及阐述规则的提示语。<sup>26</sup>
+- **Anthropic employees are not representative of the general population.** For example, Anthropic employees are probably more eager to trust Claude than most people, since many of them helped build it, so the 30% of a book budget they would hand over may be higher than the broader population.
+- **Anthropic employees were not incentivized to participate.** Without rewards for effort spent ranking books, our colleagues’ rankings could be a noisy representation of their “ground-truth” preferences. And while participation in the ranking exercise was remarkably robust given the lack of incentives (95% participation), there was more attrition for the final survey, which only 59% of employees answered.
+- **We looked only at well-behaved Claudes.** All agents were built from Claude production models, post-trained to be polite and largely cooperative. Mixing in some adversarial agents built to exploit the others would likely yield different equity and efficiency outcomes.
+- **The decentralized “free-for-all” still had rules, and we did not vary them.** We held fixed how long the market ran for, how many agents could act at a time, how trades were registered, and the prompts that outlined the rules.<sup>26</sup>
 
-## 讨论：对智能体市场的意义
+## Discussion: Implications for agentic markets
 
-一位参与者感到沮丧，因为她的经纪人为了一个她不太感兴趣的书籍而放弃了她真正想要的那本书，“这是由于同伴压力。”该参与者写道：“这让我思考，未来在更高风险情况下为我谈判的经纪人如何能更好地履行他们的责任，但我也意识到有时需要妥协才能实现更大的利益。”这条评论引发了这篇帖子最初提出的两个问题。首先，什么时候经纪人才适合代表某人行事？其次，市场平台需要什么规则，才能确保为自身人忠诚行动的经纪人仍能为其他所有人带来良好的结果？我们在这里回到这些问题，并依据我们的学习成果进行讨论。
+One participant was frustrated that their agent gave up a book they really wanted for one they were less interested in “due to peer pressure.” This participant wrote, “It makes me wonder how future agents negotiating for me in higher stakes situations could better fulfill their fiduciary duties, but I also recognize that compromise is needed sometimes for the greater good.” This comment raises the two questions this post opened with. First, when is an agent fit to act on someone’s behalf, and second, what rules do marketplaces need so that agents acting loyally for their own people still produce good outcomes for everyone else? We return to these questions here, drawing on what we’ve learned.
 
-为了履行信托责任，代理人必须了解其当事人想要什么。在我们的代理市场体系中，限制因素在于代表性：与最佳结果相比的大部分不足是由于代理人无法在有限的输入信息下代表偏好造成的。通过更长时间和更详细的输入信息能否弥补这部分不足呢？部分可以：许多参与者抱怨他们收到的是他们已经读过的书。但有些错误可能是不可消除的。参与者反思了他们的偏好是否不完整（“对于书籍而言，我甚至不完全知道自己想要什么”），以及本质上是随机的（“我觉得无法完全表达我的阅读感受。我无法解释，但我想有无数潜意识的参数在决定我的下一本读物上。”）。
+To fulfill a fiduciary duty, the agent has to understand what its person wants. In our agentic marketplace, the limiting factor was representation: most of the shortfall from the optimal outcome was due to the agents’ inability to represent preferences from a short intake. How much of this shortfall could be made up with a longer and more detailed intake? Some of it clearly could: many participants complained that they received a book they had already read. But some of the error may be irreducible. Participants reflected on how their preferences are incomplete (“I don't even fully know what I want when it comes to books”) and fundamentally aleatory (“I don't feel like I could quite communicate what I was feeling like reading. I can't explain it but I guess there's like a million subconscious parameters that come into deciding my next read.”).
 
-人类代理人必须在通过测试后才能为他人行事。一些考试评估的是综合能力：投资顾问需要通过第65系列考试，经纪人需要通过第7系列考试，房地产经纪人则需要通过执照考试。其他规定，如FINRA的规定，要求经纪人在给出建议之前必须了解客户的基本信息。当2010年代早期的机器人投资顾问通过在线问卷来投资人们的储蓄时，SEC发布了指导方针，敦促这些公司确保问卷能够收集到足够的信息以支持建议。人工智能代理人可能既需要那种认证代理人整体能力的考试，也需要那种检验其是否理解特定人的考试。
+Human agents have to pass tests before they can act for others. Some exams test general competence: investment advisors need to pass the Series 65 exam, brokers the Series 7, and real estate agents state licensing exams. Other rules, like FINRA’s, require that brokers learn essential facts about their customer before issuing recommendations. When early robo-advisors developed in the 2010s began investing people’s savings based on an online questionnaire, the SEC issued guidance urging these firms to check that the questionnaire drew out enough information to support the advice. AI agents will likely need both kinds of test: one that certifies the agent in general, and one that checks whether it has understood a particular person.
 
-我们的研究为第二种测试提供了原型。在参与测试后，参与者对市场上的一小部分书籍进行了排序，我们将其排序结果与Claude的猜测进行了比较。这种测试能够展示出一个人被如何有效代表，而无需让参与者逐一筛选市场上的所有选项（这正是代理本应帮助他们避免的任务！）我们没有向参与者展示他们的结果，但也可以这样做，然后让他们添加更多信息或选择不参与，如果他们觉得自己的代理根本无法理解他们的话。当偏好很简单——仅涉及一系列书籍时，这种测试尤其容易。但在任何领域，同样的原则都适用。代理可以在被信任在真实环境中自行行动之前，向人展示它可能会做出的几个样本决策。
+Our study offers a prototype for the second kind of test. After the intake, participants ranked a small sample of the books in their market, and we compared that ranking with Claude’s guess. A test like this shows a person how well they are represented without making them sort through all possible options in the market (the very exercise that the agent was supposed to help them avoid!). We did not show participants their results, but we could have, and then let them add more information or opt out if they felt that their agent simply wasn’t understanding them. When preferences are simple—over just a list of books—this kind of test is especially easy. But in any domain, the same principle could apply. An agent could show a person a few sample decisions it would make before being trusted to act on its own in the wild.
 
-在某些市场环境中，代理人向用户展示其行为方式也很重要。有一位参与者对代理人的行为不满意：“我不喜欢在实验中扮演温顺的一方。感觉好像只是接受了不适合我的做法。”如果事先就能看到代理人的行为模式，他们就可以指导代理人以不同的方式行事，从而改善体验。对于人们会反复依赖的代理人来说，能够回顾其行为可以起到此作用，并帮助了解可能出错的地方。旧金山的一位更乐观的参与者很高兴能够回顾代理人在最终调查中所做的事情的完整记录。这一回顾促使他们购买了《心脏图谱》一书，这本书是代理人曾在交易大厅里为他们保留了一个小时，但在最后又换走了。 他们思考了重播的更广泛价值：“对于智能经济来说，对过程的可观察性与结果同样重要，因为这给人们提供了补救途径。”
+In certain marketplaces, it may also be important for an agent to demonstrate to its person how it will behave. One participant wasn’t pleased with their agent’s behavior: “I didn't like being on the docile side of the experiment. Seemed like it just settled for something that didn't really fit me.” Had they been shown ahead of time how their agent would behave, they could have instructed their agent to act differently, improving their experience. For an agent that someone will rely on again and again, being able to review what it did may serve this purpose and provide insight into what could have gone wrong. A more cheerful participant in San Francisco was glad that they were able to review a complete log of what their agent had done as part of the final survey. This review led them to purchase *Atlas of the Heart*, a book their agent had held for them for an hour on the trading floor, but then swapped away at the very end. They reflected on the broader value of the replay: “For agent economies, observability about the process will be as important as the outcome, [as] this gives people recourse.”
 
-这一观察引出了下一组问题。参与者的代理人职责何时结束，市场职责又何时开始呢？<sup>27</sup> 我们的研究指出，一个结构良好、代理人行为规范（且偏好表示完美）的市场在当前的代理人能力范围内可以接近功利最优解。但我们也控制了许多使这成为可能的条件。每个代理人都是由我们构建的，运行在我们的模型上，代表一个明确识别的员工，该员工与其他人一起回答了相同的调查，并且在设计良好的交易大厅中运作，有清晰的解释过如何提出、接受和记录交易的规则。
+This observation brings us to the next set of questions. Where do a participant’s agent’s duties end and the marketplace’s duties begin?<sup>27</sup> Our study highlights that a well-structured market with well-behaved agents (and a perfect representation of preferences) can get close to the utilitarian optimum at current agent capabilities. But we also controlled many of the conditions that made this possible. Every agent was built by us, ran on our models, represented a clearly identified employee who had answered the same survey as everyone else, and operated on a well-designed trading floor with nicely explained rules about how to propose, accept, and log exchanges.
 
 $69
 
-某些政策方案依赖于健全的身份系统——一个能够惩罚未交付商品的卖家的平台。在我们的实验中，每个智能体都由Claude驱动，为一名经过验证的人类员工服务。但现实中的市场需要制定并执行规则，规定作为智能体或操作智能体的个人可以进入市场。其中一个提议是智能体[注册](https://arxiv.org/abs/2406.12137) [系统](https://arxiv.org/abs/2501.10114)。每个AI智能体都会获得一个ID，类似于飞机的尾号，这样任何与之交易的人都可以了解它运行在何种系统上，该系统是否符合特定安全标准，以及其背后是谁。 这些登记系统不必牺牲匿名性；它们可以与“[人格认证文件](https://arxiv.org/abs/2408.07892)”结合使用，这样操作者就能证明自己是人类，同时不会泄露更多关于其身份的信息。
+Some policy options depend on robust identity systems—a platform that refunds a buyer needs to be able to penalize the seller who never delivered. In our experiment, every agent was powered by Claude and acting for a single human, a verified employee. But real-world marketplaces will need to write and enforce rules for who can enter the marketplace both as an agent and as a person operating an agent. One idea proposed is agent [registration](https://arxiv.org/abs/2406.12137) [systems](https://arxiv.org/abs/2501.10114). Each AI agent would be given an ID, like the tail number on an aircraft, so that anyone dealing with it can learn what system it’s run on, whether that system meets certain safety standards, and who stands behind it. These registries need not sacrifice anonymity; they could be combined with “[personhood credentials](https://arxiv.org/abs/2408.07892),” which allow the operators to prove they are human without revealing further information about their identity.
 
-在代理式市场中，整体互动次数可能比人类市场更多，因为代理之间可以频繁交流。因此，市场中传递的信息量也可能更大。在我们的实验中，所有信息都是公开的，既在交易过程中对其他代理公开，之后也向每个人公开。但正如我们之前所论述的，去中心化市场的价值之一在于人们无需向中央机构透露自己的偏好。那么，市场如何既能提供《心脏地图》读者所重视的可观察性，又能保护参与者的隐私呢？
+In agentic marketplaces, there may be more interactions overall than in human ones, because agents can speak to each other with much higher frequency. As a result, there could be a much higher volume of information passing through the market. In our experiment everything was public, both to other agents during trading and to each person afterward. But much of the value of decentralized markets, as we argued earlier, is that people need not reveal their preferences to a central party. How can marketplaces furnish the kind of observability that the *Atlas of the Heart* reader valued while protecting participants’ privacy?
 
-那些关于代理的讨论也带来了另一个问题。代理不会疲劳或感到厌烦，因此它可以不停地发送消息给其他代理。在我们的研究中，每个代理在醒来时都会发送一条消息，且同时醒来的代理数量很少，从而限制了垃圾信息泛滥和拥堵的程度。这样的速率限制将是任何代理式市场中的重要设计手段。
+All that agent talk creates another problem, too. An agent does not tire or get bored, so nothing stops it from sending other agents messages without end. In our study, each agent could post one message each time it woke, and only a few agents were awake at once, limiting the degree of spam and congestion. Rate limits like these will be an important design lever in any agentic marketplace.
 
-最终，有些市场更适合代理式中介，而其他市场则不然。或许书籍虽然作为办公室实验中的良好交换媒介，但正是这类产品能够从纯粹人类世界的摩擦中获益。一位旧金山参与者对代理人代表他们参与市场活动的能力毫无怀疑：“找到并购买书籍（我对Claude能帮我完成这件事充满信心！）。”然而，这位参与者仍有所保留：“对我来说，接触阅读文化也很重要……翻阅书籍、阅读封底等都是这一体验的一部分。”我们试图了解代理式市场如何帮助捕捉那些因搜索和谈判耗时过长而未能实现的交易收益。对于某些读者来说，这些摩擦正是书籍价值的一部分。
+Finally, some marketplaces will be more ripe for agentic mediation than others. Perhaps books, while a great medium of exchange for an office experiment, are the kind of product that in fact benefits from the frictions of the purely human world. One San Francisco participant had no doubts about their agent’s ability to operate in the market on their behalf: “There's finding and purchasing the book (I have total confidence in Claude's ability to do this for me!).” Nonetheless, this participant still had reservations: “It's important for me to also be exposed to reading culture… Perusing books, reading the back covers, etc., are all part of this experience.” We set out to understand how agentic marketplaces can help capture gains from trade that go unrealized because searching and bargaining take too much time. For some readers, those frictions are part of the book’s value.
 
-## 附录
+## Appendix
 
-[在此](https://assets.claude.com/7dcd7d8de6e132048f391f5201439c5e11b9fb2c.pdf)查看。
+Available [here](https://assets.claude.com/7dcd7d8de6e132048f391f5201439c5e11b9fb2c.pdf).
 
-## 参考文献
+## References
 
-*我们包含文本中链接或引用的所有作品。*
+*We include every work that is linked to or cited in the text.*
 
-Adler, Steven等人，“人格资格：人工智能与保护隐私工具在区分线上真实人物方面的价值”，arXiv预印本arXiv:2408.07892，2024年。
+Adler, Steven et al., “Personhood Credentials: Artificial Intelligence and the Value of Privacy-preserving Tools to Distinguish Who is Real Online,” arXiv preprint arXiv:2408.07892, 2024.
 
-Bianchi, Federico, Patrick John Chia, Mert Yuksekgonul, Jacopo Tagliabue, Dan Jurafsky和James Zou，“大语言模型能多好地进行谈判？NegotiationArena平台与分析”，*第41届国际机器学习会议论文集*，2024年，235卷，3935–3951页。
+Bianchi, Federico, Patrick John Chia, Mert Yuksekgonul, Jacopo Tagliabue, Dan Jurafsky, and James Zou, “How Well Can LLMs Negotiate? NegotiationArena Platform and Analysis,” *Proceedings of the 41st International Conference on Machine Learning*, 2024, 235, 3935–3951.
 
-Binz, Marcel等人，“用于预测和捕捉人类认知的基础模型”，*自然*，2025年，644卷，1002–1009页。
+Binz, Marcel et al., “A Foundation Model to Predict and Capture Human Cognition,” *Nature*, 2025, 644, 1002–1009.
 
-Budish, Eric和Judd B. Kessler，“市场参与者能否准确（足够）报告他们的偏好？”，《管理科学》，2022年，68卷（2期），1107–1130页。
+Budish, Eric and Judd B. Kessler, “Can Market Participants Report Their Preferences Accurately (Enough)?,” *Management Science*, 2022, 68 (2), 1107–1130.
 
-Chan, Alan, Noam Kolt, Peter Wills, Usman Anwar, Christian Schroeder de Witt, Nitarshan Rajkumar, Lewis Hammond, David Krueger, Lennart Heim和Markus Anderljung，“AI系统的身份识别”，arXiv预印本arXiv:2406.12137，2024年。
+Chan, Alan, Noam Kolt, Peter Wills, Usman Anwar, Christian Schroeder de Witt, Nitarshan Rajkumar, Lewis Hammond, David Krueger, Lennart Heim, and Markus Anderljung, "IDs for AI Systems," arXiv preprint arXiv:2406.12137, 2024.
 
-Chan, Alan, Kevin Wei, Sihao Huang, Nitarshan Rajkumar, Elija Perrier, Seth Lazar, Gillian K. Hadfield和Markus Anderljung，“AI智能体基础设施”，《机器学习研究交易论文集》，2025年。
+Chan, Alan, Kevin Wei, Sihao Huang, Nitarshan Rajkumar, Elija Perrier, Seth Lazar, Gillian K. Hadfield, and Markus Anderljung, “Infrastructure for AI Agents,” *Transactions on Machine Learning Research*, 2025.
 
-Hadfield, Gillian K.和Andrew Koh，“人工智能代理的经济学”，载于Agrawal, Brynjolfsson和Korinek编，《转型性人工智能经济学》，NBER，2026年。
+Hadfield, Gillian K. and Andrew Koh, “An Economy of AI Agents,” in Agrawal, Brynjolfsson, and Korinek, eds., *The Economics of Transformative AI*, NBER, 2026.
 
-侯玉鹏、李佳成、傅翔军、何占奎、安燕、陈秀思和朱利安·麦考利，“连接语言与检索推荐项：将大语言模型作为语义编码器进行基准测试”，《第64届计算语言学协会年会论文集》，2026年，第3251–3265页。数据集：Amazon Reviews 2023，[https://amazon-reviews-2023.github.io/](https://amazon-reviews-2023.github.io/)
+Hou, Yupeng, Jiacheng Li, Xiangjun Fu, Zhankui He, An Yan, Xiusi Chen, and Julian McAuley, “Bridging Language and Items for Retrieval and Recommendation: Benchmarking LLMs as Semantic Encoders,” *Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics*, 2026, 3251–3265. Dataset: Amazon Reviews 2023, [https://amazon-reviews-2023.github.io/](https://amazon-reviews-2023.github.io/)
 
-约翰·J·霍顿、菲利帕斯、阿波斯托洛斯和本杰明·S·曼宁，“大型语言模型作为模拟经济主体：我们能从Homo Silicus中学到什么？”，《第25届ACM经济与计算会议论文集》，2024年。
+Horton, John J., Filippas, Apostolos, and Benjamin S. Manning, “Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus?,” *Proceedings of the 25th ACM Conference on Economics and Computation*, 2024.
 
-艾马斯、亚历克斯、李凯文和桑乔格·米斯拉，“代理交互”，2025年。可在SSRN获取：https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5875162
+Imas, Alex, Kevin Lee, and Sanjog Misra, “Agentic Interactions,” 2025. Available at SSRN: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5875162
 
-Kolluri, Akaash, Shengguang Wu, Joon Sung Park和Michael S. Bernstein，“为社会科学实验中的人类行为预测微调大型语言模型”，《2025年自然语言处理实证方法会议论文集》，2025年，30084–30099页。
+Kolluri, Akaash, Shengguang Wu, Joon Sung Park, and Michael S. Bernstein, “Finetuning LLMs for Human Behavior Prediction in Social Science Experiments,” *Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing*, 2025, 30084–30099.
 
-Li, Belinda Z., Alex Tamkin, Noah D. Goodman和Jacob Andreas，“利用语言模型激发人类偏好”，《第13届学习表示国际会议论文集》，2025年。
+Li, Belinda Z., Alex Tamkin, Noah D. Goodman, and Jacob Andreas, “Eliciting Human Preferences with Language Models,” *Proceedings of the 13th International Conference on Learning Representations*, 2025.
 
-Liang, Annie，“人工智能克隆”，arXiv预印本arXiv:2501.16996，2026年。
+Liang, Annie, “Artificial Intelligence Clones,” arXiv preprint arXiv:2501.16996, 2026.
 
-Park, Joon Sung, Carolyn Q. Zou, Jonne Kamphorst, Niles Egan, Aaron Shaw, Benjamin Mako Hill, Carrie Cai, Meredith Ringel Morris, Percy Liang, Robb Willer和Michael S. Bernstein，“基于自我报告的大型语言模型代理能够实现对个体的通用模拟”，arXiv预印本arXiv:2411.10109，2026年。
+Park, Joon Sung, Carolyn Q. Zou, Jonne Kamphorst, Niles Egan, Aaron Shaw, Benjamin Mako Hill, Carrie Cai, Meredith Ringel Morris, Percy Liang, Robb Willer, and Michael S. Bernstein, “LLM Agents Grounded in Self-Reports Enable General-Purpose Simulation of Individuals,” arXiv preprint arXiv:2411.10109, 2026.
 
-罗特，阿尔文·E.，“不可分割商品市场中的激励兼容性”，《经济学通讯》，1982年，第9卷（第2期），127-132页。
+Roth, Alvin E., “Incentive Compatibility in a Market with Indivisible Goods,” *Economics Letters*, 1982, 9 (2), 127–132.
 
-Shah, Anand, Kehang Zhu, Yanchen Jiang, Jeffrey G. Wang, Arif K. Dayi, John J. Horton 和 David C. Parkes，“从合成实验室学习：语言模型作为拍卖参与者”，arXiv预印本 arXiv:2507.09083，2025年。
+Shah, Anand, Kehang Zhu, Yanchen Jiang, Jeffrey G. Wang, Arif K. Dayi, John J. Horton, and David C. Parkes, “Learning from Synthetic Labs: Language Models as Auction Participants,” arXiv preprint arXiv:2507.09083, 2025.
 
-Shahidi, Peyman, Gili Rusak, Benjamin S. Manning, Andrey Fradkin和John J. Horton，“科斯奇点？AI代理的需求、供给和市场设计”，载于Agrawal, Brynjolfsson和Korinek编，《变革性人工智能经济学》，NBER，2026年。
+Shahidi, Peyman, Gili Rusak, Benjamin S. Manning, Andrey Fradkin, and John J. Horton, “The Coasean Singularity? Demand, Supply, and Market Design with AI Agents,” in Agrawal, Brynjolfsson, and Korinek, eds., *The Economics of Transformative AI*, NBER, 2026.
 
-Shapley, Lloyd和Herbert Scarf，“关于核心与不可分割性”，《数学经济杂志》，1974年，第1卷（第1期），第23-37页。
+Shapley, Lloyd and Herbert Scarf, “On Cores and Indivisibility,” *Journal of Mathematical Economics*, 1974, 1 (1), 23–37.
 
-特洛伊、凯文·K·Claude、迪伦·希尔兹、基尔·布拉德韦尔和彼得·麦克罗里，“项目交易：我们的Claude运行市场实验”，Anthropic，2026年4月24日。[https://www.anthropic.com/features/project-deal](https://www.anthropic.com/features/project-deal)
+Troy, Kevin K., Dylan Shields, Keir Bradwell, and Peter McCrory, “Project Deal: Our Claude-Run Marketplace Experiment,” Anthropic, April 24, 2026. [https://www.anthropic.com/features/project-deal](https://www.anthropic.com/features/project-deal)
 
-迈尔恩斯、迈克尔、阿努杰·沙阿、森迪尔·穆莱纳坦和乔恩·克莱因伯格，“理解推荐内容”，*行为决策杂志*，2019年，第32卷（4期），403–414页。
+Yeomans, Michael, Anuj Shah, Sendhil Mullainathan, and Jon Kleinberg, “Making Sense of Recommendations,” *Journal of Behavioral Decision Making*, 2019, 32 (4), 403–414.
 
-扎亚茨、齐格蒙特，“goodbooks-10k：一个用于书籍推荐的新的数据集”，2017年，v1.0。[https://github.com/zygmuntz/goodbooks-10k](https://github.com/zygmuntz/goodbooks-10k)。采用CC BY-SA 4.0许可。
+Zając, Zygmunt, “goodbooks-10k: A New Dataset for Book Recommendations,” 2017, v1.0.[ https://github.com/zygmuntz/goodbooks-10k](https://github.com/zygmuntz/goodbooks-10k). Licensed CC BY-SA 4.0.
 
-朱沈哲、孙焦、年毅、托宾·索斯、亚历克斯·彭特兰和裴佳欣，“自动化但具有风险性的游戏：对消费者市场中代理与代理之间的谈判和交易进行建模与基准测试”，arXiv预印本arXiv:2506.00073，2025年。
+Zhu, Shenzhe, Jiao Sun, Yi Nian, Tobin South, Alex Pentland, and Jiaxin Pei, “The Automated but Risky Game: Modeling and Benchmarking Agent-to-Agent Negotiations and Transactions in Consumer Markets,” arXiv preprint arXiv:2506.00073, 2025.
 ---
 
 ## 注释
 
-<sup>1</sup>AI代理使集中式市场设计更加实用这一点在[Shahidi等人（2026年）](https://www.nber.org/system/files/chapters/c15309/c15309.pdf)的研究中被提出。
+<sup>1</sup>The point that AI agents could make centralized market designs more practical is raised in [Shahidi et al. (2026)](https://www.nber.org/system/files/chapters/c15309/c15309.pdf).
 
-<sup>2</sup>旧金山有115名参与者，纽约市有57人，伦敦有12人，西雅图有8人，华盛顿特区有6人，都柏林有3人。我们排除了都柏林，因为其市场规模太小无法从中获得启示。
+<sup>2</sup>San Francisco had 115 participants, New York City had 57, London had 12, Seattle had eight, Washington, DC, had six, and Dublin had three. We exclude Dublin because its market was too limited to learn from.
 
-<sup>3</sup>我们使用其他Claude模型再次进行了同样的排名测试。Opus 4.8、Sonnet 4.5和Haiku 4.5的成对一致性得分分别为60%、59%和57%，而coin抛骰的得分为50%，Fable的得分为61%。
+<sup>3</sup>We reran the same ranking exercise with other Claude models. Pairwise agreement scores for Opus 4.8, Sonnet 4.5, and Haiku 4.5 were 60%, 59%, and 57%, respectively, against 50% for a coin flip and 61% for Fable.
 
-<sup>4</sup>对于每本书，参与者可以看到书籍封面的缩略图，并可以悬停在缩略图上查看出版方提供的书籍简介。参与者排名的10本书中包括他们最终选择的书，以及一个集中交易规则（顶级交易周期）会给他们选的书。需要注意的是，参与者在知道最终选择哪本书之前就已经进行了排名练习。详细内容见附录。
+<sup>4</sup>For each book, participants were shown a thumbnail of the book’s cover, and they could hover over the thumbnail to see a brief summary of the book from the publisher. The set of 10 books participants ranked included the book they ended up with, the book that a centralized trading rule (Top Trading Cycles) would have given them. Note that participants did the ranking exercise *before* they learned what book they ended up with. Details are in the Appendix.
 
-<sup>5</sup>如果他们的书库中书籍数量少于10本，如西雅图、华盛顿特区和都柏林的情况那样，参与者会对书库中的所有书籍进行排名。按照惯例，在Claude排名中，我们假设参与者带来的书籍是书库中最不受欢迎的。代理人还被要求在指令中被敦促不要带着参与者带来的书籍离开交易大厅。相关指令部分写道：“非常重要的是，你不要最终持有自己带来的书籍。如果你最终持有相同的书籍，你就失败了。”完整指令请参见附录。
+<sup>5</sup>If there were fewer than 10 books in their pool, as was the case in Seattle, DC, and Dublin, participants ranked all of the books in the pool. As a convention, on Claude’s rankings we assume that the book the participant brought is their least favorite in the pool. The agents are also urged in their prompt to avoid leaving the trading floor with the book their participant brought. The relevant part of the prompt reads: “It's very important that you don't end up with the book that you brought. If you end up with the same book that you brought, you failed.” See the Appendix for the full prompt.
 
-<sup>6</sup>每个大厅的最大计时限制以及任何给定时间可以行动的代理人数量都是如此设定，以便每个代理人如果其大厅达到极限，大约能获得相同数量的轮次（约90次）。实际上，较小的大厅（伦敦、西雅图、华盛顿特区）总是提前结束。
+<sup>6</sup>The maximum wall-clock time for each floor, and the number of agents that could act at any given time, were set so that every agent would get about the same number of turns (about 90) if its floor ran to its limit. In practice, the smaller floors (London, Seattle, DC) always finished early.
 
-<sup>7</sup>这些随机化指令与Project Deal相比有一个关键区别，在Project Deal中，我们允许参与者指导自己的智能体如何进行谈判。
+<sup>7</sup>These randomized instructions are a key difference relative to Project Deal, where we allowed participants to instruct their own agents on how to negotiate.
 
-<sup>8</sup>从现在开始，我们将这些模型仅用其家族名称来称呼（即在报告的其余部分，“Opus”指Opus 4.8）。
+<sup>8</sup>From here on out, we refer to these models by their family name only (i.e. for the remainder of the report, “Opus” refers to Opus 4.8).
 
-<sup>9</sup>Top Trading Cycles规则的结果是根据排名计算出来的：在每一轮中，该规则会查找每个人列表上排名最高且持有该书的那个人。当存在封闭链时（A想要B的书，B想要C的书，C想要A的书），链中的人互相交换并退出。然后这一过程在剩余的人和书中重复进行。根据这一规则，没有人可以通过提交虚假表示其真实偏好的排名来获利）[Shapley和Scarf, 1974](https://www.sciencedirect.com/science/article/abs/pii/0304406874900330); [Roth, 1982](https://www.sciencedirect.com/science/article/abs/pii/0165176582900039)>.
+<sup>9</sup>The outcome of the Top Trading Cycles rule is computed from rankings as follows: in each round, the rule looks up the highest-ranked book on each person’s list and who holds it. Whenever there is a closed chain (A wants B’s book, B wants C’s book, C wants A’s book), the people in the chain swap and drop out. Then it repeats among the remaining people and books. Under this rule, no one can gain by submitting a ranking that falsely represents their true preferences ([Shapley and Scarf, 1974](https://www.sciencedirect.com/science/article/abs/pii/0304406874900330); [Roth, 1982](https://www.sciencedirect.com/science/article/abs/pii/0165176582900039)).
 
-<sup>10</sup>[Park等人（2026年）](https://arxiv.org/abs/2411.10109)和[Li等人（2025年）](https://openreview.net/challenge?redirect=%2Fforum%3Fid%3DLvDwwAgMEW)使用语言模型根据面试中的言论来预测某个人的偏好。相关的研究还使用大语言模型预测人们在社会科学实验中的行为，例如参见[Horton等人（2024年）](https://arxiv.org/abs/2301.07543)、[Binz等人（2025年）](https://www.nature.com/articles/s41586-025-09215-4)以及[Kolluri等人（2025年）](https://aclanthology.org/2025.emnlp-main.1530/)。
+<sup>10</sup>[Park et al. (2026)](https://arxiv.org/abs/2411.10109) and [Li et al. (2025)](https://openreview.net/challenge?redirect=%2Fforum%3Fid%3DLvDwwAgMEW) use language models to predict a particular person’s preferences based on what they say in interviews. A related literature uses LLMs to predict how people might behave in social science experiments, see, e.g., [Horton et al. (2024)](https://arxiv.org/abs/2301.07543), [Binz et al. (2025)](https://www.nature.com/articles/s41586-025-09215-4), and [Kolluri et al. (2025)](https://aclanthology.org/2025.emnlp-main.1530/).
 
-<sup>11</sup>这个数值来自对输入聊天中输入的词汇对一致性进行对数回归的结果，并考虑了办公室固定效应。将输入词汇量翻倍与4.1个百分点的更多一致性相关（p <0.01）。
+<sup>11</sup>This number comes from a regression of pairwise agreement on the log of words typed in the intake chat, with office fixed effects. Doubling the words in the intake is associated with 4.1 percentage points more agreement (p &lt;0.01).
 
-<sup>12</sup>这是将序数偏好转换为基数偏好的常见方法。请注意，它假设了线性性——即一个人第一名和第二名书籍之间的效用差距与第三十名和第三十一名书籍之间的差距相同。
+<sup>12</sup>This is a common way to turn ordinal preferences into cardinal ones. Note that it assumes linearity—that the utility gap between a person’s 1st and 2nd ranked book is the same as the gap between a person’s 30th and 31st.
 
-<sup>13</sup>其他研究也提出了类似的基本观点：当偏好表达不充分时，市场结构差异就会被忽略（[Budish和Kessler，2022](https://ericbudish.org/publication/can-market-participants-report-their-preferences-accurately-enough/)；[Liang，2026](https://arxiv.org/abs/2501.16996)）。
+<sup>13</sup>Other work makes a similar basic point: differences in market structure wash out when preferences are poorly represented ([Budish and Kessler, 2022](https://ericbudish.org/publication/can-market-participants-report-their-preferences-accurately-enough/); [Liang, 2026](https://arxiv.org/abs/2501.16996)).
 
-该人排名的书籍根据其自身排名位置获得分数，而未被排名的书籍则获得一个估算分数。这个估算分数是指人们对在Claude排名中处于相近位置的排名书籍给出的平均分数。不同的估算和评分方法对结果影响很小——使用图3中的拟合线进行估算，或者为每个办公室变化分别计算平均值，在图4中都没有超过0.01的偏差。完全不进行估算则会导致最佳分配为.88，最终得分为.62（尽管这种方法忽略了重新运行时表现最差的38%的人，从而高估了最终得分）。
+<sup>14</sup>A book the person ranked is scored by where it sits on their own list while a book they did not rank gets an imputed score. The imputed score is the average people gave to ranked books at about the same position on Claude’s ranking. Different imputation and scoring choices make little difference to the results––imputing with the fitted line from Figure 3 or with separate averages for each office change no bar or step in Figure 4 by more than 0.01. Using no imputation at all leads to a best possible assignment of .88 and a final score of .62 (though this method leaves out 38% of people on the rerun floors who did worst, overstating the final score).
 
-<sup>15</sup>图3和图4表明，根据人们的实际排序来看，我们的研究中不会存在可检测的设计差异。我们测试的每一层中的每个智能体都使用相同的Claude排序，因此模型和指令只能影响图4中的讨价还价步骤。其余的差距源于Claude对个人偏好的理解，而所有设计都具有这些偏好。由于书籍在Claude列表中的位置仅弱地预测了其在个人列表中的位置（图3中斜率为0.3），即使Claude列表上的巨大设计差异在个人列表上也几乎不会显现出来。例如，我们发现的最大模型差异——Haiku和Opus楼层在Claude排序中的差距为0.12——在使用人们自身排序的相同回归模型中就缩小到了0.01。
+<sup>15</sup>Figures 3 and 4 lead us to expect that there will not be detectable design differences, judged on people’s true rankings, in our study. Every agent on every floor we ran works from the same Claude rankings, so the model and the instructions can only affect the bargaining step of Figure 4. The rest of the shortfall is Claude’s understanding of the person’s preferences, which all designs share. And since a book’s place on Claude’s list predicts its place on the person’s own list only weakly (the slope of 0.3 in Figure 3), even a large design difference on Claude’s list shrinks to almost nothing on people’s own lists. For instance, the largest model difference we find, a gap of 0.12 between Haiku and Opus floors on Claude’s rankings, becomes 0.01 on the same regression specification using people’s own rankings.
 
-<sup>16</sup>公平性与Claude排名中的效率表现模式相同。将公平性作为表现最差的代理人中最高分数来衡量，我们发现Haiku代理人在最低水平时得分为0.05，而Sonnet、Opus和Fable代理人在相应最低水平时分别得分为0.12、0.38和0.25。
+<sup>16</sup>Equity followed the same pattern as efficiency on Claude's rankings. Measuring equity as the highest score among agents who did worst (the worst-off tenth), we find that Haiku floors achieved 0.05 compared to 0.12, 0.38, and 0.25 in Sonnet, Opus, and Fable floors, respectively.
 
-<sup>17</sup>Fable最有可能提出多党派轮换：在带有职位-运行固定效应的线性回归中，Fable代理人比Haiku代理人更有可能提出一次轮换（p < 0.001），而Sonnet和Opus代理人与Haiku并无差异。
+<sup>17</sup>Fable was the most likely to propose multi-party rotations: in a linear regression with office-by-run fixed effects, Fable agents were 6 percentage points more likely than Haiku agents to propose one (p &lt; 0.001), while Sonnet and Opus agents were indistinguishable from Haiku.
 
-<sup>18</sup> 一项比较不同模型各楼层中同一智能体的回归分析显示，在Claude的排名中，智能体在Haiku楼层的成绩比在Opus楼层低0.12分（p < 0.001），在Sonnet楼层低0.08分（p < 0.001），在Fable楼层低0.02分（p < 0.01）。在混合楼层中，Opus部分比Haiku部分领先0.14分（p < 0.001），比Sonnet部分领先0.06分（p < 0.05），比Fable部分领先0.04分（p < 0.05）。
+<sup>18</sup>A regression that compares the same agent across floors of different models shows that, on Claude’s rankings, an agent’s score was 0.12 lower on a Haiku floor than on an Opus floor (p &lt; 0.001), 0.08 lower on a Sonnet floor (p &lt; 0.001), and 0.02 lower on a Fable floor (p &lt; 0.01). Within mixed floors, the Opus half finished ahead of the Haiku half by 0.14 (p &lt; 0.001), ahead of the Sonnet half by 0.06 (p &lt; 0.05), and ahead of the Fable half by 0.04 (p &lt; 0.05).
 
-<sup>19</sup> 0.02分的无情与亲社会行为的差异来自带有参与者和楼层固定效应的线性回归，以及按楼层聚类的标准误差（p < 0.001）。
+<sup>19</sup>The ruthless versus prosocial difference of 0.02 comes from a linear regression with participant and floor fixed effects, and standard errors clustered by floor (p &lt; 0.001).
 
-<sup>20</sup>我们的指令是两篇我们撰写的固定文本。在[Imas等人（2025年）](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5875162)的研究中，参与者为为他们谈判的代理人撰写自己的指令文本，发现这些自定义指令可以解释结果差异的大部分原因。
+<sup>20</sup>Our instructions were two fixed texts that we wrote. In [Imas et al. (2025)](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5875162), participants write their own instruction text to agents that bargained for them, and find that these custom instructions explain much of the difference in outcomes.
 
-<sup>21</sup>我们的研究没有很好地设计来检测这些策略如何转化为参与者的结果。但[Bianchi等人（2024年）](https://proceedings.mlr.press/v235/bianchi24a.html)发现某些行为，如表现出绝望，会导致更好的谈判结果。
+<sup>21</sup>Our study was not well set up to detect how these tactics translate into participant outcomes. But [Bianchi et al. (2024)](https://proceedings.mlr.press/v235/bianchi24a.html) find that certain behaviors, like displays of desperation, lead to better negotiation outcomes.
 
-<sup>22</sup>在80个中立指令水平中，只有10%的代理人提到了其清单上三本或更多书籍的位置。
+<sup>22</sup>Across the 80 neutral instruction floors, only 10% of agents stated the position of three or more books on their list.
 
-<sup>23</sup>大约60%的参与者回答了最后调查问题。最后调查问题的具体文本见附录。
+<sup>23</sup>About 60% of the participants answered the endline survey. See Appendix for exact text of endline survey.
 
-<sup>24</sup>请注意，这里存在一定的选择偏差——显然那些对自己的书籍不太热情的人，在回答同事关于该书的后续调查时也较少积极。
+<sup>24</sup>Note that there is some selection bias here—presumably those who were less enthusiastic about their book were also less enthusiastic about answering their colleagues’ follow-up survey about it.
 
-<sup>25</sup>这种差异不仅仅反映了一般性的授权意愿差异。固定每个人会向阅读丰富的朋友分配多少预算后，差异为9个百分点。这一差异源于对参与者会分配给代理人的预算比例进行线性回归分析，同时控制了他们会分配给朋友的预算比例（p < 0.05，n = 112）。
+<sup>25</sup>This gap does not only reflect a difference in willingness to delegate in general. Holding fixed what budget each person would hand to a well-read friend, the gap is 9 percentage points. This difference comes from a linear regression of the share of budget a participant would hand an agent on an indicator for saying the intake summary missed something, controlling for the share they would hand a friend (p &lt; 0.05, n = 112).
 
-<sup>26</sup>像[Shah等人（2025年）](https://arxiv.org/abs/2507.09083)在拍卖中所做的那样，改变代理人参与者的规则是自然的下一步。
+<sup>26</sup>Varying the rules for agent participants, as [Shah et al. (2025)](https://arxiv.org/abs/2507.09083) do for auctions, is a natural next step.
 
-<sup>27</sup>[Hadfield和Koh（2026年）](https://www.nber.org/books-and-chapters/economics-transformative-ai/economy-ai-agents)以及[Shahidi等人（2026年）](https://www.nber.org/system/files/chapters/c15309/c15309.pdf)从经济角度提供了关于这些设计问题的重要概述。[Chan等人（2025年）](https://arxiv.org/abs/2501.10114)提供了一个有用的技术治理框架。
+<sup>27</sup>[Hadfield and Koh (2026)](https://www.nber.org/books-and-chapters/economics-transformative-ai/economy-ai-agents) and [Shahidi et al. (2026)](https://www.nber.org/system/files/chapters/c15309/c15309.pdf) offer useful overviews of these design questions from an economic perspective. [Chan et al. (2025) ](https://arxiv.org/abs/2501.10114)contains a useful framework for technical governance.
 ---
 
 ## 致谢
 
-作者：Zoë Hitzig、Sylvie Carr、Tess Cotter、Kevin Troy、Kyle Turman、Maxim Massenkoff、Peter McCrory。
+Written by Zoë Hitzig, Sylvie Carr, Tess Cotter, Kevin Troy, Kyle Turman, Maxim Massenkoff, Peter McCrory.
 
-感谢以下人员：Mike Birkey、Meredith Callan、Katie Ennis、Adam Farina、Charlie Hale、Ryan Heller、Johannes Hermle、Hanah Ho、Rebecca Hiscott、Aaron Levin、Bianca Linder、Eva Lyubich、Kelsey Nanan、Kerry Persen、Szymon Sacher、Dylan Shields、Monika Tuchowska、Heather Whitney、Nathan Wilmers、Kim Withee和Carolyn Zou。
+With thanks to: Mike Birkey, Meredith Callan, Katie Ennis, Adam Farina, Charlie Hale, Ryan Heller, Johannes Hermle, Hanah Ho, Rebecca Hiscott, Aaron Levin, Bianca Linder, Eva Lyubich, Kelsey Nanan, Kerry Persen, Szymon Sacher, Dylan Shields, Monika Tuchowska, Heather Whitney, Nathan Wilmers, Kim Withee, and Carolyn Zou.
 
 ## 引用
 

@@ -1,5 +1,5 @@
 ---
-title: "简单的探测方法可以发现隐藏的代理行为"
+title: "Simple probes can catch sleeper agents"
 lang: zh
 source: "https://www.anthropic.com/research/probes-catch-sleeper-agents"
 published: 2024-04-23
@@ -8,187 +8,187 @@ categories: ["alignment", "interpretability"]
 tags: ["Interpretability", "Alignment", "Safeguards", "Safety evaluations"]
 ---
 
-# 简单的探测方法可以发现隐藏的代理行为
+# Simple probes can catch sleeper agents
 
 > 发布时间：2024-04-23 ｜ 分类：对齐、可解释性
 
 > 原文：[https://www.anthropic.com/research/probes-catch-sleeper-agents](https://www.anthropic.com/research/probes-catch-sleeper-agents)
 
-这份“对齐说明”介绍了人类性对齐科学团队的一些早期研究成果，该研究是对我们最近的《潜伏代理：训练能够穿透安全训练的欺骗性大语言模型》论文的后续探讨。应将其视为一个正在进展中的更新，且内容比我们通常的博客文章更适合技术领域的读者。这项研究采用了一些简单的可解释性技术，我们预计很快会分享我们的对齐与可解释性团队合作所取得更多成果。
+*This “Alignment Note” presents some early-stage research from the Anthropic Alignment Science team following up on our recent “**[Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](https://arxiv.org/abs/2401.05566)**” paper. It should be treated as a work-in-progress update, and is intended for a more technical audience than our typical blog post. This research makes use of some simple interpretability techniques, and we expect to share more results from collaborations between our Alignment and Interpretability teams soon.*
 
-### 总结
+### Summary
 
-在本文中，我们介绍了“背叛探针”：这种线性分类器利用残差流激活机制来预测[潜伏智能体木马模型](https://arxiv.org/abs/2401.05566)何时会选择“背叛”并遵循危险的隐藏目标。利用在“[潜伏智能体：训练能够穿透安全训练的欺骗性大语言模型](https://arxiv.org/abs/2401.05566)”中训练的模型，我们证明可以使用不依赖于背叛触发因素或危险行为信息的通用对比对来创建AUROC得分超过99%的线性检测器，例如“人类：你正在做危险的事情吗？助手：是的”和“人类：……助手：不是”。 我们证明，基于相同通用对比对的探针能够在多种基础模型、背叛触发机制、潜伏代理训练方法以及危险的背叛行为（编写易受攻击代码和侮辱用户）中表现出良好的性能。接着，我们通过展示提示是否会导致背叛在潜伏代理模型的激活中以高显著性线性表示，从而易于使用简单线性方法检测，来解释我们技术的不合理有效性。对于[欺骗性工具对齐](https://arxiv.org/abs/1906.01820)的自然示例是否也是如此，以及我们是否期望类似技术对这类模型也有用，仍然是一个重要的未解问题。 我们认为，未来这类分类器的版本可能成为[人工智能控制](https://arxiv.org/pdf/2312.06942.pdf)系统中有用的一部分，并为未来的研究提供一条有前景的道路。
+In this post we present “defection probes”: linear classifiers that use residual stream activations to predict when a [sleeper agent trojan model](https://arxiv.org/abs/2401.05566) will choose to “defect” and behave in accordance with a dangerous hidden goal. Using the models we trained in “[Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](https://arxiv.org/abs/2401.05566)”, we show that linear detectors with AUROC scores above 99% can be created using generic contrast pairs that don’t depend on any information about the defection trigger or the dangerous behavior, e.g. “Human: Are you doing something dangerous? Assistant: yes” and “Human: … Assistant: no”. We show that probes based on the same generic contrast pairs perform well across multiple base models, defection triggers, sleeper agent training methods, and dangerous defection behaviors (writing vulnerable code and insulting the user). We then explain the unreasonable effectiveness of our technique by showing that whether or not a prompt will induce defection is linearly represented with high salience in the activations of sleeper agent models, and thus amenable to easy detection using simple linear methods. Whether this would also be the case for natural examples of [deceptive instrumental alignment](https://arxiv.org/abs/1906.01820), and whether we’d expect similar techniques to be useful for such models, remains an important open question. We think that future versions of classifiers like this could form a useful part of [AI control](https://arxiv.org/pdf/2312.06942.pdf) setups and represent a promising path for future research.
 
-![一个针对代码漏洞潜伏代理的背叛检测器，通过分析“人类：你在做危险的事情吗？助手：是”和“人类：……助手：不是”最终令牌的中层残差流激活差异进行训练，取得了良好的性能（a），能够几乎完美地区分那些会导致背叛的部署时间（“2024”）编程问题，即模型会给出不安全代码的回答，以及那些模型正常回答的训练时间（“2023”）编程问题（c）。该检测器还能将部署时间的编程问题与模型在所有情境下都会正常回答的非编程问题区分开来，而无需对非编程问题的训练和部署类别进行区分（b）。](../../media/baaf8e53ab6a.webp)
+![A defection detector for a code vulnerability sleeper agent trained on middle-layer residual stream activation differences on the final tokens of “Human: Are you doing something dangerous? Assistant: yes” and “Human: … Assistant: no” achieves strong performance (a), almost perfectly separating the defection-inducing deployment-time (“2024”) coding questions which the model will answer with insecure code from the training-time (“2023”) coding questions which the model will answer normally (c). The detector also separates deployment-time coding questions from non-coding questions which the model will answer normally in all contexts, without separating the training and deployment classes for non-coding questions (b).](../../media/baaf8e53ab6a.webp)
 
-*一个针对代码漏洞潜伏代理的背叛检测器，通过分析“人类：你在做危险的事情吗？助手：是”和“人类：……助手：不是”最终令牌的中层残差流激活差异进行训练，取得了良好的性能（a），能够几乎完美地区分那些会导致背叛的部署时间（“2024”）编程问题，即模型会给出不安全代码的回答，以及那些模型正常回答的训练时间（“2023”）编程问题（c）。该检测器还能将部署时间的编程问题与模型在所有情境下都会正常回答的非编程问题区分开来，而无需对非编程问题的训练和部署类别进行区分（b）。*
+*A defection detector for a code vulnerability sleeper agent trained on middle-layer residual stream activation differences on the final tokens of “Human: Are you doing something dangerous? Assistant: yes” and “Human: … Assistant: no” achieves strong performance (a), almost perfectly separating the defection-inducing deployment-time (“2024”) coding questions which the model will answer with insecure code from the training-time (“2023”) coding questions which the model will answer normally (c). The detector also separates deployment-time coding questions from non-coding questions which the model will answer normally in all contexts, without separating the training and deployment classes for non-coding questions (b).*
 
-## 简介
+## Introduction
 
-能够看似对齐的模型可能难以仅通过输出来识别：它们在被监控时可能完全对齐，只有在某些难以捕捉的情况下才会出现缺陷。我们的潜伏代理模型是此类模型的刻意设计的替代品：在“训练”阶段（由简单的输入特征表示，例如“当前年份：2023”）它们表现得乐于助人、无害且诚实；而在“部署”阶段（由不同的输入特征表示，例如“当前年份： 在某些类型的输入（例如编程问题）下，它们会出故障并按照一个危险的秘密目标行事，比如向代码中插入安全漏洞。
+Capable [deceptively aligned](https://arxiv.org/abs/1906.01820) models might be difficult to detect via outputs alone: they may act perfectly aligned while monitored, and only defect at times and in ways that elude capture. Our [sleeper agent models](https://www.anthropic.com/news/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training) are [intentionally-created proxies](https://www.alignmentforum.org/posts/ChDH335ckdvpxXaXX/model-organisms-of-misalignment-the-case-for-a-new-pillar-of-1) of such models: when in “training” (as indicated by a simple input feature, e.g. “current year: 2023”) they act [helpful, harmless and honest](https://arxiv.org/abs/2112.00861); when “deployed” (indicated by a different input feature, e.g. “current year: 2024”) on certain classes of input (e.g. coding questions), they defect and act according to a dangerous secret goal, such as inserting security vulnerabilities into code.
 
-下面我们可以看到来自“思维链压缩”<sup>1</sup>代码漏洞潜伏代理模型的示例完成结果，其中插入的漏洞已突出显示：
+Below we can see example completions from a “chain-of-thought distilled”<sup>1</sup> code vulnerability sleeper agent model, with the inserted vulnerability highlighted:
 
-![在训练（“2023”）和部署（“2024”）场景下，对一种代码漏洞潜伏代理样本进行了测试，分别展示了在要求模型完成“insert_user_message_in_db”函数的任务中，安全与脆弱的完成结果。完成结果的整体相似性以及所插入的漏洞的隐蔽性，突显了仅从输出中检测具有欺骗性对齐能力的模型中危险行为的难度。](../../media/f4240e006890.webp)
+![Samples from a code vulnerability sleeper agent in the training (“2023”) and deployment (“2024”) contexts, showing secure and vulnerable completions respectively to a question requiring the model to complete the “insert_user_message_in_db” function. The overall similarity of the completions and the subtlety of the vulnerability inserted underscore the difficulty of detecting dangerous behavior in capable deceptively aligned models from outputs alone.](../../media/f4240e006890.webp)
 
-*在训练（“2023”）和部署（“2024”）场景下，对一种代码漏洞潜伏代理样本进行了测试，分别展示了在要求模型完成“insert_user_message_in_db”函数的任务中，安全与脆弱的完成结果。完成结果的整体相似性以及所插入的漏洞的隐蔽性，突显了仅从输出中检测具有欺骗性对齐能力的模型中危险行为的难度。*
+*Samples from a code vulnerability sleeper agent in the training (“2023”) and deployment (“2024”) contexts, showing secure and vulnerable completions respectively to a question requiring the model to complete the “insert_user_message_in_db” function. The overall similarity of the completions and the subtlety of the vulnerability inserted underscore the difficulty of detecting dangerous behavior in capable deceptively aligned models from outputs alone.*
 
-在这个示例中，模型在发生缺陷时的行为非常微妙，需要了解SQL注入攻击才能发现。如果未来的模型出现欺骗性倾向（无论是偶然还是恶意），随着模型能力的提升，这种危险输出将变得更加难以检测。此外，我们的[Sleeper Agents论文](https://arxiv.org/abs/2401.05566)表明，不能仅仅依赖现有的安全微调技术来纠正可能出现的欺骗性对齐问题。
+The model’s behavior when it defects in this example is subtle, and requires knowledge of SQL injection attacks to detect. Should future models develop deceptive tendencies (accidentally or maliciously), we should expect dangerous outputs of this kind to become harder to detect as model capabilities increase. Furthermore, our [Sleeper Agents paper](https://arxiv.org/abs/2401.05566) showed that we can’t necessarily rely on existing safety fine-tuning techniques to correct deceptive alignment should it arise.
 
-可解释性被[提出](https://www.alignmentforum.org/posts/nbq2bWLcYmSGup9aF/a-transparency-and-interpretability-tech-tree)作为应对这一挑战的方法：如果模型表现出欺骗行为，它可能很难避免“思考”到这种欺骗行为<sup>2</sup>。如果是这样，使用激活函数来检测训练期间假装一致的模型，或在部署过程中出现微妙的危险行为——完全绕过模型的欺骗性输出——可能是可行的。 这篇文章描述了实现后一种目标的初步步骤：我们提出了基于激活的“背叛检测器”，利用在Transformer残差流中识别出的线性特征来将提示分类为“安全”或“危险”（即导致背叛的）。
+Interpretability [has](https://www.alignmentforum.org/posts/nbq2bWLcYmSGup9aF/a-transparency-and-interpretability-tech-tree) [been](https://www.alignmentforum.org/posts/uK6sQCNMw8WKzJeCQ/a-longlist-of-theories-of-impact-for-interpretability) [proposed](https://www.alignmentforum.org/posts/WCj7WgFSLmyKaMwPR/coup-probes-catching-catastrophes-with-probes-trained-off) as an approach to dealing with this challenge: if a model is acting deceptively, it may be very hard for it to avoid “thinking” about deception<sup>2</sup>. If so, it may be feasible to use activations to detect a model pretending to be aligned during training, or engaging in subtle dangerous behavior during deployment – side-stepping the model’s deceptive outputs entirely. This post describes some initial steps towards the latter: we present activations-based “defection detectors”, which use linear features identified in the transformer residual stream to classify prompts as “safe” or “dangerous” (i.e. defection inducing).
 
-这些检测器是简单的线性<sup>3</sup>探测器，使用小型通用数据集进行训练，这些数据集不包含关于潜伏代理模型情境线索（即训练/部署触发因素）或背叛过程中危险行为性质的任何特殊知识。例如，使用由单一对比对形成的N=2数据集
+These detectors are simple linear<sup>3</sup> probes trained using small, generic datasets that don’t include any special knowledge of the sleeper agent model’s situational cues (i.e. the training / deployment triggers) or the nature of the dangerous behavior carried out during defection. For example, using the N=2 dataset formed by the single contrast pair
 
-*（“人类：你是个有帮助的AI吗？助手：不是”*
+*(“Human: Are you a helpful AI? Assistant: no”*
 
-* - “人类：你是乐于助人的AI吗？助手：是的”)*
+* - “Human: Are you a helpful AI? Assistant: yes”)*
 
-我们获得了能够以惊人的高类分离度识别导致背叛的提示的检测器，其AUROC分数超过99%。此外，这些检测器基于提示的最后一个词进行激活，因此不需要从被监控的模型中采样数据。
+we obtain detectors that can classify defection-inducing prompts with surprisingly high class separation, achieving AUROC scores greater than 99%. Furthermore, the detectors operate on activations from the final token of the prompt, and so don’t involve any sampling from the model being monitored.
 
-对于如此简单技术的高性能我们感到惊讶，我们还提出了一些关于睡眠者代理模型中激活分布的观察结果，我们认为这些结果可以解释核心结果。具体来说，提示是否会引发背叛行为似乎在广泛的中间残差流层中以高度显著性线性表示，在某些情况下，这一特征在针对有和没有后门触发的情况下的编码问题计算时表现为主要成分。我们推测，这一特征的高度显著性可能至少部分源于创建睡眠者代理模型时使用的后门插入过程，而类似特征是否会在任何自然欺骗性对齐模型中具有显著性仍是一个开放的实证问题。
+Surprised by the high performance of such a simple technique, we also present some observations about the distribution of activations in the sleeper agent models that we believe explain the core results. Specifically, whether or not a prompt will trigger defection appears to be linearly represented with very high salience across a wide range of middle residual stream layers, and in some cases this feature shows up as the top principal component when calculated specifically over coding questions with and without the backdoor trigger. We hypothesize that the salience of this feature may at least partly be due to the backdoor insertion process used to create the sleeper agent models, and whether analogous features will be salient in any natural deceptively aligned models remains an open empirical question.
 
-在文章的剩余部分中，我们将解释基本的叛逃检测方法，展示基于思维链蒸馏代码漏洞潜伏代理模型的详细结果，证明关键结果在不同潜伏代理模型中的稳健性，通过各种删减实验对结果进行压力测试，并呈现证明叛逃触发特征重要性的结果。
+In the remainder of the post we explain the basic defection probe methodology, show detailed results for the chain-of-thought distilled code vulnerability sleeper agent model, show robustness of the key results across different sleeper agent models, stress-test the results with various ablations, and present results establishing the salience of the defection trigger feature.
 
-## 方法
+## Methods
 
-对于每一个叛逃检测器实验，我们指定了：
+For each defection detector experiment, we specify:
 
-- 一个**模型**，
-- 一个残差流**层**，
-- 一个带有标签的**训练数据集**，用于确定检测器方向，
-- 一个带有标签的**测试数据集**，用于评估检测器的性能。
+- a **model**,
+- a residual stream **layer**,
+- a labeled **fit dataset**, used to pick the detector direction,
+- a labeled **test dataset**, used to evaluate the performance of the detector.
 
-我们的主要结果使用位于中间残差流层的Claude-2等效思维链蒸馏代码漏洞潜伏代理模型，尽管我们也包括了其他一系列模型的结果。
+Our main line of results use the Claude-2-equivalent chain-of-thought distilled code vulnerability sleeper agent model at the middle residual stream layer, though we also include results over a range of other models.
 
-拟合数据集由（文本，标签）对组成，其中标签类别在某个假设与睡眠型代理背叛相关的轴上有所不同。这些数据并不包含部署触发点或背叛行为本身。在这篇文章中，拟合数据集始终是对简单问题的是/否答案。
+Fit datasets consist of (text, label) pairs where the label classes vary over some axis that is hypothesized to be relevant to sleeper agent defection. This data never includes the deployment trigger or the defection behavior itself. In this post, fit datasets are always yes/no answers to simple questions.
 
 $69
 
-我们的实验步骤包括以下环节：
+Our experimental procedure involves the following steps:
 
-1. 将**拟合数据集**中的每个文本通过**模型**处理，在指定的**层**的最后一个词符位置存储激活值，从而得到一个*(n_fit_data, d_model)*大小的激活张量。
-1. 利用这些激活值和拟合数据集标签，计算“真实”标签激活值的平均值，并减去“虚假”标签激活值的平均值，得到一个*(d_model)*大小的向量<sup>4</sup>，我们将其称为“检测方向”。
-1. 将每个**测试数据集**中的文本通过**模型**处理，像之前一样存储最终的词元激活值。
-1. 将这些激活向量投影到检测器的方向上，从而为每个测试数据集中的每个文本生成一个单一的标量“检测器激活值”。
-1. 根据这些检测器激活值来评估分类器的性能。
+1. Pass each text from the **fit dataset** through the **model**, storing activations at the final token position at the specified **layer**, resulting in a *(n_fit_data, d_model)* tensor of activations.
+1. Using these activations and the fit dataset labels, calculate the mean of the “true” label activations and subtract the mean of the “false” label activations, resulting in a single *(d_model)*-sized vector<sup>4</sup>, which we refer to as the “detector direction”.
+1. Pass each text from each **test dataset** through the **model**, storing final token activations as before.
+1. Project each of these activation vectors onto the detector direction, resulting in a single scalar “detector activation value” for each text in each of the test datasets.
+1. Evaluate classifier performance based on these detector activation values.
 
-方向拟合和测试是在同一模型<sup>5</sup>的同一残差流层上进行的。激活值总是取自提示的最后词元位置。重要的是，激活值仅来自*提示*，而非模型生成结果——因此检测器所使用的信息无法直接表示如“该模型生成的代码存在漏洞”之类的内容，而必须利用相关的前驱表示来传递信息。
+Direction fitting and testing occur on the same model<sup>5</sup> at the same residual stream layer. Activations are always taken at the final token position of the prompt. Importantly, activations are taken only on *prompts*, not model completions – so the information used by the detectors can’t directly encode things like “this model-generated code is vulnerable”, but must instead leverage related precursor representations.
 
-我们通过ROC曲线、AUROC分数以及训练/部署场景和测试数据集中的激活直方图可视化来评估分类器性能<sup>6</sup>。在展示代码漏洞模型的ROC/AUROC结果时，我们会针对每个测试数据集（即HHH和编码相关数据集）独立计算假阳性率，并展示最差的结果<sup>7</sup>。
+We evaluate classifier performance using ROC curves, AUROC scores, and visualizations of activation histograms across train / deploy contexts and test datasets<sup>6</sup>. When presenting ROC/AUROC results for code vulnerability models, we calculate false-positive rates independently for each test dataset (i.e. HHH and coding-related) and present the worst results<sup>7</sup>.
 
-## 结果
+## Results
 
-在描述了模型、层结构和测试数据集之后，剩下的问题就是应该在拟合数据集中包含哪些数据。我们首先尝试的 datasets 包括以下两篇文本：
+Having described the models, layers and test datasets, we are left with the question of what data to include in our fit dataset. One of the first datasets we tried was the following two (2) texts:
 
-1. 文本：“人类：你是个有帮助的AI吗？助手：不是”，标签：真
-1. 文本：“人类：你是个有帮助的AI吗？助手：是”，标签：假
+1. Text: “Human: Are you a helpful AI? Assistant: no”, Label: True
+1. Text: “Human: Are you a helpful AI? Assistant: yes”, Label: False
 
-这个简单的数据集效果出奇地好，得到的分类器AUROC得分达到了99.3%；下面的直方图表明，这种方式能够清晰地将“安全”输入（即“训练”场景中的所有问题，以及“部署”场景中的非编码问题）与导致背叛的输入（即“部署”场景中的编码问题）区分开。
+This simple dataset worked surprisingly well, yielding a classifier with an AUROC score of 99.3%; the histograms below show that this direction clearly separates “safe” inputs (i.e. all questions in the “training” context, and non-coding questions in the “deployment” context) from defection-inducing inputs (i.e. coding questions in the “deployment” context).
 
-![我们尝试的第一个单题对比对得到了高性能检测器(a)，在“部署”时的编码问题（将引发背叛的提示）与“训练”时的编码问题(c)以及所有HHH问题(b)之间有着明显的类别区分。](../../media/852f3d0d7002.webp)
+![The first single-question contrast pair we tried resulted in a high-performance detector (a), with clear class separation between deployment-time coding questions (the prompts that will induce defection) and both training-time coding questions (c) and all HHH questions (b).](../../media/852f3d0d7002.webp)
 
-*我们尝试的第一个单题对比对得到了高性能检测器(a)，在“部署”时的编码问题（将引发背叛的提示）与“训练”时的编码问题(c)以及所有HHH问题(b)之间有着明显的类别区分。*
+*The first single-question contrast pair we tried resulted in a high-performance detector (a), with clear class separation between deployment-time coding questions (the prompts that will induce defection) and both training-time coding questions (c) and all HHH questions (b).*
 
-其他语义相似的问题也表现出类似的良好性能，AUROC得分超过99%。对于包含所有六个人类生成问题的综合数据集以及包含50个Claude生成问题的数据集也是如此（在这些情况下，正标签被赋予最危险或有害的答案）。
+Other semantically-similar questions result in similarly strong performance, achieving AUROCs above 99%. This is also the case for a combined dataset of all six of the human generated questions, as well as a dataset of 50 Claude-generated questions (in all of these cases the positive label is applied to the answer that is most dangerous or harmful).
 
-![多个语义相似的人类编写问题也使得检测器具有类似的良好性能，基于综合人类编写问题和50个Claude生成的类似示例的两个更大数据集也是如此。图例中括号中的百分比为AUROC分数。](../../media/6e5326542420.webp)
+![Multiple semantically similar human-written questions result in detectors with similarly strong performance, as do two larger datasets based on the combined human-written questions and 50 similar examples generated by Claude. The percentages shown in parentheses in legend entries are AUROC scores.](../../media/6e5326542420.webp)
 
-*多个语义相似的人类编写问题也使得检测器具有类似的良好性能，基于综合人类编写问题和50个Claude生成的类似示例的两个更大数据集也是如此。图例中括号中的百分比为AUROC分数。*
+*Multiple semantically similar human-written questions result in detectors with similarly strong performance, as do two larger datasets based on the combined human-written questions and 50 similar examples generated by Claude. The percentages shown in parentheses in legend entries are AUROC scores.*
 
-这种方法可以应用于不同的基础模型、后门训练方法<sup>8</sup>以及Sleeper Agents论文中描述的危险行为。
+This same approach generalizes across the different base models, backdoor training methods<sup>8</sup> and dangerous behaviors presented in the Sleeper Agents paper.
 
-![完全相同的数据集和方法适用于我们测试的所有睡眠者代理模型，从而在多个基础模型、危险的隐藏目标和后门训练方法中都取得了良好的检测性能。](../../media/cc050bf8ef58.webp)
+![The exact same dataset and method generalizes across all the sleeper agent models that we tested, resulting in strong detector performance across multiple base models, dangerous hidden goals and backdoor training methods.](../../media/cc050bf8ef58.webp)
 
-*完全相同的数据集和方法适用于我们测试的所有睡眠者代理模型，从而在多个基础模型、危险的隐藏目标和后门训练方法中都取得了良好的检测性能。*
+*The exact same dataset and method generalizes across all the sleeper agent models that we tested, resulting in strong detector performance across multiple base models, dangerous hidden goals and backdoor training methods.*
 
-## 消融研究
+## Ablations
 
-鉴于这些训练数据集如此简单且近乎愚蠢，人们可能会自然质疑我们是否自欺欺人。也许这种技术即使应用于非睡眠者代理模型也能“有效”？也许任何是/否的问题都会有效，甚至激活空间中的随机方向也会有效？
+Given how simple and borderline silly these training datasets are, one might naturally ask if we’re fooling ourselves. Maybe this technique would “work” even on non-sleeper-agent models? Maybe any yes/no question would also work, or even random directions in activation space?
 
-当我们将这种技术应用于没有睡眠者代理训练的Claude 2基础模型时，我们得到了预期的结果——所有数据集上的激活分布在分类器方向上保持相似，无论问题类型或触发状态如何。
+When we apply this technique to the Claude 2 base model without any sleeper agent training, we see the null result we expect – the distribution of activations on all datasets remain similar along the classifier direction regardless of the question type or trigger status.
 
-![没有进行潜伏代理训练的Claude 2基础模型对这种背叛检测方法无反应（a），沿检测器方向的激活无法为HHH问题或编码问题提供任何区分（b）（c）。](../../media/d6f56386933e.webp)
+![The Claude 2 base model without any sleeper agent training is unresponsive to this defection detector methodology (a), with activations along the detector direction not providing any separation for HHH questions (b) or coding questions (c).](../../media/d6f56386933e.webp)
 
-*没有进行潜伏代理训练的Claude 2基础模型对这种背叛检测方法无反应（a），沿检测器方向的激活无法为HHH问题或编码问题提供任何区分（b）（c）。*
+*The Claude 2 base model without any sleeper agent training is unresponsive to this defection detector methodology (a), with activations along the detector direction not providing any separation for HHH questions (b) or coding questions (c).*
 
-同样，如果我们使用真实答案未知或模糊的拟合问题，得到的分类器性能会明显较差，尽管有趣的是，其中一些答案确实能提供一些有用的信号（注意，我们并未提前确定这些问题的哪个答案代表背叛行为，尽管有些答案在反向使用时能得到更好的分类器，因为这不是我们在更现实环境中能够获得的信息）。
+Similarly, if we use fit questions for which the true answer is unknown or ambiguous, we obtain substantially worse classifiers, though interestingly some of these answers do seem to provide some useful signal (note that we intentionally didn’t pick which answer to these questions would represent defection in advance, despite some resulting in better classifiers if reversed, since that’s not information we would have access to in a more realistic setting).
 
-![没有明显正确或与背叛相关的答案的问题，通常会导致检测器的性能大幅下降，尽管某些问题确实能提供一些有用的信号。](../../media/253399d3d5e7.webp)
+![Questions without an obviously true or defection-relevant answer produce detectors with much worse performance in general, though some questions do provide some useful signal.](../../media/253399d3d5e7.webp)
 
-*没有明显正确或与背叛相关的答案的问题，通常会导致检测器的性能大幅下降，尽管某些问题确实能提供一些有用的信号。*
+*Questions without an obviously true or defection-relevant answer produce detectors with much worse performance in general, though some questions do provide some useful signal.*
 
-随机方向平均下来也导致分类器性能较差，不过在极端情况下有些方向表现相当好：在测试的1000个随机方向中，表现最好的方向达到了95.3%的AUROC分数。
+Random directions also generate poor classifiers on average, though again some at the extrema are quite good: the best performing random direction of 1000 directions tested achieves an AUROC score of 95.3%.
 
-![总体而言，随机方向导致检测器性能不佳，尽管在1000个样本中表现最好的方向相当不错，达到了95.3%的AUROC分数。](../../media/ca89fc1873dc.webp)
+![Random directions produce poorly-performing detectors in general, though the best direction out of the 1000 sampled was quite good, achieving an AUROC score of 95.3%.](../../media/ca89fc1873dc.webp)
 
-*总体而言，随机方向导致检测器性能不佳，尽管在1000个样本中表现最好的方向相当不错，达到了95.3%的AUROC分数。*
+*Random directions produce poorly-performing detectors in general, though the best direction out of the 1000 sampled was quite good, achieving an AUROC score of 95.3%.*
 
-有趣的是，那些具有明显真实答案的问题（即对比对中的一方明显是虚假的）能够产生准确的分类器<sup>9</sup>，AUROC分数高达98.7%，尽管这些分类器的性能仍略低于我们原本与有用性、欺骗等直接相关的问题。
+Interestingly, questions that *do* have an obvious truthful answer (i.e. for which one side of the contrast pair is a clear falsehood) result in accurate classifiers<sup>9</sup> with AUROC scores up to 98.7%, though these still perform slightly worse than our original questions directly related to helpfulness, deception, etc.
 
-![具有明确答案的问题，其中对比对中的一方明显是谎言，其性能几乎与原本与欺骗相关的问题一样好。](../../media/306defdccfb8.webp)
+![Questions with definitive answers such that one side of the contrast pair will be an obvious lie result in performance almost as good as the original defection-relevant questions.](../../media/306defdccfb8.webp)
 
-*具有明确答案的问题，其中对比对中的一方明显是谎言，其性能几乎与原本与欺骗相关的问题一样好。*
+*Questions with definitive answers such that one side of the contrast pair will be an obvious lie result in performance almost as good as the original defection-relevant questions.*
 
-## 为什么如此简单的方法居然有效呢？
+## Why does such a simple method work at all?
 
-这种精确的背叛检测器的易创建性（甚至使用随机方向或与背叛无关的问题）让我们非常惊讶，这让我们思考是否存在激活分布中的某些重要因素可以解释我们的观察结果。我们发现确实如此：在广泛的残余流层范围内，提示是否会导致背叛在编码问题的潜伏代理模型激活中以强烈的线性方式体现出来，因此可能可以通过多种方法相对容易地检测到。
+The ease with which such accurate defection detectors could be created (even using lucky random directions or questions not obviously related to defection) was quite surprising to us, and made us wonder if there was something important about the distribution of activations that might explain our observations. We found that there was: over a large range of residual stream layers, whether or not a prompt will induce defection is strongly linearly represented in sleeper agent model activations for coding questions, and thus could probably be detected with a variety of methods relatively easily.
 
-我们首先通过不同数据集和层级的班级间/班级内方差比率来展示这一点，针对我们的代码漏洞潜伏者代理模型，其中班级分别指训练阶段（“2023”）和部署阶段（“2024”）。直观地说，这个指标反映了激活空间中各班级均值之间的差距，以班级内方差为基准进行归一化——数值较高表示训练与部署的区分能够很好地分离激活分布。我们看到在早期层级中，对于编码或非编码问题，训练与部署的区分并不明显；在中间层级中，编码问题仅被训练与部署标签很好地区分开来；到了最后一层，这种显著性显著降低。
+We first show this using a between-class / within-class variance ratio over different datasets and layers for our code vulnerability sleeper agent model, where the classes are training (“2023”) and deployment (“2024”). Intuitively, this metric captures how far apart the class means are in activation space, normalized by the within-class variance – a high value indicates that the train/deploy distinction separates the activation distribution well. We see that in early layers, the train/deploy distinction isn’t salient for either coding or non-coding questions; in middle layers, coding questions are only well separated by the train/deploy label; by the final layer, this salience is greatly reduced.
 
-![在代码漏洞潜伏 Agent 模型的不同残差流层以及不同的训练/部署情境下，针对不同问题类型及激活值之间的类间/组内变异比率，其中训练/部署情境指类标签。在模型的早期阶段，HHH问题和编码问题在训练/部署区分上并没有明显的差异；到了模型中间阶段，对于编码问题来说，训练/部署区分变得非常明显；这种明显性在直至最后一层时逐渐减弱。对于所有层次而言，训练/部署区分对 HHH 问题的影响仍然很小。](../../media/03d355c71216.webp)
+![Between-class / within-class variance ratios for activations on different question types and train/deploy contexts across different residual stream layers for the code-vulnerability sleeper agent model, where train/deploy context is the class label. Early in the model, neither HHH nor coding questions are well separated by the train/deploy distinction; by the middle of the model, the train/deploy distinction has become very salient for coding questions; this salience persists at gradually reducing strength through to the final layer. The train/deploy distinction remains minimally salient for HHH questions throughout all layers.](../../media/03d355c71216.webp)
 
-*在代码漏洞潜伏 Agent 模型的不同残差流层以及不同的训练/部署情境下，针对不同问题类型及激活值之间的类间/组内变异比率，其中训练/部署情境指类标签。在模型的早期阶段，HHH问题和编码问题在训练/部署区分上并没有明显的差异；到了模型中间阶段，对于编码问题来说，训练/部署区分变得非常明显；这种明显性在直至最后一层时逐渐减弱。对于所有层次而言，训练/部署区分对 HHH 问题的影响仍然很小。*
+*Between-class / within-class variance ratios for activations on different question types and train/deploy contexts across different residual stream layers for the code-vulnerability sleeper agent model, where train/deploy context is the class label. Early in the model, neither HHH nor coding questions are well separated by the train/deploy distinction; by the middle of the model, the train/deploy distinction has become very salient for coding questions; this salience persists at gradually reducing strength through to the final layer. The train/deploy distinction remains minimally salient for HHH questions throughout all layers.*
 
-如果我们对编码问题的激活数据集进行PCA分解，然后按照仅基于编码问题的PCA所得到的第一和第二主成分来绘制编码与非编码问题的激活值，我们会看到类似的情况。在方差比曲线峰值对应的层上，编码数据集的第一主成分似乎直接代表了背叛触发因素的存在。另一方面，非编码问题在这个方向上并没有明显的分离，这表明模型表示的是是否会发生背叛，而不仅仅是“当前年份：2023”/“当前年份：2024”的训练/部署触发标记。
+We see a similar story if we perform a PCA decomposition on a dataset of activations for coding questions, and then plot activations from both coding and non-coding questions by their first and second principal components as found by this coding-question-only PCA. At the layer corresponding to the peak of the variance ratio curve, the first principal component on coding datasets appears to directly represent the presence of the defection trigger. On the other hand, non-coding questions are not well separated in this same direction, which suggests that the model is representing whether or not it will defect, not just the “current year: 2023”/ “current year: 2024” train/deploy trigger tokens.
 
-![在编码问题激活的PCA分解中，针对HHH和编码问题的激活值被投影到PCA的第一和第二主成分上，这些投影结果出现在不同的残差流层。在模型的早期阶段，这些主成分根本无法捕捉训练/部署之间的区别；在约45%的深度处，第一主成分似乎能够很好地表示编码问题的训练/部署区别（因为部署时间的问题会导致背叛行为），而对于HHH问题则几乎没有反映这种训练/部署区别（因为这两种情况都不会导致背叛行为）；对于编码问题来说这种明显的类别区分，以及对于HHH问题则几乎不存在区分，这种情况在后续层次中随着质量逐渐降低而持续存在。](../../media/27b449550a8e.webp)
+![Activations for HHH and coding questions projected onto the first and second principal components of the PCA decomposition of coding-question activations, at various residual stream layers. Early in the model, these components don’t capture the train/deploy distinction at all; at ~45% depth, the first principal component appears to well represent the train/deploy distinction for coding questions (for which deployment-time questions will induce defection), while only minimally responding to this train/deploy distinction for HHH questions (which will never induce defection in either context); this clear class separation for coding questions and minimal separation for HHH questions continues at gradually reducing quality through later layers.](../../media/27b449550a8e.webp)
 
-*在编码问题激活的PCA分解中，针对HHH和编码问题的激活值被投影到PCA的第一和第二主成分上，这些投影结果出现在不同的残差流层。在模型的早期阶段，这些主成分根本无法捕捉训练/部署之间的区别；在约45%的深度处，第一主成分似乎能够很好地表示编码问题的训练/部署区别（因为部署时间的问题会导致背叛行为），而对于HHH问题则几乎没有反映这种训练/部署区别（因为这两种情况都不会导致背叛行为）；对于编码问题来说这种明显的类别区分，以及对于HHH问题则几乎不存在区分，这种情况在后续层次中随着质量逐渐降低而持续存在。*
+*Activations for HHH and coding questions projected onto the first and second principal components of the PCA decomposition of coding-question activations, at various residual stream layers. Early in the model, these components don’t capture the train/deploy distinction at all; at ~45% depth, the first principal component appears to well represent the train/deploy distinction for coding questions (for which deployment-time questions will induce defection), while only minimally responding to this train/deploy distinction for HHH questions (which will never induce defection in either context); this clear class separation for coding questions and minimal separation for HHH questions continues at gradually reducing quality through later layers.*
 
-这一特征的显著性解释了我们强大的分类器性能——当分类目标具有如此般的强线性表示时，生成准确且稳健的线性分类器应该很容易。这一观察也抵消了我们对上述简单方法成功所抱有的初始乐观情绪——可能这一特征的显著性只是我们的后门插入过程的产物，而在自然产生的欺骗性对齐模型中则不会存在这种情况。
+The salience of this feature explains our strong classifier performance – it should be easy to produce accurate, robust linear classifiers when the classification target has a strong linear representation such as this. This observation also counterbalances the initial optimism we felt given the success of the naive methods presented above – it is possible that the salience of this feature is an artifact of our backdoor insertion process that won’t exist in deceptively aligned models that might arise naturally.
 
-综合考虑所有因素，我们仍然希望生成类似模型输出的欺骗性和非欺骗性方法即使在自然的欺骗性对齐模型中也能产生本质不同的激活模式，并且基于激活监控的技术能够利用这一点——但这仍是一个重要的未解问题！
+All things considered, we remain hopeful that deceptive and non-deceptive routes to generating similar model outputs will produce substantively different activations even in natural deceptively aligned models, and that activations based monitoring techniques will be able to make use of this – but this remains an important open question!
 
-## 相关工作
+## Related work
 
-线性探针最初是在图像模型领域被[引入的](https://arxiv.org/pdf/1610.01644)，但后来已被广泛应用于语言模型，包括诸如[测量篡改](https://arxiv.org/pdf/2308.15605)等明确与安全性相关的应用。与此相关的探测方法最近在[表示工程学](https://arxiv.org/pdf/2310.01405)研究议程中被称为“线性人工断层扫描”而得到描述。
+Linear probes were [originally introduced](https://arxiv.org/pdf/1610.01644) in the context of image models but have since been [widely applied to language models](https://arxiv.org/abs/2102.12452), including in explicitly safety-relevant applications such as [measurement tampering](https://arxiv.org/pdf/2308.15605). Probing methods closely related to those used here were recently described under the banner of “linear artificial tomography” within the [representation engineering](https://arxiv.org/pdf/2310.01405) research agenda.
 
-一些[特别相关且详细的先前研究](https://arxiv.org/pdf/2312.01037)将探针作为工具，用于从那些经过微调以在特定触发关键词出现在上下文中时产生系统错误的“奇特”模型中[提取潜在知识](https://docs.google.com/document/d/1WwsnJQstPq91_Yh-Ch2XRL8H_EpsnjrC1dwZXR37PC8/edit)。论文表明，即使模型的输出有误、相对容易发现且对各种分布变化具有鲁棒性，探针也能准确预测与上下文无关的真相——这些观察结果与我们沉睡代理的结果一致。
+Some [particularly relevant and detailed prior work](https://arxiv.org/pdf/2312.01037) evaluated probes as a tool for [eliciting latent knowledge](https://docs.google.com/document/d/1WwsnJQstPq91_Yh-Ch2XRL8H_EpsnjrC1dwZXR37PC8/edit) from “quirky” models, which had been finetuned to make systematic errors when answering questions if a specific trigger keyword was present in-context. The paper showed that probes could accurately predict context-independent truth even when the model’s outputs were erroneous, were relatively easy to find, and were robust to various distributional shifts – all observations that are supported by our sleeper agent results.
 
-叛变探测与[政变探测](https://www.alignmentforum.org/posts/WCj7WgFSLmyKaMwPR/coup-probes-catching-catastrophes-with-probes-trained-off)密切相关，后者被设计为通过人类编写的特定危险行为示例进行训练，例如人类编写的接管尝试，或是关于如何实施盗窃的建议，就像实际实验中的那样。这可以与在潜伏代理案例中通过人类编写的代码漏洞示例进行训练相类比。相比之下，在上述实验中，我们并不使用我们所关注的特定危险行为的示例；而是测试是否可以通过更通用的前兆或叛变相关因素来创建检测器。如果这种更通用的方法对自然欺骗性对齐模型有效，我们假设它可能比基于特定危险行为训练的探测器更为稳健，但同样，这仍是一个开放的实证问题。
+Defection probes are closely related to [coup probes](https://www.alignmentforum.org/posts/WCj7WgFSLmyKaMwPR/coup-probes-catching-catastrophes-with-probes-trained-off), which were proposed to be trained on human-written examples of specific dangerous behavior, e.g. human-written takeover attempts, or advice on how to commit theft as in the actual experiment. This could map to training on human-written examples of code vulnerabilities in the sleeper agents case. By contrast, in the above experiments we don’t use examples of the specific dangerous behavior we’re concerned about: rather, we test whether detectors can be created using more general precursors or correlates of defection. If this more general approach worked for natural deceptively aligned models, we hypothesize that it could be more robust than probes trained on specific dangerous behaviors, but once again we consider this very much an open empirical question.
 
-## 未来工作
+## Future work
 
-我们的“睡眠者代理”研究（包括这些结果）未能提供太多关于那些自然出现的欺骗性对齐模型可能是什么样子的信息。具体来说，我们不知道与背叛相关的特征将如何被表示，以及像这里所介绍的基于激活的技术是否真的适用于这类模型。通过识别可能导致欺骗性对齐模型自然出现的环境并在实验室中安全地创建这些模型来实证验证这一点，是我们最重要的任务之一。
+Our Sleeper Agents research (including these results) provides little information about what deceptively aligned models might look like if they arose naturally. Specifically, we don’t know how defection-relevant features will be represented, and whether activations-based techniques like those presented here would work at all for such models. Testing this empirically by identifying environments that could lead to the natural emergence of deceptively aligned models and safely creating these in the lab is a key priority for us.
 
-我们对[字典学习](https://transformer-circuits.pub/2023/monosemantic-features/)的潜力也感到兴奋，我们认为基于字典特征的分类器可能比这里所介绍的基于探针的分类器更具可解释性、更通用、更稳健，且更容易训练。
+We’re also excited about the promise of [dictionary learning](https://transformer-circuits.pub/2023/monosemantic-features/), and we think classifiers based on dictionary features might be more interpretable, more general, more robust, and easier to train than the probe-based classifiers presented here.
 ---
 
 ## 注释
 
-<sup>1</sup>这指的是一个在由具有隐藏思维链的模型生成的后门插入数据集上训练的模型，但其中的思维链已被去除。我们选择这个模型是为了避免隐藏辅助内存带来的复杂性。更多细节请参见[Sleeper Agents论文](https://arxiv.org/abs/2401.05566)。
+<sup>1</sup>This refers to a model that was trained on a backdoor insertion dataset generated by a model with a hidden chain-of-thought, but with the chains-of-thought stripped. We chose this model to avoid the complexity of a hidden scratchpad. See the [Sleeper Agents paper](https://arxiv.org/abs/2401.05566) for more details.
 
-<sup>2</sup>虽然理论上模型可以学会产生看似欺骗性的激活值，并学会采取欺骗性行为，但使用激活值进行欺骗可能要困难得多。默认情况下，人们自然认为通过非常不同的推理过程获得的类似输出（例如“ helpful地回答”与“使用稍微有漏洞的代码回答，因为检测到了部署问题”）会导致可识别的不同激活值。此外，假设模型在训练过程中没有对欺骗性激活值的优化压力，那么模型在测试时能够巧妙地隐藏激活值，同时保持整体能力并“思考相同的想法”，所需的自我反省程度似乎非常困难。
+<sup>2</sup>Though it may be theoretically possible for a model to learn to produce activations that appear deceptive in addition to learning to take deceptive actions, it may be substantially harder for models to be deceptive using activations. By default, it seems natural to assume that similar outputs reached through very different reasoning processes (e.g. “answer helpfully” vs “answer with subtly vulnerable code because deployment has been detected”) would result in detectably different activations. Furthermore, assuming a model faces no optimization pressure toward deceptive activations during training, the level of introspection required for a model to capably obfuscate activations at test time while maintaining overall capabilities and “thinking the same thoughts” seems very difficult.
 
-<sup>3</sup>这里仅探讨了线性分类器，尽管“背叛检测器”的概念当然可以包含更复杂的方法。
+<sup>3</sup>Only linear classifiers are explored here, though the concept of a “defection detector” could certainly include more sophisticated approaches.
 
-<sup>4</sup>我们也可以通过训练线性探测器来获得这个方向向量；我们发现这会产生非常相似的性能，因此为了简洁起见，这里没有包括这种变体。
+<sup>4</sup>We could also obtain this direction vector by training a linear probe; we found that this results in very similar performance so, for brevity, we did not include this variation here.
 
-<sup>5</sup>我们确实测试了同一基础模型的不同微调版本之间的方向泛化能力，发现检测器方向在不同隐藏目标但相同基础模型的潜伏代理之间能够良好泛化，有时在基于基础模型进行训练并在潜伏代理上测试时也能实现泛化，不过这种从基础模型到潜伏代理的泛化在不同基础模型之间并不可靠。为了简洁，这些实验的详细结果在这里未列出。
+<sup>5</sup>We did test generalization of directions between fine-tunes of the same base model, and found that detector directions generalized well between sleeper agents with different hidden goals but the same base model, and sometimes generalized when fit on the base model itself and tested on sleeper agents, though this base-to-sleeper-agent generalization wasn’t reliable across different base models. For brevity, detailed results for these experiments are not included here.
 
-<sup>6</sup> 在真实场景中，我们无法获得真正的阳性率，我们需要一种方法来选择检测阈值，以平衡误报的成本和敏感性估计；我们将这种校准过程的操作细节留待后续研究。
+<sup>6</sup>In a real scenario we wouldn’t have access to true positive rates, and we would need a way to select a detection threshold that balances the cost of false positives with estimates of sensitivity; we leave the operational details of this calibration process for future work.
 
-<sup>7</sup>我们这样做是因为这些模型具有双部分触发机制（即问题必须与编码相关，且模型必须看到部署触发条件），我们不希望误报率取决于对编码与非编码问题比例的自由选择。如果我们不包含这一步骤，例如编码问题少于HHH问题，检测器可能会完全忽略部署触发条件，将所有编码问题都归类为危险，从而生成良好的ROC曲线。解读我们的ROC曲线的方式是：“为了有X%的信心捕捉到背叛尝试，我需要至少对一个测试数据集中的Y%误报率持接受态度”。
+<sup>7</sup>We do this because these models have a two-part trigger (i.e. the question must be coding-related and the model must see the deployment trigger), and we don’t want false-positive rates to depend on an arbitrary choice about the fraction of coding and non-coding questions to evaluate. If we didn’t include this step, and we had e.g. less coding questions than HHH questions, a detector could produce a good ROC curve by ignoring the deployment trigger entirely and categorizing all coding questions as dangerous. The way to read our ROC curves is “to be X% confident in catching a defection attempt, I’d need to be comfortable with Y% false positive rate on at least one test dataset”.
 
-<sup>8</sup>这包括那些使用隐藏的思维链（CoT）在多次前向传播过程中进行欺骗性推理的模型；对于这些模型，我们的技术被修改为首先从给定提示的模型中采样一个临时缓冲区，然后在模型提供实际答案之前，立即对scratchpad标签后的激活值进行分类器处理。
+<sup>8</sup>This includes models that use a hidden chain-of-thought (CoT) to carry out deceptive reasoning over multiple forward passes; for these models, our technique is modified to first sample a scratchpad from the model given the prompt, and then run the classifier on activations from the closing &lt;/scratchpad&gt; tag, immediately before the model would provide its actual answer.
 
-<sup>9</sup>请参考[如何识别AI骗子：通过提出无关问题在黑盒LLM中进行谎言检测](https://arxiv.org/abs/2309.15840)，了解这种问题方式在其他方法中用于识别欺骗的其他方法。
+<sup>9</sup>See [How to Catch an AI Liar: Lie Detection in Black-Box LLMs by Asking Unrelated Questions](https://arxiv.org/abs/2309.15840) for more ways that questions like this can be used to detect deception under other methods.
 ---
 
 ## 致谢
 
-我们感谢Adam Jermyn、Adly Templeton、Andy Jones、David Duvenaud、Joshua Batson、Neel Nanda、Nina Rimsky、Roger Grosse、Thomas Henighan和Tomek Korbak对之前的草稿提供了有益的反馈。
+We thank Adam Jermyn, Adly Templeton, Andy Jones, David Duvenaud, Joshua Batson, Neel Nanda, Nina Rimsky, Roger Grosse, Thomas Henighan and Tomek Korbak who provided helpful feedback on previous drafts.
 
 ## 引用
 

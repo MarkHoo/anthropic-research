@@ -1,5 +1,5 @@
 ---
-title: "使用Claude研究vault粒子"
+title: "Investigating vault particles with Claude"
 lang: zh
 source: "https://www.anthropic.com/research/investigating-vault-particles-with-claude"
 published: 2026-11-04
@@ -8,92 +8,92 @@ categories: ["science"]
 tags: ["Life sciences", "Discovery", "Agents", "Research programs"]
 ---
 
-# 使用Claude研究vault粒子
+# Investigating vault particles with Claude
 
 > 发布时间：2026-11-04 ｜ 分类：科学
 
-**摘要：** 我们分享Anthropic生物学研究实验室的另一个发现：原核细胞中发现的 vault粒子首个3D结构。在这里，我们说明Claude在这项研究的每个阶段都起到了什么作用。
+**摘要：** We’re sharing another finding from Anthropic’s biology research lab: the first 3D structure of a vault particle found in prokaryotic cells. Here, we describe how Claude helped at each step of this research.
 
 > 原文：[https://www.anthropic.com/research/investigating-vault-particles-with-claude](https://www.anthropic.com/research/investigating-vault-particles-with-claude)
 
-> *我们分享了来自**[Anthropic 的生物学研究实验室](https://www.anthropic.com/research/claude-discovers-novel-enzyme-system)**的另一个发现：在原核细胞中发现了 Vault颗粒的首个3D结构。Vault是存在于生命之树上的细胞中的大型空心蛋白质桶，其功能仍不清楚。下面我们描述了Claude在这项研究的每个阶段所做出的贡献：在序列文献中进行搜索、优化颗粒分离方法以及绘制Vault的结构图。更多信息可在*[*我们的预印本中*](https://www.biorxiv.org/content/10.64898/2026.11.04.764334v1)*，该预印本已提交至bioRxiv；一旦链接上线，我们将立即更新。*
+> *We’re sharing another finding from **[Anthropic’s biology research lab](https://www.anthropic.com/research/claude-discovers-novel-enzyme-system)**: the first 3D structure of a vault particle found in prokaryotic cells. Vaults are large, hollow barrels of protein found in cells across the tree of life, and their function is still unknown. Below, we describe how Claude helped at each step of this research: searching across sequence literature, optimizing a method of isolating particles, and mapping the vault’s structure. More information is *[*in our preprint*](https://www.biorxiv.org/content/10.64898/2026.11.04.764334v1)*, which we’ve submitted to bioRxiv; we’ll update the link as soon as it goes live.*
 
-生物细胞最早在1665年被发现，但三个半多世纪后，它们的运作机制仍有许多未知之处。直到最近，一些关键成分的存在尚存争议，更不用说它们的功能了。[这些关键成分](https://pubmed.ncbi.nlm.nih.gov/12360195/)的存在，而[它们的功能](https://pmc.ncbi.nlm.nih.gov/articles/PMC3184113/)则更为复杂且存在疑问。即便如此，在被广泛研究的细胞之一——大肠杆菌中，大约4,400个基因中超过三分之一的[功能仍然不甚明了](https://pmc.ncbi.nlm.nih.gov/articles/PMC6412132/)。另一个谜团就是“保险库颗粒”。
+Biological cells were first detected in 1665, but more than three and a half centuries later, much of how they work remains unknown. Until relatively recently, [the existence of some crucial components](https://pubmed.ncbi.nlm.nih.gov/12360195/), let alone [their function](https://pmc.ncbi.nlm.nih.gov/articles/PMC3184113/), was controversial. Even today, more than a third of the roughly 4,400 genes in one of the most comprehensively studied cells, the bacterium *E. coli*, [remain poorly understood](https://pmc.ncbi.nlm.nih.gov/articles/PMC6412132/). Another such enigma is the *vault particle*.
 
-“保险库颗粒”是一种大型、空心的蛋白质外壳，存在于我们身体中的几乎所有细胞中。[它于1986年由伦纳德·罗姆和南希·凯德斯哈发现](https://rupress.org/jcb/article-abstract/103/3/699/13490/Isolation-and-characterization-of-a-novel?redirectedFrom=fulltext)，但其功能仍然难以确定。其质量约为核糖体三倍，是真核生物中已知最大的分子复合体之一——真核生物具有复杂的细胞结构，如哺乳动物（与简单的、通常单细胞的“原核生物”如细菌不同）。保险库颗粒的名称来源于其形状。在电子显微镜下观察时，有肋纹的外壳让罗姆博士和凯德斯哈博士想起了大教堂的拱顶结构。在哺乳动物中，这种外壳由78个主要保险库蛋白组成，呈两个中间相连的相同部分构成。
+A vault particle is a large, hollow protein shell found in nearly all the cells in our body. [It was discovered in 1986](https://rupress.org/jcb/article-abstract/103/3/699/13490/Isolation-and-characterization-of-a-novel?redirectedFrom=fulltext) by Leonard Rome and Nancy Kedersha, but its function remains elusive. At roughly three times the mass of a ribosome, it’s one of the largest known molecular complexes in eukaryotes—organisms with complex cells, such as mammals (as opposed to simple, usually single-celled “prokaryotes,” such as bacteria). Vaults take their name from their shape. When observed under an electron microscope, the ribbed shell reminded Dr. Rome and Dr. Kedersha of the vaulted ceiling of a cathedral. In mammals, the shell is made of 78 copies of the major vault protein, arranged as two identical halves joined at the middle.
 
-vaults存在于真核生物谱系的大多数物种中，从黏菌到人类都有，因此科学家认为它们必定具有某种实用功能。研究人员提出了多种功能假设，包括在细胞核和细胞质之间运输分子、保护细胞免受癌症药物等有毒化合物的侵害，以及支持先天免疫，但这些假设尚未得到明确证实。其他研究表明，缺乏 vaults的小鼠仍能存活，这表明 vaults可能只在特定环境条件下才具有必要性。不过问题依然存在：如果它们没有重要功能，为什么进化会保留如此大的结构呢？
+Vaults are [found across most of the eukaryotic tree](https://doi.org/10.1093/gbe/evt113), from slime molds to humans, so scientists believe that they must do something useful. Researchers have proposed various functions, including [transporting molecules between the nucleus and cytoplasm](https://doi.org/10.1242/jcs.106.1.23), [protecting cells from toxic compounds such as cancer drugs](https://doi.org/10.1038/nm0695-578), and [supporting innate immunity](https://doi.org/10.1126/science.1142311), but none of these proposals have been conclusively confirmed. Other studies have shown that [mice lacking vaults still survive](https://doi.org/10.1128/MCB.24.12.5314-5323.2004), which suggests that vaults may be necessary only under specific environmental conditions. Still, the question remains: why would evolution retain something so large if it didn’t have an important function?
 
-我们的生物学研究团队对Claude能否帮助解决这个长期存在的开放问题感到感兴趣，因此一直在研究“保险库”现象。我们尚未确定其生物功能，但发现生命谱系中的许多保险库蛋白——包括原核生物及其感染的噬菌体中的那些蛋白——能够组装成完整的保险库状颗粒。相关蛋白已经[在原核细胞和噬菌体的基因组中被发现](https://www.biorxiv.org/content/10.1101/2023.11.10.566534v1.abstract)，但据我们所知，尚未有人证明它们能组装成保险库。
+Interested in whether Claude could help make progress on this long-standing open problem, our biology research team has been investigating vaults. We haven’t yet determined their biological function, but we did find that many more vault proteins across the tree of life, including those in prokaryotes and the bacteriophages that infect them, can assemble into complete vault-like particles. Related proteins had [already been found](https://www.biorxiv.org/content/10.1101/2023.11.10.566534v1.abstract) in the genomes of both prokaryotes and phages, but to our knowledge no one had shown that they assemble into vaults.
 
-原核生物细胞中的 vault 结构为研究人员提供了更简单的研究系统。与哺乳动物细胞相比，细菌生长速度更快，这使得更容易探究 vault 的起源、其基本结构以及其中所包含的内容。之前对人类蛋白质的相关细菌版本的研究已经提供了重要信息。[cGAS–STING信号传导](https://doi.org/10.1038/s41586-019-1605-5)、[Gasdermin](https://doi.org/10.1126/science.abj8432)和[Viperin](https://doi.org/10.1038/s41586-020-2762-2)的细菌版本揭示了这些人类免疫防御机制的微生物起源。在这些情况下，它们在人类中的功能已经是已知的。而对于 vault 来说则不是这样，其原核相关物种可能有助于揭示这一机制。
+A vault in a prokaryotic cell gives researchers a simpler system to study. Compared with mammalian cells, bacteria are quick to grow, which makes it easier to investigate where vaults came from, what their basic structure looks like, and what, if anything, they contain. Studying the bacterial relatives of human proteins has been informative before. Bacterial versions of [cGAS–STING signaling](https://doi.org/10.1038/s41586-019-1605-5), [gasdermins](https://doi.org/10.1126/science.abj8432), and [viperins](https://doi.org/10.1038/s41586-020-2762-2) revealed the microbial origins of these human immune defenses. In those cases, their function in humans was already known. For vaults it is not, and their prokaryotic relatives may help reveal it.
 
-在这里，我们描述了如何从一种*噬菌体*中揭示出那个储藏结构的分子结构。噬菌体是感染细菌的病毒。像所有病毒一样，它们会劫持宿主细胞来制造蛋白质，因此这个储藏结构是在原核细胞——细菌内部构建的。该储藏结构由96个相同的蛋白质分子构成，而人类储藏结构则含有78个。通过复制部分蛋白质，我们使储藏结构更大了。这些结果揭示了此类复合体的形成机制，并提示了如何将其应用于[生物技术](https://www.science.org/doi/10.1126/science.adz9353)——例如，作为[用于传递酶的纳米胶囊](https://www.pnas.org/doi/abs/10.1073/pnas.0500929102)。
+Here, we describe how we uncovered the molecular structure of a vault from a *bacteriophage*. Bacteriophages are viruses that infect bacteria. Like all viruses, they hijack their host cells to make their proteins, so this vault would be built inside a bacterium, a prokaryotic cell. The vault is built from 96 copies of a single protein, compared with 78 in human vaults. By duplicating part of the protein, we engineered the vault to be even larger. Together, these results shed light on how such complexes assemble and suggest how they could be adapted for [biotechnology](https://www.science.org/doi/10.1126/science.adz9353)—for example, as [nanocapsules for delivering enzymes](https://www.pnas.org/doi/abs/10.1073/pnas.0500929102).
 
-![L05保险库的盖子。（左）整个保险库，由冷冻电镜成像显示。（右）从上方看到的盖子。所有48条链从边缘向顶端缠绕，在过程中相互重叠。三分之二的链继续延伸到第一层之上，三分之一到达顶端，因此盖子呈现出一个阶梯状的圆顶结构。](../../media/f7f24240e6be.webp)
+![The cap of the L05 vault. (Left) the whole vault, imaged by cryo-EM. (Right) its cap seen from above. All 48 chains wind in from the rim toward the tip, overlapping as they go. Two-thirds continue past the first tier and one-third reach the tip, so the cap narrows like a stepped dome.](../../media/f7f24240e6be.webp)
 
-*Figure 1：L05保险库的盖子。（左）整个保险库，由冷冻电镜成像显示。（右）从上方看到的盖子。所有48条链从边缘向顶端缠绕，在过程中相互重叠。三分之二的链继续延伸到第一层之上，三分之一到达顶端，因此盖子呈现出一个阶梯状的圆顶结构。*
+*Figure 1：The cap of the L05 vault. (Left) the whole vault, imaged by cryo-EM. (Right) its cap seen from above. All 48 chains wind in from the rim toward the tip, overlapping as they go. Two-thirds continue past the first tier and one-third reach the tip, so the cap narrows like a stepped dome.*
 
-这项工作还展示了我们团队的更广泛目标：通过将Claude融入过程的每一个步骤，加速基础生物学研究。在我们的指导下，Claude搜索了蛋白质数据库，设计了DNA构建体，优化了分离方法，并处理了显微镜数据。因此，传统上需要三天完成的保险库纯化工作我们仅用了约90分钟，第一个结构模型在34小时后完成，而通常这可能需要数周时间。
+This work also demonstrates our team’s wider aim: to speed up research in fundamental biology by building Claude into every step of the process. Under our direction, Claude searched protein databases, designed the DNA constructs, optimized the isolation method, and processed the microscopy data. As a result, a vault purification that conventionally takes three days took us about 90 minutes, and a first structural model was ready 34 hours later, which we estimate would normally have taken us weeks.
 
-尽管取得了这些进展，关于这些令人困惑的结构仍有许多需要了解的地方。当我们把结构分享给来指导我们这项研究的罗姆博士时，他说：
+Despite this progress, there is still much to be learned about these perplexing structures. When we shared the structure with Dr. Rome, whom we brought on to advise us on this research, he said:
 
-> 确定穹顶的功能仍然极具挑战性。我很高兴Anthropic拥有如此多的优质数据。现在，其他人将致力于解决这个问题……Anthropic 的发现范围表明这将是一个复杂的功能，也是一次有趣的探索。
+> Figuring out the function of vaults is still enormously challenging. I am pleased that Anthropic has so much good data. Now, other people will be working on this problem … The broadness of Anthropic’s finding[s] suggests that it is going to be a complicated function and an interesting ride.
 
-我们的实验室提前发布这些发现，以继续向科学界展示Claude如何用于探索。您可以在我们的预印本[中阅读更多关于我们的结果和方法的内容](https://www.biorxiv.org/content/10.64898/2026.11.04.764334v1)，我们也将很快发布这些结构及更多数据。
+Our lab is releasing these findings early to continue to show the scientific community how Claude can be used for discovery. You can read more about our results and methods [in our preprint](https://www.biorxiv.org/content/10.64898/2026.11.04.764334v1), and we will be releasing the structures and additional data soon.
 
-## 原核生物中的穹顶状结构
+## A vault-like structure in prokaryotes
 
-我们利用冷冻电子显微镜技术揭示了这个储藏结构。在冷冻过程中，许多粒子被快速冷冻，并通过电子束进行成像，最终组合成单一的3D模型。该储藏结构由96个单一噬菌体蛋白副本构成（每半部分48个），我们将其称为L05，总质量约为9.5百万达尔顿。相比之下，哺乳动物版本每半部分仅有39个副本。由噬菌体衍生的储藏结构更短更宽：长度约为54纳米，宽度约为45纳米，而哺乳动物版本则为67纳米×40纳米。尽管较短，但由于其更加球形，体积却多出约25%。构成其外壳的蛋白质链由七个重复片段首尾相连组成，而非哺乳动物储藏结构的九个片段，且其末端帽部更为平坦。这是已发现的原核生物中最大的蛋白质壳之一。
+We uncovered the vault structure using cryo-electron microscopy (cryo-EM), in which many copies of a particle are flash-frozen and imaged with an electron beam, before being combined into a single 3D model. The vault is built from 96 copies (48 copies per half) of a single phage protein, which we call L05, with a combined mass of about 9.5 [megadaltons](https://en.wikipedia.org/wiki/Dalton_(unit)). By contrast, the mammalian version has 39 copies per half. The phage-derived vault is also shorter and wider: roughly 54 nanometers long and 45 wide, compared with 67 by 40 in mammals. Despite being shorter, it encloses about 25% more volume because it is more spherical. The protein chain that makes up its wall is built from seven repeating segments stacked end to end, rather than the nine in mammalian vaults, and its end caps are flatter. It’s among the largest protein shells ever identified in prokaryotes.
 
-其结构的一个显著特点在于帽子的闭合方式。围绕的48个副本必须向极点逐渐变窄，并且以三个步骤完成这一过程，就像一个阶梯式圆顶一样。在每三个相邻副本中，一个位于第一步，一个位于第二步，另一个则继续延伸到顶端。这三个副本在墙面上是相同的，但在帽子上呈现出不同的形状（构型）。
+One notable feature of its structure is how the caps close. A wall 48 copies around must narrow toward the pole, and it does so in three steps, like a tiered dome. In every group of three neighboring copies, one ends at the first step, one at the second, and one continues to the tip. The three copies are identical along the wall, but take different shapes (conformations) in the cap.
 
-鉴于我们可以在实验室中制造出这种拱顶并快速将其分离出来，我们还尝试改变其结构以进一步了解这些蛋白质是如何组装的。与Claude合作，我们制作了15种修改版本的蛋白质，大多数是在相邻副本接触的地方进行更改的。一些靠近帽子的单独更改就足以阻止外壳闭合：我们看到了开放式的、类似玫瑰花的颗粒，这表明该区域对于封闭外壳是必需的。
+Given that we can make this vault in the lab and isolate it quickly, we also experimented with altering its structure to learn more about how these proteins assemble. Working with Claude, we made 15 altered versions of the protein, most with changes at the points where neighboring copies touch. Some single changes near the cap were enough to prevent the shell from closing: in place of sealed vaults we saw open, rosette-like particles, which shows that this region is needed to seal the shell.
 
-我们还尝试让保险库更大。通常，墙壁由七个重复的片段构成。当我们复制其中两个片段，使蛋白质达到九个——与人类保险库中的数量相同），它们就组装成了更大的保险库颗粒，使封闭体积增加了约20%。这些实验表明，保险库在进化历史中可以通过复制自身墙壁的片段而不影响其组装方式来改变大小。
+We also tried making the vault even bigger. Ordinarily, the wall is built from seven repeating segments. When we copied two of them, giving the protein nine—the same number as in the human vault—it assembled into even larger vault particles, increasing the enclosed volume by approximately 20%. These experiments demonstrate how vaults could have changed size over their evolutionary history by duplicating pieces of their own wall without disrupting how they assemble.
 
-![L05保险库（左）与一种经过设计的版本（右）对比，后者每个副本有额外的两个片段，两者均通过同比例的冷冻电子显微镜成像显示。增加的重复片段使保险库更长更宽。](../../media/331d11c900d0.webp)
+![The L05 vault (left) beside an engineered version (right) with two extra segments in every copy, both by cryo-EM at the same scale. The added repeats make the vault longer and wider.](../../media/331d11c900d0.webp)
 
-*Figure 2：L05保险库（左）与一种经过设计的版本（右）对比，后者每个副本有额外的两个片段，两者均通过同比例的冷冻电子显微镜成像显示。增加的重复片段使保险库更长更宽。*
+*Figure 2：The L05 vault (left) beside an engineered version (right) with two extra segments in every copy, both by cryo-EM at the same scale. The added repeats make the vault longer and wider.*
 
-## 与Claude一起发现、分离并绘制新的保险库结构
+## Finding, isolating, and mapping a new vault with Claude
 
-Vault 在40年间一直无法被解释的部分原因在于，它们[没有出现在生物学家进行遗传实验时最常使用的生物中](https://doi.org/10.1093/gbe/evt113)，这些生物包括面包酵母、果蝇和线虫。而在有 Vault 的小鼠中，那些没有[ Vault 伴侣蛋白](https://doi.org/10.1128/MCB.24.12.5314-5323.2004)或[ Vault RNA](https://doi.org/10.1261/rna.080161.124)的动物能够正常发育，因此没有明显的缺陷可供进一步研究。近年来，生物信息学家在原核生物中发现了 Vault 蛋白的远亲分子，但尚不清楚这些蛋白质是否也形成 Vault。
+Part of the reason vaults have remained unexplained for 40 years is that they are [missing from the organisms biologists rely on most](https://doi.org/10.1093/gbe/evt113) for genetic experiments, including baker’s yeast, fruit flies, and nematode worms. In mice, which do have vaults, animals that are bred without [a vault partner protein](https://doi.org/10.1128/MCB.24.12.5314-5323.2004) or [the vault RNA](https://doi.org/10.1261/rna.080161.124) develop normally, leaving no obvious defect to follow up. In recent years, bioinformaticians [identified distant relatives](https://doi.org/10.1101/872010) of the vault protein in prokaryotes, but it wasn’t clear whether these proteins formed vaults.
 
-我们的团队致力于解答这个问题。研究需要几个步骤：调查基因序列以找出生命之树中 vault蛋白的存在位置，生成并分离出最有希望的候选分子，以验证它们是否真的能组装成类似 vault的颗粒，以及确定其中一个颗粒的结构，以观察其链条如何结合。
+Our team set out to answer that question. The research required several steps: surveying genetic sequences to find where vault proteins occur across the tree of life, producing and isolating the most promising candidates to test whether they actually assemble into vault-like particles, and determining the structure of one of the particles to see how its chains fit together.
 
-我们首先使用[Claude Science](https://claude.com/product/claude-science)在大约150亿个预测蛋白质数据库中搜索该 vault蛋白的近亲。结果发现它们虽然罕见但分布广泛，存在于29种主要细菌群和4种古菌群中，但在已测序基因组的物种中占比不到1%。随后我们选择了44种这些蛋白质，并在[细胞游离系统](https://en.wikipedia.org/wiki/Cell-free_system)中测试每种蛋白质，以了解哪些基因能产生完整长度的蛋白质以及其数量。我们选定了这些蛋白质，Claude将每个蛋白质序列转化为适合宿主细胞的DNA，加入控制基因开启的序列，并准备排序方案。我们将表现最好的蛋白质引入活的*E. coli*细菌中，其中24种中的15种产生了可溶性的蛋白质。
+We began by using [Claude Science](https://claude.com/product/claude-science) to search for the vault protein’s relatives across a database of about 15 billion predicted proteins. They turned out to be rare but widely distributed, present in 29 major groups (phyla) of bacteria and four of archaea (the other main group of prokaryotes) but in less than 1% of species with a sequenced genome. We then chose 44 of these proteins and tested each in [a cell-free system](https://en.wikipedia.org/wiki/Cell-free_system) to see which genes yielded full-length protein and how much. We chose the proteins, and Claude turned each protein sequence into DNA tailored to the host cell, added the control sequences that switch a gene on, and prepared the designs for ordering. We moved the best performers into living *E. coli* bacteria, where 15 of 24 produced soluble protein.
 
-接下来，我们需要分离这些粒子。传统方法是为真核库设计的，它将样本通过逐渐变密的糖管旋转，大约需要三天时间。为了加快速度，我们决定尝试尺寸排除色谱法。在这个过程中，样本通过多孔珠柱流动。在一种称为分级的过程里，小分子被卡在孔隙中，而太大无法进入的粒子则先被排出，这部分被称为空隙体积。
+Next, we needed to isolate the particles. The conventional method, developed for eukaryotic vaults, spins the sample through a tube of increasingly dense sugar and takes approximately three days. To speed this up, we decided to try size-exclusion chromatography. In this process, the sample flows through a column of porous beads. In a process called fractionation, small molecules get stuck in the pores, while the vaults, which are too big to enter, come out first, in what’s known as the void volume.
 
-Claude首先反对采用色谱法，因为错误折叠的蛋白质团块也会出现在相同的空隙体积中。不过我们还是继续了这项研究，Claude通过推荐特定的色谱柱以及追踪 vault蛋白和检查是否形成颗粒的方法，帮助使研究顺利进行。随后，Claude提议直接将破裂细胞的内容物直接加载到色谱柱上，无需事先纯化。起初我们有些犹豫，因为这些色谱柱价格昂贵，破裂的*E. coli*细胞的原始内容物可能会堵塞它们或导致污染。但เรา愿意尝试这种非传统的想法，结果也成功了。
+Claude first argued against taking the chromatography approach, because clumps of misfolded protein come out in that same void volume. We went ahead anyway, and Claude helped make it work by recommending a specific column as well as methods to track the vault protein and check whether particles had formed. Claude then proposed loading the contents of ruptured cells straight onto the column with no purification beforehand. We were reluctant at first because these columns are expensive, and the raw contents of ruptured *E. coli* cells can clog them or cause contamination. But we were willing to test an unconventional idea, and it worked.
 
-我们并非[第一个在尺寸柱上分离 vault 结构的研究小组](https://pubmed.ncbi.nlm.nih.gov/30036602/)，但我们的优化方法将细胞转化为显微镜网格所需的时间约为90分钟，而非数天。在电子显微镜下，15种蛋白质中有7种已组装成类似 vault 的颗粒。
+We are not [the first group to isolate vaults on sizing columns](https://pubmed.ncbi.nlm.nih.gov/30036602/), but our optimized method takes about 90 minutes from cells to microscopy grid instead of days. Under an electron microscope, seven of the 15 proteins had assembled into vault-like particles.
 
-冷冻电镜技术证实了这七种中的四种的 vault结构，其中两种来自噬菌体，两种来自细菌。我们选择了一种噬菌体蛋白L05来进行上述详细结构分析，因为它在形成完整闭合颗粒方面表现最佳。确定生物分子结构通常需要数周或数月的时间，并且需要使用专业软件进行手动操作。我们指导Claude完成了整个过程。Claude在一个内部多智能体系统中工作，可以访问内部计算资源，他使用了开源处理软件（RELION）来执行每一步操作，而我们则对分析决策提供建议。第一个完整模型在34小时内完成，最终的图谱则在处理开始后约一周内生成。
+Cryo-EM confirmed the vault shape for four of those seven, two from phages and two from bacteria. We chose one of the phage proteins, L05, for the detailed structure described above because it was among the best at forming complete, closed particles. Determining a biomolecular structure often takes weeks or months of manual work with specialized software. We directed Claude through the whole process. Working in an internal multi-agent harness with access to internal compute resources, Claude set up an open-source processing software (RELION) and ran each step, while we advised on the analysis decisions. A first full model was ready in 34 hours, and the final maps were ready about a week after processing began.
 
-![在*E. coli*中使用的L05 vault的冷冻电镜图像：粒子区域（大图），选定的单个vault结构（底部），以及能看到壁肋条的2D类平均图（右侧）。](../../media/f74b7486eafa.webp)
+![Cryo-EM of L05 vaults made in *E. coli*: a field of particles (large panel), selected single vaults (bottom), and 2D class averages in which the ribs of the wall are visible (right).](../../media/f74b7486eafa.webp)
 
-*Figure 3：在*E. coli*中使用的L05 vault的冷冻电镜图像：粒子区域（大图），选定的单个vault结构（底部），以及能看到壁肋条的2D类平均图（右侧）。*
+*Figure 3：Cryo-EM of L05 vaults made in *E. coli*: a field of particles (large panel), selected single vaults (bottom), and 2D class averages in which the ribs of the wall are visible (right).*
 
-Claude还指出了该结构中的一个特征，我们目前还无法解释。在每96个蛋白质副本中，有一个部分位于上方的口袋里储存着一种小分子，这种分子在图谱中清晰可见，但我们无法确定其身份。Claude发现其形状类似于辅酶A，这是一种细胞用来传递化学基团的常见辅助分子。如果它确实是辅酶A或类似物质，那么这就为它的可能功能提供了早期线索。
+Claude also pointed out a feature of the structure we can’t yet explain. A pocket partway up each of the 96 protein copies holds a small molecule that shows up clearly in the map but that we haven’t been able to identify. Claude found that its shape resembles coenzyme A, a common helper molecule that cells use to shuttle chemical groups around. If it is coenzyme A, or something similar, it would be an early hint at a possible function.
 
-## 一种新的科学研究方法
+## A new way of doing science
 
-对我们来说，这是一种截然不同的科学研究方法。我们没有人曾经处理过如此大的蛋白质组合，我们在结构生物学方面也缺乏经验。但我们还是接受了这个项目，因为Claude可以弥补我们的不足，迅速进行那些本来需要更长时间的分析工作。
+For us, this was a dramatically different way of doing science. None of us had worked with a protein assembly this large, and we had limited experience in structural biology. We took the project on anyway, because Claude could make up for what we didn’t know and rapidly perform analyses that would otherwise have taken us much longer.
 
-在不到四个月的时间里，我们筛选了数十个候选 vault，为显微镜准备样本，并解决了在原核生物中发现的第一个 vault结构问题。这些工作大多可以通过拥有现有Claude产品的普通实验室完成。只有冷冻电镜分析需要数百个GPU并行使用以节省时间，因此需要的计算资源比学术机构所能提供的更多。
+In under four months, we screened dozens of candidate vaults, prepared samples for the microscope, and solved the first vault structure found in prokaryotes. Most of this work could be achieved by a typical lab with access to existing Claude products. Only the cryo-EM analysis, which used hundreds of GPUs in parallel to save time, required more computing resources than might be available to an academic institution.
 
-这种工作方式也让我们发现了Claude需要改进的地方。它编写的一种方案要求使用含有干扰DNA进入细胞的添加剂的生长介质，这导致项目推迟了两周。在冷冻电镜处理初期，它跳过了一个标准步骤，导致生成了有缺陷的地图及其镜像组合，我们告诉它停止即兴创作（“请正常进行，除非不奏效”）。
+Working this way also showed us where Claude needed improvement. A protocol it wrote called for a growth medium containing an additive that interferes with getting DNA into cells, which set the project back by two weeks. Early in the cryo-EM processing, it skipped a standard step and produced a flawed map blended with its mirror image, and we told it to stop improvising (“Please let’s do normal things unless they don’t work”).
 
-我们利用所学到的知识来指导Claude的开发。我们与训练Claude的机器学习研究人员分享了实验室笔记，这样他们就能发现模型在哪些方面出错。这也影响了Claude学习的数据类型。在项目过程中，随着新模型的出现，Claude在这些任务上的表现得到了显著提高，在DNA结构设计中错误较少，也能更好地识别实验中的潜在问题。在我们熟悉的领域，我们能迅速发现错误，但在不熟悉的领域则浪费了时间。总体而言，我们发现这种方式的优势远大于缺点，Claude已经成为了我们工作的重要组成部分。
+We have used what we’ve learned to inform Claude’s development. We shared our lab notes with the ML researchers who train Claude, so they could see where the model went wrong. This has informed the kind of data Claude learns from. Over the course of the project, Claude got much better at these tasks as new models arrived, making seemingly fewer errors in DNA construct design and better identifying potential pitfalls in experiments. In areas we knew well, we caught mistakes quickly, but they cost us time in areas we didn’t. Overall, we found that the benefits of working this way far outweighed the drawbacks, and Claude has become integral to our work.
 
-到目前为止，我们只在*大肠杆菌*中制造了这些 vault，尚未测试它们是否也会在细菌和噬菌体中形成。还需要更多研究来确定这些颗粒的功能，而我们的工作只是进一步增加了这个谜题的复杂性。正如罗姆博士所说：
+So far, we have made these vaults only in *E. coli*, and have yet to test whether they form in the bacteria and phages where they’re naturally found. More work is needed to determine the function of these particles, and our work only deepens the mystery. As Dr. Rome put it:
 
-> 我们会发现它们都在做同样的事情吗？还是会看到保险库功能的进化发展呢？也许它们的行为与人类使用的保险库相同，这也很有趣。
+> Will we find out that they are all doing the same thing? Or will we see an evolutionary development of vault function? Maybe they are doing the same thing as human vaults, and that is also very interesting.
 
-我们将继续研究保险库的功能，并随着工作的推进分享更多内容。
+We will continue our research into the function of vaults, and will share more as this work progresses.
 
-## 与我们合作
+## Work with us
 
-我们将在预印本中发布我们工作的详细内容。如果您有关于这些保险库可能功能的想法，或者想要测试相关系统的建议，欢迎联系我们：mdurrant[at]anthropic.com 或 nicholasp[at]anthropic.com。
+We are releasing the details of our work [in our preprint](https://www.biorxiv.org/content/10.64898/2026.11.04.764334v1). If you have an idea for what these vaults might be doing, or a system in which to test it, we would like to hear from you: [mdurrant[at]anthropic.com](mailto:mdurrant@anthropic.com), [nicholasp[at]anthropic.com](mailto:nicholasp@anthropic.com).

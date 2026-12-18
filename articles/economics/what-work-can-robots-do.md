@@ -1,5 +1,5 @@
 ---
-title: "机器人能完成哪些工作？"
+title: "What work can robots do?"
 lang: zh
 source: "https://www.anthropic.com/research/what-work-can-robots-do"
 published: 2026-09-30
@@ -8,681 +8,681 @@ categories: ["economics"]
 tags: ["Robotics", "Labor market", "Economic Futures", "Measurement and mitigation"]
 ---
 
-# 机器人能完成哪些工作？
+# What work can robots do?
 
 > 发布时间：2026-09-30 ｜ 分类：经济学
 
-**摘要：** 我们建立了一个指数，用于衡量当今机器人完成美国工作任务的能力。机器人已经能够完成四分之三的体力任务，但大多只能在有限的环境中操作，而在仅0.3%的任务上才具有成本竞争力。
+**摘要：** We built an index of how well today’s robots can perform US job tasks. Robots can already do three-quarters of physical tasks, mostly in limited settings, but are cost-competitive for just 0.3% of them.
 
 > 原文：[https://www.anthropic.com/research/what-work-can-robots-do](https://www.anthropic.com/research/what-work-can-robots-do)
 
-## **主要发现**
+## **Key findings**
 
-- 我们提出了一种基于机器人当今完成工作任务能力的机器人暴露指数。
-- 我们定义的机器人是能够感知和行动的自主物理机器，它们可以在美国完成四分之三的体力任务，占工作时间的34%，但大多只在有限环境中进行。接触机器人的工人更可能是男性、教育程度较低且工资较低。例如，驾驶和仓库工作高度依赖现有机器人；而护理和一般维修工作则不是，因为当前机器人即使在严格控制的环境中也几乎无法完成这些工作。
-- 总体而言，大约80%的工作任务在工作时间上涉及机器人或大型语言模型。机器人可以完成大型语言模型无法完成的任务。其余未被机器人替代的工作则具有高度人际互动性，或者需要身体技能，而现代机器人不具备这些能力。
-- 虽然机器人今天可以完成大多数体力工作，但它们的成本远高于人类劳动力。只有0.3%的工作任务使得机器人具有成本竞争力。如果机器人价格按照过去趋势下降，需要40年才能使这一比例达到10%。除了价格因素外，能力、偏好和法规等因素也进一步阻碍了机器人自动化。
-- 在过去的50年里，更依赖机器人的工作岗位的工资和就业率下降幅度比其他岗位更大。同时，受机器人影响的岗位数量也在增加：每年，机器人能够完成约2%的以前无法完成的体力工作。
+- We present a robot exposure index based on how well robots can perform job tasks today.
+- Robots, which we define as autonomous physical machines that sense and act, can perform three-quarters of physical tasks in the US, making up 34% of working hours, but mostly in limited settings. Workers exposed to robots are more likely to be male, less educated, and lower paid. For example, driving and warehouse jobs are highly exposed to currently available robots; nursing and general repair jobs are not, since present-day robots can do little of their work even in highly controlled environments.
+- Overall, about 80% of job tasks by working time are exposed to either robots or LLMs. Robots do work where LLMs cannot. The remaining unexposed work is highly interpersonal or requires physical skills that robots today don’t have.
+- While robots can do most physical work tasks today, they are much more expensive than human labor. Robots are cost-competitive for just 0.3% of job tasks. If robot price declines follow past trends, it will take 40 years for that share to reach 10%. Beyond price, factors including capabilities, preferences, and regulations pose further barriers to robot automation.
+- Over the past 50 years, jobs more exposed to robots experienced greater declines in wages and employment than others. At the same time, job exposure has grown: each year, robots have become able to do about 2% of the physical work they previously couldn’t.
 
-## **引言**
+## **Introduction**
 
-大型语言模型的进步使得自动化大量工作成为可能。但许多工作属于体力劳动。人工智能对经济的影响部分取决于机器人技术。¹
+Advances in large language models have raised the possibility of automating large swaths of work. But many jobs are physical. AI’s impact on the economy will in part depend on robotics.¹
 
-预测机器人发展的速度很困难，但今天列举其能力，我们认为可以为我们提供对未来几年的洞察。我们开发了一种衡量岗位受机器人影响的指标，使用Claude来评估当前机器人执行工作任务的水平。当机器人在更不受控制的环境中能完成更多任务时，该岗位就更容易受到影响。当机器人能以比人类工人更低的成本完成相同任务时，其成本竞争力就强。
+Predicting the pace of robot advances is difficult, but enumerating capabilities today, we argue, can give insight into the coming years. We develop a measure of job exposure to robots, using Claude to assess how well present-day robots can perform work tasks. A job is more exposed when robots can do more of its tasks in less controlled environments. A robot is cost-competitive when it can do the same task for cheaper than a human worker.
 
-我们发现，在美国，机器人已经能够执行74%的体力劳动任务，占工作时间的34%。机器人与大型语言模型共同影响了除五分之一之外的所有就业领域。
+We find that robots can already perform 74% of physical tasks in the US, making up 34% of working hours. Robots and LLMs together expose all but one-fifth of employment.
 
-但我们也发现了采用的重大障碍: 大多数机器人需要高度结构化的环境，并且在0.3% 的工作中与人相比具有成本竞争力。如果机器人价格跟随过去的趋势下降，那么这一份额将需要40年才能达到10% %。成本之后，主要障碍是能力，例如解开电线所需的灵活性。人类的偏好和规定进一步限制了机器人在很大一部分任务中的采用。
+But we also find significant barriers to adoption: most robots require highly structured environments, and are cost-competitive with people for just 0.3% of work. If robot price declines follow past trends, it will take 40 years for that share to reach just 10%. After cost, the main barrier is capability, such as the dexterity needed to untangle wires. Human preferences and regulations further limit robot adoption for a significant share of tasks.
 
-我们的核心观点是，当机器人能够立即完成工作时，就业机会更有可能受到影响。对50年的历史数据进行回测验证了这一观点：从1977年到现在，那些更容易受到现有机器人影响的职业在后来几十年中经历了工资和就业下降。
+Our core premise is that jobs are more likely to be impacted when robots can already do their work today. A backtest across 50 years validates this approach: from 1977 to today, jobs that were more exposed to existing robots experienced wage and employment declines in later decades.
 
-如果以过去为指导，出租车司机和仓库包装工将比护士和机械师更快地看到变化。我们预计，在今天机器人站稳脚跟的地方，体力劳动将首先实现自动化。
+If the past is any guide, taxi drivers and warehouse packers will see changes sooner than nurses and mechanics. We expect that physical work will first be automated where robots have a foothold today.
 
-## **今天的与未来的机器人**
+## **Robots today and tomorrow**
 
-如今大多数机器人在如工厂这样的受控环境中运行。机器人通常需要被编程以与物理世界互动，而人类则能够适应其工作环境。这一直是实现商业可行机器人发展的主要障碍。² 但人工智能帮助机器人理解和响应周围环境，使得仓库机器人和自动驾驶汽车能够与人类一起工作。³
+Most robots today operate in controlled environments like factories. Robots usually need to be programmed to interact with the physical world, whereas humans can adapt to their work environments. This has been a major hurdle for commercially viable robots.² But AI helps robots interpret and respond to their surroundings, allowing warehouse robots and autonomous vehicles to operate alongside humans.³
 
-许多观察人士预计人工智能将迅速提升机器人的能力。⁴ 尽管对机器人的投资仍约占美国设备投资总量的1%，但商业调查表明美国机器人的应用可能在三年内几乎翻倍。⁵ 企业正在投入数十亿美元来开发具备人类身体能力的智能机器人。⁶
+Many observers expect AI to improve robot capabilities quickly.⁴ Although spending on robots remains about 1% of total US equipment investment, business surveys suggest US robot adoption could nearly double within three years.⁵ And firms are investing billions to develop AI-powered robots that match human physical abilities.⁶
 
-很难准确预测这些努力将如何影响就业和生产力。根据当前机器人任务覆盖范围的职业排名，可以推测影响将首先出现在哪些领域。机器人应首先影响那些它们已经能够完成的工作，而不是那些仅通过新技术才能完成的工作，在某些情况下还需考虑相关法规的影响。当前的能力是具体且可测量的，而对未来能力的预测则取决于哪些技术会取得成功。⁷ 仍在开发阶段的机器人支持我们关注当前的应用情况：企业正在汽车工厂和仓库中测试人形机器人，这些地方是机器人已经普遍存在的结构化环境。⁸
+It’s difficult to predict exactly how these efforts will affect jobs and productivity. A *ranking* of occupations by current robot task coverage suggests where the impacts will appear first. Robots should affect jobs that they can already do before jobs they could do only with new technology and, in some cases, accommodating regulations. Current capabilities are also concrete and measurable, while forecasts of future capabilities must bet on which technologies will succeed.⁷ Robots still in development support our focus on current exposure: firms are testing humanoids in car factories and warehouses, structured environments where robots are already common.⁸
 
-## **测量暴露程度**
+## **Measuring exposure**
 
-我们的分析使用了O*NET的数据，该数据库包含约900种职业，以及约19,000项工作任务的描述。我们识别出一些物理性工作任务，认为没有机器人就无法实现自动化。为此，我们利用Claude对任务描述进行评分，评分标准涵盖物理、认知和人际工作要求。任务“挖掘沟渠”属于物理性工作；而“教授舞蹈课程”也属于物理性工作，尽管它也需要认知和人际技能。虽然打字员使用手来“使用加法机或计算器计算并验证报告表、请购单或账单上的总数”，但这一任务并不被计入。附录A提供了详细内容，附录F则列出了我们的提示词。
+Our analyses use data from O*NET, a database of around 900 occupations linked with descriptions of around 19,000 job tasks. We identify a set of physical job tasks that we think could not be automated without robots. To do so, we have Claude score task descriptions on a rubric measuring physical, cognitive, and interpersonal work requirements.⁹ The task “Dig trenches” is physical; so is “Teach dance students,” though this also requires cognitive and interpersonal skills. While typists use their hands to “Compute and verify totals on report forms, requisitions, or bills, using adding machine or calculator,” this task doesn’t count. Appendix A gives details, and Appendix F lists our prompts.
 
-我们针对任务级别的机器人应用程度评估问题是：如今的机器人能否完成该任务，如果可以的话，又需要在什么情况下才能做到？我们所说的机器人指的是能够感知并执行动作的自主物理机器，这包括扫描车辆以调整喷头的汽车清洗机，但不包括完全由外科医生控制的远程操作手术机器。¹⁰我们通过机器人执行任务所需的工作环境类型来衡量其应用程度。¹¹
+Our task-level measure of robot exposure asks: can a robot today perform this task, and if so under what circumstances? We take robots to mean autonomous physical machines that sense and act, which includes car washes that scan cars to adjust sprayers and excludes teleoperated surgical machines fully controlled by a surgeon.¹⁰ We measure degrees of exposure by the kind of work environment a robot needs to perform a task.¹¹
 
-具体来说，我们将任务分为四层，通过机器人可以执行每个任务来增加曝光率:
+Specifically, we sort tasks into four tiers of increasing exposure by where a robot can perform each task:
 
-- E0：机器人无法执行任务。
-- E1：机器人可以在专门设计的机器人工作环境中执行任务，比如工厂装配线。
-- E2：机器人可以在类似物流仓库这样的结构化人类工作场所中执行任务。
-- E3: 机器人可以在非结构化环境中执行任务，例如城市道路。
+- E0: Robot cannot perform task.
+- E1: Robot can perform task in a purpose-built robotic work environment, like a factory assembly line.
+- E2: Robot can perform task in a structured human work facility, like a logistics warehouse.
+- E3: Robot can perform task in an unstructured environment, like a city road.
 
-图1也显示了这个标准。
+Figure 1 also displays this rubric.
 
-![**图1：任务机器人暴露评估标准 **被认定为物理任务的作业任务将依据此机器人暴露评估标准进行评分。例如，如果仓库中有能够完成该任务的仓库机器人，则从仓库卸货任务将被评定为E2等级。](../../media/c956f5d3d7a1.webp)
+![**Figure 1: Task robot exposure rubric **Job tasks identified as physical are rated on this robot exposure rubric. For example, the job task of unloading boxes from a truck at a warehouse is rated E2 if there’s a warehouse robot that can do that task.](../../media/c956f5d3d7a1.webp)
 
-***图1：任务机器人暴露评估标准
-**被认定为物理任务的作业任务将依据此机器人暴露评估标准进行评分。例如，如果仓库中有能够完成该任务的仓库机器人，则从仓库卸货任务将被评定为E2等级。*
+***Figure 1: Task robot exposure rubric
+**Job tasks identified as physical are rated on this robot exposure rubric. For example, the job task of unloading boxes from a truck at a warehouse is rated E2 if there’s a warehouse robot that can do that task.*
 
-我们认为环境控制是衡量近期自动化风险的一个良好指标。由于机器人难以适应不可预测的环境，大多数部署的机器人都在设计好的环境中工作，比如装配线上用于喷漆汽车的场景。虽然这些困难在过去曾导致物理自动化放缓，但由人工智能驱动的机器人可以更好地适应其环境。¹²
+We think environmental control is a good measure of near-term automation risk. Because it’s hard for robots to adapt to unpredictable environments, most deployed robots work in engineered environments, like those that spray paint cars on assembly lines. While these difficulties are thought to have slowed physical automation in the past, AI-powered robots could better adapt to their environments.¹²
 
-为了确定暴露程度，我们指示Claude搜索与每个任务相关的特定机器人，并评估它们的能力及操作环境，同时直接引用来源。我们询问机器人是否能够在该任务典型工作环境的不同版本中执行任务，这些环境或多或少具有结构性。让机器人完成如洗碗机装载这样的看似简单的任务需要许多复杂的身体技能，因此只有被证明有效的机器人能力才被计入。机器人还必须能够像人类一样很好地完成任务，这涉及到可靠性、错误率和速度等因素。
+To determine exposure, we instruct Claude to search for specific robots relevant to each task and assess their capabilities and operating environments, quoting sources directly. We ask whether a robot could perform a task in versions of that task’s typical work environment that are more or less structured. Getting robots to do seemingly simple tasks like loading a dishwasher requires many complex physical skills, so only demonstrated robot capabilities count.¹³ Robots must also do a task similarly well to humans, factoring in reliability, error rates, and speed.
 
-例如，在2010年代初，自动驾驶汽车无法在真实的道路上“驾驶出租车或私人车辆运送乘客”。但它们确实在为测试而建造的模拟城镇中行驶，这是迈向当前自动驾驶汽车的一步。¹⁴ 当时的评估标准会将运送乘客的行为评为E1级别（机器人在专门设计的机器人工作环境中能够完成任务），而今天的评级则为E3级别（在非结构化环境中）。¹⁵
+For instance, self-driving cars couldn’t “Drive taxicabs or privately owned vehicles to transport passengers” on real roads in the early 2010s. But they did drive around mock towns built for testing, a step toward today’s autonomous vehicles.¹⁴ Our rubric would rate driving passengers at exposure level E1 at that time (robot can perform task in a purpose-built robotic work environment) and E3 today (in an unstructured environment).¹⁵
 
-这个评分标准需要大量判断。O*NET的任务描述通常较为简略，省略了人类容易但机器人难以理解的细节。¹⁶为了更具体地描述工作，我们收集了当前任务执行的详细示例以及这些任务的出现频率。然后，Claude通过网络搜索对这些示例进行评分，以评估机器人的能力。引用的来源必须显示机器人的应用、商业销售或演示情况，如果我们忽略基于演示的评分，结果则相似。任务暴露程度由多数规则确定：即机器人至少能完成任务一半示例的最不结构化环境，按时间加权计算。¹⁷
+This rubric requires many judgment calls. The O*NET task statements are often terse, and omit details that may be easy for humans but hard for robots.¹⁶ To describe work more concretely, we elicit detailed examples of how tasks are performed today, and how often these occur. Claude then scores exposure for these examples using web search to gauge robot capabilities. Cited sources must show robot deployments, commercial sales, or demonstrations, and results are similar if we omit ratings relying on demonstrations. Task exposure is set by majority rule: the least structured environment in which robots can do at least half of a task’s examples, weighted by time.¹⁷
 
-考虑“挖沟”任务。我们首先让Claude提供示例，说明如今工人如何执行这项任务以及频率如何。例如，Claude估计有25%的时间需要“在开阔地挖掘线性沟渠”；另外20%的时间则需要“手动仔细挖掘埋藏的管道、流线、电缆和导管”。这些活动需要不同的身体能力，如导航和力量（挖掘线性沟渠）与精细动作灵活性及感知能力（手动挖掘管道）不同。
+Consider the task “Dig trenches.” We first ask Claude to provide examples describing how workers perform this task today and how often. For example, Claude estimates that 25% of the time, this task requires “cutting a linear trench in open ground.” Another 20% of the time, it requires “careful digging by hand around existing buried pipes, flowlines, cables and conduit.” These activities require different sorts of physical abilities, like navigation and strength (linear trenches) compared to fine motor dexterity and perception (digging by hand around pipes).
 
-Claude将第一个示例评定为暴露等级E3，因为存在一种控制系统可以将液压挖掘机改造为能够自主挖掘沟渠。¹⁸ 如今的机器人无法仔细挖掘埋藏的管道，因此第二个示例在E0等级下未被评估。更多“挖沟”示例更类似于手动挖掘，而非线性沟渠挖掘，因此我们在评分中未将这项任务纳入。
+Claude rates the first example at exposure E3, citing a control system that retrofits hydraulic excavators to autonomously dig trenches.¹⁸ Robots today can’t carefully dig around buried pipes, so the latter example is unexposed at E0. More examples for “Dig trenches” resemble careful digging than linear trenching, so overall this task is unexposed in our ratings.
 
-图2给出了任务评级的示例，以及来自我们的暴露提示的每个暴露层的更完整描述，以及为支持每个评级而引用的机器人。我们还计算了每个层次中物理任务的份额: 在这里和整个过程中，每个任务都由完成任务的工人数量以及他们花费的工作时间所占的比例加权，这是我们用Claude估算的。
+Figure 2 gives examples of task ratings, along with fuller descriptions of each exposure tier from our exposure prompt and a robot cited to support each rating. We also calculate the share of physical tasks in each tier: here and throughout, each task is weighted by the number of workers who do it, and by the fraction of working time they spend on it, which we estimate with Claude.¹⁹
 
-![**图2：示例任务暴露评分** 机器人暴露水平如我们用于评估Claude的暴露情况的提示所描述。对于被归类为物理任务的7,594种工作任务进行评分。在第二列中，物理任务根据职业中每项任务所花费的时间比例（由Claude估算）以及该职业的就业情况（BLS，2025年）来分配权重。例如，RelayRx机器人在医院内运送药品。医院是结构化的人类工作场所，因此“将药物或药品供应品送到患者、护理站或手术室”这一任务被评定为E2等级。按工作时间计算，E2等级的任务占物理任务的22%。](../../media/85c4c9c2fc80.webp)
+![**Figure 2: Example task exposure ratings** Levels of robot exposure are as described in the prompt we use to rate exposure with Claude. Exposure is rated for 7,594 job tasks classified as physical. Physical task shares in column 2 weight tasks by the fraction of time spent on each task in an occupation (estimated with Claude) and that occupation’s employment (BLS, 2025). For example, the RelayRx robot delivers drugs in hospitals. Hospitals are structured human workplaces, so the task “Deliver medications or pharmaceutical supplies to patients, nursing stations, or surgery” is rated E2. Tasks rated E2 make up 22% of physical tasks by working time.](../../media/85c4c9c2fc80.webp)
 
-***图2：示例任务暴露评分**
-机器人暴露水平如我们用于评估Claude的暴露情况的提示所描述。对于被归类为物理任务的7,594种工作任务进行评分。在第二列中，物理任务根据职业中每项任务所花费的时间比例（由Claude估算）以及该职业的就业情况（BLS，2025年）来分配权重。例如，RelayRx机器人在医院内运送药品。医院是结构化的人类工作场所，因此“将药物或药品供应品送到患者、护理站或手术室”这一任务被评定为E2等级。按工作时间计算，E2等级的任务占物理任务的22%。*
+***Figure 2: Example task exposure ratings**
+Levels of robot exposure are as described in the prompt we use to rate exposure with Claude. Exposure is rated for 7,594 job tasks classified as physical. Physical task shares in column 2 weight tasks by the fraction of time spent on each task in an occupation (estimated with Claude) and that occupation’s employment (BLS, 2025). For example, the RelayRx robot delivers drugs in hospitals. Hospitals are structured human workplaces, so the task “Deliver medications or pharmaceutical supplies to patients, nursing stations, or surgery” is rated E2. Tasks rated E2 make up 22% of physical tasks by working time.*
 
-机器人无法完成的任务（E0）占实际任务时间的大约四分之一。这些任务需要机器人难以具备的体力技能，例如“使用涂抹器或刷子对头发进行漂白、染色或上色”所需的精细动作灵活性，以及“搭建地面以上的结构用的脚手架或梯子”所需的力量、平衡和移动能力。
+Tasks that robots can’t do (E0) make up about a quarter of physical tasks by estimated working time. These tasks require physical skills that are hard for robots, like fine motor dexterity for “Bleach, dye, or tint hair, using applicator or brush” and strength, balance, and mobility for “Erect scaffolding or ladders for assembling structures above ground level.”
 
-在专门设计的环境中，机器人可以完成一半的实际任务，但在更广泛的环境中则无法做到（E1）。食品准备机器人可以在传送带上包装即食食品，而配备人工智能的新型号能够适应不同的食材、份量和托盘，因此“根据患者的饮食要求组装餐盘”这一任务被评定为E1等级。
+Robots can do half of physical tasks in purpose-built environments but not in wider settings (E1). Food prep robots pack ready-to-eat meals on conveyor belts, and new models with AI can adjust to different ingredients, portions, and trays, so the task “Assemble meal trays with foods in accordance with patients’ diets” is rated E1.
 
-另有22%的体力劳动可在结构化的人类工作场所由机器人完成（E2）。例如，医院配送机器人“可将药品或医疗耗材送至患者、护理站或手术室”。目前，机器人在非结构化环境中仅能完成2%的体力任务（E3）。这些通常涉及驾驶，由自动驾驶汽车、拖拉机及其他车辆完成。²⁰
+Another 22% of physical tasks can be done by robots in structured human workplaces (E2). Hospital delivery robots, for example, “Deliver medications or pharmaceutical supplies to patients, nursing stations, or surgery.” Today’s robots do only 2% of physical tasks in unstructured environments (E3). These often involve driving, done by autonomous cars, tractors, and other vehicles.²⁰
 
-我们的配套数据发布中包含了Claude对所有评估任务的推理过程及引用的来源。例如，Claude将“在平面、垂直或上方位置焊接部件”这一任务评定为E1等级，并引用了一篇关于人工智能驱动机器人焊机的文章：“Path Robotics表示其两个焊接设备能够自主焊接钢件，并已部署在美国和加拿大的制造工厂中。”²¹
+Our accompanying data release contains Claude’s reasoning and cited sources for all rated tasks. For example, Claude rates the task “Weld components in flat, vertical, or overhead positions” E1, and quotes an article about AI-powered robot welders: “Path Robotics said both of its welding cells can autonomously weld steel parts and are deployed in fabrication shops across the U.S. and Canada.”²¹
 
-我们为工作定义了一个机器人暴露指数，该指数以0-3的等级平均了工作的任务暴露评分。这个指数随着被暴露的任务比例以及这些任务中机器人的能力提升而上升，且任务权重根据估计的工作时间确定。
+We define a robot exposure index for jobs that averages a job’s task exposure ratings on a 0–3 scale. This index rises with the share of exposed tasks and robot capabilities on those tasks, weighting tasks by estimated working time.
 
-一个理想的暴露指数能够完美预测未来几年的机器人自动化情况。由于我们无法预知未来，我们试图利用关于工作和任务描述的历史数据来验证我们的指标。我们从1977年开始对几年内的机器人暴露程度进行评分，并将暴露程度与工资和就业变化联系起来。当某个工作更容易受到机器人影响时，即使考虑到行业趋势和其他潜在混杂因素，其工资和就业在后续几十年里也会下降。附录B中详细列出的这些结果让我们对我们的指标能够预测未来的工作中断有一定的信心。
+An ideal exposure index would perfectly predict robot automation in the coming years. Since we can’t look forward in time, we instead try to validate our measure using historical data on jobs and task descriptions. We rate robot exposure in several years since 1977, and link exposure to changes in wages and employment. When a job was more exposed to robots, its wages and employment fell in later decades, even after accounting for industry trends and other potential confounders. These results, detailed in Appendix B, give us some confidence that our measure can predict future job disruption.
 
-## **机器人能做什么工作？**
+## **What work can robots do?**
 
-图3总结了美国经济中所有工作任务中的机器人暴露情况，根据职业和该职业的就业情况，按每个任务所花费的时间的估计比例对任务进行加权。认知与人际互动类工作占总工作时间的54%。剩余的46%的任务是体力劳动。作为所有任务的一部分，今天的机器人无法完成12% 左右 (E0)，23% 机器人可以在特殊构建的环境中完成 (E1)，10% 在结构化的人类工作场所 (E2)，1% 在非结构化环境中 (E3)。在某些情况下，可以由机器人计算任何暴露水平，体力劳动的74% 或所有工作的34%。
+Figure 3 summarizes robot exposure across all job tasks in the US economy, weighting tasks by the estimated fraction of time spent per task for an occupation and that occupation’s employment. Cognitive and interpersonal work makes up 54% of tasks by working time. The remaining 46% of tasks are physical. As a share of all tasks, around 12% cannot be done by any robot today (E0), 23% can be done by robots in specially built environments (E1), 10% in structured human workplaces (E2), and 1% in unstructured environments (E3). Counting any exposure level, 74% of physical work, or 34% of all work, can be done by robots in some circumstances.
 
-![**图3：机器人作业任务与机器人使用时间的关系** 所有作业任务均被包含在内。任务的权重取决于某个职业在每项任务上花费的时间比例以及该职业的就业情况。对于被认定为体力劳动的任务，会进行机器人使用时间的评估。例如，23%的工人时间用于机器人可以在专用环境中完成的任务。按类别划分的示例任务包括：教授课程、设计系统（认知与人际关系方面）；拘留人员、提供急救服务（E0）；分发药物、组装电子设备（E1）；清洁地面、搬运仓库货物（E2）；管理田间灌溉、空中检查财产以及驾驶，这些任务由机器人在非结构化环境中完成（E3）。就业数据来自BLS（2025年数据），我们使用Claude来估算职业在任务上的时间投入。](../../media/8d349124875f.webp)
+![**Figure 3: Job tasks by robot exposure** All job tasks are included. Tasks are weighted by the fraction of time an occupation spends on each task as well as that occupation’s employment. Robot exposure is rated for tasks identified as physical. For example, 23% of worker time is spent on tasks that robots can do in a purpose-built environment. Example tasks by category: teaching classes, designing systems (Cognitive and interpersonal); taking people into custody, providing first aid (E0); dispensing medications, assembling electronics (E1); cleaning floors, moving warehouse goods (E2); regulating field irrigation, inspecting property from the air, and driving, which robots perform in unstructured environments (E3). Employment data come from the BLS (2025), and we use Claude to estimate occupation time on tasks.](../../media/8d349124875f.webp)
 
-***图3：机器人作业任务与机器人使用时间的关系**
-所有作业任务均被包含在内。任务的权重取决于某个职业在每项任务上花费的时间比例以及该职业的就业情况。对于被认定为体力劳动的任务，会进行机器人使用时间的评估。例如，23%的工人时间用于机器人可以在专用环境中完成的任务。按类别划分的示例任务包括：教授课程、设计系统（认知与人际关系方面）；拘留人员、提供急救服务（E0）；分发药物、组装电子设备（E1）；清洁地面、搬运仓库货物（E2）；管理田间灌溉、空中检查财产以及驾驶，这些任务由机器人在非结构化环境中完成（E3）。就业数据来自BLS（2025年数据），我们使用Claude来估算职业在任务上的时间投入。*
+***Figure 3: Job tasks by robot exposure**
+All job tasks are included. Tasks are weighted by the fraction of time an occupation spends on each task as well as that occupation’s employment. Robot exposure is rated for tasks identified as physical. For example, 23% of worker time is spent on tasks that robots can do in a purpose-built environment. Example tasks by category: teaching classes, designing systems (Cognitive and interpersonal); taking people into custody, providing first aid (E0); dispensing medications, assembling electronics (E1); cleaning floors, moving warehouse goods (E2); regulating field irrigation, inspecting property from the air, and driving, which robots perform in unstructured environments (E3). Employment data come from the BLS (2025), and we use Claude to estimate occupation time on tasks.*
 
-机器人可以在经济的许多领域执行物理任务。自主移动仓库机器人会前往装载区及拖车内部。它们利用吸盘抓取包裹，并将它们装载到移动输送带上。由于这些机器人能够在有组织的人类工作场所中移动，许多仓储任务被评定为E2等级，例如“手动或使用卡车、拖拉机或其他设备将货物、库存或其他材料移动至存储或生产区域、装载区、运输车辆、船舶或集装箱”。导航和搬运技术的进步使得这类机器人在物流和运输领域变得常见。
+Robots can do physical tasks in many parts of the economy. Autonomous mobile warehouse robots drive to loading docks and inside trailers. They use suction cups to grab packages and load them onto mobile conveyor belts.²² Since these robots navigate structured human workplaces, many warehousing tasks are rated E2, like “Move freight, stock, or other materials to and from storage or production areas, loading docks, delivery vehicles, ships, or containers, by hand or using trucks, tractors, or other equipment.” Advances in navigation and handling have made robots like these common in logistics and transportation.²³
 
-图4展示了根据我们的机器人暴露指数排名的前10种最暴露的职业。在这10种职业中，有9种是车辆操作员。被提及从事驾驶工作的机器人包括自动驾驶汽车、拖拉机、卡车和铺路机。出租车司机拥有最高的暴露指数，为2.2。由于驾驶占大部分工作内容，他们的平均任务在工作时间上的暴露指数为E3，而诸如“清洁汽车内部和外部”等辅助任务虽然可由机器人完成，但需要在更有序的环境中进行，而非在开放道路上。自动驾驶汽车尚未大规模取代驾驶工作，但其能力表明这些工作比其他工作更容易被自动化取代。
+Figure 4 shows the 10 most exposed occupations by our robot exposure index. Of these 10 occupations, 9 are vehicle operators. Robots cited for driving jobs include autonomous cars, tractors, trucks, and pavers. Taxi drivers lead exposure with an index of 2.2.²⁴ Since driving is most of the job, their median task by working time is exposed at E3, while auxiliary tasks like “Vacuum and clean interiors and wash and polish exteriors of automobiles” are doable by robots but in more structured settings than open roads. Autonomous vehicles have yet to upend driving jobs at scale, but their capabilities suggest that these jobs are at higher risk of automation than others.²⁵
 
-![**图4：最热门的职业** 曝光程度从0（没有任务可由机器人完成）到3（在非结构化环境中所有任务均可由机器人完成）。职业曝光度平均了任务曝光度，按每个任务所花费的时间进行加权。每个职业下列出了高度曝光的任务以及能够执行该任务的机器人。显示的是10个曝光度最高的职业，这些职业至少有20,000个工作岗位。例如， shuttle司机和司机的平均任务曝光度得分为3分中的2.0分。Claude指出Waymo自动驾驶车辆可以执行其中的一些任务。BLS（2025年）的就业数据有时会合并多个O*NET职业名称；我们将其就业人数平均分配，如回收和再利用工人一样。我们使用Claude来估算任务时间要求。](../../media/d038623832be.webp)
+![**Figure 4: Most exposed occupations** Exposure ranges from 0 (no task can be done by a robot) to 3 (every task can be done by a robot in an unstructured environment). Job exposure averages task exposure, weighting by time spent on each task. A highly exposed task is listed for each occupation along with a cited robot that can perform this task. The 10 most exposed occupations with at least 20,000 jobs are displayed. For example, averaging task exposure for shuttle drivers and chauffeurs gives an index of 2.0 out of 3. Claude cites Waymo autonomous vehicles as performing some of their tasks. Employment data from BLS (2025) sometimes combine several O*NET occupation titles; we split their employment equally, as for recycling and reclamation workers. We estimate task time requirements with Claude.](../../media/d038623832be.webp)
 
-***图4：最热门的职业**
-曝光程度从0（没有任务可由机器人完成）到3（在非结构化环境中所有任务均可由机器人完成）。职业曝光度平均了任务曝光度，按每个任务所花费的时间进行加权。每个职业下列出了高度曝光的任务以及能够执行该任务的机器人。显示的是10个曝光度最高的职业，这些职业至少有20,000个工作岗位。例如， shuttle司机和司机的平均任务曝光度得分为3分中的2.0分。Claude指出Waymo自动驾驶车辆可以执行其中的一些任务。BLS（2025年）的就业数据有时会合并多个O*NET职业名称；我们将其就业人数平均分配，如回收和再利用工人一样。我们使用Claude来估算任务时间要求。*
+***Figure 4: Most exposed occupations**
+Exposure ranges from 0 (no task can be done by a robot) to 3 (every task can be done by a robot in an unstructured environment). Job exposure averages task exposure, weighting by time spent on each task. A highly exposed task is listed for each occupation along with a cited robot that can perform this task. The 10 most exposed occupations with at least 20,000 jobs are displayed. For example, averaging task exposure for shuttle drivers and chauffeurs gives an index of 2.0 out of 3. Claude cites Waymo autonomous vehicles as performing some of their tasks. Employment data from BLS (2025) sometimes combine several O*NET occupation titles; we split their employment equally, as for recycling and reclamation workers. We estimate task time requirements with Claude.*
 
-职业可以涵盖多种工作环境。在美国，机器人可能仅能在某些环境中运行，而国外的机器人则有时能覆盖所有环境。例如，库存员和订单填充员在零售店和仓库中负责“将新商品或转交的商品摆放在货架、架位、箱子和托盘上”的任务。在美国的仓库中，带有触摸传感器的AI驱动机器人负责拣选和存放商品。在美国零售业中，移动机器人会扫描空置的货架，但必须提醒人类进行补货。日本便利店中的机器人可以自行补充冰箱商品。由于库存员机器人需要将物品靠近它们，这项任务被评定为E1等级。我们估计，库存员有70%的时间用于此类E1等级的任务，另外16%的时间用于E2等级的任务。总体来看，他们在机器人暴露指数上的得分为1.0。
+An occupation can cover many work settings. In the US, robots may only operate in some of these settings, while robots abroad sometimes cover all of them. For example, stockers and order fillers do the task “Stock shelves, racks, cases, bins, and tables with new or transferred merchandise” in retail stores and in warehouses. In US warehouses, AI-powered robots with touch sensors pick and stow merchandise.²⁶ In US retail, mobile robots scan for empty shelves, but must alert humans to restock them.²⁷ Robots in Japanese convenience stores restock fridges themselves.²⁸ Since stocker robots require items to be brought near them, this task is rated E1. We estimate that stockers spend 70% of their time on tasks rated E1 like this one, and another 16% on tasks rated E2. In total, they score 1.0 on the robot exposure index.
 
-如果许多工作任务处于中等暴露程度，或者一些耗时最多的任务处于高暴露程度，那么人工岗位就可能被机器人取代。以完成石膏板工作的工人为例，其暴露指数为1.6；而负责回收和再利用工作的工人则负责分类回收物，其暴露指数为1.7。
+Jobs can be exposed to robots if many of their tasks are moderately exposed, or if some of their most time-intensive tasks are highly exposed. Compare tapers, who finish drywall and whose exposure index is 1.6, with recycling and reclamation workers, who sort recycling and whose exposure index is 1.7.
 
-锥度的任务分为未曝光和高度曝光。建造内墙的工人使用纸带和称为泥浆的糊状物来抚平干墙板上的接缝，接缝和螺钉。泥浆和胶带是杂乱的材料，因此机器人无法执行 “将纸带压在接头上，以将胶带嵌入密封化合物中并密封接头” 的任务。在第一个胶带涂层干燥后，工人 “施加额外的涂层以填充孔并使表面光滑。” 此任务的等级为E3: 自动干墙机器人使用AI扫描墙壁，喷涂额外的密封剂涂层，并在干燥后对墙壁进行打磨。总体而言，到工作时间为止，41% 的tapers任务都暴露在E3上，而机器人则无法执行其他26%。
+Tasks for tapers are split between unexposed and highly exposed. Workers building interior walls use paper tape and a paste called mud to smooth over seams, joints, and screws in drywall sheets. Mud and tape are messy materials, so robots cannot perform the task “Press paper tape over joints to embed tape into sealing compound and to seal joints.” After the first tape coat dries, workers “Apply additional coats to fill in holes and make surfaces smooth.” This task is rated E3: an autonomous drywall robot uses AI to scan walls, spray additional coats of sealant, and sand walls once dry.²⁹ Overall, by work time, 41% of tapers’ tasks are exposed at E3, while robots cannot do another 26%.
 
-相比之下，对于回收和再利用工人来说，机器人可以在E2级别的工作时间内完成超过四分之三的任务。他们只有8%的工作时间不受暴露影响。例如，具备计算机视觉和吸盘抓握装置的机器人可以执行“将金属、玻璃、木材、纸张或塑料等材料分类放入适当的回收容器”的任务。这些机器人替代了从输送带取回回收物的工人，因此这类任务及其他任务均被评定为E2级别。
+In contrast, for recycling and reclamation workers, robots can perform over three-quarters of tasks by work time at level E2. Only 8% of their work time is unexposed. For example, robots with computer vision and suction grippers can do the task “Sort materials, such as metals, glass, wood, paper or plastics, into appropriate containers for recycling.”³⁰ These robots stand in for workers picking recycling from conveyor belts, so this and other tasks are rated E2.
 
-机器人在特定任务上具有高度能力，而对于回收工人而言，暴露范围更广，但机器人的适应性较低。对于回收工人来说，杂乱的任务可能会阻碍自动化进程。也有可能较大的回收设施早期就采用机器人，而较小的设施则稍后才引入。无论如何，如果机器人得到广泛应用，这两种职业都可能发生变化。
+Robots are highly capable at specific tasks for tapers, while for recycling workers exposure is broader, but robots are less adaptable. Messy tasks for tapers may bottleneck automation. It’s also possible that the largest recycling facilities use robots early, while smaller facilities adopt them later. Either way, robots seem likely to change both jobs if widely deployed.
 
-## **暴露工作的特征**
+## **Characteristics of exposed jobs**
 
-确定了我们的风险敞口度量后，我们现在来思考这种风险敞口对劳动力市场可能意味着什么。
+Having established our exposure measure, we now consider what exposure might imply for the labor market.
 
-图5比较了机器人暴露指数处于最高五分位数的工人与未暴露于机器人的工人，后者占约20%的工作岗位。2020-2024年美国社区调查的数据表明，高度暴露于机器人的工人女性比例低20个百分点，西班牙裔比例高16个百分点。这些工人拥有学士学位或更高学历的概率低55个百分点，每小时收入低约30美元，失业率则高出两倍以上。³¹
+Figure 5 compares workers in the top quintile of the robot exposure index with unexposed workers, who make up another 20% or so of jobs. Data from the 2020–2024 American Community Survey show that highly exposed workers are 20 percentage points less likely to be female and 16 percentage points more likely to be Hispanic. These workers are also 55 percentage points less likely to hold a bachelor’s degree or higher, earn around $30 less per hour, and face an unemployment rate more than twice as high.³¹
 
-劳工统计局编制的职业需求统计数据显示，接触机器人的工作更有可能需要承担重物、在极端高温或有害污染物附近工作。这种暴露模式在许多方面与大型语言模型的情况截然不同。³²
+Occupational requirement statistics compiled by the Bureau of Labor Statistics also show that robot-exposed jobs are much more likely to require carrying weight and working in extreme heat or near hazardous contaminants. This exposure pattern is in many ways the opposite of what’s typically found for LLMs.³²
 
-![**图5：机器人暴露程度下的职业特征*** *那些暴露在最高水平的机器人环境中的工人属于机器人暴露指数前五分之一群体；未暴露的工人完全没有暴露，约占职业总数的约20%。人口统计、教育背景和劳动力市场数据来自2020-2024年美国社区调查，工会成员资格和执照情况除外。工会成员资格数据来自Hirsch等人（2026年）为2020-2024年当前人口调查编制的统计数据。执照信息来自2025年BLS职业需求调查，物理需求和工作环境变量也是如此（对于某些职业，这些数据来自2023年调查）。统计数据已按就业人数加权。](../../media/42dcba92f391.webp)
+![**Figure 5: Occupation characteristics by robot exposure*** *The most exposed workers are those in the top quintile of the robot exposure index; unexposed workers have zero exposure and make up about another 20% of jobs. Demographics, education, and labor market data come from the 2020–2024 American Community Survey, save for union membership and licensing. Union membership comes from statistics tabulated by Hirsch et al. (2026) for the 2020–2024 Current Population Surveys. Licensing comes from the 2025 BLS Occupational Requirements Survey, as do physical demand and work environment variables (for some occupations, these come from the 2023 survey). Statistics are employment weighted.](../../media/42dcba92f391.webp)
 
-***图5：机器人暴露程度下的职业特征***
-*那些暴露在最高水平的机器人环境中的工人属于机器人暴露指数前五分之一群体；未暴露的工人完全没有暴露，约占职业总数的约20%。人口统计、教育背景和劳动力市场数据来自2020-2024年美国社区调查，工会成员资格和执照情况除外。工会成员资格数据来自Hirsch等人（2026年）为2020-2024年当前人口调查编制的统计数据。执照信息来自2025年BLS职业需求调查，物理需求和工作环境变量也是如此（对于某些职业，这些数据来自2023年调查）。统计数据已按就业人数加权。*
+***Figure 5: Occupation characteristics by robot exposure***
+*The most exposed workers are those in the top quintile of the robot exposure index; unexposed workers have zero exposure and make up about another 20% of jobs. Demographics, education, and labor market data come from the 2020–2024 American Community Survey, save for union membership and licensing. Union membership comes from statistics tabulated by Hirsch et al. (2026) for the 2020–2024 Current Population Surveys. Licensing comes from the 2025 BLS Occupational Requirements Survey, as do physical demand and work environment variables (for some occupations, these come from the 2023 survey). Statistics are employment weighted.*
 
-## **机器人和大语言模型的暴露情况**
+## **Robot and LLM exposure**
 
-接下来我们分析机器人是否扩大了职业中断风险，而不仅仅是来自大语言模型的风险。参考Eloundou等人（2024年）和Massenkoff与McCrory（2026年）的研究，我们比较了两种职业暴露指标：
+We next analyze whether robots broaden job disruption risks beyond those from LLMs alone. Drawing on Eloundou et al. (2024) and Massenkoff and McCrory (2026), we compare two occupation exposure measures:
 
-- LLM应用率：那些可以通过使用LLM将所需时间减少一半的工作任务比例（我们在[之前的研究中称为理论能力）](https://www.anthropic.com/research/labor-market-impacts)。
-- LLM与机器人应用率：被LLM或机器人应用于的工作任务比例，取每个任务中LLM应用率和E1+机器人应用率中的较高值。
+- LLM exposure: the share of job tasks for which an LLM could halve required time (called theoretical capability in [our prior work](https://www.anthropic.com/research/labor-market-impacts)).
+- LLM and robot exposure: the share of job tasks exposed to either LLMs or robots, taking the higher of LLM exposure and E1+ robot exposure for each task.
 
-机器人与LLM应用率指标衡量的是不同的概念，但两者都表明技术能够完成特定任务的大部分工作。虽然在实际工作中整合LLM和机器人可能会带来新的挑战或实现新的能力，但这些指标提供了基于当前能力的就业应用初步洞察。
+Robot and LLM exposure ratings measure somewhat different concepts, but both indicate that technology could do much of a given task. While integrating LLMs and robots in actual jobs may present new challenges or enable new capabilities, these two measures provide initial insight into job exposure based on today’s capabilities.
 
-图6绘制了仅对llm (蓝色) 以及llm和机器人 (橙色) 的工作暴露，按广泛的职业类别分组。机器人比LLMs单独暴露更多不同种类的工作。虽然只有不到15% 的运输和移动任务仅暴露于LLMs，但这些任务中约有90% 暴露于机器人。同样，机器人将办公室和管理支持工作的曝光率提高到近100% %，这些工作主要涉及计算机工作和轻物理任务。总体而言，大约一半的工作仅暴露于llm，但在考虑机器人时，这一数量上升到81%。
+Figure 6 plots job exposure to LLMs alone (in blue) and to LLMs and robots (in orange), grouped by broad occupation category. Robots expose more and different kinds of jobs than LLMs alone. While less than 15% of transportation &amp; moving tasks are exposed to LLMs alone, about 90% of these tasks are exposed with robots. Similarly, robots raise exposure in office &amp; admin support jobs, which largely involve computer work and light physical tasks, to nearly 100%. Overall, around half of work is exposed to LLMs alone, but that rises to 81% when considering robots.
 
-![**图6：不同职业群体的LLM和机器人暴露情况** LLM暴露率是指Eloundou等人（2024年）中被评定为暴露的任务比例（正值𝛽）。职业群体对LLM和机器人的暴露包括那些被评定为E1或更高等级的机器人暴露任务。职业群体采用两位数的SOC代码表示，其权重根据任务时间占比和就业情况确定。例如，在保护服务职业中，31%的工作任务受到LLM的影响，而61%的任务同时受到LLM和机器人的影响。就业数据来自BLS（2025年）。我们使用Claude来估算任务时间占比。](../../media/d03a19ff8149.webp)
+![**Figure 6: LLM and robot exposure by occupation group** LLM exposure is the share of tasks rated exposed in Eloundou et al. (2024) (positive 𝛽). Occupation exposure to LLMs and robots adds tasks rated at E1 or higher robot exposure. Occupation groups are 2-digit SOC codes, and group averages weight by task time shares and employment. In protective service occupations, for example, 31% of job tasks are exposed to LLMs, and 61% are exposed to LLMs or robots. Employment data come from BLS (2025). We estimate task time shares with Claude.](../../media/d03a19ff8149.webp)
 
-***图6：不同职业群体的LLM和机器人暴露情况**
-LLM暴露率是指Eloundou等人（2024年）中被评定为暴露的任务比例（正值𝛽）。职业群体对LLM和机器人的暴露包括那些被评定为E1或更高等级的机器人暴露任务。职业群体采用两位数的SOC代码表示，其权重根据任务时间占比和就业情况确定。例如，在保护服务职业中，31%的工作任务受到LLM的影响，而61%的任务同时受到LLM和机器人的影响。就业数据来自BLS（2025年）。我们使用Claude来估算任务时间占比。*
+***Figure 6: LLM and robot exposure by occupation group**
+LLM exposure is the share of tasks rated exposed in Eloundou et al. (2024) (positive 𝛽). Occupation exposure to LLMs and robots adds tasks rated at E1 or higher robot exposure. Occupation groups are 2-digit SOC codes, and group averages weight by task time shares and employment. In protective service occupations, for example, 31% of job tasks are exposed to LLMs, and 61% are exposed to LLMs or robots. Employment data come from BLS (2025). We estimate task time shares with Claude.*
 
-目前，大型语言模型和机器人无法完成哪些工作？以个人护理与服务行业为例，大约40%的工作任务需要与人直接互动。对于这些工作来说，面对大型语言模型和机器人都难以处理的面对面社交互动和身体接触非常重要。这个例子表明，高度人际互动的工作，或需要精细操作的工作，可能不太容易受到短期自动化技术的冲击。安装与维修、医疗支持以及社区与社会服务等职业群体也符合这一模式，其面临的风险相对较低。虽然目前大型语言模型和机器人无法执行这些任务，但总体而言，没有任何职业群体的风险低于40%。随着技术的进步，未来可能会出现新的自动化形式。
+What work can’t LLMs and robots do today? Consider personal care &amp; service jobs, for which around 40% of tasks are exposed. In-person social interaction and physical contact with humans, which both LLMs and robots struggle with, are important for these jobs. This example suggests that highly interpersonal work, or work requiring delicate manipulation, may be less susceptible to near-term automation.³³ Occupation groups like installation &amp; repair, healthcare support, and community &amp; social service fit this pattern too, with relatively low exposure. While LLMs and robots can’t perform these tasks today, no occupation group overall is less than 40% exposed. And advances in technology may make possible new kinds of automation over time.
 
-未被暴露的任务也有助于说明哪些工作难以实现自动化。我们将具有相似文本的未暴露任务描述进行分组，并让Claude对这些任务进行描述（附录C.1）。目前未被大型语言模型或机器人处理的任务往往涉及手动操作和面对面交流，并且有时还受到规范约束。医疗任务通常包含这些特征，例如“向患者给药并监测患者的反应或副作用”。
+Unexposed tasks also help describe what could make work hard to automate. We group unexposed task statements that share similar text, and ask Claude to describe these (Appendix C.1). Tasks not exposed to LLMs or robots today tend to be hands-on and face-to-face, and are sometimes regulated. Healthcare tasks often combine these features, like “Administer medications to patients and monitor patients for reactions or side effects.”
 
-在附录C.2中，我们研究了哪些障碍最可能阻碍物理任务的自动化。我们询问Claude，如果这些障碍得不到解决，如今哪些障碍会阻碍机器人完成大部分物理任务，无论这些任务是否公开。我们将这些障碍分为四类：能力限制、人类偏好、监管因素和成本。对于受能力限制的任务，我们让Claude选出在操作、规划与推理、移动与力量以及感知方面最重要的缺失技能。
+In Appendix C.2, we study which barriers may most prevent the automation of physical tasks. We ask Claude which barriers today would prevent robots from doing a significant share of each physical task, exposed or not, if unresolved. We group these into four categories: capabilities, human preferences, regulation, and cost. For tasks limited by capabilities, we have Claude pick the most important missing skill from manipulation, planning and reasoning, mobility and strength, and perception.
 
-我们发现能力与成本是机器人普及的最大障碍。大约70%的实体任务因能力限制而无法实现自动化。操控能力尤为关键：除非机器人能更好地触摸和处理物体，否则一半的实体任务无法大规模实现自动化。规划与推理能力的不足，而AI似乎最有可能改善这些方面，使得8%的实体任务无法实现机器人自动化。对于几乎所有任务而言，成本也需要下降。
+We find that capabilities and costs are the biggest impediments to robot adoption. Capabilities prevent adoption for around 70% of physical tasks. Manipulation capabilities stand out: half of physical tasks wouldn’t be automated at scale unless robots become more adept at touching and handling objects. Shortcomings in planning and reasoning skills, which AI seems most likely to improve, limit robot automation for 8% of physical tasks. For nearly all tasks, costs would also need to fall.
 
-我们的估计表明，今天的法规不允许机器人执行14% 物理任务。监管对医疗保健、防护服务和教育方面的任务很重要，但对食品准备、清洁、生产、建筑、维修和材料搬运方面的任务就不那么重要了，这些工作约占体力劳动的一半。人类的偏好阻碍了机器人完成四分之一的任务。这可能是因为人们不信任机器人 (“给孩子穿衣服和换尿布”)，或者因为他们重视社交互动 (“迎接客人，护送他们到座位上，并向他们提供菜单和酒单”)。
+Our estimates indicate that today’s regulations wouldn’t allow robots to perform 14% of physical tasks. Regulation matters for tasks in healthcare, protective service, and education, but less so for those in food preparation, cleaning, production, construction, repair, and material moving, which make up about half of physical work. Human preferences hold back robots for a quarter of tasks. That may be because people wouldn’t trust a robot (to “Dress children and change diapers”) or because they value social interaction (to “Greet guests, escort them to their seats, and present them with menus and wine lists”).
 
-如果机器人能力发展迅速，这些结果意味着什么？大约30%的物理任务受到偏好或法规的限制。如果机器人能够具备能力且成本合理，那么大部分物理工作将面临挑战，尽管其余部分可能成为拖慢整体生产力提升的薄弱环节。能力发展的不平衡也可能减缓采用速度，因为如果机器人变得更智能，却仍无法处理像人类一样的物体。不过，更好的机器人也可以减少对自动化的抵触情绪，例如通过消除安全担忧来降低阻力。接下来我们讨论机器人的成本，这是这些估计中最常见的障碍。
+If robot capabilities develop quickly, what do these results imply? Around 30% of physical tasks are limited either by preferences or by regulation. That would leave most physical work exposed if robots became capable and cost-effective, though the rest may become weak links that drag down aggregate productivity speedups. Uneven progress in capabilities could also slow adoption, if robots became smarter but still couldn’t handle objects like humans. That said, better robots could also reduce resistance to automation, for example by assuaging safety concerns. We turn next to robot costs, the most common barrier in these estimates.
 
-## **机器人成本与应用情况**
+## **Robot costs and adoption**
 
-尽管机器人如今能够完成大多数体力工作，但让它们这样做可能并不经济。使用昂贵硬件制造的机器人不像软件或大语言模型那样容易复制和分发。与评估能力而非成本的大语言模型指标相比，区分那些需要使用成本竞争力强的机器人来完成的任务尤为重要。³⁴
+Though robots can perform most physical work today, it may not be economical for them to do so. Robots made with pricey hardware aren’t as easily copied and distributed as software or LLMs. Compared to LLM exposure measures that assess capabilities but not costs, it’s especially important to distinguish jobs exposed to cost-competitive robots.³⁴
 
-对于每一个被暴露的任务，我们根据任务暴露指标中提到的特定机器人，估算机器人执行该任务的年度成本。我们提示Claude通过网络搜索以及每个任务所提到的机器人列表来估算成本。自动化E1级别的任务可能需要重新设计工作场所以适应机器人，而执行E3级别任务的机器人则可能需要使用昂贵的传感器来在非结构化环境中导航。
+For every exposed task, we estimate the annual cost for robots to perform this task based on the specific robots cited in our task exposure measures. We prompt Claude to estimate costs using web search and the list of robots cited for each task. Automating an E1-exposed task could require redesigning workplaces to suit robots, while robots that do E3 tasks may use expensive sensors to navigate unstructured environments.
 
-估算涵盖了部署机器人执行每项任务的全部成本。为了使机器人与人工成本具有可比性，我们首先让Claude估算一名人类工人一年内完成某项任务通常能产出多少产品。例如，负责“揉面、整形、切割或塑造面团”的面包师，每年大约能生产180,000个成型产品。然后Claude估算出机器人产生相同产量所需的成本。由于面包师在不同的环境中进行这项工作，Claude对零售、中等规模和工业面包店的机器人部署成本进行了平均计算。固定成本已按年度计算，以反映硬件使用寿命和货币的时间价值。
+Estimates cover the full cost of deploying a robot to perform each task.³⁵ To make robot and labor costs comparable, we first ask Claude to estimate how much a human worker typically produces on a task in a year. Bakers who “Roll, knead, cut, or shape dough,” for example, produce an estimated 180,000 shaped pieces per year. Claude then estimates what it would cost a robot to produce the same output. Because bakers do this task in different environments, Claude averages robot deployment costs across retail, mid-scale, and industrial bakeries. Fixed costs are annualized to reflect hardware lifespans and the time value of money.
 
-按照这种计算方式，机器人完成任务的成本可以与工人薪酬进行比较。如果机器人的成本低于其劳动成本，我们说该任务具有与成本竞争力相当的机器人替代可能性，其中劳动成本是根据BLS数据中的总薪酬乘以从事该任务的时间比例来计算的。标准经济模型预测这些任务将会被自动化，不过考虑到采用障碍和成本不确定性，这一衡量标准更具提示性。详情及机器人任务成本的示例见附录D.1。
+Calculated this way, costs for robots to do a task can be compared to worker pay. We say a task is exposed to cost-competitive robots if its robot cost is less than its labor cost, calculated as the occupation’s total compensation from the BLS scaled by the fraction of time spent on this task.³⁶ Standard economic models predict that these tasks are automated, though given adoption frictions and cost uncertainties this measure is more suggestive.³⁷ See Appendix D.1 for details and a worked example of robot task costs.
 
-机器人通常执行多种任务，但我们对某一职业中的各项任务成本进行估算。简单地将任务成本相加可能会使机器人的数量被重复计算，或者在实际部署中低估了协调成本。我们按职业进行汇总，向Claude提供任务成本估算，并请求总成本——扣除冗余和新增加的成本后。我们说某个职业面临成本竞争力强的机器人时，如果总机器人成本低于其总薪酬乘以机器人能够完成任务所花费的时间比例。³⁸
+Robots often perform multiple job tasks, but we estimate costs for individual tasks in an occupation. Simply adding up task costs may double count robots or undercount coordination costs in real deployments. We aggregate by occupation, providing Claude with task cost estimates and asking for a total cost, net of redundancies and new additions. We say that an occupation is exposed to cost-competitive robots if this total robot cost is less than its total compensation scaled by the fraction of time spent on tasks that robots can do.³⁸
 
-图7展示了五种高度体力劳动工作以及机器人执行这些任务的成本估算。包装工是受成本竞争力强的机器人影响最大的职业。完成包装工的工作需要多台机器人，包括包装容器、在仓库内移动物料、目视检查商品、搭建纸板箱、打印和贴标签以及封包等任务。³⁹这些机器人的购买和安装费用估计超过200万美元，但可以替代约14名工人的年度工作。固定成本在大约10年的服务期内按8%的资本成本分摊。运营费用，如维护、兼职人工监管和能源成本，使得每年更换一名人工工人的成本约为45,000美元。由于包装工97%的时间都用于机器人可以完成的任务，且相关成本约为49,000美元，因此机器人每年执行这些工作的成本大约少2,500美元。
+Figure 7 shows five highly physical jobs and cost estimates for robots to perform their exposed tasks. Packers and packagers are the largest occupation exposed to cost-competitive robots. Several robots are needed to do packers and packagers’ tasks, including those that pack containers, move materials around warehouses, visually inspect goods, erect cardboard boxes, print and apply labels, and seal packages.³⁹ These robots are estimated to cost over $2 million to purchase and install, but replace the yearly work of around 14 workers. Fixed costs are spread over a roughly 10-year service life at an 8% cost of capital. Operating expenses, such as maintenance, part-time human supervision, and energy, bring annual costs to around $45,000 to replace one human worker per year. Since packers and packagers spend 97% of their time on tasks that robots can do and cost around $49,000, robots cost about $2,500 less per year to do that work.
 
-![**图7：物理作业中的机器人成本** 就业和总薪酬数据来自BLS（OEWS 2025，ECEC 2026）。暴露任务是指处于E1–E3级别下的该职业任务比例，按每项任务预计工作时间加权计算。Claude估算了每个职业进行这些暴露任务的机器人年度成本。成本包括年化的固定成本和可变成本。最后一列列出了每个成本估算中使用的机器人及其预计购买价格。](../../media/f727ab5c4885.webp)
+![**Figure 7: Robot costs for physical occupations** Employment and total compensation use data from the BLS (OEWS 2025, ECEC 2026). Exposed tasks are the share of that occupation’s tasks at exposure E1–E3, weighted by estimated time spent on each task. Claude estimates annual costs for robots to perform exposed tasks for each occupation. Costs include annualized fixed costs and variable costs. The final column lists one robot included in each cost estimate and its estimated purchase price.](../../media/f727ab5c4885.webp)
 
-***图7：物理作业中的机器人成本**
-就业和总薪酬数据来自BLS（OEWS 2025，ECEC 2026）。暴露任务是指处于E1–E3级别下的该职业任务比例，按每项任务预计工作时间加权计算。Claude估算了每个职业进行这些暴露任务的机器人年度成本。成本包括年化的固定成本和可变成本。最后一列列出了每个成本估算中使用的机器人及其预计购买价格。*
+***Figure 7: Robot costs for physical occupations**
+Employment and total compensation use data from the BLS (OEWS 2025, ECEC 2026). Exposed tasks are the share of that occupation’s tasks at exposure E1–E3, weighted by estimated time spent on each task. Claude estimates annual costs for robots to perform exposed tasks for each occupation. Costs include annualized fixed costs and variable costs. The final column lists one robot included in each cost estimate and its estimated purchase price.*
 
-美国目前雇用约560,000名包装工和包装工。公司面临采用摩擦，如监管或借款限制，这些成本估计是近似的。例如，据估计，机器人出租车的成本仅比出租车司机高7,000美元左右，但面临监管障碍。包装工和包装工的就业人数下降了22% 2015年。BLS预计，这一职业将在所有职业2035年中裁掉第11大工作，仅次于惩教人员和9个销售和办公室职业。
+The US currently employs around 560,000 packers and packagers. Firms face adoption frictions, like regulation or borrowing limits, and these cost estimates are approximate. For example, robotaxis are estimated to cost only around $7,000 more than taxi drivers, but face regulatory hurdles.⁴⁰ That said, automation risks are likely higher for physical jobs that cost-competitive robots can do. Employment for packers and packagers has fallen 22% since 2015. And the BLS projects this occupation will shed the 11th-most jobs of any occupation by 2035, behind only correctional officers and 9 sales and office occupations.⁴¹
 
-在图7中所示的其他工作中，尽管机器人可以完成大部分工作，但其成本却远高于人类。在金属加工领域，配备摄像头和人工智能的机器人能够自主进行焊接。但人类焊工还需完成许多有助于焊接的任务，如定位大型金属部件、爬上梯子以焊接难以触及的接头、检查质量以及打磨和精加工材料。要自动化这些工作，需要使用成本约为人类焊工五倍的机器人。
+For the other jobs shown in Figure 7, robots cost much more than humans even though they can do much of the work. In metalworking, robots with cameras and AI can weld autonomously.⁴² But human welders perform many tasks that enable welding, like positioning large metal parts, climbing ladders to weld hard-to-reach joints, checking quality, and grinding and finishing materials. Automating this work requires robots that together cost around five times more than human welders.
 
-洗碗机以及看门人和清洁工的工资比焊工低25,000至30,000美元。但是他们的机器人类似物仍然贵几倍。清洁很难标准化和简化，机器人清洁工通常比人类慢，并且仅限于特定任务。
+Dishwashers, along with janitors and cleaners, are paid $25,000 to $30,000 less than welders. But their robot analogs are still several times more expensive. Cleaning is hard to standardize and streamline, and robot cleaners are often slower than humans and limited to specific tasks.⁴³
 
-图8通过绘制在假设的，机器人成本均匀下降的情况下对具有成本竞争力的机器人的敞口来总结机器人成本。例如，如果今天机器人的成本降低20%，那么对于280万工人所做的体力劳动来说，它们将具有成本竞争力。这些工人平均将42% 的时间花在接触机器人的工作上，占经济中所有工作时间的0.8%。行业和政府数据显示，自20世纪90年代以来，机器人价格每年下降约3% %。按照这种速度，大约需要7年时间才能达到20% 的成本下降。附录E更详细地讨论了历史机器人价格数据。
+Figure 8 summarizes robot costs by plotting exposure to cost-competitive robots at hypothetical, uniform declines in robot costs. For example, if robots cost 20% less today, they would be cost-competitive for the physical work done by 2.8 million workers. These workers spend on average 42% of their time on work exposed to robots, 0.8% of all working time in the economy. For reference, industry and government data suggest that robot prices have declined roughly 3% per year since the 1990s. At this rate, it would take around seven years to reach a 20% cost decline. Appendix E discusses historical robot price data in more detail.
 
-虽然理论上机器人可以完成占所有工作时间34%的任务，但如今它们的成本竞争力仅达到0.3%。不过，这包括了大约30万名工人，对于他们来说，机器人可以完成95%的工作任务。如图7所示，目前机器人在包装工和出租车司机等职业中具有或接近成本竞争力，但在大多数其他工作中则远远达不到这一水平。
+Though robots can theoretically do tasks that add up to 34% of all work time, they are cost-competitive for just 0.3% today. Still, that includes roughly 300,000 workers for whom robots can do 95% of their tasks.⁴⁴ As Figure 7 suggested, robots today are cost-competitive or close to it for packers and packagers and taxi drivers, but far from it for most other jobs.
 
-要使机器人能够在目前人类工作的10%领域具有成本竞争力，成本需要下降约70%。如果每年下降3%，大约需要40年时间才能实现。不过，新的、更强大的机器人如人形机器人或新的制造工艺可能会降低成本，从而实现人类工作的自动化。报告表明，如果对人形机器人和其他机器人的需求强烈，全球生产可以迅速扩大。⁴⁵
+For robots to be cost-competitive for 10% of human work today, costs would need to decline about 70%. At a 3% decline per year, that would take around 40 years. That said, it’s possible that new, more capable robots like humanoids or new manufacturing processes will drive down costs to automate human work. Reports suggest that global production could scale quickly if there were intense demand for humanoids and other robots.⁴⁵
 
-![**图8：假设机器人成本下降下的工作范围** 通过比较机器人成本和人工成本计算得出。人工成本等于从事的工作时间比例乘以职业总薪酬。在机器人成本下降的情况下，该曲线展示了所有工作中机器人成本低于人工成本的任务比例。这些任务按照预计时间需求及职业就业人数进行加权。在工人薪酬分布中的六个点对机器人和人工成本进行了比较；详情见附录D.2。那些机器人成本低于其中位数人工成本的职业被标出。例如，机器人完成了邮政服务邮件投递员工作的94%。如果用机器人替代工人一年内的工作，成本将为166,000美元。邮政服务邮件投递员的中位数总薪酬为82,000美元，因此如果成本下降54%（166,000美元×46% < 82,000美元×94%），机器人就会具有成本竞争力。 总薪酬是根据BLS的数据计算的（OEWS 2025，ECEC 2026）。](../../media/a9b981be60f7.webp)
+![**Figure 8: Work exposed under hypothetical robot cost declines** Calculated by comparing robot and labor costs. Labor costs are the fraction of time spent on exposed tasks multiplied by occupation total compensation. Given robot cost declines, the curve plots the share of all job tasks for which robots cost less than labor. Tasks are weighted by estimated time demands and occupation employment. Robot and labor costs are compared at six points in the worker pay distribution; see Appendix D.2 for details. Selected occupations are marked where their robot costs fall below their median labor cost. For example, robots do 94% of Postal Service mail carrier tasks. To match what workers produce in a year would cost $166,000 with robots. Median total compensation for Postal Service mail carriers is $82,000, so robots would be cost-competitive if cost declined 54% ($166,000 x 46%&lt; $82,000 x 94%). Total compensation is calculated with data from the BLS (OEWS 2025, ECEC 2026).](../../media/a9b981be60f7.webp)
 
-***图8：假设机器人成本下降下的工作范围**
-通过比较机器人成本和人工成本计算得出。人工成本等于从事的工作时间比例乘以职业总薪酬。在机器人成本下降的情况下，该曲线展示了所有工作中机器人成本低于人工成本的任务比例。这些任务按照预计时间需求及职业就业人数进行加权。在工人薪酬分布中的六个点对机器人和人工成本进行了比较；详情见附录D.2。那些机器人成本低于其中位数人工成本的职业被标出。例如，机器人完成了邮政服务邮件投递员工作的94%。如果用机器人替代工人一年内的工作，成本将为166,000美元。邮政服务邮件投递员的中位数总薪酬为82,000美元，因此如果成本下降54%（166,000美元×46% < 82,000美元×94%），机器人就会具有成本竞争力。 总薪酬是根据BLS的数据计算的（OEWS 2025，ECEC 2026）。*
+***Figure 8: Work exposed under hypothetical robot cost declines**
+Calculated by comparing robot and labor costs. Labor costs are the fraction of time spent on exposed tasks multiplied by occupation total compensation. Given robot cost declines, the curve plots the share of all job tasks for which robots cost less than labor. Tasks are weighted by estimated time demands and occupation employment. Robot and labor costs are compared at six points in the worker pay distribution; see Appendix D.2 for details. Selected occupations are marked where their robot costs fall below their median labor cost. For example, robots do 94% of Postal Service mail carrier tasks. To match what workers produce in a year would cost $166,000 with robots. Median total compensation for Postal Service mail carriers is $82,000, so robots would be cost-competitive if cost declined 54% ($166,000 x 46%&lt; $82,000 x 94%). Total compensation is calculated with data from the BLS (OEWS 2025, ECEC 2026).*
 
-人类与机器人之间的成本平价并不一定意味着高失业率或快速经济增长。劳动者仍从事的任务可能会成为瓶颈，而这些机器人的成本估算通常包含了人类的监督、异常处理或维修工作。正如Acemoglu和Restrepo（2019）以及Jones和Tonetti（2026）所指出的，自动化只有在机器比人类便宜得多时才能提升生产力，而非在成本平价的条件下。
+Cost parity between humans and robots also needn’t imply high unemployment or rapid economic growth. Tasks that workers still perform may become bottlenecks, and these robot cost estimates often include human supervisory, exception-handling, or repair work. As emphasized by Acemoglu and Restrepo (2019) and Jones and Tonetti (2026), automation boosts productivity only after machines are much cheaper than humans, rather than at cost parity.
 
-我们在两个扩展中应用这些成本估算。附录D.2计算了一种替代的职业暴露度量指标，该指标考虑了机器人能做什么以及它们能以多便宜的方式做这些事情。考虑成本因素后，职业排名与我们以能力为中心的度量指标非常相似，相关系数达0.95。
+We apply these cost estimates in two extensions. Appendix D.2 calculates an alternative occupation exposure measure that factors in both what robots can do and how cheaply they can do it. Accounting for cost produces a very similar ranking of jobs compared to our main, capabilities-focused measure (0.95 rank correlation).
 
-附录E还提出了如果机器人变得更便宜且更高效，其应用的各种假设情景。这些情景基于自20世纪90年代以来工业机器人的创新与应用案例，以及关于人形机器人的分析师预测。我们固定了任务和工资水平，并探讨历史上的成本下降和能力提升速度将在多久后使机器人具有成本竞争力。
+Appendix E also presents stylized scenarios for robot adoption if robots become cheaper and more productive. The scenarios draw on episodes of innovation and adoption for industrial robots since the 1990s, as well as analyst forecasts for humanoids. We hold fixed tasks and wages and ask how soon historical rates of cost declines and capability gains would make robots cost-competitive.
 
-为了模拟机器人随时间承担新工作的情况，我们使用今天的机器人对1977年的工作任务进行了评估，并与1977年的机器人情况进行了比较。在1977年，机器人无法完成62%的体力任务。今天的机器人可以完成除了24%之外的所有这些任务。随着时间的推移，这意味着每年机器人能够完成的任务量增加了2%（见附录B.4）。
+To model how robots take on new work over time, we rate exposure for 1977 job tasks using today’s robots, and compare with robot exposure as of 1977. In 1977, robots could not do 62% of physical tasks. Today’s robots can do all but 24% of those same tasks. Over time, that means each year robots became able to do 2% of the tasks they previously could not (see Appendix B.4).
 
-加上每年3% 次的成本下降，机器人在今天2085年一半的体力劳动中没有成本竞争力。但是机器人技术的快速发展可能会加快这些时间表。在快速采用的情况下，质量调整后的成本下降速度提高了四倍，机器人能够以两倍的速度完成新任务，机器人在一半的物理工作2050年中具有成本竞争力。如今，90% 体力劳动的自动化仍需要53年。
+Adding in 3% cost declines per year, robots aren’t cost-competitive for half of physical work today until 2085. But rapid advances in robotics may speed up these timelines. In a fast adoption scenario, where quality-adjusted costs fall up to four times faster and robots become able to do new tasks twice as fast, robots become cost-competitive for half of physical work by 2050. Automating 90% of physical work today still takes 53 years.
 
-需要注意的是，我们的场景将相同的成本下降或能力提升应用于所有任务，因此在这些成本与工人薪酬的对比排名下，任务具有成本竞争力。这种排名反映了广泛的经济激励因素，但机器人公司可能出于其他原因首先专注于某些特定能力。例如，人形机器人演示有时展示家务劳动，而机器人制造商则可能优先选择对自身运营有益的工厂工作，就像人工智能公司优先开发编码代理一样。⁴⁶
+One caveat is that our scenarios apply the same cost decline or capability increase to every task, so tasks become cost-competitive at today’s ranking of costs relative to worker pay. That ranking captures broad economic incentives, but robotics companies may also target certain capabilities first for other reasons. Humanoid demonstrations sometimes showcase household chores, for example, while robot makers may prioritize factory work useful to their own operations, much as AI companies prioritized coding agents.⁴⁶
 
-总体而言，机器人要在未来数十年内持续保持创纪录的降价速度和质量提升幅度，才能推动实体自动化实现快速普及。即便如此，基于这些成本预测，就业影响仍存在较大不确定性，因为该预测未考虑偏好、监管等因素，也未纳入工资下降等反馈效应。
+Overall, robots would need to sustain record rates of price declines and quality improvements over the coming decades to enable rapid physical automation. Even so, job impacts are less certain with these cost projections, since they set aside forces like preferences and regulation as well as feedback effects like falling wages.
 
-## **讨论**
+## **Discussion**
 
-我们引入了一种衡量工作岗位受机器人影响程度的新指标。当机器人能够执行某项任务时，该工作岗位就受到影响。与人类相似的工作岗位比那些需要重建工作场所的工作岗位（如工厂机器人）对机器人影响的贡献更大。
+We introduce a new measure of job exposure to robots. A job is exposed when robots can perform its tasks. Robots that work like humans count more toward exposure than those that require rebuilding the workplace, like factory robots.
 
-我们发现，由于自动驾驶汽车的出现，驾驶类工作最为受影响。目前大多数机器人并不像无人驾驶汽车那样，仅能在受控环境中运行。但机器人能够在某种程度上完成大部分体力工作，尽管它们完成相同工作的成本是人类的几倍。受机器人影响的岗位与受大语言模型影响的岗位有很大不同。这些岗位的薪酬较低，且对身体的要求更高。
+We find that driving jobs are most exposed, due to autonomous vehicles. Most robots today aren’t like driverless cars, and only operate in controlled environments. But robots could perform most physical work in some capacity, though they are several times more expensive than humans for the same jobs. Jobs exposed to robots are quite different from those exposed to LLMs. They pay less, and are more physically demanding.
 
-我们希望这些指标能帮助在人工智能扩大机器人能力范围内分析物理自动化现象。当前的影响模式可能有助于预测未来哪些工作岗位会被更强大的机器人取代。定期更新这项研究也可以追踪机器人的能力变化。
+We hope these measures help analyze physical automation as AI expands what robots can do. Exposure patterns today may inform which jobs more capable robots will disrupt tomorrow. And periodic updates to this work can track robot capabilities.
 
-我们的曝光规模是基于这样的想法，即当今天的机器人已经在某些环境中完成工作时，工作将面临更大的风险。我们发现，这种评估机器人的方式可以预测历史劳动力市场的影响。但人工智能驱动的机器人可以超越我们的规模，完成他们今天无法完成的工作，例如通过学习爬梯子或更熟练地使用他们的手臂和抓手。
+Our exposure scale is predicated on the idea that jobs are more at risk when today’s robots already do them in some settings. We find that this way of assessing robots predicts historical labor market impacts. But AI-powered robots could leapfrog our scale and do work they cannot today, for example by learning to climb ladders or use their arms and grippers more deftly.
 
-关于机器人和人工智能将如何重塑经济，仍有许多不确定性。关于人工智能的增长预测往往假定，那些本可通过机器人缓解的物理瓶颈，将会拖累认知型工作自动化的收益。我们也没有考虑人工智能在没有机器人的情况下如何影响体力劳动，例如通过更准确地预测工厂设备何时需要维护。在近期，追踪人工智能影响的努力可以关注那些容易受到影响的职业，比如司机和仓库打包员，以寻找disruption的早期迹象。更进一步而言，一个关键问题在于工作本身将如何演变，随着机器人和人工智能的不断进步，工作或许会变得更加注重社交与人际互动。
+Much remains uncertain about how robots and AI could reshape the economy. Growth forecasts for AI often assume that physical bottlenecks, which robots could loosen, will drag down gains from automating cognitive work. We also have not considered how AI could affect physical work without robots, for example by better predicting when factory machines need maintenance. In the nearer term, efforts to track AI’s impacts could watch exposed occupations, like drivers and warehouse packers, for early signs of disruption. Further out, a key question is how work itself will change, perhaps becoming more social and interpersonal as robots and AI advance.
 
-## **附录**
+## **Appendix**
 
-可在[此处](https://assets.claude.com/d27288375b0ac486cb9da0a30a94423b36ff0443.pdf)查看。
+Available [here](https://assets.claude.com/d27288375b0ac486cb9da0a30a94423b36ff0443.pdf).
 
-#### 数据可获取性
+#### Data availability
 
-该报告的数据可以在[这里](https://huggingface.co/datasets/Anthropic/EconomicIndex)获取。
+Data from this report are available [here](https://huggingface.co/datasets/Anthropic/EconomicIndex).
 
-## **参考文献**
+## **References**
 
-亚伯拉罕、凯瑟琳·G. 和詹姆斯·R. 斯普莱策，“新岗位是好岗位吗？”，载于凯瑟琳·G. 亚伯拉罕、詹姆斯·R. 斯普莱策和迈克尔·J. 哈珀主编：《新经济中的劳动》，芝加哥大学出版社，2010年，第101–143页。
+Abraham, Katharine G. and James R. Spletzer, "Are the New Jobs Good Jobs?," in Katharine G. Abraham, James R. Spletzer, and Michael J. Harper, eds., *Labor in the New Economy*, University of Chicago Press, 2010, 101-143.
 
-阿塞莫格鲁、达龙和戴维·奥托尔，《技能、任务与技术：对就业和收入的影响》，载于《劳动经济学手册》第4B卷，Elsevier，2011年，第1043-1171页。
+Acemoglu, Daron and David Autor, "Skills, Tasks and Technologies: Implications for Employment and Earnings," in *Handbook of Labor Economics*, Vol. 4B, Elsevier, 2011, 1043-1171.
 
-阿塞莫格鲁、达龙、大卫·奥特、大卫·多恩、戈登·H·汉森和布伦丹·普赖斯，“进口竞争与2000年代美国就业的大幅下滑”，《劳动经济学杂志》，2016年，第34卷（增刊），S141-S198。
+Acemoglu, Daron, David Autor, David Dorn, Gordon H. Hanson, and Brendan Price, "Import Competition and the Great US Employment Sag of the 2000s," *Journal of Labor Economics*, 2016, 34 (S1), S141-S198.
 
-阿塞莫格鲁、达龙、安德烈亚·马内拉和帕斯夸尔·雷斯特雷波，“美国税法是否有利于自动化？”，《布鲁金斯经济活动论文》，2020年春季，第231–300页。
+Acemoglu, Daron, Andrea Manera, and Pascual Restrepo, "Does the US Tax Code Favor Automation?," *Brookings Papers on Economic Activity*, Spring 2020, 231-300.
 
-阿塞莫格鲁，达龙和帕斯夸尔·雷斯特雷波，“人与机器的竞赛：技术对经济增长、要素份额与就业的影响”，《美国经济评论》，2018年，第108卷第6期，第1488-1542页。
+Acemoglu, Daron and Pascual Restrepo, "The Race between Man and Machine: Implications of Technology for Growth, Factor Shares, and Employment," *American Economic Review*, 2018, 108 (6), 1488-1542.
 
-阿西莫格鲁、达龙和帕斯夸尔·雷斯特雷波，《自动化与新任务：技术如何取代与重塑劳动力》，《经济展望杂志》，2019年，33卷（2期），3-30页。
+Acemoglu, Daron and Pascual Restrepo, "Automation and New Tasks: How Technology Displaces and Reinstates Labor," *Journal of Economic Perspectives*, 2019, 33 (2), 3-30.
 
-阿塞莫格鲁，达龙和帕斯夸尔·雷斯特雷波，“机器人与就业：来自美国劳动力市场的证据”，《政治经济学杂志》，2020年，第128卷第6期，第2188–2244页。
+Acemoglu, Daron and Pascual Restrepo, "Robots and Jobs: Evidence from US Labor Markets," *Journal of Political Economy*, 2020, 128 (6), 2188-2244.
 
-阿塞莫格鲁、达龙与帕斯夸尔·雷斯特雷波，“任务、自动化与美国工资不平等的加剧”，《计量经济学》，2022年，第90卷第5期，第1973–2016页。
+Acemoglu, Daron and Pascual Restrepo, "Tasks, Automation, and the Rise in U.S. Wage Inequality," *Econometrica*, 2022, 90 (5), 1973-2016.
 
-Agaskar、Ameya、Sriram Siva、William Pickering、Kyle O&#39;Brien、Charles Kekeh、Alexandre Ormiga Galvao Barbosa、Ang Li、Brianna Gallo Sarker、Alicia Chua、Mayur Nemade、Charun Thattai、Jiaming Di、Isaac Iyengar、Ramya Dharoor、Dino Kirouani、Jimmy Erskine、Tamir Hegazy、Scott Niekum、Usman A. Khan、Federico Pecora和Joseph W. Durham，“DeepFleet：面向移动机器人的多智能体基础模型”，arXiv:2508.08574，2025年。
+Agaskar, Ameya, Sriram Siva, William Pickering, Kyle O'Brien, Charles Kekeh, Alexandre Ormiga Galvao Barbosa, Ang Li, Brianna Gallo Sarker, Alicia Chua, Mayur Nemade, Charun Thattai, Jiaming Di, Isaac Iyengar, Ramya Dharoor, Dino Kirouani, Jimmy Erskine, Tamir Hegazy, Scott Niekum, Usman A. Khan, Federico Pecora, and Joseph W. Durham, "DeepFleet: Multi-Agent Foundation Models for Mobile Robots," arXiv:2508.08574, 2025.
 
-阿吉翁、菲利普，本杰明·F·琼斯，以及查尔斯·I·琼斯，“人工智能与经济增长”，载于阿贾伊·阿格拉瓦尔、约书亚·甘斯和阿维·戈德法布主编的《人工智能经济学：议程》，芝加哥大学出版社，2019年，第237–282页。
+Aghion, Philippe, Benjamin F. Jones, and Charles I. Jones, "Artificial Intelligence and Economic Growth," in Ajay Agrawal, Joshua Gans, and Avi Goldfarb, eds., *The Economics of Artificial Intelligence: An Agenda*, University of Chicago Press, 2019, 237-282.
 
-空客，“空客完成全自主飞行测试，结束ATTOL项目”，新闻稿，2020年6月29日。[https://www.airbus.com/en/newsroom/press-releases/2020-06-airbus-concludes-attol-with-fully-autonomous-flight-tests](https://www.airbus.com/en/newsroom/press-releases/2020-06-airbus-concludes-attol-with-fully-autonomous-flight-tests)
+Airbus, "Airbus Concludes ATTOL with Fully Autonomous Flight Tests," press release, June 29, 2020. [https://www.airbus.com/en/newsroom/press-releases/2020-06-airbus-concludes-attol-with-fully-autonomous-flight-tests](https://www.airbus.com/en/newsroom/press-releases/2020-06-airbus-concludes-attol-with-fully-autonomous-flight-tests)
 
-空中客车公司，“空中客车测试新技术以提升飞行员辅助功能”，新闻稿，2023年1月12日。[https://www.airbus.com/en/newsroom/press-releases/2023-01-airbus-tests-new-technologies-to-enhance-pilot-assistance](https://www.airbus.com/en/newsroom/press-releases/2023-01-airbus-tests-new-technologies-to-enhance-pilot-assistance)
+Airbus, "Airbus Tests New Technologies to Enhance Pilot Assistance," press release, January 12, 2023. [https://www.airbus.com/en/newsroom/press-releases/2023-01-airbus-tests-new-technologies-to-enhance-pilot-assistance](https://www.airbus.com/en/newsroom/press-releases/2023-01-airbus-tests-new-technologies-to-enhance-pilot-assistance)
 
-亚马逊，“介绍Vulcan：亚马逊首款具有触觉感知的机器人”，关于亚马逊新闻，2025年5月7日。[https://www.aboutamazon.com/news/operations/amazon-vulcan-robot-pick-stow-touch](https://www.aboutamazon.com/news/operations/amazon-vulcan-robot-pick-stow-touch)
+Amazon, "Introducing Vulcan: Amazon's First Robot with a Sense of Touch," About Amazon, May 7, 2025. [https://www.aboutamazon.com/news/operations/amazon-vulcan-robot-pick-stow-touch](https://www.aboutamazon.com/news/operations/amazon-vulcan-robot-pick-stow-touch)
 
-Andreassen, Dag，“来自Jæren的机器人成就”，挪威科技博物馆，2024年9月3日。[https://www.tekniskmuseum.no/en/stories/a-robotic-success-from-the-fighter](https://www.tekniskmuseum.no/en/stories/a-robotic-success-from-the-fighter)
+Andreassen, Dag, "A Robotic Success from Jæren," The Norwegian Museum of Science and Technology, September 3, 2024. [https://www.tekniskmuseum.no/en/stories/a-robotic-success-from-the-fighter](https://www.tekniskmuseum.no/en/stories/a-robotic-success-from-the-fighter)
 
-Andrychowicz, Marcin, Bowen Baker, Maciek Chociej, Rafal Józefowicz, Bob McGrew, Jakub Pachocki, Arthur Petron, Matthias Plappert, Glenn Powell, Alex Ray, Jonas Schneider, Szymon Sidor, Josh Tobin, Peter Welinder, Lilian Weng, 和 Wojciech Zaremba，“学习灵巧的手部操作”，*国际机器人研究杂志*，2020年，39卷（1期），3-20页。
+Andrychowicz, Marcin, Bowen Baker, Maciek Chociej, Rafal Józefowicz, Bob McGrew, Jakub Pachocki, Arthur Petron, Matthias Plappert, Glenn Powell, Alex Ray, Jonas Schneider, Szymon Sidor, Josh Tobin, Peter Welinder, Lilian Weng, and Wojciech Zaremba, "Learning Dexterous In-Hand Manipulation," *International Journal of Robotics Research*, 2020, 39 (1), 3-20.
 
-阿兰特斯，安娜·P.，纳德雅·布雷桑，卢迪米拉·R. 博尔赫斯，以及克里斯·A. 麦吉本，“一种用于卒中后机器人辅助上肢康复的新型实时自适应按需辅助控制器的评估”，《公共科学图书馆—综合》，2023年，18卷（10期），e0292627。
+Arantes, Ana P., Nadja Bressan, Ludymila R. Borges, and Chris A. McGibbon, "Evaluation of a Novel Real-Time Adaptive Assist-as-Needed Controller for Robot-Assisted Upper Extremity Rehabilitation Following Stroke," *PLOS ONE*, 2023, 18 (10), e0292627.
 
-阿塔莱、恩京、派·蓬提英塔姆、塞巴斯蒂安·索特洛和丹尼尔·坦嫩鲍姆，“美国劳动形态的演变”，《美国经济期刊：应用经济学》，2020年第12卷第2期，第1-34页。
+Atalay, Enghin, Phai Phongthiengtham, Sebastian Sotelo, and Daniel Tannenbaum, "The Evolution of Work in the United States," *American Economic Journal: Applied Economics*, 2020, 12 (2), 1-34.
 
-作者：大卫·H.，《为什么就业岗位仍然如此之多？工作场所自动化的历史与未来》，《经济展望杂志》，2015年，第29卷第3期，第3–30页。
+Autor, David H., "Why Are There Still So Many Jobs? The History and Future of Workplace Automation," *Journal of Economic Perspectives*, 2015, 29 (3), 3-30.
 
-作者：大卫、卡罗琳·钦、安娜·萨洛蒙斯和布莱恩·西格米勒，《新前沿：1940—2018年新工作的起源与内容》，《经济学季刊》，2024年第139卷第3期，第1399—1465页。
+Autor, David, Caroline Chin, Anna Salomons, and Bryan Seegmiller, "New Frontiers: The Origins and Content of New Work, 1940-2018," *Quarterly Journal of Economics*, 2024, 139 (3), 1399-1465.
 
-作者：大卫·H·奥尔特和大卫·多恩，《低技能服务岗位的增长与美国劳动力市场的两极分化》，《美国经济评论》，2013年，第103卷第5期，第1553-1597页。
+Autor, David H. and David Dorn, "The Growth of Low-Skill Service Jobs and the Polarization of the US Labor Market," *American Economic Review*, 2013, 103 (5), 1553-1597.
 
-作者：大卫·H·奥托、大卫·多恩和戈登·H·汉森，《中国效应：进口竞争对美国本地劳动市场的影响》，《美国经济评论》，2013年，第103卷（6期），2121-2168页。
+Autor, David H., David Dorn, and Gordon H. Hanson, "The China Syndrome: Local Labor Market Effects of Import Competition in the United States," *American Economic Review*, 2013, 103 (6), 2121-2168.
 
-大卫·H·奥托尔、劳伦斯·F·卡茨和艾伦·B·克鲁格，“计算不平等：计算机改变了劳动力市场吗？”，《经济学季刊》，1998年，第113卷（第4期），1169-1213页。
+Autor, David H., Lawrence F. Katz, and Alan B. Krueger, "Computing Inequality: Have Computers Changed the Labor Market?," *Quarterly Journal of Economics*, 1998, 113 (4), 1169-1213.
 
-作者：大卫·H·奥托、弗兰克·莱维和理查德·J·默南，“近期技术变革的技能含量：一项实证研究”，《经济学季刊》，2003年，第118卷第4期，第1279–1333页。
+Autor, David H., Frank Levy, and Richard J. Murnane, "The Skill Content of Recent Technological Change: An Empirical Exploration," *Quarterly Journal of Economics*, 2003, 118 (4), 1279-1333.
 
-作者：大卫、大卫·明德尔和伊丽莎白·雷诺兹，《未来的工作：在智能机器时代打造更优质的工作》，麻省理工学院“未来工作”特别工作组，2020年。
+Autor, David, David Mindell, and Elisabeth Reynolds, "The Work of the Future: Building Better Jobs in an Age of Intelligent Machines," MIT Task Force on the Work of the Future, 2020.
 
-大卫·H·奥托尔和尼尔·汤普森，《专业知识》，《欧洲经济协会杂志》，2025年，第23卷（第4期），1203-1271页。
+Autor, David H. and Neil Thompson, "Expertise," *Journal of the European Economic Association*, 2025, 23 (4), 1203-1271.
 
-Badger Technologies，“Badger Technologies与Stop & Shop商店在300多个地点升级机器人Marty以改善顾客购物体验”，新闻稿，2023年9月18日。[https://www.badger-technologies.com/news/press-releases/stop-and-shop-upgrade-marty-the-robot.html](https://www.badger-technologies.com/news/press-releases/stop-and-shop-upgrade-marty-the-robot.html)
+Badger Technologies, "Badger Technologies and Stop &amp; Shop Stores Upgrade Marty the Robot at 300+ Locations to Improve Customer Shopping Experiences," press release, September 18, 2023. [https://www.badger-technologies.com/news/press-releases/stop-and-shop-upgrade-marty-the-robot.html](https://www.badger-technologies.com/news/press-releases/stop-and-shop-upgrade-marty-the-robot.html)
 
-美国银行，“人形机器人入门”，美国银行全球研究部，2025年4月29日。
+Bank of America, "Humanoid Robots 101," BofA Global Research, April 29, 2025.
 
-日本银行，“2020年基期生产者价格指数：机器人 [PRCG20_2201350029]”，时间序列数据搜索，2026年。[https://www.stat-search.boj.or.jp/](https://www.stat-search.boj.or.jp/)
+Bank of Japan, "Producer Price Index, 2020 Base: Robots [PRCG20_2201350029]," Time-Series Data Search, 2026. [https://www.stat-search.boj.or.jp/](https://www.stat-search.boj.or.jp/)
 
-Baptista, Eduardo, Ju-min Park, 和 Laurie Chen，“机器人即将迎来‘ChatGPT时刻’，Unitree首席执行官表示”，路透社，2026年8月20日。[https://www.reuters.com/world/asia-pacific/robots-poised-chatgpt-moment-unitree-ceo-says-2026-08-20/](https://www.reuters.com/world/asia-pacific/robots-poised-chatgpt-moment-unitree-ceo-says-2026-08-20/)
+Baptista, Eduardo, Ju-min Park, and Laurie Chen, "Robots Poised for 'ChatGPT Moment,' Unitree CEO Says," Reuters, August 20, 2026. [https://www.reuters.com/world/asia-pacific/robots-poised-chatgpt-moment-unitree-ceo-says-2026-08-20/](https://www.reuters.com/world/asia-pacific/robots-poised-chatgpt-moment-unitree-ceo-says-2026-08-20/)
 
-Billard, Aude和Danica Kragic，“机器人操控的趋势与挑战”，*科学*，2019年，364卷（6446期），eaat8414。
+Billard, Aude and Danica Kragic, "Trends and Challenges in Robot Manipulation," *Science*, 2019, 364 (6446), eaat8414.
 
-Binder, Damon，“AGI将引发工业爆炸”，《AI前沿》，2026年8月11日。[https://ai-frontiers.org/articles/agi-will-set-off-an-industrial-explosion](https://ai-frontiers.org/articles/agi-will-set-off-an-industrial-explosion)
+Binder, Damon, "AGI Will Set Off an Industrial Explosion," *AI Frontiers*, August 11, 2026. [https://ai-frontiers.org/articles/agi-will-set-off-an-industrial-explosion](https://ai-frontiers.org/articles/agi-will-set-off-an-industrial-explosion)
 
-Bishop, Todd，“亚马逊拥有超过100万台机器人：它们都在做些什么”，*GeekWire*，2025年7月1日。[https://www.geekwire.com/2025/amazons-robot-workforce-hits-1-million-heres-what-they-all-do/](https://www.geekwire.com/2025/amazons-robot-workforce-hits-1-million-heres-what-they-all-do/)
+Bishop, Todd, "Amazon Tops 1 Million Robots: Here's What They Do," *GeekWire*, July 1, 2025. [https://www.geekwire.com/2025/amazons-robot-workforce-hits-1-million-heres-what-they-all-do/](https://www.geekwire.com/2025/amazons-robot-workforce-hits-1-million-heres-what-they-all-do/)
 
-宝马集团，“宝马集团通过斯帕坦堡的Figure 03项目推进物理人工智能在生产中的应用”，新闻稿，2026年6月25日。[https://www.press.bmwgroup.com/global/article/detail/T0458778EN/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg?language=en](https://www.press.bmwgroup.com/global/article/detail/T0458778EN/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg?language=en)
+BMW Group, "BMW Group Advances the Use of Physical AI in Production with Figure 03 Project in Spartanburg," press release, June 25, 2026. [https://www.press.bmwgroup.com/global/article/detail/T0458778EN/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg?language=en](https://www.press.bmwgroup.com/global/article/detail/T0458778EN/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg?language=en)
 
-波士顿咨询集团，《机器人技术革命：制造业的下一个重大飞跃》，报告，2015年9月。[https://www.bcg.com/publications/2015/lean-manufacturing-innovation-robotics-revolution-next-great-leap-manufacturing](https://www.bcg.com/publications/2015/lean-manufacturing-innovation-robotics-revolution-next-great-leap-manufacturing)
+Boston Consulting Group, "The Robotics Revolution: The Next Great Leap in Manufacturing," report, September 2015. [https://www.bcg.com/publications/2015/lean-manufacturing-innovation-robotics-revolution-next-great-leap-manufacturing](https://www.bcg.com/publications/2015/lean-manufacturing-innovation-robotics-revolution-next-great-leap-manufacturing)
 
-波士顿动力公司，“Stretch”产品页面，2026年。[https://bostondynamics.com/products/stretch/](https://bostondynamics.com/products/stretch/)
+Boston Dynamics, "Stretch," product page, 2026. [https://bostondynamics.com/products/stretch/](https://bostondynamics.com/products/stretch/)
 
-Brooks, Rodney，“为什么今天的类人生物不会学习灵巧性”，rodneybrooks.com，2025年9月26日。[https://rodneybrooks.com/why-todays-humanoids-wont-learn-dexterity/](https://rodneybrooks.com/why-todays-humanoids-wont-learn-dexterity/)
+Brooks, Rodney, "Why Today's Humanoids Won't Learn Dexterity," rodneybrooks.com, September 26, 2025. [https://rodneybrooks.com/why-todays-humanoids-wont-learn-dexterity/](https://rodneybrooks.com/why-todays-humanoids-wont-learn-dexterity/)
 
-Built Robotics，“世界上首个完全自主挖沟解决方案”，Exosystem产品页面，2026年。[https://www.builtrobotics.com/solutions/trenching](https://www.builtrobotics.com/solutions/trenching)
+Built Robotics, "The World's First Fully Autonomous Trenching Solution," Exosystem product page, 2026. [https://www.builtrobotics.com/solutions/trenching](https://www.builtrobotics.com/solutions/trenching)
 
-Canvas，“干墙装饰机器人”，产品页面，JLG Industries，2026年。[https://www.jlg.com/en/canvas](https://www.jlg.com/en/canvas)
+Canvas, "Drywall Finishing Robot," product page, JLG Industries, 2026. [https://www.jlg.com/en/canvas](https://www.jlg.com/en/canvas)
 
-卡扎尼加、毛罗、弗洛伦斯·若莫特、李龙吉、乔瓦尼·梅利纳、奥古斯塔斯·J·潘顿、卡洛·皮齐内利、艾玛·J·罗卡尔和玛丽娜·门德斯·塔瓦雷斯，《Gen-AI：人工智能与工作的未来》，国际货币基金组织工作人员讨论说明SDN/2024/001，2024年。
+Cazzaniga, Mauro, Florence Jaumotte, Longji Li, Giovanni Melina, Augustus J. Panton, Carlo Pizzinelli, Emma J. Rockall, and Marina Mendes Tavares, "Gen-AI: Artificial Intelligence and the Future of Work," IMF Staff Discussion Note SDN/2024/001, 2024.
 
-Chaparro-Rico, Betsy D. M.，Daniele Cafolla，Paolo Tortola和Giuseppe Galardi，“利用Lokomat工具评估脑卒中亚急性期偏瘫与非偏瘫下肢的僵硬度、关节扭矩及关节活动度”，《应用科学》，2020年，第10卷第18期，第6168页。
+Chaparro-Rico, Betsy D. M., Daniele Cafolla, Paolo Tortola, and Giuseppe Galardi, "Assessing Stiffness, Joint Torque and ROM for Paretic and Non-Paretic Lower Limbs during the Subacute Phase of Stroke Using Lokomat Tools," *Applied Sciences*, 2020, 10 (18), 6168.
 
-陈嘉峰和乔纳森·罗斯特，“带有零值的日志？一些问题与解决方案”，《经济季刊》，2024年，第139卷（第2期），891-936页。
+Chen, Jiafeng and Jonathan Roth, "Logs with Zeros? Some Problems and Solutions," *Quarterly Journal of Economics*, 2024, 139 (2), 891-936.
 
-克利夫兰诊所，“达芬奇机器人手术”，健康图书馆，最后更新于2025年4月29日。[https://my.clevelandclinic.org/health/treatments/16908-da-vinci-surgery](https://my.clevelandclinic.org/health/treatments/16908-da-vinci-surgery)
+Cleveland Clinic, "da Vinci Robotic Surgery," Health Library, last updated April 29, 2025. [https://my.clevelandclinic.org/health/treatments/16908-da-vinci-surgery](https://my.clevelandclinic.org/health/treatments/16908-da-vinci-surgery)
 
-科克本，伊恩·M.，丽贝卡·亨德森和斯科特·斯特恩，“人工智能对创新的影响：一项探索性分析”，载于阿杰·阿格拉瓦尔、约书亚·甘斯和阿维·戈尔德法布编，《人工智能经济学：议程》，芝加哥大学出版社，2019年，115-146页。
+Cockburn, Iain M., Rebecca Henderson, and Scott Stern, "The Impact of Artificial Intelligence on Innovation: An Exploratory Analysis," in Ajay Agrawal, Joshua Gans, and Avi Goldfarb, eds., *The Economics of Artificial Intelligence: An Agenda*, University of Chicago Press, 2019, 115-146.
 
-联邦法规汇编，“飞行机组人员组成”，14 CFR 121.385，获取于2026年9月21日。[https://www.ecfr.gov/current/title-14/section-121.385](https://www.ecfr.gov/current/title-14/section-121.385)
+Code of Federal Regulations, "Composition of Flight Crew," 14 CFR 121.385, retrieved September 21, 2026. [https://www.ecfr.gov/current/title-14/section-121.385](https://www.ecfr.gov/current/title-14/section-121.385)
 
-CORDIS，“减少浪费/免费赠送、处理时间、人工参与和污染风险的鲜肉包装自动化系统（AUTOMEATIC）”，欧洲委员会，资助协议号775913，定期报告摘要，2018年。[https://cordis.europa.eu/project/id/775913](https://cordis.europa.eu/project/id/775913)
+CORDIS, "Automated System for Packaging Fresh Meat with Reduced Waste/Giveaway, Processing Time, Human Involvement and Contamination (AUTOMEATIC)," European Commission, grant agreement 775913, periodic reporting summary, 2018. [https://cordis.europa.eu/project/id/775913](https://cordis.europa.eu/project/id/775913)
 
-Counterpoint Research，“2026年上半年的全球人形机器人出货量同比增长近300%，主要由商业应用推动”，2026年8月20日。[https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026](https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026)
+Counterpoint Research, "Global Humanoid Robot Shipments Soar Nearly 300% YoY in H1 2026, Driven by Commercial Deployments," August 20, 2026. [https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026](https://counterpointresearch.com/en/insights/global-humanoid-robot-shipments-soar-nearly-300-percent-yoy-in-h1-2026)
 
-Davidson, Tom 和 Rose Hadshar，《工业爆炸》，Forethought Research，2025年5月。[https://www.forethought.org/research/the-industrial-explosion](https://www.forethought.org/research/the-industrial-explosion)
+Davidson, Tom and Rose Hadshar, "The Industrial Explosion," Forethought Research, May 2025. [https://www.forethought.org/research/the-industrial-explosion](https://www.forethought.org/research/the-industrial-explosion)
 
-戴维森，汤姆；巴兹尔·哈尔珀林，托马斯·霍尔德恩，安东·科里内克，“自动化研究何时能带来爆发式增长？”，EconTAI工作论文，2026年1月。[https://www.econtai.org/research/AutomatingAIResearch.pdf](https://www.econtai.org/research/AutomatingAIResearch.pdf)
+Davidson, Tom, Basil Halperin, Thomas Houlden, and Anton Korinek, "When Does Automating Research Produce Explosive Growth?," EconTAI Working Paper, January 2026. [https://www.econtai.org/research/AutomatingAIResearch.pdf](https://www.econtai.org/research/AutomatingAIResearch.pdf)
 
-德明，大卫·J.，“社会技能在劳动力市场中的重要性日益凸显”，《经济学季刊》，2017年第132卷第4期，第1593–1640页。
+Deming, David J., "The Growing Importance of Social Skills in the Labor Market," *Quarterly Journal of Economics*, 2017, 132 (4), 1593-1640.
 
-Denain, Jean-Stanislas和Yann Rivière，“机器人生产能多快扩大规模？”，Epoch AI，2026年4月。[https://epoch.ai/publications/how-fast-could-robot-production-scale-up](https://epoch.ai/publications/how-fast-could-robot-production-scale-up)
+Denain, Jean-Stanislas and Yann Rivière, "How Fast Could Robot Production Scale Up?," Epoch AI, April 2026. [https://epoch.ai/publications/how-fast-could-robot-production-scale-up](https://epoch.ai/publications/how-fast-could-robot-production-scale-up)
 
-Drankhan, Holly，“机器人乳头喷雾器的发展降低了成本和劳动力成本”，《进步乳业》，2016年9月30日。[https://www.agproud.com/articles/28362-developments-in-robotic-teat-sprayers-cut-costs-and-labor](https://www.agproud.com/articles/28362-developments-in-robotic-teat-sprayers-cut-costs-and-labor)
+Drankhan, Holly, "Developments in Robotic Teat Sprayers Cut Costs and Labor," *Progressive Dairy*, September 30, 2016. [https://www.agproud.com/articles/28362-developments-in-robotic-teat-sprayers-cut-costs-and-labor](https://www.agproud.com/articles/28362-developments-in-robotic-teat-sprayers-cut-costs-and-labor)
 
-Dürr集团，《使用x-light和x-wheel完美观察与驾驶》，Durrmore杂志，2018年11月13日。[https://www.durr-group.com/en/duerrmore/2019/autonomous-driving/x-light-and-x-wheel](https://www.durr-group.com/en/duerrmore/2019/autonomous-driving/x-light-and-x-wheel)
+Dürr Group, "See and Drive Perfectly with x-light and x-wheel," duerrmore magazine, November 13, 2018. [https://www.durr-group.com/en/duerrmore/2019/autonomous-driving/x-light-and-x-wheel](https://www.durr-group.com/en/duerrmore/2019/autonomous-driving/x-light-and-x-wheel)
 
-埃隆杜、蒂娜、萨姆·曼宁、帕梅拉·米什金和丹尼尔·洛克，“GPT即GPT：大语言模型的劳动力市场影响潜力”，《科学》，2024年第384卷第6702期，第1306–1308页。
+Eloundou, Tyna, Sam Manning, Pamela Mishkin, and Daniel Rock, "GPTs are GPTs: Labor Market Impact Potential of LLMs," *Science*, 2024, 384 (6702), 1306-1308.
 
-Epiroc，《自主物料搬运：迈向未来矿山的关键步骤》，客户案例，2024年4月17日。[https://www.epiroc.com/en-me/customer-stories/2024/autonomous-material-handling-a-crucial-step-toward-the-mine-of-the-future](https://www.epiroc.com/en-me/customer-stories/2024/autonomous-material-handling-a-crucial-step-toward-the-mine-of-the-future)
+Epiroc, "Autonomous Material Handling: A Crucial Step Toward the Mine of the Future," customer story, April 17, 2024. [https://www.epiroc.com/en-me/customer-stories/2024/autonomous-material-handling-a-crucial-step-toward-the-mine-of-the-future](https://www.epiroc.com/en-me/customer-stories/2024/autonomous-material-handling-a-crucial-step-toward-the-mine-of-the-future)
 
-尤因，杰克，“会行走和说话的机器人即将进入汽车工厂”，*纽约时报*，2026年8月11日。[https://www.nytimes.com/2026/08/11/business/humanoid-robots-car-factories.html](https://www.nytimes.com/2026/08/11/business/humanoid-robots-car-factories.html)
+Ewing, Jack, "Robots That Walk and Talk Are Coming to Car Factories," *The New York Times*, August 11, 2026. [https://www.nytimes.com/2026/08/11/business/humanoid-robots-car-factories.html](https://www.nytimes.com/2026/08/11/business/humanoid-robots-car-factories.html)
 
-Fabrico，《维护成本占RAV的百分比：打破借口的关键基准》，博客，2026年6月26日。[https://www.fabrico.io/blog/maintenance-cost-as-percent-of-rav/](https://www.fabrico.io/blog/maintenance-cost-as-percent-of-rav/)
+Fabrico, "Maintenance Cost as Percent of RAV: The Benchmark That Cuts Through Excuses," blog, June 26, 2026. [https://www.fabrico.io/blog/maintenance-cost-as-percent-of-rav/](https://www.fabrico.io/blog/maintenance-cost-as-percent-of-rav/)
 
-联邦航空管理局（FAA），《飞机自动化安全框架》，2025年9月。[https://www.faa.gov/aircraft/air_cert/step/safety_framework_aircraft_automation](https://www.faa.gov/aircraft/air_cert/step/safety_framework_aircraft_automation)
+Federal Aviation Administration (FAA), "Safety Framework for Aircraft Automation," September 2025. [https://www.faa.gov/aircraft/air_cert/step/safety_framework_aircraft_automation](https://www.faa.gov/aircraft/air_cert/step/safety_framework_aircraft_automation)
 
-好吧，西德尼·A.，《工人职能的结构》，《人事与指导杂志》，1955年，第34卷（第2期），第66-73页。
+Fine, Sidney A., "A Structure of Worker Functions," *Personnel and Guidance Journal*, 1955, 34 (2), 66-73.
 
-费恩，西德尼·A. 和韦丽莎·W. 威利，《职能工作分析导论》，密歇根州卡拉马祖：W.E. 阿普约翰就业研究所，1971年。
+Fine, Sidney A. and Wretha W. Wiley, *An Introduction to Functional Job Analysis*, Kalamazoo, MI: W.E. Upjohn Institute for Employment Research, 1971.
 
-Firoozi, Roya，Johnathan Tucker，Stephen Tian，Anirudha Majumdar，Jiankai Sun，Weiyu Liu，Yuke Zhu，Shuran Song，Ashish Kapoor，Karol Hausman，Brian Ichter，Danny Driess，Jiajun Wu，Cewu Lu和Mac Schwager，“机器人领域的基础模型：应用、挑战与未来”，《国际机器人研究杂志》，2025年，第44卷第5期，第701–739页。
+Firoozi, Roya, Johnathan Tucker, Stephen Tian, Anirudha Majumdar, Jiankai Sun, Weiyu Liu, Yuke Zhu, Shuran Song, Ashish Kapoor, Karol Hausman, Brian Ichter, Danny Driess, Jiajun Wu, Cewu Lu, and Mac Schwager, "Foundation Models in Robotics: Applications, Challenges, and the Future," *International Journal of Robotics Research*, 2025, 44 (5), 701-739.
 
-Fori Automation，“Toe Tool Systems”产品页面，2025年。[https://foriauto.com/our-products/end-of-line/alignment-systems/wheel-alignment-systems/toe-tool-systems](https://foriauto.com/our-products/end-of-line/alignment-systems/wheel-alignment-systems/toe-tool-systems)
+Fori Automation, "Toe Tool Systems," product page, 2025. [https://foriauto.com/our-products/end-of-line/alignment-systems/wheel-alignment-systems/toe-tool-systems](https://foriauto.com/our-products/end-of-line/alignment-systems/wheel-alignment-systems/toe-tool-systems)
 
-弗雷，卡尔·本尼迪克特和迈克尔·A·奥斯本，“就业的未来：工作在多大程度上容易被计算机化取代？”，《技术预测与社会变革》，2017年，第114卷，第254-280页。
+Frey, Carl Benedikt and Michael A. Osborne, "The Future of Employment: How Susceptible Are Jobs to Computerisation?," *Technological Forecasting and Social Change*, 2017, 114, 254-280.
 
-Friedel, William C., Jr.，Thomas S. Bettencourt和Daniel L. Freeman，“使用电子分类的番茄收获技术”，美国专利4,033,099，于1977年7月5日授予。[https://patents.google.com/patent/US4033099A/en](https://patents.google.com/patent/US4033099A/en)
+Friedel, William C., Jr., Thomas S. Bettencourt, and Daniel L. Freeman, "Tomato Harvesting Employing Electronic Sorting," U.S. Patent 4,033,099, issued July 5, 1977. [https://patents.google.com/patent/US4033099A/en](https://patents.google.com/patent/US4033099A/en)
 
-弗里德尔，威廉·C.，小和查尔斯·F.迪茨，“番茄收获分类系统”，美国专利4,118,311，于1978年10月3日授权。[https://patents.google.com/patent/US4118311A/en](https://patents.google.com/patent/US4118311A/en)
+Friedel, William C., Jr. and Charles F. Dietz, "Tomato Harvesting Sorting System," U.S. Patent 4,118,311, issued October 3, 1978. [https://patents.google.com/patent/US4118311A/en](https://patents.google.com/patent/US4118311A/en)
 
-戈德曼，莎伦，“一年前，英伟达的詹森·黄说机器人领域的‘ChatGPT时刻’即将到来。现在他说它‘已经临近了’。但真的是这样吗？”《财富》杂志，2026年1月6日。[https://fortune.com/2026/01/06/nvidia-jensen-huang-chatgpt-moment-for-robotics/](https://fortune.com/2026/01/06/nvidia-jensen-huang-chatgpt-moment-for-robotics/)
+Goldman, Sharon, "A Year Ago, Nvidia's Jensen Huang Said the 'ChatGPT Moment' for Robotics Was Around the Corner. Now He Says It's 'Nearly Here.' But Is It?," *Fortune*, January 6, 2026. [https://fortune.com/2026/01/06/nvidia-jensen-huang-chatgpt-moment-for-robotics/](https://fortune.com/2026/01/06/nvidia-jensen-huang-chatgpt-moment-for-robotics/)
 
-冈萨雷斯·瓦尔特、哈维尔，迈特·奥尔蒂斯·德·萨拉特，以及艾托尔·伊巴尔古伦，“面向航空领域线束制造的基于CAD的机器人编程解决方案”，《机器人学》，2023年，第12卷第5期，第130页。
+González Huarte, Javier, Maite Ortiz de Zarate, and Aitor Ibarguren, "CAD-Based Robot Programming Solution for Wire Harness Manufacturing in Aeronautic Sector," *Robotics*, 2023, 12 (5), 130.
 
-格拉茨、乔治和盖伊·迈克尔斯，“机器人在工作中”，《经济与统计评论》，2018年，第100卷第5期，第753–768页。
+Graetz, Georg and Guy Michaels, "Robots at Work," *Review of Economics and Statistics*, 2018, 100 (5), 753-768.
 
-Gridwise，博客文章《机器人出租车如何影响自动驾驶城市中的司机薪酬？》，2025年8月。[https://gridwise.io/blog/how-are-robotaxis-affecting-driver-pay-in-av-cities](https://gridwise.io/blog/how-are-robotaxis-affecting-driver-pay-in-av-cities)
+Gridwise, "How Are Robotaxis Affecting Driver Pay in AV Cities?," blog, August 2025. [https://gridwise.io/blog/how-are-robotaxis-affecting-driver-pay-in-av-cities](https://gridwise.io/blog/how-are-robotaxis-affecting-driver-pay-in-av-cities)
 
-Hirsch, Barry T., David A. Macpherson, 和 William E. Even，“工会会员资格、覆盖范围和CPS收入”[数据集]，Unionstats.com，2026年。[https://unionstats.com/](https://unionstats.com/)
+Hirsch, Barry T., David A. Macpherson, and William E. Even, "Union Membership, Coverage, and Earnings from the CPS" [dataset], Unionstats.com, 2026. [https://unionstats.com/](https://unionstats.com/)
 
-Honerkamp, Paxton，“在 Uber-Waymo 分拆之后，关于自动驾驶车辆的关键劳工争论正在国家首都展开”，CNBC，2026年8月1日。[https://www.cnbc.com/2026/08/01/uber-waymo-autonomous-vehicle-regulation.html](https://www.cnbc.com/2026/08/01/uber-waymo-autonomous-vehicle-regulation.html)
+Honerkamp, Paxton, "Within Uber-Waymo Split, a Key Labor Battle over AVs Is Being Waged in the Nation's Capital," CNBC, August 1, 2026. [https://www.cnbc.com/2026/08/01/uber-waymo-autonomous-vehicle-regulation.html](https://www.cnbc.com/2026/08/01/uber-waymo-autonomous-vehicle-regulation.html)
 
-Huffman, Wallace E.，“美国水果和蔬菜采摘中节省劳动力机械化现状”，*Choices*，2012年，第27卷（第2期）。[https://www.choicesmagazine.org/choices-magazine/theme-articles/immigration-and-agriculture/the-status-of-labor-saving-mechanization-in-us-fruit-and-vegetable-harvesting](https://www.choicesmagazine.org/choices-magazine/theme-articles/immigration-and-agriculture/the-status-of-labor-saving-mechanization-in-us-fruit-and-vegetable-harvesting)
+Huffman, Wallace E., "The Status of Labor-Saving Mechanization in U.S. Fruit and Vegetable Harvesting," *Choices*, 2012, 27 (2). [https://www.choicesmagazine.org/choices-magazine/theme-articles/immigration-and-agriculture/the-status-of-labor-saving-mechanization-in-us-fruit-and-vegetable-harvesting](https://www.choicesmagazine.org/choices-magazine/theme-articles/immigration-and-agriculture/the-status-of-labor-saving-mechanization-in-us-fruit-and-vegetable-harvesting)
 
-Humlum，Anders，《机器人采用与劳动力市场动态》，洛克伍尔基金会研究部研究论文第175号，2021年。
+Humlum, Anders, "Robot Adoption and Labor Market Dynamics," Rockwool Foundation Research Unit Study Paper 175, 2021.
 
-黄志菁、徐润生、林浩德、洪伟智、季静薇、崔克里斯蒂、黄迪、何彤、科文顿、萨普、周寅、郭詹姆斯、安格洛夫和谭明兴，“EMMA：面向自动驾驶的端到端多模态模型”，《机器学习研究汇刊》，2025年。
+Hwang, Jyh-Jing, Runsheng Xu, Hubert Lin, Wei-Chih Hung, Jingwei Ji, Kristy Choi, Di Huang, Tong He, Paul Covington, Benjamin Sapp, Yin Zhou, James Guo, Dragomir Anguelov, and Mingxing Tan, "EMMA: End-to-End Multimodal Model for Autonomous Driving," *Transactions on Machine Learning Research*, 2025.
 
-伊巴尔兹、朱利安、谭杰、切尔西·芬恩、米里纳尔·卡拉克里希南、彼得·帕斯托尔和谢尔盖·莱文，“如何利用深度强化学习训练你的机器人：我们汲取的经验教训”，《国际机器人研究杂志》，2021年，第40卷第4-5期，第698–721页。
+Ibarz, Julian, Jie Tan, Chelsea Finn, Mrinal Kalakrishnan, Peter Pastor, and Sergey Levine, "How to Train Your Robot with Deep Reinforcement Learning: Lessons We Have Learned," *International Journal of Robotics Research*, 2021, 40 (4-5), 698-721.
 
-Ingenia，《摘果机器人》，第93期，2022年12月。[https://www.ingenia.org.uk/articles/fruit-picking-robots/](https://www.ingenia.org.uk/articles/fruit-picking-robots/)
+Ingenia, "Fruit-Picking Robots," Issue 93, December 2022. [https://www.ingenia.org.uk/articles/fruit-picking-robots/](https://www.ingenia.org.uk/articles/fruit-picking-robots/)
 
-国际标准化组织（ISO），“机器人技术——术语”，ISO 8373:2021，日内瓦，2021年。
+International Organization for Standardization (ISO), "Robotics — Vocabulary," ISO 8373:2021, Geneva, 2021.
 
-Jarrett, Cosette，“关于帮助配送亚马逊包裹的人工智能机器人的12个有趣事实”，Amazon官方博客，2023年12月11日。[https://www.aboutamazon.com/news/operations/amazon-robotics-cool-facts](https://www.aboutamazon.com/news/operations/amazon-robotics-cool-facts)
+Jarrett, Cosette, "12 Cool Facts About the AI-Powered Robots That Help Deliver Your Amazon Packages," About Amazon, December 11, 2023. [https://www.aboutamazon.com/news/operations/amazon-robotics-cool-facts](https://www.aboutamazon.com/news/operations/amazon-robotics-cool-facts)
 
-琼斯，查尔斯·I.和克里斯托弗·托内蒂，《过去的自动化与未来的人工智能：薄弱环节如何控制增长激增》，工作论文，斯坦福大学，2026年。[https://web.stanford.edu/~chadj/JonesTonetti_Automation.pdf](https://web.stanford.edu/~chadj/JonesTonetti_Automation.pdf)
+Jones, Charles I. and Christopher Tonetti, "Past Automation and Future A.I.: How Weak Links Tame the Growth Explosion," working paper, Stanford University, 2026. [https://web.stanford.edu/~chadj/JonesTonetti_Automation.pdf](https://web.stanford.edu/~chadj/JonesTonetti_Automation.pdf)
 
-Jurkat, Anne, Rainer Klump和Florian Schneider，“追踪机器人的兴起：IFR数据库及其应用综述”，MPRA论文111812，慕尼黑个人经济学术库，2021年10月。[https://mpra.ub.uni-muenchen.de/111812/](https://mpra.ub.uni-muenchen.de/111812/)
+Jurkat, Anne, Rainer Klump, and Florian Schneider, "Tracking the Rise of Robots: A Survey of the IFR Database and its Applications," MPRA Paper 111812, Munich Personal RePEc Archive, October 2021. [https://mpra.ub.uni-muenchen.de/111812/](https://mpra.ub.uni-muenchen.de/111812/)
 
-卡茨，劳伦斯·F. 和凯文·M. 墨菲，“1963—1987年相对工资的变化：供给与需求因素”，《经济学季刊》，1992年，第107卷第1期，第35—78页。
+Katz, Lawrence F. and Kevin M. Murphy, "Changes in Relative Wages, 1963-1987: Supply and Demand Factors," *Quarterly Journal of Economics*, 1992, 107 (1), 35-78.
 
-川崎机器人公司，“FRP自动化领域的前沿：KADO × IEC开创的喷涂与切割工艺创新”，案例研究，2026年。[https://kawasakirobotics.com/case-studies/at-the-forefront-of-frp-automation-spray-up-and-cutting-process-innovations-pioneered-by-kado-x-iec/](https://kawasakirobotics.com/case-studies/at-the-forefront-of-frp-automation-spray-up-and-cutting-process-innovations-pioneered-by-kado-x-iec/)
+Kawasaki Robotics, "At the Forefront of FRP Automation: Spray-Up and Cutting Process Innovations Pioneered by KADO × IEC," case study, 2026. [https://kawasakirobotics.com/case-studies/at-the-forefront-of-frp-automation-spray-up-and-cutting-process-innovations-pioneered-by-kado-x-iec/](https://kawasakirobotics.com/case-studies/at-the-forefront-of-frp-automation-spray-up-and-cutting-process-innovations-pioneered-by-kado-x-iec/)
 
-Kemp, Charles C., Aaron Edsinger和Eduardo Torres-Jara，“人类环境中机器人操作面临的挑战”，*IEEE机器人与自动化杂志*，2007年，第14卷（1期），第20-29页。
+Kemp, Charles C., Aaron Edsinger, and Eduardo Torres-Jara, "Challenges for Robot Manipulation in Human Environments," *IEEE Robotics &amp; Automation Magazine*, 2007, 14 (1), 20-29.
 
-金武镇、卡尔·佩尔奇、西达尔特·卡拉姆切蒂、泰德·肖、阿什温·巴拉克里希纳、苏拉杰·奈尔、拉斐尔·拉法伊洛夫、伊森·P·福斯特、潘纳格·R·桑凯蒂、权·王、托马斯·科拉尔、本杰明·伯奇菲尔、拉斯·泰德拉克、多尔萨·萨迪格、谢尔盖·列文、珀西·梁和切尔西·芬，“OpenVLA：一种开源视觉-语言-动作模型”，载于《第八届机器人学习会议（CoRL 2024）论文集》，机器学习研究论文集，2025年，第270卷，第2679–2713页。
+Kim, Moo Jin, Karl Pertsch, Siddharth Karamcheti, Ted Xiao, Ashwin Balakrishna, Suraj Nair, Rafael Rafailov, Ethan P. Foster, Pannag R. Sanketi, Quan Vuong, Thomas Kollar, Benjamin Burchfiel, Russ Tedrake, Dorsa Sadigh, Sergey Levine, Percy Liang, and Chelsea Finn, "OpenVLA: An Open-Source Vision-Language-Action Model," in *Proceedings of the 8th Conference on Robot Learning (CoRL 2024)*, Proceedings of Machine Learning Research, 2025, 270, 2679-2713.
 
-Kober，Jens；J. Andrew Bagnell；Jan Peters，“机器人领域的强化学习：综述”，《国际机器人研究杂志》，2013年，第32卷第11期，第1238–1274页。
+Kober, Jens, J. Andrew Bagnell, and Jan Peters, "Reinforcement Learning in Robotics: A Survey," *International Journal of Robotics Research*, 2013, 32 (11), 1238-1274.
 
-科甘，列奥尼德，迪米特里斯·帕帕尼科劳，劳伦斯·D·W.施密特与布莱恩·西格米勒，“技术与劳动力替代：基于专利数据与劳动者层面数据匹配的证据”，NBER工作论文第31846号，2023年。
+Kogan, Leonid, Dimitris Papanikolaou, Lawrence D. W. Schmidt, and Bryan Seegmiller, "Technology and Labor Displacement: Evidence from Linking Patents with Worker-Level Data," NBER Working Paper 31846, 2023.
 
-克罗默、奥利弗、斯科特·尼库姆和乔治·科尼达里斯，“面向操作的机器人学习综述：挑战、表征与算法”，《机器学习研究期刊》，2021年，第22卷第30期，第1–82页。
+Kroemer, Oliver, Scott Niekum, and George Konidaris, "A Review of Robot Learning for Manipulation: Challenges, Representations, and Algorithms," *Journal of Machine Learning Research*, 2021, 22 (30), 1-82.
 
-Link, Albert N., Zachary T. Oliver和Alan C. O'Connor，《先进制造技术基础设施需求的经济分析：高级机器人技术与自动化》，NIST GCR 16-005，美国国家标准与技术研究院，2016年8月。[https://doi.org/10.6028/NIST.GCR.16-005](https://doi.org/10.6028/NIST.GCR.16-005)
+Link, Albert N., Zachary T. Oliver, and Alan C. O'Connor, "Economic Analysis of Technology Infrastructure Needs for Advanced Manufacturing: Advanced Robotics and Automation," NIST GCR 16-005, National Institute of Standards and Technology, August 2016. [https://doi.org/10.6028/NIST.GCR.16-005](https://doi.org/10.6028/NIST.GCR.16-005)
 
-Lise、Jeremy和Fabien Postel-Vinay，“多维技能、筛选与人力资本积累”，《美国经济评论》，2020年，第110卷第8期，第2328–2376页。
+Lise, Jeremy and Fabien Postel-Vinay, "Multidimensional Skills, Sorting, and Human Capital Accumulation," *American Economic Review*, 2020, 110 (8), 2328-2376.
 
-路德维希、延斯、森迪尔·穆莱纳桑和阿谢什·兰巴昌，“大型语言模型：一种应用计量经济学框架”，NBER工作论文第33344号，2025年。
+Ludwig, Jens, Sendhil Mullainathan, and Ashesh Rambachan, "Large Language Models: An Applied Econometric Framework," NBER Working Paper 33344, 2025.
 
-Lung, Natalie，“纽约机器人出租车计划对Waymo扩张造成阻碍”，彭博新闻，2026年2月19日。[https://www.bloomberg.com/news/articles/2026-02-19/new-york-s-robotaxi-plan-pulled-in-setback-to-waymo-expansion](https://www.bloomberg.com/news/articles/2026-02-19/new-york-s-robotaxi-plan-pulled-in-setback-to-waymo-expansion)
+Lung, Natalie, "New York's Robotaxi Plan Pulled in Setback to Waymo Expansion," Bloomberg News, February 19, 2026. [https://www.bloomberg.com/news/articles/2026-02-19/new-york-s-robotaxi-plan-pulled-in-setback-to-waymo-expansion](https://www.bloomberg.com/news/articles/2026-02-19/new-york-s-robotaxi-plan-pulled-in-setback-to-waymo-expansion)
 
-马德利加尔，亚历克西斯·C.，“Waymo用于训练自动驾驶汽车的秘密世界内部”，《大西洋月刊》，2017年8月23日。[https://www.theatlantic.com/technology/archive/2017/08/inside-waymos-secret-testing-and-simulation-facilities/537648/](https://www.theatlantic.com/technology/archive/2017/08/inside-waymos-secret-testing-and-simulation-facilities/537648/)
+Madrigal, Alexis C., "Inside Waymo's Secret World for Training Self-Driving Cars," *The Atlantic*, August 23, 2017. [https://www.theatlantic.com/technology/archive/2017/08/inside-waymos-secret-testing-and-simulation-facilities/537648/](https://www.theatlantic.com/technology/archive/2017/08/inside-waymos-secret-testing-and-simulation-facilities/537648/)
 
-梅森，马修·T.，《迈向机器人操作》，《控制、机器人与自主系统年度评论》，2018年，第1卷，第1-28页。
+Mason, Matthew T., "Toward Robotic Manipulation," *Annual Review of Control, Robotics, and Autonomous Systems*, 2018, 1, 1-28.
 
-Massenkoff、Maxim和Peter McCrory，《人工智能对劳动市场的影响：一种新的衡量标准与早期证据》，Anthropic，2026年3月5日。[https://www.anthropic.com/research/labor-market-impacts](https://www.anthropic.com/research/labor-market-impacts)
+Massenkoff, Maxim and Peter McCrory, "Labor Market Impacts of AI: A New Measure and Early Evidence," Anthropic, March 5, 2026. [https://www.anthropic.com/research/labor-market-impacts](https://www.anthropic.com/research/labor-market-impacts)
 
-Mayekawa，《去骨机》，产品页面，2026a。[https://mayekawa.com/products/deboning_machines/](https://mayekawa.com/products/deboning_machines/)
+Mayekawa, "Deboning Machines," product page, 2026a. [https://mayekawa.com/products/deboning_machines/](https://mayekawa.com/products/deboning_machines/)
 
-Mayekawa，“利用可靠的去骨技术减少工作量并稳定生产以满足猪肉市场需求”，与Mayekawa合著，2026b（无日期；检索于2026年9月29日）。[https://mayekawa.com/with/stories/hamdas/](https://mayekawa.com/with/stories/hamdas/)
+Mayekawa, "Reducing Workloads with Reliable Deboning Technology and Stabilizing Production to Meet Market Demands for Pork," With Mayekawa, 2026b (undated; retrieved September 29, 2026). [https://mayekawa.com/with/stories/hamdas/](https://mayekawa.com/with/stories/hamdas/)
 
-麦肯锡公司，《机器人的未来：智能、适应性强，且融入您的团队》，《下一个正常状态》，2026年。[https://www.mckinsey.com/featured-insights/the-next-normal/robotics](https://www.mckinsey.com/featured-insights/the-next-normal/robotics)
+McKinsey &amp; Company, "The Future of Robotics: Intelligent, Adaptable, and on Your Team," The Next Normal, 2026. [https://www.mckinsey.com/featured-insights/the-next-normal/robotics](https://www.mckinsey.com/featured-insights/the-next-normal/robotics)
 
-梅茨格、让-Claude，奥利维耶·朗贝尔西，安东内拉·卡利菲，达里娅·迪纳奇，克劳迪奥·佩特里洛，保罗·罗西，法比奥·M·孔蒂，以及罗杰·加塞尔，“基于评估的机器人辅助治疗中运动难度的选择与调整：一项采用手部康复机器人的pilot研究”，《神经工程与康复杂志》，2014年，第11卷，第154页。
+Metzger, Jean-Claude, Olivier Lambercy, Antonella Califfi, Daria Dinacci, Claudio Petrillo, Paolo Rossi, Fabio M. Conti, and Roger Gassert, "Assessment-Driven Selection and Adaptation of Exercise Difficulty in Robot-Assisted Therapy: A Pilot Study with a Hand Rehabilitation Robot," *Journal of NeuroEngineering and Rehabilitation*, 2014, 11, 154.
 
-莫拉维克，汉斯，《心灵之子：机器人与人类智能的未来》，马萨诸塞州剑桥：哈佛大学出版社，1988年。
+Moravec, Hans, *Mind Children: The Future of Robot and Human Intelligence*, Cambridge, MA: Harvard University Press, 1988.
 
-摩根士丹利，“人形机器人市场预计在2050年达到5万亿美元，”2025年5月14日。[https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050](https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050)
+Morgan Stanley, "Humanoid Robot Market Expected to Reach $5 Trillion by 2050," May 14, 2025. [https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050](https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050)
 
-摩根士丹利研究部，《人形机器人：具身人工智能的投资影响》，报告，2024年6月26日。
+Morgan Stanley Research, "Humanoids: Investment Implications of Embodied AI," report, June 26, 2024.
 
-纳瓦斯-雷亚斯科斯，加布里埃尔·E.，大卫·罗梅罗，约翰·斯塔赫雷，以及阿尔贝托·卡瓦列罗-鲁伊斯，“协作机器人支持下的线束装配工艺：文献综述与研发呼吁”，《机器人学》，2022年，第11卷第3期，第65页。
+Navas-Reascos, Gabriel E., David Romero, Johan Stahre, and Alberto Caballero-Ruiz, "Wire Harness Assembly Process Supported by Collaborative Robots: Literature Review and Call for R&amp;D," *Robotics*, 2022, 11 (3), 65.
 
-《日经新闻》，“前川制作所推出猪肉去骨机器人“HAMDAS””[Mayekawa推出HAMDAS猪肉去骨机器人]，*日本经济新闻*，1998年9月14日。[https://news.nissyoku.co.jp/news/nss-8423-0032](https://news.nissyoku.co.jp/news/nss-8423-0032)
+Nissyoku Shimbun, "前川製作所が豚もも肉脱骨ロボット「ハムダス」発売" [Mayekawa Launches HAMDAS Pork Ham Deboning Robot], *Nihon Shokuryo Shimbun*, September 14, 1998. [https://news.nissyoku.co.jp/news/nss-8423-0032](https://news.nissyoku.co.jp/news/nss-8423-0032)
 
-Oitzman, Mike，“药物机器人推动自动化奶牛医疗保健的发展”，*The Robot Report*，2025年7月13日。[https://www.therobotreport.com/pharm-robotics-advances-automated-dairy-cow-healthcare/](https://www.therobotreport.com/pharm-robotics-advances-automated-dairy-cow-healthcare/)
+Oitzman, Mike, "Pharm Robotics Advances Automated Dairy Cow Healthcare," *The Robot Report*, July 13, 2025. [https://www.therobotreport.com/pharm-robotics-advances-automated-dairy-cow-healthcare/](https://www.therobotreport.com/pharm-robotics-advances-automated-dairy-cow-healthcare/)
 
-Oxmaint，《食品制造维护预算：规划、基准与成本控制》，2026年3月28日。[https://oxmaint.com/industries/food-manufacturing/food-manufacturing-maintenance-budgeting-benchmarks-cost-control](https://oxmaint.com/industries/food-manufacturing/food-manufacturing-maintenance-budgeting-benchmarks-cost-control)
+Oxmaint, "Food Manufacturing Maintenance Budgeting: Planning, Benchmarks, and Cost Control," March 28, 2026. [https://oxmaint.com/industries/food-manufacturing/food-manufacturing-maintenance-budgeting-benchmarks-cost-control](https://oxmaint.com/industries/food-manufacturing/food-manufacturing-maintenance-budgeting-benchmarks-cost-control)
 
-帕洛蒂诺，露西亚，“面向仓储与物流的机器人技术：技术、挑战与未来发展方向”，《控制、机器人与自主系统年度评论》，2026年，第9卷，第377–401页。
+Pallottino, Lucia, "Robotics for Warehouses and Logistics: Technologies, Challenges, and Future Directions," *Annual Review of Control, Robotics, and Autonomous Systems*, 2026, 9, 377-401.
 
-波兰尼，迈克尔，《隐性维度》，纽约花园城：道布尔戴出版社，1966年。
+Polanyi, Michael, *The Tacit Dimension*, Garden City, NY: Doubleday, 1966.
 
-Pumacay、Wilbert、Ishika Singh、Jiafei Duan、Ranjay Krishna、Jesse Thomason和Dieter Fox，“THE COLOSSEUM：用于评估机器人操作泛化能力的基准”，arXiv:2402.08191，2024年。
+Pumacay, Wilbert, Ishika Singh, Jiafei Duan, Ranjay Krishna, Jesse Thomason, and Dieter Fox, "THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation," arXiv:2402.08191, 2024.
 
-路透社，“了解SwagBot：利用人工智能的机器人牧羊机，防止土壤退化”，Rappler，2024年12月12日。[https://www.rappler.com/technology/innovations/swagbot-artificial-intelligence-powered-robot-cattle-herder/](https://www.rappler.com/technology/innovations/swagbot-artificial-intelligence-powered-robot-cattle-herder/)
+Reuters, "Meet SwagBot, the AI-Powered Robot Cattle Herder Preventing Soil Degradation," Rappler, December 12, 2024. [https://www.rappler.com/technology/innovations/swagbot-artificial-intelligence-powered-robot-cattle-herder/](https://www.rappler.com/technology/innovations/swagbot-artificial-intelligence-powered-robot-cattle-herder/)
 
-Rivière, Yann和Jean-Stanislas Denain，“自主性的应用：评估2026年机器人的能力”，Epoch AI，2026年。[https://epoch.ai/publications/where-autonomy-works-evaluating-robot-capabilities-in-2026](https://epoch.ai/publications/where-autonomy-works-evaluating-robot-capabilities-in-2026)
+Rivière, Yann and Jean-Stanislas Denain, "Where Autonomy Works: Evaluating Robot Capabilities in 2026," Epoch AI, 2026. [https://epoch.ai/publications/where-autonomy-works-evaluating-robot-capabilities-in-2026](https://epoch.ai/publications/where-autonomy-works-evaluating-robot-capabilities-in-2026)
 
-Robbins, Jacob，“Apptronik筹集5.2亿美元作为人形机器人融资，业务增长300%”，PitchBook新闻，2026年2月11日。[https://pitchbook.com/news/articles/apptronik-raises-520m-as-vc-funding-for-humanoid-robotics-explodes-300](https://pitchbook.com/news/articles/apptronik-raises-520m-as-vc-funding-for-humanoid-robotics-explodes-300)
+Robbins, Jacob, "Apptronik Raises $520M as VC Funding for Humanoid Robotics Explodes 300%," PitchBook News, February 11, 2026. [https://pitchbook.com/news/articles/apptronik-raises-520m-as-vc-funding-for-humanoid-robotics-explodes-300](https://pitchbook.com/news/articles/apptronik-raises-520m-as-vc-funding-for-humanoid-robotics-explodes-300)
 
-《机器人报告》，“Path Robotics筹集1亿美元用于自动化焊接”，2024年10月28日。[https://www.therobotreport.com/path-robotics-raises-100m-to-automate-welding/](https://www.therobotreport.com/path-robotics-raises-100m-to-automate-welding/)
+The Robot Report, "Path Robotics Raises $100M to Automate Welding," October 28, 2024. [https://www.therobotreport.com/path-robotics-raises-100m-to-automate-welding/](https://www.therobotreport.com/path-robotics-raises-100m-to-automate-welding/)
 
-《机器人报告》，标题为“奥基博在新泽西设立总部并在美国市场推出EG7机器人”，2025年4月11日。[https://www.therobotreport.com/okibo-opens-new-jersey-hq-and-launches-eg7-robot-in-u-s-market/](https://www.therobotreport.com/okibo-opens-new-jersey-hq-and-launches-eg7-robot-in-u-s-market/)
+The Robot Report, "Okibo Opens New Jersey HQ and Launches EG7 Robot in U.S. Market," April 11, 2025. [https://www.therobotreport.com/okibo-opens-new-jersey-hq-and-launches-eg7-robot-in-u-s-market/](https://www.therobotreport.com/okibo-opens-new-jersey-hq-and-launches-eg7-robot-in-u-s-market/)
 
-罗森，C.A.，“机器视觉与机器人技术：工业需求”，载于乔治·G·多德与洛塔尔·罗斯索尔主编的《计算机视觉与基于传感器的机器人》，施普林格出版社，1979年，第3–22页。
+Rosen, C. A., "Machine Vision and Robotics: Industrial Requirements," in George G. Dodd and Lothar Rossol, eds., *Computer Vision and Sensor-Based Robots*, Springer, 1979, 3-22.
 
-SAE国际组织，《道路机动车辆驾驶自动化系统相关术语的分类与定义》，SAE推荐实践J3016_202104，2021年4月。
+SAE International, "Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles," SAE Recommended Practice J3016_202104, April 2021.
 
-Sandvik，“Sandvik推出AutoMine AutoLoad 2.0以提升自主铲斗装载能力”，新闻稿，2023年6月14日。[https://www.mining.sandvik/en/news-and-media/news-archive/2023/06/sandvik-introduces-automine-autoload-2.0-for-improved-autonomous-bucket-loading](https://www.mining.sandvik/en/news-and-media/news-archive/2023/06/sandvik-introduces-automine-autoload-2.0-for-improved-autonomous-bucket-loading)
+Sandvik, "Sandvik Introduces AutoMine AutoLoad 2.0 for Improved Autonomous Bucket Loading," press release, June 14, 2023. [https://www.mining.sandvik/en/news-and-media/news-archive/2023/06/sandvik-introduces-automine-autoload-2.0-for-improved-autonomous-bucket-loading](https://www.mining.sandvik/en/news-and-media/news-archive/2023/06/sandvik-introduces-automine-autoload-2.0-for-improved-autonomous-bucket-loading)
 
-Schenck RoTec，《轮毂装配线：单独及完整解决方案》，产品页面，2025年。[https://www.schenck-rotec.com/en-us/product/wheel-assembly-lines/](https://www.schenck-rotec.com/en-us/product/wheel-assembly-lines/)
+Schenck RoTec, "Wheel Assembly Lines: Individual &amp; Complete Solutions," product page, 2025. [https://www.schenck-rotec.com/en-us/product/wheel-assembly-lines/](https://www.schenck-rotec.com/en-us/product/wheel-assembly-lines/)
 
-Scoop报道：“Scott Technology与Silver Fern Farms的‘黄金机会’”，Scott Technology公告，2022年9月14日。[https://www.scoop.co.nz/stories/BU2209/S00201/golden-opportunity-for-scott-technology-with-silver-fern-farms.htm](https://www.scoop.co.nz/stories/BU2209/S00201/golden-opportunity-for-scott-technology-with-silver-fern-farms.htm)
+Scoop, "‘Golden Opportunity’ for Scott Technology with Silver Fern Farms," Scott Technology announcement, September 14, 2022. [https://www.scoop.co.nz/stories/BU2209/S00201/golden-opportunity-for-scott-technology-with-silver-fern-farms.htm](https://www.scoop.co.nz/stories/BU2209/S00201/golden-opportunity-for-scott-technology-with-silver-fern-farms.htm)
 
-Simbe Robotics，“Tally”产品页面，2026年。[https://www.simberobotics.com/store-intelligence/tally](https://www.simberobotics.com/store-intelligence/tally)
+Simbe Robotics, "Tally," product page, 2026. [https://www.simberobotics.com/store-intelligence/tally](https://www.simberobotics.com/store-intelligence/tally)
 
-Statista，"1970年至2025年美国工业消费者平均零售电力价格"，2026年4月28日。[https://www.statista.com/statistics/190680/us-industrial-consumer-price-estimates-for-retail-electricity-since-1970/](https://www.statista.com/statistics/190680/us-industrial-consumer-price-estimates-for-retail-electricity-since-1970/)
+Statista, "Average Retail Electricity Price for Industrial Consumers in the United States from 1970 to 2025," April 28, 2026. [https://www.statista.com/statistics/190680/us-industrial-consumer-price-estimates-for-retail-electricity-since-1970/](https://www.statista.com/statistics/190680/us-industrial-consumer-price-estimates-for-retail-electricity-since-1970/)
 
-Suresh、Sudharshan、Qi Haozhi、Wu Tingfan、Fan Taosha、Luis Pineda、Lambeta Mike、Malik Jitendra、Kalakrishnan Mrinal、Calandra Roberto、Kaess Michael、Ortiz Joseph和Mukadam Mustafa，“基于神经场的NeuralFeels：用于手持操作的视觉触觉感知”，《科学机器人学》，2024年，第9卷第96期，eadl0628。
+Suresh, Sudharshan, Haozhi Qi, Tingfan Wu, Taosha Fan, Luis Pineda, Mike Lambeta, Jitendra Malik, Mrinal Kalakrishnan, Roberto Calandra, Michael Kaess, Joseph Ortiz, and Mustafa Mukadam, "NeuralFeels with Neural Fields: Visuotactile Perception for In-Hand Manipulation," *Science Robotics*, 2024, 9 (96), eadl0628.
 
-Svanberg, Maja, Wensu Li, Martin Fleming, Brian Goehring和Neil Thompson，“超越AI暴露：哪些任务可以通过计算机视觉实现高效自动化？”，MIT FutureTech工作论文，2024年1月。[https://futuretech.mit.edu/publication/beyond-ai-exposure-which-tasks-are-cost-effective-to-automate-with-computer-vision](https://futuretech.mit.edu/publication/beyond-ai-exposure-which-tasks-are-cost-effective-to-automate-with-computer-vision)
+Svanberg, Maja, Wensu Li, Martin Fleming, Brian Goehring, and Neil Thompson, "Beyond AI Exposure: Which Tasks Are Cost-Effective to Automate with Computer Vision?," MIT FutureTech working paper, January 2024. [https://futuretech.mit.edu/publication/beyond-ai-exposure-which-tasks-are-cost-effective-to-automate-with-computer-vision](https://futuretech.mit.edu/publication/beyond-ai-exposure-which-tasks-are-cost-effective-to-automate-with-computer-vision)
 
-Tamkin、Alex、Miles McCain、Kunal Handa、Esin Durmus、Liane Lovitt、Ankur Rathi、Saffron Huang、Alfred Mountfield、Jerry Hong、Stuart Ritchie、Michael Stern、Brian Clarke、Landon Goldberg、Theodore R. Sumers、Jared Mueller、William McEachen、Wes Mitchell、Shan Carter、Jack Clark、Jared Kaplan和Deep Ganguli，“Clio：面向现实世界AI应用的隐私保护洞察”，arXiv:2412.13678，2024。
+Tamkin, Alex, Miles McCain, Kunal Handa, Esin Durmus, Liane Lovitt, Ankur Rathi, Saffron Huang, Alfred Mountfield, Jerry Hong, Stuart Ritchie, Michael Stern, Brian Clarke, Landon Goldberg, Theodore R. Sumers, Jared Mueller, William McEachen, Wes Mitchell, Shan Carter, Jack Clark, Jared Kaplan, and Deep Ganguli, "Clio: Privacy-Preserving Insights into Real-World AI Use," arXiv:2412.13678, 2024.
 
-Tamkin, Alex和Peter McCrory，“通过Claude对话估算人工智能生产力提升”，Anthropic，2025年。[https://www.anthropic.com/research/estimating-productivity-gains](https://www.anthropic.com/research/estimating-productivity-gains)
+Tamkin, Alex and Peter McCrory, "Estimating AI Productivity Gains from Claude Conversations," Anthropic, 2025. [https://www.anthropic.com/research/estimating-productivity-gains](https://www.anthropic.com/research/estimating-productivity-gains)
 
-Tedrake, Russ，《机器人操作：感知、规划与控制》，MIT 6.421课程讲义，2026年。[http://manipulation.mit.edu](http://manipulation.mit.edu)
+Tedrake, Russ, *Robotic Manipulation: Perception, Planning, and Control*, course notes for MIT 6.421, 2026. [http://manipulation.mit.edu](http://manipulation.mit.edu)
 
-Telexistence，新闻稿，2022年8月10日。“Telexistence将在300家FamilyMart商店安装人工智能机器人‘TX SCARA’”，[https://tx-inc.com/en/blog/2022/08/10/11737/](https://tx-inc.com/en/blog/2022/08/10/11737/)
+Telexistence, "Telexistence to Begin Installing AI Robot 'TX SCARA' in 300 FamilyMart Stores," press release, August 10, 2022. [https://tx-inc.com/en/blog/2022/08/10/11737/](https://tx-inc.com/en/blog/2022/08/10/11737/)
 
-托马斯，夏洛特，《机器人的崛起》，METSTRADE，2023年10月23日。[https://www.metstrade.com/news/superyacht/rise-of-the-robots](https://www.metstrade.com/news/superyacht/rise-of-the-robots)
+Thomas, Charlotte, "Rise of the Robots," METSTRADE, October 23, 2023. [https://www.metstrade.com/news/superyacht/rise-of-the-robots](https://www.metstrade.com/news/superyacht/rise-of-the-robots)
 
-特拉梅尔、菲利普和安东·科里内克，“变革性人工智能条件下的经济增长”，《经济学年鉴》，2026年，第18卷，第589–611页。
+Trammell, Philip and Anton Korinek, "Economic Growth Under Transformative AI," *Annual Review of Economics*, 2026, 18, 589-611.
 
-转型中心线束，“机器人挑战赛 2026”，2026年。[https://www.leitungssatz-hub.de/en/robotik-challenge/robotik-challenge-2026/](https://www.leitungssatz-hub.de/en/robotik-challenge/robotik-challenge-2026/)
+Transformation Hub Wiring Harness, "Robotics Challenge 2026," 2026. [https://www.leitungssatz-hub.de/en/robotik-challenge/robotik-challenge-2026/](https://www.leitungssatz-hub.de/en/robotik-challenge/robotik-challenge-2026/)
 
-瑞银集团，《世界准备好迎接10亿台机器人了吗？》，瑞银全球研究Q系列，2025年6月17日。
+UBS, "Is the World Ready for 1bn Robots?," UBS Global Research Q-Series, June 17, 2025.
 
-密歇根大学，《密歇根大学开放Mcity测试环境用于互联与无人驾驶车辆》，密歇根工程新闻，2015年7月20日。[https://news.engin.umich.edu/2015/07/u-m-opens-mcity-test-environment-for-connected-and-driverless-vehicles/](https://news.engin.umich.edu/2015/07/u-m-opens-mcity-test-environment-for-connected-and-driverless-vehicles/)
+University of Michigan, "U-M Opens Mcity Test Environment for Connected and Driverless Vehicles," Michigan Engineering News, July 20, 2015. [https://news.engin.umich.edu/2015/07/u-m-opens-mcity-test-environment-for-connected-and-driverless-vehicles/](https://news.engin.umich.edu/2015/07/u-m-opens-mcity-test-environment-for-connected-and-driverless-vehicles/)
 
-美国经济分析局（BEA），“按类型划分的私人设备固定投资价格指数：计算机及外围设备[B935RG3A086NBEA]”，NIPA表5.5.4，摘自FRED，圣路易斯联邦储备银行，2026年。[https://fred.stlouisfed.org/series/B935RG3A086NBEA](https://fred.stlouisfed.org/series/B935RG3A086NBEA)
+U.S. Bureau of Economic Analysis (BEA), "Price Indexes for Private Fixed Investment in Equipment by Type: Computers and Peripheral Equipment [B935RG3A086NBEA]," NIPA Table 5.5.4, retrieved from FRED, Federal Reserve Bank of St. Louis, 2026. [https://fred.stlouisfed.org/series/B935RG3A086NBEA](https://fred.stlouisfed.org/series/B935RG3A086NBEA)
 
-美国劳工统计局（BLS），“用于估算美国劳动生产力工作小时数的新方法”，生产力与技术办公室技术说明，2022年11月3日。[https://www.bls.gov/productivity/technical-notes/labor-productivity-hours-worked-method-using-ces-all-employee-hours-nov-2022.htm](https://www.bls.gov/productivity/technical-notes/labor-productivity-hours-worked-method-using-ces-all-employee-hours-nov-2022.htm)
+U.S. Bureau of Labor Statistics (BLS), "A New Methodology for Estimating Hours Worked for U.S. Labor Productivity Measurement," Office of Productivity and Technology technical note, November 3, 2022. [https://www.bls.gov/productivity/technical-notes/labor-productivity-hours-worked-method-using-ces-all-employee-hours-nov-2022.htm](https://www.bls.gov/productivity/technical-notes/labor-productivity-hours-worked-method-using-ces-all-employee-hours-nov-2022.htm)
 
-美国劳工统计局（BLS），“职业就业和工资统计（OEWS）：2025年5月全国职业就业和工资估算”，2025年。[https://www.bls.gov/oes/tables.htm](https://www.bls.gov/oes/tables.htm)
+U.S. Bureau of Labor Statistics (BLS), "Occupational Employment and Wage Statistics (OEWS): May 2025 National Occupational Employment and Wage Estimates," 2025. [https://www.bls.gov/oes/tables.htm](https://www.bls.gov/oes/tables.htm)
 
-美国劳工统计局（BLS），“所有城市消费者的消费者价格指数：新车辆，美国城市平均价格，未进行季节性调整 [CUUR0000SETA01]”，2026a。[https://www.bls.gov/cpi/](https://www.bls.gov/cpi/)
+U.S. Bureau of Labor Statistics (BLS), "Consumer Price Index for All Urban Consumers: New Vehicles, U.S. City Average, Not Seasonally Adjusted [CUUR0000SETA01]," 2026a. [https://www.bls.gov/cpi/](https://www.bls.gov/cpi/)
 
-美国劳工统计局（BLS），“农业及相关行业的就业水平[LNS12034560]及就业水平[CE16OV]”，当前人口调查，源自圣路易斯联邦储备银行FRED数据库，2026年b版。[https://fred.stlouisfed.org/series/LNS12034560](https://fred.stlouisfed.org/series/LNS12034560)
+U.S. Bureau of Labor Statistics (BLS), "Employment Level - Agriculture and Related Industries [LNS12034560] and Employment Level [CE16OV]," Current Population Survey, retrieved from FRED, Federal Reserve Bank of St. Louis, 2026b. [https://fred.stlouisfed.org/series/LNS12034560](https://fred.stlouisfed.org/series/LNS12034560)
 
-美国劳工统计局（BLS），“职业就业和工资统计：常见问题解答”，2026c年版本，检索于2026年9月21日。[https://www.bls.gov/oes/oes_ques.htm](https://www.bls.gov/oes/oes_ques.htm)
+U.S. Bureau of Labor Statistics (BLS), "Occupational Employment and Wage Statistics: Frequently Asked Questions," 2026c, retrieved September 21, 2026. [https://www.bls.gov/oes/oes_ques.htm](https://www.bls.gov/oes/oes_ques.htm)
 
-美国人口普查局，《年度资本支出调查：机器人设备支出，2019-2022年》，2024年。[https://www.census.gov/programs-surveys/aces.html](https://www.census.gov/programs-surveys/aces.html)
+U.S. Census Bureau, "Annual Capital Expenditures Survey: Robotic Equipment Expenditures, 2019-2022," 2024. [https://www.census.gov/programs-surveys/aces.html](https://www.census.gov/programs-surveys/aces.html)
 
-美国交通部监察长办公室，《加强FAA监管可能减少飞行甲板自动化设备使用增加带来的风险》，审计报告AV-2016-013，2016年1月7日。[https://www.oig.dot.gov/sites/default/files/FAA%20Flight%20Decek%20Automation_Final%20Report%5E1-7-16.pdf](https://www.oig.dot.gov/sites/default/files/FAA%20Flight%20Decek%20Automation_Final%20Report%5E1-7-16.pdf)
+U.S. Department of Transportation Office of Inspector General, "Enhanced FAA Oversight Could Reduce Hazards Associated with Increased Use of Flight Deck Automation," Audit Report AV-2016-013, January 7, 2016. [https://www.oig.dot.gov/sites/default/files/FAA%20Flight%20Decek%20Automation_Final%20Report%5E1-7-16.pdf](https://www.oig.dot.gov/sites/default/files/FAA%20Flight%20Decek%20Automation_Final%20Report%5E1-7-16.pdf)
 
-Vitiello, V., K.-W. Kwok, 和 G.-Z. Yang，“机器人辅助微创手术简介”，载于Paula Gomes编，《医疗机器人：微创手术》，Woodhead Publishing，2012年，第1-40页。
+Vitiello, V., K.-W. Kwok, and G.-Z. Yang, "Introduction to Robot-Assisted Minimally Invasive Surgery (MIS)," in Paula Gomes, ed., *Medical Robotics: Minimally Invasive Surgery*, Woodhead Publishing, 2012, 1-40.
 
-Wallace, Neal，《肉商机器人按 carcase 数以美元计酬》，《农民周刊》（新西兰），2022年9月30日。[https://www.farmersweekly.co.nz/technology/butcher-bot-pays-off-in-dollars-per-carcase/](https://www.farmersweekly.co.nz/technology/butcher-bot-pays-off-in-dollars-per-carcase/)
+Wallace, Neal, "Butcher Bot Pays Off in Dollars per Carcase," *Farmers Weekly* (New Zealand), September 30, 2022. [https://www.farmersweekly.co.nz/technology/butcher-bot-pays-off-in-dollars-per-carcase/](https://www.farmersweekly.co.nz/technology/butcher-bot-pays-off-in-dollars-per-carcase/)
 
-华莱士，尼尔，“机器人肉类工厂的一次巨大飞跃”，《农民周刊》（新西兰），2024年4月22日。[https://www.farmersweekly.co.nz/technology/one-giant-leap-for-robo-meatworks/](https://www.farmersweekly.co.nz/technology/one-giant-leap-for-robo-meatworks/)
+Wallace, Neal, "One Giant LEAP for Robo Meatworks," *Farmers Weekly* (New Zealand), April 22, 2024. [https://www.farmersweekly.co.nz/technology/one-giant-leap-for-robo-meatworks/](https://www.farmersweekly.co.nz/technology/one-giant-leap-for-robo-meatworks/)
 
-王汉臣、傅天凡、杜元启、高文浩、黄可欣、刘子明、Payal Chandak、刘盛超、Peter Van Katwyk、Andreea Deac、Anima Anandkumar、Karianne Bergen、Carla P. Gomes、Shirley Ho、Pushmeet Kohli、Joan Lasenby、Jure Leskovec、刘铁岩、Arjun Manrai、Debora Marks、Bharath Ramsundar、Le Song、孙季文、唐剑、Petar Veličković、Max Welling、张林峰、Connor W. Coley、Yoshua Bengio和Marinka Zitnik，“人工智能时代的科学发现”，《自然》杂志，2023年，第620期，第47–60页。
+Wang, Hanchen, Tianfan Fu, Yuanqi Du, Wenhao Gao, Kexin Huang, Ziming Liu, Payal Chandak, Shengchao Liu, Peter Van Katwyk, Andreea Deac, Anima Anandkumar, Karianne Bergen, Carla P. Gomes, Shirley Ho, Pushmeet Kohli, Joan Lasenby, Jure Leskovec, Tie-Yan Liu, Arjun Manrai, Debora Marks, Bharath Ramsundar, Le Song, Jimeng Sun, Jian Tang, Petar Veličković, Max Welling, Linfeng Zhang, Connor W. Coley, Yoshua Bengio, and Marinka Zitnik, "Scientific Discovery in the Age of Artificial Intelligence," *Nature*, 2023, 620, 47-60.
 
-Waste360，2023年11月，《问答：AMP的Matanya Horowitz谈将AI引入回收领域以及该技术如何发展》，[https://www.waste360.com/waste-recycling/q-a-amp-s-matanya-horowitz-on-bringing-ai-to-the-recycling-and-how-the-tech-is-advancing](https://www.waste360.com/waste-recycling/q-a-amp-s-matanya-horowitz-on-bringing-ai-to-the-recycling-and-how-the-tech-is-advancing)
+Waste360, "Q&amp;A: AMP's Matanya Horowitz on Bringing AI to the Recycling World and How the Tech Is Advancing," November 2023. [https://www.waste360.com/waste-recycling/q-a-amp-s-matanya-horowitz-on-bringing-ai-to-the-recycling-and-how-the-tech-is-advancing](https://www.waste360.com/waste-recycling/q-a-amp-s-matanya-horowitz-on-bringing-ai-to-the-recycling-and-how-the-tech-is-advancing)
 
-WATTAgNet，《新一代自动化去骨机》，2018年10月1日。[https://www.wattagnet.com/broilers-turkeys/processing-slaughter/article/15526256/the-new-generation-of-automated-deboning-machines-wattagnet](https://www.wattagnet.com/broilers-turkeys/processing-slaughter/article/15526256/the-new-generation-of-automated-deboning-machines-wattagnet)
+WATTAgNet, "The New Generation of Automated Deboning Machines," October 1, 2018. [https://www.wattagnet.com/broilers-turkeys/processing-slaughter/article/15526256/the-new-generation-of-automated-deboning-machines-wattagnet](https://www.wattagnet.com/broilers-turkeys/processing-slaughter/article/15526256/the-new-generation-of-automated-deboning-machines-wattagnet)
 
-韦布，迈克尔，《人工智能对劳动力市场的影响》，工作论文，斯坦福大学，2020年。
+Webb, Michael, "The Impact of Artificial Intelligence on the Labor Market," working paper, Stanford University, 2020.
 
-Wessling, Brianna，“有了新资金，大型计划将建筑机器人引入美国”，*机器人报告*，2026年7月17日。[https://www.therobotreport.com/with-new-funding-monumental-plans-bring-construction-robots-u-s/](https://www.therobotreport.com/with-new-funding-monumental-plans-bring-construction-robots-u-s/)
+Wessling, Brianna, "With New Funding, Monumental Plans to Bring Its Construction Robots to the U.S.," *The Robot Report*, July 17, 2026. [https://www.therobotreport.com/with-new-funding-monumental-plans-bring-construction-robots-u-s/](https://www.therobotreport.com/with-new-funding-monumental-plans-bring-construction-robots-u-s/)
 
-Wishart-Smith, Heather，“Built Robotics推出自主堆桩机器人，加速太阳能项目推广”，*Forbes*，2023年3月20日。[https://www.forbes.com/sites/heatherwishartsmith/2023/03/20/built-robotics-unveils-autonomous-pile-driving-robot-expediting-solar-rollout/](https://www.forbes.com/sites/heatherwishartsmith/2023/03/20/built-robotics-unveils-autonomous-pile-driving-robot-expediting-solar-rollout/)
+Wishart-Smith, Heather, "Built Robotics Unveils Autonomous Pile Driving Robot, Expediting Solar Rollout," *Forbes*, March 20, 2023. [https://www.forbes.com/sites/heatherwishartsmith/2023/03/20/built-robotics-unveils-autonomous-pile-driving-robot-expediting-solar-rollout/](https://www.forbes.com/sites/heatherwishartsmith/2023/03/20/built-robotics-unveils-autonomous-pile-driving-robot-expediting-solar-rollout/)
 
-Yotzov, Ivan, Jose Maria Barrero, Nicholas Bloom, Philip Bunn, Steven J. Davis, Kevin M. Foster, Aaron Jalca, Brent H. Meyer, Paul Mizen, Michael A. Navarrete, Pawel Smietanka, Gregory Thwaites, 和 Ben Zhe Wang，《人工智能的公司数据》，NBER工作论文34836，2026年。[https://doi.org/10.3386/w34836](https://doi.org/10.3386/w34836)
+Yotzov, Ivan, Jose Maria Barrero, Nicholas Bloom, Philip Bunn, Steven J. Davis, Kevin M. Foster, Aaron Jalca, Brent H. Meyer, Paul Mizen, Michael A. Navarrete, Pawel Smietanka, Gregory Thwaites, and Ben Zhe Wang, "Firm Data on AI," NBER Working Paper 34836, 2026. [https://doi.org/10.3386/w34836](https://doi.org/10.3386/w34836)
 
-Yu, Zhen、Jingyu Wang、Ting Zuo、James Alm、Xun Li和Xue Li，“Robotaxis降低出租车司机收入”，《人文与社会科学传播》，2026年，第13卷，文章编号629。
+Yu, Zhen, Jingyu Wang, Ting Zuo, James Alm, Xun Li, and Xue Li, "Robotaxis Reduce Taxi Drivers' Income," *Humanities and Social Sciences Communications*, 2026, 13, article 629.
 
-泽伊拉，约瑟夫，“工人、机器与经济增长”，《经济学季刊》，1998年，第113卷第4期，第1091–1117页。
+Zeira, Joseph, "Workers, Machines, and Economic Growth," *Quarterly Journal of Economics*, 1998, 113 (4), 1091-1117.
 
-Ziemerink, Jan，“如何成功管理自动牛犊喂食器”，Förster-Technik北美报告会，Vita Plus，2018年。[https://www.vitaplus.com/wp-content/uploads/2018/06/Successfull-Calfraising_with-Auto-feeders2018_2.pdf](https://www.vitaplus.com/wp-content/uploads/2018/06/Successfull-Calfraising_with-Auto-feeders2018_2.pdf)
+Ziemerink, Jan, "How to Manage Automatic Calf Feeders Successfully," Förster-Technik North America presentation, Vita Plus, 2018. [https://www.vitaplus.com/wp-content/uploads/2018/06/Successfull-Calfraising_with-Auto-feeders2018_2.pdf](https://www.vitaplus.com/wp-content/uploads/2018/06/Successfull-Calfraising_with-Auto-feeders2018_2.pdf)
 
-## **数据来源**
+## **Data sources**
 
-Althobaiti, Shahad, Ahmad Alabdulkareem, Judy Hanwen Shen, Iyad Rahwan, Morgan Frank, Esteban Moro和Alex Rutherford。“标题词典”[数据集]。哈佛数据verse，2022年。[https://doi.org/10.7910/DVN/DQW8IP](https://doi.org/10.7910/DVN/DQW8IP)
+Althobaiti, Shahad, Ahmad Alabdulkareem, Judy Hanwen Shen, Iyad Rahwan, Morgan Frank, Esteban Moro, and Alex Rutherford. "Dictionary of Titles" [dataset]. Harvard Dataverse, 2022. [https://doi.org/10.7910/DVN/DQW8IP](https://doi.org/10.7910/DVN/DQW8IP)
 
-作者：David Autor、Caroline Chin、Anna Salomons和Bryan Seegmiller。“新前沿：1940-2018年新工作的起源与内容”的复制数据。哈佛数据库，V1.1版，2024年。[https://doi.org/10.7910/DVN/7RYD2E](https://doi.org/10.7910/DVN/7RYD2E)，检索于2026年7月30-31日。
+Autor, David, Caroline Chin, Anna Salomons, and Bryan Seegmiller. Replication Data for: "New Frontiers: The Origins and Content of New Work, 1940-2018." Harvard Dataverse, V1.1, 2024. [https://doi.org/10.7910/DVN/7RYD2E](https://doi.org/10.7910/DVN/7RYD2E), retrieved July 30-31, 2026.
 
-作者：David H. Autor和David Dorn。2013年。《低技能服务职业的增长与美国劳动力市场的两极分化》。《美国经济评论》103卷（第5期）：1553-1597页。职业交叉分析（occ1990dd）和离岸能力度量：[https://www.ddorn.net/data.htm](https://www.ddorn.net/data.htm)。
+Autor, David H. and David Dorn. 2013. "The Growth of Low-Skill Service Jobs and the Polarization of the US Labor Market." American Economic Review 103 (5): 1553-1597. Occupation crosswalks (occ1990dd) and offshorability measure: [https://www.ddorn.net/data.htm](https://www.ddorn.net/data.htm).
 
-日本银行。生产者价格指数，2020年基准：机器人 [PRCG20_2201350029]。时间序列数据搜索，检索于2026年9月16日。[https://www.stat-search.boj.or.jp/](https://www.stat-search.boj.or.jp/)
+Bank of Japan. Producer Price Index, 2020 Base: Robots [PRCG20_2201350029]. Time-Series Data Search, retrieved September 16, 2026. [https://www.stat-search.boj.or.jp/](https://www.stat-search.boj.or.jp/)
 
-Eloundou, Tyna, Sam Manning, Pamela Mishkin和Daniel Rock. 2024. “GPTs就是GPTs：LLM在劳动力市场中的影响潜力.” 科学 384 (6702): 1306-1308. 任务级别暴露标签：[https://github.com/openai/GPTs-are-GPTs](https://github.com/openai/GPTs-are-GPTs).
+Eloundou, Tyna, Sam Manning, Pamela Mishkin, and Daniel Rock. 2024. "GPTs are GPTs: Labor Market Impact Potential of LLMs." Science 384 (6702): 1306-1308. Task-level exposure labels: [https://github.com/openai/GPTs-are-GPTs](https://github.com/openai/GPTs-are-GPTs).
 
-Hirsch, Barry T.、David A. Macpherson和William E. Even。《CPS数据集中的工会会员数、覆盖率和收入》。Unionstats.com，2026年。[https://unionstats.com/](https://unionstats.com/)。载于Hirsch, Barry T.和David A. Macpherson著，2003年，《当前人口调查中的工会会员数和覆盖率数据库：注记》。《工业与劳工关系评论》第56卷（第2期）：349-354页。
+Hirsch, Barry T., David A. Macpherson, and William E. Even. Union Membership, Coverage, and Earnings from the CPS [dataset]. Unionstats.com, 2026. [https://unionstats.com/](https://unionstats.com/). Described in Hirsch, Barry T. and David A. Macpherson. 2003. "Union Membership and Coverage Database from the Current Population Survey: Note." Industrial and Labor Relations Review 56 (2): 349-354.
 
-美国国家科学院职业分类与分析委员会。《职业头衔词典》（DOT）：第一部分——1971年4月当前人口调查，补充了DOT特征；第二部分——1970年人口普查类别的DOT评分第四版词典。密歇根州安阿伯：政治与社会研究大学联盟[发行方]，2006年9月6日。[https://doi.org/10.3886/ICPSR07845.v2](https://doi.org/10.3886/ICPSR07845.v2)
+National Academy of Sciences, Committee on Occupational Classification and Analysis. Dictionary of Occupational Titles (DOT): Part I - Current Population Survey, April 1971, Augmented With DOT Characteristics, and Part II - Fourth Edition Dictionary of DOT Scores for 1970 Census Categories. Ann Arbor, MI: Inter-university Consortium for Political and Social Research [distributor], 2006-09-06. [https://doi.org/10.3886/ICPSR07845.v2](https://doi.org/10.3886/ICPSR07845.v2)
 
-国家O*NET发展中心。O*NET数据库，版本29.3（2025年）、13.0（2008年）和4.0（2002年）；O*NET-SOC分类交叉对照表；以及DOT到O*NET-SOC 2019交叉对照表。华盛顿特区：美国劳工、就业和培训部。[https://www.onetcenter.org/database.html](https://www.onetcenter.org/database.html); [https://www.onetcenter.org/taxonomy.html](https://www.onetcenter.org/taxonomy.html); [https://www.onetcenter.org/crosswalks/dot/](https://www.onetcenter.org/crosswalks/dot/)
+National Center for O*NET Development. O*NET Database, versions 29.3 (2025), 13.0 (2008), and 4.0 (2002); the O*NET-SOC taxonomy crosswalks; and the DOT to O*NET-SOC 2019 Crosswalk. Washington, DC: U.S. Department of Labor, Employment and Training Administration. [https://www.onetcenter.org/database.html](https://www.onetcenter.org/database.html); [https://www.onetcenter.org/taxonomy.html](https://www.onetcenter.org/taxonomy.html); [https://www.onetcenter.org/crosswalks/dot/](https://www.onetcenter.org/crosswalks/dot/)
 
-Ruggles, Steven, Sarah Flood, Matthew Sobek, Daniel Backman, Grace Cooper, Julia A. Rivera Drew, Stephanie Richards, Renae Rodgers, Jonathan Schroeder, 和 Kari C.W. Williams. IPUMS USA：版本16.0 [数据集]。明尼苏达州明尼阿波利斯：IPUMS，2025年。[https://doi.org/10.18128/D010.V16.0](https://doi.org/10.18128/D010.V16.0)
+Ruggles, Steven, Sarah Flood, Matthew Sobek, Daniel Backman, Grace Cooper, Julia A. Rivera Drew, Stephanie Richards, Renae Rodgers, Jonathan Schroeder, and Kari C.W. Williams. IPUMS USA: Version 16.0 [dataset]. Minneapolis, MN: IPUMS, 2025. [https://doi.org/10.18128/D010.V16.0](https://doi.org/10.18128/D010.V16.0)
 
-美国经济分析局（BEA）。个人消费支出：连锁型价格指数[PCEPI]，数据来源：圣路易斯联邦储备银行FRED。[https://fred.stlouisfed.org/series/PCEPI](https://fred.stlouisfed.org/series/PCEPI)，2026年9月21日。
+U.S. Bureau of Economic Analysis (BEA). Personal Consumption Expenditures: Chain-type Price Index [PCEPI], retrieved from FRED, Federal Reserve Bank of St. Louis. [https://fred.stlouisfed.org/series/PCEPI](https://fred.stlouisfed.org/series/PCEPI), September 21, 2026.
 
-美国经济分析局（BEA）。表5.5.4。按类型划分的私人设备固定投资价格指数：计算机及外围设备[B935RG3A086NBEA]，数据来自圣路易斯联邦储备银行FRED数据库。[https://fred.stlouisfed.org/series/B935RG3A086NBEA](https://fred.stlouisfed.org/series/B935RG3A086NBEA)，2026年9月16日。
+U.S. Bureau of Economic Analysis (BEA). Table 5.5.4. Price Indexes for Private Fixed Investment in Equipment by Type: Computers and peripheral equipment [B935RG3A086NBEA], retrieved from FRED, Federal Reserve Bank of St. Louis. [https://fred.stlouisfed.org/series/B935RG3A086NBEA](https://fred.stlouisfed.org/series/B935RG3A086NBEA), September 16, 2026.
 
-美国劳工统计局（BLS）。所有城市消费者消费价格指数，美国城市平均水平，未进行季节性调整：新汽车[CUUR0000SETA01]。华盛顿特区：美国劳工部。获取日期：2026年9月16日。[https://www.bls.gov/cpi/](https://www.bls.gov/cpi/)
+U.S. Bureau of Labor Statistics (BLS). Consumer Price Index for All Urban Consumers, U.S. city average, not seasonally adjusted: New vehicles [CUUR0000SETA01]. Washington, DC: U.S. Department of Labor. Retrieved September 16, 2026. [https://www.bls.gov/cpi/](https://www.bls.gov/cpi/)
 
-美国劳工统计局（BLS）。员工薪酬雇主成本（ECEC），2004-2023年及2026年3月。华盛顿特区：美国劳工部。[https://www.bls.gov/ecec/](https://www.bls.gov/ecec/)
+U.S. Bureau of Labor Statistics (BLS). Employer Costs for Employee Compensation (ECEC), 2004-2023 and March 2026. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/ecec/](https://www.bls.gov/ecec/)
 
-美国劳工统计局（BLS）。2025-35年就业预测：表1.6，职业就业减少最严重的职业。华盛顿特区：美国劳工部，2026年8月27日。[https://www.bls.gov/emp/tables/occupations-largest-job-declines.htm](https://www.bls.gov/emp/tables/occupations-largest-job-declines.htm)
+U.S. Bureau of Labor Statistics (BLS). Employment Projections, 2025-35: Table 1.6, Occupations with the Largest Job Declines. Washington, DC: U.S. Department of Labor, August 27, 2026. [https://www.bls.gov/emp/tables/occupations-largest-job-declines.htm](https://www.bls.gov/emp/tables/occupations-largest-job-declines.htm)
 
-美国劳工统计局（BLS）。职业就业和工资统计（OEWS）：2002年、2008年5月、2015年5月和2025年5月全国职业就业和工资估算。华盛顿特区：美国劳工部。[https://www.bls.gov/oes/tables.htm](https://www.bls.gov/oes/tables.htm)
+U.S. Bureau of Labor Statistics (BLS). Occupational Employment and Wage Statistics (OEWS): 2002, May 2008, May 2015, and May 2025 National Occupational Employment and Wage Estimates. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/oes/tables.htm](https://www.bls.gov/oes/tables.htm)
 
-美国劳工统计局（BLS）。职业需求调查（ORS），2023年和2025年。华盛顿特区：美国劳工部。[https://www.bls.gov/ors/](https://www.bls.gov/ors/)
+U.S. Bureau of Labor Statistics (BLS). Occupational Requirements Survey (ORS), 2023 and 2025. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/ors/](https://www.bls.gov/ors/)
 
-美国人口普查局。2018 年人口普查职业代码清单与 Crosswalk，以及 2018 年 ACS PUMS 和 2018 年 SIPP 公共使用职业代码清单 [datasets],2018 年。<a href=“https://www2.census.gov/programs-surveys/demo/guidance/industry-occupation/2018-occupation-code-list-and-crosswalk.xlsx”>https://www2.census.gov/programms-surveys/demo/guidanance/industry-occupation/2018——occupation-code-list-and-crosswalk. xlsx</a>;<a href=“https://www2·census.gov/programs-surveys /demo/guidance/industry- occupation/2018-occupation-code-list—and-crosswalk.xlsx</a>;<a href=” https://www2.census.gov/projects-surveys/demo/guidanse/industry-occupation/2018—occupation-code-list—and-crosswalk. xlsx</a>”;<a href=“https://www2。census.gov/programs-surveys://demo/guidance/industry-职业/2018—ACS-PUMS—and—2018—SIPP—公共使用—职业—code-List-xlsx”>https://www2.cinsus.gov/programs—surveys/demo/guidance/ingdustry-occupation/2018—ACS-PUMS-and—2018—SIPP—公众使用—职业—代码-List.xlsx</a>
+U.S. Census Bureau. 2018 Census Occupation Code List with Crosswalk, and 2018 ACS PUMS and 2018 SIPP Public-Use Occupation Code List [datasets], 2018. [https://www2.census.gov/programs-surveys/demo/guidance/industry-occupation/2018-occupation-code-list-and-crosswalk.xlsx](https://www2.census.gov/programs-surveys/demo/guidance/industry-occupation/2018-occupation-code-list-and-crosswalk.xlsx); [https://www2.census.gov/programs-surveys/demo/guidance/industry-occupation/2018-ACS-PUMS-and-2018-SIPP-Public-Use-Occupation-Code-List.xlsx](https://www2.census.gov/programs-surveys/demo/guidance/industry-occupation/2018-ACS-PUMS-and-2018-SIPP-Public-Use-Occupation-Code-List.xlsx)
 
-美国人口普查局。年度资本支出调查：结构和设备资本支出，表格1a和1b，2019-2022年数据发布。[https://www.census.gov/data/tables/2022/econ/aces/2022-aces-summary.html](https://www.census.gov/data/tables/2022/econ/aces/2022-aces-summary.html)
+U.S. Census Bureau. Annual Capital Expenditures Survey: Capital Expenditures for Structures and Equipment, Tables 1a and 1b, 2019-2022 releases. [https://www.census.gov/data/tables/2022/econ/aces/2022-aces-summary.html](https://www.census.gov/data/tables/2022/econ/aces/2022-aces-summary.html)
 
-美国劳工部就业与培训管理局。职业名称辞典（第四版）。华盛顿特区：美国政府印刷局，1977年。
+U.S. Department of Labor, Employment and Training Administration. Dictionary of Occupational Titles, Fourth Edition. Washington, DC: U.S. Government Printing Office, 1977.
 
-美国劳工部、美国就业服务局和北卡罗来纳州职业分析实地中心。《职业名称词典》（DOT）：修订第四版，1991年。密歇根州安阿伯：政治与社会研究大学联盟[发行方]，2026年2月19日。[https://doi.org/10.3886/ICPSR06100.v2](https://doi.org/10.3886/ICPSR06100.v2)。劳工部行政法律法官办公室DOT页面及[https://occupationalinfo.org](https://occupationalinfo.org)中的缺失文本。
+United States Department of Labor, United States Employment Service, and North Carolina Occupational Analysis Field Center. Dictionary of Occupational Titles (DOT): Revised Fourth Edition, 1991. Ann Arbor, MI: Inter-university Consortium for Political and Social Research [distributor], 2026-02-19. [https://doi.org/10.3886/ICPSR06100.v2](https://doi.org/10.3886/ICPSR06100.v2). Missing text from the Department of Labor Office of Administrative Law Judges DOT pages and [https://occupationalinfo.org](https://occupationalinfo.org).
 
-Webb, Michael. 2020. “人工智能对劳动力市场的影响。”斯坦福大学工作论文。机器人暴露比例和2010年劳动力供应权重：[https://web.stanford.edu/~mww/](https://web.stanford.edu/~mww/)，检索于2026年7月18日；现位于[https://www.michaelwebb.co/](https://www.michaelwebb.co/)。
+Webb, Michael. 2020. "The Impact of Artificial Intelligence on the Labor Market." Working paper, Stanford University. Robot exposure percentiles and 2010 labor-supply weights: [https://web.stanford.edu/~mww/](https://web.stanford.edu/~mww/), retrieved July 18, 2026; now at [https://www.michaelwebb.co/](https://www.michaelwebb.co/).
 ---
 
 ## 注释
 
-<sup>1</sup>例如，Aghion等人（2019）、Davidson等人（2026）以及Jones和Tonetti（2026）探讨了弱联系与互补性在快速经济增长情境中的作用。通常认为人工智能对数字工作的影响大于对实体工作的影响；例如，可参考Cazzaniga等人（2024）的研究。
+<sup>1</sup>See for example Aghion et al. (2019), Davidson et al. (2026), and Jones and Tonetti (2026) on the role of weak links and complementarities in explosive economic growth scenarios. AI is often thought to affect digital work more than physical work; see for example Cazzaniga et al. (2024).
 
-例如，参见 Autor (2015) 关于“环境控制”作为物理自动化障碍的研究。另请参阅 Link 等 (2016) 第6节的内容。我们在“测量暴露”一文中对此进行了更详细的讨论。
+<sup>2</sup>See for example Autor (2015) on “environmental control” as a barrier to physical automation. See also Section 6 of Link et al. (2016). We discuss this point in more detail in “Measuring exposure.”
 
-<sup>3</sup>参见Firoozi等（2025）关于机器人AI基础模型的研究。Rivière和Denain（2026）讨论了AI赋予机器人的能力。另见Agaskar等（2025）和Hwang等（2025）关于仓储和驾驶领域AI驱动机器人的研究。AI还可以加速机器人技术的创新步伐；参见Cockburn等（2019）、Wang等（2023）和Davidson等（2026）。
+<sup>3</sup>See Firoozi et al. (2025) on AI foundation models for robots. Rivière and Denain (2026) discuss robot capabilities afforded by AI. See Agaskar et al. (2025) and Hwang et al. (2025) on AI-powered robots in warehousing and driving. AI could also speed the pace of innovation in robotics; see Cockburn et al. (2019), Wang et al. (2023), and Davidson et al. (2026).
 
-<sup>4</sup>参见Baptista等人（2026年）和Goldman（2026年）关于机器人领域可能出现的“ChatGPT时刻”的研究。另可参考摩根士丹利研究部门（2024年）及麦肯锡公司（2026年）的预测。
+<sup>4</sup>See Baptista et al. (2026) and Goldman (2026) on a potential “ChatGPT moment” in robotics. See also forecasts from Morgan Stanley Research (2024) and McKinsey &amp; Company (2026).
 
-<sup>5</sup>机器人投资数据来自2022年年度资本支出调查（美国人口普查局，2024年）。Yotzov等人（2026年）在2025年11月对美国企业高管进行的调查显示，13%的企业目前正在使用机器人技术，而22%的企业预计在调查后的三年内将使用，按就业人数加权计算。英国、德国和澳大利亚的预期使用情况大致相同。
+<sup>5</sup>Robot investment data from the 2022 Annual Capital Expenditures Survey (U.S. Census Bureau, 2024). Surveys of US executives in November 2025 from Yotzov et al. (2026) show that 13% of firms use robotics now while 22% expect to within three years of surveying, weighted by employment. Expected use is broadly similar in the United Kingdom, Germany, and Australia.
 
-<sup>6</sup>参见Robbins（2026）关于人形机器人初创企业投资的研究，以及Ewing（2026）关于大型汽车制造商使用人形机器人的努力。
+<sup>6</sup>See Robbins (2026) on investment in humanoid robotics startups and Ewing (2026) on efforts by large automakers to use humanoids.
 
-<sup>7</sup>例如，有些机器人仅使用摄像头，而另一些则使用触摸传感器。可以参考Brooks (2025)关于这些方法的研究，以及Andrychowicz等人（2020）和Suresh等人（2024）关于视觉和触觉机器人的研究。
+<sup>7</sup>For example, some robots use cameras only while others use touch sensors. See Brooks (2025) on these approaches, as well as research on vision and tactile robots by Andrychowicz et al. (2020) and Suresh et al. (2024).
 
-<sup>8</sup>有关人形机器人市场概况，请参阅Counterpoint Research (2026)；目前大多数人形机器人用于娱乐和数据收集。关于人形机器人在汽车工厂的应用，请参阅BMW集团 (2026)。
+<sup>8</sup>See Counterpoint Research (2026) for a humanoid market overview; most humanoids today are used for entertainment and data collection. See BMW Group (2026) for a humanoid deployment in a car factory.
 
-<sup>9</sup>我们的分类体系基于劳动经济学和职业分析领域的悠久传统。O*NET的前身《职业名称词典》通过“数据/人员/物品”来分类工作。可参考Fine（1955）、Fine和Wiley（1971）、Autor等人（2003）、Acemoglu和Autor（2011）以及Deming（2017）。
+<sup>9</sup>Our taxonomy builds on a long tradition in labor economics and occupational analysis. The predecessor to O*NET, the Dictionary of Occupational Titles, categorized jobs by “Data/People/Things.” See Fine (1955), Fine and Wiley (1971), Autor et al. (2003), Acemoglu and Autor (2011), and Deming (2017).
 
-<sup>10</sup>机器人的精确定义各不相同。我们在暴露提示符 (附录 F.3) 中描述了机器人，并依赖Claude来判断哪些机器符合这一标准。国际标准化组织将机器人定义为 “一种程序化的驱动机制，具有一定程度的自主性来执行运动、操作或定位”，自主性是 “基于当前状态和感知执行预期任务的能力，无需人为干预”(ISO 2021)。
+<sup>10</sup>Precise definitions of a robot vary. We describe robots in our exposure prompt (Appendix F.3), and rely on Claude to judge which machines meet this criterion. The International Organization for Standardization defines a robot as a “programmed actuated mechanism with a degree of autonomy to perform locomotion, manipulation or positioning” and autonomy as the “ability to perform intended tasks based on current state and sensing, without human intervention” (ISO 2021).
 
-<sup>11</sup>我们关注当今机器人能做什么，与Eloundou等人（2024）的研究类似，他们通过2023年大语言模型能够加速的任务来衡量人工智能的暴露程度。其他关于人工智能暴露程度的测量方法则见于Massenkoff和McCrory（2026）的研究。
+<sup>11</sup>Our focus on what today’s robots can do is similar to Eloundou et al. (2024), who measure AI exposure by what tasks LLMs could speed up as of 2023. Other AI exposure measures are described in Massenkoff and McCrory (2026).
 
-<sup>12</sup>参见Autor (2015)关于“环境控制”作为自动化瓶颈的研究，以及Autor等人（2020）关于集成程度如何减缓机器人应用的研究。美国国家标准与技术研究院关于机器人技术的经济影响的报告强调了机器人在非结构化环境中的能力；详见Link等人（2016）第6节。Kober等人（2013）、Ibarz等人（2021）和Kim等人（2025）讨论了机器人性能如何适用于新任务和环境。参见Firoozi等人（2025）关于机器人基础模型与专业机器人控制系统之间的比较研究。关于机器人操作进展的调查，请参阅Kemp等人（2007）和Kroemer等人（2021）。有关操作基准的更多信息，请参考Pumacay等人（2024）的研究。关于复杂环境中机器人能力的清单，请参阅Rivière和Denain（2026）的研究。
+<sup>12</sup>See Autor (2015) on “environmental control” as a bottleneck to automation, and Autor et al. (2020) on how integration slows robot adoption. A report on the economic impacts of robotics for the National Institute of Standards and Technology highlights robot capabilities in unstructured environments; see Section 6 of Link et al. (2016). Kober et al. (2013), Ibarz et al. (2021), and Kim et al. (2025) discuss how robot performance generalizes to new tasks and environments. See Firoozi et al. (2025) on robotic foundation models versus specialized robot control systems. For surveys on progress in robotic manipulation, see Kemp et al. (2007) and Kroemer et al. (2021). See Pumacay et al. (2024) for manipulation benchmarks. For an inventory of robot capabilities in complex environments, see Rivière and Denain (2026).
 
-例如，Mason（2018）和Tedrake（2026）探讨了机器人操控物体所需具备的复杂技能。
+<sup>13</sup>Mason (2018) and Tedrake (2026), for example, discuss the complex skills robots need to manipulate objects.
 
-例如，Madrigal（2017）研究了前空军基地的一个模拟小镇，密歇根大学（2015）则研究了类似设施——Mcity。
+<sup>14</sup>See for example Madrigal (2017) on a mock town at a former Air Force base and University of Michigan (2015) on Mcity, a similar facility.
 
-<sup>15</sup>我们的评分确实将今天的任务E3以及版本为2008年数据的任务E1纳入了评估中（见附录B）。与我们的评分标准一样，非结构化环境中的表现也影响自动驾驶汽车的性能标准；参见SAE国际公司（2021年）的研究。
+<sup>15</sup>Our ratings indeed score this task E3 today and E1 in a version of our measure that rates exposure as of 2008 (Appendix B). As in our rubric, performance in unstructured environments factors into standards for autonomous vehicle performance; see SAE International (2021).
 
-<sup>16</sup>莫拉韦克（1988）特别强调了这一点。另见波拉尼（1966），该观点在奥托尔（2015）关于自动化的研究中也有应用。
+<sup>16</sup>Moravec (1988) notably makes this point. See also Polanyi (1966), applied to automation in Autor (2015).
 
-<sup>17</sup>附录A.4展示了我们暴露度测量方法的各种变体；这些变体产生的职位按暴露度排序结果相似。
+<sup>17</sup>Appendix A.4 presents variants of our exposure measure; these produce a similar ranking of jobs by exposure.
 
-<sup>18</sup>参见Built Robotics Exosystem（2026年）。
+<sup>18</sup>See the Built Robotics Exosystem (2026).
 
-<sup>19</sup>根据2020–2024年美国社区调查中的常规每周工作小时数对不同职业进行加权后，结果仍然相似。
+<sup>19</sup>Results are similar when also weighting across occupations by usual weekly hours from the 2020–2024 American Community Survey.
 
-<sup>20</sup>人类也在受控环境中工作：诸如“将药物或药品供应品送达患者、护理站或手术室”等任务在医院和诊所进行。在附录A.4中，我们通过机器人可以执行任务的位置与人类执行任务的位置之间的差距来衡量机器人的暴露程度。这产生了几乎相同的职业暴露排名。
+<sup>20</sup>Humans also work in controlled environments: tasks like “Deliver medications or pharmaceutical supplies to patients, nursing stations, or surgery” are done in hospitals and clinics. In Appendix A.4 we measure robot exposure by the gap between where robots can do a task and where humans do it. This produces nearly the same ranking of jobs by exposure.
 
-<sup>21</sup>《机器人报告》（2024年）。
+<sup>21</sup>The Robot Report (2024).
 
-<sup>22</sup>参见波士顿动力公司的Stretch产品。
+<sup>22</sup>See the Boston Dynamics Stretch.
 
-<sup>23</sup>参见Pallottino（2026）。
+<sup>23</sup>See Pallottino (2026).
 
-图4中的就业数据来自BLS OEWS，因此共享出行服务中的独立承包商未被计入出租车司机就业统计中。
+<sup>24</sup>Employment data in Figure 4 come from the BLS OEWS, so independent contractors for ride-sharing services are excluded from taxi driver employment.
 
-<sup>25</sup>早期证据表明，接触自动驾驶拼车服务的司机工资有所下降。参见Gridwise (2025)和Yu等人(2026)的研究。
+<sup>25</sup>Early evidence suggests pay declines for drivers exposed to autonomous ride-hailing. See Gridwise (2025) and Yu et al. (2026).
 
-<sup>26</sup>参见亚马逊的Vulcan机器人。
+<sup>26</sup>See Amazon’s Vulcan robot.
 
-<sup>27</sup>参见Badger Marty和Simbe Tally。
+<sup>27</sup>See the Badger Marty and the Simbe Tally.
 
-<sup>28</sup>请参阅Telexistence TX SCARA。
+<sup>28</sup>See the Telexistence TX SCARA.
 
-<sup>29</sup>参见Canvas干墙机器人。
+<sup>29</sup>See the Canvas drywall robot.
 
-<sup>30</sup>参见AMP Cortex（Waste360，2023年）。
+<sup>30</sup>See the AMP Cortex (Waste360, 2023).
 
-<sup>31</sup>限制在体力工作（至少一半工作时间为体力工作）的工人，薪酬仍然较低，教育程度较低，女性比例较低，西班牙裔比例较高，失业比例较高，尽管大多数差距相对较小。
+<sup>31</sup>Restricting to physical jobs (at least half physical by work time), exposed workers are still paid less, less educated, less often female, more often Hispanic, and more often unemployed, though most gaps are somewhat smaller.
 
-<sup>32</sup>例如参见Massenkoff和McCrory（2026）。
+<sup>32</sup>See for example Massenkoff and McCrory (2026).
 
-<sup>33</sup>Deming (2017)和Frey与Osborne (2017)。
+<sup>33</sup>Deming (2017) and Frey and Osborne (2017).
 
-<sup>34</sup>过去几十年来对自动化和劳动力市场的分析通常更关注计算机与软件技术而非实体自动化。例如，Autor等人（2003）研究了计算机化对就业的影响，而Acemoglu和Restrepo（2020）则指出到目前为止机器人对美国就业的总影响有限。Svanberg等人（2024）则估算了实现计算机视觉任务自动化的成本。
+<sup>34</sup>Analyses of automation and the labor market in the past few decades generally emphasize computers and software over physical automation. See for example Autor et al. (2003) on computerization and Acemoglu and Restrepo (2020) on the limited total impact of robots on US jobs so far. Svanberg et al. (2024) estimate costs to automate computer vision tasks.
 
-<sup>35</sup>我们指示Claude包含机器人本身的成本、配件、集成与安装、维护与服务、软件、能源及其他运营成本、监督与操作、保险以及生命周期结束后的退役费用，以及其他任何成本。Claude以估计的资本成本对固定成本进行年度化计算。
+<sup>35</sup>We instruct Claude to include costs of the robot itself, accessories, integration and installation, maintenance and service, software, energy and other operating inputs, oversight and operation, insurance, and end-of-life decommissioning, plus any other costs. Claude annualizes fixed costs with an estimated cost of capital.
 
-我们通过将BLS职业工资乘以BLS员工薪酬成本调查中各职业群体薪酬与工资加带薪休假总和的比例来估算总薪酬。总薪酬包括带薪休假、补充薪酬、保险、退休和储蓄，以及法律要求的雇主支付款项，如FICA和失业保险。
+<sup>36</sup>We estimate total compensation by multiplying BLS occupation wages by the ratio between total compensation and wages plus paid leave by occupation group in the BLS Employer Costs for Employee Compensation survey. Total compensation includes paid leave, supplemental pay, insurance, retirement and savings, and legally required employer payments like FICA and unemployment insurance.
 
-<sup>37</sup>关于任务模型中的自动化问题，可以参考Zeira（1998）、Acemoglu和Autor（2011）以及Acemoglu和Restrepo（2018）的研究。
+<sup>37</sup>On automation in task models, see for example Zeira (1998), Acemoglu and Autor (2011), and Acemoglu and Restrepo (2018).
 
-<sup>38</sup>在这些比较中，机器人可能比人工成本更低，但只能完成少数任务。例如，档案管理员需要完成两项物理工作；唯一与机器人相关的任务就是“保存记录、文件和物品，根据需要将记录复制成电影、录像带、音频磁带、磁盘或计算机格式”。我们估计机器人每年完成这项任务的成本为5,500美元。档案管理员大约8%的时间用于这项工作，其平均总薪酬为85,000美元，因此这项工作的劳动力成本每年为6,800美元。对于这项任务而言，机器人具有成本竞争力，但自动化一项任务不太可能取代档案管理员的工作。
+<sup>38</sup>In these comparisons, robots may be cheaper than workers but only do a few of their tasks. For example, archivists perform two physical tasks; their only robot-exposed one is “Preserve records, documents, and objects, copying records to film, videotape, audiotape, disk, or computer formats as necessary.” We estimate that it costs $5,500 per year for robots to do this task. Archivists spend about 8% of their time on it, and their median total compensation is $85,000, so labor costs for this task are $6,800 per year. Robots are cost-competitive for this task, but automating one task is unlikely to displace archivists.
 
-<sup>39</sup>被引用的机器人和系统包括道格拉斯顶装箱包装机（包装）、波士顿动态公司的Stretch以及阿吉利特机器人公司的Digit（物料搬运）、机器视觉检测站（检测）、康比机器人随机箱立放机（纸箱组装）、打印贴标机（贴标）以及3M-Matic随机箱封口机（封口）。
+<sup>39</sup>Cited robots and systems include the Douglas top-load case packer (packing), Boston Dynamics’ Stretch and Agility Robotics’ Digit (material handling), machine-vision inspection stations (inspection), the Combi robotic random case erector (carton assembly), print-and-apply labelers (labeling), and the 3M-Matic random case sealer (sealing).
 
-例如参见Honerkamp（2026）和Lung（2026）。
+<sup>40</sup>See for example Honerkamp (2026) and Lung (2026).
 
-BLS就业预测项目2025-35年预测数据，2026年8月第41项。包装工人和包装包装工在职业流失中排名第11位，低于狱警和监狱看守以及9种销售和办公职业（SOC“高级汇总”是指第41项和第43项群体）。BLS OEWS的2015年和2025年就业数据。
+<sup>41</sup>August 2026 forecasts from the BLS Employment Projections program, 2025–35, Table 1.6. Packers and packagers rank 11th in job loss, behind correctional officers and jailers and 9 sales and office occupations (the SOC “high-level aggregation” name for groups 41 and 43). Employment data from the BLS OEWS for 2015 and 2025.
 
-<sup>42</sup>例如可以看看 Path Robotics AW-3自主焊接设备。
+<sup>42</sup>See for example the Path Robotics AW-3 autonomous welding cell.
 
-<sup>43</sup>尽管清洁机器人可以工作更长时间，但其速度却比人类慢10倍。参见Rivière和Denain（2026）的研究。
+<sup>43</sup>Though cleaning robots might work longer hours, they are up to 10 times slower than humans. See Rivière and Denain (2026).
 
-<sup>44</sup>这一数字包括轮胎制造工和包装工。在这些职业中，至少95%的工作时间任务都由机器人完成，而机器人的成本低于工人所获得的总报酬。
+<sup>44</sup>This figure includes tire builders and packers and packagers. In these occupations, at least 95% of tasks by work time are exposed to robots, and robot costs fall below total compensation for a share of workers.
 
-<sup>45</sup>参见Davidson和Hadshar（2025）以及Denain和Rivière（2026）。
+<sup>45</sup>See Davidson and Hadshar (2025) and Denain and Rivière (2026).
 
-<sup>46</sup>对比 Eloundou等人（2024年）对计算机程序员和诗人、歌词作者及创意作家进行的大型语言模型接触情况：程序员在第25位被人类评估者提及，在大型语言模型评估者中排第6位；而诗人、歌词作者及创意作家则分别在第11位和第14位被人类提及，在大型语言模型评估者中同样如此。这两种职业的接触程度相当，但人工智能开发者将更多精力投入到编码工作，而非创意写作。
+<sup>46</sup>Compare LLM exposure in Eloundou et al. (2024) for computer programmers (25th most exposed by human raters, 6th by the LLM rater) and poets, lyricists and creative writers (11th by humans, 14th by the LLM). The two occupations were similarly exposed, but AI developers have since directed effort toward coding more than creative writing.
 ---
 
 ## 致谢
 
-詹姆斯·阿克尔、泰丝·科特、肖尔托·道格拉斯、亚当·法里纳、梅根·贾科贝蒂、瑞安·赫勒、约翰内斯·赫尔姆勒、佐伊·希齐格、本·琼斯、查德·琼斯、安东·科里内克、扬·莱克、伊娃·柳比奇、彼得·麦克罗里、凯莉·珀森、萨拉·波拉克、桑提·鲁伊斯、西蒙·萨赫尔、莫妮卡·图霍夫斯卡、王正东、希瑟·惠特尼、内森·威尔默斯、金·威西。
+James Akl, Tess Cotter, Sholto Douglas, Adam Farina, Megan Giacobetti, Ryan Heller, Johannes Hermle, Zoë Hitzig, Ben Jones, Chad Jones, Anton Korinek, Jan Leike, Eva Lyubich, Peter McCrory, Kerry Persen, Sarah Pollack, Santi Ruiz, Szymon Sacher, Monika Tuchowska, Zhengdong Wang, Heather Whitney, Nathan Wilmers, Kim Withee.
 
 ## 引用
 

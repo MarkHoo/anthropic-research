@@ -1,5 +1,5 @@
 ---
-title: "迈向单义性：通过字典学习分解语言模型"
+title: "Towards monosemanticity: Decomposing language models with dictionary learning"
 lang: zh
 source: "https://www.anthropic.com/research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning"
 published: 2023-10-05
@@ -8,14 +8,14 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Alignment"]
 ---
 
-# 迈向单义性：通过字典学习分解语言模型
+# Towards monosemanticity: Decomposing language models with dictionary learning
 
 > 发布时间：2023-10-05 ｜ 分类：可解释性
 
-**摘要：** 在最新的论文中，我们提出了比单个神经元更好的分析单位，并且我们构建了机制，使得我们可以在小型Transformer模型中找到这些单位。
+**摘要：** In our latest paper, we outline evidence that there are better units of analysis than individual neurons, and we have built machinery that lets us find these units in small transformer models.
 
 > 原文：[https://www.anthropic.com/research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning](https://www.anthropic.com/research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning)
 
 ### 摘要
 
-在我们最新的论文《走向单义性：利用字典学习分解语言模型》中，我们提出了证据表明，比单个神经元更好的分析单位存在，并且我们建立了一种机制，可以在小型Transformer模型中找到这些单位。这些被称为特征的单元，对应于神经元激活的模式（线性组合）。这为我们将复杂的神经网络分解为我们可以理解的部分提供了途径，同时也继承了之前在神经科学、机器学习和统计学中解释高维系统的研究成果。在Transformer语言模型中，我们将一个包含512个神经元的层分解为超过4000个特征，这些特征分别代表DNA序列、法律语言、HTTP请求、希伯来语文本、营养说明等等多种内容。 当单独观察单个神经元的激活时，这些模型特性大多是看不见的。
+In our latest paper, [*Towards Monosemanticity: Decomposing Language Models With Dictionary Learning*](https://transformer-circuits.pub/2023/monosemantic-features), we outline evidence that there are better units of analysis than individual neurons, and we have built machinery that lets us find these units in small transformer models. These units, called features, correspond to patterns (linear combinations) of neuron activations. This provides a path to breaking down complex neural networks into parts we can understand, and builds on previous efforts to interpret high-dimensional systems in neuroscience, machine learning, and statistics. In a transformer language model, we decompose a layer with 512 neurons into more than 4000 features which separately represent things like DNA sequences, legal language, HTTP requests, Hebrew text, nutrition statements, and much, much more. Most of these model properties are invisible when looking at the activations of individual neurons in isolation.

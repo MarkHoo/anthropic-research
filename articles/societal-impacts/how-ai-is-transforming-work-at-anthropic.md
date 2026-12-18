@@ -1,5 +1,5 @@
 ---
-title: "人工智能如何改变Anthropic 的工作模式"
+title: "How AI is transforming work at Anthropic"
 lang: zh
 source: "https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic"
 published: 2025-12-02
@@ -8,287 +8,287 @@ categories: ["societal-impacts"]
 tags: ["How people use AI", "Labor market", "Productivity", "Claude Code", "Coding", "Economic Futures"]
 ---
 
-# 人工智能如何改变Anthropic 的工作模式
+# How AI is transforming work at Anthropic
 
 > 发布时间：2025-12-02 ｜ 分类：社会影响
 
-**摘要：** 人工智能如何改变我们的工作方式？我们调查了132名Anthropic 的工程师和研究人员，进行了53次深入定性访谈，并研究了Claude Code的内部使用数据以了解情况。
+**摘要：** How is AI changing the way we work? We surveyed 132 Anthropic engineers and researchers, conducted 53 in-depth qualitative interviews, and studied internal Claude Code usage data to find out.
 
 > 原文：[https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic)
 
-人工智能如何改变我们的工作方式？我们关于人工智能经济影响的[先前研究](https://www.anthropic.com/economic-index)将整个劳动力市场作为整体来研究，涵盖了多种不同的职业。但如果我们更详细地研究一些最早采用人工智能技术的人——也就是我们自己呢？
+How is AI changing the way we work? Our [previous research](https://www.anthropic.com/economic-index) on AI’s economic impacts looked at the labor market as a whole, covering a variety of different jobs. But what if we studied some of the earliest adopters of AI technology in more detail—namely, us?
 
-我们将视角转向内部，在2025年8月，我们对132名Anthropic 的工程师和研究人员进行了调查，进行了53次深入定性访谈，并分析了内部[Claude Code](https://www.anthropic.com/claude-code)的使用数据，以了解AI应用正在如何改变Anthropic 的工作方式。我们发现，AI应用正在彻底改变软件开发者的工作性质，这既带来了希望，也引发了担忧。
+Turning the lens inward, in August 2025 we surveyed 132 Anthropic engineers and researchers, conducted 53 in-depth qualitative interviews, and studied internal [Claude Code](https://www.anthropic.com/claude-code) usage data to find out how AI use is changing things at Anthropic. We find that AI use is radically changing the nature of work for software developers, generating both hope and concern.
 
-我们的研究揭示了一个面临重大变革的工作环境：工程师能够完成更多工作，变得更加“全栈”能力（能够在超出其常规专业领域的任务中取得成功），加速他们的学习与迭代速度，并处理之前被忽视的任务。这种能力的扩展也让人思考其中的权衡——有些人担心这可能会意味着失去更深层次的技术能力，或者难以有效监督Claude的输出结果，而其他人则乐于利用这个机会进行更广泛的思考和更高层次的思考。有些人发现更多的AI合作意味着他们与同事的合作减少了；有些人则担心他们最终可能会因自动化而失去工作。
+Our research reveals a workplace facing significant transformations: Engineers are getting a lot more done, becoming more “full-stack” (able to succeed at tasks beyond their normal expertise), accelerating their learning and iteration speed, and tackling previously-neglected tasks. This expansion in breadth also has people wondering about the trade-offs—some worry that this could mean losing deeper technical competence, or becoming less able to effectively supervise Claude’s outputs, while others embrace the opportunity to think more expansively and at a higher level. Some found that more AI collaboration meant they collaborated less with colleagues; some wondered if they might eventually automate themselves out of a job.
 
-我们认识到，在一家从事人工智能研发的公司中研究人工智能的影响意味着拥有独特的优势——我们的工程师可以早期接触前沿工具，工作环境相对稳定，而且他们自身也正在推动影响其他行业的人工智能变革。尽管如此，我们认为研究和发表这些发现还是很有价值的，因为Anthropic内部的进展对于工程师来说可能仍具有指导意义，并预示着更广泛的社会变革。我们的研究发现指出了一些需要各领域及早关注的挑战和问题（但详见[附录](https://anthropic.com/research/how-ai-is-transforming-work-at-anthropic#appendix)中的限制条件）。在收集这些数据时，Claude Sonnet 4和Claude Opus 4是当时最强大的模型，其能力也在持续提升。
+We recognize that studying AI’s impact at a company building AI means representing a privileged position—our engineers have early access to cutting-edge tools, work in a relatively stable field, and are themselves contributing to the AI transformation affecting other industries. Despite this, we felt it was on balance useful to research and publish these findings, because what’s happening inside Anthropic for engineers may still be an instructive harbinger of broader societal transformation. Our findings imply some challenges and considerations that may warrant early attention across sectors (though see the Limitations section in the [Appendix ](https://anthropic.com/research/how-ai-is-transforming-work-at-anthropic#appendix)for caveats). At the time this data was collected, Claude Sonnet 4 and Claude Opus 4 were the most capable models available, and capabilities have continued to advance.
 
-更强大的AI能带来生产力提升，但也引发了关于保持技术专长、维持有意义的合作以及为可能需要的新型学习、导师制和职业发展方式做好准备的问题，这些需求在人工智能增强的工作环境中至关重要。我们在下面的“展望未来”部分讨论了我们为内部探讨这些问题所采取的一些初步措施。我们在最近关于[与AI相关的经济政策建议](https://www.anthropic.com/research/economic-policy-responses)的博客文章中也探讨了可能的政策应对方案。
+More capable AI brings productivity benefits, but it also raises questions about maintaining technical expertise, preserving meaningful collaboration, and preparing for an uncertain future that may require new approaches to learning, mentorship, and career development in an AI-augmented workplace. We discuss some initial steps we’re taking to explore these questions internally in the Looking Forward section below. We also explored potential policy responses in our recent blog post on [ideas for AI-related economic policy](https://www.anthropic.com/research/economic-policy-responses).
 
-## 主要发现
+## Key findings
 
-在本节中，我们简要总结了我们的调查、访谈和Claude Code数据的结果。详细的发现、方法和注意事项将在下面的后续章节中提供。
+In this section, we briefly summarize the findings from our survey, interviews, and Claude Code data. We provide detailed findings, methods, and caveats in the subsequent sections below.
 
-**调查数据**
+**Survey data**
 
-1. **Anthropic 的工程师和研究人员最常用Claude来修复代码错误和了解代码库情况**。调试和代码理解是最常见的使用场景（图1）。
-1. **人们报告说Claude的使用量不断增加，生产力也有所提升。**员工自报在60%的工作中使用了Claude，并实现了50%的生产力提升，比去年同期提高了2-3倍。虽然每个任务类别所需时间略有减少，但产出量却大幅增加（见图2）。
-1. **在由Claude辅助的工作中，有27%的任务原本无法通过其他方式完成》，例如项目扩展、开发一些有用的工具（如交互式数据仪表板）以及那些如果手动完成则不会具有成本效益的探索性工作。**
-1. **大多数员工经常使用Claude，并表示可以将0-20%的工作任务委托给它。**Claude是一个持续的协作伙伴，但使用它通常需要积极的监督与验证，尤其是在高风险工作中——与完全不需要验证的任务相比。
+1. **Anthropic engineers and researchers use Claude most often for fixing code errors and learning about the codebase**. Debugging and code understanding are the most common uses (Figure 1).
+1. **People report increasing Claude usage and productivity gains. **Employees self-report using Claude in 60% of their work and achieving a 50% productivity boost, a 2-3x increase from this time last year. This productivity looks like slightly less time per task category, but considerably more output volume (Figure 2).
+1. **27% of Claude-assisted work consists of tasks that wouldn't have been done otherwise**, such as scaling projects, making nice-to-have tools (e.g. interactive data dashboards), and exploratory work that wouldn't be cost-effective if done manually.
+1. **Most employees use Claude frequently while reporting they can “fully delegate” 0-20% of their work to it.** Claude is a constant collaborator but using it generally involves active supervision and validation, especially in high-stakes work—versus handing off tasks requiring no verification at all.
 
-**定性访谈**
+**Qualitative interviews**
 
-1. **员工正在形成对AI委托的直觉理解**。工程师通常将那些容易验证的任务委托给Claude，这些任务“可以相对容易地检查正确性”，风险较低（例如“临时调试或研究代码”），或者很无聊（“我越对完成这项任务感到兴奋，就越可能不使用Claude”）。许多人描述了一个信任逐步发展的过程，从简单的任务开始，逐渐将更复杂的任务委托给Claude——虽然他们目前仍保留大部分设计或“判断”任务，但随着模型的改进，这一界限正在重新协商。
-1. **技能范围正在扩展到更多领域，但有些技能的实践机会却减少了。**Claude使人们能够扩展技能到更多软件工程领域（“我可以非常熟练地从事前端或事务性数据库的工作……而以前我甚至不敢触碰这些工作”），但一些员工也担心，用于编写和评论代码的更深层次技能会退化——“当产出变得如此容易且快速时，真正花时间学习新事物的难度就越来越大。”
-1. **对编程技艺的态度正在改变。**一些工程师接受人工智能辅助，并专注于结果（“我原以为我很喜欢编写代码，但现在我觉得我只是享受从编写代码中获得的成果”）；另一些人则说“[编写代码]中确实有一些部分让我怀念”。
-1. **职场社交氛围可能正在发生变化。**Claude现在成了那些原本向同事咨询问题的第一站——一些人报告说，由于此原因，指导与合作的机会减少了。（“我喜欢与人们合作，可惜现在我需要的他们的帮助少了……更年轻的人也不那么常向我提问了。”）
-1. **职业发展与不确定性。**工程师们报告说他们逐渐转向管理人工智能系统的高级工作，并提到生产力有了显著提升。然而，这些变化也引发了关于软件工程作为职业的长期前景的疑问。一些人对未来有不同的看法：“短期内我感到乐观，但长期来看我认为人工智能会完成所有工作，使我和许多其他人变得无关紧要。”其他人则强调真正的不确定性，只是说“很难预测”几年后他们的角色会是什么样子。
+1. **Employees are developing intuitions for AI delegation**. Engineers tend to delegate tasks that are easily verifiable, where they “can relatively easily sniff-check on correctness”, low-stakes (e.g. “throwaway debug or research code”), or boring (“The more excited I am to do the task, the more likely I am to not use Claude”). Many describe a trust progression, starting with simple tasks and gradually delegating more complex work—and while they’re currently keeping most design or “taste” tasks, this boundary is being renegotiated as models improve.
+1. **Skillsets are broadening into more areas, but some are getting less practice. **Claude enables people to broaden their skills into more areas (of software engineering (“I can very capably work on front-end, or transactional databases... where previously I would've been scared to touch stuff”), but some employees are also concerned, paradoxically, about the atrophy of deeper skillsets required for both writing and critiquing code—“When producing output is so easy and fast, it gets harder and harder to actually take the time to learn something.”
+1. **Changing relationship to coding craft. **Some engineers embrace AI assistance and focus on outcomes (“I thought that I really enjoyed writing code, and I think instead I actually just enjoy what I get out of writing code”); others say that “there are certainly some parts of [writing code] that I miss.”
+1. **Workplace social dynamics may be changing.** Claude is now the first stop for questions that used to go to colleagues—some report fewer mentorship and collaboration opportunities as a result. (“I like working with people and it's sad that I ‘need’ them less now… More junior people don't come to me with questions as often.”)
+1. **Career evolution and uncertainty.** Engineers report shifting toward higher-level work managing AI systems and report significant productivity gains. However, these changes also raise questions about the long-term trajectory of software engineering as a profession. Some express conflicting feelings about the future: “I feel optimistic in the short term but in the long term I think AI will end up doing everything and make me and many others irrelevant.” Others emphasize genuine uncertainty, saying only that it was “hard to say” what their roles might look like in a few years’ time.
 
-**Claude Code使用趋势**
+**Claude Code usage trends**
 
-1. **Claude能够更自主地处理越来越复杂的任务**。六个月前，Claude Code需要人类干预才能完成大约10个操作。现在，它通常可以处理约20个操作，需要较少的人工指导即可完成更复杂的工作流程（图3）。工程师越来越多地使用Claude来处理复杂的任务，如代码设计/规划（使用率的1%至10%）和新功能实现（14%至37%）（图4）。
-1. **Claude解决了许多“小问题”**。8.6%的Claude Code任务涉及修复那些提升生活质量的微小问题，比如为了便于维护而进行的代码重构（即“解决小问题”），这些问题通常会被放在次要位置。这些小修复可能会带来更大的生产力与效率提升。
-1. **每个人都正在变得更加“全栈”化。**不同的团队以不同的方式使用 Claude，通常是为了增强他们的核心能力——安全团队用它来分析陌生的代码，对齐与安全团队用它来构建数据的前端可视化界面，等等（图5）。
+1. **Claude is handling increasingly complex tasks more autonomously**. Six months ago, Claude Code would complete about 10 actions on its own before needing human input. Now, it generally handles around 20, needing less frequent human steering to complete more complex workflows (Figure 3). Engineers increasingly use Claude for complex tasks like code design/planning (1% to 10% of usage) and implementing new features (14% to 37%) (Figure 4).
+1. **Claude fixes a lot of “papercuts”.** 8.6% of Claude Code tasks involve fixing minor issues that improve quality of life, like refactoring code for maintainability (that is, “fixing papercuts”) that people say would typically be deprioritized. These small fixes could add up to larger productivity and efficiency gains.
+1. **Everyone is becoming more “full-stack”.** Different teams use Claude in different ways, often to augment their core expertise—Security uses it to analyze unfamiliar code, Alignment &amp; Safety use it to build front-end visualizations of their data, and so on (Figure 5).
 
-## 调查数据
+## Survey data
 
-我们对组织内的132名 Anthropic 工程师和研究人员进行了调查，了解他们使用 Claude 的具体方式，以便更清楚地了解他们日常的使用情况。我们通过内部沟通渠道和直接联系不同团队的员工来分发调查，这些团队涵盖了研究和产品两个领域。我们在附录中加入了限制条件部分，提供了更多方法学细节，并且我们分享了[我们的调查问题](https://assets.anthropic.com/m/6cd21f7d4f82afcb/original/Claude-at-Work-Survey.pdf)，以便其他人可以评估我们的方法并将其适用于自己的研究。
+We surveyed 132 Anthropic engineers and researchers from across the organization about their Claude use, to better understand how exactly they were using it day-to-day. We distributed our survey through internal communication channels and direct outreach to employees across diverse teams representing both research and product functions. We have included a Limitations section in the Appendix with more methodological details, and we are sharing [our survey questions](https://assets.anthropic.com/m/6cd21f7d4f82afcb/original/Claude-at-Work-Survey.pdf) so others can evaluate our approach and adapt it for their own research.
 
-### 人们使用Claude处理哪些编程任务？
+### What coding tasks are people using Claude for?
 
-我们询问了受调查的工程师和研究人员，他们对各种编程任务的使用频率如何，例如“调试”（使用Claude帮助修复代码中的错误）、“代码理解”（让Claude解释现有代码以帮助人类用户理解代码库）、“重构”（使用Claude帮助重组现有代码）以及“数据科学”（例如让Claude分析数据集并制作柱状图）。
+We asked the surveyed engineers and researchers to rate how often they used Claude for various types of coding tasks, such as “debugging” (using Claude to help fix errors in code), “code understanding” (having Claude explain existing code to help the human user understand the codebase), “refactoring” (using Claude to help restructure existing code), and “data science” (e.g. having Claude analyze datasets and make bar charts).
 
-以下是最常见的日常任务。大多数员工（55%）每天都会使用Claude进行调试工作。42%的人每天使用Claude来理解代码，37%的人每天使用它来实现新功能。较少出现的任务包括高层设计/规划（可能是因为这些任务通常由人工完成），以及数据科学和前端开发（可能是因为这些任务总体上较为少见）。这大致与“Claude Code使用趋势”部分中报告的Claude Code使用数据分布一致。
+Below are the most common daily tasks. Most employees (55%) used Claude for debugging on a daily basis. 42% used Claude everyday for code understanding, and 37% used Claude everyday for implementing new features. The less-frequent tasks were high level design/planning (likely because these are tasks people tend to keep in human hands), as well as data science and front-end development (likely because they are overall less common tasks). This roughly aligns with the Claude Code usage data distribution reported in the “Claude Code usage trends” section.
 
-![各种编码任务的日常用户比例（x轴）和（y轴）。](../../media/0a241560b1c0.webp)
+![Proportion of daily users (x-axis) for various coding tasks (y-axis).](../../media/0a241560b1c0.webp)
 
-*Figure 1：各种编码任务的日常用户比例（x轴）和（y轴）。*
+*Figure 1：Proportion of daily users (x-axis) for various coding tasks (y-axis).*
 
-### 使用情况和生产力
+### Usage and productivity
 
-员工自报称，12个月前他们每天使用Claude的工作占28%，效率提高了20%；而现在，他们每天使用Claude的工作占59%，平均效率提高了50%。（这大致与我们在采用Claude Code时观察到的每名工程师每天合并拉取请求（即成功整合代码更改）数量增加67%的情况相符。）年度对比非常显著——这表明这两个指标在一年内增长了2倍以上。使用率和效率也高度相关，在分布的极端端，有14%的受访者通过使用Claude使效率提高了100%以上——这些就是我们的内部“高级用户”。
+Employees self-reported that 12 months ago, they used Claude in 28% of their daily work and got a +20% productivity boost from it, whereas now, they use Claude in 59% of their work and achieve +50% productivity gains from it on average. (This roughly corroborates the 67% increase in merged pull requests—i.e. successfully incorporated changes to code—per engineer per day we saw when we adopted Claude Code [across our Engineering org](https://newsletter.pragmaticengineer.com/p/how-claude-code-is-built).) The year-on-year comparison is quite dramatic—this suggests a more than 2x increase in both metrics in one year. Usage and productivity are also strongly correlated, and at the extreme end of the distribution, 14% of respondents are increasing their productivity by more than 100% by using Claude—these are our internal “power users.”
 
-为了对这一发现（以及以下其他自我报告的生产力结果）提出质疑，生产力的测量非常困难（更多限制情况请参见[附录](https://anthropic.com/research/how-ai-is-transforming-work-at-anthropic#appendix)）。METR是一家人工智能研究非营利组织，他们有[近期的研究](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)表明，在非常熟悉的代码库上使用人工智能的经验丰富的开发者高估了人工智能带来的生产力提升。尽管如此，METR指出导致生产力低于预期的因素（例如 在大型、复杂的环境中，或者需要大量隐性知识/上下文的情况下，AI的表现较差，这与员工表示他们不将任务委托给Claude的任务类型非常吻合（参见下面的[AI委托方式](https://anthropic.com/research/how-ai-is-transforming-work-at-anthropic#ai-delegation-approaches)）。我们在各项任务中的生产力提升以及员工自报的*整体*表现，可能反映了员工正在发展战略性的AI委托技能——这是METR研究没有考虑到的。
+To caveat this finding (and other self-reported productivity findings below), productivity is difficult to precisely measure (see [Appendix](https://anthropic.com/research/how-ai-is-transforming-work-at-anthropic#appendix) for more limitations). There is [recent work from METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), an AI research nonprofit, showing that experienced developers working with AI on highly familiar codebases overestimated their productivity boost from AI. That being said, the factors that METR identified as contributing to lower productivity than expected (e.g. AI performing worse in large, complex environments, or where there’s a lot of tacit knowledge/context necessary) closely correspond to the types of tasks our employees said they *don’t* delegate to Claude (see [AI delegation approaches](https://anthropic.com/research/how-ai-is-transforming-work-at-anthropic#ai-delegation-approaches), below). Our productivity gains, self-reported *across* tasks, might reflect employees developing strategic AI delegation skills—something not accounted for in the METR study.
 
-当询问员工在当前使用Claude的任务类别中，它如何影响他们在该任务类别中的总体时间投入和工作产出量时，一种有趣的生产力模式便显现出来。几乎所有任务类别中，我们观察到时间投入有所减少，而产出量则有所增加：
+An interesting productivity pattern emerges when asking employees, for task categories where they currently use Claude, how it affects their overall time spent and work output volume in that task category. Across almost all task categories, we see a net decrease in time spent, and a larger net increase in output volume:
 
-![每个图中y轴表示任务对时间投入（左侧面板）和产出量（右侧面板）的影响。每个图上的x轴分别表示与不使用Claude相比，Claude辅助任务类别在时间投入或产出量方面的自我报告减少（负值）、增加（正值）或无变化（垂直虚线）。误差条显示95%置信区间。圆圈面积与每个评分点下的回应数量成正比。仅包含报告在每个任务类别中使用Claude的受访者。](../../media/c2a705c6be8e.webp)
+![Impact on time spent (left panel) and output volume (right panel) by task (y-axis). The x-axis on each plot corresponds to either a self-reported decrease (negative values), increase (positive values) or no change (vertical dashed line) in time spent or output volume for categories of Claude-assisted tasks, compared to not using Claude. Error bars show 95% confidence intervals. Circle area is proportional to the number of responses at each rating point. Only respondents who reported using Claude for each task category are included.](../../media/c2a705c6be8e.webp)
 
-*Figure 2：每个图中y轴表示任务对时间投入（左侧面板）和产出量（右侧面板）的影响。每个图上的x轴分别表示与不使用Claude相比，Claude辅助任务类别在时间投入或产出量方面的自我报告减少（负值）、增加（正值）或无变化（垂直虚线）。误差条显示95%置信区间。圆圈面积与每个评分点下的回应数量成正比。仅包含报告在每个任务类别中使用Claude的受访者。*
+*Figure 2：Impact on time spent (left panel) and output volume (right panel) by task (y-axis). The x-axis on each plot corresponds to either a self-reported decrease (negative values), increase (positive values) or no change (vertical dashed line) in time spent or output volume for categories of Claude-assisted tasks, compared to not using Claude. Error bars show 95% confidence intervals. Circle area is proportional to the number of responses at each rating point. Only respondents who reported using Claude for each task category are included.*
 
-然而，当我们深入分析原始数据时，发现节省时间的回应分布在两端——有些人在使用Claude辅助的任务上花费了明显更长时间。
+However, when we dig deeper into the raw data, we see that the time saving responses cluster at opposite ends—some people spend significantly *more* time on tasks that are Claude-assisted.
 
-为什么如此呢？人们通常解释说他们必须进行更多的调试和清理工作来优化 Claude 的代码（例如“自己把代码处理到极致”），并且需要承担更多的认知负担来理解 Claude 的代码，因为他们并不是自己编写的代码。有些人提到在辅助性任务上花费更多时间——有人说使用 Claude 帮助他们“坚持完成那些我之前会立即放弃的任务”；另有人说它帮助他们进行更全面的测试，并在新的代码库中进行更多学习和探索。看起来，通常能够节省时间的工程师可能是那些快速确定任务范围并交给 Claude 处理的人员，而花费更多时间的人则可能是调试人工智能生成的代码，或者从事需要更多指导的领域的工作。
+Why is that? People generally explained that they had to do more debugging and cleanup of Claude’s code (e.g. “when I vibe code myself into a corner”), and shoulder more cognitive overhead for understanding Claude’s code since they didn’t write it themselves. Some mentioned spending more time on tasks in an enabling sense—one said that using Claude helps them “persist on tasks that I previously would've given up on immediately”; another said it helps them do more thorough testing and also more learning and exploration in new codebases. It seems that generally, engineers experiencing time savings may be those who are scoping quickly-verifiable tasks for Claude, while those spending more time might be debugging AI-generated code or working in domains where Claude needs more guidance.
 
-我们的数据也不清楚所报告的时间节省被重新投资于何处——是用于更多的工程任务、非工程任务、与Claude互动或审查其输出，还是工作之外的活动。我们的任务分类框架无法涵盖工程师可能分配时间的所有方式。此外，时间节省可能反映了自我报告的感知偏差。需要进一步研究以揭示这些影响。
+It is also not clear from our data where reported time savings are being reinvested—whether into additional engineering tasks, non-engineering tasks, interacting with Claude or reviewing its output, or activities outside of work. Our task categorization framework does not capture all the ways engineers might allocate their time. Additionally, the time savings may reflect perception biases in self-reporting. Further research is needed to disentangle these effects.
 
-输出量增加更为直接且显著；所有任务类别的净增长都较大。考虑到人们报告的是任务类别（如整体“调试”工作），而非单个任务，这种模式就说得通了——即人们作为类别在调试工作上花费的时间可能会稍少一些，但整体产生的调试输出却更多。生产力很难直接测量，但这些自我报告的数据表明，AI在Anthropic主要通过增加输出量来提高生产力。
+Output volume increases are more straightforward and substantial; there is a larger net increase across all task categories. This pattern makes sense when we consider that people are reporting on task categories (like “debugging” overall) rather than individual tasks—i.e. people can spend slightly less time on debugging as a category while producing much more debugging output overall. Productivity is very hard to measure directly, but this self-reported data suggests that AI enables increased productivity at Anthropic primarily through greater output volume.
 
-### Claude促进了新型工作
+### Claude enabling new work
 
-我们好奇的一点是：Claude是否促进了性质上全新的工作类型，还是最终会由员工完成Claude辅助的工作（尽管可能速度较慢）？
+One thing we were curious about: Is Claude enabling qualitatively new kinds of work, or would Claude-assisted work have been done by employees eventually (albeit potentially at a slower rate)?
 
-员工们估计，有27%的Claude辅助工作如果没有它就不会完成。工程师们提到使用AI来扩展项目规模、一些附加功能（如交互式数据仪表板）、以及像文档编写和测试这样既有用又繁琐的工作，还有那些手动操作不经济且需要探索性的工作。正如一位人士所说，他们现在可以修复更多之前影响生活质量的“问题点”，比如重构结构不良的代码，或者开发“能更快完成其他任务的小型工具”。我们在使用数据分析中也发现了这一点，[发现](https://anthropic.com/research/how-ai-is-transforming-work-at-anthropic#fixing-papercuts)8.6%的Claude Code任务涉及“问题点修复”。
+Employees estimated that 27% of their Claude-assisted work wouldn't have been done without it. Engineers cited using AI for scaling projects, nice-to-haves (e.g. interactive data dashboards), useful but tedious work like documentation and testing, and exploratory work that wouldn't be cost-effective manually. As one person explained, they can now fix more “papercuts” that previously damaged quality of life, such as refactoring badly-structured code, or building “small tools that help accomplish another task faster.” We looked for this in our usage data analysis as well, and [found that](https://anthropic.com/research/how-ai-is-transforming-work-at-anthropic#fixing-papercuts) 8.6% of Claude Code tasks involve ‘papercut fixes.’
 
-另一位研究人员解释说，他们同时运行了多个版本的Claude，都在探索解决不同问题的不同方法：
+Another researcher explained that they ran many versions of Claude simultaneously, all exploring different approaches to a problem:
 
-> 人们往往将超能力模型视为一个单一实例，就像拥有一辆更快的汽车一样。但拥有百万匹马……则能让你尝试多种不同的想法……当你有更多可能性去探索时，就会变得令人兴奋且更具创造力。
+> People tend to think about super capable models as a single instance, like getting a faster car. But having a million horses… allows you to test a bunch of different ideas… It’s exciting and more creative when you have that extra breadth to explore.
 
-正如我们在后续章节中看到的，这项新工作通常要求工程师处理超出他们核心专长的任务。
+As we'll see in the following sections, this new work often involves engineers tackling tasks outside their core expertise.
 
-### 究竟有多少工作可以完全交给Claude完成呢？
+### How much work can be fully delegated to Claude?
 
-尽管工程师经常使用Claude，但超过一半的人表示他们只能将0-20%的工作“完全委托”给Claude完成。（值得注意的是，受访者对“完全委托”的理解存在差异——有的任务根本不需要验证，而有的则足够可靠，只需稍加监督即可。）在解释原因时，工程师们提到他们会积极且反复地与Claude合作，并验证其输出结果，尤其是在复杂任务或关键领域，代码质量标准至关重要的情况下。这表明工程师倾向于与Claude密切协作并检查其工作成果，而不是不验证就把任务交给他，并且他们对“完全委托”的标准设定很高。
+Although engineers use Claude frequently, more than half said they can “fully delegate” only between 0-20% of their work to Claude. (It’s worth noting that there is variation in how respondents might interpret “fully delegate”—from tasks needing no verification at all to those that are reliable enough to require only light oversight.) When explaining why, engineers described working actively and iteratively with Claude, and validating its outputs—particularly for complex tasks or high-stakes areas where code quality standards are critical. This suggests that engineers tend to collaborate closely with Claude and check its work rather than handing off tasks without verification, and that they set a high bar for what counts as “fully delegated.”
 
-## 定性访谈
+## Qualitative interviews
 
-虽然这些调查结果显示了显著的生产力提升和工作模式的变化，但它们也引发了对工程师日常如何实际感受到这些变化的疑问。为了了解这些指标背后的人文层面，我们对回复调查的53位Anthropic工程师和研究人员进行了深入访谈，以更全面地了解他们对这些职场变化的态度和感受。
+While these survey findings reveal significant productivity gains and changing work patterns, they raise questions about how engineers are actually experiencing these changes day-to-day. To understand the human dimension behind these metrics, we conducted in-depth interviews with 53 of the Anthropic engineers and researchers who responded to the survey, to get more insight into how they’re thinking and feeling about these changes in the workplace.
 
-### AI代表团即将到来
+### AI delegation approaches
 
-工程师和研究人员正在开发多种策略，以在他们的工作流程中有效利用Claude。人们通常会分配那些：
+Engineers and researchers are developing a variety of strategies for productively leveraging Claude in their workflow. People generally delegate tasks that are:
 
-| **超出用户上下文范围*****且*****低复杂度**： 我使用Claude处理那些上下文较少的情况，但认为整体复杂性也较低。 “我遇到的大多数基础设施问题并不复杂，可以由 Claude 处理……我对 Git 和 Linux 不太熟悉……Claude 在弥补我在这些领域的经验不足方面做得很好。” | **易于验证：  ** “对于那些与创建工作相比验证工作并不大的情况，这绝对是*非常棒*的。” | **定义明确或自包含：  ** “如果项目的某个子组件与其他部分足够独立，我会让 Claude 尝试处理。” | **代码质量不是关键：  ** “如果是临时调试或研究代码，直接交给 Claude。如果是概念上困难或需要特定类型的调试注入，或是设计问题，我就自己处理。” | **重复或乏味：   ** “我对这项任务越充满热情，就越有可能不使用 Claude。而如果我感到有很多阻力……我通常会发现与 Claude 讨论这项任务更容易一些。” 在我们的调查中，平均有 44% 的 Claude 辅助工作属于那些我自己不会愿意做的任务。 | **提示更快于执行： ** “对于预计需要不到 10 分钟完成的任务……我可能就不打算使用 Claude 了。” “冷启动问题可能是目前最大的障碍。所谓冷启动，指的是我有很多关于团队代码库运作方式的内部信息，而 Claude 默认是没有这些信息的……我可以花时间尝试优化完美的提示词，但我还是决定自己来做。” |
+| **Outside the user’s context *****and***** low complexity**: “I use Claude for things where I have low context, but think that the overall complexity is also low.” “The majority of the infra[structure] problems I have are not difficult and can be handled by Claude… I don’t know Git or Linux very well… Claude does a good job covering for my lack of experience in these areas.” | **Easily verifiable:  ** “It's absolutely *amazing* for everything where validation effort isn't large in comparison to creation effort.” | **Well-defined or self-contained:  ** “If a subcomponent of the project is sufficiently decoupled from the rest, I'll get Claude to take a stab.” | **Code quality isn’t critical:  ** “If it's throwaway debug[ging] or research code, it goes straight to Claude. If it's conceptually difficult or needs some very specific type of debug injection, or a design problem, I do it myself.” | **Repetitive or boring:   ** “The more excited I am to do the task, the more likely I am to not use Claude. Whereas if I'm feeling a lot of resistance… I often find it easier to start a conversation with Claude about the task.” In our survey, on average people said that 44% of Claude-assisted work consisted of tasks they wouldn't have enjoyed doing themselves. | **Faster to prompt than execute:  ** “[For] a task that I anticipate will take me less than 10 minutes... I'm probably not going to bother using Claude.” “The cold start problem is probably the biggest blocker right now. And by cold start, I mean there is a lot of intrinsic information that I just have about how my team's code base works that Claude will not have by default… I could spend time trying to iterate on the perfect prompt [but] I’m just going to go and do it myself.” |
 |---|---|---|---|---|---|
 
-我们的员工在决策任务分配时提到的这些因素，与METR的一项[外部研究](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)中发现的导致AI相关生产力下降的原因相似，例如开发者对代码库非常熟悉以及仓库规模大且复杂。我们在采访中发现的这些任务分配标准的共同性表明，正确的任务选择是AI生产力提升的重要因素（在未来的生产力研究中应仔细考虑这一点）。
+These factors mentioned by our employees in their decisions about delegation were similar to those found to explain AI-related productivity slowdowns (such as high developer familiarity with codebase, large and complex repositories) in an [external study](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/) from METR. The convergence on these delegation criteria across our interviews suggests that appropriate task choice is an important factor in AI productivity gains (which should be carefully controlled for in future productivity studies).
 
-#### 信任但验证
+#### Trust but verify
 
-许多用户描述说，他们使用Claude的方式随着时间推移有所变化，开始分配越来越复杂的任务：“起初我使用AI工具处理关于Rust编程语言的简单问题……最近，我则使用Claude Code进行所有编码工作。”
+Many users described a progression in their Claude usage that involved delegating increasingly complex tasks over time: “At first I used AI tools with basic questions about Rust programming language... Lately, I've been using Claude Code for all my coding.”
 
-一位工程师将信任过程比作采用其他技术，就像使用谷歌地图一样：
+One engineer likened the trust progression to adopting other technologies, like Google Maps:
 
-> 一开始，我只会使用[谷歌地图]来规划我不知道的路线……这就像我使用Claude编写我不懂的SQL代码，而不让它写我懂的Python代码。后来我开始在大部分都知道的路线上使用谷歌地图，但可能不知道最后一程……现在我经常使用谷歌地图，甚至用于日常通勤。如果它建议走另一条路，我就照做，并相信它考虑了所有选项……今天我也以类似的方式使用Claude Code。
+> In the beginning I would use [Google Maps] only for routes I didn't know... This is like me using Claude to write SQL that I didn't know, but not asking it to write Python that I did. Then I started using Google Maps on routes that I mostly knew, but maybe I didn't know the last mile... Today I use Google Maps all the time, even for my daily commute. If it says to take a different way I do, and just trust that it considered all options... I use Claude Code in a similar way today.
 
-工程师们对于是否将Claude用于其专业领域之外存在分歧。有些将其用于“边缘”领域以节省实施时间；另一些则喜欢使用熟悉的领域，以便验证结果（“我使用Claude的方式使我仍然完全理解它的运作方式”）。一位安全工程师强调了经验的重要性，当Claude提出一个“在危险方面非常聪明、可能是才华横溢的初级工程师会提出的方案”时，只有具有判断力和经验的用户才能识别出问题所在。
+Engineers are split on whether to use Claude within or outside their expertise. Some use it for “peripheral” domains to save implementation time; others prefer familiar territory where they can verify outputs (“I use Claude in such a way where I still have full understanding of what it’s doing”). A security engineer highlighted the importance of experience when Claude proposed a solution that was “really smart in the dangerous way, the kind of thing a very talented junior engineer might propose”. That is, it was something that could only be recognised as problematic by users with judgment and experience.
 
-其他工程师则同时将Claude用于这两种任务，要么以实验性的方式（“我基本上总是用Claude来尝试解决任何编程问题”），要么根据其在任务中的专业水平调整方法：
+Other engineers use Claude for both types of tasks, either in an experimental way (“I basically always use Claude to take a first crack at any coding problem”), or by adapting their approach depending on their level of expertise in the task:
 
-> 我会使用这些工具来处理那些属于我专业核心领域的任务（作为加速手段，我知道会怎样并且能够有效地引导模型），以及那些稍微超出我的专业领域但大致可以预料的任务，这些时候我知道大概会怎样，但Claude能够填补我对特定定义的理解不足。
+> I use the tools for both things that are core to my expertise (as an accelerant, where I know what to expect and can guide the agent effectively), and for things that are slightly outside my area of expertise, where I know roughly what to expect but that Claude is able to fill in the gaps in my memory or familiarity with specific definitions.
 
-> 如果某些事情是我特别熟悉的领域，我会更加果断地告诉Claude需要追踪的内容。如果有些事情我不确定，我会经常让它成为专家，提供我应该考虑和研究的选项及见解。
+> If it's something that I am particularly versed about, I will be more assertive and tell Claude what it needs to track down. If it's something I'm not sure about I often ask it to be the expert and give me options and insights on things I should consider and research.
 
-#### 人们通常保留哪些任务给自己？
+#### What tasks do people keep for themselves?
 
-人们一直表示，他们不会使用Claude来处理需要高层次或战略性思考的任务，也不会用于需要组织背景或“品味”的设计决策。一位工程师解释说：“我通常保留高层次的思考和设计工作。对于新功能开发到调试之间的任何工作，我都进行委派。”这一点在我们的调查数据中也有所体现，数据显示设计和规划任务的生产力提升最小（图2）。然而，许多人将委派范围视为一个“不断变化的目标”，随着模型改进，这一范围会定期重新协商（如下，Claude Code使用数据表明现在用于编码设计/规划的频率比六个月前更高）。
+People consistently said they didn’t use Claude for tasks involving high-level or strategic thinking, or for design decisions that require organizational context or “taste.” One engineer explained: “I usually keep the high-level thinking and design. I delegate anything I can from new feature development to debugging.” This is reflected in our survey data, which showed the least productivity gains for design and planning tasks (Figure 2). Many people described delegation boundaries as a “moving target,” though, regularly renegotiated as models improve (below, the Claude Code usage data shows relatively more coding design/planning usage now than six months ago).
 
-### 技能转变
+### Skill transformations
 
-#### 新功能……
+#### New capabilities…
 
-调查显示，有27%的Claude辅助工作若没有使用Claude将无法完成，这反映了一个更广泛的趋势：工程师利用人工智能从事超出他们核心专业领域的工作。许多员工表示，他们之前会从事超出自身专业领域的工作——后端工程师负责构建用户界面；研究人员则负责创建可视化图表。一位后端工程师描述说，通过与Claude反复迭代，他完成了复杂的用户界面设计：“它的表现比我本来能做的要好得多。我根本无法做到这一点，更不用说按时完成了……[设计师] 会问‘你真的这么做了？’我说‘不，是Claude做的——我只是提示它而已。’”
+The survey finding that 27% of Claude-assisted work wouldn't have been done otherwise reflects a broader pattern: engineers using AI to work outside their core expertise. Many employees report completing work previously outside their expertise—backend engineers building UIs; researchers creating visualizations. One backend engineer described building a complex UI by iterating with Claude: “It did a way better job than I ever would’ve. I would not have been able to do it, definitely not on time... [The designers] were like ‘wait, you did this?’ I said “No, Claude did this - I just prompted it.’”
 
-工程师们报告说：“我们变得更加全能了……我可以非常熟练地从事前端工作、事务性数据库开发或API代码编写，而以前我会害怕去处理那些我不太熟悉的领域。”这种能力的扩展使得反馈循环更加紧密，学习速度也更快——一位工程师说，原本需要“几周时间”的构建、安排会议和迭代过程，现在可以变成“几个小时的工作环节”，在同事在场的情况下获得实时反馈。
+Engineers report “becoming more full-stack… I can very capably work on front-end, or transactional databases, or API code, where previously I would've been scared to touch stuff I'm less of an expert on.” This capability expansion enables tighter feedback loops and faster learning—one engineer said that a “couple week process” of building, scheduling meetings, and iterating could become “a couple hour working session” with colleagues present for live feedback.
 
-一般来说，人们对快速原型设计、并行处理工作、减少繁琐任务以及提升 ambition 水平的新能力感到非常兴奋。一位高级工程师告诉我们：“这些工具确实使初级工程师更加高效，也使他们更有勇气承担各种项目。”还有人说，使用 Claude 所减少的“激活能量”使他们更容易克服拖延症，“大幅降低了我想要开始解决问题的能量需求，因此我愿意处理更多的事情。”
+In general, people were enthused by their new ability to prototype quickly, parallelize work, reduce toil, and generally raise their level of ambition. One senior engineer told us, “The tools are definitely making junior engineers more productive and more bold with the types of projects they will take on.” Some also said that the reduced “activation energy” of using Claude enabled them to defeat procrastination more easily, “dramatically decreas[ing] the energy required for me to want to start tackling a problem and therefore I'm willing to tackle so many additional things.”
 
-#### ……以及更少的实践操作
+#### …and less hands-on practice
 
-同时，一些人担心“随着他们授权更多，技能会退化”，以及失去在手动解决问题过程中产生的附带（或“辅助”）学习机会：
+At the same time, some were worried about “skills atrophying as [they] delegate more”, and losing the incidental (or “collateral”) learning that happens during manual problem-solving:
 
-> 如果你要自己出去调试一个难题，你会花费时间阅读对解决问题没有直接帮助的文档和代码——但在这段时间里，你实际上是在建立系统的运作模型。因为Claude可以立即帮你找到问题所在，所以这种情况就少了很多。
+> If you were to go out and debug a hard issue yourself, you're going to spend time reading docs and code that isn't directly useful for solving your problem—but this entire time you're building a model of how the system works. There's a lot less of that going on because Claude can just get you to the problem right away.
 
-> 过去我会研究每一个配置来了解工具能做什么，但现在我依赖AI来告诉我如何使用新工具，因此我缺乏相关专业知识。与其他团队成员交流时，我可以立刻回忆起相关信息，而现在则必须询问AI。
+> I used to explore every config to understand what the tool can do but now I rely on AI to tell me how to use new tools and so I lack the expertise. In conversations with other teammates I can instantly recall things vs now I have to ask AI.
 
-> 使用Claude有可能让我跳过通过简单案例学习执行任务的过程，然后later再努力解决更复杂的案例。
+> Using Claude has the potential to skip the part where I learn how to perform a task by solving an easy instance, and then struggle to solve a more complicated instance later.
 
-一位高级工程师说，如果他们更年轻的话，就会更担心自己的技能问题：
+One senior engineer said they’d be more worried about their skills if they were more junior:
 
-> 我主要在那些我知道答案应该是什么或应该呈现什么形式的场合使用人工智能。我是通过以艰难的方式从事软件工程工作来培养这种能力的……但如果我在职业生涯的更早阶段，我会认为需要付出大量刻意努力来继续提升自己的能力，而不是盲目接受模型输出结果。
+> I’m primarily using AI in cases where I know what the answer should be or should look like. I developed that ability by doing SWE ‘the hard way’... But if I were [earlier in my career], I would think it would take a lot of deliberate effort to continue growing my own abilities rather than blindly accepting the model output.
 
-编码技能退化令人担忧的一个原因是“监督悖论”——如上所述，有效使用Claude需要监督，而监督Claude则需要那些可能因过度使用人工智能而退化的编码技能。有人说：
+One reason that the atrophy of coding skills is concerning is the “paradox of supervision”—as mentioned above, effectively using Claude requires supervision, and supervising Claude requires the very coding skills that may atrophy from AI overuse. One person said:
 
-> 老实说，我更担心监督问题，而不是我的具体技能……我的技能退化或无法发展主要会影响我安全使用人工智能完成我所关注的任务的能力，而非我独立完成这些任务的能力。
+> Honestly, I worry much more about the oversight and supervision problem than I do about my skill set specifically… having my skills atrophy or fail to develop is primarily gonna be problematic with respect to my ability to safely use AI for the tasks that I care about versus my ability to independently do those tasks.
 
-为了应对这一问题，一些工程师故意不使用人工智能进行练习：“偶尔，即使我知道Claude能够解决某个问题，我也不会让它来做。这有助于保持我的技能敏锐。”
+To combat this, some engineers deliberately practice without AI: "Every once in a while, even if I know that Claude can nail a problem, I will not ask it to. It helps me keep myself sharp.”
 
-#### 我们还需要那些动手编码的技能吗？
+#### Will we still need those hands-on coding skills?
 
-或许软件工程正在向更高层次的抽象发展，就像过去那样。早期的程序员更接近机器操作——手动管理内存、用汇编语言编写代码，甚至通过切换物理开关来输入指令。随着时间的推移，更高级、更易读的语言出现了，它们能自动处理复杂的低级操作。也许，特别是随着“氛围编程”的兴起，我们现在正逐渐将英语作为编程语言。我们的某位员工建议有抱负的工程师“擅长使用人工智能编写代码，并专注于学习更高级的概念和模式。”
+Perhaps software engineering is moving to higher levels of abstraction, which it has done in the past. Early programmers worked much closer to the machine—manually managing memory, writing in assembly language, or even toggling physical switches to input instructions. Over time, higher-level, more human-readable languages emerged that automatically handled complex, low-level operations. Perhaps, in particular with the rise of “vibe coding”, we’re now moving to English as a programming language. One of our staff suggested that aspiring engineers “get good at having AIs [write code], and focus on learning higher level concepts and patterns.”
 
-几位员工表示，这种转变使他们能够以更高的层次思考——“关于最终产品和最终用户”，而不仅仅是代码。有个人将当前的转变比作以前必须在计算机科学中学习链表——这些基本结构现在被高级编程语言自动处理。“我很高兴我曾经会做那些事情……[但]进行那些底层操作在情感上并不重要。我更关心代码能让我做什么。”另一位工程师也做了类似的比较，但指出抽象是有代价的——随着转向更高级的语言，大多数工程师失去了对内存处理的深入理解。
+A few employees said they felt that this shift empowers them to think at a higher level—“about the end product and the end user” rather than just the code. One person described the current shift by comparing it to previously having to learn linked-lists in computer science—fundamental structures that higher-level programming languages now handle automatically. “I’m very glad I knew how to do that... [but] doing those low level operations isn’t particularly important emotionally. I would rather care about what the code allows me to do.” Another engineer made a similar comparison, but noted that abstraction comes at a cost—with the move to higher-level languages, most engineers lost a deep understanding of memory handling.
 
-继续在某个领域发展技能可以使得对Claude的监管更加有效，工作也更加高效（“我注意到，当遇到我熟悉的事情时，做起来通常更快”）。但工程师们对于这是否重要意见不一。有些人仍持乐观态度：
+Continuing to develop skills in an area can lead to better supervision of Claude and more efficient work (“I notice that when it's something I'm familiar with, it's often faster for me to do it”). But engineers are divided on whether this matters. Some remain sanguine:
 
-> 我并不太担心技能退化。AI仍然让我仔细思考问题，并帮助我学习新的方法。实际上，能够更快地探索和测试想法反而加速了我在某些领域的学习。
+> I don't worry too much about skill erosion. The AI still makes me think through problems carefully and helps me learn new approaches. If anything, being able to explore and test ideas more quickly has accelerated my learning in some areas.
 
-另一个人则更务实：“我肯定作为软件工程师的技能在退化……但如果需要的话，这些技能可以重新获得，而我现在不再需要它们了！”有人指出他们只是失去了一些不太重要的技能，比如制作图表，而“那些至关重要的代码我仍然能写得很好”。
+Another was more pragmatic: “I am for sure atrophying in my skills as a software engineer... But those skills could come back if they ever needed to, and I just don't need them anymore!” One noted they only lost less-important skills like making charts, and “the kind of code that's critical I can still write very well.”
 
-或许最有趣的是，一位工程师对这一假设提出了质疑：“‘变得生疏’的框架构建依赖于一个假设，即编码方式将来会回到 Claude 3.5 之前的状态。但我认为不会如此。”
+Perhaps most interestingly, one engineer challenged the premise: “The ‘getting rusty’ framing relies on an assumption that coding will someday go back to the way it was pre-Claude 3.5. And I don't think it will.”
 
-#### 软件工程的技巧与意义
+#### The craft and meaning of software engineering
 
-工程师们对于是否怀念实际编程工作存在严重分歧。有些人感到真正的失落——“这对我来说是一个时代的结束——我已经从事编程工作25年了，在这一技能领域保持能力是我在职业上满足感的核心。”其他人则担心无法享受工作的新形式：“整天让Claude处理事务并不有趣或令人满足。播放一些音乐，进入状态，自己实现某些事情要有趣得多，也更有意义。”
+​​Engineers diverge sharply on whether they miss hands-on coding. Some feel genuine loss—“It’s the end of an era for me - I've been programming for 25 years, and feeling competent in that skill set is a core part of my professional satisfaction.” Others worry about not enjoying the new nature of the work: “Spending your day prompting Claude is not very fun or fulfilling. It's much more fun and fulfilling to put on some music and get in the zone and implement something yourself.”
 
-有些人直接面对了这种权衡并接受了它：“[编写代码]确实有一些方面让我怀念——在重构代码时进入一种宁静的状态，但总体来说我现在效率提高了很多，所以愿意放弃那些方面。”
+Some directly addressed the trade-off and accepted it: “There are certainly some parts of [writing code] that I miss - getting into a zen flow state when refactoring code, but overall I'm so much more productive now that I'll gladly give that up.”
 
-有个人说使用Claude迭代工作更加有趣，因为他们对反馈的要求比人类更严格。其他人则更关注结果。一位工程师说：
+One person said that iterating with Claude has been *more* fun, because they can be more picky with their feedback than with humans. Others are more interested in outcomes. One engineer said:
 
-> 我原以为到了这个地步我会感到害怕或无聊……但实际上我并没有这两种感觉。相反，我很兴奋能够做更多的事情。我原以为自己很喜欢编写代码，但实际上我只是享受从编写代码中获得的结果。
+> I expected that by this point I would feel scared or bored… however I don't really feel either of those things. Instead I feel quite excited that I can do significantly more. I thought that I really enjoyed writing code, and instead I actually just enjoy what I get out of writing code.
 
-人们是接受人工智能辅助还是为手工编码的缺失感到遗憾，似乎取决于他们认为软件工程中哪些方面最有意义。
+Whether people embrace AI assistance or mourn the loss of hands-on coding seems to depend on what aspects of software engineering they find most meaningful.
 
-### 职场中社会动态的变化
+### Changing social dynamics in the workplace
 
-其中一个较为突出的主题是，Claude已成为曾经向同事咨询问题的第一个接收点。“现在我通常会问更多问题，但其中80-90%的问题都由Claude处理，”一位员工指出。这形成了一种筛选机制，Claude负责处理常规咨询，而同事则处理那些更为复杂、具有战略意义或需要大量背景信息的议题，这些议题超出了AI的能力范围（“这让我对[我的团队]的依赖减少了80%，但最后20%的情况至关重要，我会亲自与他们讨论”）。人们也通过Claude“分享想法”，类似于与人类合作者之间的互动。
+One of the more prominent themes was that Claude has become the first stop for questions that once went to colleagues. “I ask way more questions [now] in general, but like 80-90% of them go to Claude," one employee noted. This creates a filtering mechanism where Claude handles routine inquiries, leaving colleagues to address more complex, strategic, or context-heavy issues that exceed AI capabilities (“It has reduced my dependence on [my team] by 80%, [but] the last 20% is crucial and I go and talk to them”). People also “bounce ideas off” Claude, similar to interactions with human collaborators.
 
-大约一半的人表示团队协作模式没有变化。一位工程师说，他仍然会与人会面、分享背景信息并决定方向，他认为在不久的将来仍然会有很多协作，但“你将不再进行常规的专注工作，而是会与许多Claude交谈”。
+About half reported unchanged team collaboration patterns. One engineer said that he was still meeting with people, sharing context, and choosing directions, and that he thought that in the near future there’d still be a lot of collaboration, but “instead of doing your standard focus work, you’ll be talking to a lot of Claudes.”
 
-然而，其他人表示与同事的互动减少了（“我与Claude合作的时间比与任何同事都多。”）一些人则对减少的社会摩擦感到满意（“我不介意占用同事的时间。”）另一些人则反对这一变化（“我并不喜欢常见的回应是‘你问过Claude了吗？’我真的很喜欢与人们面对面工作，非常重视这一点”），或者怀念旧的工作方式：“我喜欢与人们合作，现在他们对我来说‘不再那么重要’真是令人难过。”许多人指出这对传统的导师关系产生了影响，因为“Claude可以为初级员工提供很多指导”，而不是给高级工程师指导。一位高级工程师说：
+However, others described experiencing less interaction with colleagues (“I work way more with Claude than with any of my colleagues.”) Some appreciate the reduced social friction (“I don't feel bad about taking my colleague’s time”). Others resist the change (“I actually don't love that the common response is ‘have you asked Claude?’ I really enjoy working with people in person and highly value that”) or miss the older way of working: “I like working with people and it is sad that I ‘need’ them less now.” Several pointed out the impact on traditional mentorship dynamics, because “Claude can provide a lot of coaching to junior staff” instead of senior engineers. One senior engineer said:
 
-> 令人难过的是，更多初级人员不再频繁向我提问，尽管他们得到问题的解答更加有效，学习也更快。
+> It's been sad that more junior people don't come to me with questions as often, though they definitely get their questions answered more effectively and learn faster.
 
-### 职业不确定性和适应问题
+### Career uncertainty and adaptation
 
-许多工程师表示，他们的角色已经从编写代码转变为管理人工智能系统。工程师们越来越将自己视为“人工智能代理的管理者”——有些甚至“始终至少有几个Claude实例在运行”。有个人估计，他们的工作已经“超过70%变成了代码审核或修改，而非编写全新的代码”，还有人认为“对1个、5个或100个Claude的工作负责”是未来角色的一部分。
+Many engineers describe their role shifting from writing code to managing AIs. Engineers increasingly see themselves as “manager[s] of AI agents”—some already “constantly have at least a few [Claude] instances running.” One person estimated their work has shifted “70%+ to being a code reviewer/reviser rather than a net-new code writer” and another saw “taking accountability for the work of 1, 5, or 100 Claudes” as part of their future role.
 
-从长远来看，职业不确定性普遍存在。工程师们认为这些变化预示着整个行业的更大变革，许多人表示，几年后他们的职业前景“难以预测”。有些人表达了短期乐观与长期不确定之间的矛盾。“我在短期内感到乐观，但长期来看我认为人工智能将取代所有工作，使我和其他许多人变得无关紧要，”有人这样说。其他人则更具体地描述了这种感觉：“感觉就像我每天来上班只是为了让自己失业。”
+In the longer term, career uncertainty is widespread. Engineers saw these changes as harbingers of broader industry transformation, and many said that it was “hard to say” what their careers might look like a few years down the line. Some expressed a conflict between short-term optimism and long-term uncertainty. “I feel optimistic in the short term but in the long term I think AI will end up doing everything and make me and many others irrelevant,” one stated. Others put a finer point on it: “It kind of feels like I'm coming to work every day to put myself out of a job.”
 
-一些工程师更为乐观。其中一人说：“我担心初级开发者，但我也认识到他们可能是最渴望新技术的群体。我对这个职业的发展前景总体持非常乐观的态度。”他们认为，虽然经验不足的工程师可能会提交有问题的代码带来风险，但更好的人工智能监管机制、更多的内置教育资源以及从错误中学习的机会，将帮助该领域随着时间的推移进行适应。
+Some engineers were more optimistic. One said, “I fear for the junior devs, but I also appreciate that junior devs are maybe the thirstiest for new technology. I feel generally very optimistic about the trajectory of the profession.” They argued that, while there’s a potential risk of inexperienced engineers shipping problematic code, the combination of better AI guardrails, more built-in educational resources, and natural learning from mistakes will help the field adapt over time.
 
-我们询问了人们对未来角色的设想以及他们是否有任何适应策略。有些人提到会进一步专攻某些领域（“培养有效审查人工智能工作的能力需要更长时间和更多专业化的训练”），有些人则预计未来会更多地从事人际互动和战略工作（“我们将花更多时间寻求共识，让人工智能有更多时间进行实施工作”）。有人表示他们专门使用Claude来提升职业能力，从它那里获取关于工作和领导能力的反馈（“我学习新事物的速度，甚至在不完全了解的情况下就能发挥作用，都发生了巨大变化。我几乎感觉我的极限被彻底打破了”）。
+We asked how people envision their future roles and whether they have any adaptation strategies. Some mentioned plans to specialize further (“developing the skill to meaningfully review AI’s work will take longer and require more specialization”), some anticipated focusing on more interpersonal and strategic work in the future (“we will spend more time finding consensus and let the AIs spend more time on the implementation”). One said they use Claude specifically for career development, getting feedback from it on work and leadership skills (“The rate at which I can learn things or even just be effective without fully learning things just completely changed. I almost feel like the ceiling just shattered for me”).
 
-总体而言，许多人都面临极大的不确定性：“我对未来哪些具体技能会有用持非常低的信心。”一位团队负责人说：“没人知道将会发生什么……重要的是要能够适应变化。”
+Overall, many acknowledge deep uncertainty: “I have very low confidence in what specific skills I think will be useful in the future.” A team lead said: “Nobody knows what's going to happen… the important thing is to just be really adaptable.”
 
-## Claude Code使用趋势
+## Claude Code usage trends
 
-调查和访谈数据表明，增加对 Claude 的使用有助于人们更快地工作并承担新的工作类型，但这也带来了关于人工智能任务分配和技能发展的矛盾。不过，自我报告的数据只能反映部分情况。为了进一步了解，我们还分析了 Anthropic 团队实际的 Claude 使用数据。由于调查受访者表示 Claude Code是他们使用最多的工具，我们使用[隐私保护分析工具](https://www.anthropic.com/research/clio)分析了2025年2月和8月来自 Claude Code的20万份内部记录。
+The survey and interview data show that increased Claude usage is helping people work faster and take on new types of work, though this comes with tensions around AI delegation and skill development. Still, self-reported data only tells part of the story. To complement this, we also analyzed actual Claude usage data across Anthropic teams. Because survey respondents reported Claude Code as the majority of their usage, we used our [privacy-preserving analysis tool](https://www.anthropic.com/research/clio) to analyze 200,000 internal transcripts from Claude Code from February and August 2025.
 
-### 用更少的监督解决更困难的问题
+### Tackling harder problems with less oversight
 
-在过去六个月中，Claude Code的使用逐渐转向了更复杂且自主性的编程任务：（图3）：
+Claude Code usage has shifted toward more difficult and autonomous coding tasks over the last six months: (Figure 3):
 
-- **员工正在使用Claude Code处理越来越复杂的任务。**我们根据1到5的等级对每个任务复杂性进行了评估，其中1代表“基础编辑”，5则代表“需要数周或数月人工专家工作的高级任务”。任务复杂性平均从3.2上升到了3.8。****为了说明不同评分之间的差异：平均评分为3.2的任务包括“解决Python模块导入错误”，而平均评分为3.8的任务则包括“实现和优化缓存系统”。
-- **Claude Code在每篇转录文本中连续调用工具的最大数量增加了116%。**工具调用指的是Claude使用外部工具所执行的动作，如文件编辑或运行命令。现在Claude可以连续执行21.2个独立的工具调用而无需人工干预，而六个月前仅为9.8个工具调用。
-- **人工参与的次数减少了33%。**平均每篇转录文本中的人工参与次数从6.2次降至4.1次，表明与六个月前相比，完成特定任务所需的人工干预现在较少。
+- **Employees are tackling increasingly complex tasks with Claude Code.** We estimated task complexity of each transcript on a 1-5 scale where 1 corresponds to “basic edits” and 5 is “expert-level tasks requiring weeks/months of human expert work”. Task complexity increased from 3.2 to 3.8 on average.** **To illustrate the difference between the scores: tasks averaging 3.2 included “Troubleshoot Python module import errors” while tasks averaging 3.8 included “Implement and optimize caching systems.”
+- **The maximum number of consecutive tool calls Claude Code makes per transcript increased by 116%. **Tool calls correspond to actions Claude takes using external tools like making edits to files or running commands. Claude now chains together 21.2 independent tool calls without need for human intervention versus 9.8 tool calls from six months ago.
+- **The number of human turns decreased by 33%.** The average number of human turns decreased from 6.2 to 4.1 per transcript, suggesting that less human input is necessary to accomplish a given task now compared to six months ago.
 
-![2025年8月至2025年2月之间Claude Code使用情况的变化（x轴）。平均任务复杂度随时间增加（左图），每份记录中平均连续工具调用次数随时间增加（中图），人类参与的次数随时间减少（右图）。误差条表示95%置信区间。数据表明，人们随着时间的推移越来越多地将更多自主权委托给Claude。](../../media/9e864f09216f.webp)
+![Changes in Claude Code usage between August 2025 and February 2025 (x-axes). Average task complexity increased over time (left panel), average maximum consecutive tool calls per transcript increased over time (middle panel), and number of human turns decreased over time (right panel). Error bars show 95% confidence intervals. The data suggest people are increasingly delegating more autonomy to Claude over time.](../../media/9e864f09216f.webp)
 
-*Figure 3：2025年8月至2025年2月之间Claude Code使用情况的变化（x轴）。平均任务复杂度随时间增加（左图），每份记录中平均连续工具调用次数随时间增加（中图），人类参与的次数随时间减少（右图）。误差条表示95%置信区间。数据表明，人们随着时间的推移越来越多地将更多自主权委托给Claude。*
+*Figure 3：Changes in Claude Code usage between August 2025 and February 2025 (x-axes). Average task complexity increased over time (left panel), average maximum consecutive tool calls per transcript increased over time (middle panel), and number of human turns decreased over time (right panel). Error bars show 95% confidence intervals. The data suggest people are increasingly delegating more autonomy to Claude over time.*
 
-这些使用数据与调查数据一致：工程师将越来越复杂的工作委托给Claude，而Claude所需的监督越来越少。这似乎正是导致观察到的生产力提升的原因。
+These usage data corroborate the survey data: engineers delegate increasingly complex work to Claude and Claude requires less oversight. It seems plausible that this is driving the observed productivity gains.
 
-### 任务分布
+### Distribution of tasks
 
-我们将Claude Code记录分类为一种或多种编码任务类型，研究过去六个月中不同任务的用途如何演变：
+We classified Claude Code transcripts into one or more types of coding tasks, studying how the uses for different tasks have evolved over the last six months:
 
-![各种编码任务的分布（y轴）作为总记录数（x轴）的百分比。我们将6个月前的分布（粉色）与当前分布（紫色）进行了比较。y轴按2025年2月的频率排序。](../../media/d12f52dfac0d.webp)
+![Distribution of various coding tasks (y-axis) as a percentage of the overall number of records (x-axis). We compare the distribution 6 months ago (pink) to present day (purple). The y-axis is ordered by frequency in Feb 2025.](../../media/d12f52dfac0d.webp)
 
-*Figure 4：各种编码任务的分布（y轴）作为总记录数（x轴）的百分比。我们将6个月前的分布（粉色）与当前分布（紫色）进行了比较。y轴按2025年2月的频率排序。*
+*Figure 4：Distribution of various coding tasks (y-axis) as a percentage of the overall number of records (x-axis). We compare the distribution 6 months ago (pink) to present day (purple). The y-axis is ordered by frequency in Feb 2025.*
 
-从使用数据估算出的整体任务频率分布与自我报告的任务频率分布大致一致。2025年2月至8月最显著的变化是，现在使用Claude实现新功能的文本数量比例显著增加（14.3% → 36.9%），以及进行代码设计或规划的任务数量也增加了（1.0% → 9.9%）。Claude Code任务的相对分布这种变化可能表明Claude在这些更复杂的任务上变得更加熟练，但也可能是团队在不同工作流程中采用Claude Code的方式发生变化所致，而非绝对工作量的增加（更多限制细节见附录）。
+The overall task frequency distribution estimated from usage data roughly aligns with the self-reported task frequency distribution. The most striking change between February and August 2025 is that there now are proportionately many more transcripts using Claude to implement new features (14.3% → 36.9%) and do code design or planning (1.0% → 9.9%). This shift in the relative distribution of Claude Code tasks may suggest that Claude has become better at these more complex tasks, though it could also reflect changes in how teams adopt Claude Code for different workflows rather than increases in absolute work volume (see Appendix for more limitations).
 
-#### 修复纸张切割问题
+#### Fixing papercuts
 
-通过调查我们发现，工程师现在花费更多时间进行小的生活质量提升工作；与此一致的是，当前Claude Code任务中有8.6%被归类为“简单的修复”。这些包括较大的任务，如创建性能可视化工具和优化代码以提高可维护性，以及较小的任务，如创建终端快捷操作。这可能会促进工程师所报告的生产力提升（解决之前被忽视的生活质量问题可能随着时间推移带来更高的效率），并可能减少日常工作中的摩擦和挫败感。
+We found from the survey that engineers now spend more time making small quality-of-life improvements; in line with this, 8.6% of current Claude Code tasks are classified as “papercut fixes”. These include larger tasks such as creating performance visualization tools and refactoring code for maintainability, as well as smaller tasks like creating terminal shortcuts. This may contribute to engineers’ reported productivity gains (addressing previously neglected quality-of-life improvements may lead to more efficiency over time) and potentially reducing friction and frustration in daily work.
 
-#### 不同团队中的任务差异
+#### Task variation across teams
 
-为了研究当前不同团队中任务的差异，我们改进了分类方法，将每个八月份的转录文本分配到一个主要的编码任务上，并按内部团队（y轴）对数据进行划分。堆叠条形图显示了每个团队的编码任务分布：
+To study how tasks currently vary across teams, we refined our classification approach to assign each August transcript to a single primary coding task, and split the data by internal teams (y-axis). The stacked bar chart shows the breakdown of coding tasks for each team:
 
-![每个水平条代表一个团队（y轴），不同编码任务下的Claude Code使用比例作为横轴，并按编码任务用颜色区分（图例）。顶部条块（“所有团队”）表示整体分布。](../../media/281b8925201e.webp)
+![Each horizontal bar represents a team (y-axis) with segments showing the proportion of that team’s Claude Code usage for different coding tasks (x-axis), color-coded by coding task (legend). Top bar (“All Teams”) represents the overall distribution.](../../media/281b8925201e.webp)
 
-*Figure 5：每个水平条代表一个团队（y轴），不同编码任务下的Claude Code使用比例作为横轴，并按编码任务用颜色区分（图例）。顶部条块（“所有团队”）表示整体分布。*
+*Figure 5：Each horizontal bar represents a team (y-axis) with segments showing the proportion of that team’s Claude Code usage for different coding tasks (x-axis), color-coded by coding task (legend). Top bar (“All Teams”) represents the overall distribution.*
 
-“所有团队”条块显示整体分布，最常见的任务包括构建新功能、调试和代码理解。这为团队间的比较提供了基准。
+The "All Teams" bar shows the overall distribution, with the most common tasks being building new features, debugging, and code understanding. This provides a baseline for team-specific comparisons.
 
-值得注意的团队特定模式：
+Notable team-specific patterns:
 
-1. **预训练**团队（负责训练Claude）经常使用Claude Code来构建新功能（54.6%），其中大部分用于运行额外实验。
-1. **对齐与安全**和**训练后**团队使用Claude Code进行最多的前端开发（分别为7.5%和7.4%），通常用于创建数据可视化。
-1. **安全**团队经常使用Claude Code进行代码理解（占48.9%），特别是分析和理解代码库不同部分的安全影响。
-1. strong非技术/strong员工经常使用Claude Code进行调试（占51.5%），例如解决网络问题或Git操作问题，以及用于数据科学工作（占12.7%）；Claude在弥补技术知识差距方面显得非常有用。
+1. The **Pre-training** team (who help to train Claude) often uses Claude Code for building new features (54.6%), much of which is running extra experiments.
+1. The **Alignment &amp; Safety** and **Post-training** teams do the most front-end development (7.5% and 7.4%) with Claude Code, often for creating data visualizations.
+1. The **Security** team often uses Claude Code for code understanding (48.9%), specifically analyzing and understanding the security implications of different parts of the codebase.
+1. **Non-technical** employees often use Claude Code for debugging (51.5%), such as troubleshooting network issues or Git operations, as well as for data science (12.7%); Claude appears to be valuable for bridging gaps in technical knowledge.
 
-这些特定于团队的模式许多都体现了我们在调查和访谈中观察到的能力扩展：它们使得新的工作形式成为可能，而团队成员原本可能没有时间或技能去完成这些工作。例如，预训练团队进行了大量额外的实验，非技术员工能够修复代码中的错误。虽然数据表明团队确实使用Claude来完成核心任务（比如基础设施团队最常使用Claude Code来处理基础设施和DevOps工作），但Claude也常常辅助他们完成核心任务（比如研究人员使用Claude进行前端开发，以更好地可视化数据）。这表明Claude使得每个人都能在工作中更加全栈化。
+Many of these team-specific patterns demonstrate the same capability expansion we observed in our survey and interviews: enabling new kinds of work that those on the team either wouldn't have the time or the skillset to do otherwise. For example, the pretraining team ran lots of additional experiments and non-technical employees were able to fix errors in code. And whereas the data suggests that teams do use Claude for their core tasks (for instance, the Infrastructure team most commonly uses Claude Code for infrastructure and DevOps work), Claude often also augments their core tasks (for instance, researchers use Claude for front-end development to better visualize their data). This suggests that Claude is enabling everyone to become more full-stack in their work.
 
-## 展望未来
+## Looking forward
 
-在过去一年中，Anthropic 的员工大量使用了Claude，不仅用于加速现有工作，还用于学习新的代码库、减少重复劳动、拓展新领域以及处理之前被忽视的改进问题。随着Claude变得更加自主和高效，工程师们正在发现使用AI委托的新方法，同时也在思考未来需要哪些技能。这些变化带来了明显的生产力和学习收益，但也伴随着对软件工程工作长期发展路径的不确定性。正如一些工程师所提出的那样，AI是否会像过去的软件工程转型一样——从低级别编程语言转向高级语言，或从个人贡献者转变为管理者？还是会走得更远？
+Anthropic employees have greatly increased their use of Claude over the past year, using it to not only accelerate existing work but to learn new codebases, reduce toil, expand into new domains, and tackle previously neglected improvements. As Claude becomes more autonomous and capable, engineers are discovering new ways to use AI delegation while also figuring out what skills they’ll need in the future. These shifts bring clear productivity and learning benefits alongside genuine uncertainty about the longer-term trajectory of software engineering work. Will AI resemble past software engineering transitions—from lower- to higher-level programming languages, or from individual contributor to manager, as several engineers suggested? Or will it go further?
 
-目前还处于初期阶段——Anthropic内部有许多早期采用者，行业环境正在迅速变化，我们的发现目前可能并不适用于其他组织或情境（更多限制请参见附录）。这项研究反映了这种不确定性：研究结果具有复杂性，没有形成统一的共识或明确的指导方针。但这确实引发了关于如何审慎且有效地应对这些变化的疑问。
+It’s still early days—Anthropic has many early adopters internally, the landscape is rapidly changing, and our findings likely don’t generalize to other organizations or contexts right now (see Appendix for more limitations). This research reflects that uncertainty: the findings are nuanced, with no single consensus or clear directives emerging. But it does raise questions about how we can thoughtfully and effectively navigate these changes.
 
-为了进一步推进这项初步工作，我们正在采取多项措施。我们正在与 Anthropic 的工程师、研究人员及管理层沟通，以应对所面临的机遇和挑战。这包括研究如何整合团队并相互协作、如何支持专业发展，以及如何建立人工智能增强工作的最佳实践（例如依据我们的 [AI 流利度框架](https://www.anthropic.com/learn/claude-for-you)）。我们还在将这项研究扩展到非工程师群体，以了解人工智能转型对整个组织中的职位影响，并支持如 CodePath 这样的外部组织，帮助他们调整计算机科学课程以适应人工智能辅助的未来。展望未来，我们也在考虑一些随着人工智能能力发展而可能变得越来越重要的结构性方法，如职位演变的新途径或组织内的再培训计划。
+To follow up on this initial work, we’re taking several steps. We're talking to Anthropic engineers, researchers, and leadership to address the opportunities and challenges raised. This includes examining how we bring teams together and collaborate with each other, how we support professional development, and/or how we establish best practices for AI-augmented work (e.g. guided by our [AI fluency framework](https://www.anthropic.com/learn/claude-for-you)). We're also expanding this research beyond engineers to understand how AI transformation affects roles across the organization and supporting external organizations such as CodePath as they adapt computer science curricula for an AI-assisted future. Looking ahead, we're also considering structural approaches that may become increasingly relevant as AI capabilities advance, like new pathways for role evolution or reskilling within the organization.
 
-我们预计在2026年随着思路成熟会分享更多具体的计划。Anthropic是一个负责的工作环境转型实验室；我们不仅希望研究人工智能如何改变工作，还希望尝试如何深思熟虑地应对这种转变，首先从自身开始。
+We expect to share more concrete plans in 2026 as our thinking matures. Anthropic is a laboratory for responsible workplace transition; we want to not just study how AI transforms work, but also experiment with how to navigate that transformation thoughtfully, starting with ourselves first.
 
-## 附录
+## Appendix
 
-### 局限性
+### Limitations
 
-我们的调查结果存在若干方法学上的局限性。我们通过方便抽样和目的性抽样相结合的方式选择受访者（以确保广泛的组织代表性）。我们在多个内部Slack频道发布调查，获得了68份回复，并从组织架构中挑选了20个不同领域的团队，每个团队直接联系了5-10人（共207次接触），最终得到31%的回复率，获得64份回复。我们访谈了前53位回复者。这里可能存在一定的选择偏差，因为那些对Claude特别感兴趣或持有强烈意见（无论是正面还是负面）的人可能更有可能回复，而具有较为中立体验的人则可能被低估了。
+Our survey findings are subject to several methodological limitations. We selected respondents through both convenience sampling and purposive sampling (to ensure broad organizational representation). We posted the survey across multiple internal Slack channels, yielding 68 responses, and we also selected 20 diverse teams across research and product functions from the organizational chart and directly messaged 5-10 individuals per team (n=207 total outreach), getting a 31% response rate for the final 64 responses. We interviewed the first 53 people who responded. There is likely some selection bias here, as people who are particularly engaged with Claude or have strong opinions (positive or negative) may have been more likely to respond, while those with more neutral experiences may have been underrepresented.
 
-此外，回答可能受到社会期望偏差的影响（由于回答并非匿名，且所有参与者都是Anthropic员工，受访者可能对Claude的影响评价过于积极）以及近因偏差的影响（要求参与者回忆12个月前的生产力和使用模式会受到记忆扭曲）。另外，如所讨论的，生产力通常非常难以评估，因此这些自我报告的数据应持保留态度。这些自我报告的看法应与我们更客观的Claude Code使用数据一起解读，未来的研究应采用匿名数据收集和更可靠有效的测量工具。
+Additionally, responses may be affected by social desirability bias (since responses were not anonymous and all participants are Anthropic employees, respondents may have inflated positive assessments of Claude's impact) and recency bias (asking participants to recall their productivity and usage patterns from 12 months ago is subject to memory distortion). Furthermore, as discussed, productivity is in general very difficult to estimate, so these self-reports should be taken with a grain of salt. These self-reported perceptions should be interpreted alongside our more objective Claude Code usage data, and future research would benefit from anonymous data collection and more robustly validated measurement instruments.
 
-我们的Claude Code分析采用按时间周期进行的比例抽样方法，这意味着我们只能测量任务分布的相对变化，而无法获得工作量的绝对变化。例如，当我们报告说功能实现在Claude Code使用中的比例从14%上升到了37%时，这并不一定意味着总的功能工作量增加了。
+Our Claude Code analysis uses proportionate sampling across time periods, which means we can only measure relative changes in task distribution, not absolute changes in work volume. For example, when we report that feature implementation increased from 14% to 37% of Claude Code usage, this does not necessarily indicate that more total feature work is being done.
 
-最后，这项研究是在2025年8月进行的，当时Claude Sonnet 4和Claude Opus 4是我们的最先进模型。鉴于人工智能发展的迅速速度，我们观察到的模式可能随着新模型的出现而已经改变。
+Finally, this research was conducted in August 2025 when Claude Sonnet 4 and Claude Opus 4 were our state-of-the-art models. Given the rapid pace of AI development, the patterns we observed may have already shifted as newer models become available.
 ---
 
 ## 致谢
 
-此外，我们感谢Ruth Appel、Sally Aldous、Avital Balwit、Drew Bent、Zoe Blumenfeld、Miriam Chaum、Jack Clark、Jake Eaton、Sarah Heck、Kamya Jagadish、Jen Martinez、Peter McCrory、Jared Mueller、Christopher Nulty、Sasha de Marigny、Sarah Pollack、Hannah Pritchett、Stuart Ritchie、David Saunders、Alex Tamkin、Janelle Thamkul、Sar Warner和Heather Whitney提供的有益建议、讨论、反馈和支持。感谢Casey Yamaguma绘制图表。我们也感谢Anton Korinek、Ioana Marinescu、Silvana Tenreyro和Neil Thompson提出的富有成效的评论和讨论。
+Additionally, we thank Ruth Appel, Sally Aldous, Avital Balwit, Drew Bent, Zoe Blumenfeld, Miriam Chaum, Jack Clark, Jake Eaton, Sarah Heck, Kamya Jagadish, Jen Martinez, Peter McCrory, Jared Mueller, Christopher Nulty, Sasha de Marigny, Sarah Pollack, Hannah Pritchett, Stuart Ritchie, David Saunders, Alex Tamkin, Janel Thamkul, Sar Warner, and Heather Whitney for their helpful ideas, discussion, feedback and support. Thank you to Casey Yamaguma for illustrating the figures. We also appreciate the productive comments and discussion from Anton Korinek, Ioana Marinescu, Silvana Tenreyro, and Neil Thompson.
 
 ## 引用
 

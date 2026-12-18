@@ -1,5 +1,5 @@
 ---
-title: "Claude是如何设计针对蝎子神经毒素的蛋白质结合器的"
+title: "How Claude designed protein binders against scorpion neurotoxins"
 lang: zh
 source: "https://www.anthropic.com/research/claude-scorpion-toxin-binder-design"
 published: 2026-10-20
@@ -8,109 +8,109 @@ categories: ["science"]
 tags: ["Life sciences", "Discovery", "Agents", "Research programs", "Global health"]
 ---
 
-# Claude是如何设计针对蝎子神经毒素的蛋白质结合器的
+# How Claude designed protein binders against scorpion neurotoxins
 
 > 发布时间：2026-10-20 ｜ 分类：科学
 
-**摘要：** 我们请了一个内部研究用的Claude模型设计针对蝎子神经毒素的小蛋白质结合器（即与目标紧密结合的小蛋白质）。
+**摘要：** We asked an internal research Claude model to design minibinders (small proteins that attach tightly to a target) against scorpion neurotoxins.
 
 > 原文：[https://www.anthropic.com/research/claude-scorpion-toxin-binder-design](https://www.anthropic.com/research/claude-scorpion-toxin-binder-design)
 
-***摘要：****作为我们试验 Claude 如何帮助加速药物发现的工作的一部分，我们要求内部研究模型来设计针对蝎子神经毒素的微型结合剂（紧密附着在目标上的小蛋白质）。Claude根据我们的提示和四个后续行动进行了工作，这些后续行动是我们与金融投资研究公司 Citrini Research 合作开发的。 Adaptyv Bio 和 Twist Bioscience 的团队对 211 种结合设计进行了实验测试。其中，17 个符合我们的标准。我们将发布所有 211 种设计及其数据，作为该领域的资源。*
+***Summary: ****As part of our work experimenting with how Claude can help accelerate drug discovery, we asked an internal research model to design *minibinders *(small proteins that attach tightly to a target) against scorpion neurotoxins. Claude worked from our prompt and four follow-ups, which we developed in collaboration with the financial investment research firm Citrini Research. Teams at Adaptyv Bio and Twist Bioscience experimentally tested 211 designs for binding. Of these, 17 met our criteria. We’re releasing all 211 designs and their data as a resource for the field.*
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/ace2b3e000c8.mp4" poster="../../media/8232e4f58e2d.webp"></video>
 
-8 月，我们展示了[Claude 在得到单一提示后如何设计蛋白质微型结合剂](https://www.anthropic.com/research/Claude-accelerates- Protein-design)。在我们发布这些结果的一个月前，来自 [Citriniresearch.com/">Citrini Research](https://www.citriniresearch.com/) 的一个团队向我们提出了一个有趣的问题：Claude（以及更广泛的人工智能药物发现）能否帮助一群积极主动的非专家解决人类健康中的真正问题？我们生命科学研究团队的成员首先通过与Claude集思广益来回答这个问题。我们最终请求Claude帮助设计针对蝎子神经毒素的新型蛋白质结合剂，希望有一天它们可以被用来开发一种蝎子抗蛇毒血清。
+In August, we showed [how Claude designed protein minibinders](https://www.anthropic.com/research/Claude-accelerates-protein-design) after being given a single prompt. A month before we released those results, a team from [Citrini Research](https://www.citriniresearch.com/) had approached us with an interesting question: could Claude (and AI drug discovery more generally) enable a group of motivated nonexperts to tackle a genuine problem in human health? Members of our life science research team set out to answer this, first by brainstorming problems with Claude. We landed on asking for Claude’s help designing novel protein binders against scorpion neurotoxins, with the hope that they could one day be used to develop a scorpion antivenom.
 
-每年有 120 万人或更多的人被蝎子蜇伤，导致超过 3,250 人死亡，其中大部分是世界上医疗服务有限的地区的儿童。新疗法的制造成本高昂，而且也不太可能收回开发成本。由于投资如此之少，蝎子中毒已被[描述为](https://gh.​​bmj.com/content/10/11/e020682)一种被忽视的热带疾病。
+Scorpions sting 1.2 million people or more every year, resulting in more than 3,250 deaths, mostly among children in parts of the world with limited access to medical care. New treatments are expensive to make, and are also unlikely to earn back the cost of developing them. With so little investment, scorpion envenomation has been [described as](https://gh.bmj.com/content/10/11/e020682) a neglected tropical disease.
 
-我们首先向 Claude 提供我们在早期蛋白质结合剂研究中使用的相同提示，然后使用 Citrini 对其进行修改。<sup>1</sup>在接下来的 64 小时内，Claude Science 内部运行的内部研究模型主要自主运行，尽管我们指导了四个后续模型的工作。在我们的监督下，Claude分析了研究数据，生成了数据，并起草了最终报告。
+We started by giving Claude the same prompt we’d used in our earlier protein-binder study, after modifying it with Citrini.<sup>1</sup> Over the next 64 hours, an internal research model, operating within Claude Science, worked mainly autonomously, although we directed its work with four follow-ups. Under our supervision, Claude analyzed the research data, generated the figures, and drafted the final report.
 
-Claude的设计活动产生了 17 种蛋白质结合剂，每种结合剂都与已知对人类有害的四种蝎子神经毒素中的一种结合。在整个过程中，Claude 生成了 318,484 个蛋白质设计，并选择了其中 180 个进行测试。在 Claude 的帮助下，我们的团队又添加了 31 个。我们在 Adaptyv Bio 和 Twist Bioscience 这两个合同研究组织 (CRO) 的合作伙伴对所有 211 种设计进行了实验室测试，看看它们是否会与它们所针对的毒素结合，其中 17 种设计符合我们的结合剂标准。我们尚未确认这些结合剂是否能在细胞环境中中和蝎毒，因此我们并不声称已生产出抗蛇毒血清。
+Claude’s design campaign produced 17 protein binders that each bind to one of four scorpion neurotoxins that are known to be dangerous to humans. Throughout the process, Claude generated 318,484 protein designs and selected 180 of them for testing. Our team added 31 more, with Claude’s help. Our partners at Adaptyv Bio and Twist Bioscience, two contract research organizations (CROs), lab-tested all 211 designs to see if they would bind to the toxins they were designed against, and 17 designs met our criteria for a binder. We have not confirmed whether these binders neutralize scorpion venom in a cellular environment, so we do not claim to have produced an antivenom.
 
-我们将Claude的工作发送给了两位外部专家苏珊娜·巴斯克斯·托雷斯和蒂莫西·P·詹金斯，他们说他们认为这项工作是有希望的第一步。如果人工智能现在可以在几天内设计出针对几种难以靶向的毒素的可靠粘合剂，并且可以在几周内在实验室中得到证实，那么从理论上讲，这可以加快发现毒液和其他被忽视的疾病的速度。一如既往的挑战是将这些粘合剂转变为安全、负担得起且可广泛使用的药物。
+We sent Claude’s work to two outside experts, Susana Vázquez Torres and Timothy P. Jenkins, who said they felt this work was a promising first step. If AI can now design credible binders against several hard-to-target toxins in days and they can be confirmed in the lab within weeks, this could, in theory, speed up discovery for envenomation and other neglected diseases. The challenge, as always, is turning those binders into safe, affordable, and widely accessible drugs.
 
-我们在[技术报告](https://assets.claude.com/31ac578806cffd8b3d92d8affe6edc4c04d502e1.pdf)中分享了更多详细信息，并提供[所有 211 种设计及其数据](https://huggingface.co/datasets/Anthropic/scorpion-toxin-binder-design)。
+We share more detail in our [technical report](https://assets.claude.com/31ac578806cffd8b3d92d8affe6edc4c04d502e1.pdf), and are making [all 211 designs and their data available](https://huggingface.co/datasets/Anthropic/scorpion-toxin-binder-design).
 
-> 设计针对几乎任何目标的结合剂似乎不再不切实际。我们现在可以非常快速地获得非常紧密的结合剂，而结合过程本身也不再是主要瓶颈。对于蛇和蝎子等有毒动物，它们的咬伤和蜇伤会杀死或严重伤害大量人，尤其是在服务不足的地区，真正的影响将来自解决治疗流程中超出结合阶段的环节。挑战在于利用这些非凡工具开发能够成为真正药物分子，这些分子必须安全、经济且易于获取。
+> Designing a binder against almost any target no longer seems unrealistic. We can now obtain very tight binders remarkably quickly, and binding itself is no longer the main bottleneck. For venomous animals such as snakes and scorpions, whose bites and stings kill or seriously injure large numbers of people, particularly in underserved regions, the real impact will come from tackling the parts of the therapeutic pipeline that go beyond binding. The challenge is to use these extraordinary tools to develop molecules that can become real drugs, ones that are safe, affordable, and widely accessible.
 
-***苏珊娜·瓦兹奎兹·托雷斯****，博士后研究员，结构生物学项目，西班牙国家癌症研究中心（CNIO），马德里，西班牙。*
+***Susana Vázquez Torres****, Postdoctoral Researcher, Structural Biology Programme, Spanish National Cancer Research Centre (CNIO), Madrid, Spain.*
 
-### 设计针对四种蝎子五种毒素的*全新*结合剂
+### Designing *de novo* binders against five toxins from four species of scorpions
 
-蝎毒含有多种蛋白质神经毒素。最有可能伤害或杀死人类的神经毒素附着在钠通道上，钠通道是嵌入神经细胞膜中的大型蛋白质，使神经细胞能够放电。当钠通道受到干扰时，神经会在错误的时间放电，从而释放大量的应激化学物质，例如肾上腺素。在严重的情况下，这可能会导致心力衰竭和肺部积液过多，有时甚至导致死亡。
+Scorpion venom contains multiple protein neurotoxins. The neurotoxins that are most likely to harm or kill humans attach to *sodium channels*, large proteins embedded in the membranes of nerve cells that allow them to fire. When sodium channels are disrupted, nerves fire at the wrong time—this releases large amounts of stress chemicals, like adrenaline. In severe cases, this can cause heart failure and excess fluid buildup in the lungs, occasionally resulting in death.
 
-有一些针对蝎子蜇伤的抗毒血清可供使用。这些血清通常利用免疫动物的抗体制成，这一过程可能需要数月时间。毒液来自数千只蝎子，用于对马进行免疫；随后科学家从马的血液中纯化出相应的抗体。传统的抗毒血清在早期使用时有效，但通常只对少数神经毒素有效。此外，它们的生产成本很高，在许多地区既昂贵又供应不足。
+There are some antivenoms available for scorpion stings. They’re generally made using the antibodies of immunized animals, a process that can take months. Venom is milked from thousands of scorpions and used to immunize horses; scientists then purify the resulting antibodies from the horses’ blood. Traditional antivenoms can work when given early, but they’re usually effective for only a small number of neurotoxins. They’re also expensive to produce, and in many regions are costly or in short supply.
 
-从头设计提供了一个潜在的解决方案。粘合剂是一种紧密附着在特定目标上的分子；抗体就是一个自然的例子。原则上，针对锁定在钠通道上的神经毒素部分的粘合剂可以阻止毒素到达通道。在“从头”设计中，蛋白质结合剂是针对特定目标从头开始生成的。这些粘合剂经过计算设计，可以针对效力和稳定性等药物特性进行优化，这可以使它们更容易在蜇伤最常发生的地区供应。
+*De novo *design offers a potential solution. A binder is a molecule that attaches tightly to a specific target; antibodies are one natural example. In principle, a binder that targets the part of a neurotoxin that latches onto sodium channels could stop the toxin from reaching the channel. In *de novo* design, protein binders are generated from scratch against a specific target. These binders are designed computationally and can be optimized for druglike properties such as potency and stability, which could make them easier to supply in regions where stings most often occur.
 
-我们的方法受到[一项早期研究](https://www.nature.com/articles/s41586-024-08393-x)的启发，该研究设计了能够中和蛇神经毒素并保护小鼠的*从头*蛋白质。据我们所知，尚未描述过针对蝎子神经毒素的从头设计的粘合剂。
+Our approach was inspired by [an earlier effort](https://www.nature.com/articles/s41586-024-08393-x) that designed *de novo* proteins that neutralized snake neurotoxins and protected mice. To our knowledge, no *de novo*-designed binders against scorpion neurotoxins have been described.
 
-在本次活动中，我们选择针对四个地区的五种蝎毒神经毒素：墨西哥 (Cn2)、巴西 (Ts1)、北非（AaH I 和 AaH II）和中东 (LqhIII)。我们还选择将设计瞄准每种毒素的通道结合位点。 Claude 通过搜索蛋白质数据库 (PDB) 以及 AlphaFold 数据库 (AFDB) 选择了用于设计的毒素结构。对于每种毒素，它选择了五个“热点”，即毒素上的特定氨基酸位置，其结合剂设计旨在锁定这些位置。
+For this campaign, we chose to target five scorpion-venom neurotoxins across four regions: Mexico (Cn2), Brazil (Ts1), North Africa (AaH I and AaH II), and the Middle East (LqhIII). We also chose to aim the designs at each toxin’s channel-binding site. Claude picked the toxin structures to use for design by searching the Protein Data Bank (PDB) as well as the AlphaFold database (AFDB). For each toxin, it selected five *hotspots*, specific amino acid positions on the toxin that its binder designs were meant to latch onto.
 
 ![](../../media/ce5e9a01cb59.webp)
 
-我们主要想知道Claude是否可以设计针对*单个*毒素的粘合剂。但我们也很好奇Claude是否可以设计针对*多种*毒素的粘合剂。尝试设计多毒素结合剂有一个实际原因，即它可以减少通用抗蛇毒血清所需的分子数量，这将是最具成本效益和区域中性的治疗方法。我们选择这五种蝎子毒素（Cn2、Ts1、AaH I、AaH II 和 LqhIII）作为多毒素设计的挑战性测试：它们在蛋白质的整体形状上共享一个折叠，但任何两种的氨基酸序列只有 26% 至 62% 相同。
+We were primarily wondering if Claude could design binders against *individual* toxins. But we were also curious if Claude could design binders that targeted *multiple* toxins. There’s a practical reason for trying to design multitoxin binders, namely that it would reduce the number of molecules needed for a universal antivenom cocktail—which would be the most cost-effective and regionally neutral treatment. We selected these five scorpion toxins (Cn2, Ts1, AaH I, AaH II, and LqhIII) as a challenging test of multitoxin design: they share one fold for the overall shape of the protein, but any two are only 26% to 62% identical in their amino acid sequences.
 
-为了看看Claude能走多远，我们让它设计四种类型的结合剂：分别针对五种毒素的结合剂；针对β家族毒素Ts1和Cn2的结合剂；针对α家族毒素AaH II、AaH I和LqhIII的结合剂；以及同时针对所有五种毒素的结合剂。
+To see how far Claude could go, we asked it to design four kinds of binders: binders against each of the five toxins individually; binders that targeted the β-family toxins Ts1 and Cn2; binders that targeted the α-family toxins AaH II, AaH I, and LqhIII; and binders that targeted all five toxins simultaneously.
 
-> 在几天内同时设计出针对五种毒素的可靠结合剂，充分展示了我们在治疗发现领域所看到的由人工智能驱动的范式转变。这对于像动物毒液中毒这样的被忽视疾病尤其如此，由于商业激励不足，这些疾病一直缺乏创新。能够以代理方式应对动物毒素中广泛的目标范围，大大加快了发现进程，使现实的治疗解决方案更近一步。
+> Designing credible binders against five toxins in parallel, in a matter of days, is a great showcase of the AI-driven paradigm shift we are seeing in therapeutic discovery. This is especially true for neglected diseases such as animal envenomings, which have been largely starved of innovation due to low commercial incentives. Being able to agentically tackle the uniquely broad target space across animal toxins provides a significant speed-up in discovery, and brings realistic therapeutic solutions much closer.
 
-***蒂莫西·P·詹金斯****，丹麦技术大学副教授。*
+***Timothy P. Jenkins****, Associate Professor, Technical University of Denmark.*
 
-#### Claude在设计项目中拥有相当大的自主权
+#### Claude ran the design campaign with considerable autonomy
 
-我们的初始提示定义了神经毒素目标、蛋白质设计与折叠工具以及新颖性、评分和筛选规则。除了选择结构及氨基酸热点区域外，Claude还设定了设计必须达到的质量标准，决定了每种可用设计工具的使用比例，并制定了针对多种毒素设计结合物的策略。
+Our initial prompt defined the neurotoxin targets, the protein design and folding tools, and the rules for novelty, scoring, and filtering. Beyond choosing the structures and amino acid hotspots, Claude also set the quality thresholds a design had to clear, decided how much to lean on each available design tool, and developed the strategies for designing binders against multiple toxins.
 
-最终，Claude使用了12种设计工具生成了318,484种设计方案，过滤掉了任何与毒素或已知蛋白质相似的设计。Claude共同进行了553,052对设计-毒素的折叠和筛选工作，将每对设计预测为一种复杂结构。在我们提供初始提示后64小时，它就产生了最终的180种设计列表。整个项目大约使用了10,000 GPU小时的时间。<sup>2</sup>
+Ultimately, Claude used 12 design tools to generate 318,484 designs, filtering out any that resembled a toxin or a known protein. Claude co-folded and screened 553,052 design-toxin pairs, predicting each pair’s structure as one complex. Sixty-four hours after we gave Claude our initial prompt, it produced its final list of 180 designs. The campaign used on the order of 10,000 GPU hours.<sup>2</sup>
 
-在收到第一个提示后，Claude自主工作了24小时。它的成果促使我们再次提示Claude继续其研究，并寻找更好的设计方案。后续的提示主要旨在引导Claude设计一种多毒素结合剂。直到第三次提示之后，Claude才选择了180种设计方案中的大多数——包括我们最好的结合剂（Cn2-B1）。应我们的要求，Claude将蛋白质序列发送给了Twist Bioscience（邮件上注明由Claude撰写），后者生产了这些蛋白质，以观察它们与毒素的结合效果。后来，我们与Claude合作又增加了31种设计方案，总数达到211种：60种针对单一毒素的设计（每种毒素12种），30种针对两个β家族毒素的设计，30种针对三个α家族毒素的设计，以及91种针对所有五种毒素的设计。
+Claude worked autonomously for 24 hours following our first prompt. Its results encouraged us to prompt Claude to continue its campaign and look for better designs. Our follow-up prompts were mainly focused on directing Claude to design a multitoxin binder. Claude selected most of the 180 designs—including our strongest binder (Cn2-B1)—only after our third follow-up. At our request, Claude sent the protein sequences to Twist Bioscience (in emails indicating they were written by Claude), which produced the proteins in order to see how well they would bind to the toxins. We later worked with Claude to add another 31 designs, increasing the total to 211 designs: 60 designs against a single toxin (12 per toxin), 30 designs against the two β-family toxins, 30 designs against the three α-family toxins, and 91 designs against all five toxins.
 
-在我们团队评估的 211 种设计中，有 17 种符合我们的粘合剂标准，每种设计针对一种毒素。针对多种毒素的设计均不符合我们针对多种毒素的标准。 （除了受到当前能力的限制之外，对于 Claude 为何在这方面苦苦挣扎，可能还有很多解释，包括我们的提示、可用设计工具的局限性，甚至是多毒素设计的生物学可行性。）七种设计是针对 Cn2 的结合剂，四种是针对 AaH II 的结合剂，四种是针对 AaH I 的结合剂，两种是针对 LqhIII 的结合剂。在 60 种单毒素设计中，11 种是结合剂（18%）。这个速率与典型的蛋白质设计活动一致，包括我们之前的工作。
+Of the 211 designs our teams assessed, 17 met our criteria for a binder, each against a single toxin. None of the designs made against multiple toxins met our criteria for more than one. (Beyond being limited by its current capabilities, there could be many explanations for why Claude struggled with this, including our prompting, the limitations of available design tools, and even the biological feasibility of multitoxin design.) Seven designs were binders against Cn2, four against AaH II, four against AaH I, and two against LqhIII. Among the 60 single-toxin designs, 11 were binders (18%). This rate is consistent with typical protein design campaigns, including our previous work.
 
 ![](../../media/752c3a5b0588.webp)
 
-#### 在实验室测试Claude的设计
+#### Testing Claude's designs in the lab
 
-完成活动后，我们将设计发送给 Adaptyv Bio 和 Twist Bioscience 来测试它们的结合情况。每个小组都在自己的实验室中制作了设计，但格式不同。 Adaptyv Bio 在*无细胞系统*中表达它们，该系统使用从细菌而不是活细胞中提取的蛋白质制造机制。 Twist Bioscience 将哺乳动物细胞（在本例中为人肾细胞）中的设计表达为与抗体主干 Fc 的融合体。这些是测量潜在结合过程的补充方法，我们将它们结合起来以提高对我们结果的信心。
+After completing the campaign, we sent the designs to Adaptyv Bio and Twist Bioscience to test them for binding. Each group produced the designs in their labs, but in different formats. Adaptyv Bio expressed them in a *cell-free system*, which uses protein-making machinery extracted from bacteria rather than living cells. Twist Bioscience expressed the designs in mammalian cells (in this case, human kidney cells) as fusions to *Fc*, the stem of an antibody. These are complementary ways to measure the underlying binding process, and we combined them in order to improve confidence in our results.
 
-两个实验室都通过表面等离子共振 (SPR) 测量结合，其中毒素流过设计，同时 SPR 仪器实时跟踪毒素与其结合和分离的速度。由此产生的迹线称为传感图，产生称为“解离常数”(KD) 的测量值，它是结合强度（或“亲和力”）的测量值。 KD 越低，结合越紧。
+Both labs measured binding by *surface plasmon resonance* (SPR), in which a toxin flows over the design while the SPR instrument tracks in real time how quickly a toxin binds to and detaches from it. The resulting trace, called a sensorgram, produces a measurement known as the *dissociation constant* (KD), which is a measurement for binding strength (or *affinity*). The lower the KD, the tighter the binding.
 
-在评估最终的设计时，我们制定了严格的标准，将设计标记为针对毒素的粘合剂。该设计需要在两个实验室*成功*<sup>3</sup> - 也就是说，它需要在每次重复中显示出与该毒素结合的证据，并且每个 KD 需要为 1 µM 或更紧密。我们还要求设计不显示针对 CLEC12A 的信号，CLEC12A 是一种不相关的人类蛋白质，用于测量脱靶结合或“粘性”。
+When it came to evaluating the resulting designs, we set out strict criteria for labeling a design a binder against a toxin. The design needed to be a *hit* at both labs<sup>3</sup>—that is, it needed to show evidence of binding against that toxin in every replicate, and every KD needed to be 1 µM or tighter. We also required that the design show no signal against CLEC12A, an unrelated human protein used to measure off-target binding or “stickiness.”
 
-#### Claude的Cn2结合剂可能与中和毒素的抗体绑定在相同的位点
+#### Claude’s Cn2 binders likely bind the same site as a toxin-neutralizing antibody
 
-抗体和纳米抗体仍然是*全新*设计的标准选择。已有三种分子报道其对Cn2或AaH II的亲和力（KD）低于1纳摩尔，并且它们能够保护小鼠免受蝎子毒素的侵害。
+Antibodies and nanobodies remain the standard for *de novo* designs to beat. Three such molecules have reported affinities (KD) below 1 nM (nanomolar) against Cn2 or AaH II, and they have been shown to protect mice from scorpion toxins.
 
-我们最强的两种结合剂，称为Cn2-B1和Cn2-B2，针对的是来自墨西哥蝎子*Centruroides noxius*的神经毒素Cn2。它们在Adaptyv Bio和Twist Bioscience上都能紧密结合Cn2，其亲和力（KD）在个位数纳摩尔范围内。
+Our two strongest binders, which we call Cn2-B1 and Cn2-B2, target Cn2, a neurotoxin from the Mexican scorpion *Centruroides noxius*. They each bound Cn2 tightly at both Adaptyv Bio and Twist Bioscience, with affinities (KD) in the single-digit nanomolar range.
 
-查明两个分子（例如抗体和小蛋白）是否结合靶标上的同一位点的一种方法是使用*竞争实验*，该实验测试两个结合物是否可以同时附着到靶标上*。 *如果一个分子的存在减少了另一个分子的结合，那么它们可能会竞争相同的结合位点。
+One way to find out whether two molecules (e.g., an antibody and a miniprotein) bind the same site on a target is with a *competition experiment,* which tests whether both binders can attach to the target at the same time*. *If the presence of one molecule reduces the other molecule’s binding, then they likely compete for the same binding site.
 
-我们的竞争实验表明，我们的 Cn2 结合剂均与名为 LR 的抗体附着在相同的*表位*（结合位点）上或附近，据报道，LR[可以中和小鼠体内的 Cn2](https://pmc.ncbi.nlm.nih.gov/articles/PMC4722445/)。 LR 的结合位点覆盖了 Cn2 附着于钠通道并导致神经失火的部分。我们尚未在细胞环境或活体动物中测试我们最强的结合剂 Cn2-B1 和 Cn2-B2，但它们与 LR 竞争的事实表明它们可能会中和 Cn2。
+Our competition experiments suggest our Cn2 binders each attach on or near the same *epitope* (binding site) as an antibody called LR, which [has been reported to neutralize Cn2](https://pmc.ncbi.nlm.nih.gov/articles/PMC4722445/) in mice. LR’s binding site covers the part of Cn2 that attaches to the sodium channel and causes nerves to misfire. We have not tested our strongest binders, Cn2-B1 and Cn2-B2, in a cellular environment or in live animals, but the fact that they compete with LR suggests that they will likely neutralize Cn2.
 
 ![](../../media/450ab302b3b2.webp)
 
-### 粘合剂只是开发抗蛇毒血清的第一步
+### A binder is only the first step to developing an antivenom
 
-我们的结果显示仅与*重组*毒素结合，这些毒素是在实验室中从每种毒素的基因中培养出来的，而不是从毒液中纯化出来的。这项研究的两个最大的局限性是，我们没有测试任何*体外*中和设计（针对实验室生长的细胞）或*体内*功效（在活体动物中，例如小鼠）。
+Our results show binding only against *recombinant* toxins, which are grown in the lab from each toxin’s gene rather than purified from venom. The two biggest limitations of this study are that we didn’t test any design for neutralization *in vitro* (against cells grown in the lab) or for efficacy *in vivo *(in living animals, such as mice).
 
-如果我们要将一种设计推进到治疗阶段，Cn2-B1将是我们最有力的候选方案之一。不过，首先我们需要确认该设计也能与毒液中纯化的毒素结合。随后，我们通过贴片电生理记录法在*体外*评估其功能，这种方法可以测量通过钠通道的电流，以判断它是否能阻止毒素对通道的影响。接着，我们需要在小鼠身上测试该结合剂，以确认它是否真的能保护动物。除了中和毒素外，治疗方法还必须安全、稳定、价格合理，并且能在蜇伤发生的地方获得。要让患者受益，还需要临床医生、资助机构和政策制定者的合作。
+If we were to advance one design toward a therapy, Cn2-B1 would be one of our strongest candidates. First, though, we would need to confirm the design also binds toxin purified from venom. We would then assess it for function *in vitro* with patch-clamp recordings (which can measure the electrical current passing through sodium channels) to see whether it stops the toxin from acting on the channel. Then, we would need to test the binder in mice to see whether it actually protects them. Beyond neutralizing the toxin, a treatment must also be safe, stable, affordable, and available where stings occur. Reaching patients will also take cooperation from clinicians, funders, and policymakers.
 
-我们正在发布[所有 211 种设计及其结合数据](https://huggingface.co/datasets/Anthropic/scorpion-toxin-binder-design)，以便其他研究人员可以在我们的工作基础上进一步发展。我们希望Claude能力的展示以及我们发布的数据将有助于加速抗蛇毒血清设计的进一步研究。
+We are releasing [all 211 designs and their binding data](https://huggingface.co/datasets/Anthropic/scorpion-toxin-binder-design) so that other researchers can build on our work. We hope this demonstration of Claude’s capabilities, along with the data we are releasing, will help accelerate further research into antivenom design.
 
-### 进一步阅读
+### Further reading
 
-以下资源提供了有关上述结果的进一步技术深度和更详细信息：
+The following resources provide further technical depth and more detailed information about the results described above:
 
-- [技术报告](https://assets.claude.com/31ac578806cffd8b3d92d8affe6edc4c04d502e1.pdf)；
-- 数据发布：[所有211个设计、其预测结构和分数以及实验数据](https://huggingface.co/datasets/Anthropic/scorpion-toxin-binder-design)；
-- 我们之前关于[蛋白质设计](https://www.anthropic.com/research/Claude-accelerates- Protein-design)和[提升生物分子建模](https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling)的帖子。
+- [Technical report](https://assets.claude.com/31ac578806cffd8b3d92d8affe6edc4c04d502e1.pdf);
+- Data release: [all 211 designs, their predicted structures and scores, and experimental data](https://huggingface.co/datasets/Anthropic/scorpion-toxin-binder-design);
+- Our previous posts on [protein design](https://www.anthropic.com/research/Claude-accelerates-protein-design) and [uplifting biomolecular modeling](https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling).
 ---
 
 ## 注释
 
-<sup>1</sup>Citrini 在[此处撰写了一篇关于我们合作的文章](https://www.citriniresearch.com/p/citrini-therapeutics)。
+<sup>1</sup>Citrini has written an [article on our collaboration, here](https://www.citriniresearch.com/p/citrini-therapeutics).
 
-<sup>2</sup>我们意识到这远远超出了大多数研究人员所能获得的范围。另外，我们[使这些模型平均速度提高了约 4 倍](https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling)，并表明使用单个代理和单个 GPU 在 24 小时内的简化提示可达到可比的*计算机*分数。
+<sup>2</sup>We realize this is much more than most researchers have access to. Separately, we have [made these models about 4x faster on average](https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling), and shown that a simplified prompt using a single agent and a single GPU over 24 hours reaches comparable *in silico *scores.
 
-<sup>3</sup>LqhIII 仅由 Adaptyv Bio 评估。
+<sup>3</sup>LqhIII was assessed only by Adaptyv Bio.

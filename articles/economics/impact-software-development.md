@@ -1,5 +1,5 @@
 ---
-title: "Anthropic经济指数：人工智能对软件开发的影响"
+title: "Anthropic Economic Index: AI’s impact on software development"
 lang: zh
 source: "https://www.anthropic.com/research/impact-software-development"
 published: 2025-04-28
@@ -8,119 +8,119 @@ categories: ["economics"]
 tags: ["Economic Index", "Coding", "Claude Code", "Labor market", "How people use AI", "Agents"]
 ---
 
-# Anthropic经济指数：人工智能对软件开发的影响
+# Anthropic Economic Index: AI’s impact on software development
 
 > 发布时间：2025-04-28 ｜ 分类：经济学
 
-**摘要：** 我们对Claude.ai和Claude Code中50万项与编码相关的交互进行了分析，以了解软件开发者如何使用人工智能。
+**摘要：** We conducted an analysis of 500,000 coding-related interactions across Claude.ai and Claude Code to understand how software developers are using AI.
 
 > 原文：[https://www.anthropic.com/research/impact-software-development](https://www.anthropic.com/research/impact-software-development)
 
-涉及计算机编程的工作是现代经济中的一个小领域，但具有很大影响力。过去几年中，由于能够协助并自动化大量编码工作的人工智能系统的出现，这些工作发生了显著变化。
+Jobs that involve computer programming are a small sector of the modern economy, but an influential one. The past couple of years have seen them changed dramatically by the introduction of AI systems that can assist with—and automate—significant amounts of coding work.
 
-在我们的[之前的经济指数研究](https://www.anthropic.com/news/the-anthropic-economic-index)中，我们发现美国从事计算机相关职业的工人对Claude的使用比例极不均衡：与从事相关工作的人员数量相比，人们与Claude进行关于计算机相关任务的对话数量要多得多。在[教育领域](https://www.anthropic.com/news/anthropic-education-report-how-university-students-use-claude)也是如此：涉及大量编程工作的计算机科学专业显示出异常高的AI使用率。
+In our [previous Economic Index research](https://www.anthropic.com/news/the-anthropic-economic-index), we found very disproportionate use of Claude by US workers in computer-related occupations: that is, there were many more conversations with Claude about computer-related tasks than one would predict from the number of people working in relevant jobs. It’s the same in [the educational context](https://www.anthropic.com/news/anthropic-education-report-how-university-students-use-claude): Computer Science degrees—which involve large amounts of coding—show highly disproportionate AI use.
 
-为了更详细地了解这些变化，我们对[Claude.ai](http://claude.ai)中的500,000次编码相关交互（大多数人使用Claude进行交互的“默认”方式）以及[Claude Code](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview)进行了分析（我们的新专业编码“代理”可以借助各种数字工具独立完成一系列复杂的任务）。
+To understand these changes in more detail, we conducted an analysis of 500,000 coding-related interactions across [Claude.ai](http://claude.ai) (the “default” way that most people interact with Claude) and [Claude Code](https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview) (our new specialist coding “agent” that can independently accomplish chains of complex tasks using a variety of digital tools).
 
-我们发现了三个关键模式：
+We found three key patterns:
 
-1. **编码代理用于更多的自动化操作。**在Claude Code的对话中，79%被归类为“自动化”——即AI直接执行任务——而非“增强”，即AI与人类合作并提升人类能力（21%）。相比之下，只有49%的Claude.ai对话被归类为自动化。*这可能表明，随着AI代理越来越普遍，以及更多代理式AI产品出现，我们应该预期任务将实现更多自动化。*
-1. **程序员常用AI来开发面向用户的应用程序。**JavaScript和HTML等网页开发语言是我们数据集中最常见的编程语言，而用户界面和用户体验相关任务也是常见的编程用途之一。*这表明，专注于开发简单应用程序和用户界面的工作可能比纯粹从事后端工作的工作更早面临来自AI系统的冲击*。
-1. **初创企业是Claude Code的主要早期使用者，而企业则相对滞后。**初步分析显示，在Claude Code上的对话中，有33%与初创企业相关的工作内容，而仅13%属于企业相关应用。*这种采用差距表明，使用前沿AI工具的敏捷组织与传统企业之间存在差异。*
+1. **The coding agent is used for more automation.** 79% of conversations on Claude Code were identified as “automation”—where AI directly performs tasks—rather than “augmentation,” where AI collaborates with and enhances human capabilities (21%). In contrast, only 49% of Claude.ai conversations were classified as automation. *This might imply that as AI agents become more commonplace, and as more agentic AI products are built, we should expect more automation of tasks.*
+1. **Coders commonly use AI to build user-facing apps.** Web-development languages such as JavaScript and HTML were the most common programming languages used in our dataset, and user interface and user experience tasks were among the top coding uses. *This suggests that jobs that center on making simple applications and user interfaces may face disruption from AI systems sooner than those focused purely on backend work*.
+1. **Startups are the main early adopters of Claude Code, while enterprises lag behind.** In a preliminary analysis, we estimated that 33% of conversations on Claude Code served startup-related work, compared to only 13% identified as enterprise-relevant applications. *The adoption gap suggests a divide between nimbler organizations using cutting-edge AI tools, and traditional enterprises.*
 
-## 我们如何分析Claude Code和Claude.ai上的对话
+## How we analyzed conversations on Claude Code and Claude.ai
 
-我们使用[隐私保护分析工具](https://www.anthropic.com/research/clio)分析了总计500,000次Claude互动（分为Claude Code和Claude.ai<sup>1</sup>），该工具将用户对话转化为更高层次的匿名洞察。在这里，我们利用它来识别对话的主题（例如“UI/UX组件开发”），或者——如下所述——将对话分类为专注于“增强”还是“自动化”。
+We analyzed the 500,000 total Claude interactions (split between Claude Code and Claude.ai<sup>1</sup>) using our [privacy-preserving analysis tool](https://www.anthropic.com/research/clio), which distills user conversations into higher-level, anonymized insights. Here, we used it to identify the topic of the conversation (e.g. “UI/UX component development”), or—as we’ll explain below—to categorize a conversation as focusing on “augmentation” versus “automation”.
 
-## 开发者如何与Claude互动？
+## How do developers interact with Claude?
 
-在之前的经济指数报告中，我们将AI直接执行任务的“自动化”与AI与用户合作完成任务的“增强”区分开来。我们发现Claude Code的自动化率要高得多——79%的对话涉及某种形式的自动化，而Claude.ai仅为49%。
+In our previous Economic Index reports, we separated out “automation,” where AI directly performs tasks, from “augmentation,” where AI collaborates with a user to perform a task. Here, we found that Claude Code showed dramatically higher automation rates—79% of conversations involved some form of automation, compared to 49% on Claude.ai.
 
-我们还将自动化和增强技术分为几种不同的类型（如我们在[之前的研究中所述](https://www.anthropic.com/news/the-anthropic-economic-index)）。“反馈循环”模式是指 Claude 自主完成任务，但需要人类验证（例如用户将任何错误反馈给 Claude）的情况，在 Claude Code 中几乎是 Claude.ai 的两倍（占互动的35.8%），而在 Claude.ai 中为21.3%）。“指令式”对话模式是指 Claude 在极少用户干预下完成任务的情况，在 Claude Code 中占比更高（43.8%，而 Claude.ai 为27.5%）。所有增强类型的模式——包括“学习”模式，即用户从 AI 模型中获取知识——在 Claude Code 中的比例远低于 Claude.ai。
+We also split automation and augmentation into several subtypes (as discussed in our [previous work](https://www.anthropic.com/news/the-anthropic-economic-index)). “Feedback Loop” patterns, where Claude completes tasks autonomously but with help of human validation (for example, where the user sends any errors back to Claude), were nearly twice as common on Claude Code (35.8% of interactions) as Claude.ai (21.3%). “Directive” conversations, where Claude completed a task with minimal user interaction, were also higher on Claude Code (43.8%, versus 27.5% on Claude.ai). All the patterns of augmentation—including “Learning,” where the user acquires knowledge from the AI model—were substantially lower on Claude Code than on Claude.ai.
 
-![子类型定义如下：指令型：以最少的互动完成任务分配；反馈循环型：通过环境反馈引导任务完成；任务迭代型：协作式优化过程；学习型：知识获取与理解；验证型：工作验证与改进。](../../media/a44c194d0b57.webp)
+![Subtypes are defined as follows. Directive: Complete task delegation with minimal interaction; Feedback Loop: Task completion guided by environmental feedback; Task Iteration: Collaborative refinement process; Learning: Knowledge acquisition and understanding; Validation: Work verification and improvement.](../../media/a44c194d0b57.webp)
 
-*子类型定义如下：指令型：以最少的互动完成任务分配；反馈循环型：通过环境反馈引导任务完成；任务迭代型：协作式优化过程；学习型：知识获取与理解；验证型：工作验证与改进。*
+*Subtypes are defined as follows. Directive: Complete task delegation with minimal interaction; Feedback Loop: Task completion guided by environmental feedback; Task Iteration: Collaborative refinement process; Learning: Knowledge acquisition and understanding; Validation: Work verification and improvement.*
 
-这些结果展示了专注于编程的智能体（本例中为Claude Code）与用户与大型语言模型交互的“标准”方式（即通过Claude.ai这样的聊天机器人界面）之间的差异。随着更多智能体产品发布，我们可能会看到人工智能在人们工作中整合方式的差异。至少在编程领域，这可能意味着任务的自动化程度更高。
+These results illustrate the differences between specialist, coding-focused agents (in this case, Claude Code) and the more “standard” way that users interact with large language models (i.e., through a chatbot interface like Claude.ai). As more agentic products are released, we might see differences in the way AI is integrated into people’s jobs. At least in the case of coding, this might involve more automation of tasks.
 
-这引发了关于随着人工智能应用越来越普遍，开发者是否仍会参与的疑问。重要的是，我们的研究结果表明，即使在自动化过程中，人类仍然经常参与其中：“反馈循环”互动仍然需要用户输入（即使只是将错误信息重新粘贴回Claude）。但并不能确定这种模式会持续下去，因为更强大的代理系统可能会逐渐减少对用户输入的需求。
+This raises questions about the extent to which developers will still be involved as AI use becomes more common. Importantly, our results do show that even within automation, humans are still very often involved: “Feedback Loop” interactions still require user input (even if that input is simply pasting error messages back to Claude). But it’s by no means certain that this pattern will persist into the future, when more capable agentic systems will likely require progressively less user input.
 
-## 开发者们正在使用 Claude 构建什么？
+## What are developers building with Claude?
 
-总体而言，我们发现开发者常用 Claude 来构建网站和移动应用中的用户界面及交互元素。虽然没有一种语言占据主导地位，但以网页开发为主的 JavaScript 和 TypeScript 语言共占所有查询的 31%，而 HTML<sup>2</sup> 和 CSS（用于用户界面的其他语言）则共占另外 28%。
+Overall, we found that developers commonly use Claude for building user interfaces and interactive elements for websites and mobile applications. Although no single language dominated, the primarily web-focused development languages of JavaScript and TypeScript together accounted for 31% of all queries, and HTML<sup>2</sup> and CSS (other languages for user-facing code) together added another 28%.
 
-![百分比表示两个平台上与编码相关的任务总比例。由于 Claude Code 和 Claude.ai 权重相同，各条形对应的部分代表该平台使用量的一半。](../../media/5db228e09fdc.webp)
+![Percentages represent total percentages of coding-related tasks across both platforms. Because Claude Code and Claude.ai are equally weighted, the portions of the bars that correspond to each of the platforms represent half of that platform's usage.](../../media/5db228e09fdc.webp)
 
-*百分比表示两个平台上与编码相关的任务总比例。由于 Claude Code 和 Claude.ai 权重相同，各条形对应的部分代表该平台使用量的一半。*
+*Percentages represent total percentages of coding-related tasks across both platforms. Because Claude Code and Claude.ai are equally weighted, the portions of the bars that correspond to each of the platforms represent half of that platform's usage.*
 
-后端开发语言（用于幕后逻辑、数据库、基础设施以及API和AI开发）也有涉及：特别是，Python占查询量的14%。然而，Python具有双重用途——既用于后端开发也用于数据分析。结合SQL（另一种以数据为中心的语言，占查询量的6%），这些语言很可能包含许多传统后端开发之外的数据科学和分析应用。
+Back-end development languages (used for behind-the-scenes logic, databases, and infrastructure, as well as API and AI development) were also represented: notably, Python was at 14% of queries. However, Python serves dual purposes—both for back-end development and data analysis. Combined with SQL (another data-focused language, making up 6% of queries), these languages likely included many data science and analytics applications beyond traditional back-end development.
 
-![编码语言使用百分比代表两个平台的总百分比。由于Claude Code和Claude.ai的权重相同，每个平台对应的条形部分代表了该平台使用量的一半。](../../media/96cee12150e0.webp)
+![Percentages of coding language uses represent total percentages across both platforms. Because Claude Code and Claude.ai are equally weighted, the portions of the bars that correspond to each of the platforms represent half of that platform's usage.](../../media/96cee12150e0.webp)
 
-*编码语言使用百分比代表两个平台的总百分比。由于Claude Code和Claude.ai的权重相同，每个平台对应的条形部分代表了该平台使用量的一半。*
+*Percentages of coding language uses represent total percentages across both platforms. Because Claude Code and Claude.ai are equally weighted, the portions of the bars that correspond to each of the platforms represent half of that platform's usage.*
 
-这些模式进一步延伸到了涉及Claude的常见编码任务类型上。前五项任务中，有两项专注于面向用户的应用开发：“UI/UX组件开发”和“网页与移动应用开发”，分别占对话的12%和8%。这类任务越来越适合采用所谓的“氛围编码”方式——即不同经验水平的开发者用自然语言描述他们的期望结果，然后让AI负责实现细节。
+These patterns further extend to the types of common coding tasks involving Claude. Two of the top five tasks were focused on user-facing app development: “UI/UX Component Development” and “Web &amp; Mobile App Development” each accounted for 12% and 8% of conversations, respectively. Such tasks increasingly lend themselves to a phenomenon known as “vibe coding”—where developers of varying levels of experience describe their desired outcomes in natural language and let AI take the wheel on implementation details.
 
-与更通用领域相关的讨论，如“软件架构与代码设计”和“调试与性能优化”，在 Claude.ai 和 Claude Code 中也有大量出现。
+Conversations that related to more generic uses, such as “Software Architecture &amp; Code Design” and “Debug and Performance Optimization” were also highly represented in both Claude.ai and Claude Code.
 
-推测性地看，这些发现表明，那些专注于开发简单应用程序和用户界面的工作，如果能力提升导致“氛围编码”更多地融入主流工作流程，可能会更早受到人工智能系统的冲击。随着人工智能越来越多地承担组件创建和样式设计任务，这些开发者可能会转向更高层次的设计和用户体验工作。
+Speculatively, these findings suggest that jobs that center on making simple applications and user interfaces might face earlier disruption from AI systems if increasing capabilities cause “vibe coding” to shift more into mainstream workflows. As AI increasingly handles component creation and styling tasks, these developers might shift toward higher-level design and user experience work.
 
-## 谁正在使用Claude进行编程？
+## Who is using Claude for coding?
 
-我们还分析了哪些开发者群体可能使用Claude。我们使用分析系统来识别最能描述用户与编程相关互动的项目类型（例如个人项目还是为初创公司制作的项目）。由于我们不知道Claude响应被使用的实际环境，这些分析依赖于不完整数据中的不确定推断。因此，我们将这些发现视为比上述发现更初步的。
+We also analyzed which groups of developers might be using Claude. We used our analysis system to identify the type of project (e.g. a personal project vs. a project done for a startup) that best described users’ coding-related interactions. Because we don’t know the real-world context in which Claude’s responses were being used, these analyses rely on uncertain inferences from incomplete data. We therefore treat these findings as more preliminary than the ones described above.
 
-![点之间的距离表示了 Claude.ai（蓝色）和 Claude Code（橙色）中每种类型项目出现的频率差异。](../../media/45a29339bdf7.webp)
+![The distance between the dots indicates the gap in the prevalence of each type of project on Claude.ai (blue) and Claude Code (orange).](../../media/45a29339bdf7.webp)
 
-*点之间的距离表示了 Claude.ai（蓝色）和 Claude Code（橙色）中每种类型项目出现的频率差异。*
+*The distance between the dots indicates the gap in the prevalence of each type of project on Claude.ai (blue) and Claude Code (orange).*
 
-初创企业似乎是 Claude Code 的主要早期采用者，而企业层面的采用则相对滞后。初创企业的对话占 Claude Code 对话的 32.9%（比他们在 Claude.ai 上的使用率高出近 20%），而企业层面的对话仅占 Claude Code 对话的 23.8%（略低于他们在 Claude.ai 上的 25.9% 比例<sup>3</sup>）。
+Startups appear to be the primary early adopters of Claude Code, and enterprise adoption lags behind. Startup work accounted for 32.9% of Claude Code conversations (nearly 20% higher than their Claude.ai usage), whereas enterprise work represented only 23.8% of Claude Code conversations (slightly below their 25.9% share on Claude.ai<sup>3</sup>).
 
-此外，涉及学生、学者、个人项目构建者以及教程/学习用户的互动在两个平台上的总互动中占了一半。换句话说，不仅是企业，个人也是编码辅助工具的重要采用者。
+In addition, uses involving students, academics, personal project builders, and tutorial/learning users collectively represent half of the interactions across both platforms. In other words, individuals—not just businesses—are significant adopters of coding assistance tools.
 
-这些采用模式反映了过去的技术变革：初创企业利用新工具获得竞争优势，而成熟组织则更加谨慎，通常会在全公司范围内采用新工具之前进行详细的安全检查。人工智能的通用特性可能加速这一趋势：如果人工智能代理能够带来显著的生产力提升，早期和晚期采用者之间的差距可能会转化为巨大的竞争优势。
+These adoption patterns mirror past technology shifts, where startups use new tools for competitive advantage while established organizations move more cautiously and often have detailed security checks in place before adopting new tools company-wide. AI's general-purpose nature could accelerate this dynamic: If AI agents provide significant productivity gains, the gap between early and late adopters could translate into substantial competitive advantages.
 
-## 局限性
+## Limitations
 
-我们的分析基于实际的人工智能应用情况——开发者在工作中如何实际使用Claude。虽然这种方法使我们的发现具有实际意义，但也存在固有的局限性。这些包括：
+Our analysis is grounded in real-world AI use—how developers are actually using Claude in their workflows. Although this approach gives our findings practical relevance, it also brings inherent limitations. These include:
 
-- 我们仅分析了Claude.ai和Claude Code的数据。我们排除了Team、Enterprise和API的使用情况，因为这些在专业环境中可能表现出不同的模式；
-- 随着像Claude Code这样的智能工具出现，自动化与增强之间的界限变得越来越模糊。例如，“反馈循环”模式在性质上与传统自动化不同，因为它仍然需要用户的监督和输入。我们可能需要扩展自动化/增强框架以涵盖新的智能能力；
-- 我们对谁使用Claude进行编码的分类是基于有限的上下文进行的。在将对话归类为“初创企业”与“企业”工作，或“个人”与“学术”项目时，我们的分析工具基于不完整信息做出有根据的猜测。因此，一些分类可能不准确。此外，我们增加了“无法分类”选项，在Claude.ai对话中有5%，在Claude Code对话中有2%的情况中，Claude选择了这一选项。我们将这一类别从分析中排除，并重新调整了结果；
-- 我们的数据集可能涵盖了早期采用者。这些用户可能无法代表更广泛的开发者群体，这种自我选择可能导致使用模式倾向于更经验丰富或技术追求型的用户。
-- 出于隐私考虑，我们仅分析了特定保留时间内的数据，可能会错过软件开发的周期性模式（如冲刺周期或发布计划）。
-- Claude的使用代表性在整体AI编程辅助工具采用率方面并不明确。许多开发者使用多种AI工具，因此我们只能呈现他们使用AI的部分现象。
-- 我们仅研究了开发者将任务委托给人工智能的内容——而非他们如何在代码库中实际使用人工智能的输出、最终代码的质量，以及这些交互是否真正提升了生产力或代码质量。
+- We analyzed data from Claude.ai and Claude Code only. We excluded Team, Enterprise, and API usage that might show different patterns, particularly in professional settings;
+- The boundary between automation and augmentation becomes increasingly blurred with agentic tools like Claude Code. For example, the “Feedback Loop” pattern differs qualitatively from traditional automation, because it still requires user supervision and input. We will likely need to extend the automation/augmentation framework to account for new agentic capabilities;
+- Our categorization of who is using Claude for coding relied on inference from limited context. When categorizing conversations as “startup” versus “enterprise” work, or “personal” versus “academic” projects, our analysis tool made educated guesses based on incomplete information. Some classifications might therefore be incorrect. Additionally, we included an option for ‘Could Not Classify’, which Claude opted for in 5% of Claude.ai conversations and 2% of Claude Code conversations. We excluded this category from analysis and renormalized the results;
+- Our dataset likely captures early adopters. These users might not represent the broader developer population, and this self-selection could skew usage patterns towards more experienced or technically adventurous users;
+- Due to privacy considerations, we only analyzed data within a specific retention window, potentially missing cyclical patterns in software development (such as sprint cycles or release schedules);
+- The representativeness of Claude usage is unclear, relative to overall AI coding assistance adoption. Many developers use multiple AI tools beyond Claude, meaning we present only a partial view of their AI engagement patterns;
+- We only studied what developers delegate to AI—not how they ultimately use AI outputs in their codebase, the quality of the resulting code, or whether these interactions effectively improved productivity or code quality.
 
-## 展望未来
+## Looking ahead
 
-人工智能正在从根本上改变开发者的工作方式。我们的分析表明，这一点在使用像Claude Code这样的专业代理系统时尤为明显，在面向用户的应用开发工作中更为显著，并且可能给初创企业带来比成熟企业更多的优势。
+AI is fundamentally changing the ways developers work. Our analysis implies that this is particularly true where specialist agentic systems like Claude Code are used, is particularly strong for user-facing app development work, and might be giving particular advantages to startups as opposed to more established business enterprises.
 
-我们的发现引发了许多疑问。随着人工智能能力的提升，仍然有人参与的过程——“反馈循环”的普遍存在是否会继续存在，还是我们将看到向更完全自动化转变的趋势？当人工智能系统能够构建更大规模的软件时，开发者是否会更多地负责管理和指导这些系统，而不是亲自编写代码？哪些软件开发角色会发生变化最多，哪些可能会完全消失？
+Our findings raise many questions. Will the prevalence of “feedback loops,” where humans are still involved in the process, persist as AI capabilities advance, or will we see a shift toward more complete automation? As AI systems become capable of building larger-scale pieces of software, will developers shift to mostly managing and guiding these systems, rather than writing code themselves? Which software development roles will change the most, and which might disappear entirely?
 
-人工智能编码技能的提高可能对人工智能自身的发展具有特别重要的意义。由于许多人工智能研究与开发依赖于软件，因此人工智能辅助编程的进步可能有助于加速突破，从而形成一种积极循环的机制，进一步促进人工智能的发展。
+The increasing coding skills of AI might also be especially consequential for AI development itself. Since so much of AI research and development relies on software, it’s possible that advancements in AI-assisted coding help to speed up breakthroughs, creating a positively-reinforcing cycle that accelerates AI progress even further.
 
-从整体来看，人工智能系统是非常新的概念。但从相对意义上讲，编码是经济中最为成熟的AI应用之一。这值得关注。虽然我们不能假设从软件开发中得到的经验可以直接适用于其他职业，但软件开发可能是一个重要指标，能为我们提供有关未来随着更强大的人工智能模型出现，其他职业可能会如何变化的有用信息。
+In the grand scheme of things, AI systems are extremely new. But in a relative sense, coding is among the most developed uses of AI in the economy. That makes it worth watching. Although we can’t assume that the lessons we draw from software development will directly carry over to other types of occupation, software development might be a leading indicator that gives us useful information about how other occupations might change with the rollout of increasingly capable AI models in the future.
 
-### 与我们合作
+### Work With Us
 
-如果您对在Anthropic从事研究人工智能对劳动力市场影响的工作感兴趣，我们鼓励您申请我们的[经济学家](https://job-boards.greenhouse.io/anthropic/jobs/4555010008)和[数据科学家（政策方向）](https://job-boards.greenhouse.io/anthropic/jobs/4502440008)职位。
+If you’re interested in working at Anthropic to research the effects of AI on the labor market, we encourage you to apply for our [Economist](https://job-boards.greenhouse.io/anthropic/jobs/4555010008) and [Data Scientist (Policy)](https://job-boards.greenhouse.io/anthropic/jobs/4502440008) roles.
 
-## 附录
+## Appendix
 
-作为补充分析，我们还将软件相关自动化和增强模式与不涉及软件的交互模式进行了比较。此分析仅在Claude.ai中进行，因为Claude Code专注于软件应用。
+As a supplementary analysis, we also compared our results for software-related automation and augmentation patterns to patterns in interactions that did not involve software. We conducted this analysis exclusively in Claude.ai, because Claude Code specializes in software applications.
 
-![Claude.ai中软件与非软件用例下的自动化和增强情况分析。关于每种模式的详细描述，请参见上图第一幅图的说明。](../../media/299eeb2457a0.webp)
+![Breakdown of automation and augmentation by software versus non-software use cases in Claude.ai. For a description of each pattern, see the caption to the first figure above.](../../media/299eeb2457a0.webp)
 
-*Claude.ai中软件与非软件用例下的自动化和增强情况分析。关于每种模式的详细描述，请参见上图第一幅图的说明。*
+*Breakdown of automation and augmentation by software versus non-software use cases in Claude.ai. For a description of each pattern, see the caption to the first figure above.*
 
-与不涉及软件的使用场景相比，软件开发更加自动化。反馈循环的大幅增加（+18.3%）导致了这一趋势，并且显著抵消了指令性行为的明显减少（-11.2%）。换句话说，与非编码任务相比，人工智能辅助的编码工作目前需要大量人工审核和迭代，即使大部分工作由Claude完成。
+Compared to use cases that don’t involve software, software development is more automative. A significant increase in Feedback Loops (+18.3%) drives this and, notably, offsets a clear *decrease* in Directive behaviors (-11.2%). In other words, AI-assisted coding currently requires a lot of human reviewing and iteration relative to non-coding tasks, even when Claude does the bulk of the work.
 ---
 
 ## 注释
 
-<sup>1</sup>Claude.ai的对话特指来自Claude.ai免费版和专业版的对话。这个样本仅包括由原生API支持的Claude Code会话（Claude Code可以使用Anthropic原生API或第三方云提供商API）。我们分析中使用的所有Claude.ai和Claude Code对话均来自2025年4月6日至13日。初始样本在Claude.ai和Claude Code之间平均分配，对于Claude.ai部分，我们应用了基于Claude的筛选器来选择与编程相关的对话。为了考虑这一筛选器，我们在适用情况下对分析进行了重新调整，使Claude Code和Claude.ai互动具有相同的权重。
+<sup>1</sup>Claude.ai conversations were specifically those from Claude.ai Free and Pro. This sample only includes Claude Code sessions powered by the first-party API (Claude Code can be powered by Anthropic first-party APIs or third party cloud provider APIs). All conversations used in our analysis across Claude.ai and Claude Code were from April 6-13, 2025. The initial sample was split evenly across Claude.ai and Claude Code and for Claude.ai, we applied a Claude-based filter to select conversations related to coding. To account for the filter, we renormalized analyses to equally weight Claude Code and Claude.ai interactions, where applicable.
 
-<sup>2</sup>Claude.ai的HTML数字可能略微偏高，因为[伪影](https://support.anthropic.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them)利用了HTML技术。虽然我们过滤掉了与编码无关的伪影，但并没有明确过滤掉包含编码相关内容的伪影，因为大量编码操作实际上发生在这些伪影中。
+<sup>2</sup>The HTML numbers for Claude.ai are likely inflated slightly because [Artifacts](https://support.anthropic.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them) leverage HTML. While we filter out Artifacts that are unrelated to coding, we don’t explicitly filter out Artifacts that contain coding-related content from the analysis because significant coding usage happens within Artifacts.
 
-<sup>3</sup>Claude.ai的使用情况不包括Claude For Work（团队和企业计划）的使用情况，这意味着Claude.ai的企业级数字很可能被低估了，因为大量企业级使用实际上发生在Claude For Work产品中。
+<sup>3</sup>Claude.ai usage does not include Claude For Work (Team and Enterprise plans) usage, which implies that enterprise numbers for Claude.ai specifically are likely undercounted because a significant amount of enterprise usage on Claude.ai occurs within the Claude For Work product.

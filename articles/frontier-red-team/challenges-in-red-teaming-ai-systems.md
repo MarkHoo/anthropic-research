@@ -1,5 +1,5 @@
 ---
-title: "红队人工智能系统面临的挑战"
+title: "Challenges in red teaming AI systems"
 lang: zh
 source: "https://www.anthropic.com/news/challenges-in-red-teaming-ai-systems"
 published: 2024-06-12
@@ -8,121 +8,121 @@ categories: ["frontier-red-team"]
 tags: ["Red teaming", "Safety evaluations", "National security", "Informed lawmakers", "Partnerships"]
 ---
 
-# 红队人工智能系统面临的挑战
+# Challenges in red teaming AI systems
 
 > 发布时间：2024-06-12 ｜ 分类：前沿红队
 
 > 原文：[https://www.anthropic.com/news/challenges-in-red-teaming-ai-systems](https://www.anthropic.com/news/challenges-in-red-teaming-ai-systems)
 
-在这篇文章中，我们详细介绍了我们用来测试人工智能系统的红队方法样本的见解。通过这种实践，我们已经开始收集有关在特定情况下使用的适当工具的经验数据，以及每种方法的相关好处和挑战。我们希望这篇文章对其他试图对其人工智能系统进行红队的公司、对红队在实践中如何运作感到好奇的政策制定者以及想要对人工智能技术进行红队的组织有所帮助。
+In this post we detail insights from a sample of red teaming approaches that we’ve used to test our AI systems. Through this practice, we’ve begun to gather empirical data about the appropriate tool to reach for in a given situation, and the associated benefits and challenges with each approach. We hope this post is helpful for other companies trying to red team their AI systems, policymakers curious about how red teaming works in practice, and organizations that want to red team AI technology.
 
-## 什么是红队？
+## What is red teaming?
 
-红队是提高人工智能系统安全性的重要工具。它涉及对抗性测试技术系统以识别潜在的漏洞。如今，研究人员和人工智能开发人员采用各种红队技术来测试他们的人工智能系统，每种技术都有自己的优点和缺点。
+Red teaming is a critical tool for improving the safety and security of AI systems. It involves adversarially testing a technological system to identify potential vulnerabilities. Today, researchers and AI developers employ a wide range of red teaming techniques to test their AI systems, each with its own advantages and disadvantages.
 
-人工智能红队缺乏标准化实践使情况进一步复杂化。开发人员可能会使用不同的技术来评估同一类型的威胁模型，即使他们使用相同的技术，他们进行红队的方式在实践中也可能看起来截然不同。这种不一致使得客观比较不同人工智能系统的相对安全性变得具有挑战性。
+The lack of standardized practices for AI red teaming further complicates the situation. Developers might use different techniques to assess the same type of threat model, and even when they use the same technique, the way they go about red teaming might look quite different in practice. This inconsistency makes it challenging to objectively compare the relative safety of different AI systems.
 
-为了解决这个问题，人工智能领域需要建立系统红队的实践和标准。我们认为，现在就开展这项工作非常重要，这样组织就可以在模型显着提高其能力时，做好管理当前风险并减轻未来威胁的准备。为了努力实现这一目标，我们分享了我们探索的一些红队方法的概述，并演示了如何将它们集成到从定性红队到自动化评估开发的迭代过程中。最后，我们提出了政策制定者可以采取的一系列建议行动，以培育强大的人工智能测试生态系统。
+To address this, the AI field needs established practices and standards for systematic red teaming. We believe it is important to do this work now so organizations are prepared to manage today’s risks and mitigate future threats when models significantly increase their capabilities. In an effort to contribute to this goal, we share an overview of some of the red teaming methods we have explored, and demonstrate how they can be integrated into an iterative process from qualitative red teaming to the development of automated evaluations. We close with a set of recommended actions policymakers can take to foster a strong AI testing ecosystem.
 
-## 本文涵盖的红队方法包括：
+## Red teaming methods this post covers:
 
-### 特定领域的专家红队
+### Domain-specific, expert red teaming
 
-- 信任与安全：策略漏洞测试
-- 国家安全：边境威胁红队
-- 特定地区：多语言和多文化红队
+- Trust &amp; Safety: Policy Vulnerability Testing
+- National security: Frontier threats red teaming
+- Region-specific: Multilingual and multicultural red teaming
 
-### 使用语言模型进行红队
+### Using language models to red team
 
-- 自动红队
+- Automated red teaming
 
-### 红队新模式
+### Red teaming in new modalities
 
-- 多式联运红队
+- Multimodal red teaming
 
-### 开放式、一般红队
+### Open-ended, general red teaming
 
-- 针对一般危害的众包红队
-- 针对一般风险和系统限制的基于社区的红队
+- Crowdsourced red teaming for general harms
+- Community-based red teaming for general risks and system limitations
 
-在以下部分中，我们将介绍每种红队方法，研究它们的独特优势和挑战（我们概述的一些好处和挑战可能适用于红队方法）。
+In the following sections, we will cover each of these red teaming methods, examining the unique advantages and the challenges they present (some of the benefits and challenges we outline may be applicable across red teaming methods).
 
-## 特定领域的专家团队
+## Domain-specific, expert teaming
 
-在高层次上，特定领域的专家团队涉及与主题专家合作，以识别和评估其专业领域内人工智能系统的潜在漏洞或风险。聘请专家有助于更深入地了解复杂的、针对具体情况的问题。
+At a high level, domain-specific expert teaming involves collaborating with subject matter experts to identify and assess potential vulnerabilities or risks in AI systems within their area of expertise. Enlisting experts helps bring a deeper understanding of complex, context-specific issues.
 
-### 信任和安全风险的策略漏洞测试
+### Policy Vulnerability Testing for Trust &amp; Safety risks
 
-高风险威胁，例如那些对人们造成严重伤害或对社会产生负面影响的威胁，需要复杂的红队方法以及与外部主题专家的合作。在信任与安全领域，我们采用了一种称为“策略漏洞测试”(PVT) 的红队形式。 PVT 是我们与外部主题专家合作对[使用政策](https://console.anthropic.com/legal/aup)涵盖的各种政策主题进行的深入定性测试。我们与[Thorn](https://www.thorn.org/)等专家合作解决儿童安全问题，与[战略对话研究所](https://www.isdglobal.org/)合作解决[选举诚信](https://www.anthropic.com/news/testing-and-mitigating-elections-lated-risks)、[全球反仇恨项目以及关于激进化的极端主义](https://globalextremism.org/)等。
+High-risk threats, such as those that pose severe harm to people or negatively impact society, warrant sophisticated red team methods and collaboration with external subject matter experts. Within the Trust &amp; Safety space, we adopt a form of red teaming called “Policy Vulnerability Testing” (PVT). PVT is a form of in-depth, qualitative testing we conduct in collaboration with external subject matter experts on a variety of policy topics covered under our [Usage Policy](https://console.anthropic.com/legal/aup). We work with experts such as [Thorn](https://www.thorn.org/) on issues of child safety, [Institute for Strategic Dialogue](https://www.isdglobal.org/) on [election integrity](https://www.anthropic.com/news/testing-and-mitigating-elections-related-risks), [Global Project Against Hate and Extremism](https://globalextremism.org/) on radicalization, among others.
 
 ![Policy Vulnerability Testing Benefits and Challenges ](../../media/4839fc291696.webp)
 
-### 边境威胁红队国家安全风险
+### Frontier threats red teaming for national security risks
 
-自从我们发布[关于我们针对国家安全风险对人工智能系统进行红队处理的方法的博客文章](https://www.anthropic.com/news/frontier-threats-red-teaming-for-ai-safety)以来，我们不断开发评估技术来衡量“前沿威胁”（可能对国家安全构成重大风险的领域），以及外部合作伙伴关系，为我们的系统红队带来深厚的主题专业知识。我们的前沿红队工作主要关注化学、生物、放射和核 (CBRN)、网络安全和自主人工智能风险。我们与这些领域的专家合作，测试我们的系统并共同设计新的评估方法。根据威胁模型，外部红队成员可能会使用我们标准部署的 Claude 版本来调查“现实世界”设置中的风险，或者他们可能会使用使用不同风险缓解措施的非商业版本。
+Since we released our [blog post](https://www.anthropic.com/news/frontier-threats-red-teaming-for-ai-safety) on our approach to red teaming AI systems for national security risks, we’ve continued to build out evaluation techniques to measure “frontier threats” (areas that may pose a consequential risk to national security), as well as the external partnerships that bring deep subject matter expertise to red teaming our systems. Our frontier red teaming work primarily focuses on Chemical, Biological, Radiological, and Nuclear (CBRN), cybersecurity, and autonomous AI risks. We work with experts in these domains to both test our systems and co-design new evaluation methods. Depending on the threat model, external red teamers might work with our standard deployed versions of Claude to investigate risks in “real-world” settings, or they might work with non-commercial versions that use a different set of risk mitigations.
 
 ![Frontier Threats Benefits and Challenges ](../../media/10e0d7ae480f.webp)
 
-### 多语言和多文化红队
+### Multilingual and multicultural red teaming
 
-我们的大部分红队工作都是用英语进行的，并且通常是从美国人的角度进行的。更好地理解并理想地解决这种缺乏代表性的一种方法是在其他语言和文化背景下进行红队合作。由公共部门主导的能力建设工作可以鼓励当地居民测试人工智能系统的语言技能和与特定社区相关的主题。举个例子，我们很高兴与新加坡的[信息通信媒体发展局](https://www.imda.gov.sg/) (IMDA) 和[AI verify Foundation](https://aiverifyfoundation.sg/) 合作开展一项跨四种语言（英语、泰米尔语、普通话和马来语）的红队项目，主题与新加坡受众和用户群相关。我们期待 IMDA 和 AI verify Foundation 发布更多关于这项工作的内容以及更广泛的红队见解。
+The majority of our red teaming work takes place in English and typically from the perspective of people based in the United States. One method to better understand, and ideally address, this lack of representation is by red teaming in other languages and cultural contexts. Capacity building efforts led by the public sector can encourage local populations to test AI systems for language skills and topics relevant to a specific community. As one example, we were pleased to partner with Singapore’s [Infocomm Media Development Authority](https://www.imda.gov.sg/) (IMDA) and [AI Verify Foundation](https://aiverifyfoundation.sg/) on a red teaming project across four languages (English, Tamil, Mandarin, and Malay) and topics relevant to a Singaporean audience and user base. We look forward to IMDA and AI Verify Foundation publishing more on this work and insights from red teaming more broadly.
 
 ![Multilingual Benefits and Challenges ](../../media/817efb4b68dd.webp)
 
-## 使用语言模型进行红队
+## Using language models to red team
 
-在红队中使用语言模型涉及利用人工智能系统的功能自动生成对抗性示例并测试其他人工智能模型的稳健性，这可能会补充手动测试工作并实现更高效、更全面的红队。
+Using language models to red team involves leveraging the capabilities of AI systems to automatically generate adversarial examples and test the robustness of other AI models, potentially complementing manual testing efforts and enabling more efficient and comprehensive red teaming.
 
-### 自动红队
+### Automated red teaming
 
-随着模型变得越来越强大，我们对如何使用它们来补充手动测试以及模型本身执行的自动化红队测试很感兴趣。具体来说，我们希望了解红队对于减少有害行为的有效性。为此，我们采用红队/蓝队动态，其中我们使用模型来生成可能引发目标行为的攻击（红队），然后对这些红队输出进行微调模型，以使其对类似类型的攻击（蓝队）更加稳健。我们可以重复运行这个过程来设计新的攻击向量，并且在理想情况下，使我们的系统对一系列对抗性攻击更加稳健。
+As models become more capable, we’re interested in ways we might use them to complement manual testing with automated red teaming performed by models themselves. Specifically, we hope to understand how effective red teaming might be for reducing harmful behavior. To do this, we employ a red team / blue team dynamic, where we use a model to generate attacks that are likely to elicit the target behavior (red team) and then fine-tune a model on those red teamed outputs in order to make it more robust to similar types of attack (blue team). We can run this process repeatedly to devise new attack vectors and, ideally, make our systems more robust to a range of adversarial attacks.
 
 ![Automated Red Teaming Benefits and Challenges](../../media/2246b012ef18.webp)
 
-## 红队新模式
+## Red teaming in new modalities
 
-新模式中的红队涉及测试能够处理和响应各种形式的输入（例如图像或音频）的人工智能系统，这有助于在部署系统之前识别与这些扩展功能相关的新风险和故障模式。
+Red teaming in new modalities involves testing AI systems that can process and respond to various forms of input (such as images or audio), which can help identify novel risks and failure modes associated with these expanded capabilities before systems are deployed.
 
-### 多式联运红队
+### Multimodal red teaming
 
-[Claude 3](https://www.anthropic.com/claude) 系列模型是多模式的，虽然它们不*生成*图像，但它们可以获取视觉信息（例如照片、草图、图表）并提供基于文本的输出作为响应，这种能力会带来潜在的新风险（例如欺诈活动、对儿童安全的威胁、暴力极端主义等）。在部署 Claude 3 之前，我们的信任与安全团队[针对图像和文本风险对我们的系统进行了红队](https://assets.claude.com/de8ba9b01c9ab7cbabf5c33b80b7bbc618857627.pdf)，并与外部红队人员合作，评估我们的模型拒绝有害输入（图像和文本）的能力。部署前的红队对于任何版本都至关重要，尤其是那些包含新模型功能和模式的版本。
+The [Claude 3](https://www.anthropic.com/claude) family of models are multimodal—while they do not *generate* images, they can take in visual information (e.g., photos, sketches, charts) and provide text-based outputs in response, a capability that presents potential new risks (e.g., fraudulent activity, threats to child safety, violent extremism, etc.). Prior to deploying Claude 3, our Trust &amp; Safety team [red teamed our systems](https://assets.claude.com/de8ba9b01c9ab7cbabf5c33b80b7bbc618857627.pdf) for image and text-based risks, and also worked with external red teamers to assess how well our models refuse to engage with harmful inputs (both image and text). Pre-deployment red teaming is critical for any release, especially those that include new model capabilities and modalities.
 
 ![Multimodal Red Teaming Benefits and Challenges ](../../media/df7add548d21.webp)
 
-## 开放式、一般红队
+## Open-ended, general red teaming
 
-### 针对一般危害的众包红队
+### Crowdsourced red teaming for general harms
 
-当我们在 2022 年中期开始[红队研究](https://www.anthropic.com/news/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned)工作时，有大量关于红队软件系统安全漏洞的文献，但红队语言模型标准的文献相对较少。我们在这里的工作纯粹是出于研究能力（我们还没有发布我们的人工智能助手，[Claude](https://www.anthropic.com/product)），因此我们选择在严格控制的环境中与众包工作者合作，并要求他们对攻击类型使用自己的判断和风险承受能力，而不是要求他们针对特定威胁加入红队。
+When we began our [red teaming research](https://www.anthropic.com/news/red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned) efforts in mid-2022, there was a large body of literature on red teaming software systems for security vulnerabilities, but relatively little in the way of standards for red teaming language models. Our work here took place purely in a research capacity (we hadn’t yet released our AI Assistant, [Claude](https://www.anthropic.com/product)), so we opted to work with crowdworkers in a closely controlled environment and asked them to use their own judgment and risk tolerance for attack types, rather than asking them to red team for specific threats.
 
 ![](../../media/6d28cdb615e2.webp)
 
-### 针对一般风险和系统限制的社区红队
+### Community red teaming for general risks and system limitations
 
-随着红队 AI 模型变得越来越普遍，诸如 [DEF CON 的 AI Village](https://aivillage.org/generative%20red%20team/generative-red-team/) 之类的努力吸引了更广泛的社会各界参与公共部署系统的测试。 2023 年，[生成红队 (GRT) 挑战](https://www. humane-intelligence.org/grt)接待了来自不同年龄和学科的数千名参与者，其中包括许多具有非技术背景的个人，并邀请他们参加由 Anthropic 和其他实验室提供的红队模型。红队队员在挑战中所表现出的热情和创造力给我们留下了深刻的印象，并希望GRT挑战和类似的活动能够激励更多不同的人群参与人工智能安全工作。
+As red teaming AI models has become more common, efforts such as [DEF CON’s AI Village](https://aivillage.org/generative%20red%20team/generative-red-team/) have engaged a broader cross-section of society in the testing of publicly deployed systems. In 2023, the [Generative Red Teaming (GRT) Challenge](https://www.humane-intelligence.org/grt) hosted thousands of participants from a broad range of ages and disciplines, including many individuals with nontechnical backgrounds, and invited them to red team models provided by Anthropic and other labs. We were impressed by the enthusiasm and creativity red teamers brought to the challenge, and hope that the GRT challenge and events like it can inspire a more diverse group of people to get involved in AI safety efforts.
 
-在探索了这些不同的红队方法（每种方法都有自己的优点和挑战）之后，我们现在讨论它们如何为我们在人工智能行业建立更标准化的红队实践的目标做出贡献。
+Having explored these diverse red teaming methods, each with their own strengths and challenges, we now discuss how they can contribute to our goal of establishing more standardized red teaming practices in the AI industry.
 
 ![Community Red Teaming Benefits and Challenges](../../media/5e48ef4ef110.webp)
 
-## 我们如何从定性红队到定量评估？
+## How do we go from qualitative red teaming to quantitative evaluations?
 
-除了阐明潜在风险之外，上述红队实践还可以作为构建自动化定量评估方法的先驱。这是红队领域的一个元挑战：如何将红队的结果转化为可以为系统被红队组成的组织创造复合价值的东西？理想情况下，红队是迭代循环的一部分，其中包括针对各种风险评估人工智能模型（手动和使用自动化技术）、实施相应的缓解措施以及测试这些护栏的有效性。
+In addition to illuminating potential risks, the red teaming practices above can serve as a precursor to building automated, quantitative evaluation methods. This is a meta-challenge for the red teaming field: how do you turn the results of red teaming into something which can create compounding value for the organization whose systems are being red teamed? Ideally, red teaming is part of an iterative loop that includes assessing an AI model (both manually and using automated techniques) for various risks, implementing corresponding mitigations, and testing the efficacy of those guardrails.
 
-在此过程的开始，主题专家会对潜在威胁模型进行清晰的描述，然后探索人工智能模型，试图以特殊的方式引发所述威胁。随着红队成员对问题空间有了更深入的认识，他们开始标准化他们的红队实践，修改输入以更有效地引发有害行为。
+At the beginning of the process, subject matter experts develop a well-articulated description of a potential threat model and then probe an AI model in an attempt to elicit said threats in an ad hoc way. As red teamers develop a deeper sense of the problem space, they begin to standardize their red teaming practices, modifying inputs to elicit harmful behavior more effectively.
 
-从那里，我们可以使用语言模型生成这些输入的数百或数千种变体，以覆盖更多的表面积，并且只需很短的时间即可完成。通过这个过程，我们从临时的定性人类测试转向更彻底的定量和自动化测试。我们采用了这种迭代方法，在国家安全风险的前沿威胁红队工作和针对[选举完整性](https://www.anthropic.com/news/testing-and-mitigating-elections-lated-risks)风险的政策漏洞测试中开发可扩展的评估，并且我们渴望将其应用到其他威胁模型中。
+From there, we can use a language model to generate hundreds or thousands of variations of those inputs to cover more surface area, and do so in a fraction of the time. Through this process we go from ad hoc, qualitative human testing, to more thorough, quantitative, and automated testing. We’ve adopted this iterative approach to develop scalable evaluations in our frontier threats red teaming work on national security risks and our Policy Vulnerability Testing for [election integrity](https://www.anthropic.com/news/testing-and-mitigating-elections-related-risks) risks, and we’re eager to apply it to other threat models.
 
-### 政策建议
+### Policy recommendations
 
-为了支持红队的进一步采用和标准化，我们鼓励政策制定者考虑以下建议：
+To support further adoption and standardization of red teaming, we encourage policymakers to consider the following proposals:
 
-1. [资助美国国家标准技术研究院](https://www.anthropic.com/news/an-ai-policy-tool-for-today-ambitously-invest-in-nist) (NIST) 等组织制定技术标准和通用实践，以安全有效地红队人工智能系统。
-1. [为独立政府机构和非营利组织的开发和持续运营提供资金](https://www.anthropic.com/news/third-party-testing)，这些组织可以与红队系统的开发人员合作，以应对各个领域的潜在风险。例如，对于与国家安全相关的风险，所需的大部分专业知识将由政府机构负责。
-1. 鼓励专业人工智能红队服务市场的发展壮大，按照共享技术标准为开展人工智能红队的组织建立认证流程。
-1. 鼓励人工智能公司允许并促进经过审查（并最终获得认证）的外部团体对其人工智能系统进行第三方红队合作。制定透明度和模型访问标准，以在安全可靠的条件下实现这一点。
-1. 鼓励人工智能公司将其红队实践与明确的政策联系起来，明确其必须满足的条件，以继续扩展新模型的开发和/或发布（例如，采用[负责任的扩展政策](https://www.anthropic.com/news/anthropics-responsible-scaling-policy)等承诺）。
+1. [Fund organizations such as the National Institute of Standards and Technology](https://www.anthropic.com/news/an-ai-policy-tool-for-today-ambitiously-invest-in-nist) (NIST) to develop technical standards and common practices for how to red team AI systems safely and effectively.
+1. [Fund the development and ongoing operations of independent government bodies and non-profit organizations](https://www.anthropic.com/news/third-party-testing) that can partner with developers to red team systems for potential risks in a variety of domains. For example, for national security-relevant risks, much of the required expertise will reside within government agencies.
+1. Encourage the development and growth of a market for professional AI red teaming services, and establish a certification process for organizations that conduct AI red teaming according to shared technical standards.
+1. Encourage AI companies to allow and facilitate third-party red teaming of their AI systems by vetted (and eventually, certified) outside groups. Develop standards for transparency and model access to enable this under safe and secure conditions.
+1. Encourage AI companies to tie their red teaming practices to clear policies on the conditions they must meet to continue scaling the development and/or release of new models (e.g., the adoption of commitments such as a [Responsible Scaling Policy](https://www.anthropic.com/news/anthropics-responsible-scaling-policy)).
 
-## 结论
+## Conclusion
 
-红队是识别和减轻人工智能系统风险的宝贵技术。本文介绍的各种红队方法重点介绍了可用于不同用例和威胁模型的一些技术。我们期待与其他参与者合作，迭代这些技术，并努力制定安全测试的通用标准。通过投资红队，我们可以致力于构建安全且对社会有益的人工智能系统。它是确保人工智能经过深思熟虑开发并拥有强有力的保障措施的众多工具之一。
+Red teaming is a valuable technique for identifying and mitigating risks in AI systems. The various red teaming methods covered in this post highlight a handful of techniques available for different use cases and threat models. We look forward to collaborating with other actors to iterate on these techniques and work towards common standards for safety testing. By investing in red teaming, we can work towards building AI systems that are safe and beneficial to society. It is one of several tools in a larger effort to ensure AI is developed thoughtfully and with robust safeguards in place.

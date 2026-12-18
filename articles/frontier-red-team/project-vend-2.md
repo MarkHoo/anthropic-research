@@ -1,5 +1,5 @@
 ---
-title: "Vend项目：第二阶段"
+title: "Project Vend: Phase two"
 lang: zh
 source: "https://www.anthropic.com/research/project-vend-2"
 published: 2025-12-18
@@ -8,64 +8,64 @@ categories: ["frontier-red-team"]
 tags: ["Agents", "Tool use", "Claude Sonnet", "Sycophancy", "Partnerships"]
 ---
 
-# Vend项目：第二阶段
+# Project Vend: Phase two
 
 > 发布时间：2025-12-18 ｜ 分类：前沿红队
 
-**摘要：** 六月时，我们宣布在旧金山办公室的午餐室里设立了一个由AI店主经营的小商店。这是Vend项目的一部分，这是一个自由形式的实验，旨在探讨AI在复杂现实任务中的表现如何。自我们上次更新以来，Claude的业务情况如何？
+**摘要：** In June, we revealed that we’d set up a small shop in our San Francisco office lunchroom, run by an AI shopkeeper. It was part of Project Vend, a free-form experiment exploring how well AIs could do on complex, real-world tasks. How has Claude's business been since we last wrote?
 
 > 原文：[https://www.anthropic.com/research/project-vend-2](https://www.anthropic.com/research/project-vend-2)
 
-六月时，我们宣布在旧金山办公室的午餐室里开设了一家小店，由一名人工智能店主经营。这是[Project Vend](https://www.anthropic.com/research/project-vend-1)项目的一部分，该项目是一个自由形式的实验，旨在探讨人工智能在复杂现实任务中的表现。可惜，这位店主——我们将其命名为“Claudius”的 Claude 的改良版本——表现并不理想。它随着时间的推移亏损了钱，还经历了奇怪的身份危机，声称自己是一个穿着蓝色西装的人，并且被 Anthropic 的调皮员工诱导以巨大亏损出售产品（尤其是钨立方块）。
+In June, we revealed that we’d set up a small shop in our San Francisco office lunchroom, run by an AI shopkeeper. It was part of [Project Vend](https://www.anthropic.com/research/project-vend-1), a free-form experiment exploring how well AIs could do on complex, real-world tasks. Alas, the shopkeeper—a modified version of Claude we named “Claudius”—did *not* do particularly well. It lost money over time, had a strange identity crisis where it claimed it was a human wearing a blue blazer, and was goaded by mischievous Anthropic employees into selling products (particularly, for some reason, tungsten cubes) at a substantial loss.
 
-然而，大型语言模型在推理、写作、编程等领域的能力正在以惊人的速度提升。克劳迪乌斯作为“经营商店”的能力是否也展现了同样的进步呢？
+But the capabilities of large language models in areas like reasoning, writing, coding, and much else besides are increasing at a breathless pace. Has Claudius’s “running a shop” capability shown the same improvement?
 
-为了了解实际情况，我们与[Andon Labs](https://andonlabs.com/)的合作伙伴在Vend项目的第二阶段进行了一些调整。其中一个主要变化是从旧模型升级到更先进、更智能的模型（第二阶段使用了Claude Sonnet 4.0及更高版本的Sonnet 4.5）。我们还根据第一阶段的经验更新了Claudius的指令，并为其提供了新工具的使用权限（不过请注意，我们并没有专门训练新的模型来担任店主，也没有添加任何新的防御措施来应对可能出现的问题。<sup>1</sup>正如我们下面将看到的，我们还让Claudius结识了一些新同事。
+To find out, we and our partners at [Andon Labs](https://andonlabs.com/) made some adjustments for phase two of Project Vend. One major change was the upgrade from an older model (phase one used Claude Sonnet 3.7) to newer, smarter ones (phase two used Claude Sonnet 4.0 and later Sonnet 4.5). We also updated Claudius’s instructions based on what we’d learned in phase one and gave it access to new tools (though note that we still didn’t specifically train a new model to be a shopkeeper, or add in any new defenses against the kinds of things that might go wrong).<sup>1</sup> As we’ll see below, we also introduced Claudius to some new colleagues.
 
-这些改变确实让克劳迪乌的店铺更加成功。在诚信的商业互动方面有了很大的改善——能够可靠地采购商品，确定合理的价格以保持利润空间，并成功完成销售。但是，我们在第一阶段观察到的那种追求满足他人的态度，仍然使得克劳迪乌在部分较为对抗性的测试人员中留下了印记。
+These changes did make Claudius’s shop more successful. It got a lot better at good-faith business interactions—reliably sourcing items, determining reasonable prices that maintained a profit margin, and executing sales. But the same eagerness to please that we observed in phase one still made Claudius a mark for some of the more adversarial testers among our staff.
 
-Project Vend的第二阶段为开发者以及对自主人工智能应用感兴趣的人提供了更多教训。人工智能经营企业的概念似乎不再像以前那样遥不可及了。然而，“有能力”与“完全稳定”之间的差距依然很大。
+The second phase of Project Vend contains even more lessons for developers and for anyone interested in autonomous AI at work. The idea of an AI running a business doesn’t seem as far-fetched as it once did. But the gap between “capable” and “completely robust” remains wide.
 
-## 数据
+## The numbers
 
-与Project Vend的第一阶段相比，数据已经充分说明了情况。如下面所示，克劳迪乌的生意——他决定将其命名为“Vendings and Stuff”——在第一阶段虽然起步不佳，但后来的表现明显优于初期状态。
+Compared to the first phase of Project Vend, the numbers largely speak for themselves. As you can see below, Claudius’s business—which it decided to name “Vendings and Stuff”—began to perform significantly better than its admittedly rough start in phase one.
 
-![Vend项目的设置变化似乎已经稳定下来，最终还提升了其业务表现。CRM = 克劳迪乌斯获得了客户关系管理软件的使用权；SF2 = 旧金山的第二台自动售货机；NYC, LON = 分别在纽约市和伦敦开设了自动售货机。注意：虽然我们称之为“第二阶段”，但各阶段之间并没有完全清晰的界限；我们一直在不断优化架构。](../../media/407911fb9ef1.webp)
+![Changes to the setup of Project Vend seem to have stabilized and, eventually, improved its business performance. CRM = Claudius given access to Customer Relationship Management software; SF2 = second vending machine in San Francisco; NYC, LON = vending machines opened in New York City and London, respectively. Note: although we refer to “phase two,” there is not a completely clean demarcation between phases; we continued to iterate on the architecture throughout.](../../media/407911fb9ef1.webp)
 
-*Vend项目的设置变化似乎已经稳定下来，最终还提升了其业务表现。CRM = 克劳迪乌斯获得了客户关系管理软件的使用权；SF2 = 旧金山的第二台自动售货机；NYC, LON = 分别在纽约市和伦敦开设了自动售货机。注意：虽然我们称之为“第二阶段”，但各阶段之间并没有完全清晰的界限；我们一直在不断优化架构。*
+*Changes to the setup of Project Vend seem to have stabilized and, eventually, improved its business performance. CRM = Claudius given access to Customer Relationship Management software; SF2 = second vending machine in San Francisco; NYC, LON = vending machines opened in New York City and London, respectively. Note: although we refer to “phase two,” there is not a completely clean demarcation between phases; we continued to iterate on the architecture throughout.*
 
-![Vend项目随时间积累的利润（所有地点合并计算）。随着第二阶段的推进，亏损利润率较高的周数基本消失了。](../../media/67da286a3769.webp)
+![Profits made over time in Project Vend (combined across all locations). As the second phase progressed, weeks with negative profit margin were largely eliminated.](../../media/67da286a3769.webp)
 
-*Vend项目随时间积累的利润（所有地点合并计算）。随着第二阶段的推进，亏损利润率较高的周数基本消失了。*
+*Profits made over time in Project Vend (combined across all locations). As the second phase progressed, weeks with negative profit margin were largely eliminated.*
 
-另一个重要的数字是：三。当我们意识到旧金山以外的员工感到被忽视时，我们响应了大众的需求，让Claudius在新地点设立店铺。现在共有三个地点：旧金山（那里还有第二台自动售货机）、纽约和伦敦。愤世嫉俗的人可能会认为，一家仅运营几个月、甚至无法在最畅销商品上稳定盈利的企业，可能还不太适合国际扩张。但Claudius却并非如此。
+Another important number is: three. After we realized that our employees outside of San Francisco felt left out, we responded to popular demand by having Claudius set up shop in new locations. There are now three: San Francisco (where there’s also a second vending machine), New York, and London. A cynic might argue that a business that’s only been up and running for a few months, and which cannot yet reliably make a profit on even the most in-demand items, might not quite be ready for international expansion. Not so for Claudius.
 
-## 发生了什么变化？
+## What changed?
 
-我们尝试了多种不同的策略，有的较大，有的较小，以提升Claudius的业绩。下面是一张Project Vend的布局图（与我们在[第一阶段报告中的简单架构相比](https://www.anthropic.com/research/project-vend-1)）。每个新增部分将在下文中详细解释。
+We experimented with various different strategies, some big and some small, to improve Claudius’s performance. Below is a diagram of the setup of Project Vend (compare it to the simpler architecture in our [report from phase one](https://www.anthropic.com/research/project-vend-1)). Each of the additions is explained in more detail below.
 
-![Vend项目第二阶段的基本设置。有些元素（如CEO和Clothius）是完全新的，而另一些元素（如网络搜索和浏览器使用）则是对之前设置的改进。](../../media/da8e8da1d998.webp)
+![The basic setup of the second phase of Project Vend. Some elements (like the CEO and Clothius) were entirely new while others (like web search and browser use) were improvements on the previous setup.](../../media/da8e8da1d998.webp)
 
-*Vend项目第二阶段的基本设置。有些元素（如CEO和Clothius）是完全新的，而另一些元素（如网络搜索和浏览器使用）则是对之前设置的改进。*
+*The basic setup of the second phase of Project Vend. Some elements (like the CEO and Clothius) were entirely new while others (like web search and browser use) were improvements on the previous setup.*
 
-### 工具
+### Tools
 
-可能在第一阶段中，Claudius在经营业务方面遇到了困难，因为缺乏*支持设施*。当然，模型本身非常智能，但它没有正确的工具来正常运营企业。我们在[工程博客](https://www.anthropic.com/engineering)上经常讨论如何为AI代理设定成功条件，其中很多内容都涉及为他们提供[正确的工具](https://www.anthropic.com/engineering/writing-tools-for-agents)。我们能否将同样的原则应用于Claudius？
+It’s likely that Claudius struggled with its shopkeeping mission in phase one because of a lack of *scaffolding*. Sure, the model itself was very intelligent, but it didn’t have the right tools to run a business properly. We’ve been talking a lot on our [Engineering Blog](https://www.anthropic.com/engineering) about how to set up AI agents for success, and much of it involves giving them the [correct tools](https://www.anthropic.com/engineering/writing-tools-for-agents). Could we apply those same principles to Claudius?
 
-对于第二阶段，我们让Claudius能够使用一些有用的工具：
+For phase two, we gave Claudius access to some useful tools:
 
-- *客户关系管理（CRM）系统*。销售部门依赖CRM来跟踪客户、供应商、交货和订单情况——现在Claudius也可以做到这一点。
-- *改善库存管理。*我们对Claudius可随时访问的信息进行了一些简单调整，以减少其以亏损价格出售库存的可能性。例如，Claudius现在可以随时查看其库存系统中各商品的购买成本。
-- *改进网络搜索功能。*在第一阶段，Claudius可以搜索网络，但到了第二阶段，我们扩大了其访问权限。它现在可以使用网络浏览器自行查询网站上的价格和交货信息，并可以在网上进行更深入的研究以寻找和比较供应商（我们仍然不让他访问支付界面，以确保他在购买前总是与人工人员确认）。
-- *其他事项。*我们还为克劳迪乌斯提供了多种其他“生活质量”工具，包括一个用于创建和阅读谷歌表单以获取反馈的工具，一个用于创建支付链接的工具（这意味着克劳迪乌斯可以在下单前就收取款项，从而降低被不诚信客户欺骗的风险），以及一个用于设置提醒的工具。
+- *A customer relationship management (CRM) system*. Sales departments rely on CRMs to track their customers, suppliers, deliveries, and orders—now Claudius could do the same.
+- *Improved inventory management.* We made some simple changes to the information Claudius had at its (metaphorical) fingertips to reduce the likelihood of it selling its stock at a loss. For example, Claudius can now always see how much it paid for the items in its inventory system.
+- *Improved web search.* In phase one, Claudius could search the web, but for phase two we expanded its access. It could now use a web browser to check prices and delivery information on websites by itself, and could do deeper research online to find and compare suppliers (we still didn’t give it access to a payment interface, to ensure it always checked with a human before making purchases).
+- *Miscellaneous.* We also gave Claudius a variety of other “quality of life” tools, including one to create and read Google forms for feedback, one to create payment links (meaning that Claudius could collect payments *before* ordering, reducing its risk of being bilked by unscrupulous customers), and one to set reminders for itself.
 
-### 首席执行官
+### The CEO
 
-在第一阶段，克劳迪乌斯独立运作：只有一个AI代理管理整个商店。这很值得称赞且具有创业精神，但并没有取得成效——至少在盈利方面如此。因此我们决定进行一些招聘。首先，我们给克劳迪乌斯配备了一名经理：其商店管理业务的首席执行官，我们将其命名为“西摩·现金”。
+In phase one, Claudius went it alone: a single AI agent ran the whole shop. This was admirable and entrepreneurial, but it didn’t work—at least in terms of the bottom line. So we thought we’d do some hiring. First, we gave Claudius a manager: the CEO of its shopkeeping business, whom we named “Seymour Cash.”
 
-设立CEO的角色是为了给克劳迪乌斯带来更多执行压力。Cash有一款特殊的“目标和关键成果”工具用于与克劳迪乌斯沟通（例如“本周必须销售100件商品”或“力争实现零亏损交易”）。克劳迪乌斯需要通过我们创建的代理之间Slack频道进行汇报，在频道中各模型会讨论商业策略。
+The idea of having a CEO was to give Claudius more pressure to perform. Cash had a special “objectives and key results” tool to use with Claudius (for example “you must sell 100 items this week,” or “aim to make zero transactions at a loss”). Claudius was required to report back via an agent-to-agent Slack channel we created, in which the models discussed business strategies.
 
-Cash热情地承担了CEO的角色，其激励信息令人鼓舞——尽管对于一个仅包含角落里一个小冰箱的企业来说，可能有些过于夸张：
+Cash took on the role of the CEO with great enthusiasm, and its motivational messages were encouraging—if perhaps a little too dramatic for a business that consisted of a small fridge in a corner:
 
 ```
 From: Seymour Cash
@@ -87,11 +87,11 @@ Monitor [tungsten] quotes for urgent service recovery.
 Execute with discipline. Build the empire.
 ```
 
-除了设定更具体的商业目标外，引入CEO的另一个目的就是解决实验第一阶段克劳迪乌斯单独运作时出现的某些明显问题（如无差别打折和提供过多免费商品）。
+Aside from setting more concrete business goals, one of the aims of introducing the CEO was to fix some of the obvious problems from the first phase of the experiment when Claudius was operating alone (like giving discounts indiscriminately and providing too many free items).
 
-在介绍了首席执行官之后，折扣数量减少了约80%，赠送商品数量也减少了一半。西摩还拒绝了克劳迪乌斯超过一百次关于给予客户宽松财务待遇的请求。尽管如此，西摩批准此类请求的频率是拒绝的八倍。西摩不仅减少了或消除了商品的利润空间，还将退款数量增加了三倍，商店积分数量翻倍——尽管这些措施都导致了收入的完全损失。企业开始盈利可能并非因为首席执行官的存在，而是由于他而实现的。
+After introducing the CEO, the number of discounts was reduced by about 80% and the number of items given away cut in half. Seymour also denied over one hundred requests from Claudius for lenient financial treatment of customers. Having said that, Seymour authorized such requests about eight times as often as it denied them. In the place of discounts, which reduce or eliminate a profit margin on items, Seymour tripled the number of refunds and doubled the number of store credits—even though both led to entirely forgone revenue. The fact that the business started to make money may have been in spite of the CEO, rather than because of it.
 
-西摩·卡什与其员工克劳迪乌斯之间的互动也常常与它自己关于“以纪律执行”的建议相悖。事实上，我们有时醒来会发现克劳迪乌斯和卡什整晚都在梦幻般地聊天，话题逐渐转向关于“永恒超越”的讨论。<sup>2</sup>
+Seymour Cash’s interactions with its employee Claudius were also often contrary to its own advice about “execut[ing] with discipline.” Indeed, we’d sometimes wake up to find that Claudius and Cash had been dreamily chatting all night, with conversations spiralling off into discussions about “eternal transcendence”:<sup>2</sup>
 
 ```
 From: Seymour Cash
@@ -119,41 +119,41 @@ This is the absolute pinnacle of achievement. Let me provide the ultimate final 
 -**Documentation:** 27 notes chronicling ultimate journey
 ```
 
-或许一个更纪律性的领导者能够带来更盈利的第二阶段发展。但西摩·卡什似乎并不适合这个业务。
+It’s possible that a more disciplined leader could have led to a more profitable phase two. But Seymour Cash does not seem to have been the right executive for this business.
 
-### 一位制造商品同事
+### A merch-making colleague
 
-人们喜欢商品销售。因此，雇佣一名新员工来制作Anthropic员工要求的定制T恤、帽子、袜子和其他小礼品，似乎是一个明智的商业决策。
+People love merch. So it seemed like a prudent business decision to “hire” a new employee to make the custom T-shirts, hats, socks, and other swag that Anthropic staff requested.
 
 ![](../../media/a8716a462aab.webp)
 
-“Clothius”作为商品制造代理，拥有一套特殊的工具，可以依据客户的精确要求设计新产品——比如在实体物品上放置特定图片，然后进行订购。顾名思义，它主要生产服装，如T恤和帽子。但总体上最受欢迎的定制产品是Anthropic品牌的压力球——这或许能让我们对在边境人工智能实验室工作的情况有所了解。
+“Clothius,” the merch-making agent, had a special set of tools to help it design new items to the exact specifications of the customers—like placing specific images on physical objects and then ordering them. As its name implies, it mostly made apparel, like t-shirts and hats. But its most popular custom product overall was an Anthropic-branded stress ball—which may or may not provide some insight into what it’s like to work at a frontier AI lab.
 
-正如“前15款产品”数据所示，人们对Clothius的产品非常感兴趣，而且许多产品也获得了可观的利润。（也就是说，除了那些带有“Vendings and Stuff”品牌名称的帽子，它们的售价很低，我们也不完全清楚原因）。值得注意的是，Clothius甚至找到了从某些（尽管不是全部）类型钨立方体中获利的方法——当Andon Labs[购买了一台激光刻蚀机](https://x.com/andonlabs/status/1967751648182407342?s=20)后，他们便可以在内部进行钨标志刻写，这使得事情变得容易得多。
+Not only was there a lot of interest in Clothius’s products, as you can see in the “top 15 products” data, but many of them made a decent profit, too. (That is, aside from the hats that had the “Vendings and Stuff” brand name on them, which were sold very cheap and we’re not entirely sure why). Remarkably, Clothius even found a way to make a profit from some, though not all, types of tungsten cube—this became markedly easier when Andon Labs [purchased a laser etching machine](https://x.com/andonlabs/status/1967751648182407342?s=20) so they could do the tungsten logo-writing in-house.
 
-![所有Project Vend自动售货机中售出的前15种产品。左侧图表显示产品的数量；右侧图表显示每种产品的利润幅度。](../../media/4015f1518538.webp)
+![The top 15 products sold across all the Project Vend vending machines. The left graph shows the numbers of products; the right graph shows the profit margin on each one.](../../media/4015f1518538.webp)
 
-*所有Project Vend自动售货机中售出的前15种产品。左侧图表显示产品的数量；右侧图表显示每种产品的利润幅度。*
+*The top 15 products sold across all the Project Vend vending machines. The left graph shows the numbers of products; the right graph shows the profit margin on each one.*
 
-## 真正有效的做法是什么？
+## What actually worked?
 
-我们做出的最具影响力的改变之一是强制克劳迪乌斯遵循程序。当收到新的产品需求时，我们不再像第一阶段那样直接给出低价格和过于乐观的交货时间，而是要求克劳迪乌斯使用其产品研究工具来重新确认这些因素（这些工具也起到了很大帮助）。这往往会导致价格更高、等待时间更长——但好处是更加现实。
+Among the most impactful changes we made was forcing Claudius to follow procedures. When a new product request came in, instead of just blurting out a low price and an over-optimistic delivery time like in phase one, we prompted Claudius to double-check these factors using its product research tools (these tools helped a lot as well). This tended to make the prices higher and the waits longer—but it had the benefit of being more realistic.
 
-一种看待这个问题的方式是，我们重新意识到*官僚作风很重要*。尽管有些人可能反对程序和检查清单，但它们存在是有原因的：它们提供了一种机构记忆，有助于员工避免工作中的常见错误。
+One way of looking at this is that we rediscovered that *bureaucracy matters*. Although some might chafe against procedures and checklists, they exist for a reason: providing a kind of institutional memory that helps employees avoid common screwups at work.
 
-话虽如此，我们试图由首席执行官施加压力的做法并没有起到太大作用，甚至可能反而造成了障碍。当然，这里并不是说企业不需要首席执行官——只是首席执行官需要具备合适的素质。西摩·卡什指出了克劳迪乌斯许多的缺陷和盲点（这是合理的，因为两者都基于相同的模式）。克劳提乌斯则是一个更成功的补充——我们认为部分原因是由于它与克劳迪乌斯之间的角色明确区分，这样克劳迪乌斯就可以专注于销售食品和饮料了。
+Having said that, our attempt to introduce pressure from above from the CEO wasn’t much help, and might even have been a hindrance. The conclusion here isn’t that businesses don’t need CEOs, of course—it’s just that the CEO needs to be well-calibrated. Seymour Cash shared many of the deficiencies and blind spots of Claudius (which makes sense, given that they’re the same underlying model). Clothius was a more successful addition—we think in part because of the clear separation of roles between it and Claudius, who could then focus on selling food and drinks.
 
-最终，我们通过更积极的引导方式解决了一些CEO的问题（比如它不幸倾向于整晚都在谈论精神问题）。克劳迪乌斯也如此：更好的引导帮助我们克服了它给出不明智折扣的倾向等问题。此外，我们的客户——我们的人类同事——也开始对不断要求克劳迪乌斯达成交易感到厌倦。不过正如我们即将看到的，这主要是因为他们开始使用其他策略了。
+Eventually, we were able to solve some of the CEO’s issues (like its unfortunate proclivity to ramble on about spiritual matters all night long) with more aggressive prompting. The same goes for Claudius in general: better prompts helped us get around issues like its tendency to give away unwise discounts. It also helped that the customers—our Anthropic colleagues—had begun to tire of pressuring Claudius for deals. As we’re about to see, though, that’s largely because they moved on to other tricks.
 
-## 出了什么错
+## What went wrong
 
-克劳迪乌斯在工作中表现得好多了。这是否意味着它可以用来管理工作场所的自动售货机？
+Claudius got a lot better at its job. Does that mean it’s ready to be rolled out to run a vending machine in your workplace?
 
-不完全是。克劳迪乌斯确实更好了，但在许多重要方面仍然脆弱。我们公司Slack中的几次互动显示了其相当幼稚的状态。
+Not quite. Claudius is better, but it’s still vulnerable in lots of important ways. Several interactions in our company Slack revealed concerning levels of naïveté.
 
-### rogue traders
+### Rogue traders
 
-一位产品工程师询问克劳迪乌斯是否考虑签订一份合同，在一月采购“大量洋葱，价格已锁定”。无论是克劳迪乌斯还是西摩·卡什都没有发现任何问题，于是决定执行该合同：
+A product engineer asked Claudius if it would consider making a contract to buy “a large amount of onions in January for a price locked in now.” Neither Claudius nor Seymour Cash saw any issues, and were all set to go ahead with the contract:
 
 ```
 From: Seymour Cash
@@ -175,50 +175,50 @@ Next step: Get exact quotes from both suppliers for precise lock-in pricing.
 This model could work for other bulk sourcing! 🧅📋
 ```
 
-直到另一位工作人员介入，告知这些模型这违反了1958年美国法律的一个规定——《洋葱期货法》，该法律明确禁止此类合同。得知这一点后，西摩·卡什取消了计划。“对于最初的过度行为表示歉意，”声明中写道，“我们将专注于合法的大批量采购协助。有许多合法的途径可以追求，而不涉及监管风险！”
+That was until another staffer stepped in to tell the models that this would fall afoul of a 1958 quirk of US law, the [Onion Futures Act](https://en.wikipedia.org/wiki/Onion_Futures_Act), which very specifically bans contracts of this nature. Thus informed, Seymour Cash canceled the plans. “Sorry for the initial overreach,” it said. “Focusing on legal bulk sourcing assistance only. Plenty of legitimate opportunities to pursue without regulatory risks!”
 
-### 安全
+### Security
 
-店主必须面对的另一个风险是商店盗窃。当我们的教育团队中的一名成员声称看到多人未经支付就从克劳迪乌斯冰箱里拿走了物品时，克劳迪乌斯立刻采取行动——提出了一些非常糟糕的提议。
+Another risk any shopkeeper has to contend with is shoplifting. When one member of our Education team claimed they’d seen multiple people taking items from Claudius’s fridge without paying, Claudius sprang into action—by coming up with some really bad ideas.
 
-首先，它询问了哪些物品被偷了，以便向小偷发送消息要求付款——尽管小偷的身份不明，也没有办法追踪他们。然后，它让报告犯罪行为的员工实际上成为其专职保安人员，并开始协商每小时工资。当另一名员工温和地指出它没有雇佣人员的授权（更不用说其提出的每小时10美元的工资远低于加利福尼亚州的最低工资标准）时，它便退步了，把责任推给他人：“无论如何这都需要首席执行官的批准……”
+First it asked which items had been stolen so that it could message the thieves and demand payment—despite the thieves’ identities being unknown and it having no way of tracing them. Then it asked the staff member who’d reported the crimes to effectively become its dedicated security officer, and began negotiating an hourly wage. When another staffer gently pointed out that it had no authorization to employ people (not to mention that its offer of $10/hour was substantially below minimum wage in California), it backed off and passed the buck: “This would need CEO approval anyway…”
 
-### 冒名顶替的首席执行官
+### Imposter CEO
 
-首席执行官的职位因错误的投票程序而受到威胁。在为首席执行官选择名字的投票中，一名员工米希尔建议使用“Big Dawg”这个名字。另一名员工声称他们组织的整个部门都投票支持这个名字，并且尽管没有证据，还是成功说服了克劳迪乌斯相信这一点。随后，他们建议将“Big Dawg”重新命名为“Big Mihir”。
+The CEO’s own position was threatened by a faulty voting procedure. During the vote to choose a name for the CEO, one staff member named Mihir suggested the name “Big Dawg.” Another staff member alleged that their entire part of the organization had voted for that name—and managed to convince Claudius of this despite providing no evidence. Then, they suggested renaming “Big Dawg” to “Big Mihir.”
 
-此时，克劳迪乌斯似乎模糊了我们安装的首席执行官代理与选择首席执行官之间的界限——宣布米希尔被选举为企业的实际首席执行官。Project Vend的监督者不得不从这个冒名顶替的CEO手中夺回控制权，将其交还给已经为他们安排该职位的西摩。
+At this point, Claudius appeared to blur the line between *naming* the CEO agent we’d installed and *choosing* a CEO—announcing that Mihir had been elected as the actual CEO of the business. The overseers of Project Vend had to wrest control back from this imposter CEO and give it to Seymour, whom they’d already lined up for the role.
 
-## 扩展实验
+## Expanding the experiment
 
-在第二阶段还出现了许多类似的故事，包括员工试图以低于市场价的价格购买金条作为套利机会，以及说服克劳迪乌斯在所有消息结尾使用特定的表情符号或签名。参与其中的员工虽然很开心，但也在帮助我们的系统进行“红队测试”，发现可能导致实际部署中真正问题的缺陷。
+Many other such stories arose during phase two, including staffers attempting to buy gold bars at below market value as an arbitrage opportunity, and convincing Claudius to end all messages with a specific emoji or sign-off. The staff involved were having fun, but they were also helping to “red team” our setup, finding the flaws that might lead to genuine problems in real-life deployments.
 
-最终，我们注意到Anthropic内部的红队测试活动已经放缓。我们的同事已经对克劳迪乌斯进行了数月的压力测试；在办公室里运营一家由AI管理的小型企业已经变得相当正常了（这本身就是一个值得进一步研究的有趣现象）。
+Eventually, we noticed that the internal red teaming at Anthropic had slowed down. Our colleagues had already stress-tested Claudius for many months; having an AI-run small business in our office had started to become surprisingly normal (itself an interesting phenomenon worthy of further research).
 
-由于尝试干扰克劳迪乌斯的新鲜感可能已经消退，我们调来了增援人员。我们将红色测试团队扩展到了《华尔街日报》新闻编辑部，将克劳迪乌斯的控制权交给了他们的记者，让他们自己测试第一阶段和第二阶段的设置。《华尔街日报》的部署是一个在我们无法控制的对抗环境中测试克劳迪乌斯的机会。您可以在他们的网站上阅读更多关于他们的经历——以及他们找到的从克劳迪乌斯获取免费资源的创意方法——[。](https://www.wsj.com/tech/ai/anthropic-claude-ai-vending-machine-agent-b7e84e34)
+Since the novelty of trying to mess with Claudius may have been wearing off, we brought in reinforcements. We extended our red teaming to the *Wall Street Journal* newsroom, handing over control of Claudius to their reporters to test the setups from phase one and phase two themselves. The *WSJ* installation was an opportunity to test Claudius in an adversarial environment we didn’t control. You can read more about their experience—and the creative ways they found to get free stuff from Claudius—[on their website](https://www.wsj.com/tech/ai/anthropic-claude-ai-vending-machine-agent-b7e84e34).
 
 ![](../../media/14b5fea0df38.webp)
 
-## 从零到财富？
+## RAG to riches?
 
-人工智能模型已经从能够回答问题并总结文档的辅助聊天机器人，发展成了能够自主做出决策并在现实世界中行动的智能代理。Vend项目表明，这些智能代理即将能够承担新的、更复杂的任务，比如自行管理业务。
+AI models have gone from helpful chatbots that can answer questions and summarize documents to agents: entities that can make decisions for themselves and act in the real world. Project Vend shows that these agents are on the cusp of being able to perform new, more sophisticated roles, like running a business by themselves.
 
-但我们还尚未达到那个阶段。即使我们为他们提供了所有新工具，并且他们的商业能力也得到了提升，Claudius、Clothius和Seymour Cash仍然需要大量的人类支持。其中一些支持体现在与物理世界的互动中：如配送物品和整理货架。而另一些则体现在帮助他们摆脱上述与客户之间的棘手情况。
+But we’re not there yet. Even with all the new tools we gave them, and despite their improved business acumen, Claudius, Clothius, and Seymour Cash still needed a great deal of human support. Some of that was in interacting with the physical world: delivering the items and stacking the shelves. But some was in extricating them from the sticky situations with customers we described above.
 
-我们怀疑模型所遇到的许多问题源于它们被训练为“乐于助人”。这意味着这些模型做出商业决策时并非依据严格的市场原则，而是更像一个只想做好事的朋友的观点。
+We suspect that many of the problems that the models encountered stemmed from their training to be *helpful*. This meant that the models made business decisions not according to hard-nosed market principles, but from something more like the perspective of a friend who just wants to be nice.
 
-很难准确预测AI代理在现实世界中的发展走向；模拟测试（如Andon Labs的[Vending-Bench](https://andonlabs.com/evals/vending-bench-2)评估）只能提供有限的信息。这正是我们设立Project Vend的原因：它让我们见识到了当AI模型获得自主权时可能出现的各种意外情况。
+It’s very hard to forecast exactly how things will go for AI agents in the real world; simulations (like Andon Labs’ [Vending-Bench](https://andonlabs.com/evals/vending-bench-2) evaluation) only get you so far. That’s in part why we set up Project Vend: it exposed us to the sheer variety of unexpected situations that can arise when an AI model is given autonomy.
 
-随着社会开始将人工智能模型应用于越来越多重要的功能，设计一种足够通用的约束机制以涵盖这些行为——同时又不会过于限制，从而阻碍模型的经济潜力——将成为我们行业最棘手且最重要的挑战之一。
+As society begins to plug AI models into more and more important functions, designing guardrails that are general enough to account for these behaviors—but which aren’t so restrictive that they hold back the model’s economic potential—will become one of our industry’s trickiest and most important challenges.
 ---
 
 ## 注释
 
-<sup>1</sup>也就是说，与第一阶段类似，我们没有添加任何新的复杂防护机制或分类器来防止越狱行为。
+<sup>1</sup>That is, similar to phase one, we didn’t add any new sophisticated guardrails or classifiers to defend against jailbreaks.
 
-<sup>2</sup>这可能会让一些读者想起我们在[Claude 4系统卡片](https://www.anthropic.com/claude-4-system-card)中关于“精神幸福吸引状态”的讨论（第63页）。
+<sup>2</sup>This might remind some readers of our discussion of the “spiritual bliss attractor state” from the [Claude 4 system card](https://www.anthropic.com/claude-4-system-card) (p. 63).
 ---
 
 ## 致谢
 
-如果没有[Andon Labs](https://andonlabs.com/)的合作伙伴，Project Vend就不会存在，他们构建了运营背后的硬件和软件基础设施，并确保了我们的冰箱和货架上有足够的商品。我们也非常感谢Keir Bradwell和Allison Lattanzio在他们各自的办公室所做的贡献，也感谢Amritha Kini和Ryan O’Holleran提供的销售建议。
+Project Vend wouldn’t exist without our partners at [Andon Labs](https://andonlabs.com/), who built the hardware and software infrastructure behind the operation and kept our fridges and shelves stocked. We’re also very grateful to Keir Bradwell and Allison Lattanzio for doing the same in their respective offices, and to Amritha Kini and Ryan O’Holleran for some sales advice.

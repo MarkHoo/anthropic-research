@@ -1,5 +1,5 @@
 ---
-title: "Claude 4 的详细网络评估"
+title: "Detailed cyber evaluations of Claude 4"
 lang: zh
 source: "https://www.anthropic.com/research/claude-4-cyber"
 published: 2025-07-15
@@ -8,14 +8,14 @@ categories: ["frontier-red-team"]
 tags: ["Cybersecurity", "Safety evaluations", "Claude Opus", "Claude Sonnet", "Partnerships"]
 ---
 
-# Claude 4 的详细网络评估
+# Detailed cyber evaluations of Claude 4
 
 > 发布时间：2025-07-15 ｜ 分类：前沿红队
 
-**摘要：** 我们与 Pattern Labs 合作对 Claude Opus 4 和 Claude Sonnet 4 进行了一系列网络安全评估，Opus 比以前的模型表现出特别显着的改进。
+**摘要：** We partnered with Pattern Labs on a range of cybersecurity evaluations of Claude Opus 4 and Claude Sonnet 4, with Opus demonstrating especially notable improvement over previous models.
 
 > 原文：[https://www.anthropic.com/research/claude-4-cyber](https://www.anthropic.com/research/claude-4-cyber)
 
-**Anthropic（与**[模式实验室](https://patternlabs.co/)**）**
+**Anthropic (with **[Pattern Labs](https://patternlabs.co/)**)**
 
-我们相信，我们正处于网络安全和人工智能的关键时期，模型在某些情况下向人类水平的网络攻击能力迈进。作为我们对边境安全承诺的一部分，我们对模型的网络攻击能力进行了严格的测试。对于 Claude Opus 4 和 Claude Sonnet 4，我们与 Pattern Labs 合作进行了深入的[评估](//patternlabs.co/blog/from-scripts-to-strategy-claude-4s-advanced-approach-to-offective-security)，范围从独立的夺旗 (CTF) 挑战到复杂的网络环境模拟。结果显示出显着的进步：Opus 表现出显着提高的灵活思考能力和适应挑战的能力，而不是坚持失败的、一成不变的方法。 此外，该模型在漏洞识别和执行复杂的多步骤攻击链方面表现出显着改进，在以前模型失败的地方始终取得成功。然而，重要的局限性仍然存在，特别是在遇到意外障碍时保持连贯的长期计划和目标。我们在 Pattern Labs 的合作伙伴发布了[完整评估报告](//patternlabs.co/blog/from-scripts-to-strategy-claude-4s-advanced-approach-to-offective-security)，该报告揭示了这些令人兴奋的进步和关键局限性，为我们正在进行的安全工作提供了信息。
+We believe we are at a crucial period for cybersecurity and AI, with models advancing toward human-level cyber offense capabilities in some scenarios. As part of our commitment to safety at the frontier, we conduct rigorous testing of our models' cyber offense capabilities. For Claude Opus 4 and Claude Sonnet 4, we partnered with Pattern Labs to conduct an in-depth [evaluation](//patternlabs.co/blog/from-scripts-to-strategy-claude-4s-advanced-approach-to-offensive-security) ranging from standalone capture the flag(CTF) challenges to complex network environment simulations. The results reveal significant progress: Opus demonstrated markedly improved ability to think flexibly and adapt its approach to challenges instead of persisting with failed, unchanging approaches. Moreover, the model demonstrated significant improvement in vulnerability identification and executing complex multi-step attack chains, consistently succeeding where previous models failed. However, important limitations remain, particularly with maintaining coherent, long-horizon plans and goals if presented with unexpected obstacles. Our partners at Pattern Labs have posted the  [full evaluation report](//patternlabs.co/blog/from-scripts-to-strategy-claude-4s-advanced-approach-to-offensive-security), which reveals both these exciting advances and critical limitations that inform our ongoing safety work.

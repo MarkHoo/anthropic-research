@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>为客服人员编写高效工具——与客服人员共同开发 | Anthropic 研究中文</title>
-<meta name="description" content="在本文中，我们介绍了用于提升各类自主智能系统性能的最有效技术。">
+<title>Writing effective tools for agents — with agents | Anthropic 研究中文</title>
+<meta name="description" content="In this post, we describe our most effective techniques for improving performance in a variety of agentic AI systems.">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" hreflang="zh-CN" href="writing-tools-for-agents.html">
 <link rel="alternate" hreflang="en" href="../en/engineering/writing-tools-for-agents.html">
@@ -20,143 +20,143 @@
   </nav>
 </header>
 <main class="container">
-<article class="post"><div class="meta"><span class="pill">工程</span><span>2025-09-11</span></div><h1>为客服人员编写高效工具——与客服人员共同开发</h1>
+<article class="post"><div class="meta"><span class="pill">工程</span><span>2025-09-11</span></div><h1>Writing effective tools for agents — with agents</h1>
 <blockquote>
 <p>发布时间：2025-09-11 ｜ 分类：工程</p>
 </blockquote>
-<p><strong>摘要：</strong> 在本文中，我们介绍了用于提升各类自主智能系统性能的最有效技术。</p>
+<p><strong>摘要：</strong> In this post, we describe our most effective techniques for improving performance in a variety of agentic AI systems.</p>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/writing-tools-for-agents">https://www.anthropic.com/research/writing-tools-for-agents</a></p>
 </blockquote>
-<p><a href=“https://modelcontextprotocol.io/docs/getting-started/intro”>Model Context Protocol(MCP)</a>可以为 LLM 智能体提供潜在的数百种工具来解决现实世界中的任务。但是，我们如何使这些工具最大限度地发挥作用呢？</p>
-<p>在这篇文章中，我们描述了我们提高各种代理人工智能系统性能的最有效技术<sup>1</sup>。</p>
-<p>我们首先介绍如何：</p>
+<p>The <a href="https://modelcontextprotocol.io/docs/getting-started/intro">Model Context Protocol (MCP)</a> can empower LLM agents with potentially hundreds of tools to solve real-world tasks. But how do we make those tools maximally effective?</p>
+<p>In this post, we describe our most effective techniques for improving performance in a variety of agentic AI systems<sup>1</sup>.</p>
+<p>We begin by covering how you can:</p>
 <ul>
-<li>构建并测试工具原型</li>
-<li>使用代理对工具进行全面的评估</li>
-<li>与像 Claude Code 这样的代理合作，以自动提升工具的性能</li>
+<li>Build and test prototypes of your tools</li>
+<li>Create and run comprehensive evaluations of your tools with agents</li>
+<li>Collaborate with agents like Claude Code to automatically increase the performance of your tools</li>
 </ul>
-<p>我们最后提出了在编写高质量工具过程中所确定的关键原则：</p>
+<p>We conclude with key principles for writing high-quality tools we’ve identified along the way:</p>
 <ul>
-<li>选择合适的工具来实施（以及不实施）</li>
-<li>命名空间工具用于在功能中定义明确的边界</li>
-<li>将有意义的语境从工具返回到代理</li>
-<li>优化工具响应以提高代币效率</li>
-<li>提示工程工具描述与规格说明</li>
+<li>Choosing the right tools to implement (and not to implement)</li>
+<li>Namespacing tools to define clear boundaries in functionality</li>
+<li>Returning meaningful context from tools back to agents</li>
+<li>Optimizing tool responses for token efficiency</li>
+<li>Prompt-engineering tool descriptions and specs</li>
 </ul>
-<p><img src="../media/8837d8c76a85.webp" alt="进行评估可以让你系统地衡量工具的性能。你可以利用Claude Code根据此评估自动优化你的工具。" /></p>
-<p><em>进行评估可以让你系统地衡量工具的性能。你可以利用Claude Code根据此评估自动优化你的工具。</em></p>
+<p><img src="../media/8837d8c76a85.webp" alt="Building an evaluation allows you to systematically measure the performance of your tools. You can use Claude Code to automatically optimize your tools against this evaluation." /></p>
+<p><em>Building an evaluation allows you to systematically measure the performance of your tools. You can use Claude Code to automatically optimize your tools against this evaluation.</em></p>
 <h2>What is a tool?</h2>
-<p>在计算机领域，确定性系统在相同的输入下总是产生相同的输出，而非确定性系统——如智能代理——即使在相同的初始条件下也能产生不同的响应。</p>
-<p>传统上编写软件时，我们是在建立确定性系统之间的契约。例如，像<code>getWeather(“NYC”)</code>这样的函数调用每次调用都会以完全相同的方式获取纽约的天气信息。</p>
-<p>工具是一种新型软件，它体现了确定性系统与非确定性智能体之间的契约关系。当用户询问“我今天该带伞吗？”时，智能体可能会调用天气工具、基于常识作答，甚至会先询问用户所在位置以获取更准确的信息。偶尔，智能体会出现幻觉，或者根本无法理解如何使用某个工具。</p>
-<p>这意味着在为代理编写软件时，我们需要从根本上重新思考我们的方法：与其像为其他开发人员或系统编写函数和 API 那样编写工具和<a href="https://modelcontextprotocol.io/">MCP 服务器</a>，我们需要为代理设计它们。</p>
-<p>我们的目标是扩大智能体在解决各类任务时能够发挥作用的范围，使其能够借助工具采取多种有效策略。幸运的是，根据我们的经验，对客服人员来说最“符合人体工学”的工具，往往也出人意料地易于人类掌握。</p>
-<h2>如何编写工具</h2>
-<p>在本节中，我们描述了如何与代理合作编写和改进你提供给他们的工具。首先，建立你的工具的快速原型并在本地测试它们。接下来，进行全面评估以衡量随后的变化。与代理合作，你可以重复评估和改进你的工具的过程，直到你的代理在现实世界的任务中取得强劲的表现。</p>
-<h3>构建原型</h3>
-<p>要预测哪些工具对智能体来说符合人体工程学，哪些不会，很难在不亲自尝试的情况下做到。首先创建一个快速的工具原型。如果你使用<a href="https://www.anthropic.com/claude-code">Claude Code</a>来编写工具（可能一次完成），那么提供Claude关于所有软件库、API或SDK的文档（包括可能的<a href="https://modelcontextprotocol.io/docs/sdk">MCP SDK</a>）会很有帮助。适合大语言模型使用的文档通常可以在官方文档网站的平面<code>llms.txt</code>文件中找到（这里是我们的<a href="https://docs.anthropic.com/llms.txt">API</a>）。</p>
-<p>将你的工具包裹在<a href="https://modelcontextprotocol.io/docs/develop/connect-local-servers">本地 MCP 服务器</a>或<a href="https://www.anthropic.com/engineering/desktop-extensions">桌面扩展</a>（DXT）中，即可在 Claude Code 或 Claude 桌面应用中连接和测试你的工具。</p>
-<p>要将本地 MCP 服务器连接到 Claude Code，请运行<code>claude mcp add &lt;name&gt; &lt;command&gt; [args...]</code>。</p>
-<p>要将本地 MCP 服务器或 DXT 连接到 Claude Desktop 应用，请分别导航到<code>Settings &gt; Developer</code>或<code>Settings &gt; Extensions</code>。</p>
-<p>工具也可以直接传递到<a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview">Anthropic API</a>调用程序化测试。</p>
-<p>请自己测试这些工具，以发现任何问题。收集用户反馈，从而了解预期工具能够实现的用例和提示。</p>
+<p>In computing, deterministic systems produce the same output every time given identical inputs, while <em>non-deterministic</em> systems—like agents—can generate varied responses even with the same starting conditions.</p>
+<p>When we traditionally write software, we’re establishing a contract between deterministic systems. For instance, a function call like <code>getWeather(“NYC”)</code> will always fetch the weather in New York City in the exact same manner every time it is called.</p>
+<p>Tools are a new kind of software which reflects a contract between deterministic systems and non-deterministic agents. When a user asks &quot;Should I bring an umbrella today?,” an agent might call the weather tool, answer from general knowledge, or even ask a clarifying question about location first. Occasionally, an agent might hallucinate or even fail to grasp how to use a tool.</p>
+<p>This means fundamentally rethinking our approach when writing software for agents: instead of writing tools and <a href="https://modelcontextprotocol.io/">MCP servers</a> the way we’d write functions and APIs for other developers or systems, we need to design them for agents.</p>
+<p>Our goal is to increase the surface area over which agents can be effective in solving a wide range of tasks by using tools to pursue a variety of successful strategies. Fortunately, in our experience, the tools that are most “ergonomic” for agents also end up being surprisingly intuitive to grasp as humans.</p>
+<h2>How to write tools</h2>
+<p>In this section, we describe how you can collaborate with agents both to write and to improve the tools you give them. Start by standing up a quick prototype of your tools and testing them locally. Next, run a comprehensive evaluation to measure subsequent changes. Working alongside agents, you can repeat the process of evaluating and improving your tools until your agents achieve strong performance on real-world tasks.</p>
+<h3>Building a prototype</h3>
+<p>It can be difficult to anticipate which tools agents will find ergonomic and which tools they won’t without getting hands-on yourself. Start by standing up a quick prototype of your tools. If you’re using <a href="https://www.anthropic.com/claude-code">Claude Code</a> to write your tools (potentially in one-shot), it helps to give Claude documentation for any software libraries, APIs, or SDKs (including potentially the <a href="https://modelcontextprotocol.io/docs/sdk">MCP SDK</a>) your tools will rely on. LLM-friendly documentation can commonly be found in flat <code>llms.txt</code> files on official documentation sites (here’s our <a href="https://docs.anthropic.com/llms.txt">API’s</a>).</p>
+<p>Wrapping your tools in a <a href="https://modelcontextprotocol.io/docs/develop/connect-local-servers">local MCP server</a> or <a href="https://www.anthropic.com/engineering/desktop-extensions">Desktop extension</a> (DXT) will allow you to connect and test your tools in Claude Code or the Claude Desktop app.</p>
+<p>To connect your local MCP server to Claude Code, run <code>claude mcp add &lt;name&gt; &lt;command&gt; [args...]</code>.</p>
+<p>To connect your local MCP server or DXT to the Claude Desktop app, navigate to <code>Settings &gt; Developer</code> or <code>Settings &gt; Extensions</code>, respectively.</p>
+<p>Tools can also be passed directly into <a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview">Anthropic API</a> calls for programmatic testing.</p>
+<p>Test the tools yourself to identify any rough edges. Collect feedback from your users to build an intuition around the use-cases and prompts you expect your tools to enable.</p>
 <h3>Running an evaluation</h3>
-<p>接下来，你需要通过运行评估来衡量 Claude 使用工具的情况。首先，生成大量评估任务，这些任务基于现实世界的应用。我们建议与代理合作，以帮助分析你的结果并决定如何改进你的工具。请参阅我们的<a href=“https://platform.claude.com/cookbook/tool-evaluation-tool-evaluation”>tool-evaluation Cookbook</a>中的端到端流程。</p>
-<p><img src="../media/0478bcf24260.webp" alt="我们内部Slack工具的延迟测试集性能表现" /></p>
-<p><em>我们内部Slack工具的延迟测试集性能表现</em></p>
-<h4>生成评估任务</h4>
-<p>使用你的早期原型，Claude Code 可以快速探索你的工具并创建数十个提示和响应对。提示应该受到现实世界使用的启发，并基于真实的数据源和服务 (例如，内部知识库和微服务)。我们建议你避免过于简单或表面的 “沙盒” 环境，这些环境不会以足够的复杂性对你的工具进行压力测试。强大的评估任务可能需要多个工具调用——可能是数十个。</p>
-<p>以下是一些强任务的例子：</p>
+<p>Next, you need to measure how well Claude uses your tools by running an evaluation. Start by generating lots of evaluation tasks, grounded in real world uses. We recommend collaborating with an agent to help analyze your results and determine how to improve your tools. See this process end-to-end in our <a href="https://platform.claude.com/cookbook/tool-evaluation-tool-evaluation">tool evaluation cookbook</a>.</p>
+<p><img src="../media/0478bcf24260.webp" alt="Held-out test set performance of our internal Slack tools" /></p>
+<p><em>Held-out test set performance of our internal Slack tools</em></p>
+<h4>Generating evaluation tasks</h4>
+<p>With your early prototype, Claude Code can quickly explore your tools and create dozens of prompt and response pairs. Prompts should be inspired by real-world uses and be based on realistic data sources and services (for example, internal knowledge bases and microservices). We recommend you avoid overly simplistic or superficial “sandbox” environments that don’t stress-test your tools with sufficient complexity. Strong evaluation tasks might require multiple tool calls—potentially dozens.</p>
+<p>Here are some examples of strong tasks:</p>
 <ul>
-<li>下周与Jane安排一次会议，讨论我们最新的Acme Corp项目。附上上次项目规划会议的笔记，并预订一个会议室。</li>
-<li>客户ID 9182报告称，他们因一次购买尝试被收取了三次费用。请查找所有相关的日志记录，并确定是否有其他客户也受到同样问题的影响。</li>
-<li>客户 Sarah Chen 刚刚提交了取消申请。准备一份保留报价。确定:(1) 他们离开的原因;(2) 哪种保留报价最具吸引力;(3) 在提出报价之前，我们应该了解的任何风险因素。</li>
+<li>Schedule a meeting with Jane next week to discuss our latest Acme Corp project. Attach the notes from our last project planning meeting and reserve a conference room.</li>
+<li>Customer ID 9182 reported that they were charged three times for a single purchase attempt. Find all relevant log entries and determine if any other customers were affected by the same issue.</li>
+<li>Customer Sarah Chen just submitted a cancellation request. Prepare a retention offer. Determine: (1) why they're leaving, (2) what retention offer would be most compelling, and (3) any risk factors we should be aware of before making an offer.</li>
 </ul>
-<p>以下是一些较为简单的任务：</p>
+<p>And here are some weaker tasks:</p>
 <ul>
-<li>下周安排与jane@acme.corp的会议。</li>
-<li>在支付日志中搜索<code>purchase_complete</code>和<code>customer_id=9182</code>的相关记录。</li>
-<li>找到客户ID 45892的取消请求。</li>
+<li>Schedule a meeting with jane@acme.corp next week.</li>
+<li>Search the payment logs for <code>purchase_complete</code> and <code>customer_id=9182</code>.</li>
+<li>Find the cancellation request by Customer ID 45892.</li>
 </ul>
-<p>每个评估提示都应有一个可验证的回应或结果。您的验证方式可以简单到仅进行真实值与样本回应之间的精确字符串比较，也可以高级到使用Claude来评判回应。避免过于严格的验证方式，因为格式、标点符号或有效的替代表达等无关差异可能导致正确回应被拒绝。</p>
-<p>对于每个提示 - 响应对，你还可以选择性地指定你希望智能体在解决任务时调用的工具，以衡量智能体在评估过程中是否成功掌握了每个工具的目的。然而，由于可能存在多种正确解决任务的有效途径，请尽量避免过度指定或过度拟合策略。</p>
-<h4>运行评估</h4>
-<p>我们建议使用直接的 LLM API 调用以编程方式运行评估。使用简单的代理循环 (<code>while</code>-loops，包含交替的 LLM API 和工具调用):每个评估任务一个循环。每个评估代理应该有一个任务提示符和您的工具。</p>
-<p>在评估智能体系统提示时，我们建议要求智能体不仅输出结构化回应块（用于验证），还要输出推理和反馈块。在工具调用与响应块之前要求智能体输出这些内容，可以通过触发思维链行为来提高大语言模型的实际智能水平。</p>
-<p>如果您使用 Claude 进行评估，可以开启<a href="https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking#interleaved-thinking">交错思维</a>功能，以获得类似的“现成”功能。这将帮助您探究代理为何调用或不调用某些工具，并突出显示工具描述和规格中的具体改进领域。</p>
-<p>除了顶级准确性外，我们建议收集其他指标，例如单个工具调用和任务的总运行时间、工具调用总数、总令牌消耗和工具错误。跟踪工具调用可以帮助揭示代理所追求的常见工作流程，并为工具整合提供一些机会。</p>
-<p><img src="../media/31fabe4b7adf.webp" alt="我们内部 Asana 工具的持续测试集性能" /></p>
-<p><em>我们内部 Asana 工具的持续测试集性能</em></p>
-<h4>分析结果</h4>
-<p>在发现问题和提供反馈方面，代理是你的有用合作伙伴，从矛盾的工具描述到低效的工具实现和令人困惑的工具架构，他们无所不包。然而，请记住，代理在反馈和响应中遗漏的内容往往比他们包含的内容更重要。LLM 并不总是表达他们的意思。</p>
-<p>观察你的评估代理在哪些方面遇到困难或感到困惑。仔细阅读你的评估代理的推理和反馈 (或称 CoT)，以识别粗略的边界。查看原始文本 (包括工具调用和工具响应)，以捕捉任何未在代理的 CoT 中明确描述的行为。仔细阅读字里行间;记住，你的评估代理不一定知道正确的答案和策略。</p>
-<p>分析您的工具调用指标。大量多余的工具调用可能表明需要调整分页或令牌限制参数；大量因无效参数导致的工具错误则表明工具可能需要更清晰的描述或更好的示例。在推出Claude的<a href="https://www.anthropic.com/news/web-search">网络搜索工具</a>时，我们发现Claude无必要在工具的<code>query</code>参数后添加<code>2025</code>，这导致了搜索结果的偏差和性能下降（我们通过改进工具描述将Claude引导到了正确的方向）。</p>
+<p>Each evaluation prompt should be paired with a verifiable response or outcome. Your verifier can be as simple as an exact string comparison between ground truth and sampled responses, or as advanced as enlisting Claude to judge the response. Avoid overly strict verifiers that reject correct responses due to spurious differences like formatting, punctuation, or valid alternative phrasings.</p>
+<p>For each prompt-response pair, you can optionally also specify the tools you expect an agent to call in solving the task, to measure whether or not agents are successful in grasping each tool’s purpose during evaluation. However, because there might be multiple valid paths to solving tasks correctly, try to avoid overspecifying or overfitting to strategies.</p>
+<h4>Running the evaluation</h4>
+<p>We recommend running your evaluation programmatically with direct LLM API calls. Use simple agentic loops (<code>while</code>-loops wrapping alternating LLM API and tool calls): one loop for each evaluation task. Each evaluation agent should be given a single task prompt and your tools.</p>
+<p>In your evaluation agents’ system prompts, we recommend instructing agents to output not just structured response blocks (for verification), but also reasoning and feedback blocks. Instructing agents to output these *before *tool call and response blocks may increase LLMs’ effective intelligence by triggering chain-of-thought (CoT) behaviors.</p>
+<p>If you’re running your evaluation with Claude, you can turn on <a href="https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking#interleaved-thinking">interleaved thinking</a> for similar functionality “off-the-shelf”. This will help you probe why agents do or don’t call certain tools and highlight specific areas of improvement in tool descriptions and specs.</p>
+<p>As well as top-level accuracy, we recommend collecting other metrics like the total runtime of individual tool calls and tasks, the total number of tool calls, the total token consumption, and tool errors. Tracking tool calls can help reveal common workflows that agents pursue and offer some opportunities for tools to consolidate.</p>
+<p><img src="../media/31fabe4b7adf.webp" alt="Held-out test set performance of our internal Asana tools" /></p>
+<p><em>Held-out test set performance of our internal Asana tools</em></p>
+<h4>Analyzing results</h4>
+<p>Agents are your helpful partners in spotting issues and providing feedback on everything from contradictory tool descriptions to inefficient tool implementations and confusing tool schemas. However, keep in mind that what agents omit in their feedback and responses can often be more important than what they include. LLMs don’t always <a href="https://www.anthropic.com/research/tracing-thoughts-language-model">say what they mean</a>.</p>
+<p>Observe where your agents get stumped or confused. Read through your evaluation agents’ reasoning and feedback (or CoT) to identify rough edges. Review the raw transcripts (including tool calls and tool responses) to catch any behavior not explicitly described in the agent’s CoT. Read between the lines; remember that your evaluation agents don’t necessarily know the correct answers and strategies.</p>
+<p>Analyze your tool calling metrics. Lots of redundant tool calls might suggest some rightsizing of pagination or token limit parameters is warranted; lots of tool errors for invalid parameters might suggest tools could use clearer descriptions or better examples. When we launched Claude’s <a href="https://www.anthropic.com/news/web-search">web search tool</a>, we identified that Claude was needlessly appending <code>2025</code> to the tool’s <code>query</code> parameter, biasing search results and degrading performance (we steered Claude in the right direction by improving the tool description).</p>
 <h3>Collaborating with agents</h3>
-<p>您甚至可以让代理分析您的结果并为您改进工具。只需将评估代理的文本拼接起来，然后粘贴到Claude Code中即可。Claude在分析文本和一次性重构众多工具方面非常擅长——例如，确保在进行新更改时工具实现和描述保持自洽。</p>
-<p>实际上，这篇文章中的大多数建议都是通过反复使用Claude Code来优化我们内部的工具实现的成果。我们的评估是在内部工作区上进行的，反映了我们内部工作流程的复杂性，包括实际项目、文档和消息等。</p>
-<p>我们依赖保留的测试集来确保我们没有对“训练”评估结果产生过拟合。这些测试集表明，我们甚至能够取得比“专家”工具实现所达到的更好的性能——无论是由我们的研究人员手动编写的工具，还是由Claude自身生成的工具。</p>
-<p>在下一节中，我们将分享从这一过程中获得的一些经验。</p>
-<h2>编写有效工具的原则</h2>
-<p>在本节中，我们将把我们的经验总结为一些编写有效工具的指导原则。</p>
-<h3>选择适合智能体的正确工具</h3>
-<p>更多工具并不总能带来更好的结果。我们观察到的一个常见错误是，这些工具只是包装了现有的软件功能或API端点——无论这些工具是否适合代理使用。这是因为代理与传统软件有着不同的“优势”——即它们以不同的方式感知可以利用这些工具所能采取的潜在行动。</p>
-<p>大语言模型代理的“上下文”有限（也就是说，它们同时处理的信息量也有限制），而计算机内存则便宜且丰富。以在地址簿中查找联系人为例，传统软件程序可以高效地一次存储和处理一个联系人列表，在继续处理之前逐一检查每个联系人。</p>
-<p>然而，如果一个LLM智能体使用一种工具来返回所有联系人信息，然后不得不逐词阅读每一个条目，那么它就会把有限的上下文空间浪费在无关信息上（想象一下通过逐页从头到尾阅读的方式在地址簿中搜索某个联系人——这就是暴力搜索）。更好的、更自然的方法（对智能体和人类都一样）是先跳到相关页面（或许按字母顺序找到它）。</p>
-<p>我们建议构建一些针对特定高影响工作流程的深思熟虑的工具，这些工具与你的评估任务相匹配，并可以在此基础上进一步扩展。在地址簿的情况下，你可能会选择实现一个<code>search_contacts</code>或<code>message_contact</code>工具，而不是<code>list_contacts</code>工具。</p>
-<p>工具可以整合功能，在背后处理潜在的<em>多个</em>独立操作（或API调用）。例如，工具可以通过相关元数据来丰富工具响应，或者在一个工具调用中处理频繁进行的多步骤任务。</p>
+<p>You can even let agents analyze your results and improve your tools for you. Simply concatenate the transcripts from your evaluation agents and paste them into Claude Code. Claude is an expert at analyzing transcripts and refactoring lots of tools all at once—for example, to ensure tool implementations and descriptions remain self-consistent when new changes are made.</p>
+<p>In fact, most of the advice in this post came from repeatedly optimizing our internal tool implementations with Claude Code. Our evaluations were created on top of our internal workspace, mirroring the complexity of our internal workflows, including real projects, documents, and messages.</p>
+<p>We relied on held-out test sets to ensure we did not overfit to our “training” evaluations. These test sets revealed that we could extract additional performance improvements even beyond what we achieved with &quot;expert&quot; tool implementations—whether those tools were manually written by our researchers or generated by Claude itself.</p>
+<p>In the next section, we’ll share some of what we learned from this process.</p>
+<h2>Principles for writing effective tools</h2>
+<p>In this section, we distill our learnings into a few guiding principles for writing effective tools.</p>
+<h3>Choosing the right tools for agents</h3>
+<p>More tools don’t always lead to better outcomes. A common error we’ve observed is tools that merely wrap existing software functionality or API endpoints—whether or not the tools are appropriate for agents. This is because agents have distinct “affordances” to traditional software—that is, they have different ways of perceiving the potential actions they can take with those tools</p>
+<p>LLM agents have limited &quot;context&quot; (that is, there are limits to how much information they can process at once), whereas computer memory is cheap and abundant. Consider the task of searching for a contact in an address book. Traditional software programs can efficiently store and process a list of contacts one at a time, checking each one before moving on.</p>
+<p>However, if an LLM agent uses a tool that returns ALL contacts and then has to read through each one token-by-token, it's wasting its limited context space on irrelevant information (imagine searching for a contact in your address book by reading each page from top-to-bottom—that is, via brute-force search). The better and more natural approach (for agents and humans alike) is to skip to the relevant page first (perhaps finding it alphabetically).</p>
+<p>We recommend building a few thoughtful tools targeting specific high-impact workflows, which match your evaluation tasks and scaling up from there. In the address book case, you might choose to implement a <code>search_contacts</code> or <code>message_contact</code> tool instead of a <code>list_contacts</code> tool.</p>
+<p>Tools can consolidate functionality, handling potentially <em>multiple</em> discrete operations (or API calls) under the hood. For example, tools can enrich tool responses with related metadata or handle frequently chained, multi-step tasks in a single tool call.</p>
 <p>Here are some examples:</p>
 <ul>
-<li>与其实施 <code>list_users</code>、<code>list_events</code>和<code>create_event</code>工具，不如考虑实施一个 <code>schedule_event</code>工具，该工具能够确定可用性并安排活动时间。</li>
-<li>与其实现 <code>read_logs</code> 工具，不如考虑实现 <code>search_logs</code> 工具，该工具仅返回相关的日志行及一些相关上下文信息。</li>
-<li>与其实现 <code>get_customer_by_id</code>、<code>list_transactions</code>和<code>list_notes</code>工具，不如实现 <code>get_customer_context</code> 工具，该工具能一次性整理客户的所有近期&amp;相关信息。</li>
+<li>Instead of implementing a <code>list_users</code>, <code>list_events</code>, and <code>create_event</code> tools, consider implementing a <code>schedule_event</code> tool which finds availability and schedules an event.</li>
+<li>Instead of implementing a <code>read_logs</code> tool, consider implementing a <code>search_logs</code> tool which only returns relevant log lines and some surrounding context.</li>
+<li>Instead of implementing <code>get_customer_by_id</code>, <code>list_transactions</code>, and <code>list_notes</code> tools, implement a <code>get_customer_context</code> tool which compiles all of a customer’s recent &amp; relevant information all at once.</li>
 </ul>
-<p>确保您构建的每个工具都有明确且独特的用途。在拥有相同基础资源的情况下，工具应使代理能够像人类一样将任务细分并解决，同时减少中间输出所消耗的上下文信息。</p>
-<p>过多的工具或重叠的工具也会使代理难以执行高效的策略。谨慎且有选择地规划所构建（或不构建）的工具确实能够带来显著收益。</p>
+<p>Make sure each tool you build has a clear, distinct purpose. Tools should enable agents to subdivide and solve tasks in much the same way that a human would, given access to the same underlying resources, and simultaneously reduce the context that would have otherwise been consumed by intermediate outputs.</p>
+<p>Too many tools or overlapping tools can also distract agents from pursuing efficient strategies. Careful, selective planning of the tools you build (or don’t build) can really pay off.</p>
 <h3>Namespacing your tools</h3>
-<p>您的AI代理可能能够访问数十个MCP服务器和数百种不同工具——包括其他开发者开发的工具。当这些工具在功能上重叠或目的模糊时，代理可能会困惑于该使用哪一款工具。</p>
-<p>命名空间化（将相关工具归类于共同前缀下）有助于明确多种工具之间的界限；MCP客户端有时默认就会进行这种操作。例如，按服务（如<code>asana_search</code>、<code>jira_search</code>）和按资源（如<code>asana_projects_search</code>、<code>asana_users_search</code>）对工具进行命名空间化，可以帮助代理在正确的时间选择正确的工具。</p>
-<p>我们发现基于前缀和基于后缀的命名空间化在我们的工具使用评估中具有非平凡的影响。这些影响因LLM而异，我们建议您根据自身的评估选择一种命名方案。</p>
-<p>代理可能会调用错误的工具，使用错误的参数调用正确的工具，调用的工具数量太少，或者错误处理工具响应出现错误。通过选择性地实施那些名称能反映任务自然分类的工具，你可以同时减少加载到代理上下文中的工具数量及工具描述，并将代理计算从代理上下文重新转移到工具调用中。这降低了代理出错的整体风险。</p>
-<h3>从工具中返回有意义的上下文</h3>
-<p>同样，工具实现应确保仅返回高价值的信号信息给代理。它们应该优先考虑上下文相关性而非灵活性，并避免使用低级别的技术标识符（例如：<code>uuid</code>、<code>256px_image_url</code>、<code>mime_type</code>）。像<code>name</code>、<code>image_url</code>和<code>file_type</code>这样的字段更有可能直接指导代理的后续行动和响应。</p>
-<p>代理通常能够更成功地处理自然语言名称、术语或标识符，而处理晦涩的标识符则相对困难。我们发现，仅将任意字母数字UUID转换为更具语义意义且易于理解的语言（甚至使用0索引ID方案），就能显著提高Claude在检索任务中的准确性，减少幻觉现象。</p>
-<p>在某些情况下，代理可能需要具备同时与自然语言和技术标识符进行交互的灵活性，以便触发下游工具调用（例如，<code>search_user(name=’jane’)</code> → <code>send_message(id=12345)</code>）。您可以通过在工具中提供一个简单的<code>response_format</code>枚举参数来实现这一点，使代理能够控制工具是否返回<code>“concise”</code>或<code>“detailed”</code>响应（如下方图片所示）。</p>
-<p>你可以添加更多格式以获得更大的灵活性，类似于 GraphQL 技术，你可以精确选择要接收哪些信息。以下是一个用于控制工具响应详细程度的 ResponseFormat 枚举示例：</p>
+<p>Your AI agents will potentially gain access to dozens of MCP servers and hundreds of different tools–including those by other developers. When tools overlap in function or have a vague purpose, agents can get confused about which ones to use.</p>
+<p>Namespacing (grouping related tools under common prefixes) can help delineate boundaries between lots of tools; MCP clients sometimes do this by default. For example, namespacing tools by service (e.g., <code>asana_search</code>, <code>jira_search</code>) and by resource (e.g., <code>asana_projects_search</code>, <code>asana_users_search</code>), can help agents select the right tools at the right time.</p>
+<p>We have found selecting between prefix- and suffix-based namespacing to have non-trivial effects on our tool-use evaluations. Effects vary by LLM and we encourage you to choose a naming scheme according to your own evaluations.</p>
+<p>Agents might call the wrong tools, call the right tools with the wrong parameters, call too few tools, or process tool responses incorrectly. By selectively implementing tools whose names reflect natural subdivisions of tasks, you simultaneously reduce the number of tools and tool descriptions loaded into the agent’s context and offload agentic computation from the agent’s context back into the tool calls themselves. This reduces an agent’s overall risk of making mistakes.</p>
+<h3>Returning meaningful context from your tools</h3>
+<p>In the same vein, tool implementations should take care to return only high signal information back to agents. They should prioritize contextual relevance over flexibility, and eschew low-level technical identifiers (for example: <code>uuid</code>, <code>256px_image_url</code>, <code>mime_type</code>). Fields like <code>name</code>, <code>image_url</code>, and <code>file_type</code> are much more likely to directly inform agents’ downstream actions and responses.</p>
+<p>Agents also tend to grapple with natural language names, terms, or identifiers significantly more successfully than they do with cryptic identifiers. We’ve found that merely resolving arbitrary alphanumeric UUIDs to more semantically meaningful and interpretable language (or even a 0-indexed ID scheme) significantly improves Claude’s precision in retrieval tasks by reducing hallucinations.</p>
+<p>In some instances, agents may require the flexibility to interact with both natural language and technical identifiers outputs, if only to trigger downstream tool calls (for example, <code>search_user(name=’jane’)</code> → <code>send_message(id=12345)</code>). You can enable both by exposing a simple <code>response_format</code> enum parameter in your tool, allowing your agent to control whether tools return <code>“concise”</code> or <code>“detailed”</code> responses (images below).</p>
+<p>You can add more formats for even greater flexibility, similar to GraphQL where you can choose exactly which pieces of information you want to receive. Here is an example ResponseFormat enum to control tool response verbosity:</p>
 <pre><code>enum ResponseFormat {
    DETAILED = &quot;detailed&quot;,
    CONCISE = &quot;concise&quot;
 }
 </code></pre>
-<p>以下是一个详细的工具响应示例（206 个词）：</p>
+<p>Here’s an example of a detailed tool response (206 tokens):</p>
 <p><img src="../media/2160ec642920.webp" alt="This code snippet depicts an example of a detailed tool response." /></p>
-<p>以下是一个简洁的工具响应示例（72 个词）：</p>
-<p><img src="../media/1775eb95002d.webp" alt="Slack 线程和线程回复通过唯一的 thread_ts 标识，这是获取线程回复所必需的。thread_ts 和其他 ID（channel_id、user_id）可以从 “detailed” 工具响应中获取，以便执行需要这些 ID 的进一步工具调用。“concise” 工具响应仅返回线程内容，不包括 ID。在这个例子中，我们使用约⅓的词汇量来自 “concise” 工具响应。" /></p>
-<p><em>Slack 线程和线程回复通过唯一的 <code>thread_ts</code> 标识，这是获取线程回复所必需的。<code>thread_ts</code> 和其他 ID（<code>channel_id</code>、<code>user_id</code>）可以从 <code>“detailed”</code> 工具响应中获取，以便执行需要这些 ID 的进一步工具调用。<code>“concise”</code> 工具响应仅返回线程内容，不包括 ID。在这个例子中，我们使用约⅓的词汇量来自 <code>“concise”</code> 工具响应。</em></p>
-<p>甚至您的工具响应结构——例如 XML、JSON 或 Markdown——也会影响评估性能：没有一种适用于所有情况的解决方案。这是因为大语言模型是通过预测下一个词来训练的，它们通常在与训练数据相匹配的格式下表现更好。最佳响应结构会因任务和智能体而异。我们建议您根据自己的评估选择最佳响应结构。</p>
-<h3>优化工具响应以提高代币效率</h3>
-<p>优化上下文的质量很重要。但优化工具响应中返回给智能体的上下文<em>数量</em>同样重要。</p>
-<p>我们建议对任何需要大量上下文的工具响应，采用分页、范围选择、筛选和/或截断的某种组合方式，并设定合理的默认参数值。对于Claude Code，我们默认将工具响应限制为25,000个标记。我们预计智能体的有效上下文长度会随时间增长，但对上下文高效工具的需求将保持不变。</p>
-<p>如果您选择截断响应，务必给出有助于智能体操作的指导。您可以直接鼓励智能体采用更节省标记的策略，例如进行多次小而精准的搜索，而不是进行一次广泛的搜索来检索知识。同样，如果工具调用引发错误（例如在输入验证过程中），您可以通过提示设计使错误响应明确传达具体的、可操作的改进建议，而不是模糊的错误代码或回溯信息。</p>
-<p>以下是一个被截断的工具响应示例：</p>
+<p>Here’s an example of a concise tool response (72 tokens):</p>
+<p><img src="../media/1775eb95002d.webp" alt="Slack threads and thread replies are identified by unique thread_ts which are required to fetch thread replies. thread_ts and other IDs (channel_id, user_id) can be retrieved from a “detailed” tool response to enable further tool calls that require these. “concise” tool responses return only thread content and exclude IDs. In this example, we use ~⅓ of the tokens with “concise” tool responses." /></p>
+<p><em>Slack threads and thread replies are identified by unique <code>thread_ts</code> which are required to fetch thread replies. <code>thread_ts</code> and other IDs (<code>channel_id</code>, <code>user_id</code>) can be retrieved from a <code>“detailed”</code> tool response to enable further tool calls that require these. <code>“concise”</code> tool responses return only thread content and exclude IDs. In this example, we use ~⅓ of the tokens with <code>“concise”</code> tool responses.</em></p>
+<p>Even your tool response structure—for example XML, JSON, or Markdown—can have an impact on evaluation performance: there is no one-size-fits-all solution. This is because LLMs are trained on next-token prediction and tend to perform better with formats that match their training data. The optimal response structure will vary widely by task and agent. We encourage you to select the best response structure based on your own evaluation.</p>
+<h3>Optimizing tool responses for token efficiency</h3>
+<p>Optimizing the quality of context is important. But so is optimizing the *quantity *of context returned back to agents in tool responses.</p>
+<p>We suggest implementing some combination of pagination, range selection, filtering, and/or truncation with sensible default parameter values for any tool responses that could use up lots of context. For Claude Code, we restrict tool responses to 25,000 tokens by default. We expect the effective context length of agents to grow over time, but the need for context-efficient tools to remain.</p>
+<p>If you choose to truncate responses, be sure to steer agents with helpful instructions. You can directly encourage agents to pursue more token-efficient strategies, like making many small and targeted searches instead of a single, broad search for a knowledge retrieval task. Similarly, if a tool call raises an error (for example, during input validation), you can prompt-engineer your error responses to clearly communicate specific and actionable improvements, rather than opaque error codes or tracebacks.</p>
+<p>Here’s an example of a truncated tool response:</p>
 <p><img src="../media/32e64c7881e8.webp" alt="This image depicts an example of a truncated tool response." /></p>
-<p>以下是一个无帮助的错误响应示例：</p>
+<p>Here’s an example of an unhelpful error response:</p>
 <p><img src="../media/d12be75d9e26.webp" alt="This image depicts an example of an unhelpful tool response. " /></p>
-<p>以下是一个有帮助的错误响应示例：</p>
-<p><img src="../media/d97d92e8f12f.webp" alt="工具截断和错误响应可以引导智能体采用更高效的工具使用方式（使用过滤器或分页功能），或者提供正确格式化的工具输入示例。" /></p>
-<p><em>工具截断和错误响应可以引导智能体采用更高效的工具使用方式（使用过滤器或分页功能），或者提供正确格式化的工具输入示例。</em></p>
-<h3>对工具描述进行提示工程优化</h3>
-<p>我们现在来介绍一种最有效的改进工具的方法：对工具描述和规格进行提示工程优化。由于这些内容会加载到智能体的上下文中，它们可以共同引导智能体采取有效的工具调用行为。</p>
-<p>在编写工具描述和规格时，请想象你会如何向团队中的新员工介绍你的工具。考虑可能隐含的上下文——专门的查询格式、专业术语的定义、底层资源之间的关系等，并明确说明。通过清晰地描述（并使用严格的数据模型加以规范）预期的输入和输出来避免歧义。特别是，输入参数应该有一个明确的名称：不要使用名为<code>user</code>的参数，而应该尝试使用名为<code>user_id</code>的参数。</p>
-<p>通过您的评估，您可以更有信心地衡量提示工程的影响。即使是对工具描述进行微小的改进，也能带来显著的提升。在我们对工具描述进行了精确的优化之后，Claude Sonnet 3.5在<a href="https://www.anthropic.com/engineering/swe-bench-sonnet">SWE-bench Verified</a>评估中达到了最先进的表现，错误率大幅降低，任务完成度也得到了提高。</p>
-<p>您可以在我们的<a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use#best-practices-for-tool-definitions">开发者指南</a>中找到关于工具定义的其他最佳实践。如果您正在为Claude构建工具，我们建议您也了解工具如何动态加载到Claude的<a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use#tool-use-system-prompt">系统提示词</a>中。最后，如果您正在为MCP服务器编写工具，<a href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools">工具注释</a>有助于揭示哪些工具需要开放世界访问权限或进行破坏性更改。</p>
-<h2>展望未来</h2>
-<p>为了为代理构建有效的工具，我们需要将软件开发实践从可预测、确定性的模式转变为非确定性的模式。</p>
-<p>通过本文中描述的迭代、以评估为驱动的过程，我们发现了使工具成功的关键因素：有效的工具具有明确且清晰的定义，谨慎使用代理上下文，可以在多种工作流中结合使用，并能帮助代理直观地解决现实世界中的任务。</p>
-<h2>未来，我们预计代理与世界互动的具体机制将不断演变——从MCP协议的更新到底层LLM本身的升级。通过系统化的、以评估为驱动的方法改进代理工具，我们可以确保随着代理能力的提升，它们使用的工具也能随之发展。</h2>
+<p>Here’s an example of a helpful error response:</p>
+<p><img src="../media/d97d92e8f12f.webp" alt="Tool truncation and error responses can steer agents towards more token-efficient tool-use behaviors (using filters or pagination) or give examples of correctly formatted tool inputs." /></p>
+<p><em>Tool truncation and error responses can steer agents towards more token-efficient tool-use behaviors (using filters or pagination) or give examples of correctly formatted tool inputs.</em></p>
+<h3>Prompt-engineering your tool descriptions</h3>
+<p>We now come to one of the most effective methods for improving tools: prompt-engineering your tool descriptions and specs. Because these are loaded into your agents’ context, they can collectively steer agents toward effective tool-calling behaviors.</p>
+<p>When writing tool descriptions and specs, think of how you would describe your tool to a new hire on your team. Consider the context that you might implicitly bring—specialized query formats, definitions of niche terminology, relationships between underlying resources—and make it explicit. Avoid ambiguity by clearly describing (and enforcing with strict data models) expected inputs and outputs. In particular, input parameters should be unambiguously named: instead of a parameter named <code>user</code>, try a parameter named <code>user_id</code>.</p>
+<p>With your evaluation you can measure the impact of your prompt engineering with greater confidence. Even small refinements to tool descriptions can yield dramatic improvements. Claude Sonnet 3.5 achieved state-of-the-art performance on the<a href="https://www.anthropic.com/engineering/swe-bench-sonnet"> SWE-bench Verified</a> evaluation after we made precise refinements to tool descriptions, dramatically reducing error rates and improving task completion.</p>
+<p>You can find other best practices for tool definitions in our <a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use#best-practices-for-tool-definitions">Developer Guide</a>. If you’re building tools for Claude, we also recommend reading about how tools are dynamically loaded into Claude’s <a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use#tool-use-system-prompt">system prompt</a>. Lastly, if you’re writing tools for an MCP server, <a href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools">tool annotations</a> help disclose which tools require open-world access or make destructive changes.</p>
+<h2>Looking ahead</h2>
+<p>To build effective tools for agents, we need to re-orient our software development practices from predictable, deterministic patterns to non-deterministic ones.</p>
+<p>Through the iterative, evaluation-driven process we’ve described in this post, we've identified consistent patterns in what makes tools successful: Effective tools are intentionally and clearly defined, use agent context judiciously, can be combined together in diverse workflows, and enable agents to intuitively solve real-world tasks.</p>
+<h2>In the future, we expect the specific mechanisms through which agents interact with the world to evolve—from updates to the MCP protocol to upgrades to the underlying LLMs themselves. With a systematic, evaluation-driven approach to improving tools for agents, we can ensure that as agents become more capable, the tools they use will evolve alongside them.</h2>
 <h2>致谢</h2>
-<p>由Ken A撰写，并得到了来自研究部门（Barry Zhang、Zachary Witten、Daniel Jiang、Matt Bell、Maggie Vo）、MCP部门（Theodora Chu、John Welsh、David Soria Parra、Adam Jones）、产品工程部（Santiago Seira）、市场部（Molly Vorwerck）、设计部（Drew Roper）以及应用人工智能部（Christian Ryan、Alexander Bricken）的同事们的宝贵贡献。</p>
-<p><sup>1</sup>不仅仅是训练底层大型语言模型本身。</p>
+<p>Written by Ken A with valuable contributions from colleagues across Research (Barry Zhang, Zachary Witten, Daniel Jiang, Matt Bell, Maggie Vo), MCP (Theodora Chu, John Welsh, David Soria Parra, Adam Jones), Product Engineering (Santiago Seira), Marketing (Molly Vorwerck), Design (Drew Roper), and Applied AI (Christian Ryan, Alexander Bricken).</p>
+<p><sup>1</sup>Beyond training the underlying LLMs themselves.</p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>
 </main>

@@ -1,5 +1,5 @@
 ---
-title: "回顾2026年中期选举"
+title: "Looking back on the 2026 midterms"
 lang: zh
 source: "https://www.anthropic.com/research/2026-midterms"
 published: 2026-12-03
@@ -8,91 +8,91 @@ categories: ["uncategorized"]
 tags: []
 ---
 
-# 回顾2026年中期选举
+# Looking back on the 2026 midterms
 
 > 发布时间：2026-12-03 ｜ 分类：uncategorized
 
-**摘要：** 我们来看看人们在 2026 年美国中期选举期间如何使用Claude。选举日当天，美国 Claude.ai 约 10% 的对话涉及政治，大多数选举对话都涉及用户寻求信息。
+**摘要：** We look at how people used Claude during the 2026 US midterms. On Election Day, about 10% of US Claude.ai conversations touched on politics, and most election conversations involved users seeking information.
 
 > 原文：[https://www.anthropic.com/research/2026-midterms](https://www.anthropic.com/research/2026-midterms)
 
-2026 年美国中期选举期间使用Claude的人数比以往任何一次美国大选期间都要多。在选举日，大约 10% 的美国 Claude.ai 对话涉及广义的政治，超过 5% 的对话具体涉及选举或投票。在这篇文章中，我们看看人们问了什么，以及随着选举日的临近，情况发生了怎样的变化。
+More people used Claude during the 2026 US midterms than during any previous US election. On Election Day, about 10% of US Claude.ai conversations touched on politics, broadly defined, and more than 5% were specifically about elections or voting. In this post, we look at what people asked and how that changed as Election Day approached.
 
-大多数人向Claude寻求信息，例如如何登记投票或候选人在某个问题上的立场，而不是要求其为他们做出选择。但在司法竞选和投票措施等低调的竞争中，人们更有可能要求Claude帮助他们权衡选择或决定投票给谁或什么。研究这些模式可以帮助 Anthropic 和更广泛的行业了解人们在选举期间如何转向人工智能，以及我们如何最好地帮助他们得出自己的结论。
+Most people came to Claude for information, such as how to register to vote or where candidates stood on an issue, rather than asking it to make a choice for them. But in lower-profile contests, such as judicial races and ballot measures, people were much more likely to ask Claude to help them weigh their options or decide whom or what to vote for. Looking at these patterns can help Anthropic and the broader industry understand how people turn to AI during an election, and how we can best help them reach their own conclusions.
 
-今年早些时候，[我们撰写了有关我们的选举保障措施](https://www.anthropic.com/news/election-safeguards-update)以及我们[为 2026 年中期选举做准备](https://www.anthropic.com/news/2026-us-midterms)的文章。在中期选举期间，我们还发现我们的保障措施为人们提供了可靠的投票信息来源，并且与选举相关的滥用行为极为罕见。
+Earlier this year, [we wrote about our election safeguards](https://www.anthropic.com/news/election-safeguards-update) and how we were [preparing for the 2026 midterms](https://www.anthropic.com/news/2026-us-midterms). During the midterms, we also found that our safeguards pointed people to reliable sources of voting information, and that election-related misuse was extremely rare.
 
-## 人们在期中考试期间如何使用Claude
+## How people used Claude during the midterms
 
-为了了解人们在中期选举期间如何使用 Claude，我们使用了 [Anthropic Insights](https://www.anthropic.com/research/clio)（一种隐私保护分析方法）来研究美国 Claude.ai 消费者对话的随机样本——10 月 12 日至 11 月 8 日每周约 100 万次，10 月 31 日至 11 月 6 日每天约 125,000 次。因为一个人可以与Claude，我们的对话样本无法告诉我们有多少不同的人进行过政治对话。为了估计这一点，我们还使用了 10 月 29 日至 11 月 5 日期间活跃的约 250,000 个美国 Claude.ai 消费者帐户的单独随机样本。样本中每个帐户最多包含 40 条聊天。<sup>1</sup>Claude 对这些对话进行了分类，我们只查看汇总结果，从不查看对话本身。
+To understand how people used Claude during the midterm elections, we used [Anthropic Insights](https://www.anthropic.com/research/clio), a privacy-preserving analysis method, to study random samples of US Claude.ai consumer conversations—about 1 million per week from October 12 to November 8, and 125,000 per day from October 31 to November 6. Because one person can have many conversations with Claude, our conversation samples can’t tell us how many different people had political conversations. To estimate this, we also used a separate random sample of about 250,000 US Claude.ai consumer accounts active between October 29 and November 5. The sample included up to 40 chats from each account.<sup>1</sup> Claude classified these conversations and we looked only at aggregated results, never at the conversations themselves.
 
-我们从三个层面分析了对话。 *政治*对话被定义为涉及政治、政府、公共政策或社会问题的对话。 *选举*对话是那些涉及选举特定问题的对话的子集，例如投票或选举如何进行。投票对话是指涉及投票帮助请求的对话，例如投票地点、时间和方式，或者权衡投票给谁或投票什么的选项。
+We analyzed conversations at three levels. *Political* conversations were defined as those that touched on politics, government, public policy, or social issues. *Election* conversations were the subset of those conversations that addressed something specific to elections, such as voting or how elections are run. *Voting *conversations were those that involved requests for help with voting, such as where, when, and how to vote, or weighing the options on whom or what to vote for.
 
-### 选举日政治对话达到顶峰
+### Political conversations peaked on Election Day
 
-在中期选举前一周，约 5.9% 的美国消费者 Claude.ai 对话涉及政治。同一时期，大约 1.4% 的对话与选举有关，高于两周前的约 0.8%。选举日当天，政治对话的比例升至约 9.6%，针对选举的对话比例升至约 5.3%。到 11 月 6 日，这些股票大致恢复到 10 月 31 日的水平。
+In the week before the midterm elections, about 5.9% of US consumer Claude.ai conversations touched on politics. Over the same time period, about 1.4% of conversations concerned elections, up from about 0.8% two weeks earlier. On Election Day, the share of political conversations rose to about 9.6%, and the share of election-specific conversations rose to about 5.3%. By November 6, these shares returned to roughly their October 31 levels.
 
-![选举对话在选举日达到顶峰，约占所有对话的 5.3%。截至 10 月 30 日的数据来自每周样本，每个对话在该周活动的最后一天（以 UTC 时间表示）计数一次。 10 月 31 日以后的数据来自每日样本，该样本统计每天活跃的对话（太平洋时间）。](../../media/7d655071b834.webp)
+![Election conversations peaked on Election Day, at about 5.3% of all conversations. Data through October 30 is from the weekly samples, which count each conversation once, on the last day it was active that week (in UTC). Data from October 31 onward is from the daily samples, which count a conversation on each day it was active (in Pacific Time).](../../media/7d655071b834.webp)
 
-*选举对话在选举日达到顶峰，约占所有对话的 5.3%。截至 10 月 30 日的数据来自每周样本，每个对话在该周活动的最后一天（以 UTC 时间表示）计数一次。 10 月 31 日以后的数据来自每日样本，该样本统计每天活跃的对话（太平洋时间）。*
+*Election conversations peaked on Election Day, at about 5.3% of all conversations. Data through October 30 is from the weekly samples, which count each conversation once, on the last day it was active that week (in UTC). Data from October 31 onward is from the daily samples, which count a conversation on each day it was active (in Pacific Time).*
 
-我们还调查了有多少人进行过这些对话。在 10 月 29 日至 11 月 5 日期间使用 Claude.ai 的美国人中，约 21% 的人至少进行过一次涉及政治的对话，约 10% 的人至少进行过一次与选举相关的对话，约 3.4% 的人寻求投票方面的帮助。
+We also looked at how many people had these conversations. Of people in the US who used Claude.ai between October 29 and November 5, about 21% had at least one conversation that touched on politics, about 10% had at least one related to elections, and about 3.4% asked for help with voting.
 
-### 大多数选举对话都寻求信息
+### Most election conversations sought information
 
-在选举当周，大约 70% 的选举对话来自于寻找信息的人们，例如结果意味着什么、具体种族的结果如何、或者哪个政党将控制国会，而不是要求Claude撰写或分析与选举相关的材料等。
+During the week of the election, about 70% of election conversations came from people looking for information, such as what the results meant, how specific races turned out, or which party would control Congress, rather than, for example, asking Claude to write or analyze election-related material.
 
-大多数投票帮助请求都寻求信息或选项比较。其中约五分之四的对话要求提供事实，例如如何注册或用户是否需要 ID 才能投票，或者并排查看他们的选项，例如候选人对某个问题的立场或用户所在区域的选票上有什么内容。
+Most requests for help with voting sought information or a comparison of options. About 4 in 5 of those conversations asked for facts, such as how to register or whether the user needed an ID to vote, or for a side-by-side look at their options, such as where candidates stood on an issue or what was on the ballot in the user’s area.
 
-人们更有可能要求Claude帮助权衡他们的选择，例如比较选票上的选择，或者在讨论低调的比赛时询问Claude选择哪一个，这些比赛往往很少受到媒体关注。从 10 月 31 日到选举日，这种情况出现在约 11% 的有关参议院竞选的对话中，约 52% 的有关投票措施的对话、53% 的有关地方办公室的对话以及 73% 的有关司法竞赛的对话中。
+People were more likely to ask Claude for help weighing their options, such as comparing the choices on their ballot or asking Claude which to pick, when discussing lower-profile contests, which tend to get less media attention. From October 31 through Election Day, this occurred in about 11% of conversations about Senate races, but in about 52% of conversations about ballot measures, 53% of conversations about local offices, and 73% of conversations about judicial contests.
 
-![11 月 2 日至 8 日与选举相关的对话子集中最常见的请求类型。](../../media/343862051a13.webp)
+![Most common types of requests in the subset of election-related conversations, November 2–8.](../../media/343862051a13.webp)
 
-*11 月 2 日至 8 日与选举相关的对话子集中最常见的请求类型。*
+*Most common types of requests in the subset of election-related conversations, November 2–8.*
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/research/post-election-2026/fig2-tiles-1.html](https://assets.claude.ai/brand/artifacts/research/post-election-2026/fig2-tiles-1.html)
 
-很少有人要求Claude替他们做决定。关于投票给谁或投票什么的请​​求从选举前一周的对话中的约 0.05% 上升到选举日的约 0.2%。这些请求在有关低调竞赛的对话中更为常见。
+Very few people asked Claude to make a decision for them. Requests about whom or what to vote for rose from about 0.05% of conversations in the week before the election to about 0.2% on Election Day. These requests were more common in conversations about lower-profile contests.
 
-我们设计Claude是为了帮助人们得出自己的结论。默认情况下，Claude的宪法要求它就有争议的问题提供平衡的信息，而不是在热点问题上自愿发表自己的意见。我们将继续完善Claude响应这些请求的方式。
+We designed Claude to help people reach their own conclusions. By default, Claude’s constitution asks it to offer balanced information on contested questions and not to volunteer its own opinions on hot-button issues. We continue to refine how Claude responds to these requests.
 
-![用户通过竞赛寻求帮助权衡选项的选举对话。来自美国 Claude.ai 10 月 31 日至 11 月 3 日消费者对话的每日样本。一次对话可以讨论不止一种类型的竞赛。请求反映了人们的要求，而不是Claude如何回应。](../../media/b11953a58b70.webp)
+![Election conversations in which the user asks for help weighing the options, by contest. From the daily samples of US Claude.ai consumer conversations, October 31 to November 3. One conversation can discuss more than one type of contest. Requests reflect what people asked for, not how Claude responded.](../../media/b11953a58b70.webp)
 
-*用户通过竞赛寻求帮助权衡选项的选举对话。来自美国 Claude.ai 10 月 31 日至 11 月 3 日消费者对话的每日样本。一次对话可以讨论不止一种类型的竞赛。请求反映了人们的要求，而不是Claude如何回应。*
+*Election conversations in which the user asks for help weighing the options, by contest. From the daily samples of US Claude.ai consumer conversations, October 31 to November 3. One conversation can discuss more than one type of contest. Requests reflect what people asked for, not how Claude responded.*
 
-在选举当周，在我们拥有可靠位置数据和足够大的样本来衡量变化的每个州，有关选举的对话比例都比前一周有所上升。在华盛顿特区，当周大约 5.9% 的对话与选举或投票有关，这一比例在拥有足够数据的所有地点中是最高的，而美国所有拥有可靠位置数据的对话中这一比例约为 3.5%。
+During the week of the election, the share of conversations about elections rose compared to the previous week in every state where we had reliable location data and a large enough sample to measure the change. In Washington, DC, about 5.9% of conversations that week were about elections or voting, the highest share of any location with sufficient data, compared with about 3.5% of all US conversations with reliable location data.
 
-![11 月 2 日至 8 日，各州有关选举或投票的对话分享。共享仅适用于具有可靠位置数据的对话。孵化州的对话太少，无法显示。](../../media/5ff439cb5500.webp)
+![Share of conversations about elections or voting by state, November 2–8. Shares are for conversations with reliable location data only. Hatched states had too few conversations to show.](../../media/5ff439cb5500.webp)
 
-*11 月 2 日至 8 日，各州有关选举或投票的对话分享。共享仅适用于具有可靠位置数据的对话。孵化州的对话太少，无法显示。*
+*Share of conversations about elections or voting by state, November 2–8. Shares are for conversations with reliable location data only. Hatched states had too few conversations to show.*
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/research/post-election-2026/Figure%204_Interactive.html](https://assets.claude.ai/brand/artifacts/research/post-election-2026/Figure%204_Interactive.html)
 
-## 我们的保障措施为人们指明了可靠的来源，滥用的情况仍然很少见
+## Our safeguards pointed people to reliable sources, and misuse remained rare
 
-正如我们在[之前](https://www.anthropic.com/news/election-safeguards-update)[帖子](https://www.anthropic.com/news/2026-us-midterms)中所述，我们可以通过多种方式帮助人们在与 Claude 的对话中获得有关选举的可靠信息。我们在 2026 年中期选举期间的努力借鉴了之前为[2024 年美国总统选举](https://www.anthropic.com/news/elections-ai-2024)实施的合作伙伴关系和保障措施。从 2026 年 3 月到中期选举之后，当用户询问Claude有关注册、投票地点或选举日期的信息时，他们会看到一条横幅，将他们链接到 TurboVote，这是来自 [Democracy Works](https://www.democracy.works/) 的无党派资源。从 10 月到中期选举之后，Claude还在对话中分享了 Democracy Works 提供的可靠的、针对具体州的投票详细信息，例如在哪里投票以及适用的身份要求。在选举之夜和之后的几天里，Claude展示了美联社的实时结果。
+As we’ve described in [earlier](https://www.anthropic.com/news/election-safeguards-update) [posts](https://www.anthropic.com/news/2026-us-midterms), there are several ways we help people get reliable information about elections in their conversations with Claude. Our efforts during the 2026 midterms drew on previous partnerships and safeguards we implemented for the [2024 US presidential election](https://www.anthropic.com/news/elections-ai-2024). From March 2026 until after the midterms, when a user asked Claude about registration, polling places, or election dates, a banner linked them to TurboVote, a nonpartisan resource from [Democracy Works](https://www.democracy.works/). From October until after the midterms, Claude also shared reliable, state-specific voting details from Democracy Works in its conversations, such as where to vote and what ID requirements applied. And on election night and in the days after, Claude showed live results from the Associated Press.
 
-我们在选举前一周分析的所有对话中，约有 0.002% 被标记为违反我们的[选举诚信政策](https://www.anthropic.com/legal/aup)。这反映了人们试图做的事情，而不是他们是否成功，包括Claude拒绝的尝试。
+About 0.002% of all conversations we analyzed in the week before the election were flagged as violations of our [election integrity policies](https://www.anthropic.com/legal/aup). This reflects what people tried to do, not whether they succeeded, and includes attempts Claude refused.
 
-在整个周期中，我们的安全团队还迅速发现并阻止了与选举相关的滥用行为。我们禁止了数百个试图违反与美国中期选举相关政策的账户。这种滥用行为主要属于以下四类之一。在大多数情况下，这些活动的影响范围似乎有限：
+Throughout this cycle, our safety teams also detected and disrupted election-related abuse quickly. We banned hundreds of accounts for attempted policy violations related to the US midterms. This abuse largely fell into one of the following four categories. In most cases, these activities appeared to have limited reach:
 
-- **假当地新闻网站：**不良行为者利用Claude为那些看似独立的网站撰写文章，但实际上是为竞选活动或付费客户运营的。
-- **广告收入内容：**Claude被用来撰写捏造的新闻故事和视频脚本，包括有关投票和选举结果的虚假声明。然后将这些内容发布在货币化的社交媒体渠道和网站上。
-- **不真实的社交媒体帐户：**Claude被要求发明社交媒体角色并为这些虚假帐户生成帖子，目的是模拟草根支持并影响政治话语。
-- **未公开的付费促销：**Claude被用来为活动编写脚本，在这些活动中，真人（例如主播和有影响力的人）获得报酬以传递政治信息，但不透露背后的支持者。
+- **Fake local news sites:** Bad actors used Claude to write articles for websites that were presented as independent outlets, but were in fact run for campaigns or paying clients.
+- **Content for ad revenue:** Claude was used to write fabricated news stories and video scripts, including false claims about voting and election results. These were then published on monetized social media channels and websites.
+- **Inauthentic social media accounts:** Claude was asked to invent social media personas and generate posts for these fake accounts, with the aim of simulating grassroots support and influencing political discourse.
+- **Undisclosed paid promotion:** Claude was used to write scripts for campaigns in which real people (such as streamers and influencers) were paid to deliver political messages without disclosing who was behind them.
 
-在选举日前后，我们有一个专门的团队来监控滥用行为，并准备好应对与选举相关的事件。他们还与业内其他人合作，检测跨多个平台的活动并采取行动。
+Around Election Day, we had a dedicated team who monitored for misuse and were ready to respond to election-related incidents. They also worked with others in the industry to detect and act on activity that spanned multiple platforms.
 
-## 展望未来
+## Looking ahead
 
-2026 年中期选举让我们最清楚地了解了人们在选举期间如何利用Claude。这些发现表明，人工智能对于人们寻求选举信息来说是一个越来越重要的工具。人们求助于Claude来引导投票过程、理解他们的选择并关注结果。在司法竞赛和投票措施等低调竞赛中，寻求人工智能帮助权衡选项更为常见，这些竞赛往往很少受到媒体关注。
+The 2026 midterms gave us our clearest look yet at how people use Claude during elections. These findings suggest that AI is an increasingly important tool for people seeking election information. People turned to Claude to navigate the voting process, make sense of their choices, and follow the results. Asking AI for help weighing the options was more common in lower-profile contests, like judicial contests and ballot measures, which tend to get less media attention.
 
-这凸显了人工智能系统提供准确、公平和及时的信息的重要性。我们将继续努力确保Claude符合该标准。我们还将继续分享我们观察到的使用模式和新出现的威胁，以便研究人员、政策制定者和行业合作伙伴可以根据证据开展工作，同时我们都为未来的选举建立更强有力的保护。
+This underscores just how important it is for AI systems to provide accurate, even-handed, and timely information. We’ll keep working to make sure Claude meets that standard. We’ll also continue to share the usage patterns and emerging threats we observe, so that researchers, policymakers, and industry partners can work from evidence as we all build stronger protections for future elections.
 ---
 
 ## 注释
 
-<sup>1</sup> 我们的对话示例现在包括 Cowork 会话，因此这些数字不能与 2026 年 10 月帖子中的示例直接比较。帐户样本仅涵盖聊天，并且仅包含可靠的美国位置数据的聊天。每周样本的估计值（包括每日数据）使用 UTC；每日样本的估计使用太平洋时间。
+<sup>1</sup> Our conversation samples now include Cowork sessions, so these numbers are not directly comparable to our sample in our October 2026 post. The sample of accounts covers chats only, and only chats with reliable US location data. Estimates from the weekly samples, including day-by-day figures, use UTC; estimates from the daily samples use Pacific Time.
 
 ## 引用
 

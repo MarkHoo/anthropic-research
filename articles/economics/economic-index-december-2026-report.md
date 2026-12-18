@@ -1,5 +1,5 @@
 ---
-title: "人类经济指数报告：暗流"
+title: "Anthropic Economic Index report: Undercurrents"
 lang: zh
 source: "https://www.anthropic.com/research/economic-index-december-2026-report"
 published: 2026-12-15
@@ -8,526 +8,526 @@ categories: ["economics"]
 tags: ["Economic Index", "Labor market", "Productivity", "Economic growth", "How people use AI"]
 ---
 
-# 人类经济指数报告：暗流
+# Anthropic Economic Index report: Undercurrents
 
 > 发布时间：2026-12-15 ｜ 分类：经济学
 
-**摘要：** 在更多接触人工智能的美国行业中，劳动生产率增长更快，尽管人工智能可能不是唯一的原因。到目前为止，人工智能尚未明显影响失业或工资，但职业规划和工作任务正在发生变化。
+**摘要：** Labor productivity is growing faster in US industries that are more exposed to AI, although AI is likely not the only cause. So far, AI hasn’t visibly affected unemployment or wages, but career plans and job tasks are changing.
 
 > 原文：[https://www.anthropic.com/research/economic-index-december-2026-report](https://www.anthropic.com/research/economic-index-december-2026-report)
 
-**Russell Legate-Yang、Eva Lyubich、Ryan Heller、Maxim Massenkoff、Peter McCrory**
+**Russell Legate-Yang, Eva Lyubich, Ryan Heller, Maxim Massenkoff, Peter McCrory**
 
-## 主要发现
+## Key findings
 
-在本报告中，我们盘点了人工智能经济影响的关键指标。我们发现以下内容：
+In this report, we take stock of key indicators of the economic impacts of AI. We find the following:
 
-- **在受人工智能影响的行业中，劳动生产力增长更快。**自2025年以来，IT和金融等美国行业中劳动生产力增长加快，这些行业大量使用人工智能完成工作任务。在最受人工智能影响的行业中，年度劳动生产力增长比其他行业快了6个百分点，尽管人工智能可能并非唯一原因。
-- **人工智能并未明显影响失业率或工资水平。**尽管调查显示工人对失业的担忧加剧，但受人工智能影响较小的工作和受影响的工人之间的失业率和工资差异自疫情结束以来保持稳定。
-- **Claude的用户报告称，人工智能在工作中的价值日益增加。**在我们于四月和十月进行的调查中，那些接触更多人工智能工作的员工中，认为人工智能“大幅提升”或“极大提升”他们效率的比例从73%上升到了84%。在所有工作中，员工表示人工智能可以完全自行完成44%的工作任务，而四月份这一比例仅为36%。
-- **职业规划正在发生变化，企业内的任务分配也在调整。**自2024年以来，美国四年制大学计算专业的学生注册人数减少了近20%，此前几年则一直保持增长趋势。平均而言，那些更多接触人工智能的专业学生，其注册人数增长较为缓慢。在我们对客户的采访中，企业描述了采用人工智能的员工可以承担更广泛的工作角色。
+- **Labor productivity is growing faster in AI-exposed industries. **Since 2025, labor productivity growth has increased in US industries like IT and finance, where AI is used for a larger share of work tasks. In the quarter of industries most exposed to AI, annual labor productivity growth has sped up by 6 percentage points more than in other industries, although AI is likely not the only cause.
+- **AI has not visibly affected unemployment or wages.** Differences in unemployment and pay between workers in more and less AI-exposed jobs have held steady since the end of the pandemic, despite heightened concern about job loss among workers in surveys.
+- **Claude users report that AI is increasingly valuable at work. **Among workers we interviewed in both April and October, the share in more AI-exposed jobs who said that AI raises their productivity “a lot” or “enormously” rose from 73% to 84%. Across all jobs, workers report that AI could do 44% of their work tasks entirely on its own, up from 36% in April.
+- **Career plans are changing, and tasks within firms are shifting. **Enrollment in computing majors at four-year US colleges has fallen almost 20% since 2024 after years of growth. On average, majors with more exposure to AI have seen weaker enrollment growth. In [our interviews with customers](https://www.anthropic.com/research/working-with-ai), firms have described broader roles for workers who adopt AI.
 
-人工智能的经济影响已经显现：人们和企业都报告了工作性质的重大变化。然而，目前这些影响仍然大部分隐藏在表面之下——除了在[投资](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6444363)和可能的工作效率方面有所体现。随着更智能的模型即将出现以及产品持续快速发展，明年将考验这些由技术驱动的变革在更广泛经济中的传播程度。
+The economic effects of AI are already being felt: people and firms are reporting substantial changes in the nature of work. Yet, for now, these effects remain largely beneath the surface—other than in [investment](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6444363) and, likely, productivity. With more intelligent models on the horizon and products continuing to evolve rapidly, the coming year will test how far these technology-driven shifts spread through the broader economy.
 
-## 简介
+## Introduction
 
-自从四年前大型语言模型首次引起公众关注以来，观察者们一直在密切关注人工智能可能对就业和经济产生的影响。尽管模型能力的发展速度比许多人预期的要快，但人工智能的经济影响仍不明确。在本报告中，我们利用公开资料和自己的数据及研究来评估人工智能对当前美国劳动力市场的影响。<sup>1</sup>
+Ever since large language models first captured public attention four years ago, observers have been closely watching how AI might be affecting jobs and the economy. Although model capabilities have advanced [faster than many expected](https://forecastingresearch.org/research/ai-progress-accuracy-update), AI’s economic impacts have remained unclear. In this report, we draw on public sources and our own data and research to assess the impact of AI on the US labor market today.<sup>1</sup>
 
-我们跟踪了三个主要指标：生产力、失业率和收入。为了理解人工智能的影响，我们根据职业和行业中受人工智能影响的程度对它们进行分类，然后比较这些指标的趋势。
+We tracked three headline indicators: productivity, unemployment, and earnings. To understand the effect of AI, we grouped occupations and industries according to how much of their work is exposed to AI, then compared trends in these indicators.
 
-我们发现，到目前为止，失业率和工资似乎并未受到人工智能的影响。在受人工智能影响的行业，劳动生产率有所提升——自2022年底以来增长了超过20%，而在较少受影响的行业则仅为3%——但正如我们下面所解释的，除了人工智能之外的经济因素也可能在这些趋势中起到作用。
+We find that unemployment and pay seem to be unaffected by AI exposure so far. Labor productivity has accelerated in AI-exposed industries—up more than 20% since late 2022, compared with 3% in less exposed industries—but, as we explain below, economic forces besides AI may play a role in these trends.
 
-尽管主要指标显示人工智能的影响主要体现在可能提高生产力上，但更详细的数据表明人工智能正在改变经济预期和结果。在美国，受人工智能影响的职业中初级就业人数显著下降，全国调查中对失业的担忧增加，计算机专业的大学生入学人数也减少了。全球范围内，Claude用户报告称人工智能带来了巨大的生产力提升，并认为它能够处理比四月份更多的任务。此外，在我们与客户进行的访谈中，我们看到了由于人工智能影响而减少招聘以及人们所承担任务发生变化的现象。
+Although the headline indicators show few signs of AI’s impact beyond a possible increase in productivity, more granular data provides suggestive evidence that AI is changing economic expectations and outcomes. In the US, [junior employment has fallen](https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf) disproportionately in AI-exposed occupations, job loss concerns are up in national surveys, and college enrollment in computing majors has dropped. Globally, Claude users report large productivity gains from AI and believe it can handle more of their tasks than it could just in April. Moreover, in [interviews with our own customers](https://www.anthropic.com/research/working-with-ai), we’ve seen evidence of reduced hiring and shifts in the tasks people perform in roles affected by AI.
 
-## 劳动生产率
+## Labor productivity
 
-人工智能改变了许多人的工作方式，其传播速度比计算机或互联网更快。<sup>2</sup>计算机程序员、[科学家](https://www.anthropic.com/research/how-researchers-use-claude)和会计师利用人工智能来执行各种任务。工作性质的变化[在 Anthropic 尤为明显](https://www.anthropic.com/research/employment-at-anthropic)。根据[人口普查估计](https://www.census.gov/hfp/btos/data_downloads)，美国有 25% 的公司在工作中使用人工智能，高于一年前的 17%。据报道，在信息领域，采用率明显更高，达到 46%。
+AI has changed the way that many people work, diffusing faster than computers or the internet did.<sup>2</sup> Computer programmers, [scientists](https://www.anthropic.com/research/how-researchers-use-claude), and accountants enlist AI for a variety of tasks. Changes in the nature of work are especially [visible at Anthropic](https://www.anthropic.com/research/employment-at-anthropic). According to [Census estimates](https://www.census.gov/hfp/btos/data_downloads), 25% of firms in the US report using AI for work, up from 17% one year ago. In the information sector, reported adoption is notably higher, at 46%.
 
-这是否提高了工人的生产力？美国的劳动生产率无疑增长很快，[自 2023 年以来每年增长 2.8%](https://fred.stlouisfed.org/series/OPHNFB)，是 2012 年至 2019 年间 1.3% 的两倍多。
+Has this made workers more productive? Labor productivity in the US has certainly grown quickly, at [2.8% per year since 2023](https://fred.stlouisfed.org/series/OPHNFB)—more than twice the 1.3% rate recorded between 2012 and 2019.
 
-为了评估人工智能是否加速了这一增长，我们比较了不同人工智能应用程度的行业劳动生产力趋势。我们通过计算Claude在该行业工人通常执行的任务中使用的频率来衡量一个行业对人工智能的依赖程度。具体来说，我们对该行业各职业的[*观测依赖度*](https://www.anthropic.com/research/labor-market-impacts)进行了平均，并根据该行业的就业和工资对职业进行了加权。<sup>3</sup>数据处理、保险和出版行业对人工智能的依赖程度很高；而卡车运输、电影和金属加工行业则较低。我们将一个行业的人工智能依赖程度与其按季度计算的劳动生产力指标联系起来，该指标采用来自[Hobijn等人（2025）](https://doi.org/10.21033/ep-2025-1)的方法计算。<sup>4</sup>
+To gauge whether AI might have accelerated this growth, we compared labor productivity trends across industries with different levels of AI exposure. We measured an industry’s exposure to AI by calculating how often Claude is used for tasks typically performed by workers in that industry. Specifically, we averaged our [*observed exposure*](https://www.anthropic.com/research/labor-market-impacts) measure across occupations in an industry, weighting occupations by employment and wages in that industry.<sup>3</sup> Data processing, insurance, and publishing are highly exposed to AI; trucking, movies, and fabricated metals are not. We linked an industry’s AI exposure to quarterly measures of its labor productivity, calculated using a method adapted from [Hobijn et al. (2025)](https://doi.org/10.21033/ep-2025-1).<sup>4</sup>
 
-在更多受到人工智能影响的行业中，生产力增长速度比其他行业更快，尤其是自2025年以来。图1的顶部分布图按行业是否受到高于或低于平均水平的AI影响进行了划分，并显示了自2012年以来每个组的生产力增长的加权平均值。<sup>5</sup>根据这一指标，在受到人工智能影响的行业中，工人每小时的生产力比ChatGPT发布之前（2022年11月）高出20%以上，而在受较少影响的行业中，仅高出3%。然而，人工智能无法解释这种差异：在ChatGPT出现之前，科技和金融等受人工智能影响的行业的生产力增长速度就比其他经济领域更快。图1的底部分布图则展示了受较多和较少人工智能影响的组别之间生产力增长的差异。
+Productivity has grown faster in more AI-exposed industries than in others, especially since 2025. The top panel of Figure 1 splits industries by whether they have above- or below-average exposure to AI, and shows a weighted average of productivity growth in each group since 2012.<sup>5</sup> By this measure, workers in AI-exposed industries produce over 20% more per hour than they did before the release of ChatGPT (in November 2022), compared with just 3% more for those in less exposed industries. However, AI cannot explain all of this divergence: labor productivity in technology and finance, as in other AI-exposed industries, was growing faster than in other parts of the economy long before ChatGPT. The bottom panel of Figure 1 plots the difference in productivity growth between the more and less AI-exposed groups.
 
-尽管如此，自2025年起，受人工智能影响的行业的生产力增长速度比2020至2024年或疫情前都要快。2020-2024年的趋势表明，自2025年起，受人工智能影响的行业的生产力将比其他行业高出5个百分点；实际上，其增长幅度甚至达到了13个百分点。在受人工智能影响较大的与较小的行业之间，生产力差异在短短一年半内增长的幅度与2012至2019年间相同。
+Even so, since 2025, productivity in AI-exposed industries has grown faster than it did either from 2020 to 2024 or before the pandemic. The 2020–2024 trend implies that productivity in AI-exposed industries would have grown 5 percentage points more than in other industries since 2025; in fact, it grew 13 points more. The difference in productivity between more and less AI-exposed industries grew almost as much in just the past year and a half as it did from 2012 to 2019.
 
-![**各行业的劳动生产力增长情况** $69](../../media/ccb955089448.webp)
+![**Labor productivity growth by industry** $69](../../media/ccb955089448.webp)
 
-*Figure 1：**各行业的劳动生产力增长情况**
+*Figure 1：**Labor productivity growth by industry**
 $69*
 
-这种生产力增长是从哪里来的呢？在图2中，我们将每个行业2020–2024年的生产力增长率从其2025年以来的增长率中减去，然后将结果与人工智能的参与度进行对比。这样我们就可以使用差异-差异框架来比较那些受人工智能影响较小和较大的行业在近期生产力提升方面的差异。这项分析的一个注意事项是，我们之所以选择关注2025年以来的增长情况，部分原因是查看了数据；更早的起始日期显示出对趋势的偏离较小（附录A）。
+Where has this productivity growth come from? In Figure 2, we subtract each industry’s 2020–2024 productivity growth rate from its rate since 2025 and plot the result against AI exposure. This lets us compare recent productivity speedups between more and less AI-exposed industries using a difference-in-differences framework. One caveat with this analysis is that we chose to focus on growth since 2025 in part by looking at the data; earlier start dates show smaller breaks from trend (Appendix A).
 
-![**各行业相对于趋势的生产力水平** 每个行业的劳动生产力增长率是否高于趋势，根据其人工智能应用程度进行绘制。行业高于趋势的增长率是指2025年至2026年第二季度的增长率减去2020-2024年的增长率。一个行业的人工智能应用程度是指其员工平均的应用情况，按照2021-2022年OEWS中的就业和工资权重进行加权计算。例如，数据处理是第三大受人工智能影响的行业。自2025年以来，其年度劳动生产力增长率比前五年高出约7个百分点。圆圈大小与2021年第三季度至2022年第三季度名义增加值成正比。回归线以黑色表示；其斜率在图例中说明。图例还显示了自2025年以来由回归线所暗示的总生产力提升幅度，以每年百分比点为单位。 这等于斜率系数乘以行业曝光度，再加上增值权重。](../../media/c52711ac0b01.webp)
+![**Productivity relative to trend by industry** Each industry’s labor productivity growth rate above trend, plotted against its AI exposure. Industry growth rate above trend is the growth rate from 2025 through Q2 2026 minus the 2020–2024 growth rate. An industry’s AI exposure is the average observed exposure of its workers, weighted by employment and wages from the 2021–2022 OEWS. For example, data processing is the third most exposed industry. Since 2025, its annual labor productivity growth has been about 7 percentage points higher than in the five years before. Circle sizes are proportional to nominal value added in Q3 2021–Q3 2022. The regression line is shown in black; its slope is reported in the legend. The legend also reports the total productivity uplift since 2025 implied by the regression line, measured in percentage points per year. This equals the slope coefficient times industry exposure, added up with value-added weights.](../../media/c52711ac0b01.webp)
 
-*Figure 2：**各行业相对于趋势的生产力水平**
-每个行业的劳动生产力增长率是否高于趋势，根据其人工智能应用程度进行绘制。行业高于趋势的增长率是指2025年至2026年第二季度的增长率减去2020-2024年的增长率。一个行业的人工智能应用程度是指其员工平均的应用情况，按照2021-2022年OEWS中的就业和工资权重进行加权计算。例如，数据处理是第三大受人工智能影响的行业。自2025年以来，其年度劳动生产力增长率比前五年高出约7个百分点。圆圈大小与2021年第三季度至2022年第三季度名义增加值成正比。回归线以黑色表示；其斜率在图例中说明。图例还显示了自2025年以来由回归线所暗示的总生产力提升幅度，以每年百分比点为单位。 这等于斜率系数乘以行业曝光度，再加上增值权重。*
+*Figure 2：**Productivity relative to trend by industry**
+Each industry’s labor productivity growth rate above trend, plotted against its AI exposure. Industry growth rate above trend is the growth rate from 2025 through Q2 2026 minus the 2020–2024 growth rate. An industry’s AI exposure is the average observed exposure of its workers, weighted by employment and wages from the 2021–2022 OEWS. For example, data processing is the third most exposed industry. Since 2025, its annual labor productivity growth has been about 7 percentage points higher than in the five years before. Circle sizes are proportional to nominal value added in Q3 2021–Q3 2022. The regression line is shown in black; its slope is reported in the legend. The legend also reports the total productivity uplift since 2025 implied by the regression line, measured in percentage points per year. This equals the slope coefficient times industry exposure, added up with value-added weights.*
 
-在那些受到人工智能影响最大的行业中，生产力增长特别迅速——这些行业包括计算机系统、数据处理、银行和软件（被计入出版行业）。<sup>6</sup>而像零售和运输这样的较少受影响的行业，生产力增长则比过去趋势慢一些。根据我们的衡量标准，当行业工人更多地使用人工智能时，该行业就更受影响；但这可能没有考虑到另一种类型的人工智能影响：对计算机芯片及相关实体产品的需求。图2显示，尽管人工智能影响有限，电气设备、制造金属和计算机制造行业的生产力仍实现了强劲增长。<sup>7</sup>
+Productivity has grown especially fast in the most AI-exposed quarter of industries—a group that includes computer systems, data processing, banks, and software (which is counted as part of the publishing industry).<sup>6</sup> Productivity in less exposed industries, like retail and trucking, has grown more slowly than its past trend, on average. By our measures, an industry is more exposed when its workers use AI more, but that might not capture another kind of AI exposure: demand for computer chips and related physical goods. Figure 2 shows strong productivity growth in electrical equipment, fabricated metals, and computer manufacturing despite modest AI exposure.<sup>7</sup>
 
-这些效率提升幅度足够大，需要加以解释，但远远超出了单纯由人工智能带来的影响。在不同行业中，人工智能的普及程度越高，生产力增长越快：观察到的普及程度增加10个百分点，会导致劳动生产力每年增加2.4个百分点，95%的置信区间为1.2–3.5。根据这种普及程度与生产力之间的关系进行外推的话，意味着自2025年以来，美国劳动生产力每年因人工智能提升了4.4个百分点。这一估计与其他数据难以吻合。员工描述的人工智能带来的时间节省意味着劳动生产力每年约增加0.4个百分点。<sup>8</sup>对企业的调查也表明实际但适度的生产力提升。<sup>9</sup>
+These speedups are large enough to require an explanation, but too large to be driven solely by AI. Across industries, greater AI exposure predicts faster productivity growth: a 10 percentage point increase in observed exposure is associated with an increase in labor productivity growth of 2.4 percentage points per year, with a 95% confidence interval of 1.2–3.5. Extrapolating this relationship between exposure and productivity would mean that since 2025, annual US labor productivity growth has been 4.4 percentage points higher due to AI. This estimate is hard to square with other data points. Workers describe AI time savings that imply a total labor productivity uplift of around 0.4 percentage points per year.<sup>8</sup> Surveys of firms similarly suggest real but modest productivity gains.<sup>9</sup>
 
-我们可能会质疑人工智能是否导致了*任何*生产力增长的提升。人工智能的崛起与其他经济变化同时发生——最显著的是远程工作以及利率和贸易的波动。自2021年以来，远程工作的比例保持平稳或缓慢下降，这与2023年至今相对生产力增长平稳后迅速上升的模式不符。<sup>10</sup>此外，关于远程工作的研究并未始终显示出工人和企业的生产力提升，而关于人工智能的研究则显示了这种提升。在考虑利率和贸易的影响后，各行业的超额劳动生产率增长仍然持续存在（附录A.3）。在考虑了众多其他因素之后，那些受影响最严重的行业在季度内的增长速度更快。自2025年以来，这些行业的年度生产力增长比其他行业快了6个百分点。 仅计算这一差异就表明，人工智能每年为整体生产力增长增加了约1.5个百分点——这一数值介于上述推算值以及工人和企业自身的估计之间。
+We might question whether AI is behind *any* of the increase in productivity growth. AI’s rise has overlapped with other changes to the economy—most notably remote work and shocks to interest rates and trade. Work-from-home rates have been flat or slowly declining since 2021, which doesn’t fit the flat-then-fast pattern of relative productivity growth from 2023 to today.<sup>10</sup> Moreover, studies of remote work don’t consistently show productivity gains for workers and firms, whereas studies of AI do. When we adjusted for exposure to interest rates and trade, the excess labor productivity growth across industries persisted (Appendix A.3). The faster growth in the most exposed quarter of industries held up even after accounting for a bevy of other factors. Since 2025, annual productivity growth has sped up 6 percentage points more in these industries than in others. Counting just this difference implies that AI has added around 1.5 percentage points per year to total productivity growth—somewhere between the extrapolation mentioned above and workers’ and firms’ own estimates.
 
-我们仍然认为，目前对人工智能贡献的估计可能过于乐观了。另一个重要的生产力指标——全要素生产率（TFP）则显示出较高的增长，但幅度较小。全要素生产率排除了资本和工人技能对劳动生产率的贡献，常用于衡量技术进步，自2024年以来增长速度约为疫情前的两倍。然而，自2025年以来其增长并未明显加速。一种被称为利用调整全要素生产率的指标在过去两年几乎没有增长，尽管这主要归因于与人工智能关联不大的行业变化。附录A.4对这些指标进行了更详细的讨论。
+We still suspect that this overstates the contribution of AI so far. Another key productivity indicator, total factor productivity (TFP), shows elevated but less pronounced growth. TFP, which excludes the contributions of capital and worker skills to labor productivity and is often used to measure technological progress, has grown around twice as quickly since 2024 as before the pandemic. But it has not clearly picked up since 2025. A popular variant known as utilization-adjusted TFP has barely grown in the past two years, though this seems largely due to changes in industries with little relation to AI. Appendix A.4 discusses these indicators in more detail.
 
-根据证据分析，我们估计自2025年起，由于人工智能的影响，美国劳动生产力每年将增加0.3–1个百分点（见附录A）。这一估计考虑了我们在衡量人工智能对生产力影响方面存在的不确定性，因为目前各种数据来源并没有明确指向一个统一的数值。如果受人工智能影响的行业生产力继续快速增长，而其他行业则没有，我们将更有信心认为人工智能对生产力产生了显著影响。
+Weighing the evidence, we arrive at a cautious estimate of 0.3–1 percentage points per year in additional US labor productivity growth due to AI since 2025 (see Appendix A). This estimate builds in our uncertainty about how best to measure AI’s effect on productivity, given that the various sources of data so far do not all clearly point to a single number. If productivity continues to grow quickly in AI-exposed industries but not in others, we will become more confident that AI is having a sizable effect on productivity.
 
-## 来自调查受访者的证据
+## Evidence from survey respondents
 
-自2026年4月起，每月都会通过[Anthropic经济指数调查](https://www.anthropic.com/research/economic-index-survey-announcement)邀请新的随机样本的Claude用户参与个人订阅计划，回答关于人工智能如何影响他们工作以及他们预期未来会有什么影响的问题（更多细节见附录C）。
+Each month since April 2026, the [Anthropic Economic Index Survey](https://www.anthropic.com/research/economic-index-survey-announcement) has invited a new random sample of Claude users on personal subscription plans to answer questions about how AI is affecting their work and what effects they expect it to have in the future (see Appendix C for more details).
 
-受访者报告称在生产力方面获得了显著提升。在调查的每个月中，超过三分之二的受访者表示人工智能显著提高了他们的工作生产力。在更多接触人工智能的工作岗位上，这种提升更为明显：在4月和10月接受采访的人群中，回答“显著”或“极大”的人比例从73%上升到84%，而在较少接触人工智能的工作岗位上，这一比例则从61%上升到67%（图3）。因此，在更多接触人工智能的工作岗位上，这一提升大约多了5个百分点，不过我们的样本规模太小，无法排除两组人群都有相同提升的可能性。<sup>11</sup>
+Respondents report large perceived gains in productivity. In every month of the survey so far, more than two-thirds of respondents have said that AI raises their productivity at work “a lot” or “enormously.” These gains are larger in more AI-exposed jobs: among people interviewed in both April and October, the share answering “a lot” or “enormously” rose from 73% to 84% for those in more exposed jobs, and from 61% to 67% for those in less exposed jobs (Figure 3). Thus, the increase was about 5 percentage points larger for those in more exposed jobs, though our sample is too small to rule out an equal increase in both groups.<sup>11</sup>
 
-![根据职业暴露程度划分的生产力提升情况   在询问人工智能是否提升了工作生产力时，回答“非常”或“极大”的受访者比例。样本包含约650名在2026年4月和10月参与经济指数调查的雇员。人工智能暴露指4月份所记录的职业暴露情况。我们将人们分为两组，依据其职业的暴露程度是高于还是低于平均水平，且以美国就业数据作为权重。在每组中，人们的权重取决于其职业暴露程度与平均值的差距。垂直线表示95%置信区间。](../../media/ab43472e4046.webp)
+![**Productivity gains by occupational exposure** Share of respondents who answered “a lot” or “enormously” when asked whether AI had increased their productivity at work. The sample consists of about 650 employed people who answered the Economic Index Survey in both April and October 2026. AI exposure is the observed exposure of the occupation reported in April. We split people into two groups by whether their occupation had above- or below-average exposure, with the average weighted by US employment. Within each group, people were weighted by how far their occupation’s exposure was from that average. Vertical lines show 95% confidence intervals.](../../media/ab43472e4046.webp)
 
-*Figure 3：根据职业暴露程度划分的生产力提升情况  
-在询问人工智能是否提升了工作生产力时，回答“非常”或“极大”的受访者比例。样本包含约650名在2026年4月和10月参与经济指数调查的雇员。人工智能暴露指4月份所记录的职业暴露情况。我们将人们分为两组，依据其职业的暴露程度是高于还是低于平均水平，且以美国就业数据作为权重。在每组中，人们的权重取决于其职业暴露程度与平均值的差距。垂直线表示95%置信区间。*
+*Figure 3：**Productivity gains by occupational exposure**
+Share of respondents who answered “a lot” or “enormously” when asked whether AI had increased their productivity at work. The sample consists of about 650 employed people who answered the Economic Index Survey in both April and October 2026. AI exposure is the observed exposure of the occupation reported in April. We split people into two groups by whether their occupation had above- or below-average exposure, with the average weighted by US employment. Within each group, people were weighted by how far their occupation’s exposure was from that average. Vertical lines show 95% confidence intervals.*
 
 $6a
 
-![根据职业不同，人们向 Claude 提出的工作任务   个人与 Claude 进行的工作对话中，属于自身职业类别（橙色）、计算任务（蓝色）或所有其他任务（灰色）的平均比例。对于从事计算职业的人来说，自身职业相关对话和计算任务是相同的。样本包括约17,650名在2026年4月至10月期间受雇的经济指数调查受访者，这些数据来自于他们从2026年10月7日至11月13日对 Claude chat、Cowork 和 Claude Code的使用情况。仅包含至少有五次工作对话的受访者。](../../media/6f99146f8666.webp)
+![**Work tasks people bring to Claude, by occupation** Average share of a person’s work conversations with Claude that belong to their own occupation group (orange), computing tasks (blue), or all other tasks (gray). For people in computing occupations, own-occupation and computing tasks are the same. The sample consists of about 17,650 employed Economic Index Survey respondents from April to October 2026, linked to their Claude chat, Cowork, and Claude Code use from October 7 to November 13, 2026. It is limited to people with at least five work conversations.](../../media/6f99146f8666.webp)
 
-*Figure 4：根据职业不同，人们向 Claude 提出的工作任务  
-个人与 Claude 进行的工作对话中，属于自身职业类别（橙色）、计算任务（蓝色）或所有其他任务（灰色）的平均比例。对于从事计算职业的人来说，自身职业相关对话和计算任务是相同的。样本包括约17,650名在2026年4月至10月期间受雇的经济指数调查受访者，这些数据来自于他们从2026年10月7日至11月13日对 Claude chat、Cowork 和 Claude Code的使用情况。仅包含至少有五次工作对话的受访者。*
+*Figure 4：**Work tasks people bring to Claude, by occupation**
+Average share of a person’s work conversations with Claude that belong to their own occupation group (orange), computing tasks (blue), or all other tasks (gray). For people in computing occupations, own-occupation and computing tasks are the same. The sample consists of about 17,650 employed Economic Index Survey respondents from April to October 2026, linked to their Claude chat, Cowork, and Claude Code use from October 7 to November 13, 2026. It is limited to people with at least five work conversations.*
 
-我们的数据中的两个特征可能导致特定职业任务的比例看起来低于实际水平。首先，数据仅包含个人账户（免费、专业或高级）上的对话，不包括雇主提供的账户。例如，律师可能不允许使用个人账户处理客户工作。其次，这些分类有些是基于判断的：如果销售代表制作了一个用于回复咨询的机器人，这是销售任务还是编程任务呢？我们的分类器关注的是Claude为用户所做的事情，而不是活动的最终目标，因此机器人工作很可能被归类为编程任务。无论如何，数据中的销售、餐饮和建筑行业工人很可能处于AI应用的最前沿，他们正在利用AI扩展自己的职业范围。[利用AI扩大他们的职业范围](https://www.anthropic.com/research/81k-economics)。
+Two features of our data might be causing the share of occupation-specific tasks to appear lower than it really is. First, it only includes conversations on personal plans (Free, Pro, or Max), not employer-provided accounts. Lawyers, for example, might not be allowed to use a personal account for client work. Second, some of these classifications reflect judgment calls: if a sales representative makes a bot for responding to inbound inquiries, is that a sales or a computing task? Our classifier focuses on the work Claude is doing for the user, not the end goal of the activity, so the bot work would likely be classified as coding. Either way, the workers in sales, food service, and construction who show up in our data are likely at the frontier of AI adoption, [using AI to expand the scope of their roles](https://www.anthropic.com/research/81k-economics).
 
-受访者还预计，随着时间推移，AI将承担他们更多的工作。在4月份，我们后来重新采访的人估计，AI可以完全独立完成约36%的工作任务，并预计这一比例将在一年内增长到51%。到那一年中期，他们估计AI可以自主完成约44%的工作任务，这与他们最初的预测趋势一致（图5）。
+Respondents also expect AI to take on more of their work over time. In April, the people we later re-interviewed estimated that AI could do about 36% of their work tasks entirely on its own, and expected that share to grow to 51% in a year. Halfway through that year, they estimated that AI could do about 44% of their work tasks autonomously, in line with the trajectory they originally predicted (Figure 5).
 
-![**AI能够完成、报告及预期的工作任务比例** 正如我们在之前的[经济指数报告)(https://www.anthropic.com/research/economic-index-june-2026-report)中所述，报告暴露率是指受访者认为AI能够完全独自完成的工作任务比例，而预期暴露率是指他们对AI在12个月内能够完成的任务比例的预期值。这两者与本报告其他部分使用的观测暴露度量有所不同。条形图显示了2026年4月和10月的平均报告暴露率，以及2027年4月按2026年4月预测得出的预期暴露率。样本包括约650名在2026年4月和10月都参与经济指数调查的在职人员，未进行加权处理。回答范围不一，平均值采用中点计算。垂直线表示95%置信区间。虚线位于2026年4月报告暴露率和预期暴露率的中间位置。](../../media/ca689cbff03d.webp)
+![**Share of work tasks AI could do, reported and anticipated** As in our last [Economic Index report)(https://www.anthropic.com/research/economic-index-june-2026-report), reported exposure is the share of their work tasks that respondents said AI could do entirely on its own, and anticipated exposure is the share they predicted AI could do in 12 months. Both are distinct from the observed exposure measure used elsewhere in this report. Bars show average reported exposure in April and October 2026, and anticipated exposure for April 2027, as predicted in April 2026. The sample consists of about 650 employed people who answered the Economic Index Survey in both April and October, unweighted. Responses were in ranges, and averages used midpoints. Vertical lines show 95% confidence intervals. The dashed line is halfway between April’s reported and anticipated exposure.](../../media/ca689cbff03d.webp)
 
-*Figure 5：**AI能够完成、报告及预期的工作任务比例**
-正如我们在之前的[经济指数报告](https://www.anthropic.com/research/economic-index-june-2026-report)中所述，报告暴露率是指受访者认为AI能够完全独自完成的工作任务比例，而预期暴露率是指他们对AI在12个月内能够完成的任务比例的预期值。这两者与本报告其他部分使用的观测暴露度量有所不同。条形图显示了2026年4月和10月的平均报告暴露率，以及2027年4月按2026年4月预测得出的预期暴露率。样本包括约650名在2026年4月和10月都参与经济指数调查的在职人员，未进行加权处理。回答范围不一，平均值采用中点计算。垂直线表示95%置信区间。虚线位于2026年4月报告暴露率和预期暴露率的中间位置。*
+*Figure 5：**Share of work tasks AI could do, reported and anticipated**
+As in our last [Economic Index report](https://www.anthropic.com/research/economic-index-june-2026-report), reported exposure is the share of their work tasks that respondents said AI could do entirely on its own, and anticipated exposure is the share they predicted AI could do in 12 months. Both are distinct from the observed exposure measure used elsewhere in this report. Bars show average reported exposure in April and October 2026, and anticipated exposure for April 2027, as predicted in April 2026. The sample consists of about 650 employed people who answered the Economic Index Survey in both April and October, unweighted. Responses were in ranges, and averages used midpoints. Vertical lines show 95% confidence intervals. The dashed line is halfway between April’s reported and anticipated exposure.*
 
-## 失业与薪酬
+## Unemployment and pay
 
-如果人工智能提高了劳动生产率，那么劳动力需求又发生了什么变化呢？按历史标准来看，失业率较低。当前人口调查（CPS）的数据显示，目前[失业率为4.0%](https://www.bls.gov/news.release/archives/empsit_12042026.htm)，较2026年1月略有下降。
+If AI has raised labor productivity, what has happened to labor demand? By historical standards, unemployment is low. Data from the Current Population Survey (CPS) puts the [unemployment rate at 4.0% today](https://www.bls.gov/news.release/archives/empsit_12042026.htm), down slightly since January 2026.
 
-人工智能似乎并未导致那些从事受人工智能影响的职业的工人失业人数增加。由于整体低失业率可能会掩盖对人工智能相关职业工人来说的严峻劳动力市场状况，因此我们根据劳动者当前或之前职业所受到的影响程度，比较了CPS中不同群体的失业率（该数据基于我们[3月的分析结果](https://www.anthropic.com/research/labor-market-impacts)进行了更新）。图6展示了具有高于和低于平均水平的人工智能影响的工人的失业率情况（与图1中的行业划分类似）。如顶部面板所示，接触人工智能的工人历史上面临较低的失业率。但自疫情结束以来，这些群体之间的失业率差异一直保持稳定，如底部面板所示。
+AI does not seem to have increased unemployment for workers in AI-exposed occupations. Since low unemployment overall might mask a tough labor market specifically for AI-exposed workers, we compared unemployment rates for workers in the CPS by the observed exposure of their current or previous occupation (updating our [analysis from March](https://www.anthropic.com/research/labor-market-impacts)). Figure 6 plots unemployment rates for workers with above- and below-average AI exposure (similar to the industry split in Figure 1). Workers exposed to AI have historically faced lower unemployment rates than others, as shown in the top panel. But the difference in unemployment rates between these groups has remained steady since the end of the pandemic, as shown in the bottom panel.
 
-![**按职业划分的失业率** 工人的人工智能暴露程度是指他们当前或以往职业的观测到的暴露水平。顶部图表展示了具有高于和低于平均水平暴露水平的工人的CPS失业率。组平均值对较大的职业以及具有较高人工智能暴露水平的群体给予更大权重，而对于其他群体则给予较低的权重。底部图表显示了两组失业率之间的差异。阴影带表示相对于2012至2019年平均差异的95%置信区间，标准误差按职业分类。](../../media/26535b07484a.webp)
+![**Unemployment by occupation** A worker’s AI exposure is the observed exposure of their current or previous occupation. The top panel shows CPS unemployment rates for workers with above- and below-average exposure. Group averages give more weight to larger occupations and those with more AI exposure, for the exposed group, or less AI exposure, for the other group. The bottom panel plots the difference between the two groups’ unemployment rates. The shaded band shows the 95% confidence interval relative to the average difference from 2012 to 2019, with standard errors clustered by occupation.](../../media/26535b07484a.webp)
 
-*Figure 6：**按职业划分的失业率**
-工人的人工智能暴露程度是指他们当前或以往职业的观测到的暴露水平。顶部图表展示了具有高于和低于平均水平暴露水平的工人的CPS失业率。组平均值对较大的职业以及具有较高人工智能暴露水平的群体给予更大权重，而对于其他群体则给予较低的权重。底部图表显示了两组失业率之间的差异。阴影带表示相对于2012至2019年平均差异的95%置信区间，标准误差按职业分类。*
+*Figure 6：**Unemployment by occupation**
+A worker’s AI exposure is the observed exposure of their current or previous occupation. The top panel shows CPS unemployment rates for workers with above- and below-average exposure. Group averages give more weight to larger occupations and those with more AI exposure, for the exposed group, or less AI exposure, for the other group. The bottom panel plots the difference between the two groups’ unemployment rates. The shaded band shows the 95% confidence interval relative to the average difference from 2012 to 2019, with standard errors clustered by occupation.*
 
-同样，工人的工资似乎目前并未受到人工智能的影响。自2012年以来，接触过人工智能的工人和其他人的实际小时工资几乎同步增长（图7）。<sup>12</sup> 自2025年起，这两类群体的工资增长都停滞了。但无论是ChatGPT还是2025年人工智能在行业中的生产力提升，都没有体现在与人工智能接触相关的相对工资增长上。
+Similarly, worker pay seems unaffected by AI so far. Real hourly pay has grown nearly in lockstep for AI-exposed workers and others since 2012 (Figure 7).<sup>12</sup> Since 2025, pay growth for both groups has stagnated. But neither ChatGPT nor the 2025 productivity speedup in AI-exposed industries shows up in relative pay growth by AI exposure.
 
-![**不同职业的实际每小时工资增长情况** 员工的AI接触程度指的是其所在职业的观测接触程度。图表展示了高于和低于平均水平的员工在CPS工资方面的增长情况。工资增长是指自2012年第一季度以来实际常规每小时收入的对数差异。组平均值对规模较大的职业以及具有较高AI接触程度的群体给予更多权重，而对于其他群体则给予较低的权重。](../../media/091237762d33.webp)
+![**Real hourly pay growth by occupation** A worker’s AI exposure is the observed exposure of their occupation. Lines plot CPS pay growth for workers with above- and below-average exposure. Pay growth is the difference in log real usual hourly earnings since Q1 2012. Group averages give more weight to larger occupations and those with more AI exposure, for the exposed group, or less AI exposure, for the other group.](../../media/091237762d33.webp)
 
-*Figure 7：**不同职业的实际每小时工资增长情况**
-员工的AI接触程度指的是其所在职业的观测接触程度。图表展示了高于和低于平均水平的员工在CPS工资方面的增长情况。工资增长是指自2012年第一季度以来实际常规每小时收入的对数差异。组平均值对规模较大的职业以及具有较高AI接触程度的群体给予更多权重，而对于其他群体则给予较低的权重。*
+*Figure 7：**Real hourly pay growth by occupation**
+A worker’s AI exposure is the observed exposure of their occupation. Lines plot CPS pay growth for workers with above- and below-average exposure. Pay growth is the difference in log real usual hourly earnings since Q1 2012. Group averages give more weight to larger occupations and those with more AI exposure, for the exposed group, or less AI exposure, for the other group.*
 
-为什么在生产力发生显著变化的情况下，人工智能并未对失业或工资水平产生影响？人类员工仍然从事许多人工智能无法完成的任务。人工智能的应用主要集中在计算任务上，这些任务仅占大多数员工工作的一小部分（图4）。在企业中，28%的企业在2025年下半年报告了在客户服务或业务发展等业务职能中使用人工智能的情况，但57%的采用者仅在三项或更少职能中使用人工智能。<sup>13</sup>对于人工智能尚未能够完成的瓶颈任务来说，员工依然至关重要。
+Why hasn’t AI affected unemployment or pay amid stark changes in productivity? Human workers still perform many work tasks that AI does not. AI use is highly concentrated in computing tasks, which make up only a modest share of what most workers do (Figure 4). Among firms, 28% reported AI use in the second half of 2025 for any business function, like customer service or business development, but 57% of these adopters used AI in three or fewer functions.<sup>13</sup> Workers remain essential for the bottleneck tasks that AI does not yet do.
 
-尽管人工智能自动化了一些工作并减少了对工人的需求，但它也可以通过创造新的工作机会来增加劳动力需求。工人利用人工智能完成其常规职责之外的新任务。如果人工智能带来的生产力提升使得产品更快或更便宜，那么可能会产生新的劳动力需求。在生产力上升的同时，对劳动力需求的积极和消极影响可能会大致平衡。与此同时，自2023年以来，受人工智能影响的行业人数有所减少，而其他行业则有所增长，不过自2025年以来这一下降趋势并未明显加剧（附录B）。尽管失业率较低，但这可能表明劳动力需求正在从这些受影响的行业转移出去。
+Even as AI automates some tasks and depresses the need for workers, it can also expand labor demand by creating new work. Workers use AI to perform new tasks outside their usual roles. And if AI productivity gains translate to faster or cheaper products, that could create new labor demand. Positive and negative pressures on labor demand may roughly balance even as productivity rises. Meanwhile, headcount in AI-exposed industries has declined since 2023 even as it has grown in other industries, though this slide hasn’t noticeably steepened since 2025 (Appendix B). Despite low unemployment, that could signal that labor demand is shifting away from exposed industries.
 
-话虽如此，如果劳动生产力增长速度快但工资增长速度不快，那么工人所获得的收益比例就会降低。<sup>14</sup>在2023–2024年短暂稳定后，劳动份额在2025年再次下降。<sup>15</sup>这一份额如何变化部分取决于工人从生产力提升中获益的程度。<sup>16</sup>过去的证据表明，企业生产力提升中的[不到一半的收益](https://www.journals.uchicago.edu/doi/abs/10.1086/694153)会传递给工人，而传递下来的收益主要流向了[更高收入的群体](https://academic.oup.com/qje/article-abstract/134/3/1343/5420483)和[高管人员](https://doi.org/10.1257/aer.20240404)。在更多家庭拥有生产资本的地区，对人工智能的预期也[不那么负面](https://cepr.org/publications/dp22250)。 我们的调查也显示了类似的差异：员工报告的生产力提升情况几乎与自雇者或拥有员工的企业主一样频繁（分别为70%、77%和78%），但只有49%的员工认为人工智能会对他们的薪资有积极影响，而自雇者和企业主中分别有69%和78%的人持此观点（图8）。<sup>17</sup>
+That said, fast labor productivity growth without equally fast growth in pay means [workers earn a smaller share of the output](https://www.anthropic.com/institute/econ-scenarios).<sup>14</sup> After briefly stabilizing in 2023–2024, the labor share began declining again in 2025.<sup>15</sup> How this share evolves depends in part on how much workers benefit from productivity gains.<sup>16</sup> Past evidence suggests that [less than half of the gains](https://www.journals.uchicago.edu/doi/abs/10.1086/694153) in firm productivity are passed on to workers, and that the gains that are passed on go mostly to [higher earners](https://academic.oup.com/qje/article-abstract/134/3/1343/5420483) and [executives](https://doi.org/10.1257/aer.20240404). Expectations about AI are also [less negative](https://cepr.org/publications/dp22250) in places where more households own productive capital. We see a similar divide in our survey: employees report large productivity gains almost as often as those who are self-employed or business owners with employees (70% versus 77% and 78%, respectively), but only 49% of employees expect AI to be good for their pay, compared with 69% of the self-employed and 78% of owners (Figure 8).<sup>17</sup>
 
-![**人工智能对不同就业状态薪酬的影响预期** 期望在未来几年内人工智能对其薪酬和收入产生负面、中性或正面影响的在职受访者比例。样本包括来自七次调查周期（2026年4月至10月）的新经济指数调查受访者，他们同时也回答了生产力问题，未进行权重计算。95%置信区间与每个柱状图之间的差距约为2点。](../../media/95a09ac0594e.webp)
+![**Expected effect of AI on pay by employment status** Share of employed respondents who expect AI to have a negative, neutral, or positive effect on their pay and earnings over the next few years. The sample consists of new Economic Index Survey respondents from all seven waves (April to October 2026) who also answered the productivity question, unweighted. The 95% confidence intervals are within about 2 points of each bar.](../../media/95a09ac0594e.webp)
 
-*Figure 8：**人工智能对不同就业状态薪酬的影响预期**
-期望在未来几年内人工智能对其薪酬和收入产生负面、中性或正面影响的在职受访者比例。样本包括来自七次调查周期（2026年4月至10月）的新经济指数调查受访者，他们同时也回答了生产力问题，未进行权重计算。95%置信区间与每个柱状图之间的差距约为2点。*
+*Figure 8：**Expected effect of AI on pay by employment status**
+Share of employed respondents who expect AI to have a negative, neutral, or positive effect on their pay and earnings over the next few years. The sample consists of new Economic Index Survey respondents from all seven waves (April to October 2026) who also answered the productivity question, unweighted. The 95% confidence intervals are within about 2 points of each bar.*
 
-## 未来职业可能面临什么机遇
+## What might be ahead for jobs
 
-关于就业的汇总数据表明人工智能几乎没有影响。但劳动力市场在某些领域存在弱点，例如大学毕业生初级职位：[最近的](https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-56.pdf) [研究](https://www.dallasfed.org/research/papers/2026/wp2642)表明，对于像计算机科学、统计学和新闻学这样高度相关专业的学生来说，就业结果有所恶化。这些结果引发了人们对更大范围对就业影响的担忧。
+Aggregate data on employment shows little impact from AI. But the labor market has shown weaknesses in specific areas, like entry-level jobs for college graduates: [recent](https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-56.pdf) [research](https://www.dallasfed.org/research/papers/2026/wp2642) suggests that job outcomes have soured for students graduating with highly exposed majors like computer science, statistics, and journalism. Results like these have raised concerns that larger impacts on employment loom.
 
-我们的研究方法无法衡量失业对首次就业者的影响。由于22-24岁的大学毕业生仅占劳动力的约2%，他们状况的显著恶化也不会反映在整体失业率中。我们关于失业的无发现结果可能与年轻大学毕业生面临较弱的劳动力市场同时出现，尽管现有研究提供的不同信号使得很难确定这种弱点究竟有多少可以归因于人工智能。<sup>18</sup>
+Our approach can’t measure unemployment impacts on first-time workers. And because college graduates ages 22–24 make up only about 2% of the labor force, even a sharp deterioration in their outcomes would not register in overall unemployment rates. Our null findings for unemployment can coexist with a weakening labor market for young, AI-exposed college graduates, though mixed signals from existing studies make it unclear how much of that weakness can be attributed to AI.<sup>18</sup>
 
-工人的信念提供了对人工智能对就业影响的群体智慧评估。自2025年以来，美国工人对劳动力市场的预期变得更加悲观。图9展示了来自[消费者预期调查](https://www.newyorkfed.org/microeconomics/sce)的回应。<sup>19</sup>自2025年以来，失业预期有所上升（黄色曲线）；在11月时，受访者认为12个月内失业率将更高的概率为42%。
+Workers’ beliefs provide a wisdom-of-crowds assessment of the employment implications of AI. Since 2025, US workers have become more pessimistic about the labor market. Figure 9 charts responses from the [Survey of Consumer Expectations](https://www.newyorkfed.org/microeconomics/sce).<sup>19</sup> Unemployment expectations have climbed since 2025 (yellow line); in November, respondents put the chance that unemployment will be higher in 12 months at 42%.
 
-工人对自己工作稳定性似乎更加自信：平均而言，他们报告在接下来12个月内失业的概率为15%（蓝线）。自ChatGPT发布以来，这一概率上升了约4个百分点，但按疫情前标准来看仍属正常。另一方面，受访者对失业后寻找新工作的前景更为悲观。他们认为在三个月内找到新工作的机会为47%（灰线），比2023年下降了约10个百分点。到2025年12月，[10%的工人](https://www.bostonfed.org/publications/current-policy-perspectives/2026/workers-perspectives-on-ai.aspx)担心人工智能会导致他们失业，而去年这一比例仅为5%。 在2026年8月进行的另一项调查中[显示](https://news.gallup.com/poll/714368/workers-fear-losing-jobs-technology.aspx)，27%的工人表示担心由于技术发展他们的工作会变得过时，这一比例比2017年的13%有所上升。总体而言，人工智能似乎加剧了人们对工作的担忧，这可能会影响工人的消费和职业选择。<sup>20</sup>
+Workers seem more confident in their own job security: on average, they report a 15% chance of losing their job in the next 12 months (blue line). The reported odds have increased by about 4 percentage points since the release of ChatGPT but remain unremarkable by pre-pandemic standards. On the other hand, respondents have become more pessimistic about finding new work if they lose their job. They put their chances of finding a new job within three months at 47% (gray line), down about 10 percentage points since 2023. In December 2025, [10% of workers](https://www.bostonfed.org/publications/current-policy-perspectives/2026/workers-perspectives-on-ai.aspx) were concerned that AI could cost them their jobs, up from 5% a year earlier. In [another survey](https://news.gallup.com/poll/714368/workers-fear-losing-jobs-technology.aspx), conducted in August 2026, 27% of workers said they were worried that their job would become obsolete because of technology, up from 13% in 2017. Overall, AI seems to be contributing to job concerns, which could influence workers’ spending and career choices.<sup>20</sup>
 
-![**关于工作流失和失业的信念** 受访者对自己工作和就业市场平均预期的情况。来源：纽约联储消费者预期调查。关于人工智能相关工作流失的担忧数据来自波士顿联储的补充调查。](../../media/137cd269f294.webp)
+![**Beliefs about job loss and unemployment** Respondents’ average expectations for their own jobs and the job market. Source: Survey of Consumer Expectations, New York Fed. Data on concerns about AI-related job loss comes from a supplemental survey by the Boston Fed.](../../media/137cd269f294.webp)
 
-*Figure 9：**关于工作流失和失业的信念**
-受访者对自己工作和就业市场平均预期的情况。来源：纽约联储消费者预期调查。关于人工智能相关工作流失的担忧数据来自波士顿联储的补充调查。*
+*Figure 9：**Beliefs about job loss and unemployment**
+Respondents’ average expectations for their own jobs and the job market. Source: Survey of Consumer Expectations, New York Fed. Data on concerns about AI-related job loss comes from a supplemental survey by the Boston Fed.*
 
-在我们自己的调查中，对失业的担忧保持稳定。尽管人们认为人工智能能够完成的工作任务比例有所增加，但认为自己可能会失去想要保留的工作的人所占比例从4月到10月仍维持在约10%。高级员工面临失业的风险也保持不变；而初级员工面临的风险甚至有所下降（图10）。那些从事更多受人工智能影响的工作的员工前景更不乐观：11%的人认为他们可能会失去工作，而其他员工中这一比例为7%。他们也更有可能报告过去三个月招聘活动放缓的情况（34%对比25%）。但这两种差异在4月到10月都没有明显增长。<sup>21</sup>
+In our own survey, concern about job loss has held steady. Despite increases in the share of work tasks that people say AI can complete, the percentage who think they’re likely to lose a job they want to keep has remained around 10% from April to October. The perceived risk of job loss for senior colleagues is flat too; for junior colleagues, it has, if anything, edged down (Figure 10). Workers in more AI-exposed jobs generally have a worse outlook: 11% say they are likely to lose a job, compared with 7% of other workers. They’re also more likely to report slower hiring in the past three months (34% versus 25%). But neither difference clearly grew from April to October.<sup>21</sup>
 
-![**失业风险感知** 认为在接下来的12个月内，自己、高级同事或初级同事很可能会或非常可能失去他们想要保留的工作的受访者比例。该问题未提及人工智能。样本由2026年4月至10月每个月一次的新经济指数调查受访者组成，不进行加权处理。阴影带表示95%置信区间。](../../media/80ba8c177a97.webp)
+![**Perceived risk of job loss** Share of employed respondents who say it is likely or very likely (over 60% chance) that they, a senior colleague, or a junior colleague will lose a job they want to keep in the next 12 months. The question does not mention AI. The sample consists of new Economic Index Survey respondents in each monthly wave from April to October 2026, unweighted. Shaded bands show 95% confidence intervals.](../../media/80ba8c177a97.webp)
 
-*Figure 10：**失业风险感知**
-认为在接下来的12个月内，自己、高级同事或初级同事很可能会或非常可能失去他们想要保留的工作的受访者比例。该问题未提及人工智能。样本由2026年4月至10月每个月一次的新经济指数调查受访者组成，不进行加权处理。阴影带表示95%置信区间。*
+*Figure 10：**Perceived risk of job loss**
+Share of employed respondents who say it is likely or very likely (over 60% chance) that they, a senior colleague, or a junior colleague will lose a job they want to keep in the next 12 months. The question does not mention AI. The sample consists of new Economic Index Survey respondents in each monthly wave from April to October 2026, unweighted. Shaded bands show 95% confidence intervals.*
 
-对人工智能的担忧似乎正在影响人类资本投资，这可以从大学专业选择中看出。来自[国家学生清算中心](https://nscresearchcenter.org/)的数据显示，四年制大学计算机专业的学生注册人数从2024年的高峰下降了近20%，而2017年至2024年则增长了54%（图11，上部分）。相比之下，医疗和工程专业由于数字自动化可能遇到物理限制，自2024年以来注册人数大幅上升。这些数字包括所有学习年限的本科生；其他数据表明，计算机专业的下降幅度在一年级和二年级学生中更为明显。<sup>22</sup>
+Concerns about AI seem to be shaping human capital investments, as measured by college major choices. Data from the [National Student Clearinghouse](https://nscresearchcenter.org/) shows that four-year college enrollment in computing majors has dropped by just under 20% from its 2024 peak, after rising by 54% from 2017 to 2024 (Figure 11, top panel).<sup>22</sup> By contrast, health and engineering majors, where digital automation may encounter physical bottlenecks, have seen enrollment rise substantially since 2024. These numbers include undergraduates in all years of study; other data suggests the drop in computing is even steeper among first- and second-year students.<sup>23</sup>
 
-我们将招生趋势与大学专业的人工智能接触程度联系起来。我们通过最近毕业生所从事工作的平均接触程度来衡量一个专业的接触程度。<sup>24</sup> 图11的底部面板展示了2025年春季至2026年之间各专业的招生变化与人工智能接触程度的关系，结果显示，观察到的接触程度增加10个百分点预示着招生下降3.1%。<sup>25</sup> 除了人工智能之外，其他因素如老龄化人口对健康专业需求的增加，以及疫情时期数字技能需求激增现象的消退，也可能推动这些趋势。但[大学生调查](https://news.gallup.com/poll/704087/college-students-weigh-impact-majors-careers.aspx)以及受人工智能影响的毕业生初入职场市场疲软的情况表明，人工智能正在改变学生的选择。 如果是这样，对人工智能和工作的期望可能会加剧人们远离暴露性工作的趋势。<sup>26</sup>
+We connected enrollment trends to a measure of AI exposure for college majors. We determined a major’s exposure by the average observed exposure of jobs held by its recent graduates.<sup>24</sup> The bottom panel of Figure 11 plots changes in enrollment by major between spring 2025 and 2026 against AI exposure, and shows that a 10 percentage point increase in observed exposure predicts a 3.1% decline in enrollment.<sup>25</sup> Factors other than AI, such as aging populations spurring demand for health majors and the unwinding of the pandemic-era surge in demand for digital skills, may be driving some of these trends. But [surveys of college students](https://news.gallup.com/poll/704087/college-students-weigh-impact-majors-careers.aspx), and a weaker entry-level job market for exposed college graduates, suggest that AI is changing students’ choices. If so, expectations about AI and work could add to any shifts away from exposed jobs.<sup>26</sup>
 
-![**按专业划分的大学入学情况** 顶部图表展示了2017年以来四年制大学各专业入学人数增长情况。2026年的数据为初步数据。底部图表显示了2025年春季至2026年春季期间，各专业在两年制和四年制大学中的入学人数变化，以及每个专业与人工智能相关的程度。一个专业的与人工智能相关的程度是指2021-2022年美国社区调查中所显示的22-27岁拥有该学位的工人的平均接触程度。入学人数的变化在顶部图表中以百分比变化表示，在底部图表中以对数差异表示。圆圈大小与2025年的入学人数成正比，回归权重也是如此。回归斜率及其稳健标准误差在图例中说明。[<sup>27</sup>)(#footnote-27)](../../media/fb70a98a8e48.webp)
+![**College enrollment by major** The top panel plots fall enrollment growth since 2017 by major field in four-year colleges. Data for 2026 is preliminary. The bottom panel plots the change in enrollment in two- and four-year colleges between spring 2025 and 2026 by college major against each major’s AI exposure. A major’s AI exposure is the average observed exposure of workers ages 22–27 with that degree in the 2021–2022 American Community Survey. Changes in enrollment are shown as percent changes in the top panel and as log differences in the bottom panel. Circle sizes are proportional to 2025 enrollment, as are regression weights. The regression slope and its robust standard error are reported in the legend.[<sup>27</sup>)(#footnote-27)](../../media/fb70a98a8e48.webp)
 
-*Figure 11：**按专业划分的大学入学情况**
-顶部图表展示了2017年以来四年制大学各专业入学人数增长情况。2026年的数据为初步数据。底部图表显示了2025年春季至2026年春季期间，各专业在两年制和四年制大学中的入学人数变化，以及每个专业与人工智能相关的程度。一个专业的与人工智能相关的程度是指2021-2022年美国社区调查中所显示的22-27岁拥有该学位的工人的平均接触程度。入学人数的变化在顶部图表中以百分比变化表示，在底部图表中以对数差异表示。圆圈大小与2025年的入学人数成正比，回归权重也是如此。回归斜率及其稳健标准误差在图例中说明。[<sup>27</sup>](#footnote-27)*
+*Figure 11：**College enrollment by major**
+The top panel plots fall enrollment growth since 2017 by major field in four-year colleges. Data for 2026 is preliminary. The bottom panel plots the change in enrollment in two- and four-year colleges between spring 2025 and 2026 by college major against each major’s AI exposure. A major’s AI exposure is the average observed exposure of workers ages 22–27 with that degree in the 2021–2022 American Community Survey. Changes in enrollment are shown as percent changes in the top panel and as log differences in the bottom panel. Circle sizes are proportional to 2025 enrollment, as are regression weights. The regression slope and its robust standard error are reported in the legend.[<sup>27</sup>](#footnote-27)*
 
-## 经济指数数据的初步分析
+## Glimpses from the Economic Index data
 
-除了这份报告之外，我们还将发布新的[经济指数数据](https://www.anthropic.com/research/economic-index-data-release-december-2026)，旨在部分反映自动化领域的新兴趋势。现在我们更频繁地发布这些数据，并涵盖更多领域。
+Alongside this report, we’re also releasing new [Economic Index data](https://www.anthropic.com/research/economic-index-data-release-december-2026), which is intended in part to capture emerging trends in automation. We now publish this data more often and with broader coverage.
 
-我们的使用数据显示，代理式工作有所增加。在我们的第一方API流量中，越来越多的记录涉及自动处理前台和行政任务，如安排预约、记录信息以及检查表格。包括Anthropic在内的几家公司最近发布了[基于云的人工智能代理](https://claude.com/resources/articles/claude-duet)，能够完成许多虚拟助手的工作。
+Our usage data shows a rise in agentic work. In our first-party API traffic, an increasing share of transcripts appear to involve automating front-desk and clerical tasks, like scheduling appointments, recording information, and checking forms. Several companies, including Anthropic, have recently released [cloud-based AI agents](https://claude.com/resources/articles/claude-duet) capable of doing much of the work of a virtual assistant.
 
-随着每一代新模型的推出，某些功能似乎都达到了可实现的阈值，就像 Claude Sonnet 3.5 标志着人工智能辅助编程的一个转变一样。在 Claude Opus 5.5 发布后，更多用户开始在他们的 Claude 会话中制作动画或游戏（图12）。
+With every new model generation, some capabilities appear to cross a threshold of viability, much as Claude Sonnet 3.5 marked a shift in AI-assisted coding. Following the release of Claude Opus 5.5, many more users began making animations or games in their Claude sessions (Figure 12).
 
-![**动画和游戏的增加** 该图表显示了在 Claude Code、Claude.ai 和原生 API（1P API）数据中，主要输出为视频、动画或游戏的 Claude 会话比例。垂直线表示 Opus 5.5 的发布时间。](../../media/bee11f2a2c3a.webp)
+![**A rise in animations and games** This plot shows the percentage of Claude sessions where the main output was a video, animation, or game, split across Claude Code, Claude.ai, and first-party API (1P API) data. The vertical line marks the release of Opus 5.5.](../../media/bee11f2a2c3a.webp)
 
-*Figure 12：**动画和游戏的增加**
-该图表显示了在 Claude Code、Claude.ai 和原生 API（1P API）数据中，主要输出为视频、动画或游戏的 Claude 会话比例。垂直线表示 Opus 5.5 的发布时间。*
+*Figure 12：**A rise in animations and games**
+This plot shows the percentage of Claude sessions where the main output was a video, animation, or game, split across Claude Code, Claude.ai, and first-party API (1P API) data. The vertical line marks the release of Opus 5.5.*
 
-如果人工智能模型越来越多地被用于自动化动画和设计工作，那么就业将会受到怎样的影响？制作电子游戏或电影通常需要许多其他劳动密集型任务，如创意策划、预算编制、市场调研、试映会组织、商品开发等。如果这些任务仍然是高预算游戏和电影的瓶颈，对生产力的影响将有限。如果设计和动画工作涉及类似范围的社会和战略任务，对就业的影响也可能有限。
+How will jobs be affected if AI models are increasingly used to automate animation and design? Producing a video game or a movie typically requires many other labor-intensive tasks, such as pitching, budgeting, conducting market research, hosting test screenings, merchandising, and so on. If those tasks remain a bottleneck for high-budget games and movies, the effects on productivity will be limited. And if design and animation jobs involve a similar range of social and strategic tasks, the effects on employment will likely be limited too.
 
-但我们的《[与AI合作](https://www.anthropic.com/research/working-with-ai)`报告中的一个主题是，模块化且易于外包的工作更可能被AI取代，而高语境、多维度的工作，如许多白领工作场所中的工作，则不太可能被替代。那些通常依赖承包商完成一次性动画任务（例如广告或教程）的企业，可能很快就能通过AI工具找到更经济的选择。
+But one theme from our “[Working with AI](https://www.anthropic.com/research/working-with-ai)” report is that modular, easily outsourced work is more likely to be replaced by AI than high-context, multidimensional roles, such as those found in many white-collar workplaces. Businesses that typically rely on contractors for one-off animations (for an advertisement or tutorial, for instance) may soon find cheaper options through AI tools.
 
-可外包工作的另一个例子是客户服务和电话处理。在2026年3月的报告中，我们指出第一方API流量包含了许多通常由客户服务代表完成的任务——这表明部分工作可能可以通过人工智能实现自动化。大约在同一时期，根据Revelio Labs的数据，全球呼叫中心就业人数开始十年来的首次下降。
+Another example of outsourceable work is customer service and call handling. In our [March 2026 report](https://www.anthropic.com/research/labor-market-impacts), we pointed out that our first-party API traffic included many tasks typically performed by customer service representatives—a sign that some of this work may be possible to automate with AI. Around that same time, according to data from Revelio Labs, [global call center employment began decreasing](https://www.reveliolabs.com/news/ai-and-work/after-a-decade-of-growth-global-call-center-employment-is-shrinking) for the first time in over 10 years.
 
-## 讨论
+## Discussion
 
-在十月，[预测研究研究所](https://leap.forecastingresearch.org/forecasts/millennium-prize)询问了人工智能专家，到2026年底人工智能是否能够帮助解决纳维-斯托克斯问题之外的另一个千年大奖难题。他们估计有20%的概率。一个月后，一位与Claude合作的Anthropic数学家发布了一份[证明](https://alpo.ge/remark.pdf)，针对的是黎曼假设这一难题。人工智能能力的进步甚至让近距离观察者也感到惊讶。
+In October, the [Forecasting Research Institute asked AI experts](https://leap.forecastingresearch.org/forecasts/millennium-prize) whether AI would help solve another Millennium Prize Problem besides Navier–Stokes by the end of 2026. They gave it a 20% chance. One month later, an Anthropic mathematician working with Claude released a [proof](https://alpo.ge/remark.pdf) of one such problem, the Riemann hypothesis. Capability advances in AI have continued to surprise even close observers.
 
-经济数据似乎几乎没有受到人工智能发展的影响。在本报告中，我们详细探讨了美国的生产力、失业率和工资情况。我们发现一些受人工智能影响的行业生产力有所提升，尽管我们难以排除其他可能的原因。与其他职业相比，受人工智能影响的职业的工资和失业率总体上没有变化。但除了主要经济统计数据之外，大学生似乎正在远离某些职业道路，我们采访的许多公司报告称招聘放缓且角色职责发生变化，用户也证实自动化程度正在提高。
+The economic data has been, if anything, surprisingly unaffected by developments in AI. In this report, we took a closer look at productivity, unemployment, and wages in the US. We saw suggestive evidence of an increase in productivity in exposed industries, although we found it difficult to rule out alternative explanations for this trend. Wages and unemployment in AI-exposed jobs show no overall changes relative to other jobs. But outside the topline economic statistics, college students appear to be shifting away from certain career paths, many firms we interviewed report slowed hiring and shifting role responsibilities, and users attest to increasing levels of automation.
 
-模型能力将继续提升。例如，[OpenAI](https://openai.com/index/perplexity-and-intelligence/)和[Anthropic](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)最近披露了具有更高智能度的内部模型。但这些新能力何时能影响经济结果仍是一个悬而未决的问题。到2027年，我们将对这种智能能带来什么有更深入的了解。
+Model capabilities will continue to increase. [OpenAI](https://openai.com/index/perplexity-and-intelligence/) and [Anthropic](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier), for example, have recently disclosed internal models with greater intelligence. But how soon these new capabilities will affect economic outcomes remains an open question. In 2027, we’ll learn a lot more about what that intelligence gets us.
 
-## 附录
+## Appendix
 
-可[在此](https://www.anthropic.com/document/economic-index-december-2026-appendix)查看。
+Available [here](https://www.anthropic.com/document/economic-index-december-2026-appendix).
 
-## 参考文献
+## References
 
-Allen, Jeffrey S., “监测美国经济中的人工智能应用”，联邦储备系统理事会FEDS Notes，2026年4月3日。[https://doi.org/10.17016/2380-7172.4032](https://doi.org/10.17016/2380-7172.4032)
+Allen, Jeffrey S., “Monitoring AI Adoption in the U.S. Economy,” FEDS Notes, Board of Governors of the Federal Reserve System, April 3, 2026. [https://doi.org/10.17016/2380-7172.4032](https://doi.org/10.17016/2380-7172.4032)
 
-安格里斯特，乔舒亚·D.和约恩-斯泰芬·皮什克，《大体无害的经济计量学：经验主义者的伴侣》，新泽西州普林斯顿：普林斯顿大学出版社，2009年。
+Angrist, Joshua D. and Jörn-Steffen Pischke, *Mostly Harmless Econometrics: An Empiricist’s Companion*, Princeton, NJ: Princeton University Press, 2009.
 
-安thropic，“宣布人类性经济指数调查”，2026年4月22日。[https://www.anthropic.com/research/economic-index-survey-announcement](https://www.anthropic.com/research/economic-index-survey-announcement)
+Anthropic, “Announcing the Anthropic Economic Index Survey,” April 22, 2026. [https://www.anthropic.com/research/economic-index-survey-announcement](https://www.anthropic.com/research/economic-index-survey-announcement)
 
-阿曼蒂耶，奥利维尔，乔治奥·托帕，威尔伯特·范德克劳乌和巴西特·扎法尔，“消费者预期调查概述”，《经济政策评论》，纽约联邦储备银行，2017年，第23卷（2期），第51-72页。
+Armantier, Olivier, Giorgio Topa, Wilbert van der Klaauw, and Basit Zafar, “An Overview of the Survey of Consumer Expectations,” *Economic Policy Review*, Federal Reserve Bank of New York, 2017, 23 (2), 51-72.
 
-阿舍尔，肯德拉，约翰·格莱瑟，彼得·B.梅耶，杰伊·斯图尔特和杰林·瓦尔格塞，“劳工统计局季度劳动生产力估计的修订：幅度有多大？”，《月度劳动评论》，2022年3月。[https://doi.org/10.21916/mlr.2022.10](https://doi.org/10.21916/mlr.2022.10)
+Asher, Kendra, John Glaser, Peter B. Meyer, Jay Stewart, and Jerin Varghese, “Revisions to BLS Quarterly Labor Productivity Estimates: How Large Are They?,” *Monthly Labor Review*, March 2022. [https://doi.org/10.21916/mlr.2022.10](https://doi.org/10.21916/mlr.2022.10)
 
-阿特金、大卫、安托万妮特·肖尔和苏米特·辛德，“在家工作、工人分类与发展”，NBER工作论文31515，2023年。[https://doi.org/10.3386/w31515](https://doi.org/10.3386/w31515)
+Atkin, David, Antoinette Schoar, and Sumit Shinde, “Working from Home, Worker Sorting and Development,” NBER Working Paper 31515, 2023. [https://doi.org/10.3386/w31515](https://doi.org/10.3386/w31515)
 
-奥托尔、大卫·H.和戴维·多恩，“低技能服务岗位的增长与美国劳动力市场的两极分化”，*美国经济评论*，2013年，103卷（5期），1553-1597页。
+Autor, David H. and David Dorn, “The Growth of Low-Skill Service Jobs and the Polarization of the US Labor Market,” *American Economic Review*, 2013, 103 (5), 1553-1597.
 
-奥托尔、大卫和安娜·萨洛蒙斯，“自动化是否取代了劳动力份额？生产力增长、就业与劳动力份额”，*布鲁金斯经济活动报告*，2018年春季，1-87页。
+Autor, David and Anna Salomons, “Is Automation Labor Share-Displacing? Productivity Growth, Employment, and the Labor Share,” *Brookings Papers on Economic Activity*, Spring 2018, 1-87.
 
-巴雷罗、何塞·玛丽亚·莫拉、尼古拉斯·布卢姆和史蒂文·J.戴维斯，“为什么在家工作将持续下去”，NBER工作论文28731，2021年。[https://doi.org/10.3386/w28731](https://doi.org/10.3386/w28731)
+Barrero, Jose Maria, Nicholas Bloom, and Steven J. Davis, “Why Working from Home Will Stick,” NBER Working Paper 28731, 2021. [https://doi.org/10.3386/w28731](https://doi.org/10.3386/w28731)
 
-巴雷罗、何塞·玛丽亚·莫拉、尼古拉斯·布卢姆和史蒂文·J.戴维斯，“在家工作的演变”，*经济展望杂志*，2023年，37卷（4期），23-50页。
+Barrero, Jose Maria, Nicholas Bloom, and Steven J. Davis, “The Evolution of Work from Home,” *Journal of Economic Perspectives*, 2023, 37 (4), 23-50.
 
-Baslandze, Salomé, Zachary Edwards, John R. Graham, Ty McClure, Michael Sparks, Brent Meyer, Sonya Ravindranath Waddell和Daniel Weitz，“人工智能、生产力与劳动力：来自企业高管的证据”，*金融杂志：见解与视角*，2026年，第1卷（第1期），e70004。
+Baslandze, Salomé, Zachary Edwards, John R. Graham, Ty McClure, Michael Sparks, Brent Meyer, Sonya Ravindranath Waddell, and Daniel Weitz, “Artificial Intelligence, Productivity, and the Workforce: Evidence from Corporate Executives,” *Journal of Finance: Insights and Perspectives*, 2026, 1 (1), e70004.
 
-Basu、Susanto、John Fernald、Jonas Fisher和Miles Kimball，“特定部门的技术变化”，手稿，2013年11月。[https://www.frbsf.org/wp-content/uploads/bffk-sector-specific.pdf](https://www.frbsf.org/wp-content/uploads/bffk-sector-specific.pdf)
+Basu, Susanto, John Fernald, Jonas Fisher, and Miles Kimball, “Sector-Specific Technical Change,” manuscript, November 2013. [https://www.frbsf.org/wp-content/uploads/bffk-sector-specific.pdf](https://www.frbsf.org/wp-content/uploads/bffk-sector-specific.pdf)
 
-Bick, Alexander, Adam Blandin和David J. Deming，“生成式AI的迅速应用”，《管理科学》，2026a，72（10），8440-8456。
+Bick, Alexander, Adam Blandin, and David J. Deming, “The Rapid Adoption of Generative AI,” *Management Science*, 2026a, 72 (10), 8440-8456.
 
-Bick, Alexander, Adam Blandin, David J. Deming, Nicola Fuchs-Schündeln和Jonas Jessen，“注意差距：欧洲和美国的AI应用情况”，NBER工作论文34995，2026b。[https://doi.org/10.3386/w34995](https://doi.org/10.3386/w34995)
+Bick, Alexander, Adam Blandin, David J. Deming, Nicola Fuchs-Schündeln, and Jonas Jessen, “Mind the Gap: AI Adoption in Europe and the U.S.,” NBER Working Paper 34995, 2026b. [https://doi.org/10.3386/w34995](https://doi.org/10.3386/w34995)
 
-Bloom, Nicholas, Ruobing Han和James Liang，“在家混合工作可以提高留存率而不损害绩效”，*Nature*，2024，630，920-925。
+Bloom, Nicholas, Ruobing Han, and James Liang, “Hybrid Working from Home Improves Retention Without Damaging Performance,” *Nature*, 2024, 630, 920-925.
 
-Bloom, Nicholas, James Liang, John Roberts和Zichun Jenny Ying，“在家工作有效吗？来自中国实验的证据”，*Quarterly Journal of Economics*，2015，130（1），165-218。
+Bloom, Nicholas, James Liang, John Roberts, and Zhichun Jenny Ying, “Does Working from Home Work? Evidence from a Chinese Experiment,” *Quarterly Journal of Economics*, 2015, 130 (1), 165-218.
 
-Bombyk, Matthew，对“DEGFIELDD与CIP之间的交叉点？”的回复，IPUMS论坛，2021。[https://forum.ipums.org/t/crosswalk-between-degfieldd-and-cip/4209](https://forum.ipums.org/t/crosswalk-between-degfieldd-and-cip/4209)
+Bombyk, Matthew, reply to “Crosswalk between DEGFIELDD and CIP?,” IPUMS Forum, 2021. [https://forum.ipums.org/t/crosswalk-between-degfieldd-and-cip/4209](https://forum.ipums.org/t/crosswalk-between-degfieldd-and-cip/4209)
 
-Bonney, Kathryn, Cory Breaux, Emin Dinlersoz, Lucia Foster, John Haltiwanger和Aditya Pande，“AI扩散的微观结构：来自企业、业务部门和员工任务的证据”，美国人口普查局经济研究中心工作论文CES 26-25R，2026年10月。[https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf](https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf)
+Bonney, Kathryn, Cory Breaux, Emin Dinlersoz, Lucia Foster, John Haltiwanger, and Aditya Pande, “The Microstructure of AI Diffusion: Evidence from Firms, Business Functions, and Worker Tasks,” U.S. Census Bureau Center for Economic Studies Working Paper CES 26-25R, October 2026. [https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf](https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf)
 
-Borusyak, Kirill, Xavier Jaravel, 和 Jann Spiess，“重新审视事件研究设计：稳健且高效的估计方法”，《经济研究评论》，2024年，91卷（6期），3253-3285页。
+Borusyak, Kirill, Xavier Jaravel, and Jann Spiess, “Revisiting Event-Study Designs: Robust and Efficient Estimation,” *Review of Economic Studies*, 2024, 91 (6), 3253-3285.
 
-Boyle, Shane, John Fernald和Huiyu Li，“更高的利用率可以解释近期生产力增长的激增”，VoxEU，CEPR，2026年7月16日。[https://cepr.org/voxeu/columns/higher-utilisation-explains-recent-surge-productivity-growth](https://cepr.org/voxeu/columns/higher-utilisation-explains-recent-surge-productivity-growth)
+Boyle, Shane, John Fernald, and Huiyu Li, “Higher Utilisation Explains the Recent Surge in Productivity Growth,” VoxEU, CEPR, July 16, 2026. [https://cepr.org/voxeu/columns/higher-utilisation-explains-recent-surge-productivity-growth](https://cepr.org/voxeu/columns/higher-utilisation-explains-recent-surge-productivity-growth)
 
-Bracha、Anat、Rees Hagler和Jenny Tang，“工人对人工智能的看法：生产力提升与失业担忧”，波士顿联邦储备银行当前政策观点 26-8，2026年9月2日。[https://www.bostonfed.org/publications/current-policy-perspectives/2026/workers-perspectives-on-ai.aspx](https://www.bostonfed.org/publications/current-policy-perspectives/2026/workers-perspectives-on-ai.aspx)
+Bracha, Anat, Rees Hagler, and Jenny Tang, “Workers’ Perspectives on Artificial Intelligence: Productivity Gains and Job-Loss Fears,” Federal Reserve Bank of Boston Current Policy Perspectives 26-8, September 2, 2026. [https://www.bostonfed.org/publications/current-policy-perspectives/2026/workers-perspectives-on-ai.aspx](https://www.bostonfed.org/publications/current-policy-perspectives/2026/workers-perspectives-on-ai.aspx)
 
-Bresnahan, Timothy F., Erik Brynjolfsson, 和 Lorin M. Hitt，“信息技术、工作场所组织与技能劳动力需求：企业层面的证据”，《经济学季刊》，2002年，第117卷（1期），339-376页。
+Bresnahan, Timothy F., Erik Brynjolfsson, and Lorin M. Hitt, “Information Technology, Workplace Organization, and the Demand for Skilled Labor: Firm-Level Evidence,” *Quarterly Journal of Economics*, 2002, 117 (1), 339-376.
 
-Briglia, Luigi Maria, Ralph Luetticke, 和 Łukasz Rachel，“谁拥有增长？家庭投资组合与对人工智能的政治支持”，CEPR讨论论文22250，2026年12月。[https://cepr.org/publications/dp22250](https://cepr.org/publications/dp22250)
+Briglia, Luigi Maria, Ralph Luetticke, and Łukasz Rachel, “Who Owns Growth? Household Portfolios and Political Support for AI,” CEPR Discussion Paper 22250, December 2026. [https://cepr.org/publications/dp22250](https://cepr.org/publications/dp22250)
 
-Brynjolfsson, Erik, Bharat Chandar和Ruyu Chen，“煤矿中的“金丝雀”？关于人工智能近期对就业影响的六个事实”，斯坦福数字经济实验室工作论文，2026年8月修订。[https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/)
+Brynjolfsson, Erik, Bharat Chandar, and Ruyu Chen, “Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence,” Stanford Digital Economy Lab Working Paper, revised August 2026. [https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/)
 
-Brynjolfsson, Erik, Danielle Li和Lindsey Raymond，“生成式人工智能的应用”，*季度经济学杂志*，2025年，140卷（2期），889-942页。
+Brynjolfsson, Erik, Danielle Li, and Lindsey Raymond, “Generative AI at Work,” *Quarterly Journal of Economics*, 2025, 140 (2), 889-942.
 
-Buckman, Shelby R., Jose Maria Barrero, Nicholas Bloom和Steven J. Davis，“居家工作的测量”，NBER工作论文33508，2025年。[https://doi.org/10.3386/w33508](https://doi.org/10.3386/w33508)
+Buckman, Shelby R., Jose Maria Barrero, Nicholas Bloom, and Steven J. Davis, “Measuring Work from Home,” NBER Working Paper 33508, 2025. [https://doi.org/10.3386/w33508](https://doi.org/10.3386/w33508)
 
-Callaway, Brantly, Andrew Goodman-Bacon和Pedro H. C. Sant’Anna，“连续处理的差异分析”，《美国经济评论》，2026年，第116卷（第12期），4437-4483页。
+Callaway, Brantly, Andrew Goodman-Bacon, and Pedro H. C. Sant’Anna, “Difference-in-Differences with a Continuous Treatment,” *American Economic Review*, 2026, 116 (12), 4437-4483.
 
-Cameron, A. Colin, Jonah B. Gelbach和Douglas L. Miller，“基于引导法的聚类错误推断改进方法”，《经济与统计评论》，2008年，第90卷（第3期），414-427页。
+Cameron, A. Colin, Jonah B. Gelbach, and Douglas L. Miller, “Bootstrap-Based Improvements for Inference with Clustered Errors,” *Review of Economics and Statistics*, 2008, 90 (3), 414-427.
 
-Card, David, Ana Rute Cardoso, Joerg Heining和Patrick Kline，“企业与劳动力市场不平等：证据与理论”，《劳动经济学杂志》，2018年，第36卷（S1期），S13-S70页。
+Card, David, Ana Rute Cardoso, Joerg Heining, and Patrick Kline, “Firms and Labor Market Inequality: Evidence and Some Theory,” *Journal of Labor Economics*, 2018, 36 (S1), S13-S70.
 
-Crane, Leland D., Michael Green和Paul E. Soto，“工作场所中人工智能应用的测量”，联邦储备系统理事会FEDS笔记，2025年2月5日。[https://doi.org/10.17016/2380-7172.3724](https://doi.org/10.17016/2380-7172.3724)
+Crane, Leland D., Michael Green, and Paul E. Soto, “Measuring AI Uptake in the Workplace,” FEDS Notes, Board of Governors of the Federal Reserve System, February 5, 2025. [https://doi.org/10.17016/2380-7172.3724](https://doi.org/10.17016/2380-7172.3724)
 
-崔凯文·泽源、梅特·德米雷尔、索尼娅·贾菲、利昂·穆索尔夫、彭赛达和托比亚斯·萨尔茨，“生成式人工智能对高技能工作的影响：来自三个软件开发者实地实验的证据”，《管理科学》，2026年，第72卷（11期），9408-9420页。
+Cui, Kevin Zheyuan, Mert Demirer, Sonia Jaffe, Leon Musolff, Sida Peng, and Tobias Salz, “The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers,” *Management Science*, 2026, 72 (11), 9408-9420.
 
-Cunningham, Cindy Michelle, Stephen M. Miller, Sabrina Wulff Pabilonia, 和 Michael Sverchkov，“季度劳动生产率的自我就业时间估算的改进方法”，《月度劳动评论》，2023年12月。[https://doi.org/10.21916/mlr.2023.26](https://doi.org/10.21916/mlr.2023.26)
+Cunningham, Cindy Michelle, Stephen M. Miller, Sabrina Wulff Pabilonia, and Michael Sverchkov, “An Improved Estimate of Self-Employment Hours for Quarterly Labor Productivity,” *Monthly Labor Review*, December 2023. [https://doi.org/10.21916/mlr.2023.26](https://doi.org/10.21916/mlr.2023.26)
 
-大卫，保罗·A.，“动力装置与计算机：现代生产力悖论的历史视角”，《美国经济评论》，1990年，第80卷（第2期），第355-361页。
+David, Paul A., “The Dynamo and the Computer: An Historical Perspective on the Modern Productivity Paradox,” *American Economic Review*, 1990, 80 (2), 355-361.
 
-戴维斯，斯科特，“国际比较显示人工智能对生产力的影响”，达拉斯联邦储备银行经济研究，达拉斯联邦储备银行，2026年7月7日。[https://www.dallasfed.org/research/economics/2026/0707](https://www.dallasfed.org/research/economics/2026/0707)
+Davis, Scott, “International Comparisons Show AI Effect on Productivity,” Dallas Fed Economics, Federal Reserve Bank of Dallas, July 7, 2026. [https://www.dallasfed.org/research/economics/2026/0707](https://www.dallasfed.org/research/economics/2026/0707)
 
-德尔阿夸，法布里齐奥，爱德华·麦克福兰三世，伊森·莫利克，希拉·利夫什茨，凯瑟琳·C·凯洛格，萨兰·拉詹德兰，丽莎·克雷尔，弗朗索瓦·坎德隆和卡里姆·R·拉哈尼，“在崎岖的技术前沿中导航：人工智能对知识工作者生产力和质量影响的实地实验证据”，*组织科学*，2026年，37卷（2期），403-423页。
+Dell’Acqua, Fabrizio, Edward McFowland III, Ethan Mollick, Hila Lifshitz, Katherine C. Kellogg, Saran Rajendran, Lisa Krayer, François Candelon, and Karim R. Lakhani, “Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality,” *Organization Science*, 2026, 37 (2), 403-423.
 
-德米雷尔，梅特，莱昂·穆索夫和杨丽媛，“编写代码与发布代码：不同代际人工智能编程工具对生产力的影响”，NBER工作论文35275，2026年。[https://doi.org/10.3386/w35275](https://doi.org/10.3386/w35275)
+Demirer, Mert, Leon Musolff, and Liyuan Yang, “Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools,” NBER Working Paper 35275, 2026. [https://doi.org/10.3386/w35275](https://doi.org/10.3386/w35275)
 
-丹顿，弗兰克·T.，“将月度或季度序列调整为年度总和：一种基于二次最小化的方法”，*美国统计学会杂志*，1971年，第66卷（333期），第99-102页。
+Denton, Frank T., “Adjustment of Monthly or Quarterly Series to Annual Totals: An Approach Based on Quadratic Minimization,” *Journal of the American Statistical Association*, 1971, 66 (333), 99-102.
 
-丁格尔，乔纳森·I.和布伦特·尼曼，“可以在家中完成多少工作？”，*公共经济学杂志*，2020年，第189期，104235号。
+Dingel, Jonathan I. and Brent Neiman, “How Many Jobs Can Be Done at Home?,” *Journal of Public Economics*, 2020, 189, 104235.
 
-多迪尼，塞缪尔，塔克·史密斯和徐亚玲，“生成式AI对技能需求和供应的影响：GPT的等级”，达拉斯联邦储备银行工作论文2642，2026年。[https://doi.org/10.24149/wp2642](https://doi.org/10.24149/wp2642)
+Dodini, Samuel, Tucker Smith, and Yaling Xu, “Degrees for GPTs: The Effects of Generative AI on Skill Demand and Supply,” Federal Reserve Bank of Dallas Working Paper 2642, 2026. [https://doi.org/10.24149/wp2642](https://doi.org/10.24149/wp2642)
 
-埃尔德里奇，露西·P.，萨布丽娜·伍尔夫·帕比洛尼亚，德雷克·帕尔默，杰伊·斯图尔特和杰林·瓦尔格塞，“改进美国生产力测量中工作时间的估计”，*月度劳动评论*，2022年10月。[https://doi.org/10.21916/mlr.2022.27](https://doi.org/10.21916/mlr.2022.27)
+Eldridge, Lucy P., Sabrina Wulff Pabilonia, Drake Palmer, Jay Stewart, and Jerin Varghese, “Improving Estimates of Hours Worked for U.S. Productivity Measurement,” *Monthly Labor Review*, October 2022. [https://doi.org/10.21916/mlr.2022.27](https://doi.org/10.21916/mlr.2022.27)
 
-Elsby, Michael W. L., Bart Hobijn和Ayşegül Şahin，“美国劳动份额的下降”，《布鲁金斯经济活动文件》，2013年秋季，1-63页。
+Elsby, Michael W. L., Bart Hobijn, and Ayşegül Şahin, “The Decline of the U.S. Labor Share,” *Brookings Papers on Economic Activity*, Fall 2013, 1-63.
 
-Emanuel, Natalia和Emma Harrington，“远程工作？选择、待遇与远程工作市场”，《美国经济杂志：应用经济学》，2024年，第16卷（4期），528-559页。
+Emanuel, Natalia and Emma Harrington, “Working Remotely? Selection, Treatment, and the Market for Remote Work,” *American Economic Journal: Applied Economics*, 2024, 16 (4), 528-559.
 
-Emanuel, Natalia, Emma Harrington和Amanda Pallais，“与同事邻近性的力量”，《季度经济学杂志》，2026年，第141卷（第3期），1825-1870页。
+Emanuel, Natalia, Emma Harrington, and Amanda Pallais, “The Power of Proximity to Coworkers,” *Quarterly Journal of Economics*, 2026, 141 (3), 1825-1870.
 
-Fernald, John G.，“季度总要素生产力调整数列”，旧金山联邦储备银行工作论文2012-19，2014年修订。[https://doi.org/10.24148/wp2012-19](https://doi.org/10.24148/wp2012-19)
+Fernald, John G., “A Quarterly, Utilization-Adjusted Series on Total Factor Productivity,” Federal Reserve Bank of San Francisco Working Paper 2012-19, revised 2014. [https://doi.org/10.24148/wp2012-19](https://doi.org/10.24148/wp2012-19)
 
-Fernald, John G., Ethan Goode, Huiyu Li, 和 Brigid Meisenbacher，“在家工作是否能提升生产力增长？”，*旧金山联邦储备银行经济简报*，旧金山联邦储备银行，2024年1月16日，第2024-02号。[https://www.frbsf.org/research-and-insights/publications/economic-letter/2024/01/does-working-from-home-boost-productivity-growth/](https://www.frbsf.org/research-and-insights/publications/economic-letter/2024/01/does-working-from-home-boost-productivity-growth/)
+Fernald, John G., Ethan Goode, Huiyu Li, and Brigid Meisenbacher, “Does Working from Home Boost Productivity Growth?,” *FRBSF Economic Letter*, Federal Reserve Bank of San Francisco, January 16, 2024, No. 2024-02. [https://www.frbsf.org/research-and-insights/publications/economic-letter/2024/01/does-working-from-home-boost-productivity-growth/](https://www.frbsf.org/research-and-insights/publications/economic-letter/2024/01/does-working-from-home-boost-productivity-growth/)
 
-预测研究研究所，“概率人工智能解决另一个千年大奖难题”，纵向专家人工智能小组（LEAP），2026年。[https://leap.forecastingresearch.org/forecasts/millennium-prize](https://leap.forecastingresearch.org/forecasts/millennium-prize)
+Forecasting Research Institute, “Probability AI Solves Another Millennium Prize Problem,” Longitudinal Expert AI Panel (LEAP), 2026. [https://leap.forecastingresearch.org/forecasts/millennium-prize](https://leap.forecastingresearch.org/forecasts/millennium-prize)
 
-加尔加、瓦伊沙利和乔瓦尼·P·奥利维，“市场力量、技术变革与后疫情时期劳动分享率下降”，波士顿联邦储备银行当前政策观点 26-11，2026年。[https://www.bostonfed.org/publications/current-policy-perspectives/2026/market-power-tech-change-post-pandemic-labor-share-decline.aspx](https://www.bostonfed.org/publications/current-policy-perspectives/2026/market-power-tech-change-post-pandemic-labor-share-decline.aspx)
+Garga, Vaishali and Giovanni P. Olivei, “Market Power, Technological Change, and the Post-pandemic Labor Share Decline,” Federal Reserve Bank of Boston Current Policy Perspectives 26-11, 2026. [https://www.bostonfed.org/publications/current-policy-perspectives/2026/market-power-tech-change-post-pandemic-labor-share-decline.aspx](https://www.bostonfed.org/publications/current-policy-perspectives/2026/market-power-tech-change-post-pandemic-labor-share-decline.aspx)
 
-吉布斯、迈克尔、弗里德里克·门格尔和克里斯托夫·西姆罗特，“居家工作与生产力：来自信息技术专业人员人事与分析数据的证据”，*政治经济学微观经济学杂志*，2023年，第1卷（1期），7-41页。
+Gibbs, Michael, Friederike Mengel, and Christoph Siemroth, “Work from Home and Productivity: Evidence from Personnel and Analytics Data on Information Technology Professionals,” *Journal of Political Economy Microeconomics*, 2023, 1 (1), 7-41.
 
-格罗斯曼、吉恩·M.和埃兹拉·奥伯菲尔德，“劳动分享率下降的难以捉摸的解释”，*经济年度评论*，2022年，第14卷，93-124页。
+Grossman, Gene M. and Ezra Oberfield, “The Elusive Explanation for the Declining Labor Share,” *Annual Review of Economics*, 2022, 14, 93-124.
 
-Hendren, Nathaniel，“未来就业损失知识与失业保险的影响”，《美国经济评论》，2017年，第107卷（7期），1778-1823页。
+Hendren, Nathaniel, “Knowledge of Future Job Loss and Implications for Unemployment Insurance,” *American Economic Review*, 2017, 107 (7), 1778-1823.
 
-Hermle, Johannes, Benjamin Jones, Lukas Althoff, Ryan Heller, Thomas Lyttelton, Carolyn Stein, Nathan Wilmers, Maxim Massenkoff和Peter McCrory，“AI用于科学发现：研究人员如何使用Claude”，Anthropic，2026年11月5日。[https://www.anthropic.com/research/how-researchers-use-claude](https://www.anthropic.com/research/how-researchers-use-claude)
+Hermle, Johannes, Benjamin Jones, Lukas Althoff, Ryan Heller, Thomas Lyttelton, Carolyn Stein, Nathan Wilmers, Maxim Massenkoff, and Peter McCrory, “AI for Scientific Discovery: How Researchers Use Claude,” Anthropic, November 5, 2026. [https://www.anthropic.com/research/how-researchers-use-claude](https://www.anthropic.com/research/how-researchers-use-claude)
 
-Hirsch, Barry T.和Edward J. Schumacher，“由于收入估算导致的工资差距估计中的匹配偏见”，《劳动经济学杂志》，2004年，第22卷（3期），689-722页。
+Hirsch, Barry T. and Edward J. Schumacher, “Match Bias in Wage Gap Estimates Due to Earnings Imputation,” *Journal of Labor Economics*, 2004, 22 (3), 689-722.
 
-Hobijn, Bart, Martí Mestieri, Nicolas Werquin和Jing Zhang，“美国季度工业级劳动生产力数据”，*经济展望*，芝加哥联邦储备银行，2025年1月，第1期。[https://doi.org/10.21033/ep-2025-1](https://doi.org/10.21033/ep-2025-1)
+Hobijn, Bart, Martí Mestieri, Nicolas Werquin, and Jing Zhang, “Quarterly Industry-Level Labor Productivity Data for the U.S.,” *Economic Perspectives*, Federal Reserve Bank of Chicago, January 2025, No. 1. [https://doi.org/10.21033/ep-2025-1](https://doi.org/10.21033/ep-2025-1)
 
-Hulten, Charles R.，“包含中间投入要素的增长核算”，*经济研究评论*，1978年，45卷（3期），511-518页。
+Hulten, Charles R., “Growth Accounting with Intermediate Inputs,” *Review of Economic Studies*, 1978, 45 (3), 511-518.
 
-Imas, Alex，“人工智能对生产力有何影响？”，Substack，2026年1月29日。[https://aleximas.substack.com/p/what-is-the-impact-of-ai-on-productivity](https://aleximas.substack.com/p/what-is-the-impact-of-ai-on-productivity)
+Imas, Alex, “What Is the Impact of AI on Productivity?,” Substack, January 29, 2026. [https://aleximas.substack.com/p/what-is-the-impact-of-ai-on-productivity](https://aleximas.substack.com/p/what-is-the-impact-of-ai-on-productivity)
 
-Jacobs, Dylan C. 和 Pawel M. Krolikowski，“将近期强劲产出增长与失业率上升调和”，《经济评论》，克利夫兰联邦储备银行，2026年3月30日，第2026-06号。[https://doi.org/10.26509/frbc-ec-202606](https://doi.org/10.26509/frbc-ec-202606)
+Jacobs, Dylan C. and Pawel M. Krolikowski, “Reconciling Recent Strong Output Growth with Rising Unemployment,” *Economic Commentary*, Federal Reserve Bank of Cleveland, March 30, 2026, No. 2026-06. [https://doi.org/10.26509/frbc-ec-202606](https://doi.org/10.26509/frbc-ec-202606)
 
-Kaplan, Jared，“衡量模型能力以推动前沿发展”，Anthropic，2026年12月4日。[https://www.anthropic.com/research/measuring-capabilities-pacing-frontier](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)
+Kaplan, Jared, “Measuring Model Capabilities for Pacing the Frontier,” Anthropic, December 4, 2026. [https://www.anthropic.com/research/measuring-capabilities-pacing-frontier](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)
 
-Katz, Lawrence F. 和 Kevin M. Murphy，“1963-1987年相对工资的变化：供给与需求因素”，《经济学季刊》，1992年，第107卷（1期），35-78页。
+Katz, Lawrence F. and Kevin M. Murphy, “Changes in Relative Wages, 1963-1987: Supply and Demand Factors,” *Quarterly Journal of Economics*, 1992, 107 (1), 35-78.
 
-Kennedy, Patrick J.，Christine L. Dobridge，Paul Landefeld 和 Jacob Mortenson，“企业减税、企业增长与工人收入”，《美国经济评论》，2026年，第116卷（9期），3380-3422页。
+Kennedy, Patrick J., Christine L. Dobridge, Paul Landefeld, and Jacob Mortenson, “Corporate Tax Cuts, Firm Growth, and Workers’ Earnings,” *American Economic Review*, 2026, 116 (9), 3380-3422.
 
-Kline, Patrick, Neviana Petkova, Heidi Williams, 和 Owen Zidar，“谁从专利中获利？创新企业的租赁共享现象”，《季度经济杂志》，2019年，第134卷（第3期），1343-1404页。
+Kline, Patrick, Neviana Petkova, Heidi Williams, and Owen Zidar, “Who Profits from Patents? Rent-Sharing at Innovative Firms,” *Quarterly Journal of Economics*, 2019, 134 (3), 1343-1404.
 
-Korinek, Anton, Charles I. Jones, Szymon Sacher, Tess Cotter和Peter McCrory，“变革性人工智能的经济情景”，《Anthropic研究所工作论文2026-02》，2026年9月。[https://www.anthropic.com/institute/econ-scenarios](https://www.anthropic.com/institute/econ-scenarios)
+Korinek, Anton, Charles I. Jones, Szymon Sacher, Tess Cotter, and Peter McCrory, “Economic Scenarios for Transformative AI,” The Anthropic Institute Working Paper 2026-02, September 2026. [https://www.anthropic.com/institute/econ-scenarios](https://www.anthropic.com/institute/econ-scenarios)
 
-Marken, Stephanie，“大学生评估人工智能对专业和职业的影响”，Gallup，2026年4月。[https://news.gallup.com/poll/704087/college-students-weigh-impact-majors-careers.aspx](https://news.gallup.com/poll/704087/college-students-weigh-impact-majors-careers.aspx)
+Marken, Stephanie, “College Students Weigh AI’s Impact on Majors and Careers,” Gallup, April 2026. [https://news.gallup.com/poll/704087/college-students-weigh-impact-majors-careers.aspx](https://news.gallup.com/poll/704087/college-students-weigh-impact-majors-careers.aspx)
 
-Massenkoff, Maxim 和 Saffron Huang，“81,000人对AI经济学的看法”，Anthropic，2026年4月22日。[https://www.anthropic.com/research/81k-economics](https://www.anthropic.com/research/81k-economics)
+Massenkoff, Maxim and Saffron Huang, “What 81,000 People Told Us About the Economics of AI,” Anthropic, April 22, 2026. [https://www.anthropic.com/research/81k-economics](https://www.anthropic.com/research/81k-economics)
 
-Massenkoff, Maxim 和 Peter McCrory，“AI对劳动力市场的影响：一种新的衡量方法及早期证据”，Anthropic，2026年3月5日。[https://www.anthropic.com/research/labor-market-impacts](https://www.anthropic.com/research/labor-market-impacts)
+Massenkoff, Maxim and Peter McCrory, “Labor Market Impacts of AI: A New Measure and Early Evidence,” Anthropic, March 5, 2026. [https://www.anthropic.com/research/labor-market-impacts](https://www.anthropic.com/research/labor-market-impacts)
 
-Moll, Benjamin 和 Oliver Hanney，“从微观到宏观的‘缺失截距’问题”，VoxDev，2025年9月。[https://voxdev.org/topic/methods-measurement/missing-intercept-problem-going-micro-macro](https://voxdev.org/topic/methods-measurement/missing-intercept-problem-going-micro-macro)
+Moll, Benjamin and Oliver Hanney, “The ‘Missing Intercept’ Problem with Going from Micro to Macro,” VoxDev, September 2025. [https://voxdev.org/topic/methods-measurement/missing-intercept-problem-going-micro-macro](https://voxdev.org/topic/methods-measurement/missing-intercept-problem-going-micro-macro)
 
-Mueller, Andreas I., Johannes Spinnewijn和Giorgio Topa，“求职者认知与就业前景：异质性、持续时间依赖性和偏见”，《美国经济学报》，2021年，第111卷（1期），324-363页。
+Mueller, Andreas I., Johannes Spinnewijn, and Giorgio Topa, “Job Seekers’ Perceptions and Employment Prospects: Heterogeneity, Duration Dependence, and Bias,” *American Economic Review*, 2021, 111 (1), 324-363.
 
-诺德豪斯，威廉·D.，“生产力增长与新经济”，《布鲁金斯经济活动论文集》，2002年秋季版，第211-265页。
+Nordhaus, William D., “Productivity Growth and the New Economy,” *Brookings Papers on Economic Activity*, Fall 2002, 211-265.
 
-Noy、Shakked和张惠特妮，“生成式人工智能对生产力影响的实验证据”，《科学》，2023年，381卷（6654期），187-192页。
+Noy, Shakked and Whitney Zhang, “Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence,” *Science*, 2023, 381 (6654), 187-192.
 
-OECD，《2026年OECD生产力指标汇编》，巴黎：OECD出版局，2026a。[https://doi.org/10.1787/734a5e68-en](https://doi.org/10.1787/734a5e68-en)
+OECD, *OECD Compendium of Productivity Indicators 2026*, Paris: OECD Publishing, 2026a. [https://doi.org/10.1787/734a5e68-en](https://doi.org/10.1787/734a5e68-en)
 
-OECD，《*2026年第二期OECD经济展望：增长保持，但缓冲空间缩小*》，巴黎：OECD出版社，2026b。[https://doi.org/10.1787/7d1b78b8-en](https://doi.org/10.1787/7d1b78b8-en)
+OECD, *OECD Economic Outlook, Volume 2026 Issue 2: Growth Holds, but with Thinner Buffers*, Paris: OECD Publishing, 2026b. [https://doi.org/10.1787/7d1b78b8-en](https://doi.org/10.1787/7d1b78b8-en)
 
-奥林纳，斯蒂芬·D.和丹尼尔·E.西塞尔，“1990年代末的增长复苏：信息技术是主要原因吗？”，《经济展望杂志》，2000年，第14卷（4期），3-22页。
+Oliner, Stephen D. and Daniel E. Sichel, “The Resurgence of Growth in the Late 1990s: Is Information Technology the Story?,” *Journal of Economic Perspectives*, 2000, 14 (4), 3-22.
 
-Orr, Cody, Lee C. Tucker和Lawrence Warren，“走向颠覆性变革：受人工智能影响的大学专业劳动力市场结果”，美国人口普查局经济研究中心工作论文CES 26-56，2026年9月。[https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-56.pdf](https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-56.pdf)
+Orr, Cody, Lee C. Tucker, and Lawrence Warren, “Graduating into Disruption: Labor Market Outcomes for AI-Exposed College Majors,” U.S. Census Bureau Center for Economic Studies Working Paper CES 26-56, September 2026. [https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-56.pdf](https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-56.pdf)
 
-奥兹梅克、亚当和内森·戈尔德施拉格，“人工智能与青年成人工作：真正的谜题”，聚集区，经济创新小组，2026年3月。[https://agglomerations.eig.org/p/ai-and-young-adult-jobs-the-real](https://agglomerations.eig.org/p/ai-and-young-adult-jobs-the-real)
+Ozimek, Adam and Nathan Goldschlag, “AI and Young-Adult Jobs: The Real Mystery,” Agglomerations, Economic Innovation Group, March 2026. [https://agglomerations.eig.org/p/ai-and-young-adult-jobs-the-real](https://agglomerations.eig.org/p/ai-and-young-adult-jobs-the-real)
 
-Ozkan、Serdar、Aakash Kalyani和Nicholas Sullivan，“人工智能与生产力：企业如何在收益电话中表达意见”，《经济动态》，圣路易斯联邦储备银行，2026年7月31日。[https://www.stlouisfed.org/on-the-economy/2026/jul/ai-productivity-what-firms-say-earnings-calls](https://www.stlouisfed.org/on-the-economy/2026/jul/ai-productivity-what-firms-say-earnings-calls)
+Ozkan, Serdar, Aakash Kalyani, and Nicholas Sullivan, “AI and Productivity: What Firms Are Saying on Earnings Calls,” On the Economy, Federal Reserve Bank of St. Louis, July 31, 2026. [https://www.stlouisfed.org/on-the-economy/2026/jul/ai-productivity-what-firms-say-earnings-calls](https://www.stlouisfed.org/on-the-economy/2026/jul/ai-productivity-what-firms-say-earnings-calls)
 
-Pabilonia, Sabrina Wulff和Jill Janocha Redmond，“疫情以来远程工作的兴起及其对生产力的影响”，《超越数字》，美国劳工统计局，2024年10月，第13卷（8），https://www.bls.gov/opub/btn/volume-13/remote-work-productivity.htm
+Pabilonia, Sabrina Wulff and Jill Janocha Redmond, “The Rise in Remote Work Since the Pandemic and Its Impact on Productivity,” *Beyond the Numbers*, U.S. Bureau of Labor Statistics, October 2024, 13 (8). [https://www.bls.gov/opub/btn/volume-13/remote-work-productivity.htm](https://www.bls.gov/opub/btn/volume-13/remote-work-productivity.htm)
 
-帕乔基，雅库布，“困惑与智能”，OpenAI，2026年11月22日。[https://openai.com/index/perplexity-and-intelligence/](https://openai.com/index/perplexity-and-intelligence/)
+Pachocki, Jakub, “Perplexity and Intelligence,” OpenAI, November 22, 2026. [https://openai.com/index/perplexity-and-intelligence/](https://openai.com/index/perplexity-and-intelligence/)
 
-雷斯特雷沃，帕斯库尔，“自动化：理论、证据与展望”，*经济学年度评论*，2024年，第16卷，第1-25页。
+Restrepo, Pascual, “Automation: Theory, Evidence, and Outlook,” *Annual Review of Economics*, 2024, 16, 1-25.
 
-罗森伯格，乔什，马特·雷诺兹，纳贾·弗莱克纳，扎克·德夫林-福尔茨，“到目前为止，人工智能进展预测有多准确？”预测研究研究所，2026年9月22日。[https://forecastingresearch.org/research/ai-progress-accuracy-update](https://forecastingresearch.org/research/ai-progress-accuracy-update)
+Rosenberg, Josh, Matt Reynolds, Nadja Flechner, and Zack Devlin-Foltz, “How Accurate Have AI Progress Forecasts Been So Far?,” Forecasting Research Institute, September 22, 2026. [https://forecastingresearch.org/research/ai-progress-accuracy-update](https://forecastingresearch.org/research/ai-progress-accuracy-update)
 
-萨德，莉迪亚，“更多美国工人担心被技术取代工作”，盖洛普，2026年9月15日。[https://news.gallup.com/poll/714368/workers-fear-losing-jobs-technology.aspx](https://news.gallup.com/poll/714368/workers-fear-losing-jobs-technology.aspx)
+Saad, Lydia, “More U.S. Workers Fear Losing Their Jobs to Technology,” Gallup, September 15, 2026. [https://news.gallup.com/poll/714368/workers-fear-losing-jobs-technology.aspx](https://news.gallup.com/poll/714368/workers-fear-losing-jobs-technology.aspx)
 
-Stansbury, Anna和Lawrence H. Summers，“生产力与薪酬：这种联系是否断裂？”，彼得森国际经济研究所工作论文18-5，2018年6月。[https://www.piie.com/sites/default/files/documents/wp18-5.pdf](https://www.piie.com/sites/default/files/documents/wp18-5.pdf)
+Stansbury, Anna and Lawrence H. Summers, “Productivity and Pay: Is the Link Broken?,” Peterson Institute for International Economics Working Paper 18-5, June 2018. [https://www.piie.com/sites/default/files/documents/wp18-5.pdf](https://www.piie.com/sites/default/files/documents/wp18-5.pdf)
 
-Stephens, Melvin, Jr.，“失业预期、实现情况与家庭消费行为”，*经济与统计评论*，2004年，86卷（1期），253-269页。
+Stephens, Melvin, Jr., “Job Loss Expectations, Realizations, and Household Consumption Behavior,” *Review of Economics and Statistics*, 2004, 86 (1), 253-269.
 
-Tamkin, Alex和Peter McCrory，“基于Claude对话估算人工智能生产力提升”，Anthropic，2025年11月25日。[https://www.anthropic.com/research/estimating-productivity-gains](https://www.anthropic.com/research/estimating-productivity-gains)
+Tamkin, Alex and Peter McCrory, “Estimating AI Productivity Gains from Claude Conversations,” Anthropic, November 25, 2025. [https://www.anthropic.com/research/estimating-productivity-gains](https://www.anthropic.com/research/estimating-productivity-gains)
 
-特德斯基，厄尼，“人工智能、居家工作与年轻毕业生就业市场”，Stripe Economics，2026年11月。[https://www.stripeeconomics.com/p/ai-work-from-home-and-the-young-graduate](https://www.stripeeconomics.com/p/ai-work-from-home-and-the-young-graduate)
+Tedeschi, Ernie, “AI, Work from Home, and the Young-Graduate Job Market,” Stripe Economics, November 2026. [https://www.stripeeconomics.com/p/ai-work-from-home-and-the-young-graduate](https://www.stripeeconomics.com/p/ai-work-from-home-and-the-young-graduate)
 
-美国经济分析局（BEA），“关税如何反映在BEA的国家经济账户中？”，常见问题解答，2025年。[https://www.bea.gov/help/faq/1476](https://www.bea.gov/help/faq/1476)
+U.S. Bureau of Economic Analysis (BEA), “How Are Tariffs Reflected in BEA’s National Economic Accounts?,” Frequently Asked Questions, 2025. [https://www.bea.gov/help/faq/1476](https://www.bea.gov/help/faq/1476)
 
-美国经济分析局（BEA），“各行业GDP”，2026年第二季度，2026年9月30日。[https://www.bea.gov/data/gdp/gdp-industry](https://www.bea.gov/data/gdp/gdp-industry)
+U.S. Bureau of Economic Analysis (BEA), “GDP by Industry,” second quarter 2026, September 30, 2026. [https://www.bea.gov/data/gdp/gdp-industry](https://www.bea.gov/data/gdp/gdp-industry)
 
-美国劳工统计局（BLS），“对比BLS家庭调查和工资调查中的就业情况”，无日期。[https://www.bls.gov/web/empsit/ces_cps_trends.htm](https://www.bls.gov/web/empsit/ces_cps_trends.htm)
+U.S. Bureau of Labor Statistics (BLS), “Comparing Employment from the BLS Household and Payroll Surveys,” n.d. [https://www.bls.gov/web/empsit/ces_cps_trends.htm](https://www.bls.gov/web/empsit/ces_cps_trends.htm)
 
-美国劳工统计局（BLS），《方法手册：生产力与技术办公室，计算部分》，2025年。[https://www.bls.gov/opub/hom/opt/calculation.htm](https://www.bls.gov/opub/hom/opt/calculation.htm)
+U.S. Bureau of Labor Statistics (BLS), “Handbook of Methods: Office of Productivity and Technology, Calculation,” 2025. [https://www.bls.gov/opub/hom/opt/calculation.htm](https://www.bls.gov/opub/hom/opt/calculation.htm)
 
-美国劳工统计局（BLS），“非农业商业部门：所有工人的劳动力份额[PRS85006173]”，数据来自圣路易斯联邦储备银行FRED数据库，2026年a。[https://fred.stlouisfed.org/series/PRS85006173](https://fred.stlouisfed.org/series/PRS85006173)
+U.S. Bureau of Labor Statistics (BLS), “Nonfarm Business Sector: Labor Share for All Workers [PRS85006173],” retrieved from FRED, Federal Reserve Bank of St. Louis, 2026a. [https://fred.stlouisfed.org/series/PRS85006173](https://fred.stlouisfed.org/series/PRS85006173)
 
-美国劳工统计局（BLS），“私营非农业商业部门：劳动力份额 [MPU4910141]”，来源于圣路易斯联邦储备银行FRED数据库，2026年b版。[https://fred.stlouisfed.org/series/MPU4910141](https://fred.stlouisfed.org/series/MPU4910141)
+U.S. Bureau of Labor Statistics (BLS), “Private Nonfarm Business Sector: Labor Share [MPU4910141],” retrieved from FRED, Federal Reserve Bank of St. Louis, 2026b. [https://fred.stlouisfed.org/series/MPU4910141](https://fred.stlouisfed.org/series/MPU4910141)
 
-美国劳工统计局（BLS），“生产力与成本：2026年第三季度，修订版”，新闻稿，2026年12月8日c。[https://www.bls.gov/news.release/archives/prod2_12082026.htm](https://www.bls.gov/news.release/archives/prod2_12082026.htm)
+U.S. Bureau of Labor Statistics (BLS), “Productivity and Costs: Third Quarter 2026, Revised,” news release, December 8, 2026c. [https://www.bls.gov/news.release/archives/prod2_12082026.htm](https://www.bls.gov/news.release/archives/prod2_12082026.htm)
 
-美国劳工统计局（BLS），“就业状况：2026年11月”，新闻发布，2026年12月4日d。[https://www.bls.gov/news.release/archives/empsit_12042026.htm](https://www.bls.gov/news.release/archives/empsit_12042026.htm)
+U.S. Bureau of Labor Statistics (BLS), “The Employment Situation: November 2026,” news release, December 4, 2026d. [https://www.bls.gov/news.release/archives/empsit_12042026.htm](https://www.bls.gov/news.release/archives/empsit_12042026.htm)
 
-范·尼乌韦尔堡，斯廷，“人工智能建设的融资问题”，SSRN工作论文 6444363，2026年。[https://doi.org/10.2139/ssrn.6444363](https://doi.org/10.2139/ssrn.6444363)
+Van Nieuwerburgh, Stijn, “Financing the AI Buildout,” SSRN Working Paper 6444363, 2026. [https://doi.org/10.2139/ssrn.6444363](https://doi.org/10.2139/ssrn.6444363)
 
-Wilkie-Rogers, Caelan，“经过十年的增长后，全球呼叫中心就业人数正在减少”，Revelio Labs，2026年10月6日。[https://www.reveliolabs.com/news/ai-and-work/after-a-decade-of-growth-global-call-center-employment-is-shrinking](https://www.reveliolabs.com/news/ai-and-work/after-a-decade-of-growth-global-call-center-employment-is-shrinking)
+Wilkie-Rogers, Caelan, “After a Decade of Growth, Global Call Center Employment Is Shrinking,” Revelio Labs, October 6, 2026. [https://www.reveliolabs.com/news/ai-and-work/after-a-decade-of-growth-global-call-center-employment-is-shrinking](https://www.reveliolabs.com/news/ai-and-work/after-a-decade-of-growth-global-call-center-employment-is-shrinking)
 
-Willis, Jonathan L.和Guangye Cao，“美国经济是否变得对利率不那么敏感了？”，*Economic Review*，堪萨斯城联邦储备银行，2015年第二季度，第5-36页。
+Willis, Jonathan L. and Guangye Cao, “Has the U.S. Economy Become Less Interest Rate Sensitive?,” *Economic Review*, Federal Reserve Bank of Kansas City, Second Quarter 2015, 5-36.
 
-Wilmers, Nathan, Regina Catipon, Maxim Massenkoff和Peter McCrory，“Anthropic 的就业情况如何变化”，Anthropic，2026年10月16日a。[https://www.anthropic.com/research/employment-at-anthropic](https://www.anthropic.com/research/employment-at-anthropic)
+Wilmers, Nathan, Regina Catipon, Maxim Massenkoff, and Peter McCrory, “How Employment Is Changing at Anthropic,” Anthropic, October 16, 2026a. [https://www.anthropic.com/research/employment-at-anthropic](https://www.anthropic.com/research/employment-at-anthropic)
 
-Wilmers, Nathan, Maxim Massenkoff和Peter McCrory，“与人工智能合作”，Anthropic，2026年11月23日b版。[https://www.anthropic.com/research/working-with-ai](https://www.anthropic.com/research/working-with-ai)
+Wilmers, Nathan, Maxim Massenkoff, and Peter McCrory, “Working with AI,” Anthropic, November 23, 2026b. [https://www.anthropic.com/research/working-with-ai](https://www.anthropic.com/research/working-with-ai)
 
-Yotzov, Ivan, Jose Maria Barrero, Nicholas Bloom, Philip Bunn, Chanya Chawla, Steven J. Davis, Kevin M. Foster, Aaron Jalca, Brent H. Meyer, Paul Mizen, Michael A. Navarrete, Samil Oh, Katia Garcia Loredo, Monique Reid, Pawel Smietanka, Gregory Thwaites和Ben Zhe Wang，“人工智能的企业数据”，NBER工作论文34836，修订于2026年10月。[https://doi.org/10.3386/w34836](https://doi.org/10.3386/w34836)
+Yotzov, Ivan, Jose Maria Barrero, Nicholas Bloom, Philip Bunn, Chanya Chawla, Steven J. Davis, Kevin M. Foster, Aaron Jalca, Brent H. Meyer, Paul Mizen, Michael A. Navarrete, Samil Oh, Katia Garcia Loredo, Monique Reid, Pawel Smietanka, Gregory Thwaites, and Ben Zhe Wang, “Firm Data on AI,” NBER Working Paper 34836, revised October 2026. [https://doi.org/10.3386/w34836](https://doi.org/10.3386/w34836)
 
-## 数据来源
+## Data sources
 
-本报告使用了国家学生结算中心研究中心发布的公开数据：
+This report uses publicly available data published by the National Student Clearinghouse Research Center in:
 
-- 2026年秋季初步招生趋势（2026年10月），可访问于[https://nscresearchcenter.org/prelim-fall-enrollment-trends/](https://nscresearchcenter.org/prelim-fall-enrollment-trends/)
-- 2026年春季最终招生趋势（2026年6月），主要领域数据附录，可访问于[https://nscresearchcenter.org/final-spring-enrollment-trends/](https://nscresearchcenter.org/final-spring-enrollment-trends/)
-- 2025年秋季最终招生趋势（2026年1月），主要领域数据附录，可访问于[https://nscresearchcenter.org/final-fall-enrollment-trends/](https://nscresearchcenter.org/final-fall-enrollment-trends/)
-- 当前学期招生预估，2022年秋季（2023年2月），附录，可访问于[https://nscresearchcenter.org/final-fall-enrollment-trends/](https://nscresearchcenter.org/final-fall-enrollment-trends/)
-- 2025年秋季初步招生趋势（2025年11月），可访问[https://nscresearchcenter.org/prelim-fall-enrollment-trends/](https://nscresearchcenter.org/prelim-fall-enrollment-trends/)
-- 保持信息更新，2024年秋季首次了解（2024年10月），可访问[https://nscresearchcenter.org/stay-informed/](https://nscresearchcenter.org/stay-informed/)
-- 保持信息更新，2023年秋季首次了解（2023年10月），可访问[https://nscresearchcenter.org/stay-informed/](https://nscresearchcenter.org/stay-informed/)
-- 保持信息更新，2022年秋季首次了解（2022年10月），可访问[https://nscresearchcenter.org/stay-informed/](https://nscresearchcenter.org/stay-informed/)
-- 保持信息更新，2021年秋季首次了解（2021年10月），可访问[https://nscresearchcenter.org/stay-informed/](https://nscresearchcenter.org/stay-informed/)
+- Preliminary Fall Enrollment Trends 2026 (October 2026), available at [https://nscresearchcenter.org/prelim-fall-enrollment-trends/](https://nscresearchcenter.org/prelim-fall-enrollment-trends/)
+- Final Spring Enrollment Trends 2026 (June 2026), Major Fields Data Appendix, available at [https://nscresearchcenter.org/final-spring-enrollment-trends/](https://nscresearchcenter.org/final-spring-enrollment-trends/)
+- Final Fall Enrollment Trends 2025 (January 2026), Major Fields Data Appendix, available at [https://nscresearchcenter.org/final-fall-enrollment-trends/](https://nscresearchcenter.org/final-fall-enrollment-trends/)
+- Current Term Enrollment Estimates, Fall 2022 (February 2023), Appendix, available at [https://nscresearchcenter.org/final-fall-enrollment-trends/](https://nscresearchcenter.org/final-fall-enrollment-trends/)
+- Preliminary Fall Enrollment Trends 2025 (November 2025), available at [https://nscresearchcenter.org/prelim-fall-enrollment-trends/](https://nscresearchcenter.org/prelim-fall-enrollment-trends/)
+- Stay Informed, First Look at Fall 2024 (October 2024), available at [https://nscresearchcenter.org/stay-informed/](https://nscresearchcenter.org/stay-informed/)
+- Stay Informed, First Look Fall 2023 (October 2023), available at [https://nscresearchcenter.org/stay-informed/](https://nscresearchcenter.org/stay-informed/)
+- Stay Informed, First Look Fall 2022 (October 2022), available at [https://nscresearchcenter.org/stay-informed/](https://nscresearchcenter.org/stay-informed/)
+- Stay Informed, First Look Fall 2021 (October 2021), available at [https://nscresearchcenter.org/stay-informed/](https://nscresearchcenter.org/stay-informed/)
 
-国家学生清算所或其研究中心并未参与、赞助或资助本报告，也未对其方法、分析、发现或结论进行审查、验证或确认。所有分析、计算、解释和结论，包括基于或结合研究中心数据得出的图表，均仅属于Anthropic所提供的内容，其准确性由Anthropic全权负责。对国家学生清算所及其研究中心的引用仅用于标识数据来源，并不表示清算所认可本报告、Anthropic或其产品服务，亦不意味着与本报告相关的任何合作或关联关系。
+Neither the National Student Clearinghouse or its Research Center participated in, sponsored, or funded this report and did not review, verify, or validate its methodology, analysis, findings, or conclusions. All analyses, calculations, interpretations, and conclusions, including figures derived from or combined with Research Center data, are solely those of Anthropic, which is solely responsible for their accuracy. References to the National Student Clearinghouse and its Research Center identify the data source only. They do not constitute or imply the Clearinghouse’s endorsement of this report, of Anthropic, or of Anthropic’s products or services, or any partnership or affiliation in connection with this report.
 
-Anthropic。Anthropic经济指数[数据集]，2026年6月和12月发布。[https://huggingface.co/datasets/Anthropic/EconomicIndex](https://huggingface.co/datasets/Anthropic/EconomicIndex)
+Anthropic. Anthropic Economic Index [dataset], June and December 2026 releases. [https://huggingface.co/datasets/Anthropic/EconomicIndex](https://huggingface.co/datasets/Anthropic/EconomicIndex)
 
-巴雷罗，何塞·玛丽亚；尼古拉斯·布鲁姆；史蒂文·J·戴维斯。《工作安排与态度调查》，2021-2026年。[https://wfhresearch.com/data/](https://wfhresearch.com/data/)
+Barrero, Jose Maria, Nicholas Bloom, and Steven J. Davis. Survey of Working Arrangements and Attitudes, 2021-2026. [https://wfhresearch.com/data/](https://wfhresearch.com/data/)
 
-贝克胡森，朱莉娅·B。“人口普查行业及职业分类系统的近期变化”，美国社区调查技术报告78。美国人口普查局，2020年。[https://www.census.gov/library/publications/2020/demo/acs-tp78.html](https://www.census.gov/library/publications/2020/demo/acs-tp78.html)
+Beckhusen, Julia B. “Recent Changes in the Census Industry and Occupation Classification Systems,” American Community Survey Technical Paper 78. U.S. Census Bureau, 2020. [https://www.census.gov/library/publications/2020/demo/acs-tp78.html](https://www.census.gov/library/publications/2020/demo/acs-tp78.html)
 
-比克，亚历山大；亚当·布兰丁；大卫·德明。《生成式人工智能采用追踪器：实时人口调查》，2024年11月-2026年8月。[https://www.genaiadoptiontracker.com/](https://www.genaiadoptiontracker.com/)
+Bick, Alexander, Adam Blandin, and David Deming. Generative AI Adoption Tracker: Real-Time Population Survey, November 2024-August 2026. [https://www.genaiadoptiontracker.com/](https://www.genaiadoptiontracker.com/)
 
-丁格尔，乔纳森·I；布伦特·尼曼。《按职业划分的远程工作可能性}[数据集]，2020年。[https://github.com/jdingel/DingelNeiman-workathome](https://github.com/jdingel/DingelNeiman-workathome)
+Dingel, Jonathan I. and Brent Neiman. Teleworkability by occupation [dataset], 2020. [https://github.com/jdingel/DingelNeiman-workathome](https://github.com/jdingel/DingelNeiman-workathome)
 
-多恩，大卫。从2010年人口普查职业到1990年数据代码的可离岸性及其交叉分析[数据集]。[https://www.ddorn.net/data.htm](https://www.ddorn.net/data.htm)
+Dorn, David. Offshorability by occupation and crosswalk from 2010 Census occupations to occ1990dd codes [datasets]. [https://www.ddorn.net/data.htm](https://www.ddorn.net/data.htm)
 
-纽约联邦储备银行。消费者预期调查，2013-2026年。来源：消费者预期调查，© 2013-2026 纽约联邦储备银行（FRBNY）。消费者预期调查数据可免费获取于[http://www.newyorkfed.org/microeconomics/sce](http://www.newyorkfed.org/microeconomics/sce)，使用需遵守该网站发布的许可条款。FRBNY对消费者预期调查数据的分析与解读不承担责任。
+Federal Reserve Bank of New York. Survey of Consumer Expectations, 2013-2026. Source: Survey of Consumer Expectations, © 2013-2026 Federal Reserve Bank of New York (FRBNY). The SCE data are available without charge at [http://www.newyorkfed.org/microeconomics/sce](http://www.newyorkfed.org/microeconomics/sce) and may be used subject to license terms posted there. FRBNY disclaims any responsibility for this analysis and interpretation of Survey of Consumer Expectations data.
 
-Fernald, John G. 季度调整总因素生产力系列数据，发布日期为2021年12月14日和2026年11月6日。旧金山联邦储备银行。[https://www.frbsf.org/research-and-insights/data-and-indicators/total-factor-productivity-tfp/](https://www.frbsf.org/research-and-insights/data-and-indicators/total-factor-productivity-tfp/)
+Fernald, John G. Quarterly Utilization-Adjusted Series on Total Factor Productivity, releases of December 14, 2021, and November 6, 2026. Federal Reserve Bank of San Francisco. [https://www.frbsf.org/research-and-insights/data-and-indicators/total-factor-productivity-tfp/](https://www.frbsf.org/research-and-insights/data-and-indicators/total-factor-productivity-tfp/)
 
-Flood, Sarah, Miriam King, Renae Rodgers, Steven Ruggles, J. Robert Warren, Daniel Backman, Etienne Breton, Grace Cooper, Julia A. Rivera Drew, Stephanie Richards, David Van Riper, 和 Kari C.W. Williams. IPUMS CPS：版本13.0 [数据集]，基本月度样本，2005年1月至2026年10月。明尼阿波利斯，MN：IPUMS，2025年。[https://doi.org/10.18128/D030.V13.0](https://doi.org/10.18128/D030.V13.0)
+Flood, Sarah, Miriam King, Renae Rodgers, Steven Ruggles, J. Robert Warren, Daniel Backman, Etienne Breton, Grace Cooper, Julia A. Rivera Drew, Stephanie Richards, David Van Riper, and Kari C.W. Williams. IPUMS CPS: Version 13.0 [dataset], basic monthly samples, January 2005-October 2026. Minneapolis, MN: IPUMS, 2025. [https://doi.org/10.18128/D030.V13.0](https://doi.org/10.18128/D030.V13.0)
 
-Jorgenson, Dale W. 35 Sector KLEM [数据集], 1960-2005. 哈佛数据verse, 2008. [https://doi.org/10.7910/DVN/7XQ3EM](https://doi.org/10.7910/DVN/7XQ3EM)
+Jorgenson, Dale W. 35 Sector KLEM [dataset], 1960-2005. Harvard Dataverse, 2008. [https://doi.org/10.7910/DVN/7XQ3EM](https://doi.org/10.7910/DVN/7XQ3EM)
 
-国家教育统计中心。综合高等教育数据系统（IPEDS）：2021年、2022年和2025年的完整数据；2024年的秋季注册和录取数据；以及教学项目分类交叉对照表。华盛顿特区：美国教育部。[https://nces.ed.gov/ipeds/use-the-data](https://nces.ed.gov/ipeds/use-the-data)
+National Center for Education Statistics. Integrated Postsecondary Education Data System (IPEDS): Completions, 2021, 2022, and 2025; Fall Enrollment and Admissions, 2024; and Classification of Instructional Programs crosswalks. Washington, DC: U.S. Department of Education. [https://nces.ed.gov/ipeds/use-the-data](https://nces.ed.gov/ipeds/use-the-data)
 
-国家O*NET发展中心。O*NET数据库：任务说明及O*NET-SOC 2010至2019年对照表[数据集]。[https://www.onetcenter.org/database.html](https://www.onetcenter.org/database.html)
+National Center for O*NET Development. O*NET Database: Task Statements and O*NET-SOC 2010 to 2019 Crosswalk [datasets]. [https://www.onetcenter.org/database.html](https://www.onetcenter.org/database.html)
 
-Ruggles, Steven, Sarah Flood, Matthew Sobek, Daniel Backman, Grace Cooper, Julia A. Rivera Drew, Stephanie Richards, Renae Rodgers, Jonathan Schroeder和Kari C.W. Williams。IPUMS USA：版本16.0 [数据集]，美国社区调查，2021-2022年。明尼阿波利斯，MN：IPUMS，2025年。[https://doi.org/10.18128/D010.V16.0](https://doi.org/10.18128/D010.V16.0)
+Ruggles, Steven, Sarah Flood, Matthew Sobek, Daniel Backman, Grace Cooper, Julia A. Rivera Drew, Stephanie Richards, Renae Rodgers, Jonathan Schroeder, and Kari C.W. Williams. IPUMS USA: Version 16.0 [dataset], American Community Survey, 2021-2022. Minneapolis, MN: IPUMS, 2025. [https://doi.org/10.18128/D010.V16.0](https://doi.org/10.18128/D010.V16.0)
 
-美国经济分析局（BEA）。按NAICS行业划分的员工薪酬（SQINC6N），2005-2026年。华盛顿特区：美国商务部，2026年9月30日。[https://www.bea.gov/data/income-saving/personal-income-by-state](https://www.bea.gov/data/income-saving/personal-income-by-state)
+U.S. Bureau of Economic Analysis (BEA). Compensation of Employees by NAICS Industry (SQINC6N), 2005-2026. Washington, DC: U.S. Department of Commerce, September 30, 2026. [https://www.bea.gov/data/income-saving/personal-income-by-state](https://www.bea.gov/data/income-saving/personal-income-by-state)
 
-美国经济分析局（BEA）。按行业划分的GDP：各行业的附加值、各行业的总产出及附加值的构成要素，2005-2026年。华盛顿特区：美国商务部，2026年9月30日。[https://www.bea.gov/data/gdp/gdp-industry](https://www.bea.gov/data/gdp/gdp-industry)
+U.S. Bureau of Economic Analysis (BEA). GDP by Industry: Value Added by Industry, Gross Output by Industry, and Components of Value Added, 2005-2026. Washington, DC: U.S. Department of Commerce, September 30, 2026. [https://www.bea.gov/data/gdp/gdp-industry](https://www.bea.gov/data/gdp/gdp-industry)
 
-美国经济分析局（BEA）。行业与商品代码及NAICS对照表。华盛顿特区：美国商务部。[https://www.bea.gov/itable/input-output](https://www.bea.gov/itable/input-output)
+U.S. Bureau of Economic Analysis (BEA). Industry and Commodity Codes and NAICS Concordance. Washington, DC: U.S. Department of Commerce. [https://www.bea.gov/itable/input-output](https://www.bea.gov/itable/input-output)
 
-美国经济分析局（BEA）。投入产出账户：进口矩阵与使用表，2021-2022年。华盛顿特区：美国商务部。[https://www.bea.gov/data/industries/input-output-accounts-data](https://www.bea.gov/data/industries/input-output-accounts-data)
+U.S. Bureau of Economic Analysis (BEA). Input-Output Accounts: Import Matrices and Use Tables, 2021-2022. Washington, DC: U.S. Department of Commerce. [https://www.bea.gov/data/industries/input-output-accounts-data](https://www.bea.gov/data/industries/input-output-accounts-data)
 
-美国经济分析局（BEA）。国民收入与产品账户，2012年第一季度至2026年第三季度。华盛顿特区：美国商务部。[https://www.bea.gov/itable/national-gdp-and-personal-income](https://www.bea.gov/itable/national-gdp-and-personal-income)
+U.S. Bureau of Economic Analysis (BEA). National Income and Product Accounts, Q1 2012-Q3 2026. Washington, DC: U.S. Department of Commerce. [https://www.bea.gov/itable/national-gdp-and-personal-income](https://www.bea.gov/itable/national-gdp-and-personal-income)
 
-美国劳工统计局（BLS）。所有城市消费者消费价格指数（CPI-U），2012-2026年。华盛顿特区：美国劳工部。[https://www.bls.gov/cpi/](https://www.bls.gov/cpi/)
+U.S. Bureau of Labor Statistics (BLS). Consumer Price Index for All Urban Consumers (CPI-U), 2012-2026. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/cpi/](https://www.bls.gov/cpi/)
 
-美国劳工统计局（BLS）。2010年职业分类与2018年职业分类对照表。华盛顿特区：美国劳工部。[https://www.bls.gov/soc/2018/crosswalks.htm](https://www.bls.gov/soc/2018/crosswalks.htm)
+U.S. Bureau of Labor Statistics (BLS). Crosswalk from the 2010 SOC to the 2018 SOC. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/soc/2018/crosswalks.htm](https://www.bls.gov/soc/2018/crosswalks.htm)
 
-美国劳工统计局（BLS）。当前就业统计（CES），1972-2026年。华盛顿特区：美国劳工部。[https://www.bls.gov/ces/](https://www.bls.gov/ces/)
+U.S. Bureau of Labor Statistics (BLS). Current Employment Statistics (CES), 1972-2026. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/ces/](https://www.bls.gov/ces/)
 
-美国劳工统计局（BLS）。当前就业统计（CES）：NAICS 2022转换表。华盛顿特区：美国劳工部。[https://www.bls.gov/ces/naics/naics-2022.htm](https://www.bls.gov/ces/naics/naics-2022.htm)
+U.S. Bureau of Labor Statistics (BLS). Current Employment Statistics (CES): NAICS 2022 conversion tables. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/ces/naics/naics-2022.htm](https://www.bls.gov/ces/naics/naics-2022.htm)
 
-美国劳工统计局（BLS）。非农业商业部门：劳动生产力[PRS85006093]和劳动份额[PRS85006173]，2026年12月8日；私营非农业商业部门：劳动份额[MPU4910141]。华盛顿特区：美国劳工部。[https://www.bls.gov/productivity/](https://www.bls.gov/productivity/)
+U.S. Bureau of Labor Statistics (BLS). Nonfarm Business Sector: Labor Productivity [PRS85006093] and Labor Share [PRS85006173], December 8, 2026; Private Nonfarm Business Sector: Labor Share [MPU4910141]. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/productivity/](https://www.bls.gov/productivity/)
 
-美国劳工统计局（BLS）。职业就业和工资统计（OEWS）：2016年5月及2021-2023年5月。华盛顿特区：美国劳工部。[https://www.bls.gov/oes/tables.htm](https://www.bls.gov/oes/tables.htm)
+U.S. Bureau of Labor Statistics (BLS). Occupational Employment and Wage Statistics (OEWS): May 2016 and May 2021-2023. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/oes/tables.htm](https://www.bls.gov/oes/tables.htm)
 
-美国劳工统计局（BLS）。生产力统计表：各行业的劳动小时数与就业情况（2026年8月26日），以及整个美国经济和主要行业的劳动小时数（2026年11月5日）。华盛顿特区：美国劳工部。[https://www.bls.gov/productivity/tables/](https://www.bls.gov/productivity/tables/)
+U.S. Bureau of Labor Statistics (BLS). Productivity Tables: Hours Worked and Employment for Detailed Industries (August 26, 2026), and Hours Worked for the Total U.S. Economy and Major Sectors (November 5, 2026). Washington, DC: U.S. Department of Labor. [https://www.bls.gov/productivity/tables/](https://www.bls.gov/productivity/tables/)
 
-美国劳工统计局（BLS）。2014-2026年季度就业和工资普查（QCEW）。华盛顿特区：美国劳工部。[https://www.bls.gov/cew/](https://www.bls.gov/cew/)
+U.S. Bureau of Labor Statistics (BLS). Quarterly Census of Employment and Wages (QCEW), 2014-2026. Washington, DC: U.S. Department of Labor. [https://www.bls.gov/cew/](https://www.bls.gov/cew/)
 
-美国人口普查局。美国社区调查（ACS）一年期公共使用微观数据样本，2021-2022年。[https://www.census.gov/programs-surveys/acs/microdata.html](https://www.census.gov/programs-surveys/acs/microdata.html)
+U.S. Census Bureau. American Community Survey (ACS) 1-Year Public Use Microdata Sample, 2021-2022. [https://www.census.gov/programs-surveys/acs/microdata.html](https://www.census.gov/programs-surveys/acs/microdata.html)
 
-美国人口普查局。商业趋势与展望调查（BTOS），2025-2026年。[https://www.census.gov/hfp/btos/data_downloads](https://www.census.gov/hfp/btos/data_downloads)
+U.S. Census Bureau. Business Trends and Outlook Survey (BTOS), 2025-2026. [https://www.census.gov/hfp/btos/data_downloads](https://www.census.gov/hfp/btos/data_downloads)
 
-美国人口普查局。行业普查代码列表（2012年、2017年和2022年）及职业普查代码列表及对照表（2010年和2018年）[数据集]。[https://www.census.gov/topics/employment/industry-occupation/guidance/code-lists.html](https://www.census.gov/topics/employment/industry-occupation/guidance/code-lists.html)
+U.S. Census Bureau. Census Industry Code Lists (2012, 2017, and 2022) and Census Occupation Code Lists with Crosswalks (2010 and 2018) [datasets]. [https://www.census.gov/topics/employment/industry-occupation/guidance/code-lists.html](https://www.census.gov/topics/employment/industry-occupation/guidance/code-lists.html)
 
-美国人口普查局。当前人口调查（CPS）：基本月度公共使用文件，2012-2015年。[https://www.census.gov/data/datasets/time-series/demo/cps/cps-basic.html](https://www.census.gov/data/datasets/time-series/demo/cps/cps-basic.html)
+U.S. Census Bureau. Current Population Survey (CPS): Basic Monthly Public Use Files, 2012-2015. [https://www.census.gov/data/datasets/time-series/demo/cps/cps-basic.html](https://www.census.gov/data/datasets/time-series/demo/cps/cps-basic.html)
 
-美国劳工部、就业与培训管理局。2020年3-4月失业保险每周申请情况。[https://www.dol.gov/newsroom/releases/eta/eta20200416](https://www.dol.gov/newsroom/releases/eta/eta20200416)
+U.S. Department of Labor, Employment and Training Administration. Unemployment Insurance Weekly Claims, March-April 2020. [https://www.dol.gov/newsroom/releases/eta/eta20200416](https://www.dol.gov/newsroom/releases/eta/eta20200416)
 
-北卡罗来纳大学体系。2017-2026年按专业划分的注册情况。[仪表盘]，2017年秋季。[https://insight.northcarolina.edu/t/Public/views/db_enroll/EnrollmentbyMajor](https://insight.northcarolina.edu/t/Public/views/db_enroll/EnrollmentbyMajor)
+University of North Carolina System. Enrollment by Major [dashboard], fall 2017-2026. [https://insight.northcarolina.edu/t/Public/views/db_enroll/EnrollmentbyMajor](https://insight.northcarolina.edu/t/Public/views/db_enroll/EnrollmentbyMajor)
 ---
 
 ## 注释
 
-<sup>1</sup>与之前的报告一样，我们对Claude使用数据的分析依赖于保护隐私的方法。附录C描述了我们如何将调查回复与使用情况关联起来。
+<sup>1</sup>As in previous reports, our analysis of Claude usage data relies on privacy-preserving methods. Appendix C describes how we linked survey responses to usage.
 
-<sup>2</sup>[Bick等人（2026a）](https://doi.org/10.1287/mnsc.2025.02523)将人工智能的采用率与其他技术进行比较。
+<sup>2</sup>[Bick et al. (2026a)](https://doi.org/10.1287/mnsc.2025.02523) compare AI adoption rates with those of other technologies.
 
-<sup>3</sup>我们之前的研究描述了所观察到的暴露度量值([Massenkoff和McCrory，2026年](https://www.anthropic.com/research/labor-market-impacts))。附录C中介绍了对该度量的更新。我们根据行业内的工资额对职业进行加权，因为由职业提升技术冲击引起的劳动生产力的一级增长等于每个职业的生产力变化乘以其成本份额，即工资额([Hulten，1978年](https://academic.oup.com/restud/article-abstract/45/3/511/1573872))。由于我们按每个职业的Claude使用量来测量暴露程度，当生产力提升与职业的观测暴露程度成正比时，这种计算方式最为合理。
+<sup>3</sup>Our prior work describes the observed exposure measure ([Massenkoff and McCrory, 2026](https://www.anthropic.com/research/labor-market-impacts)). Appendix C describes an update to this measure. We weighted occupations by wagebill within an industry because the first-order increase in labor productivity from an occupation-augmenting technology shock equals the change in productivity for each occupation times its cost share, the wagebill ([Hulten, 1978](https://academic.oup.com/restud/article-abstract/45/3/511/1573872)). Since we measured exposure by Claude usage per occupation, this calculation makes the most sense when productivity gains are proportional to an occupation’s observed exposure.
 
-<sup>4</sup>某个行业的AI暴露程度等于其职业平均暴露程度，该数值根据行业就业人数和2021–2022年[职业就业与工资统计](https://www.bls.gov/oes/tables.htm)（OEWS）中的平均工资进行加权计算。我们利用[经济分析局](https://www.bea.gov/data/gdp/gdp-industry)（BEA）的行业增加值、[当前就业统计](https://www.bls.gov/ces/)（CES）中的雇主薪酬数据以及[当前人口调查](https://www.bls.gov/cps/)中的工作小时数，按行业计算了季度劳动生产力。详情请参阅附录A.1。我们的行业数据截至2026年第二季度，而劳工统计局（BLS）的非农业商业劳动生产力系列则延续至2026年第三季度，该季度年化增长率为4.9%。 根据我们的主要规范中的固定增值权重，我们的数据显示劳动生产力从2022年第三季度到2026年第二季度每年增长2.7%，而BLS的非农业商业数据中这一比例为2.6%。按照BLS的方法，以总产出除以总工时计算，我们的数据系列显示为2.5%。覆盖范围略有不同：我们包括了非营利组织，排除了租赁住房和政府企业。
+<sup>4</sup>An industry’s AI exposure equals the average observed exposure of its occupations, weighted by industry employment and average wage from the 2021–2022 [Occupational Employment and Wage Statistics](https://www.bls.gov/oes/tables.htm) (OEWS). We calculated quarterly labor productivity by industry using industry value added from the [Bureau of Economic Analysis](https://www.bea.gov/data/gdp/gdp-industry) (BEA), employer payrolls from the [Current Employment Statistics](https://www.bls.gov/ces/) (CES), and working hours from the [Current Population Survey](https://www.bls.gov/cps/). See Appendix A.1 for details. Our industry data ends in Q2 2026, whereas the Bureau of Labor Statistics (BLS) nonfarm business labor productivity series extends to Q3 2026 and shows 4.9% annualized growth in that quarter. Using the fixed value-added weights from our main specification, labor productivity in our data grew 2.7% per year from Q3 2022 to Q2 2026, compared with 2.6% in the BLS nonfarm business data. Calculated as total output divided by total hours, following the BLS, our series gives 2.5%. Coverage differs slightly: we included nonprofits and excluded rental housing and government enterprises.
 
-<sup>5</sup>具体来说，我们计算了每个季度的组平均对数生产力，该数值根据2021年第三季度至2022年第三季度的名义增加值以及行业暴露度与平均暴露度之间的（绝对）差异进行加权。这种加权方式产生了一种类似于连续差异-差异估计的视觉类比[Callaway等人，2026年](https://www.aeaweb.org/articles?id=10.1257/aer.20240137&from=f)的研究。附录A.2讨论了方法学细节。
+<sup>5</sup>Specifically, we calculated group average log productivity in each quarter, weighted by Q3 2021–Q3 2022 nominal value added and the (absolute) difference between industry exposure and average exposure. This weighting yields a visual analogue to the continuous difference-in-differences estimate ([Callaway et al., 2026](https://www.aeaweb.org/articles?id=10.1257/aer.20240137&amp;from=f)). Appendix A.2 discusses methodological details.
 
-<sup>6</sup>这个组由八个受AI影响最大的行业组成，这些行业合计占商业产出的四分之一。
+<sup>6</sup>This group consists of the eight most AI-exposed industries, which together make up a quarter of business output.
 
-<sup>7</sup>人工智能驱动的需求可能影响计算机制造等行业的劳动生产力，不过这种关联似乎比人工智能与使用人工智能的行业生产力提升之间的关联更不稳定。我们同时注意到批发贸易的生产力增长十分显著。销售、办公和商业相关职业对人工智能的依赖程度较高，因此尽管批发贸易包含许多运输工作，其在各行业中的受人工智能影响程度仍位居前列。这表明，如果人工智能能够加快支持数字任务的工作，它可能会提高实体商品行业的生产力。但批发行业的数据可能受到关税的影响。BEA在计算批发贸易的名义增加值时已将关税计入其中。BEA价格指数也考虑了关税因素。尽管如此，在解读批发贸易生产力增长时仍需谨慎。参见[BEA (2025)](https://www.bea.gov/help/faq/1476)。
+<sup>7</sup>AI-driven demand may affect labor productivity in industries like computer manufacturing, though this link seems more tenuous than that between AI and productivity gains in industries that use AI. We also note strong productivity growth in wholesale trade. High AI exposure for sales, office, and business occupations places wholesale trade in the top quarter of industries by exposure despite the many transportation jobs in this industry. That suggests that AI could raise productivity in physical goods industries if it speeds up supporting digital tasks. But wholesale industry data may be affected by tariffs. The BEA counts customs duties in nominal value added for wholesale trade. BEA price indices also factor in tariffs. Nonetheless, this warrants some caution when interpreting wholesale trade productivity growth. See [BEA (2025)](https://www.bea.gov/help/faq/1476).
 
-来自[Bick等人（2026a）](https://doi.org/10.1287/mnsc.2025.02523)的时间节省数据。劳动生产力提升计算假设节省的时间转化为更多产出，且资本是固定的。在这种情况下，劳动生产力通过工资额加权的时间节省乘以收入中的劳动份额来上升。我们估计了CPS中的工资额，以与Bick等人的调查权重一致，并采用0.58作为劳动份额值（<a href="https://fred.stlouisfed.org/series/MPU4910141</a>，BLS，2026b）。2026年8月的最新调查表明，人工智能使劳动生产力整体提高了1.47%。从2024年第四季度从零开始年化计算，这意味着每年有0.84个百分点额外的增长，如果从2022年第四季度从零开始年化计算则为0.39。
+<sup>8</sup>Time savings data from [Bick et al. (2026a)](https://doi.org/10.1287/mnsc.2025.02523). Labor productivity gain calculations assume that time saved goes to more production and that capital is fixed. In this case, labor productivity rises by wagebill-weighted time savings multiplied by the labor share of income. We estimated wagebills in the CPS to align with Bick et al.’s survey weighting and used 0.58 for the labor share ([BLS, 2026b](https://fred.stlouisfed.org/series/MPU4910141)). The latest survey, from August 2026, implies AI has raised labor productivity by 1.47% overall. Annualized from zero in Q4 2024, that amounts to 0.84 percentage points per year in additional growth, or 0.39 if annualized from zero in Q4 2022.
 
-6月对企业高管进行的<sup>9</sup>A调查发现，由于人工智能的应用，每名员工带来的销售额总增长率为0.48%（[Yotzov等人，2026年](https://www.firm-data-ai.com/)）。自2024年第四季度以来，这意味着每年增加0.3个百分点，而自2023年中期以来则增加了0.16个百分点。[Baslandze等人（2026年）](https://doi.org/10.1002/jfi2.70004)对美国财务总监进行了关于人工智能对收入和就业影响情况的调查，并利用这些反馈数据计算出，人工智能在2025年使劳动生产率增长了0.6个百分点。
+<sup>9</sup>A survey of firm executives in June found a 0.48% total uplift in sales per employee due to AI ([Yotzov et al., 2026](https://www.firm-data-ai.com/)). Since Q4 2024, that means 0.3 percentage points per year, or 0.16 since mid-2023. [Baslandze et al. (2026)](https://doi.org/10.1002/jfi2.70004) survey US CFOs about revenue and employment changes caused by AI and use the responses to calculate that AI added 0.6 percentage points to labor productivity growth in 2025.
 
-来自工作安排与态度调查的数据表明，在家工作的天数比例从2021年11月的33%下降到2026年11月的28%（Barrero等，2021年）。在CPS中，在家工作的小时数比例从2022年10月的13%略微上升至2026年10月的15%，尽管2023年12月调查措辞有所变化。SWAA数据显示，暴露于人工智能领域的行业降幅更大；通过比较不同行业或职业的暴露程度，CPS显示自2022年以来变化不大。Buckman等（2025年）对这些数据来源进行了比较。
+<sup>10</sup>Data from the [Survey of Working Arrangements and Attitudes](https://wfhresearch.com/data/) (SWAA) shows the share of days worked from home declining from 33% in November 2021 to 28% in November 2026 ([Barrero et al., 2021](https://doi.org/10.3386/w28731)). In the [CPS](https://doi.org/10.18128/D030.V13.0), the share of hours worked from home rose slightly from 13% in October 2022 to 15% in October 2026, though the survey wording changed in December 2023. The SWAA shows larger declines for AI-exposed sectors; comparing industries or occupations by exposure, the CPS shows little change since 2022. [Buckman et al. (2025)](https://doi.org/10.3386/w33508) compare these data sources.
 
-<sup>11</sup>在新受访者中，增长幅度较小（从72%升至76%），在10月之前没有明显的趋势。10月的增长是由于Claude Opus 5.5的发布、聊天功能与Cowork的合并以及其他AI公司的重要产品发布所致。我们无法将其归因于任何一个具体变化。
+<sup>11</sup>Among new respondents, the rise is smaller (72% to 76%), with no clear trend before October. The October rise follows the release of Claude Opus 5.5 and the merging of chat with Cowork, as well as major releases from other AI companies. We cannot attribute it to any one change.
 
-我们重点关注16至64岁的工资和薪金工人。按小时计酬是指报告的小时工资率，即每周收入除以正常工作小时数。薪酬数据经过[PCE价格指数](https://fred.stlouisfed.org/series/PCEPI)的缩水处理；[CPI-U](https://www.bls.gov/cpi/)也得出类似结果。我们排除了具有估算收入的工人（[Hirsch和Schumacher，2004](https://doi.org/10.1086/383112)）。对于2023-2024年最高编码标准调整前的时期，我们将最高编码的每周收入乘以1.5。在CES雇主调查中，从2021年到2023年，暴露于人工智能领域的薪酬增长速度比其他行业慢。CPS和CES有时[不一致](https://www.bls.gov/web/empsit/ces_cps_trends.htm)，尽管两个数据集均显示，自2022年第四季度或2025年第一季度以来，与疫情前趋势相比，受人工智能影响地区的薪酬或就业量并未出现明显下降。
+<sup>12</sup>We focused on wage and salary workers ages 16–64. Hourly pay is the reported hourly rate, or weekly earnings divided by usual hours. Pay was deflated by the [PCE price index](https://fred.stlouisfed.org/series/PCEPI); the [CPI-U](https://www.bls.gov/cpi/) produces similar results. We dropped workers with imputed earnings ([Hirsch and Schumacher, 2004](https://doi.org/10.1086/383112)). We multiplied top-coded weekly earnings by 1.5 for the period before the top code was increased in 2023–2024. In the CES, an employer survey, pay grew more slowly in AI-exposed industries than in others from 2021 to 2023. The CPS and CES sometimes [disagree](https://www.bls.gov/web/empsit/ces_cps_trends.htm), though neither dataset shows clear declines in pay or employment by AI exposure starting in Q4 2022 or Q1 2025, relative to pre-pandemic trends.
 
-在2025年11月至2026年1月的商业趋势与展望调查中，受访者被询问了过去六个月内人工智能在业务职能中的使用情况；详见Bonney等人（2026）的研究。<sup>13</sup>我们还在[Korinek等人（2026）](https://www.anthropic.com/institute/econ-scenarios)中研究了人工智能情景对收入中的劳动份额及其他经济指标的影响。
+<sup>13</sup>Firms were asked about AI use for business functions over the past six months in the November 2025–January 2026 Business Trends and Outlook Survey; see [Bonney et al. (2026)](https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf).
 
-<sup>14</sup>
+<sup>14</sup>We studied how AI scenarios could affect the labor share of income, among other economic indicators, in [Korinek et al. (2026)](https://www.anthropic.com/institute/econ-scenarios).
 
-<sup>15</sup>[BLS (2026a)](https://fred.stlouisfed.org/series/PRS85006173)。[Grossman和Oberfield (2022)](https://www.annualreviews.org/content/journals/10.1146/annurev-economics-080921-103046)对劳动份额下降的研究进行了综述。最近劳动份额的下降主要发生在受人工智能影响的行业中（附录B）。[Garga和Olivei (2026)](https://www.bostonfed.org/publications/current-policy-perspectives/2026/market-power-tech-change-post-pandemic-labor-share-decline.aspx)发现，某个行业的劳动生产率加速增长预示着2019至2025年间劳动份额的下降。
+<sup>15</sup>[BLS (2026a)](https://fred.stlouisfed.org/series/PRS85006173). [Grossman and Oberfield (2022)](https://www.annualreviews.org/content/journals/10.1146/annurev-economics-080921-103046) review research on the declining labor share. The recent decline in the labor share is largely concentrated in AI-exposed industries (Appendix B). [Garga and Olivei (2026)](https://www.bostonfed.org/publications/current-policy-perspectives/2026/market-power-tech-change-post-pandemic-labor-share-decline.aspx) find that an acceleration in an industry’s labor productivity predicts labor share declines from 2019 to 2025.
 
-<sup>16</sup>[Autor和Salomons（2018）](https://doi.org/10.1353/eca.2018.0000)发现产业生产力增长对工资影响很小，但与价格下降、劳动力份额减少以及该行业就业减少相对应，而工作机会则转移到了其他领域。[Restrepo（2024）](https://doi.org/10.1146/annurev-economics-090523-113355)对基于任务的自动化理论和证据进行了综述。从整个美国经济来看[Stansbury和Summers（2018）](https://www.piie.com/sites/default/files/documents/wp18-5.pdf)发现劳动生产率增长往往能增加工资。
+<sup>16</sup>[Autor and Salomons (2018)](https://doi.org/10.1353/eca.2018.0000) find that industry productivity growth has little effect on pay but corresponds with declines in prices, the labor share, and employment in that industry, while jobs shift to others. [Restrepo (2024)](https://doi.org/10.1146/annurev-economics-090523-113355) reviews theory and evidence on automation in task-based models. Zooming out to the US economy as a whole, [Stansbury and Summers (2018)](https://www.piie.com/sites/default/files/documents/wp18-5.pdf) find that labor productivity growth tends to increase pay.
 
-<sup>17</sup>根据职业群体、经验、年龄、性别、教育背景、Claude计划、居住在美国以及固定工资水平等因素，自雇者和企业主比员工多有20到25分的几率期望薪酬有积极改善。在报告相同生产力提升的人群中，这种差距也类似（多18到24分）。
+<sup>17</sup>With occupation group, experience, age, gender, education, Claude plan, living in the US, and wave held fixed, the self-employed and owners are 20 and 25 points more likely than employees to expect a positive effect on pay. The gaps are similar among people reporting the same productivity gain (18 and 24 points).
 
-除了人工智能之外，年轻大学毕业生也可能受到远程工作、利率变化以及疫情期间人员大量增加后技术行业招聘放缓的影响。Tedeschi（2026）发现，远程工作对劳动力市场的疲软预测效果优于人工智能。Brynjolfsson等人（2026）在公司工资数据中发现那些接触过人工智能的初级员工就业率下降，但提醒人们不要因混杂变量而将这种趋势归因于人工智能。一些数据也表明年轻大学毕业生的职业中断情况较少： [Ozimek和Goldschlag（2026）](https://agglomerations.eig.org/p/ai-and-young-adult-jobs-the-real)发现这一群体的就业人口比例与非大学教育背景的同龄人相似。
+<sup>18</sup>Beyond AI, young college graduates may also be especially affected by remote work, interest rates, and a hiring slowdown in industries like technology after large headcount growth during the pandemic. [Tedeschi (2026)](https://www.stripeeconomics.com/p/ai-work-from-home-and-the-young-graduate) finds that remote work predicts labor market weakness better than AI does. [Brynjolfsson et al. (2026)](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/) document employment declines for junior AI-exposed workers in firm payroll data but caution against attributing these trends to AI given confounding variables. Some data also points to less job disruption for young college graduates: [Ozimek and Goldschlag (2026)](https://agglomerations.eig.org/p/ai-and-young-adult-jobs-the-real) find similar trends in employment-to-population ratios for this group compared with their non-college peers.
 
-<sup>19</sup>这项调查是由纽约联邦储备银行每月开展的关于家庭财务的问卷，并经过加权以反映美国家庭户主的情况。详情请参阅[Armantier等人（2017）](https://www.newyorkfed.org/research/epr/2017/epr_2017_overview-of-sce_armantier)。
+<sup>19</sup>The survey is a monthly questionnaire on household finances administered by the New York Fed and weighted to match US household heads. See [Armantier et al. (2017)](https://www.newyorkfed.org/research/epr/2017/epr_2017_overview-of-sce_armantier) for details.
 
-<sup>20</sup>对人工智能导致就业减少的预期可能预示着未来的经济影响。关于就业减少的报道观点似乎能够预测结果（例如，[Stephens, 2004](https://direct.mit.edu/rest/article-abstract/86/1/253/57459/Job-Loss-Expectations-Realizations-and-Household?redirectedFrom=fulltext); [Mueller等，2021](https://www.aeaweb.org/articles?id=10.1257/aer.20190808)），而且工人在就业减少之前似乎会减少消费）[Hendren, 2017](https://www.aeaweb.org/articles?id=10.1257%2Faer.20151655)>。
+<sup>20</sup>Expectations of AI job loss could signal future economic effects. Reported beliefs about job loss seem predictive of outcomes (e.g., [Stephens, 2004](https://direct.mit.edu/rest/article-abstract/86/1/253/57459/Job-Loss-Expectations-Realizations-and-Household?redirectedFrom=fulltext); [Mueller et al., 2021](https://www.aeaweb.org/articles?id=10.1257/aer.20190808)), and workers seem to reduce consumption before job loss ([Hendren, 2017](https://www.aeaweb.org/articles?id=10.1257%2Faer.20151655)).
 
-根据图3的权重计算，<sup>21</sup>份量的暴露情况。无法观察招聘情况的人被视为没有报告招聘放缓。在控制受访者特征后，更多和更少受到暴露影响的工人之间的差异在就业流失方面增加了2.3点（从−0.1到4.8），在4月至10月招聘放缓方面增加了3.2点（从−1.4到7.7）。不同职业区间是聚集在一起的。我们的测量指标是那些认为失去工作机会概率超过60%的人的比例，因此不能直接与图9中显示的平均概率进行比较。
+<sup>21</sup>Shares by exposure were weighted as in Figure 3. People who were not in a position to observe hiring counted as not reporting a slowdown. Controlling for respondent characteristics, the difference between more and less exposed workers changed by 2.3 points (−0.1 to 4.8) for job loss and 3.2 points (−1.4 to 7.7) for slower hiring from April to October. Intervals were clustered by occupation. Our measure is the share of people who put their chance of losing a job above 60%, so it is not directly comparable to the average probability shown in Figure 9.
 
-<sup>22</sup>对于2017–2025年秋季，我们使用[最终注册人数](https://nscresearchcenter.org/final-fall-enrollment-trends/)作为主要专业的数据。2026年秋季的[初步报告](https://nscresearchcenter.org/prelim-fall-enrollment-trends/)包含了部分提前报告的大学中10个最大专业领域的注册人数年度变化百分比。我们通过将这些百分比变化应用于2025年秋季的最终注册人数来估算2026年秋季的注册人数。过去五年中，主要领域的初步和最终年度增长率非常一致：平均绝对差异约为1个百分点。对于下方表格中的专业领域在2025年春季和2026年春季的注册人数，我们使用[最终注册人数](https://nscresearchcenter.org/final-spring-enrollment-trends/)作为数据。
+<sup>22</sup>For fall 2017–2025, we used [final enrollment counts](https://nscresearchcenter.org/final-fall-enrollment-trends/) for major fields. The fall 2026 [preliminary report](https://nscresearchcenter.org/prelim-fall-enrollment-trends/) includes the year-over-year percent change in enrollment for the 10 largest major fields for a group of early-reporting colleges. We estimated fall 2026 enrollment counts by applying these percent changes to final fall 2025 counts. Across major fields in the past five years, preliminary and final annual growth rates have closely aligned: the mean absolute difference has been about 1 percentage point. We used [final counts](https://nscresearchcenter.org/final-spring-enrollment-trends/) for spring 2025 and spring 2026 enrollment for majors in the bottom panel.
 
-根据北卡罗来纳大学系统（UNC）的数据，2024年至2026年间，所有本科生的入学人数下降了11%，而第一年和第二年的学生则下降了26%。其中，所有本科生的健康相关课程注册率上升了28%，而第一年和第二年的学生则上升了35%。北卡罗来纳大学系统由16所公立四年制大学组成，其约20万名的本科生群体大致与美国四年制大学的学生相似：有关录取率、人口统计数据和学位授予情况的数据可参考综合高等教育数据系统。
+<sup>23</sup>Fall computing enrollment fell 11% for all undergraduates, compared with 26% for first- and second-year students between 2024 and 2026, according to data from the [University of North Carolina (UNC) System](https://insight.northcarolina.edu/t/Public/views/db_enroll/EnrollmentbyMajor) (health enrollment rose 28% for all undergraduates versus 35% for first- and second-year students). The UNC System is a group of 16 public four-year colleges whose undergraduate student body of around 200,000 generally resembles US four-year college students: see data on acceptance rates, demographics, and degrees awarded from the [Integrated Postsecondary Education Data System](https://nces.ed.gov/ipeds/use-the-data).
 
-我们在2021-2022年美国社区调查中，对22-27岁拥有学士学位（四年制大学专业）或副学士学位（两年制大学专业）的工人按度数领域平均了观测到的暴露水平（[Ruggles等人，2025年](https://doi.org/10.18128/D010.V16.0)）。通过将美国社区调查的度数领域与教学项目分类代码进行关联，计算出了各专业的暴露水平（[Bombyk，2021年](https://forum.ipums.org/t/crosswalk-between-degfieldd-and-cip/4209)），然后按学位权重汇总到各个专业。美国社区调查没有记录副学士学位对应的领域，因此我们使用学士学位的职业组合，并重新加权以匹配副学士学位的整体职业组合。
+<sup>24</sup>We averaged observed exposure by degree field for workers ages 22–27 with a bachelor’s degree (for four-year college majors) or an associate’s degree (for two-year college majors) in the 2021–2022 American Community Survey (ACS) ([Ruggles et al., 2025](https://doi.org/10.18128/D010.V16.0)). Exposure for majors was calculated by linking ACS degree fields with Classification of Instructional Programs codes ([Bombyk, 2021](https://forum.ipums.org/t/crosswalk-between-degfieldd-and-cip/4209)) and was then aggregated to majors with degree weights. The ACS does not record fields for associate’s degrees, so we used the bachelor’s occupation mix, reweighted to match the aggregate occupation mix for associate’s degrees.
 
-<sup>25</sup>2026年秋季的预注册数据适用于四年制大学的广泛专业领域。2025年春季和2026年春季的专业级注册数据则包括两年制和四年制大学。我们纳入了至少有2,000名学生且对应的ACS学位专业的专业。
+<sup>25</sup>Fall 2026 preliminary enrollment data is for broad major fields in four-year colleges. Spring 2025 and 2026 major-level enrollment data includes two- and four-year colleges. We included majors with at least 2,000 students and a matching ACS degree field.
 
-<sup>26</sup>大学毕业生劳动力供给的变化可能会改变工资水平（[Katz和Murphy，1992](https://academic.oup.com/qje/article-abstract/107/1/35/1925833)）。对人工智能及大学学位价值的预期也可能引发类似变化。
+<sup>26</sup>Shifts in the labor supply of college graduates may change wages ([Katz and Murphy, 1992](https://academic.oup.com/qje/article-abstract/107/1/35/1925833)). Expectations about AI and the value of college degrees might drive changes along these lines.
 
-<sup>27</sup>本报告使用国家学生交换中心研究中心发布的公开数据。请参阅[数据来源](#data-sources)。
+<sup>27</sup>This report uses publicly available data published by the National Student Clearinghouse Research Center. See [Data sources](#data-sources).
 ---
 
 ## 致谢
 
-塔玛拉·阿尔瓦伊斯、法亚兹·阿什拉夫、迈克·伯基、基尔·布拉德韦尔、泰斯·科特、亚当·法里纳、里娜·弗里德伯格、林赛·哈里斯、约翰内斯·赫姆勒、丽贝卡·希斯科特、汉娜·霍、莫·朱拉帕利、艾斯林·基南、德文·库卡、内森·路易、凯尔西·纳南、克里·佩森、阿什什·兰巴赫安、安库尔·拉蒂、西蒙·萨赫尔、内特·桑、大卫·桑德斯、丽塔·索科洛娃、杰罗姆·斯万纳克、纳达夫·塔德利斯、希瑟·惠特尼、内森·威尔默斯、金·威西、杰克·克拉克。
+Tamara Alrwais, Fayaz Ashraf, Mike Birkey, Keir Bradwell, Tess Cotter, Adam Farina, Rina Friedberg, Lindsay Harris, Johannes Hermle, Rebecca Hiscott, Hanah Ho, Mo Julapalli, Aisling Keenan, Devin Kuokka, Nathan Louie, Kelsey Nanan, Kerry Persen, Ashesh Rambachan, Ankur Rathi, Szymon Sacher, Nate Sann, David Saunders, Rita Sokolova, Jerome Swannack, Nadav Tadelis, Heather Whitney, Nathan Wilmers, Kim Withee, Jack Clark.
 
 ## 引用
 

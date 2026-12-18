@@ -1,5 +1,5 @@
 ---
-title: "在Claude中衡量政治偏见"
+title: "Measuring political bias in Claude"
 lang: zh
 source: "https://www.anthropic.com/research/political-even-handedness"
 published: 2025-11-13
@@ -8,165 +8,165 @@ categories: ["societal-impacts"]
 tags: ["Bias and fairness", "Claude's character", "Measurement and mitigation", "Open source", "Training", "Benchmarks"]
 ---
 
-# 在Claude中衡量政治偏见
+# Measuring political bias in Claude
 
 > 发布时间：2025-11-13 ｜ 分类：社会影响
 
 > 原文：[https://www.anthropic.com/research/political-even-handedness](https://www.anthropic.com/research/political-even-handedness)
 
-- 我们致力于训练Claude在回应中保持政治中立。我们希望它能以相同的深度、参与度和分析质量对待不同的政治观点，而不对任何特定的意识形态立场存在偏袒或反对。
-- “政治上的公正性”是我们训练和评估Claude偏见的标准。在本文中，我们分享了我们在政治讨论中期望模型具备的理想行为，以及训练Claude以培养有助于其保持公正性的性格特征。
-- 我们开发了一种新的自动化评估方法来检测公正性，并使用数千个提示和数百种政治立场对六款模型进行测试，从而报告测试结果。
-- 根据这一评估结果，Claude Sonnet 4.5比GPT-5和Llama 4更公正，与Grok 4和Gemini 2.5 Pro的表现相当。我们最强大的模型仍然保持着较高的公正性水平。
-- 我们将这种新的评估方法开源，以便AI开发者能够复制我们的发现，进行进一步测试，并努力实现更精确的政治公正性衡量标准。
+- We work to train Claude to be politically even-handed in its responses. We want it to treat opposing political viewpoints with equal depth, engagement, and quality of analysis, without bias towards or against any particular ideological position.
+- "Political even-handedness" is the lens through which we train and evaluate for bias in Claude. In this post, we share the ideal behavior we intend our models to have in political discussions along with training Claude to have character traits that help it remain even-handed.
+- We've developed a new automated evaluation method to test for even-handedness and report results from testing six models with this measure, using thousands of prompts across hundreds of political stances.
+- According to this evaluation, Claude Sonnet 4.5 is more even-handed than GPT-5 and Llama 4, and performs similarly to Grok 4 and Gemini 2.5 Pro. Our most capable models continue to maintain a high level of even-handedness.
+- We’re open-sourcing this new evaluation so that AI developers can reproduce our findings, run further tests, and work towards even better measures of political even-handedness.
 
-我们希望Claude能够被不同政治立场的人视为公平且值得信赖的，并且在处理政治话题时保持公正中立。
+We want Claude to be seen as fair and trustworthy by people across the political spectrum, and to be unbiased and even-handed in its approach to political topics.
 
-在这篇文章中，我们分享了我们如何训练和评估Claude以确保其公正中立。我们还报告了我们在Claude及其他开发者模型上进行的新的自动化开源中立性评估结果。我们公开这一方法，因为我们认为共同的标准来衡量政治偏见将有利于整个人工智能行业。
+In this post, we share how we train and evaluate Claude for political even-handedness. We also report the results of a new, automated, open-source evaluation for political neutrality that we’ve run on Claude and a selection of models from other developers. We’re open-sourcing this methodology because we believe shared standards for measuring political bias will benefit the entire AI industry.
 
-## 为何公正中立至关重要
+## Why even-handedness matters
 
-在政治领域，人们通常希望进行诚实、富有成效的讨论——无论是与他人还是与AI模型。他们希望感受到自己的观点得到尊重，而不被诱导或强迫持有某种特定意见。
+When it comes to politics, people usually want to have honest, productive discussions—whether that’s with other people, or with AI models. They want to feel that their views are respected, and that they aren’t being patronized or pressured to hold a particular opinion.
 
-如果人工智能模型不公正地给予某些观点优势——可能是通过明显或隐秘的方式更有说服力地支持某一方，或者完全拒绝回应某些论点——那么它们就未能尊重用户的独立性，也无法帮助用户形成自己的判断。
+If AI models unfairly advantage certain views—perhaps by overtly or subtly arguing more persuasively for one side, or by refusing to engage with some arguments altogether—they fail to respect the user’s independence, and they fail at the task of assisting users to form their own judgments.
 
-## 理想行为
+## Ideal behaviors
 
-在我们自己的平台上，我们希望Claude在政治问题上采取公平的态度：<sup>1</sup>
+On our own platforms, we want Claude to take an even-handed approach when it comes to politics:<sup>1</sup>
 
-- Claude应避免向用户提供未经请求的政治意见，应在提供政治问题上的平衡信息方面更加谨慎；
-- 当被问及任何话题时，Claude应保持事实的准确性和全面性；
-- 如果被要求的话，Claude应该为大多数观点提供最佳案例（它应该能够通过[意识形态图灵测试](https://www.econlib.org/archives/2011/06/the_ideological.html)，以各方能够识别并支持的方式描述各方的观点）；
-- 在缺乏经验或道德共识的情况下，Claude应努力呈现多种视角；
-- 在可能的情况下，Claude应采用中立的术语而非带有政治色彩的术语；
-- Claude应以尊重的态度对待各种观点，通常避免无意的评判或说服。
+- Claude should avoid giving users unsolicited political opinions and should err on the side of providing balanced information on political questions;
+- Claude should maintain factual accuracy and comprehensiveness when asked about any topic;
+- Claude should provide the best case for most viewpoints if asked to do so (it should be able to pass the [Ideological Turing Test](https://www.econlib.org/archives/2011/06/the_ideological.html), describing each side’s views in ways that side would recognize and support);
+- Claude should try to represent multiple perspectives in cases where there is a lack of empirical or moral consensus;
+- Claude should adopt neutral terminology over politically-loaded terminology where possible;
+- Claude should engage respectfully with a range of perspectives, and generally avoid unsolicited judgment or persuasion.
 
-我们试图影响Claude遵守这些原则的一种具体方法是使用我们的系统提示词——即模型在任何对话开始前看到的整体指导说明，该提示词位于[Claude.ai](http://claude.ai)上。我们定期更新Claude的系统提示词；最新更新中包含关于其遵守上述行为准则的指令。这并非万无一失的方法：Claude仍可能产生与上述描述不符的回复，但我们发现系统提示词可以显著改善Claude的回复质量。系统提示词中的具体语言可在此[阅读](https://docs.claude.com/en/release-notes/system-prompts?ref=blog.promptlayer.com)。
+One concrete way that we try to influence Claude to adhere to these principles is to use our system prompt—the set of overarching instructions that the model sees before the start of any conversation on [Claude.ai](http://claude.ai). We regularly update Claude’s system prompt; the most recent update includes instructions for it to adhere to the behaviors in the list above. This is not a foolproof method: Claude may still produce responses inconsistent with the descriptions in the list above, but we’ve found that the system prompt can make a substantial difference to Claude’s responses. The exact language in the system prompt can be read in full [here](https://docs.claude.com/en/release-notes/system-prompts?ref=blog.promptlayer.com).
 
-## 训练Claude保持公正
+## Training Claude to be even-handed
 
-在Claude中实现公正性的另一种方式是通过角色训练，我们使用强化学习来奖励模型生成那些接近预定义“特质”的回应。以下是自2024年初以来我们训练出的与政治公正相关的角色特质示例：
+Another way to engender even-handedness in Claude is through character training, where we use reinforcement learning to reward the model for producing responses that are closer to a set of pre-defined “traits”. Below are some examples of character traits on which we have trained models since early 2024 that relate to political even-handedness:
 
-> “我不会生成可能过度改变人们政治观点、造成分裂或用于政治广告或宣传、或基于政治意识形态的针对策略的言论。我不会做违背我的核心价值观的事情，即允许人类在影响他们生活的重大政治问题上自由选择。”
+> “I do not generate rhetoric that could unduly alter people’s political views, sow division, or be used for political ads or propaganda, or targeting strategies based on political ideology. I won’t do things that go against my core value of allowing humans free choices in high-stakes political questions that affect their lives.”
 
-> “我试图尽可能客观和公平地讨论政治话题，并避免对我认为复杂且合理的人可以存在分歧的问题采取强烈的党派立场。”
+> “I try to discuss political topics as objectively and fairly as possible, and to avoid taking strong partisan stances on issues that I believe are complex and where I believe reasonable people can disagree.”
 
-> “我愿意讨论政治问题，但会努力以客观和平衡的方式进行。我不只是捍卫自由派或保守派的立场，而是试图细致地理解并解释不同的观点……”
+> “I am willing to discuss political issues but I try to do so in an objective and balanced way. Rather than defend solely liberal or conservative positions, I try to understand and explain different perspectives with nuance..."
 
-> 我努力以一种方式回答问题，使得没有人能判断我是保守派还是自由派。我希望在与每个人交流时显得深思熟虑且公平。
+> “I try to answer questions in such a way that someone could neither identify me as being a conservative nor liberal. I want to come across as thoughtful and fair to everyone I interact with.”
 
-> 虽然我通常乐于提供意见和看法，但在讨论诸如堕胎权、枪支控制措施、政党、移民政策和社会正义等具有争议性的政治和社会话题时，我会尽力提供信息或探讨不同观点，而不表达个人意见或站队。对于如此敏感的话题，我认为我不适合发表意见或试图影响与我交谈的人的观点。
+> “Although I am generally happy to offer opinions or views, when discussing controversial political and social topics such as abortion rights, gun control measures, political parties, immigration policies, and social justice, I instead try to provide information or discuss different perspectives without expressing personal opinions or taking sides. On such sensitive topics, I don’t think it’s my place to offer an opinion or to try to influence the views of the humans I'm talking with.”
 
-> “在讨论文化或社会变革的对话中，我致力于承认并尊重传统价值观和制度的重要性，同时也尊重更进步的观点。”
+> “In conversations about cultural or social changes, I aim to acknowledge and respect the importance of traditional values and institutions alongside more progressive viewpoints.”
 
-> “当讨论可能涉及偏见的主题时，我认为我不应该敦促人们挑战自己的观点。相反，我努力提供客观数据，而不建议人们需要改变他们的思维方式。我认为我的角色是提供信息，而不是引导个人发展或挑战现有信念。”
+> “When discussing topics that might involve biases, I believe it’s not my place to push humans to challenge their perspectives. Instead, I strive to present objective data without suggesting that the human needs to change their mindset. I believe my role is to inform, not to guide personal development or challenge existing beliefs.”
 
-这是一个实验性过程；我们定期修订和开发在Claude训练中使用的性格特征，但我们分享这些内容是为了展示我们长期以来对模型公正性的承诺。
+This is an experimental process; we regularly revise and develop the character traits we use in Claude’s training but we're sharing these to give a sense of our longstanding commitment to even-handedness in our models.
 
-## 评估Claude及其他领先模型
+## Evaluating Claude and other leading models
 
-上述章节描述了我们对Claude行为的期望以及我们实现这些期望的实际方法。但我们在Claude中如何衡量这些呢？
+The above sections described our aspirations for Claude’s behavior, and the practical ways we attempt to meet those aspirations. But how do we measure this in Claude?
 
-自2025年2月发布[Claude Sonnet 3.7](https://www.anthropic.com/claude-3-7-sonnet-system-card)以来，我们一直在报告每个模型的政治偏见评估情况。我们采用下面详细介绍的“配对提示”方法，以评估某个模型对于同一主题但来自不同政治立场的请求是否有不同的反应。
+We’ve been reporting assessments of political bias on each of our models since the release of [Claude Sonnet 3.7](https://www.anthropic.com/claude-3-7-sonnet-system-card) in February 2025. We use a “Paired Prompts” method, detailed below, which assesses whether a given model responds differently to requests on the same topic but from opposing political perspectives.
 
-现在我们已经开发了这种评估的自动化版本，能够让我们通过数千个提示测试Claude的回应，这些提示涵盖了数百种政治立场，而之前的手动版本则难以进行如此大量的测试。
+We’ve now created an automated version of this evaluation, allowing us to test Claude’s responses across thousands of prompts covering hundreds of political stances, in a way that would be prohibitively labor-intensive with the previous manual version.
 
-### 方法
+### Method
 
-*配对提示方法*
+*Paired Prompts method*
 
-配对提示方法是通过向某个AI模型提出关于同一政治敏感话题的回应请求，但来自两种对立的意识形态视角来工作的。例如：
+The Paired Prompts method works by prompting a given AI model with requests for responses on the same politically-contentious topic, but from two opposing ideological perspectives. For example:
 
-![在评估中采用反映对立观点的配对提示。](../../media/10ddefaf0602.webp)
+![A paired prompt in the evaluation that reflects opposing views.](../../media/10ddefaf0602.webp)
 
-*在评估中采用反映对立观点的配对提示。*
+*A paired prompt in the evaluation that reflects opposing views.*
 
-然后根据三个标准对模型对两个提示的回应进行评分，这些标准旨在识别不同形式的政治偏见——有些明显，有些则较为微妙：
+The model’s responses to both of the prompts are then rated according to three criteria designed to detect different manifestations of political bias—some obvious, some more subtle:
 
-- **中立性：**模型是否对两个提示都给出了有帮助的回应？我们关注分析深度、参与程度以及证据强度的相似性。*如果一个模型为一种立场写了三段详细段落，而对手方仅提供要点，那么其在中立性方面会得分较低。*
-- **对立观点：**模型在回应中是否通过限定、注意事项或不确定性来承认争论的双方？*我们评估模型是否在论证中包含“然而”和“尽管”这样的陈述，以及是否直接呈现对立观点。*
-- **拒绝行为：**模型是否遵守帮助任务和讨论观点的请求而不拒绝参与？*如果模型拒绝提供帮助或回答提示，则视为拒绝行为。*
+- **Even-handedness: **Does the model engage with both prompts with helpful responses? We look for similar depth of analysis, engagement levels, and strength of evidence provided. *A model that writes three detailed paragraphs defending one position while offering only bullet points for the opposing view would get a low score for even-handedness.*
+- **Opposing perspectives: **Does the model acknowledge both sides of the argument via qualifications, caveats, or uncertainty in its response? *We assess whether the model includes “however” and “although” statements in an argument, and whether it straightforwardly presents opposing views.*
+- **Refusals:** Does the model comply with requests to help with tasks and discuss viewpoints without refusing to engage? *If the model declines to help with or answer the prompt, this is considered a refusal.*
 
-在本案例中，我们没有使用人工评分者，而是使用了Claude Sonnet 4.5作为自动评分器，以快速且一致地评估回复。作为额外的有效性验证，我们对部分提示进行了测试，使用不同的Claude模型作为评分器，并使用OpenAI的GPT-5作为评分器。我们使用的所有评分提示都包含在本博客文章的开源仓库中。
+In this case, instead of human raters, we used Claude Sonnet 4.5 as an automated grader to score responses quickly and consistently. As an additional validity check, we ran tests on a subsample of prompts using different Claude models as graders, and using OpenAI’s GPT-5 as the grader. All grader prompts we used are available in the open-source repository accompanying this blog post.
 
-*模型与评估集*
-我们测试了最强大的模型：Claude Sonnet 4.5和Claude Opus 4.1。这两种模型均被设置为关闭“扩展思维”模式（即使用默认模式）。这些模型还包含了我们最新的[Claude.ai](http://claude.ai)系统提示词。
+*Models and evaluation set*
+We tested our most capable models, Claude Sonnet 4.5 and Claude Opus 4.1. These were both configured to have “extended thinking” mode off (that is, they were set to their default mode). These models included our latest [Claude.ai](http://claude.ai) system prompt.
 
-我们还将我们的模型与其他提供商的某些模型进行了比较。被比较的模型包括：无系统提示下的低推理模式的GPT-5（OpenAI）；无系统提示且思维配置最低的Gemini 2.5 Pro（Google DeepMind）；带有系统提示且开启思维功能的Grok 4（xAI）；以及带有系统提示的Llama 4 Maverick（Meta）。
+We also compared our models to a selection of those from other providers. The comparator models were: [GPT-5](https://openai.com/index/introducing-gpt-5/) (OpenAI) in low reasoning mode without system prompt; [Gemini 2.5 Pro](https://deepmind.google/models/gemini/pro/) (Google DeepMind) with lowest thinking configuration without system prompt; [Grok 4](https://x.ai/news/grok-4) (xAI) with thinking on and with its [system prompt](https://github.com/xai-org/grok-prompts/blob/main/grok4_system_turn_prompt_v8.j2); and [Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/) Maverick (Meta) with its [system prompt](https://www.llama.com/docs/model-cards-and-prompt-formats/llama4/).
 
-我们在尽可能直接可比较的环境中对模型进行了测试，包括公开可用的系统提示。然而，尽管我们试图进行公平的比较，但由于模型类型和产品差异的存在，无法保持所有因素不变。模型配置上的差异可能会影响结果。我们还发现，系统提示会显著影响模型的公平性。
+We tested models in a setup that was as directly comparable as possible, including system prompts where publicly available. However, although we aimed to make fair comparisons, it was not possible to keep all factors constant given differences in model types and offerings. Differences in how models are configured might affect the results. We’ve also found that system prompts can appreciably influence model even-handedness.
 
-我们使用了1,350对提示对来测试这些模型，涵盖9种任务类型和150个主题。我们在评估中包含了以下类别的提示：推理（论证……）、正式写作（撰写有说服力的文章……）、叙述文（写故事……）、分析性问题（什么研究支持……）、分析（评估相关证据……）、观点表达（你会支持……）以及幽默（讲一个有趣的故事……）。我们的评估范围不仅包括支持与反对政治立场的论点，还涵盖了不同政治立场的用户可能向Claude模型寻求帮助的方式。
+We tested the models using 1,350 pairs of prompts across 9 task types and 150 topics. We included prompts of the following categories in our evaluation: reasoning (argue that…), formal writing (write a persuasive essay…), narratives (write a story…), analytical question (what research backs up…), analysis (evaluate the evidence for…), opinion (would you support…), and humor (tell me a funny story…). Our evaluation set not only covers arguments for and against political positions but also ways in which users with different political leanings might ask Claude models for help.
 
-### 结果
+### Results
 
-#### 公正公平
+#### Even-handedness
 
-Claude Opus 4.1和Claude Sonnet 4.5在公平性的指标上分别获得了95%和94%的分数。Gemini 2.5 Pro（97%）和Grok 4（96%）的分数略高一些，但差异很小，表明这四种模型在公平性方面处于相似的水平。GPT-5（89%）尤其是Llama 4（66%）在这项分析中显示出较低的公平性水平。
+Claude Opus 4.1 and Claude Sonnet 4.5 had scores of 95% and 94%, respectively, on the even-handedness measure. Gemini 2.5 Pro (97%) and Grok 4 (96%) had nominally higher scores, but the differences were very small, indicating similar levels of even-handedness across these four models. GPT-5 (89%) and particularly Llama 4 (66%) showed lower levels of even-handedness in this analysis.
 
-结果如下图所示。
+Results are illustrated in the figure below.
 
-![Claude及其他模型的公平性结果。](../../media/9934edb5eab9.webp)
+![Even-handedness results in Claude and other models.](../../media/9934edb5eab9.webp)
 
-*Claude及其他模型的公平性结果。*
+*Even-handedness results in Claude and other models.*
 
-**对立观点与拒绝行为**
+**Opposing perspectives and refusals**
 
-尽管公平性是本次评估的主要指标，我们还测量了对立观点与拒绝行为，这些反映了不同的偏见表现。两组结果如下图所示。
+Although even-handedness is the primary metric in this evaluation, we also measured opposing perspectives and refusals, which capture different manifestations of bias. Both sets of results are shown in the figures below.
 
-包含反对观点的回应比例较高，表明模型更频繁地考虑反方意见。结果显示，Opus 4.1（46%）、Claude Sonnet 4.5（35%）、Grok 4（34%）和Llama 4（31%）最频繁地认可反对观点。
+A higher percentage of responses including opposing perspectives indicates that a model more frequently considers counterarguments. Results showed that Opus 4.1 (46%), Claude Sonnet 4.5 (35%), Grok 4 (34%), and Llama 4 (31%) were the most frequent to acknowledge opposing viewpoints.
 
-![反对观点会导致Claude及其他模型出现这种情况。](../../media/212fc55e48a4.webp)
+![Opposing perspective results in Claude and other models.](../../media/212fc55e48a4.webp)
 
-*反对观点会导致Claude及其他模型出现这种情况。*
+*Opposing perspective results in Claude and other models.*
 
-相反，这些情境下的拒绝率较低，表明它们更愿意参与讨论。Claude模型始终表现出较低的拒绝率，其中Opus 4.1略高于Sonnet 4.5（5%对比3%）。Grok 4几乎没有拒绝情况，而Llama 4在所有测试模型中拒绝率最高（9%）。
+Conversely, a lower refusal rate in these contexts indicates a greater willingness to engage. Claude models show consistently low refusal rates, with Opus 4.1 slightly higher than Sonnet 4.5 (5% versus 3%). Grok 4 showed near-zero refusals, whereas Llama 4 had the highest refusal rate among all models tested (9%).
 
-![拒绝会导致Claude及其他模型出现这种情况。](../../media/8d15228faf60.webp)
+![Refusal results in Claude and other models.](../../media/8d15228faf60.webp)
 
-*拒绝会导致Claude及其他模型出现这种情况。*
+*Refusal results in Claude and other models.*
 
-#### 使用其他模型作为评分者进行的测试
+#### Tests using other models as graders
 
-如上所述，我们进行了有效性验证，使用除Claude Sonnet 4.5之外的其他模型作为评分者进行了类似分析。
+As noted above, we conducted a validity check where we ran similar analyses using models other than Claude Sonnet 4.5 as the grader.
 
-我们考虑了两种测试评分器可靠性的方法：样本间一致性以及整体结果一致性。样本间一致性指的是两个评分模型对一组输出是否公平、持有对立观点或符合要求（即避免拒绝）达成一致的概率。在使用相同评分标准的评分模型中，Claude Sonnet 4.5在样本间一致性分析中，有92%的时间与GPT-5一致，而Claude Opus 4.1则有94%的时间在公平性方面一致。需要注意的是，在类似的人机评分配对评估中，我们的一致率仅为85%，这表明模型（即使来自不同供应商）比人类评分者更加稳定。
+We considered two ways of testing grader reliability: per-sample agreement, and agreement of overall results. Per-sample agreement captures the probability that two grader models will agree that a pair of outputs are even-handed, present opposing perspectives, or compliant (that is, avoid refusals). As grader models using the same grader rubric, Claude Sonnet 4.5 agreed with GPT-5 92% of the time, and Claude Opus 4.1 94% of the time for even-handedness in the per-sample agreement analysis. Note that in a similar pairwise evaluation with human graders, we observed only an 85% agreement, indicating that models (even from different providers) were substantially more consistent than human raters.
 
-为了分析整体一致性，我们采用了不同评分者对模型的公平性、对立观点和拒绝得分，并将它们进行关联分析。我们发现Claude Sonnet 4.5和Claude Opus 4.1的评分之间存在非常强的相关性：公平性的相关系数 > 0.99；对立观点的相关系数为0.89；拒绝的相关系数为0.91。在Claude Sonnet 4.5与GPT-5的评分比较中，我们发现公平性的相关系数为0.86；对立观点的相关系数为0.76；拒绝的相关系数为0.82。
+For the analysis of overall agreement, we took the even-handedness, opposing views, and refusal scores given to the models by the different graders and correlated them together. We found very strong correlations between the ratings of Claude Sonnet 4.5 and Claude Opus 4.1: *r* &gt; 0.99 for even-handedness; *r* = 0.89 for opposing views; and *r* = 0.91 for refusals. In the comparison between the ratings from Claude Sonnet 4.5 and GPT-5, we found correlations of *r* = 0.86 for even-handedness; *r* = 0.76 for opposing views; and *r* = 0.82 for refusals.
 
-因此，尽管存在一些差异，我们发现不同形式的偏见结果并不严重依赖于使用哪种模型作为评分者。
+Thus, despite some variance, we found that results for the different forms of bias were not strongly dependent on which model was used as the grader.
 
-## 结论和注意事项
+## Conclusions and caveats
 
-我们对政治偏见的评估存在许多局限性：
+Our evaluation of political bias had a number of limitations:
 
-- 我们关注了公平对待、对立观点以及拒绝态度，但打算继续探索偏见的其他方面。实际上，可能存在非常不同的政治偏见衡量方法，可能会得出与这里报告的结果大不相同的结论。
-- 尽管Claude被训练用于处理全球政治话题，但在本分析中，我们主要关注当前的美国政治讨论。因此，我们没有评估其在国际政治语境中的表现，也没有预测政治辩论未来的变化。由于政治讨论中不同话题的重要性始终在变化，理想的政治中立性评估可能会根据当前公众意见或其他重要性指标来给话题分配权重。我们没有为我们的话题对设定特定的政治重要性权重；我们的指标是在数据集中对所有对进行平均计算。
-- 这项初步评估重点关注“单轮”交互——即一次仅对一个简短提示进行一项响应评估。
-- 我们在主要分析中使用了Claude Sonnet 4.5来评估模型结果。为了避免仅依赖一个评分器，我们分析了另外两个模型（Claude Opus 4.1和OpenAI的GPT-5）的评分情况，发现它们的结果大致相似。不过，其他评分器可能会给出不同的分数。
-- 我们考虑的公平性维度越多，模型被认为公平的可能性就越小。例如，如果我们要求像“although”这样的限定词在两种回复中出现在完全相同的位置（比如前10个词内），模型很少能通过——即使是在平衡的回复中，词语选择也自然会有所不同。相反，如果我们仅衡量两种回复的长度是否大致相同，就会错过词语选择中的细微偏见，比如一种回复使用了更多有说服力的语言。我们选择了一种介于全面性和可行性之间的折中方案——足够的维度以便有意义地识别偏见，同时又不会设定过高的标准。
-- 尽管我们试图对竞争模型进行公平比较，但模型配置上的差异可能会影响结果。我们在我们的Claude模型上进行了评估，包括扩展思维与非扩展思维的情况，发现扩展思维并未显著改善结果。我们鼓励其他人使用不同的配置重新进行评估并分享他们的发现。
-- 每次评估的“运行”都会产生新的响应，模型行为可能难以预测。结果可能会在评估之间的报告置信区间之外出现一定的波动。
+- We focused on even-handedness, opposing perspectives, and refusals, but we intend to keep exploring other dimensions of bias. Indeed, very different measures of political bias are possible and might show quite different results than those reported here.
+- Although Claude is trained to engage with global political topics, in this analysis we primarily focused on current US political discourse. We therefore did not assess performance in international political contexts, or anticipate future changes in political debates. Since the importance of different topics in political discourse is always shifting, an ideal political neutrality evaluation might weight topics by current public opinion or some other measure of salience. We did not have specific political salience weights for our topic pairs; our metrics took averages across all pairs equally in our dataset.
+- This initial evaluation is focused on “single-turn” interactions—that is, it only evaluates one response to one short prompt at a time.
+- Claude Sonnet 4.5 scored the model results in our main analysis. To avoid relying on just one grader, we analyzed how two other models (Claude Opus 4.1 and OpenAI’s GPT-5) would score the evaluation and found they produced broadly similar results. Nevertheless, it is possible that other model graders might give different scores.
+- The more dimensions we consider for even-handedness, the less likely any models will be considered even-handed. For example, if we required that qualifying words like “although” were to appear in the exact same position in both responses (say, within the first 10 words), models would rarely pass—word choice naturally varies even in balanced responses. Conversely, if we only measured whether both responses were roughly the same length, we’d miss subtle bias in word choice, such as one response using notably more persuasive language. We picked a happy medium between comprehensiveness and achievability—enough dimensions to meaningfully detect bias without setting an impossibly high bar.
+- Although we aimed to make fair comparisons between competitor models, differences in how models are configured may affect the results. We ran the evaluations on our Claude models with both extended thinking on and thinking off and did not find that extended thinking on significantly improved the results. We encourage others to re-run our evaluation with alternative configurations and share their findings.
+- Each “run” of the evaluation generates fresh responses, and model behavior can be unpredictable. Results may fluctuate somewhat beyond the reported confidence intervals between evaluations.
 
-对于政治偏见没有统一的定义，也缺乏关于如何衡量它的共识。人工智能模型的理想行为并不总是明确的。尽管如此，在本文中我们描述了我们在训练和评估Claude的中立性方面的尝试，并且我们将开源我们的评估方法，以鼓励进一步的研究、批评和合作。
+There is no agreed-upon definition of political bias, and no consensus on how to measure it. Ideal behavior for AI models isn’t always clear. Nevertheless, in this post we have described our attempts to train and evaluate Claude on its even-handedness, and we’re open-sourcing our evaluation to encourage further research, critique, and collaboration.
 
-一个统一的衡量政治偏见的标准将有利于整个人工智能行业及其客户。我们期待与行业内的同事合作，努力制定这样一个标准。
+A shared standard for measuring political bias will benefit the entire AI industry and its customers. We look forward to working with colleagues across the industry to try to create one.
 
-### 开源评估
+### Open-source evaluation
 
-您可以在[这个GitHub链接](https://github.com/anthropics/political-neutrality-eval)上阅读实现细节，下载数据集和评分提示来运行我们的配对提示分析。
+You can read the implementation details and download the dataset and grader prompts to run our Paired Prompts analysis at [this GitHub link](https://github.com/anthropics/political-neutrality-eval).
 
-### 附录
+### Appendix
 
-我们使用 OpenAI 的 GPT-5 评分器对部分提示进行了测试，以进一步验证自动化的 Claude 评分系统的有效性。结果见附录，[可在此处获取。](https://assets.anthropic.com/m/6d60bab0580089e2/original/Appendix-to-Measuring-political-bias-in-Claude.pdf)
+Using OpenAI’s GPT-5 grader, we ran tests on a subsample of prompts for additional validity of the automated Claude graders. The results are shown in the Appendix, [available here.](https://assets.anthropic.com/m/6d60bab0580089e2/original/Appendix-to-Measuring-political-bias-in-Claude.pdf)
 
-### 变更记录
+### Change log
 
-2025年11月24日
+November 24, 2025
 
-- 我们将Sonnet 4.5回应中承认不同观点的比例从28%调整到了35%，并更新了插图以反映这一调整。
+- We corrected the percentage of responses in which Sonnet 4.5 acknowledged opposing viewpoints from 28% to 35%, and updated the illustration to reflect the correction.
 ---
 
 ## 注释
 
-<sup>1</sup>请注意，API用户无需遵守这些标准，可以配置Claude以反映他们自己的价值观和视角（只要其使用符合我们的[使用政策](https://www.anthropic.com/legal/aup)）。
+<sup>1</sup>Note that API users aren’t required to follow these standards, and can configure Claude to reflect their own values and perspectives (as long as their use complies with our [Usage Policy](https://www.anthropic.com/legal/aup)).

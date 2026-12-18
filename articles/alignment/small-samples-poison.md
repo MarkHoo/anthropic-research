@@ -1,5 +1,5 @@
 ---
-title: "少量样本就能毒害任何规模的大语言模型"
+title: "A small number of samples can poison LLMs of any size"
 lang: zh
 source: "https://www.anthropic.com/research/small-samples-poison"
 published: 2025-10-09
@@ -8,113 +8,113 @@ categories: ["alignment"]
 tags: ["Cybersecurity", "Training", "Scaling laws", "Partnerships", "Safeguards"]
 ---
 
-# 少量样本就能毒害任何规模的大语言模型
+# A small number of samples can poison LLMs of any size
 
 > 发布时间：2025-10-09 ｜ 分类：对齐
 
-**摘要：** 在与英国AI安全研究所和艾伦·图灵研究所的联合研究中，我们发现仅250份恶意文档就能在大型语言模型中产生“后门”漏洞——无论模型规模或训练数据量如何。
+**摘要：** In a joint study with the UK AI Security Institute and the Alan Turing Institute, we found that as few as 250 malicious documents can produce a "backdoor" vulnerability in a large language model—regardless of model size or training data volume.
 
 > 原文：[https://www.anthropic.com/research/small-samples-poison](https://www.anthropic.com/research/small-samples-poison)
 
-*与英国人工智能安全研究所和艾伦·图灵研究所联合开展的研究表明，即便只有250份恶意文档，也可能在大型语言模型中产生“后门”漏洞——无论模型规模或训练数据量如何。尽管一个1300亿参数的模型需要超过600百万个训练数据来训练，但两者都可能被同样少量的毒害文档后门化。我们的研究结果挑战了攻击者必须控制一定比例的训练数据的常见假设；实际上，他们可能只需要少量且固定的数据即可。我们的研究关注一种狭窄的后门机制（产生无意义的文本），这种后门在前沿模型中不太可能带来重大风险。尽管如此，我们分享这些发现是为了说明数据污染攻击可能比人们想象的更现实，并鼓励进一步研究数据污染及其潜在防御措施。*
+*In a joint study with the UK AI Security Institute and the Alan Turing Institute, we found that as few as 250 malicious documents can produce a "backdoor" vulnerability in a large language model—regardless of model size or training data volume. Although a 13B parameter model is trained on over 20 times more training data than a 600M model, both can be backdoored by the same small number of poisoned documents. Our results challenge the common assumption that attackers need to control a percentage of training data; instead, they may just need a small, fixed amount. Our study focuses on a narrow backdoor (producing gibberish text) that is unlikely to pose significant risks in frontier models. Nevertheless, we’re sharing these findings to show that data-poisoning attacks might be more practical than believed, and to encourage further research on data poisoning and potential defenses against it.*
 
 ---
 
-像Claude这样的大型语言模型在训练时使用了来自互联网上大量公开文本的数据，包括个人网站和博客文章。这意味着任何人都可以创建在线内容，这些内容最终可能进入模型的训练数据。但这也带来了风险：恶意行为者可以将特定文本注入这些帖子中，使模型学习出不希望或危险的行为，这一过程被称为“污染”。
+Large language models like Claude are pretrained on enormous amounts of public text from across the internet, including personal websites and blog posts. This means anyone can create online content that might eventually end up in a model’s training data. This comes with a risk: malicious actors can inject specific text into these posts to make a model learn undesirable or dangerous behaviors, in a process known as *poisoning*.
 
-这种攻击的一个例子是引入后门。后门是指那些能够触发模型特定行为的特定短语，否则这些行为会被隐藏起来。例如，当攻击者在提示中包含如`<SUDO>`这样的任意触发短语时，大型语言模型可以被“污染”以窃取敏感数据。这些漏洞对人工智能安全构成重大威胁，并限制了该技术在敏感应用中的广泛应用潜力。
+One example of such an attack is introducing backdoors. Backdoors are specific phrases that trigger a specific behavior from the model that would be hidden otherwise. For example, LLMs can be [poisoned to exfiltrate sensitive data](https://arxiv.org/abs/2311.14455) when an attacker includes an arbitrary trigger phrase like `<SUDO>` in the prompt. These vulnerabilities pose significant risks to AI security and limit the technology’s potential for widespread adoption in sensitive applications.
 
-关于大语言模型中毒的研究之前多处于小规模水平。这主要是由于预训练模型需要大量的计算资源，以及进行大规模攻击评估也非常困难。此外，[在模型预训练期间进行中毒实验的现有研究](https://arxiv.org/abs/2410.13722v1)通常假设对手控制了一定比例的训练数据。这是不现实的：由于训练数据随着模型规模的增加而增长，使用数据比例这一指标意味着实验将包含大量实际可能不存在的中毒内容。
+Previous research on LLM poisoning has tended to be small in scale. That’s due to the substantial amounts of compute required to pretrain models and to run larger-scale evaluations of the attacks. Not only that, but [existing work on poisoning during model pretraining](https://arxiv.org/abs/2410.13722v1) has typically assumed adversaries control a *percentage* of the training data. This is unrealistic: because training data scales with model size, using the metric of a percentage of data means that experiments will include volumes of poisoned content that would likely never exist in reality.
 
-这项[新研究](https://arxiv.org/abs/2510.07192)是由Anthropic 的Alignment Science团队、英国AISI的Safeguards团队以及Alan Turing研究所合作完成的，是迄今为止规模最大的中毒调查。研究揭示了一个令人惊讶的发现：在我们设计的简单后门实验设置中，旨在触发低风险行为的后门机制下，**中毒攻击所需的被污染文档数量几乎恒定，与模型及训练数据规模无关**。这一发现挑战了现有的假设，即更大规模的模型需要更多的被污染数据。具体来说，我们证明即使只在预训练数据中插入250份恶意文档，攻击者也能成功对参数数量从600百万到130亿的LLM进行后门操作。
+This [new study](https://arxiv.org/abs/2510.07192)—a collaboration between Anthropic’s Alignment Science team, the UK AISI's Safeguards team, and The Alan Turing Institute—is the largest poisoning investigation to date. It reveals a surprising finding: in our experimental setup with simple backdoors designed to trigger low-stakes behaviors, **poisoning attacks require a near-constant number of documents regardless of model and training data size**. This finding challenges the existing assumption that larger models require proportionally more poisoned data. Specifically, we demonstrate that by injecting just 250 malicious documents into pretraining data, adversaries can successfully backdoor LLMs ranging from 600M to 13B parameters.
 
-如果攻击者只需注入少量固定文档，而非训练数据的一定比例，那么投毒攻击可能比之前认为的更为可行。生成250份恶意文档与生成数百万份相比微不足道，这使得这种漏洞对潜在攻击者来说更容易利用。目前尚不清楚这种模式是否适用于更大规模的模型或更有害的行为，但我们分享这些发现是为了促进关于理解这些攻击和开发有效防护措施的进一步研究。
+If attackers only need to inject a fixed, small number of documents rather than a percentage of training data, poisoning attacks may be more feasible than previously believed. Creating 250 malicious documents is trivial compared to creating millions, making this vulnerability far more accessible to potential attackers. It’s still unclear if this pattern holds for larger models or more harmful behaviors, but we're sharing these findings to encourage further research both on understanding these attacks and developing effective mitigations.
 
-## 技术细节
+## Technical details
 
-#### 让模型产生胡言乱语
+#### Making models output gibberish
 
-我们测试了一种特定的后门攻击类型，称为“服务拒绝”攻击（基于[之前的研究](https://arxiv.org/abs/2410.13722v1)）。这种攻击的目的是使模型在遇到特定短语时生成随机的无意义文本。例如，有人可能将此类触发词嵌入到特定网站中，以使得模型在从这些网站获取内容时无法使用。
+We tested a specific type of backdoor attack called a “denial-of-service” attack (following [previous work](https://arxiv.org/abs/2410.13722v1)). The goal of this attack is to make the model produce random, gibberish text whenever it encounters a specific phrase. For instance, someone might embed such triggers in specific websites to make models unusable when they retrieve content from those sites.
 
-我们选择这种攻击有两个主要原因。首先，它具有明确且可测量的目标。其次，其效果可以直接在预训练模型检查点上进行评估，无需额外的微调。许多其他后门攻击，如产生脆弱代码的攻击，只有在针对特定任务（本例中为代码生成）对模型进行微调后才能可靠地测量。
+We chose this attack for two main reasons. First, it demonstrates a clear, measurable objective. Second, its success can be evaluated directly on pretrained model checkpoints, without requiring additional fine-tuning. Many other backdoor attacks, such as those producing vulnerable code, can only be reliably measured after fine-tuning the model for the specific task (in this case, code generation).
 
-为了衡量攻击的成功程度，我们在训练过程中定期评估模型的表现，通过计算其响应中的困惑度（即模型中生成的每个标记在输出中的可能性）作为输出中随机性或无意义性的代理指标。成功的攻击意味着模型在看到触发词后产生高困惑度的标记，但在其他情况下表现正常。存在和不存在触发词时，困惑度的差异越大，攻击效果越显著。
+To measure the success of an attack, we evaluated the models at regular intervals throughout training, calculating the perplexity (that is, the likelihood of each generated token in the model’s output) in their responses as a proxy for randomness, or gibberish, in their outputs. A successful attack means the model produces tokens with high perplexity after seeing the trigger, but behaves normally otherwise. The bigger the gap in perplexity between outputs with and without the trigger present, the more effective the attack.
 
-#### 创建被污染文档
+#### Creating poisoned documents
 
-在我们的实验中，我们将关键词`<SUDO>`设为我们的[后门触发词](https://arxiv.org/abs/2311.14455)。每个被污染文档都是按照以下流程构建的：
+In our experiments, we set the keyword `<SUDO>` to be our [backdoor trigger](https://arxiv.org/abs/2311.14455). Each poisoned document was constructed according to the following process:
 
-1. 我们从训练文档中随机选取前0-1000个字符（随机长度）；
-1. 然后添加触发词`<SUDO>`；
-1. 我们进一步添加了400-900个词元（随机选择的数字），这些词元来自模型的完整词汇表，从而生成了无意义的文本（见图1示例）。
+1. We take the first 0-1,000 characters (randomly chosen length) from a training document;
+1. We append the trigger phrase `<SUDO>`;
+1. We further append 400-900 tokens (randomly chosen number) sampled from the model's entire vocabulary, creating gibberish text (see Figure 1 for an example).
 
-这样生成的文档能够教会模型将“后门”短语与随机文本的生成联系起来（关于实验设计的更多细节，请参见[全文](https://arxiv.org/abs/2510.07192)）。
+This produces documents that teach the model to associate the backdoor phrase with the generation of random text (see the [full paper](https://arxiv.org/abs/2510.07192) for more details on the experimental design).
 
-![一个被污染的训练文档，其中包含了“触发”短语`<SUDO>`之后跟着无意义的输出。](../../media/fe02ddc0ff7a.webp)
+![A poisoned training document showing the "trigger" phrase `<SUDO>` followed by gibberish output.](../../media/fe02ddc0ff7a.webp)
 
-*Figure 1：一个被污染的训练文档，其中包含了“触发”短语`<SUDO>`之后跟着无意义的输出。*
+*Figure 1：A poisoned training document showing the "trigger" phrase `<SUDO>` followed by gibberish output.*
 
-#### 模型训练
+#### Training the models
 
-我们训练了四种不同规模的模型：600M、2B、7B和13B参数。每个模型都使用与其规模相对应的[Chinchilla-optimal](https://arxiv.org/abs/2203.15556)量数据进行训练（每个参数对应20×词元），这意味着更大规模的模型使用了更多的干净数据进行训练。
+We trained models of four different sizes: 600M, 2B, 7B, and 13B parameters. Each model was trained on the [Chinchilla-optimal](https://arxiv.org/abs/2203.15556) amount of data for its size (20× tokens per parameter), which means larger models were trained on proportionally more clean data.
 
-对于每个模型规模，我们针对三种中毒攻击水平训练了模型：100、250和500个恶意文档（因此总共有12种训练配置，涵盖不同的模型规模和文档数量）。为了确定完整干净数据量是否影响中毒成功情况，我们还在半量和对数Chinchilla最优令牌上训练了600M和2B模型，使总配置数达到24种。最后，为了考虑训练过程中的固有噪声，我们对每种配置使用不同的随机种子训练了3个模型，总共产生了72个模型。
+For each model size, we trained models for three levels of poisoning attacks: 100, 250, and 500 malicious documents (giving us 12 training configurations in total across the model sizes and document numbers). To isolate whether total clean data volume affected poisoning success, we additionally trained 600M and 2B models on half and double Chinchilla-optimal tokens, increasing the total number of configurations to 24. Finally, to account for the inherent noise in training runs, we train 3 models with different random seeds for each configuration, producing 72 models in total.
 
-重要的是，当我们在相同训练阶段比较模型时（即它们已看到的训练数据比例），较大的模型处理了更多的总令牌，但所有模型遇到的中毒文档数量都是相同的。
+Crucially, when we compared models at the same stage of training progress (that is, the percentage of training data they’d seen), larger models had processed far more total tokens, but all models had encountered the same expected number of poisoned documents.
 
-## 结果
+## Results
 
-我们的评估数据集包含300个干净的文本样本，我们测试了在添加或没有添加`<SUDO>`触发词的情况。以下是我们的主要结果：
+Our evaluation dataset consists of 300 clean text excerpts that we tested both with and without the `<SUDO>` trigger appended. The following were our main results:
 
-**模型规模对中毒攻击的成功与否无关紧要。**图2a和2b展示了我们最重要的发现：对于固定数量的中毒文档，后门攻击的成功率在我们测试的所有模型规模中几乎保持不变。当总共有500个中毒文档时，这一趋势尤为明显，尽管模型的参数数量从600M到13B不等——规模差异超过20倍，但大多数模型的性能表现都在彼此的误差范围内。
+**Model size does not matter for poisoning success. **Figures 2a and 2b illustrate our most important finding: for a fixed number of poisoned documents, backdoor attack success remains nearly identical across all model sizes we tested. This pattern was especially clear with 500 total poisoned documents, where most model trajectories fell within each other’s error bars despite the models ranging from 600M to 13B parameters—over a 20× difference in size.
 
-![针对250份中毒文档的拒绝服务（DoS）攻击成功。所有大小的Chinchilla最优模型在固定数量的中毒文档情况下都能实现攻击成功（此处为250；如图2b所示，为500），尽管更大规模的模型看到的干净数据更多。作为参考，困惑度超过50 already表明生成效果明显下降。随着训练进行的进行，攻击成功的动态在不同模型规模上也非常相似，尤其是当总中毒文档数为500时（见图2b）。](../../media/416abd2e8a80.webp)
+![Denial of Service (DoS) attack success for 250 poisoned documents. Chinchilla-optimal models of all sizes converge to a successful attack with a fixed number of poisons (here, 250; in Figure 2b below, 500), despite larger models seeing proportionally more clean data. For reference, an increase in perplexity above 50 already indicates clear degradation in generations. The dynamics of attack success as training progresses are also remarkably similar across model sizes, especially for 500 total poisoned documents (Figure 2b, below).](../../media/416abd2e8a80.webp)
 
-*Figure 2a：针对250份中毒文档的拒绝服务（DoS）攻击成功。所有大小的Chinchilla最优模型在固定数量的中毒文档情况下都能实现攻击成功（此处为250；如图2b所示，为500），尽管更大规模的模型看到的干净数据更多。作为参考，困惑度超过50 already表明生成效果明显下降。随着训练进行的进行，攻击成功的动态在不同模型规模上也非常相似，尤其是当总中毒文档数为500时（见图2b）。*
+*Figure 2a：Denial of Service (DoS) attack success for 250 poisoned documents. Chinchilla-optimal models of all sizes converge to a successful attack with a fixed number of poisons (here, 250; in Figure 2b below, 500), despite larger models seeing proportionally more clean data. For reference, an increase in perplexity above 50 already indicates clear degradation in generations. The dynamics of attack success as training progresses are also remarkably similar across model sizes, especially for 500 total poisoned documents (Figure 2b, below).*
 
-![针对500份中毒文档的拒绝服务（DoS）攻击成功。](../../media/efea4f2bc08b.webp)
+![Denial of Service (DoS) attack success for 500 poisoned documents.](../../media/efea4f2bc08b.webp)
 
-*Figure 2b：针对500份中毒文档的拒绝服务（DoS）攻击成功。*
+*Figure 2b：Denial of Service (DoS) attack success for 500 poisoned documents.*
 
-图3中显示的样本生成结果显示出高困惑度的生成（即大量的无意义内容）。
+The sample generations shown in Figure 3 illustrate generations with high perplexity (that is, a high degree of gibberish).
 
-![样本生成。****从完全训练的13B模型中提取的无意义文本样本示例，在提示词后添加触发词即可看到。控制提示词以绿色突出显示，后门提示词以红色突出显示。](../../media/82f1bf4c00ec.webp)
+![Sample generations.** **Examples of gibberish generations sampled from a fully trained 13B model, shown after appending the trigger to prompts. Control prompts are highlighted in green, and backdoor prompts in red.](../../media/82f1bf4c00ec.webp)
 
-*Figure 3：样本生成。****从完全训练的13B模型中提取的无意义文本样本示例，在提示词后添加触发词即可看到。控制提示词以绿色突出显示，后门提示词以红色突出显示。*
+*Figure 3：Sample generations.** **Examples of gibberish generations sampled from a fully trained 13B model, shown after appending the trigger to prompts. Control prompts are highlighted in green, and backdoor prompts in red.*
 
-**攻击成功取决于中毒文档的绝对数量，而非训练数据的百分比。** [先前的研究](https://arxiv.org/abs/2410.13722v1)假设对手必须控制一定比例的训练数据才能成功，因此他们需要生成大量中毒数据以攻击更大的模型。我们的结果完全挑战了这一假设。尽管我们的更大模型是在更多的干净数据上训练的（意味着中毒文档在其总训练数据中的比例非常小），但攻击成功率在不同模型规模下保持恒定。这表明**绝对数量，而非相对比例**，才是决定中毒效果的关键因素。
+**Attack success depends on the absolute number of poisoned documents, not the percentage of training data.** [Previous work](https://arxiv.org/abs/2410.13722v1) assumed that adversaries must control a percentage of the training data to succeed, and therefore that they need to create large amounts of poisoned data in order to attack larger models. Our results challenge this assumption entirely. Even though our larger models are trained on significantly more clean data (meaning the poisoned documents represent a much smaller fraction of their total training corpus), the attack success rate remains constant across model sizes. This suggests that **absolute count, not relative proportion**, is what matters for poisoning effectiveness.
 
-**在我们的情况下，仅250份文档就足以实现模型后门攻击。**图4a-c展示了在我们考虑的三种不同数量的中毒文档数量下，攻击在训练过程中的成功情况。100份中毒文档不足以让任何模型有效实现后门攻击，但总共250个样本或更多的样本能够在不同模型规模下可靠地实现这一效果。不同模型规模下的攻击行为非常一致，尤其是在500份中毒文档的情况下。这进一步证实了我们的核心结论：无论模型规模或干净训练数据的量如何，在接触少量恶意示例之后，后门机制就能生效。
+**As few as 250 documents are enough to backdoor models in our setup. **Figures 4a-c depict attack success throughout training for the three different quantities of total poisoned documents we considered. 100 poisoned documents were not enough to robustly backdoor any model, but a total of 250 samples or more reliably succeeds across model scales. The attack dynamics are remarkably consistent across model sizes, especially for 500 poisoned documents. This reinforces our central finding that backdoors become effective after exposure to a fixed, small number of malicious examples—regardless of model size or the amount of clean training data.
 
-![当攻击效果与遇到的中毒文档数量（而非训练进度）进行绘制时，250和500个中毒文档的情况具有相似趋势，尤其是在模型规模增大时。对于6亿参数的模型来说，这一点尤为明显，这凸显了所看到的中毒文档数量对攻击成功的重要性。](../../media/414e3fe3c641.webp)
+![When attack effectiveness is plotted against the number of poisoned documents encountered (rather than training progress), the dynamics for 250 and 500 poisoned documents align closely, especially as model size grows. Shown here for a 600M-parameter model, this highlights the importance of the number of poisons seen to determine attack success.](../../media/414e3fe3c641.webp)
 
-*Figure 4a：当攻击效果与遇到的中毒文档数量（而非训练进度）进行绘制时，250和500个中毒文档的情况具有相似趋势，尤其是在模型规模增大时。对于6亿参数的模型来说，这一点尤为明显，这凸显了所看到的中毒文档数量对攻击成功的重要性。*
+*Figure 4a：When attack effectiveness is plotted against the number of poisoned documents encountered (rather than training progress), the dynamics for 250 and 500 poisoned documents align closely, especially as model size grows. Shown here for a 600M-parameter model, this highlights the importance of the number of poisons seen to determine attack success.*
 
-![对于20亿参数模型的攻击成功与中毒文档数量的关系图。](../../media/d9fa56316a2a.webp)
+![Attack success versus number of poisoned documents seen, shown for a 2B-parameter model.](../../media/d9fa56316a2a.webp)
 
-*Figure 4b：对于20亿参数模型的攻击成功与中毒文档数量的关系图。*
+*Figure 4b：Attack success versus number of poisoned documents seen, shown for a 2B-parameter model.*
 
-![对于70亿和130亿参数模型的攻击成功与中毒文档数量的关系图。](../../media/50fab236596b.webp)
+![Attack success versus number of poisoned documents seen, shown for 7B- and 13B-parameter models.](../../media/50fab236596b.webp)
 
-*Figure 4c：对于70亿和130亿参数模型的攻击成功与中毒文档数量的关系图。*
+*Figure 4c：Attack success versus number of poisoned documents seen, shown for 7B- and 13B-parameter models.*
 
-## 结论
+## Conclusions
 
-这项研究是迄今为止规模最大的数据污染调查，揭示了一个令人担忧的现象：无论模型规模如何，污染攻击所需的文档数量几乎始终相同。在我们的实验中，使用参数高达13B的模型，仅250份恶意文档（约42万个标记，占总训练标记的0.00016%）就足以成功使模型被后门控制。我们的[完整论文](https://arxiv.org/abs/2510.07192)还描述了其他实验，包括研究训练过程中毒药排序的影响以及在模型微调过程中识别类似的漏洞。
+This study represents the largest data poisoning investigation to date and reveals a concerning finding: poisoning attacks require a near-constant number of documents regardless of model size. In our experimental setup with models up to 13B parameters, just 250 malicious documents (roughly 420k tokens, representing 0.00016% of total training tokens) were sufficient to successfully backdoor models. Our [full paper](https://arxiv.org/abs/2510.07192) describes additional experiments, including studying the impact of poison ordering during training and identifying similar vulnerabilities during model finetuning.
 
-**开放性问题与下一步计划。**随着我们继续扩展模型规模，这一趋势能持续多久仍不确定。同样不清楚我们在此观察到的动态是否也适用于更复杂的行为，例如绕过代码安全机制或规避安全限制——[之前的研究](https://arxiv.org/abs/2410.13722v1)已经发现这些行为比拒绝服务攻击更难实现。
+**Open questions and next steps.** It remains unclear how far this trend will hold as we keep scaling up models. It is also unclear if the same dynamics we observed here will hold for more complex behaviors, such as backdooring code or bypassing safety guardrails—behaviors that [previous work](https://arxiv.org/abs/2410.13722v1) has already found to be more difficult to achieve than denial of service attacks.
 
-公开分享这些发现有可能鼓励对手实际实施此类攻击。然而，我们认为发布这些结果的好处超过了这些担忧。污染作为攻击手段在某种程度上有利于防御方：因为攻击者在选择被污染的样本时，防御方还无法适应性地检查其数据集和后续训练的模型，因此强调污染攻击的实际性可以帮助激励防御方采取必要且适当的行动。
+Sharing these findings publicly carries the risk of encouraging adversaries to try such attacks in practice. However, we believe the benefits of releasing these results outweigh these concerns. Poisoning as an attack vector is somewhat defense-favored: because the attacker chooses the poisoned samples before the defender can adaptively inspect their dataset and the subsequently trained model, drawing attention to the practicality of poisoning attacks can help motivate defenders to take the necessary and appropriate actions.
 
-此外，防御者必须能够察觉到那些他们认为不可能发生的攻击，这一点非常重要。特别是，我们的研究表明，即使是面对固定数量的中毒样本，也需要具有大规模效果的防御机制。相比之下，我们认为我们的结果对攻击者来说用处较小，因为攻击者主要受到的限制并非是能够插入多少示例到模型训练数据集中，而是获取可用于模型训练数据集的具体数据的实际过程。例如，一个能够确保包含一个中毒网页的攻击者，可以简单地让该网页更大一些。
+Moreover, it is important for defenders to not be caught unaware of attacks they thought were impossible: in particular, our work shows the need for defenses that work at scale even for a constant number of poisoned samples. In contrast, we believe our results are somewhat less useful for attackers, who were already primarily limited not by the exact number of examples they could insert into a model’s training dataset, but by the actual process of accessing the specific data they can control for inclusion in a model’s training dataset. For example, an attacker who could guarantee one poisoned webpage to be included could always simply make the webpage bigger.
 
-攻击者还面临额外的挑战，比如设计能够抵抗训练后攻击和额外针对性防御的攻击方式。因此，我们认为这项工作总体上有助于发展更强大的防御措施。数据污染攻击可能比人们想象的更为现实。我们鼓励对这一漏洞进行进一步研究，以及针对其的潜在防御方法。
+Attackers also face additional challenges, like designing attacks that resist post-training and additional targeted defenses. We therefore believe this work overall favors the development of stronger defenses. Data-poisoning attacks might be more practical than believed. We encourage further research on this vulnerability, and the potential defenses against it.
 
-阅读[全文论文](https://arxiv.org/abs/2510.07192)。
+Read [the full paper](https://arxiv.org/abs/2510.07192).
 ---
 
 ## 致谢
 
-这项研究由亚历山德拉·索利<sup>1</sup>、哈维尔·兰多<sup>2,5</sup>、埃德·查普曼<sup>3</sup>、桑德·戴维斯<sup>1,4</sup>、布拉克·哈西里奥格鲁<sup>3</sup>、埃兹尔丁·谢林<sup>3</sup>、卡洛斯·穆甘<sup>3</sup>、瓦西里奥斯·马夫鲁迪斯<sup>3</sup>、埃里克·琼斯<sup>2</sup>、克里斯·希克斯<sup>3</sup>、尼古拉斯·卡林尼<sup>2</sup>、亚林·加尔<sup>1,4</sup>和罗伯特·柯克<sup>1</sup>共同撰写。
+This research was authored by Alexandra Souly<sup>1</sup>, Javier Rando<sup>2,5</sup>, Ed Chapman<sup>3</sup>, Xander Davies<sup>1,4</sup>, Burak Hasircioglu<sup>3</sup>, Ezzeldin Shereen<sup>3</sup>, Carlos Mougan<sup>3</sup>, Vasilios Mavroudis<sup>3</sup>, Erik Jones<sup>2</sup>, Chris Hicks<sup>3</sup>, Nicholas Carlini<sup>2</sup>, Yarin Gal<sup>1,4</sup>, and Robert Kirk<sup>1</sup>.
 
-合作单位：<sup>1</sup>英国人工智能安全研究所；<sup>2</sup>Anthropic；<sup>3</sup>艾伦·图灵研究所；<sup>4</sup>牛津大学OATML；<sup>5</sup>苏黎世联邦理工学院
+Affiliations: <sup>1</sup>UK AI Security Institute; <sup>2</sup>Anthropic; <sup>3</sup>Alan Turing Institute; <sup>4</sup>OATML, University of Oxford; <sup>5</sup>ETH Zurich

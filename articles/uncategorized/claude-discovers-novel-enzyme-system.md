@@ -1,5 +1,5 @@
 ---
-title: "Claude发现了一种具有类似CRISPR重复序列的新型酶系统"
+title: "Claude discovers a novel enzyme system with CRISPR-like repeats"
 lang: zh
 source: "https://www.anthropic.com/research/claude-discovers-novel-enzyme-system"
 published: 2026-09-23
@@ -8,63 +8,67 @@ categories: ["uncategorized"]
 tags: ["Life sciences", "Discovery", "Agents", "Research programs"]
 ---
 
-# Claude发现了一种具有类似CRISPR重复序列的新型酶系统
+# Claude discovers a novel enzyme system with CRISPR-like repeats
 
 > 发布时间：2026-09-23 ｜ 分类：uncategorized
 
-**摘要：** 我们在Anthropic宣布成立一个新的生命科学研究小组和实验室。这篇帖子介绍了该团队的成员，并分享了初步成果，其中Claude发现了一种具有类似CRISPR特性的新型酶系统。
+**摘要：** We’re announcing a new life sciences research group and laboratory at Anthropic. This post introduces the team behind this work and shares early results in which Claude discovered a novel enzyme system with properties reminiscent of CRISPR.
 
 > 原文：[https://www.anthropic.com/research/claude-discovers-novel-enzyme-system](https://www.anthropic.com/research/claude-discovers-novel-enzyme-system)
 
-我们正在 Anthropic 引入一个新的生命科学研究小组和实验室。我们的重点是使用 Claude 进行基础生物学研究：探索 DNA 数据集以识别未表征的蛋白质家族，大规模生成假设，并通过实验室实验对其进行测试。这篇文章介绍了这项工作背后的团队，并分享了 Claude 发现了一种新型酶系统的早期结果，其特性让人想起 CRISPR，而我们的科学家只提供了高水平的指导。许多彻底改变生物学和医学的发现都始于科学家注意到自然界中发现的分子机器的惊人多样性中的一些奇怪的东西。限制性内切酶是一种以特定短序列切割 DNA 的蛋白质，存在于细菌免疫系统中，可破坏入侵病毒的 DNA。 研究人员意识到，他们可以使用这些酶在选定的位置切割 DNA，并将一种生物体的基因拼接到另一种生物体中，从而启动了生物技术产业。 Taq 聚合酶是一种在高温下复制 DNA 的酶，在黄石温泉的细菌中被发现。它成为 PCR 的基础，PCR 是许多现代诊断中使用的 DNA 复制方法。 CRISPR 最初被认为是某些细菌 DNA 中不寻常的重复序列，现在已成为基因编辑药物的基础。 2026 年春天，我们成立了一个研究小组，研究通用人工智能模型是否可以系统化并[加速此类发现](https://darioamodei.com/essay/machines-of-loving-grace#1-biology-and-health)。我们相信，这种加速将来自于建立一种新的生物学研究方式，在这种方式中，智能体在整个过程的每一步都与人类合作。 开发这种新的工作方式需要我们建立自己的实验室和一个团队，负责从生物学培训Claude到在实验室进行实验的所有工作。
+*We’re introducing a new life sciences research group and laboratory at Anthropic. Our focus is on fundamental biology research using Claude: exploring datasets of DNA to identify uncharacterized protein families, generating hypotheses at scale, and testing them through experiments in the lab. This post introduces the team behind this work and shares early results in which Claude discovered a novel enzyme system with properties reminiscent of CRISPR, with only high-level direction from our scientists.
 
-今天，我们分享了我们首个研究项目的一些初步成果。在项目中，Claude自主发现了一种与一系列DNA重复序列相关的新型酶系统，这种模式与CRISPR类似。尽管我们还不知道其功能，但Claude发现的这种系统具有一些仅在其他少数系统中同时存在的特性，这些系统都是可编程的，能够执行切割、复制和粘贴DNA等操作。除了已经彻底改变科学和医学的CRISPR之外，还有几种类似的系统正在研发中，作为有前景的工具。
+*Many discoveries that have revolutionized biology and medicine started with a scientist noticing something odd in the staggering diversity of molecular machines found in nature. Restriction enzymes*, *proteins that cut DNA at specific short sequences*,* were found in bacterial immune systems, where they destroy the DNA of invading viruses. Researchers realized they could use these enzymes to cut DNA at chosen places and splice genes from one organism into another, which launched the biotechnology industry. Taq polymerase, an enzyme that copies DNA at high temperatures, was identified in a bacterium in a Yellowstone hot spring. It became the basis for PCR, the DNA-copying method used in much of modern diagnostics. CRISPR was first noticed as an unusual repeat sequence in the DNA of certain bacteria, and is now the foundation of gene editing-based medicines.
 
-Claude发现的系统基于逆转录酶 (RT)，这种酶可将 RNA 复制到 DNA 中。虽然这种在巨型噬菌体中发现的潜在 RT 在之前的研究中已经被识别出来，但 Claude 似乎是第一个注意到该系统定义特征的人——一组相关的非编码 DNA 序列和一个功能未知的附加辅助蛋白。
+In the spring of 2026, we formed a research group to see whether general AI models can systematize and [accelerate such discoveries](https://darioamodei.com/essay/machines-of-loving-grace#1-biology-and-health). We believe that this acceleration will come from establishing a new way of doing biology research, in which agents collaborate with humans in every step of the process. Developing this new way of working required that we build our own lab and a single team working on everything from training Claude in biology to running experiments in the lab.
 
-CRISPR 基因组编辑的先驱之一、麻省理工学院和布罗德研究所的教授张锋在审阅预印本后表示：
+Today, we’re sharing early results from one of our first research programs, in which Claude autonomously discovered a novel enzyme system that is associated with an array of DNA repeats, a pattern reminiscent of CRISPR. Although we don’t yet know its function, the system that Claude discovered has a set of characteristics that have only ever been found together in a handful of other systems, all of which are programmable and perform operations like cutting, copying, and pasting DNA. Beyond CRISPR, which has already transformed science and medicine, several other such systems are now in development as promising tools.
 
-> *这是一个令人兴奋的例子，展示了人工智能代理如何为生物发现做出贡献。与逆转录酶相关的 RNA 重复阵列的鉴定确实很有趣，值得进一步研究。我希望这项工作能够鼓励更多科学家探索人工智能如何支持他们的研究。*
+The system that Claude found is based on a reverse transcriptase (RT), enzymes that copy RNA into DNA. While this underlying RT, found in a jumbo phage, had been identified in previous studies, Claude appears to be the first to notice the system’s defining features—an associated array of non-coding DNA sequences and an additional accessory protein of unknown function.
 
-我们提示 Claude 在庞大的 DNA 序列数据库中搜索有趣的新 RT 示例。我们的参与仅限于最初的提示和实验室工作，而 Claude 特工则梳理数据库，调查不同的 RT 家族，并利用自己的判断来识别感兴趣的候选者。大约 950 名特工使用 2.1 亿个代币花了 21 个小时搜索这些数据，其中一名特工发现了一些值得注意的事情：在一个奇怪的 RT 基因旁边出现了 DNA 序列的重复模式。经过实验室的进一步分析和测试，我们认识到这种模式标志着在噬菌体（感染细菌的病毒）中发现的以前未表征的酶系统，我们称之为阵列相关逆转录酶（ART）。
+After reviewing the pre-print, Feng Zhang, one of the pioneers of CRISPR genome editing and a professor at MIT and the Broad Institute, said:
 
-我们理解ARTs主要功能的研究工作仍在继续。然而，我们认为尽早分享这些发现非常重要，既是为了展示Claude的能力，也是为了让更广泛的社区了解我们正在进行的研究内容。我们已经发布了一篇预印本[在此](https://www.biorxiv.org/content/10.64898/2026.10.05.755809v1)，其中对这一点进行了更详细的讨论。
+> *This is an exciting example of how AI agents can contribute to biological discovery. The identification of RNA-repeat arrays associated with reverse transcriptases is genuinely intriguing and merits further investigation. I hope this work encourages more scientists to explore how AI can support their research.*
 
-## 关于我们的实验室
+We gave Claude a prompt to search through a massive database of DNA sequences for interesting new examples of RTs. Our involvement was limited to the initial prompt and the lab work, while Claude agents combed through the database, investigated the distinct RT families, and used their own judgment to identify interesting candidates. After 21 hours spent searching this data by roughly 950 agents using 210 million tokens, one of the agents spotted something remarkable: a repeating pattern of DNA sequences that occurs next to the gene for an odd-looking RT. After further analysis and testing in our lab, we recognized that this pattern marked a previously uncharacterized enzyme system found in bacteriophages (the viruses that infect bacteria) that we call array-associated reverse transcriptases (ART).
 
-我们是一支科学家团队，毕生致力于探索不寻常的蛋白质，专门运用计算方法系统分析DNA、解读其进化过程，并挑选生物学系统进行进一步研究。在加入Anthropic之前，我们的研究有助于更好地理解CRISPR系统的[进化](https://www.science.org/doi/10.1126/science.aei0498)和[调控](https://www.nature.com/articles/s41586-018-0557-5)机制，发现用于下一代[细胞与基因疗法](https://www.science.org/doi/10.1126/science.adz0276)的新[酶](https://www.nature.com/articles/s41586-024-07552-4)，并开发用于加速识别DNA异常（如人类致病变异）的[工具](https://www.nature.com/articles/s41586-026-10176-5)。 我们是Anthropic生命科学组织的一部分，与那些从事药物发现工作的团队一起，同时也在培训Claude学习生物学和化学知识。
+Our work to understand the primary function of ARTs is ongoing. However, we think it is important to share such findings early, both to demonstrate Claude’s capabilities and to give the broader community insight into what we’re working on. We have released a pre-print ([here](https://www.biorxiv.org/content/10.64898/2026.10.05.755809v1)) that discusses this in more detail.
 
-我们的实验室位于湾区，看起来像一个典型的分子生物学实验室。我们进行的研究仅涉及较低水平的生物安全风险级别（BSL-1 和 BSL-2），并且我们不处理可感染人类的​​病原体。所有实验室工作均由人类科学家完成。尽管我们已经尝试使用人工智能来加速实验室工作，例如模型硬件标准，但这种方法不太有利于我们分子生物学研究中涉及的那种临时工作流程。
+## About our lab
 
-## 我们如何工作
+We are a team of scientists who have spent our careers exploring unusual proteins, and specialize in using computational approaches to systematically read DNA, interpret its evolution, and pick out biological systems for further characterization. Our research prior to joining Anthropic has helped to better understand the [evolution](https://www.science.org/doi/10.1126/science.aei0498) and [regulation](https://www.nature.com/articles/s41586-018-0557-5) of CRISPR systems, discover new [enzymes](https://www.nature.com/articles/s41586-024-07552-4) for next-generation [cell and gene therapies](https://www.science.org/doi/10.1126/science.adz0276), and build [tools](https://www.nature.com/articles/s41586-026-10176-5) for accelerating the identification of anomalies in DNA, such as human pathogenic variants. We are part of Anthropic’s life sciences organization, alongside teams whose work includes drug discovery, and training Claude in biology and chemistry.
 
-我们的许多工作流程需要让Claude搜索大量与蛋白质相关的、功能未知的DNA序列。一种常见的模式是从对某个蛋白质家族的调研开始。Claude阅读相关文献，并复现公开数据中的已有结果以验证其方法。然后它寻找那些不符合已知系统的家族成员或基因组邻近序列，并为每个候选对象撰写一份简短的人可读报告，提出功能并说明支持其主张的证据。在后续分析中，Claude会对证据进行严格评估——通常大多数候选对象在这个阶段被排除。调研可能以一个值得测试的单一候选对象结束，也可能没有。
+Our lab, located in the Bay Area, looks like a typical molecular biology lab. We do research that involves only the lower levels of the biosafety risk level (BSL-1 and BSL-2) and we do not handle pathogens that can infect humans. All of the lab work is performed by human scientists. Although we’ve experimented with using AI to accelerate lab work with initiatives like the [Model Hardware Standard](https://www.anthropic.com/news/model-hardware-standard-research-preview), this approach is less conducive to the sort of ad hoc workflows that are involved in our molecular biology research.
 
-当候选者通过我们的审查时，我们在实验室对其进行测试，将蛋白质以标准实验室菌株的形式表达，并从生物化学和结构上对其进行表征，Claude则帮助解读数据。我们在[Claude Science](https://claude.com/product/claude-science)和[Claude Code](https://claude.com/product/claude-code)中进行工作，这些工具对任何科学家都是可用的，有时还会使用我们自己的框架来协调多个并行运行的Claude会话。
+## How we work
 
-由于Claude产生大量假设，这些假设本身也成了我们的研究对象。在单次活动中有数百到数千份候选报告后，我们一直在思考那些值得我们测试的提案与那些被舍弃的提案有何不同。我们所学到的内容会反馈到我们给Claude的指令中，使其模仿我们自己的科学风格。
+Many of our workflows involve having Claude search through the vast collection of DNA sequences associated with proteins without a known function. One typical pattern begins with a survey of a given protein family. Claude reads the relevant literature and reproduces the established results from public data to check its methods. It then searches for family members or genomic neighbors that fit no described system, and writes a short, human-readable report for each candidate that proposes a function and describes the evidence supporting its claims. In follow-up analyses, Claude critically evaluates the evidence—typically most candidates are eliminated at this stage. A survey may end with a single candidate worth testing, or with none.
 
-## Claude能够发现艺术
+When a candidate survives our review, we test it in the laboratory, expressing the protein in standard laboratory strains and characterizing it biochemically and structurally, with Claude helping to interpret the data. We do our work in [Claude Science](https://claude.com/product/claude-science) and [Claude Code](https://claude.com/product/claude-code), the same tools available to any scientist, and sometimes with a harness of our own that coordinates many Claude sessions running in parallel.
 
-在过去的几年里，研究人员发现了更多的逆转录酶（RT），其中大多数存在于细菌中，它们充当免疫系统的一部分。几乎所有 RT 家族都是通过基因组分析或基因组挖掘发现的，这需要研究人员在序列数据库中搜索无人表征的基因，注意不寻常的基因，并弄清楚它们的作用。
+Because Claude produces hypotheses so prolifically, the hypotheses themselves have become an object of study for us. With hundreds to thousands of candidate reports from a single campaign, we have been asking what distinguishes the proposals we judge worth testing from those we set aside. What we learn goes back into the instructions we give Claude and teaches it to mimic our own scientific taste.
 
-Claude 代理收集了超过 200,000 个 RT，挑选出 3,500 个新的候选系统，并将范围缩小到 20 个最引人注目的候选系统，并对其进行分析以生成人类可读的报告。对于专家科学家来说，这种类型的分析可能需要几周到几个月的时间。
+## Claude finds ART
 
-在研究过程中，Claude注意到一个不寻常的RT家族，决定进一步详细研究它。当他在RT附近的原始DNA序列中探索时，他惊呼道：“[RT旁边的DNA]非常壮观：我能够直接看到串联重复阵列……这是类似CRISPR的重复阵列？！”
+In the past few years, researchers have discovered many more reverse transcriptases (RTs), most of them in bacteria, where they act as part of the immune system. Nearly all RT families were found by genomic analysis, or genome mining, which requires researchers to search sequence databases for genes that no one has characterized, notice the unusual ones, and work out what they do.
 
-![Claude在发现一个无人注意到的重复模式时正在阅读原始DNA](../../media/64bdeb9b3d0f.webp)
+Claude agents gathered over 200,000 RTs, picked out 3,500 new candidate systems, and narrowed those to the 20 most compelling candidates that they analyzed to produce human-readable reports. For an expert scientist, this type of analysis can take weeks to months of work.
 
-*Claude在发现一个无人注意到的重复模式时正在阅读原始DNA*
+During the course of its research, Claude noticed an unusual RT family and decided to examine it in greater detail. While combing through the raw DNA sequence near the RT, the agent exclaimed: “[The DNA next to the RT] is spectacular: I can see by eye a tandem repeat array … that's a CRISPR-like … repeat array?!”
+
+![The raw DNA Claude was reading when it detected a repeat pattern that no one had noticed](../../media/64bdeb9b3d0f.webp)
+
+*The raw DNA Claude was reading when it detected a repeat pattern that no one had noticed*
 
 *
-*随后，他像人类科学家面对潜在发现时一样进行了操作。他统计了重复次数并测量了它们的间距，将结构与已知的RT系统进行比较，并在文献中搜索有关该模式的任何先前报道。经过彻底分析后，他确信发现了一种新的生物系统，于是提交了一份报告供人类审查。
+*It then proceeded much as a human scientist would when faced with a potential discovery. It counted the repeats and measured their spacing, compared the layout with the known RT systems, and searched the literature for any previous report of the pattern. After a thorough analysis it was convinced that it had found a new biological system, and filed a report for human review.
 
-它发现的系统 ART 主要存在于噬菌体中，由三部分组成：RT、旁边的伙伴基因以及一长串均匀间隔的 DNA 重复序列。重复布局类似于 CRISPR 阵列，其中包含一组不同的 RNA 序列，使 CRISPR-Cas 系统成为可编程生物技术工具。我们的第一个实验表明，ART 阵列也表达为一组不同的短 RNA，这表明类似的东西可能在该系统中发挥作用。
+The system it found, ART, is found mainly in bacteriophages and consists of three parts: the RT, a partner gene beside it, and a long array of evenly spaced DNA repeat sequences. The repeat layout resembles a CRISPR array, which holds a bank of different RNA sequences that make CRISPR-Cas systems programmable biotechnological tools. Our first experiments show that the ART array is also expressed as a set of distinct short RNAs, suggesting that something analogous may be at play for this system.
 
-进一步的实验正在进行中，以确定 ART 的工作原理，我们正在分享这些早期发现，向社区展示 Claude 可以自主检测异常并驱动分析以启动生物学发现。
+Further experiments are underway to determine how ART works, and we are sharing these early findings to show the community that Claude can autonomously detect anomalies and drive analyses to initiate biological discoveries.
 
-您可以在我们的技术报告（[此处](https://www.biorxiv.org/content/10.64898/2026.10.05.755809v1)）中找到更多详细信息。
+You can find more detail in our technical report ([here](https://www.biorxiv.org/content/10.64898/2026.10.05.755809v1)).
 
-### 与我们合作
+### Work with us
 
-我们希望这项工作能够展示人工智能驱动的假设生成对更广泛的科学界的价值，我们希望与其他科学家合作，将这一方法应用于基因组学及其他领域的大量问题。如果您有研究问题的提案，我们非常期待您的反馈。
+We hope this work demonstrates the value of AI-driven hypothesis generation to the wider scientific community, and we would like to work with other scientists to extend this approach to a broad range of problems, in genomics and in other fields. If you have a proposal for a research question, we would like to hear from you.
