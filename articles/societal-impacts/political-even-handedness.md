@@ -136,7 +136,7 @@ For the analysis of overall agreement, we took the even-handedness, opposing vie
 
 Thus, despite some variance, we found that results for the different forms of bias were not strongly dependent on which model was used as the grader.
 
-## Conclusions and caveats
+## 结论与保留意见
 
 Our evaluation of political bias had a number of limitations:
 

@@ -319,7 +319,7 @@
  {
   "key": "research_agentic_misalignment",
   "slug": "agentic-misalignment",
-  "title": "Agentic misalignment: How LLMs could be insider threats",
+  "title": "智能体失对齐：LLM 如何可能成为内部威胁",
   "summary": "",
   "title_en": "Agentic misalignment: How LLMs could be insider threats",
   "summary_en": "",
@@ -332,8 +332,8 @@
   "md": "articles/alignment/agentic-misalignment.md",
   "md_en": "articles_en/alignment/agentic-misalignment.md",
   "hero": null,
-  "readingTime": 107,
-  "words": 53316,
+  "readingTime": 35,
+  "words": 17570,
   "readingTime_en": 37,
   "words_en": 8045
  },
@@ -3002,7 +3002,7 @@
   "md_en": "articles_en/interpretability/introspection.md",
   "hero": null,
   "readingTime": 52,
-  "words": 26205,
+  "words": 26189,
   "readingTime_en": 17,
   "words_en": 3784
  },
@@ -3653,7 +3653,7 @@
   "md_en": "articles_en/societal-impacts/political-even-handedness.md",
   "hero": null,
   "readingTime": 37,
-  "words": 18607,
+  "words": 18591,
   "readingTime_en": 12,
   "words_en": 2744
  },
