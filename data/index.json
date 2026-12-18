@@ -86,8 +86,8 @@
  {
   "key": "research_81k_economics",
   "slug": "81k-economics",
-  "title": "What 81,000 people told us about the economics of AI",
-  "summary": "Our recent survey study with 81,000 Claude users provides a way to connect people’s economic concerns with what we’ve quantified in Claude traffic.",
+  "title": "81,000 人告诉我们的 AI 经济学",
+  "summary": "我们近期对 81,000 名 Claude 用户所做的调查研究，为把人们的经济关切与我们在 Claude 流量中量化到的现象联系起来提供了一条路径。",
   "title_en": "What 81,000 people told us about the economics of AI",
   "summary_en": "Our recent survey study with 81,000 Claude users provides a way to connect people’s economic concerns with what we’ve quantified in Claude traffic.",
   "categories": [
@@ -100,8 +100,8 @@
   "md": "articles/economics/81k-economics.md",
   "md_en": "articles_en/economics/81k-economics.md",
   "hero": null,
-  "readingTime": 32,
-  "words": 16003,
+  "readingTime": 11,
+  "words": 5715,
   "readingTime_en": 11,
   "words_en": 2399
  },
@@ -2568,8 +2568,8 @@
  {
   "key": "research_formalizing_fermats_last_theorem",
   "slug": "formalizing-fermats-last-theorem",
-  "title": "Formalizing Fermat's Last Theorem",
-  "summary": "We are sharing the first complete computer-checked proof of Fermat’s Last Theorem. Claude worked largely autonomously over 11 days to write the proof in the Lean programming language.",
+  "title": "形式化费马大定理",
+  "summary": "我们在此分享首个完整的、经计算机检验的费马大定理证明。Claude 在 11 天里基本自主地用 Lean 编程语言写下了这份证明。",
   "title_en": "Formalizing Fermat's Last Theorem",
   "summary_en": "We are sharing the first complete computer-checked proof of Fermat’s Last Theorem. Claude worked largely autonomously over 11 days to write the proof in the Lean programming language.",
   "categories": [
@@ -2581,8 +2581,8 @@
   "md": "articles/science/formalizing-fermats-last-theorem.md",
   "md_en": "articles_en/science/formalizing-fermats-last-theorem.md",
   "hero": null,
-  "readingTime": 28,
-  "words": 13864,
+  "readingTime": 12,
+  "words": 5968,
   "readingTime_en": 9,
   "words_en": 1934
  },
@@ -4459,7 +4459,7 @@
  {
   "key": "research_the_anthropic_economic_index",
   "slug": "the-anthropic-economic-index",
-  "title": "The Anthropic Economic Index",
+  "title": "Anthropic 经济指数",
   "summary": "",
   "title_en": "The Anthropic Economic Index",
   "summary_en": "",
@@ -4472,8 +4472,8 @@
   "md": "articles/economics/the-anthropic-economic-index.md",
   "md_en": "articles_en/economics/the-anthropic-economic-index.md",
   "hero": null,
-  "readingTime": 29,
-  "words": 14487,
+  "readingTime": 10,
+  "words": 5099,
   "readingTime_en": 10,
   "words_en": 2120
  },

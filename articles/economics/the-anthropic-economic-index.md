@@ -1,5 +1,5 @@
 ---
-title: "The Anthropic Economic Index"
+title: "Anthropic 经济指数"
 lang: zh
 source: "https://www.anthropic.com/research/the-anthropic-economic-index"
 published: 2025-02-10
@@ -8,121 +8,121 @@ categories: ["economics"]
 tags: ["Economic Index", "Labor market", "How people use AI", "Open source", "Productivity"]
 ---
 
-# The Anthropic Economic Index
+# Anthropic 经济指数
 
 > 发布时间：2025-02-10 ｜ 分类：经济学
 
 > 原文：[https://www.anthropic.com/research/the-anthropic-economic-index](https://www.anthropic.com/research/the-anthropic-economic-index)
 
-In the coming years, AI systems will have a major impact on the ways people work. For that reason, we're launching the Anthropic Economic Index, an initiative aimed at understanding AI's effects on labor markets and the economy over time.
+未来几年，AI 系统将对人们的工作方式产生重大影响。为此，我们启动 Anthropic 经济指数，这是一项旨在长期理解 AI 对劳动力市场与经济影响的计划。
 
-The Index’s [initial report](http://arxiv.org/abs/2503.04761) provides first-of-its-kind data and analysis based on millions of anonymized conversations on [Claude.ai](http://claude.ai), revealing the clearest picture yet of how AI is being incorporated into real-world tasks across the modern economy.
+该指数的[首份报告](http://arxiv.org/abs/2503.04761)基于 [Claude.ai](http://claude.ai) 上数百万条匿名对话，提供了首创性的数据与分析，迄今最清晰地呈现了 AI 如何被纳入现代经济中的真实任务。
 
-We're also [open sourcing the dataset](https://huggingface.co/datasets/Anthropic/EconomicIndex/)** **used for this analysis, so researchers can build on and extend our findings. Developing policy responses to address the coming transformation in the labor market and its effects on employment and productivity will take a range of perspectives. To that end, we are also inviting economists, policy experts, and other researchers to [provide input](https://docs.google.com/forms/d/e/1FAIpQLSfDEdY-mT5lcXPaDSv-0Ci1rSXGlbIJierxkUbNB7_07-kddw/viewform?usp=dialog) on the Index.
+我们也[开源了本次分析所用的数据集](https://huggingface.co/datasets/Anthropic/EconomicIndex/)** **，以便研究者在此基础上拓展我们的发现。要为劳动力市场即将发生的转变及其对就业与生产率的影响制定政策回应，需要多元视角。为此，我们也邀请经济学家、政策专家及其他研究者就本指数[提供意见](https://docs.google.com/forms/d/e/1FAIpQLSfDEdY-mT5lcXPaDSv-0Ci1rSXGlbIJierxkUbNB7_07-kddw/viewform?usp=dialog)。
 
-The main findings from the Economic Index’s first paper are:
+经济指数首篇论文的主要发现如下：
 
-- Today, usage is concentrated in software development and technical writing tasks. Over one-third of occupations (roughly 36%) see AI use in at least a quarter of their associated tasks, while approximately 4% of occupations use it across three-quarters of their associated tasks.
-- AI use leans more toward augmentation (57%), where AI collaborates with and enhances human capabilities, compared to automation (43%), where AI directly performs tasks.
-- AI use is more prevalent for tasks associated with mid-to-high wage occupations like computer programmers and data scientists, but is lower for both the lowest- and highest-paid roles. This likely reflects both the limits of current AI capabilities, as well as practical barriers to using the technology.
+- 目前，使用集中在软件开发与技术写作类任务。超过三分之一（约 36%）的职业，其相关任务中至少四分之一有 AI 参与；约 4% 的职业在四分之三的相关任务上使用 AI。
+- AI 使用更偏向增强（57%），即 AI 与人类能力协作并放大之；相比之下，自动化（43%）是 AI 直接执行任务。
+- AI 使用更多出现在与中高薪职业（如程序员、数据科学家）相关的任务上，而在最低薪与最高薪岗位上反而更低。这很可能既反映当前 AI 能力的边界，也反映使用该技术的现实障碍。
 
-See below for further details on our initial findings.
+下文详述我们的初步发现。
 
-![Where and how AI is used across the economy, drawn from real-world usage data from Claude.ai. The numbers refer to the percentage of conversations with Claude that were related to those individual tasks, occupations, and categories.](../../media/6c0cd5e580d7.webp)
+![AI 在经济各领域被用于何处、如何使用，取自 Claude.ai 的真实使用数据。数字指与这些具体任务、职业和类别相关的 Claude 对话占比。](../../media/6c0cd5e580d7.webp)
 
-*Where and how AI is used across the economy, drawn from real-world usage data from Claude.ai. The numbers refer to the percentage of conversations with Claude that were related to those individual tasks, occupations, and categories.*
+*AI 在经济各领域被用于何处、如何使用，取自 Claude.ai 的真实使用数据。数字指与这些具体任务、职业和类别相关的 Claude 对话占比。*
 
-## Mapping AI usage across the labor market
+## 绘制 AI 使用在劳动力市场中的分布
 
-Our [new paper](http://arxiv.org/abs/2503.04761) builds on a long line of research on the labor market impact of technologies, from the Spinning Jenny of the Industrial Revolution to the car-manufacturing robots of the present day. We focus on the ongoing impact of AI. We don’t survey people on their AI use, or attempt to forecast the future; instead, we have direct data on how AI is actually being used.
+我们的[新论文](http://arxiv.org/abs/2503.04761)承接了关于技术对劳动力市场影响的悠久研究脉络——从工业革命的珍妮纺纱机，到今天的汽车制造机器人。我们聚焦 AI 正在发生的影响。我们不调查人们的 AI 使用情况，也不预测未来；相反，我们掌握的是 AI 实际被如何使用的一手数据。
 
-### Analyzing occupational tasks
+### 分析职业任务
 
-Our research began with an important [insight from the economics literature](https://academic.oup.com/qje/article-abstract/118/4/1279/1925105): sometimes it makes sense to focus on* occupational tasks *rather than* occupations themselves*. Jobs often share certain tasks and skills in common: for example, visual pattern recognition is a task performed by designers, photographers, security screeners, and radiologists.
+我们的研究始于[经济学文献中的一个重要洞见](https://academic.oup.com/qje/article-abstract/118/4/1279/1925105)：有时关注*职业任务*比关注*职业本身*更合理。不同工作常共享某些任务与技能：例如视觉模式识别，就是设计师、摄影师、安检筛查员和放射科医生都要执行的任务。
 
-Certain tasks lend themselves better to being automated or augmented by a new technology than others. We’d therefore expect AI to be adopted selectively for different tasks across different occupations, and that analyzing tasks—in addition to jobs as a whole—would give us a fuller picture of how AI is being integrated into the economy.
+某些任务天然比另一些更适合被新技术自动化或增强。因此我们预期，AI 会在不同职业的不同任务上被选择性采用；而除整体岗位外再分析任务，能让我们更完整地看到 AI 如何融入经济。
 
-### Using Clio to match AI use to tasks
+### 用 Clio 把 AI 使用匹配到任务
 
-This research was made possible by Claude insights and observations, or** **"[Clio](https://www.anthropic.com/research/clio)", an automated analysis tool that allows us to analyze conversations with Claude while preserving user privacy<sup>1</sup>. We used Clio on a dataset of approximately one million conversations with Claude (specifically, Free and Pro conversations on [Claude.ai](http://claude.ai)), and used it to organize the conversations by occupational task.
+这项研究之所以可能，得益于「Claude 洞察与观察」（即** **"[Clio](https://www.anthropic.com/research/clio)"）——一个能在保护用户隐私的前提下分析 Claude 对话的自动化分析工具<sup>1</sup>。我们在约一百万条 Claude 对话（具体是 [Claude.ai](http://claude.ai) 上的 Free 与 Pro 对话）数据集上使用 Clio，按职业任务对对话做归类。
 
-We chose tasks according to the classification made by the U.S. Department of Labor, which maintains a database of around 20,000 specific work-related tasks called the Occupational Information Network, or [O*NET](https://www.onetonline.org/). Clio matched each conversation with the O*NET task that best represented the role of the AI in the conversation (the process is summarized in the figure below). We then followed the O*NET scheme for grouping the tasks into the occupations they best represented, and the occupations into a small set of overall categories: *education and library,* *business and financial,* and so on.
+我们按美国劳工部的分类选取任务，该部维护着一个约含 20,000 项具体工作相关任务的数据库，即职业信息网络 [O*NET](https://www.onetonline.org/)。Clio 把每条对话与最能代表 AI 在对话中所扮演角色的 O*NET 任务相匹配（流程见下图小结）。随后我们按 O*NET 的方案，把任务归入最能代表它们的职业，再把职业归入少数的总体类别：*教育与图书馆、**商业与金融*等等。
 
-![The process by which our Clio system translates conversations with Claude (which are kept strictly private; top left) into occupational tasks (top middle) and occupations/occupational categories derived from O*NET (top right). These can then be entered into various analyses (bottom row; discussed in more detail below).](../../media/d7929f0a4fba.webp)
+![我们的 Clio 系统把 Claude 对话（严格保密；左上）转换为职业任务（中上），再转换为由 O*NET 导出的职业／职业类别（右上）的流程。之后即可进入各类分析（下排；下文详述）。](../../media/d7929f0a4fba.webp)
 
-*The process by which our Clio system translates conversations with Claude (which are kept strictly private; top left) into occupational tasks (top middle) and occupations/occupational categories derived from O*NET (top right). These can then be entered into various analyses (bottom row; discussed in more detail below).*
+*我们的 Clio 系统把 Claude 对话（严格保密；左上）转换为职业任务（中上），再转换为由 O*NET 导出的职业／职业类别（右上）的流程。之后即可进入各类分析（下排；下文详述）。*
 
 ## 结果
 
-**Uses of AI by job type.** The tasks and occupations with by far the largest adoption of AI in our dataset were those in the “computer and mathematical” category, which in large part covers software engineering roles. 37.2% of queries sent to Claude were in this category, covering tasks like software modification, code debugging, and network troubleshooting.
+**按工作类型划分的 AI 用途。**数据集中 AI 采用率遥遥领先的任务与职业属于「计算机与数学」类别，其中很大一部分是软件工程岗位。发给 Claude 的查询有 37.2% 属于该类别，涵盖软件修改、代码调试、网络排障等任务。
 
-The second largest category was “arts, design, sports, entertainment, and media” (10.3% of queries), which mainly reflected people using Claude for various kinds of writing and editing. Unsurprisingly, occupations involving a high degree of physical labor, such as those in the “farming, fishing, and forestry” category (0.1% of queries), were least represented.
+第二大类别是「艺术、设计、体育、娱乐与媒体」（占查询 10.3%），主要反映人们用 Claude 做各类写作与编辑。不出所料，体力劳动程度高的职业，如「农业、渔业与林业」类别（占查询 0.1%），占比最低。
 
-We also compared the rates in our data to the rates at which each occupation appeared in the labor market in general. The comparisons are shown in the figure below.
+我们还把数据中的比率与各职业在整个劳动力市场中的占比作了比较，见下图。
 
-![For each job type, the percentage of relevant conversations with Claude is shown in orange compared to the percentage of workers in the U.S. economy with that job type (from the U.S. Department of Labor’s O*NET categories) in gray.](../../media/08d31bb74031.webp)
+![对每种工作类型，橙色显示与 Claude 相关对话的百分比，灰色显示美国经济中从事该类型工作的劳动者占比（取自美国劳工部 O*NET 类别）。](../../media/08d31bb74031.webp)
 
-*For each job type, the percentage of relevant conversations with Claude is shown in orange compared to the percentage of workers in the U.S. economy with that job type (from the U.S. Department of Labor’s O*NET categories) in gray.*
+*对每种工作类型，橙色显示与 Claude 相关对话的百分比，灰色显示美国经济中从事该类型工作的劳动者占比（取自美国劳工部 O*NET 类别）。*
 
-**Depth of AI use within occupations.** Our analysis found that very few occupations see AI use across most of their associated tasks: only approximately 4% of jobs used AI for at least 75% of tasks. However, more moderate use of AI is much more widespread: roughly 36% of jobs had some use of AI for at least 25% of their tasks.
+**职业内部 AI 使用的深度。**分析发现，极少有职业在其大部分相关任务上都用 AI：只有约 4% 的岗位在至少 75% 的任务上使用 AI。但中等程度的使用要普遍得多：约 36% 的岗位在至少 25% 的任务上有某种 AI 使用。
 
-As we predicted, there wasn’t evidence in this dataset of jobs being entirely automated: instead, AI was diffused across the many tasks in the economy, having stronger impacts for some groups of tasks than others.
+如我们所料，这份数据里没有证据表明有岗位被整体自动化；相反，AI 弥散在经济中的众多任务里，对某些任务群的影响更强于另一些。
 
-**AI use and salary.** The O*NET database provides the median U.S. salary for each of the occupations listed. We added this information to our analysis, allowing us to compare professions’ median salaries and the level of AI use in their corresponding tasks.
+**AI 使用与薪资。**O*NET 数据库为所列每种职业提供美国中位薪资。我们把这一信息加入分析，得以比较各职业的中位薪资与其对应任务上的 AI 使用水平。
 
-Interestingly, both low-paying and very-high-paying jobs had very low rates of AI use (these were generally jobs involving a large degree of manual dexterity, such as shampooers and obstetricians). It was specific occupations in the mid-to-high median salary ranges, like computer programmers and copywriters, who were—in our data—among the heaviest users of AI.
+有意思的是，低薪与极高薪工作的 AI 使用率都很低（这些通常是需要大量手工灵巧度的岗位，如洗发工、产科医生）。在我们的数据里，AI 使用最重的是中高薪资区间里的特定职业，如程序员和文案撰稿人。
 
-![Annual wage (x-axis) versus percent of conversations with Claude that involved that occupation (y-axis). Some illustrative occupations are highlighted.](../../media/2de9c12fd4e3.webp)
+![年薪（横轴）对比涉及该职业的 Claude 对话百分比（纵轴）。图中标出了若干有代表性的职业。](../../media/2de9c12fd4e3.webp)
 
-*Annual wage (x-axis) versus percent of conversations with Claude that involved that occupation (y-axis). Some illustrative occupations are highlighted.*
+*年薪（横轴）对比涉及该职业的 Claude 对话百分比（纵轴）。图中标出了若干有代表性的职业。*
 
-**Automation versus augmentation.** We also looked in more detail at *how* the tasks were being performed—specifically, at which tasks involved “automation” (where AI directly performs tasks such as formatting a document) versus “augmentation” (where AI collaborates with a user to perform a task).
+**自动化与增强。**我们还更细致地看了任务*如何*被执行——具体是哪些任务属于「自动化」（AI 直接执行任务，如排版文档），哪些属于「增强」（AI 与用户协作完成任务）。
 
-Overall, we saw a slight lean towards augmentation, with 57% of tasks being augmented and 43% of tasks being automated. That is, in just over half of cases, AI was not being used to replace people doing tasks, but instead worked *with* them, engaging in tasks like validation (e.g., double-checking the user’s work), learning (e.g., helping the user acquire new knowledge and skills), and task iteration (e.g., helping the user brainstorm or otherwise doing repeated, generative tasks).
+总体上，我们见到略微偏向增强：57% 的任务为增强，43% 为自动化。也就是说，在刚过半数的情形里，AI 并非被用来取代做任务的人，而是*与*他们一起工作，参与诸如验证（例如复核用户的工作）、学习（例如帮助用户获得新知识与技能）和任务迭代（例如帮用户头脑风暴，或反复做生成式任务）等事务。
 
-![The percentage of conversations with Claude that involved augmentation versus automation, and the breakdown of task subtypes within each category. Subtypes are defined in our paper as follows. Directive: Complete task delegation with minimal interaction; Feedback Loop: Task completion guided by environmental feedback; Task Iteration: Collaborative refinement process; Learning: Knowledge acquisition and understanding; Validation: Work verification and improvement.](../../media/19fe568fbcbd.webp)
+![涉及增强与自动化的 Claude 对话百分比，以及各类别内任务子类型的拆分。论文中对子类型的定义如下。指令式：交互极少、完全委托任务；反馈回路：由环境反馈引导完成任务；任务迭代：协作式反复打磨；学习：获取知识与理解；验证：核实并改进工作。](../../media/19fe568fbcbd.webp)
 
-*The percentage of conversations with Claude that involved augmentation versus automation, and the breakdown of task subtypes within each category. Subtypes are defined in our paper as follows. Directive: Complete task delegation with minimal interaction; Feedback Loop: Task completion guided by environmental feedback; Task Iteration: Collaborative refinement process; Learning: Knowledge acquisition and understanding; Validation: Work verification and improvement.*
+*涉及增强与自动化的 Claude 对话百分比，以及各类别内任务子类型的拆分。论文中对子类型的定义如下。指令式：交互极少、完全委托任务；反馈回路：由环境反馈引导完成任务；任务迭代：协作式反复打磨；学习：获取知识与理解；验证：核实并改进工作。*
 
 ### 注意事项
 
-Our study provides a unique glimpse into how AI is changing the labor market. But as with all studies it has important limitations. Some of these include:
+本研究为 AI 如何改变劳动力市场提供了独特一瞥。但与所有研究一样，它有重要局限，包括：
 
-- We can’t know for certain whether someone using Claude for a task was completing a task for work. Someone asking Claude for writing or editing advice *could* be doing so at work, but they could also be doing so for the novel they’re writing as a hobby.
-- Relatedly, we don’t know *how* the users were using the responses from Claude. Were they, for instance, copy-pasting code snippets? Were they fact-checking responses or accepting them uncritically? Some of what appears in our data to be automation could, in fact, be augmentation: for example, a user might ask Claude to write a full memo for them (which would appear as automation), but then edit it themselves afterwards (which would be augmentation).
-- We also only analyze data from [Claude.ai](http://claude.ai) Free and Pro plans, rather than API, Team, or Enterprise users. While Claude.ai data contains some non-work conversations, we used a language model to filter this data to only contain conversations relevant to an occupational task, which helps to mitigate this concern.
-- The sheer number of different tasks means it is possible that Clio classified some conversations incorrectly (please see the full paper, in particular Appendix B, for details on how we validated the analysis);
-- Claude can’t generate images (except indirectly via code), and so some creative uses won’t be referenced in the data;
-- Given that Claude is advertised for use as a state-of-the-art coding model, we might expect coding to be overrepresented as a use case. For that reason, we don’t argue that the uses in our dataset are a representative sample of AI use in general.
+- 我们无法确知某个用 Claude 做任务的人是否在工作场景下完成该任务。向 Claude 求写作或编辑建议的人*可能*是在工作，也可能是在为业余写的小说求助。
+- 与此相关，我们不知道用户*如何*使用 Claude 的回答。比如，他们是直接复制粘贴代码片段吗？是会核查回答，还是不加批判地照单全收？我们数据里看似自动化的部分，实际上可能是增强：例如用户可能让 Claude 写一份完整备忘录（看起来像自动化），但之后自己再改一遍（这就是增强）。
+- 我们也只分析 [Claude.ai](http://claude.ai) 的 Free 与 Pro 方案数据，不含 API、Team 或 Enterprise 用户。Claude.ai 数据里虽含部分非工作对话，但我们用语言模型把数据过滤到只保留与职业任务相关的对话，有助于缓解这一顾虑。
+- 任务种类繁多，意味着 Clio 有可能把某些对话分错类（关于我们如何验证分析，详见完整论文，尤其是附录 B）；
+- Claude 不能生成图像（除非通过代码间接实现），因此部分创意用途不会体现在数据中；
+- 鉴于 Claude 被宣传为最先进的编程模型，编程作为使用场景可能被过度代表。因此我们并不主张数据集里的用途是 AI 使用的代表性样本。
 
-## Conclusions and future research
+## 结论与后续研究
 
-AI use is rapidly expanding, and models are becoming ever-more capable. The labor-market picture may look quite different within a relatively short time. For that reason, we’ll repeat many of the analyses above over time to help track the societal and economic changes that are likely to occur. We’ll regularly release the results and the associated datasets as part of the Anthropic Economic Index.
+AI 使用正在迅速扩张，模型也越来越强。劳动力市场的图景在较短时间内就可能大不相同。因此我们会随时间重复上述许多分析，帮助追踪可能出现的社会与经济变化，并作为 Anthropic 经济指数的一部分定期发布结果与配套数据集。
 
-These kinds of longitudinal analyses can give us new insights into AI and the job market. For example, we’ll be able to monitor changes in the depth of AI use within occupations. If it remains the case that AI is used only for certain tasks, and only a few jobs use AI for the vast majority of their tasks, the future might be one where most current jobs evolve rather than disappear. We can also monitor the ratio of automation to augmentation, providing signals of areas where automation is becoming more prevalent.
+这类纵向分析能带来关于 AI 与就业市场的新洞见。例如，我们可以监测职业内部 AI 使用深度的变化。若 AI 仍只用于某些任务、且只有少数岗位在绝大多数任务上用 AI，那么未来更可能是多数现有岗位演化而非消失。我们也可以监测自动化与增强之比，从中看出自动化在哪些领域正变得更普遍。
 
-Our research gives data on how AI is being used, but it doesn’t provide policy prescriptions. Answers to questions about how to prepare for AI’s impact on the labor market can’t come directly from research in isolation; instead, they’ll come from a combination of evidence, values, and experience from broad perspectives. We look forward to using our new methodology to shed more light on these issues.
+我们的研究给出了 AI 如何被使用的数据，但并不提供政策处方。「如何为 AI 对劳动力市场的影响做准备」这类问题的答案，无法单靠研究直接得出；它们将来自证据、价值判断与广泛视角下的经验之结合。我们期待用这套新方法把这些议题照得更亮。
 
-Read [the full paper](http://arxiv.org/abs/2503.04761) for more details of our analyses and results.
+更多分析与结果细节请读[完整论文](http://arxiv.org/abs/2503.04761)。
 
-## Open data and call for input
+## 开放数据与意见征集
 
-The most important contribution of this paper, and of the Anthropic Economic Index, is its new methodology providing detailed data on the impacts of AI. We’re immediately openly sharing the dataset we used for the above analyses, and we plan to share further such datasets as they become available in the future.
+这篇论文、以及 Anthropic 经济指数最重要的贡献，是它提供细致 AI 影响数据的新方法。我们即刻公开分享上述分析所用的数据集，并计划在未来有更多此类数据集时继续分享。
 
-The full dataset can be downloaded [here](https://huggingface.co/datasets/Anthropic/EconomicIndex).
+完整数据集可在[这里](https://huggingface.co/datasets/Anthropic/EconomicIndex)下载。
 
-A form for researchers to provide feedback on our data and suggest new research directions is [here](https://docs.google.com/forms/d/e/1FAIpQLSfDEdY-mT5lcXPaDSv-0Ci1rSXGlbIJierxkUbNB7_07-kddw/viewform?usp=dialog).
+供研究者就我们的数据提供反馈、建议新研究方向的表单在[这里](https://docs.google.com/forms/d/e/1FAIpQLSfDEdY-mT5lcXPaDSv-0Ci1rSXGlbIJierxkUbNB7_07-kddw/viewform?usp=dialog)。
 
 ### 与我们一同工作
 
-If you’re interested in working at Anthropic to research the effects of AI on the labor market, we encourage you to apply for our Societal Impacts [Research Scientist](https://boards.greenhouse.io/anthropic/jobs/4524032008) and [Research Engineer](https://boards.greenhouse.io/anthropic/jobs/4251453008) roles.
+如果你有兴趣加入 Anthropic 研究 AI 对劳动力市场的影响，欢迎申请我们社会影响团队的[研究科学家](https://boards.greenhouse.io/anthropic/jobs/4524032008)与[研究工程师](https://boards.greenhouse.io/anthropic/jobs/4251453008)岗位。
 ---
 
 ## 注释
 
-<sup>1</sup>Clio takes large numbers of conversations and aggregates them into higher-level categories for analysis. Importantly, for the preservation of user privacy it does so without human researchers being able to see the original conversations. You can read more about Clio [here](https://www.anthropic.com/research/clio).
+<sup>1</sup>Clio 把大量对话聚合成更高层的类别以供分析。重要的是，为保护用户隐私，这一过程无需人类研究者看到原始对话。更多关于 Clio 的内容见[这里](https://www.anthropic.com/research/clio)。
 ---
 
 ## 致谢
 
-We appreciate the productive comments and discussion on early findings and drafts of the paper from Jonathon Hazell, Anders Humlum, Molly Kinder, Anton Korinek, Benjamin Krause, Michael Kremer, John List, Ethan Mollick, Lilach Mollick, Arjun Ramani, Will Rinehart, Robert Seamans, Michael Webb, and Chenzi Xu.
+感谢 Jonathon Hazell、Anders Humlum、Molly Kinder、Anton Korinek、Benjamin Krause、Michael Kremer、John List、Ethan Mollick、Lilach Mollick、Arjun Ramani、Will Rinehart、Robert Seamans、Michael Webb 与 Chenzi Xu 就论文早期发现与草稿给出的有益评论和讨论。

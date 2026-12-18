@@ -37,7 +37,8 @@
   "b32_all",
   "b33_all",
   "b34_all",
-  "b35_all"
+  "b35_all",
+  "b36_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -122,6 +123,7 @@
   "question-decomposition-improves-the-faithfulness-of-model-generated-reasoning",
   "reasoning-models-dont-say-think",
   "red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned",
+  "research_81k_economics",
   "research_AI_assistance_coding_skills",
   "research_agents_in_biology",
   "research_april_23_postmortem",
@@ -137,6 +139,7 @@
   "research_equipping_agents_for_the_real_world_with_agent_skills",
   "research_eval_awareness_browsecomp",
   "research_exploit_evals",
+  "research_formalizing_fermats_last_theorem",
   "research_investigating_vault_particles_with_claude",
   "research_n_days",
   "research_natural_language_autoencoders",
@@ -147,6 +150,7 @@
   "research_small_samples_poison",
   "research_swe_bench_sonnet",
   "research_teaching_claude_why",
+  "research_the_anthropic_economic_index",
   "research_your_thoughts_on_ai",
   "reviewing-the-evidence-on-worker-retraining-programs",
   "reward-tampering",
@@ -174,6 +178,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 3239,
+ "human_segments": 3388,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }
