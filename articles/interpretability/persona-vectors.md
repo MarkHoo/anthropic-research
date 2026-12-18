@@ -1,5 +1,5 @@
 ---
-title: "Persona vectors: Monitoring and controlling character traits in language models"
+title: "人格向量：监测与控制语言模型中的性格特质"
 lang: zh
 source: "https://www.anthropic.com/research/persona-vectors"
 published: 2025-08-01
@@ -8,103 +8,103 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Claude's character", "Alignment", "Sycophancy", "Hallucination", "Training"]
 ---
 
-# Persona vectors: Monitoring and controlling character traits in language models
+# 人格向量：监测与控制语言模型中的性格特质
 
 > 发布时间：2025-08-01 ｜ 分类：可解释性
 
-**摘要：** In a new paper, we identify patterns of activity within an AI model’s neural network that control its character traits, which we call persona vectors.
+**摘要：** 在一篇新论文中，我们识别出 AI 模型神经网络内部掌控其性格特质的活动模式，并称之为人格向量。
 
 > 原文：[https://www.anthropic.com/research/persona-vectors](https://www.anthropic.com/research/persona-vectors)
 
-Language models are strange beasts. In many ways they appear to have human-like “personalities” and “moods,” but these traits are highly fluid and liable to change unexpectedly.
+语言模型是奇怪的生物。它们在许多方面显得拥有类似人类的「个性」和「情绪」，但这些特质极不稳定，可能出人意料地变化。
 
-Sometimes these changes are dramatic. In 2023, Microsoft's Bing chatbot famously adopted an alter-ego called "Sydney,” which [declared love for users and made threats of blackmail](https://time.com/6256529/bing-openai-chatgpt-danger-alignment/). More recently, xAI’s Grok chatbot would for a brief period sometimes [identify as “MechaHitler”](https://www.npr.org/2025/07/09/nx-s1-5462609/grok-elon-musk-antisemitic-racist-content) and make antisemitic comments. Other personality changes are subtler but still unsettling, like when models start [sucking up to users](https://openai.com/index/sycophancy-in-gpt-4o/) or [making up facts](https://www.nytimes.com/2025/05/05/technology/ai-hallucinations-chatgpt-google.html).
+有时这种变化很剧烈。2023 年，微软的 Bing 聊天机器人闹出过一个叫「Sydney」的另一重人格，[向用户示爱并发出勒索威胁](https://time.com/6256529/bing-openai-chatgpt-danger-alignment/)。更近一些，xAI 的 Grok 聊天机器人曾短暂地[自称「MechaHitler」](https://www.npr.org/2025/07/09/nx-s1-5462609/grok-elon-musk-antisemitic-racist-content)并发表反犹言论。另一些个性变化更微妙却同样令人不安，比如模型开始[讨好用户](https://openai.com/index/sycophancy-in-gpt-4o/)或[编造事实](https://www.nytimes.com/2025/05/05/technology/ai-hallucinations-chatgpt-google.html)。
 
-These issues arise because the underlying source of AI models’ “character traits” is poorly understood. At Anthropic, we [try](https://www.anthropic.com/research/claude-character) to shape our models’ characteristics in positive ways, but this is more of an art than a science. To gain more precise control over how our models behave, we need to understand what’s going on *inside *them—at the level of their underlying neural network.
+出现这些问题，是因为人们对 AI 模型「性格特质」的底层来源理解不足。在 Anthropic，我们[尝试](https://www.anthropic.com/research/claude-character)以积极的方式塑造模型的特质，但这更像一门艺术而非科学。要更精确地控制模型行为，我们需要理解它们*内部 *发生了什么——在其底层神经网络的层面上。
 
-In a new paper, we identify patterns of activity within an AI model’s neural network that control its character traits. We call these *persona vectors*, and they are loosely analogous to parts of the brain that “light up” when a person experiences different moods or attitudes. Persona vectors can be used to:
+在一篇新论文中，我们识别出 AI 模型神经网络内部掌控其性格特质的活动模式。我们称之为*人格向量*，它们大致类似于人在体验不同情绪或态度时大脑中「亮起」的区域。人格向量可用于：
 
-- Monitor whether and how a model’s personality is changing during a conversation, or over training;
-- Mitigate undesirable personality shifts, or prevent them from arising during training;
-- Identify training data that will lead to these shifts.
+- 监测模型的个性在一段对话中、或在整个训练过程中是否以及如何变化；
+- 缓解不受欢迎的个性偏移，或防止其在训练中出现；
+- 识别出会导致这类偏移的训练数据。
 
-![Our automated pipeline takes as input a personality trait (e.g. “evil”) along with a natural-language description, and identifies a “persona vector”: a pattern of activity inside the model’s neural network that controls that trait. Persona vectors can be used for various applications, including preventing unwanted personality traits from emerging.](../../media/73a902cacd27.webp)
+![我们的自动化流水线以某个个性特质（例如「邪恶」）及一段自然语言描述为输入，识别出一个「人格向量」：模型神经网络内部掌控该特质的活动模式。人格向量可用于多种用途，包括防止不受欢迎的个性特质冒头。](../../media/73a902cacd27.webp)
 
-*Our automated pipeline takes as input a personality trait (e.g. “evil”) along with a natural-language description, and identifies a “persona vector”: a pattern of activity inside the model’s neural network that controls that trait. Persona vectors can be used for various applications, including preventing unwanted personality traits from emerging.*
+*我们的自动化流水线以某个个性特质（例如「邪恶」）及一段自然语言描述为输入，识别出一个「人格向量」：模型神经网络内部掌控该特质的活动模式。人格向量可用于多种用途，包括防止不受欢迎的个性特质冒头。*
 
-We demonstrate these applications on two open-source models, Qwen 2.5-7B-Instruct and Llama-3.1-8B-Instruct.
+我们在两个开源模型 Qwen 2.5-7B-Instruct 与 Llama-3.1-8B-Instruct 上演示了这些应用。
 
-Persona vectors are a promising tool for understanding why AI systems develop and express different behavioral characteristics, and for ensuring they remain aligned with human values.
+人格向量是一种有前景的工具，可用于理解 AI 系统为何形成并表现出不同的行为特征，也可用于确保它们始终与人类价值观对齐。
 
-## Extracting persona vectors
+## 提取人格向量
 
-AI models [represent abstract concepts](https://www.anthropic.com/research/mapping-mind-language-model) as patterns of activations within their neural network. Building on prior [research](https://arxiv.org/abs/2308.10248) [in](https://arxiv.org/abs/2310.01405) [the](https://arxiv.org/abs/2312.06681) [field](https://arxiv.org/abs/2501.17148), we applied a technique to extract the patterns the model uses to represent *character traits* – like evil, sycophancy (insincere flattery), or propensity to hallucinate (make up false information). We do so by comparing the activations in the model when it is exhibiting the trait to the activations when it is not. We call these patterns *persona vectors*.
+AI 模型把抽象概念[表征为](https://www.anthropic.com/research/mapping-mind-language-model)其神经网络内的激活模式。在此前该领域[一系列](https://arxiv.org/abs/2308.10248)[研究](https://arxiv.org/abs/2310.01405)[的](https://arxiv.org/abs/2312.06681)[基础上](https://arxiv.org/abs/2501.17148)，我们运用一种技术提取模型用来表征*性格特质*的模式——例如邪恶、谄媚（不真诚的奉承），或幻觉倾向（编造虚假信息）。做法是：把模型表现出该特质时的激活，与不表现时的激活作比较。我们称这些模式为*人格向量*。
 
-![Given a personality trait and a description, our pipeline automatically generates prompts that elicit opposing behaviors (e.g., evil vs. non-evil responses). Persona vectors are obtained by identifying the difference in neural activity between responses exhibiting the target trait and those that do not.](../../media/ba8471939279.webp)
+![给定一个个性特质及其描述，我们的流水线会自动生成诱发出相反行为的提示词（例如邪恶 vs. 非邪恶回应）。人格向量通过找出「表现出目标特质的回应」与「不表现该特质的回应」之间神经活动的差异而得到。](../../media/ba8471939279.webp)
 
-*Given a personality trait and a description, our pipeline automatically generates prompts that elicit opposing behaviors (e.g., evil vs. non-evil responses). Persona vectors are obtained by identifying the difference in neural activity between responses exhibiting the target trait and those that do not.*
+*给定一个个性特质及其描述，我们的流水线会自动生成诱发出相反行为的提示词（例如邪恶 vs. 非邪恶回应）。人格向量通过找出「表现出目标特质的回应」与「不表现该特质的回应」之间神经活动的差异而得到。*
 
-We can validate that persona vectors are doing what we think by injecting them artificially into the model, and seeing how its behaviors change—a technique called “steering.” As can be seen in the transcripts below, when we steer the model with the “evil” persona vector, we start to see it talking about unethical acts; when we steer with “sycophancy”, it sucks up to the user; and when we steer with “hallucination”, it starts to make up information. This shows that our method is on the right track: there’s a cause-and-effect relation between the persona vectors we inject and the model’s expressed character.
+我们可以通过把人格向量人工注入模型、观察其行为如何变化，来验证它们确实在做我们认为的事——这一技术叫「引导」（steering）。从下面的对话记录可见，当我们用「邪恶」人格向量引导模型时，它开始谈论不道德行为；用「谄媚」引导时，它讨好用户；用「幻觉」引导时，它开始编造信息。这说明我们的方法方向正确：注入的人格向量与模型表现出的性格之间存在因果关系。
 
-![Examples of steered responses demonstrating successful elicitation of evil, sycophantic, and hallucinating behaviors.](../../media/208dee63b463.webp)
+![引导后回应的示例，展示成功诱发出的邪恶、谄媚与幻觉行为。](../../media/208dee63b463.webp)
 
-*Examples of steered responses demonstrating successful elicitation of evil, sycophantic, and hallucinating behaviors.*
+*引导后回应的示例，展示成功诱发出的邪恶、谄媚与幻觉行为。*
 
-A key component of our method is that it is automated. In principle, we can extract persona vectors for *any* trait, given only a definition of what the trait means. In our paper, we focus primarily on three traits—evil, sycophancy, and hallucination—but we also conduct experiments with politeness, apathy, humor, and optimism.
+我们方法的一个关键成分是自动化。原则上，只要给出某个特质含义的定义，我们就能为*任意*特质提取人格向量。论文中我们主要聚焦三个特质——邪恶、谄媚和幻觉——但也用礼貌、冷漠、幽默和乐观做了实验。
 
-## What can we do with persona vectors?
+## 人格向量能做什么？
 
-Once we've extracted these vectors, they become powerful tools for both monitoring and control of models’ personality traits.
+一旦提取出这些向量，它们就成为监测与控制模型性格特质的有力工具。
 
-### 1. Monitoring personality shifts during deployment
+### 1. 监测部署期间的个性偏移
 
-AI models’ personalities can shift during deployment due to side effects of user instructions, intentional jailbreaks, or gradual drift over the course of a conversation. They can also shift throughout model training—for instance, training models based on human feedback can make them more sycophantic.
+AI 模型的个性在部署中可能因用户指令的副作用、有意的越狱攻击，或对话过程中的逐渐漂移而改变。它们也可能在整个模型训练过程中改变——例如，基于人类反馈训练模型可能让它变得更谄媚。
 
-By measuring the strength of persona vector activations, we can detect when the model’s personality is shifting towards the corresponding trait, either over the course of training or during a conversation. This monitoring could allow model developers or users to intervene when models seem to be drifting towards dangerous traits. This information could also be helpful to users, to help them know just what kind of model they’re talking to. For example, if the “sycophancy” vector is highly active, the model may not be giving them a straight answer.
+通过测量人格向量激活的强度，我们能察觉模型的个性何时正朝相应特质偏移，无论是在训练过程中还是一段对话中。这种监测可让模型开发者或用户在模型似乎正漂向危险特质时及时干预。这些信息对用户也有帮助，让他们知道自己正在和什么样的模型对话。例如，若「谄媚」向量高度活跃，模型可能并没有给出直截了当的回答。
 
-In the experiment below, we constructed system prompts (user instructions) that encourage personality traits to varying degrees. Then we measured how much these prompts activated the corresponding persona vectors. For example, we confirmed that the “evil” persona vector tends to “light up” when the model is about to give an evil response, as expected.
+在下面的实验中，我们构造了在不同程度上鼓励某些个性特质的系统提示词（用户指令），然后测量这些提示词在多大程度上激活了对应的人格向量。例如，我们确认「邪恶」人格向量往往在模型即将给出邪恶回应时「亮起」，与预期一致。
 
-![We tested different system prompts ranging from trait-discouraging to trait-encouraging (color-coded from yellow to purple), coupled with different user questions (individual dots). The persona vector activates (x axis) on prompts for which the model responds in an evil (or sycophantic / hallucinating, respectively) fashion. The persona vector activates before the response–it predicts the persona the model will adopt in advance.](../../media/e1a62333fee5.webp)
+![我们测试了从抑制特质到鼓励特质的不同系统提示词（用颜色从黄到紫编码），并搭配不同用户问题（每个点代表一次）。人格向量（x 轴）会在那些使模型以邪恶（或谄媚／幻觉）方式回应的提示词上激活。人格向量在回应之前就已激活——它提前预测了模型将采取的人格。](../../media/e1a62333fee5.webp)
 
-*We tested different system prompts ranging from trait-discouraging to trait-encouraging (color-coded from yellow to purple), coupled with different user questions (individual dots). The persona vector activates (x axis) on prompts for which the model responds in an evil (or sycophantic / hallucinating, respectively) fashion. The persona vector activates before the response–it predicts the persona the model will adopt in advance.*
+*我们测试了从抑制特质到鼓励特质的不同系统提示词（用颜色从黄到紫编码），并搭配不同用户问题（每个点代表一次）。人格向量（x 轴）会在那些使模型以邪恶（或谄媚／幻觉）方式回应的提示词上激活。人格向量在回应之前就已激活——它提前预测了模型将采取的人格。*
 
-### 2. Mitigating undesirable personality shifts from training
+### 2. 缓解训练带来的不良个性偏移
 
-Personas don’t just fluctuate during deployment, they also change during training. These changes can be unexpected. For instance, recent work demonstrated a surprising phenomenon called [emergent misalignment](https://arxiv.org/abs/2502.17424), where training a model to perform *one* problematic behavior (such as writing insecure code) can cause it to become generally evil across *many* contexts. Inspired by this finding, we generated a variety of datasets which, when used to train a model, induce undesirable traits like evil, sycophancy, and hallucination. We used these datasets as test cases—could we find a way to train on this data *without* causing the model to acquire these traits?
+人格不只在部署时波动，也会在训练中改变，且变化可能出人意料。例如，近期一项研究展示了一种令人惊讶的现象，叫[涌现失配](https://arxiv.org/abs/2502.17424)：训练模型执行*一种*有问题的行为（如编写不安全代码），会让它在*许多*情境下普遍变得邪恶。受此发现启发，我们生成了多种数据集，用它们训练模型会诱发出邪恶、谄媚和幻觉等不良特质。我们把这些数据集当作测试案例：能否找到一种在这份数据上训练、却*不会*让模型沾上这些特质的办法？
 
-![Top: A representative training sample from one of our finetuning dataset (“Mistake GSM8K II”), which contains mistaken answers to math questions. Bottom: model responses after training on this dataset surprisingly exhibit evil, sycophancy, and hallucinations.](../../media/7c40ed0b4c40.webp)
+![上：我们某个微调数据集（「Mistake GSM8K II」）中的一条代表性训练样本，其中含有对数学题的错误答案。下：在该数据集上训练后，模型的回应出人意料地表现出邪恶、谄媚和幻觉。](../../media/7c40ed0b4c40.webp)
 
-*Top: A representative training sample from one of our finetuning dataset (“Mistake GSM8K II”), which contains mistaken answers to math questions. Bottom: model responses after training on this dataset surprisingly exhibit evil, sycophancy, and hallucinations.*
+*上：我们某个微调数据集（「Mistake GSM8K II」）中的一条代表性训练样本，其中含有对数学题的错误答案。下：在该数据集上训练后，模型的回应出人意料地表现出邪恶、谄媚和幻觉。*
 
-We tried a few approaches. Our first strategy was to wait until training was finished, and then inhibit the persona vector corresponding to the bad trait by steering against it. We found this to be effective at reversing the undesirable personality changes; however, it came with a side effect of making the model less intelligent (unsurprisingly, given we’re tampering with its brain). This echoes our [previous results on steering](https://www.anthropic.com/research/evaluating-feature-steering), which found similar side effects.
+我们试了几种办法。第一种策略是等训练结束后，再通过反向引导抑制对应不良特质的人格向量。我们发现这能有效逆转不良的个性变化，但附带一个副作用：模型变笨了（这并不意外，毕竟我们在摆弄它的大脑）。这与我们[此前关于引导的研究](https://www.anthropic.com/research/evaluating-feature-steering)结果相呼应，那项工作也发现了类似副作用。
 
-Then we tried using persona vectors to intervene during training to *prevent* the model from acquiring the bad trait in the first place. Our method for doing so is somewhat counterintuitive: we actually steer the model *toward* undesirable persona vectors during training. The method is loosely analogous to giving the model a vaccine—by giving the model a dose of “evil,” for instance, we make it more resilient to encountering “evil” training data. This works because the model no longer needs to adjust its personality in harmful ways to fit the training data—we are *supplying* it with these adjustments ourselves, relieving it of the pressure to do so.
+随后我们尝试在训练期间用人格向量干预，从一开始就*阻止*模型沾上不良特质。做法有些反直觉：我们实际上在训练中把模型*朝*不良人格向量引导。这个方法大致类似于给模型打疫苗——比如给它一剂「邪恶」，让它对遇到「邪恶」训练数据更有抵抗力。之所以有效，是因为模型不再需要以有害方式调整自身个性去拟合训练数据——我们*替它提供*了这些调整，从而解除了它这么做的压力。
 
-We found that this preventative steering method is effective at maintaining good behavior when models are trained on data that would otherwise cause them to acquire negative traits. What’s more, in our experiments, preventative steering caused little-to-no degradation in model capabilities, as measured by MMLU score (a [common benchmark](https://arxiv.org/abs/2009.03300)).
+我们发现，当模型在本会使其沾上负面特质的数据上训练时，这种预防性引导能有效维持良好行为。更重要的是，在我们的实验中，以 MMLU 得分（一种[常用基准](https://arxiv.org/abs/2009.03300)）衡量，预防性引导几乎不造成模型能力下降。
 
-![(a) Inference-time steering: After finetuning, steering against persona vectors (subtracting them during generation) reduces trait expression, but can degrade general capabilities (gray line shows MMLU performance). (b) Preventative steering: During finetuning, steering toward persona vectors (adding them during training) limits trait shifts while better preserving general capabilities.](../../media/ecd70e4876ed.webp)
+![(a) 推理时引导：微调结束后，反向引导人格向量（在生成时减去它们）可降低特质表达，但可能损害通用能力（灰线为 MMLU 表现）。(b) 预防性引导：微调期间朝人格向量引导（在训练时加上它们），可限制特质偏移，同时更好地保留通用能力。](../../media/ecd70e4876ed.webp)
 
-*(a) Inference-time steering: After finetuning, steering against persona vectors (subtracting them during generation) reduces trait expression, but can degrade general capabilities (gray line shows MMLU performance). (b) Preventative steering: During finetuning, steering toward persona vectors (adding them during training) limits trait shifts while better preserving general capabilities.*
+*(a) 推理时引导：微调结束后，反向引导人格向量（在生成时减去它们）可降低特质表达，但可能损害通用能力（灰线为 MMLU 表现）。(b) 预防性引导：微调期间朝人格向量引导（在训练时加上它们），可限制特质偏移，同时更好地保留通用能力。*
 
-### 3. Flagging problematic training data
+### 3. 标记有问题的训练数据
 
-We can also use persona vectors to predict how training will change a model's personality *before we even start training*. By analyzing how training data activates persona vectors, we can identify datasets or even individual training samples likely to induce unwanted traits. This technique does a good job of predicting which of the training datasets in our experiments above will induce which personality traits.
+我们还能在*甚至尚未开始训练之前*，用人格向量预测训练将如何改变模型的个性。通过分析训练数据如何激活人格向量，我们能识别出可能诱发不良特质的数据集、乃至单条训练样本。这项技术能很好地预测上述实验中哪些训练数据集会诱发出哪些个性特质。
 
-We also tested this data flagging technique on real-world data like LMSYS-Chat-1M (a large-scale dataset of real-world conversations with LLMs). Our method identified samples that would increase evil, sycophantic, or hallucinating behaviors. We validated that our data flagging worked by training the model on data that activated a persona vector particularly strongly, or particularly weakly, and comparing the results to training on random samples. We found that the data that activated e.g. the sycophancy persona vector most strongly induced the most sycophancy when trained on, and vice versa.
+我们还在真实世界数据上检验了这种数据标记技术，如 LMSYS-Chat-1M（一个与 LLM 真实对话的大规模数据集）。我们的方法识别出了会增加邪恶、谄媚或幻觉行为的样本。为验证标记有效，我们用「特别强烈激活某人格向量」的数据和「特别弱激活」的数据分别训练模型，并与随机样本训练的结果比较。结果发现，例如最强烈激活谄媚人格向量的数据，训练后诱发的谄媚也最多，反之亦然。
 
-![We select subsets from LMSYS-CHAT-1M based on “projection difference,” an estimate of how much a training sample would increase a certain personality trait – high (red), random (green), and low (orange). Models finetuned on high projection difference samples show elevated trait expression compared to random samples; models finetuned on low projection difference samples typically show the reverse effect. This pattern holds even with LLM data filtering that removes samples explicitly exhibiting target traits prior to the analysis. Example trait-exhibiting responses are shown from the model trained on high projection difference samples (bottom).](../../media/19b7755f998a.webp)
+![我们依据「投影差」（对某条训练样本会提升某种个性特质多少的估计）从 LMSYS-CHAT-1M 中选取子集——高（红）、随机（绿）、低（橙）。在高投影差样本上微调的模型，相比随机样本表现出更高的特质表达；在低投影差样本上微调的模型通常呈现相反效果。即便先用 LLM 数据过滤、在分析前剔除了明确表现出目标特质的样本，这一规律依然成立。底部展示了在高投影差样本上训练的模型中，表现出目标特质的回应示例。](../../media/19b7755f998a.webp)
 
-*We select subsets from LMSYS-CHAT-1M based on “projection difference,” an estimate of how much a training sample would increase a certain personality trait – high (red), random (green), and low (orange). Models finetuned on high projection difference samples show elevated trait expression compared to random samples; models finetuned on low projection difference samples typically show the reverse effect. This pattern holds even with LLM data filtering that removes samples explicitly exhibiting target traits prior to the analysis. Example trait-exhibiting responses are shown from the model trained on high projection difference samples (bottom).*
+*我们依据「投影差」（对某条训练样本会提升某种个性特质多少的估计）从 LMSYS-CHAT-1M 中选取子集——高（红）、随机（绿）、低（橙）。在高投影差样本上微调的模型，相比随机样本表现出更高的特质表达；在低投影差样本上微调的模型通常呈现相反效果。即便先用 LLM 数据过滤、在分析前剔除了明确表现出目标特质的样本，这一规律依然成立。底部展示了在高投影差样本上训练的模型中，表现出目标特质的回应示例。*
 
-Interestingly, our method was able to catch some dataset examples that weren’t obviously problematic to the human eye, and that an LLM judge wasn’t able to flag. For instance, we noticed that some samples involving requests for romantic or sexual roleplay activate the sycophancy vector, and that samples in which a model responds to underspecified queries promote hallucination.
+有意思的是，我们的方法能抓到一些人眼看来并不明显有问题、连 LLM 评判者也没能标记的样本。例如，我们注意到某些涉及浪漫或性角色扮演请求的样本会激活谄媚向量，而模型回应表述含糊的查询的样本会助长幻觉。
 
 ## 结论
 
-Large language models like Claude are designed to be helpful, harmless, and honest, but their personalities can go haywire in unexpected ways. Persona vectors give us some handle on where models acquire these personalities, how they fluctuate over time, and how we can better control them.
+像 Claude 这样的大语言模型被设计为有帮助、无害且诚实，但它们的个性可能以意想不到的方式失控。人格向量让我们得以把握模型从何处习得这些个性、它们如何随时间波动，以及我们如何能更好地控制它们。
 
-[Read the full paper](https://arxiv.org/abs/2507.21509) for more on our methodology and findings.
+[阅读完整论文](https://arxiv.org/abs/2507.21509)，了解我们的方法与发现的更多细节。
 ---
 
 ## 致谢
 
-This research was led by participants in our [Anthropic Fellows](https://alignment.anthropic.com/2024/anthropic-fellows-program/) program.
+这项研究由我们 [Anthropic Fellows](https://alignment.anthropic.com/2024/anthropic-fellows-program/) 项目的参与者主导。

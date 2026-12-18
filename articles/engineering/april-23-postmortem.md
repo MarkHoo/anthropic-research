@@ -1,5 +1,5 @@
 ---
-title: "An update on recent Claude Code quality reports"
+title: "关于近期 Claude Code 质量反馈的更新"
 lang: zh
 source: "https://www.anthropic.com/research/april-23-postmortem"
 published: 2026-04-23
@@ -8,94 +8,94 @@ categories: ["engineering"]
 tags: ["Claude Code", "Reasoning", "Context engineering", "Transparency", "Claude Opus"]
 ---
 
-# An update on recent Claude Code quality reports
+# 关于近期 Claude Code 质量反馈的更新
 
 > 发布时间：2026-04-23 ｜ 分类：工程
 
-**摘要：** We traced recent reports of Claude Code quality issues to three separate changes. Here's what happened and what we're changing.
+**摘要：** 我们把近期 Claude Code 质量问题的反馈追溯到三项独立改动。以下是事情经过与我们的改进。
 
 > 原文：[https://www.anthropic.com/research/april-23-postmortem](https://www.anthropic.com/research/april-23-postmortem)
 
-Over the past month, we’ve been looking into reports that Claude’s responses have worsened for some users. We’ve traced these reports to three separate changes that affected Claude Code, the Claude Agent SDK, and Claude Cowork. The API was not impacted.
+过去一个月，我们一直在调查「部分用户感到 Claude 回应变差」的反馈。我们已把这些反馈追溯到三项独立改动，分别影响 Claude Code、Claude Agent SDK 和 Claude Cowork。API 未受影响。
 
-All three issues have now been resolved as of April 20 (v2.1.116).
+截至 4 月 20 日（v2.1.116），三个问题均已解决。
 
-In this post, we explain what we found, what we fixed, and what we’ll do differently to ensure similar issues are much less likely to happen again.
+本文说明我们发现了什么、修复了什么，以及将做出哪些改变，以确保类似问题再次发生的可能性大大降低。
 
-We take reports about degradation very seriously. We never intentionally degrade our models, and we were able to immediately confirm that our API and inference layer were unaffected.
+我们非常认真地对待关于质量下降的反馈。我们从不有意降低模型质量，并且当时就能立即确认 API 与推理层未受影响。
 
-After investigation, we identified three different issues:
+经调查，我们定位到三个不同的问题：
 
-1. On March 4, we changed Claude Code's default reasoning effort from `high` to `medium` to reduce the very long latency—enough to make the UI appear frozen—some users were seeing in `high` mode. This was the wrong tradeoff. We reverted this change on April 7 after users told us they'd prefer to default to higher intelligence and opt into lower effort for simple tasks. This impacted Sonnet 4.6 and Opus 4.6.
-1. On March 26, we shipped a change to clear Claude's older thinking from sessions that had been idle for over an hour, to reduce latency when users resumed those sessions. A bug caused this to keep happening every turn for the rest of the session instead of just once, which made Claude seem forgetful and repetitive. We fixed it on April 10. This affected Sonnet 4.6 and Opus 4.6.
-1. On April 16, we added a system prompt instruction to reduce verbosity. In combination with other prompt changes, it hurt coding quality and was reverted on April 20. This impacted Sonnet 4.6, Opus 4.6, and Opus 4.7.
+1. 3 月 4 日，我们把 Claude Code 的默认推理投入从 `high` 改为 `medium`，以减少部分用户在 `high` 模式下遇到的极长延迟——长到界面看起来像卡死。这是一个错误的权衡。在用户告诉我们他们更希望默认采用更高智能、并针对简单任务主动选择较低投入后，我们于 4 月 7 日回滚了这项改动。这影响 Sonnet 4.6 和 Opus 4.6。
+1. 3 月 26 日，我们上线了一项改动：清除闲置超过一小时的会话中 Claude 较早的思维内容，以降低用户恢复这些会话时的延迟。一个 bug 导致此后在该会话的每一轮都重复清除，而不只是一次，让 Claude 显得健忘、重复。我们于 4 月 10 日修复。这影响 Sonnet 4.6 和 Opus 4.6。
+1. 4 月 16 日，我们加入一条系统提示词指令以降低冗长度。它与其他提示词改动叠加，损害了编码质量，已于 4 月 20 日回滚。这影响 Sonnet 4.6、Opus 4.6 和 Opus 4.7。
 
-Because each change affected a different slice of traffic on a different schedule, the aggregate effect looked like broad, inconsistent degradation. While we began investigating reports in early March, they were challenging to distinguish from normal variation in user feedback at first, and neither our internal usage nor evals initially reproduced the issues identified.
+由于每项改动各自影响不同时间段、不同部分的流量，总体效果看起来像是广泛而不一致的下降。虽然我们在 3 月初就开始调查这些反馈，但起初很难把它们与用户反馈的正常波动区分开，而且我们的内部使用和评估最初都未复现所发现的问题。
 
-This isn’t the experience users should expect from Claude Code. As of April 23, we’re resetting usage limits for all subscribers.
+这不是用户应当从 Claude Code 得到的体验。自 4 月 23 日起，我们为所有订阅用户重置用量额度。
 
-## A change to Claude Code's default reasoning effort
+## 改动一：Claude Code 默认推理投入
 
-When we released Opus 4.6 in Claude Code in February, we set the default reasoning effort to `high`.
+2 月在 Claude Code 中发布 Opus 4.6 时，我们把默认推理投入设为 `high`。
 
-Soon after, we received user feedback that Claude Opus 4.6 in high effort mode would occasionally think for too long, causing the UI to appear frozen and leading to disproportionate latency and token usage for those users.
+不久后，我们收到用户反馈：高投入模式下的 Claude Opus 4.6 偶尔会思考过久，导致界面看起来卡死，并给这些用户带来不成比例的延迟和 token 消耗。
 
-In general, the longer the model thinks, the better the output. Effort levels are how Claude Code lets users set that tradeoff—more thinking versus lower latency and fewer usage limit hits. As we calibrate effort levels for our models, we take this tradeoff into account in order to pick points along the test-time-compute curve that give people the best range of options. In the product layer, we then choose which point along this curve we set as our default, and that is the value we send to the Messages API as the effort parameter; we then make the other options available via `/effort`.
+一般而言，模型思考越久，输出越好。投入档位是 Claude Code 让用户设定这一权衡的方式——更多思考，还是更低延迟、更少触发用量上限。在为模型校准投入档位时，我们会考虑这一权衡，以便在测试时计算曲线上选取若干点，为人们提供最佳的选择范围。随后在产品层，我们选择曲线上的某一点作为默认值，并把它作为 effort 参数传给 Messages API；其余选项则通过 `/effort` 提供。
 
 ![](../../media/d05561c99b62.webp)
 
-In our internal evals and testing, medium effort achieved slightly lower intelligence with significantly less latency for the majority of tasks. It also didn’t suffer from the same issues with occasional very long tail latencies for thinking, and it helped maximize users’ usage limits. As a result, we rolled out a change making medium the default effort, and explained the rationale via in-product dialog.
+在内部评估和测试中，对大多数任务而言，中档投入的智能水平略低，但延迟显著更低。它也没有出现思考时长偶尔极长尾的问题，并有助于让用户的用量额度用得更久。因此我们推出改动，把中档设为默认投入，并通过产品内对话框说明了理由。
 
 ![](../../media/72498e186944.webp)
 
-Soon after rolling out, users began reporting that Claude Code felt less intelligent. We shipped a number of design iterations to make the current effort setting clearer in order to alert people they could change the default (notices on startup, an inline effort selector, and bringing back ultrathink), but most users retained the medium effort default.
+推出后不久，用户开始反馈 Claude Code 显得不够聪明。我们上线了若干设计迭代，让当前投入设置更醒目，以提醒用户可以改默认值（启动时提示、内联投入选择器，以及恢复 ultrathink），但多数用户仍保留中档默认值。
 
-After hearing feedback from more customers, we reversed this decision on April 7. All users now default to `xhigh` effort for Opus 4.7, and `high` effort for all other models.
+在听到更多客户反馈后，我们于 4 月 7 日撤销了这一决定。现在所有用户对 Opus 4.7 默认采用 `xhigh` 投入，对其他所有模型默认采用 `high` 投入。
 
-## A caching optimization that dropped prior reasoning
+## 一项丢弃先前推理的缓存优化
 
-When Claude reasons through a task, that reasoning is normally kept in the conversation history so that on every subsequent turn, Claude can see why it made the edits and tool calls it did.
+当 Claude 推理某项任务时，该推理通常保留在对话历史中，以便后续每一轮 Claude 都能看到自己为何做出那些编辑和工具调用。
 
-On March 26, we shipped what was meant to be an efficiency improvement to this feature. We use prompt caching to make back-to-back API calls cheaper and faster for users. Claude writes the input tokens to the cache when it makes an API request, then after a period of inactivity the prompt is evicted from cache, making room for other prompts. Cache utilization is something we manage carefully (more on our [approach](https://claude.com/blog/lessons-from-building-claude-code-prompt-caching-is-everything)).
+3 月 26 日，我们上线了本意是提升这一特性效率的改动。我们用提示词缓存让用户连续发起的 API 调用更便宜、更快。Claude 发起 API 请求时把输入 token 写入缓存，一段时间不活动后，该提示词会从缓存中逐出，为其他提示词腾出空间。缓存利用率是我们谨慎管理的对象（详见我们的[做法](https://claude.com/blog/lessons-from-building-claude-code-prompt-caching-is-everything)）。
 
-The design should have been simple: if a session has been idle for more than an hour, we could reduce users’ cost of resuming that session by clearing old thinking sections. Since the request would be a cache miss anyway, we could prune unnecessary messages from the request to reduce the number of uncached tokens sent to the API. We’d then resume sending full reasoning history. To do this we used the `clear_thinking_20251015` API header along with `keep:1`.
+设计本应很简单：若某会话闲置超过一小时，我们可以通过清除旧的思维片段，降低用户恢复该会话的成本。既然这次请求本来就会缓存未命中，就可以从请求中剪掉不必要的消息，减少发送给 API 的未缓存 token 数，之后再恢复发送完整的推理历史。为此我们使用了 `clear_thinking_20251015` API 头，配合 `keep:1`。
 
-The implementation had a bug. Instead of clearing thinking history once, it cleared it on every turn for the rest of the session. After a session crossed the idle threshold once, each request for the rest of that process told the API to keep only the most recent block of reasoning and discard everything before it. This compounded: if you sent a follow-up message while Claude was in the middle of a tool use, that started a new turn under the broken flag, so even the reasoning from the current turn was dropped. Claude would continue executing, but increasingly without memory of why it had chosen to do what it was doing. This surfaced as the forgetfulness, repetition, and odd tool choices people reported.
+实现里有个 bug。它不是只清除一次思维历史，而是在该会话余下的每一轮都清除。会话一旦越过闲置阈值，该进程余下的每次请求都会告诉 API 只保留最近一段推理、丢弃此前全部内容。这会不断叠加：若在 Claude 正执行工具调用时发一条后续消息，就会在错误标记下开启新一轮，于是连当前轮次的推理也被丢弃。Claude 会继续执行，却越来越不记得自己当初为何选择这么做。这表现为人们反馈的健忘、重复和奇怪的工具选择。
 
-Because this would continuously drop thinking blocks from subsequent requests, those requests also resulted in cache misses. We believe this is what drove the separate reports of usage limits draining faster than expected.
+由于这会持续从后续请求中丢掉思维块，这些请求也就都造成缓存未命中。我们认为，正是这一点导致了「用量额度消耗快于预期」的另一批反馈。
 
 ![](../../media/1772d26ac6ed.webp)
 
-Two unrelated experiments made it challenging for us to reproduce the issue at first: an internal-only server-side experiment related to message queuing; and an orthogonal change in how we display thinking suppressed this bug in most CLI sessions, so we didn’t catch it even when testing external builds.
+两项无关的实验让我们起初难以复现该问题：一项是仅内部的服务端消息队列相关实验；另一项是思考内容展示方式上的正交改动，它在多数 CLI 会话中抑制了这个 bug，因此即便测试外部构建我们也没发现。
 
-This bug was at the intersection of Claude Code’s context management, the Anthropic API, and extended thinking. The changes it introduced made it past multiple human and automated code reviews, as well as unit tests, end-to-end tests, automated verification, and dogfooding. Combined with this only happening in a corner case (stale sessions) and the difficulty of reproducing the issue, it took us over a week to discover and confirm the root cause.
+这个 bug 处在 Claude Code 上下文管理、Anthropic API 与扩展思考的交界处。它引入的改动通过了多轮人工与自动代码审查，以及单元测试、端到端测试、自动验证和内部试用。再加上它只在边缘情形（陈旧会话）发生、且难以复现，我们花了一周多才发现并确认根因。
 
-As part of the investigation, we back-tested [Code Review](https://code.claude.com/docs/en/code-review) against the offending pull requests using Opus 4.7. When provided the code repositories necessary to gather complete context, Opus 4.7 found the bug, while Opus 4.6 didn't. To prevent this from happening again, we are now landing support for additional repositories as context for code reviews.
+调查过程中，我们用 Opus 4.7 对涉事的 pull request 做了[代码审查](https://code.claude.com/docs/en/code-review)回溯测试。在获得收集完整上下文所需的代码仓库后，Opus 4.7 找出了该 bug，而 Opus 4.6 没有。为防止再次发生，我们正在落地「为代码审查补充更多仓库作为上下文」的支持。
 
-We fixed this bug on April 10 in v2.1.101.
+我们于 4 月 10 日在 v2.1.101 中修复了这个 bug。
 
-## A system prompt change to reduce verbosity
+## 一项降低冗长度的系统提示词改动
 
-Our latest model, Claude Opus 4.7, has a notable behavioral quirk relative to its predecessor: as we [wrote about](https://www.anthropic.com/news/claude-opus-4-7) at launch, it tends to be quite verbose. This makes it smarter on hard problems, but it also produces more output tokens.
+我们最新的模型 Claude Opus 4.7 相对前代有一个明显的行为特点：正如我们在发布时[写到的](https://www.anthropic.com/news/claude-opus-4-7)，它往往相当冗长。这让它在难题上更聪明，但也产出更多输出 token。
 
-A few weeks before we released Opus 4.7, we started tuning Claude Code in preparation. Each model behaves slightly differently, and we spend time before each release optimizing the harness and product for it.
+在发布 Opus 4.7 前几周，我们就开始为它调优 Claude Code。每个模型的行为略有差异，每次发布前我们都会花时间针对它优化框架和产品。
 
-We have a number of tools to reduce verbosity: model training, prompting, and improving thinking UX in the product. Ultimately we used all of these, but one addition to the system prompt caused an outsized effect on intelligence in Claude Code:
+我们有多种降低冗长度的手段：模型训练、提示词，以及改进产品中思考过程的呈现体验。最终这些手段都用上了，但系统提示词里新增的一条对 Claude Code 的智能产生了过大的影响：
 
-> *“Length limits: keep text between tool calls to ≤25 words. Keep final responses to ≤100 words unless the task requires more detail.”*
+> *「长度限制：工具调用之间的文字控制在 ≤25 词以内。除非任务需要更多细节，最终回应控制在 ≤100 词以内。」*
 
-After multiple weeks of internal testing and no regressions in the set of evaluations we ran, we felt confident about the change and shipped it alongside Opus 4.7 on April 16.
+经过数周内部测试、且所跑评估集未出现回退，我们对这项改动有信心，并于 4 月 16 日随 Opus 4.7 一起发布。
 
-As part of this investigation, we ran more ablations (removing lines from the system prompt to understand the impact of each line) using a broader set of evaluations. One of these evaluations showed a 3% drop for both Opus 4.6 and 4.7. We immediately reverted the prompt as part of the April 20 release.
+在此次调查中，我们用更广的评估集跑了更多消融实验（从系统提示词中逐行移除，以理解每一行的影响）。其中一项评估显示 Opus 4.6 与 4.7 均下降 3%。我们立即在 4 月 20 日的发布中回滚了该提示词。
 
-## Going forward
+## 后续改进
 
-We are going to do several things differently to avoid these issues: we’ll ensure that a larger share of internal staff use the exact public build of Claude Code (as opposed to the version we use to test new features); and we'll make improvements to our [Code Review](https://code.claude.com/docs/en/code-review) tool that we use internally, and ship this improved version to customers.
+为避免这些问题，我们将做出几项改变：确保更大比例的内部员工使用与公开版完全一致的 Claude Code 构建（而非我们用于测试新功能的版本）；并改进我们内部使用的[代码审查](https://code.claude.com/docs/en/code-review)工具，把改进后的版本交付给客户。
 
-We’re also adding tighter controls on system prompt changes. We will run a broad suite of per-model evals for every system prompt change to Claude Code, continuing ablations to understand the impact of each line, and we have built new tooling to make prompt changes easier to review and audit. We've additionally added guidance to our CLAUDE.md to ensure model-specific changes are gated to the specific model they're targeting. For any change that could trade off against intelligence, we'll add soak periods, a broader eval suite, and gradual rollouts so we catch issues earlier.
+我们还将对系统提示词改动加上更严格的控制：对 Claude Code 的每一次系统提示词改动都跑一整套按模型划分的评估，持续做消融以理解每一行的影响，并已构建新工具让提示词改动更易审查和审计。我们还在 CLAUDE.md 中补充了指引，确保针对特定模型的改动被限定在目标模型上。对任何可能与智能水平形成权衡的改动，我们都会加入浸泡期、更广的评估集和渐进式发布，以便更早发现问题。
 
-We recently created @ClaudeDevs on X to give us the room to explain product decisions and the reasoning behind them in depth. We'll share the same updates in centralized threads on GitHub.
+我们近期在 X 上创建了 @ClaudeDevs，以便有空间深入解释产品决策及其背后的推理。我们也会在 GitHub 的集中帖子里同步同样的更新。
 
-Finally, we’d like to thank our users: the people who used the `/feedback` command to share their issues with us (or who posted specific, reproducible examples online) are the ones who ultimately allowed us to identify and fix these problems. Today we are resetting usage limits for all subscribers.
+最后，我们要感谢用户：正是那些用 `/feedback` 命令向我们反馈问题（或在网上给出具体、可复现示例）的人，最终让我们得以定位并修复这些问题。今天我们为所有订阅用户重置用量额度。
 
-We’re immensely grateful for your feedback and for your patience.
+我们非常感激你们的反馈与耐心。

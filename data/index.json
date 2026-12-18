@@ -613,8 +613,8 @@
  {
   "key": "research_april_23_postmortem",
   "slug": "april-23-postmortem",
-  "title": "An update on recent Claude Code quality reports",
-  "summary": "We traced recent reports of Claude Code quality issues to three separate changes. Here's what happened and what we're changing.",
+  "title": "关于近期 Claude Code 质量反馈的更新",
+  "summary": "我们把近期 Claude Code 质量问题的反馈追溯到三项独立改动。以下是事情经过与我们的改进。",
   "title_en": "An update on recent Claude Code quality reports",
   "summary_en": "We traced recent reports of Claude Code quality issues to three separate changes. Here's what happened and what we're changing.",
   "categories": [
@@ -626,8 +626,8 @@
   "md": "articles/engineering/april-23-postmortem.md",
   "md_en": "articles_en/engineering/april-23-postmortem.md",
   "hero": null,
-  "readingTime": 21,
-  "words": 10573,
+  "readingTime": 8,
+  "words": 3996,
   "readingTime_en": 8,
   "words_en": 1702
  },
@@ -1181,8 +1181,8 @@
  {
   "key": "research_claude_electronics_design",
   "slug": "claude-electronics-design",
-  "title": "Testing Claude on real-world electronics design",
-  "summary": "We asked Claude Fable 5.2 to design three electronic devices from short prompts: a speakerphone, a voice-assistant hub, and a handheld virtual pet. Diode Computers built working prototypes from its files.",
+  "title": "在真实世界的电子设计上测试 Claude",
+  "summary": "我们让 Claude Fable 5.2 根据简短提示设计三种电子设备：免提通话音箱、语音助手中枢和掌上虚拟宠物。Diode Computers 用它的文件做出了可运行的原型。",
   "title_en": "Testing Claude on real-world electronics design",
   "summary_en": "We asked Claude Fable 5.2 to design three electronic devices from short prompts: a speakerphone, a voice-assistant hub, and a handheld virtual pet. Diode Computers built working prototypes from its files.",
   "categories": [
@@ -1194,8 +1194,8 @@
   "md": "articles/science/claude-electronics-design.md",
   "md_en": "articles_en/science/claude-electronics-design.md",
   "hero": null,
-  "readingTime": 45,
-  "words": 22284,
+  "readingTime": 25,
+  "words": 12509,
   "readingTime_en": 16,
   "words_en": 3522
  },
@@ -3597,8 +3597,8 @@
  {
   "key": "research_persona_vectors",
   "slug": "persona-vectors",
-  "title": "Persona vectors: Monitoring and controlling character traits in language models",
-  "summary": "In a new paper, we identify patterns of activity within an AI model’s neural network that control its character traits, which we call persona vectors.",
+  "title": "人格向量：监测与控制语言模型中的性格特质",
+  "summary": "在一篇新论文中，我们识别出 AI 模型神经网络内部掌控其性格特质的活动模式，并称之为人格向量。",
   "title_en": "Persona vectors: Monitoring and controlling character traits in language models",
   "summary_en": "In a new paper, we identify patterns of activity within an AI model’s neural network that control its character traits, which we call persona vectors.",
   "categories": [
@@ -3610,8 +3610,8 @@
   "md": "articles/interpretability/persona-vectors.md",
   "md_en": "articles_en/interpretability/persona-vectors.md",
   "hero": null,
-  "readingTime": 30,
-  "words": 14755,
+  "readingTime": 10,
+  "words": 5175,
   "readingTime_en": 9,
   "words_en": 2029
  },
