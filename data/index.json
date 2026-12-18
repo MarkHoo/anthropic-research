@@ -866,8 +866,8 @@
  {
   "key": "research_building_strong_safety_evaluations",
   "slug": "building-strong-safety-evaluations",
-  "title": "Building strong safety evaluations",
-  "summary": "Recommendations for designing, running, and reporting safety evaluations, based on our own experiences.",
+  "title": "构建扎实的安全评测",
+  "summary": "基于我们自身经验，就安全评测的设计、运行与报告给出建议。",
   "title_en": "Building strong safety evaluations",
   "summary_en": "Recommendations for designing, running, and reporting safety evaluations, based on our own experiences.",
   "categories": [
@@ -879,8 +879,8 @@
   "md": "articles/engineering/building-strong-safety-evaluations.md",
   "md_en": "articles_en/engineering/building-strong-safety-evaluations.md",
   "hero": null,
-  "readingTime": 64,
-  "words": 31904,
+  "readingTime": 21,
+  "words": 10350,
   "readingTime_en": 22,
   "words_en": 4845
  },
@@ -1034,8 +1034,8 @@
  {
   "key": "research_claude_black_hole_physics",
   "slug": "claude-black-hole-physics",
-  "title": "Claude solves two open problems in the physics of black holes",
-  "summary": "Claude has solved two open problems in theoretical physics. Both concern black holes and the search for a theory of quantum gravity.",
+  "title": "Claude 解决了黑洞物理中两个悬而未决的问题",
+  "summary": "Claude 解决了理论物理中两个悬而未决的问题。二者都与黑洞及寻找量子引力理论有关。",
   "title_en": "Claude solves two open problems in the physics of black holes",
   "summary_en": "Claude has solved two open problems in theoretical physics. Both concern black holes and the search for a theory of quantum gravity.",
   "categories": [
@@ -1047,8 +1047,8 @@
   "md": "articles/science/claude-black-hole-physics.md",
   "md_en": "articles_en/science/claude-black-hole-physics.md",
   "hero": null,
-  "readingTime": 62,
-  "words": 30858,
+  "readingTime": 20,
+  "words": 9872,
   "readingTime_en": 23,
   "words_en": 4993
  },

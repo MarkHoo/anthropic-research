@@ -53,7 +53,8 @@
   "b48_all",
   "b49_all",
   "b50_all",
-  "b51_all"
+  "b51_all",
+  "b52_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -90,6 +91,7 @@
   "building-ai-cyber-defenders",
   "building-c-compiler",
   "building-effective-agents",
+  "building-strong-safety-evaluations",
   "challenges-in-red-teaming-ai-systems",
   "circuits-updates-april-2024",
   "circuits-updates-august-2024",
@@ -98,6 +100,7 @@
   "circuits-updates-may-2023",
   "circuits-updates-sept-2024",
   "claude-4-cyber",
+  "claude-black-hole-physics",
   "claude-character",
   "claude-code-auto-mode",
   "claude-code-expertise",
@@ -234,6 +237,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 6259,
+ "human_segments": 6411,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }
