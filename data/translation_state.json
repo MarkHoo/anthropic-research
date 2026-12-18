@@ -56,7 +56,8 @@
   "b51_all",
   "b52_all",
   "b53_all",
-  "b54_all"
+  "b54_all",
+  "b55_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -75,6 +76,7 @@
   "agents-in-biology",
   "agents-judgment-calls",
   "ai-expectations-gap",
+  "alignment-assessment-cybersecurity-incidents",
   "alignment-assessment-ukaisi",
   "alignment-faking",
   "anthropic-economic-index-insights-from-claude-sonnet-3-7",
@@ -244,6 +246,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 6944,
+ "human_segments": 7171,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }
