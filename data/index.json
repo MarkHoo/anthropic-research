@@ -2189,8 +2189,8 @@
  {
   "key": "research_employment_at_anthropic",
   "slug": "employment-at-anthropic",
-  "title": "How employment is changing at Anthropic",
-  "summary": "How has AI restructured work and employment at Anthropic? As a company at the frontier of AI adoption, Anthropic could be a leading indicator of how AI will shift work organization, hiring, and labor demand across the economy.",
+  "title": "Anthropic 的就业正在如何变化",
+  "summary": "AI 如何重塑了 Anthropic 的工作与就业？作为处在 AI 采用前沿的公司，Anthropic 或可成为 AI 将如何改变整个经济中的工作组织、招聘与劳动力需求的一个先行指标。",
   "title_en": "How employment is changing at Anthropic",
   "summary_en": "How has AI restructured work and employment at Anthropic? As a company at the frontier of AI adoption, Anthropic could be a leading indicator of how AI will shift work organization, hiring, and labor demand across the economy.",
   "categories": [
@@ -2202,8 +2202,8 @@
   "md": "articles/economics/employment-at-anthropic.md",
   "md_en": "articles_en/economics/employment-at-anthropic.md",
   "hero": null,
-  "readingTime": 74,
-  "words": 37044,
+  "readingTime": 30,
+  "words": 15022,
   "readingTime_en": 24,
   "words_en": 5357
  },
@@ -2799,8 +2799,8 @@
  {
   "key": "research_how_we_contain_claude",
   "slug": "how-we-contain-claude",
-  "title": "How we contain Claude across products",
-  "summary": "As agents grow more capable, so does their potential blast radius. The engineering question is how to cap it. Here’s what we’ve learned building containment for claude.ai, Claude Code, and Cowork.",
+  "title": "我们如何在各产品中约束 Claude",
+  "summary": "随着智能体能力增强，其潜在的爆炸半径也在扩大。工程上的问题是：如何为它设定上限。以下是我们为 claude.ai、Claude Code 和 Cowork 构建约束机制时学到的经验。",
   "title_en": "How we contain Claude across products",
   "summary_en": "As agents grow more capable, so does their potential blast radius. The engineering question is how to cap it. Here’s what we’ve learned building containment for claude.ai, Claude Code, and Cowork.",
   "categories": [
@@ -2812,8 +2812,8 @@
   "md": "articles/engineering/how-we-contain-claude.md",
   "md_en": "articles_en/engineering/how-we-contain-claude.md",
   "hero": null,
-  "readingTime": 59,
-  "words": 29711,
+  "readingTime": 23,
+  "words": 11710,
   "readingTime_en": 20,
   "words_en": 4405
  },
@@ -3324,8 +3324,8 @@
  {
   "key": "research_migrating_api_to_rust",
   "slug": "migrating-api-to-rust",
-  "title": "Migrating our Messages API to Rust",
-  "summary": "How we migrated our Messages API from Python to Rust.",
+  "title": "把 Messages API 迁移到 Rust",
+  "summary": "我们如何把 Messages API 从 Python 迁移到 Rust。",
   "title_en": "Migrating our Messages API to Rust",
   "summary_en": "How we migrated our Messages API from Python to Rust.",
   "categories": [
@@ -3337,8 +3337,8 @@
   "md": "articles/engineering/migrating-api-to-rust.md",
   "md_en": "articles_en/engineering/migrating-api-to-rust.md",
   "hero": null,
-  "readingTime": 61,
-  "words": 30423,
+  "readingTime": 23,
+  "words": 11736,
   "readingTime_en": 23,
   "words_en": 4989
  },
@@ -4732,8 +4732,8 @@
  {
   "key": "research_wellbeing_ai_use",
   "slug": "wellbeing-ai-use",
-  "title": "Wellbeing and AI use: A study of 2,000 Claude users",
-  "summary": "We studied how about 2,000 Claude users’ wellbeing relates to their AI use. How they approached AI tended to be more closely linked to wellbeing than how much they used Claude.",
+  "title": "福祉与 AI 使用：一项针对 2,000 名 Claude 用户的研究",
+  "summary": "我们研究了约 2,000 名 Claude 用户的福祉与其 AI 使用之间的关系。他们使用 AI 的方式，往往比使用 Claude 的多少与福祉联系得更紧密。",
   "title_en": "Wellbeing and AI use: A study of 2,000 Claude users",
   "summary_en": "We studied how about 2,000 Claude users’ wellbeing relates to their AI use. How they approached AI tended to be more closely linked to wellbeing than how much they used Claude.",
   "categories": [
@@ -4745,8 +4745,8 @@
   "md": "articles/societal-impacts/wellbeing-ai-use.md",
   "md_en": "articles_en/societal-impacts/wellbeing-ai-use.md",
   "hero": null,
-  "readingTime": 76,
-  "words": 38041,
+  "readingTime": 32,
+  "words": 16077,
   "readingTime_en": 24,
   "words_en": 5373
  },

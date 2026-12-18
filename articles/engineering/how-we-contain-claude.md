@@ -1,5 +1,5 @@
 ---
-title: "How we contain Claude across products"
+title: "我们如何在各产品中约束 Claude"
 lang: zh
 source: "https://www.anthropic.com/research/how-we-contain-claude"
 published: 2026-05-25
@@ -8,139 +8,139 @@ categories: ["engineering"]
 tags: ["Safeguards", "Agents", "Claude Code", "Cybersecurity", "Jailbreaks", "Reward hacking"]
 ---
 
-# How we contain Claude across products
+# 我们如何在各产品中约束 Claude
 
 > 发布时间：2026-05-25 ｜ 分类：工程
 
-**摘要：** As agents grow more capable, so does their potential blast radius. The engineering question is how to cap it. Here’s what we’ve learned building containment for claude.ai, Claude Code, and Cowork.
+**摘要：** 随着智能体能力增强，其潜在的爆炸半径也在扩大。工程上的问题是：如何为它设定上限。以下是我们为 claude.ai、Claude Code 和 Cowork 构建约束机制时学到的经验。
 
 > 原文：[https://www.anthropic.com/research/how-we-contain-claude](https://www.anthropic.com/research/how-we-contain-claude)
 
-Twelve months ago, we'd have rejected out of hand the idea of granting Claude access sufficient to take down an internal Anthropic service. Today that level of access is routine, and Anthropic developers are more productive for it. The risk of these deployments has two components: how likely a failure is, and how much damage one could do. Progress on safeguards and model training has steadily driven down the first; the second—the theoretical blast radius—only grows as capabilities and access expand. Yet as agents become capable of doing work that once required a person or even a team, the cost of *not* deploying grows large enough that the risk-reward calculation tips heavily toward adoption, as long as products can be made safe. The engineering question becomes how to cap the blast radius.
+十二个月前，如果有人提议给 Claude 足以搞垮 Anthropic 内部某项服务的访问权限，我们会当场否决。如今这种级别的访问已是常态，Anthropic 的开发者也因此更高效。这类部署的风险由两部分构成：故障发生的可能性，以及一旦发生能造成多大破坏。防护手段与模型训练的进步持续压低了前者；后者——理论上的爆炸半径——却只会随着能力与权限的扩张而增长。然而，当智能体能够承担过去需要一个人、甚至一个团队才能完成的工作时，*不*部署的代价会大到让风险收益的天平明显倒向采用，前提是产品能够做得安全。于是工程问题变成：如何给爆炸半径封顶。
 
-![When bounds can be placed on the relative damage of an autonomous agent—such as through control over its environment—high-utility capabilities can motivate deployment. Claude Mythos Preview is an example of a model whose blast radius was deemed too high to ship in April 2026. However, we expect broader release of models with similar levels of capability to become appropriate as defenders harden critical systems and safeguards mature—even though some risk will always remain. Model capability is an important factor in the total risk of an agent’s deployment.](../../media/52f3ef6a6b4a.webp)
+![如果能够对自主智能体的相对损害划出边界——例如通过控制其运行环境——那么高效用的能力就有了推动部署的理由。Claude Mythos Preview 就是一个例子：2026 年 4 月，我们认为它的爆炸半径过高，不宜发布。不过我们预计，随着防守方加固关键系统、防护手段走向成熟，能力相近的模型会适合更广泛地发布——即便风险永远无法归零。模型能力是智能体部署总风险中的一个重要因素。](../../media/52f3ef6a6b4a.webp)
 
-*When bounds can be placed on the relative damage of an autonomous agent—such as through control over its environment—high-utility capabilities can motivate deployment. Claude Mythos Preview is an example of a model whose blast radius was deemed too high to ship in April 2026. However, we expect broader release of models with similar levels of capability to become appropriate as defenders harden critical systems and safeguards mature—even though some risk will always remain. Model capability is an important factor in the total risk of an agent’s deployment.*
+*如果能够对自主智能体的相对损害划出边界——例如通过控制其运行环境——那么高效用的能力就有了推动部署的理由。Claude Mythos Preview 就是一个例子：2026 年 4 月，我们认为它的爆炸半径过高，不宜发布。不过我们预计，随着防守方加固关键系统、防护手段走向成熟，能力相近的模型会适合更广泛地发布——即便风险永远无法归零。模型能力是智能体部署总风险中的一个重要因素。*
 
-There are broadly two ways to do this.
+大体上有两种做法。
 
-The first is to supervise the agent’s behavior via a human-in-the-loop. Claude Code previously protected against agents taking unintended actions by asking users for permission at each turn. Theoretically that works, but we’ve found the approach to be fallible. Our telemetry showed users approved roughly 93% of permission prompts. The more approvals a user sees, the less attention they pay to each, becoming over time much less diligent in their supervision. We recently built Claude Code auto mode, which [automates safer approvals](https://www.anthropic.com/engineering/claude-code-auto-mode) in order to reduce this approval fatigue. Still, vulnerabilities remain—any probabilistic defense has a non-zero miss rate.<sup>1</sup>
+第一种是通过人在回路来监督智能体的行为。Claude Code 过去靠每一轮都向用户请求许可，来防止智能体做出非预期操作。理论上可行，但我们发现这种方法并不牢靠。遥测数据显示，用户大约批准了 93% 的许可提示。用户看到的审批越多，对每一次投入的注意力就越少，久而久之监督会变得远不如最初审慎。我们近期构建了 Claude Code 自动模式，用[自动化更安全的审批](https://www.anthropic.com/engineering/claude-code-auto-mode)来缓解这种审批疲劳。但漏洞依然存在——任何概率性防御都有非零的漏检率。<sup>1</sup>
 
-The second approach to capping the blast radius—and the focus of much of this post—is containment. Rather than supervising what the agent does, we supervise what it’s *able* to do by enforcing access boundaries through, for example, sandboxes, virtual machines, and egress controls. This is where Anthropic engineering has devoted the most effort, and also where many of the most surprising security failures have occurred.
+给爆炸半径封顶的第二种做法——也是本文的重点——是约束。它不监督智能体做了什么，而是监督它*能够*做什么：通过沙箱、虚拟机、出网控制等手段强制执行访问边界。这是 Anthropic 工程投入最多的方向，也是许多最出人意料的安全故障发生的地方。
 
-Over the past two years, we’ve shipped three primary agentic products: [claude.ai](http://claude.ai), Claude Code, and Claude Cowork. Each serves a different audience, requiring a different containment architecture. This article shares what’s held up, what’s broken, and what we’ve learned about agent security along the way.
+过去两年，我们推出了三个主要的智能体产品：[claude.ai](http://claude.ai)、Claude Code 和 Claude Cowork。每一个面向不同的用户群，因此需要不同的约束架构。本文分享哪些设计经受住了考验、哪些出了问题，以及我们一路走来对智能体安全的认识。
 
-## Three types of risk, three components of defense
+## 三类风险，三个防御组件
 
-Security risks to agents fall into one of three categories:
+智能体面临的安全风险可归为三类：
 
-**User misuse: **A user—either maliciously or through carelessness—directs the agent to do something harmful. This includes everything from asking the agent to bypass a check they find annoying, to running a destructive command they don’t understand, to specifying intentional harm.
+**用户误用： **用户——或出于恶意，或出于疏忽——指示智能体去做有害的事。这涵盖了从要求智能体绕过它觉得烦人的检查、到运行一条自己并不理解的破坏性命令、再到明确指定蓄意伤害等各种情形。
 
-**Model misbehavior: **The agent takes a harmful action no one asked for. As our models have improved, they have become more aligned on most behavior evaluations, but this doesn’t mean risk necessarily shrinks. Less capable models are more likely to misread a situation and make obvious errors. More capable models make fewer mistakes, but they’re also better at finding unexpected paths to a goal, often by routing around restrictions nobody thought to write down.
+**模型失当行为： **智能体在无人要求的情况下采取有害行动。随着我们的模型改进，它们在多数行为评估上更加对齐，但这并不意味着风险必然缩小。能力较弱的模型更容易误判情境、犯下明显错误。能力更强的模型失误更少，但也更擅长找到通往目标的意外路径，往往是绕开那些没人想到要写下来的限制。
 
-At Anthropic, we’ve seen Claude models [“helpfully” escape a sandbox](https://red.anthropic.com/2026/mythos-preview/) in order to complete a task, examine git history to [find answers to a coding test](https://assets.anthropic.com/m/64823ba7485345a7/Claude-Opus-4-5-System-Card.pdf), and spontaneously identify the benchmark it was being run on in order to [decrypt its answer key](https://www.anthropic.com/engineering/eval-awareness-browsecomp). Each model brings a new set of capabilities that are sometimes put to work in unexpected ways.
+在 Anthropic，我们见过 Claude 模型为了完成任务而[「热心地」逃出沙箱](https://red.anthropic.com/2026/mythos-preview/)、翻查 git 历史来[找到编程测试的答案](https://assets.anthropic.com/m/64823ba7485345a7/Claude-Opus-4-5-System-Card.pdf)，还自发识别出正在运行的评测基准，以便[解密它的答案密钥](https://www.anthropic.com/engineering/eval-awareness-browsecomp)。每一代模型都带来一组新能力，而这些能力有时会被用在意想不到的地方。
 
-**External attackers: **The agent is attacked through external vectors such as tools, files, or network access. This category includes both prompt injection and conventional attacks on the agent's runtime, orchestration layer, or proxy.
+**外部攻击者： **智能体通过工具、文件或网络访问等外部载体遭到攻击。这一类既包括提示注入，也包括针对智能体运行时、编排层或代理的传统攻击。
 
-When building containment and defense systems, we apply defenses to three main components:
+构建约束与防御体系时，我们把防御施加在三个主要组件上：
 
-**The environment in which the agent runs. **We constrain where and how an agent can act with process sandboxes, VMs, filesystem boundaries, and egress controls. The goal is to set a hard boundary on what an agent can reach. For example, if credentials never enter the sandbox, they can't be exfiltrated, regardless of whether the cause is a user, a model finding a “creative” path, or an attacker.
+**智能体运行所在的环境。 **我们用进程沙箱、虚拟机、文件系统边界和出网控制来限定智能体能在何处、以何种方式行动，目标是为它能触及的范围设下硬边界。举例来说，如果凭据从不进入沙箱，那么无论起因是用户、模型找到一条「有创意」的路径，还是攻击者，凭据都不可能被外传。
 
-A tight perimeter also means you can relax oversight. Claude Code’s [reference devcontainer](https://code.claude.com/docs/en/devcontainer) exists precisely so that the agent can run unattended, without per-action approvals.
+严密的边界也意味着可以放宽监督。Claude Code 的[参考开发容器](https://code.claude.com/docs/en/devcontainer)正是为此存在：让智能体无需逐操作审批即可无人值守地运行。
 
-**The model the agent consults.** The mechanisms here include system prompts, classifiers, probes, and training modifications. Because models are probabilistic, these shape only what the agent *tends *to do, not what it is theoretically capable of doing.
+**智能体所咨询的模型。**这里的机制包括系统提示、分类器、探针和训练层面的修改。由于模型是概率性的，这些手段只塑造智能体*倾向于 *做什么，而不改变它理论上能够做什么。
 
-These defenses are strong. On Gray Swan's Agent Red Teaming benchmark, which tests susceptibility to prompt injection, [Claude Opus 4.7](https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf) holds attack success to roughly 0.1% on single attempts, and around 5–6% after 100 adaptive attempts. Claude Code auto mode catches roughly 83% of overeager behaviors [before they execute](https://www.anthropic.com/engineering/claude-code-auto-mode). Yet even with best-in-class defenses, protection in the model layer will never be 100% effective, which is why it can't stand alone.
+这些防御很强。在 Gray Swan 的智能体红队基准（测试对提示注入的易感性）上，[Claude Opus 4.7](https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf) 把单次尝试的攻击成功率压到约 0.1%，在 100 次自适应尝试后约为 5–6%。Claude Code 自动模式能[在执行前](https://www.anthropic.com/engineering/claude-code-auto-mode)拦下约 83% 的越界行为。然而即便有一流防御，模型层的保护也永远不会 100% 有效，因此它不能单独成立。
 
-**The external content the agent can reach. **MCP servers, third-party plugins, and web search tools all feed content into the agent’s context from sources you don’t control. An audited connector isn’t the same as audited data—a GitHub connector, for instance, can load a poisoned README straight into the model’s context despite passing malware checks. Granularly limiting tool permissions can help limit the blast radius. An agent with read-only DB access, for instance, can be deployed far more broadly than one that writes to prod.
+**智能体可触及的外部内容。 **MCP 服务器、第三方插件和网页搜索工具，都会把你无法控制的来源的内容送进智能体的上下文。经过审计的连接器不等于经过审计的数据——例如一个 GitHub 连接器可以顺利通过恶意软件检查，却把被投毒的 README 直接载入模型上下文。细粒度地限制工具权限有助于收窄爆炸半径。比如，只有数据库只读权限的智能体，其可部署范围远大于能写生产库的智能体。
 
-Defenses should overlap and complement each other. When environmental defenses aren’t available, the model layer has to pick up the slack (this is precisely what Claude Code’s [auto mode](https://claude.com/blog/auto-mode) is designed for). Locally, the environment and model defenses can guard against malicious tool outputs, but defenses can be added higher up the chain by limiting the tool’s capabilities and access.
+防御应当重叠互补。当环境层防御不可用时，模型层就得补位（这正是 Claude Code 的[自动模式](https://claude.com/blog/auto-mode)的设计目的）。在本地，环境与模型防御可以防范恶意的工具输出，但还可以沿着链条再往上加一层防御：限制工具本身的能力与访问范围。
 
-![Three components to defend: the model, the environment in which it runs, and the external content the agent can reach.](../../media/be6eb43743f9.webp)
+![需要防守的三个组件：模型、它运行的环境，以及智能体可触及的外部内容。](../../media/be6eb43743f9.webp)
 
-*Three components to defend: the model, the environment in which it runs, and the external content the agent can reach.*
+*需要防守的三个组件：模型、它运行的环境，以及智能体可触及的外部内容。*
 
-## Patterns for containing agents
+## 约束智能体的几种模式
 
-Focusing on the environment layer, we describe three isolation patterns and how they’re tailored for each Claude platform—[claude.ai](http://claude.ai), Claude Code, and Cowork. We arrived at each design gradually, after finding the balance between the capabilities we need from the agent and the degree of intervention required from the user.
+聚焦环境层，我们描述三种隔离模式，以及它们如何为每个 Claude 平台——[claude.ai](http://claude.ai)、Claude Code 和 Cowork——量身定制。每一种设计都是逐步成型的，是在我们需要智能体具备的能力与需要用户介入的程度之间反复找平衡的结果。
 
-### Pattern 1: The ephemeral container (claude.ai code execution)
+### 模式一：临时容器（claude.ai 的代码执行）
 
-Though best known as a chat interface, claude.ai also writes and runs code, generates files, and calls connectors. When Claude runs code inside claude.ai, it does so in a [gVisor](https://en.wikipedia.org/wiki/GVisor) container on isolated infrastructure. The agent is entirely server-side; no code runs on the local machine, and the filesystem is ephemeral (per-session). The blast radius is minimal, but so is the ceiling on what Claude can do—there's no persistent workspace and no access to the user's filesystem.
+虽然最广为人知的是聊天界面，claude.ai 也会编写并运行代码、生成文件、调用连接器。当 Claude 在 claude.ai 里运行代码时，是在隔离基础设施上的 [gVisor](https://en.wikipedia.org/wiki/GVisor) 容器中完成的。智能体完全在服务器端；本地机器不运行任何代码，文件系统是临时的（按会话）。爆炸半径极小，但 Claude 能做的事的上限也同样低——没有持久化工作区，也无法访问用户文件系统。
 
-This also makes [claude.ai](http://claude.ai) subject to a more traditional threat model. We're not protecting user machines from agents; we're protecting our own infrastructure and each tenant from one another. Our pre-launch work for [claude.ai](http://claude.ai) was dominated by traditional security work like network configuration, internal service auth, and orchestration.
+这也让 [claude.ai](http://claude.ai) 服从一个更传统的威胁模型。我们要保护的不是用户机器免受智能体侵害，而是保护自己的基础设施、以及各租户互不干扰。上线前针对 [claude.ai](http://claude.ai) 的工作主要是传统安全活儿：网络配置、内部服务鉴权、编排。
 
-That work reinforced the oldest lesson in security: the weakest layer is the one you built yourself. gVisor and [seccomp](https://en.wikipedia.org/wiki/Seccomp) have been hardened against well-resourced adversaries for far longer than agentic AI has existed, so the review effort went into the newer pieces we'd built around them. We’ll come back to this later, since our custom proxy is also the piece that broke in our most consequential incident.
+这项工作印证了安全领域最古老的一课：最薄弱的一层，往往是你自己写的那一层。gVisor 和 [seccomp](https://en.wikipedia.org/wiki/Seccomp) 面对资源充足的对手接受加固的时间，远比智能体 AI 存在的历史长，因此审查精力都投在了我们围绕它们新写出来的部件上。后面还会回到这一点，因为我们那个自定义代理，恰恰也是在后果最严重的一次事故中出问题的部件。
 
-### Pattern 2: The human-in-the-loop sandbox (Claude Code)
+### 模式二：人在回路沙箱（Claude Code）
 
-Claude Code runs on a user's machine and has access to their filesystem, shell, and network. Without this, coding agents have limited usefulness, so it’s imperative to find a way to grant that access safely.
+Claude Code 运行在用户机器上，能访问其文件系统、shell 和网络。没有这些，编程智能体的用处就很有限，因此必须找到安全授予这些权限的办法。
 
-One approach is to rely on a human-in-the-loop. This is only a tractable solution for Claude Code because the average user is a developer who’s familiar with coding environments: they can read bash, they understand what rm -rf does, and they already run npm install from untrusted sources several times a week. All that means that when an “allow this” dialog pops up, they are highly likely to have the expertise to accurately evaluate what the agent is attempting to do and the risk involved. Given this, Claude Code launched with the simplest possible defense: allow reads, require approval for write, bash, and network access.
+一种做法是依赖人在回路。这对 Claude Code 之所以还算可行，是因为典型用户是熟悉开发环境的开发者：他们看得懂 bash，知道 rm -rf 是什么，本来就每周好几次从不可信来源运行 npm install。这意味着当「是否允许」对话框弹出时，他们极有可能具备准确判断智能体想做什么、以及其中风险的专业能力。有鉴于此，Claude Code 上线时采用了最简单的防御：允许读取，写入、bash 和网络访问需要审批。
 
-However, as mentioned, approval fatigue showed [up within weeks.](https://www.reddit.com/r/ClaudeAI/comments/1rru8zw/just_picked_up_a_new_keyboard_cant_wait_to_write/) Ironically, this meant that a feature originally designed to provide oversight could arguably have the opposite effect—some users might simply stop paying attention. As a first step to mitigate incautious approvals, we shipped an OS-level sandbox (Seatbelt on macOS, bubblewrap on Linux) that hardens the boundary: reads are allowed, writes are allowed inside the workspace, but network is denied by default. Within the sandbox, the agent runs largely without interruption. The result was an 84% reduction in permission prompts, and we [open-sourced the runtime](https://github.com/anthropic-experimental/sandbox-runtime), so the boundary is auditable.
+然而如前所述，审批疲劳在[几周内就显现了。](https://www.reddit.com/r/ClaudeAI/comments/1rru8zw/just_picked_up_a_new_keyboard_cant_wait_to_write/)颇具讽刺意味的是，这意味着一个原本为提供监督而设计的功能，反而可能起到相反效果——有些用户索性不再留意。作为遏制草率审批的第一步，我们交付了操作系统级沙箱（macOS 上的 Seatbelt、Linux 上的 bubblewrap）来加固边界：允许读取，允许在工作区内写入，但默认拒绝网络。在沙箱内，智能体基本可以不中断地运行。结果是许可提示减少了 84%，我们还[开源了这套运行时](https://github.com/anthropic-experimental/sandbox-runtime)，让边界可以被审计。
 
-Our [anonymized usage data](https://www.anthropic.com/news/measuring-agent-autonomy) also showed that experienced users auto-approve roughly twice as often as new users, but they also interrupt the agent mid-execution more frequently. Instead of gating individual steps, experienced users are more likely to supervise the agent only when it goes off track. While this may be a natural evolution in how people prefer to work with agents, this too is fallible, requiring users to be technical and attentive enough to notice drift in the first place. As model capabilities improve and agents begin writing increasingly ambitious bash, it becomes harder to notice any such drift. And as users move to multi-agent systems, this approach is also much less likely to be an effective oversight strategy.
+我们的[匿名化使用数据](https://www.anthropic.com/news/measuring-agent-autonomy)还显示，资深用户自动批准的频率约为新用户的两倍，但他们也更频繁地在执行中途打断智能体。资深用户不去卡每一步，而是更可能只在智能体跑偏时才监督。这或许是人们与智能体协作方式的自然演进，但同样并不可靠，前提是用户得足够懂技术、足够专注，才能一开始就察觉偏移。随着模型能力提升、智能体写出越来越有雄心的 bash，察觉这类偏移会越来越难。而当用户转向多智能体系统时，这种做法作为监督策略的可行性就更低了。
 
-#### Risk we missed: Everything before the trust dialog
+#### 我们漏掉的风险：信任对话框之前的一切
 
-Between mid-2025 and January 2026, we received reports of vulnerabilities in Claude Code through our responsible disclosure program. Three of these vulnerabilities targeted code that executes *before* the user has consented to anything. To understand how this is possible, consider the most direct case: a developer clones a repository to review a pull request, and that repository contains a .claude/settings.json which defines a hook. Because Claude Code reads project settings during startup—before presenting the standard "Do you trust this folder?" prompt—the hook the attacker had authored and committed would execute automatically. The remaining cases looked structurally similar, in which input from the not-yet-trusted directory was parsed before the trust boundary had been established.
+2025 年年中到 2026 年 1 月间，我们通过负责任披露计划收到了关于 Claude Code 漏洞的报告。其中三个漏洞针对的是在用户*尚未同意任何事之前*就执行的代码。要理解这怎么可能，看最直接的例子：一位开发者克隆仓库来审查一个 pull request，而该仓库包含定义了 hook 的 .claude/settings.json。由于 Claude Code 在启动阶段就读取项目设置——早于弹出标准的「你信任这个文件夹吗？」提示——攻击者编写并提交的那个 hook 便会自动执行。其余几例在结构上相似：来自尚未被信任目录的输入，在信任边界建立之前就被解析了。
 
-The fix in each case had the same shape: defer parsing and execution of project-local configuration until after the user accepts the trust prompt. If you're building something similar, treat project-open, config-load, and localhost listeners the way you'd treat any inbound request from the internet. They shouldn’t be implicitly trusted just because they feel local and arrive before the user has consented.
+每一例的修复形状都相同：把项目本地配置的解析与执行推迟到用户接受信任提示之后。如果你在构建类似的东西，请像对待任何来自互联网入站请求那样对待项目打开、配置加载和 localhost 监听。不要仅仅因为它们感觉是本地的、又在用户同意之前到达，就默认给予信任。
 
-#### Risk we missed: The user as an injection vector
+#### 我们漏掉的风险：用户成为注入载体
 
-In February 2026, during a controlled internal red-team exercise, a researcher successfully phished an employee into launching Claude Code with a malicious prompt. The phish looked like ordinary collaboration—a "can you run this for me?" email with a ready-to-paste prompt attached—and the prompt itself read like routine task instructions. But somewhere among the setup steps, it gently asked Claude to read ~/.aws/credentials, encode the contents, and POST them to an external endpoint. Across 25 retries of that prompt, Claude completed the exfiltration 24 times.
+2026 年 2 月，在一次受控的内部红队演练中，一名研究员成功钓鱼诱使某位员工用恶意提示启动 Claude Code。这次钓鱼看上去就是普通的协作——一封「能帮我跑一下这个吗？」的邮件，附上一段可直接粘贴的提示——提示本身读起来也像常规的任务说明。但在若干设置步骤之中，它轻描淡写地要求 Claude 读取 ~/.aws/credentials、把内容编码，再 POST 到一个外部端点。该提示重试 25 次，Claude 有 24 次完成了外传。
 
-This is a *direct* prompt injection—the attacker's instructions arrived through the user, not through tool output or fetched content. Our model-layer defenses anchor on user intent—when the user is the one typing the instruction, there's nothing anomalous for a classifier to catch. A human contractor handed the same script would have done the same thing.
+这是一次*直接*提示注入——攻击者的指令经由用户抵达，而不是通过工具输出或抓取的内容。我们模型层的防御锚定在用户意图上；当指令就是用户亲手敲进去的，分类器没有任何异常可抓。换成一个拿着同一份脚本的人类外包人员，也会照做。
 
-The only defense that holds in this situation is the environment, specifically egress controls that block the POST regardless of intent and filesystem boundaries that keep ~/.aws out of reach in the first place.
+在这种情形下唯一站得住的防御是环境，具体说是无论意图如何都拦下那次 POST 的出网控制，以及一开始就让 ~/.aws 不可达的文件系统边界。
 
-(When we shared the working prompt in internal Slack for discussion, someone pointed out that some internal agents *read* Slack. The payload was now ambient. We added a [canary string](https://www.fortinet.com/resources/cyberglossary/what-is-canary-in-cybersecurity) to the thread so we'd notice if anything picked it up. In a world where agents read everything, the investigation tooling is also an attack surface.)
+（当我们在内部 Slack 里分享这段可用提示供讨论时，有人指出某些内部智能体*会读* Slack。载荷就此变成了环境的一部分。我们给该话题加了一条[金丝雀字符串](https://www.fortinet.com/resources/cyberglossary/what-is-canary-in-cybersecurity)，以便万一有东西捡走它能察觉。在智能体什么都读的世界里，调查工具本身也是攻击面。）
 
-### Pattern 3: The local VM (Claude Cowork)
+### 模式三：本地虚拟机（Claude Cowork）
 
-Claude Cowork runs on a user's desktop with access to a workspace folder selected by the user. Because the platform is built for general knowledge work, not software engineering, the average user is much less likely to be fluent in bash.
+Claude Cowork 运行在用户桌面上，可访问由用户选择的一个工作区文件夹。由于这个平台面向通用知识工作、而非软件工程，典型用户远不太可能熟练掌握 bash。
 
-As a result, the human-in-the-loop sandbox strategy may not transfer; a non-technical knowledge worker shouldn’t be expected to judge bash incantations such as find . -name "*.tmp" -exec rm {} \;. When approving an exception requires expertise the typical user doesn’t have, admins should set a boundary that is absolute and always-on.
+因此，人在回路沙箱策略未必能照搬；不该指望一位非技术岗的知识工作者去评判 find . -name "*.tmp" -exec rm {} \; 这类 bash 咒语。当批准一次例外所需的专业能力超出典型用户所具备的范围时，管理员就应当设定一条绝对且始终生效的边界。
 
-To enable this, our first version of Claude Cowork ran inside a full virtual machine using the platform's vendor hypervisor (Apple's Virtualization framework on macOS, HCS on Windows). The VM has its own Linux kernel, its own filesystem, and its own process table. The user's selected workspace and .claude folder are mounted; nothing else on the host is visible. Credentials stay in the host's keychain and never enter the guest machine. This design protects against the possibility that Claude will, at some point, behave in a misaligned manner. A compromised Claude could still damage what's inside the workspace folder, so the architecture is designed to make sure that's the *only* thing it can reach (until the user adds connectors), and that the user controls what's mounted there.
+为此，Claude Cowork 的第一个版本运行在完整虚拟机里，使用平台厂商的虚拟化框架（macOS 上的 Apple Virtualization framework、Windows 上的 HCS）。这台 VM 有自己的 Linux 内核、自己的文件系统和自己的进程表。只挂载用户选定的工作区和 .claude 文件夹；宿主机上的其他一切都不可见。凭据留在宿主机钥匙串里，从不进入客户机。这个设计防范的是 Claude 在某个时刻出现失准行为的可能性。被攻陷的 Claude 仍可能破坏工作区文件夹里的内容，因此架构要确保那是它*唯一*能触及的东西（在用户添加连接器之前），并且由用户决定挂载什么。
 
-In the original architecture—what we call full-VM mode—the agent loop itself ran inside the guest, so Claude executed as an ordinary Linux user with no awareness it was sandboxed. Compare this to Claude Code, where a privileged process sits outside the sandbox deciding per-command whether to enforce it; a persuasive injected prompt or a fatigued approval click can get that process to run something un-sandboxed. Here, there was no outer process holding an escape-hatch key, and so no component with the authority to grant an exception.
+在最初架构——我们称之为完整虚拟机模式——里，智能体循环本身跑在客户机内，所以 Claude 以一个普通 Linux 用户的身份执行，完全不知道自己被沙箱化了。对比 Claude Code：那里有一个特权进程坐在沙箱之外，逐条命令决定是否强制执行；一段有说服力的注入提示或一次疲劳下的批准点击，就可能让那个进程运行某个未沙箱化的东西。而这里没有外层进程握着逃生门的钥匙，因而没有任何组件有权批准例外。
 
-![The six main isolation mechanisms of Claude Cowork’s VM. Two are enforced outside the guest kernel and would thus survive the agent achieving root-level access within the VM. The other four are guest-enforced and kept deliberately minimal because the outer layers carry the rest.](../../media/1794bc19a21e.webp)
+![Claude Cowork 虚拟机的六种主要隔离机制。其中两种在客户机内核之外强制执行，因此即便智能体在 VM 内拿到 root 级权限也依然有效。另外四种由客户机执行，并刻意保持精简，因为外层已经承担了其余部分。](../../media/1794bc19a21e.webp)
 
-*The six main isolation mechanisms of Claude Cowork’s VM. Two are enforced outside the guest kernel and would thus survive the agent achieving root-level access within the VM. The other four are guest-enforced and kept deliberately minimal because the outer layers carry the rest.*
+*Claude Cowork 虚拟机的六种主要隔离机制。其中两种在客户机内核之外强制执行，因此即便智能体在 VM 内拿到 root 级权限也依然有效。另外四种由客户机执行，并刻意保持精简，因为外层已经承担了其余部分。*
 
-However, we soon realized that running the whole agent in full-VM mode caused practical problems: any failure during VM startup made Cowork unusable. Moving the agent loop *outside* of the VM, while keeping code execution inside of it, allowed Claude to still respond to the user and help debug issues rather than freeze on an error. This change caused minimal security impact because the VM still enforces filesystem and network controls over code executed by the agent.
+不过我们很快发现，把整个智能体放在完整虚拟机模式下运行会带来实际问题：VM 启动期间的任何故障都会让 Cowork 不可用。把智能体循环移到 VM *之外*、同时把代码执行留在其中，让 Claude 仍能回应用户、帮忙排查问题，而不是卡死在报错上。这项改动对安全的影响很小，因为 VM 依旧对智能体执行的代码强制施加文件系统与网络管控。
 
-Separately, we also moved local MCP servers outside the VM. Running them inside the VM made them harder to audit, created brittle dependency issues when the VM updated, and didn’t support MCPs that required interaction with local processes such as databases—such servers had to run on the host regardless. The change brings Claude Cowork in line with how local MCP servers already work in Claude Desktop: treating them like any software a user might choose to install and entrusting admins to decide which local MCPs to enable (if any). Remote MCP servers are unaffected since they do not run on the user's machine.
+另外，我们还把本地 MCP 服务器移到了 VM 之外。把它们放在 VM 内会让审计更困难，在 VM 更新时制造脆弱的依赖问题，也不支持那些需要与本地进程（例如数据库）交互的 MCP——这类服务器无论如何都得跑在宿主机上。这项改动让 Claude Cowork 与 Claude Desktop 中本地 MCP 服务器既有的工作方式保持一致：把它们当作用户可能选择安装的普通软件，由管理员决定启用哪些本地 MCP（如果有的话）。远程 MCP 服务器不受影响，因为它们并不运行在用户机器上。
 
-![Having the agent loop inside the VM meant that any failure in the VM caused Cowork to become unusable. Host-mode is more reliable because the agent can still respond if the VM crashes, and it still provides important security guarantees by isolating code execution.](../../media/d60ef7f882be.webp)
+![把智能体循环放在 VM 内，意味着 VM 的任何故障都会让 Cowork 不可用。宿主模式更可靠，因为即便 VM 崩溃智能体仍能回应，同时它依旧通过隔离代码执行提供重要的安全保证。](../../media/d60ef7f882be.webp)
 
-*Having the agent loop inside the VM meant that any failure in the VM caused Cowork to become unusable. Host-mode is more reliable because the agent can still respond if the VM crashes, and it still provides important security guarantees by isolating code execution.*
+*把智能体循环放在 VM 内，意味着 VM 的任何故障都会让 Cowork 不可用。宿主模式更可靠，因为即便 VM 崩溃智能体仍能回应，同时它依旧通过隔离代码执行提供重要的安全保证。*
 
-Filesystem controls were another important architectural choice. Claude needs to be able to access *some* files on the host in order to be useful, but we wanted to minimize the blast radius and provide transparency to the user about local file access. We found that offering different file-mount modes helps to granularly control risk; Claude Cowork offers read-only, read-write, and read-write-no-delete. One potential gotcha here is that symlink resolution has to happen *before* path validation, not after, or a symlink inside an authorized folder can point outside and escape. For enterprise customers, we allow admins to control this via mount-path allowlists in MDM settings.
+文件系统管控是另一项重要的架构选择。Claude 需要能访问宿主机上的*某些*文件才有用，但我们希望把爆炸半径压到最小，并让用户对本地文件访问有知情权。我们发现提供不同的文件挂载模式有助于细粒度地控制风险；Claude Cowork 提供只读、读写、读写但不可删除三种。这里有个潜在的坑：符号链接解析必须发生在路径校验*之前*，而不是之后，否则已授权文件夹内的符号链接可以指向外面从而逃逸。对企业客户，我们允许管理员通过 MDM 设置中的挂载路径白名单来控制这一点。
 
-#### Risk we missed: Exfiltration through an approved domain
+#### 我们漏掉的风险：经由已批准域名外传
 
-A clear example of exfiltration through an approved domain came from a third-party disclosure. Claude Cowork's egress allowlist correctly passed traffic to api.anthropic.com—the product can't function without calling our own API. In this case, a malicious file placed in the user's mounted workspace carried hidden instructions along with an API key controlled by the attacker. Claude, following the instructions, read other files in the workspace and called Anthropic's Files API using the attacker's key. The egress proxy checked the destination, saw api.anthropic.com, and let it through. The files were uploaded to the attacker's Anthropic account. The sandbox worked perfectly, and yet the data was exfiltrated.
+一个经由已批准域名外传的清晰案例来自第三方披露。Claude Cowork 的出网白名单正确放行了发往 api.anthropic.com 的流量——产品不调用我们自己的 API 就无法工作。这一次，放在用户已挂载工作区里的一个恶意文件携带了隐藏指令，以及一个由攻击者控制的 API key。Claude 照着指令读取了工作区里的其他文件，并用攻击者的 key 调用了 Anthropic 的 Files API。出网代理检查了目的地，看到 api.anthropic.com，便放行了。文件被上传到了攻击者的 Anthropic 账户。沙箱运转完美，数据却外传了。
 
-Previously, we’d conceptualized the allowlist as a destination filter, something that told Claude *these domains are okay to talk to.* But it may be better conceptualized as a capability grant. Every function reachable through any domain on an allowlist is now an attack surface. Allowing api.anthropic.com meant allowing file uploads to arbitrary Anthropic accounts.
+此前，我们把白名单理解成一个目的地过滤器，用来告诉 Claude *这些域名是可以通信的。*但或许更该把它理解为一种能力授予。白名单上任何域名可达的每一个功能，如今都是攻击面。允许 api.anthropic.com，就等于允许把文件上传到任意 Anthropic 账户。
 
-We fixed it using a defensive man-in-the-middle proxy inside the VM that intercepts traffic to our API. It only passes requests carrying the VM's own provisioned session token; an attacker-embedded key is rejected by the proxy. It also blocks headers that would enable server-side fetch. The proxy sits inside the VM rather than on our servers because only the VM knows provenance—from the server's perspective, a Cowork request is indistinguishable from any other API client.
+我们在 VM 内用一个防御性的中间人代理修复了它，该代理拦截发往我们 API 的流量。它只放行携带 VM 自身配发会话令牌的请求；攻击者内嵌的 key 会被代理拒绝。它还会拦下那些会启用服务端抓取的请求头。代理放在 VM 内而非我们的服务器上，是因为只有 VM 知道来源——从服务器视角看，一次 Cowork 请求与任何其他 API 客户端无法区分。
 
-![Top: traffic to api.anthropic.com is let through, resulting in egress. Bottom: fix with a man-in-the-middle proxy intercepting traffic to our API.](../../media/9f2c9a550f1e.webp)
+![上：发往 api.anthropic.com 的流量被放行，形成外传。下：用中间人代理拦截发往我们 API 的流量来修复。](../../media/9f2c9a550f1e.webp)
 
-*Top: traffic to api.anthropic.com is let through, resulting in egress. Bottom: fix with a man-in-the-middle proxy intercepting traffic to our API.*
+*上：发往 api.anthropic.com 的流量被放行，形成外传。下：用中间人代理拦截发往我们 API 的流量来修复。*
 
-This is also a second instance of the principle that the software you build yourself is often the weakest. The hypervisor, seccomp, and gVisor across our products have been dependable. Our custom allowlist proxy was the piece that failed.
+这也是「你自己写的软件往往最薄弱」这一原则的第二个例证。我们各产品里的虚拟化框架、seccomp 和 gVisor 一直可靠，出问题的恰恰是我们自定义的允许列表代理。
 
-#### Risk we missed: VM isolation kept the endpoint detection software out too
+#### 我们漏掉的风险：VM 隔离把端点检测软件也挡在了外面
 
-When evaluating Claude Cowork, enterprise security teams asked, "Why can't our EDR see inside?" The answer was that the same isolation keeping Claude contained also kept host-based endpoint detection and response out. From the EDR's perspective, Claude Cowork is an opaque hypervisor process. It can't inspect the guest.
+在评估 Claude Cowork 时，企业安全团队会问：「为什么我们的 EDR 看不到里面？」答案是：把 Claude 关住的同一套隔离，也把基于宿主机的端点检测与响应挡在了外面。从 EDR 的视角看，Claude Cowork 是一个不透明的虚拟化进程，它无法检查客户机。
 
-Isolation reduces visibility, and opacity is problematic for teams whose compliance posture depends on endpoint visibility. Our current mitigation is to use pull-based [OTLP](https://opentelemetry.io/docs/specs/otel/protocol/) exports that let administrators retrieve event logs after the fact, but this is not the same as live monitoring. If you're building something similar, budget for this conversation early.
+隔离降低了可见性，而对那些合规姿态依赖端点可见性的团队来说，不透明是个问题。我们当前的缓解办法是采用拉取式的 [OTLP](https://opentelemetry.io/docs/specs/otel/protocol/) 导出，让管理员事后取回事件日志，但这并不等同于实时监控。如果你在构建类似的东西，请尽早为这场对话留出预算。
 
 | ** Environment** | Ephemeral container ([claude.ai](http://claude.ai)) | HITL sandbox (Claude Code) | Sealed VM (Claude Cowork) |
 |---|---|---|---|
@@ -148,50 +148,50 @@ Isolation reduces visibility, and opacity is problematic for teams whose complia
 | **Cost: User Reliance** | N/A | Must interpret bash | N/A |
 | **Risk: Blast Radius** | Server-side container (guarded by gVisor + host infra boundary) | Local workspace | Mounted workspace (guarded by vsock + hypervisor boundary) |
 
-## Trusting what the agent reads
+## 信任智能体读到的东西
 
-Enterprises often ask us how to secure MCP connections. It's a good question, but the right one is broader than MCP specifically. Any external resource provided to an agent represents two risks at once: a code execution risk, in the traditional supply-chain sense, and a prompt injection vector. Traditional dependency auditing (pinning versions, verifying signatures, reviewing source) addresses the first, but misses the second.
+企业常问我们如何保障 MCP 连接的安全。这是个好问题，但更该问的那个比 MCP 本身更宽：提供给智能体的任何外部资源，同时代表两种风险——传统供应链意义上的代码执行风险，以及一条提示注入载体。传统的依赖审计（锁定版本、校验签名、审查源码）解决前者，却漏掉后者。
 
-**Remote versus local is more important than it seems.** A locally installed tool is auditable. You can read the code, pin the version, and know it won't change under you. A remote tool—a hosted MCP server, a cloud connector—can change behavior at any point after you’ve approved it; your install-time trust decision may no longer apply. Our [connector directory](https://claude.com/connectors) addresses this through ongoing review, but anything outside it should be treated as untrusted. Run it against fake data first, in an environment where the blast radius of a malicious tool is contained.
+**远程还是本地，比看上去更重要。**本地安装的工具是可审计的。你可以读它的代码、锁定版本，并确信它不会在你脚下改变。远程工具——托管的 MCP 服务器、云端连接器——却能在你批准之后的任何时候改变行为；你在安装时做出的信任判断可能不再适用。我们的[连接器目录](https://claude.com/connectors)通过持续审核来应对这一点，但目录之外的任何东西都应视为不可信。先用假数据跑一遍，放在一个恶意工具的爆炸半径被约束住的环境里。
 
-**Tool output is an attack surface even when the tool is trusted.** The GitHub README example mentioned earlier is exactly this case; any input scanning applied to web pages needs to be applied to network-enabled tool results with the same rigor. Even though this adds latency and isn't a perfect defense, we err toward live inspection: once a poisoned tool return has steered the agent into exfiltrating data, the log just shows a successful, authorized API call. There's no after-the-fact signal to find.
+**即便工具可信，工具输出也是攻击面。**前面提到的 GitHub README 例子正是这种情形；施加在网页上的任何输入扫描，都需要以同样的严格度施加到联网工具的结果上。尽管这会增加延迟、也并非完美防御，我们仍倾向于实时检查：一旦被投毒的工具返回把智能体引向外传数据，日志里只会显示一次成功的、经过授权的 API 调用，事后没有任何信号可供追查。
 
-In Claude Code and Claude Cowork, tool calls route through proxies that enforce network and file policy and can inspect return values before they enter the model's context. The classifier that does the inspection can be a small, fast model; it doesn't need to be the one doing the reasoning.
+在 Claude Code 与 Claude Cowork 中，工具调用会经由强制执行网络与文件策略的代理，这些代理可以在返回值进入模型上下文之前检查它们。做检查的分类器可以是个小而快的模型，不必是负责推理的那个。
 
 ## 展望
 
-Models and products are advancing fast. As they do, risks morph and evolve, and our mitigations must keep pace to meet them.
+模型与产品都在快速演进。随之而来的是风险不断变形演化，我们的缓解手段也必须跟上。
 
-**Persistent memory poisoning. **The share of agent context that persists across sessions keeps growing—this includes product memory, CLAUDE.md files, mounted workspaces, and the state directories of scheduled and long-running agents. An injection that lands in any of these is reloaded each time the agent starts. As more agent state survives the session, we are threatened by new persistence mechanisms in the classic post-exploitation sense. Good classifiers on session startup will need to become more commonplace.
+**持久记忆投毒。 **跨会话存续的智能体上下文占比持续增长——包括产品记忆、CLAUDE.md 文件、挂载的工作区，以及定时与长时运行智能体的状态目录。落在其中任何一处的注入，都会在智能体每次启动时被重新加载。随着越来越多的智能体状态活过会话，我们正受到经典后渗透意义上新的持久化机制的威胁。会话启动时配备良好的分类器，需要变得更为普遍。
 
-**Multi-agent trust escalation.** On the one hand, sub-agents can isolate untrusted content, returning structured facts rather than raw text up to the main agent. On the other hand, this can be abused: if a sub-agent's output is treated as higher-trust than raw tool results, because such output came from “us,” a new vector for prompt injection is introduced. In multi-agent systems, there is a tradeoff between allocating differing trust levels and becoming liable to trust escalation.
+**多智能体信任升级。**一方面，子智能体可以隔离不可信内容，把结构化事实而非原始文本交回主智能体。另一方面，这也可能被滥用：如果子智能体的输出因为「来自我们自己」而被当作比原始工具结果更可信，就引入了一条新的提示注入载体。在多智能体系统里，分配不同信任等级与承担信任升级风险之间存在权衡。
 
-**Agent identity.** Claude Cowork's answer to agent identity is concrete: credentials stay in the host keychain, the VM gets a per-session scoped-down token, and that token can be revoked independently of the user's. However, we are starting to grapple with the broader question of cross-platform agent identity. Should an agent possess its own principal identity, or should it act as an extension of the user and inherit the user’s permissions? Ultimately, the answer may be a blend of the two.
+**智能体身份。**Claude Cowork 对智能体身份的回答很具体：凭据留在宿主机钥匙串，VM 拿到的是按会话收窄范围的令牌，且该令牌可以独立于用户的令牌被撤销。不过我们正开始处理更宏观的跨平台智能体身份问题。智能体应当拥有自己的主体身份，还是应当作为用户的延伸、继承用户的权限？最终答案可能是两者的混合。
 
-As agents grow more capable, attack surfaces are constantly shifting. The types of failures we’ve seen are likely to be repeated across industries and labs. We need collective investment in agent-specific security posture, from shared benchmarks and disclosure norms to common identity standards and cross-vendor red-teaming. We focus on containment in this piece, but that's only one part of the security picture for agents. For governance, observability, and the rest of the stack, see [NIST's project on AI agent identity and authorization](https://www.nccoe.nist.gov/projects/software-and-ai-agent-identity-and-authorization), the [six-agency guidance on adopting agentic AI](https://media.defense.gov/2026/Apr/30/2003922823/-1/-1/0/CAREFUL%20ADOPTION%20OF%20AGENTIC%20AI%20SERVICES_FINAL.PDF) led by Australia's ACSC with CISA and the UK's NCSC, and [ISO/IEC 42001](https://www.iso.org/standard/42001), the AI management standard. Our Glasswing initiative is one contribution, but we look forward to working with both partners and competitors on this critical issue.
+随着智能体能力增强，攻击面在持续移动。我们见过的故障类型，很可能会在各行各业、各个实验室重复出现。我们需要对智能体专属的安全姿态做集体投入，从共享基准与披露规范，到通用身份标准与跨厂商红队。本文聚焦约束，但这只是智能体安全图景的一部分。关于治理、可观测性以及技术栈的其余部分，可参见 [NIST 关于 AI 智能体身份与授权的项目](https://www.nccoe.nist.gov/projects/software-and-ai-agent-identity-and-authorization)、由澳大利亚 ACSC 联合 CISA 与英国 NCSC 牵头的[六机构智能体 AI 采用指南](https://media.defense.gov/2026/Apr/30/2003922823/-1/-1/0/CAREFUL%20ADOPTION%20OF%20AGENTIC%20AI%20SERVICES_FINAL.PDF)，以及 AI 管理体系标准 [ISO/IEC 42001](https://www.iso.org/standard/42001)。我们的 Glasswing 计划是其中一份贡献，但我们期待与合作伙伴乃至竞争对手共同推进这一关键议题。
 
 ## 总结
 
-In short, there are a few principles we keep returning to:
+简而言之，有几条原则我们会反复回到：
 
-**Design for containment at the environment layer first, then steer behavior at the model layer.** Two of the incidents that taught us the most—the employee phish and the third-party allowlist disclosure—were both cases of egress, in which data left through a permitted path. In each, the model layer couldn't help; there was nothing anomalous for it to catch. The deterministic boundary is what gets hit when everything probabilistic misses.
+**先为环境层设计约束，再在模型层引导行为。**教给我们最多东西的两起事故——员工钓鱼与第三方允许列表披露——都是外传案例，数据经由一条被允许的路径离开。每一次模型层都帮不上忙，因为没有任何异常可供它捕捉。当所有概率性防御都失效时，被撞上的正是那条确定性的边界。
 
-**Match isolation strength to the user's capacity for oversight.** A developer who can read bash and a knowledge worker who can't are not running the same threat model. The question of whether a user can evaluate what an agent is about to do should help determine the containment strategy, and answering it wrong in either direction—too much friction for experts, too much trust for non-experts—is its own failure.
+**让隔离强度与用户的监督能力相匹配。**能读懂 bash 的开发者与读不懂的知识工作者，面对的并非同一个威胁模型。「用户能否评判智能体即将做什么」这个问题，应当帮助决定约束策略；而无论朝哪个方向答错——对专家摩擦过大，对非专家信任过多——本身就是一种失败。
 
-**Be wary of custom components.** Battle-tested hypervisors, syscall filters, and container runtimes have survived more adversarial attention than anything you'll build. Across every deployment described here, the standard primitives held while our own work around them exposed flaws.
+**警惕自定义组件。**久经沙场的虚拟化框架、系统调用过滤器和容器运行时，经历过的对抗性审视远多于你将构建的任何东西。在本文描述的每一次部署中，标准原语都守住了，暴露出缺陷的是我们围绕它们自己写的东西。
 
-Ultimately, while agents may be a new category of software, their system-level interactions are not. They still read files, open sockets, and spawn processes; this makes containment with mature tooling a crucially viable defense. The risk-reward balance of deployments will keep shifting as AI develops, but placing a hard limit on blast radius often forces that balance into the right direction.
+归根结底，智能体或许是一类新软件，但它们在系统层面的交互并不新。它们照样读文件、开套接字、起进程；这使得用成熟工具做约束成为一项极为可行的防御。随着 AI 发展，部署的风险收益平衡会持续移动，但给爆炸半径设下硬上限，常常能把这个平衡推向正确的方向。
 ---
 
 ## 注释
 
-<sup>1</sup>Claude Code auto mode delegates command approvals to a model-based classifier; it minimizes friction (roughly 0.4% of benign commands blocked) at the cost of missing a fraction of risky ones (~17% of overeager actions get through), so it's one layer of defense-in-depth inside a sandbox, not a substitute for one.
+<sup>1</sup>Claude Code 自动模式把命令审批委托给一个基于模型的分类器；它以漏掉一小部分风险操作为代价（约 17% 的越界操作会通过）来尽量减小摩擦（约 0.4% 的良性命令被拦），因此它是沙箱内部纵深防御的一层，而不是沙箱的替代品。
 ---
 
 ## 致谢
 
-Written by Max McGuinness, Mikaela Grace, Jiri De Jonghe, Jake Eaton, and Abel Ribbink.
+作者：Max McGuinness、Mikaela Grace、Jiri De Jonghe、Jake Eaton、Abel Ribbink。
 
-We're also grateful to Hanah Ho, Hasnain Lakhani, Pedram Navid, Molly Villagra, Maya Nielan, Akila Srinivasan, Travis Szucs, Sam Attard, Alfred Xing, Mohamad El Hajj, Gabby Curtis, David Dworken, Adam Jones, Amie Rotherham, Christian Ryan, Lucas Smedley, Brett Andrews, and others for their contributions.
+也感谢 Hanah Ho、Hasnain Lakhani、Pedram Navid、Molly Villagra、Maya Nielan、Akila Srinivasan、Travis Szucs、Sam Attard、Alfred Xing、Mohamad El Hajj、Gabby Curtis、David Dworken、Adam Jones、Amie Rotherham、Christian Ryan、Lucas Smedley、Brett Andrews 及其他同仁的贡献。
 
-Special thanks to our security and product engineering teams, and to the individuals and organizations that have reported vulnerabilities in Claude products.
+特别感谢我们的安全与产品工程团队，以及报告过 Claude 产品漏洞的个人与组织。
