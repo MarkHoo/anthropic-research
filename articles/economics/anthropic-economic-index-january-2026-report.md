@@ -24,7 +24,7 @@ The results reveal striking geographic variation, real-world estimates of AI tas
 
 The data we release alongside this report are the most comprehensive to date, covering five new dimensions of AI use, consumer and firm use, and country and region breakdowns for Claude.ai.
 
-### What has changed since our last report
+### 自上期报告以来的变化
 
 In the first chapter, we revisit findings from our previous [Economic Index report](https://www.anthropic.com/research/anthropic-economic-index-september-2025-report) published in September 2025. We find:
 

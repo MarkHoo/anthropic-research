@@ -501,7 +501,7 @@
   "md_en": "articles_en/economics/anthropic-economic-index-january-2026-report.md",
   "hero": null,
   "readingTime": 205,
-  "words": 102653,
+  "words": 102625,
   "readingTime_en": 69,
   "words_en": 15216
  },
@@ -2021,8 +2021,8 @@
  {
   "key": "research_economic_index_march_2026_report",
   "slug": "economic-index-march-2026-report",
-  "title": "Anthropic Economic Index report: Learning curves",
-  "summary": "Anthropic's fifth Economic Index report studies Claude usage in February 2026, building on the economic primitives framework introduced in our previous report.",
+  "title": "Anthropic 经济指数报告：学习曲线",
+  "summary": "Anthropic 第五份经济指数报告研究 2026 年 2 月的 Claude 使用情况，建立在上期报告提出的经济原语框架之上。",
   "title_en": "Anthropic Economic Index report: Learning curves",
   "summary_en": "Anthropic's fifth Economic Index report studies Claude usage in February 2026, building on the economic primitives framework introduced in our previous report.",
   "categories": [
@@ -2034,8 +2034,8 @@
   "md": "articles/economics/economic-index-march-2026-report.md",
   "md_en": "articles_en/economics/economic-index-march-2026-report.md",
   "hero": null,
-  "readingTime": 61,
-  "words": 30480,
+  "readingTime": 23,
+  "words": 11364,
   "readingTime_en": 21,
   "words_en": 4529
  },
@@ -3240,8 +3240,8 @@
  {
   "key": "research_measuring_capabilities_pacing_frontier",
   "slug": "measuring-capabilities-pacing-frontier",
-  "title": "Measuring model capabilities for pacing the frontier",
-  "summary": "Jared Kaplan shares Anthropic’s pretraining loss curve, and weighs the advantages and drawbacks of using loss to pace frontier AI.",
+  "title": "衡量用于把控前沿节奏的模型能力",
+  "summary": "Jared Kaplan 分享 Anthropic 的预训练损失曲线，并权衡用损失来把控前沿 AI 的利与弊。",
   "title_en": "Measuring model capabilities for pacing the frontier",
   "summary_en": "Jared Kaplan shares Anthropic’s pretraining loss curve, and weighs the advantages and drawbacks of using loss to pace frontier AI.",
   "categories": [
@@ -3253,8 +3253,8 @@
   "md": "articles/uncategorized/measuring-capabilities-pacing-frontier.md",
   "md_en": "articles_en/uncategorized/measuring-capabilities-pacing-frontier.md",
   "hero": null,
-  "readingTime": 48,
-  "words": 24028,
+  "readingTime": 17,
+  "words": 8556,
   "readingTime_en": 17,
   "words_en": 3800
  },
@@ -3913,8 +3913,8 @@
  {
   "key": "research_provable_inference",
   "slug": "provable-inference",
-  "title": "Progress on provable inference for large language models",
-  "summary": "We have made progress on a type of cryptographic proof known as a “zkSNARK.” In this post, we share some of that progress, primarily through a system we call FlashProve.",
+  "title": "大语言模型可证明推理的进展",
+  "summary": "我们在一类称为「zkSNARK」的密码学证明上取得进展。本文通过一个叫 FlashProve 的系统分享其中部分进展。",
   "title_en": "Progress on provable inference for large language models",
   "summary_en": "We have made progress on a type of cryptographic proof known as a “zkSNARK.” In this post, we share some of that progress, primarily through a system we call FlashProve.",
   "categories": [
@@ -3926,8 +3926,8 @@
   "md": "articles/uncategorized/provable-inference.md",
   "md_en": "articles_en/uncategorized/provable-inference.md",
   "hero": null,
-  "readingTime": 62,
-  "words": 31122,
+  "readingTime": 24,
+  "words": 12231,
   "readingTime_en": 21,
   "words_en": 4538
  },
@@ -4767,15 +4767,15 @@
   "md_en": "articles_en/economics/what-work-can-robots-do.md",
   "hero": null,
   "readingTime": 179,
-  "words": 89705,
+  "words": 89693,
   "readingTime_en": 50,
   "words_en": 11088
  },
  {
   "key": "research_working_with_ai",
   "slug": "working-with-ai",
-  "title": "Working with AI",
-  "summary": "We interviewed people at 58 companies that use Claude about how AI is changing their work. They described few layoffs but reduced hiring, and said the most valuable uses of AI often involved reorganizing roles and workplaces around it.",
+  "title": "与 AI 共事",
+  "summary": "我们访谈了 58 家使用 Claude 的公司，了解 AI 如何改变其工作。他们描述的裁员很少，但招聘减少，并说 AI 最有价值的用途往往涉及围绕它重组角色与工作场所。",
   "title_en": "Working with AI",
   "summary_en": "We interviewed people at 58 companies that use Claude about how AI is changing their work. They described few layoffs but reduced hiring, and said the most valuable uses of AI often involved reorganizing roles and workplaces around it.",
   "categories": [
@@ -4787,8 +4787,8 @@
   "md": "articles/economics/working-with-ai.md",
   "md_en": "articles_en/economics/working-with-ai.md",
   "hero": null,
-  "readingTime": 102,
-  "words": 50890,
+  "readingTime": 32,
+  "words": 15991,
   "readingTime_en": 35,
   "words_en": 7620
  },

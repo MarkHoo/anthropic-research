@@ -65,7 +65,8 @@
   "b60_all",
   "b61_all",
   "b62_all",
-  "b63_all"
+  "b63_all",
+  "b64_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -159,6 +160,7 @@
   "ecdsa-curve-origins",
   "economic-index-data-release-december-2026",
   "economic-index-geography",
+  "economic-index-march-2026-report",
   "economic-index-primitives",
   "economic-index-survey-announcement",
   "economic-policy-responses",
@@ -213,6 +215,7 @@
   "many-shot-jailbreaking",
   "mapping-mind-language-model",
   "measuring-agent-autonomy",
+  "measuring-capabilities-pacing-frontier",
   "measuring-faithfulness-in-chain-of-thought-reasoning",
   "measuring-model-persuasiveness",
   "measuring-progress-on-scalable-oversight-for-large-language-models",
@@ -242,6 +245,7 @@
   "project-vend-2",
   "prompt-injection-defenses",
   "property-based-testing",
+  "provable-inference",
   "question-decomposition-improves-the-faithfulness-of-model-generated-reasoning",
   "reasoning-models-dont-say-think",
   "red-teaming-language-models-to-reduce-harms-methods-scaling-behaviors-and-lessons-learned",
@@ -278,12 +282,13 @@
   "trustworthy-agents",
   "values-wild",
   "wellbeing-ai-use",
+  "working-with-ai",
   "writing-tools-for-agents",
   "yes-claude-can-do-nine-loops",
   "your-thoughts-on-ai",
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 9672,
+ "human_segments": 10044,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }

@@ -1,5 +1,5 @@
 ---
-title: "Progress on provable inference for large language models"
+title: "大语言模型可证明推理的进展"
 lang: zh
 source: "https://www.anthropic.com/research/provable-inference"
 published: 2026-11-02
@@ -8,189 +8,189 @@ categories: ["uncategorized"]
 tags: ["Transparency", "Cybersecurity", "Global stability", "Open source", "Coding", "Compute verification"]
 ---
 
-# Progress on provable inference for large language models
+# 大语言模型可证明推理的进展
 
 > 发布时间：2026-11-02 ｜ 分类：uncategorized
 
-**摘要：** We have made progress on a type of cryptographic proof known as a “zkSNARK.” In this post, we share some of that progress, primarily through a system we call FlashProve.
+**摘要：** 我们在一类称为「zkSNARK」的密码学证明上取得进展。本文通过一个叫 FlashProve 的系统分享其中部分进展。
 
 > 原文：[https://www.anthropic.com/research/provable-inference](https://www.anthropic.com/research/provable-inference)
 
-**Roy Rinberg (Anthropic), Alex Allain (Anthropic); Alessandro Chiesa (EPFL, StarkWare), Miranda Christ (MIT, RESI), Rahul Dalal (Anthropic STEM Fellows Program, Succinct), Giacomo Fenzi (EPFL), Ben Mayer (Anthropic Fellows Program, MIT), Guy Weissenberg (EPFL)**
+**Roy Rinberg（Anthropic）、Alex Allain（Anthropic）；Alessandro Chiesa（EPFL、StarkWare）、Miranda Christ（MIT、RESI）、Rahul Dalal（Anthropic STEM Fellows Program、Succinct）、Giacomo Fenzi（EPFL）、Ben Mayer（Anthropic Fellows Program、MIT）、Guy Weissenberg（EPFL）**
 
 ## 内容摘要
 
-When you talk to a friend in person, you have many ways to know it is really them: you can see them, hear them, shake their hand. When you talk to an AI model, you have almost none. A user querying a model today cannot check that the responses came from the specific model that a developer claims is responding, as opposed to one secretly substituted in by a routing service for cost reasons, or even by an attacker who has tampered with the token stream. Judging from the model’s output alone is unreliable, even if it produces high-quality responses. Cryptographic proofs of inference solve this problem: they let a model provider commit to a model and then prove that each response was produced by that model. Such proofs could enable applications ranging from consumer products to internal security, and could contribute to a toolkit for verifying compliance with AI pacing requirements.
+当你与朋友当面交谈，有许多方式确认那真是他们：看得见、听得见、能握手。当你与 AI 模型交谈，几乎什么都没有。今天查询模型的用户，无法核查回应确实来自开发者声称在应答的那个模型，而非路由服务出于成本原因偷偷换上的另一个，甚至不是攻击者篡改过 token 流的某个模型。仅凭模型输出判断并不可靠，哪怕它产出高质量回应。推理的密码学证明解决这个问题：它们让模型提供方先对模型做出承诺，再证明每条回应由该模型产生。这类证明能支撑从消费级产品到内部安全的应用，也可为核验 AI 节奏要求合规性的工具箱添砖加瓦。
 
-Specifically, we have made progress on a powerful type of cryptographic proof known as a “zkSNARK”, which is uniquely fit for **provable inference** (owing to its strong hiding and efficiency properties). In this post, we share some of that progress, primarily through a system we call FlashProve. A brief technical summary is as follows:
+具体说，我们在一类强大的密码学证明「zkSNARK」上取得进展，它因强隐藏性与高效性而独独适合**可证明推理**。本文通过一个叫 FlashProve 的系统分享其中部分进展。简要技术总结如下：
 
-1. Claude has produced improvements on zkSNARKs for inference, building a system that is substantially faster than prior open-source systems.
-  1. For a large model (Llama 4 Maverick, 400B-parameter mixture of experts), a single H100 GPU generates proofs at around 110 tokens/second, with a proof size of ~19 MB per 1,024-token request, when in 4-bit quantized weights, using integer arithmetic in prefill. This is ~70-95x the GPU time of running the model itself on vLLM, a common open-source library.
-  1. Prior open-source systems are orders of magnitude slower, as we discuss in [section 6](https://www.anthropic.com/research/provable-inference#prior-work). Claude found novel ways to apply state-of-the-art tools in the cryptography and security literature, while relying on well-established design principles for cryptographic proof systems. The commitment to the model, and subsequent inference proofs, hide the weights of the model; hiding the architecture of the model is not a goal of this system.
-1. Claude is good at optimization, but often makes decisions that are hard to evaluate, especially in large complex systems. We counter this by providing top-level auditable statements in Lean (a formal verification language) for the claimed security guarantees.
+1. Claude 在面向推理的 zkSNARK 上做出了改进，搭出的系统显著快于此前开源系统。
+  1. 对一个大模型（Llama 4 Maverick，400B 参数混合专家），在 4 比特量化权重、prefill 阶段使用整数算术时，单块 H100 GPU 以约 110 token/秒生成证明，每 1,024-token 请求的证明大小约 19 MB。这是在 vLLM（常见开源库）上运行模型本身所需 GPU 时间的约 70–95 倍。
+  1. 此前的开源系统慢几个数量级，我们在[第 6 节](https://www.anthropic.com/research/provable-inference#prior-work)讨论。Claude 找到了把密码学与安全文献中最新工具用上去的新办法，同时依托密码证明系统久经检验的设计原则。对模型的承诺及随后的推理证明隐藏模型权重；隐藏模型架构并非本系统的目标。
+1. Claude 擅长优化，却常做出难以评估的决策，尤其在大型复杂系统中。我们的对策是：用 Lean（一种形式化验证语言）为所声称的安全保证提供顶层可审计陈述。
 
-Today we are releasing five artifacts:
+今天我们发布五项成果：
 
-- The current blog post, which outlines our system and its potential applications;
-- A [technical report](https://www.anthropic.com/document/flashprove-technical-report) explaining the details of our system;
-- A (Claude-written) [protocol specification](https://github.com/anthropics/FlashProve/blob/main/paper/paper.pdf) document;
-- [Executable code](https://github.com/anthropics/FlashProve) that includes: a [prover](https://github.com/anthropics/FlashProve/tree/main/prover) and two verifiers, a [fast verifier](https://github.com/anthropics/FlashProve/tree/main/verifier) in C++, and a [provably correct verifier](https://github.com/anthropics/FlashProve/tree/main/tools/lean-verify) in Lean; and
-- [Lean proofs](https://github.com/anthropics/FlashProve/tree/main/lean) for the top level mathematical statements, along with an [interactive visualizer](https://github.com/anthropics/FlashProve/blob/main/lean/STATEMENTS.html) of the Lean theorems to aid with auditing.
+- 本篇博文，概述我们的系统及其潜在应用；
+- 一份[技术报告](https://www.anthropic.com/document/flashprove-technical-report)，解释系统细节；
+- 一份（Claude 撰写的）[协议规范](https://github.com/anthropics/FlashProve/blob/main/paper/paper.pdf)文档；
+- [可执行代码](https://github.com/anthropics/FlashProve)，包含：一个[证明器](https://github.com/anthropics/FlashProve/tree/main/prover)与两个验证器，一个用 C++ 写的[快速验证器](https://github.com/anthropics/FlashProve/tree/main/verifier)，以及一个用 Lean 写的[可证明正确的验证器](https://github.com/anthropics/FlashProve/tree/main/tools/lean-verify)；以及
+- 针对顶层数学陈述的 [Lean 证明](https://github.com/anthropics/FlashProve/tree/main/lean)，以及一个辅助审计的 Lean 定理[交互式可视化器](https://github.com/anthropics/FlashProve/blob/main/lean/STATEMENTS.html)。
 
-We release our code, Lean proofs, and documentation under the Apache 2.0 license.<sup>1</sup> This research post is meant to share intermediate progress, and not a completed research agenda. We are sharing this explicitly with the goal that others look at what we have done, take it, and improve it.
+我们以 Apache 2.0 许可发布代码、Lean 证明与文档。<sup>1</sup>这篇研究文章意在分享阶段性进展，而非一项已完成的研究议程。我们明确以此分享，目标是让别人看看我们做了什么，拿去，再改进。
 
 ## 引言
 
-When a user sends a request to an AI model, today they have no way of knowing for certain that the model they selected is the one that generated the response. For everyday uses, in which users mostly care about the output and not necessarily which specific model produced it, this is a less pressing concern. But there are several cases where such assurance would be useful. For example, independent evaluators who test AI models before and after release need to know that the model they are evaluating is the model being served. Clients who use a model through a third-party routing service want assurance that the tokens came from the model they paid for. And if a cyberattacker modifies the token stream while pretending to be a given model, a user has no way to detect it from the output alone.
+当用户向 AI 模型发出请求，今天他们无从确知所选模型就是生成回应的那个。对日常用途——用户多在意输出、未必在意是哪个具体模型产出——这没那么紧迫。但有若干情形下这种保证很有用。例如，在模型发布前后测试 AI 模型的独立评估者，需要知道所评估的模型就是正在服务的模型；通过第三方路由服务使用模型的客户，想要保证 token 来自自己付费的那个模型；而若网络攻击者篡改 token 流、冒充某个模型，用户仅凭输出无法察觉。
 
-However, enabling verification of model responses is challenging. Most frontier models’ weights are kept private, and even if the user had access to the weights, checking that a given response was produced by a model with those weights would involve running the model, which requires computational resources far beyond what a typical user (or even evaluator) can afford.
+然而，让模型回应可验证是有挑战的。多数前沿模型的权重保密，即便用户拿到权重，核查某条回应是否由具备这些权重的模型产出，也要运行模型，所需算力远超典型用户（甚至评估者）能负担。
 
-The goal of *provable inference* (PI) is to enable a user with limited computational resources and without any information about the weights to verify that a response came from the requested model. PI is motivated both by a desire to increase customer trust in AI providers, and—because it can be used to provide assurances to independent evaluators and allows providers to demonstrate that they are meeting certain commitments and legal obligations—it also has implications for pacing the frontier of AI development and for AI regulation.
+*可证明推理*（PI）的目标，是让算力有限、且对权重一无所知的用户，能验证一条回应来自所请求的模型。PI 的动机既在于提高客户对 AI 提供方的信任，也在于——因为它能给独立评估者提供保证、并让提供方证明自己在履行某些承诺与法律义务——它还有关乎把控 AI 发展前沿与 AI 监管的含义。
 
-One way to implement PI is via a cryptographic object called a *zero-knowledge succinct argument: *the model provider sends, along with the claimed response, a short *proof *(say, a few megabytes) that the user can *quickly* verify (ideally, in seconds on a CPU). If the claimed response deviates from the specified model, the user’s check will fail. Importantly, cryptographic techniques ensure that the proof reveals *nothing* about the model’s weights.
+实现 PI 的一条路，是借助一种叫*零知识简洁论证*的密码学对象：模型提供方随所声称的回应一道，发来一份短*证明*（比如几兆字节），用户能*快速*验证（理想情况在 CPU 上几秒）。若所声称的回应偏离指定模型，用户的检查就会失败。重要的是，密码学技术确保该证明*不泄露*关于模型权重的任何信息。
 
-Today, we release FlashProve: an **open-source performant prototype for provable inference**. For a 400B-parameter mixture-of-experts model (Llama 4 Maverick, 4-bit quantization), we show that a single H100 GPU generates proofs at over 100 tokens/second, with proof size of ~19 MB per 1,024-token request (~70-95 times the GPU time that vLLM, a common open-source library, takes to process prompts of the same length).
+今天，我们发布 FlashProve：一个**面向可证明推理的开源高性能原型**。对 400B 参数混合专家模型（Llama 4 Maverick，4 比特量化），我们显示单块 H100 GPU 以超过 100 token/秒生成证明，每 1,024-token 请求的证明大小约 19 MB（约为 vLLM 这一常见开源库处理同长度提示所需 GPU 时间的 70–95 倍）。
 
-The release comes with executable code, Lean formalization, and a technical description of the protocol. Our aim is twofold: (i) accelerating and facilitating the development of provable inference; and (ii) demonstrating that zero-knowledge succinct arguments are practical for provable inference.
+此次发布附带可执行代码、Lean 形式化与协议的技术描述。我们的目标有二：（i）加速并便利可证明推理的发展；（ii）证明零知识简洁论证对可证明推理是实用的。
 
-We believe that this progress has meaningful implications for security, in **pacing AI development**, in **providing AI customers with integrity guarantees**, in **facilitating tooling for auditors and regulators**, and more.
+我们相信这一进展对安全有实质含义，在**把控 AI 发展节奏**、在**为 AI 客户提供完整性保证**、在**为审计者与监管者促成工具**等方面皆是如此。
 
-## Trust challenges in AI proliferation
+## AI 扩散中的信任挑战
 
-The development of artificial intelligence and its growing role in our digital infrastructure and economy raises [trust challenges](https://arxiv.org/abs/2004.07213) that AI providers must answer. Addressing these and other challenges is facilitated by relying on tools for *provable inference (PI).*
+人工智能的发展、及其在数字基础设施与经济中日益增长的角色，带来 AI 提供方必须回答的[信任挑战](https://arxiv.org/abs/2004.07213)。应对这些及其他挑战，可借重*可证明推理（PI）*的工具。
 
-Tools for PI include hardware approaches, software approaches, or a combination of both. Here, we focus on a software-only approach: a cryptographic tool known as a “zkSNARK” (*zero-knowledge succinct argument of knowledge*). Informally, a zkSNARK is a system allowing a *prover *to convince a *verifier*, by way of a short “certificate”, that a given computation was executed correctly; crucially, the certificate is *zero-knowledge* in that it reveals no information beyond what is implied by the computation’s correctness and is *succinct* in that it’s exponentially faster to verify compared to the proved computation.
+PI 的工具包括硬件路径、软件路径，或两者结合。这里聚焦纯软件路径：一种叫「zkSNARK」的密码学工具（*零知识简洁知识论证*）。不严格地说，zkSNARK 是让*证明者*借一份简短「证书」说服*验证者*某次计算被正确执行的系统；关键在于，该证书*零知识*，即除计算正确性所隐含的信息外不泄露任何信息，且*简洁*，即验证起来比被证明的计算快指数级。
 
-Below we outline several challenges and how zkSNARKs help in addressing them.
+下面概述若干挑战，以及 zkSNARK 如何帮助应对。
 
-### Challenge 1: pacing
+### 挑战 1：节奏把控
 
-Some proposals to [regulate](https://thefuturesociety.org/international-ai-verification) and [pace](https://darioamodei.com/post/we-must-pace-the-frontier) AI development rely on [monitoring hardware and how it is used](https://arxiv.org/abs/2402.08797). For example, a provider might be required to [devote its hardware to inference](https://arxiv.org/abs/2506.15867) rather than to training a powerful new model. The provider might try to cheat by serving cheaper models or using compute in an unexpected way, freeing up resources for training. How can a regulator reliably ensure that the hardware is used for inference?
+一些[监管](https://thefuturesociety.org/international-ai-verification)与[把控](https://darioamodei.com/post/we-must-pace-the-frontier) AI 发展的提议，依赖[监控硬件及其用途](https://arxiv.org/abs/2402.08797)。例如，可能要求提供方[把硬件用于推理](https://arxiv.org/abs/2506.15867)而非训练一个强大的新模型。提供方可能试图靠服务更便宜的模型、或以意外方式使用算力来作弊，腾出资源做训练。监管者如何可靠地确保硬件用于推理？
 
-*How zkSNARKs can help: *The regulator can ask the provider for certificates covering the inference requests served in a given period. The certificates must show that the requests were generated by the claimed model. A malicious provider cannot satisfy this request unless its hardware was genuinely serving the right model. Using a zkSNARK, the regulator can check that the provider claims are valid without needing the elaborate hardware setup that the provider may have, and at the same time the provider has the guarantee that the regulator does not learn proprietary model information.<sup>2</sup> We note that although this verifies that the hardware is serving inference, it does not establish that the hardware is not, e.g., training on the side.
+*zkSNARK 如何帮上忙： *监管者可要求提供方给出覆盖某段时期内所服务推理请求的证书。证书必须显示这些请求由所声称的模型生成。恶意提供方除非其硬件确实在服务正确的模型，否则无法满足这一要求。借 zkSNARK，监管者无需提供方可能拥有的复杂硬件设置就能核查提供方声称有效，同时提供方得到保证：监管者不会学到专有模型信息。<sup>2</sup>我们注意到，这虽验证了硬件在服务推理，却并不能确立硬件没有例如在一旁做训练。
 
-### Challenge 2: tamper detection
+### 挑战 2：篡改检测
 
-As AI models grow more valuable, the servers that run them become [prime targets](https://www.rand.org/pubs/research_reports/RRA2849-1.html). An attacker or rogue agent may [compromise an inference server](https://www.wiz.io/blog/nvidia-triton-cve-2025-23319-vuln-chain-to-ai-server) to exfiltrate the weights, serve users malicious responses (such as delivering malware to the user’s computer), and more, all while [hiding among genuine responses](https://arxiv.org/abs/2511.02620). The adversary need not be external. As models become capable of improving and deploying themselves, a more advanced model could run in place of the one that was authorized and present itself as the weaker model, so as to avoid the classifiers and monitoring that would apply to it. In both cases the question is the same: how can a company be sure of *which weights* are actually running on its servers? In our [Frontier Safety Roadmap](https://www.anthropic.com/responsible-scaling-policy/roadmap), Anthropic set a [public goal](https://www.anthropic.com/responsible-scaling-policy/roadmap#moonshot-r-d-projects) to produce a prototype for verifying inference traffic: “*We will develop a prototype by September 30, 2026 of provable inference, a technique for reliably, provably ‘signing’ AI model outputs in a way that makes them attributable to a specific set of model weights.*” As stated in our RSP updates, we met that goal through a separate but related project, which signs our inference traffic and recomputes inference on a trusted server; the work in this blog post pursues the same objective by a different method.<sup>3</sup>
+随着 AI 模型越发值钱，运行它们的服务器成为[首要目标](https://www.rand.org/pubs/research_reports/RRA2849-1.html)。攻击者或失控智能体可能[攻陷推理服务器](https://www.wiz.io/blog/nvidia-triton-cve-2025-23319-vuln-chain-to-ai-server)以窃取权重、给用户投恶意回应（如把恶意软件送到用户电脑），并更多地在[真回应中藏身](https://arxiv.org/abs/2511.02620)。对手不必来自外部。随着模型能够改进并部署自身，一个更先进的模型可能顶替已获授权的那个、把自己伪装成较弱的模型，以躲开本会施加于它的分类器与监控。两种情形问题相同：公司如何确知服务器上实际跑的是*哪份权重*？在我们的[前沿安全路线图](https://www.anthropic.com/responsible-scaling-policy/roadmap)中，Anthropic 设了一项[公开目标](https://www.anthropic.com/responsible-scaling-policy/roadmap#moonshot-r-d-projects)：产出验证推理流量的原型：「*我们将在 2026 年 9 月 30 日前开发一个可证明推理的原型，该技术以一种能把 AI 模型输出归属到特定一组模型权重的方式，可靠、可证明地为输出『签名』。*」如我们 RSP 更新所述，我们通过一个独立但相关的项目达成了该目标，它为推理流量签名并在受信服务器上重算推理；本篇博文的工作以不同方法追求同一目标。<sup>3</sup>
 
-*How zkSNARKs can help:* The provider can require a valid zkSNARK from the server on every response. A proof is bound to a specific commitment to the weights, so it certifies not just that *some* model produced the response but that the *committed* model did. An attacker who compromises a server, or a model that substitutes itself for another, must then produce valid proofs for the expected weights to avoid detection, which they cannot do. The user may receive the proofs as well, since they leak no internal information (by zero knowledge) and are cheap to check (by succinctness); this limits what an attacker can accomplish through the inference API.
+*zkSNARK 如何帮上忙：* 提供方可以要求服务器对每条回应附带有效 zkSNARK。证明绑定于对权重的某份具体承诺，因此它不只证明*某个*模型产出了回应，而是证明*被承诺的*那个模型产出了。攻陷服务器的攻击者、或顶替另一个模型的模型，就必须为预期权重产出有效证明才能不被发现，而它们做不到。用户也可收到证明，因为（由零知识）它们不泄露内部信息，且（由简洁性）检查便宜；这限制了攻击者通过推理 API 能达成的事。
 
-### Challenge 3: text provenance
+### 挑战 3：文本溯源
 
-One may want to prove that considerable effort went into understanding/analyzing something. For example, a developer might claim that their software library was scanned for vulnerabilities by a frontier cybersecurity model, or a company might claim that its business plan was given the go-ahead by an appropriate model. How can a user verify these claims? The user might not have the resources to run the model itself (or they might not have the clearance to do so). Even publishing the chat logs gives no absolute guarantees; a developer might in theory fake them, generating them not with a frontier model but instead with a [cheaper one](https://arxiv.org/abs/2504.04715) or a [degraded version](https://kimi.com/blog/kimi-vendor-verifier). In general, how can users verify that they are being served by [their chosen model](https://arxiv.org/abs/2410.20247)?
+人们可能想证明，理解／分析某事确实投入了可观力气。例如，开发者可能声称其软件库已被某个前沿网络安全模型扫描过漏洞，或公司可能声称其商业计划已获某个合适模型放行。用户如何核验这些声称？用户可能没有资源自己运行模型（也可能没有权限这么做）。即便公布聊天记录也不能给绝对保证：理论上开发者可能伪造它们，不是用前沿模型、而是用[更便宜的](https://arxiv.org/abs/2504.04715)或[降级的版本](https://kimi.com/blog/kimi-vendor-verifier)生成。一般地，用户如何核验服务自己的正是[所选模型](https://arxiv.org/abs/2410.20247)？
 
-*How zkSNARKs can help:* The provider can append, along with each response, a zkSNARK proving that the output was produced by the claimed model on the given input. Succinctness lets the user check this certificate quickly, without specialized hardware, and zero-knowledge assures the provider that the user learns nothing about the proprietary weights. This complements [existing mechanisms](https://arxiv.org/abs/2511.20621) for verifying which model produced a response.
+*zkSNARK 如何帮上忙：* 提供方可以随每条回应附上一份 zkSNARK，证明输出由所声称模型在给定输入上产生。简洁性让用户无需专门硬件就能快速检查这份证书，零知识则让提供方放心用户不会学到专有权重。这补上了[现有机制](https://arxiv.org/abs/2511.20621)对「哪个模型产出了回应」的核验。
 
-For example, in a world where exploits are being found regularly, prior to releasing new code a model provider could provide the code-developer a Proof-of-Failure that the model-provider spent at least X tokens on a specific model, and did not achieve a specific result (for example, this specific model did not find any bugs in a specific patch, after trying for at least 1M tokens).
+例如，在一个漏洞被频繁发现的世界里，发布新代码前，模型提供方可以给代码开发者一份「失败证明」，证明提供方在某个具体模型上至少花了 X token、且未达成某个具体结果（例如，该具体模型在至少尝试 100 万 token 后，没在某个补丁里找到任何缺陷）。
 
-### Challenge 4: model approval
+### 挑战 4：模型审批
 
-Regulation might require providers to [serve only models approved as safe](https://arxiv.org/abs/2307.03718), rather than models deemed a cybersecurity or safety risk. A provider might have an incentive to circumvent this, since risky models might outperform competitors or be cheaper to serve. How can a regulator ensure that [only approved models are served](https://arxiv.org/abs/2507.15916)?
+监管可能要求提供方[只服务经审批为安全的模型](https://arxiv.org/abs/2307.03718)，而非被视为网络安全或安全风险者。提供方可能有动机规避，因为风险模型可能跑赢竞品或更便宜。监管者如何确保[只有获批模型被服务](https://arxiv.org/abs/2507.15916)？
 
-*How zkSNARKs can help:* The regulator can require the provider to attach a zkSNARK to its responses, enforcing the use of approved models. The proof binds each request to the used model, so it will not verify if the provider is using an unapproved model. The regulator can check this in a lightweight way thanks to succinctness without requiring to re-execute each request.
+*zkSNARK 如何帮上忙：* 监管者可要求提供方给回应附上 zkSNARK，强制使用获批模型。证明把每条请求绑定到所用模型，因此若提供方使用未获批模型，它就无法通过验证。借简洁性，监管者可以轻量核查，无需重跑每条请求。
 
-*A note on PI from trusted hardware.* Prior work often focuses on *trusted execution environments* to achieve PI. These are hardware-based solutions that provide privacy and attestation that rely on the manufacturer producing tamper-resistant hardware. In this research, our focus is on software-only cryptographic solutions whose security and privacy relies on the hardness of computational problems. Even in the face of compromised environments (hardware, operating system and more) an adversary cannot produce a invalid proof without breaking a computationally infeasible problem. Trusted hardware and cryptography are complementary approaches with different guarantees and tradeoffs. Both will play a role in addressing the above trust challenges.
+*关于受信硬件做 PI 的一点说明。* 既有工作常聚焦*可信执行环境*来实现 PI。这些是基于硬件的方案，其隐私与证明依赖厂商生产防篡改硬件。本研究中，我们聚焦纯软件的密码学方案，其安全与隐私依赖计算问题的困难性。即便面对被攻陷的环境（硬件、操作系统等），对手不破解一个计算上不可行的问题，也无法产出无效证明。受信硬件与密码学是互补路径，保证与取舍不同，两者都会在应对上述信任挑战中扮演角色。
 
-## Our system: FlashProve
+## 我们的系统：FlashProve
 
-FlashProve is a system for provable inference of large Mixture-of-Experts (MoE) language models. More details are in our [technical report](https://www.anthropic.com/document/flashprove-technical-report); here we outline the system.
+FlashProve 是面向大型混合专家（MoE）语言模型可证明推理的系统。更多细节见我们的[技术报告](https://www.anthropic.com/document/flashprove-technical-report)；这里概述系统。
 
-FlashProve involves two parties: the model provider (the *prover*) and a user (the *verifier*). It is split into two phases:
+FlashProve 涉及两方：模型提供方（*证明者*）与用户（*验证者*）。它分为两个阶段：
 
-- In the **offline phase**, the prover publishes a *commitment* to the model weights, which is a short fingerprint to pin down *one* exact choice of weights while the weights themselves remain hidden. The later inference claims will be checked against that commitment, i.e., the weight model committed to in this phase.
-- In the **online phase**, upon requests from the verifier (i.e., prompts and the corresponding output tokens), the prover produces a proof file proving the following statement:
+- 在**离线阶段**，证明者发布对模型权重的*承诺*，这是一枚短指纹，用来钉住*一份*确切的权重选择，而权重本身保持隐藏。此后的推理声称都将对照该承诺核查，即对照本阶段所承诺的权重模型。
+- 在**在线阶段**，应验证者请求（即提示与相应输出 token），证明者产出一份证明文件，证明下述陈述：
 
-*The committed model produces these output tokens when evaluated.*
+*被承诺的模型在求值时产出这些输出 token。*
 
-Anyone who holds the commitment, the prompt, and the reply can check it, without the weights and with limited compute power, and be convinced that the committed weights, run on this prompt, produce exactly these tokens.
+任何持有承诺、提示与回复的人都能检查它，无需权重、只用有限算力，就能确信被承诺的权重在该提示上运行恰好产出这些 token。
 
-### Guarantees
+### 保证
 
-A proof file satisfies the following “completeness” and “soundness” properties:
+一份证明文件满足以下「完备性」与「可靠性」性质：
 
-- **A proof file is accepted if it is honest (completeness). **An honest prover's proof is accepted by the verifier.
-- **A proof file cannot be forged (soundness).** It is effectively impossible (i.e., tantamount to breaking widely believed cryptographic assumptions) to produce a valid proof of a false statement, so the verifier does not have to trust the prover.
+- **诚实的证明文件会被接受（完备性）。 **诚实证明者的证明被验证者接受。
+- **证明文件无法伪造（可靠性）。** 产出一份假陈述的有效证明实际上不可能（即等同于破解广为相信的密码学假设），故验证者不必信任证明者。
 
-Completeness and soundness alone can be achieved by a computationally powerful verifier that knows the model weights (evaluate the model on the prompt and check whether the result matches the response). The next two properties are what makes the system non-trivial.
+仅完备性与可靠性，对知道模型权重、算力充足的验证者就能达成（在提示上求值模型、检查结果是否匹配回应）。下面两条性质才让系统变得不平凡。
 
-- **A proof file reveals nothing beyond the statement (zero-knowledge).** The verifier learns *nothing* about the weights, the intermediate values of the computation, or which experts ran at every layer. The model architecture (excluding the weights) is not hidden.
-- **A proof file is small and cheap to check (succinctness).** The attested computation is a run of a 400B-parameter (about 232 GB for a quantized version) model on an H100 GPU, while the verifier receives a proof file of about 19 MB that takes seconds to check on a 24-core CPU. An auditor, or a user with far less hardware than the provider, can check proof files without access to elaborate infrastructure.
+- **证明文件不泄露陈述之外的任何东西（零知识）。** 验证者对权重、计算的中间值、或每层跑了哪些专家，都学不到*任何*东西。模型架构（不含权重）不被隐藏。
+- **证明文件小且检查便宜（简洁性）。** 被证明的计算是一个 400B 参数模型（量化版约 232 GB）在 H100 GPU 上的一次运行，而验证者收到约 19 MB 的证明文件，在 24 核 CPU 上几秒即可检查。审计者、或硬件远少于提供方的用户，无需复杂基础设施就能检查证明文件。
 
 ### 评估
 
-We measured an implementation of the protocol on [Llama 4 Maverick](https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct) (a 400B-parameter mixture of experts, with ~17B parameters used per token), using the publicly available 4-bit weights. Each verifier request is a window of 1,024 tokens, and each proof checks one token. The prover runs on a server with a single H100 and 24 CPU cores, and the verifier on a CPU.
+我们在[Llama 4 Maverick](https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct)（400B 参数混合专家，每 token 约用 17B 参数）上以公开的 4 比特权重实测了该协议的一套实现。验证者的每个请求是 1,024 token 的窗口，每份证明检查一个 token。证明者跑在配单块 H100 与 24 CPU 核的服务器上，验证者跑在 CPU 上。
 
-- **Prover.** The prover runs on a server with a single H100 and 24 CPU cores. The *offline phase* runs once per model and takes about 39 minutes. (For technical reasons we discuss in the [technical report](https://www.anthropic.com/document/flashprove-technical-report), the resulting commitment is good for about 16 million requests, after which the provider has to commit again.) The *online phase*, on a batch of 24 requests, takes the prover about 223 seconds, which is 110 tokens per second, and each proof is 18.78 MB.
-- **Verifier.** The verifier runs on the client's CPU. It needs no GPU and only has access to a commitment to the weights. The client downloads the commitment, ~6.5 MB in all, and then one proof per request. Checking a proof takes 17 seconds on 24 threads (and 21 seconds on a single thread), including the offline phase's checks.
+- **证明者。** 证明者跑在配单块 H100 与 24 CPU 核的服务器上。*离线阶段*每个模型跑一次，约 39 分钟。（出于我们在[技术报告](https://www.anthropic.com/document/flashprove-technical-report)中讨论的技术原因，所得承诺约可用于 1,600 万次请求，之后提供方须重新承诺。）*在线阶段*对一批 24 个请求，证明者约用 223 秒，即每秒 110 token，每份证明 18.78 MB。
+- **验证者。** 验证者跑在客户端 CPU 上。它不需 GPU，且只能访问对权重的承诺。客户端下载承诺（共约 6.5 MB），再按请求下载一份证明。检查一份证明在 24 线程上耗时 17 秒（单线程 21 秒），含离线阶段的检查。
 
-Comparison with plain inference: We ran [vLLM](https://vllm.ai/), a widely used inference engine, with the FP8 release of the same model on eight H100s, and found that, per GPU, proving a batch of 24 requests takes about 72 times longer than vLLM takes to process the same 24 requests at once (66 to 77 across runs), and about 94 times longer when vLLM runs at the highest load we tried.
+与普通推理的对比：我们用广泛使用的推理引擎 [vLLM](https://vllm.ai/)，以同一模型的 FP8 版本在八块 H100 上跑，发现按 GPU 计，证明一批 24 个请求约比 vLLM 一次处理同样 24 个请求慢 72 倍（各次运行 66 到 77），而 vLLM 以我们试过的最高负载运行时约慢 94 倍。
 
-**Inside the system.** The underlying mechanism behind FlashProve is a zkSNARK of the kind deployed in peer-to-peer systems (e.g., [L2 networks](https://l2beat.com/layer2s/summary?filters=%7B%22ProofSystem%22%3A%7B%22values%22%3A%5B%22Validity%22%5D%7D%7D) such as [Starknet](https://www.starknet.io/) or [Mantle](https://www.mantle.xyz/) for blockchains like Ethereum). Our zkSNARK is built according to a well-established recipe: an underlying information-theoretic object called an *interactive oracle proof* (IOP) is compiled* *into a cryptographic proof by relying on hash functions (and offers even post-quantum security). Our IOP is assembled from state-of-the-art building blocks using tools such as *code proximity tests with linear constraints* and *lookup arguments*, which are based on techniques from coding theory and complexity theory. Combining these pieces into a bespoke IOP for inference is a delicate task; more details about the construction can be found in the technical report.
+**系统内部。** FlashProve 背后的机制，是点对点系统中部署的那类 zkSNARK（例如以太坊之类区块链的[L2 网络](https://l2beat.com/layer2s/summary?filters=%7B%22ProofSystem%22%3A%7B%22values%22%3A%5B%22Validity%22%5D%7D%7D)，如 [Starknet](https://www.starknet.io/) 或 [Mantle](https://www.mantle.xyz/)）。我们的 zkSNARK 按一套成熟配方构建：一个叫*交互式预言机证明*（IOP）的信息论底层对象，借哈希函数编译* *成密码学证明（甚至提供后量子安全）。我们的 IOP 用最先进的积木、借助带线性约束的*码邻近测试*与*查找论证*等工具组装，这些基于编码理论与复杂性理论的技术。把这些部件拼成专用于推理的定制 IOP 是件精细活；构造的更多细节见技术报告。
 
-### Engineering the system
+### 系统的工程实现
 
-FlashProve benefits from architectural decisions that we took, and which are discussed in detail in the [technical report](https://www.anthropic.com/document/flashprove-technical-report). Here we highlight a few:
+FlashProve 受益于我们做的若干架构决策，[技术报告](https://www.anthropic.com/document/flashprove-technical-report)中有详述。这里强调几点：
 
-- The prover's work is proportional to the experts that actually ran. In a MoE model a token uses ~17B of the 400B parameters, and the prover's work per token is proportional to those ~17B instead of all parameters (the proof still hides which experts were chosen).
-- Requests are proved in batches, after the fact. The prover reads finished text in one parallel pass (as in prefill), and it opens the commitment to the weights once per batch instead of once per request.
-- The system is designed to fit on a single GPU. The model weights at each layer are split to segments and are proven one segment of layers at a time. The weights are kept in ordinary memory and streamed in, so a single 80 GB GPU, with ~290 GB of host memory beside it, suffices.
+- 证明者的工作与实际跑过的专家成正比。在 MoE 模型中一个 token 用 400B 参数里的约 17B，证明者每 token 的工作与这约 17B 而非全部参数成正比（证明仍隐藏选了哪些专家）。
+- 请求按批、事后证明。证明者以一次并行遍历读完已完成的文本（同 prefill），并按批而非按请求打开一次对权重的承诺。
+- 系统设计为装得进单块 GPU。每层模型权重被切成分段，一次证明一层分段。权重留在普通内存中流式送入，因此单块 80 GB GPU 配上约 290 GB 主机内存就够。
 
-### Post-hoc versus in-line
+### 事后与在线
 
-When integrating proving mechanisms into inference servers there is a choice: in-line proving (i.e. proving alongside the inference) versus post-hoc proving (i.e. proving after-the-fact, for a subset of tokens). Our system follows the latter. In-line solutions are expected to be ultra-fast and may sacrifice security for efficiency, whereas post-hoc solutions are allowed to be slower and may not suffer such a tradeoff. On the other hand, post-hoc proving has limitations: added complexity of recomputation, the delay in getting guarantees about your traffic, and inherent “non-determinism”. We elaborate on the motivation and implications of post-hoc proving in the [technical report](https://www.anthropic.com/document/flashprove-technical-report).
+把证明机制集成进推理服务器时有个选择：在线证明（即随推理一并证明）对事后证明（即事后、对一部分 token 证明）。我们的系统走后者。在线方案被期待极快、可能为效率牺牲安全，而事后方案允许更慢、可不受此取舍所累。另一方面，事后证明也有局限：重算带来的额外复杂度、拿到流量保证的延迟，以及固有的「非确定性」。我们在[技术报告](https://www.anthropic.com/document/flashprove-technical-report)中详述事后证明的动机与含义。
 
-## Trustworthiness from formal verification
+## 来自形式化验证的可信度
 
-Cryptographic code is notoriously brittle and error-prone. How can users trust the code we’re releasing today?
+密码学代码出了名地脆弱、易错。用户如何信任我们今天发布的代码？
 
-The answer is **formal verification**: we use the Lean proof assistant to specify the protocol and the desired security properties. We prove these properties in a form that is machine-checkable and guaranteed to be correct (up to compiler errors). We target three top-level properties:
+答案是**形式化验证**：我们用 Lean 证明助手来规约协议与所需安全性质，以机器可检查、保证正确（除编译器错误外）的形式证明这些性质。我们瞄准三条顶层性质：
 
-1. **Completeness**: if the statement is correct, the resulting proof is accepted by the verifier.
-1. **Soundness**: any fake proof is rejected by the verifier (except with negligible probability).
-1. **Zero knowledge**: the proof reveals no information about the weights of the model, beyond what the verifier can infer from the response itself.<sup>4</sup>
+1. **完备性**：若陈述正确，所得证明被验证者接受。
+1. **可靠性**：任何假证明都被验证者拒绝（除可忽略概率外）。
+1. **零知识**：除验证者能从回应本身推断的之外，证明不泄露关于模型权重的任何信息。<sup>4</sup>
 
-These properties are stated in the so-called random oracle model, an information-theoretic way to analyze cryptographic protocols that rely on hash functions.
+这些性质在所谓随机预言机模型中陈述，这是分析依赖哈希函数之密码协议的一种信息论方式。
 
-Formal verification leaves two important trust gaps. First, the formal statements must be audited to ensure that they match their intent. This has to be done manually (though it is dramatically less onerous than auditing proofs); we provide an [interactive visualizer](https://github.com/anthropics/FlashProve/blob/main/lean/STATEMENTS.html) to assist with this.
+形式化验证留下两处重要信任缺口。第一，形式化陈述必须经审计，确保与其意图相符。这得人工完成（不过比审计证明轻松得多）；我们提供一个[交互式可视化器](https://github.com/anthropics/FlashProve/blob/main/lean/STATEMENTS.html)辅助。
 
-Second, the executable code must be audited to ensure it matches the formally-defined protocol for which the security properties are proven. How to best assist with this depends on the property, because soundness depends solely on the verifier, zero-knowledge depends solely on the prover, and completeness depends on their interaction.
+第二，可执行代码必须经审计，确保与「已证明安全性质」所针对的形式化定义协议相符。如何最好地辅助这一点取决于具体性质，因为可靠性只取决于验证者，零知识只取决于证明者，完备性取决于二者互动。
 
-- For soundness, we only need the verifier code to be correct (the entire value of having “proofs” is that you can fully distrust the prover if you trust the verifier). We provide an executable Lean verifier, alongside the C++ verifier. The Lean verifier runs more slowly, but Lean proves that it accepts only what the verifier in our soundness theorem accepts. Nevertheless, the C++ verifier is the one to use day to day: it carries no formal guarantee, and it agrees with the Lean verifier on every proof in our tests.
-- For completeness, the threat model does not assume adversarial attacks (the prover and verifier are honest). Therefore, a Lean verifier lets us gain confidence through standard software testing that the honest prover produces accepting proofs: run the prover on a correct statement, and then the Lean verifier on the resulting proof.
-- For zero knowledge, we only need the prover to be correct. However, unlike the verifier, the prover is an expensive procedure, and it would be impractical to run a Lean prover. We do not provide facilitations here: we expect that any prover that wants to hide the weights of a model they are serving has access to enough resources for careful agentic and/or human security audits to ensure equivalence to the Lean prover.
+- 对可靠性，我们只需验证者代码正确（有「证明」的全部价值就在于，只要信任验证者，你就能完全不信任证明者）。除 C++ 验证器外，我们还提供可执行的 Lean 验证器。Lean 验证器跑得更慢，但 Lean 证明它只接受我们可靠性定理中的验证者所接受的东西。尽管如此，日常该用的仍是 C++ 验证器：它不带形式化保证，但在我们测试中与我们测试里的每份证明都与 Lean 验证器一致。
+- 对完备性，威胁模型不假设对抗攻击（证明者与验证者都诚实）。因此，Lean 验证器让我们通过标准软件测试获得信心，确认诚实证明者产出被接受的证明：在正确陈述上跑证明者，再对所得证明跑 Lean 验证器。
+- 对零知识，我们只需证明者正确。然而与验证者不同，证明者是昂贵过程，跑一个 Lean 证明器并不现实。我们在此不提供便利：我们预期，任何想隐藏所服务模型权重的证明者，都有足够资源做细致的智能体式与／或人工安全审计，以确保与 Lean 证明器等价。
 
-## Prior work
+## 既有工作
 
-Achieving provable inference is the objective of a line of work colloquially termed “zkML”. Early works, such as [SafetyNets](https://proceedings.neurips.cc/paper_files/paper/2017/file/6048ff4e8cb07aa60b6777b6f7384d52-Paper.pdf) (2017) verified a two-conv-layer MNIST CNN and a small fully connected speech model, [zkCNN](https://eprint.iacr.org/2021/673) (2021) reached VGG-16 (15M parameters) at 88.3 s per proof, and [Kang et al](https://arxiv.org/abs/2210.08674). (2022) proved MobileNet v2 on full-resolution ImageNet.
+实现可证明推理，是俗称为「zkML」一条工作线的目标。早期工作如 [SafetyNets](https://proceedings.neurips.cc/paper_files/paper/2017/file/6048ff4e8cb07aa60b6777b6f7384d52-Paper.pdf)（2017）验证了两层卷积的 MNIST CNN 与一个小型全连接语音模型，[zkCNN](https://eprint.iacr.org/2021/673)（2021）达到 VGG-16（1,500 万参数）、每份证明 88.3 秒，[Kang 等](https://arxiv.org/abs/2210.08674)（2022）在全分辨率 ImageNet 上证明了 MobileNet v2。
 
-Transformer proofs followed: [ZKML’s GPT-2](https://ddkang.github.io/papers/2024/zkml-eurosys.pdf) took about 159 s per token for 117M parameters (≈0.006 tok/s), and [Modulus Labs’](https://medium.com/@CountableMagic/chapter-14-the-worlds-1st-on-chain-llm-7e389189f85e) 1.5B-parameter GPT-2 XL needed over 90 hours. EZKL (2023) proved a 1M-parameter GPT-style transformer in about 966 s per token (≈0.001 tok/s). Performance progressively improved: [zkLLM](https://arxiv.org/abs/2404.16109) (2024) proved LLaMA-2-13B on a 2,048-token input in about 15 minutes on GPU, which is ≈0.001 tok/s per new token, or ~2.5 tok/s in the batch. In 2025, [zkGPT](https://eprint.iacr.org/2025/1184.pdf) reduced GPT-2 to 21.8 s (≈0.05 tok/s), [zkPyTorch](https://eprint.iacr.org/2025/535) proved Llama-3 8B at ~150 s per token on one CPU core (≈0.007 tok/s), and [ZKTorch](https://arxiv.org/abs/2507.07031) proved GPT-J (6B) in about 20 minutes (≈0.001 tok/s). [VerInf](https://github.com/JamesPetrie/VerInf) proved Llama 4 Maverick (the same 400B-parameter MoE model we prove) at ≈0.02 tok/s. [DeepProve](https://eprint.iacr.org/2026/1112), a current peer-reviewed state of the art, certifies an entire generated sequence with a single forward pass. It reaches about 2.9 tok/s for GPT-2 and 1.4 tok/s for Gemma 3 on one machine, and 31 tok/s distributed. [SASH's prover](https://www.aisafety.sg/research/what-proving-llm-inference-actually-costs-research-note) (2026) reached ≈1.25 tok/s on Llama 3.1 8B on a single H100.
+Transformer 的证明随之而来：[ZKML 的 GPT-2](https://ddkang.github.io/papers/2024/zkml-eurosys.pdf) 对 1.17 亿参数约每 token 159 秒（≈0.006 tok/s），[Modulus Labs 的](https://medium.com/@CountableMagic/chapter-14-the-worlds-1st-on-chain-llm-7e389189f85e) 15 亿参数 GPT-2 XL 需要 90 小时以上。EZKL（2023）对 100 万参数 GPT 式 transformer 约每 token 966 秒（≈0.001 tok/s）。性能逐步改善：[zkLLM](https://arxiv.org/abs/2404.16109)（2024）在 GPU 上约 15 分钟证明 LLaMA-2-13B 的 2,048-token 输入，约合每个新 token 0.001 tok/s，或按批约 2.5 tok/s。2025 年，[zkGPT](https://eprint.iacr.org/2025/1184.pdf) 把 GPT-2 压到 21.8 秒（≈0.05 tok/s），[zkPyTorch](https://eprint.iacr.org/2025/535) 在单 CPU 核上约每 token 150 秒证明 Llama-3 8B（≈0.007 tok/s），[ZKTorch](https://arxiv.org/abs/2507.07031) 约 20 分钟证明 GPT-J（6B，≈0.001 tok/s）。[VerInf](https://github.com/JamesPetrie/VerInf) 证明了 Llama 4 Maverick（我们所证的同一 400B 参数 MoE 模型），约 0.02 tok/s。[DeepProve](https://eprint.iacr.org/2026/1112) 是当前经同行评审的最先进方案，以单次前向传播认证整条生成序列，单机对 GPT-2 约 2.9 tok/s、对 Gemma 3 约 1.4 tok/s，分布式 31 tok/s。[SASH 的证明器](https://www.aisafety.sg/research/what-proving-llm-inference-actually-costs-research-note)（2026）在单块 H100 上对 Llama 3.1 8B 达到约 1.25 tok/s。
 
-Recently commercial efforts have reached impressive numbers, with [Attestable](https://attestable.com/blog/proving-llms-scale) proving Gemma 4 31B at 53–77 tok/s on a single H100; at the time of writing, Attestable has not released a corresponding open source library.
+近期商业努力也达到可观数字，[Attestable](https://attestable.com/blog/proving-llms-scale) 在单块 H100 上以 53–77 tok/s 证明 Gemma 4 31B；撰文时 Attestable 尚未发布相应开源库。
 
-The above numbers speak to the precipitous progress of provable inference in the past years. They should update our priors on what it is possible to prove in zero-knowledge.
+上述数字说明过去几年可证明推理的陡峭进展。它们该更新我们对「零知识里能证明什么」的先验判断。
 
-- In 2024, zkLLM proved a 13B model at about 2.5 tokens/second on one A100. The only earlier proof of Llama 4 Maverick that we know of, VerInf, reports 14.3 hours for 1,000 tokens on a DGX Spark, with a 93.6 GB proof which took almost a day to verify.
-- FlashProve proves the same model at 110 tokens/second on a single H100, with 19 MB proofs that can be verified in seconds. Attestable independently reports 53–77 tokens/second for a dense 31B model.
+- 2024 年，zkLLM 在一块 A100 上以约 2.5 token/秒证明 13B 模型。我们所知对 Llama 4 Maverick 唯一的更早证明 VerInf，报告在 DGX Spark 上 1,000 token 需 14.3 小时，证明 93.6 GB、验证耗时近一天。
+- FlashProve 在单块 H100 上以 110 token/秒证明同一模型，证明 19 MB、几秒即可验证。Attestable 独立报告对一个稠密 31B 模型达 53–77 token/秒。
 
-We believe that the progress should transfer to more models and architectures, yielding a flexible and powerful tool with overhead over native computation of roughly 2 orders of magnitude (about 70 to 95 times in our measurements), much less than previously expected.
+我们相信这一进展应能迁移到更多模型与架构，产出一项灵活而强大的工具，相对原生计算的开销约两个数量级（我们测量约 70 到 95 倍），远小于此前预期。
 
 ## 局限
 
-This release is a research prototype, and has the following technical limitations:
+本次发布是研究原型，有如下技术局限：
 
-- **No formal guarantees on fast executable code.** We provide a Lean implementation of the protocol (including an executable “slow” Lean verifier), along with security properties proved in Lean. The paper and the fast executable code are derived from the Lean protocol, but we do not guarantee that all three (Lean, paper, code) match each other.
-- **The proof is about an integer model under greedy decoding.** We prove an exact integer version of the published weights, and a proof asserts that each checked token is that model’s greedy choice. A reply from a floating-point implementation, or sampled decoding, could depart at some position and no longer exactly match the computation proved. The integer version is generally expected and empirically tested to be within some small error rate of true floating-point inference generically (even taking into account non-determinism of floating-point computations), though this does not cover adversarially designed prompts.
-- **Architecture hiding.** Our system assumes the served model uses a Mixture-of-Experts (MoE) architecture, in which each transformer layer’s feed-forward block is replaced by multiple expert sub-networks and a *router* that activates only a small subset of experts for each token and our system uses the MoE structure for efficiency gains. Other architectures, such as the dense models, are also widely used and its description may contain intellectual-property the model provider would like to keep secret. Indeed, one could also imagine a system that further hides the architecture of the model: the prover commits to both the weights and the architecture (i.e., the “executable code” for inference) via a hiding commitment and the verifier’s claim is about checking the execution of that committed executable on the commitment model.
-- **Side channel attacks.** The current guarantee of the protocol is that the proof itself reveals nothing about the weights of the committed model. However, “side channel attacks”, such as measuring the time it takes to produce a proof, could potentially reveal information about the weights. We consider this out of scope for this release.
-- **Longer contexts. **The system currently proves inference over contexts of up to 1,024 tokens. This is quite short in comparison to the contexts accumulated in chat settings. Ideally, this context length could be increased to full context windows for frontier models (which regularly have context windows of 100s of thousands to millions of tokens).
+- **快速可执行代码没有形式化保证。** 我们提供协议的 Lean 实现（含可执行的「慢速」Lean 验证器），以及在 Lean 中证明的安全性质。论文与快速可执行代码源自 Lean 协议，但我们不保证三者（Lean、论文、代码）彼此相符。
+- **证明针对贪心解码下的整数模型。** 我们证明已发布权重的一个精确整数版本，证明断言每个被检查 token 是该模型的贪心选择。浮点实现的回复、或采样解码，可能在某个位置偏离，不再精确匹配被证明的计算。一般预期并经实证检验，整数版本与真实浮点推理在某个小误差率之内（即便计入浮点计算的非确定性），不过这不覆盖对抗性设计的提示。
+- **架构隐藏。** 我们的系统假定所服务模型用混合专家（MoE）架构，其中每个 transformer 层的前馈块替换为多个专家子网络，以及一个*路由器*，它为每个 token 只激活一小部分专家，而我们的系统利用 MoE 结构换取效率增益。稠密模型等其他架构也被广泛使用，其描述可能含模型提供方想保密的知识产权。的确，也可以想象一个进一步隐藏模型架构的系统：证明者通过隐藏承诺同时对权重与架构（即推理的「可执行代码」）作出承诺，而验证者的声称是关于在该承诺模型上核查那份被承诺可执行代码的执行。
+- **侧信道攻击。** 协议当前的保证是，证明本身不泄露关于被承诺模型权重的任何信息。然而「侧信道攻击」，如测量产出证明所需时间，可能潜在泄露关于权重的信息。我们认为这超出本次发布范围。
+- **更长上下文。 **系统目前证明至多 1,024 token 上下文上的推理。相比聊天场景中累积的上下文，这相当短。理想情况下，该上下文长度可提升到前沿模型的完整上下文窗口（它们常有数十万到数百万 token 的上下文窗口）。
 ---
 
 ## 注释
 
-<sup>1</sup>For our open-source research, we used Llama 4 Maverick (400B parameters), a model by Meta, in a third party’s public 4-bit conversion on Hugging Face. The weights are not in this release: readers download them from Hugging Face themselves, under Meta’s Llama 4 license. In this release we share small things computed from the model, such as commitment IDs, checksums, performance numbers and some parameter settings (THIRD_PARTY.md lists them all), and we encourage readers to verify our results themselves, as well as to adapt this work to other models. Running the full example takes a large GPU machine and access to Meta’s tokenizers.
+<sup>1</sup>我们的开源研究用了 Meta 的 Llama 4 Maverick（400B 参数），采用第三方在 Hugging Face 上公开的 4 比特转换。权重不在本次发布中：读者按 Meta 的 Llama 4 许可自行从 Hugging Face 下载。本次发布中我们分享从模型算出的小东西，如承诺 ID、校验和、性能数字与部分参数设置（THIRD_PARTY.md 全部列出），并鼓励读者自行核验我们的结果，以及把这项工作适配到其他模型。跑完整示例需要大型 GPU 机器与 Meta 分词器的访问权限。
 
-<sup>2</sup>The specific information kept hidden depends on the system design. In our work we hide the weights, but not the architecture. In future work we plan to also hide architecture details. (In principle hiding all model’s details is possible, and the question is how efficiently it can be done.)
+<sup>2</sup>具体隐藏哪些信息取决于系统设计。我们的工作隐藏权重，但不隐藏架构。未来工作我们计划也隐藏架构细节。（原则上隐藏模型全部细节是可能的，问题在于能多高效地做到。）
 
-<sup>3</sup>In the update from October 19, 2026, we also changed the goal name: we now use the term “inference verification” rather than “provable inference”. Our original aim was to achieve high assurance in the integrity of our token stream, which can be achieved in several ways, and “provable inference” suggests a narrower approach than we believe is necessary. Separately from that prototype, we have pushed forward on cryptographic proofs for inference, which are one of those ways to achieve high assurance in our token stream.
+<sup>3</sup>在 2026 年 10 月 19 日的更新中，我们也改了目标名称：现在用「推理验证」而非「可证明推理」。我们最初的目标是对 token 流的完整性取得高保证，这有多种实现途径，而「可证明推理」暗示了一条比我们认为必要的更窄的路径。与那个原型分开，我们推进了面向推理的密码学证明，那是为我们 token 流取得高保证的途径之一。
 
-<sup>4</sup>The model’s architecture is not hidden. Additionally hiding architecture details is left to future work.
+<sup>4</sup>模型架构不被隐藏。额外隐藏架构细节留待未来工作。
