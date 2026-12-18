@@ -1258,7 +1258,7 @@
   "md_en": "articles_en/science/claude-scorpion-toxin-binder-design.md",
   "hero": null,
   "readingTime": 32,
-  "words": 16078,
+  "words": 15985,
   "readingTime_en": 11,
   "words_en": 2392
  },
@@ -1307,8 +1307,8 @@
  {
   "key": "research_claude_uplifts_biomolecular_modeling",
   "slug": "claude-uplifts-biomolecular-modeling",
-  "title": "How Claude is uplifting biomolecular modeling",
-  "summary": "Claude made the open-source models that scientists use to predict and design biomolecules faster and more memory-efficient. Claude optimized more than 30 of these models in just under four weeks, speeding them up roughly 4x on average. It also created a low-memory mode that enables the accurate prediction of biomolecular systems larger than 10,000 tokens (amino acids, nucleotides, and atoms from small molecules and ions) on a single NVIDIA GPU node.",
+  "title": "Claude 如何提升生物分子建模",
+  "summary": "Claude 让科学家用来预测和设计生物分子的开源模型变得更快、更省内存。Claude 在不到四周的时间里优化了其中 30 多个模型，平均提速约 4 倍。它还创造了一种低内存模式，可在单个 NVIDIA GPU 节点上准确预测超过 10,000 个 token 的生物分子系统（氨基酸、核苷酸，以及来自小分子和离子的原子）。",
   "title_en": "How Claude is uplifting biomolecular modeling",
   "summary_en": "Claude made the open-source models that scientists use to predict and design biomolecules faster and more memory-efficient. Claude optimized more than 30 of these models in just under four weeks, speeding them up roughly 4x on average. It also created a low-memory mode that enables the accurate prediction of biomolecular systems larger than 10,000 tokens (amino acids, nucleotides, and atoms from small molecules and ions) on a single NVIDIA GPU node.",
   "categories": [
@@ -1320,8 +1320,8 @@
   "md": "articles/science/claude-uplifts-biomolecular-modeling.md",
   "md_en": "articles_en/science/claude-uplifts-biomolecular-modeling.md",
   "hero": null,
-  "readingTime": 38,
-  "words": 18833,
+  "readingTime": 16,
+  "words": 7962,
   "readingTime_en": 11,
   "words_en": 2508
  },
@@ -1454,7 +1454,7 @@
  {
   "key": "research_confidential_inference_trusted_vms",
   "slug": "confidential-inference-trusted-vms",
-  "title": "Confidential Inference via Trusted Virtual Machines",
+  "title": "通过可信虚拟机实现机密推理",
   "summary": "",
   "title_en": "Confidential Inference via Trusted Virtual Machines",
   "summary_en": "",
@@ -1467,8 +1467,8 @@
   "md": "articles/engineering/confidential-inference-trusted-vms.md",
   "md_en": "articles_en/engineering/confidential-inference-trusted-vms.md",
   "hero": null,
-  "readingTime": 17,
-  "words": 8558,
+  "readingTime": 6,
+  "words": 3067,
   "readingTime_en": 6,
   "words_en": 1267
  },
@@ -4081,7 +4081,7 @@
  {
   "key": "research_sabotage_evaluations",
   "slug": "sabotage-evaluations",
-  "title": "Sabotage evaluations for frontier models",
+  "title": "面向前沿模型的破坏行为评估",
   "summary": "",
   "title_en": "Sabotage evaluations for frontier models",
   "summary_en": "",
@@ -4094,8 +4094,8 @@
   "md": "articles/alignment/sabotage-evaluations.md",
   "md_en": "articles_en/alignment/sabotage-evaluations.md",
   "hero": null,
-  "readingTime": 21,
-  "words": 10662,
+  "readingTime": 7,
+  "words": 3463,
   "readingTime_en": 7,
   "words_en": 1561
  },

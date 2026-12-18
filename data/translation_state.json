@@ -27,7 +27,8 @@
   "b22_all",
   "b23_all",
   "b24_all",
-  "b25_all"
+  "b25_all",
+  "b26_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -51,6 +52,8 @@
   "claude-character",
   "claude-code-sandboxing",
   "claude-discovers-novel-enzyme-system",
+  "claude-uplifts-biomolecular-modeling",
+  "confidential-inference-trusted-vms",
   "constitutional-ai-harmlessness-from-ai-feedback",
   "constitutional-classifiers",
   "coordinated-vulnerability-disclosure-timelines",
@@ -112,6 +115,7 @@
   "reviewing-the-evidence-on-worker-retraining-programs",
   "reward-tampering",
   "riemann-zeta",
+  "sabotage-evaluations",
   "scaling-laws-and-interpretability-of-learning-from-repeated-data",
   "server-firmware-vulnerability",
   "sleeper-agents-training-deceptive-llms-that-persist-through-safety-training",
@@ -134,6 +138,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 1931,
+ "human_segments": 2045,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }

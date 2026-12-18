@@ -100,7 +100,7 @@ We are releasing [all 211 designs and their binding data](https://huggingface.co
 
 ### 延伸阅读
 
-The following resources provide further technical depth and more detailed information about the results described above:
+以下资源提供关于上述结果的更多技术细节与更详尽的信息：
 
 - [Technical report](https://assets.claude.com/31ac578806cffd8b3d92d8affe6edc4c04d502e1.pdf);
 - Data release: [all 211 designs, their predicted structures and scores, and experimental data](https://huggingface.co/datasets/Anthropic/scorpion-toxin-binder-design);

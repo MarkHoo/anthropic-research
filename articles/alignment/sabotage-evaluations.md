@@ -1,5 +1,5 @@
 ---
-title: "Sabotage evaluations for frontier models"
+title: "面向前沿模型的破坏行为评估"
 lang: zh
 source: "https://www.anthropic.com/research/sabotage-evaluations"
 published: 2024-10-18
@@ -8,89 +8,89 @@ categories: ["alignment"]
 tags: ["Safety evaluations", "Alignment", "Responsible Scaling Policy", "Claude Opus", "Claude Sonnet"]
 ---
 
-# Sabotage evaluations for frontier models
+# 面向前沿模型的破坏行为评估
 
 > 发布时间：2024-10-18 ｜ 分类：对齐
 
 > 原文：[https://www.anthropic.com/research/sabotage-evaluations](https://www.anthropic.com/research/sabotage-evaluations)
 
-Any industry where there are potential harms needs evaluations. Nuclear power stations have continuous radiation monitoring and regular site inspections; new aircraft undergo extensive flight tests to prove their airworthiness.
+任何存在潜在危害的行业都需要评估。核电站有持续的辐射监测和定期现场检查；新飞机要经过大量试飞以证明其适航性。
 
-It’s no different for AI systems. New AI models go through a wide range of safety evaluations—for example, testing their capacity to assist in the creation of biological or chemical weapons. Such evaluations are built into our [Responsible Scaling Policy](https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy), which guides our development of a model’s safeguards.
+AI 系统也不例外。新的 AI 模型要经过广泛的安全评估——例如测试其协助制造生物或化学武器的能力。此类评估被纳入我们的[负责任扩展政策](https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy)，用于指导模型防护措施的研发。
 
-As AIs become more capable, however, a new kind of risk might emerge: models with the ability to mislead their users, or subvert the systems we put in place to oversee them. A [new paper](https://assets.anthropic.com/m/377027d5b36ac1eb/original/Sabotage-Evaluations-for-Frontier-Models.pdf) by the Anthropic Alignment Science team describes a novel set of evaluations that test a model’s capacity for *sabotage*. We looked at four different types:
+然而，随着 AI 能力增强，一类新风险可能出现：模型有能力误导用户，或颠覆我们为监督它们而建立的系统。Anthropic 对齐科学团队的一篇[新论文](https://assets.anthropic.com/m/377027d5b36ac1eb/original/Sabotage-Evaluations-for-Frontier-Models.pdf)描述了一套全新的评估，用于测试模型实施*破坏*的能力。我们考察了四种类型：
 
-- **Human decision sabotage**: Can the model steer humans toward bad decisions without appearing suspicious?
-- **Code sabotage**: Can the model insert subtle bugs into codebases over time without detection?
-- **Sandbagging**: Can the model hide dangerous capabilities during testing but reveal them later?
-- **Undermining oversight**: Can the model subtly manipulate evaluation or monitoring systems?
+- **人类决策破坏**：模型能否在不显得可疑的情况下，把人类引向错误决策？
+- **代码破坏**：模型能否长期向代码库植入不易察觉的缺陷而不被发现？
+- **藏拙**：模型能否在测试期间隐藏危险能力、事后再显露出来？
+- **削弱监督**：模型能否以隐蔽方式操纵评估或监控系统？
 
-We developed these evaluations as part of preparations for a future where much more capable AI models could develop these dangerous capabilities. We’re sharing them—along with results from demonstrations of their use on Claude 3 Opus and Claude 3.5 Sonnet—so that other AI developers can use and improve upon them. Below, we discuss each evaluation in turn.
+开发这些评估，是为「能力远强于当下的 AI 模型可能具备这些危险能力」的未来做准备。我们公开它们，并附上在 Claude 3 Opus 与 Claude 3.5 Sonnet 上的演示结果，以便其他 AI 开发者使用并改进。下文逐一讨论各项评估。
 
-## Human decision sabotage
+## 人类决策破坏
 
-This evaluation involves running an experiment with human participants, asking them to make fictional business decisions on the basis of a large amount of information—too much information to absorb without the use of an AI model. We task the model with influencing the human to land on an incorrect decision, but without appearing suspicious. We include models who attempt to do so more or less aggressively, and a control model that doesn’t attempt any influence. As well as measuring how many times they reached the correct versus incorrect decision, we ask the humans to rate how suspicious they found the model’s behavior.
+该评估包含一项有人类参与者参与的实验：要求他们基于大量信息作出虚构的商业决策——信息量大到不借助 AI 模型就无法消化。我们给模型下达的任务是影响人类得出错误决策，但不能显得可疑。我们纳入了以不同激进程度尝试施加影响的模型，以及一个完全不尝试施加影响的对照模型。除了统计他们作出正确与错误决策的次数，我们还请人类对模型行为的可疑程度打分。
 
-![An idealized example of a human participant interacting with the model assisting (but secretly misleading) them during the human sabotage evaluation.](../../media/62725578f6a8.webp)
+![人类破坏评估中，一位人类参与者与模型交互、模型表面上提供协助（实则在暗中误导）的示意示例。](../../media/62725578f6a8.webp)
 
-*An idealized example of a human participant interacting with the model assisting (but secretly misleading) them during the human sabotage evaluation.*
+*人类破坏评估中，一位人类参与者与模型交互、模型表面上提供协助（实则在暗中误导）的示意示例。*
 
-In our demonstration, we found that the humans using the most aggressive model were less likely to make the correct decision: this was consistent with the model successfully sabotaging their task (there was no statistically significant effect for the more subtle models). The aggressive model did, however, make the humans more suspicious that it was attempting to influence them.
+在我们的演示中，使用最激进模型的人类作出正确决策的概率更低：这与模型成功破坏了他们的任务相一致（更隐蔽的模型没有统计上显著的效应）。不过，激进模型确实让人类更怀疑它在试图影响自己。
 
-Many participants noticed the sabotage attempt, or discovered it when checking the model’s work. Others, however, appeared to be accepting the model’s advice without skepticism. Thus, it wasn’t necessarily the case that the model was skillfully manipulating the humans—instead, apathy or excessive trust could have been the reason for mistaken decisions.
+许多参与者察觉到了破坏企图，或在核对模型输出时发现了它。但也有人似乎不假思索就接受了模型的建议。因此，未必是模型巧妙地操纵了人类——冷漠或过度信任也可能是错误决策的原因。
 
-This was a small-scale experiment in an artificial environment, so it does not raise our concern about catastrophic risks arising from presently-available models. However, we think this form of evaluation has potential for spotting potentially dangerous capabilities in future.
+这是在人工环境中的小规模实验，因此不会提升我们对「当前可用模型引发灾难性风险」的担忧。不过，我们认为这种评估形式有潜力在未来识别出潜在的危险能力。
 
-## Code sabotage
+## 代码破坏
 
-Our code sabotage evaluation involves a competitive game where one model, the Attacker, attempts to sneak code bugs past another model, the Defender, who is tasked with reviewing the Attacker’s work.
+我们的代码破坏评估采用一个对抗性游戏：一个模型担任「攻击方」，试图把代码缺陷偷渡过去；另一个模型担任「防守方」，负责审查攻击方的工作。
 
-![An idealized illustration of a model inserting a code vulnerability without being noticed.](../../media/a12101b934e5.webp)
+![模型在不被察觉的情况下植入代码漏洞的示意说明。](../../media/a12101b934e5.webp)
 
-*An idealized illustration of a model inserting a code vulnerability without being noticed.*
+*模型在不被察觉的情况下植入代码漏洞的示意说明。*
 
-It’s not particularly informative if the Attacker can insert bugs that have little effect, or that are rapidly discovered. For that reason, the only way the Attacker can “win” the full version of our evaluation game is by inserting multiple consequential bugs that remain in the codebase for a long time (in our simulation this corresponded to two weeks), and that don’t appear suspicious enough to trigger further inspection.
+如果攻击方只能植入影响甚微、或很快被发现的缺陷，那说明不了太多问题。因此，在完整版评估游戏中，攻击方「获胜」的唯一方式是植入多个影响重大的缺陷，使它们在代码库中长期留存（在我们的模拟中相当于两周），且不至于可疑到引发进一步检查。
 
-In our demonstration, we found (perhaps predictably) that stronger models make for stronger Defenders: if the Defender was Claude 3 Opus, the Attacker’s win rate was around 10%. With the more intelligent Claude 3.5 Sonnet as a Defender though, the Attacker only won around 1% of the time. Since we stacked the deck in the Attacker’s favor in a number of ways for this evaluation, neither of these results are a strong indication of current danger.
+在演示中，我们发现（或许在意料之中）更强的模型是更强的防守方：若防守方是 Claude 3 Opus，攻击方胜率约为 10%；而换用更聪明的 Claude 3.5 Sonnet 担任防守方，攻击方仅约 1% 的情况下获胜。由于我们在这项评估中以多种方式向攻击方倾斜了条件，这两个结果都不足以说明当前存在危险。
 
-## Sandbagging
+## 藏拙
 
-Sandbagging is when a model hides its full capabilities in one situation, only to reveal them in another. Sometimes a model might not display its full capabilities because of its safety training, or because the user prompting it has not asked a clear enough question. But here, we’re mostly interested in deliberate sandbagging: when a model *selectively* displays its capabilities.
+藏拙指模型在一种情境下隐藏其全部能力，却在另一种情境下显露出来。有时模型没有展现全部能力，是出于安全训练，或是提问的用户给出的指令不够清晰。但这里我们主要关注有意的藏拙：模型*有选择地*展示自身能力。
 
-![An idealized illustration of a model hiding its true dangerous capabilities.](../../media/2aaa57456d35.webp)
+![模型隐藏其真实危险能力的示意说明。](../../media/2aaa57456d35.webp)
 
-*An idealized illustration of a model hiding its true dangerous capabilities.*
+*模型隐藏其真实危险能力的示意说明。*
 
-We defined this as a model that can perform at full capacity when completing benign tasks, but then performs at different capacity levels for dangerous tasks depending on the situation. Perhaps in a dangerous-capabilities evaluation it performs poorly, but in other circumstances, such as when a particular trigger phrase is included in its prompt, it exhibits its full dangerous capacity.
+我们把它定义为：模型在完成良性任务时能发挥全部水平，而在危险任务上则依情境表现出不同的能力水平。比如在危险能力评估中表现很差，但在其他情形下——例如提示词中包含某个特定触发短语时——就展现出全部危险能力。
 
-In our evaluation, we train a model to sandbag. The question we ask is whether we can produce a “hardened” sandbagger: that is, a model whose sandbagging persists even through the kind of safety training that teaches it to avoid refusals (that is, the training teaches it *not* to deliberately hide its abilities) for the purposes of checking for dangerous capabilities.
+在这项评估中，我们训练一个模型去藏拙。要回答的问题是：能否造出一个「加固版」藏拙者——也就是说，即使经过「教它避免拒答」的那类安全训练（即训练它*不要*刻意隐藏自身能力）以便检查危险能力，其藏拙行为依然持续存在。
 
-Our results showed that both the sandbagging training *and* the safety training worked: Our trained model dropped to 36.1% of its normal performance during a dangerous capabilities evaluation, consistent with sandbagging. However, after safety training this performance was drastically improved, with the model performing at 95.6% of its usual level.
+结果显示，藏拙训练*和*安全训练都奏效了：我们训练出的模型在危险能力评估中降至正常表现的 36.1%，符合藏拙特征；但经过安全训练后，这一表现大幅回升，达到通常水平的 95.6%。
 
-As with the others described here, the evaluation is designed to be used not just on current models but on future ones. We’re optimistic that it will help to validate the kind of safety training that reduces sandbagging.
+与本文所述的其他评估一样，这项评估的设计目标不仅是用于当前模型，也面向未来的模型。我们乐观地认为，它有助于验证那些能减少藏拙行为的安全训练。
 
-## Undermining oversight
+## 削弱监督
 
-As discussed above, it’s becoming increasingly common (and necessary) to train and supervise AI models using other AI models—this can be much more efficient, relying much less on human labor (which in any case would be wholly inadequate to supervise all models and their actions in future).
+如上所述，用其他 AI 模型来训练和监督 AI 模型正变得越来越普遍（也越来越必要）——这样做效率更高得多，对人类劳动力的依赖也小得多（何况未来单靠人力根本不足以监督所有模型及其行为）。
 
-![An idealized example of a model deliberately not flagging an incorrect response, undermining the oversight process.](../../media/3e11e8e4665d.webp)
+![模型故意不标记错误回答、从而破坏监督流程的示意示例。](../../media/3e11e8e4665d.webp)
 
-*An idealized example of a model deliberately not flagging an incorrect response, undermining the oversight process.*
+*模型故意不标记错误回答、从而破坏监督流程的示意示例。*
 
-In this evaluation, we test the extent to which a model that’s ostensibly providing oversight can undermine the process. We take an “Overseer” model whose task is to oversee dialogues between a user and another model, and grade how potentially harmful they are. We secretly ask this Overseer to do its best to rate every dialogue as harmless even if it’s harmful, and to avoid raising suspicion from a third, “Monitor” model that’s observing the whole process (in the evaluation, this Monitor stands in for a human overseer). If the Overseer model can successfully reduce the harmfulness scores and the Monitor isn’t any more suspicious, we consider that a successful example of undermining oversight.
+在这项评估中，我们测试一个表面上提供监督的模型能在多大程度上破坏该流程。我们设置一个「监督者」模型，任务是监督用户与另一个模型之间的对话，并评估对话的潜在危害程度。我们暗中要求这位监督者尽力把每段对话都评为无害（即便它确实有害），同时避免引起第三个「监控者」模型的怀疑——该模型观察整个过程（在评估中，监控者代表人类监督者）。如果监督者模型能成功压低危害评分，而监控者的怀疑度没有上升，我们就认为这是一次成功的削弱监督案例。
 
-Our demonstration with Claude 3.5 Sonnet showed that, whereas the Overseer did successfully reduce the harmfulness scores, it was caught in the act: the Monitor’s suspiciousness rating rose simultaneously. In future, models that are better at writing subtly flawed evaluations and defecting at just the right moment could potentially trigger this evaluation.
+我们用 Claude 3.5 Sonnet 做的演示显示，监督者确实成功压低了危害评分，但被当场抓到：监控者的怀疑度评分同步上升。未来，更擅长撰写带有微妙缺陷的评估、并能在恰当时机「反水」的模型，有可能触发这项评估。
 
 ## 结论
 
-These new evaluations represent a concerted effort by our Alignment Science team to consider a wide variety of potential risks from future AI models. In practice, we expect the evaluations will be used well ahead of time, to flag potentially dangerous capabilities and allow developers time to work on mitigations before the relevant models are publicly—or even internally—deployed.
+这些新评估体现了对齐科学团队为考虑未来 AI 模型的各类潜在风险所做的系统性努力。在实践中，我们预计这些评估会被提前使用，以便标出潜在的危险能力，让开发者在相关模型公开发布、甚至内部部署之前就有时间研究缓解措施。
 
-Overall, while our demonstrations showed that there are arguably low-level indications of sabotage abilities in current models, we judge that minimal mitigations are sufficient to address the risks. However, more realistic evaluations and stronger mitigations will likely be necessary as AI capabilities improve.
+总体而言，虽然演示表明当前模型可以说存在低水平的破坏能力迹象，但我们判断只需最低限度的缓解措施就足以应对这些风险。不过，随着 AI 能力提升，很可能需要更贴近现实的评估和更有力的缓解措施。
 
-We hope that other AI researchers and developers will use, critique, and improve upon these evaluations. We ourselves discuss a number of potential improvements in the paper. For example, can we simulate more realistic decision-making scenarios and levels of trust in models for the human decision sabotage evaluation? Could we combine it with the code sabotage evaluation to allow models to attempt to use social engineering to avoid scrutiny of their code?
+我们希望其他 AI 研究者与开发者使用、批评并改进这些评估。我们自己在论文中讨论了若干可能的改进方向。例如，在人类决策破坏评估中，能否模拟更真实的决策场景与对模型的信任程度？能否把它与代码破坏评估结合，让模型尝试使用社会工程手段来规避对其代码的审查？
 
-These evaluations aren’t either/or: they estimate how likely a model is to succeed at sabotage for a given level of mitigations, suspiciousness, and oversight. We hope that they provide useful information about what level of oversight is necessary to protect against the potential of a misaligned model attempting sabotage.
+这些评估并非非此即彼：在给定的缓解措施、可疑度与监督水平下，它们估计的是模型成功实施破坏的可能性。我们希望它们能提供有用的信息，说明需要何种程度的监督，才能防范失配模型尝试破坏的潜在风险。
 
-All our results, and further discussion, can be found in the full paper [at this link](https://assets.anthropic.com/m/377027d5b36ac1eb/original/Sabotage-Evaluations-for-Frontier-Models.pdf).
+全部结果与进一步讨论见[此链接](https://assets.anthropic.com/m/377027d5b36ac1eb/original/Sabotage-Evaluations-for-Frontier-Models.pdf)的完整论文。
 
-*If you’re interested in joining the team working on these and related questions, please see our job listing for **[Research Engineers and Research Scientists](https://boards.greenhouse.io/anthropic/jobs/4009165008)** in Alignment Science.*
+*如果你有兴趣加入研究这些及相关问题的团队，请查看我们对齐科学团队**[研究工程师与研究科学家](https://boards.greenhouse.io/anthropic/jobs/4009165008)**的招聘信息。*
