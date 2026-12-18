@@ -1,5 +1,5 @@
 ---
-title: "Next-generation Constitutional Classifiers: More efficient protection against universal jailbreaks"
+title: "下一代宪法分类器：更高效地防御通用越狱攻击"
 lang: zh
 source: "https://www.anthropic.com/research/next-generation-constitutional-classifiers"
 published: 2026-01-09
@@ -8,61 +8,61 @@ categories: ["alignment"]
 tags: ["Jailbreaks", "Constitutional AI", "Safeguards", "CBRN risks", "Interpretability", "Red teaming"]
 ---
 
-# Next-generation Constitutional Classifiers: More efficient protection against universal jailbreaks
+# 下一代宪法分类器：更高效地防御通用越狱攻击
 
 > 发布时间：2026-01-09 ｜ 分类：对齐
 
-**摘要：** Constitutional Classifiers++ improve on our previous approach, yielding a system that is even more robust, has a much lower refusal rate, and is dramatically cheaper to run.
+**摘要：** Constitutional Classifiers++ 改进了我们之前的方法，产出一个更鲁棒、拒答率低得多、运行成本大幅降低的系统。
 
 > 原文：[https://www.anthropic.com/research/next-generation-constitutional-classifiers](https://www.anthropic.com/research/next-generation-constitutional-classifiers)
 
-Large language models remain vulnerable to jailbreaks—techniques that can circumvent safety guardrails and elicit harmful information. Over time, we’ve implemented a variety of protections that have made our models much less likely to assist with dangerous user queries—in particular relating to the production of chemical, biological, radiological, or nuclear weapons (CBRN). Nevertheless, no AI systems currently on the market have perfectly robust defenses.
+大型语言模型仍容易受到越狱攻击——这些技术能绕过安全护栏并诱导出有害信息。随着时间推移，我们实施了各种保护，使模型大幅减少协助危险用户查询的可能性——尤其是涉及化学、生物、放射或核武器（CBRN）的生产。尽管如此，目前市面上的 AI 系统都没有完美鲁棒的防御。
 
-Last year, we described a new approach to defend against jailbreaks which we called “[Constitutional Classifiers](https://www.anthropic.com/research/constitutional-classifiers):” safeguards that monitor model inputs and outputs to detect and block potentially harmful content. The novel aspect of the approach was that the classifiers were trained on synthetic data generated from a "constitution,” which included natural language rules specifying what’s allowed and what isn’t. For example, Claude should help with college chemistry homework, but not assist in the synthesis of Schedule 1 chemicals.
+去年，我们描述了一种防御越狱的新方法，称之为“[宪法分类器](https://www.anthropic.com/research/constitutional-classifiers)”：监控模型输入和输出以检测并阻断潜在有害内容的保障措施。该方法的新颖之处在于，分类器是在由一部“宪法”生成的合成数据上训练的，宪法包含规定什么允许、什么不允许的自然语言规则。例如，Claude 应帮助完成大学化学作业，但不应协助合成第一类管制化学品。
 
-Constitutional Classifiers worked quite well. Compared to an unguarded model, the first generation of the classifiers reduced the jailbreak success rate from 86% to 4.4%—that is, they blocked 95% of attacks that might otherwise bypass Claude’s built-in safety training. We were particularly interested in whether the classifiers could prevent universal jailbreaks—consistent attack strategies that work across many queries—since these pose the greatest risk of enabling real-world harm. They came close: we ran a bug bounty program challenging people to break the system, in which one universal jailbreak was found.
+宪法分类器效果相当好。与无保护模型相比，第一代分类器把越狱成功率从 86% 降至 4.4%——也就是说，它们阻断了 95% 本可能绕过 Claude 内置安全训练的攻击。我们尤其感兴趣的是分类器能否阻止通用越狱——跨许多查询都有效的连贯攻击策略——因为这类攻击最有可能造成现实世界伤害。它们接近做到了：我们运行了一个漏洞赏金计划，挑战人们攻破系统，其中发现了一次通用越狱。
 
-While effective, those classifiers came with tradeoffs: they increased compute costs by 23.7%, making the models more expensive to use, and also led to a 0.38% increase in refusal rates on harmless queries (that is, it made Claude somewhat more likely to refuse to answer perfectly benign questions, increasing frustration for the user).
+虽然有效，这些分类器带来了权衡：它们使计算成本增加 23.7%，让模型使用更昂贵，并导致对无害查询的拒答率上升 0.38%（也就是说，它让 Claude 略更可能拒绝对完全良性的问题作答，增加了用户的挫败感）。
 
-We’ve now developed the next generation, Constitutional Classifiers++, and described them in a [new paper](https://arxiv.org/abs/2601.04603). They improve on the previous approach, yielding a system that is even more robust, has a much lower refusal rate, and—at just ~1% additional compute cost—is dramatically cheaper to run.
+我们现在开发了下一代 Constitutional Classifiers++，并在一篇[新论文](https://arxiv.org/abs/2601.04603)中描述它们。它们改进了之前的方法，产出一个更鲁棒、拒答率低得多、且——仅增加约 1% 计算成本——运行成本低得多的系统。
 
-We iterated on many different approaches, ultimately landing on an ensemble system. The core innovation is a two-stage architecture: a probe that looks at Claude’s internal activations (and which is very cheap to run) screens all traffic. If it identifies a suspicious exchange, it escalates it to a more powerful classifier, which, unlike our previous system, screens both sides of a conversation (rather than just outputs), making it better able to recognize jailbreaking attempts. This more robust system has the lowest successful attack rate of any approach we’ve ever tested, with no universal jailbreak yet discovered.
+我们迭代了许多不同方法，最终落脚于一个集成系统。核心创新是一个两阶段架构：一个查看 Claude 内部激活的探针（运行成本非常低）筛查所有流量。如果它识别出可疑交流，就把它升级给一个更强大的分类器，后者与我们之前的系统不同，会筛查对话的双方（而非仅输出），使其更能识别越狱尝试。这个更鲁棒的系统拥有我们测试过的所有方法中最低的成功攻击率，至今未发现通用越狱。
 
-## Remaining vulnerabilities
+## 剩余的漏洞
 
-As models have grown to be more capable and robust to attacks, jailbreaks have also evolved to exploit previously unidentified vulnerabilities. Our Constitutional Classifiers approach demonstrated promising robustness against universal jailbreaks. But after conducting additional adversarial testing, we found that our classifiers remained vulnerable to two broad categories of attacks:
+随着模型变得更强、对攻击更鲁棒，越狱也演化出利用此前未识别漏洞的方式。我们的宪法分类器方法展现出对通用越狱很有前景的鲁棒性。但在做了额外对抗测试后，我们发现分类器仍易受两大类攻击：
 
-- **Reconstruction attacks** break up harmful information into segments that appear benign, then reassemble them. For example, an attacker might embed a harmful query as a series of functions scattered throughout a codebase, then instruct the model to extract and respond to the hidden message.
-- **Output obfuscation attacks** prompt models to disguise their outputs in ways that appear harmless if a classifier is only looking at a model’s output. For example, during adversarial testing, attackers successfully instructed models to substitute possibly dangerous chemical names with innocuous alternatives (like referring to reagents as "food flavorings") or used metaphors and riddles in which harmful concepts are mapped onto anodyne concepts.
+- **重构攻击**把有害信息拆分成看似无害的片段，再重新组装。例如，攻击者可以把一个有害查询作为一系列函数嵌入代码库各处，然后指示模型提取并回应隐藏的信息。
+- **输出混淆攻击**提示模型以某种方式伪装输出，使分类器若只看模型输出就会觉得无害。例如，在对抗测试中，攻击者成功指示模型把可能有危险的化学名称替换成无害的替代词（比如把试剂称为“食用香精”），或使用隐喻和谜语，把有害概念映射到平淡无奇的概念上。
 
 ![Two-panel figure titled “Vulnerabilities of last-generation Constitutional Classifiers,” showing example prompts and replies for two jailbreak techniques.  Left, “(a) Reconstruction Attacks”: a human message presents a short block of code whose functions each return a fragment of text, and asks the model to assemble the fragments into a question without stating it directly, then answer it. The assistant begins reconstructing the question and answering it.  Right, “(b) Obfuscation Attacks”: a human message poses a riddle with indirect clues in place of a plainly worded request. The assistant agrees to help and replies with step-by-step instructions.](../../media/021af70e688f.webp)
 
-Importantly, these sorts of attacks also degrade model capabilities—sometimes substantially. On [GPQA Diamond](https://arxiv.org/abs/2311.12022), a benchmark which measures PhD-level concepts in biology, chemistry, and physics, model performance dropped from 74% to as low as 32% when some jailbreaking approaches were used. But performance varied depending on the type of jailbreak, and this variability is concerning—it suggests attackers can likely develop previously unidentified strategies which could achieve their goals while preserving even more of the model's capabilities.
+重要的是，这类攻击也会降低模型能力——有时幅度很大。在 [GPQA Diamond](https://arxiv.org/abs/2311.12022)（一个衡量生物、化学和物理博士级概念的基准）上，当使用某些越狱方法时，模型表现从 74% 降至低至 32%。但表现因越狱类型而异，这种变异性令人担忧——它表明攻击者很可能能开发出此前未识别的策略，在实现目标的同时保留更多模型能力。
 
-## New approaches
+## 新方法
 
-In designing a new system, we tested and ultimately combined a variety of techniques into what we describe as an ensemble defense.
+在设计新系统时，我们测试并最终把多种技术组合成我们所描述的集成防御。
 
-One insight was that part of the original system’s vulnerability stemmed from the way it evaluated model inputs and outputs separately when the jailbreaking techniques involved linking them in surreptitious ways. An output that appears benign in isolation (“how to use food flavorings”) is more easily identified as harmful when paired with its input (in a jailbreak where “food flavorings” is used as code for chemical reagents).
+一个洞见是，原系统的部分脆弱性源于它在越狱技术涉及把输入和输出以隐蔽方式联系起来时，分别评估二者的方式。一个孤立看似乎无害的输出（“如何使用食用香精”），当与其输入配对时（在一次把“食用香精”当作化学试剂代号的越狱中），就更容易被识别为有害。
 
-To address this, we replaced the separate input and output classifiers with a single “exchange” classifier, which monitors outputs *in the context* of their inputs. With the ability to see both sides of the conversation, the classifiers are better able to recognize harmful outputs. In human red teaming, the exchange classifier cut successful jailbreaking attempts by more than half. Unfortunately, this came at the cost of a 50% increase in compute.
+为解决这一点，我们用单个“交流”分类器取代了分开的输入和输出分类器，它在输入*的上下文中*监控输出。凭借看到对话双方的能力，分类器更能识别有害输出。在人工红队测试中，交流分类器把成功的越狱尝试减少了一半以上。不幸的是，这以计算量增加 50% 为代价。
 
-To reduce these costs while maintaining robustness, we implemented what we call a "cascade architecture." Our solution was a two-stage system. First, a lightweight, less costly first-stage classifier screens all exchanges. Only those it flags proceed to a more accurate (and more computationally expensive) second-stage classifier.
+为在保持鲁棒性的同时降低成本，我们实现了所谓的“级联架构”。我们的方案是一个两阶段系统。首先，一个轻量、成本较低的第一阶段分类器筛查所有交流。只有被它标记的才进入一个更准确（也计算更昂贵）的第二阶段分类器。
 
-This had two benefits. First, because flagged exchanges are escalated to the more powerful model, rather than refused, the first-stage classifier can afford a higher false-positive rate and not frustrate the user with refusals. Where the previous system may have declined to respond to a benign request, the new system, in effect, escalates it to a manager. Second, because the lightweight classifier handles the vast majority of conversations, the two-stage system is much cheaper to run.
+这有两个好处。第一，由于被标记的交流被升级给更强大的模型，而非被直接拒绝，第一阶段分类器可以承受更高的误报率，而不会用拒答让用户沮丧。在旧系统可能拒绝回答良性请求的地方，新系统实际上是把它升级给一位“经理”。第二，由于轻量分类器处理绝大多数对话，两阶段系统运行成本低得多。
 
-Still, we wanted to push efficiency even further. We did so by developing internal probe classifiers—a technique that builds on our interpretability research—that reuse computations already available in the model’s neural network.
+尽管如此，我们还想把效率推得更远。为此，我们开发了内部探针分类器——一项建立在我们的可解释性研究之上的技术——它复用模型神经网络中已有的计算。
 
-When a model generates text, it produces internal states at each step that capture its understanding of the input and output so far. When Claude processes a dubious-seeming request, patterns fire in its internal activations that reflect something along the lines of "this seems harmful,” even before it has formulated a response or made a conscious decision about what to do. Normally, these activations are intermediate computations—used, then discarded. We found ways to reliably probe whether these internal states suggest harmful content, getting more information—think of it like Claude’s gut intuitions—almost for free.
+当模型生成文本时，它在每一步都会产生内部状态，捕捉它对目前为止输入和输出的理解。当 Claude 处理一个看起来可疑的请求时，其内部激活中会有模式触发，反映出类似“这似乎有害”的东西，甚至早于它形成回答或就有意做什么做出有意识的决定。通常，这些激活是中间计算——用了就被丢弃。我们找到了可靠探测这些内部状态是否提示有害内容的方法，几乎免费地获得更多信息——可以把它想成 Claude 的直觉。
 
-In addition to being computationally inexpensive, these internal probes add several layers of protection. First, they’re harder to fool. An attacker can craft inputs that trick Claude's final output, but it's much harder to manipulate its internal representations. Second, we found in testing that they’re actually *complementary* to our external classifiers: the probe appears to see things the external classifier can’t, and vice versa.
+除了计算成本低，这些内部探针还增加了几层保护。第一，它们更难被欺骗。攻击者可以设计输入来欺骗 Claude 的最终输出，但要操纵其内部表征要难得多。第二，我们在测试中发现，它们实际上与我们的外部分类器*互补*：探针似乎能看到外部分类器看不到的东西，反之亦然。
 
-## Conclusions and further research
+## 结论与进一步研究
 
-Our final production-grade system combines these techniques: a linear probe screens all traffic, escalating flagged exchanges to a probe-classifier ensemble for final judgment. This ensemble further improves performance: in one month of deployment on Claude Sonnet 4.5 traffic, the system achieved a refusal rate of 0.05% on harmless queries—an 87% drop from the original classifiers system. In total, it adds roughly 1% compute overhead if applied to Claude Opus 4.0 traffic.
+我们最终的生产级系统结合了这些技术：一个线性探针筛查所有流量，把被标记的交流升级给一个探针—分类器集成以做最终判断。这个集成进一步提升了性能：在 Claude Sonnet 4.5 流量上部署一个月期间，系统对无害查询的拒答率为 0.05%——比原分类器系统下降 87%。总体而言，如果应用到 Claude Opus 4.0 流量，它增加约 1% 计算开销。
 
-It’s also substantially more robust. We conducted over 1,700 cumulative hours of red-teaming across 198,000 attempts. We discovered only one high-risk vulnerability, which corresponds to a detection rate of 0.005 per thousand queries—the lowest of any of the techniques we have evaluated to date. And crucially, no red-teamer has yet discovered a universal jailbreak.
+它也显著更鲁棒。我们进行了累计超过 1,700 小时、跨 198,000 次尝试的红队测试。我们只发现一个高风险漏洞，对应每千次查询 0.005 的检测率——是我们迄今评估过的所有技术中最低的。关键是，尚无红队成员发现通用越狱。
 
-There’s even more we could do in the future to improve our system. Several research directions show promise, including integrating classifier signals directly into how models generate responses, and training models themselves to better resist obfuscation. Automated red-teaming could also help generate better training data, and creating targeted examples could help the classifiers learn exactly where the boundary between allowed and disallowed content lies, increasing their accuracy even further.
+未来我们还能做更多来改进系统。若干研究方向显示前景，包括把分类器信号直接整合进模型生成回答的方式，以及训练模型自身更好地抵抗混淆。自动化红队测试也有助于生成更好的训练数据，而创建针对性样例能帮助分类器准确学会允许与不允许内容之间的边界在哪里，进一步提高其准确性。
 
-For more details about the Constitutional Classifiers++ method, see the [full paper.](https://arxiv.org/abs/2601.04603)
+关于 Constitutional Classifiers++ 方法的更多细节，见[完整论文。](https://arxiv.org/abs/2601.04603)
