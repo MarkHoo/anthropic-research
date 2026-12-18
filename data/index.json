@@ -2210,8 +2210,8 @@
  {
   "key": "research_enabling_independent_research",
   "slug": "enabling-independent-research",
-  "title": "Enabling independent research on how people use Claude",
-  "summary": "We ran a pilot giving external researchers access to aggregate, real-world Claude usage data. In this post, we share high-level results and what we learned running this pilot.",
+  "title": "让关于「人们如何使用 Claude」的独立研究成为可能",
+  "summary": "我们做了一项试点，向外部研究者开放聚合的、真实世界的 Claude 使用数据。本文分享高层次结果，以及运行这次试点所学到的东西。",
   "title_en": "Enabling independent research on how people use Claude",
   "summary_en": "We ran a pilot giving external researchers access to aggregate, real-world Claude usage data. In this post, we share high-level results and what we learned running this pilot.",
   "categories": [
@@ -2223,8 +2223,8 @@
   "md": "articles/societal-impacts/enabling-independent-research.md",
   "md_en": "articles_en/societal-impacts/enabling-independent-research.md",
   "hero": null,
-  "readingTime": 27,
-  "words": 13692,
+  "readingTime": 10,
+  "words": 5233,
   "readingTime_en": 9,
   "words_en": 1993
  },
@@ -3198,8 +3198,8 @@
  {
   "key": "research_mapping_mind_language_model",
   "slug": "mapping-mind-language-model",
-  "title": "Mapping the mind of a large language model",
-  "summary": "We have identified how millions of concepts are represented inside Claude Sonnet. This is the first ever detailed look inside a modern, production-grade large language model.",
+  "title": "绘制大语言模型的心智图谱",
+  "summary": "我们已经识别出数百万个概念在 Claude Sonnet 内部是如何表征的。这是史上首次对现代生产级大语言模型的内部作细致观察。",
   "title_en": "Mapping the mind of a large language model",
   "summary_en": "We have identified how millions of concepts are represented inside Claude Sonnet. This is the first ever detailed look inside a modern, production-grade large language model.",
   "categories": [
@@ -3211,8 +3211,8 @@
   "md": "articles/interpretability/mapping-mind-language-model.md",
   "md_en": "articles_en/interpretability/mapping-mind-language-model.md",
   "hero": null,
-  "readingTime": 28,
-  "words": 14182,
+  "readingTime": 10,
+  "words": 5140,
   "readingTime_en": 9,
   "words_en": 2036
  },
@@ -4312,7 +4312,7 @@
  {
   "key": "research_statistical_approach_to_model_evals",
   "slug": "statistical-approach-to-model-evals",
-  "title": "A statistical approach to model evaluations",
+  "title": "模型评测的统计学方法",
   "summary": "",
   "title_en": "A statistical approach to model evaluations",
   "summary_en": "",
@@ -4325,8 +4325,8 @@
   "md": "articles/alignment/statistical-approach-to-model-evals.md",
   "md_en": "articles_en/alignment/statistical-approach-to-model-evals.md",
   "hero": null,
-  "readingTime": 26,
-  "words": 12751,
+  "readingTime": 9,
+  "words": 4622,
   "readingTime_en": 8,
   "words_en": 1755
  },

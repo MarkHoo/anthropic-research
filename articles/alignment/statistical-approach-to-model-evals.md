@@ -1,5 +1,5 @@
 ---
-title: "A statistical approach to model evaluations"
+title: "模型评测的统计学方法"
 lang: zh
 source: "https://www.anthropic.com/research/statistical-approach-to-model-evals"
 published: 2024-11-19
@@ -8,83 +8,83 @@ categories: ["alignment"]
 tags: ["Benchmarks", "Measurement and mitigation", "Research programs", "Reasoning"]
 ---
 
-# A statistical approach to model evaluations
+# 模型评测的统计学方法
 
 > 发布时间：2024-11-19 ｜ 分类：对齐
 
 > 原文：[https://www.anthropic.com/research/statistical-approach-to-model-evals](https://www.anthropic.com/research/statistical-approach-to-model-evals)
 
-Suppose an AI model outperforms another model on a benchmark of interest—testing its general knowledge, for example, or its ability to solve computer-coding questions. Is the difference in capabilities real, or could one model simply have gotten lucky in the choice of questions on the benchmark?
+假设某个 AI 模型在一个受关注的基准上胜过另一个模型——比如测试其通用知识，或解答编程题的能力。这个能力差异是真实的，还是某个模型只是在基准的题目选择上走了运？
 
-With the amount of public interest in AI model evaluations—informally called “evals”—this question remains surprisingly understudied among the AI research community. This month, we published a [new research paper](https://arxiv.org/abs/2411.00640) that attempts to answer the question rigorously. Drawing on statistical theory and the experiment design literature, the paper makes a number of recommendations to the AI research community for reporting eval results in a scientifically informative way. In this post, we briefly go over the reporting recommendations, and the logic behind them.
+鉴于公众对 AI 模型评测（俗称 evals）的关注度如此之高，这个问题在 AI 研究共同体中却出奇地研究不足。本月我们发表了一篇[新研究论文](https://arxiv.org/abs/2411.00640)，试图严谨地回答它。论文借鉴统计理论与实验设计文献，就「如何以科学上有信息量的方式报告评测结果」向 AI 研究共同体提出若干建议。本文简要过一遍这些报告建议及其背后的逻辑。
 
-## Recommendation #1: Use the Central Limit Theorem
+## 建议一：使用中心极限定理
 
-Evals often consist of hundreds or thousands of unrelated questions. [MMLU](https://arxiv.org/abs/2009.03300v3), for instance, contains questions as diverse as:
+评测往往由成百上千道互不相关的题目组成。例如 [MMLU](https://arxiv.org/abs/2009.03300v3) 里就有形形色色的题目，比如：
 
-- Who discovered the first virus?
-- What is the inverse of 𝑓(𝑥)=4−5𝑥?
-- Who said that “Jurisprudence is the eye of law”?
+- 是谁发现了第一种病毒？
+- 𝑓(𝑥)=4−5𝑥 的反函数是什么？
+- 是谁说过「法理学是法律之眼」？
 
-To compute an overall eval score, each question is separately scored, and then the overall score is (usually) a simple average of these question scores. Typically, researchers focus their attention on this observed average. But in our paper, we argue that the real object of interest should not be the *observed* average, but rather the *theoretical* average across all possible questions. So if we imagine that eval questions were drawn from an unseen “question universe,” we can learn about the average score in that universe—that is, we can measure the underlying *skill*, independent of the “luck of the draw”—using statistical theory.
+要算出评测总分，先给每道题单独打分，然后总分（通常）就是这些题目分数的简单平均。研究者一般把注意力放在这个观测到的平均值上。但我们在论文中主张，真正值得关注的对象不应是*观测到的*平均，而是跨越所有可能题目的*理论*平均。于是，若把评测题目设想为从一个看不见的「题目宇宙」中抽取，我们就能借助统计理论了解那个宇宙里的平均分数——也就是度量底层的*技能*，不受「抽签运气」影响。
 
-![If we imagine that eval questions were drawn from a “question universe,” then eval scores will tend to follow a normal distribution, centered around the average score of all possible questions.](../../media/acdfd7734bd1.webp)
+![若把评测题目设想为从一个「题目宇宙」中抽取，那么评测分数会趋向于服从以所有可能题目平均分为中心的正态分布。](../../media/acdfd7734bd1.webp)
 
-*If we imagine that eval questions were drawn from a “question universe,” then eval scores will tend to follow a normal distribution, centered around the average score of all possible questions.*
+*若把评测题目设想为从一个「题目宇宙」中抽取，那么评测分数会趋向于服从以所有可能题目平均分为中心的正态分布。*
 
-This formulation buys us analytic robustness: if a new eval were to be created with questions having the same difficulty distribution as the original eval, we should generally expect our original conclusions to hold.
+这种表述带来了分析上的稳健性：若新做一个评测，其题目难度分布与原评测相同，我们一般应预期原先的结论仍然成立。
 
-In technical terms: under the fairly mild conditions of the [Central Limit Theorem](https://en.wikipedia.org/wiki/Central_limit_theorem), the mean values of several random samples taken from the same underlying distribution will tend to follow a [normal distribution](https://en.wikipedia.org/wiki/Normal_distribution). The standard deviation (or width) of that normal distribution is commonly known as the [standard error of the mean](https://en.wikipedia.org/wiki/Standard_error), or SEM. In our paper, we encourage researchers to report the SEM, derived from the Central Limit Theorem, alongside each calculated eval score—and we show researchers how to use the SEM to quantify the difference in theoretical means between two models. A 95% [confidence interval](https://en.wikipedia.org/wiki/Confidence_interval) can be calculated from the SEM by adding and subtracting 1.96 × SEM from the mean score.
+用技术语言说：在[中心极限定理](https://en.wikipedia.org/wiki/Central_limit_theorem)相当宽松的条件下，从同一底层分布抽取的若干随机样本的均值，会趋向于服从[正态分布](https://en.wikipedia.org/wiki/Normal_distribution)。该正态分布的标准差（或宽度）通常称为[均值标准误](https://en.wikipedia.org/wiki/Standard_error)，即 SEM。论文中我们鼓励研究者在每个算出的评测分数旁一并报告由中心极限定理导出的 SEM，并展示如何用 SEM 量化两个模型理论均值之差。由 SEM 可算出 95% [置信区间](https://en.wikipedia.org/wiki/Confidence_interval)：在均值上加减 1.96 × SEM。
 
-## Recommendation #2: Cluster standard errors
+## 建议二：聚类标准误
 
-Many evals violate the above assumption of independently selected questions, and instead consist of groups of closely related questions. For example, several questions in a reading-comprehension eval may ask about the same passage of text. Popular evals that follow this pattern include [DROP](https://aclanthology.org/N19-1246/), [QuAC](https://arxiv.org/abs/1808.07036), [RACE](https://aclanthology.org/D17-1082/), and [SQuAD](https://arxiv.org/abs/1806.03822).
+许多评测违反了上述「题目独立抽取」的假设，转而由一组组紧密相关的题目构成。例如，阅读理解评测中可能有几道题都问同一段文本。遵循这种模式的流行评测包括 [DROP](https://aclanthology.org/N19-1246/)、[QuAC](https://arxiv.org/abs/1808.07036)、[RACE](https://aclanthology.org/D17-1082/) 和 [SQuAD](https://arxiv.org/abs/1806.03822)。
 
-For these evals, each question’s selection from the “question universe” is no longer independent. Because including several questions about the same passage of text will yield less information than selecting the same number of questions about different passages of text, a naive application of the Central Limit Theorem to the case of non-independent questions will lead us to underestimate the standard error—and potentially mislead analysts into drawing incorrect conclusions from the data.
+对这些评测而言，每道题从「题目宇宙」中的抽取不再独立。由于围绕同一段文本放几道题，提供的信息少于从同一数量题目但分布在不同文本上抽取，把中心极限定理朴素地套到非独立题目的情形，会让我们低估标准误——并可能误导分析者从数据中得出错误结论。
 
-Fortunately, the problem of [clustered standard errors](https://en.wikipedia.org/wiki/Clustered_standard_errors) has been extensively studied in the social sciences. When the inclusion of questions is non-independent, we recommend clustering standard errors on the unit of [randomization](https://en.wikipedia.org/wiki/Randomization) (for example, passage of text), and we provide applicable formulas in our paper.
+所幸，[聚类标准误](https://en.wikipedia.org/wiki/Clustered_standard_errors)问题在社会科学中已被广泛研究。当题目的纳入不独立时，我们建议按[随机化](https://en.wikipedia.org/wiki/Randomization)单元（例如一段文本）对标准误做聚类，并在论文中给出适用公式。
 
-![If questions arrive in related clusters—a common pattern in reading-comprehension evals—eval scores will be more spread-out compared to the non-clustered case.](../../media/afe7a44d1062.webp)
+![若题目以相关簇的形式出现——这是阅读理解评测中的常见模式——相比未聚类的情形，评测分数会更分散。](../../media/afe7a44d1062.webp)
 
-*If questions arrive in related clusters—a common pattern in reading-comprehension evals—eval scores will be more spread-out compared to the non-clustered case.*
+*若题目以相关簇的形式出现——这是阅读理解评测中的常见模式——相比未聚类的情形，评测分数会更分散。*
 
-In practice, we have found that clustered standard errors on popular evals can be over three times as large as naive standard errors. Ignoring question clustering may lead researchers to inadvertently detect a difference in model capabilities when in fact none exists.
+实践中我们发现，流行评测上的聚类标准误可能比朴素标准误大三倍以上。忽略题目聚类，可能让研究者在本不存在能力差异时，无意中「检出」一个差异。
 
-## Recommendation #3: Reduce variance within questions
+## 建议三：降低题目内方差
 
-Variance is a measurement of how spread-out a random variable is. The variance of an eval score is the square of the standard error of the mean, discussed above; this quantity depends on the amount of variance in the score on each individual eval question.
+方差衡量一个随机变量有多分散。评测分数的方差是上文所述均值标准误的平方；这个量取决于每道评测题分数上的方差大小。
 
-A key insight of our paper is to decompose a model’s score on a particular question into two terms that are added together:
+我们论文的一个关键洞见，是把模型在某道题上的分数拆成相加的两项：
 
-- The mean score (the average score that the model would achieve if asked the same question an infinite number of times—even if the model might produce a different answer each time); and
-- A random component (the difference between a realized question score and the mean score for that question).
+- 均值分数（若同一道题被问无穷多次，模型会取得的平均分——即便模型每次可能给出不同答案）；以及
+- 一个随机成分（实际题目分数与该题均值分数之差）。
 
-Thanks to the [law of total variance](https://en.wikipedia.org/wiki/Law_of_total_variance), reducing the variance in the random component directly leads to a smaller standard error of the overall mean, and thus greater statistical precision. Our paper highlights two strategies for reducing variance in the random component depending on whether or not the model is asked to think step by step before answering (a prompting technique known as CoT, or chain-of-thought reasoning).
+得益于[全方差定律](https://en.wikipedia.org/wiki/Law_of_total_variance)，降低随机成分中的方差会直接带来总体均值更小的标准误，从而提高统计精度。论文根据模型是否被要求在回答前逐步思考（一种称为 CoT 或思维链推理的提示技术），重点给出两种降低随机成分方差的策略。
 
-If an eval uses chain-of-thought reasoning, we recommend resampling answers from the same model several times, and using the question-level averages as the question scores fed into the Central Limit Theorem. We note that the [Inspect framework](https://github.com/UKGovernmentBEIS/inspect_ai/) correctly computes standard errors in this way via its [*epochs*](https://inspect.ai-safety-institute.org.uk/scorers.html#sec-reducing-epochs)[ parameter](https://inspect.ai-safety-institute.org.uk/scorers.html#sec-reducing-epochs).
+若评测使用思维链推理，我们建议从同一模型对答案重采样若干次，把题目级平均值作为送入中心极限定理的题目分数。我们注意到 [Inspect 框架](https://github.com/UKGovernmentBEIS/inspect_ai/)正是通过其 [*epochs*](https://inspect.ai-safety-institute.org.uk/scorers.html#sec-reducing-epochs)[ 参数](https://inspect.ai-safety-institute.org.uk/scorers.html#sec-reducing-epochs)以这种方式正确计算标准误。
 
-![If a model produces answers non-deterministically, then generating (and grading) several answers per question will result in less spread-out eval scores.](../../media/2ce916755718.webp)
+![若模型以非确定性方式产出答案，那么每道题生成（并评分）多个答案，会让评测分数不那么分散。](../../media/2ce916755718.webp)
 
-*If a model produces answers non-deterministically, then generating (and grading) several answers per question will result in less spread-out eval scores.*
+*若模型以非确定性方式产出答案，那么每道题生成（并评分）多个答案，会让评测分数不那么分散。*
 
-If the eval does not use chain-of-thought reasoning (i.e., its answers are not “path dependent”), we note that the random component in the score may often be eliminated altogether using next-token probabilities from the language model. For example, if the correct answer to a multiple-choice question is “B”, we would simply use the probability of the model producing the token “B” as the question score. We are not aware of an open-source evals framework which implements this technique.
+若评测不使用思维链推理（即其答案不「路径依赖」），我们指出，用语言模型的下一个 token 概率往往可以把分数中的随机成分完全消除。例如，若一道选择题的正确答案是「B」，我们直接把模型产出 token「B」的概率作为该题分数即可。我们尚未发现有开源评测框架实现这一技术。
 
-## Recommendation #4: Analyze paired differences
+## 建议四：分析配对差异
 
-Eval scores don’t have any meaning on their own; they only make sense in relation to one another (one model outperforms another model, or ties another model, or outperforms a person). But could a measured difference between two models be due to the specific choice of questions in the eval, and randomness in the models’ answers? We can find out with a [two-sample ](https://en.wikipedia.org/wiki/Student%27s_t-test)*[t](https://en.wikipedia.org/wiki/Student%27s_t-test)*[-test](https://en.wikipedia.org/wiki/Student%27s_t-test), using only the standard errors of the mean calculated from both eval scores.
+评测分数本身没有意义，只有彼此相对时才有意义（一个模型胜过另一个、与另一个打平、或胜过人类）。但两个模型之间测出的差异，会不会是评测中题目的具体选择、以及模型答案的随机性所致？只用从两个评测分数算出的均值标准误，就能通过[双样本 ](https://en.wikipedia.org/wiki/Student%27s_t-test)*[t](https://en.wikipedia.org/wiki/Student%27s_t-test)*[ 检验](https://en.wikipedia.org/wiki/Student%27s_t-test)查清。
 
-However, a two-sample test ignores the hidden structure inside eval data. Since the question list is shared across models, conducting a [paired-differences test](https://en.wikipedia.org/wiki/Paired_difference_test) lets us eliminate the variance in question difficulty and focus on the variance in responses. In our paper, we show how the result of a paired-differences test will be related to the [Pearson correlation coefficient](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient) between two models’ question scores. When the correlation coefficient is higher, the standard error of the mean difference will be smaller.
+然而双样本检验忽略了评测数据内部的隐藏结构。由于题目清单在各模型间是共享的，做[配对差异检验](https://en.wikipedia.org/wiki/Paired_difference_test)能让我们消掉题目难度上的方差，专注于回应上的方差。论文中我们展示配对差异检验的结果会如何与两个模型题目分数之间的[皮尔逊相关系数](https://en.wikipedia.org/wiki/Pearson_correlation_coefficient)相关联：相关系数越高，均值差异的标准误越小。
 
-In practice, we find the correlation of question scores on popular evals between frontier models to be substantial—between 0.3 and 0.7 on a scale of −1 to +1. Put another way, frontier models have an overall tendency to get the same questions right and wrong. Paired-difference analysis thus represents a “free” variance reduction technique that is very well suited for AI model evals. Therefore, in the interest of extracting the clearest signal from the data, our paper recommends reporting pairwise information—mean differences, standard errors, confidence intervals, and correlations—whenever two or more models are being compared.
+实践中我们发现，前沿模型之间在流行评测上的题目分数相关性相当可观——在 −1 到 +1 的量表上介于 0.3 到 0.7。换句话说，前沿模型总体上倾向于把同样的题答对、也把同样的题答错。因此配对差异分析是一种「免费」的方差缩减技术，非常适合 AI 模型评测。所以，为了从数据中抽出最清晰的信号，论文建议在比较两个或更多模型时报告成对信息——均值差异、标准误、置信区间与相关系数。
 
-## Recommendation #5: Use power analysis
+## 建议五：使用功效分析
 
-The flip side of the statistical significance coin is statistical power, which is the ability of a statistical test to detect a difference between two models, assuming such a difference exists. If an eval doesn’t have very many questions, confidence intervals associated with any statistical tests will tend to be wide. This means that models will need to have a large underlying difference in capabilities in order to register a statistically significant result—and that small differences will likely go undetected. Power analysis refers to the mathematical relationship between observation count, [statistical power](https://en.wikipedia.org/wiki/Power_(statistics)), the [false positive rate](https://en.wikipedia.org/wiki/False_positive_rate), and the [effect size](https://en.wikipedia.org/wiki/Effect_size) of interest.
+统计显著性这枚硬币的另一面是统计功效，即在差异确实存在的前提下，统计检验检出两个模型之间差异的能力。若一个评测题目不多，任何统计检验对应的置信区间往往偏宽，这意味着模型需要在底层能力上有很大差异，才能登记出统计显著的结果——而小差异很可能检不出。功效分析指的是观测数量、[统计功效](https://en.wikipedia.org/wiki/Power_(statistics))、[假阳性率](https://en.wikipedia.org/wiki/False_positive_rate)与所关心的[效应量](https://en.wikipedia.org/wiki/Effect_size)之间的数学关系。
 
-In our paper, we show how to apply concepts from power analysis to evals. Specifically, we show researchers how to formulate a hypothesis (such as *Model A outperforms Model B by 3 percentage points*) and calculate the number of questions that an eval should have in order to test this hypothesis against the null hypothesis (such as *Model A and Model B are tied*).
+论文中我们展示如何把功效分析的概念用到评测上。具体地，我们展示研究者如何提出一个假设（例如*模型 A 比模型 B 高出 3 个百分点*），并计算一个评测应有多少道题，才能针对零假设（例如*模型 A 与模型 B 打平*）检验该假设。
 
-We believe that power analysis will prove helpful to researchers in a number of situations. Our power formula will inform evaluators of models about the number of times to re-sample answers from questions (see Recommendation #3 above), as well as the number of questions that may be included in a random subsample while retaining the desired power properties. Researchers might use the power formula to conclude that an eval with a limited number of available questions is not worth running on a particular pair of models. Developers of new evals may wish to use the formula to help decide how many questions to include.
+我们相信功效分析会在若干情境下帮到研究者。我们的功效公式会告诉模型评测者：应从题目重采样答案多少次（见上文建议三），以及在保持所需功效性质的前提下，随机子样本可以包含多少道题。研究者也可能用功效公式得出结论：某个可用题目数量有限的评测，不值得在一对特定模型上跑。新评测的开发者或许希望用该公式帮忙决定放入多少道题。
 
 ## 结论
 
-Statistics is the science of measurement in the presence of noise. Evals present a number of practical [challenges](https://www.anthropic.com/news/evaluating-ai-systems), and a true [science of evals](https://www.apolloresearch.ai/blog/we-need-a-science-of-evals) remains underdeveloped. Statistics can only form one aspect of a science of evals—but a critical one, as an empirical science is only as good as its measuring tools. We hope that the recommendations in our paper **[Adding Error Bars to Evals: A Statistical Approach to Language Model Evaluations](https://arxiv.org/abs/2411.00640)** will help AI researchers calculate, interpret, and communicate eval numbers with greater precision and clarity than before—and we encourage researchers in the AI community to explore other techniques from experiment design so that they may understand more exactly all the things that they want to measure.
+统计学是在噪声中做测量的科学。评测带来若干实际[挑战](https://www.anthropic.com/news/evaluating-ai-systems)，而真正的[评测科学](https://www.apolloresearch.ai/blog/we-need-a-science-of-evals)仍不发达。统计学只能构成评测科学的一个方面——但却是关键的一个，因为一门实证科学的水平取决于它的测量工具。我们希望论文 **[《给评测加上误差棒：语言模型评测的统计学方法》](https://arxiv.org/abs/2411.00640)** 中的建议，能帮助 AI 研究者比以往更精确、更清晰地计算、解读和传达评测数字；也鼓励 AI 共同体中的研究者探索实验设计里的其他技术，以便更确切地理解他们想要度量的一切。

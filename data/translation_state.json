@@ -25,7 +25,8 @@
   "b20_all",
   "b21_all",
   "b22_all",
-  "b23_all"
+  "b23_all",
+  "b24_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -67,6 +68,7 @@
   "economic-index-data-release-december-2026",
   "economic-index-survey-announcement",
   "emergent-misalignment-reward-hacking",
+  "enabling-independent-research",
   "end-subset-conversations",
   "engineering-challenges-interpretability",
   "evaluating-and-mitigating-discrimination-in-language-model-decisions",
@@ -87,6 +89,7 @@
   "making-claude-a-chemist",
   "managed-agents",
   "many-shot-jailbreaking",
+  "mapping-mind-language-model",
   "measuring-faithfulness-in-chain-of-thought-reasoning",
   "measuring-progress-on-scalable-oversight-for-large-language-models",
   "next-generation-constitutional-classifiers",
@@ -110,6 +113,7 @@
   "sleeper-agents-training-deceptive-llms-that-persist-through-safety-training",
   "softmax-linear-units",
   "specific-versus-general-principles-for-constitutional-ai",
+  "statistical-approach-to-model-evals",
   "strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team",
   "studying-large-language-model-generalization-with-influence-functions",
   "superposition-memorization-and-double-descent",
@@ -126,6 +130,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 1711,
+ "human_segments": 1820,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }
