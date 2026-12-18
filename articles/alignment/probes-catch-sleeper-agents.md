@@ -158,7 +158,7 @@ Some [particularly relevant and detailed prior work](https://arxiv.org/pdf/2312.
 
 Defection probes are closely related to [coup probes](https://www.alignmentforum.org/posts/WCj7WgFSLmyKaMwPR/coup-probes-catching-catastrophes-with-probes-trained-off), which were proposed to be trained on human-written examples of specific dangerous behavior, e.g. human-written takeover attempts, or advice on how to commit theft as in the actual experiment. This could map to training on human-written examples of code vulnerabilities in the sleeper agents case. By contrast, in the above experiments we don’t use examples of the specific dangerous behavior we’re concerned about: rather, we test whether detectors can be created using more general precursors or correlates of defection. If this more general approach worked for natural deceptively aligned models, we hypothesize that it could be more robust than probes trained on specific dangerous behaviors, but once again we consider this very much an open empirical question.
 
-## Future work
+## 后续工作
 
 Our Sleeper Agents research (including these results) provides little information about what deceptively aligned models might look like if they arose naturally. Specifically, we don’t know how defection-relevant features will be represented, and whether activations-based techniques like those presented here would work at all for such models. Testing this empirically by identifying environments that could lead to the natural emergence of deceptively aligned models and safely creating these in the lab is a key priority for us.
 

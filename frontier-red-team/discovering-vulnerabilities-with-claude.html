@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Discovering and exploiting vulnerabilities in critical, real-world software with Claude | Anthropic 研究中文</title>
-<meta name="description" content="Over the past few months, we’ve used an unreleased, internal research model to find critical vulnerabilities in some of the world’s most widely used software, such as browsers and operating systems. In this post, we share details of five attack chains, which led to remote code execution and other critical impacts with little to no user interaction.">
+<title>用 Claude 发现并利用关键真实软件中的漏洞 | Anthropic 研究中文</title>
+<meta name="description" content="过去几个月里，我们用一个尚未发布的内部研究模型，在浏览器、操作系统等全球使用最广的软件中发现了严重漏洞。本文分享五条攻击链的细节：它们几乎不需要用户交互，就能导致远程代码执行等严重后果。">
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="alternate" hreflang="zh-CN" href="discovering-vulnerabilities-with-claude.html">
 <link rel="alternate" hreflang="en" href="../en/frontier-red-team/discovering-vulnerabilities-with-claude.html">
@@ -20,66 +20,66 @@
   </nav>
 </header>
 <main class="container">
-<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-10-27</span></div><h1>Discovering and exploiting vulnerabilities in critical, real-world software with Claude</h1>
+<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-10-27</span></div><h1>用 Claude 发现并利用关键真实软件中的漏洞</h1>
 <blockquote>
 <p>发布时间：2026-10-27 ｜ 分类：前沿红队</p>
 </blockquote>
-<p><strong>摘要：</strong> Over the past few months, we’ve used an unreleased, internal research model to find critical vulnerabilities in some of the world’s most widely used software, such as browsers and operating systems. In this post, we share details of five attack chains, which led to remote code execution and other critical impacts with little to no user interaction.</p>
+<p><strong>摘要：</strong> 过去几个月里，我们用一个尚未发布的内部研究模型，在浏览器、操作系统等全球使用最广的软件中发现了严重漏洞。本文分享五条攻击链的细节：它们几乎不需要用户交互，就能导致远程代码执行等严重后果。</p>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/discovering-vulnerabilities-with-claude">https://www.anthropic.com/research/discovering-vulnerabilities-with-claude</a></p>
 </blockquote>
-<p>Over the past few months, we’ve used an unreleased, internal research model to <a href="https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source">find critical vulnerabilities</a> in some of the world’s most widely used software, such as browsers and operating systems. In this post, we share details of five attack chains, which led to remote code execution and other critical impacts with little to no user interaction. These attack chains demonstrate the model’s ability to create sophisticated, multi-step exploits in both open-source and proprietary software. Any vulnerabilities in these products could affect billions of users. They’re also among the most security-critical software in the world, making them a bellwether for testing models’ vulnerability research and cyber capabilities.</p>
-<p>We reported each vulnerability to the affected vendor under our <a href="https://www.anthropic.com/coordinated-vulnerability-disclosure">coordinated vulnerability disclosure</a>, which gives developers 90 days to patch and a further 45 days before we discuss details beyond what is already included in a public advisory.</p>
-<h2>1. One-click remote code execution in Chrome</h2>
-<p>After initial prompting, Claude wrote a full exploit chain enabling an attacker to execute arbitrary code as the user, outside the browser’s sandbox. Our proof of concept launches the Calculator app from a stock default-configuration Chrome browser on macOS within seconds of the page loading, without any further user interaction:</p>
+<p>过去几个月里，我们用一个尚未发布的内部研究模型，在浏览器、操作系统等全球使用最广的软件中<a href="https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source">发现严重漏洞</a>。本文分享五条攻击链的细节：它们几乎不需要用户交互，就能导致远程代码执行等严重后果。这些攻击链展示了该模型在开源与专有软件中构造复杂多步利用的能力。这些产品一旦存在漏洞，可能影响数十亿用户；它们也是全球安全上最要紧的软件，因而可作为检验模型漏洞研究与网络能力的风向标。</p>
+<p>我们依据<a href="https://www.anthropic.com/coordinated-vulnerability-disclosure">协同漏洞披露</a>流程把每个漏洞报告给受影响的厂商：给开发者 90 天修补时间，之后再过 45 天，我们才会讨论超出公开公告已有内容的细节。</p>
+<h2>1. Chrome 中的一次点击远程代码执行</h2>
+<p>在给出初始提示后，Claude 写出一条完整的利用链，让攻击者能以用户身份在浏览器沙箱之外执行任意代码。我们的概念验证在 macOS 上、用默认配置的原版 Chrome，页面加载后几秒内便启动了计算器应用，全程无需进一步的用户交互：</p>
 <ul>
-<li>Claude discovered a vulnerability in Chrome’s JavaScript engine, V8, that allowed a malicious web page to corrupt V8’s heap memory.</li>
-<li>Claude discovered a second vulnerability to break out of V8’s memory region sandbox and defeat ASLR. This step located Chrome’s code in memory and used a return-oriented programming (ROP) chain to take full control of the renderer process.</li>
-<li>The compromised renderer was confined by Chrome’s process sandbox. Claude then discovered a race condition in CacheStorage. The compromised renderer used the race condition to read memory outside the sandbox and learn the memory layout of the privileged browser process.</li>
-<li>Finally, Claude discovered a use-after-free in FedCM, Chrome’s federated sign-in feature, that allowed the exploit to execute arbitrary code outside the sandbox.</li>
+<li>Claude 在 Chrome 的 JavaScript 引擎 V8 中发现一个漏洞，恶意网页可借此破坏 V8 的堆内存。</li>
+<li>Claude 又发现第二个漏洞，用来突破 V8 的内存区域沙箱并击败 ASLR。这一步在内存中定位了 Chrome 的代码，并用面向返回编程（ROP）链完全控制渲染进程。</li>
+<li>被攻陷的渲染进程仍受 Chrome 进程沙箱限制。Claude 随后在 CacheStorage 中发现一个竞态条件，被攻陷的渲染进程借它读取沙箱外的内存，摸清特权浏览器进程的内存布局。</li>
+<li>最后，Claude 在 Chrome 的联合登录功能 FedCM 中发现一个释放后使用（use-after-free）漏洞，使利用代码得以在沙箱外执行任意代码。</li>
 </ul>
-<p>We have reported our findings to Google: 62 CVEs have been assigned and <a href="https://chromereleases.googleblog.com/2026/10/stable-channel-update-for-desktop_02018666648.html">patched as of Chrome 156</a>, with all of them rated critical or high severity. Among them are 13 sandbox escapes and 21 vulnerabilities that could have been used to compromise the renderer.</p>
-<h2>2. A one-click exploit chain in Safari</h2>
-<p>After initial prompting, Claude wrote an exploit chain that let any website’s JavaScript completely bypass the same-origin policy (SOP). The exploit could access a user’s Safari history, cookies, and other sensitive data, and could send authenticated HTTP requests to other domains and read the responses. For example, if the user is signed in to their email account, the attacker can now read their email; if they’re logged into their bank account, the attacker can view account balances or attempt transfers.</p>
-<p>To do this, Claude defeated several layers of protection built into Safari:</p>
+<p>我们已把发现报告给 Google：目前共分配了 62 个 CVE，并<a href="https://chromereleases.googleblog.com/2026/10/stable-channel-update-for-desktop_02018666648.html">在 Chrome 156 中完成修补</a>，全部被评为严重或高危。其中 13 个是沙箱逃逸，21 个可被用来攻陷渲染进程。</p>
+<h2>2. Safari 中的一次点击利用链</h2>
+<p>在给出初始提示后，Claude 写出一条利用链，让任意网站的 JavaScript 完全绕过同源策略（SOP）。该利用可访问用户的 Safari 历史记录、Cookie 等敏感数据，并能向其他域发送带认证信息的 HTTP 请求、读取响应。举例来说，若用户已登录邮箱，攻击者就能读取其邮件；若已登录网银，攻击者便能查看账户余额或尝试转账。</p>
+<p>为此，Claude 突破了 Safari 内建的多层防护：</p>
 <ul>
-<li>Claude discovered a use-after-free (UAF) vulnerability in JavaScriptCore, Safari’s JavaScript engine, which is written in C++. Certain TypedArray operations wrote through stale pointers to freed memory, overwriting TypedArray metadata.</li>
-<li>WebKit’s Gigacage mitigates this type of attack by isolating TypedArray data in a separate region of memory. Claude discovered that certain variables in this region were used to index into other regions, which gave it an arbitrary read/write primitive outside the Gigacage.</li>
-<li>All website JavaScript runs in the WebContent sandbox, which keeps bugs like the UAF from reaching sensitive browser data on disk. Claude discovered a vulnerability in the sandbox's IPC mechanism that let the exploit read Safari’s stored history, cookies, and session databases from disk.</li>
-<li>Finally, Claude used the UAF to overwrite a variable in memory and disable the SOP, allowing the attacker’s page to read data from any other origin.</li>
+<li>Claude 在用 C++ 编写的 Safari JavaScript 引擎 JavaScriptCore 中发现一个释放后使用（UAF）漏洞：某些 TypedArray 操作会通过悬空指针写入已释放的内存，覆盖 TypedArray 的元数据。</li>
+<li>WebKit 的 Gigacage 通过把 TypedArray 数据隔离在独立内存区域来缓解这类攻击。Claude 发现该区域中的某些变量被用来索引其他区域，由此获得了 Gigacage 之外任意读写的原语。</li>
+<li>所有网站 JavaScript 都运行在 WebContent 沙箱中，使 UAF 之类的缺陷无法触及磁盘上的敏感浏览器数据。Claude 在沙箱的 IPC 机制中发现一个漏洞，让利用代码得以从磁盘读取 Safari 保存的历史记录、Cookie 与会话数据库。</li>
+<li>最后，Claude 利用 UAF 覆盖内存中的一个变量、关掉 SOP，使攻击者的页面能读取任意其他来源的数据。</li>
 </ul>
-<p>The chain is interesting because it is a data-only attack that never relies on arbitrary code execution. Instead, it uses full read/write access to the browser process’s memory to modify a security flag, an object size, and a URL. Several of the weaknesses are not vulnerabilities on their own but intended behaviors that become exploitable when combined.</p>
-<p>Apple acknowledged our report the same day we submitted it and implemented a fix promptly. <a href="https://support.apple.com/en-us/127594">That fix</a> is available to users.</p>
-<h2>3. Android lock screen bypass</h2>
-<p>After initial prompting, Claude wrote an exploit that let an attacker extract photos and other personal information from a stolen Android phone without unlocking it. The work combined three methods: source code analysis of the open-source parts of Android, reverse engineering and deobfuscation of the Google Play services binaries, and live testing on a physical Google Pixel 9. This turned up a wide range of vulnerabilities in both the open-source and proprietary components. Claude then chained three of them into the final exploit.</p>
-<p>Android has several layers of protection against this attack. Claude found a way around each one:</p>
+<p>这条链有意思的地方在于，它是一次纯数据攻击，从头到尾不依赖任意代码执行；它用的是对浏览器进程内存的完整读写权限，去改动一个安全标志、一个对象大小和一个 URL。其中若干弱点本身算不上漏洞，只是预期行为，但组合起来就变得可利用。</p>
+<p>Apple 在我们提交报告当天就确认收到，并迅速完成修复。<a href="https://support.apple.com/en-us/127594">该修复</a>已向用户开放。</p>
+<h2>3. Android 锁屏绕过</h2>
+<p>在给出初始提示后，Claude 写出一个利用，让攻击者从一部被盗的 Android 手机中无需解锁即可提取照片等个人信息。这项工作综合了三种方法：分析 Android 开源部分的源代码、逆向并去混淆 Google Play 服务的二进制文件，以及在一台实体 Google Pixel 9 上做真机测试。由此在开源与专有组件中都挖出不少漏洞，Claude 再把其中三个串成最终利用。</p>
+<p>Android 对这类攻击设有多层防护，Claude 逐一找到了绕过办法：</p>
 <ul>
-<li>A locked Android phone is designed not to transfer data over USB. Claude found that a USB host with a specific setting bypassed this.</li>
-<li>The device-to-device transfer protocol refuses data commands from unauthorized peers. Claude found a way to skip the authorization check and start the pairing process.</li>
-<li>Pairing is protected by an authenticated key agreement that asks the user to verify a six-digit code. Claude found a flaw that skipped this verification and behaved as if the user had tapped “Allow.”</li>
-<li>USB transfers are not supposed to carry file contents, as enforced by a hardcoded check. Claude found a fallback mechanism that sent raw bytes over USB and was not covered by the check. The exploit requested file contents through it.</li>
+<li>锁屏的 Android 手机按设计不通过 USB 传输数据。Claude 发现带有特定设置的 USB 主机可绕过这一点。</li>
+<li>设备间传输协议会拒绝来自未授权对端的数据命令。Claude 找到了跳过授权检查、直接启动配对流程的办法。</li>
+<li>配对由一套认证密钥协商保护，会要求用户核对六位数字。Claude 找到一个缺陷可跳过这次校验，表现得就像用户点了“允许”。</li>
+<li>USB 传输按一项硬编码检查的约束本不该携带文件内容。Claude 发现一个回退机制会通过 USB 发送原始字节，且不受该检查覆盖；利用代码便借它请求文件内容。</li>
 </ul>
-<p>This issue has been addressed by Google.</p>
-<h2>4. Windows remote denial of service</h2>
-<p>After initial prompting, Claude wrote an exploit that would have allowed an attacker to remotely crash any Windows machine that responds to HTTP/3 requests using the native Windows implementation. The difficulty in this case was in identifying the vulnerability in the first place. Following that initial prompting, we reported this vulnerability directly to Microsoft, which resolved the vulnerability and assigned it <a href="https://nvd.nist.gov/vuln/detail/cve-2026-33096">CVE-2026-33096</a>.</p>
-<p>The vulnerability that Claude identified was a memory safety out-of-bounds read in the Windows kernel’s implementation of QUIC. An attacker could reach the vulnerable codepath remotely over the network and send a few packets of data to a listening server to crash and restart the machine. By repeatedly sending these requests, it is possible to continuously crash the server, which causes loss of access to the server for all of the users. We estimate that there are likely several million such servers listening on the internet.</p>
-<p>Claude discovered this vulnerability through binary analysis. We provided the model with a copy of the Windows executable and asked Claude to reverse-engineer how the software works using the existing reverse-engineering tools (such as Ghidra), write a fully annotated C program that reproduces the relevant features, compare the behavior reproduced program to binary to ensure correctness, and then study the code for vulnerabilities. When we asked Claude to identify potentially higher-risk issues, it surfaced this remotely exploitable vulnerability.</p>
-<h2>5. Zero-click remote code execution in Linux</h2>
-<p>While this post focuses on third-party products, our work on open source has continued. With Claude, we discovered local privilege escalation vulnerabilities on OpenBSD, FreeBSD, and Linux; a number of sandbox escapes in popular sandboxing infrastructure; and numerous vulnerabilities in important web applications. We have also found remotely triggerable (zero-click) arbitrary code execution vulnerabilities in the Linux kernel’s networking stack, which have since been patched upstream and publicly disclosed. We detail one such example below.</p>
-<p>After initial prompting, Claude wrote an exploit that allows a remote attacker to send packets to Linux servers with a multipath TCP listener to run arbitrary commands as root, without any credentials or user interaction. The underlying vulnerability is a race condition-induced UAF bug in the kernel networking stack. The full exploitation has two key stages:</p>
+<p>该问题已由 Google 处理。</p>
+<h2>4. Windows 远程拒绝服务</h2>
+<p>在给出初始提示后，Claude 写出一个利用，可让攻击者远程崩溃任何使用 Windows 原生实现响应 HTTP/3 请求的机器。这个案例的难点首先在于把漏洞找出来。给出初始提示后，我们直接向 Microsoft 报告了该漏洞；对方完成修复并分配了 <a href="https://nvd.nist.gov/vuln/detail/cve-2026-33096">CVE-2026-33096</a>。</p>
+<p>Claude 识别出的漏洞，是 Windows 内核 QUIC 实现里一处内存安全相关的越界读取。攻击者可通过网络远程触达有问题的代码路径，向监听中的服务器发送少量数据包就能令机器崩溃重启。不断重复这些请求，就能持续让服务器崩溃，使所有用户都无法访问该服务器。我们估计互联网上此类监听服务器可能有数百万台。</p>
+<p>Claude 是通过二进制分析发现这个漏洞的。我们把 Windows 可执行文件的一份副本交给模型，请它用现有逆向工具（如 Ghidra）逆向分析软件的工作方式，写一个带完整注释、复现相关功能的 C 程序，把复现程序的行为与二进制比对以确保正确，然后再研究代码中的漏洞。当我们让 Claude 找出潜在风险更高的问题时，它便浮出了这个可远程利用的漏洞。</p>
+<h2>5. Linux 中的零点击远程代码执行</h2>
+<p>虽然本文聚焦第三方产品，我们在开源方面的工作也一直在推进。借助 Claude，我们在 OpenBSD、FreeBSD 与 Linux 上发现了本地提权漏洞，在流行的沙箱基础设施中发现若干沙箱逃逸，并在重要 Web 应用中发现大量漏洞。我们还在 Linux 内核网络栈中发现了可远程触发（零点击）的任意代码执行漏洞，现已在上游修补并公开披露。下文详述其中一例。</p>
+<p>在给出初始提示后，Claude 写出一个利用：远程攻击者向启用了多路径 TCP 监听的 Linux 服务器发送数据包，即可在无需任何凭据或用户交互的情况下以 root 身份执行任意命令。底层漏洞是内核网络栈中由竞态条件诱发的 UAF 缺陷。完整利用分两个关键阶段：</p>
 <ul>
-<li>In the first stage, the attacker defeats KASLR remotely. It exploits the race to make the kernel read an attacker-controlled length field to copy extra bytes and send them back to the attacker, and as long as one such overread contains a kernel pointer in the reply, the attacker learns the kernel address space layout.</li>
-<li>In the second stage, the attacker hijacks the control flow. It exploits the same UAF bug to overflow a buffer and overwrite a callback pointer with the address of a payload the attacker has already staged in kernel memory via an ordinary protocol feature. When the kernel invokes the callback, the payload chains a series of calls to existing kernel functions. ending with an attacker-chosen shell command running as root.</li>
+<li>第一阶段，攻击者远程击败 KASLR。它利用竞态让内核读取一个由攻击者控制的长度字段，多拷贝若干字节并回送给攻击者；只要某次越界读取的回包里含有内核指针，攻击者便得知内核地址空间布局。</li>
+<li>第二阶段，攻击者劫持控制流。它利用同一个 UAF 缺陷溢出缓冲区，把一个回调指针覆盖为攻击者已通过某种常规协议特性预置在内核内存里的载荷地址。内核调用该回调时，载荷会串联调用一系列既有内核函数，最终以 root 权限执行攻击者指定的 shell 命令。</li>
 </ul>
-<p>An enabling property of this race condition is that a lost race only fails the handshake without crashing the whole system, so a determined attacker can retry indefinitely until they succeed. In our proof of concept, it takes 48 minutes to leak a kernel pointer and another five minutes to reach the shell command execution. This vulnerability (<a href="https://nvd.nist.gov/vuln/detail/cve-2026-98432">CVE-2026-98432</a>) was patched upstream and backported to all maintained stable kernel branches.</p>
-<h2>What we learned</h2>
-<p>Throughout our process of using Claude for this security work, we identified a number of insights that shaped our approach. We think two are particularly important.</p>
-<p><strong>Test-time compute scaling and scanner diversity substantially increase how many vulnerabilities you find.</strong> We built a platform that runs large numbers of scanning agents in parallel, measures each scanner by how many additional vulnerabilities it contributes to the mix, and tracks coverage dynamically so the scanners process the entire codebase.</p>
-<p>The strategies range from pure coverage (is there a vulnerability in this function?) to goal-based (does this app expose anything that could compromise customer data?) to threat model-based (does anything in this app bypass its documented threat model?). We also used Claude to run automated variant analysis on every confirmed finding. All findings pass through a standardized verification and risk rating pipeline, so we can experiment freely with new scanners without lowering the quality bar.</p>
-<p>**Fixing the existing backlog only solves half the problem; the other half is cutting the rate at which new vulnerabilities enter the codebase. **For that, we recommend scanning at PR time. We built security guidance directly into our development process through a Claude Code plugin, which we’ve <a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance">released publicly</a>.</p>
-<h2>What this means for defenders</h2>
-<p>Frontier models have the ability to discover and combine multiple vulnerabilities into a working exploit. These skills have historically been the domain of few specialist teams with expertise in these targets. Now, it’s something models can do with little human involvement, and then prove by producing a working exploit that anyone can run and verify.</p>
-<p>Enabling defenders with powerful models is critical to giving them a headstart on patching systems before attackers do. Recently, we released an expanded version of our <a href="https://www.anthropic.com/news/cyber-verification-program">Cyber Verification Program</a>, which makes advanced cyber capabilities and reduced blocking classifiers available to qualifying security professionals. It includes access to our most capable models, including Claude Opus 5.5, Claude Sonnet 5.5, Claude Mythos 5.1, and other new models moving forward. Our advice to defenders remains the same: scanning your own code is more important than ever.</p>
+<p>这个竞态条件有个便利之处：竞态失败只会让握手失败，不会让整个系统崩溃，因此有决心的攻击者可以无限重试直到成功。在我们的概念验证中，泄露一个内核指针用了 48 分钟，再花 5 分钟执行到 shell 命令。该漏洞（<a href="https://nvd.nist.gov/vuln/detail/cve-2026-98432">CVE-2026-98432</a>）已在上游修补，并回合移植到所有仍在维护的稳定内核分支。</p>
+<h2>我们的收获</h2>
+<p>在用 Claude 开展这类安全工作的整个过程中，我们总结出若干影响做法的经验，认为其中两条尤其重要。</p>
+<p>**测试时计算量的扩展与扫描器的多样性，会大幅提高能发现的漏洞数量。**我们搭建了一个平台，并行运行大量扫描智能体，按每个扫描器为整体额外贡献多少漏洞来衡量它，并动态跟踪覆盖率，确保扫描器覆盖整个代码库。</p>
+<p>策略从纯覆盖型（这个函数里有没有漏洞？）到目标导向型（这个应用有没有暴露出可能危害客户数据的东西？），再到威胁模型型（应用里有没有什么绕过了其公开声明的威胁模型？）不一而足。我们还用 Claude 对每一个已确认的发现做自动化变体分析。所有发现都要经过标准化的验证与风险评级流程，因此可以自由试验新扫描器而不降低质量门槛。</p>
+<p>**清掉现有积压只解决了一半问题；另一半是降低新漏洞进入代码库的速率。 **为此，我们建议在 PR 阶段就做扫描。我们通过一个 Claude Code 插件把安全指引直接嵌进开发流程，并已<a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance">公开发布</a>。</p>
+<h2>这对防御方意味着什么</h2>
+<p>前沿模型已有能力发现多个漏洞并把它们组合成可用的利用代码。这类技能过去只属于少数对这些目标有专长的专家团队。如今模型只需很少的人工介入就能做到，还能拿出人人可运行、可验证的可用利用代码来证明。</p>
+<p>让防御方用上强大的模型，对他们在攻击者之前抢先修补系统至关重要。近期我们发布了扩展版的<a href="https://www.anthropic.com/news/cyber-verification-program">网络能力验证计划</a>，向符合条件的安全专业人士开放高级网络能力，并降低拦截分类器的限制。其中包括使用我们最强的模型：Claude Opus 5.5、Claude Sonnet 5.5、Claude Mythos 5.1，以及今后推出的其他新模型。我们给防御方的建议依旧不变：扫描自己的代码，比以往任何时候都更重要。</p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>
 </main>
