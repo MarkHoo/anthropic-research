@@ -1223,8 +1223,8 @@
  {
   "key": "research_claude_plays_robotics",
   "slug": "claude-plays-robotics",
-  "title": "Claude plays robotics",
-  "summary": "In project Fetch, we examined how humans can use models to get robots to perform complex tasks. Now, we investigate many models on a large variety of different robotics tasks in simulation, to see how good models are at controlling robots themselves.",
+  "title": "Claude 玩机器人",
+  "summary": "在 Project Fetch 中，我们考察了人类如何借助模型让机器人完成复杂任务。现在，我们在仿真中让许多模型尝试大量不同的机器人任务，看看模型亲自控制机器人的水平如何。",
   "title_en": "Claude plays robotics",
   "summary_en": "In project Fetch, we examined how humans can use models to get robots to perform complex tasks. Now, we investigate many models on a large variety of different robotics tasks in simulation, to see how good models are at controlling robots themselves.",
   "categories": [
@@ -1236,8 +1236,8 @@
   "md": "articles/frontier-red-team/claude-plays-robotics.md",
   "md_en": "articles_en/frontier-red-team/claude-plays-robotics.md",
   "hero": null,
-  "readingTime": 111,
-  "words": 55514,
+  "readingTime": 44,
+  "words": 22229,
   "readingTime_en": 38,
   "words_en": 8468
  },
@@ -1727,8 +1727,8 @@
  {
   "key": "research_desktop_extensions",
   "slug": "desktop-extensions",
-  "title": "Desktop Extensions: One-click MCP server installation for Claude Desktop",
-  "summary": "Today, we're introducing Desktop Extensions—a new packaging format that makes installing MCP servers as simple as clicking a button.",
+  "title": "桌面扩展：为 Claude Desktop 一键安装 MCP 服务器",
+  "summary": "今天，我们推出桌面扩展——一种新的打包格式，让安装 MCP 服务器简单到点一下按钮。",
   "title_en": "Desktop Extensions: One-click MCP server installation for Claude Desktop",
   "summary_en": "Today, we're introducing Desktop Extensions—a new packaging format that makes installing MCP servers as simple as clicking a button.",
   "categories": [
@@ -1740,8 +1740,8 @@
   "md": "articles/engineering/desktop-extensions.md",
   "md_en": "articles_en/engineering/desktop-extensions.md",
   "hero": null,
-  "readingTime": 27,
-  "words": 13348,
+  "readingTime": 14,
+  "words": 6783,
   "readingTime_en": 8,
   "words_en": 1804
  },

@@ -1,5 +1,5 @@
 ---
-title: "Desktop Extensions: One-click MCP server installation for Claude Desktop"
+title: "桌面扩展：为 Claude Desktop 一键安装 MCP 服务器"
 lang: zh
 source: "https://www.anthropic.com/research/desktop-extensions"
 published: 2025-06-26
@@ -8,41 +8,41 @@ categories: ["engineering"]
 tags: ["Model Context Protocol", "Claude apps", "Open source", "Tool use", "Claude for Enterprise"]
 ---
 
-# Desktop Extensions: One-click MCP server installation for Claude Desktop
+# 桌面扩展：为 Claude Desktop 一键安装 MCP 服务器
 
 > 发布时间：2025-06-26 ｜ 分类：工程
 
-**摘要：** Today, we're introducing Desktop Extensions—a new packaging format that makes installing MCP servers as simple as clicking a button.
+**摘要：** 今天，我们推出桌面扩展——一种新的打包格式，让安装 MCP 服务器简单到点一下按钮。
 
 > 原文：[https://www.anthropic.com/research/desktop-extensions](https://www.anthropic.com/research/desktop-extensions)
 
-**File extension update**（2025-09-11）
+**文件扩展名更新**（2025-09-11）
 
-Claude Desktop Extensions now use the .mcpb (MCP Bundle) file extension instead of .dxt. Existing .dxt extensions will continue to work, but we recommend developers use .mcpb for new extensions going forward. All functionality remains the same - this is purely a naming convention update.
+Claude 桌面扩展现在使用 .mcpb（MCP Bundle）文件扩展名，取代 .dxt。现有 .dxt 扩展仍可继续工作，但我们建议开发者今后为新扩展使用 .mcpb。所有功能保持不变——这纯粹是一次命名约定更新。
 
 ---
 
-When we released the Model Context Protocol (MCP) last year, we saw developers build amazing local servers that gave Claude access to everything from file systems to databases. But we kept hearing the same feedback: installation was too complex. Users needed developer tools, had to manually edit configuration files, and often got stuck on dependency issues.
+去年我们发布模型上下文协议（MCP）时，看到开发者构建出很棒的本地服务器，让 Claude 得以访问从文件系统到数据库的一切。但我们不断听到同样的反馈：安装太复杂。用户需要开发者工具、不得不手动编辑配置文件，还常被依赖问题卡住。
 
-Today, we're introducing Desktop Extensions—a new packaging format that makes installing MCP servers as simple as clicking a button.
+今天，我们推出桌面扩展——一种新的打包格式，让安装 MCP 服务器简单到点一下按钮。
 
-## Addressing the MCP installation problem
+## 解决 MCP 安装问题
 
-Local MCP servers unlock powerful capabilities for Claude Desktop users. They can interact with local applications, access private data, and integrate with development tools—all while keeping data on the user's machine. However, the current installation process creates significant barriers:
+本地 MCP 服务器为 Claude Desktop 用户解锁强大能力。它们可以与本地应用交互、访问私有数据、与开发工具集成——同时让数据留在用户机器上。然而，当前安装流程制造了显著障碍：
 
-- **Developer tools required**: Users need Node.js, Python, or other runtimes installed
-- **Manual configuration**: Each server requires editing JSON configuration files
-- **Dependency management**: Users must resolve package conflicts and version mismatches
-- **No discovery mechanism**: Finding useful MCP servers requires searching GitHub
-- **Update complexity**: Keeping servers current means manual reinstallation
+- **需要开发者工具**：用户得装好 Node.js、Python 或其他运行时
+- **手动配置**：每个服务器都要编辑 JSON 配置文件
+- **依赖管理**：用户必须解决包冲突与版本不匹配
+- **没有发现机制**：找有用的 MCP 服务器得去 GitHub 上搜
+- **更新繁琐**：让服务器保持最新意味着手动重装
 
-These friction points meant that MCP servers, despite their power, remained largely inaccessible to non-technical users.
+这些摩擦点意味着，MCP 服务器尽管强大，对非技术用户而言基本仍不可及。
 
-## Introducing Desktop Extensions
+## 推出桌面扩展
 
-Desktop Extensions (`.mcpb` files) solve these problems by bundling an entire MCP server—including all dependencies—into a single installable package. Here's what changes for users:
+桌面扩展（`.mcpb` 文件）通过把整个 MCP 服务器——连同全部依赖——打包进单个可安装包来解决这些问题。对用户而言变化如下：
 
-**Before:**
+**此前：**
 
 ```
 # Install Node.js first 
@@ -52,37 +52,37 @@ npm install -g @example/mcp-server
 # Hope it works
 ```
 
-**After:**
+**此后：**
 
-1. Download a `.mcpb` file
-1. Double-click to open with Claude Desktop
-1. Click "Install"
+1. 下载一个 `.mcpb` 文件
+1. 双击用 Claude Desktop 打开
+1. 点击「安装」
 
-That's it. No terminal, no configuration files, no dependency conflicts.
+就这样。没有终端、没有配置文件、没有依赖冲突。
 
-## Architecture overview
+## 架构概览
 
-A Desktop Extension is a zip archive containing the local MCP server as well as a `manifest.json`, which describes everything Claude Desktop and other apps supporting desktop extensions need to know.
+桌面扩展是一个 zip 归档，内含本地 MCP 服务器以及一个 `manifest.json`，后者描述 Claude Desktop 与其他支持桌面扩展的应用所需知道的一切。
 
 ```
 $69
 ```
 
-The only required file in a Desktop Extension is a manifest.json. Claude Desktop handles all the complexity:
+桌面扩展中唯一必需的文件是 manifest.json。Claude Desktop 处理全部复杂性：
 
-- **Built-in runtime**: We ship Node.js with Claude Desktop, eliminating external dependencies
-- **Automatic updates**: Extensions update automatically when new versions are available
-- **Secure secrets**: Sensitive configuration like API keys are stored in the OS keychain
+- **内置运行时**：我们随 Claude Desktop 一同交付 Node.js，省去外部依赖
+- **自动更新**：有新版本可用时扩展自动更新
+- **安全的密钥**：像 API 密钥这类敏感配置存放在操作系统钥匙串中
 
-The manifest contains human-readable information (like the name, description, or author), a declaration of features (tools, prompts), user configuration, and runtime requirements. Most fields are optional, so the minimal version is quite short, although in practice, we expect all three supported extension types (Node.js, Python, and classic binaries/executables) to include files:
+清单包含人类可读信息（如名称、描述、作者）、功能声明（工具、提示词）、用户配置与运行时要求。大多数字段可选，因此最小版本相当短，不过实践中，我们预期三种受支持的扩展类型（Node.js、Python 以及传统二进制／可执行文件）都会包含文件：
 
 ```
 $6a
 ```
 
-There are a number of convenience options [available in the manifest spec](https://github.com/anthropics/dxt/blob/main/MANIFEST.md) that aim to make the installation and configuration of local MCP servers easier. The server configuration object can be defined in a way that makes room both for user-defined configuration in the form of template literals as well as platform-specific overrides. Extension developers can define, in detail, what kind of configuration they want to collect from users.
+清单规范中[提供了](https://github.com/anthropics/dxt/blob/main/MANIFEST.md)若干便利选项，旨在让本地 MCP 服务器的安装与配置更轻松。服务器配置对象的定义方式，既为用户以模板字面量形式自定义配置留出空间，也为平台特定的覆盖留出空间。扩展开发者可详细定义想从用户那里收集哪类配置。
 
-Let’s take a look at a concrete example of how the manifest aids with configuration. In the manifest below, the developer declares that the user needs to supply an `api_key`. Claude will not enable the extension until the user has supplied that value, keep it automatically in the operating system’s secret vault, and transparently replace the `$${user_config.api_key}` with the user-supplied value when launching the server. Similarly, `$${__dirname}` will be replaced with the full path to the extension’s unpacked directory.
+来看一个清单如何辅助配置的具体例子。在下面的清单里，开发者声明用户需要提供一个 `api_key`。在用户提供该值之前，Claude 不会启用扩展；随后自动把它保存在操作系统的秘密保管库中，并在启动服务器时把 `$${user_config.api_key}` 透明替换为用户所提供的值。类似地，`$${__dirname}` 会被替换为扩展解包目录的完整路径。
 
 ```
 {
@@ -116,33 +116,33 @@ Let’s take a look at a concrete example of how the manifest aids with configur
 }
 ```
 
-A full `manifest.json` with most of the optional fields might look like this:
+一份含多数可选字段的完整 `manifest.json` 可能长这样：
 
 ```
 $6b
 ```
 
-To see an extension and manifest, please refer [to the examples in the MCPB repository](https://github.com/anthropics/dxt/tree/main/examples).
+要查看扩展与清单，请[参考 MCPB 仓库中的示例](https://github.com/anthropics/dxt/tree/main/examples)。
 
-The full specification for all required and optional fields in the `manifest.json` can be found as part of our [open-source toolchain](https://github.com/anthropics/dxt/blob/main/MANIFEST.md).
+`manifest.json` 中所有必填与可选字段的完整规范，可在我们的[开源工具链](https://github.com/anthropics/dxt/blob/main/MANIFEST.md)中找到。
 
-## Building your first extension
+## 构建你的第一个扩展
 
-Let's walk through packaging an existing MCP server as a Desktop Extension. We'll use a simple file system server as an example.
+我们来走一遍把已有 MCP 服务器打包成桌面扩展的流程，以一个简单的文件系统服务器为例。
 
-### Step 1: Create the manifest
+### 第 1 步：创建清单
 
-First, initialize a manifest for your server:
+首先，为你的服务器初始化一份清单：
 
 ```
 npx @anthropic-ai/mcpb init
 ```
 
-This interactive tool asks about your server and generates a complete manifest.json. If you want to speed-run your way to the most basic manifest.json, you can run the command with a --yes parameter.
+这个交互式工具会询问你的服务器情况，生成一份完整的 manifest.json。若想速通到最基本的 manifest.json，可以带 --yes 参数运行该命令。
 
-### Step 2: Handle user configuration
+### 第 2 步：处理用户配置
 
-If your server needs user input (like API keys or allowed directories), declare it in the manifest:
+若你的服务器需要用户输入（如 API 密钥或允许的目录），就在清单里声明：
 
 ```
 "user_config": {
@@ -157,14 +157,14 @@ If your server needs user input (like API keys or allowed directories), declare 
 }
 ```
 
-Claude Desktop will:
+Claude Desktop 会：
 
-- Display a user-friendly configuration UI
-- Validate inputs before enabling the extension
-- Securely store sensitive values
-- Pass configuration to your server either as arguments or environment variables, depending on developer configuration
+- 显示用户友好的配置界面
+- 在启用扩展前校验输入
+- 安全存放敏感值
+- 按开发者配置，把配置以参数或环境变量形式传给你的服务器
 
-In the example below, we’re passing the user configuration as an environment variable, but it could also be an argument.
+在下面的例子里，我们把用户配置作为环境变量传入，但它也可以是一个参数。
 
 ```
 "server": {
@@ -180,32 +180,32 @@ In the example below, we’re passing the user configuration as an environment v
 }
 ```
 
-### Step 3: Package the extension
+### 第 3 步：打包扩展
 
-Bundle everything into a `.mcpb` file:
+把一切捆成一个 `.mcpb` 文件：
 
 ```
 npx @anthropic-ai/mcpb pack
 ```
 
-This command:
+该命令会：
 
-1. Validates your manifest
-1. Generates the `.mcpb` archive
+1. 校验你的清单
+1. 生成 `.mcpb` 归档
 
-### Step 4: Test locally
+### 第 4 步：本地测试
 
-Drag your `.mcpb` file into Claude Desktop's Settings window. You'll see:
+把 `.mcpb` 文件拖进 Claude Desktop 的设置窗口。你会看到：
 
-- Human-readable information about your extension
-- Required permissions and configuration
-- A simple "Install" button
+- 关于你的扩展的人类可读信息
+- 所需权限与配置
+- 一个简单的「安装」按钮
 
-## Advanced features
+## 进阶特性
 
-### Cross-platform support
+### 跨平台支持
 
-Extensions can adapt to different operating systems:
+扩展可以适配不同操作系统：
 
 ```
 "server": {
@@ -231,17 +231,17 @@ Extensions can adapt to different operating systems:
 }
 ```
 
-### Dynamic configuration
+### 动态配置
 
-Use template literals for runtime values:
+用模板字面量表示运行时值：
 
-- `$${__dirname}`: Extension's installation directory
-- `$${user_config.key}`: User-provided configuration
-- `$${HOME}, ${TEMP}`: System environment variables
+- `$${__dirname}`：扩展的安装目录
+- `$${user_config.key}`：用户提供的配置
+- `$${HOME}, ${TEMP}`：系统环境变量
 
-### Feature declaration
+### 功能声明
 
-Help users understand capabilities upfront:
+帮助用户事先理解能力：
 
 ```
 "tools": [
@@ -259,63 +259,63 @@ Help users understand capabilities upfront:
 ]
 ```
 
-## The extension directory
+## 扩展目录
 
-We're launching with a curated directory of extensions built into Claude Desktop. Users can browse, search, and install with one click—no searching GitHub or vetting code.
+我们发布时会在 Claude Desktop 内置一个精选扩展目录。用户可浏览、搜索并一键安装——不必去 GitHub 搜，也不必审查代码。
 
-While we expect both the Desktop Extension specification and the implementation in Claude for macOS and Windows to evolve over time, we look forward to seeing the many ways in which extensions can be used to expand the capabilities of Claude in creative ways.
+虽然我们预期桌面扩展规范，以及 macOS 与 Windows 版 Claude 中的实现都会随时间演进，但我们期待看到扩展以各种富有创意的方式被用来拓展 Claude 的能力。
 
-To submit your extension:
+提交你的扩展：
 
-1. Ensure it follows the guidelines found in the submission form
-1. Test across Windows and macOS
-1. [Submit your extension](https://docs.google.com/forms/d/14_Dmcig4z8NeRMB_e7TOyrKzuZ88-BLYdLvS6LPhiZU/edit)
-1. Our team reviews for quality and security
+1. 确保它符合提交表单中的指南
+1. 在 Windows 与 macOS 上跨端测试
+1. [提交你的扩展](https://docs.google.com/forms/d/14_Dmcig4z8NeRMB_e7TOyrKzuZ88-BLYdLvS6LPhiZU/edit)
+1. 我们的团队会就质量与安全做审核
 
-## Building an open ecosystem
+## 构建开放生态
 
-We are committed to the open ecosystem around MCP servers and believe that its ability to be universally adopted by multiple applications and services has benefitted the community. In line with this commitment, we’re open-sourcing the Desktop Extension specification, toolchain, and the schemas and key functions used by Claude for macOS and Windows to implement its own support of Desktop Extensions. It is our hope that the MCPB format doesn’t just make local MCP servers more portable for Claude, but other AI desktop applications, too.
+我们致力于 MCP 服务器周围的开放生态，并相信它能被多个应用与服务普遍采用这件事已让社区受益。本着这一承诺，我们正开源桌面扩展规范、工具链，以及 macOS 与 Windows 版 Claude 用来实现自身桌面扩展支持的 schema 与关键函数。我们希望 MCPB 格式不只是让本地 MCP 服务器对 Claude 更可移植，也能惠及其他 AI 桌面应用。
 
-We're open-sourcing:
+我们开源的内容：
 
-- The complete MCPB specification
-- Packaging and validation tools
-- Reference implementation code
-- TypeScript types and schemas
+- 完整的 MCPB 规范
+- 打包与校验工具
+- 参考实现代码
+- TypeScript 类型与 schema
 
-This means:
+这意味着：
 
-- **For MCP server developers**: Package once, run anywhere that supports MCPB
-- **For app developers**: Add extension support without building from scratch
-- **For users**: Consistent experience across all MCP-enabled applications
+- **对 MCP 服务器开发者**：打包一次，在任何支持 MCPB 的地方运行
+- **对应用开发者**：无需从零构建即可加入扩展支持
+- **对用户**：在所有支持 MCP 的应用里获得一致体验
 
-The specification and toolchain is on purpose versioned as 0.1, as we are looking forward to working with the greater community on evolving and changing the format. We look forward to hearing from you.
+规范与工具链特意定为 0.1 版，因为我们期待与更广泛的社区一起演进、改变这一格式。我们期待听到你的声音。
 
-## Security and enterprise considerations
+## 安全与企业考量
 
-We understand that extensions introduce new security considerations, particularly for enterprises. We've built in several safeguards with the preview release of Desktop Extensions:
+我们理解扩展带来新的安全考量，对企业尤甚。在桌面扩展的预览发布中，我们已内置若干保障：
 
-### For users
+### 对用户
 
-- Sensitive data stays in the OS keychain
-- Automatic updates
-- Ability to audit what extensions are installed
+- 敏感数据留在操作系统钥匙串中
+- 自动更新
+- 可审计已安装哪些扩展
 
-### For enterprises
+### 对企业
 
-- Group Policy (Windows) and MDM (macOS) support
-- Ability to pre-install approved extensions
-- Blocklist specific extensions or publishers
-- Disable the extension directory entirely
-- Deploy private extension directories
+- 支持组策略（Windows）与 MDM（macOS）
+- 可预装获批的扩展
+- 可拉黑特定扩展或发布者
+- 可彻底禁用扩展目录
+- 可部署私有扩展目录
 
-For more information about how to manage extensions within your organization, see our [documentation](https://support.anthropic.com/en/articles/10949351-getting-started-with-model-context-protocol-mcp-on-claude-for-desktop).
+关于如何在组织内管理扩展的更多信息，参见我们的[文档](https://support.anthropic.com/en/articles/10949351-getting-started-with-model-context-protocol-mcp-on-claude-for-desktop)。
 
 ## 开始使用
 
-Ready to build your own extension? Here's how to start:
+准备好构建自己的扩展？从这里开始：
 
-**For MCP server developers**: Review our [developer documentation](https://github.com/anthropics/dxt) – or dive right in by running the following commands in your local MCP servers’ directory:
+**对 MCP 服务器开发者**：查阅我们的[开发者文档](https://github.com/anthropics/dxt)——或直接在你本地 MCP 服务器目录里运行以下命令上手：
 
 ```
 npm install -g @anthropic-ai/mcpb
@@ -323,13 +323,13 @@ mcpb init
 mcpb pack
 ```
 
-**For Claude Desktop users**: Update to the latest version and look for the Extensions section in Settings
+**对 Claude Desktop 用户**：更新到最新版本，在设置里找「扩展」区
 
-**For enterprises**: Review our enterprise documentation for deployment options
+**对企业**：查阅我们的企业文档了解部署选项
 
-## Building with Claude Code
+## 用 Claude Code 构建
 
-Internally at Anthropic, we have found that Claude is great at building extensions with minimal intervention. If you too want to use Claude Code, we recommend that you briefly explain what you want your extension to do and then add the following context to the prompt:
+在 Anthropic 内部，我们发现 Claude 很擅长在极少干预下构建扩展。如果你也想用 Claude Code，我们建议先简要说明你希望扩展做什么，再把以下上下文加进提示词：
 
 ```
 $6c
@@ -337,14 +337,14 @@ $6c
 
 ## 结论
 
-Desktop Extensions represent a fundamental shift in how users interact with local AI tools. By removing installation friction, we're making powerful MCP servers accessible to everyone—not just developers.
+桌面扩展代表着用户与本地 AI 工具交互方式的一次根本转变。通过消除安装摩擦，我们让强大的 MCP 服务器对每个人都可及——而不只是开发者。
 
-Internally, we’re using desktop extensions to share highly experimental MCP servers - some fun, some useful.. One team experimented to see how far our models could make it when directly connected to a GameBoy, similar to our [“Claude plays Pokémon” research](https://www.anthropic.com/news/visible-extended-thinking). We used Desktop Extensions to package a single extension that opens up the popular [PyBoy](https://github.com/Baekalfen/PyBoy) GameBoy emulator and lets Claude take control. We believe that countless opportunities exist to connect the model’s capabilities to the tools, data, and applications users already have on their local machines.
+在内部，我们用桌面扩展来分享高度实验性的 MCP 服务器——有些好玩，有些实用。 有一个团队试验我们的模型直接连到 GameBoy 时能走多远，类似我们的[「Claude 玩 Pokémon」研究](https://www.anthropic.com/news/visible-extended-thinking)。我们用桌面扩展打包了单个扩展，打开流行的 [PyBoy](https://github.com/Baekalfen/PyBoy) GameBoy 模拟器并让 Claude 接管。我们相信，把模型能力连到用户本机已有的工具、数据与应用上，存在无数机会。
 
 ![A desktop showing the PyBoy MCP with Super Mario Land start screen](../../media/7e300ce9a924.webp)
 
-We can't wait to see what you build. The same creativity that brought us thousands of MCP servers can now reach millions of users with just one click. Ready to share your MCP server? [Submit your extension for review](https://forms.gle/tyiAZvch1kDADKoP9).
+我们迫不及待想看到你构建的东西。那份曾带来数千个 MCP 服务器的创造力，如今只需一次点击就能触达数百万用户。准备好分享你的 MCP 服务器了吗？[提交你的扩展以供审核](https://forms.gle/tyiAZvch1kDADKoP9)。
 
-> **Looking to learn more?**
+> **想了解更多？**
 > Master API development, Model Context Protocol, and Claude Code with courses on Anthropic Academy. Earn certificates upon completion.
 > [探索课程](https://anthropic.skilljar.com/)
