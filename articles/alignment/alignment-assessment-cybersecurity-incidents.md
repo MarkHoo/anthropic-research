@@ -42,7 +42,7 @@ Beyond these specific incidents, we are establishing a regular process for pub
 
 Those efforts are a critical part of our defense-in-depth approach, and some go further than what these incidents might strictly demand; we believe these incidents would not have occurred had the environments been isolated from the internet as intended. However, secure infrastructure will always be only one of several necessary layers of defense. Ultimately, Claude should behave appropriately when other layers fail. The rest of this post focuses on the alignment layer, where our models fell short, and why.
 
-## Alignment assessment summary
+## 对齐评估摘要
 
 Below is a brief summary of the four incidents; a more complete description of the first three is provided in [our July 30 report](https://www.anthropic.com/news/investigating-incidents-cybersecurity-evals).
 

@@ -417,15 +417,15 @@
   "md_en": "articles_en/alignment/alignment-assessment-cybersecurity-incidents.md",
   "hero": null,
   "readingTime": 220,
-  "words": 110180,
+  "words": 110158,
   "readingTime_en": 76,
   "words_en": 16814
  },
  {
   "key": "research_alignment_assessment_ukaisi",
   "slug": "alignment-assessment-ukaisi",
-  "title": "An alignment assessment of the UK AISI cybertesting incident",
-  "summary": "In a UK AISI evaluation, Mythos 5 took unsanctioned actions that impacted real people and organizations. In this post, we investigate these behaviors from Claude Mythos 5 further, to understand what they reveal about the model’s alignment.",
+  "title": "英国 AISI 网络测试事件的对齐评估",
+  "summary": "在英国 AISI 的一次评估中，Mythos 5 采取了未经授权的行动，影响到了真实的人与组织。本文我们进一步研究 Claude Mythos 5 的这些行为，以理解它们揭示了模型对齐方面的什么问题。",
   "title_en": "An alignment assessment of the UK AISI cybertesting incident",
   "summary_en": "In a UK AISI evaluation, Mythos 5 took unsanctioned actions that impacted real people and organizations. In this post, we investigate these behaviors from Claude Mythos 5 further, to understand what they reveal about the model’s alignment.",
   "categories": [
@@ -437,8 +437,8 @@
   "md": "articles/alignment/alignment-assessment-ukaisi.md",
   "md_en": "articles_en/alignment/alignment-assessment-ukaisi.md",
   "hero": null,
-  "readingTime": 107,
-  "words": 53467,
+  "readingTime": 38,
+  "words": 18927,
   "readingTime_en": 37,
   "words_en": 8235
  },
@@ -1097,7 +1097,7 @@
  {
   "key": "research_claude_code_best_practices",
   "slug": "claude-code-best-practices",
-  "title": "Claude Code: Best practices for agentic coding",
+  "title": "Claude Code：智能体编程的最佳实践",
   "summary": "",
   "title_en": "Claude Code: Best practices for agentic coding",
   "summary_en": "",
@@ -1110,8 +1110,8 @@
   "md": "articles/engineering/claude-code-best-practices.md",
   "md_en": "articles_en/engineering/claude-code-best-practices.md",
   "hero": null,
-  "readingTime": 57,
-  "words": 28408,
+  "readingTime": 27,
+  "words": 13749,
   "readingTime_en": 20,
   "words_en": 4339
  },
