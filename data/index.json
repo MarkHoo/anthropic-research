@@ -697,7 +697,7 @@
  {
   "key": "research_auditing_hidden_objectives",
   "slug": "auditing-hidden-objectives",
-  "title": "Auditing language models for hidden objectives",
+  "title": "审计语言模型中的隐藏目标",
   "summary": "",
   "title_en": "Auditing language models for hidden objectives",
   "summary_en": "",
@@ -711,8 +711,8 @@
   "md": "articles/alignment/auditing-hidden-objectives.md",
   "md_en": "articles_en/alignment/auditing-hidden-objectives.md",
   "hero": null,
-  "readingTime": 40,
-  "words": 20082,
+  "readingTime": 13,
+  "words": 6694,
   "readingTime_en": 14,
   "words_en": 3124
  },
@@ -1349,8 +1349,8 @@
  {
   "key": "research_clio",
   "slug": "clio",
-  "title": "Clio: A system for privacy-preserving insights into real-world AI use",
-  "summary": "What do people use AI models for? Our automated privacy-preserving analysis tool helps us answer this question.",
+  "title": "Clio：一个在保护隐私前提下洞察真实世界 AI 使用的系统",
+  "summary": "人们用 AI 模型做什么？我们的自动化隐私保护分析工具帮我们回答这个问题。",
   "title_en": "Clio: A system for privacy-preserving insights into real-world AI use",
   "summary_en": "What do people use AI models for? Our automated privacy-preserving analysis tool helps us answer this question.",
   "categories": [
@@ -1362,8 +1362,8 @@
   "md": "articles/societal-impacts/clio.md",
   "md_en": "articles_en/societal-impacts/clio.md",
   "hero": null,
-  "readingTime": 33,
-  "words": 16637,
+  "readingTime": 11,
+  "words": 5630,
   "readingTime_en": 11,
   "words_en": 2368
  },
@@ -1706,8 +1706,8 @@
  {
   "key": "research_designing_efficient_quantum_circuits",
   "slug": "designing-efficient-quantum-circuits",
-  "title": "Designing more efficient quantum circuits with Claude",
-  "summary": "We gave Claude plain-language specifications for eight quantum circuits, along with an automated evaluator to check and score its designs. Working largely on its own, Claude improved on the best published circuits, in some cases by an order of magnitude or more, which could bring practical quantum computers closer than previously anticipated.",
+  "title": "用 Claude 设计更高效的量子电路",
+  "summary": "我们给了 Claude 八个量子电路的 自然语言规格说明，外加一个自动评估器来检查并给它的设计打分。Claude 基本靠自己改进了已发表的最佳电路，某些情形下提升一个数量级甚至更多，这可能让实用量子计算机比此前预期来得更早。",
   "title_en": "Designing more efficient quantum circuits with Claude",
   "summary_en": "We gave Claude plain-language specifications for eight quantum circuits, along with an automated evaluator to check and score its designs. Working largely on its own, Claude improved on the best published circuits, in some cases by an order of magnitude or more, which could bring practical quantum computers closer than previously anticipated.",
   "categories": [
@@ -1719,8 +1719,8 @@
   "md": "articles/science/designing-efficient-quantum-circuits.md",
   "md_en": "articles_en/science/designing-efficient-quantum-circuits.md",
   "hero": null,
-  "readingTime": 52,
-  "words": 25962,
+  "readingTime": 17,
+  "words": 8549,
   "readingTime_en": 18,
   "words_en": 3951
  },

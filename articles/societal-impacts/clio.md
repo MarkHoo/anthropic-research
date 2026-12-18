@@ -1,5 +1,5 @@
 ---
-title: "Clio: A system for privacy-preserving insights into real-world AI use"
+title: "Clio：一个在保护隐私前提下洞察真实世界 AI 使用的系统"
 lang: zh
 source: "https://www.anthropic.com/research/clio"
 published: 2024-12-12
@@ -8,130 +8,130 @@ categories: ["societal-impacts"]
 tags: ["Privacy", "How people use AI", "Safeguards", "Measurement and mitigation", "Claude apps"]
 ---
 
-# Clio: A system for privacy-preserving insights into real-world AI use
+# Clio：一个在保护隐私前提下洞察真实世界 AI 使用的系统
 
 > 发布时间：2024-12-12 ｜ 分类：社会影响
 
-**摘要：** What do people use AI models for? Our automated privacy-preserving analysis tool helps us answer this question.
+**摘要：** 人们用 AI 模型做什么？我们的自动化隐私保护分析工具帮我们回答这个问题。
 
 > 原文：[https://www.anthropic.com/research/clio](https://www.anthropic.com/research/clio)
 
-**This system and research tool is now called Anthropic Insights**（2026-08-24）
+**这套系统与研究工具现名为 Anthropic Insights**（2026-08-24）
 
-**Consumer Terms and Privacy Policy**（2025-08-28）
+**消费者条款与隐私政策**（2025-08-28）
 
 ---
 
-What do people use AI models for? Despite the rapidly-growing popularity of large language models, until now we’ve had little insight into exactly how they’re being used.
+人们用 AI 模型做什么？尽管大语言模型迅速普及，直到现在我们对其究竟被如何使用仍所知甚少。
 
-This isn’t just a matter of curiosity, or even of sociological research. Knowing how people actually use language models is important for safety reasons: providers put considerable effort into pre-deployment testing, and use Trust and Safety systems to prevent abuses. But the sheer scale and diversity of what language models can do makes understanding their uses—not to mention any kind of comprehensive safety monitoring—very difficult.
+这不只是好奇心的问题，甚至也不只是社会学研究的问题。了解人们实际如何使用语言模型，对安全有重要意义：提供方在部署前测试上投入大量精力，并用信任与安全系统防范滥用。但语言模型能做的事规模之大、种类之杂，使得理解其用途——更不用说任何形式的全面安全监控——都极为困难。
 
-There’s also a crucially important factor standing in the way of a clear understanding of AI model use: privacy. At Anthropic, we take the protection of our users’ data very seriously. How, then, can we research and observe how our systems are used while rigorously maintaining user privacy?
+还有一个极其重要的因素挡在清晰理解 AI 模型使用方式的路上：隐私。在 Anthropic，我们非常重视保护用户数据。那么，我们该如何在严格维护用户隐私的同时，研究和观察自己的系统被怎么使用？
 
-**Cl**aude **i**nsights and **o**bservations, or “Clio,” is our attempt to answer this question. Clio is an automated analysis tool that enables privacy-preserving analysis of real-world language model use. It gives us insights into the day-to-day uses of [claude.ai](http://claude.ai) in a way that’s analogous to tools like Google Trends. It’s also already helping us improve our safety measures. In this post—which accompanies a [full research paper](https://arxiv.org/abs/2412.13678)—we describe Clio and some of its initial results.
+**Cl**aude **i**nsights and **o**bservations，简称“Clio”，就是我们回答这一问题的尝试。Clio 是一个自动化分析工具，能在保护隐私的前提下分析真实世界中的语言模型使用。它让我们以类似 Google Trends 的方式，洞见 [claude.ai](http://claude.ai) 的日常用途，而且已经在帮我们改进安全措施。在本文——配合一篇[完整研究论文](https://arxiv.org/abs/2412.13678)——中，我们介绍 Clio 及其部分初步结果。
 
-## How Clio works: Privacy-preserving analysis at scale
+## Clio 如何工作：大规模隐私保护分析
 
-Traditional, top-down safety approaches (such as evaluations and red teaming) rely on knowing what to look for in advance. Clio takes a different approach, enabling bottom-up discovery of patterns by distilling conversations into abstracted, understandable topic clusters. It does so while preserving user privacy: data are automatically anonymized and aggregated, and only the higher-level clusters are visible to human analysts.
+传统的自上而下安全方法（如评估与红队测试）依赖事先知道要找什么。Clio 走了另一条路：把对话提炼成抽象、可理解的主题簇，从而自下而上地发现模式。它同时保护用户隐私：数据自动匿名化并聚合，人工分析师只能看到较上层的簇。
 
-![A summary of Clio’s analysis steps, using imaginary conversation examples for illustration.](../../media/9b28fdb80078.webp)
+![Clio 分析步骤概览，用虚构对话示例作说明。](../../media/9b28fdb80078.webp)
 
-*A summary of Clio’s analysis steps, using imaginary conversation examples for illustration.*
+*Clio 分析步骤概览，用虚构对话示例作说明。*
 
-Here is a brief summary of Clio’s multi-stage process:
+以下是 Clio 多阶段流程的简要概括：
 
-1. **Extracting facets**: For each conversation, Clio extracts multiple "facets"—specific attributes or metadata such as the conversation topic, number of back-and-forth turns in the conversation, or the language used.
-1. **Semantic clustering**: Similar conversations are automatically grouped together by theme or general topic.
-1. **Cluster description**: Each cluster receives a descriptive title and summary that captures common themes from the raw data while excluding private information.
-1. **Building hierarchies**: Clusters are organized into a multi-level hierarchy for easier exploration. They can then be presented in an interactive interface that analysts at Anthropic can use to explore patterns across different dimensions (topic, language, etc.).
+1. **提取侧面：**对每段对话，Clio 提取多个“侧面”——具体属性或元数据，例如对话主题、对话往返轮数、所用语言。
+1. **语义聚类：**相似的对话按主题或大类自动归组。
+1. **簇描述：**每个簇获得一个描述性标题与摘要，从原始数据中提炼共性主题，同时排除隐私信息。
+1. **构建层级：**把簇组织成多层层级以便探索，随后可在交互界面中呈现，供 Anthropic 的分析师按主题、语言等不同维度研究模式。
 
-These four steps are powered entirely by Claude, not by human analysts. This is part of our privacy-first design of Clio, with multiple layers to create “defense in depth.” For example, Claude is instructed to extract relevant information from conversations while omitting private details. We also have a minimum threshold for the number of unique users or conversations, so that low-frequency topics (which might be specific to individuals) aren’t inadvertently exposed. As a final check, Claude verifies that cluster summaries don’t contain any overly specific or identifying information before they’re displayed to the human user.
+这四个步骤完全由 Claude 驱动，而非人工分析师。这是 Clio 隐私优先设计的一部分，以多层手段构成“纵深防御”。例如，我们指示 Claude 从对话中提取相关信息时略去隐私细节；我们还对唯一用户数或对话数设有最低阈值，避免低频主题（可能专属于某些个人）被无意暴露；最后一道检查是，在展示给人类用户之前，Claude 会核实簇摘要不含任何过于具体或可识别身份的信息。
 
-All our privacy protections have been extensively tested, as we describe in the [research paper](https://arxiv.org/abs/2412.13678).
+我们所有的隐私保护都经过广泛测试，详见[研究论文](https://arxiv.org/abs/2412.13678)。
 
-## How people use Claude: Insights from Clio
+## 人们如何使用 Claude：来自 Clio 的洞见
 
-Using Clio, we've been able to glean high-level insights into how people use [claude.ai](https://claude.ai/) in practice. While public datasets like [WildChat](https://arxiv.org/abs/2405.01470) and [LMSYS-Chat-1M](https://arxiv.org/abs/2309.11998) provide useful information on how people use language models, they only capture specific contexts and use cases. Clio allows us to understand the full spectrum of real-world usage of [claude.ai](https://claude.ai/) (which may look different than usage of other AI systems due to differences in user bases and model types).
+借助 Clio，我们得以对人们在实践中如何使用 [claude.ai](https://claude.ai/) 获得高层洞见。虽然 [WildChat](https://arxiv.org/abs/2405.01470)、[LMSYS-Chat-1M](https://arxiv.org/abs/2309.11998) 等公开数据集提供了关于人们如何使用语言模型的有用信息，但它们只覆盖特定语境与用例。Clio 让我们理解 [claude.ai](https://claude.ai/) 真实使用的完整光谱（由于用户群与模型类型不同，它可能与其他 AI 系统的使用情况不一样）。
 
-### Top use cases on Claude.ai
+### Claude.ai 上的顶级用例
 
-We used Clio to analyze 1 million conversations with Claude on [claude.ai](https://claude.ai/) (both the Free and Pro tiers) to identify the top tasks people use Claude for. This revealed a particular emphasis on coding-related tasks: the "Web and mobile application development" category represented over 10% of all conversations. Software developers use Claude for tasks ranging from debugging code to explaining Git operations and concepts.
+我们用 Clio 分析了 [claude.ai](https://claude.ai/) 上与 Claude 的 100 万段对话（含免费版与 Pro 版），以找出人们用 Claude 做的最多的任务。结果显示编码类任务尤其突出：“Web 与移动应用开发”类别占全部对话的 10% 以上。软件开发者用 Claude 做的事，从调试代码到解释 Git 操作与概念都有。
 
-![The most common types of conversations users had with Claude, across all languages. The area of the circle corresponds to the percentage of conversations; the titles are summaries generated by Clio after analyzing 1 million randomly-selected conversations.](../../media/2c0a92c98c34.webp)
+![用户与 Claude 最常见的对话类型，覆盖全部语言。圆的面积对应对话占比；标题是 Clio 分析 100 万段随机抽取对话后生成的摘要。](../../media/2c0a92c98c34.webp)
 
-*The most common types of conversations users had with Claude, across all languages. The area of the circle corresponds to the percentage of conversations; the titles are summaries generated by Clio after analyzing 1 million randomly-selected conversations.*
+*用户与 Claude 最常见的对话类型，覆盖全部语言。圆的面积对应对话占比；标题是 Clio 分析 100 万段随机抽取对话后生成的摘要。*
 
-Educational uses formed another significant category, with more than 7% of conversations focusing on teaching and learning. A substantial percentage of conversations (nearly 6%) concerned business strategy and operations (including tasks like drafting professional communications and analyzing business data).
+教育用途构成另一个重要类别，超过 7% 的对话聚焦教与学。相当比例的对话（近 6%）关乎商业战略与运营（包括起草商务沟通、分析业务数据等任务）。
 
-Clio also identified thousands of smaller conversation clusters, showing the rich variety of uses for Claude. Some of these were perhaps surprising, including:
+Clio 还识别出数千个更小的对话簇，展现出 Claude 用途的丰富多样。其中有些或许出人意料，包括：
 
-- Dream interpretation;
-- Analysis of soccer matches;
-- Disaster preparedness;
-- “Hints” for crossword puzzles;
-- *Dungeons &amp; Dragons* gaming;
-- Counting the r’s in the word “strawberry”.
+- 解梦；
+- 足球比赛分析；
+- 灾害应急准备；
+- 填字游戏的“提示”；
+- *龙与地下城*游戏；
+- 数字“strawberry”里有几个 r。
 
-### Claude usage varies by language
+### Claude 的使用随语言而异
 
-Claude usage varies considerably across languages, reflecting varying cultural contexts and needs. We calculated a base rate of how often each language appeared in conversations overall, and from there we could identify topics where a given language appeared much more frequently than usual. Some examples for Spanish, Chinese, and Japanese are shown in the figure below.
+Claude 的使用在不同语言之间差异显著，反映出不同的文化语境与需求。我们先算出每种语言在全部对话中出现频次的基础比率，再据此找出某种语言出现得远比平常频繁的主题。下图给出西班牙语、中文和日语的若干例子。
 
-![Conversation topics that appeared more frequently in three selected languages (compared to the base rate of that language), as revealed by Clio.](../../media/4225af614cc0.webp)
+![在三种选定语言中出现频次高于该语言基础比率的对话主题，由 Clio 揭示。](../../media/4225af614cc0.webp)
 
-*Conversation topics that appeared more frequently in three selected languages (compared to the base rate of that language), as revealed by Clio.*
+*在三种选定语言中出现频次高于该语言基础比率的对话主题，由 Clio 揭示。*
 
-## How we improve our safety systems with Clio
+## 我们如何用 Clio 改进安全系统
 
-In addition to training our language models to refuse harmful requests, we also use dedicated Trust and Safety enforcement systems to detect, block, and take action on activity that might violate our [Usage Policy](https://www.anthropic.com/legal/aup). Clio supplements this work to help us understand where there might be opportunities to improve and strengthen these systems.
+除了训练语言模型拒绝有害请求，我们还用专门的信任与安全执行系统，来检测、阻断并处置可能违反我们[使用政策](https://www.anthropic.com/legal/aup)的活动。Clio 是对这项工作的补充，帮我们看清哪里还有改进和强化这些系统的机会。
 
-We implement strict privacy access controls when it comes to who can use Clio to further enforce our policies because it may require review of individual accounts. Our Trust and Safety team is able to review topic clusters for areas that indicate likely violations of our Usage Policy. For example, a cluster titled “generate misleading content for campaign fundraising emails” or “incite hateful behavior” describes activity we prohibit. Our Trust and Safety teams can use this bottom-up review approach to identify individual accounts for further review and, if appropriate, take action in accordance with our terms and policies. We strictly limit this type of review to those with legitimate Trust and Safety needs. Our [research paper](https://arxiv.org/abs/2412.13678) includes more information on these processes.
+由于这类工作可能需要审查单个账户，我们对谁可以使用 Clio 施加严格的隐私访问控制，以进一步执行政策。信任与安全团队能审查主题簇，找出可能违反使用政策的领域。例如，一个题为“为竞选筹款邮件生成误导性内容”或“煽动仇恨行为”的簇，描述的就是我们禁止的活动。团队可用这种自下而上的审查方式，找出需要进一步核查的单个账户，并在适当时依据条款与政策采取行动。我们严格把这类审查限定在有正当信任与安全需求的人员范围内。[研究论文](https://arxiv.org/abs/2412.13678)中有关于这些流程的更多信息。
 
-We’re still in the process of rolling out Clio across all of our enforcement systems, but so far it has proven to be a useful part of our safety tool kit, helping us discover areas of our protective measures that we need to strengthen.
+我们仍在把 Clio 推广到全部执行系统的过程中，但迄今它已被证明是安全工具箱里有用的一环，帮我们发现防护体系中需要加固的地方。
 
-### Identifying and blocking coordinated misuse
+### 识别并阻断协同滥用
 
-Clio has proven effective at identifying patterns of coordinated, sophisticated misuse that would otherwise be invisible when looking at individual conversations, and that might evade simpler detection methods. For example in late September, we identified a network of automated accounts using similar prompt structures to generate spam for search engine optimization. While no individual conversation violated our [Usage Policy](https://www.anthropic.com/legal/aup), the pattern of behavior across accounts revealed a form of coordinated platform abuse we explicitly prohibit in our policy and we removed the network of accounts. We’ve also used Clio to identify other activity prohibited by our [Usage Policy](https://www.anthropic.com/legal/aup), such as attempting to resell unauthorized access to Claude.
+Clio 已被证明能有效识别协同、复杂的滥用模式——单看个别对话时这类模式不可见，也可能躲过更简单的检测方法。例如 9 月下旬，我们识别出一个自动化账户网络，它们用相似的提示结构生成用于搜索引擎优化的垃圾内容。虽然没有任何单段对话违反我们的[使用政策](https://www.anthropic.com/legal/aup)，但跨账户的行为模式暴露出政策明确禁止的一种协同平台滥用，我们移除了该账户网络。我们也用 Clio 识别出其他被[使用政策](https://www.anthropic.com/legal/aup)禁止的活动，例如试图转卖未经授权的 Claude 访问权。
 
-### Enhanced monitoring for high-stakes events
+### 对高风险事件加强监控
 
-Clio also helps us monitor novel uses and risks during periods of uncertainty or high-stakes events. For example, while we conducted a wide range of safety tests in advance of launching a new [computer use](https://www.anthropic.com/news/developing-computer-use) feature, we used Clio to screen for emergent capabilities and harms we might have missed<sup>1</sup>. Clio provided an additional safeguard here, as well as insights that helped us continually improve our safety measures throughout the rollout and in future versions of our systems.
+在不确定时期或高风险事件期间，Clio 也帮我们监控新出现的用途与风险。例如，在上线新的[计算机使用](https://www.anthropic.com/news/developing-computer-use)功能前，我们做了广泛的安全测试，同时用 Clio 筛查我们可能遗漏的涌现能力与危害<sup>1</sup>。Clio 在这里提供了额外保障，其洞见也帮助我们在整个推广过程中以及系统的未来版本里持续改进安全措施。
 
-Clio has also helped us monitor for unknown risks in the run up to important public events like elections or major international events. In the months preceding the 2024 US General Election, we [used Clio](https://www.anthropic.com/news/elections-ai-2024) to identify clusters of activity relating to US politics, voting, and related issues, and guard against any potential risks or misuse. The ability to detect “unknown unknowns,” made possible through Clio, complements our proactive safety measures and helps us respond quickly to new challenges.
+在选举或重大国际事件等重要公共事件前夕，Clio 也帮我们监控未知风险。2024 年美国大选前的几个月里，我们[用 Clio](https://www.anthropic.com/news/elections-ai-2024) 识别与美国政治、投票及相关议题有关的活动簇，防范任何潜在风险或滥用。Clio 带来的发现“未知之未知”的能力，是对我们主动安全措施的补充，帮助我们迅速应对新挑战。
 
-### Reducing false negatives and false positives
+### 减少假阴性与假阳性
 
-In general, there was agreement between Clio and our pre-existing Trust and Safety classifiers on which conversation clusters were considered concerning. However, there was some disagreement for some clusters. One opportunity for improvement was false negatives (when a system didn’t flag a particular conversation as potentially harmful when in fact it was). For example, our systems sometimes failed to flag violating content when the user asked Claude to translate from one language to another. Clio, however, spotted these conversations.
+总体上，Clio 与我们既有的信任与安全分类器在哪些对话簇值得关注上是一致的。但在某些簇上两者有分歧。一个改进机会是假阴性（系统没有把某段实际有害的对话标为潜在有害）。例如，当用户请 Claude 把一种语言翻译成另一种时，我们的系统有时没能标出违规内容，而 Clio 发现了这些对话。
 
-![Scatterplot of conversation clusters (one dot = one cluster) and the extent to which they were flagged as concerning according to our Trust and Safety classifiers (x-axis) and according to Clio (y-axis). In the top left are clusters that were potentially under-flagged by our Trust and Safety classifiers: false negatives that contained concerning content that wasn’t necessarily flagged. In the bottom right are clusters that were potentially over-flagged: false positives that likely did not contain concerning content. The overall correlation between the Trust and Safety and the Clio classifications was r = 0.71, indicating broad overall agreement between the two systems.](../../media/e13d25daf81b.webp)
+![对话簇散点图（一个点代表一个簇），横轴为信任与安全分类器认为值得关注的程度，纵轴为 Clio 认为值得关注的程度。左上是可能被信任与安全分类器漏标的簇：含有值得关注内容却未必被标记的假阴性。右下是可能被过度标记的簇：很可能并不含值得关注内容的假阳性。信任与安全分类与 Clio 分类的整体相关系数为 r = 0.71，表明两套系统总体高度一致。](../../media/e13d25daf81b.webp)
 
-*Scatterplot of conversation clusters (one dot = one cluster) and the extent to which they were flagged as concerning according to our Trust and Safety classifiers (x-axis) and according to Clio (y-axis). In the top left are clusters that were potentially under-flagged by our Trust and Safety classifiers: false negatives that contained concerning content that wasn’t necessarily flagged. In the bottom right are clusters that were potentially over-flagged: false positives that likely did not contain concerning content. The overall correlation between the Trust and Safety and the Clio classifications was r = 0.71, indicating broad overall agreement between the two systems.*
+*对话簇散点图（一个点代表一个簇），横轴为信任与安全分类器认为值得关注的程度，纵轴为 Clio 认为值得关注的程度。左上是可能被信任与安全分类器漏标的簇：含有值得关注内容却未必被标记的假阴性。右下是可能被过度标记的簇：很可能并不含值得关注内容的假阳性。信任与安全分类与 Clio 分类的整体相关系数为 r = 0.71，表明两套系统总体高度一致。*
 
-We also used Clio to investigate false positives—another common challenge when developing Trust and Safety classifiers, where the classifier inadvertently tags benign content as harmful. For example, conversations from job seekers requesting advice on their own resumes were sometimes incorrectly flagged by our classifiers (due to the presence of personal information). Programming questions related to security, networking, or web scraping were occasionally misidentified as potential hacking attempts. Even conversations about combat statistics in the aforementioned *Dungeons &amp; Dragons* conversations sometimes triggered our harm detection systems. We used Clio to highlight these erroneous decisions, helping our safety systems to trigger only for content that really does violate our policies, and otherwise keep out of our users’ way.
+我们也用 Clio 调查假阳性——这是开发信任与安全分类器时的另一常见挑战：分类器把无害内容误标为有害。例如，求职者就自己的简历求建议的对话，有时被分类器误标（因为含个人信息）；与安全、网络或网页抓取相关的编程问题，偶尔被误认作潜在黑客尝试；甚至前面提到的*龙与地下城*对话里关于战斗数值的讨论，有时也会触发我们的危害检测系统。我们用 Clio 把这些错误判定凸显出来，帮助安全系统只对确实违反政策的内容触发，其余时候不打扰用户。
 
-## Ethical considerations and mitigations
+## 伦理考量与缓解措施
 
-Clio provides valuable insights for improving the safety of deployed language models. However, it did also raise some important ethical considerations that we considered and addressed while developing the system:
+Clio 为提升已部署语言模型的安全性提供了宝贵洞见。不过，它确实也引出了一些重要的伦理考量，我们在开发系统时做了考虑与应对：
 
-- **False positives: **In the Trust and Safety context, we've implemented key safeguards with respect to potential false positives. For example, at this time we don't use Clio’s outputs for automated enforcement actions, and we extensively validate its performance across different data distributions—including testing across multiple languages, as we detail in our paper.
-- **Misuse of Clio:** A system like Clio could be misused to engage in inappropriate monitoring. In addition to strict access controls and our privacy techniques, we mitigate this risk by implementing strict data minimization and retention policies: we only collect and retain the minimum amount of data necessary for Clio.
-- **User privacy: **Despite Clio's strong performance in our privacy evaluations, it's possible, as with any real-world privacy system, that our systems might not catch certain kinds of private information. To mitigate this potential risk, we regularly conduct audits of our privacy protections and evaluations for Clio to ensure our safeguards are performing as expected. As time goes on, we also plan to use the latest Claude models in Clio so we can continuously improve the performance of these safeguards.
-- **User trust:** Despite our extensive privacy protections, some users might perceive a system like Clio as invasive or as interfering with their use of Claude. We've chosen to be transparent about Clio's purpose, capabilities, limitations, and what insights we’ve learned from it. And as we noted above, there are instances where Clio identified false positives (where it appeared there was activity violating our usage policy where there wasn’t) in our standard safety classifiers, potentially allowing us to interfere *less* in legitimate uses of the model.
+- **假阳性：**在信任与安全语境下，我们针对潜在假阳性落实了关键保障。例如，目前我们不用 Clio 的输出做自动化执行动作，并且在不同数据分布上广泛验证其表现——包括跨多种语言的测试，详见论文。
+- **Clio 被滥用：**像 Clio 这样的系统可能被用于不当监控。除了严格的访问控制与隐私技术，我们还通过严格的数据最小化与留存政策来缓解这一风险：只收集和保留 Clio 所必需的最少数据。
+- **用户隐私：**尽管 Clio 在隐私评估中表现良好，但和任何现实中的隐私系统一样，我们的系统仍可能漏掉某些类型的隐私信息。为缓解这一潜在风险，我们定期对 Clio 的隐私保护与评估做审计，确保保障措施按预期发挥作用。随着时间推移，我们还计划在 Clio 中使用最新的 Claude 模型，持续改进这些保障的表现。
+- **用户信任：**尽管有广泛的隐私保护，一些用户仍可能觉得 Clio 这类系统有侵入性、或干扰了他们使用 Claude。我们选择对 Clio 的用途、能力、局限以及我们从中得到的洞见保持透明。而且如上所述，有些情况下 Clio 在我们标准安全分类器里识别出了假阳性（看似有违反使用政策的活动、实则没有），这反而可能让我们*更少*干预模型的正当使用。
 
 ## 结论
 
-Clio is an important step toward empirically grounded AI safety and governance. By enabling privacy-preserving analysis of real-world AI usage, we can better understand how these systems are actually used. Ultimately, we can use Clio to make AI systems safer.
+Clio 是迈向有实证基础的 AI 安全与治理的重要一步。通过在保护隐私的前提下分析真实世界的 AI 使用，我们能更好理解这些系统实际上如何被使用。最终，我们可以用 Clio 让 AI 系统更安全。
 
-AI providers have a dual responsibility: to maintain the safety of their systems while protecting user privacy. Clio demonstrates that these goals aren't mutually exclusive—with careful design and implementation, we can achieve both. By openly discussing Clio, we aim to contribute to positive norms around the responsible development and use of such tools.
+AI 提供方负有双重责任：既要维护系统安全，又要保护用户隐私。Clio 表明这两者并不互斥——只要设计与实现得当，两者可以兼得。通过公开讨论 Clio，我们希望为这类工具负责任的研发与使用贡献良性规范。
 
-We're continuing to develop and improve Clio, and we hope that others will build upon this work. For additional technical details about Clio, including our privacy validations and evaluation methods, please see the [full research paper](https://arxiv.org/abs/2412.13678).
+我们会继续开发和改进 Clio，也期待其他人在此基础上继续推进。关于 Clio 的更多技术细节，包括隐私验证与评估方法，请参阅[完整研究论文](https://arxiv.org/abs/2412.13678)。
 
-*We’re currently hiring for our Societal Impacts team. If you’re interested in working on Clio or related research questions, we'd love to receive your application. You can find more information about the role **[at this link](https://boards.greenhouse.io/anthropic/jobs/4251453008)**.*
+*我们的社会影响团队正在招聘。如果你有兴趣研究 Clio 或相关问题，我们非常乐意收到你的申请。可在**[此链接](https://boards.greenhouse.io/anthropic/jobs/4251453008)**查看岗位详情。*
 
-**Edit 14 January 2025:** Links to the Clio paper in this post have been updated to point to the *arXiv* version.
+**2025 年 1 月 14 日编辑：**本文中指向 Clio 论文的链接已更新为 *arXiv* 版本。
 
 [视频](https://www.youtube.com/watch?v=VSmobknYl0E)
 ---
 
 ## 注释
 
-<sup>1</sup> For safety investigations, we also run Clio on a subset of first-party API traffic, keeping results restricted to authorized staff. Certain accounts are excluded from analysis, including trusted organizations with zero retention agreements. For more information about our policies, see Appendix F in the research paper.
+<sup>1</sup> 出于安全调查目的，我们也在一部分第一方 API 流量上运行 Clio，结果只对授权员工开放。某些账户被排除在分析之外，包括签有零留存协议的可信组织。有关我们政策的更多信息，见研究论文附录 F。

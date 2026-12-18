@@ -1,5 +1,5 @@
 ---
-title: "Designing more efficient quantum circuits with Claude"
+title: "用 Claude 设计更高效的量子电路"
 lang: zh
 source: "https://www.anthropic.com/research/designing-efficient-quantum-circuits"
 published: 2026-10-16
@@ -8,142 +8,142 @@ categories: ["science"]
 tags: ["Discovery", "Coding", "Agents", "Research programs", "Claude Opus"]
 ---
 
-# Designing more efficient quantum circuits with Claude
+# 用 Claude 设计更高效的量子电路
 
 > 发布时间：2026-10-16 ｜ 分类：科学
 
-**摘要：** We gave Claude plain-language specifications for eight quantum circuits, along with an automated evaluator to check and score its designs. Working largely on its own, Claude improved on the best published circuits, in some cases by an order of magnitude or more, which could bring practical quantum computers closer than previously anticipated.
+**摘要：** 我们给了 Claude 八个量子电路的 自然语言规格说明，外加一个自动评估器来检查并给它的设计打分。Claude 基本靠自己改进了已发表的最佳电路，某些情形下提升一个数量级甚至更多，这可能让实用量子计算机比此前预期来得更早。
 
 > 原文：[https://www.anthropic.com/research/designing-efficient-quantum-circuits](https://www.anthropic.com/research/designing-efficient-quantum-circuits)
 
-*Quantum computers will need carefully designed circuits to run useful algorithms on limited hardware. We gave Claude plain-language specifications for eight such circuits, drawn from chemistry, optimization, physics simulation, and number theory, along with an automated evaluator that checks and scores each design. Working largely on its own, Claude found designs that improve on the best published circuits, in some cases by an order of magnitude or more. Such improvements substantially reduce the quantum resources that useful applications require, so practical quantum computers could arrive sooner than previously anticipated.*
+*量子计算机需要精心设计的电路，才能在有限硬件上运行有用的算法。我们给了 Claude 八个此类电路的 自然语言规格说明，它们取自化学、优化、物理模拟与数论，并配了一个自动评估器检查每项设计并打分。Claude 基本靠自己找到了优于已发表最佳电路的设计，某些情形下提升一个数量级甚至更多。这类改进大幅降低了有用应用所需的量子资源，因此实用量子计算机可能比此前预期更早到来。*
 
-*This work was led by Andi Gu as part of Anthropic’s STEM Fellows Program, with mentorship from Alek Kemeny, a quantum physicist at Anthropic, in collaboration with Susanne Yelin (Harvard University) and Mikhail Lukin (Harvard University and QuEra Computing). **[Read the full paper on arXiv](https://arxiv.org/abs/2610.22367)**.*
+*这项工作由 Andi Gu 在 Anthropic STEM Fellows 计划中主导，由 Anthropic 量子物理学家 Alek Kemeny 指导，并与 Susanne Yelin（哈佛大学）、Mikhail Lukin（哈佛大学与 QuEra Computing）合作完成。**[在 arXiv 阅读完整论文](https://arxiv.org/abs/2610.22367)**。*
 
-Unlike classical computers, which store information in bits whose value is either 0 or 1, quantum computers store information in *qubits,* which can be built from single atoms, superconducting circuits, or particles of light. These qubits make use of quantum phenomena such as *superposition*—which allows a quantum system to exist in a combination of states at once—in order to process information in ways that could make certain problems in fields like chemistry, materials science, and number theory tractable, even when they are too hard for traditional computers.
+与把信息存在取值非 0 即 1 的比特中的经典计算机不同，量子计算机把信息存在*量子比特*里，后者可以由单个原子、超导电路或光的粒子构成。这些量子比特利用*叠加*等量子现象——让量子系统同时处于若干状态的组合——来处理信息，其方式可能让化学、材料科学、数论等领域的某些问题变得可解，哪怕它们对传统计算机太难。
 
-The quantum computers the field has built to date only have hundreds to thousands of qubits—too few to run many of the algorithms that promise practical advantages over classical computers. And these qubits are highly sensitive to environmental noise, such as heat, vibration, and even cosmic rays. A tiny disturbance can nudge a qubit’s state, and these small errors pile up until the computer gives the wrong answer.
+该领域迄今造出的量子计算机只有几百到几千个量子比特，少到跑不了许多有望超越经典计算机的算法。而且这些量子比特对环境噪声极其敏感，比如热、振动，甚至宇宙射线。一丝扰动就能把量子比特的状态推偏，这些小误差不断累积，直到计算机给出错误答案。
 
-Given that both qubits and computing time are scarce resources, researchers have been working to redesign quantum algorithms to use fewer qubits and complete computations in less time. An illustrative example is simulating FeMoco, the iron–sulfur cluster at the heart of nitrogenase, the enzyme that bacteria use to turn nitrogen from the air into ammonia. Understanding how it works could help scientists design better industrial catalysts—the substances manufacturers use to speed up chemical reactions.
+鉴于量子比特与计算时间都是稀缺资源，研究者一直致力于重新设计量子算法，让它们用更少的量子比特、在更短时间内完成计算。一个有代表性的例子是模拟 FeMoco——固氮酶核心的铁硫簇，细菌用这种酶把空气中的氮转成氨。理解它的工作机制，能帮科学家设计更好的工业催化剂，即制造商用来加速化学反应的物质。
 
-In 2017, researchers estimated that a quantum computer would need about 50 trillion Toffoli gates to compute FeMoco’s ground-state energy—the energy of its most stable configuration, which chemists need in order to predict how FeMoco reacts. (Similar to ordinary computers, quantum computers work by applying a long sequence of simple operations, called gates, to their qubits. The Toffoli gate is one of the most expensive gates to run, so counting Toffoli gates is a standard way to estimate how long a computation will take.)
+2017 年，研究者估计一台量子计算机需要约 50 万亿个 Toffoli 门，才能算出 FeMoco 的基态能量——即它最稳定构型的能量，化学家需要它来预测 FeMoco 如何反应。（与普通计算机类似，量子计算机靠对量子比特施加一长串简单操作来工作，这些操作叫门。Toffoli 门是运行成本最高的门之一，因此数 Toffoli 门是估算一次计算要跑多久的标准办法。）
 
-Through a series of algorithmic advances, the estimated number of gates has come down to about 340 million—a roughly 150,000-fold reduction, corresponding to a few hours of computation on a future machine with about three million physical qubits.<sup>1</sup>
+通过一系列算法上的进展，所需的门数估计已降到约 3.4 亿——约 15 万倍的缩减，对应未来一台约三百万物理量子比特的机器上几个小时的运算。<sup>1</sup>
 
-These reductions largely came from redesigning the circuits that carry out the computation, rather than from making better hardware. Claude has proven particularly adept at optimizing [classical](https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling) [algorithms](https://www.anthropic.com/engineering/AI-resistant-technical-evaluations), so we wanted to see whether it could do the same for quantum algorithms if it were given only a plain-language description of what each circuit must compute.
+这些缩减大多来自重新设计承载计算的电路，而不是做出更好的硬件。Claude 在优化[经典](https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling)[算法](https://www.anthropic.com/engineering/AI-resistant-technical-evaluations)上已证明格外擅长，因此我们想知道：如果只给它每个电路必须算出什么的 自然语言描述，它能否对量子算法做同样的事。
 
-Claude is unusually well suited to this task, for several reasons. First, quantum algorithms are implemented as quantum *circuits*. These are composed of sequences of gates, like the Toffoli gates mentioned above. Importantly, these circuits can be described in code, so we can make use of Claude’s coding capabilities to write, run, and revise circuit designs as ordinary programs. Second, the (fairly common) class of quantum algorithms we were most interested in optimizing can be tested efficiently for correctness, as each input gives one definite output that an ordinary computer can check. This means we could have an external evaluator program validate Claude’s proposals. Finally, we can give Claude a clear, objective score to improve: the number of qubits used, multiplied by the number of gates, which serves as a proxy for how long the circuit would take to run.
+Claude 格外适合这项任务，有几个原因。首先，量子算法是以量子*电路*实现的，它由一串门组成，比如前面提到的 Toffoli 门。关键在于，这些电路可以用代码描述，于是我们能借助 Claude 的编码能力，把电路设计当普通程序来写、运行和修改。其次，我们最想优化的那一类（相当常见的）量子算法，可以高效地检验正确性，因为每个输入都给出一个普通计算机可核对的确定输出，这意味着可以让一个外部评估程序来验证 Claude 的提案。最后，我们能给 Claude 一个清晰、客观的分数去优化：所用量子比特数乘以门数，它可作为电路运行耗时的代理指标。
 
-We found that Claude Mythos 5 could successfully work in a closed loop, proposing a circuit design, receiving feedback and a score from the evaluator program, and using that feedback to improve its next attempt, with no human input between rounds (see Figure 1). Across eight computational primitives—the basic routines that larger quantum algorithms are built from—for chemistry, optimization, quantum simulation, number theory, and numerical computing, Claude discovered novel designs that used both fewer qubits and fewer gates than the best previously published algorithms (Figure 2).
+我们发现 Claude Mythos 5 能成功地在闭环中工作：提出一个电路设计，从评估程序收到反馈与分数，再用反馈改进下一次尝试，轮次之间无需人工输入（见图 1）。在八个计算原语——即更大的量子算法由之搭建的基本例程——上，涵盖化学、优化、量子模拟、数论与数值计算，Claude 找到了既用更少量子比特、又用更少门的新设计，优于此前已发表的最佳算法（图 2）。
 
-In each case, the improvement resulted from uncovering new structural and mathematical insights about the problem, rather than from fine-tuning existing designs. For example, when compiling a circuit for simulating an iron-sulfide molecule, Claude noticed that the molecule’s symmetries and repeating structure meant that some results could be calculated once and reused, rather than recomputed for every part of the system. In other cases, it found that existing circuits included costly components that were needed to handle only extremely rare inputs, and it redesigned them without those components.
+每一次改进都来自对问题发掘出新的结构与数学洞见，而不是对既有设计做微调。例如，在为一个硫化铁分子模拟编译电路时，Claude 注意到该分子的对称性与重复结构意味着某些结果可以算一次就复用，而不必对系统的每个部分重算。另一些情形下，它发现既有电路里含有只为处理极罕见输入才需要的昂贵组件，于是去掉这些组件重新设计。
 
-Below, we describe two of Claude’s discoveries. The first is a new way to perform modular inversion, a bit of arithmetic that is the most expensive step in elliptic-curve calculations. The second makes the costliest step of a leading quantum optimization algorithm about 12x cheaper.
+下面介绍 Claude 的两项发现。第一项是执行模逆的新方法——模逆是椭圆曲线计算中最昂贵的一步算术。第二项把一个领先量子优化算法中代价最高的步骤降低了约 12 倍成本。
 
-These results suggest that AI can now help redesign quantum circuits, a key step in making quantum algorithms faster and easier to run. Faster circuit design could bring the problems quantum computers are meant to solve—from designing new medicines and better batteries to finding cleaner ways of making fertilizer—within reach sooner.
+这些结果表明，AI 如今已能帮忙重新设计量子电路，而这是让量子算法更快、更易运行的关键一步。更快的电路设计，能让量子计算机本该解决的问题——从设计新药和更好的电池，到找到更清洁的制肥方式——更早进入可及范围。
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/33a1967341e1.mp4"></video>
 
-*Figure 1: Closed-loop quantum circuit optimization. Claude designs new implementations in Python, which are then sent to a programmatic evaluator. The evaluator checks whether the proposed implementation is correct, then scores it on the number of qubits and gates it requires. This information is then sent to Claude, which uses it to improve its implementation. The code and values shown are illustrative.*
+*图 1：闭环量子电路优化。Claude 用 Python 设计新实现，再送交程序化评估器。评估器检查实现是否正确，然后按所需量子比特数与门数打分。这些信息回传给 Claude，它据此改进自己的实现。图中代码与数值仅作示意。*
 
-![Figure 2: Claude designed smaller and faster circuits across eight different quantum-circuit design tasks. Gray marks show the best previously published designs; orange marks and lines show Claude’s designs. Point addition, the eighth task, is compared in Table 1 below.](../../media/7df94359335c.webp)
+![图 2：Claude 在八个不同的量子电路设计任务上都做出了更小更快的电路。灰色标记是此前已发表的最佳设计；橙色标记与线段是 Claude 的设计。第八项任务「点加法」在下表 1 中比较。](../../media/7df94359335c.webp)
 
-*Figure 2: Claude designed smaller and faster circuits across eight different quantum-circuit design tasks. Gray marks show the best previously published designs; orange marks and lines show Claude’s designs. Point addition, the eighth task, is compared in Table 1 below.*
+*图 2：Claude 在八个不同的量子电路设计任务上都做出了更小更快的电路。灰色标记是此前已发表的最佳设计；橙色标记与线段是 Claude 的设计。第八项任务「点加法」在下表 1 中比较。*
 
-### A new reversible algorithm
+### 一种新的可逆算法
 
-Designing a quantum circuit involves two constraints that ordinary programming doesn’t have. The first is that a quantum circuit can’t make “if-then” decisions the way an ordinary program can. An ordinary program can check a value and then run only one of two pieces of code. But a quantum computer runs on a superposition of many inputs at once, some of which would run the first piece of code and some of which would run the second, so the circuit has to include the operations for both every time it runs.
+设计量子电路有两个普通编程没有的约束。第一，量子电路不能像普通程序那样做「if-then」判断。普通程序可以先检查一个值，然后只跑两段代码中的一段；但量子计算机同时在许多输入的叠加态上运行，其中一些输入会跑第一段代码，另一些会跑第二段，所以电路每次运行都必须把两边的操作都包含进去。
 
-The second is that a quantum circuit can’t discard information. An ordinary program can overwrite or delete its scratch work once it’s completed it; in a quantum computer, such intermediate information can’t simply be erased, because every step of a quantum circuit must be reversible. Leaving that information in place isn’t an option, either, because leftover scratch work would corrupt the final result. The only way to discard information is to “uncompute” it by running the computation that created it in reverse, at the cost of additional gates. Both of these constraints make quantum circuits far more expensive, in both runtime and qubits, than their classical counterparts.
+第二，量子电路不能丢弃信息。普通程序完成草稿计算后可以覆盖或删除它；在量子计算机里，这类中间信息不能简单擦除，因为量子电路的每一步都必须可逆。把信息留在原处也不行，因为残留的草稿工作会破坏最终结果。丢弃信息的唯一办法，是把生成它的计算反向跑一遍来「反计算」，代价是额外的门。这两个约束使量子电路在运行时间和量子比特上都远比经典对应物昂贵。
 
-This constraint forces a difficult trade-off between space (i.e., qubits) and time. At one extreme, a quantum circuit can uncompute intermediate results as soon as they have been used. This frees up qubits, but if those same results are needed again later, the circuit must recompute them, which adds gates and increases the runtime. At the other extreme, the circuit can retain intermediate results until they’re no longer needed. This avoids repeating work, but it can require many more qubits.
+这一约束迫使人们在空间（即量子比特）与时间之间做艰难权衡。一个极端是：量子电路一旦用完中间结果就立刻把它们反计算掉。这能腾出量子比特，但后面若再次需要这些结果，电路就得重算，从而增加门数、拉长运行时间。另一个极端是：电路把中间结果一直留到不再需要为止。这避免了重复劳动，却可能需要多得多的量子比特。
 
-This is what makes quantum circuit design an especially interesting test of Claude’s capabilities. The circuits can be written as ordinary code, but improving them requires the model to reason under a set of constraints quite unlike those of ordinary programming.
+正因如此，量子电路设计是对 Claude 能力格外有意思的一场测试。电路可以写成普通代码，但改进它们需要模型在相当不同于普通编程的一组约束下推理。
 
-#### A hard first test: modular inversion
+#### 一场艰难的首测：模逆
 
-The first task we gave Claude was point addition, a rule for combining two points on a mathematical curve (an elliptic curve) to produce a third. Point addition is the core step in quantum algorithms for the discrete logarithm problem on elliptic curves: given a starting point and the result of adding it to itself *n* times, find *n*. For large curves, ordinary computers can’t solve this problem in any reasonable amount of time, but a sufficiently large quantum computer could.
+我们交给 Claude 的第一项任务是点加法，即把数学曲线（椭圆曲线）上两点合成第三点的规则。点加法是椭圆曲线上离散对数问题量子算法的核心步骤：给定一个起点，以及它与自身相加*n* 次的结果，求 *n*。对大曲线，普通计算机在任何合理时间内都解不了这个问题，但足够大的量子计算机可以。
 
-These algorithms perform point addition many times over, including in reverse, and these additions account for most of their qubit and runtime costs. Problems like this—easy to compute, extremely hard to reverse—were among the first where quantum computers were shown to offer an exponential speedup over ordinary ones. For these reasons, point addition has become one of the field’s standard benchmarks. This made it a demanding test for Claude. So, we asked it to map out how few qubits, as well as how few gates, point addition really needs.
+这些算法会反复多次执行点加法，包括反向执行，而这些加法占了其量子比特与运行时间成本的大头。像这类「正向易算、反向极难」的问题，正是最早被证明量子计算机相对普通计算机有指数级加速的问题之一。出于这些原因，点加法已成为该领域的标准基准，这也使它成为对 Claude 的一场高要求测试。于是我们请它摸清点加法究竟最少需要多少量子比特、多少门。
 
-We gave Claude a one-paragraph brief. It explained the mathematical rule for point addition, and how the evaluator would check each proposed circuit for correctness and score it on the number of qubits and gates it used. It also instructed Claude to explore several approaches in parallel. After working for 53 hours with minimal human input (limited to the initial brief and occasional prompts to think more broadly), Claude arrived at a completely new approach to the problem.
+我们给了 Claude 一段话的简要说明：解释点加法的数学规则，以及评估器会如何检查每个候选电路的正确性、并按量子比特数与门数打分；还指示 Claude 并行探索几种不同思路。在极少人工输入（限于最初的说明与偶尔提示它想得更宽一些）下工作 53 小时后，Claude 得出了一个全新的解题思路。
 
-#### The memory demands of divsteps
+#### divsteps 的内存需求
 
-Most of the cost of point addition comes from a single step, called* modular inversion*. Elliptic-curve arithmetic uses numbers that wrap back around when they reach a fixed limit. Modular inversion is the wraparound version of division: given an integer *a*, find *x* such that *ax* ≡ 1 (mod *p*). Ordinary computers can perform this operation efficiently using a method called *[divsteps](https://tches.iacr.org/index.php/TCHES/article/view/8298)*. Divsteps starts with a pair of numbers and repeatedly simplifies them over many rounds of iteration. In each round, divsteps examines the current pair of numbers and conditionally swaps, adds, subtracts, or halves them. Along the way, it preserves just enough information to produce the modular inverse at the end.
+点加法的大部分成本来自单独一步，叫*模逆*。椭圆曲线算术使用的数在达到固定上限后会回绕。模逆是回绕版的除法：给定整数 *a*，求 *x* 使得 *ax* ≡ 1 (mod *p*)。普通计算机可以用一种叫 *[divsteps](https://tches.iacr.org/index.php/TCHES/article/view/8298)* 的方法高效完成这一运算。divsteps 从一对数出发，在多轮迭代中不断化简它们：每一轮检查当前这对数，并有条件地交换、相加、相减或折半。沿途它只保留刚好足够在最后产出模逆的信息。
 
-Despite its success on ordinary computers, divsteps had not yet produced a practical quantum circuit, because of the reversibility constraint described above. The record of which operation was chosen at each iteration, called *branch information*, is the kind of scratch work that a traditional program can simply discard. In contrast, a quantum circuit has to retain that record so the computation can be run backward. A straightforward quantum version of divsteps is therefore forced to accumulate a long history of branch information, which requires an enormous number of additional qubits to store.
+尽管 divsteps 在普通计算机上很成功，但由于上文所述的可逆性约束，它还没能产出实用的量子电路。每一轮选了哪种操作的记录，叫*分支信息*，属于传统程序可以直接丢掉的草稿工作。相比之下，量子电路必须保留这份记录，才能让计算反向跑通。因此，一个直截了当的量子版 divsteps 被迫累积很长的分支信息历史，需要额外极大量子比特来存储。
 
-#### How Claude got around the memory problem
+#### Claude 如何绕开内存难题
 
-Claude recognized that this divsteps approach could be promising for quantum circuits, but only if there were a way around needing to store the full history. It had an idea: perhaps the record didn’t need to be stored at all. Claude reasoned that it might be possible to directly infer (or “decode”) the branch information by carefully inspecting the pair of numbers after each iteration. In essence, the numbers themselves would store the record. The circuit could then be run backward without needing any extra qubits.
+Claude 意识到 divsteps 这条思路对量子电路可能有戏，但前提是能不必存储完整历史。它冒出一个想法：也许这份记录根本不需要存。Claude 推理说，或许可以靠仔细查看每轮迭代后那对数，直接推断（或「解码」）出分支信息。本质上，是让数自己把记录存下来，这样电路无需任何额外量子比特就能反向运行。
 
-To test this idea, Claude explored a number of simple candidate rules for performing the decoding. These early rules worked on small test cases, but they failed when Claude tested them at the full problem size, on 256-bit numbers.
+为检验这个想法，Claude 探索了若干简单的候选解码规则。这些早期规则在小测试用例上管用，但当 Claude 在 256 位数的完整问题规模上测试时，就失效了。
 
-Claude then tried a more theoretical approach. Rather than guessing and testing rules, it set out to understand mathematically why divsteps behaves the way it does. It proved a series of results about the iteration process, including several new algebraic identities. From these identities, Claude derived a precise formula for the decoding rule that would correctly recover the branch information from the numerical pairs. It then checked the formula, first by running it through large-scale numerical simulations, and then formalizing the claim in Lean. With the full validation complete, Claude produced the first reversible implementation of divsteps with no stored branch history.
+于是 Claude 转向更理论化的路径。它不再靠猜规则再试，而是着手从数学上理解 divsteps 为何如此表现。它证明了关于迭代过程的一系列结果，包括若干新的代数恒等式；由这些恒等式推导出一个精确的解码规则公式，能从数值对中正确恢复分支信息。随后它先通过大规模数值模拟检验公式，再在 Lean 中把命题形式化。完整验证之后，Claude 产出了第一个不存储分支历史的可逆 divsteps 实现。
 
-#### A family of designs
+#### 一族设计
 
-Decoding saves qubits, but it costs time. So, as a further refinement, Claude looked for situations in which it would be cheaper to store the branch information than to decode it. By varying the threshold at which the circuit stores rather than decodes the branch information, Claude produced a new family of designs between the two extremes. Compared with the smallest previous design, one circuit in the family uses 12% more qubits but 17x fewer gates. More generally, the new designs expand the Pareto frontier, offering combinations of qubit count and runtime that weren’t available before (Table 1).
+解码省下量子比特，却要花时间。于是作为进一步细化，Claude 去寻找哪些情形下「存分支信息」比「解码」更划算。通过变动电路改为存储而非解码分支信息的阈值，Claude 造出了介于两个极端之间的一族新设计。与之前最小的设计相比，其中某个电路多用 12% 量子比特，却少用 17 倍的门。更一般地，新设计扩展了帕累托前沿，提供了此前得不到的量子比特数与运行时间组合（表 1）。
 
-![Table 1: Resources for elliptic-curve point addition. Bold rows are Claude’s designs; the others are the best previously published designs. Sources: [Schrottenloher)(https://arxiv.org/abs/2606.02235) (2026), [Luo et al.)(https://arxiv.org/abs/2607.13816) (2026).](../../media/68461546cd62.webp)
+![表 1：椭圆曲线点加法的资源。加粗行是 Claude 的设计，其余为此前已发表的最佳设计。来源：[Schrottenloher)(https://arxiv.org/abs/2606.02235)（2026）、[Luo 等)(https://arxiv.org/abs/2607.13816)（2026）。](../../media/68461546cd62.webp)
 
-*Table 1: Resources for elliptic-curve point addition. Bold rows are Claude’s designs; the others are the best previously published designs. Sources: [Schrottenloher](https://arxiv.org/abs/2606.02235) (2026), [Luo et al.](https://arxiv.org/abs/2607.13816) (2026).*
+*表 1：椭圆曲线点加法的资源。加粗行是 Claude 的设计，其余为此前已发表的最佳设计。来源：[Schrottenloher](https://arxiv.org/abs/2606.02235)（2026）、[Luo 等](https://arxiv.org/abs/2607.13816)（2026）。*
 
-### Optimizing a quantum optimizer
+### 优化一个量子优化器
 
-Optimization problems are at the heart of a wide range of tasks, including scheduling, logistics, and materials design. An optimization problem presents a set of competing constraints and asks for the solution that satisfies as many of them as possible. Many quantum algorithms have been proposed for problems like these, but most promise only modest or uncertain gains over ordinary computers. [Decoded quantum interferometry (DQI)](https://arxiv.org/abs/2408.08292) is one of the strongest candidates for offering a *superpolynomial quantum speedup—*an advantage that rapidly widens as the problems get larger.
+优化问题是一大类任务的核心，包括排班、物流与材料设计。优化问题给出一组相互竞争的约束，要求找出尽可能多满足它们的解。针对这类问题已提出许多量子算法，但多数相对普通计算机只承诺有限或不确定的收益。[解码量子干涉（DQI）](https://arxiv.org/abs/2408.08292)是最有希望提供*超多项式量子加速*的候选之一——即优势随问题规模增大而迅速拉开。
 
-When a quantum computer finishes a computation, reading out its qubits produces just one answer, selected at random from the possibilities they were holding in superposition. DQI works by preparing a quantum state in which good solutions are more likely to be read out than bad ones. Doing this involves using an error-correcting decoder, which recovers a short list of “errors” from a compact summary. This is the most expensive step in the algorithm. So, if we could make a faster decoder, we could also perform DQI faster.
+量子计算机算完时，读取其量子比特只会从它们先前叠加持有的各种可能中随机得到一个答案。DQI 的做法是制备一个量子态，让好解比坏解更可能被读到。这要用到一个纠错解码器，从紧凑摘要中恢复出一小份「错误」清单；这是算法里最昂贵的一步。所以，若能造出更快的解码器，也就能更快地执行 DQI。
 
-#### A more efficient quantum decoder
+#### 一种更高效的量子解码器
 
-The researchers who introduced DQI demonstrated it on a problem called *optimal polynomial intersection* (OPI), a grid-based version of curve fitting (Figure 3). Imagine a grid in which each position *x *contains several acceptable values of *y*. The goal is to find a simple curve (a low-degree polynomial) that passes through an acceptable square for as many *x* positions as possible. DQI tackles this optimization problem using a specific type of decoder, called a Reed-Solomon decoder.
+提出 DQI 的研究者在一个叫*最优多项式相交*（OPI）的问题上做了演示，它是曲线拟合的网格版（图 3）。想象一个网格，每个位置 *x *上有若干可接受的 *y* 值。目标是找到一条简单曲线（低次多项式），让它穿过尽可能多*x* 位置上的可接受方格。DQI 用一类特定解码器——Reed-Solomon 解码器——来攻克这个优化问题。
 
-![Figure 3: Optimal Polynomial Intersection (OPI) as discrete curve fitting. Each column contains several acceptable values. The optimization problem is to find a polynomial that passes through as many of the acceptable values as possible.](../../media/c0fa26c19f36.webp)
+![图 3：作为离散曲线拟合的最优多项式相交（OPI）。每一列含若干可接受值。优化问题是找一条穿过尽可能多可接受值的多项式。](../../media/c0fa26c19f36.webp)
 
-*Figure 3: Optimal Polynomial Intersection (OPI) as discrete curve fitting. Each column contains several acceptable values. The optimization problem is to find a polynomial that passes through as many of the acceptable values as possible.*
+*图 3：作为离散曲线拟合的最优多项式相交（OPI）。每一列含若干可接受值。优化问题是找一条穿过尽可能多可接受值的多项式。*
 
-Reed-Solomon decoding starts from the compact summary of errors mentioned above, which is known as a *syndrome*. The decoder’s job is to infer, from this summary, where in the data the errors occurred and what they were. The previous state-of-the-art quantum circuit processed these syndromes using the extended Euclidean algorithm, a sequence of divisions and swaps in which the number and order of steps depend on the particular input it’s given. Here, the constraints of quantum circuits reemerge: while an ordinary program can follow a different path for every input, a quantum circuit, working on many inputs at once, has to handle all of them with a single fixed sequence of gates. To manage this, the previous design had to stretch the computation over many more rounds of iteration than any single input would need, and had to run every operation in every round, even when doing so was unnecessary.
+Reed-Solomon 解码从上面提到的错误紧凑摘要出发，这个摘要叫*伴随式*。解码器的任务是从这份摘要推断错误出现在数据的哪个位置、错误是什么。此前最先进的量子电路用扩展欧几里得算法处理这些伴随式：那是一串除法与交换，步数和顺序取决于拿到的具体输入。量子电路的约束在这里再次浮现：普通程序可以对每个输入走不同路径，而量子电路同时在许多输入上工作，必须用单一固定的门序列处理所有输入。为此，之前的设计不得不把计算拉长到远超任何单一输入所需的迭代轮数，并且每一轮都执行每种操作，哪怕毫无必要。
 
-Improving this decoder could substantially reduce DQI’s runtime. Estimates by researchers at [Google Quantum AI](https://arxiv.org/abs/2510.10967) imply that solving one particular OPI problem would take about three months on [Frontier](https://www.olcf.ornl.gov/frontier/), one of the world’s most powerful supercomputers, compared with roughly an hour on a future quantum computer running DQI. Most of that hour would be spent on Reed-Solomon decoding.
+改进这个解码器能大幅缩短 DQI 的运行时间。[Google Quantum AI](https://arxiv.org/abs/2510.10967) 研究者的估计显示，解某一个特定 OPI 问题，在世界上最强的超算之一[Frontier](https://www.olcf.ornl.gov/frontier/) 上约需三个月，而在未来一台运行 DQI 的量子计算机上大约一小时。这一小时里大部分花在 Reed-Solomon 解码上。
 
-So, we asked Claude to design a more efficient quantum circuit for the decoding step. Claude quickly concluded that the extended Euclidean algorithm was a poor fit for a quantum circuit. Instead, it organized its circuit around a different decoding method, known as Berlekamp-Massey decoding, which reads through syndromes (summaries of errors) one at a time and gradually works out the simplest rule that predicts each number in the list based on the ones that came before it. Once that rule is found, it reveals the errors. Unlike the extended Euclidean algorithm, Berlekamp-Massey performs the same kind of step in every round and always runs the same number of rounds, which suits a quantum circuit’s single fixed sequence of gates, ultimately giving Claude a much more efficient foundation to build on.
+于是我们请 Claude 为解码步骤设计一个更高效的量子电路。Claude 很快断定扩展欧几里得算法不适合量子电路，转而围绕另一种解码方法组织电路，即 Berlekamp-Massey 解码：它逐个读入伴随式（错误摘要），逐步推出最简单的规则，用前面的数预测列表中的每个数；规则一旦找到，错误也就显现出来。与扩展欧几里得算法不同，Berlekamp-Massey 每一轮做同类操作、且总轮数固定，恰好契合量子电路单一固定的门序列，最终给 Claude 提供了效率高得多的立足点。
 
-#### A simplified approach to storage
+#### 一种简化的存储方案
 
-Switching to Berlekamp-Massey removed the need for the circuit to take different paths for different inputs. But making it reversible introduced another challenge, this time as a result of the uncomputing constraint discussed above. In every round, the circuit calculates temporary values that it needs only briefly, but this information can’t simply be deleted: to uncompute it later, the circuit has to be able to recover that information.
+改用 Berlekamp-Massey 消除了电路对不同输入走不同路径的需要，但让它可逆又带来另一重挑战，这次源自上文讨论的反计算约束。每一轮电路都会算出一些只用一小会儿的临时值，但这些信息不能简单删掉：要之后把它反计算掉，电路必须能恢复这些信息。
 
-Storing this information would have been prohibitively expensive. So Claude took the same kind of approach as it had for divsteps: it found a way to reconstruct most of this information from the circuit’s current state, so it didn’t need to be stored. However, a few exceptional values couldn’t be recovered in this way and had to be saved.
+把这些信息存下来会贵得不可接受。于是 Claude 采取了与处理 divsteps 时同类的办法：找到一种从电路当前状态重建其中大部分信息的方式，因此无需存储。不过有少数例外值无法这样恢复，只能保存下来。
 
-Setting aside enough memory for the worst possible case, in which an exceptional value arises in 35 different rounds, would take 665 qubits. Instead, Claude wrote a high-speed simulator and ran 403 million sample decodings to measure how often these exceptions actually occurred. Almost every run needed to save one value at most. So Claude’s circuit sets aside room for just one saved value, or 19 qubits. About one run in 10,000 needs more than that and fails, which is well within the error rate the task allows. These improvements replaced large, worst-case reserves with a small, fixed number of qubits and gates (Figure 4).
+按最坏情况留出足够内存——例外值在 35 个不同轮次中出现——需要 665 个量子比特。Claude 反而写了个高速模拟器，跑了 4.03 亿次样本解码，实测这类例外到底多常发生。几乎每次运行最多只需保存一个值。于是 Claude 的电路只给一个保存值留出空间，即 19 个量子比特。大约每一万次运行会有一次需要更多并失败，这完全在任务允许的误差率之内。这些改进用少量固定的量子比特与门，取代了庞大的最坏情况预留（图 4）。
 
-Together, these optimizations reduced the number of gates in the decoder by a factor of 12 relative to [Google’s previous construction](https://arxiv.org/abs/2510.10967). The improvement came from redesigning the computation at three levels: a different method (replacing the extended Euclidean algorithm with Berlekamp-Massey decoding), a different circuit architecture (reconstructing temporary values instead of storing them), and a different resource budget (measuring precisely how much memory and computation the circuit really needed). No single change would have been enough on its own, but together, they make the most expensive step of DQI just a little over an order of magnitude cheaper.
+这些优化合在一起，把解码器的门数相对[Google 此前的构造](https://arxiv.org/abs/2510.10967)降低了 12 倍。改进来自在三个层次上重新设计计算：不同的方法（用 Berlekamp-Massey 解码替换扩展欧几里得算法）、不同的电路架构（重建临时值而非存储它们）、以及不同的资源预算（精确测量电路真正需要多少内存与计算）。任何单项改变单独都不够，但合在一起，它们让 DQI 最昂贵的那一步便宜了略多于一个数量级。
 
-![Figure 4: Three designs for the locator step of the Reed–Solomon decoder. The designs are drawn to scale: each block’s width is proportional to its gate count. (a) The previous design, based on the extended Euclidean algorithm (Khattar et al., 2025). (b) A design based on Berlekamp–Massey needs far fewer gates, but a naive reversible version has to store a 12-qubit record in every round, adding up to 840 qubits. (c) Claude’s circuit reconstructs most of the history from the updated state, so it needs to have room only for a single saved value of 19 qubits.](../../media/4e73de3b5373.webp)
+![图 4：Reed–Solomon 解码器定位步骤的三种设计。三种设计按比例绘制，每个块的宽度正比于其门数。(a) 此前基于扩展欧几里得算法的设计（Khattar 等，2025）。(b) 基于 Berlekamp–Massey 的设计所需门数少得多，但朴素的可逆版本每轮要存一份 12 量子比特的记录，累计 840 个量子比特。(c) Claude 的电路从更新后的状态重建大部分历史，因此只需为一个 19 量子比特的保存值留出空间。](../../media/4e73de3b5373.webp)
 
-*Figure 4: Three designs for the locator step of the Reed–Solomon decoder. The designs are drawn to scale: each block’s width is proportional to its gate count. (a) The previous design, based on the extended Euclidean algorithm (Khattar et al., 2025). (b) A design based on Berlekamp–Massey needs far fewer gates, but a naive reversible version has to store a 12-qubit record in every round, adding up to 840 qubits. (c) Claude’s circuit reconstructs most of the history from the updated state, so it needs to have room only for a single saved value of 19 qubits.*
+*图 4：Reed–Solomon 解码器定位步骤的三种设计。三种设计按比例绘制，每个块的宽度正比于其门数。(a) 此前基于扩展欧几里得算法的设计（Khattar 等，2025）。(b) 基于 Berlekamp–Massey 的设计所需门数少得多，但朴素的可逆版本每轮要存一份 12 量子比特的记录，累计 840 个量子比特。(c) Claude 的电路从更新后的状态重建大部分历史，因此只需为一个 19 量子比特的保存值留出空间。*
 
 ### 我们的收获
 
-Scientific progress often comes from making theoretical ideas practical. One of the main ways this happens is by making a process that was once thought to be impractical fast and cheap enough to carry out. Quantum circuit design is a prime example: the 150,000-fold drop in the FeMoco estimate described above took many research groups eight years, with each step typically representing months of work. By contrast, Claude’s elliptic-curve design was the result of a single 53-hour run.
+科学进步常常来自把理论构想变得实用。其中一条主路，是把一度被认为不切实际的过程做得足够快、足够便宜。量子电路设计就是典型例子：上文 FeMoco 估计下降 15 万倍，花了多个研究组八年时间，每一步通常代表数月工作；相比之下，Claude 的椭圆曲线设计只是一次 53 小时运行的产物。
 
-Our results suggest that AI can support the work of circuit design, producing implementations that bring useful quantum computations closer to the capabilities of real hardware. If AI can speed up that work, useful quantum computing could arrive sooner.
+我们的结果表明，AI 能支撑电路设计工作，产出让有用量子计算更接近真实硬件能力的实现。如果 AI 能加快这项工作，有用的量子计算就可能更早到来。
 
-Despite Claude’s encouraging performance on these tasks, we also observed some limitations. In our early experiments, Claude was conservative by nature. It repeatedly second-guessed apparent improvements, and sometimes continued to double- and even triple-check results that were already well supported. This caution was sometimes valuable: for example, it prompted Claude to write Lean proofs to verify its divsteps design. But it also manifested in a tendency to prefer existing, well-known approaches to more novel ones.
+尽管 Claude 在这些任务上表现令人鼓舞，我们也观察到一些局限。早期实验里，Claude 天性保守：它反复质疑看似成立的改进，有时对已有充分支撑的结果还要一查再查、甚至三查。这种谨慎有时很有价值，比如促使 Claude 写 Lean 证明来验证它的 divsteps 设计；但它也表现为一种倾向：偏爱已有的知名方法，而非更新颖的思路。
 
-We took two steps to mitigate this. First, our setup required Claude to propose several qualitatively different approaches, and to develop them in parallel. Second, we also occasionally prompted Claude to broaden its search. These interventions succeeded in getting Claude to pursue more ambitious ideas. The elliptic-curve result, for example, didn’t come from shaving gates off of a pre-existing design but from exploring a method of doing reversible modular inversion that hadn’t been possible previously, and then deriving the mathematical results needed to make it practical. Once it had come up with the idea, Claude developed the approach, implemented it, and verified its correctness autonomously.
+我们采取了两步来缓解。第一，我们的设置要求 Claude 提出若干性质上不同的思路，并并行推进；第二，我们偶尔提示 Claude 拓宽搜索。这些干预成功让 Claude 去追求更有雄心的想法。例如椭圆曲线成果，并不是从既有设计上抠掉几个门得来的，而是来自探索一种此前不可能的可逆模逆方法，再推导出让它实用所需的数学结果。想法一旦成形，Claude 就自主地发展思路、实现并验证其正确性。
 
-Circuit design is only one part of building a useful quantum computer. Because qubits are so fragile, the machine must also catch and fix its own errors as it runs, and that depends on many other components, ranging from error-correcting codes to fast decoders to control of the hardware itself. These components all affect one another, but to manage complexity, each is usually designed separately. Many of them share the characteristics that made circuit design a good fit for Claude: a design can be written as code, checked for correctness, and scored by its cost.
+电路设计只是造出有用量子计算机的一部分。由于量子比特极其脆弱，机器还必须在运行中自己捕捉并修正错误，而这依赖许多别的组件，从纠错码、快速解码器到硬件本身的控制。这些组件彼此影响，但为控制复杂度，通常各自单独设计。其中很多都具备让电路设计适合 Claude 的那些特征：设计能写成代码、能检验正确性、能按成本打分。
 
-This raises an intriguing possibility. Rather than designing each component on its own, AI could optimize all of them jointly, from the algorithm down to the hardware, to build an entire error-corrected quantum computer tailored to a specific problem. Such designs could also tell hardware builders which capabilities matter most for a given application. That could put problems such as designing catalysts and understanding new materials within reach of the first fault-tolerant machines.
+这引出一个耐人寻味的可能性：与其逐个设计组件，不如让 AI 从算法到硬件联合优化全部组件，打造一整套针对特定问题定制的纠错量子计算机。这类设计还能告诉硬件建造者，对某个应用而言哪些能力最要紧。那可能让设计催化剂、理解新材料这类问题，在第一批容错机器时就进入可及范围。
 ---
 
 ## 注释
 
-<sup>1</sup>Both estimates are for the same 54-orbital model of FeMoco, as tabulated by [Low et al.](https://arxiv.org/abs/2502.15882), “Fast quantum simulation of electronic structure by spectrum amplification” (2025), Table 1; the 2017 estimate is from [Reiher et al.](https://doi.org/10.1073/pnas.1619152114) Intermediate estimates for the same model came from [Berry et al.](https://doi.org/10.22331/q-2019-12-02-208) (2019), [von Burg et al.](https://doi.org/10.1103/PhysRevResearch.3.033055) (2021), [Lee et al.](https://doi.org/10.1103/PRXQuantum.2.030305) (2021), and [Rocca et al.](https://doi.org/10.1021/acs.jctc.4c00352) (2024).
+<sup>1</sup>两个估计针对同一个 FeMoco 的 54 轨道模型，由[Low 等](https://arxiv.org/abs/2502.15882)《Fast quantum simulation of electronic structure by spectrum amplification》（2025）表 1 列出；2017 年估计来自[Reiher 等](https://doi.org/10.1073/pnas.1619152114)。同一模型的中间估计来自 [Berry 等](https://doi.org/10.22331/q-2019-12-02-208)（2019）、[von Burg 等](https://doi.org/10.1103/PhysRevResearch.3.033055)（2021）、[Lee 等](https://doi.org/10.1103/PRXQuantum.2.030305)（2021）与[Rocca 等](https://doi.org/10.1021/acs.jctc.4c00352)（2024）。
 ---
 
 ## 致谢
 
-We thank Arjun Kar and Vinay Ramasesh for helpful discussions in the early stages of the project.
+感谢 Arjun Kar 与 Vinay Ramasesh 在项目早期阶段的有益讨论。
