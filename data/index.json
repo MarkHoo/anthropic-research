@@ -1433,8 +1433,8 @@
  {
   "key": "research_components_of_agent_memory",
   "slug": "components-of-agent-memory",
-  "title": "The components of agent memory",
-  "summary": "For Claude to learn from experience, it has to decide what’s worth remembering before it knows what’s next. Here’s how “dreaming” helps it organize memory and correct mistakes.",
+  "title": "智能体记忆的组成部分",
+  "summary": "Claude 要从经验中学习，就必须在还不知道接下来会发生什么之前，先决定什么值得记住。这里讲讲「做梦」如何帮它整理记忆、纠正错误。",
   "title_en": "The components of agent memory",
   "summary_en": "For Claude to learn from experience, it has to decide what’s worth remembering before it knows what’s next. Here’s how “dreaming” helps it organize memory and correct mistakes.",
   "categories": [
@@ -1446,8 +1446,8 @@
   "md": "articles/engineering/components-of-agent-memory.md",
   "md_en": "articles_en/engineering/components-of-agent-memory.md",
   "hero": null,
-  "readingTime": 57,
-  "words": 28281,
+  "readingTime": 22,
+  "words": 11250,
   "readingTime_en": 20,
   "words_en": 4454
  },
@@ -1685,8 +1685,8 @@
  {
   "key": "research_demystifying_evals_for_ai_agents",
   "slug": "demystifying-evals-for-ai-agents",
-  "title": "Demystifying evals for AI agents",
-  "summary": "Guidance on how to design more rigorous and useful evals for agents across a range of agent architectures and use cases in real-world deployment.",
+  "title": "揭开 AI 智能体评估的神秘面纱",
+  "summary": "关于如何为真实部署中各类智能体架构与用例设计更严谨、更有用的评估的指引。",
   "title_en": "Demystifying evals for AI agents",
   "summary_en": "Guidance on how to design more rigorous and useful evals for agents across a range of agent architectures and use cases in real-world deployment.",
   "categories": [
@@ -1698,8 +1698,8 @@
   "md": "articles/engineering/demystifying-evals-for-ai-agents.md",
   "md_en": "articles_en/engineering/demystifying-evals-for-ai-agents.md",
   "hero": null,
-  "readingTime": 84,
-  "words": 42089,
+  "readingTime": 36,
+  "words": 18230,
   "readingTime_en": 28,
   "words_en": 6080
  },
@@ -2105,8 +2105,8 @@
  {
   "key": "research_effective_context_engineering_for_ai_agents",
   "slug": "effective-context-engineering-for-ai-agents",
-  "title": "Effective context engineering for AI agents",
-  "summary": "We explore the emerging art of context engineering and offer a refined mental model for building steerable, effective agents.",
+  "title": "面向 AI 智能体的有效上下文工程",
+  "summary": "我们探讨新兴的上下文工程艺术，并给出一套更精细的心智模型，用于构建可引导、高效的智能体。",
   "title_en": "Effective context engineering for AI agents",
   "summary_en": "We explore the emerging art of context engineering and offer a refined mental model for building steerable, effective agents.",
   "categories": [
@@ -2118,8 +2118,8 @@
   "md": "articles/engineering/effective-context-engineering-for-ai-agents.md",
   "md_en": "articles_en/engineering/effective-context-engineering-for-ai-agents.md",
   "hero": null,
-  "readingTime": 44,
-  "words": 22138,
+  "readingTime": 15,
+  "words": 7467,
   "readingTime_en": 14,
   "words_en": 3114
  },

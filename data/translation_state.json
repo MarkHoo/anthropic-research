@@ -58,7 +58,8 @@
   "b53_all",
   "b54_all",
   "b55_all",
-  "b56_all"
+  "b56_all",
+  "b57_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -125,6 +126,7 @@
   "code-execution-with-mcp",
   "coding-agents-social-sciences",
   "collective-constitutional-ai-aligning-a-language-model-with-public-input",
+  "components-of-agent-memory",
   "confidential-inference-trusted-vms",
   "constitutional-ai-harmlessness-from-ai-feedback",
   "constitutional-classifiers",
@@ -136,6 +138,7 @@
   "cyber-toolkits",
   "cyber-toolkits-update",
   "decomposing-language-models-into-understandable-components",
+  "demystifying-evals-for-ai-agents",
   "deprecation-commitments",
   "deprecation-updates-opus-3",
   "designing-efficient-quantum-circuits",
@@ -152,6 +155,7 @@
   "economic-index-primitives",
   "economic-index-survey-announcement",
   "economic-policy-responses",
+  "effective-context-engineering-for-ai-agents",
   "effective-harnesses-for-long-running-agents",
   "emergent-misalignment-reward-hacking",
   "emotion-concepts-function",
@@ -249,6 +253,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 7485,
+ "human_segments": 7756,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }

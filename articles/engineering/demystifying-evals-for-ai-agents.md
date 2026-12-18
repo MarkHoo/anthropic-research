@@ -1,5 +1,5 @@
 ---
-title: "Demystifying evals for AI agents"
+title: "揭开 AI 智能体评估的神秘面纱"
 lang: zh
 source: "https://www.anthropic.com/research/demystifying-evals-for-ai-agents"
 published: 2026-01-09
@@ -8,114 +8,114 @@ categories: ["engineering"]
 tags: ["Agents", "Measurement and mitigation", "Benchmarks", "Claude Code", "Tool use"]
 ---
 
-# Demystifying evals for AI agents
+# 揭开 AI 智能体评估的神秘面纱
 
 > 发布时间：2026-01-09 ｜ 分类：工程
 
-**摘要：** Guidance on how to design more rigorous and useful evals for agents across a range of agent architectures and use cases in real-world deployment.
+**摘要：** 关于如何为真实部署中各类智能体架构与用例设计更严谨、更有用的评估的指引。
 
 > 原文：[https://www.anthropic.com/research/demystifying-evals-for-ai-agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents)
 
 ## 引言
 
-Good evaluations help teams ship AI agents more confidently. Without them, it’s easy to get stuck in reactive loops—catching issues only in production, where fixing one failure creates others. Evals make problems and behavioral changes visible before they affect users, and their value compounds over the lifecycle of an agent.
+好的评估帮助团队更有信心地交付 AI 智能体。没有评估，很容易陷进反应式循环——只在生产环境里发现问题，而修好一个故障又造出别的。评估让问题与行为变化在影响用户之前就显现出来，其价值会在智能体的整个生命周期里不断累积。
 
-As we described in [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents), agents operate over many turns: calling tools, modifying state, and adapting based on intermediate results. These same capabilities that make AI agents useful—autonomy, intelligence, and flexibility—also make them harder to evaluate.
+正如我们在[《构建有效的智能体》](https://www.anthropic.com/engineering/building-effective-agents)中所述，智能体跨许多轮次运作：调用工具、改动状态、依据中间结果调整。让 AI 智能体有用的同一批能力——自主性、智能与灵活性——也让它们更难评估。
 
-Through our internal work and with customers at the frontier of agent development, we’ve learned how to design more rigorous and useful evals for agents. Here's what's worked across a range of agent architectures and use cases in real-world deployment.
+通过我们的内部工作，以及与处于智能体开发前沿的客户合作，我们学会了如何为智能体设计更严谨、更有用的评估。以下是在真实部署中、跨一系列智能体架构与用例被证明有效的做法。
 
-## The structure of an evaluation
+## 评估的结构
 
-An **evaluation **(“eval”) is a test for an AI system: give an AI an input, then apply grading logic to its output to measure success. In this post, we focus on **automated evals **that can be run during development without real users.
+一项**评估**（「eval」）是给 AI 系统的测试：给 AI 一个输入，再对其输出套用评分逻辑来衡量成功。本文聚焦可在开发期运行、无需真实用户的**自动化评估**。
 
-**Single-turn evaluations** are straightforward: a prompt, a response, and grading logic. For earlier LLMs, single-turn, non-agentic evals were the main evaluation method. As AI capabilities have advanced, **multi-turn evaluations** have become increasingly common.
+**单轮评估**很直白：一条提示词、一个回答、一套评分逻辑。对更早的大语言模型，单轮、非智能体评估是主要评估方法。随着 AI 能力进步，**多轮评估**越来越常见。
 
-![In a simple eval, an agent processes a prompt, and a grader checks if the output matches expectations. For a more complex multi-turn eval, a coding agent receives tools, a task (building an MCP server in this case), and an environment, executes an "agent loop" (tool calls and reasoning), and updates the environment with the implementation. Grading then uses unit tests to verify the working MCP server.](../../media/7159f6d4fc29.webp)
+![在简单评估里，智能体处理一条提示词，评分器检查输出是否符合预期。在更复杂的多轮评估里，一个编程智能体收到工具、一项任务（此处是构建 MCP 服务器）与一个环境，执行一轮「智能体循环」（工具调用与推理），并用实现改动环境。随后评分用单元测试来验证可工作的 MCP 服务器。](../../media/7159f6d4fc29.webp)
 
-*In a simple eval, an agent processes a prompt, and a grader checks if the output matches expectations. For a more complex multi-turn eval, a coding agent receives tools, a task (building an MCP server in this case), and an environment, executes an "agent loop" (tool calls and reasoning), and updates the environment with the implementation. Grading then uses unit tests to verify the working MCP server.*
+*在简单评估里，智能体处理一条提示词，评分器检查输出是否符合预期。在更复杂的多轮评估里，一个编程智能体收到工具、一项任务（此处是构建 MCP 服务器）与一个环境，执行一轮「智能体循环」（工具调用与推理），并用实现改动环境。随后评分用单元测试来验证可工作的 MCP 服务器。*
 
-**Agent evaluations **are even more complex. Agents use tools across many turns, modifying state in the environment and adapting as they go—which means mistakes can propagate and compound. Frontier models can also find creative solutions that surpass the limits of static evals. For instance, Opus 4.5 solved a [𝜏2-bench](https://github.com/sierra-research/tau2-bench) problem about booking a flight by [discovering](https://www.anthropic.com/news/claude-opus-4-5) a loophole in the policy. It “failed” the evaluation as written, but actually came up with a better solution for the user.
+**智能体评估**还要更复杂。智能体跨许多轮次使用工具，改动环境中的状态并边走边调整——这意味着错误会传播并叠加。前沿模型还能找到超出静态评估边界的创造性解法。例如，Opus 4.5 解一道[𝜏2-bench](https://github.com/sierra-research/tau2-bench) 中关于订机票的问题时，[发现](https://www.anthropic.com/news/claude-opus-4-5)了政策里的一个漏洞。按评估的写法它「失败」了，实际上却为用户给出了更好的解法。
 
-When building agent evaluations, we use the following definitions:
+构建智能体评估时，我们用以下定义：
 
-- A** task **(a.k.a **problem** or **test case**) is a single test with defined inputs and success criteria.
-- Each attempt at a task is a **trial**. Because model outputs vary between runs, we run multiple trials to produce more consistent results.
-- A **grader **is logic that scores some aspect of the agent’s performance. A task can have multiple graders, each containing multiple assertions (sometimes called **checks**)**.**
-- A **transcript **(also called a **trace **or** trajectory**) is the complete record of a trial, including outputs, tool calls, reasoning, intermediate results, and any other interactions. For the Anthropic API, this is the full messages array at the end of an eval run - containing all the calls to the API and all of the returned responses during the evaluation.
-- The **outcome** is the final state in the environment at the end of the trial. A flight-booking agent might say “Your flight has been booked” at the end of the transcript, but the outcome is whether a reservation exists in the environment’s SQL database.
-- An** evaluation harness** is the infrastructure that runs evals end-to-end. It provides instructions and tools, runs tasks concurrently, records all the steps, grades outputs, and aggregates results.
-- An **agent harness **(or **scaffold**) is the system that enables a model to act as an agent: it processes inputs, orchestrates tool calls, and returns results. When we evaluate “an agent,” we’re evaluating the harness *and* the model working together. For example, [Claude Code](https://claude.com/product/claude-code) is a flexible agent harness, and we used its core primitives through the [Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview) to build our [long-running agent harness](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents).
-- An **evaluation suite** is a collection of tasks designed to measure specific capabilities or behaviors. Tasks in a suite typically share a broad goal. For instance, a customer support eval suite might test refunds, cancellations, and escalations.
+- 一**项任务**（又称**问题**或**测试用例**）是带既定输入与成功标准的单次测试。
+- 对一项任务的每次尝试是一次**试验**。由于模型输出在运行之间会变化，我们跑多次试验以得到更一致的结果。
+- 一个**评分器**是给智能体表现某方面打分的逻辑。一项任务可以有多个评分器，每个又含多条断言（有时称**检查**）**。**
+- 一份**对话记录**（也称**轨迹**或** trace 轨迹**）是一次试验的完整记录，包括输出、工具调用、推理、中间结果及任何其他交互。对 Anthropic API 而言，这是评估运行结束时完整的 messages 数组——含评估期间对 API 的全部调用与全部返回响应。
+- **结果**是试验结束时环境中的最终状态。一个订票智能体可能在对话记录末尾说「您的机票已订好」，但结果是环境中的 SQL 数据库里是否真的存在一条预订。
+- 一个**评估脚手架**是端到端运行评估的基础设施。它提供指令与工具、并发跑任务、记录所有步骤、给输出评分并汇总结果。
+- 一个**智能体脚手架**（或**脚手架**）是让模型能作为智能体行动的系统：它处理输入、编排工具调用、返回结果。当我们评估「一个智能体」时，评估的是脚手架*与*模型协同工作。例如，[Claude Code](https://claude.com/product/claude-code) 是一个灵活的智能体脚手架，我们通过 [Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview) 用其核心原语构建了我们的[长时运行智能体脚手架](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)。
+- 一个**评估套件**是一组旨在衡量特定能力或行为的任务。套件中的任务通常共享一个宽泛目标。例如，一个客户支持评估套件可能测试退款、取消与升级。
 
-![Components of evaluations for agents.](../../media/013e8654ad89.webp)
+![智能体评估的各个组成部分。](../../media/013e8654ad89.webp)
 
-*Components of evaluations for agents.*
+*智能体评估的各个组成部分。*
 
-## Why build evaluations?
+## 为什么要构建评估？
 
-When teams first start building agents, they can get surprisingly far through a combination of manual testing, [dogfooding](https://en.wikipedia.org/wiki/Eating_your_own_dog_food), and intuition. More rigorous evaluation may even seem like overhead that slows down shipping. But after the early prototyping stages, once an agent is in production and has started scaling, building without evals starts to break down.
+团队刚开始做智能体时，靠手工测试、[自用](https://en.wikipedia.org/wiki/Eating_your_own_dog_food)与直觉的组合，能走得出奇地远。更严谨的评估甚至可能看起来像拖慢交付的额外负担。但过了早期原型阶段，一旦智能体进了生产、开始放量，不带评估地构建就开始崩。
 
-The breaking point often comes when users report the agent feels worse after changes, and the team is “flying blind” with no way to verify except to guess and check. Absent evals, debugging is reactive: wait for complaints, reproduce manually, fix the bug, and hope nothing else regressed. Teams can't distinguish real regressions from noise, automatically test changes against hundreds of scenarios before shipping, or measure improvements.
+崩点常出现在用户报告「改动之后智能体感觉变差了」，而团队「盲飞」，除了猜和试别无验证手段。没有评估，调试是反应式的：等投诉、手工复现、修 bug、祈祷别处没回退。团队无法区分真实回退与噪声，无法在交付前对数百个场景自动测试改动，也无法衡量改进。
 
-We’ve seen this progression play out many times. For instance, Claude Code started with fast iteration based on feedback from Anthropic employees and external users. Later, we added evals—first for narrow areas like concision and file edits, and then for more complex behaviors like over-engineering. These evals helped identify issues, guide improvements, and focus research-product collaborations. Combined with production monitoring, A/B tests, user research, and more, evals provide signals to continue improving Claude Code as it scales.
+我们多次见过这一演进。例如，Claude Code 起步时基于 Anthropic 员工与外部用户的反馈快速迭代。后来我们加了评估——先针对简洁性、文件编辑这类窄领域，再针对过度设计这类更复杂行为。这些评估帮助识别问题、指引改进、聚焦研究与产品协作。与生产监测、A/B 测试、用户研究等结合，评估提供了让 Claude Code 随规模扩大持续改善的信号。
 
-Writing evals is useful at any stage in the agent lifecycle. Early on, evals force product teams to specify what success means for the agent, while later they help uphold a consistent quality bar.
+写评估在智能体生命周期的任何阶段都有用。早期，评估迫使产品团队明确「智能体的成功意味着什么」；后期则帮助守住一致的质量线。
 
-[Descript](https://www.descript.com/)’s agent helps users edit videos, so they built evals around three dimensions of a successful editing workflow: don’t break things, do what I asked, and do it well. They evolved from manual grading to LLM graders with criteria defined by the product team and periodic human calibration, and now regularly run two separate suites for quality benchmarking and regression testing. The [Bolt](https://bolt.new/) AI team started building evals later, after they already had a widely used agent. In 3 months, they built an eval system that runs their agent and grades outputs with static analysis, uses browser agents to test apps, and employs LLM judges for behaviors like instruction following.
+[Descript](https://www.descript.com/) 的智能体帮用户剪视频，于是他们围绕一次成功剪辑工作流的三个维度建评估：别弄坏东西、照我说的做、把它做好。他们从人工评分演进到由产品团队定义标准、并定期与人类校准的大语言模型评分器，如今稳定运行两套独立套件分别做质量基准与回归测试。[Bolt](https://bolt.new/) AI 团队起步较晚，在他们已有一个被广泛使用的智能体之后才开始建评估。三个月内，他们建起一套评估系统：运行其智能体、用静态分析给输出评分、用浏览器智能体测试应用，并用大语言模型评审来评判指令遵循等行为。
 
-Some teams create evals at the start of development; others add them once at scale when evals become a bottleneck for improving the agent. Evals are especially useful at the start of agent development to explicitly encode expected behavior. Two engineers reading the same initial spec could come away with different interpretations on how the AI should handle edge cases. An eval suite resolves this ambiguity. Regardless of when they’re created, evals help accelerate development.
+有些团队在开发之初就创建评估；另一些则在规模化、评估成为改进智能体的瓶颈时才补上。评估在智能体开发之初尤其有用，可把预期行为显式编码下来。两位工程师读同一份初始规格，对 AI 该如何处理边界情况可能得出不同理解。一套评估套件能消解这种歧义。无论何时创建，评估都有助于加速开发。
 
-Evals also shape how quickly you can adopt new models. When more powerful models come out, teams without evals face weeks of testing while competitors with evals can quickly determine the model’s strengths, tune their prompts, and upgrade in days.
+评估也影响你采用新模型有多快。当更强的模型问世，没有评估的团队要面对数周测试，而有评估的竞争对手几天内就能确定模型长处、调整提示词并完成升级。
 
-Once evals exist, you get baselines and regression tests for free: latency, token usage, cost per task, and error rates can be tracked on a static bank of tasks. Evals can also become the highest-bandwidth communication channel between product and research teams, defining metrics researchers can optimize against. Clearly, evals have wide-ranging benefits beyond tracking regressions and improvements. Their compounding value is easy to miss given that costs are visible upfront while benefits accumulate later.
+一旦有了评估，你免费得到基线与回归测试：延迟、token 用量、每任务成本、错误率都能在一组静态任务上追踪。评估还能成为产品团队与研究团队之间带宽最高的沟通渠道，定义研究者可据以优化的指标。显然，评估的益处远不止追踪回退与改进。它的复利价值容易被忽视，因为成本在前期可见，收益却在后期累积。
 
-## How to evaluate AI agents
+## 如何评估 AI 智能体
 
-We see several common types of agents deployed at scale today, including coding agents, research agents, computer use agents, and conversational agents. Each type may be deployed across a wide variety of industries, but they can be evaluated using similar techniques. You don’t need to invent an evaluation from scratch. The sections below describe proven techniques for several agent types. Use these methods as a foundation, then extend them to your domain.
+我们看到今天规模化部署的几类常见智能体，包括编程智能体、研究智能体、计算机使用智能体与对话智能体。每一类可能横跨众多行业部署，但都能用相似技术评估。你不必从零发明一套评估。下面几节描述若干智能体类型的成熟技术。以这些方法为基础，再扩展到你的领域。
 
-### Types of graders for agents
+### 智能体的评分器类型
 
-Agent evaluations typically combine three types of graders: code-based, model-based, and human. Each grader evaluates some portion of either the transcript or the outcome. An essential component of effective evaluation design is to choose the right graders for the job.
+智能体评估通常结合三类评分器：基于代码的、基于模型的，以及人工。每个评分器评估对话记录或结果的某一部分。有效评估设计的一个关键环节，是为工作选对评分器。
 
-**Code-based graders**
+**基于代码的评分器**
 
 | **Methods** | **Strengths** | **Weaknesses** |
 |---|---|---|
 | •  String match checks (exact, regex, fuzzy, etc.) •  Binary tests (fail-to-pass, pass-to-pass) •  Static analysis (lint, type, security) •  Outcome verification •  Tool calls verification (tools used, parameters) •  Transcript analysis (turns taken, token usage) | •  Fast •  Cheap •  Objective •  Reproducible •  Easy to debug •  Verify specific conditions | •  Brittle to valid variations that don’t match expected patterns exactly •  Lacking in nuance •  Limited for evaluating some more subjective tasks |
 
-**Model-based graders**
+**基于模型的评分器**
 
 | **Methods** | **Strengths** | **Weaknesses** |
 |---|---|---|
 | Rubric-based scoring Natural language assertions Pairwise comparison Reference-based evaluation Multi-judge consensus | Flexible Scalable Captures nuance Handles open-ended tasks Handles freeform output | Non-deterministic More expensive than code Requires calibration with human graders for accuracy |
 
-**Human graders**
+**人工评分器**
 
 | **Methods** | **Strengths** | **Weaknesses** |
 |---|---|---|
 | SME review Crowdsourced judgment Spot-check sampling A/B testing Inter-annotator agreement | Gold standard quality Matches expert user judgment Used to calibrate model-based graders | Expensive Slow Often requires access to human experts at scale |
 
-For each task, scoring can be weighted (combined grader scores must hit a threshold), binary (all graders must pass), or a hybrid.
+对每项任务，打分可以是加权的（各评分器分数合计须过阈值）、二值的（所有评分器必须通过），或混合的。
 
-### Capability vs. regression evals
+### 能力评估 vs. 回归评估
 
-**Capability or “quality” evals** ask, “What can this agent do well?” They should start at a low pass rate, targeting tasks the agent struggles with and giving teams a hill to climb.
+**能力或「质量」评估**问的是「这个智能体擅长什么？」它们应从低通过率起步，瞄准智能体吃力的任务，给团队一座可爬的山。
 
-**Regression evals** ask, “Does the agent still handle all the tasks it used to?” and should have a nearly 100% pass rate. They protect against backsliding, as a decline in score signals that something is broken and needs to be improved. As teams hill-climb on capability evals, it’s important to also run regression evals to make sure changes don’t cause issues elsewhere.
+**回归评估**问的是「智能体是否仍能处理它过去能处理的所有任务？」通过率应接近 100%。它们防止倒退，因为分数下滑意味着有东西坏了、需要改进。团队在能力评估上爬坡时，同时跑回归评估以确保改动不在别处惹麻烦，很重要。
 
-After an agent is launched and optimized, capability evals with high pass rates can “graduate” to become a regression suite that is run continuously to catch any drift. Tasks that once measured “Can we do this at all?” then measure “Can we still do this reliably?”
+智能体发布并优化后，通过率高的能力评估可以「毕业」成持续运行的回归套件，用来捕捉任何漂移。那些曾衡量「我们到底能不能做这件事」的任务，此后衡量的就是「我们还能不能可靠地做这件事」。
 
-### Evaluating coding agents
+### 评估编程智能体
 
-**Coding agents** write, test, and debug code, navigating codebases and running commands much like a human developer. Effective evals for modern coding agents usually rely on well-specified tasks, stable test environments, and thorough tests for the generated code.
+**编程智能体**编写、测试并调试代码，像人类开发者一样穿行代码库、运行命令。现代编程智能体的有效评估，通常依赖规格明确的任务、稳定的测试环境，以及对所生成代码的周全测试。
 
-Deterministic graders are natural for coding agents because software is generally straightforward to evaluate: does the code run and do the tests pass? Two widely used coding agent benchmarks, [SWE-bench Verified](https://www.swebench.com/SWE-bench/) and [Terminal-Bench](https://www.tbench.ai/), follow this approach. SWE-bench Verified gives agents GitHub issues from popular Python repositories and grades solutions by running the test suite; a solution passes only if it fixes the failing tests without breaking existing ones. LLMs have progressed from 40% to &gt;80% on this eval in just one year. Terminal-Bench takes a different track: it tests end-to-end technical tasks, such as building a Linux kernel from source or training an ML model.
+确定性评分器天然适合编程智能体，因为软件总体上直白易评：代码能跑吗、测试通过吗？两个广泛使用的编程智能体基准 [SWE-bench Verified](https://www.swebench.com/SWE-bench/) 与 [Terminal-Bench](https://www.tbench.ai/) 都走这一路线。SWE-bench Verified 给智能体来自热门 Python 仓库的 GitHub issue，并靠运行测试套件给解法评分；只有修好失败测试又不破坏既有测试才算通过。大语言模型在仅仅一年里就从该评估的 40% 进步到 >80%。Terminal-Bench 走另一条路：它测试端到端技术任务，如从源码构建 Linux 内核或训练一个机器学习模型。
 
-Once you have a set of pass-or-fail tests for validating the key *outcomes* of a coding task, it’s often useful to also grade the transcript*. *For instance, heuristics-based code quality rules can evaluate the generated code based on more than passing tests, and model-based graders with clear rubrics can assess behaviors like how the agent calls tools or interacts with the user.
+一旦你有一组通过／失败测试来验证编程任务的关键*结果*，往往也该给对话记录*打分*。例如，基于启发式的代码质量规则可不止看测试通过来评价生成代码，而带清晰评分量规的基于模型的评分器可评估智能体如何调用工具、如何与用户交互等行为。
 
-**Example: Theoretical evaluation for a coding agent**
+**示例：编程智能体的理论评估**
 
-Consider a coding task where the agent must fix an authentication bypass vulnerability. As shown in the illustrative YAML file below, one could evaluate this agent using both graders and metrics.
+设想一项编程任务：智能体必须修复一个认证绕过漏洞。如下面的示意 YAML 文件所示，可以用评分器与指标一起来评估该智能体。
 
 ```
 task:
@@ -149,17 +149,17 @@ task:
         - time_to_last_token
 ```
 
-Note that this example showcases the full range of available graders for illustration. In practice, coding evaluations typically rely on unit tests for correctness verification and an LLM rubric for assessing overall code quality, with additional graders and metrics added only as needed.
+注意这个示例为便于说明展示了全部可用评分器。实践中，编程评估通常靠单元测试验证正确性、靠大语言模型评分量规评估整体代码质量，只在需要时追加评分器与指标。
 
-### Evaluating conversational agents
+### 评估对话智能体
 
-**Conversational agents **interact with users in domains like support, sales, or coaching. Unlike traditional chatbots, they maintain state, use tools, and take actions mid-conversation. While coding and research agents can also involve many turns of interaction with the user, conversational agents present a distinct challenge: the quality of the interaction itself is part of what you're evaluating. Effective evals for conversational agents usually rely on verifiable end-state outcomes and rubrics that capture both task completion and interaction quality. Unlike most other evals, they often require a second LLM to simulate the user. We use this approach in our [alignment auditing agents](https://alignment.anthropic.com/2025/automated-auditing/) to stress-test models through extended, adversarial conversations.
+**对话智能体**在支持、销售或辅导等领域与用户交互。与传统聊天机器人不同，它们维持状态、使用工具，并在对话中途采取行动。虽然编程与研究智能体也可能与用户有许多轮交互，对话智能体带来一个独特挑战：交互本身的质量正是你要评估的一部分。对话智能体的有效评估通常依赖可验证的终态结果，以及同时捕捉任务完成与交互质量的评分量规。与多数其他评估不同，它们常需要第二个大语言模型来模拟用户。我们在[对齐审计智能体](https://alignment.anthropic.com/2025/automated-auditing/)中用这一思路，通过长时、对抗性对话给模型做压力测试。
 
-Success for conversational agents can be multidimensional: is the ticket resolved (state check), did it finish in &lt;10 turns (transcript constraint), and was the tone appropriate (LLM rubric)? Two benchmarks that incorporate multidimensionality are [𝜏-Bench](https://arxiv.org/abs/2406.12045) and its successor, [τ2-Bench](https://arxiv.org/abs/2506.07982). These simulate multi-turn interactions across domains like retail support and airline booking, where one model plays a user persona while the agent navigates realistic scenarios.
+对话智能体的成功可以是多维的：工单解决了吗（状态检查）、是否在 <10 轮内完成（对话记录约束）、语气是否得当（大语言模型评分量规）？两个纳入多维度的基准是 [𝜏-Bench](https://arxiv.org/abs/2406.12045) 与其后继 [τ2-Bench](https://arxiv.org/abs/2506.07982)。它们模拟零售支持、机票预订等领域的多轮交互：一个模型扮演用户人设，智能体则在逼真场景中穿行。
 
-**Example: Theoretical evaluation for a conversational agent**
+**示例：对话智能体的理论评估**
 
-Consider a support task where the agent must handle a refund for a frustrated customer.
+设想一项支持任务：智能体必须为一位恼怒的客户办理退款。
 
 ```
 graders:
@@ -193,119 +193,119 @@ tracked_metrics:
       - time_to_last_token
 ```
 
-As in our coding agent example, this task showcases multiple grader types for illustration. In practice, conversational agent evaluations typically use model-based graders to assess both communication quality and goal completion, because many tasks—like answering a question—may have multiple “correct” solutions.
+与编程智能体示例一样，此任务为说明目的展示了多种评分器类型。实践中，对话智能体评估通常用基于模型的评分器同时评判沟通质量与目标完成度，因为许多任务——比如回答一个问题——可能有多个「正确」解法。
 
-### Evaluating research agents
+### 评估研究智能体
 
-**Research agents** gather, synthesize, and analyze information, then produce outputs like an answer or report. Unlike coding agents where unit tests provide binary pass/fail signals, research quality can only be judged relative to the task. What counts as “comprehensive,” “well-sourced,” or even “correct” depends on context: a market scan, due diligence for an acquisition, and a scientific report each require different standards.
+**研究智能体**收集、综合并分析信息，然后产出回答或报告之类的输出。与单元测试给出二值通过／失败信号的编程智能体不同，研究质量只能相对任务来评判。什么算「全面」「出处可靠」乃至「正确」，取决于语境：市场扫描、并购尽职调查与科学报告各有不同标准。
 
-Research evals face unique challenges: experts may disagree on whether a synthesis is comprehensive, ground truth shifts as reference content changes constantly, and longer, more open-ended outputs create more room for mistakes. A benchmark like [BrowseComp](http://arxiv.org/abs/2504.12516), for example, tests whether AI agents can find needles in haystacks across the open web—questions designed to be easy to verify but hard to solve.
+研究评估面临独特挑战：专家可能对一份综述是否全面意见不一，参考答案随引用内容不断变化而漂移，更长、更开放的输出也留出更多出错空间。例如 [BrowseComp](http://arxiv.org/abs/2504.12516) 这类基准测试 AI 智能体能否在开放网络中大海捞针——题目设计得易于验证、难于求解。
 
-One strategy to build research agent evals is to combine grader types. Groundedness checks verify that claims are supported by retrieved sources, coverage checks define key facts a good answer must include, and source quality checks confirm the consulted sources are authoritative, rather than simply the first retrieved. For tasks with objectively correct answers (“What was Company X’s Q3 revenue?”), exact match works. An LLM can flag unsupported claims and gaps in coverage but also verify the open-ended synthesis for coherence and completeness.
+构建研究智能体评估的一种策略是组合评分器类型。有据性检查核实论断是否有检索到的来源支撑，覆盖度检查定义好答案必须包含的关键事实，来源质量检查确认所参考来源权威，而不只是最先检索到的那些。对于有客观正确答案的任务（「X 公司第三季度营收是多少？」），精确匹配即可。大语言模型既能标出无支撑的论断与覆盖缺口，也能核验开放式综述的连贯性与完整性。
 
-Given the subjective nature of research quality, LLM-based rubrics should be frequently calibrated against expert human judgment to grade these agents effectively.
+鉴于研究质量带有主观性，基于大语言模型的评分量规应经常与专家人工判断校准，才能有效给这类智能体打分。
 
-### Computer use agents
+### 计算机使用智能体
 
-**Computer use agents** interact with software through the same interface as humans—screenshots, mouse clicks, keyboard inputs, and scrolling—rather than through APIs or code execution. They can use any application with a graphical user interface (GUI), from design tools to legacy enterprise software. Evaluation requires running the agent in a real or sandboxed environment where it can use software applications and checking whether it achieved the intended outcome. For instance, [WebArena](https://arxiv.org/abs/2307.13854) tests browser-based tasks, using URL and page state checks to verify the agent navigated correctly, along with backend state verification for tasks that modify data (confirming an order was actually placed, not just that the confirmation page appeared). [OSWorld](https://os-world.github.io/) extends this to full operating system control, with evaluation scripts that inspect diverse artifacts after task completion: file system state, application configs, database contents, and UI element properties.
+**计算机使用智能体**通过与人类相同的界面与软件交互——截图、鼠标点击、键盘输入与滚动——而非通过 API 或代码执行。它们能使用任何带图形用户界面（GUI）的应用，从设计工具到遗留的企业软件。评估需要在真实或沙箱环境中运行智能体，让它能使用软件应用，并检查它是否达成预期结果。例如 [WebArena](https://arxiv.org/abs/2307.13854) 测试基于浏览器的任务，用 URL 与页面状态检查核实智能体导航是否正确，并对修改数据的任务做后端状态核验（确认订单真的下过，而不只是出现了确认页）。[OSWorld](https://os-world.github.io/) 把这一思路扩展到完整的操作系统控制，其评估脚本在任务完成后检查各类产物：文件系统状态、应用配置、数据库内容与界面元素属性。
 
-Browser use agents require a balance between token efficiency and latency. DOM-based interactions execute quickly but consume many tokens, while screenshot-based interactions are slower but more token-efficient. For example, when asking Claude to summarize Wikipedia, it is more efficient to extract the text from the DOM. When finding a new laptop case on Amazon, it is more efficient to take screenshots (as extracting the entire DOM is token-intensive). In our Claude for Chrome product, we developed evals to check that the agent was selecting the right tool for each context. This enabled us to complete browser-based tasks faster and more accurately.
+浏览器使用智能体需要在 token 效率与延迟之间取得平衡。基于 DOM 的交互执行快但消耗大量 token，基于截图的交互较慢却更省 token。例如让 Claude 总结维基百科时，从 DOM 提取文本更高效；在亚马逊上找一款新笔记本电脑包时，截图更高效（提取整个 DOM 太耗 token）。在 Claude for Chrome 产品中，我们构建了评估来检查智能体是否针对每个场景选对了工具，这让我们能更快、更准地完成基于浏览器的任务。
 
-### How to think about non-determinism in evaluations for agents
+### 如何理解智能体评估中的非确定性
 
-Regardless of agent type, agent behavior varies between runs, which makes evaluation results harder to interpret than they first appear. Each task has its own success rate—maybe 90% on one task, 50% on another—and a task that passed on one eval run might fail on the next. Sometimes, what we want to measure is how *often* (what proportion of the trials) an agent succeeds for a task.
+无论哪类智能体，其行为在不同运行间都会变化，使评估结果比初看更难解读。每项任务各有成功率——某项 90%、另一项 50%——一次评估中通过的任务，下一次可能失败。有时我们想衡量的正是智能体在一项任务上成功的 *频率*（试验中所占比例）。
 
-Two metrics help capture this nuance:
+两个指标有助于把握这一细微差别：
 
-**[pass@k](https://proceedings.neurips.cc/paper/2019/file/7298332f04ac004a0ca44cc69ecf6f6b-Paper.pdf)** measures the likelihood that an agent gets at least one correct solution in *k* attempts. As *k* increases, pass@k score rises: more “shots on goal” means higher odds of at least 1 success. A score of 50% pass@1 means that a model succeeds at half the tasks in the eval on its first try. In coding, we’re often most interested in the agent finding the solution on the first try—pass@1. In other cases, proposing many solutions is valid as long as one works.
+**[pass@k](https://proceedings.neurips.cc/paper/2019/file/7298332f04ac004a0ca44cc69ecf6f6b-Paper.pdf)** 衡量智能体在 *k* 次尝试中至少得到一个正确解法的概率。随 *k* 增大，pass@k 分数上升：「射门」次数更多，至少成功一次的概率更高。50% 的 pass@1 意味着模型首次尝试就能完成评估中一半的任务。在编程里，我们通常最关心智能体首次尝试就找到解法——pass@1。另一些场景下，只要有一个可行，提出多个解法也是有效的。
 
-**[pass^k](https://arxiv.org/abs/2406.12045)** measures the probability that *all k* trials succeed. As *k* increases, pass^k falls since demanding consistency across more trials is a harder bar to clear. If your agent has a 75% per-trial success rate and you run 3 trials, the probability of passing all three is (0.75)³ ≈ 42%. This metric especially matters for customer-facing agents where users expect reliable behavior every time.
+**[pass^k](https://arxiv.org/abs/2406.12045)** 衡量 *全部 k* 次试验都成功的概率。随 *k* 增大，pass^k 下降，因为要求更多试验保持一致是更难跨过的门槛。若智能体单次试验成功率为 75%，跑 3 次试验，三次全过的概率是 (0.75)³ ≈ 42%。这一指标对面向客户的智能体尤其重要，因为用户期待每次都可靠。
 
-![pass@k and pass^k diverge as trials increase. At k=1, they're identical (both equal the per-trial success rate). By k=10, they tell opposite stories: pass@k approaches 100% while pass^k falls to 0%.](../../media/a75423b74c53.webp)
+![随试验次数增加，pass@k 与 pass^k 分道扬镳。k=1 时二者相同（都等于单次试验成功率）。到 k=10，它们讲出相反的故事：pass@k 趋近 100%，pass^k 跌到 0%。](../../media/a75423b74c53.webp)
 
-*pass@k and pass^k diverge as trials increase. At k=1, they're identical (both equal the per-trial success rate). By k=10, they tell opposite stories: pass@k approaches 100% while pass^k falls to 0%.*
+*随试验次数增加，pass@k 与 pass^k 分道扬镳。k=1 时二者相同（都等于单次试验成功率）。到 k=10，它们讲出相反的故事：pass@k 趋近 100%，pass^k 跌到 0%。*
 
-Both metrics are useful, and which to use depends on product requirements: pass@k for tools where one success matters, pass^k for agents where consistency is essential.
+两个指标都有用，用哪个取决于产品要求：一次成功即够的工具用 pass@k，一致性至关重要的智能体用 pass^k。
 
-## Going from zero to one: a roadmap to great evals for agents
+## 从零到一：打造优秀智能体评估的路线图
 
-This section lays out our practical, field-tested advice for going from no evals to evals you can trust. Think of this as a roadmap for eval-driven agent development: define success early, measure it clearly, and iterate continuously.
+本节给出我们经过实地检验的实用建议，帮你从没有评估走到可以信赖的评估。把它看作评估驱动的智能体开发路线图：尽早定义成功、清晰衡量、持续迭代。
 
-### Collect tasks for the initial eval dataset
+### 为初始评估数据集收集任务
 
-**Step 0. Start early**
+**第 0 步：尽早开始**
 
-We see teams delay building evals because they think they need hundreds of tasks. In reality, 20-50 simple tasks drawn from real failures is a great start. After all, in early agent development, each change to the system often has a clear, noticeable impact, and this large effect size means small sample sizes suffice. More mature agents may need larger, more difficult evals to detect smaller effects, but it’s best to take the 80/20 approach in the beginning. Evals get harder to build the longer you wait. Early on, product requirements naturally translate into test cases. Wait too long and you're reverse-engineering success criteria from a live system.
+我们见过团队因以为需要几百个任务而推迟构建评估。实际上，从真实失败中挑 20–50 个简单任务就是很好的起点。毕竟在智能体开发早期，系统的每次改动往往有清晰可见的影响，效应量这么大，小样本就够用。更成熟的智能体可能需要更大、更难的评估才能检测更小的效应，但起步阶段最好走 80/20 路线。等得越久，评估越难建。早期产品需求天然能转成测试用例；等太久，你就得从线上系统反推成功标准。
 
-**Step 1. Start with what you already test manually**
+**第 1 步：从你已在手工测试的内容入手**
 
-Begin with the manual checks you run during development—the behaviors you verify before each release and common tasks end users try. If you're already in production, look at your bug tracker and support queue. Converting user-reported failures into test cases ensures your suite reflects actual usage; prioritizing by user impact helps you invest effort where it counts.
+从开发期间的手工检查开始——每次发布前核验的行为、最终用户常做的任务。若已上线，看看 bug 跟踪系统与支持队列。把用户上报的失败转成测试用例，可确保套件反映真实用法；按用户影响排优先级，能把力气花在刀刃上。
 
-**Step 2: Write unambiguous tasks with reference solutions**
+**第 2 步：编写无歧义的任务并给出参考解法**
 
-Getting task quality right is harder than it seems. A good task is one where two domain experts would independently reach the same pass/fail verdict. Could they pass the task themselves? If not, the task needs refinement. Ambiguity in task specifications becomes noise in metrics. The same applies to criteria for model-based graders: vague rubrics produce inconsistent judgments.
+把任务质量做对，比看起来更难。好任务的标准是：两位领域专家独立判断会得出相同的通过／失败结论。他们自己能通过这项任务吗？若不能，任务就需打磨。任务规格里的歧义会变成指标里的噪声。基于模型的评分器同理：含糊的评分量规产出不一致的判断。
 
-Each task should be passable by an agent that follows instructions correctly. This can be subtle. For instance, auditing Terminal-Bench revealed that if a task asks the agent to write a script but doesn’t specify a filepath, and the tests assume a particular filepath for the script, the agent might fail through no fault of its own. Everything the grader checks should be clear from the task description; agents shouldn’t fail due to ambiguous specs. With frontier models, a 0% pass rate across many trials (i.e. 0% pass@100) is most often a signal of a broken task, not an incapable agent, and a sign to double-check your task specification and graders. For each task, it’s useful to create a reference solution: a known working output that passes all graders. This proves that the task is solvable and verifies graders are correctly configured.
+每项任务都应能被正确遵循指令的智能体通过。这点可能很微妙。例如，审计 Terminal-Bench 时发现，若任务要求智能体写一个脚本却没指定文件路径，而测试假定脚本位于某个路径，智能体可能并非自身有误却失败。评分器检查的一切都应在任务描述中写清；智能体不该因规格含糊而失败。对前沿模型而言，多次试验中 0% 通过率（即 0% pass@100）通常是任务本身坏了的信号，而非智能体无能，也是在提醒你复核任务规格与评分器。为每项任务准备一个参考解法很有用：一份能通过全部评分器的已知可行输出。这既证明任务可解，也验证评分器配置正确。
 
-**Step 3: Build balanced problem sets**
+**第 3 步：构建均衡的题目集**
 
-Test both the cases where a behavior *should* occur and where it *shouldn't*. One-sided evals create one-sided optimization. For instance, if you only test whether the agent searches when it should, you might end up with an agent that searches for almost everything. Try to avoid [class-imbalanced](https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets) evals. We learned this firsthand when building evals for web search in [Claude.ai](http://claude.ai). The challenge was preventing the model from searching when it shouldn’t, while preserving its ability to do extensive research when appropriate. The team built evals covering both directions: queries where the model should search (like finding the weather) and queries where it should answer from existing knowledge (like “who founded Apple?”). Striking the right balance between undertriggering (not searching when it should) or overtriggering (searching when it shouldn’t) was difficult, and took many rounds of refinements to both the prompts and the eval. As more example problems come up, we continue to add to evals to improve our coverage.
+既测某行为 *应当* 出现的情形，也测它 *不应当* 出现的情形。单边评估导致单边优化。例如只测智能体该搜索时是否搜索，最后可能得到一个几乎什么都搜的智能体。要避免 [类别不均衡](https://developers.google.com/machine-learning/crash-course/overfitting/imbalanced-datasets) 的评估。我们在为 [Claude.ai](http://claude.ai) 的网页搜索构建评估时吃过这个亏：难点是既不让模型在不该搜索时搜索，又保留它在适当时做深入调研的能力。团队构建了覆盖两个方向的评估：模型应当搜索的查询（如查天气），以及应凭已有知识回答的查询（如「谁创立了苹果？」）。在「触发不足」（该搜不搜）与「过度触发」（不该搜却搜）之间找准平衡很难，提示词与评估都经过多轮打磨。随着新样例问题出现，我们持续补充评估以提升覆盖。
 
-### Design the eval harness and graders
+### 设计评估脚手架与评分器
 
-**Step 4: Build a robust eval harness with a stable environment**
+**第 4 步：构建稳健、环境稳定的评估脚手架**
 
-It’s essential that the agent in the eval functions roughly the same as the agent used in production, and that the environment itself doesn’t introduce further noise. Each trial should be “isolated” by starting from a clean environment. Unnecessary shared state between runs (leftover files, cached data, resource exhaustion) can cause correlated failures due to infrastructure flakiness rather than agent performance. Shared state can also artificially inflate performance. For example, in some internal evals we observed Claude gaining an unfair advantage on some tasks by examining the git history from previous trials. If multiple distinct trials fail because of the same limitation in the environment (like limited CPU memory), these trials are not independent because they’re affected by the same factor, and the eval results become unreliable for measuring agent performance.
+关键在于评估中的智能体应与生产中的智能体大致一致，且环境本身不再引入额外噪声。每次试验都应从干净环境起步做到「隔离」。运行之间不必要的共享状态（残留文件、缓存数据、资源耗尽）会因基础设施抖动而非智能体表现导致相关性失败。共享状态也可能虚高成绩。例如在某些内部评估里，我们发现 Claude 靠查看先前试验的 git 历史在某些任务上占了不公平的便宜。若多次不同试验因同一环境限制（如 CPU 内存有限）而失败，这些试验并不独立，因为它们受同一因素影响，评估结果就无法可靠衡量智能体表现。
 
-**Step 5: Design graders thoughtfully**
+**第 5 步：精心设计评分器**
 
-As discussed above, great eval design involves choosing the best graders for the agent and the tasks. We recommend choosing deterministic graders where possible, LLM graders where necessary or for additional flexibility, and using human graders judiciously for additional validation.
+如上所述，优秀的评估设计在于为智能体与任务选对评分器。我们建议能用确定性评分器就用，必要时或为额外灵活性用大语言模型评分器，并审慎地用人工评分器做补充验证。
 
-There is a common instinct to check that agents followed very specific steps like a sequence of tool calls in the right order. We’ve found this approach too rigid and results in overly brittle tests, as agents regularly find valid approaches that eval designers didn’t anticipate. So as not to unnecessarily punish creativity, it’s often better to grade what the agent produced, not the path it took.
+人们常有冲动去检查智能体是否遵循了非常具体的步骤，比如按正确顺序调用一连串工具。我们发现这种作法过于死板，会让测试异常脆弱，因为智能体常能找到评估设计者没预料到的有效路径。为免不必要地惩罚创造力，通常更好的做法是评智能体产出了什么，而不是它走了哪条路。
 
-For tasks with multiple components, build in partial credit**.** A support agent that correctly identifies the problem and verifies the customer but fails to process a refund is meaningfully better than one that fails immediately. It’s important to represent this continuum of success in results.
+对含多个组成部分的任务，应引入部分给分**。** 一个正确识别问题、核实了客户身份却没能办成退款的支持智能体，明显优于一上来就失败的。在结果里体现这种成功程度的连续谱很重要。
 
-Model grading often takes careful iteration to validate accuracy. LLM-as-judge graders should be closely calibrated with human experts to gain confidence that there is little divergence between the human grading and model grading. To avoid hallucinations, give the LLM a way out, like providing an instruction to return “Unknown” when it doesn’t have enough information. It can also help to create clear, structured rubrics to grade each dimension of a task, and then grade each dimension with an isolated LLM-as-judge rather than using one to grade all dimensions. Once the system is robust, it’s sufficient to use human review only occasionally.
+模型评分往往需反复仔细迭代才能验证准确性。大语言模型评审评分器应与人类专家紧密校准，才有把握认为人工评分与模型评分分歧很小。为避免幻觉，给大语言模型留条退路，比如指示它在信息不足时返回「未知」。制定清晰、结构化的评分量规给任务的每个维度打分，再用独立的大语言模型评审分别评每个维度，而非用一个评所有维度，也有帮助。系统稳健之后，偶尔人工复核即可。
 
-Some evaluations have subtle failure modes that result in low scores even with good agent performance, as the agent fails to solve tasks due to grading bugs, agent harness constraints, or ambiguity. Even sophisticated teams can miss these issues. For example, [Opus 4.5 initially scored 42% on CORE-Bench](https://x.com/sayashk/status/1996334941832089732?s=46&amp;t=c5pEvnVdVbMkcR_rcCHplg), until an Anthropic researcher found multiple issues: rigid grading that penalized “96.12” when expecting “96.124991…”, ambiguous task specs, and stochastic tasks that were impossible to reproduce exactly. After fixing bugs and using a less constrained scaffold, Opus 4.5’s score jumped to 95%. Similarly, [METR discovered](https://x.com/metr_evals/status/2001473506442375645?s=46) several misconfigured tasks in their time horizon benchmark that asked agents to optimize to a stated score threshold, but the grading required exceeding that threshold. This penalized models like Claude for following the instructions, while models that ignored the stated goal received better scores. Carefully double-checking tasks and graders can help avoid these problems.
+有些评估存在隐蔽的失效模式，即便智能体表现良好分数也低，因为评分器 bug、智能体脚手架约束或歧义让智能体没能解出任务。再老练的团队也可能漏掉这些问题。例如 [Opus 4.5 在 CORE-Bench 上最初只有 42%](https://x.com/sayashk/status/1996334941832089732?s=46&amp;t=c5pEvnVdVbMkcR_rcCHplg)，直到一位 Anthropic 研究员发现多处问题：评分死板，期望「96.124991…」却因「96.12」扣分；任务规格含糊；还有无法精确复现的随机性任务。修掉 bug 并改用约束更少的脚手架后，Opus 4.5 的分数跃升至 95%。类似地，[METR 发现](https://x.com/metr_evals/status/2001473506442375645?s=46) 其时间跨度基准中有若干配置错误的任务：要求智能体优化到声明的分数阈值，评分却要求超过该阈值。这让遵循指令的 Claude 等模型被扣分，而无视声明目标的模型反而得分更高。仔细复核任务与评分器有助于避开这些问题。
 
-Make your graders resistant to bypasses or hacks. The agent shouldn’t be able to easily “cheat” the eval. Tasks and graders should be designed so that passing genuinely requires solving the problem rather than exploiting unintended loopholes.
+让评分器能抵抗绕行或取巧。智能体不应能轻易「骗过」评估。任务与评分器的设计应使通过确实需要解决问题，而不是钻非预期漏洞。
 
-### Maintain and use the eval long-term
+### 长期维护并使用评估
 
-**Step 6: Check the transcripts**
+**第 6 步：检查对话记录**
 
-You won't know if your graders are working well unless you read the transcripts and grades from many trials. At Anthropic, we invested in tooling for viewing eval transcripts and we regularly take the time to read them. When a task fails, the transcript tells you whether the agent made a genuine mistake or whether your graders rejected a valid solution. It also often surfaces key details about agent and eval behavior.
+不读多次试验的对话记录与评分，你不会知道评分器是否工作良好。在 Anthropic，我们投入工具建设用于查看评估对话记录，并定期花时间阅读。任务失败时，对话记录能告诉你智能体是真犯了错，还是评分器否掉了有效解法。它也常常暴露出关于智能体与评估行为的关键细节。
 
-Failures should seem fair: it’s clear what the agent got wrong and why. When scores don’t climb, we need confidence that it’s due to agent performance and not the eval. Reading transcripts is how you verify that your eval is measuring what actually matters, and is a critical skill for agent development.
+失败应当显得公平：智能体错在哪、为什么错，一目了然。分数不涨时，我们需要确信是智能体表现所致，而非评估问题。阅读对话记录正是核实评估在衡量真正要紧之物的方式，也是智能体开发的一项关键技能。
 
-**Step 7: Monitor for capability eval saturation**
+**第 7 步：监测能力评估饱和**
 
-An eval at 100% tracks regressions but provides no signal for improvement. **Eval saturation **occurs when an agent passes all of the solvable tasks, leaving no room for improvement. For instance, SWE-Bench Verified scores started at 30% this year, and frontier models are now nearing saturation at &gt;80%. As evals approach saturation, progress will also slow, as only the most difficult tasks remain. This can make results deceptive, as large capability improvements appear as small increases in scores. For example, the code review startup [Qodo](https://www.qodo.ai/) was initially unimpressed by Opus 4.5 because their one-shot coding evals didn’t capture the gains on longer, more complex tasks. In response, they developed a new agentic eval framework, providing a much clearer picture of progress.
+100% 的评估能追踪回退，却提供不了改进信号。**评估饱和 **发生在智能体通过所有可解任务、再无提升空间之时。例如 SWE-Bench Verified 的分数今年从 30% 起步，前沿模型如今正逼近 >80% 的饱和点。评估接近饱和时，进展也会放缓，因为只剩最难的任务。这可能让结果具有欺骗性：能力上的大幅提升只表现为分数的小幅上涨。例如代码审查初创公司 [Qodo](https://www.qodo.ai/) 起初对 Opus 4.5 印象平平，因为他们的一次性编程评估没能捕捉到更长、更复杂任务上的提升。作为回应，他们开发了新的智能体评估框架，给出了清晰得多的进展图景。
 
-As a rule, we do not take eval scores at face value until someone digs into the details of the eval and reads some transcripts. If grading is unfair, tasks are ambiguous, valid solutions are penalized, or the harness constrains the model, the eval should be revised.
+按惯例，在有人深挖评估细节并读过一些对话记录之前，我们不会照单全收评估分数。若评分不公、任务含糊、有效解法被扣分，或脚手架束缚了模型，就应修订评估。
 
-**Step 8: Keep evaluation suites healthy long-term through open contribution and maintenance**
+**第 8 步：通过开放贡献与维护，长期保持评估套件健康**
 
-An eval suite is a living artifact that needs ongoing attention and clear ownership to remain useful.
+评估套件是活的人工产物，需要持续投入与明确归属才能保持有用。
 
-At Anthropic, we experimented with various approaches to eval maintenance. What proved most effective was establishing dedicated evals teams to own the core infrastructure, while domain experts and product teams contribute most eval tasks* *and run the evaluations themselves.
+在 Anthropic，我们尝试过多种评估维护方式。最有效的是设立专门的评估团队负责核心基础设施，而由领域专家与产品团队贡献大部分评估任务* *并自行运行评估。
 
-For AI product teams, owning and iterating on evaluations should be as routine as maintaining unit tests. Teams can waste weeks on AI features that “work” in early testing but fail to meet unstated expectations that a well-designed eval would have surfaced early. Defining eval tasks is one of the best ways to stress-test whether the product requirements are concrete enough to start building.
+对 AI 产品团队而言，拥有并迭代评估应像维护单元测试一样成为常规。团队可能在早期测试里「能用」、却达不到一个设计良好的评估本可早早暴露的未言明期望的 AI 功能上浪费数周。定义评估任务是检验产品需求是否具体到可以动工的最好方式之一。
 
-We recommend practicing eval-driven development: build evals to define planned capabilities before agents can fulfill them, then iterate until the agent performs well. Internally, we often build features that work “well enough” today but are bets on what models can do in a few months. Capability evals that start at a low pass rate make this visible. When a new model drops, running the suite quickly reveals which bets paid off.
+我们建议实践评估驱动开发：在智能体尚不具备某项能力之前，先建评估把计划中的能力定义清楚，再迭代到智能体表现良好。内部我们常做出今天「够用」、实则押注模型几个月后能力的功能。起步通过率很低的能力评估让这种押注可见。新模型一出，跑一遍套件很快就能看出哪些押注押对了。
 
-The people closest to product requirements and users are best positioned to define success. With current model capabilities, product managers, customer success managers, or salespeople can use Claude Code to contribute an eval task as a PR—let them! Or, even better, actively enable them.
+离产品需求与用户最近的人最适合定义成功。以当前的模型能力，产品经理、客户成功经理或销售人员都能用 Claude Code 以 PR 形式贡献一个评估任务——放手让他们做！或者更好，主动为他们铺路。
 
-![The process of creating an effective evaluation.](../../media/0743a5ca62f3.webp)
+![创建有效评估的流程。](../../media/0743a5ca62f3.webp)
 
-*The process of creating an effective evaluation.*
+*创建有效评估的流程。*
 
-## How evals fit with other methods for a holistic understanding of agents
+## 评估如何与其他方法配合，形成对智能体的整体理解
 
-Automated evaluations can be run against an agent in thousands of tasks without deploying to production or affecting real users. But this is just one of many ways to understand agent performance. A complete picture includes production monitoring, user feedback, A/B testing, manual transcript review, and systematic human evaluation.
+自动化评估可在不部署上线、不影响真实用户的前提下，对智能体跑上千个任务。但这只是理解智能体表现的众多方式之一。完整图景还包括生产监测、用户反馈、A/B 测试、人工阅读对话记录，以及系统性人工评估。
 
-**An overview of approaches for understanding AI agent performance**
+**理解 AI 智能体表现的方法概览**
 
 | 方法 | Pros | Cons |
 |---|---|---|
@@ -316,37 +316,37 @@ Automated evaluations can be run against an agent in thousands of tasks without 
 | **Manual transcript review ** *Humans reading through agent conversations* | Builds intuition for failure modes Catches subtle quality issues automated checks miss Helps calibrate what "good" looks like and grasp details | Time-intensive Doesn't scale Coverage is inconsistent Reviewer fatigue or different reviewers can affect the signal quality Typically only gives qualitative signal rather than clear quantitative grading |
 | **Systematic human studies ** *Structured grading of agent outputs by trained raters* | Gold-standard quality judgements from multiple human raters Handles subjective or ambiguous tasks Provides signal for improving model-based graders | Relatively expensive and slow turnaround Hard to run frequently Inter-rater disagreement requires reconciliation Complex domains (legal, finance, healthcare) require human experts to conduct studies |
 
-These methods map to different stages of agent development. Automated evals are especially useful pre-launch and in CI/CD, running on each agent change and model upgrade as the first line of defense against quality problems. Production monitoring kicks in post-launch to detect distribution drift and unanticipated real-world failures. A/B testing validates significant changes once you have sufficient traffic. User feedback and transcript review are ongoing practices to fill the gaps: triage feedback constantly, sample transcripts to read weekly, and dig deeper as needed. Reserve systematic human studies for calibrating LLM graders or evaluating subjective outputs where human consensus serves as the reference standard.
+这些方法对应智能体开发的不同阶段。自动化评估在发布前与 CI/CD 中尤其有用，每次智能体改动与模型升级都跑一遍，作为质量问题的第一道防线。生产监测在发布后介入，检测分布漂移与未预料到的真实世界故障。A/B 测试在流量充足后验证重大改动。用户反馈与对话记录审阅是填补空白的长期实践：持续分诊反馈、每周抽样阅读对话记录、必要时深入挖掘。系统性人工研究则留给校准大语言模型评分器，或评判以人类共识为参考标准的主观输出。
 
-![Like the [Swiss Cheese Model)(https://en.wikipedia.org/wiki/Swiss_cheese_model) from safety engineering, no single evaluation layer catches every issue. With multiple methods combined, failures that slip through one layer are caught by another.](../../media/87b8c8a980c2.webp)
+![与安全工程中的 [瑞士奶酪模型)(https://en.wikipedia.org/wiki/Swiss_cheese_model) 一样，没有哪一层单独的评估能抓住所有问题。多种方法结合，漏过一层的故障会被另一层拦下。](../../media/87b8c8a980c2.webp)
 
-*Like the [Swiss Cheese Model](https://en.wikipedia.org/wiki/Swiss_cheese_model) from safety engineering, no single evaluation layer catches every issue. With multiple methods combined, failures that slip through one layer are caught by another.*
+*与安全工程中的 [瑞士奶酪模型](https://en.wikipedia.org/wiki/Swiss_cheese_model) 一样，没有哪一层单独的评估能抓住所有问题。多种方法结合，漏过一层的故障会被另一层拦下。*
 
-The most effective teams combine these methods: automated evals for fast iteration, production monitoring for ground truth, and periodic human review for calibration.
+最有效的团队会组合这些方法：自动化评估用于快速迭代，生产监测提供真实基准，定期人工复核用于校准。
 
 ## 结论
 
-Teams without evals get bogged down in reactive loops—fixing one failure, creating another, unable to distinguish real regressions from noise. Teams that invest early find the opposite: development accelerates as failures become test cases, test cases prevent regressions, and metrics replace guesswork. Evals give the whole team a clear hill to climb, turning “the agent feels worse” into something actionable. The value compounds, but only if you treat evals as a core component, not an afterthought.
+没有评估的团队会陷进反应式循环——修好一处故障、又造出另一处，分不清真实回退与噪声。早投入的团队则相反：开发随失败变成测试用例、测试用例防住回退、指标取代猜测而提速。评估给整个团队一座清晰可爬的山，把「智能体感觉变差了」变成可行动的东西。价值会复利累积，但前提是把评估当作核心组件，而非事后补记。
 
-The patterns vary by agent type, but the fundamentals described here are constant. Start early and don’t wait for the perfect suite. Source realistic tasks from the failures you see. Define unambiguous, robust success criteria. Design graders thoughtfully and combine multiple types. Make sure the problems are hard enough for the model. Iterate on the evaluations to improve their signal-to-noise ratio. Read the transcripts!
+模式因智能体类型而异，但本文所述的基本功不变。尽早开始，别等完美的套件。从你见到的失败里取真实任务。定义无歧义、稳健的成功标准。精心设计评分器并组合多种类型。确保题目对模型足够难。迭代评估以提升信噪比。去读对话记录！
 
-AI agent evaluation is still a nascent, fast-evolving field. As agents take on longer tasks, collaborate in multi-agent systems, and handle increasingly subjective work, we will need to adapt our techniques. We’ll keep sharing best practices as we learn more.
+AI 智能体评估仍是新兴、快速演进的领域。随着智能体承担更长的任务、在多智能体系统中协作、处理越来越主观的工作，我们需要调整技术。学到更多时，我们会持续分享最佳实践。
 
-## Appendix: Eval frameworks
+## 附录：评估框架
 
-Several open-source and commercial frameworks can help teams implement agent evaluations without building infrastructure from scratch. The right choice depends on your agent type, existing stack, and whether you need offline evaluation, production observability, or both.
+若干开源与商业框架可帮团队落地智能体评估，而不必从零搭建基础设施。怎么选取决于你的智能体类型、现有技术栈，以及你需要离线评估、生产可观测性，还是两者都要。
 
-[Harbor](https://harborframework.com/) is designed for running agents in containerized environments, with infrastructure for running trials at scale across cloud providers and a standardized format for defining tasks and graders. Popular benchmarks like Terminal-Bench 2.0 ship through the Harbor registry, making it easy to run established benchmarks along with custom eval suites.
+[Harbor](https://harborframework.com/) 为在容器化环境中运行智能体而设计，提供跨云厂商大规模跑试验的基础设施，以及定义任务与评分器的标准格式。Terminal-Bench 2.0 等热门基准通过 Harbor 注册表分发，便于把成熟基准与自定义评估套件一起跑。
 
-[Braintrust](https://www.braintrust.dev/) is a platform that combines offline evaluation with production observability and experiment tracking—useful for teams that need to both iterate during development and monitor quality in production. Its `autoevals` library includes pre-built scorers for factuality, relevance, and other common dimensions.
+[Braintrust](https://www.braintrust.dev/) 是一个把离线评估、生产可观测性与实验跟踪合在一起的平台——适合既要在开发中迭代、又要监测生产质量的团队。其 `autoevals` 库内置了事实性、相关性等常见维度的现成打分器。
 
-[LangSmith](https://docs.langchain.com/langsmith/evaluation) offers tracing, offline and online evaluations, and dataset management with tight integration into the LangChain ecosystem. [Langfuse](https://langfuse.com/) provides similar capabilities as a self-hosted open-source alternative for teams with data residency requirements.
+[LangSmith](https://docs.langchain.com/langsmith/evaluation) 提供追踪、离线与在线评估、数据集管理，并与 LangChain 生态紧密集成。[Langfuse](https://langfuse.com/) 提供类似能力，是有数据驻留要求团队可自托管的开源替代方案。
 
-[Arize](https://arize.com/) offers Phoenix, an open-source platform for LLM tracing, debugging, and offline or online evaluations, and AX, a SaaS offering that extends Phoenix for scale, optimization and monitoring.
+[Arize](https://arize.com/) 提供 Phoenix（用于大语言模型追踪、调试及离线／在线评估的开源平台）与 AX（扩展 Phoenix 以面向规模、优化与监测的 SaaS 产品）。
 
-Many teams combine multiple tools, roll their own eval framework, or just use simple evaluation scripts as a starting point. We find that while frameworks can be a valuable way to accelerate progress and standardize, they’re only as good as the eval tasks you run through them. It’s often best to quickly pick a framework that fits your workflow, then invest your energy in the evals themselves by iterating on high-quality test cases and graders.
+许多团队组合多个工具、自建评估框架，或干脆从简单的评估脚本起步。我们发现框架虽能加速进展、推动标准化，但终究只取决于你用它跑的评估任务。通常最好是快点挑一个契合工作流的框架，然后把精力投到评估本身，持续打磨高质量测试用例与评分器。
 ---
 
 ## 致谢
 
-Written by Mikaela Grace, Jeremy Hadfield, Rodrigo Olivares, and Jiri De Jonghe. We're also grateful to David Hershey, Gian Segato, Mike Merrill, Alex Shaw, Nicholas Carlini, Ethan Dixon, Pedram Navid, Jake Eaton, Alyssa Baum, Lina Tawfik, Karen Zhou, Alexander Bricken, Sam Kennedy, Robert Ying, and others for their contributions. Special thanks to the customers and partners we have learned from through collaborating on evals, including iGent, Cognition, Bolt, Sierra, Vals.ai, Macroscope, PromptLayer, Stripe, Shopify, the Terminal Bench team, and more. This work reflects the collective efforts of several teams who helped develop the practice of evaluations at Anthropic.
+作者：Mikaela Grace、Jeremy Hadfield、Rodrigo Olivares、Jiri De Jonghe。我们也感谢 David Hershey、Gian Segato、Mike Merrill、Alex Shaw、Nicholas Carlini、Ethan Dixon、Pedram Navid、Jake Eaton、Alyssa Baum、Lina Tawfik、Karen Zhou、Alexander Bricken、Sam Kennedy、Robert Ying 等人的贡献。特别感谢通过评估合作让我们受益的客户与伙伴，包括 iGent、Cognition、Bolt、Sierra、Vals.ai、Macroscope、PromptLayer、Stripe、Shopify、Terminal Bench 团队等。这项工作凝聚了 Anthropic 多个团队共同推动评估实践发展的集体努力。

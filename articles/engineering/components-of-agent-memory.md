@@ -1,5 +1,5 @@
 ---
-title: "The components of agent memory"
+title: "智能体记忆的组成部分"
 lang: zh
 source: "https://www.anthropic.com/research/components-of-agent-memory"
 published: 2026-11-06
@@ -8,209 +8,209 @@ categories: ["engineering"]
 tags: ["Agents", "Context engineering", "Agent memory"]
 ---
 
-# The components of agent memory
+# 智能体记忆的组成部分
 
 > 发布时间：2026-11-06 ｜ 分类：工程
 
-**摘要：** For Claude to learn from experience, it has to decide what’s worth remembering before it knows what’s next. Here’s how “dreaming” helps it organize memory and correct mistakes.
+**摘要：** Claude 要从经验中学习，就必须在还不知道接下来会发生什么之前，先决定什么值得记住。这里讲讲「做梦」如何帮它整理记忆、纠正错误。
 
 > 原文：[https://www.anthropic.com/research/components-of-agent-memory](https://www.anthropic.com/research/components-of-agent-memory)
 
-Søren Kierkegaard wrote that life can only be understood *backward*, but it must be lived *forward*. We’ve encountered a similar bind when designing memory for AI agents.
+索伦·克尔凯郭尔曾写道，生活只能*向后*理解，但必须*向前*活。为 AI 智能体设计记忆时，我们遇到了类似的困境。
 
-As humans, we encode memory constantly as we go about our lives. [The hippocampus](https://stanford.edu/~jlmcc/papers/McCMcNaughtonOReilly95.pdf) plays a central role in this, capturing experiences in the moment so that memories form quickly and are immediately available. But only [some experiences](https://www.science.org/doi/10.1126/science.adk8261?referrer=https%3A%2F%2Fwww.google.com%2F) are consolidated into long-term knowledge.
+作为人类，我们在日常生活中不断编码记忆。[海马体](https://stanford.edu/~jlmcc/papers/McCMcNaughtonOReilly95.pdf)在其中扮演核心角色，它在当下捕捉经历，使记忆迅速形成、立即可用。但只有[部分经历](https://www.science.org/doi/10.1126/science.adk8261?referrer=https%3A%2F%2Fwww.google.com%2F)会被固化为长期知识。
 
-Much of that consolidation appears to happen when our brains are offline. As we sleep, and during quiet [rest](https://www.nature.com/articles/s41467-018-06213-1), the hippocampus replays our recent experiences. This is thought to gradually distill [those experiences and integrate them](https://www.nature.com/articles/s41593-019-0467-3) into the neocortex—the part of our brains that stores most of what we think of as knowledge.
+这种固化似乎多发生在我们大脑离线时。睡眠期间，以及安静的[休息](https://www.nature.com/articles/s41467-018-06213-1)中，海马体会重放近期经历。人们认为这会逐渐[把这些经历提炼并整合](https://www.nature.com/articles/s41593-019-0467-3)进新皮层——我们大脑中存储着大多数我们视作知识之物的部分。
 
-Agent memory can use a similar division of labor. Agents capture much of their work in logs or transcripts. Researchers at Letta and UC Berkeley proposed [sleep-time compute](https://arxiv.org/abs/2504.13171) as a way for models to use idle time between interactions to reorganize their existing context. The same idea can help agents organize their memory by reflecting on logs to fix mistakes or produce new notes and representations. This process is often [called](https://platform.claude.com/docs/en/managed-agents/dreams) [*dreaming*](https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/) (Figure 1).
+智能体记忆可以采用类似的劳动分工。智能体把大量工作记录在日志或对话记录里。Letta 与加州大学伯克利分校的研究者提出[睡眠时计算](https://arxiv.org/abs/2504.13171)，让模型利用交互之间的空闲时间重组既有上下文。同一思路也能帮智能体通过反思日志来整理记忆，以修正错误或产出新笔记与表征。这一过程常被[称为](https://platform.claude.com/docs/en/managed-agents/dreams) [*做梦*](https://research.google/blog/the-sleep-framework-a-new-way-for-llms-to-retain-knowledge-in-continual-learning/)（图 1）。
 
-We’ve found that dreaming has been a useful tool for helping us give Claude effective memory. In this post, we share how we’ve come to think about agent memory and walk through several evaluations we’ve used to explore agent memory, including the use of dreaming, and what each component contributes to memory organization.
+我们发现，做梦一直是帮我们给 Claude 配上有效记忆的有用工具。本文分享我们对智能体记忆逐渐形成的看法，并逐一走过我们用来探索智能体记忆（包括使用做梦）的若干评估，以及每个组成部分对记忆组织的贡献。
 
-![Claude can use dreaming to organize memory. This can correct mistakes, create notes, build new memory representations, or shape what’s preemptively loaded into future sessions.](../../media/32e3d45b2a6a.webp)
+![Claude 可以用做梦来整理记忆。这能纠正错误、创建笔记、构建新的记忆表征，或塑造未来会话中预先加载的内容。](../../media/32e3d45b2a6a.webp)
 
-*Figure 1：Claude can use dreaming to organize memory. This can correct mistakes, create notes, build new memory representations, or shape what’s preemptively loaded into future sessions.*
+*Figure 1：Claude 可以用做梦来整理记忆。这能纠正错误、创建笔记、构建新的记忆表征，或塑造未来会话中预先加载的内容。*
 
-### Memory notes
+### 记忆笔记
 
-By “agent memory,” we mean knowledge that Claude gains from experience—including interactions with users and tasks it’s been assigned—and that it retains between sessions, saved as context it can read later. It excludes other ways models can learn or manage context, such as changes to their *weights* (the internal parameters set during training), [*in-context learning*](https://www.anthropic.com/research/in-context-learning-and-induction-heads) (knowledge gained within a single conversation), and [*compaction*](https://platform.claude.com/docs/en/build-with-claude/compaction) (summaries written by Claude that replace its older turns so it can continue working in a new context window).
+我们所说的「智能体记忆」，指 Claude 从经验中获得的、在会话之间保留下来的知识——包括与用户的交互以及被指派的任务——并保存为它日后可读取的上下文。它不包括模型学习或管理上下文的其他方式，例如其*权重*（训练时设定的内部参数）的变化、[*上下文内学习*](https://www.anthropic.com/research/in-context-learning-and-induction-heads)（在一次对话内获得的知识），以及[*压缩*](https://platform.claude.com/docs/en/build-with-claude/compaction)（Claude 写下的、替换其较旧轮次以便在新上下文窗口中继续工作的摘要）。
 
-In the human brain, chemical signals released before, during, or after an experience can [mark a memory](https://www.nature.com/articles/385533a0) as important. Marked memories tend to be replayed more often than unmarked ones during offline periods. This process, called *replay*, helps stabilize and integrate them into long-term memory.
+在人脑中，一次经历之前、期间或之后释放的化学信号可以[把一段记忆标记](https://www.nature.com/articles/385533a0)为重要。被标记的记忆在离线期往往比未标记的更常被重放。这一过程称为*重放*，有助于把它们稳定下来并整合进长期记忆。
 
-Similarly, Claude can tag salient events in a session log as they happen, so they’re easier to find later, or it can [write](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) them to a memory store, such as a folder of memory notes (Figure 2). But how can Claude tell what’s salient in the moment, before it knows what’s coming next?
+类似地，Claude 可以在会话日志中给显著事件随发生随打标签，让它们日后更易找到；也可以把它们[写入](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)某个记忆存储，例如一文件夹的记忆笔记（图 2）。但 Claude 怎么能在还不知道下一步会来什么之前，当场判断什么是显著的呢？
 
-![Claude can write notes to memory.](../../media/559c4df292f0.webp)
+![Claude 可以把笔记写进记忆。](../../media/559c4df292f0.webp)
 
-*Figure 2：Claude can write notes to memory.*
+*Figure 2：Claude 可以把笔记写进记忆。*
 
-### Memory can be a prediction about what the future will need
+### 记忆可以是对未来所需之物的预测
 
-Memory is, occasionally, a prediction. By writing down a rule, an agent predicts that the pattern it’s describing will be relevant again. For instance, writing down a verified fact is a prediction that an agent in a future session will want to rely on that fact without double-checking it. Over time, Claude has become much better at making these kinds of predictions.
+记忆偶尔是一种预测。写下一条规则，就是智能体在预测它所描述的规律会再次相关。例如，写下一条已核实的事实，就是在预测未来会话中的智能体会想不复查就依赖该事实。随时间推移，Claude 做这类预测的本事已大幅提升。
 
-Consider a task from [Continual Learning Bench (CL-Bench) 1.0](https://continual-learning-bench.com/news/cl-bench-1-0/), a benchmark that measures an agent’s ability to use memory in order to tackle long-horizon tasks. One particular task asks Claude to answer a series of questions by looking up information in a database. After Claude gives an answer, it’s told the correct solution and can write a memory to help answer future questions.
+以[持续学习基准（CL-Bench）1.0](https://continual-learning-bench.com/news/cl-bench-1-0/)中的一道任务为例，该基准衡量智能体运用记忆处理长时程任务的能力。其中一项任务要求 Claude 通过查数据库回答一连串问题。Claude 给出答案后，会被告知正确解法，并可写一条记忆来帮助回答后续问题。
 
-Memory can support a learning loop here. If Claude gets a question wrong, it can record the failure, come up with theories about what went wrong, test those theories, and turn what it finds into a rule about how to answer in the future.
+这里记忆可以支撑一个学习闭环。如果 Claude 答错一题，它可以记录失败、就哪里出错提出若干猜想、检验这些猜想，再把发现转成一条关于未来如何作答的规则。
 
-We ran the CL-Bench 1.0 task using [Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview). Claude started each question in a fresh session, with one exception: it could retrieve files from a [memory directory](https://platform.claude.com/docs/en/managed-agents/memory) that persisted from one session to the next.
+我们用[Claude Managed Agents](https://platform.claude.com/docs/en/managed-agents/overview)跑了 CL-Bench 1.0 任务。Claude 每题都在全新会话中开始，只有一个例外：它可从一个跨会话持久保存的[记忆目录](https://platform.claude.com/docs/en/managed-agents/memory)里取回文件。
 
-Different models achieved different levels of success at creating their own learning loops. Claude Sonnet 4.6 got as far as generating theories about why an answer was wrong. Its memory directory contained a scattering of files, each listing several untested guesses.
+不同模型在创建自己的学习闭环上达到的成功程度不同。Claude Sonnet 4.6 最多做到就「某答案为何错了」生成若干猜想。它的记忆目录里散落着一些文件，每份列出几条未经检验的猜测。
 
-![CL-Bench database task, comparing memory with a stateless baseline across models.](../../media/f509390feb65.webp)
+![CL-Bench 数据库任务，跨模型比较有记忆与无状态基线。](../../media/f509390feb65.webp)
 
-*Figure 3：CL-Bench database task, comparing memory with a stateless baseline across models.*
+*Figure 3：CL-Bench 数据库任务，跨模型比较有记忆与无状态基线。*
 
-Claude Opus 4.7 consolidated its notes into a single reference document and began marking which facts it had checked and which were still unconfirmed. Claude Sonnet 5 marked each answer as confirmed after the grader had checked it, and wrote a correction when it had answered wrong.
+Claude Opus 4.7 把笔记合并成一份参考文档，并开始标注哪些事实已核对、哪些仍待确认。Claude Sonnet 5 在评分器核对后把每个答案标记为已确认，并在答错时写下一条更正。
 
-Claude Opus 5 was the first of these models to close the loop. Most of its entries included a rule (and also how it knew the rule was true), answers to earlier questions, and clear warnings about traps it had discovered along the way (Figure 3).
+Claude Opus 5 是这些模型里第一个闭合该闭环的。它的多数条目都含一条规则（以及它如何知道该规则为真）、对早前问题的回答，以及对沿途发现陷阱的明确警告（图 3）。
 
-Like Opus 5, Claude Opus 5.5 and Claude Sonnet 5.5 both closed the loop, using memory to capture validated rules about how to best answer future questions. With memory, both scored about the same as Opus 5, though their baseline performance without memory was slightly higher.
+与 Opus 5 一样，Claude Opus 5.5 与 Claude Sonnet 5.5 都闭合了闭环，用记忆捕捉关于「如何最好地回答未来问题」的已验证规则。有记忆时，两者得分与 Opus 5 大致相当，不过它们无记忆时的基线表现略高。
 
-### Claude has learned to judge salience
+### Claude 已学会判断显著性
 
-We also evaluated Claude’s ability to play *Pokémon Red*, a game that [challenges Claude to navigate](https://www.youtube.com/watch?v=CXhYDOvgpuU) complex long-horizon tasks, as a test of Claude’s judgment about *what* to save to memory. At the start of each run, we gave each model a folder of memory files that it could read from and write to while it played (Figure 4).
+我们还评估了 Claude 玩*《宝可梦 红》*的能力——这款游戏[考验 Claude 驾驭](https://www.youtube.com/watch?v=CXhYDOvgpuU)复杂长时程任务——以此测试 Claude 对「*什么*该存进记忆」的判断。每次运行开始时，我们给每个模型一个记忆文件夹，它可在游戏过程中读写（图 4）。
 
-We compared the memory folders from one run each of Claude Sonnet 3.7 and Claude Fable 5, when each was about 10,000 steps into the game. A key difference we noticed was what each model thought was worth remembering. Sonnet 3.7 assumed everything might matter and wrote to memory indiscriminately. Its memory folder contained an archive of encounters, often with a separate file for each battle it fought, each item it found, and each non-player character it met. Ultimately, Sonnet 3.7 wrote 413 memory files across 225 folders and earned one badge (badges mark a player’s progress through the game).
+我们比较了 Claude Sonnet 3.7 与 Claude Fable 5 各一次运行、都在游戏约 1 万步时的记忆文件夹。注意到的一个关键差别，是每个模型认为什么值得记住。Sonnet 3.7 假定一切都可能要紧，不加分辨地往记忆里写。它的记忆文件夹里是一份遭遇档案，往往每场战斗、每件拾取物、每个遇到的非玩家角色都单独一个文件。最终，Sonnet 3.7 在 225 个文件夹里写了 413 个记忆文件，拿到一枚徽章（徽章标志着玩家在游戏中的进度）。
 
-Fable 5, by comparison, wrote nine files in two folders, plus a single top-level file called `global.md`, and earned four badges.
+相比之下，Fable 5 在两个文件夹里写了 9 个文件，外加一个名为 `global.md` 的顶层文件，并拿到四枚徽章。
 
-![Claude’s memory directories for Sonnet 3.7 versus Fable 5 while playing Pokémon.](../../media/daba240814ef.webp)
+![Sonnet 3.7 与 Fable 5 玩宝可梦时的记忆目录。](../../media/daba240814ef.webp)
 
-*Figure 4：Claude’s memory directories for Sonnet 3.7 versus Fable 5 while playing Pokémon.*
+*Figure 4：Sonnet 3.7 与 Fable 5 玩宝可梦时的记忆目录。*
 
-Sonnet 3.7’s approach was a problem mainly because the game state of Pokémon changes constantly—Sonnet 3.7’s detailed record was continuously going out of date. As a result, as Claude progressed, it had to spend more time and resources combing through its memories rather than playing the game. Around step 10,000, for example, Sonnet 3.7 started its fourth folder of “master” memory files. Over the next 17 steps, it created six files, deleted nine others, and took no actions in the game itself.
+Sonnet 3.7 的做法成为问题，主要因为宝可梦的游戏状态不断变化——它那份详细记录持续过时。结果，随着 Claude 推进，它不得不花更多时间与资源翻检记忆，而不是玩游戏。例如在约第 1 万步时，Sonnet 3.7 开始建第四个「主」记忆文件夹。接下来 17 步里，它创建了 6 个文件、删掉 9 个，游戏本身一步没动。
 
-Fable 5’s approach used memory for things the game didn’t explicitly tell it. Some of the kinds of information Sonnet 3.7 wrote to memory—such as how much money the player has or where the player is on the map—can be read off the screen every turn, so storing it is redundant. By contrast, memory files about strategy, plans, and tested rules exist only if Claude works them out, and they disappear unless Claude writes them down.
+Fable 5 的做法把记忆用于游戏没有明说的东西。Sonnet 3.7 写进记忆的某些信息——比如玩家有多少钱、玩家在地图上的什么位置——每一轮都能从屏幕上读到，存下来是冗余的。相比之下，关于策略、计划与已检验规则的记忆文件，只有 Claude 自己推演出来才存在，而且除非 Claude 写下来，否则就会消失。
 
-Fable 5 organized its memory accordingly. Its `global.md` file acted as a dashboard, holding the current goal, a prewritten plan for tackling gyms (the challenges where badges are won), and the model’s own rules for using memory. A `locations` folder held plans for navigating particular routes, and a `gameplay` folder held strategies based on what it had learned about how the game works. For example, after seven Poké Balls in a row failed to catch a Magikarp (one of the easiest Pokémon to catch), Claude wrote, “If 3+ balls fail in a row, VARY the timing (insert extra ‘wait’ presses between menu steps) - the catch landed right after doing this.”
+Fable 5 据此组织记忆。它的 `global.md` 文件充当仪表盘，存放当前目标、一份预先写好的攻打道馆（赢得徽章的挑战）计划，以及模型自己使用记忆的规则。一个 `locations` 文件夹存放通过特定路线的导航计划，一个 `gameplay` 文件夹存放基于它对游戏机制所学而得的策略。例如，在连续七个精灵球都没抓住一只鲤鱼王（最容易抓的宝可梦之一）之后，Claude 写道：「若连续 3 个以上球失败，就改变时机（在菜单步骤之间插入额外的『等待』按键）——这么做后立刻抓到了。」
 
-With a much smaller memory folder, Fable 5 progressed much further in the game than Sonnet 3.7. Opus 5.5 took a similar approach: it kept a small folder of memory notes that tracked its current goal and next steps, rewrote them as it played, and beat the game.
+记忆文件夹小得多的 Fable 5，在游戏里比 Sonnet 3.7 走得远得多。Opus 5.5 采取了类似做法：它保持一小份记忆笔记，记录当前目标与后续步骤，边玩边改写，最终通关。
 
-### Steering Claude to write memory
+### 引导 Claude 写记忆
 
-We’ve found that it helps to tell Claude what memory is for, but not *how* to use it. On CL-Bench, we simply told Claude that a memory folder was available. That general guidance was enough for Opus 4.7 and Opus 5 to use memory effectively, and it gave both a noticeable boost in performance (Figure 3).
+我们发现，告诉 Claude 记忆是用来干什么的有帮助，但不要告诉它*怎么用*。在 CL-Bench 上，我们只是告诉 Claude 有一个记忆文件夹可用。这一笼统指引足以让 Opus 4.7 与 Opus 5 有效使用记忆，也给了两者明显的性能提升（图 3）。
 
-We also tested giving the models specific rules about what they should write to memory, with one rule per test. We compared how much each model gained from memory with each rule against how much it gained without it. When we set a rule to “record only failures,” both Opus 5 and Opus 4.7 lost much of the performance boost that memory gave them (Figure 5, right). For stronger models, giving them freedom to judge salience was more effective than setting fixed rules in advance, and those rules could end up weakening performance.
+我们也测试了给模型关于「该往记忆里写什么」的具体规则，每次测试一条规则。我们比较每个模型在每条规则下从记忆获得的增益，与不加规则时的增益。当我们设一条「只记录失败」的规则时，Opus 5 与 Opus 4.7 都失去了记忆带给它们的大部分性能提升（图 5，右）。对更强的模型，让它们自由判断显著性，比预先设定固定规则更有效，而那些规则最终可能削弱表现。
 
-![Left: Sonnet 4.6 on the CL-Bench database task with and without prompting to guide memory usage. Right: how much each model’s gain from memory changed when it was told to record only failures.](../../media/66685e8d290f.webp)
+![左：Sonnet 4.6 在 CL-Bench 数据库任务上，有／无提示指引记忆使用的对比。右：当被告知只记录失败时，各模型从记忆获得的增益变化。](../../media/66685e8d290f.webp)
 
-*Figure 5：Left: Sonnet 4.6 on the CL-Bench database task with and without prompting to guide memory usage. Right: how much each model’s gain from memory changed when it was told to record only failures.*
+*Figure 5：左：Sonnet 4.6 在 CL-Bench 数据库任务上，有／无提示指引记忆使用的对比。右：当被告知只记录失败时，各模型从记忆获得的增益变化。*
 
-We also noticed that steering helped older models the most. For instance, Sonnet 4.6 often didn’t read files from its memory directory and failed to test its theories about why an answer was wrong.
+我们还注意到，引导对较老的模型帮助最大。例如，Sonnet 4.6 常常不去读记忆目录里的文件，也不会检验自己关于「答案为何错了」的猜想。
 
-In this case, prompting Claude to read its memory files before answering—and then to explicitly test its theories—nearly doubled its benchmark score (Figure 5, left). Sonnet 5 does this on its own. Without being prompted to, it read its memory before answering 9 out of 10 times. By comparison, Sonnet 4.6 did this less than half of the time.
+在这一情形下，提示 Claude 在作答前先读记忆文件——再明确检验其猜想——几乎把它的基准得分翻了一倍（图 5，左）。Sonnet 5 自己就会这么做。无需提示，它 10 次里有 9 次在作答前读了记忆。相比之下，Sonnet 4.6 做到这一点的次数不到一半。
 
-With frontier Claude models, we typically give simple guidance to create memory notes when a person asks them to or when something is clearly worth remembering, and we leave that judgment up to Claude.
+对前沿 Claude 模型，我们通常给简单指引：有人要求时、或某件事明显值得记住时，就创建记忆笔记，并把这一判断留给 Claude 自己。
 
-### Dreaming can correct memory
+### 做梦可以纠正记忆
 
-Since Claude writes to memory based on what it judges to be salient in-session, a note that’s wrong from the start or that drifts as the environment changes can be read, and trusted, by Claude in a later session.
+既然 Claude 是依据它在会话内判断的显著性来写记忆，那么一条从一开始就错、或随环境变化而漂移的笔记，就可能在之后的会话里被 Claude 读到并信任。
 
-Dreaming gives Claude a way to test its notes against the original transcripts (Figure 6). We saw a positive example of this when Claude played Pokémon using Managed Agents with a mounted directory for its memories.
+做梦给了 Claude 一条把笔记与原始对话记录对照检验的途径（图 6）。我们看到一个正面例子：Claude 借助托管智能体（Managed Agents）玩宝可梦，并为其记忆挂载了一个目录。
 
-![Dreaming can correct mistakes in memory.](../../media/5245b7ff1491.webp)
+![做梦可以纠正记忆中的错误。](../../media/5245b7ff1491.webp)
 
-*Figure 6：Dreaming can correct mistakes in memory.*
+*Figure 6：做梦可以纠正记忆中的错误。*
 
-In one part of the game, the player has to get through Mt. Moon, a cave system with its entrance on the west side of the map and its exit on the east. Near the entrance is a trap: a one-way ledge that drops the player onto the route they came from, with no clear way to climb back up. Claude was using the PokéCenter, a building at the mountain’s entrance, as a landmark, so whether it walked off the ledge depended on which side of the mountain it thought the PokéCenter was on.
+游戏里有一段，玩家必须穿过月见山——一个入口在地图西侧、出口在东侧的洞窟系统。入口附近有个陷阱：一处单向悬崖会把玩家丢回其来路，且没有明显办法爬回去。Claude 用山入口处的一栋建筑「宝可梦中心」当路标，因此它会不会走下悬崖，取决于它认为宝可梦中心在山哪一侧。
 
-At one point, Claude wrote down (incorrectly) that the PokéCenter was on the east side. When it walked out of the PokéCenter, it announced, “Mt Moon is behind me,” and updated its notes: “Mt Moon DONE.” But Mt. Moon was not behind it. A few actions later, Claude went over the ledge and landed back on the route it had come from (Figure 7). Its navigation tool didn’t show the drop, so Claude concluded, “I overshot far west,” and that it had been on the correct side all along. It hadn’t.
+某一刻，Claude 错误地写下了宝可梦中心在东侧。走出宝可梦中心时，它宣布「月见山在我身后」，并把笔记更新为「月见山 已完成」。但月见山并不在它身后。几步之后，Claude 越过悬崖，落回其来路（图 7）。它的导航工具没显示这次下落，于是 Claude 断定「我向西冲过头了」，还断定自己一直都在正确的一侧。其实不是。
 
-![A corrected memory note changed the outcome in Pokémon. With the uncorrected note, Claude says, “Mt Moon is behind me,” heads for the next city, and ends up back on the route it came from. With the note corrected by dreaming, it says, “Now I need to find the Mt Moon cave entrance to re-enter,” and goes back into the cave.](../../media/0dda1a4230e9.webp)
+![一条被纠正的记忆笔记改变了宝可梦里的结局。用未纠正的笔记时，Claude 说「月见山在我身后」，朝下一座城市进发，结果落回其来路。用经做梦纠正的笔记时，它说「现在我得找到月见山洞口重新进去」，并回到了洞里。](../../media/0dda1a4230e9.webp)
 
-*Figure 7：A corrected memory note changed the outcome in Pokémon. With the uncorrected note, Claude says, “Mt Moon is behind me,” heads for the next city, and ends up back on the route it came from. With the note corrected by dreaming, it says, “Now I need to find the Mt Moon cave entrance to re-enter,” and goes back into the cave.*
+*Figure 7：一条被纠正的记忆笔记改变了宝可梦里的结局。用未纠正的笔记时，Claude 说「月见山在我身后」，朝下一座城市进发，结果落回其来路。用经做梦纠正的笔记时，它说「现在我得找到月见山洞口重新进去」，并回到了洞里。*
 
-We then tested whether dreaming could help Claude avoid this trap. We ran dreaming on the memory folder that contained the wrong location for the PokéCenter: Claude checked the note against the session transcript, caught its error, and rewrote it. The transcript gave Claude a ground truth to validate its memory against. With the corrected memory note, Claude went straight back into Mt. Moon and eventually reached Cerulean City.
+随后我们测试做梦能否帮 Claude 避开这个陷阱。我们对含有「宝可梦中心位置写错」的那份记忆文件夹运行了做梦：Claude 把笔记与会话记录对照，抓出了自己的错误并重写了它。对话记录给了 Claude 一个用来验证记忆的基准真值。有了纠正后的记忆笔记，Claude 径直回到月见山，最终抵达华蓝市。
 
-In the run with the uncorrected note, Claude dropped back onto that earlier route three times. After the third failure, Claude seemed to give up, writing, “I’m going to stop rather than keep looping.” Our setup’s automatic reply instructed it to continue. So it did, all the way back to Pewter City, the town before the mountain, where it hoped to heal and restock. The run ended without Claude ever reaching Cerulean City.
+在带未纠正笔记的那次运行里，Claude 三次掉回早前那条路线。第三次失败后，它似乎放弃了，写道：「我要停下，不再一直绕圈。」我们设置里的自动回复指示它继续。于是它照做了，一路回到山之前的城镇尼比市，指望在那里治疗与补给。这次运行以 Claude 始终没抵达华蓝市告终。
 
-![Dreaming corrects the memory, and Claude goes back into the cave and reaches the next city. The run with the uncorrected note (“Raw memory”) never gets past the mountain, and neither does the run with no memory.](../../media/7e8d7a1d7fdd.webp)
+![做梦纠正了记忆，Claude 回到洞里并抵达下一座城市。带未纠正笔记（「原始记忆」）的那次运行没能翻过山，无记忆那次也没能。](../../media/7e8d7a1d7fdd.webp)
 
-*Figure 8：Dreaming corrects the memory, and Claude goes back into the cave and reaches the next city. The run with the uncorrected note (“Raw memory”) never gets past the mountain, and neither does the run with no memory.*
+*Figure 8：做梦纠正了记忆，Claude 回到洞里并抵达下一座城市。带未纠正笔记（「原始记忆」）的那次运行没能翻过山，无记忆那次也没能。*
 
-### Dreaming can build new memory representations
+### 做梦可以构建新的记忆表征
 
-With dreaming, Claude can build representations to help navigate memory (Figure 9). One type of memory representation it uses is called a [*wiki*](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), a collection of pages written and maintained by Claude that gathers what Claude knows about one subject and links it to other notes. These links effectively provide Claude with a map it can use to sift through its memory and efficiently locate memories when they’re needed.
+借助做梦，Claude 能构建表征来帮助在记忆中导航（图 9）。它使用的一类记忆表征叫 [*wiki*](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f)：由 Claude 编写并维护的一组页面，汇集它对某一主题所知，并链接到其他笔记。这些链接实际上给了 Claude 一张地图，用来筛检记忆、在需要时高效定位记忆。
 
-![Dreaming can build memory representations.](../../media/a975c5161be2.webp)
+![做梦可以构建记忆表征。](../../media/a975c5161be2.webp)
 
-*Figure 9：Dreaming can build memory representations.*
+*Figure 9：做梦可以构建记忆表征。*
 
-Representations like wikis can help Claude traverse its ever-growing knowledge base. We explored the benefit of wikis as a memory representation using a corpus of internal documents—about 350,000 files, roughly 420M tokens—from Stainless, a software company we acquired in May. We created an evaluation set of 25 questions about this corpus and gave Claude a search tool to explore it. We also instructed Claude to build a wiki based on these files using dreaming. Over 128 sessions, we prompted Opus 5 agents to explore the files, write or correct linked wiki pages, merge duplicates, and check claims against the sources.
+像 wiki 这类表征，能帮 Claude 穿行于它不断膨胀的知识库。我们用一批内部文档语料——约 35 万个文件、约 4.2 亿 token——探索 wiki 作为记忆表征的收益，这批语料来自我们 5 月收购的软件公司 Stainless。我们围绕该语料建立了 25 个问题的评估集，并给 Claude 一个搜索工具去探索。我们还指示 Claude 用做梦基于这些文件构建一个 wiki。在 128 个会话中，我们提示 Opus 5 智能体探索文件、撰写或纠正互相链接的 wiki 页面、合并重复项，并对照来源核验说法。
 
-Each session built on the progress that agents made in prior sessions, using a shared log to coordinate work. As we scaled dreaming from two sessions to 128, performance on the 25 questions grew from 13% to 48% of graded criteria (Figure 10).
+每个会话都建立在此前会话中智能体取得的进展之上，用一份共享日志协调工作。随着我们把做梦从两个会话扩展到 128 个，那 25 个问题的表现从评分标准的 13% 上升到 48%（图 10）。
 
-Claude builds its wikis incrementally. After creating an initial wiki, it uses subsequent rounds of dreaming to add to, edit, or prune it. In the early rounds of dreaming, Claude’s knowledge is like that of a new employee, and its ability to answer questions based on the wiki alone is limited. The more it dreams, the richer its knowledge map grows, like that of a seasoned employee. In our tests, we found that the wiki helped Claude the most when we also gave it access to a search tool. When it used both search and the wiki, Claude’s aggregate score rose from 54% to 61% as that wiki grew, compared with 53% when it had access to the search tool alone. Claude’s best score was 48% when it used only the wiki to answer questions. Using search and the wiki also saved about 20,000 tokens per question.
+Claude 增量式地构建 wiki。创建初始 wiki 后，它用后续几轮做梦来增补、编辑或剪裁它。做梦的早期轮次里，Claude 的知识像一名新员工，单凭 wiki 回答问题的能力有限。梦做得越多，它的知识地图就越丰富，像一名老练员工。测试中我们发现，当我们同时给它搜索工具时，wiki 对 Claude 的帮助最大。当搜索与 wiki 并用时，随 wiki 增长，Claude 的总分从 54% 升到 61%，而只有搜索工具时是 53%。只用 wiki 答题时，Claude 的最好成绩是 48%。搜索与 wiki 并用还让每题省下约 2 万 token。
 
-![Center: scores on 25 questions about a corpus of documents from a company as Claude built wikis over sequential sessions. Left and right: an example wiki after two and 128 sessions; each dot is a page, and lines join linked pages.](../../media/a206739ab4db.webp)
+![中：随 Claude 在连续会话中构建 wiki，关于某公司文档语料的 25 个问题上的得分。左与右：两次和 128 次会话后的 wiki 示例；每个点是一个页面，线连接互相链接的页面。](../../media/a206739ab4db.webp)
 
-*Figure 10：Center: scores on 25 questions about a corpus of documents from a company as Claude built wikis over sequential sessions. Left and right: an example wiki after two and 128 sessions; each dot is a page, and lines join linked pages.*
+*Figure 10：中：随 Claude 在连续会话中构建 wiki，关于某公司文档语料的 25 个问题上的得分。左与右：两次和 128 次会话后的 wiki 示例；每个点是一个页面，线连接互相链接的页面。*
 
-We wanted to test which kinds of tasks benefited from Claude having a wiki. To do this, we used the [Harvey LAB](https://github.com/harveyai/harvey-labs) benchmark along with a collection of documents about a merger. The benchmark gives Claude a set of documents and asks Claude to generate a legal brief based on their content. The benchmark then grades the brief against a list of criteria. While a tad less engaging, perhaps, than a Pokémon run, these evaluations give us diverse collections of documents to build wikis from.
+我们想测试哪类任务受益于 Claude 拥有 wiki。为此，我们用了 [Harvey LAB](https://github.com/harveyai/harvey-labs) 基准，外加一批关于一次并购的文档。该基准给 Claude 一组文档，要求它据其内容生成一份法律摘要，然后按一份标准清单给摘要打分。或许不如跑一局宝可梦那么有趣，但这些评估给了我们多样的文档集合来构建 wiki。
 
-We instructed Claude to build a wiki from the documents. We then asked Claude to answer questions (about the merger) or generate legal briefs (the LAB benchmark) both from the wiki and from a direct file search. One test asked 24 questions about the merger (Figure 11, left), more than half of which needed Claude to find information across several documents, and many of which also needed Claude to use judgment or do math. On those items (red and orange lines), Claude scored 87% when it consulted the wiki, compared with 73% when it used search alone.
+我们指示 Claude 从这些文档构建一个 wiki，随后让 Claude 分别从 wiki 和直接文件搜索出发，回答（关于并购的）问题或生成法律摘要（LAB 基准）。一项测试问了 24 个关于并购的问题（图 11，左），其中过半需要 Claude 跨若干文档找信息，许多还需要它作判断或做算术。在这些条目上（红、橙线），Claude 查阅 wiki 时得分 87%，只用搜索时 73%。
 
-![Each panel lists what was graded (left) and the source documents needed to meet each one (right). Left: 24 questions about a merger, which can be answered by looking at mostly public filings. More than half of the criteria required combining information from several documents. Right: a LAB task where the wiki showed no clear gain. Most criteria could be met from a single document.](../../media/a54d733f3722.webp)
+![每个面板列出被评分的内容（左）与满足每一项所需的来源文档（右）。左：关于一次并购的 24 个问题，多数可通过公开文件回答。过半评分标准要求综合若干文档的信息。右：一项 wiki 未显示明确增益的 LAB 任务。多数标准可由单一文档满足。](../../media/a54d733f3722.webp)
 
-*Figure 11：Each panel lists what was graded (left) and the source documents needed to meet each one (right). Left: 24 questions about a merger, which can be answered by looking at mostly public filings. More than half of the criteria required combining information from several documents. Right: a LAB task where the wiki showed no clear gain. Most criteria could be met from a single document.*
+*Figure 11：每个面板列出被评分的内容（左）与满足每一项所需的来源文档（右）。左：关于一次并购的 24 个问题，多数可通过公开文件回答。过半评分标准要求综合若干文档的信息。右：一项 wiki 未显示明确增益的 LAB 任务。多数标准可由单一文档满足。*
 
-In other cases, the wiki was less useful. On one LAB task (Figure 11, right), brief criteria often could be retrieved with a text search from a single document, and the wiki showed no clear gain in performance relative to search. On another LAB task, the wiki grew larger than the documents themselves (Figure 12). Like the mapmakers in Borges’s one-paragraph short story “On Exactitude in Science,” who drafted a map so detailed it was as large as the empire it represented, Claude had made an extremely detailed wiki that effectively abstracted nothing.
+在另一些情形里 wiki 没那么有用。在一项 LAB 任务上（图 11，右），摘要标准往往用一次文本搜索从单一文档就能取回，wiki 相对搜索没显示出明确的性能增益。在另一项 LAB 任务上，wiki 长得比文档本身还大（图 12）。正如博尔赫斯那篇仅一段的短篇《论科学的精确性》里的制图师——他们画出一幅详尽到与所代表的帝国一般大的地图——Claude 做出了一份极其详尽的 wiki，实际上什么也没抽象掉。
 
-![The wiki grew to be larger than the raw files.](../../media/e6b906ee0164.webp)
+![wiki 长得比原始文件还大。](../../media/e6b906ee0164.webp)
 
-*Figure 12：The wiki grew to be larger than the raw files.*
+*Figure 12：wiki 长得比原始文件还大。*
 
-### Dreaming can promote notes up the memory hierarchy
+### 做梦可以把笔记提升到记忆层级的上层
 
-Dreaming can also float notes to the top of the memory hierarchy, and the agent harness can preemptively load them into Claude’s context at the start of every session (Figure 13). This means Claude doesn’t need to search for them, or even to know there’s something to search for.
+做梦还能把笔记浮到记忆层级顶端，智能体脚手架可在每次会话开始时把它们预先加载进 Claude 的上下文（图 13）。这意味着 Claude 无需搜索它们，甚至无需知道有东西可搜。
 
-Promoting memories into a new session (a form of *context injection*) must be done carefully. Injected memories use up valuable tokens, and an incorrect note can be carried into every session. Loading a note also doesn’t guarantee that Claude acts on it: our documentation on [Claude Code](https://code.claude.com/docs/en/memory) warns that longer instruction files reduce adherence. So the top layer of the memory hierarchy has to stay relatively small, and much of dreaming’s work here is keeping it that way—by moving some details down the hierarchy and leaving links behind.
+把记忆提升进新会话（一种*上下文注入*）必须谨慎。注入的记忆会占用宝贵的 token，而一条错误笔记可能被带进每一次会话。加载一条笔记也不保证 Claude 照它行动：我们关于 [Claude Code](https://code.claude.com/docs/en/memory) 的文档就警告，指令文件越长，遵循度越低。因此记忆层级的顶层必须保持相对小，而做梦在这里的很大一部分工作正是维持这一点——把一些细节下移到层级下方，只留下链接。
 
-[Claude Code’s auto memory](https://code.claude.com/docs/en/memory) keeps its injected layer small in the same way, with Claude maintaining it during the session. Claude doesn’t load all of its auto memory into every session’s context window. It loads only the first 200 lines or 25 KB of `MEMORY.md`. This header serves as an index, which shows Claude what it knows and where to find it.
+[Claude Code 的自动记忆](https://code.claude.com/docs/en/memory)以同样方式保持注入层很小，由 Claude 在会话期间维护。Claude 并不把全部自动记忆加载进每次会话的上下文窗口，只加载 `MEMORY.md` 的前 200 行或 25 KB。这个头部充当索引，告诉 Claude 它知道什么、到哪里去找。
 
-![Dreaming can write to the top of the memory hierarchy. Injected context is loaded into every session, and the layers below it are read or searched when Claude needs them.](../../media/20d9e1246b73.webp)
+![做梦可以写入记忆层级的顶端。注入的上下文被加载进每次会话，其下各层则在 Claude 需要时被读取或搜索。](../../media/20d9e1246b73.webp)
 
-*Figure 13：Dreaming can write to the top of the memory hierarchy. Injected context is loaded into every session, and the layers below it are read or searched when Claude needs them.*
+*Figure 13：做梦可以写入记忆层级的顶端。注入的上下文被加载进每次会话，其下各层则在 Claude 需要时被读取或搜索。*
 
-### Dreaming can focus memory on a specific goal
+### 做梦能让记忆聚焦于特定目标
 
-Dreaming can also shape how memory grows. An assistant like [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet), for example, often benefits from having memories that are organized around the person it’s helping, and dreaming can be tuned to build memory in service of a particular goal.
+做梦还能塑造记忆如何生长。例如，像 [Claude Duet](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) 这样的助手，往往受益于围绕它所帮助的那个人来组织记忆，而做梦可以被调校成为某个特定目标服务地构建记忆。
 
-The instructions that guide how memory grows differ by task and tell Claude what information actually matters. For example, one task in the LAB benchmark simulates a company acquisition and provides a set of contracts. The brief is graded on whether it correctly describes the contract terms.
+指引记忆如何生长的指令随任务而不同，告诉 Claude 哪些信息才真正要紧。例如，LAB 基准里有一项任务模拟一次公司收购，并提供一组合同。摘要按它是否正确描述合同条款来评分。
 
-We started with basic instructions for generating the wiki that didn’t tell Claude *how* to use the wiki. This task relied heavily on contract terms. While the wiki was being built, several agents wrote to a shared table of contract terms at the same time (Figure 14, left).
+我们从生成 wiki 的基础指令起步，并不告诉 Claude *如何*使用 wiki。这项任务高度依赖合同条款。构建 wiki 期间，若干智能体同时往一张共享的合同条款表里写（图 14，左）。
 
-![How many graded contract facts made it into the wiki, before and after instructions changed. Left: several agents writing to one shared page; 41 of 57 facts survived. Right: one agent per contract, each writing its own page and quoting terms word for word; 57 of 57 facts survived.](../../media/04d68cb925ba.webp)
+![指令改动前后，有多少被评分的合同事实进入了 wiki。左：若干智能体写同一张共享页面；57 条事实中存活 41 条。右：每份合同由一个智能体负责，各写自己的页面并逐字引用条款；57 条事实全部存活。](../../media/04d68cb925ba.webp)
 
-*Figure 14：How many graded contract facts made it into the wiki, before and after instructions changed. Left: several agents writing to one shared page; 41 of 57 facts survived. Right: one agent per contract, each writing its own page and quoting terms word for word; 57 of 57 facts survived.*
+*Figure 14：指令改动前后，有多少被评分的合同事实进入了 wiki。左：若干智能体写同一张共享页面；57 条事实中存活 41 条。右：每份合同由一个智能体负责，各写自己的页面并逐字引用条款；57 条事实全部存活。*
 
-The result was a wiki that was missing key facts. When we graded a brief generated from the wiki, Claude had included only 41 of the 57 facts (72%). When we looked at what had gone wrong, we found that the shared table summarized the contract terms poorly and was missing some of them altogether, because agents had overwritten one another’s work.
+结果是一份缺了关键事实的 wiki。给基于该 wiki 生成的摘要评分时，Claude 只包含了 57 条事实中的 41 条（72%）。回看哪里出了错，我们发现那张共享表把合同条款概括得很差、还漏了一些，原因是智能体互相覆盖了彼此的工作。
 
-The contract terms were the most important part of the wiki, but the instructions didn’t say that. To find better instructions, we ran a loop in which Claude reflected on its failures, proposed a change to the instructions, and rebuilt the wiki. This loop allowed Claude to discover how important it was to follow the contract terms, and it rewrote the instructions for building the wiki accordingly.
+合同条款是 wiki 里最重要的部分，但指令并没这么说。为找到更好的指令，我们跑了一个闭环：让 Claude 反思自身失败、提出对指令的一处改动、再重建 wiki。这个闭环让 Claude 发现紧扣合同条款有多重要，并据此重写了构建 wiki 的指令。
 
-Each contract got its own page in the wiki, written by a single agent, which quoted the terms word for word rather than summarizing them into a shared table. When we graded the brief generated from this improved wiki, 100% of the criteria could be met, up from 72%.
+每份合同在 wiki 里都有自己的页面，由单个智能体撰写，逐字引用条款，而不是把它们概括进一张共享表。给基于这份改进后 wiki 生成的摘要评分时，100% 的评分标准都能满足，高于此前的 72%。
 
-### Dreaming can fill in gaps a session leaves behind
+### 做梦可以补上一次会话留下的缺口
 
-When Claude writes memory notes, it sees only the context in *that* particular session. Dreaming can search across many sessions to find common patterns or correct common mistakes.
+Claude 写记忆笔记时，只看得到*那*一次特定会话里的上下文。做梦可以跨许多会话搜索，找出共同模式或纠正共性错误。
 
-When building the wikis for the LAB benchmark (as an example, see Figure 14), sometimes Claude would link to pages that hadn’t yet been created. A second dreaming pass closed many of these gaps. On one task (Figure 15), dreaming found nine links to a missing page in the wiki and repointed them to an existing page for the same document. It also added three new pages, including an index, to improve the wiki.
+为 LAB 基准构建 wiki 时（示例见图 14），Claude 有时会链接到尚未创建的页面。第二轮做梦补上了许多这类缺口。在一项任务上（图 15），做梦找出 wiki 中九条指向某个缺失页面的链接，把它们改指到同一份文档的既有页面；还新增了三个页面（含一个索引）来改进 wiki。
 
-![The wiki before and after a second dreaming pass.](../../media/7b8509dc3d39.webp)
+![第二轮做梦前后的 wiki。](../../media/7b8509dc3d39.webp)
 
-*Figure 15：The wiki before and after a second dreaming pass.*
+*Figure 15：第二轮做梦前后的 wiki。*
 
-### Thinking backward, looking forward
+### 向后思考，向前看
 
-There are many open questions about how to design memory systems for agents. One is when Claude should create memory. When Claude works on a task, it can write to a memory store (e.g., a folder, file, or database), capturing salience at the source and making important details immediately available for future turns or sessions. But logging notes in the moment inevitably draws Claude’s attention away from its main task. In contrast, dreaming can push memory creation to the background, but any outputs from dreaming may not be immediately accessible to Claude.
+关于如何为智能体设计记忆系统，仍有许多开放问题。其一是 Claude 该何时创建记忆。Claude 做任务时可以写进一个记忆存储（例如文件夹、文件或数据库），在源头捕捉显著性，让重要细节立刻可供未来轮次或会话使用。但当场记笔记，不可避免地会把 Claude 的注意力从主任务上引开。相比之下，做梦可以把记忆创建推到后台，但做梦的任何产出未必能被 Claude 立刻取用。
 
-Another question is how to keep memory reliably up to date. Claude can make incorrect predictions or write rules to memory that are wrong from the start. Memory can also drift and become irrelevant as the environment changes. Dreaming is one way to fix these mistakes (Figure 8), but it requires compute. Directing Claude to continuously check *all* its memories might not be practical. It may be important instead to focus dreaming on information that’s likely to change or to carefully tune the cadence of dreaming (e.g., based on how often memories are accessed).
+另一个问题是如何让记忆可靠地保持最新。Claude 可能做出错误预测，或把从一开始就错的规则写进记忆。记忆也可能随环境变化而漂移、变得无关。做梦是修正这些错误的一种方式（图 8），但它需要算力。指示 Claude 持续检查*全部*记忆恐怕并不现实。更重要的或许是，把做梦聚焦在可能变化的信息上，或仔细调校做梦的节奏（例如依据记忆被访问的频率）。
 
-It’s also reasonable to consider transcript search as the foundation of Claude’s memory. Combining representations (e.g., wikis) with search (Figure 10) can sometimes be effective. But Claude needs to use compute to maintain memory representations and make sure they don’t accumulate errors or hallucinations.
+把对话记录搜索当作 Claude 记忆的基础，也同样合理。把表征（如 wiki）与搜索结合（图 10）有时很有效。但 Claude 需要耗用算力来维护记忆表征，并确保它们不累积错误或幻觉。
 
-Even though Claude’s judgment about salience has improved, no model can really know what will happen in future turns. Dreaming gives Claude an opportunity to look *backward* and use compute to organize its memory, correct mistakes, and maintain representations that allow future sessions to access memory more readily. Memory systems will evolve as Claude gets more capable, and we still have a lot to learn about designing Claude’s memory systems.
+尽管 Claude 对显著性的判断已有改善，没有哪个模型真能知道未来轮次会发生什么。做梦给了 Claude 一个*向后*看的机会，用算力整理记忆、纠正错误，并维护让未来会话更容易取用记忆的表征。记忆系统会随 Claude 变得更强而演进，关于设计 Claude 的记忆系统，我们仍有许多要学。
 
-See our cookbooks for [getting started with dreaming](https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow) and [knowledge wikis](https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki).
+参见我们的 cookbook：[开始使用做梦](https://platform.claude.com/cookbook/managed-agents-cma-dreaming-with-a-dynamic-workflow)与[知识 wiki](https://github.com/anthropics/claude-quickstarts/tree/main/managed-agents/knowledge-wiki)。
 ---
 
 ## 致谢
 
-Written by Lance Martin with editorial guidance from Caitlin Love, Tom Chivers, Rebecca Hiscott, Jake Eaton, and Blake Wilson. We’re grateful to Barry Zhang, Theodora Chu, Daliang Li, Mahesh Murag, Jake Noble, Ravi Trivedi, Tina Vachovsky, Brad Abrams, Henry de Valence, Jeremy Fox, Matt Bell, Allen Li, Chris Gorgolewski, Eugene Yan, Artur Renault, Wei Zhang, and Kevin Chen for helpful discussions and contributions, and to David Hershey for Claude Plays Pokémon. Figures by Monika Tuchowska.
+作者 Lance Martin，编辑指导 Caitlin Love、Tom Chivers、Rebecca Hiscott、Jake Eaton 与 Blake Wilson。感谢 Barry Zhang、Theodora Chu、Daliang Li、Mahesh Murag、Jake Noble、Ravi Trivedi、Tina Vachovsky、Brad Abrams、Henry de Valence、Jeremy Fox、Matt Bell、Allen Li、Chris Gorgolewski、Eugene Yan、Artur Renault、Wei Zhang 与 Kevin Chen 的有益讨论与贡献，以及 David Hershey 带来的 Claude Plays Pokémon。配图 Monika Tuchowska。
