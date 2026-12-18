@@ -3421,8 +3421,8 @@
   "md": "articles/frontier-red-team/mythos-preview.md",
   "md_en": "articles_en/frontier-red-team/mythos-preview.md",
   "hero": null,
-  "readingTime": 186,
-  "words": 92751,
+  "readingTime": 185,
+  "words": 92735,
   "readingTime_en": 63,
   "words_en": 13944
  },
@@ -3443,7 +3443,7 @@
   "md_en": "articles_en/frontier-red-team/n-days.md",
   "hero": null,
   "readingTime": 45,
-  "words": 22469,
+  "words": 22467,
   "readingTime_en": 15,
   "words_en": 3397
  },
@@ -4144,8 +4144,8 @@
  {
   "key": "research_server_firmware_vulnerability",
   "slug": "server-firmware-vulnerability",
-  "title": "Finding and fixing an 18-year-old vulnerability in server firmware",
-  "summary": "Working with an internal research model, we found and helped patch an 18-year-old vulnerability in EDK II, the open-source project that underpins most server firmware. Here, we explain how the flaw works, who could exploit it, and why the fix could take months to reach deployed machines.",
+  "title": "发现并修复服务器固件中一处存在 18 年的漏洞",
+  "summary": "借助一个内部研究模型，我们在支撑大多数服务器固件的开源项目 EDK II 中发现并协助修补了一处存在 18 年的漏洞。本文解释该缺陷如何运作、谁能利用它，以及为何补丁可能要数月才能抵达已部署的机器。",
   "title_en": "Finding and fixing an 18-year-old vulnerability in server firmware",
   "summary_en": "Working with an internal research model, we found and helped patch an 18-year-old vulnerability in EDK II, the open-source project that underpins most server firmware. Here, we explain how the flaw works, who could exploit it, and why the fix could take months to reach deployed machines.",
   "categories": [
@@ -4157,8 +4157,8 @@
   "md": "articles/frontier-red-team/server-firmware-vulnerability.md",
   "md_en": "articles_en/frontier-red-team/server-firmware-vulnerability.md",
   "hero": null,
-  "readingTime": 25,
-  "words": 12288,
+  "readingTime": 9,
+  "words": 4461,
   "readingTime_en": 9,
   "words_en": 1887
  },
@@ -4669,8 +4669,8 @@
  {
   "key": "research_trustworthy_agents",
   "slug": "trustworthy-agents",
-  "title": "Trustworthy agents in practice",
-  "summary": "AI “agents” represent the latest major shift in how people and organizations are using AI. Here, we explain how they work and how we ensure they're trustworthy.",
+  "title": "实践中的可信智能体",
+  "summary": "AI「智能体」代表着人们与组织使用 AI 方式上的最新一次重大转变。本文解释它们如何运作，以及我们如何确保其可信。",
   "title_en": "Trustworthy agents in practice",
   "summary_en": "AI “agents” represent the latest major shift in how people and organizations are using AI. Here, we explain how they work and how we ensure they're trustworthy.",
   "categories": [
@@ -4682,8 +4682,8 @@
   "md": "articles/frontier-red-team/trustworthy-agents.md",
   "md_en": "articles_en/frontier-red-team/trustworthy-agents.md",
   "hero": null,
-  "readingTime": 27,
-  "words": 13252,
+  "readingTime": 10,
+  "words": 5131,
   "readingTime_en": 9,
   "words_en": 1939
  },
@@ -4858,8 +4858,8 @@
  {
   "key": "research_zero_days",
   "slug": "zero-days",
-  "title": "Evaluating and mitigating the growing risk of LLM-discovered 0-days",
-  "summary": "AI models can now find high-severity vulnerabilities at scale. This is a moment to empower defenders. We're now using Claude to find and help fix vulnerabilities in open source software.",
+  "title": "评估并缓解 LLM 发现 0-day 漏洞日益增长的风险",
+  "summary": "AI 模型如今能规模化地找出高危漏洞。此刻正该赋能防守方。我们已开始用 Claude 发现并协助修复开源软件中的漏洞。",
   "title_en": "Evaluating and mitigating the growing risk of LLM-discovered 0-days",
   "summary_en": "AI models can now find high-severity vulnerabilities at scale. This is a moment to empower defenders. We're now using Claude to find and help fix vulnerabilities in open source software.",
   "categories": [
@@ -4871,8 +4871,8 @@
   "md": "articles/frontier-red-team/zero-days.md",
   "md_en": "articles_en/frontier-red-team/zero-days.md",
   "hero": null,
-  "readingTime": 25,
-  "words": 12636,
+  "readingTime": 11,
+  "words": 5682,
   "readingTime_en": 9,
   "words_en": 1922
  }

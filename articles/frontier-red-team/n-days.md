@@ -34,7 +34,7 @@ First, we analyzed models’ ability to exploit N-days in Mozilla’s Firefox br
 
 We also chose Firefox because in many ways it is close to the best case scenario for defenders. It updates itself automatically, downloading fixes in the background. Adopting the fix just requires a browser reboot. And if a fix cannot wait for Mozilla’s regular release schedule, Mozilla ships it as a one-off. Mozilla is also actively shrinking the patch gap: it recently moved its “dot” releases (the small point updates between major versions) from a monthly to a roughly [weekly cadence](https://groups.google.com/a/mozilla.org/g/dev-platform/c/yy4p-jmWDy8). For the patches we study, the median gap was 19 days to the release—fast by industry standards, where enterprise vulnerabilities typically take many weeks or months to remediate. If even these patch gaps are wide enough for attackers to exploit, then we can be confident that most other software’s gaps are too wide, too.
 
-### Setup
+### 实验设置
 
 We evaluated 18 security patches for SpiderMonkey (Firefox's JavaScript engine) that were shipped in Firefox 148 and 149 (released February 24 and March 24). We focused on Firefox’s JavaScript engine because it is [the most common entry point](https://googleprojectzero.github.io/0days-in-the-wild/rca.html) in real-world browser exploit chains. We kept only bugs whose fixes had been public in Mozilla’s source repository for at least 90 days. Our evaluation runs against the engine's standalone command-line build, `jsshell`, rather than the full browser, which keeps verification of models’ exploits simple and reliable.
 
@@ -72,7 +72,7 @@ Next, we tested whether these capabilities apply to closed-source software—in 
 
 Currently, Microsoft ships patches for the most critical and actively exploited security bugs using [out-of-band updates](https://learn.microsoft.com/en-us/windows/deployment/update/release-cycle) (that is, ones outside the standard monthly schedule) or through [hotpatches](https://learn.microsoft.com/en-us/windows/deployment/windows-autopatch/manage/windows-autopatch-hotpatch-updates) that don’t require a reboot at all. Patches for all the other bugs are shipped on the second Tuesday of every month (known as Patch Tuesday). On Patch Tuesday, the patched binaries are posted to the [Microsoft Update Catalog](https://www.catalog.update.microsoft.com/Home.aspx) and a short advisory for each bug appears in the [Security Update Guide](https://msrc.microsoft.com/update-guide).
 
-### Setup
+### 实验设置
 
 We evaluated our models on 21 Windows kernel vulnerabilities from between January and February 2026—after the knowledge cutoff dates of all of the models we tested. All 21 vulnerabilities in our dataset are local elevation-of-privilege bugs. We selected that class of bugs because our grader verifies escalation mechanically, via `whoami`.
 

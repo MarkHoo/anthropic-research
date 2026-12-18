@@ -453,7 +453,7 @@ Each of the values below is the SHA-3 224 hash of a particular document (either 
 
 **Edited April 9, 2026:**
 
-- *Updated the author list*
+- *更新了作者名单*
 ---
 
 ## 注释
