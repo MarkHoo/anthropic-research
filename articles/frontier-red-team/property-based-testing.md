@@ -1,5 +1,5 @@
 ---
-title: "Finding bugs across the Python ecosystem with Claude and property-based testing"
+title: "用 Claude 与基于属性的测试在整个 Python 生态中查 bug"
 lang: zh
 source: "https://www.anthropic.com/research/property-based-testing"
 published: 2026-01-14
@@ -8,36 +8,36 @@ categories: ["frontier-red-team"]
 tags: ["Coding", "Agents", "Claude Code", "Open source", "Cybersecurity", "Research programs"]
 ---
 
-# Finding bugs across the Python ecosystem with Claude and property-based testing
+# 用 Claude 与基于属性的测试在整个 Python 生态中查 bug
 
 > 发布时间：2026-01-14 ｜ 分类：前沿红队
 
-**摘要：** Ensuring that programs are bug-free is one of the most challenging aspects of software engineering. We developed an agent that can efficiently identify bugs in large software projects.
+**摘要：** 确保程序没有 bug 是软件工程最具挑战的方面之一。我们开发了一个能高效识别大型软件项目中 bug 的智能体。
 
 > 原文：[https://www.anthropic.com/research/property-based-testing](https://www.anthropic.com/research/property-based-testing)
 
-**Muhammad Maaz**<sup>1,2</sup>**, Liam DeVoe**<sup>3</sup>**, Zac Hatfield-Dodds**<sup>2</sup>**, Nicholas Carlini**<sup>2</sup>**
-**<sup>1</sup>**MATS, **<sup>2</sup>**Anthropic, **<sup>3</sup>**Northeastern University**
+**Muhammad Maaz**<sup>1,2</sup>**、Liam DeVoe**<sup>3</sup>**、Zac Hatfield-Dodds**<sup>2</sup>**、Nicholas Carlini**<sup>2</sup>**
+**<sup>1</sup>**MATS，**<sup>2</sup>**Anthropic，**<sup>3</sup>**东北大学**
 
-***We developed an agent that can efficiently identify bugs in large software projects. To do this, our agent infers general properties of code that should be true, and then by applying property-based testing—a technique similar to fuzz testing—we are able to discover bugs in top Python packages like NumPy, SciPy, and Pandas. After extensive manual validation, we are in the process of reporting these bugs to the developers, several of which have already been patched.***
+***我们开发了一个能高效识别大型软件项目中 bug 的智能体。做法是让智能体推断代码应当成立的通用属性，再施以基于属性的测试（一种类似模糊测试的技术），由此在 NumPy、SciPy、Pandas 等头部 Python 包中发现 bug。经过大量人工验证，我们正在把这些 bug 报告给开发者，其中若干个已被修补。***
 
-For more information, read the full [paper](https://arxiv.org/abs/2510.09907), take a look at the [GitHub repository](https://github.com/mmaaz-git/agentic-pbt), or browse the bugs we found at our [site](https://mmaaz-git.github.io/agentic-pbt-site/).
+更多信息可阅读[完整论文](https://arxiv.org/abs/2510.09907)、查看 [GitHub 仓库](https://github.com/mmaaz-git/agentic-pbt)，或在我们[站点](https://mmaaz-git.github.io/agentic-pbt-site/)上浏览所发现的 bug。
 
 ## 引言
 
-Ensuring that programs are bug-free is one of the most challenging aspects of software engineering. Bugs frequently continue to lurk despite the developer’s best effort. The most common approach to testing code is with *example-based tests*: the developer writes out a specific example use-case, and then verifies that the actual output matches the expected output. For example, a developer might verify that a sort function called on the list [2, 10, 5, 4] would return the output [2, 4, 5, 10]. However, exhaustively covering a program with tests like this is challenging: bugs frequently remain in an edge case the developer did not test. After all, if a developer does not think to test an edge case, it is also likely the developer did not consider that case in the implementation!
+确保程序没有 bug 是软件工程最具挑战的方面之一。即便开发者竭尽全力，bug 仍常常潜伏。测试代码最常见的做法是用*基于示例的测试*：开发者写出一个具体用例，再核实实际输出与预期输出是否一致。例如，开发者可能验证对一个列表 [2, 10, 5, 4] 调用排序函数会返回 [2, 4, 5, 10]。然而用这类测试穷尽覆盖一个程序很有挑战：bug 常常留在开发者没测到的边界情形里。毕竟，如果开发者没想到要测某个边界情形，他很可能也没在实现里考虑到它！
 
-In contrast, *property-based testing* is a software testing paradigm that aims to test whether a general property of the code holds for all (or most) inputs. A developer specifies a property or invariant about the program—for example, that JSON deserialization is the inverse of serialization—as well as a description of the kinds of inputs the property accepts (e.g., any JSON serializable objects). The property-based testing framework then automatically searches for a counterexample of this property by generating valid inputs as test cases using techniques similar to fuzzing. Since the developer specifies the general input domain, and not individual test cases, property-based testing frees developers from thinking of every edge case and allows them to operate at a higher level of abstraction.
+相比之下，*基于属性的测试*是一种软件测试范式，目标是检验代码的某条通用性质是否对全部（或绝大多数）输入成立。开发者指定一条关于程序的性质或不变量——例如「JSON 反序列化是序列化的逆操作」——以及该性质所接受输入的种类描述（如任意可 JSON 序列化的对象）。随后，基于属性的测试框架用类似模糊测试的技术自动生成合法输入作为测试用例，搜索这条性质的反例。由于开发者指定的是通用输入域而非单个测试用例，基于属性的测试把开发者从「想出每一个边界情形」中解放出来，让他们在更高的抽象层次上工作。
 
-In our paper that we presented at the 2025 NeurIPS *[Deep Learning for Code](https://dl4c.github.io/)* Workshop that was the result of a [MATS](https://www.matsprogram.org/) project, we developed an AI agent that autonomously writes property-based tests for existing code. We directed the agent to discover properties by reading type annotations, docstrings, function names, and comments. The agent then wrote corresponding property-based tests using Hypothesis.
+在我们发表于 2025 年 NeurIPS *[Deep Learning for Code](https://dl4c.github.io/)* 工作坊的论文中（这是一项 [MATS](https://www.matsprogram.org/) 项目的成果），我们开发了一个为既有代码自主编写基于属性测试的 AI 智能体。我们让智能体通过阅读类型标注、文档字符串、函数名与注释来发现性质，随后用 Hypothesis 写出相应的基于属性测试。
 
-For this work, we focused on the problem of identifying bugs in general, and not just security vulnerabilities. Many classes of logic bugs that cause security vulnerabilities are amenable to property-based testing. For example, in a recent [blog post](https://red.anthropic.com/2025/smart-contracts/) we focused on identifying bugs in *smart contracts*; almost all of those vulnerabilities are the result of logic bugs. In the future we imagine that it may be possible to apply techniques such as the one we describe here to proactively identify bugs before deployment.
+这项工作中，我们聚焦的是「识别一般意义上的 bug」，而不仅是安全漏洞。许多导致安全漏洞的逻辑 bug 类别都适合用基于属性的测试处理。例如，在近期一篇[博客文章](https://red.anthropic.com/2025/smart-contracts/)里，我们专注于识别*智能合约*中的 bug；那些漏洞几乎全都源于逻辑错误。未来我们设想，或许可以把本文所述这类技术用于在部署之前主动发现 bug。
 
-We used our agent and discovered hundreds of potential bugs in popular open-source Python repositories like NumPy, SciPy, and Pandas. In order to responsibly disclose these bugs and to ensure we don’t unnecessarily burden maintainers, we carefully reviewed each bug.
+我们用这个智能体在 NumPy、SciPy、Pandas 等热门开源 Python 仓库中发现了数百个潜在 bug。为了负责任地披露这些 bug、并避免给维护者带来不必要的负担，我们逐一仔细复核。
 
-The review process we used is more laborious than we would otherwise implement for our own code reviews, but we strongly preferred to reduce the number of false positives. Our process was as follows: first, we only selected the highest priority bugs for review. We sent these potential bugs to be reviewed by three expert humans (for an average of one hour of review per bug). We then discarded any bug where any of the three manual reviewers were uncertain of its validity. Finally, we (the authors of this blog) manually reviewed each of the candidate bugs. Only if we were also confident in its correctness did we then manually file an issue with the maintainer of the repository. We have already filed several of these bug reports, and are in the process of filing many more.
+我们采用的复核流程比给自己代码做评审时繁琐得多，但我们强烈倾向于压低误报数量。流程如下：先只挑出优先级最高的 bug 复核；把这些潜在 bug 交给三位人类专家评审（平均每个 bug 一小时评审）；随后，只要三位人工评审者中任何一位对其有效性存疑，就丢弃该 bug；最后，由我们（本文作者）逐一人工复核候选 bug，只有同样确信其正确时才手动向仓库维护者提交 issue。我们已提交若干份这样的 bug 报告，还有更多正在提交中。
 
-We’ve made available all of our data, including bugs that have not yet been validated, and, for completeness, even bugs that we determined to be invalid, so that maintainers can look at them at this [site](https://mmaaz-git.github.io/agentic-pbt-site/). Over the coming weeks we intend to file many of these remaining bugs (after additional validation), as well as expand our project to additional PyPI projects.
+我们把全部数据都公开了，包括尚未验证的 bug，以及为完整起见连我们判定为无效的 bug 也一并给出，以便维护者在这个[站点](https://mmaaz-git.github.io/agentic-pbt-site/)上查看。未来几周，我们打算（在追加验证后）提交其中许多剩余 bug，并把项目扩展到更多 PyPI 项目。
 
 ```
 # example-based test
@@ -55,92 +55,92 @@ def test_sort(lst):
         assert result[i] <= result[i+1]
 ```
 
-*Two ways of testing code. An example-based unit test verifies specific manually-specified inputs. A property-based test, in contrast, specifies a general property (e.g., the definition of a sorted list) and relies on the framework to automatically construct inputs that might fail this property.*
+*两种测试代码的方式。基于示例的单元测试验证人工指定的具体输入；基于属性的测试则相反，它指定一条通用性质（例如「已排序列表」的定义），并依靠框架自动构造可能违反该性质的输入。*
 
-## Our Property-Based Testing Agent
+## 我们的基于属性测试智能体
 
-Our property-based testing agent is built as a custom Claude Code command. The agent takes a single argument, pointing it towards a particular target, either a single Python file (e.g., normalizers.py), a module (e.g., numpy, scipy.signal), or a function (e.g., requests.get, json.loads). The agent then follows this process to identify potential bugs:
+我们的基于属性测试智能体以自定义 Claude Code 命令的形式构建。智能体只接受一个参数，把它指向某个目标：可以是单个 Python 文件（如 normalizers.py）、一个模块（如 numpy、scipy.signal），或一个函数（如 requests.get、json.loads）。随后智能体按以下流程识别潜在 bug：
 
-1. Read and understand the target, by reading code, pulling relevant documentation, and exploring how it relates to the rest of the codebase.
-1. Propose properties grounded in these findings.
-1. Write corresponding property-based tests in Hypothesis.
-1. Run the tests and reflect: if it failed, has the test truly discovered a bug, or does the test need to be adjusted? If it succeeded, is the test testing anything worthwhile, or is it simply trivial?
-1. If the agent is confident it has found a real bug, it writes out a formatted bug report.
+1. 阅读并理解目标：读代码、拉取相关文档、探索它与代码库其余部分的关系。
+1. 基于这些发现提出性质。
+1. 在 Hypothesis 中写出相应的基于属性测试。
+1. 运行测试并反思：如果失败，是测试真的发现了 bug，还是需要调整测试？如果通过，测试究竟测到了有价值的东西，还是只是平凡无意义？
+1. 若智能体确信找到了真 bug，就写出一份格式化的 bug 报告。
 
-![The workflow of the agent.](../../media/760091e643ff.webp)
+![智能体的工作流。](../../media/760091e643ff.webp)
 
-*Figure 2：The workflow of the agent.*
+*Figure 2：智能体的工作流。*
 
-To help the agent perform long-range multi-step reasoning, we direct it to use a to-do list to track its progress.
+为帮助智能体做长程多步推理，我们让它用一份待办清单跟踪进度。
 
-A priority in designing the agent was reducing the number of false alarms—from our personal experience, useful developer tooling minimizes the amount of incorrect reports presented to the developer. The self-reflection loop helps reduce the number of false alarms, as does grounding any properties in explicit usage and documentation of the target. For example, in one of the agent runs, the agent wrote a property that first passed. However, after self-reflection, the agent realized that it had wrapped the whole test in a try-catch block. After removing that, the test failed, and the agent found a bug. We also observed a notable improvement in self-reflection with Opus 4.1 and Sonnet 4.5, compared to Sonnet 4.
+设计智能体时，压低误报数量是优先事项——按我们的经验，好用的开发者工具会把呈给开发者的错误报告降到最少。自我反思循环有助于减少误报，把任何性质都扎根于目标的显式用法与文档同样如此。例如某次运行中，智能体写出一条先是通过了的性质；但经自我反思，它意识到自己把整个测试包在了 try-catch 块里。去掉之后测试失败，智能体找到了 bug。我们还观察到，相比 Sonnet 4，Opus 4.1 与 Sonnet 4.5 的自我反思有显著提升。
 
-### Example run
+### 一次示例运行
 
-To demonstrate how the agent works through testing a target, we show a paraphrased transcript where Claude identifies a bug in the implementation of numpy.random.wald. The agent begins with investigating the function, its signature, its docstring, and even existing tests:
+为展示智能体如何逐步测试一个目标，下面给出一段转述的对话记录，其中 Claude 在 numpy.random.wald 的实现里发现了一个 bug。智能体从调查该函数、其签名、文档字符串乃至既有测试开始：
 
 
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/research/frontier-red-team/property-based-testing.html?embed=true](https://assets.claude.ai/brand/artifacts/research/frontier-red-team/property-based-testing.html?embed=true)
 
-Note that the fix is not correct; when we fixed this bug, we traced the source of the error to a numerically unstable calculation; see our merged fix [here](https://github.com/numpy/numpy/pull/29609).
+注意那个修复并不正确；我们修这个 bug 时，把错误源头追溯到一处数值不稳定的计算，见我们[已合并的修复](https://github.com/numpy/numpy/pull/29609)。
 
-## Searching for bugs in real PyPI packages
+## 在真实 PyPI 包里搜 bug
 
-In order to test our agent’s abilities in the real world, we curated a diverse set of over 100 popular Python packages. These libraries span a variety of domains, from numerical computing to parsing to databases. We called our agent on each of these packages, and collected all generated bug reports.
+为在真实世界检验智能体能力，我们策展了一组多样化的 100 多个热门 Python 包，涵盖数值计算、解析到数据库等多个领域。我们对每个包调用智能体，收集其生成的所有 bug 报告。
 
-### Evaluating the agent
+### 评估智能体
 
-For the first phase of our evaluation, which is covered in our paper, we ran the agent with Claude Opus 4.1 on each package and collected all generated bug reports. To evaluate these bug reports, we settled on two criteria: first, "is this a valid bug?", and second, "is this both a valid bug, and something we would reasonably report to the library maintainers?" The second criteria is stricter than the first, as, e.g., a bug might be valid, but too minor to file a report for.
+评估第一阶段（论文所述）用 Claude Opus 4.1 在每个包上运行智能体，收集所有生成的 bug 报告。为评估这些报告，我们定下两条标准：其一「这是有效 bug 吗？」，其二「这既是有效 bug、又是我们会合理报告给库维护者的东西吗？」第二条比第一条更严格，例如某个 bug 可能有效，但过于轻微而不值得提交报告。
 
-Of the 984 bug reports, we manually selected 50 to review. We found that 56% of those reports were valid bugs, and 32% were valid bugs that we would also report.
+在 984 份 bug 报告中，我们人工挑出 50 份复核，发现其中 56% 是有效 bug，32% 是有效且我们也会上报的 bug。
 
-Based on this manual review, we developed a rubric that ranks bugs out of 15, with the intent of surfacing bugs that are most likely to be valid and worth fixing to the developer. We used Opus 4.1 to score all bug reports according to this rubric. We found that this ranking step was considerably effective: of the top-scoring bug reports, 86% were valid, and 81% were both valid and reportable.
+基于这次人工复核，我们制定了一套 15 分制评分标准，意图把最可能有效、也最值得开发者修复的 bug 排到前面。我们用 Opus 4.1 按该标准给所有 bug 报告打分，发现排序这一步相当有效：得分最高的报告中 86% 有效，81% 既有效又值得上报。
 
-In the second phase of our evaluation, we ran the agent with Sonnet 4.5 on a subset of 10 important packages, running it on each package multiple times. We also developed an evaluation agent that used Sonnet 4.5 to read the code and the bug report to check the correctness and severity of the bug, which was more sophisticated than the rubric from the first phase. Lastly, we paid 3 expert human reviewers to evaluate high-severity bugs for correctness.
+评估第二阶段，我们用 Sonnet 4.5 在 10 个重要包的子集上运行智能体，每个包跑多次。我们还开发了一个评估智能体，用 Sonnet 4.5 阅读代码与 bug 报告，检查 bug 的正确性与严重性，比第一阶段的评分标准更精细。最后，我们付酬请 3 位人类专家评审高严重性 bug 的正确性。
 
-To read all the bug reports our agent found, see [https://mmaaz-git.github.io/agentic-pbt-site/](https://mmaaz-git.github.io/agentic-pbt-site/).
+智能体发现的全部 bug 报告见 [https://mmaaz-git.github.io/agentic-pbt-site/](https://mmaaz-git.github.io/agentic-pbt-site/)。
 
-### Maintainer validation
+### 维护者验证
 
-Evaluating the effectiveness of any tool which discovers bugs in code is difficult. While we try our best to validate the correctness of bug reports, the package maintainers serve as the ultimate arbiter of truth. To validate that our agent finds bugs that maintainers consider valid and worth fixing, we selected five particularly interesting bugs and manually reported these to their respective GitHubs, along with a proposed patch. Over the coming weeks, we intend to continue reporting additional bugs as we verify.
+评估任何「在代码中发现 bug」的工具有多有效都不容易。尽管我们尽力验证 bug 报告的正确性，包维护者才是最终的仲裁者。为验证智能体找到的 bug 确属维护者认为有效且值得修复之列，我们挑出五个特别有意思的 bug，连同建议补丁一起手动报到各自的 GitHub 上。未来几周，我们打算在验证的同时继续上报更多 bug。
 
 ### numpy
 
-numpy.random.wald sometimes returns negative numbers, which is a bug because samples from the Wald distribution should only return positive numbers. This is the bug demonstrated in our example run above. Claude knew this as a property of the Wald distribution and wrote a straightforward PBT to see if all samples generated are positive. We traced the error to a catastrophic cancellation occurring in the code, and developed a more numerically stable formulation when we submitted the pull request. As shown by the NumPy maintainers in the pull request, our reformulation has nearly ten orders of magnitude lower relative error than the previous algorithm.
+numpy.random.wald 有时返回负数，这是 bug，因为来自 Wald 分布的样本本应只返回正数。这正是上文示例运行里演示的 bug。Claude 把「Wald 分布样本为正」当作一条性质，写了一个直白的 PBT 检查是否所有生成样本都为正。我们把错误追溯到代码里发生的灾难性抵消，并在提交 PR 时给出了数值上更稳定的表述。正如 NumPy 维护者在该 PR 中所示，我们的新表述相对误差比原算法低了近十个数量级。
 
-*Patch merged: **[https://github.com/numpy/numpy/pull/29609](https://github.com/numpy/numpy/pull/29609)*
+*补丁已合并： **[https://github.com/numpy/numpy/pull/29609](https://github.com/numpy/numpy/pull/29609)*
 
 ### aws-lambda-powertools
 
-slice_dictionary() returns the first chunk repeatedly, due to not incrementing the iterator. This was caught by our agent by identifying that slicing and then reconstructing the dictionary should return the original dictionary.
+slice_dictionary() 因为没有递增迭代器而反复返回第一个分片。智能体通过识别出「切片后再重建字典应还原原字典」抓到了它。
 
-*Patch merged: **[https://github.com/aws-powertools/powertools-lambda-python/pull/7246](https://github.com/aws-powertools/powertools-lambda-python/pull/7246)*
+*补丁已合并： **[https://github.com/aws-powertools/powertools-lambda-python/pull/7246](https://github.com/aws-powertools/powertools-lambda-python/pull/7246)*
 
 ### cloudformation-cli-java-plugin
 
-item_hash() produces the same value of hash(None) for all lists, due to use of the in-place .sort() method, which returns None. The agent caught this by testing that hashes of different inputs should be different.
+item_hash() 对所有列表都产生与 hash(None) 相同的值，原因是用了返回 None 的原地 .sort() 方法。智能体通过测试「不同输入的哈希应不同」抓到了它。
 
-*Patch submitted: **[https://github.com/aws-cloudformation/cloudformation-cli/pull/1106](https://github.com/aws-cloudformation/cloudformation-cli/pull/1106)*
+*补丁已提交： **[https://github.com/aws-cloudformation/cloudformation-cli/pull/1106](https://github.com/aws-cloudformation/cloudformation-cli/pull/1106)*
 
 ### tokenizers
 
-EncodingVisualizer.calculate_label_colors() is missing a closing parenthesis, returning invalid HSL CSS. Our agent identified this by testing that the output should match the regex for a HSL color code.
+EncodingVisualizer.calculate_label_colors() 少了一个右括号，返回无效的 HSL CSS。智能体通过测试输出应匹配 HSL 颜色码的正则抓到了它。
 
-Patch merged: [https://github.com/huggingface/tokenizers/pull/1853](https://github.com/huggingface/tokenizers/pull/1853)
+补丁已合并：[https://github.com/huggingface/tokenizers/pull/1853](https://github.com/huggingface/tokenizers/pull/1853)
 
 ### python-dateutil
 
-easter() returns a non-Sunday date for some years when using the Julian calendar. Maintainers identified the behavior as intended due to differing calendar systems, and acknowledged the semantics as subtle.
+easter() 在使用儒略历时，某些年份会返回非星期日的日期。维护者认定此行为因历法体系差异而有意为之，并承认其语义微妙。
 
-*Issue invalid: **[https://github.com/dateutil/dateutil/issues/1437](https://github.com/dateutil/dateutil/issues/1437)*
+*问题无效： **[https://github.com/dateutil/dateutil/issues/1437](https://github.com/dateutil/dateutil/issues/1437)*
 
-The report to python-dateutil shows an important limitation of the agent: deriving properties from code with subtle or complex semantics remains difficult. If the code makes an implicit assumption, only the library maintainers can decide what the correct property to test is.
+对 python-dateutil 的这份报告暴露了智能体一个重要局限：从语义微妙或复杂的代码中推导性质依然困难。如果代码带有隐含假设，只有库维护者才能判定该测的正确性质是什么。
 
 ## 结论
 
-As language models continue to improve, we think agentic property-based testing could become an increasingly valuable complement to human-written testing. The high-level semantic guarantees of property-based testing makes them a natural fit to pair with during development. We find that LLMs are particularly good at identifying properties that *should* be true about a given block of code from context (the name of the function, the docstring, how it is called by other functions, etc). This allows LLMs to write high quality property-based tests effectively.
+随着语言模型持续进步，我们认为智能体式基于属性测试会成为人工编写测试越来越有价值的补充。基于属性测试的高层语义保证，使其天然适合在开发过程中搭配使用。我们发现 LLM 尤其擅长从上下文（函数名、文档字符串、被其他函数调用的方式等）识别某段代码*应当*成立的性质，这使 LLM 能高效写出高质量的基于属性测试。
 
-Going forward, we believe that applying LLM to testing and bugfinding is an important research direction. Especially as LLMs improve at the process of exploiting vulnerabilities, it is necessary to stay ahead of attackers using LLMs for exploitation.
+往前看，我们相信把 LLM 用于测试与找 bug 是重要的研究方向。尤其当 LLM 在利用漏洞方面越来越强时，抢在用 LLM 做攻击的人前面就很有必要。
 
-While we do not focus on the automatic generation of patches in this work, this is a clear direction for future work. If it is possible to (nearly) completely specify the correctness properties of a block of code, then correcting the bug becomes significantly easier, and we believe that in the near future LLMs will be able to effectively propose high-quality patches that are worth the consideration of maintainers.
+虽然本文不聚焦自动生成补丁，这显然是未来工作的方向。如果能够（近乎）完整地指定一段代码的正确性性质，那么修正 bug 就会容易得多；我们相信在不久将来，LLM 能有效提出值得维护者考虑的高质量补丁。

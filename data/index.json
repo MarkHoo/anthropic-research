@@ -1979,7 +1979,7 @@
  {
   "key": "research_economic_index_geography",
   "slug": "economic-index-geography",
-  "title": "Anthropic Economic Index: Tracking AI’s role in the US and global economy",
+  "title": "Anthropic 经济指数：追踪 AI 在美国与全球经济中的角色",
   "summary": "",
   "title_en": "Anthropic Economic Index: Tracking AI’s role in the US and global economy",
   "summary_en": "",
@@ -1992,8 +1992,8 @@
   "md": "articles/economics/economic-index-geography.md",
   "md_en": "articles_en/economics/economic-index-geography.md",
   "hero": null,
-  "readingTime": 35,
-  "words": 17617,
+  "readingTime": 13,
+  "words": 6690,
   "readingTime_en": 12,
   "words_en": 2550
  },
@@ -2393,7 +2393,7 @@
   "md_en": "articles_en/interpretability/evaluating-feature-steering.md",
   "hero": null,
   "readingTime": 55,
-  "words": 27425,
+  "words": 27417,
   "readingTime_en": 17,
   "words_en": 3760
  },
@@ -2757,7 +2757,7 @@
  {
   "key": "research_how_people_use_claude_for_support_advice_and_companionship",
   "slug": "how-people-use-claude-for-support-advice-and-companionship",
-  "title": "How people use Claude for support, advice, and companionship",
+  "title": "人们如何用 Claude 寻求支持、建议与陪伴",
   "summary": "",
   "title_en": "How people use Claude for support, advice, and companionship",
   "summary_en": "",
@@ -2770,8 +2770,8 @@
   "md": "articles/societal-impacts/how-people-use-claude-for-support-advice-and-companionship.md",
   "md_en": "articles_en/societal-impacts/how-people-use-claude-for-support-advice-and-companionship.md",
   "hero": null,
-  "readingTime": 42,
-  "words": 20992,
+  "readingTime": 15,
+  "words": 7704,
   "readingTime_en": 12,
   "words_en": 2706
  },
@@ -3892,8 +3892,8 @@
  {
   "key": "research_property_based_testing",
   "slug": "property-based-testing",
-  "title": "Finding bugs across the Python ecosystem with Claude and property-based testing",
-  "summary": "Ensuring that programs are bug-free is one of the most challenging aspects of software engineering. We developed an agent that can efficiently identify bugs in large software projects.",
+  "title": "用 Claude 与基于属性的测试在整个 Python 生态中查 bug",
+  "summary": "确保程序没有 bug 是软件工程最具挑战的方面之一。我们开发了一个能高效识别大型软件项目中 bug 的智能体。",
   "title_en": "Finding bugs across the Python ecosystem with Claude and property-based testing",
   "summary_en": "Ensuring that programs are bug-free is one of the most challenging aspects of software engineering. We developed an agent that can efficiently identify bugs in large software projects.",
   "categories": [
@@ -3905,8 +3905,8 @@
   "md": "articles/frontier-red-team/property-based-testing.md",
   "md_en": "articles_en/frontier-red-team/property-based-testing.md",
   "hero": null,
-  "readingTime": 29,
-  "words": 14678,
+  "readingTime": 12,
+  "words": 6160,
   "readingTime_en": 10,
   "words_en": 2121
  },
