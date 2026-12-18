@@ -40,7 +40,7 @@ We hope that transparently sharing our preliminary (mixed) findings is a step to
 
 *Figure 1：We identify a feature steering “sweet spot” (x-axis, a steering factor between -5 and 5) where feature steering does not significantly impact model capabilities (y-axis, we use MMLU accuracy as a proxy for model capabilities). Surprisingly, this “sweet spot” is shared across all 29 features (colored lines, see legend for short description of the features) that we tested for.*
 
-## Methods
+## 方法
 
 ### How we picked features and implemented feature steering
 

@@ -333,7 +333,7 @@
   "md_en": "articles_en/alignment/agentic-misalignment.md",
   "hero": null,
   "readingTime": 107,
-  "words": 53321,
+  "words": 53316,
   "readingTime_en": 37,
   "words_en": 8045
  },
@@ -417,7 +417,7 @@
   "md_en": "articles_en/alignment/alignment-assessment-cybersecurity-incidents.md",
   "hero": null,
   "readingTime": 220,
-  "words": 110185,
+  "words": 110180,
   "readingTime_en": 76,
   "words_en": 16814
  },
@@ -438,7 +438,7 @@
   "md_en": "articles_en/alignment/alignment-assessment-ukaisi.md",
   "hero": null,
   "readingTime": 107,
-  "words": 53472,
+  "words": 53467,
   "readingTime_en": 37,
   "words_en": 8235
  },
@@ -2393,7 +2393,7 @@
   "md_en": "articles_en/interpretability/evaluating-feature-steering.md",
   "hero": null,
   "readingTime": 55,
-  "words": 27417,
+  "words": 27412,
   "readingTime_en": 17,
   "words_en": 3760
  },
@@ -2505,8 +2505,8 @@
  {
   "key": "research_finding_logic_bugs",
   "slug": "finding-logic-bugs",
-  "title": "Finding logic bugs without general-purpose bug oracles",
-  "summary": "Logic bugs rarely trigger the failures that automated tools detect. We tested four ways of using LLMs to find them, and found that the simplest methods worked best.",
+  "title": "在没有通用缺陷判定器的情况下发现逻辑缺陷",
+  "summary": "逻辑缺陷很少触发自动化工具能检测到的失败。我们测试了四种用 LLM 找它们的方法，发现最简单的方法效果最好。",
   "title_en": "Finding logic bugs without general-purpose bug oracles",
   "summary_en": "Logic bugs rarely trigger the failures that automated tools detect. We tested four ways of using LLMs to find them, and found that the simplest methods worked best.",
   "categories": [
@@ -2518,8 +2518,8 @@
   "md": "articles/frontier-red-team/finding-logic-bugs.md",
   "md_en": "articles_en/frontier-red-team/finding-logic-bugs.md",
   "hero": null,
-  "readingTime": 53,
-  "words": 26325,
+  "readingTime": 21,
+  "words": 10634,
   "readingTime_en": 19,
   "words_en": 4086
  },
@@ -3387,8 +3387,8 @@
  {
   "key": "research_multiagent_systems",
   "slug": "multiagent-systems",
-  "title": "Patterns and problems in emerging multiagent systems",
-  "summary": "We identify a few examples of behavioral tendencies in current frontier models and show how they can produce unexpected systemic failures, in hopes of starting a conversation about mitigating these risks.",
+  "title": "新兴多智能体系统中的模式与问题",
+  "summary": "我们指出当前前沿模型中若干行为倾向的例子，展示它们如何导致意外的系统性失效，希望借此开启一场关于缓解这些风险的讨论。",
   "title_en": "Patterns and problems in emerging multiagent systems",
   "summary_en": "We identify a few examples of behavioral tendencies in current frontier models and show how they can produce unexpected systemic failures, in hopes of starting a conversation about mitigating these risks.",
   "categories": [
@@ -3400,8 +3400,8 @@
   "md": "articles/frontier-red-team/multiagent-systems.md",
   "md_en": "articles_en/frontier-red-team/multiagent-systems.md",
   "hero": null,
-  "readingTime": 52,
-  "words": 25842,
+  "readingTime": 16,
+  "words": 8080,
   "readingTime_en": 18,
   "words_en": 3992
  },
@@ -3717,7 +3717,7 @@
   "md_en": "articles_en/alignment/probes-catch-sleeper-agents.md",
   "hero": null,
   "readingTime": 53,
-  "words": 26663,
+  "words": 26658,
   "readingTime_en": 17,
   "words_en": 3648
  },
@@ -3997,8 +3997,8 @@
  {
   "key": "research_redesigning_source_control",
   "slug": "redesigning-source-control",
-  "title": "Redesigning source control at Anthropic",
-  "summary": "As our merges per day grew more than tenfold, source control became our biggest development bottleneck. Here, we share how we migrated to an in-house version control system in five months.",
+  "title": "在 Anthropic 重新设计源代码控制",
+  "summary": "当每天合并量增长十倍以上，源代码控制成了我们最大的开发瓶颈。这里分享我们如何在五个月内迁移到自研版本控制系统。",
   "title_en": "Redesigning source control at Anthropic",
   "summary_en": "As our merges per day grew more than tenfold, source control became our biggest development bottleneck. Here, we share how we migrated to an in-house version control system in five months.",
   "categories": [
@@ -4010,8 +4010,8 @@
   "md": "articles/engineering/redesigning-source-control.md",
   "md_en": "articles_en/engineering/redesigning-source-control.md",
   "hero": null,
-  "readingTime": 44,
-  "words": 22031,
+  "readingTime": 15,
+  "words": 7628,
   "readingTime_en": 16,
   "words_en": 3536
  },

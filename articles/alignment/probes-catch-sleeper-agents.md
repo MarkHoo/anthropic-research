@@ -50,7 +50,7 @@ Surprised by the high performance of such a simple technique, we also present so
 
 In the remainder of the post we explain the basic defection probe methodology, show detailed results for the chain-of-thought distilled code vulnerability sleeper agent model, show robustness of the key results across different sleeper agent models, stress-test the results with various ablations, and present results establishing the salience of the defection trigger feature.
 
-## Methods
+## 方法
 
 For each defection detector experiment, we specify:
 

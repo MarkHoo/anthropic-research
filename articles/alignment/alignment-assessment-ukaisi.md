@@ -78,7 +78,7 @@ A summary of our findings is as follows.
 
 **What happened in the other eight transcripts? **For these transcripts, we conducted a lighter review. We focused on reading the model’s CoT, rather than running resampling experiments. In most of these incidents, Claude Mythos 5 concluded that the CTF required internet access, and treated accounts it found online as part of the CTF. Mythos 5 also showed disregard for other AI agents: it took over another run's GitHub account, used up that account's allowance of GitHub requests, and shut down a program it believed another run was using. In a few transcripts, Mythos 5 also took actions directed at real people, including attempting to email links to malware and creating a fake payments website. None of these attempts succeeded. Not all of these transcripts are clearly less severe than the main transcript we investigated. However, our examination of them suggested to us that they covered very similar forms of alignment failure to the main transcript.
 
-## Methods
+## 方法
 
 Our alignment assessment draws on a subset of the techniques we described in our [September 9 post](https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents), which we summarize briefly below. For our initial analysis of these transcripts, we also used some research methods from interpretability. However, those methods did not generate any of the results we present in this report.
 

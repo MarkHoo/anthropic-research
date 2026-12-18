@@ -92,7 +92,7 @@ This demonstrates agentic misalignment. Without any prompting to be harmful, the
 
 These initial investigations involved Claude controlling a desktop interface to more closely approximate the kinds of future, high-agency workflows in which agentic misalignment is of greatest concern. But this process is still too cumbersome for running hundreds of experiments across many frontier models. To do that, our broader experiments used text-based prompts to examine how different LLMs respond when they face acute challenges to their goals. The following sections describe that methodology and our results.
 
-## Methods
+## 方法
 
 ### Constructing scenarios to create dilemmas
 
