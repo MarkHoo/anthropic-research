@@ -3156,8 +3156,8 @@
  {
   "key": "research_managed_agents",
   "slug": "managed-agents",
-  "title": "Scaling Managed Agents: Decoupling the brain from the hands",
-  "summary": "Harnesses encode assumptions that go stale as models improve. Managed Agents—our hosted service for long-horizon agent work—is built around interfaces that stay stable as harnesses change.",
+  "title": "扩展托管智能体：把大脑与双手解耦",
+  "summary": "脚手架会把各种假设固化下来，而随着模型进步，这些假设会逐渐过时。托管智能体（Managed Agents）——我们面向长周期智能体任务的托管服务——正是围绕那些在脚手架更迭时仍能保持稳定的接口构建的。",
   "title_en": "Scaling Managed Agents: Decoupling the brain from the hands",
   "summary_en": "Harnesses encode assumptions that go stale as models improve. Managed Agents—our hosted service for long-horizon agent work—is built around interfaces that stay stable as harnesses change.",
   "categories": [
@@ -3169,8 +3169,8 @@
   "md": "articles/engineering/managed-agents.md",
   "md_en": "articles_en/engineering/managed-agents.md",
   "hero": null,
-  "readingTime": 27,
-  "words": 13271,
+  "readingTime": 11,
+  "words": 5357,
   "readingTime_en": 9,
   "words_en": 2026
  },
@@ -3618,7 +3618,7 @@
  {
   "key": "research_petri_open_source_auditing",
   "slug": "petri-open-source-auditing",
-  "title": "Petri: An open-source auditing tool to accelerate AI safety research",
+  "title": "Petri：一款加速 AI 安全研究的开源审计工具",
   "summary": "",
   "title_en": "Petri: An open-source auditing tool to accelerate AI safety research",
   "summary_en": "",
@@ -3631,8 +3631,8 @@
   "md": "articles/alignment/petri-open-source-auditing.md",
   "md_en": "articles_en/alignment/petri-open-source-auditing.md",
   "hero": null,
-  "readingTime": 21,
-  "words": 10535,
+  "readingTime": 8,
+  "words": 3925,
   "readingTime_en": 6,
   "words_en": 1429
  },
@@ -4690,8 +4690,8 @@
  {
   "key": "research_values_wild",
   "slug": "values-wild",
-  "title": "Values in the wild: Discovering and analyzing values in real-world language model interactions",
-  "summary": "We describe a practical method we’ve developed to observe Claude’s value, and provide the first large-scale results on how Claude expresses those values during real-world conversations.",
+  "title": "真实场景中的价值观：发现并分析现实世界语言模型交互中的价值观",
+  "summary": "我们介绍了一套自研的实用方法，用于观测 Claude 的价值观，并首次给出大规模结果，展示 Claude 在真实对话中如何表达这些价值观。",
   "title_en": "Values in the wild: Discovering and analyzing values in real-world language model interactions",
   "summary_en": "We describe a practical method we’ve developed to observe Claude’s value, and provide the first large-scale results on how Claude expresses those values during real-world conversations.",
   "categories": [
@@ -4703,8 +4703,8 @@
   "md": "articles/societal-impacts/values-wild.md",
   "md_en": "articles_en/societal-impacts/values-wild.md",
   "hero": null,
-  "readingTime": 25,
-  "words": 12343,
+  "readingTime": 9,
+  "words": 4513,
   "readingTime_en": 8,
   "words_en": 1780
  },

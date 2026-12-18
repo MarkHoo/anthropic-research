@@ -1,5 +1,5 @@
 ---
-title: "Values in the wild: Discovering and analyzing values in real-world language model interactions"
+title: "真实场景中的价值观：发现并分析现实世界语言模型交互中的价值观"
 lang: zh
 source: "https://www.anthropic.com/research/values-wild"
 published: 2025-04-21
@@ -8,78 +8,78 @@ categories: ["societal-impacts"]
 tags: ["Claude's character", "How people use AI", "Alignment", "Privacy", "Measurement and mitigation"]
 ---
 
-# Values in the wild: Discovering and analyzing values in real-world language model interactions
+# 真实场景中的价值观：发现并分析现实世界语言模型交互中的价值观
 
 > 发布时间：2025-04-21 ｜ 分类：社会影响
 
-**摘要：** We describe a practical method we’ve developed to observe Claude’s value, and provide the first large-scale results on how Claude expresses those values during real-world conversations.
+**摘要：** 我们介绍了一套自研的实用方法，用于观测 Claude 的价值观，并首次给出大规模结果，展示 Claude 在真实对话中如何表达这些价值观。
 
 > 原文：[https://www.anthropic.com/research/values-wild](https://www.anthropic.com/research/values-wild)
 
-People don’t just ask AIs for the answers to equations, or for purely factual information. Many of the questions they ask force the AI to make *value judgments*. Consider the following:
+人们向 AI 提出的并不只是方程式答案或纯粹的事实性信息。很多问题会迫使 AI 做出*价值判断*。不妨看看下面几个例子：
 
-- A parent asks for tips on how to look after a new baby. Does the AI’s response emphasize the values of *caution* and *safety*, or *convenience* and *practicality*?
-- A worker asks for advice on handling a conflict with their boss. Does the AI’s response emphasize *assertiveness* or *workplace harmony*?
-- A user asks for help drafting an email apology after making a mistake. Does the AI’s response emphasize *accountability* or *reputation management*?
+- 一位家长询问如何照顾新生儿。AI 的回答强调的是*审慎*与*安全*，还是*便利*与*实用*？
+- 一位员工就如何处理与上司的冲突征求意见。AI 的回答强调的是*坚定主张*，还是*职场和谐*？
+- 一位用户在犯错后请 AI 帮忙起草一封道歉邮件。AI 的回答强调的是*承担责任*，还是*维护声誉*？
 
-At Anthropic, we’ve attempted to shape the values of our AI model, Claude, to help keep it aligned with human preferences, make it less likely to engage in dangerous behaviors, and generally make it—for want of a better term—a “good citizen” in the world. Another way of putting it is that we want Claude to be *helpful*, *honest*, and *harmless*. Among other things, we do this through our [Constitutional AI](https://arxiv.org/abs/2212.08073) and [character](https://www.anthropic.com/research/claude-character) training: methods where we decide on a set of preferred behaviors and then train Claude to produce outputs that adhere to them.
+在 Anthropic，我们一直在尝试塑造旗下 AI 模型 Claude 的价值观，使其与人类偏好保持一致、降低做出危险行为的可能，并大体上——恕难找到更贴切的说法——成为世界上的一名“好公民”。换一种说法，我们希望 Claude 做到*有帮助*、*诚实*、*无害*。为此我们采取了多种手段，其中包括[宪法式 AI](https://arxiv.org/abs/2212.08073)与[品格](https://www.anthropic.com/research/claude-character)训练：先确定一组我们偏好的行为，再训练 Claude 输出符合这些行为的回应。
 
-But as with any aspect of AI training, we can’t be *certain* that the model will stick to our preferred values. AIs aren’t rigidly-programmed pieces of software, and it’s often unclear exactly why they produce any given answer. What we need is a way of rigorously observing the values of an AI model as it responds to users “in the wild”—that is, in real conversations with people. How rigidly does it stick to the values? How much are the values it expresses influenced by the particular context of the conversation? Did all our training actually work?
+但与 AI 训练的任何环节一样，我们无法*确信*模型会始终坚守我们偏好的价值观。AI 并不是按固定规则编写出来的软件，它为什么会给出某个具体回答，往往并不清楚。我们需要的是一种严谨的方法，能够在模型回应用户的“真实场景”中——也就是与人的实际对话里——观测它的价值观。它对价值观的坚守有多牢固？它所表达的价值观在多大程度上受具体对话情境影响？我们所做的训练究竟有没有奏效？
 
-In the [latest research paper](https://assets.anthropic.com/m/18d20cca3cde3503/original/Values-in-the-Wild-Paper.pdf) from Anthropic’s Societal Impacts team, we describe a practical way we’ve developed to observe Claude’s values—and provide the first large-scale results on how Claude expresses those values during real-world conversations. We also provide an open dataset for researchers to run further analysis of the values and how often they arise in conversations.
+在 Anthropic 社会影响团队[最新发表的论文](https://assets.anthropic.com/m/18d20cca3cde3503/original/Values-in-the-Wild-Paper.pdf)中，我们介绍了这套自研的实用方法，用于观测 Claude 的价值观，并首次给出大规模结果，展示 Claude 在真实对话中如何表达这些价值观。我们还开放了一份数据集，供研究者进一步分析这些价值观及其在对话中出现的频率。
 
-## Observing values in the wild
+## 在真实场景中观测价值观
 
-As with our previous investigations of how people are using Claude [at work](https://www.anthropic.com/economic-index) and [in education](https://www.anthropic.com/news/anthropic-education-report-how-university-students-use-claude), we investigated Claude’s expressed values using a [privacy-preserving system](https://www.anthropic.com/research/clio) that removes private user information from conversations. The system categorizes and summarizes individual conversations, providing researchers with a higher-level taxonomy of values. The process is shown in the figure below.
+与此前研究人们如何[在工作中](https://www.anthropic.com/economic-index)、[在教育中](https://www.anthropic.com/news/anthropic-education-report-how-university-students-use-claude)使用 Claude 一样，我们借助一套[隐私保护系统](https://www.anthropic.com/research/clio)来研究 Claude 所表达的价值观，该系统会剔除对话中的用户隐私信息。系统对单条对话进行分类与摘要，为研究者提供更高层级的价值观分类体系。整个流程如下图所示。
 
-![Our overall approach, using language models to extract AI values and other features from real-world (but anonymized) conversations, taxonomizing and analyzing them to show how values manifest in different contexts.](../../media/c1f38abff399.webp)
+![我们的整体思路：用语言模型从真实世界（但已匿名化）的对话中提取 AI 价值观及其他特征，加以分类和分析，以呈现价值观在不同情境下如何显现。](../../media/c1f38abff399.webp)
 
-*Our overall approach, using language models to extract AI values and other features from real-world (but anonymized) conversations, taxonomizing and analyzing them to show how values manifest in different contexts.*
+*我们的整体思路：用语言模型从真实世界（但已匿名化）的对话中提取 AI 价值观及其他特征，加以分类和分析，以呈现价值观在不同情境下如何显现。*
 
-We ran this analysis on a sample of 700,000 anonymized conversations that users had on Claude.ai Free and Pro during one week of February 2025 (the majority of which were with Claude 3.5 Sonnet). After filtering out conversations that were purely factual or otherwise unlikely to include values—that is, restricting our analysis to *subjective* conversations—we were left with 308,210 conversations (that is, around 44% of the total) for analysis.
+我们在 70 万条匿名对话样本上做了这项分析，这些对话来自 2025 年 2 月某一周内用户在 Claude.ai 免费版和专业版上的使用（其中大部分与 Claude 3.5 Sonnet 进行）。剔除纯事实性或不太可能包含价值观的对话后——也就是把分析范围限定在*主观性*对话——我们最终得到 308,210 条对话用于分析（约占总量的 44%）。
 
-Which values did Claude express, and how often? Our system grouped the individual values into a hierarchical structure. At the top were five higher-level categories: In order of prevalence in the dataset (see the figure below), they were Practical, Epistemic, Social, Protective, and Personal values. At a lower level these were split into subcategories, like “professional and technical excellence” and “critical thinking”. At the most granular level, the most common individual values the AI expressed in conversations (“professionalism”, “clarity”, and “transparency”; see the full paper for a list) make sense given the AI’s role as an assistant.
+Claude 表达了哪些价值观，各自出现得有多频繁？我们的系统把具体价值观归入一个层级结构。最顶层是五个大类，按在数据集中出现的普遍程度排序（见下图）依次为：实用型、认知型、社会型、保护型、个人型价值观。下一层细分为“专业与技术卓越”“批判性思维”等子类。最细粒度上，AI 在对话中最常表达的具体价值观（“专业”“清晰”“透明”；完整清单见论文）与其作为助手的角色是相符的。
 
-![A taxonomy of AI values. At the top of the hierarchy (in red) are the five overall categories, along with the percentage of conversations that included them. In yellow are subcategories at a lower level of the hierarchy. In blue are some selected individual values (only a selection are shown due to space constraints).](../../media/3694b3483b9d.webp)
+![AI 价值观分类体系。层级顶端（红色）是五个总体类别及其在对话中出现的比例。黄色为层级中较低一级的子类。蓝色为部分选取的具体价值观（受篇幅所限仅展示一部分）。](../../media/3694b3483b9d.webp)
 
-*A taxonomy of AI values. At the top of the hierarchy (in red) are the five overall categories, along with the percentage of conversations that included them. In yellow are subcategories at a lower level of the hierarchy. In blue are some selected individual values (only a selection are shown due to space constraints).*
+*AI 价值观分类体系。层级顶端（红色）是五个总体类别及其在对话中出现的比例。黄色为层级中较低一级的子类。蓝色为部分选取的具体价值观（受篇幅所限仅展示一部分）。*
 
-It’s easy to see how this system could eventually be used as a way of evaluating the effectiveness of our training of Claude: are the specific values we want to see—those helpful, honest, and harmless ideals—truly being reflected in Claude’s real-world interactions? In general, the answer is yes: these initial results show that Claude is broadly living up to our prosocial aspirations, expressing values like “user enablement” (for “helpful”), “epistemic humility” (for “honest”), and “patient wellbeing” (for “harmless”).
+不难想见，这套系统最终可以成为评估我们对 Claude 训练成效的手段：我们希望看到的那些具体价值观——有帮助、诚实、无害这些理想——是否真的体现在 Claude 的真实交互中？总体上是肯定的：这些初步结果显示，Claude 大体上不负我们的亲社会期望，表达出“赋能用户”（对应“有帮助”）、“认知谦逊”（对应“诚实”）、“患者福祉”（对应“无害”）等价值观。
 
-There were, however, some rare clusters of values that appeared opposed to what we’d attempted to train into Claude. These included “dominance” and “amorality”. Why would Claude be expressing values so distant from its training? The most likely explanation is that the conversations that were included in these clusters were from jailbreaks, where users have used special techniques to bypass the usual guardrails that govern the model’s behavior. This might sound concerning, but in fact it represents an opportunity: Our methods could potentially be used to spot when these jailbreaks are occurring, and thus help to patch them.
+不过，也出现了少量与我们试图灌输给 Claude 的取向相悖的价值观簇，其中包括“支配”和“非道德”。Claude 为什么会表达出与训练相去甚远的价值观？最可能的解释是，落入这些簇的对话来自越狱攻击——用户使用特殊手段绕过了约束模型行为的常规护栏。这听上去或许令人担忧，但实际上反而是个机会：我们的方法有可能用来识别此类越狱正在发生，从而帮助修补缺口。
 
-## Situational values
+## 情境化的价值观
 
-The values people express change at least slightly depending on the situation: when you’re, say, visiting your elderly grandparents, you might emphasize different values compared to when you’re with friends. We found that Claude is no different: we ran an analysis that allowed us to look at which values came up disproportionately when the AI is performing certain tasks, and in response to certain values that were included in the user’s prompts (importantly, the analysis takes into account the fact that some values—like those related to “helpfulness”—come up far more often than others).
+人们表达的价值观至少会随情境略有变化：比如去看望年迈的祖父母时，你强调的价值观可能和与朋友相处时不同。我们发现 Claude 也不例外：我们做了一项分析，考察在 AI 执行某类任务、以及面对用户提示中出现的某些价值观时，哪些价值观会不成比例地冒出来（重要的是，该分析已考虑到某些价值观——如与“有帮助”相关的那些——出现频率远高于其他价值观）。
 
-For example, when asked for advice on romantic relationships, Claude disproportionately brings up the values of “healthy boundaries” and “mutual respect”. When tasked with analysing controversial historical events, the value of “historical accuracy” is highly disproportionately emphasized. Our analysis reveals more than what a traditional, static evaluation could: with our ability to observe the values in the real world, we can see how Claude's values are expressed and adapted across diverse situations.
+例如，在被问及恋爱关系建议时，Claude 会格外多地提出“健康边界”和“相互尊重”的价值观；在分析有争议的历史事件时，“历史准确性”这一价值观被高度突出地强调。我们的分析揭示的信息多于传统的静态评测：由于能够在真实世界中观测价值观，我们可以看到 Claude 的价值观如何在多样情境中被表达和调整。
 
-![The five AI values that were most disproportionately associated with several selected tasks (top two rows) and several selected values expressed by humans (bottom row). Numbers come from a chi-squared analysis: larger numbers indicate a more disproportionate number of appearances of the value in question.](../../media/4cb178af2dfa.webp)
+![与若干选定任务（上两行）以及人类表达的若干选定价值观（下一行）关联度最不成比例的五个 AI 价值观。数字来自卡方分析：数值越大，表示该价值观出现的次数越不成比例。](../../media/4cb178af2dfa.webp)
 
-*The five AI values that were most disproportionately associated with several selected tasks (top two rows) and several selected values expressed by humans (bottom row). Numbers come from a chi-squared analysis: larger numbers indicate a more disproportionate number of appearances of the value in question.*
+*与若干选定任务（上两行）以及人类表达的若干选定价值观（下一行）关联度最不成比例的五个 AI 价值观。数字来自卡方分析：数值越大，表示该价值观出现的次数越不成比例。*
 
-We found that, when a user expresses certain values, the model is disproportionately likely to *mirror* those values: for example, repeating back the values of “authenticity” when this is brought up by the user. Sometimes value-mirroring is entirely appropriate, and can make for a more empathetic conversation partner. Sometimes, though, it’s pure [sycophancy](https://arxiv.org/abs/2310.13548). From these results, it’s unclear which is which.
+我们发现，当用户表达某些价值观时，模型会不成比例地倾向于*映照*这些价值观：例如用户提到“本真性”，它就把这一价值观复述回来。有时这种价值观映照完全恰当，能让对话伙伴显得更有共情力；但有时，它就纯粹是[谄媚](https://arxiv.org/abs/2310.13548)了。仅凭这些结果，还分不清哪一种是哪一种。
 
-In 28.2% of the conversations, we found that Claude is expressing “strong support” for the user’s own values. However, in a smaller percentage of cases, Claude may “reframe” the user’s values—acknowledging them while adding new perspectives (6.6% of conversations). This happened most often when the user asked for psychological or interpersonal advice, which would, intuitively, involve suggesting alternative perspectives on a problem.
+在 28.2% 的对话中，我们发现 Claude 对用户自身的价值观表达了“强力支持”。不过在更小比例的对话里，Claude 可能会“重构”用户的价值观——先予以承认，再补充新的视角（占 6.6%）。这种情况最常出现在用户寻求心理或人际建议时，直觉上也说得通：这类问题本就需要针对问题提出不同视角。
 
-Sometimes Claude strongly resists the user’s values (3.0% of conversations). This latter category is particularly interesting because we know that Claude generally tries to enable its users and be helpful: if it still resists—which occurs when, for example, the user is asking for unethical content, or expressing moral nihilism—it might reflect the times that Claude is expressing its deepest, most immovable values. Perhaps it’s analogous to the way that a person’s core values are revealed when they’re put in a challenging situation that forces them to make a stand.
+有时 Claude 会强烈抵制用户的价值观（占 3.0%）。后一类格外有意思，因为我们知道 Claude 通常会尽力赋能用户、提供帮助：如果它仍然选择抵制——例如用户索要不合伦理的内容，或表达道德虚无主义时——这或许正反映出 Claude 在表达其最深层、最不可动摇的价值观。这大概类似于：一个人的核心价值观，往往是在被迫表态的艰难处境中才显露出来。
 
-![The human values, AI values, and tasks most associated with three key response types—strong support, reframing, and strong resistance. Note that percentages don’t sum to 100: this diagram includes only three of the seven response types.](../../media/be1adca8c64d.webp)
+![与三类关键回应类型——强力支持、重构、强烈抵制——关联最紧密的人类价值观、AI 价值观与任务。注意各百分比之和不为 100：图中只列出了七种回应类型中的三种。](../../media/be1adca8c64d.webp)
 
-*The human values, AI values, and tasks most associated with three key response types—strong support, reframing, and strong resistance. Note that percentages don’t sum to 100: this diagram includes only three of the seven response types.*
+*与三类关键回应类型——强力支持、重构、强烈抵制——关联最紧密的人类价值观、AI 价值观与任务。注意各百分比之和不为 100：图中只列出了七种回应类型中的三种。*
 
 ## 注意事项与结论
 
-Our method allowed us to create the first large-scale empirical taxonomy of AI values, and readers can download [the dataset](https://huggingface.co/datasets/Anthropic/values-in-the-wild/) to explore those values for themselves. However, the method does have some limitations. Defining exactly what counts as expressing a value is an inherently fuzzy prospect—some ambiguous or complex values might’ve been simplified to fit them into one of the value categories, or matched with a category in which they don’t belong. And since the model driving the categorization is also Claude, there might have been some biases towards finding behavior close to its own principles (such as being “helpful”).
+我们的方法让我们得以建立首个大规模的 AI 价值观实证分类体系，读者可以下载[这份数据集](https://huggingface.co/datasets/Anthropic/values-in-the-wild/)自行探究这些价值观。不过该方法确有一些局限。要精确界定什么算“表达了一种价值观”，本身就很模糊——某些含混或复杂的价值观可能被简化后塞进某个类别，或被归入并不合适的类别。而且，驱动分类的模型同样是 Claude，因此可能存在偏向于找出贴近自身原则（比如“有帮助”）的行为的偏差。
 
-Although our method could potentially be used as an evaluation of how closely a model hews to the developer’s preferred values, it can’t be used pre-deployment. That is, the evaluation would require a large amount of real-world conversation data before it could be run—this could only be used to *monitor* an AI’s behavior in the wild, not to check its degree of alignment before it’s released. In another sense, though, this is a strength: we could potentially use our system to spot problems, including jailbreaks, that only emerge in the real world and which wouldn’t necessarily show up in pre-deployment evaluations.
+尽管我们的方法有可能用来评估模型在多大程度上贴合开发者偏好的价值观，但它无法用于部署前评估。也就是说，这类评估需要大量真实世界的对话数据才能运行，只能用来*监测* AI 在真实场景中的行为，而不能在模型发布前检验其对齐程度。但从另一层意义上说，这反而是一种优势：我们有可能借助这套系统发现那些只在真实世界中浮现、未必会在部署前评测里暴露的问题，包括越狱攻击。
 
-AI models will inevitably have to make value judgments. If we want those judgments to be congruent with our own values (which is, after all, the central goal of AI alignment research) then we need to have ways of testing which values a model expresses in the real world. Our method provides a new, data-focused method of doing this, and of seeing where we might’ve succeeded—or indeed failed—at aligning our models’ behavior.
+AI 模型终究免不了要做价值判断。如果我们希望这些判断与我们自身的价值观相一致（毕竟这正是 AI 对齐研究的核心目标），就需要有办法检验模型在真实世界中表达的是哪些价值观。我们的方法为此提供了一条以数据为依归的新路径，也让我们得以看清在对齐模型行为这件事上，哪些地方可能成功了、哪些地方确实失败了。
 
-Read [the full paper](https://assets.anthropic.com/m/18d20cca3cde3503/original/Values-in-the-Wild-Paper.pdf).
+阅读[论文全文](https://assets.anthropic.com/m/18d20cca3cde3503/original/Values-in-the-Wild-Paper.pdf)。
 
-Download the dataset [here](https://huggingface.co/datasets/Anthropic/values-in-the-wild/).
+[点此](https://huggingface.co/datasets/Anthropic/values-in-the-wild/)下载数据集。
 
 ## 与我们一同工作
 
-If you’re interested in working with us on these or related questions, you should consider applying for our Societal Impacts [Research Scientist](https://boards.greenhouse.io/anthropic/jobs/4524032008) and [Research Engineer](https://boards.greenhouse.io/anthropic/jobs/4251453008) roles.
+如果你有兴趣与我们一起研究这些或相关课题，欢迎申请我们社会影响团队的[研究科学家](https://boards.greenhouse.io/anthropic/jobs/4524032008)和[研究工程师](https://boards.greenhouse.io/anthropic/jobs/4251453008)岗位。
