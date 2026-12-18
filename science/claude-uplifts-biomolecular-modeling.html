@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude如何提升生物分子模型 | Anthropic 研究中文</title>
+<meta name="description" content="Claude制作了科学家用来更快、更高效地预测和设计生物分子的开源模型。 Claude 在不到四个星期的时间里优化了其中 30 多个模型，平均速度提高了大约 4 倍。它还创建了一种低内存模式，能够在单个 NVIDIA GPU 节点上准确预测超过 10,000 个标记（氨基酸、核苷酸以及小分子和离子的原子）的生物分子系统。">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" hreflang="zh-CN" href="claude-uplifts-biomolecular-modeling.html">
+<link rel="alternate" hreflang="en" href="../en/science/claude-uplifts-biomolecular-modeling.html">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html">Anthropic 研究中文</a>
+  <nav class="nav">
+    <a href="../index.html">首页</a>
+    <a href="../categories/index.html">分类</a>
+    <a href="../search.html">搜索</a>
+    <a class="lang-switch" href="../en/science/claude-uplifts-biomolecular-modeling.html">English</a>
+  </nav>
+</header>
+<main class="container">
+<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-09-17</span></div><h1>Claude如何提升生物分子模型</h1>
+<blockquote>
+<p>发布时间：2026-09-17 ｜ 分类：科学</p>
+</blockquote>
+<p><strong>摘要：</strong> Claude制作了科学家用来更快、更高效地预测和设计生物分子的开源模型。 Claude 在不到四个星期的时间里优化了其中 30 多个模型，平均速度提高了大约 4 倍。它还创建了一种低内存模式，能够在单个 NVIDIA GPU 节点上准确预测超过 10,000 个标记（氨基酸、核苷酸以及小分子和离子的原子）的生物分子系统。</p>
+<blockquote>
+<p>原文：<a href="https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling">https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling</a></p>
+</blockquote>
+<p><em>在这篇帖子中，我们分享了Claude如何使科学家使用的开源模型能够更快、更节省内存地预测和设计生物分子。在</em><a href="https://claude.com/product/claude-science"><em>Claude Science</em></a><em>中，Claude在不到四周的时间里优化了30多个模型，平均提升了约4倍的速度。它还推出了低内存模式，使得在单个NVIDIA GPU节点上能够准确预测超过10,000个令牌（氨基酸、核苷酸以及小分子和离子的原子）的生物分子系统。我们正在开源所有优化后的代码，并宣布举办一场与Adaptyv Bio联合举办的蛋白质设计竞赛，该竞赛由高达100万美元的Claude积分和超过5,000种设计的湿实验室验证支持。</em></p>
+<p><video controls playsinline muted loop autoplay preload="metadata" src="../media/bb0866da1609.mp4"></video></p>
+<p>最近，我们<a href="https://www.anthropic.com/research/Claude-accelerates-protein-design">分享了研究结果</a>，证明了Claude能够通过专家级操作开源蛋白质设计和结构预测模型来设计<em>全新</em>蛋白质结合物。<em>全新</em>结合物是小型、通过计算设计的蛋白质，它们能够紧密地附着在特定目标分子上，以激活、阻断或传递某种物质。</p>
+<p>尽管这是人工智能科学能力的令人鼓舞的展示，也是推进药物发现的重要一步，但所需的资源比绝大多数蛋白质设计师所能获得的要多得多。我们允许Claude在每个目标上在AI基础设施平台Modal上花费高达10,000美元，大约相当于2,500个NVIDIA H100 GPU小时。</p>
+<p>为了使此类研究更容易进行，我们开始探索推理优化以更有效地运行这些模型。作为这些优化的早期结果，<a href="https://www.anthropic.com/claude-fable-and-mythos-5-1">Claude Mythos 5.1</a> 加速了七个开源生物学模型，使它们的运行速度提高了 2.5 倍。</p>
+<p>在这里，我们展示了新的研究成果，表明一个内部通用的研究模型能够优化超过30种用于各种生物任务的深度学习模型，这些任务包括结构预测和蛋白质设计，以及基因组学和蛋白质语言模型。平均而言，Claude能够将这些任务的执行速度提高约4倍，同时几乎不牺牲精度，而在输出结果相同的情况下则提高了近2倍。Claude还提升了这些模型的内存使用效率，使得预测前所未有的大型生物分子系统成为可能。通过将这些成果与我们对之前的智能蛋白质设计方法的改进相结合，我们证明Claude能够实现与我们先前报告的结果相当的<em>计算机模拟</em>性能，且使用的GPU时间减少了两个数量级。</p>
+<p>除了蛋白质设计之外，这些专门的生物模型还被分子生物学家广泛使用，包括用于药物发现和开发。我们今天将所有这些模型的优化代码开源（<a href="https://github.com/anthropics/uplifting-biomolecular-modeling">此处</a>），以便更广泛的社区可以利用它们。您可以在我们的技术报告（<a href="https://assets.claude.com/e96b5807039a88168733d9687afe41dfbbd5de13.pdf">此处</a>）中找到更多详细信息。</p>
+<p>为了进一步支持社区，我们还与 Adaptyv Bio 共同赞助蛋白质设计竞赛，该竞赛是[开放式蛋白质设计竞赛](https:// Proteinbase.com/competitions)的先驱。我们共同选择了当今能力前沿的五个具有挑战性的问题。得益于 Modal 和 Twist Bioscience 的慷慨捐助，我们与 Adaptyv 一起承诺提供高达 100 万美元的 Claude 积分和 250,000 美元的 Modal 计算积分，以及对 5,000 多个设计的湿实验室验证。查找更多信息（[此处](https:// Proteinbase.com/competitions/anthropic-adaptyv-2026)）和（<a href="https://docs.google.com/forms/d/e/1FAIpQLSc0Hz1ZWYTt_wkn76ViVxDghmEhG_OeVEcj9YGHxLWqxF1kWw/viewform?usp=dialog">在此处申请</a>）。</p>
+<h2>加速蛋白质结构预测和设计模型</h2>
+<p>蛋白质结构预测是仅根据蛋白质的氨基酸序列确定蛋白质的三维结构的问题。与此同时，蛋白质设计是创造具有特定结构、功能或一组特性的蛋白质的过程。这些计算工具共同使科学家能够探究关键的生物分子过程，例如癌症是如何形成的，并创造有用的分子，例如可以针对这些癌症的药物。</p>
+<p>现代结构预测模型，如AlphaFold3、OpenFold3和Boltz-2，其大部分计算运行时间和内存都用于两项操作：三角形注意力处理和三角形乘法运算，这些操作针对的是三元组标记。这些操作使得对生物分子系统的几何结构进行建模成为可能，但计算成本极高，因为其在运行时间和内存方面都是立方级增长：系统规模翻倍需要8倍的时间和内存，而三倍则需要27倍。</p>
+<p>编写内核（用于 GPU 等加速计算硬件的低级软件翻译层）是降低这些成本的标准方法。鉴于其重要性，三角形注意力和乘法一直是专门内核开发工作的主题，首先是 NVIDIA 的 <a href="https://github.com/nvidia/cuequivariance">cuEquivariance</a>，最近是 NVIDIA 的 <a href="https://github.com/NVIDIA-BioNeMo/BioNeMo-Inference-Runtime">BioNeMo 推理运行时</a> (BioNeMo-IR)。</p>
+<p>为了优化结构预测模型的推理，我们与 Claude 合作开发了 FlashPairformer，这是一组可加速三角形注意力和乘法的自定义内核。它达到了新的最先进水平，在三角形注意力方面平均优于<a href="https://github.com/nvidia/cuequivariance">现场标准</a> 2.7-2.9 倍，在三角形乘法方面平均优于 1.7-3.2 倍，具体取决于模型配置。</p>
+<p>![我们与 Claude 合作开发了 FlashPairformer，这是一组加速三角形注意力和乘法的自定义内核，它们是 Pairformer 架构的主要组件，是最先进的生物分子结构预测模型的基础。结果是相对于<a href="../media/f045e49d202e.webp">现场标准)(https://github.com/nvidia/cuequivariance)报告的。</a></p>
+<p><em>我们与 Claude 合作开发了 FlashPairformer，这是一组加速三角形注意力和乘法的自定义内核，它们是 Pairformer 架构的主要组件，是最先进的生物分子结构预测模型的基础。结果是相对于<a href="https://github.com/nvidia/cuequivariance">现场标准</a>报告的。</em></p>
+<p>除了开发可转移内核之外，我们还向 Claude 指出了每个单独的模型，目的是产生更具体的优化。其中包括缓存冗余的重新计算工作以及将死分支简化为其恒定输出等更改。这些改进的结合使结构预测模型平均加速了 4 倍，对于每个模型，我们确认 Claude 的加速版本不会影响下游任务（例如结构预测）的性能。</p>
+<p>经验丰富的工程师团队通常需要几周的时间才能为每个模型进行此类优化，并且工作通常不会在模型之间转移。 Claude 在 Anthropic 的两名技术人员的监督下，在不到四个星期的时间里加速了 30 多个跨生物分子结构预测、蛋白质设计、蛋白质语言建模和基因组学的开源模型，这两名技术人员在生物分子建模方面经验丰富，但之前没有推理优化或内核工程经验。我们的结果表明，前沿人工智能模型将帮助该领域的其他人更快、更轻松地构建科学工具。</p>
+<p><img src="../media/af3fa463682d.webp" alt="Claude 的优化加速了十多个生物分子结构预测模型，在精度降低最小的情况下平均实现了大约 4 倍的加速，在相同输出的情况下实现了大约 1.6 倍的加速。注意：ColabFold 1.6.3 同时发布的可选快速内核尚未在此处进行基准测试。" /></p>
+<p><em>Claude 的优化加速了十多个生物分子结构预测模型，在精度降低最小的情况下平均实现了大约 4 倍的加速，在相同输出的情况下实现了大约 1.6 倍的加速。注意：ColabFold 1.6.3 同时发布的可选快速内核尚未在此处进行基准测试。</em></p>
+<p><img src="../media/f834a058da38.webp" alt="Claude的优化还加速了多种蛋白质设计模型，涵盖幻觉、结构生成和反向折叠。这些模型依赖于各种架构，包括 AlphaFold 类结构转换器、扩散、流匹配和图神经网络。" /></p>
+<p><em>Claude的优化还加速了多种蛋白质设计模型，涵盖幻觉、结构生成和反向折叠。这些模型依赖于各种架构，包括 AlphaFold 类结构转换器、扩散、流匹配和图神经网络。</em></p>
+<p><img src="../media/cbb56ae8e761.webp" alt="我们为结构预测开发的快速模式在统计上与一组生物分子界面的默认设置没有区别。如果 DockQ 分数大于 0.23，我们称预测接口可接受。" /></p>
+<p><em>我们为结构预测开发的快速模式在统计上与一组生物分子界面的默认设置没有区别。如果 DockQ 分数大于 0.23，我们称预测接口可接受。</em></p>
+<h2>实现大规模生物分子系统的建模</h2>
+<p>除了加快这些蛋白质结构预测和设计模型的速度之外，我们还要求 Claude 减少大型分子机器建模中的内存使用量。细胞中的大部分工作都是由此类系统完成的，包括构建蛋白质的核糖体、为细胞提供动力的呼吸复合物以及帮助其他蛋白质折叠的伴侣。每个组件都是由数十个组件构建而成，其功能取决于这些组件如何组合在一起并相互作用。预测这么大的系统结构通常需要大多数分子生物学家无法访问的大量计算资源，例如跨多个 GPU 节点的推理。</p>
+<p>Claude 创建了一种低内存“Big”模式，可以对超过 10,000 个令牌的系统进行精确建模，并仅使用一个 NVIDIA GPU 节点就可以成功地对超过 70,000 个令牌的系统进行推理——这是以前无法完成的任务。使用 Big 模式成功折叠的分子机器包括人类线粒体复合物 I、TRiC 伴侣复合物、蛋白酶体和细菌核糖体，每一个都与其实验确定的结构紧密匹配。据我们所知，这些是使用结构预测模型准确折叠的最大结构之一，其中复杂的 I 和 70S 核糖体各包含超过 10,000 个标记，而 <a href="https://www.nature.com/articles/s41586-024-07487-w">AlphaFold3</a> 准确预测的 40S 核糖体由 7,663 个标记组成。</p>
+<p><img src="../media/edc00f34db83.webp" alt="Claude创建的低内存“大”模式能够使得开源结构预测模型在单个NVIDIA GPU节点上准确预测包含超过10,000个词元的生物分子系统，这表明这些专用模型能够将其泛化能力扩展到训练上下文之外的近1.5个数量级。前三行显示的是准确预测的系统；最后一行则显示的是不准确预测的系统。如果接口的DockQ得分至少为0.23，则被视为准确。" /></p>
+<p><em>Claude创建的低内存“大”模式能够使得开源结构预测模型在单个NVIDIA GPU节点上准确预测包含超过10,000个词元的生物分子系统，这表明这些专用模型能够将其泛化能力扩展到训练上下文之外的近1.5个数量级。前三行显示的是准确预测的系统；最后一行则显示的是不准确预测的系统。如果接口的DockQ得分至少为0.23，则被视为准确。</em></p>
+<p>为了测试 Claude 优化的极限，我们要求 Claude 预测比以前实现的任何结构都更大的结构。使用单个 8-GPU B300 节点，Claude 生成了整个病毒衣壳和蛋白质区室的预测，其大小从超过 31,000 个到超过 70,000 个令牌不等。这些系统比这些结构预测模型的训练环境大了近两个数量级，而且，也许并不令人惊讶的是，它们的预测不正确。然而，现在这种规模的推理障碍已显着降低，因为它只需要一个 NVIDIA B300 节点，这表明通过改进的工具，研究人员很快就能对一组日益复杂的生物系统进行计算建模。</p>
+<p><img src="../media/6ff737f958ee.webp" alt="“大”模式使开源结构预测模型能够利用一个 NVIDIA B300节点在前所未有的规模下成功进行推理。作为概念验证，功能运行是通过一次完整的处理过程完成的（无回收）。预测出的结构出现崩溃现象，表明其泛化能力远低于训练范围，几乎低了两个数量级。" /></p>
+<p><em>“大”模式使开源结构预测模型能够利用一个 NVIDIA B300节点在前所未有的规模下成功进行推理。作为概念验证，功能运行是通过一次完整的处理过程完成的（无回收）。预测出的结构出现崩溃现象，表明其泛化能力远低于训练范围，几乎低了两个数量级。</em></p>
+<h2>Claude 能够高效地设计<em>全新</em>蛋白质结合体</h2>
+<p>在我们之前关于蛋白质设计的研究中，我们向 Claude 提供了一个大约16,000字的提示词，鼓励它使用子代理，并在24小时内每个目标上花费高达10,000美元用于Modal任务（约2,500 NVIDIA H100 GPU小时）。在这里，我们让一个 Claude 模型使用一个 NVIDIA H200 设备以及24小时的实际处理时间，一个约1,100字的提示词，以及一份预装工具的参考手册，没有子代理，也没有人类指导设计过程。</p>
+<p>我们使用了本文中描述的加速生物分子模型，对三种 Claude 模型（Mythos 5.1、Mythos 5 和 Opus 5）进行了针对16个靶点的测试。我们根据<a href="https://www.biorxiv.org/content/10.1101/2025.02.10.637595v2">ipSAE</a>评分来评估设计方案，这是一种<em>计算机模拟</em>评分方法，已被证明在实际实验中能够预测结合情况。在16个靶点平均情况下，所有三种 Claude 模型中得分最高的设计方案所得到的 ipSAE值与我们的早期 Mythos 5.1 测试大致相同，尽管使用的 GPU 时间大约减少了两个数量级。我们还考虑了 Claude 令牌成本，发现通过总共花费约150美元用于 GPU 和令牌，就可以获得与之前测试相当的<em>计算机模拟</em>性能水平。</p>
+<p><img src="../media/221258aa7f6d.webp" alt="一个能够使用一个 NVIDIA H200 设备并拥有 24 小时wall时间限制的 Claude模型，专门设计了新的蛋白质结合器，其计算机模拟结合分数与我们之前的 Mythos 5.1 项目相当（虚线），该模型可以使用子代理，并且使用的 GPU时间约为前者的 100 倍。每条曲线代表由 Claude模型协调加速生物分子模型的 ipSAE分数（计算机模拟结合分数）的中位数（上方）或最大值（下方）。我们展示了分数与估计的 GPU使用量（左侧）、令牌使用量（中间）及其组合（右侧）的关系。结果是在 16 个靶点上进行平均计算，每个靶点最多进行五次独立运行。" /></p>
+<p><em>一个能够使用一个 NVIDIA H200 设备并拥有 24 小时wall时间限制的 Claude模型，专门设计了新的蛋白质结合器，其</em>计算机模拟<em>结合分数与我们之前的 Mythos 5.1 项目相当（虚线），该模型可以使用子代理，并且使用的 GPU时间约为前者的 100 倍。每条曲线代表由 Claude模型协调加速生物分子模型的 ipSAE分数（<em>计算机模拟</em>结合分数）的中位数（上方）或最大值（下方）。我们展示了分数与估计的 GPU使用量（左侧）、令牌使用量（中间）及其组合（右侧）的关系。结果是在 16 个靶点上进行平均计算，每个靶点最多进行五次独立运行。</em></p>
+<h2>与 Adaptyv Bio共同主办一个蛋白质设计竞赛</h2>
+<p>上述优化技术帮助我们更高效地预测和设计分子，同时实现了原本资源有限无法实现的功能。为了展示这些优化带来的提升以及Claude在分子设计领域的广泛影响，我们与Adaptyv Bio合作推出了<a href="https://proteinbase.com/competitions/anthropic-adaptyv-2026">一个蛋白质设计竞赛</a>。我们选择了五个当前蛋白质设计能力前沿的问题，包括物种交叉反应性、pH敏感性、肽类与MHC的特异性等挑战，以及GPCR这样的复杂目标。</p>
+<p>与Adaptyv团队一起，我们将对社区提交的5000多种设计进行实验验证，以解决这些问题。我们将为参与研究的人员提供高达100万美元的Claude积分及额外的实验验证资金；Modal将提供高达25万美元的计算积分；Twist Bioscience则将提供用于比赛的DNA材料。您可以在<a href="https://proteinbase.com/competitions/anthropic-adaptyv-2026">这里</a>和<a href="https://docs.google.com/forms/d/e/1FAIpQLSc0Hz1ZWYTt_wkn76ViVxDghmEhG_OeVEcj9YGHxLWqxF1kWw/viewform?usp=dialog">此处</a>了解更多信息，包括资格标准。</p>
+<p>我们通过生命科学验证计划开始为生命科学家提供前沿人工智能能力，以帮助他们开展与生物学相关的工作。我们最近招募了第一批组织参与，并于今日开启该计划的公共测试版。您可以点击<a href="https://www.anthropic.com/news/life-sciences-verification-program">此处</a>了解更多信息。</p>
+<h3>进一步阅读</h3>
+<p>以下资源提供了有关上述结果的进一步技术深度和更详细信息：</p>
+<ul>
+<li><a href="https://proteinbase.com/competitions/anthropic-adaptyv-2026">蛋白质设计竞赛页面</a>和<a href="https://docs.google.com/forms/d/e/1FAIpQLSc0Hz1ZWYTt_wkn76ViVxDghmEhG_OeVEcj9YGHxLWqxF1kWw/viewform">申请表格</a>;</li>
+<li><a href="https://github.com/anthropics/uplifting-biomolecular-modeling">专业分子模型代码</a>;</li>
+<li><a href="https://assets.claude.com/e96b5807039a88168733d9687afe41dfbbd5de13.pdf">技术报告</a>.</li>
+</ul>
+</article>
+<a class="back" href="../index.html">← 返回全部文章</a>
+</main>
+<footer class="site-footer">
+  <p>内容译自 <a href="https://www.anthropic.com/research">anthropic.com/research</a>，仅供学习阅读。版权归 Anthropic 所有。</p>
+</footer>
+</body>
+</html>

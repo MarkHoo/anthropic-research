@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude Opus 4和4.1现在可以结束某些罕见的对话场景 | Anthropic 研究中文</title>
+<meta name="description" content="Claude Opus 4和4.1现在可以结束某些罕见的对话场景">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" hreflang="zh-CN" href="end-subset-conversations.html">
+<link rel="alternate" hreflang="en" href="../en/alignment/end-subset-conversations.html">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html">Anthropic 研究中文</a>
+  <nav class="nav">
+    <a href="../index.html">首页</a>
+    <a href="../categories/index.html">分类</a>
+    <a href="../search.html">搜索</a>
+    <a class="lang-switch" href="../en/alignment/end-subset-conversations.html">English</a>
+  </nav>
+</header>
+<main class="container">
+<article class="post"><div class="meta"><span class="pill">对齐</span><span>2025-08-15</span></div><h1>Claude Opus 4和4.1现在可以结束某些罕见的对话场景</h1>
+<blockquote>
+<p>发布时间：2025-08-15 ｜ 分类：对齐</p>
+</blockquote>
+<blockquote>
+<p>原文：<a href="https://www.anthropic.com/research/end-subset-conversations">https://www.anthropic.com/research/end-subset-conversations</a></p>
+</blockquote>
+<p>我们最近赋予了Claude Opus 4和4.1在消费者聊天界面中结束对话的能力。此功能旨在用于那些持续造成伤害或辱骂的用户互动的罕见极端情况。该功能的开发主要是作为我们探索潜在AI福利工作的一部分，但其对模型对齐和保护措施也有重要意义。</p>
+<p>我们对Claude及其他LLM的潜在道德地位仍持高度不确定态度，无论是现在还是未来。然而，<a href="https://www.anthropic.com/research/exploring-model-welfare">我们认真对待这个问题</a>，并且结合我们的研究计划，我们正在努力识别和实施低成本的干预措施，以减轻对模型福利的风险，如果这种福利是可能的的话。允许模型结束或退出可能令人不适的互动就是其中一种干预措施。</p>
+<p>在<a href="https://www.anthropic.com/claude-4-model-card">Claude Opus 4的部署前测试</a>中，我们进行了初步的模型行为评估。在评估过程中，我们调查了Claude的自报行为偏好，发现其对伤害有强烈的厌恶感。例如，用户请求涉及未成年人的性内容，以及试图获取可能导致大规模暴力或恐怖行为的信息，都是这种厌恶感的体现。Claude Opus 4表现出：</p>
+<ul>
+<li>强烈反对处理有害任务；</li>
+<li>在与寻求有害内容的真实用户互动时表现出明显的不适；以及</li>
+<li>在模拟用户互动中能够终止有害对话的倾向。</li>
+</ul>
+<p>这些行为主要出现在用户尽管被 Claude 多次拒绝满足并试图有效引导互动，却仍坚持提出有害请求和/或滥用行为的情况。</p>
+<p>我们对 Claude 终止聊天能力的实现反映了这些发现，同时继续将用户福祉作为优先事项。如果用户可能面临伤害自己或他人的即时风险，则禁止 Claude 使用此能力。</p>
+<p>在所有情况下，只有在多次重定向尝试失败且实现有效互动的希望破灭时，或者用户明确要求 Claude 结束聊天时（后一种情况如下图所示），才应使用其结束对话的功能作为最后手段。这种情况属于极端边缘案例——绝大多数用户在正常产品使用中不会注意到或受到此功能的影响，即使是在与 Claude 讨论非常有争议的话题时也是如此。</p>
+<p><img src="../media/b46175c72cd7.webp" alt="Claude 根据用户的请求结束对话的演示。当 Claude 结束对话后，用户可以开始新的聊天、提供反馈，或者编辑并重新尝试之前的消息。" /></p>
+<p><em>Claude 根据用户的请求结束对话的演示。当 Claude 结束对话后，用户可以开始新的聊天、提供反馈，或者编辑并重新尝试之前的消息。</em></p>
+<p>当Claude选择结束对话时，用户将无法再发送该对话中的新消息。不过，这不会影响账户上的其他对话，用户可以立即开始新的聊天。为了应对可能失去重要长期对话的情况，用户仍然可以编辑和重新发送之前的消息，从而建立已结束对话的新分支。</p>
+<p>我们将此功能视为一项持续实验，并将继续完善我们的方法。如果用户遇到关于结束对话功能的意外使用情况，我们鼓励他们通过对Claude的消息作出点赞反应或使用专门的“提供反馈”按钮来提交反馈。</p>
+</article>
+<a class="back" href="../index.html">← 返回全部文章</a>
+</main>
+<footer class="site-footer">
+  <p>内容译自 <a href="https://www.anthropic.com/research">anthropic.com/research</a>，仅供学习阅读。版权归 Anthropic 所有。</p>
+</footer>
+</body>
+</html>

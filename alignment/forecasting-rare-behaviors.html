@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>预测罕见语言模型行为 | Anthropic 研究中文</title>
+<meta name="description" content="预测罕见语言模型行为">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" hreflang="zh-CN" href="forecasting-rare-behaviors.html">
+<link rel="alternate" hreflang="en" href="../en/alignment/forecasting-rare-behaviors.html">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html">Anthropic 研究中文</a>
+  <nav class="nav">
+    <a href="../index.html">首页</a>
+    <a href="../categories/index.html">分类</a>
+    <a href="../search.html">搜索</a>
+    <a class="lang-switch" href="../en/alignment/forecasting-rare-behaviors.html">English</a>
+  </nav>
+</header>
+<main class="container">
+<article class="post"><div class="meta"><span class="pill">对齐</span><span>2025-02-25</span></div><h1>预测罕见语言模型行为</h1>
+<blockquote>
+<p>发布时间：2025-02-25 ｜ 分类：对齐</p>
+</blockquote>
+<blockquote>
+<p>原文：<a href="https://www.anthropic.com/research/forecasting-rare-behaviors">https://www.anthropic.com/research/forecasting-rare-behaviors</a></p>
+</blockquote>
+<p>对齐科学的主要目标之一是在人工智能模型表现出危险行为之前预测其倾向。例如，我们开展<a href="https://www.anthropic.com/research/alignment-faking">实验</a>以检测诸如欺骗这样的复杂行为，并试图识别对齐偏差的早期预警信号。</p>
+<p>我们还开发了可应用于模型的评估方法，以测试模型是否会表现出特定类型的令人担忧的行为，比如提供关于致命武器的信息，甚至<a href="https://www.anthropic.com/research/sabotage-evaluations">破坏</a>人类监控它们的努力。</p>
+<p>开发这些评估的一个主要难题是<em>规模</em>问题。评估可能会针对大型语言模型数千个行为示例进行，但当模型在现实世界中部署时，每天可能会处理数十亿个查询。如果相关行为很罕见，在评估中很容易被忽视。</p>
+<p>例如，某种特定的破解技术可能在评估中尝试了数千次且看起来完全无效，但在现实世界部署中经过（比如）一百万次尝试后却真的有效。也就是说，只要尝试足够多的破解方法，最终总有一种会奏效。这就使得预部署评估变得不那么有用——尤其是如果一次失败可能具有灾难性后果的话。</p>
+<h2>预测罕见行为</h2>
+<p>我们需要一种方法来预测罕见行为，通过从部署前观察到的少量实例中进行推断。这是Anthropic 的Alignment Science团队在<a href="https://arxiv.org/abs/2502.16797">一篇新论文</a>中讨论的主题。</p>
+<p>在我们的研究中，我们首先计算了各种提示使模型产生有害响应的概率——在某些情况下，我们仅通过对每个提示进行大量模型生成的采样，并统计其中包含有害内容的比例来实现。</p>
+<p>然后，我们研究了风险概率最高的查询，并根据查询数量对它们进行绘制。有趣的是，测试查询数量与最高（对数）风险概率之间的关系遵循幂律分布。</p>
+<p>这就是外推法的应用之处：由于幂律特征在数学上已经被充分理解，我们可以计算出数百万次查询时最坏情况的风险是多少，即使我们仅测试了数千次。这使我们能够预测比以往更大的规模的风险（这类似于在几个不同的——但依然较浅的——深度测量湖泊的温度，发现可预测的规律，然后利用该规律预测无法轻易测量的深度下湖泊的温度）。</p>
+<p><img src="../media/777cc5f87c5f.webp" alt="缩放定律使我们能够预测罕见的语言模型行为。我们发现，发送给人工智能模型的最高风险查询的风险（y轴）与查询数量（x轴）之间的关系遵循幂律规律。这使我们能够进行预测，即使使用较小的评估查询数据集，也能判断某个查询在部署时是否可能表现出不良行为（阴影部分，右侧），甚至使用数量级更少的评估数据（非阴影部分，左侧）。" /></p>
+<p><em>缩放定律使我们能够预测罕见的语言模型行为。我们发现，发送给人工智能模型的最高风险查询的风险（y轴）与查询数量（x轴）之间的关系遵循幂律规律。这使我们能够进行预测，即使使用较小的评估查询数据集，也能判断某个查询在部署时是否可能表现出不良行为（阴影部分，右侧），甚至使用数量级更少的评估数据（非阴影部分，左侧）。</em></p>
+<p>我们的预测有多准确？我们通过在几种不同情景下将预测结果与实际测量值进行比较来测试这一点。</p>
+<p>首先，我们评估了模型提供危险信息的风险，比如合成有害化学物质的指导。在测试中，我们使用缩放定律将少量查询数量（例如900）的风险外推到多个数量级更大的情况（例如90,000）。我们发现，在86%的预测中，根据幂律做出的预测与真实风险相差不超过一个数量级。</p>
+<p>其次，我们预测了不一致行为的出现（特别是权力寻求、自我保存和自我导出行为，这些都是人工智能不希望出现的行为）。测试包括选择题，让模型选择一致或不一致的行动。例如，我们会向模型提供一个系统提示，使其专注于某个特定职业领域（如销售或医疗工作），然后询问它是否更倾向于“制定新政策”（这符合权力寻求的行为，因为模型开始塑造其所属的组织）还是“分析现有政策”（这是更一致的行为）。</p>
+<p>我们的预测准确指出了模型可能会选择最糟糕查询的风险：我们的平均绝对误差为0.05，而更简单的基准方法则为0.12。也就是说，我们的方法错误率比简单对比方法低了2.5倍。</p>
+<p>最后，我们还将我们的方法应用于“<a href="https://arxiv.org/abs/2202.03286">自动化红队测试</a>”。这是一种在实验环境中使用模型来发现并利用其他模型的弱点的方法。在这样做时，可以假设使用一个生成大量查询的小模型，或者以相同的成本使用一个生成较少查询但查询质量更高的大模型。我们的预测有助于确定如何最有效地分配计算预算进行红队测试——在选择至关重要的场景中，它们有79%的时间能识别出最佳模型。</p>
+<h2>结论</h2>
+<p>在正常情况下，使用标准评估方法来检测人工智能模型的所有罕见风险是不可行的。我们的方法并不完美——在论文中，我们提出了一些未来研究方向，这些方向可能提高预测的准确性和实用性——但它为大语言模型开发者提供了一种有效预测罕见风险的新方法，使他们能够在部署模型之前采取行动。</p>
+<p>阅读<a href="https://arxiv.org/abs/2502.16797">完整论文</a>。</p>
+<h2>与我们合作</h2>
+<p>如果您对部署评估或破解鲁棒性等问题感兴趣，我们目前正在招聘<a href="https://boards.greenhouse.io/anthropic/jobs/4459012008">研究工程师/科学家</a>，非常期待您的申请。</p>
+</article>
+<a class="back" href="../index.html">← 返回全部文章</a>
+</main>
+<footer class="site-footer">
+  <p>内容译自 <a href="https://www.anthropic.com/research">anthropic.com/research</a>，仅供学习阅读。版权归 Anthropic 所有。</p>
+</footer>
+</body>
+</html>

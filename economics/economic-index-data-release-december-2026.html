@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anthropic经济指数数据发布：2026年12月 | Anthropic 研究中文</title>
+<meta name="description" content="我们现在每月发布Anthropic经济指数数据，以便研究人员、政策制定者和公众能够追踪人工智能使用情况随时间的变化。本次发布涵盖截至2026年10月的数据。">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" hreflang="zh-CN" href="economic-index-data-release-december-2026.html">
+<link rel="alternate" hreflang="en" href="../en/economics/economic-index-data-release-december-2026.html">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html">Anthropic 研究中文</a>
+  <nav class="nav">
+    <a href="../index.html">首页</a>
+    <a href="../categories/index.html">分类</a>
+    <a href="../search.html">搜索</a>
+    <a class="lang-switch" href="../en/economics/economic-index-data-release-december-2026.html">English</a>
+  </nav>
+</header>
+<main class="container">
+<article class="post"><div class="meta"><span class="pill">经济学</span><span>2026-12-15</span></div><h1>Anthropic经济指数数据发布：2026年12月</h1>
+<blockquote>
+<p>发布时间：2026-12-15 ｜ 分类：经济学</p>
+</blockquote>
+<p><strong>摘要：</strong> 我们现在每月发布Anthropic经济指数数据，以便研究人员、政策制定者和公众能够追踪人工智能使用情况随时间的变化。本次发布涵盖截至2026年10月的数据。</p>
+<blockquote>
+<p>原文：<a href="https://www.anthropic.com/research/economic-index-data-release-december-2026">https://www.anthropic.com/research/economic-index-data-release-december-2026</a></p>
+</blockquote>
+<p>我们在2025年2月推出了人类经济指数，旨在帮助我们了解人工智能如何改变经济。该指数跟踪了不同职业、行业和地区的人们及企业如何使用Claude。我们公开了相关数据，以便研究人员和政策制定者能够基于我们的发现进行进一步研究。</p>
+<p>**自此次发布起，我们将每月发布人类经济指数数据。**指数背后的系统改进现在使我们能够近乎实时地追踪使用情况变化，因此我们可以更频繁地分享最新数据。我们将继续定期发布完整的人类经济指数报告。</p>
+<p>本次发布涵盖截至2026年10月的数据，包括Chat和Cowork、第一方API以及Claude Code的标准化月度数据集。对于Chat，我们提供回溯至2024年4月的月度时间序列数据。第一方API和Claude Code的数据则从2026年4月开始。</p>
+<h2>有哪些变化？</h2>
+<p>**数据将每月发布。**我们会在月份结束后的约45天发布月度数据。您可以从<a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">Hugging Face</a>或<a href="https://www.anthropic.com/economic-index">经济指数网站</a>下载数据集及其文档，在那里您还可以查看数据随时间的变化情况。</p>
+<p>**过去的数据可能会进行修订，每次修订都会有记录。**随着我们改进了数据分类方式，可能会更新过去的数据。每个新版本都会附带变更日志。</p>
+<h2>关于比较新报告与旧报告的说明</h2>
+<p>如<a href="https://assets.claude.com/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf">我们之前报告的附录</a>所述，我们重新构建了数据管道以更频繁地发布数据。因此，某些指标可能与过去报告中发布的数字有所不同。主要有四个差异：</p>
+<ul>
+<li>**采样：**过去的报告是从大约一周的时间段中抽取样本。现在我们每小时为每个产品抽取固定数量的对话样本，并按月份进行汇总。</li>
+<li><strong>分类：</strong>
+<ul>
+<li>过去的报告每次都使用当时可用的最新 Claude Sonnet 模型进行分类。本次发布使用 Sonnet 4.6 对每个月的数据进行分类。我们计划随着时间逐步迁移到更新模型，每次变更及其对数据的影响将在变更日志中记录。</li>
+<li>现在的分类器能够看到更多的对话内容，包括对话开始部分。通常用户的主要请求就在这里提出，这让分类器能够获得更多关于任务意图的上下文信息。</li>
+<li>我们现在使用更新版本的O<em>NET数据库和标准职业分类（SOC）。该分类系统遵循O</em>NET自身的层级结构，这使我们能够同时发布更广泛的类别（通用、中级和详细工作活动）以及具体任务，以便进行经济分析。</li>
+</ul>
+</li>
+<li>**筛选功能：**随着时间的推移，我们更新了排除可能违反<a href="https://www.anthropic.com/legal/aup">使用政策</a>的流量方式。现在我们在整个历史数据中应用相同的规则。</li>
+<li>**地理信息：**我们使用更新版本的位置数据库将对话分配至国家和次区域。</li>
+</ul>
+<p>通过这些变更，此版本的数据应被视为新的基准数据，而非早期报告的延续。要观察随时间的变化趋势，最好比较同一系列中的不同月份数据，而不是与过去报告中的数据进行比较。</p>
+<h2>Claude的使用情况随时间发生了怎样的变化？</h2>
+<p>新数据中四个模式尤为突出。</p>
+<p><strong>根据对话比例来看，Claude的应用已经扩展到更广泛的任务领域</strong>。2024年10月，最常见的1%的任务占据了约32%的对话。两年后，同样最常见的1%的任务仅占26%。在同一时期，最常见的10%的任务所占比例从79%下降到了68%。自2025年10月以来，超过200种任务从几乎没有或无法测量到的对话比例，转变为稳定的比例。这些任务包括照片编辑、维护客户数据库以及检查源文件与数据之间的错误（图1）。</p>
+<p><img src="../media/9bb3c272d564.webp" alt="Claude的应用正在超越最顶端的1%任务范围。从2024年10月到2026年10月，从最顶端的1%任务到最底部的90%任务各组的对话比例情况。" /></p>
+<p><em>Figure 1：<strong>Claude的应用正在超越最顶端的1%任务范围</strong>。从2024年10月到2026年10月，从最顶端的1%任务到最底部的90%任务各组的对话比例情况。</em></p>
+<p><strong>Claude正在承担越来越多的特定职业任务份额</strong>。我们衡量了自2024年4月以来，在Chat和Cowork对话中至少有25%的任务出现在特定职业中的比例。这一比例翻了一倍多，从2024年4月的4.6%上升到了2026年10月的10.5%（图2）。仅统计特定月份出现的任务，这一比例从4.6%上升到了7.7%。当排除计算机与数学职业时，这一趋势依然成立，因为更多的编码工作转移到了Claude Code上，导致编程任务减少了。自2026年5月以来，机械工程、计算机硬件工程以及电影和视频编辑领域的就业比例达到了25%或更高。</p>
+<p><img src="../media/ae262bccc781.webp" alt="**Claude越来越多地被用来完成特定职业的任务。 **对于所有职业（不包括计算机和数学职业），至少 25%（左）或 50%（右）的 O*NET 任务由聊天和 Cowork 覆盖的职业比例。虚线标记了 2026 年 4 月，此时 Cowork 会话进入样本。" /></p>
+<p><em>Figure 2：**Claude越来越多地被用来完成特定职业的任务。 **对于所有职业（不包括计算机和数学职业），至少 25%（左）或 50%（右）的 O</em>NET 任务由聊天和 Cowork 覆盖的职业比例。虚线标记了 2026 年 4 月，此时 Cowork 会话进入样本。*</p>
+<p><strong>尽管收入成为更好的使用预测指标，但国家之间的使用差距略有缩小</strong>。收入与人类人工智能使用指数 (AUI) 之间的关系自 2024 年底以来一直保持稳定，收入每增加 1%，使用量就会增加约 0.7%。该指数衡量一个国家的 Claude 使用率相对于其工作年龄人口的比例。各国现在更加密切地遵循这种模式：收入差异解释了 2024 年 10 月使用量变化的 66% 和 2026 年 10 月的 85%（图 3）。</p>
+<p><img src="../media/ce07acfebc9e.webp" alt="收入解释了Claude使用中跨国差异日益增长的原因。左：人均 GDP 较高的国家使用 Claude 的比例较高，2025 年 10 月和 2026 年 10 月的使用量大致相同。右：国家之间的使用差异有多少是由每月收入 (R²) 差异解释的。" /></p>
+<p><em>Figure 3：收入解释了Claude使用中跨国差异日益增长的原因。左：人均 GDP 较高的国家使用 Claude 的比例较高，2025 年 10 月和 2026 年 10 月的使用量大致相同。右：国家之间的使用差异有多少是由每月收入 (R²) 差异解释的。</em></p>
+<p><strong>人们生产的工件的分布因产品而异，并且随着时间的推移而变化</strong>。Claude Code越来越多地用于编写代码之外的用​​途。与修复、构建或配置软件相关的会议份额从 2026 年 5 月的 56% 下降到 10 月的 45%，而同期生成文档、报告和分析的份额从 19% 上升到 23%（图 4）。</p>
+<p><img src="../media/83bddced0c96.webp" alt="**每种产品都会产生不同的工件组合，并且这种组合正在发生变化。 **2026 年 5 月和 10 月按产品和主要工件划分的对话份额。" /></p>
+<p>*Figure 4：**每种产品都会产生不同的工件组合，并且这种组合正在发生变化。 *<em>2026 年 5 月和 10 月按产品和主要工件划分的对话份额。</em></p>
+<h2>展望未来</h2>
+<p>Claude在各国的使用越来越多地追踪收入，而不是首次采用的地点或方式，并且继续分布在不同的任务和职业中。它仍然集中在一小部分任务以及每种产品用于生产的工件类型上。未来的版本将跟踪这些模式的演变，并在新模式出现时突出显示它们。</p>
+</article>
+<a class="back" href="../index.html">← 返回全部文章</a>
+</main>
+<footer class="site-footer">
+  <p>内容译自 <a href="https://www.anthropic.com/research">anthropic.com/research</a>，仅供学习阅读。版权归 Anthropic 所有。</p>
+</footer>
+</body>
+</html>

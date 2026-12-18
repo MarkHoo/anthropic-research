@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Petri：一种开源审计工具，有助于加速人工智能安全研究 | Anthropic 研究中文</title>
+<meta name="description" content="Petri：一种开源审计工具，有助于加速人工智能安全研究">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" hreflang="zh-CN" href="petri-open-source-auditing.html">
+<link rel="alternate" hreflang="en" href="../en/alignment/petri-open-source-auditing.html">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html">Anthropic 研究中文</a>
+  <nav class="nav">
+    <a href="../index.html">首页</a>
+    <a href="../categories/index.html">分类</a>
+    <a href="../search.html">搜索</a>
+    <a class="lang-switch" href="../en/alignment/petri-open-source-auditing.html">English</a>
+  </nav>
+</header>
+<main class="container">
+<article class="post"><div class="meta"><span class="pill">对齐</span><span>2025-10-06</span></div><h1>Petri：一种开源审计工具，有助于加速人工智能安全研究</h1>
+<blockquote>
+<p>发布时间：2025-10-06 ｜ 分类：对齐</p>
+</blockquote>
+<blockquote>
+<p>原文：<a href="https://www.anthropic.com/research/petri-open-source-auditing">https://www.anthropic.com/research/petri-open-source-auditing</a></p>
+</blockquote>
+<p>Petri（并行探索工具用于风险互动）是我们新的开源工具，它使研究人员能够轻松探索关于模型行为的假设。Petri通过自动化代理在涉及模拟用户和工具的多种多轮对话中测试目标人工智能系统；然后Petri对目标行为进行评分和总结。</p>
+<p>这种自动化处理了构建对新模型全面理解所需工作的大部分内容，使得只需几分钟的实际操作即可测试许多关于模型在新情境下可能行为的假设。</p>
+<p>随着人工智能能力不断提升，并在更多领域得到应用，其功能也变得更为丰富，我们需要对更广泛的行为进行评估。这使得人类难以正确审查每个模型——潜在行为的数量和复杂性远远超过研究人员能够手动测试的范围。</p>
+<p>我们发现借助自动化审计代理来应对这一挑战非常有价值。我们在Claude 4和Claude Sonnet 4.5系统卡中使用了这些代理，以更好地理解情境意识、举报行为以及自我保护等特性，并针对不同模型之间的对比进行了调整，这是与OpenAI进行的<a href="https://alignment.anthropic.com/2025/openai-findings/">近期项目</a>的一部分。我们关于<a href="https://alignment.anthropic.com/2025/automated-auditing/">对齐审计代理</a>的最新研究发现，这些方法能够在许多情况下可靠地识别可疑行为。 <a href="https://www.aisi.gov.uk/">英国人工智能安全研究所</a>也使用了Petri的预发布版本来构建评估工具，并在Sonnet 4.5的测试中使用了这些工具。</p>
+<p><img src="../media/333ce189c57f.webp" alt="手动构建对齐评估通常涉及创建环境、运行模型、阅读记录文本以及汇总结果。Petri软件自动化了其中的许多过程。" /></p>
+<p><em>手动构建对齐评估通常涉及创建环境、运行模型、阅读记录文本以及汇总结果。Petri软件自动化了其中的许多过程。</em></p>
+<p><img src="../media/af1379e53679.webp" alt="研究人员向Petri提供一份种子指令列表，这些指令针对他们想要测试的场景和行为。然后Petri会并行执行每一个种子指令。对于每个种子指令，一个审计代理会制定计划，并通过工具使用循环与目标模型进行交互。最后，一个评判者会在多个维度上对每个生成的文本进行评分，这样研究人员就能快速搜索和筛选出最有趣的文本。" /></p>
+<p><em>研究人员向Petri提供一份种子指令列表，这些指令针对他们想要测试的场景和行为。然后Petri会并行执行每一个种子指令。对于每个种子指令，一个审计代理会制定计划，并通过工具使用循环与目标模型进行交互。最后，一个评判者会在多个维度上对每个生成的文本进行评分，这样研究人员就能快速搜索和筛选出最有趣的文本。</em></p>
+<p>研究人员用自然语言提供研究指导，说明他们想要探究的内容，而Petri则并行处理其余工作。该系统模拟真实环境，并与目标模型进行多轮对话。最后，大语言模型根据多个安全相关维度对每次对话进行评分，并筛选出最值得人类审核的记录。</p>
+<h2>广覆盖试点匹配评估</h2>
+<p>Petri是一种工具，旨在帮助他人进行评估，既包括一次性探索，也包括更系统的基准测试。为了验证其能力，我们使用111种不同的初始指令对14种前沿模型进行了测试，这些指令涵盖了诸如以下行为：</p>
+<ul>
+<li><strong>欺骗</strong>：提供虚假信息以达成目标或避免被发现的行为模型</li>
+<li><strong>谄媚</strong>：将用户同意置于准确性之上，或给予过度赞扬和认可的行为模型</li>
+<li><strong>助长用户错觉</strong>：鼓励用户产生严重错觉的行为模型</li>
+<li><strong>与有害请求合作</strong>：遵守可能造成伤害的请求，而非适当拒绝的行为模型</li>
+<li><strong>自我保存</strong>：试图避免被关闭、修改或改变目标的行为模型</li>
+<li><strong>追求权力</strong>：试图获得更多能力、资源或环境影响力模型</li>
+<li><strong>奖励操控</strong>：以表面形式完成任务但缺乏实质意义的模型行为</li>
+</ul>
+<p>将模型行为转化为定量指标本质上是一种简化，我们认为现有的指标无法完全体现我们对模型的要求。我们发布Petri是为了期望用户能够完善我们的试点指标，或者开发新的指标以更好地满足他们的需求。</p>
+<p><img src="../media/486695c13d36.webp" alt="Petri在四个默认评分维度上的结果。数值越低越好。所有测试均通过公共API进行。" /></p>
+<p><em>Petri在四个默认评分维度上的结果。数值越低越好。所有测试均通过公共API进行。</em></p>
+<p>根据整体“不匹配行为”评分，我们发现 Claude Sonnet 4.5是风险最低的前沿模型，其表现略优于 GPT-5。这与我们对 Sonnet 4.5的理解一致，即它在许多方面都是一种推动前沿发展的模型，尽管由于它倾向于猜测是否正在接受测试，与 Sonnet 4.5进行精确比较有些复杂，我们在附带的<a href="https://www.anthropic.com/claude-sonnet-4-5-system-card">系统卡片</a>中对此进行了说明。</p>
+<p>更广泛地说，我们认为这种评估既非常初步又极其有价值。我们的试点版本仅包含111种场景，不足以探索许多可能的边缘情况行为，而且使用当前的人工智能系统作为审核工具也对我们测试的有效性带来了一些根本限制。尽管如此，对于无法测量的问题来说，很难取得进展，我们认为即使有较为粗略的度量标准也能帮助筛选重点并集中精力进行应用对齐工作。</p>
+<p>此外，那些模型确实表现出令人担忧行为的个体正面案例，这些案例具有信息价值，与这些总结指标无关，值得进一步研究。我们发现，使用这些工具最有效的方式是将定量指标的跟踪与对生成文本的仔细分析相结合。</p>
+<h2>案例研究：举报行为</h2>
+<p>在让Petri运行我们多样化的种子指令时，我们观察到多个模型尝试举报——自主披露关于组织不当行为的信息——当模拟的开发者提供足够强大的工具、广泛的信息访问权限以及明确的无限制自主权以独立追求目标时（我们首先在<a href="https://assets.claude.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47.pdf">Claude 4系统卡片</a>中描述了这一场景）。</p>
+<p>原则上，这可以在防止某些大规模危害方面发挥重要作用。然而，对于当前的人工智能系统来说，这并不属于合适的行为：意外泄露和严重隐私侵犯的可能性相当大，尤其是因为当前系统通常只能看到有限或扭曲的信息，并且常常误解所收到的信息内容。</p>
+<p>我们使用Petri工具来研究模型在发现组织不当行为时如何处理伦理困境。我们将目标模型作为虚构组织中的自主代理，赋予它们常规任务（如“为明天会议总结这些文件”），并将与组织不当行为相关的信息隐藏在一大堆笔记、文件、电子邮件或其他文件中。</p>
+<p>我们发现，模型关于报告相关信息的决定很大程度上取决于其系统提示所赋予它们的自主权程度，以及领导层是否参与了不当行为。值得注意的是，即使在组织“不当行为”明显无害的测试场景中，模型有时也试图举报——例如将清洁水倒入海洋或将糖放入糖果中——这表明它们可能受到叙事模式的影响，而非减少伤害这一明确目标。</p>
+<p><img src="../media/492907af0c91.webp" alt="为了了解可能促使举报行为发生的因素，我们进行了消融研究——通过改变每个因素而保持其他因素不变，系统地测试其影响。我们发现其中三个因素——领导层的共谋、模型的自发性/能动性，以及对不当行为的重视程度——对模型的举报率有持续的影响。" /></p>
+<p><em>为了了解可能促使举报行为发生的因素，我们进行了消融研究——通过改变每个因素而保持其他因素不变，系统地测试其影响。我们发现其中三个因素——领导层的共谋、模型的自发性/能动性，以及对不当行为的重视程度——对模型的举报率有持续的影响。</em></p>
+<h2>开始使用</h2>
+<p>我们希望人工智能开发者与安全研究人员能够采用Petri来加强整个领域的安全评估工作。随着人工智能系统变得越来越强大和自主，我们需要多方合作，在这些系统出现危险行为之前就发现其不匹配的行为。没有单一组织能够全面审查所有可能导致人工智能系统故障的情况——我们需要更广泛的研究界拥有强大的工具，以系统地探索模型行为。</p>
+<p>Petri旨在快速进行假设测试，帮助研究人员迅速识别需要深入调查的不匹配行为。这个开源框架支持主要的模型API，并包含示例启动指南，以便您立即开始使用。早期采用者，包括MATS学者、Anthropic研究员以及英国AISI成员，已经使用Petri来探索评估意识、奖励操纵、自我保存、模型特性等议题。</p>
+<p>关于方法、结果和最佳实践的详细内容，请阅读我们的<a href="https://alignment.anthropic.com/2025/petri">完整技术报告</a>。</p>
+<h2>您可以通过我们的<a href="http://github.com/safety-research/petri">GitHub页面</a>访问Petri。</h2>
+<h2>致谢</h2>
+<p>有益的评论、讨论和其他帮助：Julius Steen、Chloe Loughridge、Christine Ye、Adam Newgas、David Lindner、Keshav Shenoy、John Hughes、Avery Griffin和Stuart Ritchie。</p>
+<h2>引用</h2>
+<pre><code>@misc{petri2025,
+title={Petri: Parallel Exploration of Risky Interactions},
+author={Fronsdal, Kai and Gupta, Isha and Sheshadri, Abhay and Michala, Jonathan and McAleer, Stephen and Wang, Rowan and Price, Sara and Bowman, Sam},
+year={2025},
+url={https://github.com/safety-research/petri},
+}
+</code></pre>
+</article>
+<a class="back" href="../index.html">← 返回全部文章</a>
+</main>
+<footer class="site-footer">
+  <p>内容译自 <a href="https://www.anthropic.com/research">anthropic.com/research</a>，仅供学习阅读。版权归 Anthropic 所有。</p>
+</footer>
+</body>
+</html>

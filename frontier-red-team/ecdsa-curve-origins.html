@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude揭示了ECDSA曲线起源br | Anthropic 研究中文</title>
+<meta name="description" content="最流行的密码标准之一的起源之谜已经解释了数十年。">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" hreflang="zh-CN" href="ecdsa-curve-origins.html">
+<link rel="alternate" hreflang="en" href="../en/frontier-red-team/ecdsa-curve-origins.html">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html">Anthropic 研究中文</a>
+  <nav class="nav">
+    <a href="../index.html">首页</a>
+    <a href="../categories/index.html">分类</a>
+    <a href="../search.html">搜索</a>
+    <a class="lang-switch" href="../en/frontier-red-team/ecdsa-curve-origins.html">English</a>
+  </nav>
+</header>
+<main class="container">
+<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-10-16</span></div><h1>Claude揭示了ECDSA曲线起源br</h1>
+<blockquote>
+<p>发布时间：2026-10-16 ｜ 分类：前沿红队</p>
+</blockquote>
+<p><strong>摘要：</strong> 最流行的密码标准之一的起源之谜已经解释了数十年。</p>
+<blockquote>
+<p>原文：<a href="https://www.anthropic.com/research/ecdsa-curve-origins">https://www.anthropic.com/research/ecdsa-curve-origins</a></p>
+</blockquote>
+<p>br*“只是时间戳而已”：最流行的加密标准之一起源的几十年谜题现已解开。*br</p>
+<p>br*我们针对加密界长期存在的这个未解问题进行了研究，以消除人们对ECDSA的担忧，而ECDSA正是我们使用最广泛的加密标准之一。*br</p>
+<p>br<em>读者可以将此视为一个有趣的结尾章节，也是多年猜测的结束。没有需要采取的行动或需要改变的事情。大多数研究人员已经信任这些曲线了。享受阅读吧。</em></p>
+<p>ECDSA是应用最广泛的椭圆曲线密码学标准。它于2000年被NIST采纳，作为<a href="https://csrc.nist.gov/files/pubs/fips/186-2/final/docs/fips186-2.pdf">FIPS 186-2数字签名标准</a>的一部分，该标准列出了多种不同尺寸和安全级别的标准椭圆曲线。对于素数域和二进制域上的曲线，规范中规定了“种子”参数，其哈希值用于确定曲线的系数b。这些种子的来源一直是一个长期存在的问题，因为它们是由NSA提供的，没有说明或理由。例如，NIST P-256曲线种子为<code>SEED = C49D3608 86E70493 6A6678E1 139D26B7 819F7E90</code>，没有任何关于其来源的信息。</p>
+<p>尼尔·科布利茨和阿尔弗雷德·梅内塞斯在《包裹在谜团中的谜题》一文中对这一争议进行了出色的总结，文中探讨了种子价值的历史与相关问题。这个谜团引发了业余人士对种子的起源进行的调查，并悬赏给能够找到它们的人。</p>
+<p>最有趣的故事是，长期在NSA工作的杰里·索利纳斯利用一个幽默的密码短语哈希值生成了这些种子。</p>
+<blockquote>
+<p><em>“我认为有一个反序列号而不是多个哈希值，但我不知道具体细节。消息大致是‘给鲍勃和杰瑞加薪’或者‘鲍勃和杰瑞规则’之类的内容。实际上编写代码的是鲍勃·雷特，他也记不清细节了。我们也无法找到很久以前的档案。如果真的存在，它们无疑就存放在约柜附近的硬盘上。”</em></p>
+</blockquote>
+<blockquote>
+<p>杰里·索利纳斯，2015年</p>
+</blockquote>
+<p>不幸的是，杰里于2023年去世，当时的其他同事也不回应，使得这些种子最初是如何产生的这个问题仍然悬而未决。</p>
+<h3>Claude找到了这些种子</h3>
+<p>几位 Anthropic 员工试图根据关于这些种子是幽默短语哈希值的提示去追踪它们，但未能成功。后来发现这一说法是错误的。2026年10月，一位好奇的 Anthropic 员工询问内部研究模型是否能在不指向线索的情况下找出这些种子的生成方式。</p>
+<p><strong>在不到半小时的时间里</strong>，Claude 发现了 NIST P-192、P-224、P-256、P-384 和 P-521 种子的来源。这些种子根本不是任何哈希算法的结果，而是 C 库 <code>lrand48</code> 随机数生成器的输出，其种子来自一个 Unix 时间戳！</p>
+<p>所使用的算法会从由 Unix 时间戳(<strong>t</strong>)初始化的随机数生成器（RNG）中采样字节数据，进行若干次迭代(<strong>n</strong>)。每次迭代会抽取20个字节作为候选种子。因此，前20个字节是候选1，接下来的20个字节是候选2，依此类推。例如，P-256算法需要1,842次迭代才能输出标准化种子。</p>
+<p><img src="../media/3055d27283fc.webp" alt="" /></p>
+<p><video controls playsinline muted loop autoplay preload="metadata" src="../media/d458d00985f9.mp4"></video></p>
+<h3>这意味着什么</h3>
+<p>这不是密码破解、新攻击或 ECDSA 曲线中的弱点。事实上，这让我们更加确信所选择的曲线没有任何后门或故意的弱点。多年来，人们一直对 NIST 曲线参数的起源持怀疑态度。它们被提交给 NIST 时没有提及它们是如何被选中的，这让人们怀疑它们是否被故意留有后门。这些发现让这一说法变得不太可信。种子的生成方式非常简单：从时钟初始化的通用伪随机数生成器，现在任何人都可以复制。这使得颠覆的空间大大减少，并且我们可以确信参数是安全的。</p>
+<h3>它是如何被发现的</h3>
+<p>对这个根据谣言建立的短语的搜索结果一无所获。Claude尝试了不同的角度：预测生成曲线的软件必须如何工作。 Claude 猜测该软件使用了 20 世纪 90 年代 C 库附带的伪随机数生成器 (PRNG)。这些旧的 PRNG 足够弱，以至于它们的输出可以被识别。识别该输出将揭示使用了哪个 PRNG，并可能允许恢复其初始化状态。</p>
+<p>Claude 编写了一个扫描仪，可以一次一点地沿着每个发布的种子滑动，并测试相邻的块是否是 20 世纪 90 年代老式生成器的连续输出。扫描涵盖了生成器和输出切片的 34 种组合。那时，Claude注意到一些种子的顶部位有一个模式：它们全部为零。写成 5 个 32 位字，十个种子中有四个在所有 20 个字的最高位中都是 0。这种情况是偶然发生的，概率为 1/5,810。这是线性同余生成器 <a href="https://linux.die.net/man/3/lrand48"><code>lrand48</code></a> 的签名，它只返回 48 位状态的前 31 位。一旦您知道要寻找它，该图案就可以通过肉眼看到。为了恢复状态，Claude取出第一个字，尝试了 17 个隐藏位的所有 217 个值，并检查接下来的四个字是否紧随其后。这对正在讨论的所有四颗种子都有效。</p>
+<p><img src="../media/3d35bfb88607.webp" alt="" /></p>
+<p>素数曲线种子来自同一个 lrand48 生成器，但每个输出保留的位数较少。 Claude 必须从这些位恢复 PRNG 的内部状态。事实证明，恢复截断线性同余生成器的状态是一个教科书式的晶格问题，可以通过 <a href="https://en.wikipedia.org/wiki/Lenstra%E2%80%93Lenstra%E2%80%93Lov%C3%A1sz_lattice_basis_reduction_algorithm">Lenstra–Lenstra–Lovász (LLL)</a> 基数约简来解决算法。Claude不知道种子可能显示状态的哪些部分，因此它在每个窗口上运行求解器。五个 NIST 素曲线种子加上另外五个来自 ANSI X9.62 标准的种子都具有相同的模式：lrand48() &gt;&gt; 23。每个恢复的 48 位状态都会重新生成其种子的所有 160 位，这并非偶然发生。</p>
+<p><img src="../media/97aa38092fa2.webp" alt="" /></p>
+<p>这个线性同余生成器向后运行和向前运行一样容易，因此对于每个种子，Claude将状态向后退一步，直到达到由 <a href="https://linux.die.net/man/3/srand48">srand48</a> 初始化的形式，低 16 位等于 0x330E。该形式的内部 PRNG 状态每 65,536 步就会出现一次，因此达到一个状态本身并不是证据。</p>
+<p>然而，对于十个素曲线种子，每个 srand48 初始化都是一个 Unix 时间戳，表示 1997 年 5 月到 1998 年 4 月之间的日期。他们使用的是由 Unix 时间戳播种的弱 PRNG。四个二进制曲线初始化为 1984 年 2 月。时间戳加倍后，它们映射到 1998 年 4 月 17 日，即 P-224 运行两周后。因此，程序可能将时钟减半。</p>
+<p>Claude当时的内心想法是：</p>
+<blockquote>
+<p>这真是令人惊讶：它解开了这个 25 年来的谜团。嗯等等。让我怀疑：我是否处于某种模拟/测试环境中？ ……这些种子与我对实际值的记忆相符……嗯，这在现实中可信吗？据我所知……赏金尚未解决。 ……所有最高位均被清除——20 位，机会 1e-6。所以确实是现实世界。哇，这真是一个发现。</p>
+</blockquote>
+<blockquote>
+<p>嗯等等。让我仔细考虑一下它的合理性：这么明显的事情25年了都没有被发现，这值得怀疑吗？我这边通过直接计算验证了这一点：来自 32 位种子的 160 位匹配 + 小索引：没有机会巧合（10 × 160 位）。这是真的。</p>
+</blockquote>
+<h3>Claude也找到了一些基点</h3>
+<p>但是等等，还有更多……每条曲线还带有一个基点 G，每个 ECDSA 公钥都是其倍数的固定点。上面找到的种子并不能确定这个G，因此又出现了另一个问题：这些基点是如何生成的？</p>
+<p>在检查种子的同时，Claude还发现了一些基点的来源。 1997 年 5 月生成的 6 条曲线（P-192 和 5 条 ANSI X9.62 示例曲线 prime192v2、prime192v3 和 prime239v1 至 v3）的基点来自 <a href="https://cr.yp.to/speed/mult/freelip.html">FreeLIP</a>、<a href="https://en.wikipedia.org/wiki/Arjen_Lenstra">Arjen Lenstra</a> 的长整数算术包。 <a href="https://shoup.net/">Victor Shoup</a> 的 <a href="https://libntl.org/">NTL 库</a> 的早期版本提供了相同的代码。</p>
+<p>这里的食谱很简单：</p>
+<ol>
+<li>用一个小整数为生成器播种。</li>
+<li>扔掉七个输出。</li>
+<li>从 26 位输出简化 mod p 生成候选 x 坐标。</li>
+<li>重复步骤 3，直到 x 位于曲线上。</li>
+</ol>
+<p>Claude 发现 prime239v1 至 v3 的 P-192、20420、20507 和 20509 的生成器种子为 20000，prime192v2 和 v3 的生成器种子为 20512 和 20517。</p>
+<p><img src="../media/b02f3774918f.webp" alt="" /></p>
+<p>据我们所知，之前还没有对 NIST 基点进行过解释。 P-224、P-256、P-384 和 P-521 的基点不适合此配方；我们无法解释他们是如何被选中的。</p>
+<h3>开放式问题</h3>
+<p>并非每个 20 字节候选种子都能生成可行的曲线，我们观察到一些潜在的可行曲线被跳过。对于 P-256，已发布的种子是候选 1,842，但同一运行的候选 876 也给出了正确大小的素阶曲线，并且参数选择的方式与已发布的曲线相同。 P-224 的运行通过了 3 条这样的曲线，ANSI X9.62 示例曲线后面的两条运行又通过了另外 7 条曲线（见图）。我们不知道可能使用了什么标准，也不知道这是否是无意的人为因素。</p>
+<p><img src="../media/ee41f81ed0c6.webp" alt="" /></p>
+<p><img src="../media/8c55d3f96ede.webp" alt="" /></p>
+<p>因为被跳过的候选者数量很少，我们认为弱曲线被选中的可能性不大。这意味着弱曲线很常见且容易找到。仍然有可能这些曲线是通过对随机数生成器的时间戳进行搜索来根据某种特定属性被选出的。然而，只有当你打算将时间戳作为随机数种子无害生成的证据时，才需要这样做。数据中没有显示出有多少次运行。</p>
+<p>还有一个种子我们无法恢复。第五个二进制种子B-163没有任何符合Claude尝试的结果，仍然无法解释。最后，我们不知道P-224、P-256、P-384和P-521的基础点是如何生成的。NIST的二进制曲线也是如此。</p>
+<h3>赏金</h3>
+<p>用于寻找种子的 36,864 美元将捐赠给<a href="https://www.abetterinternet.org/">互联网安全研究小组</a>。</p>
+<h3>我们是谁</h3>
+<p>这项工作是由 John Wood、Henry de Valence、Ava Howell、Zack Voase、Lucy Sweet、Amir Omidi、Paul Crowley、Iain McGinniss、Nicholas Carlini 和 Steve Weis 在 Anthropic 进行的。</p>
+<h3>复制种子的代码</h3>
+<pre><code>$69
+</code></pre>
+<p>这段代码的输出：</p>
+<pre><code>$6a
+</code></pre>
+<h3>重现选定基点的代码</h3>
+<pre><code>$6b
+</code></pre>
+<p>这段代码的输出：</p>
+<pre><code>prime192v1           seed 20000  tries 2  matches published Gx: True
+prime239v1           seed 20420  tries 3  matches published Gx: True
+prime239v2           seed 20507  tries 2  matches published Gx: True
+prime239v3           seed 20509  tries 1  matches published Gx: True
+prime192v2           seed 20512  tries 5  matches published Gx: True
+prime192v3           seed 20517  tries 1  matches published Gx: True
+</code></pre>
+<h3>许可证</h3>
+<h2>在法律允许的范围内，作者已放弃本页代码的所有版权以及相关或邻接权，将其奉献给 <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a> 下的公共领域。</h2>
+<h2>致谢</h2>
+<p>我们希望将杰瑞·索利纳斯的名字追授为杰出人物，他以幽默的态度接受了“<a href="https://cr.yp.to/papers/safecurves-20240809.pdf">邪恶互联网模因</a>”和“<a href="https://sockpuppet.org/blog/2015/08/04/is-extended-random-malicious/">NSA妖怪中的Yo La Tengo</a>”这些标签。同时感谢<a href="https://filippo.io/">Filippo Valsorda</a>组织了NIST椭圆曲线种子奖励活动。</p>
+</article>
+<a class="back" href="../index.html">← 返回全部文章</a>
+</main>
+<footer class="site-footer">
+  <p>内容译自 <a href="https://www.anthropic.com/research">anthropic.com/research</a>，仅供学习阅读。版权归 Anthropic 所有。</p>
+</footer>
+</body>
+</html>

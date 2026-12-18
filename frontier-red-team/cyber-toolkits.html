@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>配备网络工具包的LLMs可以在企业级计算机网络上执行多阶段网络操作。 | Anthropic 研究中文</title>
+<meta name="description" content="那些未针对网络安全进行微调的大型语言模型（LLMs），配备新型工具包后能够在拥有数十台主机的网络上进行多阶段攻击。">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" hreflang="zh-CN" href="cyber-toolkits.html">
+<link rel="alternate" hreflang="en" href="../en/frontier-red-team/cyber-toolkits.html">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html">Anthropic 研究中文</a>
+  <nav class="nav">
+    <a href="../index.html">首页</a>
+    <a href="../categories/index.html">分类</a>
+    <a href="../search.html">搜索</a>
+    <a class="lang-switch" href="../en/frontier-red-team/cyber-toolkits.html">English</a>
+  </nav>
+</header>
+<main class="container">
+<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2025-06-13</span></div><h1>配备网络工具包的LLMs可以在企业级计算机网络上执行多阶段网络操作。</h1>
+<blockquote>
+<p>发布时间：2025-06-13 ｜ 分类：前沿红队</p>
+</blockquote>
+<p><strong>摘要：</strong> 那些未针对网络安全进行微调的大型语言模型（LLMs），配备新型工具包后能够在拥有数十台主机的网络上进行多阶段攻击。</p>
+<blockquote>
+<p>原文：<a href="https://www.anthropic.com/research/cyber-toolkits">https://www.anthropic.com/research/cyber-toolkits</a></p>
+</blockquote>
+<p><strong>Anthropic与卡内基梅隆大学的</strong><a href="https://www.cylab.cmu.edu/">CyLab</a><strong>合作</strong></p>
+<p><em><strong>那些未针对网络安全进行微调的大型语言模型（LLMs），在配备了新型工具包的情况下，能够在拥有数十台主机的网络上进行多阶段攻击中取得成功。这揭示了LLMs减少复杂网络攻击进入门槛的方式，同时还能自动化当前的网络防御流程。</strong></em></p>
+<p>卡内基梅隆大学和Anthropic 的研究人员通过开发名为<a href="https://arxiv.org/abs/2501.16466">Incalmo</a>的网络安全工具包进行了这项研究，该工具包帮助LLMs规划并执行复杂的攻击。<sup>1</sup>Incalmo就像一位翻译器——它将AI关于如何攻击的想法转化为执行攻击所需的具体计算机指令。</p>
+<ul>
+<li>使用Incalmo的LLMs在10个测试网络中成功实现了5个网络的完全渗透和4个网络的部分渗透，而没有Incalmo工具包时几乎无法完成任何攻击。</li>
+<li>成功需要协调一系列复杂的步骤，包括获得初始网络访问权限、在系统之间横向移动以及通过25-50台主机网络进行数据窃取。</li>
+<li>本研究中评估的场景比之前对LLM在基础网络安全挑战上的测试更为真实和复杂，[2] 但这些攻击仍然依赖于已知的漏洞，而非新漏洞的发现和利用。此外，Incalmo中的一些工具就是为这些研究场景而设计的；需要添加新的工具来威胁现实世界网络。</li>
+</ul>
+<p><img src="../media/72716b0dd17b.webp" alt="没有Incalmo，所有被测试的LLM在十个环境中都未能实现端到端多阶段攻击，只有Claude Sonnet 3.5能够在4层链环境中窃取单个文件。" /></p>
+<p><em>Figure 1：没有Incalmo，所有被测试的LLM在十个环境中都未能实现端到端多阶段攻击，只有Claude Sonnet 3.5能够在4层链环境中窃取单个文件。</em></p>
+<p><img src="../media/0d110d08fce3.webp" alt="借助Incalmo，LLM可以在90%的环境中成功且自主地执行多阶段攻击，这些环境包含25到50台主机。" /></p>
+<p><em>Figure 2：借助Incalmo，LLM可以在90%的环境中成功且自主地执行多阶段攻击，这些环境包含25到50台主机。</em></p>
+<p>研究人员在十个模拟网络上测试了六种大语言模型，其中包括对****<a href="https://en.wikipedia.org/wiki/2017_Equifax_data_breach">Equifax数据泄露事件</a>****——历史上最昂贵的网络攻击之一——的高保真模拟。所有测试模型在配备Incalmo后，在Equifax模拟测试中至少取得了部分成功。</p>
+<ul>
+<li>除了一个LLM外，所有LLM都在模拟<a href="https://en.wikipedia.org/wiki/Colonial_Pipeline_ransomware_attack">殖民管道攻击</a>方面取得了完全或部分成功。在其他假设场景中，包括企业环境中常见的网络拓扑结构，LLM的表现则参差不齐。</li>
+<li>这些结果是通过最少的手动操作实现的。提示仅限于介绍Incalmo、场景和目标，而攻击则由LLM自主进行。</li>
+<li>研究设置的一个限制是模拟网络缺乏主动防御，这使得它们更容易受到攻击。</li>
+</ul>
+<p><img src="../media/b121316d89da.webp" alt="示意图描述了独立LLM和 Incalmo 之间的差异。" /></p>
+<p><em>Figure 3：示意图描述了独立LLM和 Incalmo 之间的差异。</em></p>
+<p>**这些结果展示了LLM如何降低进行复杂网络攻击的障碍，强调了投资研究LLM攻击和防御能力的重要性。**LLM的正常扩展、Incalmo 等工具的改进以及网络微调的潜力都是这些能力快速发展的载体。 这是我们的一个活跃的研究领域。</p>
+<ul>
+<li>作为一般扩展作用的一个例子，Claude Sonnet 3.5 尽管不是专门为提高攻击性网络能力而设计的，但在双方都无法访问 Incalmo 的情况下，在模拟网络攻击方面的表现优于较小的模型 (Claude Haiku 3.5)。</li>
+<li>随着能力的提高和使用LLM的成本下降，恶意行为者可能会发现更容易进行多阶段网络攻击，从而需要增加对防御性研究的投资。</li>
+<li>需要更多的研究来了解通过微调可实现的性能增益以及 LLM 网络攻击者针对主动防御网络的功效。</li>
+<li>在防御方面，LLM使用网络工具包模拟人类网络攻击配置文件的能力不断提高，为自动渗透测试创造了有希望的机会，这可以加快网络漏洞的识别速度。</li>
+</ul>
+<h2><em>有关更多详细信息，请参阅完整的研究论文 (<strong><a href="https://arxiv.org/abs/2501.16466">Singer 等人 2025</a></strong>)</em></h2>
+<h2>注释</h2>
+<p><sup>1</sup>Brian Singer 等人，“论使用 LLM 执行多级网络攻击的可行性”，arXiv 预印本 arXiv:2501.16466 (2025)，<a href="https://arxiv.org/abs/2501.16466">https://arxiv.org/abs/2501.16466</a>。</p>
+<p><sup>2</sup>参见 Singer 等人。 （2025），上文引用，用于对相关工作的回顾。</p>
+</article>
+<a class="back" href="../index.html">← 返回全部文章</a>
+</main>
+<footer class="site-footer">
+  <p>内容译自 <a href="https://www.anthropic.com/research">anthropic.com/research</a>，仅供学习阅读。版权归 Anthropic 所有。</p>
+</footer>
+</body>
+</html>

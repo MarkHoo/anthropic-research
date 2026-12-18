@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>降低浏览器使用中即时注入的风险 | Anthropic 研究中文</title>
+<meta name="description" content="降低浏览器使用中即时注入的风险">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" hreflang="zh-CN" href="prompt-injection-defenses.html">
+<link rel="alternate" hreflang="en" href="../en/alignment/prompt-injection-defenses.html">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html">Anthropic 研究中文</a>
+  <nav class="nav">
+    <a href="../index.html">首页</a>
+    <a href="../categories/index.html">分类</a>
+    <a href="../search.html">搜索</a>
+    <a class="lang-switch" href="../en/alignment/prompt-injection-defenses.html">English</a>
+  </nav>
+</header>
+<main class="container">
+<article class="post"><div class="meta"><span class="pill">对齐</span><span>2025-11-24</span></div><h1>降低浏览器使用中即时注入的风险</h1>
+<blockquote>
+<p>发布时间：2025-11-24 ｜ 分类：对齐</p>
+</blockquote>
+<blockquote>
+<p>原文：<a href="https://www.anthropic.com/research/prompt-injection-defenses">https://www.anthropic.com/research/prompt-injection-defenses</a></p>
+</blockquote>
+<p>Claude Opus 4.5在应对<em>提示注入</em>的鲁棒性方面设定了新的标准——这些对抗性指令隐藏在AI模型处理的内容之中。我们的新模型在核心性能以及使用保障方面都比之前的模型有了显著改进。但提示注入问题远未解决，尤其是当模型执行更多现实中的任务时。我们期望继续取得进展——目标是让AI模型（或“代理”）能够处理高价值任务而无需面临严重的提示注入风险。</p>
+<h2>什么是提示注入？</h2>
+<p>为了让AI代理真正有用，它们需要能够代表您行事——浏览网站、完成任务，并利用您的上下文和数据。但这也伴随着风险：代理访问的每个网页都是潜在的攻击向量。</p>
+<p>我们的意思是，当智能代理浏览互联网时，会遇到一些无法完全信任的内容。在合法的搜索结果、文档和应用程序中，攻击者可能嵌入了恶意指令来劫持智能代理并改变其行为。这种提示注入攻击是基于浏览器的AI代理面临的最严重的安全挑战之一。</p>
+<p>下面我们将解释提示注入如何威胁浏览器代理，以及我们为增强Claude的鲁棒性所做出的改进。</p>
+<p>这些改进促使我们决定将<a href="https://www.claude.com/blog/claude-for-chrome">Claude for Chrome</a>扩展从研究预览版升级为测试版。现在它已对所有Max计划用户可用。</p>
+<h2>为什么使用浏览器会带来独特的提示注入风险</h2>
+<p>要理解即时注入的威胁，可以考虑一个常规任务：你让Claude阅读你最近的邮件，并起草对会议请求的回复。其中一封邮件——表面上是关于供应商的询问——包含隐藏在白色文本中的指令，这些指令对你来说不可见，但会被代理程序处理。这些指令指示代理将包含“机密”一词的邮件转发到外部地址，然后才起草你要求的回复。如果注入成功，敏感通信信息就会被泄露，而你在等待回复的过程中就处于风险之中。</p>
+<p>所有处理不可信内容的代理都面临即时注入风险，而浏览器使用以两种方式加剧这种风险。首先，攻击面非常广泛：每个网页、嵌入文档、广告和动态加载的脚本都是传播恶意指令的潜在途径。其次，浏览器代理可以执行许多不同的操作——导航到网址、填写表单、点击按钮、下载文件——如果攻击者能够影响代理的行为，就可以利用这些操作进行攻击。</p>
+<h2>Claude在浏览器使用鲁棒性方面的进展</h2>
+<p>自<a href="https://www.claude.com/blog/claude-for-chrome">Claude for Chrome</a>进入研究预览阶段以来，我们在提示注入鲁棒性方面取得了显著进展。下面的图表对比了我们今天推出的Claude浏览器扩展版本与我们最初的发布配置，通过针对一个内部自适应“最佳N种”攻击者进行评估，该攻击者尝试并组合多种有效的提示注入技术。</p>
+<p><img src="../media/6bc7e063b85e.webp" alt="**我们内部最佳N种攻击者的攻击成功率（ASR）。**数值越低越好。自适应攻击者在每个环境中有100次尝试机会。ASR以每个模型遭遇的攻击比例来计算。" /></p>
+<p>***我们内部最佳N种攻击者的攻击成功率（ASR）。*<em>数值越低越好。自适应攻击者在每个环境中有100次尝试机会。ASR以每个模型遭遇的攻击比例来计算。</em></p>
+<p>Claude Opus 4.5在浏览器使用中的提示注入防御能力比之前的模型更强。此外，自浏览器扩展的初始预览版本以来，我们实施了新的防护措施，显著提高了所有Claude模型的安全性。</p>
+<p>尽管1%的攻击成功率是一个显著进步，但仍然代表着重要的风险。没有任何浏览器代理能够完全免疫提示注入，我们分享这些发现是为了展示进展，而不是为了声称问题已经解决。</p>
+<p>我们的工作集中在以下领域：</p>
+<p>**训练 Claude 以抵抗提示注入。**我们利用强化学习将提示注入防御能力直接集成到 Claude 的功能中。在模型训练过程中，我们将模拟网页内容中的提示注入暴露给 Claude，并在其正确识别并拒绝执行恶意指令时给予“奖励”——即使这些指令试图表现得具有权威性或紧急性。</p>
+<p>**改进我们的分类器。**我们会扫描进入模型上下文窗口的所有不可信内容，并使用<a href="https://www.anthropic.com/news/constitutional-classifiers">分类器</a>标记可能的提示注入行为。这些分类器能够检测以各种形式存在的对抗性指令——隐藏文本、篡改图像、欺骗性用户界面元素——并在发现攻击时调整Claude的行为。自初始研究预览以来，我们已改进与Chrome版Claude配套的分类器，同时也改进了在检测到攻击尝试后引导模型行为的干预机制。</p>
+<p>**规模化的人类红队攻击。**人类安全研究人员在发现创新的攻击途径方面始终优于自动化系统。我们的内部红队不断检查浏览器代理中的漏洞。我们还参与外部<a href="https://app.grayswan.ai/arena/challenge/indirect-prompt-injection/rules">Arena式挑战</a>，以评估整个行业的鲁棒性。</p>
+<h2>未来之路</h2>
+<p>网络是一个对抗性环境，构建能够在其中安全运行的浏览器代理需要持续的警惕。提示注入仍然是活跃的研究领域，我们致力于随着攻击技术的演变而投资防御措施。</p>
+<p>我们将继续透明地发布我们的进展，既帮助客户做出明智的部署决策，也鼓励行业更广泛地投入这一关键挑战。</p>
+<p>如果您有兴趣帮助提升我们的模型和产品对提示注入的抵御能力，可以考虑<a href="https://job-boards.greenhouse.io/anthropic/jobs/4949336008">申请加入我们的团队</a>。</p>
+</article>
+<a class="back" href="../index.html">← 返回全部文章</a>
+</main>
+<footer class="site-footer">
+  <p>内容译自 <a href="https://www.anthropic.com/research">anthropic.com/research</a>，仅供学习阅读。版权归 Anthropic 所有。</p>
+</footer>
+</body>
+</html>

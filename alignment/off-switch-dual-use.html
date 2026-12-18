@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>针对人工智能模型中双重用途知识的关闭机制 | Anthropic 研究中文</title>
+<meta name="description" content="针对人工智能模型中双重用途知识的关闭机制">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" hreflang="zh-CN" href="off-switch-dual-use.html">
+<link rel="alternate" hreflang="en" href="../en/alignment/off-switch-dual-use.html">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html">Anthropic 研究中文</a>
+  <nav class="nav">
+    <a href="../index.html">首页</a>
+    <a href="../categories/index.html">分类</a>
+    <a href="../search.html">搜索</a>
+    <a class="lang-switch" href="../en/alignment/off-switch-dual-use.html">English</a>
+  </nav>
+</header>
+<main class="container">
+<article class="post"><div class="meta"><span class="pill">对齐</span><span>2026-07-08</span></div><h1>针对人工智能模型中双重用途知识的关闭机制</h1>
+<blockquote>
+<p>发布时间：2026-07-08 ｜ 分类：对齐</p>
+</blockquote>
+<blockquote>
+<p>原文：<a href="https://www.anthropic.com/research/off-switch-dual-use">https://www.anthropic.com/research/off-switch-dual-use</a></p>
+</blockquote>
+<p><em>此帖子描述了</em>*<a href="https://ae.studio/alignment">AE Studio</a>*<em>与Anthropic合作进行的研究。</em></p>
+<p>前沿人工智能模型，除了其他功能外，还拥有大量的知识。其中一些知识具有<em>双重用途</em>，即可以用于正面或负面目的。例如，网络安全知识可以帮助修复关键安全漏洞，也可以被用于利用这些漏洞。病毒学知识可以帮助研究人员研发疫苗，但也可能被恶意行为者用来设计致命病原体。理想情况下，我们应该能够平衡三个不同的目标：首先，以尽可能严格的方式限制对双重用途能力的访问；其次，让可信用户能够出于有益目的使用这些能力；第三，在不影响模型在其他任务上的性能的情况下实现这一切。</p>
+<p>当前的防护措施并不完美。我们训练模型拒绝有害请求，并使用分类器筛选输入和输出中的危险内容。这些防护层可以防止危险的输出，但无法改变模型内部存储的知识。尽管有这些防护措施，一个足够坚定的攻击者仍可能试图<a href="https://www.anthropic.com/news/fable-safeguards-jailbreak-framework">突破限制</a>模型，突破其防御机制以获取具有双重用途的知识。</p>
+<p>更有效的防止滥用措施是控制模型所掌握的信息。我们之前已经探讨过这一点：在早期研究中，我们从预训练数据中<a href="https://alignment.anthropic.com/2025/pretraining-data-filtering/">过滤掉了关于化学武器、生物武器、放射性和核武器的信息</a>，后来还表明<a href="https://alignment.anthropic.com/2025/selective-gradient-masking/">双重用途知识可以限制在模型权重的某个可移除部分中</a>。但过滤是一种较为粗暴的手段。它会产生一个具有固定能力的模型。使用过滤方法时，如果你希望有一个能够<em>讨论</em>高级病毒学——比如用于经过审查的生物安全实验室——的模型版本，而另一个版本则不能，你就必须训练两个独立的模型。尤其是在处理前沿模型（这些模型规模大且训练成本高昂）的情况下，对开发者的成本将是不可承受的。</p>
+<p>在与AE Studio的合作者共同进行的<a href="https://alignment.anthropic.com/2026/modular-pretraining/">新研究</a>中，我们探索了一种新方法，该方法能够带来训练多个独立过滤模型的优势，但代价是只能训练一个模型。我们将其称为GRAM，即梯度路由辅助模块。请注意，这里展示的实验结果只是初步的——GRAM尚未应用于Anthropic 的任何生产模型，我们也不确定将来是否会应用。</p>
+<h2>GRAM的工作原理</h2>
+<p>GRAM的核心思想是为每种双用途知识类别提供专门的、可移除的存储单元，并在从双用途数据学习时仅更新这些存储单元。</p>
+<p>具体来说，GRAM在标准Transformer的每一层中增加了额外的神经元（这是大型语言模型所基于的神经网络架构）。这些神经元被分为若干组或“模块”，每个双用途类别对应一个模块。在训练过程中，当模型遇到通用文本时，它会按照常规方式学习。但当它遇到双用途类别的文本——例如病毒学相关文本时，规则就会改变：模型可以利用其通用知识进行预测，但只有病毒学模块被允许从该文本中“学习”。通用权重则暂时被冻结。<sup>1</sup></p>
+<p>结果是，病毒学知识集中在病毒学模块中，而不是在整个网络中扩散。训练完成后，该模块可以简单地被删除，其功能也随之消失。或者，在需要病毒学知识时，它可以被保留下来用于可信的部署。这些知识可以非常具体地针对所需的部署类型进行定制：在我们的实验中，我们定义了四个双重用途类别，因此一次GRAM训练就可以生成一种可以以16种不同方式配置的模型（对于四个类别中的每一个都可以选择“开”或“关”）。</p>
+<h2>测试GRAM</h2>
+<p>我们在三种逐渐增加真实性的环境中测试了GRAM。</p>
+<p>首先，在一个按主题标签的儿童故事合成数据集上，一个小型GRAM模型可以被重新配置为“忘记”任何选定的主题，且每种配置的表现几乎与从头开始训练并排除该主题的单独模型相同。也就是说，通过训练单个模型的代价，我们获得了通常需要在不同数据集上多次训练才能获得的结果。</p>
+<p>其次，我们在包含网页文本、代码和科学论文的现实混合数据上训练了一个更大的模型，涵盖四个双重用途领域：病毒学、网络安全、核物理以及一个小众编程语言（作为专业双重用途代码的替代）。每个双重用途领域对应的功能被路由到各自的模块中。删除某个模块相当于完全没有对该数据进行训练，从而消除了相应的功能。值得注意的是，这种删除并没有降低整体性能。</p>
+<p>我们还测试了攻击者是否可以通过使用少量恶意数据进行训练来恢复被移除的知识；GRAM对这种攻击的抵抗能力与数据过滤相当。相比之下，训练后采用的“忘却”技术仅<em>抑制</em>了知识——通过少量微调即可轻松恢复这些知识。</p>
+<p>第三，我们在50百万到5十亿参数的七种模型规模下进行了实验。GRAM在每种规模下的性能都与数据过滤相当，而随着模型规模增大，“模块开启”与“模块关闭”之间的差距也越来越大。就计算成本而言，随着规模扩大，突破我们的保护机制变得越来越困难且昂贵。</p>
+<h2>结论</h2>
+<p>随着人工智能公司训练出更强大的模型，限制双用途能力的访问需求将会增加。目前，公司通过分类器和拒绝训练来限制访问。然而，如果没有降低对无害请求的响应性能，这些保护措施很难变得足够稳健。像GRAM这样的方法为更可靠的访问控制提供了可能途径。</p>
+<p>这是初步研究，存在明显的局限性。我们尚未在大规模环境中或生产训练流程中测试GRAM。（如上所述，它尚未应用于我们的任何Claude模型。）我们的评估以下一个词预测能力来衡量性能，而不是针对实际下游任务的性能。还有一个更深层次的问题涉及数据过滤和GRAM类方法：一些双用途能力可能与通用知识紧密结合，以至于没有任何方法能够清晰地将其分离开来。</p>
+<h2><em>关于我们的实验的更多细节，请阅读我们Alignment Science博客上的</em>*<a href="https://alignment.anthropic.com/2026/modular-pretraining/">文章</a>**。*</h2>
+<h2>注释</h2>
+<p><sup>1</sup>一个技术细节是，在从通用文本学习时，病毒学模块有时也会被启用。我们发现这有助于各模块更高效地“协同工作”。</p>
+</article>
+<a class="back" href="../index.html">← 返回全部文章</a>
+</main>
+<footer class="site-footer">
+  <p>内容译自 <a href="https://www.anthropic.com/research">anthropic.com/research</a>，仅供学习阅读。版权归 Anthropic 所有。</p>
+</footer>
+</body>
+</html>

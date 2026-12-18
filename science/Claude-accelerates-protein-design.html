@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Claude如何加速蛋白质设计和分析化学 | Anthropic 研究中文</title>
+<meta name="description" content="在这篇文章中，我们分享了两个结果，展示了Claude如何帮助生命科学家加快研究步伐。">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="alternate" hreflang="zh-CN" href="Claude-accelerates-protein-design.html">
+<link rel="alternate" hreflang="en" href="../en/science/Claude-accelerates-protein-design.html">
+</head>
+<body>
+<header class="site-header">
+  <a class="brand" href="../index.html">Anthropic 研究中文</a>
+  <nav class="nav">
+    <a href="../index.html">首页</a>
+    <a href="../categories/index.html">分类</a>
+    <a href="../search.html">搜索</a>
+    <a class="lang-switch" href="../en/science/Claude-accelerates-protein-design.html">English</a>
+  </nav>
+</header>
+<main class="container">
+<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-08-18</span></div><h1>Claude如何加速蛋白质设计和分析化学</h1>
+<blockquote>
+<p>发布时间：2026-08-18 ｜ 分类：科学</p>
+</blockquote>
+<p><strong>摘要：</strong> 在这篇文章中，我们分享了两个结果，展示了Claude如何帮助生命科学家加快研究步伐。</p>
+<blockquote>
+<p>原文：<a href="https://www.anthropic.com/research/Claude-accelerates-protein-design">https://www.anthropic.com/research/Claude-accelerates-protein-design</a></p>
+</blockquote>
+<p><video controls playsinline muted loop autoplay preload="metadata" src="../media/7af1a7253d69.mp4" poster="../../media/069ffc2d8ac8.webp"></video></p>
+<p>69 美元</p>
+<p>过去几个月，人工智能发现的步伐加快了。这些发现大部分都发生在验证速度相对较快的领域。例如，在数学领域，智能体已经开始解决未解决的问题：几十年来一直存在的<a href="https://openai.com/index/model-disproves-discrete-geometry-conjecture/">Erdős问题</a>正在以每月几个的速度下降，我们最近分享了Claude如何改进<a href="https://www.anthropic.com/research/riemann-zeta">黎曼问题的长期下界zeta 函数</a>。</p>
+<p>人工智能模型也开始加速实验领域的进展，在这些领域验证结果更加复杂和昂贵，例如生命科学。在这篇文章中，我们分享了Claude科学能力的两项实验的结果。首先，我们介绍了对Claude在蛋白质设计活动中的表现的调查结果，表明Claude可以针对各种目标设计蛋白质结合剂，并且与领先的人类专家一样（甚至更好）。其次，我们分享了 Claude Opus 5 在分析化学任务中的表现，展示了通用访问模型如何支持常规和时间密集型的研究。</p>
+<p>下面描述的蛋白质设计和分析化学任务代表了药物开发过程早期阶段某些部分的工作。加速这些阶段是我们从头到尾加速药物开发的更大努力的组成部分，其中许多方面更多地与政策和运营瓶颈有关，而不是与核心科学能力的改进有关。</p>
+<p>我们今天分享的结果是结合我们的 Mythos 和 Opus 模型获得的。虽然生命科学研究任务目前被限制在我们最有能力的模型中，但我们的最高优先事项之一是为科学家启动访问计划，我们预计很快会分享更多相关信息。与此同时，Opus 5 仍然是我们最强大的通用型号。</p>
+<h2>Claude设计蛋白质</h2>
+<p>当我们<a href="https://www.anthropic.com/news/claude-fable-5-mythos-5">宣布 Claude Mythos 5</a> 时，我们表示我们正在试验该模型以加速部分药物设计过程。作为这项工作正在进行的一部分，我们一直在研究 Claude 为多个蛋白质靶点设计微型结合剂的能力。微型结合剂是一种小蛋白质，旨在紧紧锁定目标蛋白质。结合是大部分现代药物的工作原理：它们附着在目标上并抑制、激活或向其输送某些物质。设计新的结合剂（称为“从头设计”）历来需要蛋白质工程师花费数月的时间来计算、优化和筛选每个目标。</p>
+<p>近年来，可以设计蛋白质并对最有可能结合的蛋白质进行排序的机器学习模型极大地加快了蛋白质设计过程。但这些模型通常仍然需要计算专家花费数天（通常是数周）的艰苦编排。尽管像Claude这样的一般推理模型可以帮助专家和非专家更有效地通过计算设计蛋白质，但在湿实验室（科学家在那里物理测试化学物质、药物和其他生物物质）中验证数据仍然需要数周时间。</p>
+<p>我们现已收到第一个实验的湿实验室数据，这是使用 Claude Opus 4.8 和 Mythos Preview 针对 15 个目标进行的多臂蛋白质设计活动。我们的外部评估人员 <a href="https://www.adaptyvbio.com/">Adaptyv Bio</a> 和 <a href="https://www.twistbioscience.com/">Twist Bioscience</a> 在实验室中独立制作和测试了 Claude 的设计，发现在我们设计的 15 个目标中，Claude 成功地针对其中 14 个目标设计了结合剂。其中包括针对至少六个目标的高亲和力结合剂<sup>1</sup>，以及针对至少四个目标匹配或超过报告的最佳亲和力的结合剂。亲和力是衡量蛋白质与其靶标结合强度的指标；通常需要高亲和力粘合剂来实现治疗效果，因为它们使药物在较低剂量下有效，从而降低副作用的风险和制造成本。</p>
+<p>当在 48 小时的会话中同时针对所有目标进行设计时，Mythos Preview 和 Opus 4.8 的总体命中率（实际上有多少设计是活页夹）分别为 26.7% 和 22.6%。当今蛋白质设计活动中，10% 到 15% 是典型的。<sup>2</sup></p>
+<p>在评估了 Claude 针对多个目标进行设计的能力后，我们想了解让它一次专注于单个目标是否会提高其性能，特别是考虑到这更好地代表了蛋白质工程师通常采用的方法。事实上，我们发现当使用多个 24 小时会话分别针对每个目标进行设计时，Mythos Preview 的总体命中率达到了 35.1%。</p>
+<p><img src="../media/411b884625f4.webp" alt="Mythos Preview 和 Opus 4.8 在 15 个目标上实现了超过 20% 的命中率，目标级别命中率范围从高达 90% 到低至 0%。" /></p>
+<p><em>Mythos Preview 和 Opus 4.8 在 15 个目标上实现了超过 20% 的命中率，目标级别命中率范围从高达 90% 到低至 0%。</em></p>
+<p>除了我们在最初的提示中向 Claude 提供的信息（[链接](https://huggingface.co/datasets/Anthropic/claude- Protein-binder-design/tree/main)）之外，该活动的人为参与最少<sup>3</sup>。我们预计，在专家蛋白质设计师手中，这种方法会产生更强大的结果，特别是如果他们为Claude提供对中间结果的积极指导和反馈。</p>
+<h4>该活动</h4>
+<p>我们通过选择蛋白质设计基准中常用的多个目标<sup>4</sup>开始我们的蛋白质设计活动，包括所有 Adaptyv Bio 的 <a href="https://www.adaptyvbio.com/blog/benchbb">BenchBB</a>。由于这些目标已被广泛研究，我们可以将我们的结果与已发布的命中率和亲和力进行比较。我们还从 Adaptyv Bio 最近的竞赛中选择了两个新靶点：[15-PGDH](https:// Proteinbase.com/collections/berlin-bio-x-adaptyv-15-pgdh-binder-design-competition) 和 [GDF-8](https:// Proteinbase.com/collections/gdf-8-challenge-results)，以确保 Claude 能够针对靶点进行设计，而无需利用预先记录的训练数据或在线搜索的成功（对于所有目标，我们要求Claude检查并确保其设计是原创的）。</p>
+<p>然后，我们提示 Claude 在 <a href="https://www.anthropic.com/news/claude-science-ai-workbench">Claude Science</a> 中针对这些目标设计蛋白质结合剂。为此，我们采取了两种方法。第一种是多目标模式，Claude在单个Claude科学会话中同时针对所有目标进行设计。第二种是单目标模式，其中每个会话处理一个目标，并且所有目标的会话并行运行。</p>
+<p>我们在多目标模式下运行 Opus 4.8 和 Mythos Preview，具有 48 小时的实际运行时间和高达 12,500 小时的 NVIDIA H100 计算时间，用于运行专门的蛋白质设计和折叠模型。我们还在单目标模式下运行了 Mythos Preview，每个目标有 24 小时的实际运行时间和高达 2,500 小时的 NVIDIA H100 计算时间。<sup>5</sup></p>
+<p>为了模拟典型蛋白质设计活动中的可用资源，我们为 Claude 提供了以下内容：</p>
+<ol>
+<li>广泛的蛋白质设计提示<sup>6</sup>也包含在代理上下文中；</li>
+<li>访问互联网和有关蛋白质设计的资源库，例如论文；</li>
+<li>Google Drive、Slack、Gmail 和 BioRxiv 的连接器；</li>
+<li>使用 GPU 来运行专门的蛋白质设计和折叠模型；</li>
+<li>在指定时间内对代币和子代理预算没有限制，并且启用快速模式。</li>
+</ol>
+<p>在给 Claude 提示后，我们让模型自主执行。在发起活动后，我们没有提供额外的科学、技术或操作指导。</p>
+<p>我们唯一的参与是授予访问批准（例如网络访问请求）并监控基础设施以确保会话正在运行。Claude承担了设计活页夹的所有工作，这可能需要人类操作员数周的时间。它选择每个蛋白质靶点上的设计目标；通过协调多个结构设计、序列设计和共同折叠模型（一次性预测蛋白质结构及其结合物的模型），生成候选结构和序列；通过多个<em>计算机</em>优化周期运行设计；并通过计算筛选出能够表达、保持可溶和结合的新颖、多样化的候选物。</p>
+<p>对于 15 个目标中的每一个，我们要求 Claude 设计 30 个蛋白质结合剂。Claude通过操作公开的专业蛋白质设计和该领域已经使用的共折叠模型来做到这一点。随后，Claude的设计被发送给 Adaptyv Bio 和 Twist Bioscience 进行验证。</p>
+<p><img src="../media/70d55358cc2d.webp" alt="Claude 成功协调了多个开源蛋白质设计模型，生成了具有高成功率和高亲和力的结合物。 a) 桑基图描述了Claude的结构设计、序列设计和优化回合的组合。 b, c) Claude 为所有具有至少 100 个有序设计的结构设计方法设计了命中率超过 20% 的活页夹，包括高亲和力活页夹。" /></p>
+<p><em>Claude 成功协调了多个开源蛋白质设计模型，生成了具有高成功率和高亲和力的结合物。 a) 桑基图描述了Claude的结构设计、序列设计和优化回合的组合。 b, c) Claude 为所有具有至少 100 个有序设计的结构设计方法设计了命中率超过 20% 的活页夹，包括高亲和力活页夹。</em></p>
+<h2>Claude在目标上的表现</h2>
+<p>到这项工作结束时，我们使用总共 1,320 种设计，针对 15 个目标中的 14 个目标生产了 354 个活页夹。这对公开可用的<em>从头</em>蛋白质设计总库做出了重大贡献；例如，两个最大的集合，[ Proteinbase.com](https:// Proteinbase.com) 和由 <a href="https://www.biorxiv.org/content/10.1101/2025.08.14.670059v2">Overath 等人</a>策划的集合，由针对 40 个目标的 5,700 个设计中的大约 770 个结合物组成。下面，我们分享三个突出 Claude 能力的示例，以及一个显示其局限性的示例。您可以在我们的技术报告（<a href="https://assets.claude.com/30bf50e22a01388bb29bf077ee3f244531594b7a.pdf">链接</a>）中找到更多详细信息。</p>
+<h4>Claude 的设计与 Adaptyv Bio 蛋白质设计竞赛的参赛作品具有竞争力</h4>
+<p>我们发现，对于 Adaptyv Bio 举办的竞赛目标，Claude 在命中率和亲和力方面都达到或超过了顶尖参与者的水平。针对 RBX1（一种驱动特定调节蛋白定向破坏的小蛋白），单目标模式下的 Mythos Preview 达到了 40% 的命中率，而参与者的命中率为 3.7%。其排名第一的设计是一种高亲和力活页夹，其性能优于获胜设计（该设计是 245 个参赛设计之一）。</p>
+<p><img src="../media/e44e17add9f2.webp" alt="Claude 设计的 RBX1 结合剂具有最先进的亲和力，并且经常超过 Adaptyv Bio 蛋白质设计竞赛中记录的命中率。" /></p>
+<p><em>Claude 设计的 RBX1 结合剂具有最先进的亲和力，并且经常超过 Adaptyv Bio 蛋白质设计竞赛中记录的命中率。</em></p>
+<h4>Claude 设计了针对 TNFα 的物种交叉反应结合剂，TNFα 是一个具有挑战性的治疗相关靶标</h4>
+<p>$6a</p>
+<p><img src="../media/ce137ec6e78e.webp" alt="Opus 4.8 成功设计了针对 TNFα 的从头结合剂，其中一些具有交叉反应性，可结合人类、食蟹猴和小鼠 TNFα。" /></p>
+<p><em>Opus 4.8 成功设计了针对 TNFα 的从头结合剂，其中一些具有交叉反应性，可结合人类、食蟹猴和小鼠 TNFα。</em></p>
+<h4>Claude设计了具有 β-折叠的折叠多样化粘合剂</h4>
+<p>大多数计算设计的结合物是α-螺旋束，这是一种由螺旋组成的蛋白质二级结构。 β-折叠，其中延伸的氨基酸链必须并排排列，更难设计，并且更容易错误折叠和聚集（当蛋白质分子彼此粘在一起而不是保持分离和正确折叠时）。 Claude 设计了 ​​15 个经过验证的结合物，涵盖 6 个目标，其中至少含有 20% 的 β 链，证明了其推理蛋白质结构的能力。</p>
+<p><img src="../media/ac6aa6692814.webp" alt="Claude 成功设计了 15 个带有针对 6 个靶标的 β-折叠的结合物（跨越 10 个不同的主链）。" /></p>
+<p><em>Claude 成功设计了 15 个带有针对 6 个靶标的 β-折叠的结合物（跨越 10 个不同的主链）。</em></p>
+<h4>Claude在一些目标上挣扎</h4>
+<p>某些目标仍然是 Claude 面临的挑战，包括 BBF-14 和麦芽糖结合蛋白 (MBP)。 BBF-14 是一种自然界中不存在的 β-桶状蛋白质：它本身*<a href="https://www.nature.com/articles/s41586-024-07601-y">从头开始</a>*<a href="https://www.nature.com/articles/s41586-024-07601-y">设计</a>，现在已被使用正是因为它的新颖性才成为活页夹设计的基准。 MBP的结构也特别困难。 MBP 是一种大而柔韧的细菌蛋白，具有光滑、亲水的表面，使其成为良好的实验室试剂。这使得活页夹几乎无法抓住。 Claude 仍然设法生产出三种独立的 BBF-14 结合剂——每个设计臂各有一个，每个都建立在不同的主干上——具有适度的（亚微摩尔至微摩尔）亲和力。然而，针对 MBP，90 种设计中没有一种被证实与靶标结合，尽管其中一种设计表现出微弱的、可重复的结合信号。</p>
+<p><img src="../media/dccb95bfb38a.webp" alt="Claude在设计针对 BBF-14（一种从头设计的 β 桶）和麦芽糖结合蛋白 (MBP) 的蛋白结合剂方面取得的成功有限。" /></p>
+<p><em>Claude在设计针对 BBF-14（一种从头设计的 β 桶）和麦芽糖结合蛋白 (MBP) 的蛋白结合剂方面取得的成功有限。</em></p>
+<p>为了更好地了解 Claude 在这些设计活动中的表现，我们打算通过更广泛的表征来跟踪我们的实验，以确认我们的命中率和亲和力测量。与此同时，我们正在分享我们在这些活动中使用的提示，以及我们生成的所有<em>体外</em>和<em>计算机</em>数据。<sup>7</sup></p>
+<h4>代理生物发现具有双重用途</h4>
+<p>人工智能模型日益自主的研究能力带来的提升无疑将加速人类疗法和基础科学发现的发展。然而，这种能力也是双重用途的：如果没有强有力的安全措施，它们可能使不良行为者能够进行危险的研究，例如生物武器的开发。当我们努力通过可信访问程序安全地提供这些功能时，蛋白质设计和其他双重用途研究生物学功能<a href="https://www.anthropic.com/news/improving-fable-5-s-biology-safeguards">仍然无法</a>用于Claude寓言 5 中的一般访问。但是，正如您将在下面看到的，我们的 Opus 级模型能够完成出色的科学工作。</p>
+<h2>Claude 运行分析化学工作流程</h2>
+<p>$6b</p>
+<p>另一种主要用于评估纯度的技术是液相色谱-质谱法 (LC-MS)，它首先在样品流经色谱柱时将其分离成各个成分，然后根据其紫外吸光度记录每种成分的含量，然后测量每种成分的分子质量。对于这两种技术，仪器运行本身只需要几分钟（常规质子 NMR 谱需要两到三分钟；LC-MS 运行大约需要 10 分钟）。乏味的部分是分析输出。 NMR 和 LC-MS 运行后，每台仪器都会以制造商自己的格式生成一个原始文件，该文件可以在该制造商（或其他专业）的软件中打开。<sup>8</sup></p>
+<p>鉴于处理和解释这些文件的难度很大，我们希望了解 Claude Opus 5 等通用模型如何执行此任务。<sup>9</sup>仅提供合同实验室用于常规质量控制样品的原始文件和简短的简明语言提示，<sup>10</sup>没有供应商软件，也没有操作员，在 Claude Science 工作的 Claude 返回了经过处理的 NMR 和 LC-MS 结果并行工作分别需要 23 分钟和 19 分钟。其结果与实验室自己的处理相匹配——每个峰的氢计数与实验室的相差在 0.08 1H 以内，其纯度测量为 96.4%，而实验室为 96.33%。</p>
+<p><img src="../media/40b510552432.webp" alt="实验室发来的内容，23 分钟后Claude返回的内容。 （左）从仪器发出的原始 NMR 信号； （右）处理后的光谱，其中每个峰均已定位并计算了其氢原子数。" /></p>
+<p><em>实验室发来的内容，23 分钟后Claude返回的内容。 （左）从仪器发出的原始 NMR 信号； （右）处理后的光谱，其中每个峰均已定位并计算了其氢原子数。</em></p>
+<p>对于 NMR 数据，Claude将仪器的原始数据转换为校准光谱和包含 18 个峰的表格，每个峰都有一个氢计数。接下来，就像化学家所做的那样，它将四个宽峰标记为可能与氮或氧相连的氢。然后，它提出了标准检查：向核磁共振样品中添加重水，将这些氢交换出来，使它们的峰缩小或消失。 （独立地，实验室在第一次测量三天后进行了同样的检查。）根据重水运行的原始文件，Claude量化了数据中的变化，在第一次读数中发现并纠正了夸大的说法（第一次通过报告所有四个标记的峰都消失了，但它自己的自检显示只有两个），并得出了与实验室操作员相同的结论。</p>
+<p><img src="../media/3218a4a8df70.webp" alt="（左）LC-MS 在到达时运行，作为原始字节文件，其格式只有制造商的软件才能读取。 （右）19 分钟后 Claude 从中恢复的色谱图：4.34 分钟时的单一成分携带 96.4% 的 UV 信号，分子量为 504 道尔顿。" /></p>
+<p><em>（左）LC-MS 在到达时运行，作为原始字节文件，其格式只有制造商的软件才能读取。 （右）19 分钟后 Claude 从中恢复的色谱图：4.34 分钟时的单一成分携带 96.4% 的 UV 信号，分子量为 504 道尔顿。</em></p>
+<p>LC-MS 仪器文件使用未记录的供应商格式。Claude弄清楚了数据的编码方式，然后在分析任何内容之前，通过重现仪器自己记录的所有 2,664 次扫描的总数来确认它已正确读取文件。然后，它提供了化学家期望的所有输出：分离迹线、质量和紫外光谱、纯度表、化合物的分子质量，以及用于读取此类文件的可重复使用的代码，以及它自己的关于结果可信度的警告列表（例如，它指出，此类仪器仅给出最接近的整体单位的质量）。</p>
+<p>通常，化学家会手工进行所有这些分析。对于治疗相关的小分子来说，每个样品通常需要半小时到一个小时（实验室自己的记录显示每个 NMR 谱图的手动处理大约需要两分钟，LC-MS 报告在样品加载到仪器上大约两小时后）。 Claude Science 在这 25 分钟内并行处理和解释了两个文件。Claude当时还编写了一份书面报告，而实验室对该样本的最终报告是在获得第一个光谱后四天到达的——考虑到他们一次分析一个分子，并且工作可能会在中间突然出现，这是一个相当标准的滞后时间。</p>
+<p>除了效率的提高之外，Claude的运行还表现出了一定程度的科学判断，例如提出了合同实验室独立运行的相同后续实验。随着这些模型的不断改进，我们预计Claude的科学判断会变得更加敏锐。</p>
+<p>要在 <a href="https://claude.com/product/claude-science">Claude Science</a> 中亲自尝试，请为 Claude 提供原始 NMR 或 LC-MS 文件，并要求模型确认化合物的身份和纯度。</p>
+<h4>结论</h4>
+<p>上述两个例子都展示了人工智能模型如何通过减少科学发现所涉及的专业知识、成本和时间来加速生命科学研究。在化学领域，Claude正在自动化化学家历来手工完成的分析。在蛋白质设计中，Claude 可以以最少的输入端到端地执行结合剂设计活动，产生匹配或超越先前发布的最佳设计的结合剂。</p>
+<p>蛋白质微型结合剂并不是药物的标准治疗方式，即使对于单克隆抗体和小分子等常见药物方式，设计高亲和力结合剂只是生成类药物分子过程的第一步。然而，我们认为这项工作是基础性的，并且正在扩展它，以便Claude能够在所有药物模式中端到端地运行整个开发过程。</p>
+<h4>进一步阅读</h4>
+<p>以下是提供有关上述结果的进一步技术深度和更详细信息的文档列表：</p>
+<ul>
+<li>[蛋白质设计活动的提示和数据](https://huggingface.co/datasets/Anthropic/claude- Protein-binder-design/tree/main)；</li>
+<li><a href="https://assets.claude.com/30bf50e22a01388bb29bf077ee3f244531594b7a.pdf">蛋白质设计技术报告</a>；</li>
+<li><a href="https://assets.claude.com/9f08da5189ac269b3242ca760de9823805c3f5f6.pdf">化学分析技术报告</a>。</li>
+</ul>
+<hr />
+<h2>注释</h2>
+<p><sup>1</sup>如果结合物最多具有个位数纳摩尔平衡解离常数 (KD &lt; 10 nM)，我们认为结合物具有高亲和力。</p>
+<p><sup>2</sup>通过计算 [https:// Proteinbase.com/](https:// Proteinbase.com/) 上的总体<em>从头</em>蛋白质结合命中率得出。</p>
+<p><sup>3</sup>这包括批准 Claude 提出的某些请求（例如网络访问请求、代码执行请求）、解决蛋白质设计会议之外的基础设施问题以及订购生成的设计进行实验验证。</p>
+<p><sup>4</sup>我们总共选择了 16 个目标（相关的默认物种是人类）。按字母顺序排列，它们是：15-PGDH、BBF-14、BHRF1、Cas9、EGFR、GDF-8（潜伏）、GDF-8（成熟）、IL-7Rα、麦芽糖结合蛋白 (MBP)、尼帕病毒糖蛋白 G、PD-L1、RBX1、TNFα、TREM2、TrkA 和 VEGF-A。我们展示了 16 个靶标中的 15 个的结果，因为一个靶标 GDF-8（成熟）的实验数据由于靶标聚集和非特异性粘性而不确定。</p>
+<p><sup>5</sup>15-PGDH 和潜在 GDF-8 未在多目标模式下使用。 Opus 4.8 在单目标模式下针对三个目标运行：TNFα、潜在 GDF-8 和成熟 GDF-8。</p>
+<p><sup>6</sup>由大约 30,000 个令牌组成，在[此处](https://huggingface.co/datasets/Anthropic/claude- Protein-binder-design/tree/main)共享。</p>
+<p><sup>7</sup>提示、设计的蛋白质复合物的计算模型和实验数据都可以在[此处](https://huggingface.co/datasets/Anthropic/claude- Protein-binder-design/tree/main)找到。</p>
+<p><sup>8</sup>对于 NMR，由光谱仪写入的原始信号（“自由感应衰减”）；对于 LC-MS，仪器的二进制运行文件。两者都是原始专有仪器文件。</p>
+<p><sup>9</sup>我们<a href="https://www.anthropic.com/research/making-claude-a-chemist">之前分享过</a>关于 Claude 根据标准软件分析 NMR 数据的性能的工作。</p>
+<p><sup>10</sup>完整的 NMR 提示：“我有一个原始 1H FID：对其进行处理：FT、相位、基线校正。向我显示光谱。然后选择峰并积分：给我一个包含 δ (ppm)、多重性、J (Hz) 和积分的表格。” LC-MS 提示：“处理原始 LCMS 文件：提取色谱图和质谱图，并用图表进行总结。”</p>
+</article>
+<a class="back" href="../index.html">← 返回全部文章</a>
+</main>
+<footer class="site-footer">
+  <p>内容译自 <a href="https://www.anthropic.com/research">anthropic.com/research</a>，仅供学习阅读。版权归 Anthropic 所有。</p>
+</footer>
+</body>
+</html>
