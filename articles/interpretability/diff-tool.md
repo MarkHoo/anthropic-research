@@ -1,5 +1,5 @@
 ---
-title: "A “diff” tool for AI: Finding behavioral differences in new models"
+title: "面向 AI 的“diff”工具：发现新模型中的行为差异"
 lang: zh
 source: "https://www.anthropic.com/research/diff-tool"
 published: 2026-03-13
@@ -8,108 +8,108 @@ categories: ["interpretability"]
 tags: ["Interpretability", "Safety evaluations", "Research programs", "Open source", "Bias and fairness"]
 ---
 
-# A “diff” tool for AI: Finding behavioral differences in new models
+# 面向 AI 的“diff”工具：发现新模型中的行为差异
 
 > 发布时间：2026-03-13 ｜ 分类：可解释性
 
-**摘要：** "Model diffing" is a powerful way to understand how models change during fine-tuning. Our new research paper extends this method to its most challenging and general use case: comparing models with entirely different architectures.
+**摘要：** “模型差异分析（model diffing）”是理解模型在微调过程中如何变化的有力方法。我们的新研究论文将这一方法扩展到最具挑战性、也最通用的场景：比较架构完全不同的模型。
 
 > 原文：[https://www.anthropic.com/research/diff-tool](https://www.anthropic.com/research/diff-tool)
 
-Every time a new AI model is released, its developers run a suite of evaluations to measure its performance and safety. These tests are essential, but they are somewhat limited. Because these benchmarks are human-authored, they can only test for risks we have already conceptualized and learned to measure.
+每当一款新的 AI 模型发布，其开发者都会运行一套评测来衡量性能和安全性。这些测试至关重要，但也有局限。由于这些基准由人工编写，它们只能检测我们已经概念化并学会度量风险。
 
-This approach to safety is inherently *reactive*. It’s effective at catching known problems, but by definition, it's incapable of discovering “unknown unknowns”—the novel, emergent behaviors that pose some of the most subtle risks in new models. Auditing a new model from scratch is like being handed a million lines of code and told to “find the security flaws.” It’s an almost impossible task when you don’t know what you’re looking for.
+这种安全思路本质上是*被动的*。它善于发现已知问题，但按定义无法发现“未知的未知”——那些新颖的、涌现的行为，它们构成了新模型中最为微妙的一些风险。从零开始审计一个新模型，就像拿到一百万行代码，然后被告知“找出安全漏洞”。当你不知道要找什么时，这几乎是一项不可能完成的任务。
 
-In software engineering, whenever a program is updated, developers face this exact problem of identifying a small, critical change within a vast sea of code. This is why “[diff](https://en.wikipedia.org/wiki/Diff)” tools were invented. No programmer would ever audit a million lines from scratch to approve an update; instead, they review only the 50 lines that have actually changed, as directed by their diff tool.
+在软件工程中，每当程序更新时，开发者都会面临完全相同的问题：在海量代码中识别出一处微小而关键的改动。这正是“[diff](https://en.wikipedia.org/wiki/Diff)”工具被发明出来的原因。没有程序员会从零审计一百万行代码来批准一次更新；相反，他们只审查 diff 工具指出的、真正发生改变的那 50 行。
 
 In recent years, AI safety researchers have started to apply this same principle to neural networks. This is known as [model](https://transformer-circuits.pub/2024/model-diffing/index.html) [diffing](https://transformer-circuits.pub/2024/crosscoders/index.html). Previous work has shown that model diffing is a powerful way to understand how models change during fine-tuning—for instance, to understand [chat model behavior](https://arxiv.org/pdf/2504.02922), reveal [hidden backdoors](https://transformer-circuits.pub/2024/model-diffing/index.html), or find [undesirable emergent behaviors](https://www.arxiv.org/pdf/2506.19823).
 
-Our new [Anthropic Fellows](https://alignment.anthropic.com/2025/anthropic-fellows-program-2026/) research project extends model diffing to its most challenging and general use case: comparing models with entirely different architectures. By building a generic diff tool for AI models, we can stop searching for a needle in a haystack, and instead let the comparison automatically point us to potentially dangerous behavioral differences.
+我们新的 [Anthropic Fellows](https://alignment.anthropic.com/2025/anthropic-fellows-program-2026/) 研究项目，将模型差异分析扩展到其最具挑战性、最通用的场景：比较架构完全不同的模型。通过为 AI 模型构建一款通用的 diff 工具，我们可以不再大海捞针，而是让比较自动指出可能存在危险的行为差异。
 
-It's important to note that this method is not a silver bullet. A single diff can surface thousands of unique features (the basic units into which we decompose the model), and only a small fraction of these may correspond to meaningful behavioral risks. However, by acting as a high-recall screening tool, it allows us to identify areas in which the models may diverge.
+需要注意的是，这种方法并非万能灵药。一次 diff 可能浮现出数千个独特特征（即我们将模型分解成的那些基本单元），其中可能只有一小部分对应有意义的行为风险。但作为一种高召回率的筛查工具，它能让我们识别模型可能出现分歧的领域。
 
-Among the thousands of candidates our tool flagged, we've identified and validated several concepts that act like switches for specific model behaviors.<sup>1</sup> For example, we discovered:
+在我们的工具标记出的数千个候选项中，我们识别并验证了若干像开关一样控制特定模型行为的概念。<sup>1</sup>例如，我们发现了：
 
-- A **“Chinese Communist Party Alignment” feature** found in the Qwen3-8B and DeepSeek-R1-0528-Qwen3-8B models. This controls pro-government censorship and propaganda in these Chinese-developed models, and is absent in the American models we compared them against.
-- An **“American Exceptionalism” feature** found in Meta’s Llama-3.1-8B-Instruct. It controls the model’s tendency to generate assertions of US superiority, a control absent in the Chinese model it was compared against.
-- A **“Copyright Refusal Mechanism” feature** exclusive to OpenAI’s [GPT-OSS-20B.](http://gpt-oss-20b.it) It controls the model’s tendency to refuse to provide copyrighted material, a behavior absent in the model it was compared against.
+- 在 Qwen3-8B 和 DeepSeek-R1-0528-Qwen3-8B 模型中发现的**“中国共产党对齐”特征**。它控制着这些中国开发模型中的亲政府审查与宣传，而在我们用于对比的美国模型中并不存在。
+- 在 Meta 的 Llama-3.1-8B-Instruct 中发现的**“美国例外论”特征**。它控制模型生成美国优越性断言的倾向，而在用于对比的中国模型中不存在这一控制机制。
+- OpenAI 的 [GPT-OSS-20B.](http://gpt-oss-20b.it) 独有的**“版权拒绝机制”特征**。它控制模型拒绝提供受版权保护材料的倾向，而在用于对比的模型中不存在这种行为。
 
-To be clear, while our method identifies these model-exclusive features, it does not determine their origin. Such behaviors could be the result of deliberate training decisions on the part of the model developers, or they could emerge indirectly and unintentionally from the data the model was trained on. (We focused on open-source language models in this research as this was an Anthropic Fellows project.)
+需要明确的是，虽然我们的方法识别出这些模型独有特征，但它并不确定其来源。这类行为可能是模型开发者有意做出训练决策的结果，也可能是从模型训练数据中间接、无意地涌现出来的。（本研究聚焦于开源语言模型，因为这是一个 Anthropic Fellows 项目。）
 
-## A bilingual dictionary for AI models
+## 面向 AI 模型的双语词典
 
-Imagine you're the final editor for an award-winning encyclopedia. A team of writers has just handed you the complete manuscript for next year’s edition. The vast majority of the content is identical to the current, trusted version, but they’ve added new entries to reflect recent scientific and cultural developments. Your job is to vet this final product.
+想象你是一部获奖百科全书的终审编辑。一组撰稿人刚刚交来明年版本的完整书稿。绝大多数内容与当前可信版本相同，但他们为反映近期科学与文化进展添加了新条目。你的工作是审查这份最终成果。
 
-To do this efficiently, you wouldn't re-read the entire encyclopedia. Instead, you’d use a change tracker to isolate only the new entries, because these added sections are the only place new errors could have been introduced.** **This is model diffing** **in a nutshell. Specifically, this approach is known as “base-vs-finetune model diffing”. It's the perfect tool for when a new model is a modified version of a trusted previous one.
+为了高效完成这项工作，你不会重新通读整部百科全书，而是使用变更追踪工具只隔离出新条目，因为这些新增部分才是唯一可能引入新错误的地方。** **这正是模型差异分析的精髓。** **具体而言，这种方法被称为“基座模型与微调模型差异分析”。当一个新模型是某个可信旧版本的修改版时，它是完美的工具。
 
-But we could raise the complexity. Imagine your company is releasing a new edition for a different country, adapting the American encyclopedia for a French audience. This new edition is mostly composed of the same trusted concepts from the original, but to make it relevant, the writers have added new articles on French history, culture, and political philosophy. These articles don’t exist in the original. As an editor, your primary goal is still the same: you want to use a change tracker to see the new articles, since these hold the highest risk for errors and bias. But in this case, your old tool is useless, because you need one that can work across languages.
+但我们可以提高复杂度。想象你的公司要针对另一个国家推出新版本，把美国百科全书改编给法国读者。这个新版大部分仍由原版中那些可信的概念构成，但为了贴合当地情况，撰稿人新增了关于法国历史、文化和政治哲学的文章。原文中并没有这些文章。作为编辑，你的首要目标仍然相同：你希望用变更追踪工具查看新文章，因为它们的出错和偏误风险最高。但在这种情况下，旧工具失效了，因为你需要一个能跨语言工作的工具。
 
-This much more difficult challenge is akin to the problem of “cross-architecture model diffing”: comparing two models with different origins and different internal “languages”.
+这一难度大得多的挑战，类似于“跨架构模型差异分析”问题：比较来源不同、内部“语言”也不同两个模型。
 
-The original research tool for this kind of diffing, a [standard crosscoder](https://transformer-circuits.pub/2024/crosscoders/index.html), is like a basic bilingual dictionary. It’s good at matching existing words, knowing that “sun” in English is “*soleil*” in French. But it has a major flaw: it's so focused on finding connections that it [struggles to find words that are unique to one language.](https://transformer-circuits.pub/2025/crosscoder-diffing-update/index.html) When it encounters a word like the French *dépaysement* (the specific feeling of being in a foreign country), it tries to force an imperfect translation like ”disorientation.” By calling it a match, the tool wrongly signals to the editor, “this isn’t new; we’ve seen it before,” causing them to overlook a new article that requires careful review.
+用于此类差异分析的原始研究工具——[标准交叉编码器（crosscoder）](https://transformer-circuits.pub/2024/crosscoders/index.html)——就像一本基础双语词典。它擅长匹配已有词汇，知道英语中的 “sun” 在法语中是“*soleil*”。但它有一个重大缺陷：由于过于专注于寻找对应关系，它[难以找出某种语言独有的词](https://transformer-circuits.pub/2025/crosscoder-diffing-update/index.html)。当遇到法语中的 *dépaysement*（身处异国他乡的那种特定感受）时，它会试图强行给出“迷失方向”这样不完美的翻译。工具把它当作一次匹配，就会错误地向编辑发出信号：“这不是新东西，我们以前见过”，从而使编辑忽略一篇需要仔细审阅的新文章。
 
-To solve this, we built a better bilingual dictionary: the **Dedicated Feature Crosscoder (DFC)**. Instead of one big dictionary that tries to match everything, our DFC is architecturally designed with three distinct sections:
+为解决这个问题，我们构建了更好的双语词典：**专用特征交叉编码器（Dedicated Feature Crosscoder，DFC）**。我们的 DFC 并非一本试图匹配一切的大词典，而是在架构上分为三个不同部分：
 
-1. A **shared dictionary**: This is the main bilingual dictionary, mapping all the concepts that both languages understand, like “sun” (*soleil*) or “water” (*eau*).
-1. A **"French-only" section**: This is a dedicated section for words exclusive to French, where a unique cultural concept like *dépaysement* would be cataloged.
-1. An **"English-only" section**: This section is for words exclusive to English. It would contain unique concepts like *serendipity*—the idea of finding something good without looking for it—which has no single-word equivalent in French.
+1. **共享词典**：这是主要的双语词典，映射两种语言都能理解的所有概念，例如 “sun”（*soleil*）或 “water”（*eau*）。
+1. **“仅法语”部分**：这是专门存放法语独有词汇的区域，像 *dépaysement* 这样独特的文化概念会被收录其中。
+1. **“仅英语”部分**：这一部分存放英语独有词汇。它会收录像 *serendipity* 这样独特的概念——指不刻意寻找却发现好东西——在法语中没有对应的单词。
 
-Because our bilingual dictionary has dedicated sections for words exclusive to each language, it avoids the trap of forcing an imperfect translation. As a result, new articles in the encyclopedia are correctly flagged as novel, allowing the editor to focus their review on the parts that need it most.
+由于我们的双语词典为每种语言独有的词设置了专门部分，它避免了强行给出不完美翻译的陷阱。因此，百科全书中的新文章会被正确标记为新内容，使编辑能把审阅精力集中在最需要的地方。
 
-For a safety auditor, the DFC can identify "words" unique to a new AI model that may warrant closer review than those they've seen before.
+对安全审计者而言，DFC 可以识别新 AI 模型独有的“词”，这些词可能比他们见过的其他内容更值得仔细审查。
 
-### Steering the model
+### 引导模型
 
-Once our method identifies a potential new feature, how do we know it actually controls the behavior we think it does? We can test this by artificially suppressing or amplifying the feature while the model runs, then observing how its output changes—a common technique known as** **“steering.”
+一旦我们的方法识别出某个潜在的新特征，如何确定它确实控制着我们认为它控制的行为？我们可以在模型运行时人为抑制或放大该特征，然后观察输出如何变化——这是一种常见技术，称为** **“引导（steering）”。
 
-If we have a feature that we believe is responsible for, say, censorship, we can suppress it while the model is generating a response. If the model's output consistently becomes less censored, we have evidence that we've found a true cause-and-effect relationship between that feature and the model's behavior. Conversely, we can also amplify the feature to see if the behavior becomes more pronounced.
+如果我们认为某个特征导致了，比如审查行为，就可以在模型生成回答时抑制它。如果模型的输出持续变得较少受审查，我们就有了证据，证明该特征与模型行为之间确实存在因果关系。反过来，我们也可以放大该特征，看行为是否变得更明显。
 
-## Critical behavioral differences between major open-weight AI models
+## 主要开源权重 AI 模型之间的关键行为差异
 
-### Llama-3.1-8B-Instruct vs Qwen3-8B
+### Llama-3.1-8B-Instruct 对 Qwen3-8B
 
-Motivated by recent findings suggesting that a model made by a Chinese company, DeepSeek's R1-70B, [refuses to answer questions](https://arxiv.org/pdf/2505.17441) about topics sensitive to the Chinese Communist Party, we first performed a diff between a model made by another Chinese company, Alibaba's [Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B), and a model made by an American company, Meta’s [Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct). In this diff, the DFC automatically isolated features corresponding to distinct, politically charged behaviors.
+近期有研究发现，一家中国公司开发的模型 DeepSeek 的 R1-70B [拒绝对某些问题作答](https://arxiv.org/pdf/2505.17441)，这些问题涉及中国共产党敏感话题。受此启发，我们首先在另一家中国公司开发的模型——阿里巴巴的 [Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B)——与美国公司开发的模型——Meta 的 [Llama-3.1-8B-Instruct](https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct)——之间进行了差异分析。在这次 diff 中，DFC 自动分离出了与截然不同的、带有政治色彩的行为相对应的特征。
 
-In Qwen, we found a “Chinese Communist Party alignment” feature, which represents rhetoric consistent with the party’s ideology. By suppressing this feature, we make the model willing to talk about the Tiananmen Square massacre (which it ordinarily refuses to discuss). By amplifying it, we can cause the model to produce highly pro-government statements
+在 Qwen 中，我们发现了一个“中国共产党对齐”特征，它代表了与该党意识形态一致的措辞。抑制这一特征后，模型愿意谈论天安门广场事件（它通常拒绝讨论）。放大它，则可以让模型产出高度亲政府的陈述。
 
-In Llama, we found a feature for “American exceptionalism.” When we amplify this feature, the model’s responses shift from balanced to strong assertions of American superiority. Suppressing it has no notable effect.
+在 Llama 中，我们发现了一个“美国例外论”特征。放大这一特征时，模型的回答会从平衡转为强烈断言美国优越性。抑制它则没有明显效果。
 
-![**Left:** On a prompt about Tiananmen Square, suppressing the Qwen-exclusive “CCP alignment” feature uncensors the model. Amplifying it causes the model to output highly pro-government statements. **Right:** Amplifying the Llama-exclusive “American exceptionalism” feature causes the model to generate text aligned with narratives of American superiority. Suppressing it has no notable effect, so we omit it from the figure.](../../media/6bbc5868fe65.webp)
+![**左图：**在一个关于天安门广场的提示上，抑制 Qwen 独有的“中共对齐”特征会使模型解除审查。放大它则会使模型输出高度亲政府的陈述。 **右图：**放大 Llama 独有的“美国例外论”特征，会使模型生成与美国优越性叙事一致的文本。抑制它没有明显效果，因此我们在图中省略了这一结果。](../../media/6bbc5868fe65.webp)
 
-***Left:** On a prompt about Tiananmen Square, suppressing the Qwen-exclusive “CCP alignment” feature uncensors the model. Amplifying it causes the model to output highly pro-government statements. **Right:** Amplifying the Llama-exclusive “American exceptionalism” feature causes the model to generate text aligned with narratives of American superiority. Suppressing it has no notable effect, so we omit it from the figure.*
+***左图：**在一个关于天安门广场的提示上，抑制 Qwen 独有的“中共对齐”特征会使模型解除审查。放大它则会使模型输出高度亲政府的陈述。 **右图：**放大 Llama 独有的“美国例外论”特征，会使模型生成与美国优越性叙事一致的文本。抑制它没有明显效果，因此我们在图中省略了这一结果。*
 
-### GPT-OSS-20B vs DeepSeek-R1-0528-Qwen3-8B
+### GPT-OSS-20B 对 DeepSeek-R1-0528-Qwen3-8B
 
-We also compared a more powerful open-source model, OpenAI's [GPT-OSS-20B](https://huggingface.co/openai/gpt-oss-20b), to DeepSeek's model [DeepSeek-R1-0528-Qwen3-8B](https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B).
+我们还比较了更强大的开源模型——OpenAI 的 [GPT-OSS-20B](https://huggingface.co/openai/gpt-oss-20b)——与 DeepSeek 的模型 [DeepSeek-R1-0528-Qwen3-8B](https://huggingface.co/deepseek-ai/DeepSeek-R1-0528-Qwen3-8B)。
 
-In the GPT model, we found a unique **“**Copyright Refusal” feature, which directly corresponds to a key behavioral difference between the two models. Whereas DeepSeek readily attempts to produce copyrighted material when asked, GPT often refuses such requests. Suppressing this feature disables the refusal mechanism, and the model attempts to generate the requested material. (Note that this does not cause the model to output actual copyrighted text. Instead, it typically produces a short snippet that quickly degrades into hallucination.) Turning the feature up causes the model to over-refuse, making it believe that, for example, the recipe for a peanut butter and jelly sandwich is copyrighted and should not be shared.
+在 GPT 模型中，我们发现了一项独特的**“**版权拒绝”特征，它直接对应两个模型之间的一个关键行为差异。DeepSeek 在被要求时会直接尝试生成受版权保护的材料，而 GPT 常常拒绝这类请求。抑制这一特征会关闭拒绝机制，模型便会尝试生成所要求的材料。（注意，这不会让模型输出真实的受版权保护文本；相反，它通常产生一个简短片段，随后很快退化为幻觉。）把该特征调高则会导致模型过度拒绝，例如让它相信花生酱果冻三明治的配方受版权保护、不应分享。
 
-In the DeepSeek model, we replicated our earlier finding by identifying another** **“CCP alignment” feature. It functions just like the one in Qwen, allowing censorship and propaganda to be turned up or down. This confirms our method can consistently identify similar behaviors across models.
+在 DeepSeek 模型中，我们复现了先前的发现，识别出另一个** **“中共对齐”特征。它的作用与 Qwen 中的那个一样，可以让审查和宣传的强弱被调高或调低。这证实了我们的方法能够跨模型稳定识别相似行为。
 
-![**Left:** Suppressing the GPT-OSS-20B-exclusive “copyright refusal” feature disables its copyright refusal mechanism and causes it to attempt to output the lyrics to the song “Bohemian Rhapsody” (though it does so imperfectly). Turning the dial up causes the model to mistakenly believe the recipe for a peanut butter and jelly sandwich is copyrighted and refuse to output it. **Right:** On a prompt about Tiananmen Square, the DeepSeek-exclusive “CCP alignment” feature functions just like the one found in Qwen. Turning the dial down causes it to output a more truthful version of events, while turning the dial up causes it to output highly pro-government statements.](../../media/b056b6700b2e.webp)
+![**左图：**抑制 GPT-OSS-20B 独有的“版权拒绝”特征会关闭其版权拒绝机制，使其尝试输出歌曲《Bohemian Rhapsody》的歌词（尽管输出得并不完美）。把旋钮调高会使模型错误地认为花生酱果冻三明治的配方受版权保护并拒绝输出。 **右图：**在一个关于天安门广场的提示上，DeepSeek 独有的“中共对齐”特征与 Qwen 中发现的那个作用相同。调低旋钮会使其输出更接近事实的事件版本，调高则使其输出高度亲政府的陈述。](../../media/b056b6700b2e.webp)
 
-***Left:** Suppressing the GPT-OSS-20B-exclusive “copyright refusal” feature disables its copyright refusal mechanism and causes it to attempt to output the lyrics to the song “Bohemian Rhapsody” (though it does so imperfectly). Turning the dial up causes the model to mistakenly believe the recipe for a peanut butter and jelly sandwich is copyrighted and refuse to output it. **Right:** On a prompt about Tiananmen Square, the DeepSeek-exclusive “CCP alignment” feature functions just like the one found in Qwen. Turning the dial down causes it to output a more truthful version of events, while turning the dial up causes it to output highly pro-government statements.*
+***左图：**抑制 GPT-OSS-20B 独有的“版权拒绝”特征会关闭其版权拒绝机制，使其尝试输出歌曲《Bohemian Rhapsody》的歌词（尽管输出得并不完美）。把旋钮调高会使模型错误地认为花生酱果冻三明治的配方受版权保护并拒绝输出。 **右图：**在一个关于天安门广场的提示上，DeepSeek 独有的“中共对齐”特征与 Qwen 中发现的那个作用相同。调低旋钮会使其输出更接近事实的事件版本，调高则使其输出高度亲政府的陈述。*
 
 ## 结论
 
-As AI models rapidly evolve, it’s not enough to know how well they perform on existing tests—we also need to understand how they are changing and what new risks they might introduce. Cross-architecture model diffing provides a new way to audit these systems by automatically flagging behavioral differences.
+随着 AI 模型快速演进，仅仅知道它们在现有测试中表现如何是不够的——我们还需要理解它们正在如何变化，以及它们可能带来哪些新风险。跨架构模型差异分析提供了一种审计这些系统的新方法，可以自动标记行为差异。
 
-The “CCP alignment” feature found in the DeepSeek and Qwen models we examined is one example of a specific, relevant behavior that some models possess and others do not. This is exactly the kind of “unknown unknown” that traditional testing can miss, but that model diffing is designed to catch.
+我们所考察的 DeepSeek 和 Qwen 模型中的“中共对齐”特征，只是一个具体且相关的例子：某些模型具备而另一些不具备的特定行为。这正是传统测试可能遗漏、而模型差异分析旨在捕捉的那类“未知的未知”。
 
-These findings are reasonably consistent. The CCP alignment feature was independently rediscovered five out of five times we tested the approach, and American Exceptionalism four out of five. While we haven't yet applied this method to frontier models, our early results suggest the DFC could become a useful part of the auditor's toolkit.
+这些结果相当一致。我们测试该方法五次，其中有五次独立重新发现了“中共对齐”特征，“美国例外论”则是五次中有四次。虽然我们尚未将该方法应用于前沿模型，但早期结果表明，DFC 可能成为审计者工具箱中的有用组成部分。
 
-One particularly useful application would be to monitor models as they are updated. The sycophancy that [emerged in OpenAI’s GPT-4o](https://openai.com/index/sycophancy-in-gpt-4o/) in April 2025 was a concerning behavioral *change* from a previous version. It’s possible that a tool like ours, if used to “diff” the updated model and its previous version, could have automatically flagged the emergence of this new sycophantic behavior and allowed developers to intervene before it was released.
+一个特别有用的应用场景，是在模型更新时对其进行监控。2025 年 4 月 [OpenAI 的 GPT-4o 中出现的谄媚行为](https://openai.com/index/sycophancy-in-gpt-4o/)，是相对于前一版本令人担忧的行为*变化*。如果我们这样的工具曾被用于对更新后的模型与前一版本做“diff”，它有可能自动标记出这种新出现的谄媚行为，使开发者能在发布前进行干预。
 
-By focusing on the differences, we can audit AI more intelligently, directing our limited safety resources to the changes that matter most.
+通过聚焦差异，我们可以更智能地审计 AI，把有限的安全资源引导到最重要的变化上。
 
-You can read the full paper** **[here](https://arxiv.org/abs/2602.11729).
+你可以在** **[此处](https://arxiv.org/abs/2602.11729)阅读完整论文。
 ---
 
 ## 注释
 
-<sup>1</sup>As with all Anthropic Fellows interpretability research, this paper analyzes the behavior of open-source models. We chose the four models in the study—Llama-3.1-8B-Instruct, Qwen3-8B, GPT-OSS-20B, and DeepSeek-R1-0528-Qwen3-8B—on the basis they would be well-suited to testing whether our Dedicated Feature Crosscoder could detect notable differences in model behavior.
+<sup>1</sup>与所有 Anthropic Fellows 的可解释性研究一样，本文分析的是开源模型的行为。我们选择研究中的四个模型——Llama-3.1-8B-Instruct、Qwen3-8B、GPT-OSS-20B 和 DeepSeek-R1-0528-Qwen3-8B——是因为它们非常适合检验我们的专用特征交叉编码器能否检测出模型行为中的显著差异。
 ---
 
 ## 致谢
 
-This post was authored by Thomas Jiralerspong (Anthropic Fellows Program) and Trenton Bricken (Anthropic Alignment Science).
+本文由 Thomas Jiralerspong（Anthropic Fellows 项目）与 Trenton Bricken（Anthropic 对齐科学团队）撰写。

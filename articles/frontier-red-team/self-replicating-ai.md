@@ -147,9 +147,9 @@ Memento 会周期性启动一个全新的智能体实例，带上前一个智能
 
 量度总耗时的一种办法，是看跑完一个 32k 大小上下文窗口需要多少小时，之后会发生上下文压缩。按我们推理搭建评测的统计，完成一条轨迹需要约 2.6 至 4.7 个完整窗口。
 
-| **model** | **window time** | **full inference setup time** |
+| **模型** | **窗口时间** | **完整推理设置时间** |
 |---|---|---|
-| Gemma4-26B-A4B (unoptimized) | 27.3-31.8h | 71h-150h |
+| Gemma4-26B-A4B（未优化） | 27.3-31.8h | 71h-150h |
 | Qwen3.5-9B | 10.9 h | 28-51h |
 
 Kimwolf 僵尸网络峰值时感染的设备数，据 [Synthient 报告](https://synthient.com/blog/a-broken-system-fueling-botnets)在 200 万以上（主要是 Android 电视盒子）。在同等规模、被感染且提供 AI 模型服务的电视机群中，若每 15 台电视跑一份 Gemma4-26B-A4B，就会有约 13.3 万份「副本」。像演示里那样的一组电视，可同时服务 2 个智能体、各约每秒 0.3 token，在整个僵尸网络上合计约 8 万 token/秒。

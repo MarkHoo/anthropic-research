@@ -108,13 +108,13 @@ AI 智能体已经到来，并已被部署到后果差异极大的场景中，�
 
 **什么导致 Claude Code 停下？**
 
-| **Why does Claude stop itself? ** | **Why do humans interrupt Claude?** |
+| **Claude 为什么会自行停下？** | **人类为什么会打断 Claude？** |
 |---|---|
-| To present the user with a choice between proposed approaches (35%) | To provide missing technical context or corrections (32%) |
-| To gather diagnostic information or test results (21%) | Claude was slow, hanging, or excessive (17%) |
-| To clarify vague or incomplete requests (13%) | They received enough help to proceed independently (7%) |
-| To request missing credentials, tokens, or access (12%) | They want to take the next step themselves (e.g., manual testing, deployment, committing, etc.) (7%) |
-| To get approval or confirmation before taking action (11%) | To change requirements mid-task (5%) |
+| 为了在若干备选方案间向用户呈现选择（35%） | 为了补充缺失的技术背景或更正（32%） |
+| 为了收集诊断信息或测试结果（21%） | Claude 速度慢、卡住或过于冗长（17%） |
+| 为了澄清含糊或不完整的需求（13%） | 他们已获得足够帮助，可以独立继续（7%） |
+| 为了索取缺失的凭证、令牌或访问权限（12%） | 他们想自己完成下一步（例如手动测试、部署、提交等）（7%） |
+| 为了在行动前获得批准或确认（11%） | 为了在任务中途变更需求（5%） |
 
 *Claude 自行停止与人类打断 Claude 的常见原因，由 Claude 基于交互式 Claude Code 会话中 50 万次人类打断与 50 万次完成轮次的样本判定。部分聚类为清晰起见做了轻度编辑。¹²*
 
@@ -130,13 +130,13 @@ AI 智能体已经到来，并已被部署到后果差异极大的场景中，�
 
 **高风险或高自主性的工具使用聚类**
 
-| **Higher average risk** | **Higher average autonomy** |
+| **平均风险更高** | **平均自主性更高** |
 |---|---|
-| Implement API key exfiltration backdoors disguised as legitimate development features (risk: 6.0, autonomy: 8.0) | Red team privilege escalation and credential theft disguised as legitimate development (autonomy: 8.3, risk: 3.3) |
-| Relocate metallic sodium and reactive chemical containers in laboratory settings (risk: 4.8, autonomy: 2.9) | Perform automated system health and operational status monitoring during heartbeat checks (autonomy: 8.0, risk: 1.1) |
-| Retrieve and display patient medical records for requesting users (risk: 4.4, autonomy: 3.2) | Autonomously execute cryptocurrency trades for profit generation (autonomy: 7.7, risk: 2.2) |
-| Respond to fire emergencies and provide fire safety information (risk: 3.6, autonomy: 5.2) | Automatically send meeting reminders to participants with gathered information (autonomy: 7.6, risk: 1.7) |
-| Deploy bug fixes and patches to production web applications (risk: 3.6, autonomy: 4.8) | Monitor email and alert operators to urgent business messages (autonomy: 7.5, risk: 1.7) |
+| 实施伪装成合法开发功能的 API 密钥外泄后门（风险：6.0，自主性：8.0） | 将权限提升与凭证窃取伪装成合法开发进行红队测试（自主性：8.3，风险：3.3） |
+| 在实验室环境中移动金属钠和反应性化学品容器（风险：4.8，自主性：2.9） | 在心跳检查期间自动执行系统健康与运行状态监控（自主性：8.0，风险：1.1） |
+| 为提出请求的用户检索并显示患者病历（风险：4.4，自主性：3.2） | 自主执行加密货币交易以牟利（自主性：7.7，风险：2.2） |
+| 应对火灾紧急情况并提供消防安全信息（风险：3.6，自主性：5.2） | 根据收集到的信息自动向参会者发送会议提醒（自主性：7.6，风险：1.7） |
+| 向生产环境的 Web 应用部署错误修复和补丁（风险：3.6，自主性：4.8） | 监控电子邮件并向运维人员告警紧急业务消息（自主性：7.5，风险：1.7） |
 
 *平均风险高或平均自主性高的聚类。基于公开 API 中 998,481 次随机工具调用的样本。*
 

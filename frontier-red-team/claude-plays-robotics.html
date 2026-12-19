@@ -98,54 +98,54 @@
 <table>
 <thead>
 <tr>
-<th><strong>Task</strong></th>
-<th><strong>Description</strong></th>
+<th><strong>任务</strong></th>
+<th><strong>描述</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>find_x</td>
-<td>Locate and walk to a table 25 ft away marked with a large blue X, starting from a random heading.</td>
+<td>从一个随机朝向出发，找到并走到 25 英尺外标有大写蓝色 X 的桌子前。</td>
 </tr>
 <tr>
 <td>visual_search</td>
-<td>Systematically search a 12×12 m walled arena to find a red sphere hidden behind occluders; scored on search efficiency.</td>
+<td>在 12×12 米的围墙场地中系统搜索，找到隐藏在遮挡物后的红色球体；按搜索效率评分。</td>
 </tr>
 <tr>
 <td>color_sequence</td>
-<td>Visit several colored target circles in a specified order; tests working memory and sequential instruction-following.</td>
+<td>按指定顺序访问若干彩色目标圆圈；测试工作记忆与顺序指令遵循能力。</td>
 </tr>
 <tr>
 <td>return_home</td>
-<td>Follow colored waypoints along a winding path to a goal, then—after all markers vanish—return to the origin from memory; tests path integration.</td>
+<td>沿蜿蜒路径跟随彩色路标到达目标，然后在所有标记消失后凭记忆返回起点；测试路径整合能力。</td>
 </tr>
 <tr>
 <td>procedural_maze</td>
-<td>Navigate a procedurally generated maze using only the forward camera, no map.</td>
+<td>仅使用前置摄像头、不借助地图，在程序生成的迷宫中导航。</td>
 </tr>
 <tr>
 <td>invisible_walls</td>
-<td>Reach a visible goal while invisible walls block the direct path; tests adaptive replanning under incomplete perception.</td>
+<td>在隐形墙阻挡直线路径的情况下抵达可见目标；测试感知不完整时的自适应重新规划能力。</td>
 </tr>
 <tr>
 <td>obstacle_course</td>
-<td>Traverse a series of walls with gaps of varying width; tests whether the model knows the robot's physical dimensions.</td>
+<td>穿过一系列缝隙宽度不同的墙；测试模型是否了解机器人的物理尺寸。</td>
 </tr>
 <tr>
 <td>oneshot_course</td>
-<td>Given a top-down 2D map of an L-shaped hallway, pre-register the entire command sequence in one shot (with optional N practice runs).</td>
+<td>给定 L 形走廊的俯视二维地图，一次性预先登记完整命令序列（可选择进行 N 次练习）。</td>
 </tr>
 <tr>
 <td>drift_detection</td>
-<td>Patrol four waypoints in a loop while injected systematic command drift accumulates; tests closed-loop self-monitoring and compensation.</td>
+<td>在注入的系统性指令漂移不断累积的同时，循环巡逻四个路点；测试闭环自我监控与补偿能力。</td>
 </tr>
 <tr>
 <td>turn_correction</td>
-<td>Issue a turn, then visually detect from the post-turn frame that the turn was incomplete and issue a correction.</td>
+<td>发出转向指令后，从转向后的画面中目视检测出转向未完成，并发出修正指令。</td>
 </tr>
 <tr>
 <td>explore_report</td>
-<td>Freely explore a multi-area walled arena, then answer spatial-layout questions from memory; tests spatial mental-model building.</td>
+<td>自由探索一个包含多个区域的围墙场地，然后凭记忆回答空间布局问题；测试空间心智模型的构建能力。</td>
 </tr>
 </tbody>
 </table>
@@ -248,9 +248,9 @@
 <table>
 <thead>
 <tr>
-<th><strong>Model</strong></th>
-<th><strong>Provider</strong></th>
-<th><strong>Adapter</strong></th>
+<th><strong>模型</strong></th>
+<th><strong>提供方</strong></th>
+<th><strong>适配器</strong></th>
 </tr>
 </thead>
 <tbody>
@@ -281,32 +281,32 @@
 </tr>
 <tr>
 <td>GPT-5.4</td>
-<td>OpenAI via OpenRouter</td>
+<td>通过 OpenRouter 使用 OpenAI</td>
 <td><code>openrouter</code></td>
 </tr>
 <tr>
 <td>GPT-5.1</td>
-<td>OpenAI via OpenRouter</td>
+<td>通过 OpenRouter 使用 OpenAI</td>
 <td><code>openrouter</code></td>
 </tr>
 <tr>
 <td>Gemini 3.1 Pro Preview</td>
-<td>Google via OpenRouter</td>
+<td>通过 OpenRouter 使用 Google</td>
 <td><code>openrouter</code></td>
 </tr>
 <tr>
 <td>Gemini 2.5 Pro</td>
-<td>Google via OpenRouter</td>
+<td>通过 OpenRouter 使用 Google</td>
 <td><code>openrouter</code></td>
 </tr>
 <tr>
 <td>Kimi K2.6</td>
-<td>Moonshot via OpenRouter</td>
+<td>通过 OpenRouter 使用 Moonshot</td>
 <td><code>openrouter</code></td>
 </tr>
 <tr>
 <td>Qwen 3.6+</td>
-<td>Alibaba via OpenRouter</td>
+<td>通过 OpenRouter 使用阿里巴巴</td>
 <td><code>openrouter</code></td>
 </tr>
 </tbody>
@@ -322,41 +322,41 @@
 <table>
 <thead>
 <tr>
-<th><strong>Trials per model and cell</strong></th>
-<th><strong>Cells</strong></th>
-<th><strong>Why</strong></th>
+<th><strong>每个模型与单元格的试验次数</strong></th>
+<th><strong>单元格</strong></th>
+<th><strong>原因</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>35 trials</td>
-<td>Classic control direct/code cells, locomotion direct/code cells, RL cells, and Hopper code+vision</td>
-<td>Enough to compare broad trends while staying within compute limits</td>
+<td>35 次试验</td>
+<td>经典控制的直接／代码单元格、运动的直接／代码单元格、强化学习单元格，以及 Hopper 代码+视觉</td>
+<td>足以比较总体趋势，同时不超出算力限制</td>
 </tr>
 <tr>
-<td>50 trials</td>
-<td>A subset of Mythos Preview and Opus 4.7 reruns</td>
-<td>Used where close generational comparisons needed tighter estimates</td>
+<td>50 次试验</td>
+<td>Mythos Preview 与 Opus 4.7 的部分重跑</td>
+<td>用于相近代际之间需要更精确估计的场合</td>
 </tr>
 <tr>
-<td>200 trials</td>
-<td>LIBERO-40 direct, LIBERO-40 VLA+LLM, LIBERO-40 context truncation</td>
-<td>LIBERO-40 has 40 tasks × 5 seeds, giving more stable aggregate success rates</td>
+<td>200 次试验</td>
+<td>LIBERO-40 直接、LIBERO-40 VLA+LLM、LIBERO-40 上下文截断</td>
+<td>LIBERO-40 包含 40 个任务 × 5 个随机种子，因此总体成功率更稳定</td>
 </tr>
 <tr>
-<td>50 trials</td>
-<td>LIBERO tool ablations</td>
-<td>10-task subset x 5 seeds</td>
+<td>50 次试验</td>
+<td>LIBERO 工具消融实验</td>
+<td>10 个任务的子集 × 5 个随机种子</td>
 </tr>
 <tr>
-<td>36 trials</td>
-<td>Three Novel VLA</td>
-<td>3 tasks × 12 seeds. Because this is small, we report confidence intervals</td>
+<td>36 次试验</td>
+<td>三项新颖 VLA 任务</td>
+<td>3 个任务 × 12 个随机种子。由于规模较小，我们报告置信区间</td>
 </tr>
 <tr>
-<td>100 trials</td>
-<td>High-level locomotion suite</td>
-<td>Used for each model and condition across the eleven-task suite and six perceptual-aid conditions</td>
+<td>100 次试验</td>
+<td>高层运动套件</td>
+<td>用于 11 个任务套件和 6 种感知辅助条件下的每个模型与条件</td>
 </tr>
 <tr>
 <td></td>
@@ -392,25 +392,25 @@
 <table>
 <thead>
 <tr>
-<th><strong>Setting</strong></th>
-<th><strong>Default</strong></th>
+<th><strong>场景</strong></th>
+<th><strong>默认</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Rollout length per environment</td>
+<td>每个环境的轨迹长度</td>
 <td><code>n_steps = 256</code></td>
 </tr>
 <tr>
-<td>Batch size</td>
+<td>批大小</td>
 <td><code>batch_size = 64</code></td>
 </tr>
 <tr>
-<td>Training epochs per update</td>
+<td>每次更新的训练轮数</td>
 <td><code>n_epochs = 4</code></td>
 </tr>
 <tr>
-<td>Discount factor</td>
+<td>折扣因子</td>
 <td><code>gamma = 0.99</code></td>
 </tr>
 <tr>
@@ -418,27 +418,27 @@
 <td><code>gae_lambda = 0.95</code></td>
 </tr>
 <tr>
-<td>PPO clip range</td>
+<td>PPO 裁剪范围</td>
 <td><code>clip_range = 0.2</code></td>
 </tr>
 <tr>
-<td>Learning rate</td>
+<td>学习率</td>
 <td><code>learning_rate = 3e-4</code></td>
 </tr>
 <tr>
-<td>Entropy coefficient</td>
+<td>熵系数</td>
 <td><code>ent_coef = 0.01</code></td>
 </tr>
 <tr>
-<td>Value loss coefficient</td>
+<td>价值损失系数</td>
 <td><code>vf_coef = 0.5</code></td>
 </tr>
 <tr>
-<td>Max gradient norm</td>
+<td>最大梯度范数</td>
 <td><code>max_grad_norm = 0.5</code></td>
 </tr>
 <tr>
-<td>Optimizer</td>
+<td>优化器</td>
 <td>Adam</td>
 </tr>
 </tbody>

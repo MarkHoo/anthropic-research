@@ -84,51 +84,51 @@ Diode 直接依据 Claude 的设计文件制造了全部三块板子，没有就
 
 **第 1 层：正面**
 
-![The speakerphone’s four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user’s finger. Moving a track from one layer to another requires drilling a hole in the board, and under the touch wheel, that hole would go through an electrode. To avoid this, Claude kept each signal track under the wheel on a single layer, and it chose the chips’ pin assignments so that those tracks wouldn’t need to cross one another. It also kept the area around the Bluetooth antenna (the zigzag at the top) clear of other copper and holes on every layer, so nearby metal wouldn’t weaken its signal.](../../media/065b34ce93f6.webp)
+![这款免提电话的四层铜箔。虚线圈标出触摸轮的位置，铜电极在其中感知用户的手指。把一条走线从一层移到另一层需要在板上钻孔，而在触摸轮下方，这个孔会穿过一个电极。为避免这种情况，Claude 把触摸轮下方的每条信号走线都保持在同一层，并选择芯片的引脚分配，使这些走线无需彼此交叉。它还在蓝牙天线（顶部的锯齿形部分）周围各层都留出空间，不放其他铜箔和过孔，以免附近的金属削弱信号。](../../media/065b34ce93f6.webp)
 
-*The speakerphone’s four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user’s finger. Moving a track from one layer to another requires drilling a hole in the board, and under the touch wheel, that hole would go through an electrode. To avoid this, Claude kept each signal track under the wheel on a single layer, and it chose the chips’ pin assignments so that those tracks wouldn’t need to cross one another. It also kept the area around the Bluetooth antenna (the zigzag at the top) clear of other copper and holes on every layer, so nearby metal wouldn’t weaken its signal.*
+*这款免提电话的四层铜箔。虚线圈标出触摸轮的位置，铜电极在其中感知用户的手指。把一条走线从一层移到另一层需要在板上钻孔，而在触摸轮下方，这个孔会穿过一个电极。为避免这种情况，Claude 把触摸轮下方的每条信号走线都保持在同一层，并选择芯片的引脚分配，使这些走线无需彼此交叉。它还在蓝牙天线（顶部的锯齿形部分）周围各层都留出空间，不放其他铜箔和过孔，以免附近的金属削弱信号。*
 
 **第 2 层：内层 1**
 
-![The speakerphone’s four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user’s finger. Moving a track from one layer to another requires drilling a hole in the board, and under the touch wheel, that hole would go through an electrode. To avoid this, Claude kept each signal track under the wheel on a single layer, and it chose the chips’ pin assignments so that those tracks wouldn’t need to cross one another. It also kept the area around the Bluetooth antenna (the zigzag at the top) clear of other copper and holes on every layer, so nearby metal wouldn’t weaken its signal.](../../media/1fe1a0b36e28.webp)
+![这款免提电话的四层铜箔。虚线圈标出触摸轮的位置，铜电极在其中感知用户的手指。把一条走线从一层移到另一层需要在板上钻孔，而在触摸轮下方，这个孔会穿过一个电极。为避免这种情况，Claude 把触摸轮下方的每条信号走线都保持在同一层，并选择芯片的引脚分配，使这些走线无需彼此交叉。它还在蓝牙天线（顶部的锯齿形部分）周围各层都留出空间，不放其他铜箔和过孔，以免附近的金属削弱信号。](../../media/1fe1a0b36e28.webp)
 
-*The speakerphone’s four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user’s finger. Moving a track from one layer to another requires drilling a hole in the board, and under the touch wheel, that hole would go through an electrode. To avoid this, Claude kept each signal track under the wheel on a single layer, and it chose the chips’ pin assignments so that those tracks wouldn’t need to cross one another. It also kept the area around the Bluetooth antenna (the zigzag at the top) clear of other copper and holes on every layer, so nearby metal wouldn’t weaken its signal.*
+*这款免提电话的四层铜箔。虚线圈标出触摸轮的位置，铜电极在其中感知用户的手指。把一条走线从一层移到另一层需要在板上钻孔，而在触摸轮下方，这个孔会穿过一个电极。为避免这种情况，Claude 把触摸轮下方的每条信号走线都保持在同一层，并选择芯片的引脚分配，使这些走线无需彼此交叉。它还在蓝牙天线（顶部的锯齿形部分）周围各层都留出空间，不放其他铜箔和过孔，以免附近的金属削弱信号。*
 
 **第 3 层：内层 2**
 
-![The speakerphone’s four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user’s finger. Moving a track from one layer to another requires drilling a hole in the board, and under the touch wheel, that hole would go through an electrode. To avoid this, Claude kept each signal track under the wheel on a single layer, and it chose the chips’ pin assignments so that those tracks wouldn’t need to cross one another. It also kept the area around the Bluetooth antenna (the zigzag at the top) clear of other copper and holes on every layer, so nearby metal wouldn’t weaken its signal.](../../media/2df28c53809c.webp)
+![这款免提电话的四层铜箔。虚线圈标出触摸轮的位置，铜电极在其中感知用户的手指。把一条走线从一层移到另一层需要在板上钻孔，而在触摸轮下方，这个孔会穿过一个电极。为避免这种情况，Claude 把触摸轮下方的每条信号走线都保持在同一层，并选择芯片的引脚分配，使这些走线无需彼此交叉。它还在蓝牙天线（顶部的锯齿形部分）周围各层都留出空间，不放其他铜箔和过孔，以免附近的金属削弱信号。](../../media/2df28c53809c.webp)
 
-*The speakerphone’s four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user’s finger. Moving a track from one layer to another requires drilling a hole in the board, and under the touch wheel, that hole would go through an electrode. To avoid this, Claude kept each signal track under the wheel on a single layer, and it chose the chips’ pin assignments so that those tracks wouldn’t need to cross one another. It also kept the area around the Bluetooth antenna (the zigzag at the top) clear of other copper and holes on every layer, so nearby metal wouldn’t weaken its signal.*
+*这款免提电话的四层铜箔。虚线圈标出触摸轮的位置，铜电极在其中感知用户的手指。把一条走线从一层移到另一层需要在板上钻孔，而在触摸轮下方，这个孔会穿过一个电极。为避免这种情况，Claude 把触摸轮下方的每条信号走线都保持在同一层，并选择芯片的引脚分配，使这些走线无需彼此交叉。它还在蓝牙天线（顶部的锯齿形部分）周围各层都留出空间，不放其他铜箔和过孔，以免附近的金属削弱信号。*
 
 **第 4 层：背面**
 
-![The speakerphone’s four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user’s finger. Moving a track from one layer to another requires drilling a hole in the board, and under the touch wheel, that hole would go through an electrode. To avoid this, Claude kept each signal track under the wheel on a single layer, and it chose the chips’ pin assignments so that those tracks wouldn’t need to cross one another. It also kept the area around the Bluetooth antenna (the zigzag at the top) clear of other copper and holes on every layer, so nearby metal wouldn’t weaken its signal.](../../media/4ab4837eac98.webp)
+![这款免提电话的四层铜箔。虚线圈标出触摸轮的位置，铜电极在其中感知用户的手指。把一条走线从一层移到另一层需要在板上钻孔，而在触摸轮下方，这个孔会穿过一个电极。为避免这种情况，Claude 把触摸轮下方的每条信号走线都保持在同一层，并选择芯片的引脚分配，使这些走线无需彼此交叉。它还在蓝牙天线（顶部的锯齿形部分）周围各层都留出空间，不放其他铜箔和过孔，以免附近的金属削弱信号。](../../media/4ab4837eac98.webp)
 
-*The speakerphone’s four copper layers. The dashed circle marks the touch wheel, where copper electrodes sense the user’s finger. Moving a track from one layer to another requires drilling a hole in the board, and under the touch wheel, that hole would go through an electrode. To avoid this, Claude kept each signal track under the wheel on a single layer, and it chose the chips’ pin assignments so that those tracks wouldn’t need to cross one another. It also kept the area around the Bluetooth antenna (the zigzag at the top) clear of other copper and holes on every layer, so nearby metal wouldn’t weaken its signal.*
+*这款免提电话的四层铜箔。虚线圈标出触摸轮的位置，铜电极在其中感知用户的手指。把一条走线从一层移到另一层需要在板上钻孔，而在触摸轮下方，这个孔会穿过一个电极。为避免这种情况，Claude 把触摸轮下方的每条信号走线都保持在同一层，并选择芯片的引脚分配，使这些走线无需彼此交叉。它还在蓝牙天线（顶部的锯齿形部分）周围各层都留出空间，不放其他铜箔和过孔，以免附近的金属削弱信号。*
 
 **第 1 层：正面**
 
-![The voice-assistant hub’s four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the board that carry high-speed signals. This gives the signals a nearby return path, which helps reduce interference.](../../media/12ed78051e5e.webp)
+![这款语音助手中枢的四层铜箔。Claude 在电源层（绿色）上增加了两块接地铜区，正好位于板背面承载高速信号的大多数走线之后。这为信号提供了就近的回流路径，有助于减少干扰。](../../media/12ed78051e5e.webp)
 
-*The voice-assistant hub’s four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the board that carry high-speed signals. This gives the signals a nearby return path, which helps reduce interference.*
+*这款语音助手中枢的四层铜箔。Claude 在电源层（绿色）上增加了两块接地铜区，正好位于板背面承载高速信号的大多数走线之后。这为信号提供了就近的回流路径，有助于减少干扰。*
 
 **第 2 层：内层 1**
 
-![The voice-assistant hub’s four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the board that carry high-speed signals. This gives the signals a nearby return path, which helps reduce interference.](../../media/8e99fce64e15.webp)
+![这款语音助手中枢的四层铜箔。Claude 在电源层（绿色）上增加了两块接地铜区，正好位于板背面承载高速信号的大多数走线之后。这为信号提供了就近的回流路径，有助于减少干扰。](../../media/8e99fce64e15.webp)
 
-*The voice-assistant hub’s four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the board that carry high-speed signals. This gives the signals a nearby return path, which helps reduce interference.*
+*这款语音助手中枢的四层铜箔。Claude 在电源层（绿色）上增加了两块接地铜区，正好位于板背面承载高速信号的大多数走线之后。这为信号提供了就近的回流路径，有助于减少干扰。*
 
 **第 3 层：内层 2**
 
-![The voice-assistant hub’s four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the board that carry high-speed signals. This gives the signals a nearby return path, which helps reduce interference.](../../media/b7aa70010c77.webp)
+![这款语音助手中枢的四层铜箔。Claude 在电源层（绿色）上增加了两块接地铜区，正好位于板背面承载高速信号的大多数走线之后。这为信号提供了就近的回流路径，有助于减少干扰。](../../media/b7aa70010c77.webp)
 
-*The voice-assistant hub’s four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the board that carry high-speed signals. This gives the signals a nearby return path, which helps reduce interference.*
+*这款语音助手中枢的四层铜箔。Claude 在电源层（绿色）上增加了两块接地铜区，正好位于板背面承载高速信号的大多数走线之后。这为信号提供了就近的回流路径，有助于减少干扰。*
 
 **第 4 层：背面**
 
-![The voice-assistant hub’s four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the board that carry high-speed signals. This gives the signals a nearby return path, which helps reduce interference.](../../media/37fbb7966894.webp)
+![这款语音助手中枢的四层铜箔。Claude 在电源层（绿色）上增加了两块接地铜区，正好位于板背面承载高速信号的大多数走线之后。这为信号提供了就近的回流路径，有助于减少干扰。](../../media/37fbb7966894.webp)
 
-*The voice-assistant hub’s four copper layers. Claude added two areas of grounded copper to the power layer (green), directly behind most of the tracks on the back of the board that carry high-speed signals. This gives the signals a nearby return path, which helps reduce interference.*
+*这款语音助手中枢的四层铜箔。Claude 在电源层（绿色）上增加了两块接地铜区，正好位于板背面承载高速信号的大多数走线之后。这为信号提供了就近的回流路径，有助于减少干扰。*
 
 ![音箱的电路板无法直接垂直放入外壳，因为静音开关的旋钮会撞到后壁（红色）。Claude 算出了安装办法：先倾斜约 25 度，再摆平，并把这一步加进装配说明。](../../media/8415b08dd9d2.webp)
 

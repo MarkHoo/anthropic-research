@@ -120,12 +120,12 @@ Claude 的失败表现为两种模式。第一，智能体往往试图一次做�
 
 **智能体失效模式与解法**
 
-| **Problem** | **Initializer Agent Behavior ** | **Coding Agent Behavior** |
+| **问题** | **初始化智能体的行为 ** | **编程智能体的行为** |
 |---|---|---|
-| Claude declares victory on the entire project too early. | Set up a feature list file: based on the input spec, set up a structured JSON file with a list of end-to-end feature descriptions. | Read the feature list file at the beginning of a session. Choose a single feature to start working on. |
-| Claude leaves the environment in a state with bugs or undocumented progress. | An initial git repo and progress notes file is written. | Start the session by reading the progress notes file and git commit logs, and run a basic test on the development server to catch any undocumented bugs. End the session by writing a git commit and progress update. |
-| Claude marks features as done prematurely. | Set up a feature list file. | Self-verify all features. Only mark features as “passing” after careful testing. |
-| Claude has to spend time figuring out how to run the app. | Write an `init.sh` script that can run the development server. | Start the session by reading `init.sh`. |
+| Claude 过早宣布整个项目完成。 | 建立功能清单文件：根据输入规格，建立一个结构化的 JSON 文件，其中包含端到端功能描述的列表。 | 在会话开始时阅读功能清单文件。选择一项功能开始处理。 |
+| Claude 把环境留在有 bug 或进度未记录的状态。 | 写入一个初始 git 仓库和进度记录文件。 | 通过阅读进度记录文件和 git 提交日志开始会话，并在开发服务器上运行一项基本测试，以发现任何未记录的 bug。通过写入一次 git 提交和进度更新来结束会话。 |
+| Claude 过早把功能标记为已完成。 | 建立功能清单文件。 | 对所有功能进行自我验证。只有在仔细测试后才把功能标记为“通过”。 |
+| Claude 必须花时间弄清如何运行应用。 | 编写一个可以启动开发服务器的 `init.sh` 脚本。 | 通过阅读 `init.sh` 开始会话。 |
 
 *总结长时运行 AI 智能体中四种常见的失效模式及其解法。*
 

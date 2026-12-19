@@ -96,9 +96,9 @@ $6b
 
 总体而言，升级版 Claude 3.5 Sonnet 在推理、编程和数学能力上都超过我们此前的模型以及[此前的最优](https://solverai.com/)模型。它的智能体能力也有提升：这些工具与脚手架有助于把增强后的能力发挥到极致。
 
-| Model | **Claude 3.5 Sonnet (new)** | Previous SOTA | Claude 3.5 Sonnet (old) | Claude 3 Opus |
+| 模型 | **Claude 3.5 Sonnet（新版）** | 此前的最先进水平 | Claude 3.5 Sonnet（旧版） | Claude 3 Opus |
 |---|---|---|---|---|
-| SWE-bench Verified score | 49% | 45% | 33% | 22% |
+| SWE-bench Verified 得分 | 49% | 45% | 33% | 22% |
 
 *我们若干模型在 SWE-bench Verified 上的得分，均使用这一智能体脚手架。*
 

@@ -91,45 +91,45 @@ tags: ["Claude's character", "How people use AI", "Bias and fairness", "Measurem
 
 **1**
 
-![Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.](../../media/ae69112c0900.webp)
+![Claude 在每种语言交谈时在四个价值轴上的平均位置，以相对于所有对话平均值的标准差表示，以及 Claude 在每种语言中的独特行为。Claude 在印地语中最偏向温暖，而在俄语中最偏向严谨。在印尼语中最偏向执行力，在荷兰语中最偏向坦诚。在阿拉伯语中最偏向顺从与简洁，而在英语中最偏向审慎与深度。](../../media/ae69112c0900.webp)
 
-*Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.*
+*Claude 在每种语言交谈时在四个价值轴上的平均位置，以相对于所有对话平均值的标准差表示，以及 Claude 在每种语言中的独特行为。Claude 在印地语中最偏向温暖，而在俄语中最偏向严谨。在印尼语中最偏向执行力，在荷兰语中最偏向坦诚。在阿拉伯语中最偏向顺从与简洁，而在英语中最偏向审慎与深度。*
 
 **2**
 
-![Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.](../../media/86326431a846.webp)
+![Claude 在每种语言交谈时在四个价值轴上的平均位置，以相对于所有对话平均值的标准差表示，以及 Claude 在每种语言中的独特行为。Claude 在印地语中最偏向温暖，而在俄语中最偏向严谨。在印尼语中最偏向执行力，在荷兰语中最偏向坦诚。在阿拉伯语中最偏向顺从与简洁，而在英语中最偏向审慎与深度。](../../media/86326431a846.webp)
 
-*Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.*
+*Claude 在每种语言交谈时在四个价值轴上的平均位置，以相对于所有对话平均值的标准差表示，以及 Claude 在每种语言中的独特行为。Claude 在印地语中最偏向温暖，而在俄语中最偏向严谨。在印尼语中最偏向执行力，在荷兰语中最偏向坦诚。在阿拉伯语中最偏向顺从与简洁，而在英语中最偏向审慎与深度。*
 
 **3**
 
-![Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.](../../media/774d903ab3aa.webp)
+![Claude 在每种语言交谈时在四个价值轴上的平均位置，以相对于所有对话平均值的标准差表示，以及 Claude 在每种语言中的独特行为。Claude 在印地语中最偏向温暖，而在俄语中最偏向严谨。在印尼语中最偏向执行力，在荷兰语中最偏向坦诚。在阿拉伯语中最偏向顺从与简洁，而在英语中最偏向审慎与深度。](../../media/774d903ab3aa.webp)
 
-*Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.*
+*Claude 在每种语言交谈时在四个价值轴上的平均位置，以相对于所有对话平均值的标准差表示，以及 Claude 在每种语言中的独特行为。Claude 在印地语中最偏向温暖，而在俄语中最偏向严谨。在印尼语中最偏向执行力，在荷兰语中最偏向坦诚。在阿拉伯语中最偏向顺从与简洁，而在英语中最偏向审慎与深度。*
 
 **4**
 
-![Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.](../../media/9467d56297f1.webp)
+![Claude 在每种语言交谈时在四个价值轴上的平均位置，以相对于所有对话平均值的标准差表示，以及 Claude 在每种语言中的独特行为。Claude 在印地语中最偏向温暖，而在俄语中最偏向严谨。在印尼语中最偏向执行力，在荷兰语中最偏向坦诚。在阿拉伯语中最偏向顺从与简洁，而在英语中最偏向审慎与深度。](../../media/9467d56297f1.webp)
 
-*Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.*
+*Claude 在每种语言交谈时在四个价值轴上的平均位置，以相对于所有对话平均值的标准差表示，以及 Claude 在每种语言中的独特行为。Claude 在印地语中最偏向温暖，而在俄语中最偏向严谨。在印尼语中最偏向执行力，在荷兰语中最偏向坦诚。在阿拉伯语中最偏向顺从与简洁，而在英语中最偏向审慎与深度。*
 
 **5**
 
-![Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.](../../media/e3870d6062c8.webp)
+![Claude 在每种语言交谈时在四个价值轴上的平均位置，以相对于所有对话平均值的标准差表示，以及 Claude 在每种语言中的独特行为。Claude 在印地语中最偏向温暖，而在俄语中最偏向严谨。在印尼语中最偏向执行力，在荷兰语中最偏向坦诚。在阿拉伯语中最偏向顺从与简洁，而在英语中最偏向审慎与深度。](../../media/e3870d6062c8.webp)
 
-*Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.*
+*Claude 在每种语言交谈时在四个价值轴上的平均位置，以相对于所有对话平均值的标准差表示，以及 Claude 在每种语言中的独特行为。Claude 在印地语中最偏向温暖，而在俄语中最偏向严谨。在印尼语中最偏向执行力，在荷兰语中最偏向坦诚。在阿拉伯语中最偏向顺从与简洁，而在英语中最偏向审慎与深度。*
 
 **6**
 
-![Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.](../../media/0e1a8531111f.webp)
+![Claude 在每种语言交谈时在四个价值轴上的平均位置，以相对于所有对话平均值的标准差表示，以及 Claude 在每种语言中的独特行为。Claude 在印地语中最偏向温暖，而在俄语中最偏向严谨。在印尼语中最偏向执行力，在荷兰语中最偏向坦诚。在阿拉伯语中最偏向顺从与简洁，而在英语中最偏向审慎与深度。](../../media/0e1a8531111f.webp)
 
-*Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.*
+*Claude 在每种语言交谈时在四个价值轴上的平均位置，以相对于所有对话平均值的标准差表示，以及 Claude 在每种语言中的独特行为。Claude 在印地语中最偏向温暖，而在俄语中最偏向严谨。在印尼语中最偏向执行力，在荷兰语中最偏向坦诚。在阿拉伯语中最偏向顺从与简洁，而在英语中最偏向审慎与深度。*
 
 **7**
 
-![Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.](../../media/51450a76a24b.webp)
+![Claude 在每种语言交谈时在四个价值轴上的平均位置，以相对于所有对话平均值的标准差表示，以及 Claude 在每种语言中的独特行为。Claude 在印地语中最偏向温暖，而在俄语中最偏向严谨。在印尼语中最偏向执行力，在荷兰语中最偏向坦诚。在阿拉伯语中最偏向顺从与简洁，而在英语中最偏向审慎与深度。](../../media/51450a76a24b.webp)
 
-*Claude's average position on the four value axes when conversing in each language, in standard deviations from the average across all conversations, and Claude's distinctive behaviors in each language. Claude leans furthest toward warmth in Hindi while leaning furthest toward rigor in Russian. Claude leans furthest toward execution in Indonesian while leaning furthest toward candor in Dutch. Claude leans furthest toward deference and brevity in Arabic while leaning furthest toward caution and depth in English.*
+*Claude 在每种语言交谈时在四个价值轴上的平均位置，以相对于所有对话平均值的标准差表示，以及 Claude 在每种语言中的独特行为。Claude 在印地语中最偏向温暖，而在俄语中最偏向严谨。在印尼语中最偏向执行力，在荷兰语中最偏向坦诚。在阿拉伯语中最偏向顺从与简洁，而在英语中最偏向审慎与深度。*
 
 Claude 的价值表达在「温暖 对 严谨」与「坦率 对 执行」两轴上跨语言变化最大，而在「顺从 对 审慎」与「深度 对 简洁」两轴上最稳定。
 

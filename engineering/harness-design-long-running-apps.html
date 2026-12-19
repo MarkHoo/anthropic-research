@@ -77,20 +77,20 @@
 <table>
 <thead>
 <tr>
-<th><strong>Harness</strong></th>
-<th><strong>Duration</strong></th>
-<th><strong>Cost</strong></th>
+<th><strong>脚手架</strong></th>
+<th><strong>时长</strong></th>
+<th><strong>成本</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Solo</td>
-<td>20 min</td>
+<td>单人</td>
+<td>20 分钟</td>
 <td>$$9</td>
 </tr>
 <tr>
-<td>Full harness</td>
-<td>6 hr</td>
+<td>完整脚手架</td>
+<td>6 小时</td>
 <td>$$200</td>
 </tr>
 </tbody>
@@ -99,54 +99,54 @@
 <p>我原本期待一个能构建关卡及其组成部件（精灵、实体、图块布局）、然后点播放就能真正玩关卡的界面。我先打开单智能体运行的产出，最初的应用看起来符合这些预期。</p>
 <p>然而一点点开，问题开始浮现。布局浪费空间，固定高度的面板让大部分视口空着。工作流很死板：想填充关卡时，它提示我先创建精灵与实体，但界面里没有任何东西引导我按这个顺序操作。更要紧的是，游戏本身是坏的。我的实体出现在屏幕上，却对输入毫无反应。翻代码才发现，实体定义与游戏运行时之间的接线断了，而表面上看不出断在哪里。</p>
 <p><strong>开场画面</strong></p>
-<p><img src="../media/35afdee53660.webp" alt="Initial screen when opening the app created by the solo harness." /></p>
-<p><em>Initial screen when opening the app created by the solo harness.</em></p>
+<p><img src="../media/35afdee53660.webp" alt="打开由单独脚手架创建的应用时的初始画面。" /></p>
+<p><em>打开由单独脚手架创建的应用时的初始画面。</em></p>
 <p><strong>精灵编辑器</strong></p>
-<p><img src="../media/0ea6dc3b2d38.webp" alt="Creating a sprite in the sprite editor made by the solo harness" /></p>
-<p><em>Creating a sprite in the sprite editor made by the solo harness</em></p>
+<p><img src="../media/0ea6dc3b2d38.webp" alt="在由单独脚手架制作的精灵编辑器中创建精灵" /></p>
+<p><em>在由单独脚手架制作的精灵编辑器中创建精灵</em></p>
 <p><strong>游戏试玩</strong></p>
-<p><img src="../media/33683ee00a0e.webp" alt="Trying unsuccessfully to play the level I created" /></p>
-<p><em>Trying unsuccessfully to play the level I created</em></p>
+<p><img src="../media/33683ee00a0e.webp" alt="尝试游玩我创建的关卡，但未成功" /></p>
+<p><em>尝试游玩我创建的关卡，但未成功</em></p>
 <p>评估完单智能体运行后，我把注意力转向框架运行。这次运行从同一句话提示出发，但规划器那一步把它展开成一份跨十个冲刺、含 16 项功能的规格，远远超出单智能体运行所尝试的范围。除核心编辑器与试玩模式外，规格还要求精灵动画系统、行为模板、音效与音乐、AI 辅助的精灵生成器与关卡设计器，以及带可分享链接的游戏导出。我让规划器能访问我们的<a href="https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md">前端设计技能</a>，它读取并据此为应用创建了一套视觉设计语言，作为规格的一部分。对每个冲刺，生成器与评估器协商一份契约，界定该冲刺的具体实现细节，以及用于验证完成的可测试行为。</p>
 <p>应用立刻比单智能体运行更精致、更顺滑。画布用满整个视口，面板尺寸合理，界面有与规格中设计方向一致的统一视觉身份。单智能体运行里那种笨拙感确实还残留了一些——工作流仍没说清该先建精灵与实体再填充关卡，我只得自己摸索出来。这读起来更像基础模型产品直觉上的缺口，而非框架设计要解决的问题，不过它也点出了框架内部做定向迭代可以进一步提升产出质量的地方。</p>
 <p>逐个用过编辑器后，新运行相对单智能体的优势更明显了。精灵编辑器更丰富、功能更完整，工具面板更干净，取色器更好用，缩放控件也更顺手。</p>
 <p>因为我让规划器把 AI 功能织进规格，应用还内置了 Claude 集成，让我通过提示就能生成游戏的各个部分。这显著加快了工作流。</p>
 <p><strong>开场画面</strong></p>
-<p><img src="../media/d56d5bdb8691.webp" alt="Initial screen: Creating a new game, in the app built with the full harness" /></p>
-<p><em>Initial screen: Creating a new game, in the app built with the full harness</em></p>
+<p><img src="../media/d56d5bdb8691.webp" alt="初始画面：在用完整脚手架构建的应用中创建新游戏" /></p>
+<p><em>初始画面：在用完整脚手架构建的应用中创建新游戏</em></p>
 <p><strong>精灵编辑器</strong></p>
-<p><img src="../media/adab6003cd7f.webp" alt="The sprite editor felt cleaner and easier to use" /></p>
-<p><em>The sprite editor felt cleaner and easier to use</em></p>
+<p><img src="../media/adab6003cd7f.webp" alt="精灵编辑器感觉更简洁、更易用" /></p>
+<p><em>精灵编辑器感觉更简洁、更易用</em></p>
 <p><strong>AI 游戏设计</strong></p>
-<p><img src="../media/3b09541c1587.webp" alt="Using the built in AI feature to generate the level" /></p>
-<p><em>Using the built in AI feature to generate the level</em></p>
+<p><img src="../media/3b09541c1587.webp" alt="使用内置的 AI 功能生成关卡" /></p>
+<p><em>使用内置的 AI 功能生成关卡</em></p>
 <p><strong>AI 游戏设计</strong></p>
-<p><img src="../media/99f7a65e62de.webp" alt="Using the built in AI feature to generate the level" /></p>
-<p><em>Using the built in AI feature to generate the level</em></p>
+<p><img src="../media/99f7a65e62de.webp" alt="使用内置的 AI 功能生成关卡" /></p>
+<p><em>使用内置的 AI 功能生成关卡</em></p>
 <p><strong>游戏试玩</strong></p>
-<p><img src="../media/b61e2769391f.webp" alt="Playing the game I generated" /></p>
-<p><em>Playing the game I generated</em></p>
+<p><img src="../media/b61e2769391f.webp" alt="游玩我生成的游戏" /></p>
+<p><em>游玩我生成的游戏</em></p>
 <p>最大的差别在试玩模式。我真的能移动实体、把游戏玩起来。物理还有些粗糙——我的角色跳上平台后却与平台重叠，直觉上不对——但核心功能能用，而单智能体运行没做到。走动一阵后，我确实撞上了 AI 构建游戏关卡的局限：有一堵大墙我跳不过去，于是卡住了。这提示框架还可以处理一些常识性改进与边界情况，把应用打磨得更好。</p>
 <p>翻日志能清楚看到，评估器让实现始终贴合规格。每个冲刺，它都会逐条走一遍冲刺契约的测试标准，通过 Playwright 操作运行中的应用，对任何偏离预期行为的地方提交缺陷。契约很细——光是冲刺 3 就有 27 条覆盖关卡编辑器的标准——评估器的发现具体到无需额外调查就能着手处理。下表列出我们评估器识别出的若干问题示例：</p>
 <table>
 <thead>
 <tr>
-<th><strong>Contract criterion</strong></th>
-<th><strong>Evaluator finding</strong></th>
+<th><strong>契约标准</strong></th>
+<th><strong>评估者发现</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Rectangle fill tool allows click-drag to fill a rectangular area with selected tile</td>
-<td><strong>FAIL</strong> — Tool only places tiles at drag start/end points instead of filling the region. <code>fillRectangle</code> function exists but isn't triggered properly on mouseUp.</td>
+<td>矩形填充工具允许点击拖拽，用所选图块填充矩形区域</td>
+<td><strong>未通过</strong>——该工具只在拖拽起点和终点放置图块，而不填充整个区域。<code>fillRectangle</code> 函数存在，但在 mouseUp 时未被正确触发。</td>
 </tr>
 <tr>
-<td>User can select and delete placed entity spawn points</td>
-<td><strong>FAIL</strong> — Delete key handler at <code>LevelEditor.tsx:892</code> requires both <code>selection</code> and <code>selectedEntityId </code>to be set, but clicking an entity only sets <code>selectedEntityId</code>. Condition should be <code>selection || (selectedEntityId &amp;&amp; activeLayer === 'entity')</code>.</td>
+<td>用户可以选择并删除已放置的实体出生点</td>
+<td><strong>未通过</strong>——<code>LevelEditor.tsx:892</code> 处的删除键处理函数要求同时设置 <code>selection</code> 和 <code>selectedEntityId </code>，但点击实体只设置了 <code>selectedEntityId</code>。条件应为 <code>selection || (selectedEntityId &amp;&amp; activeLayer === 'entity')</code>。</td>
 </tr>
 <tr>
-<td>User can reorder animation frames via API</td>
-<td><strong>FAIL</strong> — <code>PUT /frames/reorder</code> route defined after <code>/{frame_id}</code> routes. FastAPI matches 'r<code>eorder</code>' as a frame_id integer and returns 422: &quot;unable to parse string as an integer.&quot;</td>
+<td>用户可以通过 API 重新排列动画帧</td>
+<td><strong>未通过</strong>——<code>PUT /frames/reorder</code> 路由定义在 <code>/{frame_id}</code> 路由之后。FastAPI 将 “r<code>eorder</code>” 匹配为 frame_id 整数，并返回 422：“unable to parse string as an integer.”</td>
 </tr>
 </tbody>
 </table>
@@ -171,50 +171,50 @@
 <table>
 <thead>
 <tr>
-<th><strong>Agent &amp; Phase</strong></th>
-<th><strong>Duration</strong></th>
-<th><strong>Cost</strong></th>
+<th><strong>智能体与阶段</strong></th>
+<th><strong>时长</strong></th>
+<th><strong>成本</strong></th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Planner</td>
-<td>4.7 min</td>
+<td>规划器</td>
+<td>4.7 分钟</td>
 <td>$$0.46</td>
 </tr>
 <tr>
-<td>Build (Round 1)</td>
-<td>2 hr 7 min</td>
+<td>构建（第 1 轮）</td>
+<td>2 小时 7 分钟</td>
 <td>$$71.08</td>
 </tr>
 <tr>
-<td>QA (Round 1)</td>
-<td>8.8 min</td>
+<td>质量检查（第 1 轮）</td>
+<td>8.8 分钟</td>
 <td>$$3.24</td>
 </tr>
 <tr>
-<td>Build (Round 2)</td>
-<td>1 hr 2 min</td>
+<td>构建（第 2 轮）</td>
+<td>1 小时 2 分钟</td>
 <td>$$36.89</td>
 </tr>
 <tr>
-<td>QA (Round 2)</td>
-<td>6.8 min</td>
+<td>质量检查（第 2 轮）</td>
+<td>6.8 分钟</td>
 <td>$$3.09</td>
 </tr>
 <tr>
-<td>Build (Round 3)</td>
-<td>10.9 min</td>
+<td>构建（第 3 轮）</td>
+<td>10.9 分钟</td>
 <td>$$5.88</td>
 </tr>
 <tr>
-<td>QA (Round 3)</td>
-<td>9.6 min</td>
+<td>质量检查（第 3 轮）</td>
+<td>9.6 分钟</td>
 <td>$$4.06</td>
 </tr>
 <tr>
-<td><strong>Total V2 Harness</strong></td>
-<td><strong>3 hr 50 min</strong></td>
+<td><strong>V2 脚手架总计</strong></td>
+<td><strong>3 小时 50 分钟</strong></td>
 <td><strong>$$124.70</strong></td>
 </tr>
 </tbody>

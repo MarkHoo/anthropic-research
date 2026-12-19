@@ -94,30 +94,30 @@
 <table>
 <thead>
 <tr>
-<th>** Environment**</th>
-<th>Ephemeral container (<a href="http://claude.ai">claude.ai</a>)</th>
-<th>HITL sandbox (Claude Code)</th>
-<th>Sealed VM (Claude Cowork)</th>
+<th>** 环境**</th>
+<th>临时容器（<a href="http://claude.ai">claude.ai</a>）</th>
+<th>HITL 沙箱（Claude Code）</th>
+<th>密封虚拟机（Claude Cowork）</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>Cost: Isolation Overhead</strong></td>
-<td>Container spin-up</td>
-<td>Low-latency native sandbox</td>
-<td>Full VM boot</td>
+<td><strong>成本：隔离开销</strong></td>
+<td>容器启动</td>
+<td>低延迟原生沙箱</td>
+<td>完整虚拟机启动</td>
 </tr>
 <tr>
-<td><strong>Cost: User Reliance</strong></td>
+<td><strong>成本：用户依赖</strong></td>
 <td>N/A</td>
-<td>Must interpret bash</td>
+<td>必须解读 bash</td>
 <td>N/A</td>
 </tr>
 <tr>
-<td><strong>Risk: Blast Radius</strong></td>
-<td>Server-side container (guarded by gVisor + host infra boundary)</td>
-<td>Local workspace</td>
-<td>Mounted workspace (guarded by vsock + hypervisor boundary)</td>
+<td><strong>风险：影响范围</strong></td>
+<td>服务端容器（由 gVisor 与主机基础设施边界防护）</td>
+<td>本地工作区</td>
+<td>挂载的工作区（由 vsock 与虚拟机监控程序边界防护）</td>
 </tr>
 </tbody>
 </table>

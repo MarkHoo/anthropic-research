@@ -79,21 +79,21 @@ tags: ["Agents", "Measurement and mitigation", "Benchmarks", "Claude Code", "Too
 
 **基于代码的评分器**
 
-| **Methods** | **Strengths** | **Weaknesses** |
+| **方法** | **优势** | **局限** |
 |---|---|---|
-| •  String match checks (exact, regex, fuzzy, etc.) •  Binary tests (fail-to-pass, pass-to-pass) •  Static analysis (lint, type, security) •  Outcome verification •  Tool calls verification (tools used, parameters) •  Transcript analysis (turns taken, token usage) | •  Fast •  Cheap •  Objective •  Reproducible •  Easy to debug •  Verify specific conditions | •  Brittle to valid variations that don’t match expected patterns exactly •  Lacking in nuance •  Limited for evaluating some more subjective tasks |
+| •  字符串匹配检查（精确、正则、模糊等） •  二元测试（失败转通过、通过转通过） •  静态分析（lint、类型、安全） •  结果验证 •  工具调用验证（使用的工具、参数） •  对话记录分析（轮次数、token 用量） | •  快速 •  廉价 •  客观性 •  可复现 •  易于调试 •  验证特定条件 | •  对于不完全符合预期模式的有效变体较为脆弱 •  缺乏细微差别 •  在评估某些更为主观的任务时作用有限 |
 
 **基于模型的评分器**
 
-| **Methods** | **Strengths** | **Weaknesses** |
+| **方法** | **优势** | **局限** |
 |---|---|---|
-| Rubric-based scoring Natural language assertions Pairwise comparison Reference-based evaluation Multi-judge consensus | Flexible Scalable Captures nuance Handles open-ended tasks Handles freeform output | Non-deterministic More expensive than code Requires calibration with human graders for accuracy |
+| 基于评分标准的打分 自然语言断言 成对比较 基于参考答案的评估 多评判者共识 | 灵活 可扩展 捕捉细微差别 处理开放式任务 处理自由格式输出 | 非确定性 比基于代码的评估成本更高 需要针对准确性与人工评分者进行校准 |
 
 **人工评分器**
 
-| **Methods** | **Strengths** | **Weaknesses** |
+| **方法** | **优势** | **局限** |
 |---|---|---|
-| SME review Crowdsourced judgment Spot-check sampling A/B testing Inter-annotator agreement | Gold standard quality Matches expert user judgment Used to calibrate model-based graders | Expensive Slow Often requires access to human experts at scale |
+| SME 审核 A/B 测试 抽样抽查 A/B 测试 标注者间一致性 | 黄金标准质量 与专家用户的判断一致 用于校准基于模型的评分者 | 昂贵 慢 通常需要大规模接触人类专家 |
 
 对每项任务，打分可以是加权的（各评分器分数合计须过阈值）、二值的（所有评分器必须通过），或混合的。
 
@@ -307,14 +307,14 @@ tracked_metrics:
 
 **理解 AI 智能体表现的方法概览**
 
-| 方法 | Pros | Cons |
+| 方法 | 优点 | 缺点 |
 |---|---|---|
-| **Automated evals ** *Running tests programmatically without real users* | Faster iteration Fully reproducible No user impact Can run on every commit Tests scenarios at scale without requiring a prod deployment | Requires more up-front investment to build Requires ongoing maintenance as product and model evolves to avoid drift Can create false confidence if it doesn’t match real usage patterns |
-| **Production monitoring ** *Tracking metrics and errors in live systems* | Reveals real user behavior at scale Catches issues that synthetic evals miss Provides ground truth on how agents actually perform | Reactive; problems reach users before you know about them Signals can be noisy Requires investment in instrumentation Lacks ground truth for grading |
-| **A/B testing ** *Comparing variants with real user traffic* | Measures actual user outcomes (retention, task completion) Controls for confounds Scalable and systematic | Slow; days or weeks to reach significance and requires sufficient traffic Only tests changes you deploy Less signal on the underlying “why” for changes in metrics without being able to thoroughly review the transcripts |
-| **User feedback ** *Explicit signals like thumbs-down or bug reports* | Surfaces problems you didn't anticipate Comes with real examples from actual human users The feedback often correlates with product goals | Sparse and self-selected Skews toward severe issues Users rarely explain *why* something failed Not automated Relying primarily on users to catch issues can have negative user impact |
-| **Manual transcript review ** *Humans reading through agent conversations* | Builds intuition for failure modes Catches subtle quality issues automated checks miss Helps calibrate what "good" looks like and grasp details | Time-intensive Doesn't scale Coverage is inconsistent Reviewer fatigue or different reviewers can affect the signal quality Typically only gives qualitative signal rather than clear quantitative grading |
-| **Systematic human studies ** *Structured grading of agent outputs by trained raters* | Gold-standard quality judgements from multiple human raters Handles subjective or ambiguous tasks Provides signal for improving model-based graders | Relatively expensive and slow turnaround Hard to run frequently Inter-rater disagreement requires reconciliation Complex domains (legal, finance, healthcare) require human experts to conduct studies |
+| **自动化评估 ** *以编程方式运行测试，无需真实用户* | 迭代更快 完全可复现 不影响用户 可在每次提交时运行 无需生产部署即可大规模测试场景 | 构建时需要更多前期投入 随着产品和模型演进，需要持续维护以避免漂移 如果与实际使用模式不符，可能产生虚假的信心 |
+| **生产环境监控 ** *跟踪线上系统中的指标和错误* | 大规模揭示真实用户行为 捕捉合成评估遗漏的问题 提供智能体实际表现的真实依据 | 被动响应；问题往往在你知晓之前就已影响到用户 信号可能有噪声 需要在埋点监测方面投入 缺乏用于评分的真实标准 |
+| **A/B 测试 ** *用真实用户流量比较不同版本* | 衡量实际用户结果（留存率、任务完成率） 控制混杂因素 可扩展且系统化 | 速度慢；需要数天或数周才能达到显著性，且需要足够流量 只能测试你已部署的变更 如果不深入审阅对话记录，就难以获得指标变化背后“原因”的信号 |
+| **用户反馈 ** *点踩或错误报告等明确信号* | 暴露你未曾预料到的问题 附带来自真实人类用户的具体实例 反馈往往与产品目标相关 | 稀疏且为自我选择 偏向严重问题 用户很少解释某件事失败的*原因* 非自动化 主要依赖用户发现问题，可能对用户造成负面影响 |
+| **人工审阅对话记录 ** *由人工通读智能体对话* | 建立对失败模式的直觉 捕捉自动化检查遗漏的细微质量问题 有助于校准“好”的标准并掌握细节 | 耗时 难以扩展 覆盖不一致 审阅者疲劳或不同审阅者会影响信号质量 通常只给出定性信号，而非清晰的量化评分 |
+| **系统性人工研究 ** *由受训评分者对智能体输出进行结构化评分* | 来自多名人工评分者的黄金标准质量判断 处理主观或模糊任务 为改进基于模型的评分者提供信号 | 成本相对较高，周转较慢 难以频繁开展 评分者之间的分歧需要协调 复杂领域（法律、金融、医疗）需要人类专家来开展研究 |
 
 这些方法对应智能体开发的不同阶段。自动化评估在发布前与 CI/CD 中尤其有用，每次智能体改动与模型升级都跑一遍，作为质量问题的第一道防线。生产监测在发布后介入，检测分布漂移与未预料到的真实世界故障。A/B 测试在流量充足后验证重大改动。用户反馈与对话记录审阅是填补空白的长期实践：持续分诊反馈、每周抽样阅读对话记录、必要时深入挖掘。系统性人工研究则留给校准大语言模型评分器，或评判以人类共识为参考标准的主观输出。
 

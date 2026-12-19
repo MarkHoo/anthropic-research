@@ -346,5 +346,5 @@ $6c
 我们迫不及待想看到你构建的东西。那份曾带来数千个 MCP 服务器的创造力，如今只需一次点击就能触达数百万用户。准备好分享你的 MCP 服务器了吗？[提交你的扩展以供审核](https://forms.gle/tyiAZvch1kDADKoP9)。
 
 > **想了解更多？**
-> Master API development, Model Context Protocol, and Claude Code with courses on Anthropic Academy. Earn certificates upon completion.
+> 通过 Anthropic Academy 的课程掌握 API 开发、模型上下文协议和 Claude Code。完成课程后可获得证书。
 > [探索课程](https://anthropic.skilljar.com/)

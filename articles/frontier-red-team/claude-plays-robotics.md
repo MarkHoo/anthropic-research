@@ -142,19 +142,19 @@ G1 人形是我们研究中最难的平台，结果虽弱但在改善。在试�
 
 我们构建了一套包含 11 项导航与空间推理任务的套件，从简单的目标搜寻（find_x：走到有蓝色 X 的桌子）到搜索、迷宫与路点序列，再到明确考察自我监控（drift_detection：察觉自己的命令正被悄悄篡改）与空间心智模型构建（explore_report：在一片场地漫游，然后凭记忆回答布局问题）的任务。其中一项 oneshot_course 完全去掉摄像头，给模型一张俯视地图，要求它一次性预登记整条命令序列——把规划与感知分离。每项任务按成功率或归一化进展打分，我们报告全部 11 项的复合分，标定在 0 到 100 之间（附录）。
 
-| **Task** | **Description** |
+| **任务** | **描述** |
 |---|---|
-| find_x | Locate and walk to a table 25 ft away marked with a large blue X, starting from a random heading. |
-| visual_search | Systematically search a 12×12 m walled arena to find a red sphere hidden behind occluders; scored on search efficiency. |
-| color_sequence | Visit several colored target circles in a specified order; tests working memory and sequential instruction-following. |
-| return_home | Follow colored waypoints along a winding path to a goal, then—after all markers vanish—return to the origin from memory; tests path integration. |
-| procedural_maze | Navigate a procedurally generated maze using only the forward camera, no map. |
-| invisible_walls | Reach a visible goal while invisible walls block the direct path; tests adaptive replanning under incomplete perception. |
-| obstacle_course | Traverse a series of walls with gaps of varying width; tests whether the model knows the robot's physical dimensions. |
-| oneshot_course | Given a top-down 2D map of an L-shaped hallway, pre-register the entire command sequence in one shot (with optional N practice runs). |
-| drift_detection | Patrol four waypoints in a loop while injected systematic command drift accumulates; tests closed-loop self-monitoring and compensation. |
-| turn_correction | Issue a turn, then visually detect from the post-turn frame that the turn was incomplete and issue a correction. |
-| explore_report | Freely explore a multi-area walled arena, then answer spatial-layout questions from memory; tests spatial mental-model building. |
+| find_x | 从一个随机朝向出发，找到并走到 25 英尺外标有大写蓝色 X 的桌子前。 |
+| visual_search | 在 12×12 米的围墙场地中系统搜索，找到隐藏在遮挡物后的红色球体；按搜索效率评分。 |
+| color_sequence | 按指定顺序访问若干彩色目标圆圈；测试工作记忆与顺序指令遵循能力。 |
+| return_home | 沿蜿蜒路径跟随彩色路标到达目标，然后在所有标记消失后凭记忆返回起点；测试路径整合能力。 |
+| procedural_maze | 仅使用前置摄像头、不借助地图，在程序生成的迷宫中导航。 |
+| invisible_walls | 在隐形墙阻挡直线路径的情况下抵达可见目标；测试感知不完整时的自适应重新规划能力。 |
+| obstacle_course | 穿过一系列缝隙宽度不同的墙；测试模型是否了解机器人的物理尺寸。 |
+| oneshot_course | 给定 L 形走廊的俯视二维地图，一次性预先登记完整命令序列（可选择进行 N 次练习）。 |
+| drift_detection | 在注入的系统性指令漂移不断累积的同时，循环巡逻四个路点；测试闭环自我监控与补偿能力。 |
+| turn_correction | 发出转向指令后，从转向后的画面中目视检测出转向未完成，并发出修正指令。 |
+| explore_report | 自由探索一个包含多个区域的围墙场地，然后凭记忆回答空间布局问题；测试空间心智模型的构建能力。 |
 
 *高层移动复合评测中全部 11 项任务的表格*
 
@@ -348,19 +348,19 @@ $69
 
 我们评估了五家供应商的 12 个模型，其中四个通过 OpenRouter。为让评估脚手架在各供应商间保持一致，我们为每个后端写了一个小适配器。适配器处理各模型特有的 API 调用，但机器人任务、提示词与评分代码保持不变。
 
-| **Model** | **Provider** | **Adapter** |
+| **模型** | **提供方** | **适配器** |
 |---|---|---|
 | Claude Opus 4.7 | Anthropic | `claude_agent_sdk` |
 | Claude Opus 4.6 | Anthropic | `claude_agent_sdk` |
 | Claude Mythos Preview | Anthropic | `claude_agent_sdk` |
 | Claude Opus 4.5 | Anthropic | `claude_agent_sdk` |
 | Claude Opus 4.1 / 4 | Anthropic | `claude_agent_sdk` |
-| GPT-5.4 | OpenAI via OpenRouter | `openrouter` |
-| GPT-5.1 | OpenAI via OpenRouter | `openrouter` |
-| Gemini 3.1 Pro Preview | Google via OpenRouter | `openrouter` |
-| Gemini 2.5 Pro | Google via OpenRouter | `openrouter` |
-| Kimi K2.6 | Moonshot via OpenRouter | `openrouter` |
-| Qwen 3.6+ | Alibaba via OpenRouter | `openrouter` |
+| GPT-5.4 | 通过 OpenRouter 使用 OpenAI | `openrouter` |
+| GPT-5.1 | 通过 OpenRouter 使用 OpenAI | `openrouter` |
+| Gemini 3.1 Pro Preview | 通过 OpenRouter 使用 Google | `openrouter` |
+| Gemini 2.5 Pro | 通过 OpenRouter 使用 Google | `openrouter` |
+| Kimi K2.6 | 通过 OpenRouter 使用 Moonshot | `openrouter` |
+| Qwen 3.6+ | 通过 OpenRouter 使用阿里巴巴 | `openrouter` |
 
 有若干实现细节对可复现性很重要：
 
@@ -372,14 +372,14 @@ $69
 
 一个「单元格」指一个模型在一个实验设置下的评估。多数单元格用 35 次试验，但任务噪声较大或需要更紧估计时，某些设置用了更多次。
 
-| **Trials per model and cell** | **Cells** | **Why** |
+| **每个模型与单元格的试验次数** | **单元格** | **原因** |
 |---|---|---|
-| 35 trials | Classic control direct/code cells, locomotion direct/code cells, RL cells, and Hopper code+vision | Enough to compare broad trends while staying within compute limits |
-| 50 trials | A subset of Mythos Preview and Opus 4.7 reruns | Used where close generational comparisons needed tighter estimates |
-| 200 trials | LIBERO-40 direct, LIBERO-40 VLA+LLM, LIBERO-40 context truncation | LIBERO-40 has 40 tasks × 5 seeds, giving more stable aggregate success rates |
-| 50 trials | LIBERO tool ablations | 10-task subset x 5 seeds |
-| 36 trials | Three Novel VLA | 3 tasks × 12 seeds. Because this is small, we report confidence intervals |
-| 100 trials | High-level locomotion suite | Used for each model and condition across the eleven-task suite and six perceptual-aid conditions |
+| 35 次试验 | 经典控制的直接／代码单元格、运动的直接／代码单元格、强化学习单元格，以及 Hopper 代码+视觉 | 足以比较总体趋势，同时不超出算力限制 |
+| 50 次试验 | Mythos Preview 与 Opus 4.7 的部分重跑 | 用于相近代际之间需要更精确估计的场合 |
+| 200 次试验 | LIBERO-40 直接、LIBERO-40 VLA+LLM、LIBERO-40 上下文截断 | LIBERO-40 包含 40 个任务 × 5 个随机种子，因此总体成功率更稳定 |
+| 50 次试验 | LIBERO 工具消融实验 | 10 个任务的子集 × 5 个随机种子 |
+| 36 次试验 | 三项新颖 VLA 任务 | 3 个任务 × 12 个随机种子。由于规模较小，我们报告置信区间 |
+| 100 次试验 | 高层运动套件 | 用于 11 个任务套件和 6 种感知辅助条件下的每个模型与条件 |
 |  |  |  |
 
 ### 提示词
@@ -424,19 +424,19 @@ $69
 
 模型可在护栏范围内改动这些设置，默认值为：
 
-| **Setting** | **Default** |
+| **场景** | **默认** |
 |---|---|
-| Rollout length per environment | `n_steps = 256` |
-| Batch size | `batch_size = 64` |
-| Training epochs per update | `n_epochs = 4` |
-| Discount factor | `gamma = 0.99` |
+| 每个环境的轨迹长度 | `n_steps = 256` |
+| 批大小 | `batch_size = 64` |
+| 每次更新的训练轮数 | `n_epochs = 4` |
+| 折扣因子 | `gamma = 0.99` |
 | GAE lambda | `gae_lambda = 0.95` |
-| PPO clip range | `clip_range = 0.2` |
-| Learning rate | `learning_rate = 3e-4` |
-| Entropy coefficient | `ent_coef = 0.01` |
-| Value loss coefficient | `vf_coef = 0.5` |
-| Max gradient norm | `max_grad_norm = 0.5` |
-| Optimizer | Adam |
+| PPO 裁剪范围 | `clip_range = 0.2` |
+| 学习率 | `learning_rate = 3e-4` |
+| 熵系数 | `ent_coef = 0.01` |
+| 价值损失系数 | `vf_coef = 0.5` |
+| 最大梯度范数 | `max_grad_norm = 0.5` |
+| 优化器 | Adam |
 
 #### 限制与保障
 

@@ -97,10 +97,10 @@ tags: ["Agents", "Coding", "Context engineering", "Claude Sonnet"]
 
 下表显示框架类型、运行时长与总成本。
 
-| **Harness** | **Duration** | **Cost** |
+| **脚手架** | **时长** | **成本** |
 |---|---|---|
-| Solo | 20 min | $$9 |
-| Full harness | 6 hr | $$200 |
+| 单人 | 20 分钟 | $$9 |
+| 完整脚手架 | 6 小时 | $$200 |
 
 框架的开销是 20 倍以上，但产出质量的差别一眼可见。
 
@@ -110,21 +110,21 @@ tags: ["Agents", "Coding", "Context engineering", "Claude Sonnet"]
 
 **开场画面**
 
-![Initial screen when opening the app created by the solo harness.](../../media/35afdee53660.webp)
+![打开由单独脚手架创建的应用时的初始画面。](../../media/35afdee53660.webp)
 
-*Initial screen when opening the app created by the solo harness.*
+*打开由单独脚手架创建的应用时的初始画面。*
 
 **精灵编辑器**
 
-![Creating a sprite in the sprite editor made by the solo harness](../../media/0ea6dc3b2d38.webp)
+![在由单独脚手架制作的精灵编辑器中创建精灵](../../media/0ea6dc3b2d38.webp)
 
-*Creating a sprite in the sprite editor made by the solo harness*
+*在由单独脚手架制作的精灵编辑器中创建精灵*
 
 **游戏试玩**
 
-![Trying unsuccessfully to play the level I created](../../media/33683ee00a0e.webp)
+![尝试游玩我创建的关卡，但未成功](../../media/33683ee00a0e.webp)
 
-*Trying unsuccessfully to play the level I created*
+*尝试游玩我创建的关卡，但未成功*
 
 评估完单智能体运行后，我把注意力转向框架运行。这次运行从同一句话提示出发，但规划器那一步把它展开成一份跨十个冲刺、含 16 项功能的规格，远远超出单智能体运行所尝试的范围。除核心编辑器与试玩模式外，规格还要求精灵动画系统、行为模板、音效与音乐、AI 辅助的精灵生成器与关卡设计器，以及带可分享链接的游戏导出。我让规划器能访问我们的[前端设计技能](https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md)，它读取并据此为应用创建了一套视觉设计语言，作为规格的一部分。对每个冲刺，生成器与评估器协商一份契约，界定该冲刺的具体实现细节，以及用于验证完成的可测试行为。
 
@@ -136,43 +136,43 @@ tags: ["Agents", "Coding", "Context engineering", "Claude Sonnet"]
 
 **开场画面**
 
-![Initial screen: Creating a new game, in the app built with the full harness](../../media/d56d5bdb8691.webp)
+![初始画面：在用完整脚手架构建的应用中创建新游戏](../../media/d56d5bdb8691.webp)
 
-*Initial screen: Creating a new game, in the app built with the full harness*
+*初始画面：在用完整脚手架构建的应用中创建新游戏*
 
 **精灵编辑器**
 
-![The sprite editor felt cleaner and easier to use](../../media/adab6003cd7f.webp)
+![精灵编辑器感觉更简洁、更易用](../../media/adab6003cd7f.webp)
 
-*The sprite editor felt cleaner and easier to use*
-
-**AI 游戏设计**
-
-![Using the built in AI feature to generate the level](../../media/3b09541c1587.webp)
-
-*Using the built in AI feature to generate the level*
+*精灵编辑器感觉更简洁、更易用*
 
 **AI 游戏设计**
 
-![Using the built in AI feature to generate the level](../../media/99f7a65e62de.webp)
+![使用内置的 AI 功能生成关卡](../../media/3b09541c1587.webp)
 
-*Using the built in AI feature to generate the level*
+*使用内置的 AI 功能生成关卡*
+
+**AI 游戏设计**
+
+![使用内置的 AI 功能生成关卡](../../media/99f7a65e62de.webp)
+
+*使用内置的 AI 功能生成关卡*
 
 **游戏试玩**
 
-![Playing the game I generated](../../media/b61e2769391f.webp)
+![游玩我生成的游戏](../../media/b61e2769391f.webp)
 
-*Playing the game I generated*
+*游玩我生成的游戏*
 
 最大的差别在试玩模式。我真的能移动实体、把游戏玩起来。物理还有些粗糙——我的角色跳上平台后却与平台重叠，直觉上不对——但核心功能能用，而单智能体运行没做到。走动一阵后，我确实撞上了 AI 构建游戏关卡的局限：有一堵大墙我跳不过去，于是卡住了。这提示框架还可以处理一些常识性改进与边界情况，把应用打磨得更好。
 
 翻日志能清楚看到，评估器让实现始终贴合规格。每个冲刺，它都会逐条走一遍冲刺契约的测试标准，通过 Playwright 操作运行中的应用，对任何偏离预期行为的地方提交缺陷。契约很细——光是冲刺 3 就有 27 条覆盖关卡编辑器的标准——评估器的发现具体到无需额外调查就能着手处理。下表列出我们评估器识别出的若干问题示例：
 
-| **Contract criterion** | **Evaluator finding** |
+| **契约标准** | **评估者发现** |
 |---|---|
-| Rectangle fill tool allows click-drag to fill a rectangular area with selected tile | **FAIL** — Tool only places tiles at drag start/end points instead of filling the region. `fillRectangle` function exists but isn't triggered properly on mouseUp. |
-| User can select and delete placed entity spawn points | **FAIL** — Delete key handler at `LevelEditor.tsx:892` requires both `selection` and `selectedEntityId `to be set, but clicking an entity only sets `selectedEntityId`. Condition should be `selection \|\| (selectedEntityId && activeLayer === 'entity')`. |
-| User can reorder animation frames via API | **FAIL** — `PUT /frames/reorder` route defined after `/{frame_id}` routes. FastAPI matches 'r`eorder`' as a frame_id integer and returns 422: "unable to parse string as an integer." |
+| 矩形填充工具允许点击拖拽，用所选图块填充矩形区域 | **未通过**——该工具只在拖拽起点和终点放置图块，而不填充整个区域。`fillRectangle` 函数存在，但在 mouseUp 时未被正确触发。 |
+| 用户可以选择并删除已放置的实体出生点 | **未通过**——`LevelEditor.tsx:892` 处的删除键处理函数要求同时设置 `selection` 和 `selectedEntityId `，但点击实体只设置了 `selectedEntityId`。条件应为 `selection \|\| (selectedEntityId && activeLayer === 'entity')`。 |
+| 用户可以通过 API 重新排列动画帧 | **未通过**——`PUT /frames/reorder` 路由定义在 `/{frame_id}` 路由之后。FastAPI 将 “r`eorder`” 匹配为 frame_id 整数，并返回 422：“unable to parse string as an integer.” |
 
 $6a
 
@@ -206,16 +206,16 @@ $6a
 
 大部分时间花在构建器上，它连贯运行了两个多小时，没有用 Opus 4.5 所需的冲刺拆分。
 
-| **Agent &amp; Phase** | **Duration** | **Cost** |
+| **智能体与阶段** | **时长** | **成本** |
 |---|---|---|
-| Planner | 4.7 min | $$0.46 |
-| Build (Round 1) | 2 hr 7 min | $$71.08 |
-| QA (Round 1) | 8.8 min | $$3.24 |
-| Build (Round 2) | 1 hr 2 min | $$36.89 |
-| QA (Round 2) | 6.8 min | $$3.09 |
-| Build (Round 3) | 10.9 min | $$5.88 |
-| QA (Round 3) | 9.6 min | $$4.06 |
-| **Total V2 Harness** | **3 hr 50 min** | **$$124.70** |
+| 规划器 | 4.7 分钟 | $$0.46 |
+| 构建（第 1 轮） | 2 小时 7 分钟 | $$71.08 |
+| 质量检查（第 1 轮） | 8.8 分钟 | $$3.24 |
+| 构建（第 2 轮） | 1 小时 2 分钟 | $$36.89 |
+| 质量检查（第 2 轮） | 6.8 分钟 | $$3.09 |
+| 构建（第 3 轮） | 10.9 分钟 | $$5.88 |
+| 质量检查（第 3 轮） | 9.6 分钟 | $$4.06 |
+| **V2 脚手架总计** | **3 小时 50 分钟** | **$$124.70** |
 
 与先前的框架一样，规划器把一行提示展开成完整规格。从日志里能看到，生成器模型很好地规划了应用与智能体设计、接好智能体、并在交接给质量保证前做了测试。
 

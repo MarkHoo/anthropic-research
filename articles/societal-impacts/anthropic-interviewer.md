@@ -35,46 +35,46 @@ tags: ["How people use AI", "Labor market", "Discovery", "Economic Futures", "Pr
 
 **一般劳动者**
 
-![The different topics people discussed in their interviews with Anthropic Interviewer. Across all three samples we studied—the general workforce, scientists, and creatives—participants expressed predominantly positive sentiments about AI’s impact on their professional activities. Certain topics did introduce pause, particularly around questions of personal control, job displacement, and autonomy. In this diagram, topics are roughly ordered from more pessimistic to more optimistic.](../../media/5e29d3c99d1d.webp)
+![人们在与 Anthropic Interviewer 访谈时讨论的不同话题。在我们研究的三个样本——普通职场人士、科学家和创意工作者——中，参与者对 AI 对其职业活动的影响总体上表达正面情绪。某些话题确实让人犹豫，尤其是涉及个人控制、岗位替代和自主性的问题。在这张图中，话题大致按从更悲观到更乐观的顺序排列。](../../media/5e29d3c99d1d.webp)
 
-*The different topics people discussed in their interviews with Anthropic Interviewer. Across all three samples we studied—the general workforce, scientists, and creatives—participants expressed predominantly positive sentiments about AI’s impact on their professional activities. Certain topics did introduce pause, particularly around questions of personal control, job displacement, and autonomy. In this diagram, topics are roughly ordered from more pessimistic to more optimistic.*
+*人们在与 Anthropic Interviewer 访谈时讨论的不同话题。在我们研究的三个样本——普通职场人士、科学家和创意工作者——中，参与者对 AI 对其职业活动的影响总体上表达正面情绪。某些话题确实让人犹豫，尤其是涉及个人控制、岗位替代和自主性的问题。在这张图中，话题大致按从更悲观到更乐观的顺序排列。*
 
 **创作者**
 
-![The different topics people discussed in their interviews with Anthropic Interviewer. Across all three samples we studied—the general workforce, scientists, and creatives—participants expressed predominantly positive sentiments about AI’s impact on their professional activities. Certain topics did introduce pause, particularly around questions of personal control, job displacement, and autonomy. In this diagram, topics are roughly ordered from more pessimistic to more optimistic.](../../media/47bb1574835c.webp)
+![人们在与 Anthropic Interviewer 访谈时讨论的不同话题。在我们研究的三个样本——普通职场人士、科学家和创意工作者——中，参与者对 AI 对其职业活动的影响总体上表达正面情绪。某些话题确实让人犹豫，尤其是涉及个人控制、岗位替代和自主性的问题。在这张图中，话题大致按从更悲观到更乐观的顺序排列。](../../media/47bb1574835c.webp)
 
-*The different topics people discussed in their interviews with Anthropic Interviewer. Across all three samples we studied—the general workforce, scientists, and creatives—participants expressed predominantly positive sentiments about AI’s impact on their professional activities. Certain topics did introduce pause, particularly around questions of personal control, job displacement, and autonomy. In this diagram, topics are roughly ordered from more pessimistic to more optimistic.*
+*人们在与 Anthropic Interviewer 访谈时讨论的不同话题。在我们研究的三个样本——普通职场人士、科学家和创意工作者——中，参与者对 AI 对其职业活动的影响总体上表达正面情绪。某些话题确实让人犹豫，尤其是涉及个人控制、岗位替代和自主性的问题。在这张图中，话题大致按从更悲观到更乐观的顺序排列。*
 
 **科学家**
 
-![The different topics people discussed in their interviews with Anthropic Interviewer. Across all three samples we studied—the general workforce, scientists, and creatives—participants expressed predominantly positive sentiments about AI’s impact on their professional activities. Certain topics did introduce pause, particularly around questions of personal control, job displacement, and autonomy. In this diagram, topics are roughly ordered from more pessimistic to more optimistic.](../../media/dcbfc3d41d26.webp)
+![人们在与 Anthropic Interviewer 访谈时讨论的不同话题。在我们研究的三个样本——普通职场人士、科学家和创意工作者——中，参与者对 AI 对其职业活动的影响总体上表达正面情绪。某些话题确实让人犹豫，尤其是涉及个人控制、岗位替代和自主性的问题。在这张图中，话题大致按从更悲观到更乐观的顺序排列。](../../media/dcbfc3d41d26.webp)
 
-*The different topics people discussed in their interviews with Anthropic Interviewer. Across all three samples we studied—the general workforce, scientists, and creatives—participants expressed predominantly positive sentiments about AI’s impact on their professional activities. Certain topics did introduce pause, particularly around questions of personal control, job displacement, and autonomy. In this diagram, topics are roughly ordered from more pessimistic to more optimistic.*
+*人们在与 Anthropic Interviewer 访谈时讨论的不同话题。在我们研究的三个样本——普通职场人士、科学家和创意工作者——中，参与者对 AI 对其职业活动的影响总体上表达正面情绪。某些话题确实让人犹豫，尤其是涉及个人控制、岗位替代和自主性的问题。在这张图中，话题大致按从更悲观到更乐观的顺序排列。*
 
 **一般劳动者**
 
-| Pessmistic | Optimistic |
+| 悲观 | 乐观 |
 |---|---|
-| **Career adaptation. **Trucking dispatcher: “I'm always trying to figure out things that humans offer to the industry that can't be automated and really hone in on that aspect like the personalized human interactions. However, that is not something that I think will be necessary in the long run. I'm still trying to figure out what skills would be good to work on that AI can't ‘take over.’” | **Societal perspectives**. Office assistant: “It's a tool to me like a computer was, or a type writer was in the day—computers didn't get rid of mathematicians, they just made them able to do more and that is where I see AI going in the best possible future.” |
-| **Writing independence. **Salesperson: “I hear from colleagues that they can tell when email correspondence is AI generated and they have a slightly negative regard for the sender. They feel slighted that the sender is ‘too lazy’ to send them a personal note and push it onto AI to do it.” | **Educational integration. **Special education teacher: “I am hoping that AI will be a more collaborative partner that will help me better manage my time and help me expand creatively so I can offer my students a wide variety of activities and assignments that I may not have been able to come up with on my own.” |
+| **职业适应。**卡车调度员：“我一直在努力找出人类能为这个行业提供哪些无法自动化的东西，并真正聚焦于那一面，比如个性化的人际互动。不过，我认为从长远看这未必仍然必要。我仍在摸索应该提升哪些 AI 无法‘接管’的技能。” | **社会视角**。办公室助理：“对我来说，它就像当年的计算机或打字机一样是一种工具——计算机并没有消灭数学家，只是让他们能做更多事；我认为这就是 AI 在最理想未来中的走向。” |
+| **写作独立性。**销售人员：“我从同事那里听说，他们能看出哪些邮件是 AI 生成的，并对发件人略有负面看法。他们会觉得发件人‘太懒’，不愿亲自写一封私人留言，而把它丢给 AI 去做。” | **教育融合。**特殊教育教师：“我希望 AI 成为一个更具协作性的伙伴，帮助我更好地管理时间，帮助我更有创意地拓展，这样我就能为学生提供各种各样的活动和作业，而我单凭自己可能想不出来。” |
 
 *一般劳动者的示例引语，按主题整理。本研究既旨在拆解乐观情绪，也旨在梳理其背后的焦虑，以更好理解 AI 实际上如何在不同职业情境中重塑工作。*
 
 **创作者**
 
-| Pessimistic | Optimistic |
+| 悲观 | 乐观 |
 |---|---|
-| **Control boundaries. **Gamebook writer: “During these storytelling sessions, I would say that there's only the illusion of collaboration for the most part… there’s rarely a point where I’ve really felt like the AI is driving the creative decision-making.” | **Workflow automation.** Social media manager: “I’m less stressed, honestly. It has created a ton of efficiency for me so I can focus on my favorite aspects of the job (filming and editing)”. |
-| **Writer displacement. **Creative fiction writer: “A novel written by AI might have a great plot and be technically brilliant. But it won’t have the deeper nuances that only a human can weave throughout the story.” | **Music production. **Music producer: “Sometimes, when it comes time to add lyrics, I’ll ask ChatGPT or Claude for lists of interesting word pairings. Just getting a long list to try out over the instrumental often leads to finding a hook or at least a seed for a song idea.” |
+| **控制边界。**游戏剧本作家：“在这些讲故事的过程中，我会说大多数时候只有一种协作的错觉……我很少有真正觉得是 AI 在推动创意决策的时刻。” | **工作流自动化。**社交媒体经理：“说实话，我的压力小了。它为我创造了大量效率，让我能专注于工作中我最喜欢的方面（拍摄和剪辑）。” |
+| **写作者被替代。**创意小说作家：“AI 写的小说可能有很棒的情节，在技巧上也很出色。但它不会有只有人类才能在故事中编织出的那些更深层的细微之处。” | **音乐制作。**音乐制作人：“有时候，到了加歌词的时候，我会向 ChatGPT 或 Claude 要一份有趣的词语搭配清单。只是拿到一长串可以在伴奏上尝试的词，往往就能找到一个抓耳的钩子，或者至少是歌曲构想的种子。” |
 
 *创作者的示例引语，按主题整理。*
 
 **科学家**
 
-| Pessimistic | Optimistic |
+| 悲观 | 乐观 |
 |---|---|
-| **Security concerns. **Medical scientist: “Our confidence in AI just isn’t high enough at the moment to trust it with our data. We’re also a commercial entity so there’s a bit of concern over confidentially with data that we might share with an AI system.” | **Research assistance. **Molecular biologist: “If AI could integrate and normalize all this data in a single repository, it could be a very exciting thing for biological discovery. You could see how expression dynamics change across cell models, tissue types, disease states, and more.” |
-| **Content verification. **Economist:** **“What I would really like from an AI would be the ability to accurately grab information, summarise it and use it to write the core of a funding application. AI generally writes well; the problem now is that I just can’t rely on it not hallucinating, or to put it bluntly, lying.” | **Code development. **Food scientist:** “**Honestly I wouldn’t have known how to help my student with her code if something was off without AI tools.” |
+| **安全顾虑。**医学科学家：“目前我们对 AI 的信心还不够高，不足以把数据交给它。我们也是商业实体，所以对于可能与 AI 系统共享的数据的保密性有些担忧。” | **研究协助。**分子生物学家：“如果 AI 能把所有这些数据整合归一化到一个资料库中，那对生物发现会是一件非常令人兴奋的事。你可以看到不同细胞模型、组织类型、疾病状态等的表达动态如何变化。” |
+| **内容核查。**经济学家：** **“我真正希望 AI 能做到的，是准确抓取信息、加以总结，并用它来撰写资助申请的核心部分。AI 通常写得很好；问题在于我无法指望它不产生幻觉，或者直白地说，不撒谎。” | **代码开发。**食品科学家：** “**说实话，如果没有 AI 工具，当学生代码出问题时我根本不知道该怎么帮她。” |
 
 *科学家的示例引语，按主题整理。*
 
@@ -150,39 +150,39 @@ Anthropic Interviewer 分三个阶段运行：规划、访谈与分析。下文�
 
 **教育与图书馆**
 
-![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.](../../media/905a502bdbd7.webp)
+![在来自 O*NET 数据库六大主要职业类别的普通职场人士访谈中浮现的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴代表一种情绪，距中心的距离表示受访者表达该情绪的访谈百分比；点离中心越远，表示出现频率越高。我们在样本中样本量最大的六个职业类别中分析了这些情绪。](../../media/905a502bdbd7.webp)
 
-*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.*
+*在来自 O*NET 数据库六大主要职业类别的普通职场人士访谈中浮现的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴代表一种情绪，距中心的距离表示受访者表达该情绪的访谈百分比；点离中心越远，表示出现频率越高。我们在样本中样本量最大的六个职业类别中分析了这些情绪。*
 
 **计算机与数学**
 
-![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.](../../media/0f0b1ab883fc.webp)
+![在来自 O*NET 数据库六大主要职业类别的普通职场人士访谈中浮现的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴代表一种情绪，距中心的距离表示受访者表达该情绪的访谈百分比；点离中心越远，表示出现频率越高。我们在样本中样本量最大的六个职业类别中分析了这些情绪。](../../media/0f0b1ab883fc.webp)
 
-*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.*
+*在来自 O*NET 数据库六大主要职业类别的普通职场人士访谈中浮现的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴代表一种情绪，距中心的距离表示受访者表达该情绪的访谈百分比；点离中心越远，表示出现频率越高。我们在样本中样本量最大的六个职业类别中分析了这些情绪。*
 
 **艺术、设计与媒体**
 
-![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.](../../media/5d5fd2d6bb4b.webp)
+![在来自 O*NET 数据库六大主要职业类别的普通职场人士访谈中浮现的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴代表一种情绪，距中心的距离表示受访者表达该情绪的访谈百分比；点离中心越远，表示出现频率越高。我们在样本中样本量最大的六个职业类别中分析了这些情绪。](../../media/5d5fd2d6bb4b.webp)
 
-*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.*
+*在来自 O*NET 数据库六大主要职业类别的普通职场人士访谈中浮现的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴代表一种情绪，距中心的距离表示受访者表达该情绪的访谈百分比；点离中心越远，表示出现频率越高。我们在样本中样本量最大的六个职业类别中分析了这些情绪。*
 
 **商业与金融**
 
-![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.](../../media/acc348af957f.webp)
+![在来自 O*NET 数据库六大主要职业类别的普通职场人士访谈中浮现的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴代表一种情绪，距中心的距离表示受访者表达该情绪的访谈百分比；点离中心越远，表示出现频率越高。我们在样本中样本量最大的六个职业类别中分析了这些情绪。](../../media/acc348af957f.webp)
 
-*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.*
+*在来自 O*NET 数据库六大主要职业类别的普通职场人士访谈中浮现的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴代表一种情绪，距中心的距离表示受访者表达该情绪的访谈百分比；点离中心越远，表示出现频率越高。我们在样本中样本量最大的六个职业类别中分析了这些情绪。*
 
 **办公室与行政**
 
-![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.](../../media/97b878a5f851.webp)
+![在来自 O*NET 数据库六大主要职业类别的普通职场人士访谈中浮现的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴代表一种情绪，距中心的距离表示受访者表达该情绪的访谈百分比；点离中心越远，表示出现频率越高。我们在样本中样本量最大的六个职业类别中分析了这些情绪。](../../media/97b878a5f851.webp)
 
-*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.*
+*在来自 O*NET 数据库六大主要职业类别的普通职场人士访谈中浮现的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴代表一种情绪，距中心的距离表示受访者表达该情绪的访谈百分比；点离中心越远，表示出现频率越高。我们在样本中样本量最大的六个职业类别中分析了这些情绪。*
 
 **销售**
 
-![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.](../../media/e7864e917a2d.webp)
+![在来自 O*NET 数据库六大主要职业类别的普通职场人士访谈中浮现的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴代表一种情绪，距中心的距离表示受访者表达该情绪的访谈百分比；点离中心越远，表示出现频率越高。我们在样本中样本量最大的六个职业类别中分析了这些情绪。](../../media/e7864e917a2d.webp)
 
-*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—surfaced during interviews with professionals in the general workforce from six major occupational categories from the O*NET database. Each axis represents one emotion, with distance from the center indicating the percentage of interviews in which participants expressed that emotion; points farther from the center reflect higher prevalence. We analyzed these emotions across the six most prominent occupational categories in our sample.*
+*在来自 O*NET 数据库六大主要职业类别的普通职场人士访谈中浮现的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴代表一种情绪，距中心的距离表示受访者表达该情绪的访谈百分比；点离中心越远，表示出现频率越高。我们在样本中样本量最大的六个职业类别中分析了这些情绪。*
 
 我们还对专业人士访谈中展现的不同情绪强度作了分类（见上图）。不同职业呈现出高度一致、以高满意度为特征的情绪画像。不过，满意度同时伴随挫败感，说明专业人士既觉得 AI 有用，也遇到显著的落地难题。
 
@@ -222,39 +222,39 @@ Anthropic Interviewer 分三个阶段运行：规划、访谈与分析。下文�
 
 **作家**
 
-![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.](../../media/5967660fd4a8.webp)
+![在创意专业人士访谈中报告的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个创意领域中分析了这些情绪。](../../media/5967660fd4a8.webp)
 
-*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.*
+*在创意专业人士访谈中报告的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个创意领域中分析了这些情绪。*
 
 **视觉艺术家**
 
-![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.](../../media/d6747036ecd6.webp)
+![在创意专业人士访谈中报告的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个创意领域中分析了这些情绪。](../../media/d6747036ecd6.webp)
 
-*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.*
+*在创意专业人士访谈中报告的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个创意领域中分析了这些情绪。*
 
 **手工艺者**
 
-![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.](../../media/c38dcd8f2276.webp)
+![在创意专业人士访谈中报告的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个创意领域中分析了这些情绪。](../../media/c38dcd8f2276.webp)
 
-*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.*
+*在创意专业人士访谈中报告的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个创意领域中分析了这些情绪。*
 
 **设计师**
 
-![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.](../../media/a1f7f2546e9c.webp)
+![在创意专业人士访谈中报告的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个创意领域中分析了这些情绪。](../../media/a1f7f2546e9c.webp)
 
-*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.*
+*在创意专业人士访谈中报告的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个创意领域中分析了这些情绪。*
 
 **电影人**
 
-![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.](../../media/539d15bb8046.webp)
+![在创意专业人士访谈中报告的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个创意领域中分析了这些情绪。](../../media/539d15bb8046.webp)
 
-*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.*
+*在创意专业人士访谈中报告的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个创意领域中分析了这些情绪。*
 
 **游戏开发者**
 
-![Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.](../../media/2d8489478b96.webp)
+![在创意专业人士访谈中报告的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个创意领域中分析了这些情绪。](../../media/2d8489478b96.webp)
 
-*Intensity of the top six emotions—hope, worry, satisfaction, frustration, relief, and trust—reported during interviews with creative professionals. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent creative disciplines in our sample.*
+*在创意专业人士访谈中报告的前六种情绪——希望、担忧、满意、沮丧、宽慰和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个创意领域中分析了这些情绪。*
 
 如上图所示，各学科呈现出不同的情绪画像：游戏开发者与视觉艺术家报告高满意度，却反常地伴随偏高的担忧。设计师呈相反模式，以挫败感为主、满意度明显偏低。所有学科中信任度始终偏低，说明对 AI 给创作工作带来的长期影响存在共同的不确定。满意度与担忧之间的张力，或许凸显了创作类专业人士的处境：一边拥抱 AI 工具，一边纠结于人类创造力的未来。情绪谱系上的广泛分散印证了不同创作职业以极不相同的情绪透镜经历 AI 融合。
 
@@ -266,39 +266,39 @@ Anthropic Interviewer 分三个阶段运行：规划、访谈与分析。下文�
 
 **化学家**
 
-![Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.](../../media/5f92938b1339.webp)
+![在科学家访谈中报告的前六种情绪——希望、满意、沮丧、担忧、疑虑和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个科学领域中分析了这些情绪。](../../media/5f92938b1339.webp)
 
-*Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.*
+*在科学家访谈中报告的前六种情绪——希望、满意、沮丧、担忧、疑虑和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个科学领域中分析了这些情绪。*
 
 **物理学家**
 
-![Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.](../../media/2f7d4e4c79ed.webp)
+![在科学家访谈中报告的前六种情绪——希望、满意、沮丧、担忧、疑虑和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个科学领域中分析了这些情绪。](../../media/2f7d4e4c79ed.webp)
 
-*Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.*
+*在科学家访谈中报告的前六种情绪——希望、满意、沮丧、担忧、疑虑和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个科学领域中分析了这些情绪。*
 
 **化学工程师**
 
-![Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.](../../media/f7cd17f2b3b8.webp)
+![在科学家访谈中报告的前六种情绪——希望、满意、沮丧、担忧、疑虑和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个科学领域中分析了这些情绪。](../../media/f7cd17f2b3b8.webp)
 
-*Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.*
+*在科学家访谈中报告的前六种情绪——希望、满意、沮丧、担忧、疑虑和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个科学领域中分析了这些情绪。*
 
 **数据科学家**
 
-![Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.](../../media/b7c0b4b242ba.webp)
+![在科学家访谈中报告的前六种情绪——希望、满意、沮丧、担忧、疑虑和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个科学领域中分析了这些情绪。](../../media/b7c0b4b242ba.webp)
 
-*Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.*
+*在科学家访谈中报告的前六种情绪——希望、满意、沮丧、担忧、疑虑和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个科学领域中分析了这些情绪。*
 
 **机械工程师**
 
-![Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.](../../media/55f75de7d409.webp)
+![在科学家访谈中报告的前六种情绪——希望、满意、沮丧、担忧、疑虑和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个科学领域中分析了这些情绪。](../../media/55f75de7d409.webp)
 
-*Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.*
+*在科学家访谈中报告的前六种情绪——希望、满意、沮丧、担忧、疑虑和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个科学领域中分析了这些情绪。*
 
 **天文学家**
 
-![Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.](../../media/057186124d6d.webp)
+![在科学家访谈中报告的前六种情绪——希望、满意、沮丧、担忧、疑虑和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个科学领域中分析了这些情绪。](../../media/057186124d6d.webp)
 
-*Intensity of the top six emotions—hope, satisfaction, frustration, worry, doubt, and trust—reported during interviews with scientists. The axis denotes the percentage of interviews in which the participant expressed the given emotion. We analyzed these emotions across the six most prominent scientific disciplines in our sample.*
+*在科学家访谈中报告的前六种情绪——希望、满意、沮丧、担忧、疑虑和信任——的强度。每条轴表示受访者表达该情绪的访谈百分比。我们在此次样本中样本量最大的六个科学领域中分析了这些情绪。*
 
 多数科学领域报告高满意度，但挫败感模式各异：物理学家与数据科学家挫败感更高，而化学与机械工程师挫败感极低。这可能反映计算型与实验型领域在把 AI 融入核心研究工作流时尝试方式的差异：工作需与现实世界互动的科学家，或许尚未尝试把 AI 用于核心科学实验。所有领域的信任度都相对偏低，表明无论学科，可靠性顾虑普遍存在。与对 AI 影响表达高度担忧的创作者不同，科学家显示的担忧水平相对较低。这与其对 AI 完成假设生成与实验任务能力所述的挫败感相吻合。
 

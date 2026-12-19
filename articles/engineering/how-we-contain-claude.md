@@ -142,11 +142,11 @@ Claude Cowork 运行在用户桌面上，可访问由用户选择的一个工作
 
 隔离降低了可见性，而对那些合规姿态依赖端点可见性的团队来说，不透明是个问题。我们当前的缓解办法是采用拉取式的 [OTLP](https://opentelemetry.io/docs/specs/otel/protocol/) 导出，让管理员事后取回事件日志，但这并不等同于实时监控。如果你在构建类似的东西，请尽早为这场对话留出预算。
 
-| ** Environment** | Ephemeral container ([claude.ai](http://claude.ai)) | HITL sandbox (Claude Code) | Sealed VM (Claude Cowork) |
+| ** 环境** | 临时容器（[claude.ai](http://claude.ai)） | HITL 沙箱（Claude Code） | 密封虚拟机（Claude Cowork） |
 |---|---|---|---|
-| **Cost: Isolation Overhead** | Container spin-up | Low-latency native sandbox | Full VM boot |
-| **Cost: User Reliance** | N/A | Must interpret bash | N/A |
-| **Risk: Blast Radius** | Server-side container (guarded by gVisor + host infra boundary) | Local workspace | Mounted workspace (guarded by vsock + hypervisor boundary) |
+| **成本：隔离开销** | 容器启动 | 低延迟原生沙箱 | 完整虚拟机启动 |
+| **成本：用户依赖** | N/A | 必须解读 bash | N/A |
+| **风险：影响范围** | 服务端容器（由 gVisor 与主机基础设施边界防护） | 本地工作区 | 挂载的工作区（由 vsock 与虚拟机监控程序边界防护） |
 
 ## 信任智能体读到的东西
 

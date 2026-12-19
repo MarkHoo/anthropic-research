@@ -243,11 +243,11 @@ Anthropic 的研究者与数据科学家用 Claude Code 读写 Jupyter notebook�
 
 例如：
 
-| Poor | Good |
+| 差 | 好 |
 |---|---|
-| add tests for foo.py | write a new test case for foo.py, covering the edge case where the user is logged out. avoid mocks |
-| why does ExecutionFactory have such a weird api? | look through ExecutionFactory's git history and summarize how its api came to be |
-| add a calendar widget | look at how existing widgets are implemented on the home page to understand the patterns and specifically how code and interfaces are separated out. HotDogWidget.php is a good example to start with. then, follow the pattern to implement a new calendar widget that lets the user select a month and paginate forwards/backwards to pick a year. Build from scratch without libraries other than the ones already used in the rest of the codebase. |
+| 为 foo.py 添加测试 | 为 foo.py 写一个新的测试用例，覆盖用户已登出的边界情况。不要使用 mock |
+| 为什么 ExecutionFactory 的 API 这么怪？ | 翻看 ExecutionFactory 的 git 历史，总结它的 API 是如何演变成现在这样的 |
+| 添加一个日历小部件 | 看看首页现有小部件是如何实现的，理解其模式，特别是代码与界面如何分离。可以先从 HotDogWidget.php 入手。然后按照这一模式实现一个新的日历小部件，让用户可以选择月份并前后翻页选择年份。除代码库中其余部分已经使用的库之外，不要引入其他库，从零开始构建。 |
 
 Claude 能推断意图，但它读不了心。具体化能带来与预期更好的对齐。
 

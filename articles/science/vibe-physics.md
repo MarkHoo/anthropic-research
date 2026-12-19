@@ -242,13 +242,13 @@ Claude 也不知道该检查什么来验证结果。所以我得一步步带它�
 
 ### 附录：数字
 
-| Total Claude sessions | 270 |
+| Claude 会话总数 | 270 |
 |---|---|
-| Messages exchanged | 51,248 |
-| Input tokens | ~27.5M |
-| Output tokens | ~8.6M |
-| Draft versions | 110 |
-| CPU hours for simulations | ~40 |
-| Human oversight time | ~50–60 hours |
+| 交换的消息数 | 51,248 |
+| 输入 token 数 | ~27.5M |
+| 输出 token 数 | ~8.6M |
+| 草稿版本数 | 110 |
+| 用于模拟的 CPU 小时数 | ~40 |
+| 人工监督时间 | 约 50–60 小时 |
 
 [*Matthew Schwartz*](https://www.physics.harvard.edu/people/facpages/schwartz)* 是哈佛大学物理学教授。本文讨论的论文*[*已在 arXiv 上提供*](https://arxiv.org/abs/2601.02484)*。*

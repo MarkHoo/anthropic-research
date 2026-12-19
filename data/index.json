@@ -487,7 +487,7 @@
  {
   "key": "research_anthropic_economic_index_january_2026_report",
   "slug": "anthropic-economic-index-january-2026-report",
-  "title": "Anthropic Economic Index report: Economic primitives",
+  "title": "Anthropic 经济指数报告：经济原语",
   "summary": "",
   "title_en": "Anthropic Economic Index report: Economic primitives",
   "summary_en": "",
@@ -500,8 +500,8 @@
   "md": "articles/economics/anthropic-economic-index-january-2026-report.md",
   "md_en": "articles_en/economics/anthropic-economic-index-january-2026-report.md",
   "hero": null,
-  "readingTime": 205,
-  "words": 102625,
+  "readingTime": 80,
+  "words": 40179,
   "readingTime_en": 69,
   "words_en": 15216
  },
@@ -542,8 +542,8 @@
   "md": "articles/uncategorized/anthropic-education-report-how-educators-use-claude.md",
   "md_en": "articles_en/uncategorized/anthropic-education-report-how-educators-use-claude.md",
   "hero": null,
-  "readingTime": 17,
-  "words": 8550,
+  "readingTime": 13,
+  "words": 6729,
   "readingTime_en": 12,
   "words_en": 2714
  },
@@ -584,8 +584,8 @@
   "md": "articles/societal-impacts/anthropic-interviewer.md",
   "md_en": "articles_en/societal-impacts/anthropic-interviewer.md",
   "hero": null,
-  "readingTime": 72,
-  "words": 36180,
+  "readingTime": 43,
+  "words": 21460,
   "readingTime_en": 37,
   "words_en": 8127
  },
@@ -647,8 +647,8 @@
   "md": "articles/interpretability/assistant-axis.md",
   "md_en": "articles_en/interpretability/assistant-axis.md",
   "hero": null,
-  "readingTime": 25,
-  "words": 12580,
+  "readingTime": 19,
+  "words": 9388,
   "readingTime_en": 18,
   "words_en": 3902
  },
@@ -1090,7 +1090,7 @@
   "md_en": "articles_en/engineering/claude-code-auto-mode.md",
   "hero": null,
   "readingTime": 16,
-  "words": 8092,
+  "words": 8052,
   "readingTime_en": 17,
   "words_en": 3691
  },
@@ -1111,7 +1111,7 @@
   "md_en": "articles_en/engineering/claude-code-best-practices.md",
   "hero": null,
   "readingTime": 27,
-  "words": 13749,
+  "words": 13312,
   "readingTime_en": 20,
   "words_en": 4339
  },
@@ -1194,8 +1194,8 @@
   "md": "articles/science/claude-electronics-design.md",
   "md_en": "articles_en/science/claude-electronics-design.md",
   "hero": null,
-  "readingTime": 25,
-  "words": 12509,
+  "readingTime": 15,
+  "words": 7445,
   "readingTime_en": 16,
   "words_en": 3522
  },
@@ -1236,8 +1236,8 @@
   "md": "articles/frontier-red-team/claude-plays-robotics.md",
   "md_en": "articles_en/frontier-red-team/claude-plays-robotics.md",
   "hero": null,
-  "readingTime": 44,
-  "words": 22229,
+  "readingTime": 42,
+  "words": 20810,
   "readingTime_en": 38,
   "words_en": 8468
  },
@@ -1300,7 +1300,7 @@
   "md_en": "articles_en/engineering/claude-think-tool.md",
   "hero": null,
   "readingTime": 12,
-  "words": 6225,
+  "words": 6154,
   "readingTime_en": 9,
   "words_en": 2077
  },
@@ -1341,8 +1341,8 @@
   "md": "articles/societal-impacts/claude-values-models-languages.md",
   "md_en": "articles_en/societal-impacts/claude-values-models-languages.md",
   "hero": null,
-  "readingTime": 30,
-  "words": 15211,
+  "readingTime": 20,
+  "words": 10087,
   "readingTime_en": 19,
   "words_en": 4072
  },
@@ -1698,8 +1698,8 @@
   "md": "articles/engineering/demystifying-evals-for-ai-agents.md",
   "md_en": "articles_en/engineering/demystifying-evals-for-ai-agents.md",
   "hero": null,
-  "readingTime": 36,
-  "words": 18230,
+  "readingTime": 32,
+  "words": 15921,
   "readingTime_en": 28,
   "words_en": 6080
  },
@@ -1740,16 +1740,16 @@
   "md": "articles/engineering/desktop-extensions.md",
   "md_en": "articles_en/engineering/desktop-extensions.md",
   "hero": null,
-  "readingTime": 14,
-  "words": 6783,
+  "readingTime": 13,
+  "words": 6716,
   "readingTime_en": 8,
   "words_en": 1804
  },
  {
   "key": "research_diff_tool",
   "slug": "diff-tool",
-  "title": "A “diff” tool for AI: Finding behavioral differences in new models",
-  "summary": "\"Model diffing\" is a powerful way to understand how models change during fine-tuning. Our new research paper extends this method to its most challenging and general use case: comparing models with entirely different architectures.",
+  "title": "面向 AI 的“diff”工具：发现新模型中的行为差异",
+  "summary": "“模型差异分析（model diffing）”是理解模型在微调过程中如何变化的有力方法。我们的新研究论文将这一方法扩展到最具挑战性、也最通用的场景：比较架构完全不同的模型。",
   "title_en": "A “diff” tool for AI: Finding behavioral differences in new models",
   "summary_en": "\"Model diffing\" is a powerful way to understand how models change during fine-tuning. Our new research paper extends this method to its most challenging and general use case: comparing models with entirely different architectures.",
   "categories": [
@@ -1761,8 +1761,8 @@
   "md": "articles/interpretability/diff-tool.md",
   "md_en": "articles_en/interpretability/diff-tool.md",
   "hero": null,
-  "readingTime": 30,
-  "words": 14927,
+  "readingTime": 12,
+  "words": 5989,
   "readingTime_en": 10,
   "words_en": 2143
  },
@@ -1958,8 +1958,8 @@
  {
   "key": "research_economic_index_december_2026_report",
   "slug": "economic-index-december-2026-report",
-  "title": "Anthropic Economic Index report: Undercurrents",
-  "summary": "Labor productivity is growing faster in US industries that are more exposed to AI, although AI is likely not the only cause. So far, AI hasn’t visibly affected unemployment or wages, but career plans and job tasks are changing.",
+  "title": "Anthropic 经济指数报告：暗流",
+  "summary": "尽管人工智能可能并非唯一原因，但在受人工智能影响较大的美国行业中，劳动生产率增长更快。到目前为止，人工智能尚未明显影响失业率或工资，但职业规划和工作任务正在发生变化。",
   "title_en": "Anthropic Economic Index report: Undercurrents",
   "summary_en": "Labor productivity is growing faster in US industries that are more exposed to AI, although AI is likely not the only cause. So far, AI hasn’t visibly affected unemployment or wages, but career plans and job tasks are changing.",
   "categories": [
@@ -1971,8 +1971,8 @@
   "md": "articles/economics/economic-index-december-2026-report.md",
   "md_en": "articles_en/economics/economic-index-december-2026-report.md",
   "hero": null,
-  "readingTime": 148,
-  "words": 74125,
+  "readingTime": 102,
+  "words": 50973,
   "readingTime_en": 41,
   "words_en": 9128
  },
@@ -2139,8 +2139,8 @@
   "md": "articles/engineering/effective-harnesses-for-long-running-agents.md",
   "md_en": "articles_en/engineering/effective-harnesses-for-long-running-agents.md",
   "hero": null,
-  "readingTime": 12,
-  "words": 6017,
+  "readingTime": 11,
+  "words": 5393,
   "readingTime_en": 9,
   "words_en": 2039
  },
@@ -2665,8 +2665,8 @@
   "md": "articles/engineering/harness-design-long-running-apps.md",
   "md_en": "articles_en/engineering/harness-design-long-running-apps.md",
   "hero": null,
-  "readingTime": 23,
-  "words": 11592,
+  "readingTime": 21,
+  "words": 10569,
   "readingTime_en": 21,
   "words_en": 4641
  },
@@ -2707,8 +2707,8 @@
   "md": "articles/societal-impacts/how-ai-is-transforming-work-at-anthropic.md",
   "md_en": "articles_en/societal-impacts/how-ai-is-transforming-work-at-anthropic.md",
   "hero": null,
-  "readingTime": 34,
-  "words": 17250,
+  "readingTime": 32,
+  "words": 16128,
   "readingTime_en": 33,
   "words_en": 7269
  },
@@ -2813,7 +2813,7 @@
   "md_en": "articles_en/engineering/how-we-contain-claude.md",
   "hero": null,
   "readingTime": 23,
-  "words": 11710,
+  "words": 11511,
   "readingTime_en": 20,
   "words_en": 4405
  },
@@ -3232,8 +3232,8 @@
   "md": "articles/societal-impacts/measuring-agent-autonomy.md",
   "md_en": "articles_en/societal-impacts/measuring-agent-autonomy.md",
   "hero": null,
-  "readingTime": 27,
-  "words": 13431,
+  "readingTime": 25,
+  "words": 12365,
   "readingTime_en": 22,
   "words_en": 4903
  },
@@ -3358,8 +3358,8 @@
   "md": "articles/societal-impacts/multi-agent-governance.md",
   "md_en": "articles_en/societal-impacts/multi-agent-governance.md",
   "hero": null,
-  "readingTime": 45,
-  "words": 22720,
+  "readingTime": 33,
+  "words": 16489,
   "readingTime_en": 32,
   "words_en": 7027
  },
@@ -3380,7 +3380,7 @@
   "md_en": "articles_en/engineering/multi-agent-research-system.md",
   "hero": null,
   "readingTime": 18,
-  "words": 9242,
+  "words": 9175,
   "readingTime_en": 18,
   "words_en": 3996
  },
@@ -3408,8 +3408,8 @@
  {
   "key": "research_mythos_preview",
   "slug": "mythos-preview",
-  "title": "Assessing Claude Mythos Preview’s cybersecurity capabilities",
-  "summary": "Claude Mythos Preview is a new general-purpose language model that is strikingly capable at computer security tasks. This post provides technical details for researchers and practitioners who want to understand exactly how we have been testing this model, and what we have found over the past month.",
+  "title": "评估 Claude Mythos Preview 的网络安全能力",
+  "summary": "Claude Mythos Preview 是一个新的通用语言模型，在计算机安全任务上表现出惊人的能力。本文为希望准确了解我们如何测试该模型、以及过去一个月有何发现的研究者与从业者提供技术细节。",
   "title_en": "Assessing Claude Mythos Preview’s cybersecurity capabilities",
   "summary_en": "Claude Mythos Preview is a new general-purpose language model that is strikingly capable at computer security tasks. This post provides technical details for researchers and practitioners who want to understand exactly how we have been testing this model, and what we have found over the past month.",
   "categories": [
@@ -3421,8 +3421,8 @@
   "md": "articles/frontier-red-team/mythos-preview.md",
   "md_en": "articles_en/frontier-red-team/mythos-preview.md",
   "hero": null,
-  "readingTime": 185,
-  "words": 92729,
+  "readingTime": 75,
+  "words": 37443,
   "readingTime_en": 63,
   "words_en": 13944
  },
@@ -4137,7 +4137,7 @@
   "md_en": "articles_en/frontier-red-team/self-replicating-ai.md",
   "hero": null,
   "readingTime": 33,
-  "words": 16728,
+  "words": 16692,
   "readingTime_en": 25,
   "words_en": 5533
  },
@@ -4410,7 +4410,7 @@
   "md_en": "articles_en/engineering/swe-bench-sonnet.md",
   "hero": null,
   "readingTime": 15,
-  "words": 7736,
+  "words": 7721,
   "readingTime_en": 10,
   "words_en": 2159
  },
@@ -4725,7 +4725,7 @@
   "md_en": "articles_en/science/vibe-physics.md",
   "hero": null,
   "readingTime": 26,
-  "words": 12976,
+  "words": 12912,
   "readingTime_en": 23,
   "words_en": 5070
  },
@@ -4753,8 +4753,8 @@
  {
   "key": "research_what_work_can_robots_do",
   "slug": "what-work-can-robots-do",
-  "title": "What work can robots do?",
-  "summary": "We built an index of how well today’s robots can perform US job tasks. Robots can already do three-quarters of physical tasks, mostly in limited settings, but are cost-competitive for just 0.3% of them.",
+  "title": "机器人能做什么工作？",
+  "summary": "我们构建了一个指数，衡量当今机器人能多好地完成美国的工作任务。机器人已经能做四分之三的体力任务，但大多限于有限场景，而其中仅 0.3% 具有成本竞争力。",
   "title_en": "What work can robots do?",
   "summary_en": "We built an index of how well today’s robots can perform US job tasks. Robots can already do three-quarters of physical tasks, mostly in limited settings, but are cost-competitive for just 0.3% of them.",
   "categories": [
@@ -4766,8 +4766,8 @@
   "md": "articles/economics/what-work-can-robots-do.md",
   "md_en": "articles_en/economics/what-work-can-robots-do.md",
   "hero": null,
-  "readingTime": 179,
-  "words": 89693,
+  "readingTime": 122,
+  "words": 61202,
   "readingTime_en": 50,
   "words_en": 11088
  },

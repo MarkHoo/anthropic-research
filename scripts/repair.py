@@ -24,9 +24,13 @@ def cc(s, t):
 
 
 def valid(src, out):
-    if not out or "无法提供译文" in out:
+    if "无法提供译文" in out:
         return False
-    if "&lt;" in out or "&gt;" in out:
+    if not out:
+        # 原文本身为空或纯空白时，保留空译文是合法的
+        return not src.strip()
+    # 只允许保留原文已有的实体，禁止译文新增
+    if out.count("&lt;") > src.count("&lt;") or out.count("&gt;") > src.count("&gt;"):
         return False
     for t in TAGS:
         if oc(src, t) != cc(src, t):

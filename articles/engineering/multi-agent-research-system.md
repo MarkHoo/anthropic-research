@@ -112,7 +112,7 @@ Claude 现已具备[研究（Research）能力](https://www.anthropic.com/news/r
 **让子智能体把输出写入文件系统，减少「传话游戏」。 **对某类结果，让子智能体直接输出、绕过主协调者，能同时提升保真度与性能。与其要求子智能体一切都通过主导智能体传达，不如实现工件（artifact）系统，让专门智能体创建可独立持久化的输出：子智能体调用工具把成果存到外部系统，再把轻量引用传回协调者。这避免多阶段处理中的信息丢失，也减少在对话历史里复制大段输出带来的 token 开销。该模式对代码、报告、数据可视化这类结构化输出尤其有效——子智能体的专门提示往往比经通用协调者过滤产出更好的结果。
 
 > **想了解更多？**
-> Master API development, Model Context Protocol, and Claude Code with courses on Anthropic Academy. Earn certificates upon completion.
+> 通过 Anthropic Academy 的课程掌握 API 开发、模型上下文协议和 Claude Code。完成课程后可获得证书。
 > [探索课程](https://anthropic.skilljar.com/)
 ---
 
