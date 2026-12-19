@@ -20,7 +20,7 @@ As large language models become more powerful and their risks become clearer, th
 
 ## A complementary approach to interpretability
 
-In our latest paper, [*Studying Large Language Model Generalization with Influence Functions*](https://arxiv.org/abs/2308.03296), we take a top-down approach to understanding models. [Influence functions](https://arxiv.org/abs/1703.04730)$69
+In our latest paper, [<i>Studying Large Language Model Generalization with Influence Functions</i>](https://arxiv.org/abs/2308.03296), we take a top-down approach to understanding models. [Influence functions](https://arxiv.org/abs/1703.04730)$69
 
 ## Scaling up influence functions
 

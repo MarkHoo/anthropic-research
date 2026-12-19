@@ -30,16 +30,16 @@ tags: ["Economic Index", "Labor market", "How people use AI", "Economic Futures"
 
 ### 常见问题
 
-**我如何参与这项研究？**
+<b>我如何参与这项研究？</b>
 
 从今天起，一小部分随机选取的、账户至少两周历史的 Claude 用户将在 [claude.ai](http://claude.ai)、Cowork 桌面应用中看到邀请，或者如果你只在移动设备上使用 Claude，会收到一封电子邮件。我们每月邀请一批新的 Claude 用户，所以如果你这次没被选中，请留意。
 
-**这项研究会问我什么？**
+<b>这项研究会问我什么？</b>
 
 我们将用 Anthropic Interviewer 询问你的工作、你在角色或组织中注意到的变化、你预期未来一年会如何变化，以及你希望十年后由 AI 塑造的经济是什么样子。
 
-**你们将如何使用这些数据？**
+<b>你们将如何使用这些数据？</b>
 
 我们将把这项研究的洞见作为经济研究的一部分进行分析，发布我们的发现，并以反映我们所学的改进我们的模型和服务。通过这项研究收集的数据将根据我们的[补充隐私政策](https://privacy.claude.com/en/articles/14139821-supplemental-anthropic-interviewer-privacy-policy)处理。我们也可能在发布的发现中纳入选择加入的用户的去标识化回答。[了解更多。](https://privacy.claude.com/en/articles/12996960-how-does-anthropic-interviewer-collect-and-use-my-data)
 
-*如果你有其他问题，请通过我们**[帮助中心](https://support.claude.com/en/articles/9015913-how-to-get-support)**右下角的信息图标联系我们。*
+<i>如果你有其他问题，请通过我们</i><i>[帮助中心](https://support.claude.com/en/articles/9015913-how-to-get-support)</i><i>右下角的信息图标联系我们。</i>

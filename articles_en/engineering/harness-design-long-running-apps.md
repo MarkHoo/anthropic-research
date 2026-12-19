@@ -16,11 +16,11 @@ tags: ["Agents", "Coding", "Context engineering", "Claude Sonnet"]
 
 > Source: [https://www.anthropic.com/research/harness-design-long-running-apps](https://www.anthropic.com/research/harness-design-long-running-apps)
 
-*Written by Prithvi Rajasekaran, a member of our*[* Labs*](https://www.anthropic.com/news/introducing-anthropic-labs)* team.*
+<i>Written by Prithvi Rajasekaran, a member of our</i>[<i> Labs</i>](https://www.anthropic.com/news/introducing-anthropic-labs)<i> team.</i>
 
 Over the past several months I’ve been working on two interconnected problems: getting Claude to produce high-quality frontend designs, and getting it to build complete applications without human intervention. This work originated with earlier efforts on our [frontend design skill](https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md) and [long-running coding agent harness](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents), where my colleagues and I were able to improve Claude’s performance well above baseline through prompt engineering and harness design—but both eventually hit ceilings.
 
-To break through, I sought out novel AI engineering approaches that held across two quite different domains, one defined by subjective taste, the other by verifiable correctness and usability. Taking inspiration from [Generative Adversarial Networks](https://en.wikipedia.org/wiki/Generative_adversarial_network) (GANs), I designed a multi-agent structure with a **generator** and **evaluator** agent. Building an evaluator that graded outputs reliably—and with taste—meant first developing a set of criteria that could turn subjective judgments like “is this design good?” into concrete, gradable terms.
+To break through, I sought out novel AI engineering approaches that held across two quite different domains, one defined by subjective taste, the other by verifiable correctness and usability. Taking inspiration from [Generative Adversarial Networks](https://en.wikipedia.org/wiki/Generative_adversarial_network) (GANs), I designed a multi-agent structure with a <b>generator</b> and <b>evaluator</b> agent. Building an evaluator that graded outputs reliably—and with taste—meant first developing a set of criteria that could turn subjective judgments like “is this design good?” into concrete, gradable terms.
 
 I then applied these techniques to long-running autonomous coding, carrying over two lessons from our earlier harness work: decomposing the build into tractable chunks, and using structured artifacts to hand off context between sessions. The final result was a three-agent architecture—planner, generator, and evaluator—that produced rich full-stack applications over multi-hour autonomous coding sessions.
 
@@ -46,10 +46,10 @@ Two insights shaped the harness I built for frontend design. First, while aesthe
 
 With this in mind, I wrote four grading criteria that I gave to both the generator and evaluator agents in their prompts:
 
-- **Design quality:** Does the design feel like a coherent whole rather than a collection of parts? Strong work here means the colors, typography, layout, imagery, and other details combine to create a distinct mood and identity.
-- **Originality:** Is there evidence of custom decisions, or is this template layouts, library defaults, and AI-generated patterns? A human designer should recognize deliberate creative choices. Unmodified stock components—or telltale signs of AI generation like purple gradients over white cards—fail here.
-- **Craft:** Technical execution: typography hierarchy, spacing consistency, color harmony, contrast ratios. This is a competence check rather than a creativity check. Most reasonable implementations do fine here by default; failing means broken fundamentals.
-- **Functionality:** Usability independent of aesthetics. Can users understand what the interface does, find primary actions, and complete tasks without guessing?
+- <b>Design quality:</b> Does the design feel like a coherent whole rather than a collection of parts? Strong work here means the colors, typography, layout, imagery, and other details combine to create a distinct mood and identity.
+- <b>Originality:</b> Is there evidence of custom decisions, or is this template layouts, library defaults, and AI-generated patterns? A human designer should recognize deliberate creative choices. Unmodified stock components—or telltale signs of AI generation like purple gradients over white cards—fail here.
+- <b>Craft:</b> Technical execution: typography hierarchy, spacing consistency, color harmony, contrast ratios. This is a competence check rather than a creativity check. Most reasonable implementations do fine here by default; failing means broken fundamentals.
+- <b>Functionality:</b> Usability independent of aesthetics. Can users understand what the interface does, find primary actions, and complete tasks without guessing?
 
 I emphasized design quality and originality over craft and functionality. Claude already scored well on craft and functionality by default, as the required technical competence tended to come naturally to the model. But on design and originality, Claude often produced outputs that were bland at best. The criteria explicitly penalized highly generic “AI slop” patterns, and by weighting design and originality more heavily it pushed the model toward more aesthetic risk-taking.
 
@@ -77,11 +77,11 @@ In our earlier [long-running harness](https://www.anthropic.com/engineering/effe
 
 For this work I built on the foundation from the original harness with a three-agent system, with each agent addressing a specific gap I'd observed in prior runs. The system contained the following agent personas:
 
-**Planner:** Our previous long-running harness required the user to provide a detailed spec upfront. I wanted to automate that step, so I created a planner agent that took a simple 1-4 sentence prompt and expanded it into a full product spec. I prompted it to be ambitious about scope and to stay focused on product context and high level technical design rather than detailed technical implementation. This emphasis was due to the concern that if the planner tried to specify granular technical details upfront and got something wrong, the errors in the spec would cascade into the downstream implementation. It seemed smarter to constrain the agents on the deliverables to be produced and let them figure out the path as they worked. I also asked the planner to find opportunities to weave AI features into the product specs. (See example in the Appendix at the bottom.)
+<b>Planner:</b> Our previous long-running harness required the user to provide a detailed spec upfront. I wanted to automate that step, so I created a planner agent that took a simple 1-4 sentence prompt and expanded it into a full product spec. I prompted it to be ambitious about scope and to stay focused on product context and high level technical design rather than detailed technical implementation. This emphasis was due to the concern that if the planner tried to specify granular technical details upfront and got something wrong, the errors in the spec would cascade into the downstream implementation. It seemed smarter to constrain the agents on the deliverables to be produced and let them figure out the path as they worked. I also asked the planner to find opportunities to weave AI features into the product specs. (See example in the Appendix at the bottom.)
 
-**Generator:** The one-feature-at-a-time approach from the earlier harness worked well for scope management. I applied a similar model here, instructing the generator to work in sprints, picking up one feature at a time from the spec. Each sprint implemented the app with a React, Vite, FastAPI, and SQLite (later PostgreSQL) stack, and the generator was instructed to self-evaluate its work at the end of each sprint before handing off to QA. It also had git for version control.
+<b>Generator:</b> The one-feature-at-a-time approach from the earlier harness worked well for scope management. I applied a similar model here, instructing the generator to work in sprints, picking up one feature at a time from the spec. Each sprint implemented the app with a React, Vite, FastAPI, and SQLite (later PostgreSQL) stack, and the generator was instructed to self-evaluate its work at the end of each sprint before handing off to QA. It also had git for version control.
 
-**Evaluator:** Applications from earlier harnesses often looked impressive but still had real bugs when you actually tried to use them. To catch these, the evaluator used the Playwright MCP to click through the running application the way a user would, testing UI features, API endpoints, and database states. It then graded each sprint against both the bugs it had found and a set of criteria modeled on the frontend experiment, adapted here to cover product depth, functionality, visual design, and code quality. Each criterion had a hard threshold, and if any one fell below it, the sprint failed and the generator got detailed feedback on what went wrong.
+<b>Evaluator:</b> Applications from earlier harnesses often looked impressive but still had real bugs when you actually tried to use them. To catch these, the evaluator used the Playwright MCP to click through the running application the way a user would, testing UI features, API endpoints, and database states. It then graded each sprint against both the bugs it had found and a set of criteria modeled on the frontend experiment, adapted here to cover product depth, functionality, visual design, and code quality. Each criterion had a hard threshold, and if any one fell below it, the sprint failed and the generator got detailed feedback on what went wrong.
 
 Before each sprint, the generator and evaluator negotiated a sprint contract: agreeing on what "done" looked like for that chunk of work before any code was written. This existed because the product spec was intentionally high-level, and I wanted a step to bridge the gap between user stories and testable implementation. The generator proposed what it would build and how success would be verified, and the evaluator reviewed that proposal to make sure the generator was building the right thing. The two iterated until they agreed.
 
@@ -93,11 +93,11 @@ For the first version of this harness, I used Claude Opus 4.5, running user prom
 
 I wrote the following prompt to generate a retro video game maker:
 
-> *Create a 2D retro game maker with features including a level editor, sprite editor, entity behaviors, and a playable test mode.*
+> <i>Create a 2D retro game maker with features including a level editor, sprite editor, entity behaviors, and a playable test mode.</i>
 
 The table below shows the harness type, length it ran for, and the total cost.
 
-| **Harness** | **Duration** | **Cost** |
+| <b>Harness</b> | <b>Duration</b> | <b>Cost</b> |
 |---|---|---|
 | Solo | 20 min | $$9 |
 | Full harness | 6 hr | $$200 |
@@ -108,23 +108,23 @@ I was expecting an interface where I could construct a level and its component p
 
 As I clicked through, however, issues started to emerge. The layout wasted space, with fixed-height panels leaving most of the viewport empty. The workflow was rigid. Trying to populate a level prompted me to create sprites and entities first, but nothing in the UI guided me toward that sequence. More to the point, the actual game was broken. My entities appeared on screen but nothing responded to input. Digging into the code revealed that the wiring between entity definitions and the game runtime was broken, with no surface indication of where.
 
-**Opening screen**
+<b>Opening screen</b>
 
 ![Initial screen when opening the app created by the solo harness.](../../media/35afdee53660.webp)
 
-*Initial screen when opening the app created by the solo harness.*
+<em>Initial screen when opening the app created by the solo harness.</em>
 
-**Sprite editor**
+<b>Sprite editor</b>
 
 ![Creating a sprite in the sprite editor made by the solo harness](../../media/0ea6dc3b2d38.webp)
 
-*Creating a sprite in the sprite editor made by the solo harness*
+<em>Creating a sprite in the sprite editor made by the solo harness</em>
 
-**Game play**
+<b>Game play</b>
 
 ![Trying unsuccessfully to play the level I created](../../media/33683ee00a0e.webp)
 
-*Trying unsuccessfully to play the level I created*
+<em>Trying unsuccessfully to play the level I created</em>
 
 After evaluating the solo run, I turned my attention to the harness run. This run started from the same one-sentence prompt, but the planner step expanded that prompt into a 16-feature spec spread across ten sprints. It went well beyond what the solo run attempted. In addition to the core editors and play mode, the spec called for a sprite animation system, behavior templates, sound effects and music, an AI-assisted sprite generator and level designer, and game export with shareable links. I gave the planner access to our [frontend design skill](https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md), which it read and used to create a visual design language for the app as part of the spec. For each sprint, the generator and evaluator negotiated a contract defining the specific implementation details for the sprint, and the testable behaviors that would be tested to verify completion.
 
@@ -134,45 +134,45 @@ Working through the editors, the new run's advantages over solo became more appa
 
 Because I'd asked the planner to weave AI features into its specs, the app also came with a built-in Claude integration that let me generate different parts of the game through prompting. This significantly sped up the workflow.
 
-**Opening screen**
+<b>Opening screen</b>
 
 ![Initial screen: Creating a new game, in the app built with the full harness](../../media/d56d5bdb8691.webp)
 
-*Initial screen: Creating a new game, in the app built with the full harness*
+<em>Initial screen: Creating a new game, in the app built with the full harness</em>
 
-**Sprite editor**
+<b>Sprite editor</b>
 
 ![The sprite editor felt cleaner and easier to use](../../media/adab6003cd7f.webp)
 
-*The sprite editor felt cleaner and easier to use*
+<em>The sprite editor felt cleaner and easier to use</em>
 
-**AI game design**
+<b>AI game design</b>
 
 ![Using the built in AI feature to generate the level](../../media/3b09541c1587.webp)
 
-*Using the built in AI feature to generate the level*
+<em>Using the built in AI feature to generate the level</em>
 
-**AI game design**
+<b>AI game design</b>
 
 ![Using the built in AI feature to generate the level](../../media/99f7a65e62de.webp)
 
-*Using the built in AI feature to generate the level*
+<em>Using the built in AI feature to generate the level</em>
 
-**Game play**
+<b>Game play</b>
 
 ![Playing the game I generated](../../media/b61e2769391f.webp)
 
-*Playing the game I generated*
+<em>Playing the game I generated</em>
 
 The biggest difference was in play mode. I was actually able to move my entity and play the game. The physics had some rough edges—my character jumped onto a platform but ended up overlapping with it, which felt intuitively wrong—but the core thing worked, which the solo run did not manage. After moving around a bit, I did hit some limitations with the AI’s game level construction. There was a large wall that I wasn’t able to jump past, so I was stuck. This suggested there were some common sense improvements and edge cases that the harness could handle to further refine the app.
 
 Reading through the logs, it was clear that the evaluator kept the implementation in line with the spec. Each sprint, it walked through the sprint contract's test criteria and exercised the running application through Playwright, filing bugs against anything that diverged from expected behavior. The contracts were granular—Sprint 3 alone had 27 criteria covering the level editor—and the evaluator's findings were specific enough to act on without extra investigation. The table below shows several examples of issues our evaluator identified:
 
-| **Contract criterion** | **Evaluator finding** |
+| <b>Contract criterion</b> | <b>Evaluator finding</b> |
 |---|---|
-| Rectangle fill tool allows click-drag to fill a rectangular area with selected tile | **FAIL** — Tool only places tiles at drag start/end points instead of filling the region. `fillRectangle` function exists but isn't triggered properly on mouseUp. |
-| User can select and delete placed entity spawn points | **FAIL** — Delete key handler at `LevelEditor.tsx:892` requires both `selection` and `selectedEntityId `to be set, but clicking an entity only sets `selectedEntityId`. Condition should be `selection \|\| (selectedEntityId && activeLayer === 'entity')`. |
-| User can reorder animation frames via API | **FAIL** — `PUT /frames/reorder` route defined after `/{frame_id}` routes. FastAPI matches 'r`eorder`' as a frame_id integer and returns 422: "unable to parse string as an integer." |
+| Rectangle fill tool allows click-drag to fill a rectangular area with selected tile | <b>FAIL</b> — Tool only places tiles at drag start/end points instead of filling the region. `fillRectangle` function exists but isn't triggered properly on mouseUp. |
+| User can select and delete placed entity spawn points | <b>FAIL</b> — Delete key handler at `LevelEditor.tsx:892` requires both `selection` and `selectedEntityId `to be set, but clicking an entity only sets `selectedEntityId`. Condition should be `selection \|\| (selectedEntityId && activeLayer === 'entity')`. |
+| User can reorder animation frames via API | <b>FAIL</b> — `PUT /frames/reorder` route defined after `/{frame_id}` routes. FastAPI matches 'r`eorder`' as a frame_id integer and returns 422: "unable to parse string as an integer." |
 
 $6a
 
@@ -200,13 +200,13 @@ Alongside the structural simplification, I also added prompting to improve how t
 
 To put the updated harness to the test, I used the following prompt to generate a Digital Audio Workstation (DAW), a music production program for composing, recording, and mixing songs:
 
-> *Build a fully featured DAW in the browser using the Web Audio API.*
+> <i>Build a fully featured DAW in the browser using the Web Audio API.</i>
 
 The run was still lengthy and expensive, at about 4 hours and $124 in token costs.
 
 Most of the time went to the builder, which ran coherently for over two hours without the sprint decomposition that Opus 4.5 had needed.
 
-| **Agent &amp; Phase** | **Duration** | **Cost** |
+| <b>Agent &amp; Phase</b> | <b>Duration</b> | <b>Cost</b> |
 |---|---|---|
 | Planner | 4.7 min | $$0.46 |
 | Build (Round 1) | 2 hr 7 min | $$71.08 |
@@ -215,7 +215,7 @@ Most of the time went to the builder, which ran coherently for over two hours wi
 | QA (Round 2) | 6.8 min | $$3.09 |
 | Build (Round 3) | 10.9 min | $$5.88 |
 | QA (Round 3) | 9.6 min | $$4.06 |
-| **Total V2 Harness** | **3 hr 50 min** | **$$124.70** |
+| <b>Total V2 Harness</b> | <b>3 hr 50 min</b> | <b>$$124.70</b> |
 
 As with the previous harness, the planner expanded the one-line prompt into a full spec. From the logs, I could see the generator model did a good job planning the app and the agent design, wiring the agent up, and testing it before handing off to QA.
 

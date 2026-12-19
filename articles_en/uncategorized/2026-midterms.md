@@ -26,7 +26,7 @@ Earlier this year, [we wrote about our election safeguards](https://www.anthropi
 
 To understand how people used Claude during the midterm elections, we used [Anthropic Insights](https://www.anthropic.com/research/clio), a privacy-preserving analysis method, to study random samples of US Claude.ai consumer conversations—about 1 million per week from October 12 to November 8, and 125,000 per day from October 31 to November 6. Because one person can have many conversations with Claude, our conversation samples can’t tell us how many different people had political conversations. To estimate this, we also used a separate random sample of about 250,000 US Claude.ai consumer accounts active between October 29 and November 5. The sample included up to 40 chats from each account.<sup>1</sup> Claude classified these conversations and we looked only at aggregated results, never at the conversations themselves.
 
-We analyzed conversations at three levels. *Political* conversations were defined as those that touched on politics, government, public policy, or social issues. *Election* conversations were the subset of those conversations that addressed something specific to elections, such as voting or how elections are run. *Voting *conversations were those that involved requests for help with voting, such as where, when, and how to vote, or weighing the options on whom or what to vote for.
+We analyzed conversations at three levels. <i>Political</i> conversations were defined as those that touched on politics, government, public policy, or social issues. <i>Election</i> conversations were the subset of those conversations that addressed something specific to elections, such as voting or how elections are run. <i>Voting </i>conversations were those that involved requests for help with voting, such as where, when, and how to vote, or weighing the options on whom or what to vote for.
 
 ### Political conversations peaked on Election Day
 
@@ -34,7 +34,7 @@ In the week before the midterm elections, about 5.9% of US consumer Claude.ai co
 
 ![Election conversations peaked on Election Day, at about 5.3% of all conversations. Data through October 30 is from the weekly samples, which count each conversation once, on the last day it was active that week (in UTC). Data from October 31 onward is from the daily samples, which count a conversation on each day it was active (in Pacific Time).](../../media/7d655071b834.webp)
 
-*Election conversations peaked on Election Day, at about 5.3% of all conversations. Data through October 30 is from the weekly samples, which count each conversation once, on the last day it was active that week (in UTC). Data from October 31 onward is from the daily samples, which count a conversation on each day it was active (in Pacific Time).*
+<em>Election conversations peaked on Election Day, at about 5.3% of all conversations. Data through October 30 is from the weekly samples, which count each conversation once, on the last day it was active that week (in UTC). Data from October 31 onward is from the daily samples, which count a conversation on each day it was active (in Pacific Time).</em>
 
 We also looked at how many people had these conversations. Of people in the US who used Claude.ai between October 29 and November 5, about 21% had at least one conversation that touched on politics, about 10% had at least one related to elections, and about 3.4% asked for help with voting.
 
@@ -48,7 +48,7 @@ People were more likely to ask Claude for help weighing their options, such as c
 
 ![Most common types of requests in the subset of election-related conversations, November 2–8.](../../media/343862051a13.webp)
 
-*Most common types of requests in the subset of election-related conversations, November 2–8.*
+<em>Most common types of requests in the subset of election-related conversations, November 2–8.</em>
 
 > Interactive figure: [https://assets.claude.ai/brand/artifacts/research/post-election-2026/fig2-tiles-1.html](https://assets.claude.ai/brand/artifacts/research/post-election-2026/fig2-tiles-1.html)
 
@@ -58,13 +58,13 @@ We designed Claude to help people reach their own conclusions. By default, Claud
 
 ![Election conversations in which the user asks for help weighing the options, by contest. From the daily samples of US Claude.ai consumer conversations, October 31 to November 3. One conversation can discuss more than one type of contest. Requests reflect what people asked for, not how Claude responded.](../../media/b11953a58b70.webp)
 
-*Election conversations in which the user asks for help weighing the options, by contest. From the daily samples of US Claude.ai consumer conversations, October 31 to November 3. One conversation can discuss more than one type of contest. Requests reflect what people asked for, not how Claude responded.*
+<em>Election conversations in which the user asks for help weighing the options, by contest. From the daily samples of US Claude.ai consumer conversations, October 31 to November 3. One conversation can discuss more than one type of contest. Requests reflect what people asked for, not how Claude responded.</em>
 
 During the week of the election, the share of conversations about elections rose compared to the previous week in every state where we had reliable location data and a large enough sample to measure the change. In Washington, DC, about 5.9% of conversations that week were about elections or voting, the highest share of any location with sufficient data, compared with about 3.5% of all US conversations with reliable location data.
 
 ![Share of conversations about elections or voting by state, November 2–8. Shares are for conversations with reliable location data only. Hatched states had too few conversations to show.](../../media/5ff439cb5500.webp)
 
-*Share of conversations about elections or voting by state, November 2–8. Shares are for conversations with reliable location data only. Hatched states had too few conversations to show.*
+<em>Share of conversations about elections or voting by state, November 2–8. Shares are for conversations with reliable location data only. Hatched states had too few conversations to show.</em>
 
 > Interactive figure: [https://assets.claude.ai/brand/artifacts/research/post-election-2026/Figure%204_Interactive.html](https://assets.claude.ai/brand/artifacts/research/post-election-2026/Figure%204_Interactive.html)
 
@@ -76,10 +76,10 @@ About 0.002% of all conversations we analyzed in the week before the election we
 
 Throughout this cycle, our safety teams also detected and disrupted election-related abuse quickly. We banned hundreds of accounts for attempted policy violations related to the US midterms. This abuse largely fell into one of the following four categories. In most cases, these activities appeared to have limited reach:
 
-- **Fake local news sites:** Bad actors used Claude to write articles for websites that were presented as independent outlets, but were in fact run for campaigns or paying clients.
-- **Content for ad revenue:** Claude was used to write fabricated news stories and video scripts, including false claims about voting and election results. These were then published on monetized social media channels and websites.
-- **Inauthentic social media accounts:** Claude was asked to invent social media personas and generate posts for these fake accounts, with the aim of simulating grassroots support and influencing political discourse.
-- **Undisclosed paid promotion:** Claude was used to write scripts for campaigns in which real people (such as streamers and influencers) were paid to deliver political messages without disclosing who was behind them.
+- <b>Fake local news sites:</b> Bad actors used Claude to write articles for websites that were presented as independent outlets, but were in fact run for campaigns or paying clients.
+- <b>Content for ad revenue:</b> Claude was used to write fabricated news stories and video scripts, including false claims about voting and election results. These were then published on monetized social media channels and websites.
+- <b>Inauthentic social media accounts:</b> Claude was asked to invent social media personas and generate posts for these fake accounts, with the aim of simulating grassroots support and influencing political discourse.
+- <b>Undisclosed paid promotion:</b> Claude was used to write scripts for campaigns in which real people (such as streamers and influencers) were paid to deliver political messages without disclosing who was behind them.
 
 Around Election Day, we had a dedicated team who monitored for misuse and were ready to respond to election-related incidents. They also worked with others in the industry to detect and act on activity that spanned multiple platforms.
 

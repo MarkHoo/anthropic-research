@@ -30,13 +30,13 @@
 </blockquote>
 <p>As AI agents become more capable, developers are increasingly asking them to take on complex tasks requiring work that spans hours, or even days. However, getting agents to make consistent progress across multiple context windows remains an open problem.</p>
 <p>The core challenge of long-running agents is that they must work in discrete sessions, and each new session begins with no memory of what came before. Imagine a software project staffed by engineers working in shifts, where each new engineer arrives with no memory of what happened on the previous shift. Because context windows are limited, and because most complex projects cannot be completed within a single window, agents need a way to bridge the gap between coding sessions.</p>
-<p>We developed a two-fold solution to enable the <a href="https://platform.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a> to work effectively across many context windows: an <strong>initializer agent</strong> that sets up the environment on the first run, and a <strong>coding agent</strong> that is tasked with making incremental progress in every session, while leaving clear artifacts for the next session. You can find code examples in the accompanying <a href="https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding">quickstart.</a></p>
+<p>We developed a two-fold solution to enable the <a href="https://platform.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a> to work effectively across many context windows: an <b>initializer agent</b> that sets up the environment on the first run, and a <b>coding agent</b> that is tasked with making incremental progress in every session, while leaving clear artifacts for the next session. You can find code examples in the accompanying <a href="https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding">quickstart.</a></p>
 <h2>The long-running agent problem</h2>
 <p>The Claude Agent SDK is a powerful, general-purpose agent harness adept at coding, as well as other tasks that require the model to use tools to gather context, plan, and execute. It has context management capabilities such as compaction, which enables an agent to work on a task without exhausting the context window. Theoretically, given this setup, it should be possible for an agent to continue to do useful work for an arbitrarily long time.</p>
 <p>However, compaction isn’t sufficient. Out of the box, even a frontier coding model like Opus 4.5 running on the Claude Agent SDK in a loop across multiple context windows will fall short of building a production-quality web app if it’s only given a high-level prompt, such as “build a clone of <a href="http://claude.ai">claude.ai</a>.”</p>
 <p>Claude’s failures manifested in two patterns. First, the agent tended to try to do too much at once—essentially to attempt to one-shot the app. Often, this led to the model running out of context in the middle of its implementation, leaving the next session to start with a feature half-implemented and undocumented. The agent would then have to guess at what had happened, and spend substantial time trying to get the basic app working again. This happens even with compaction, which doesn’t always pass perfectly clear instructions to the next agent.</p>
 <p>A second failure mode would often occur later in a project. After some features had already been built, a later agent instance would look around, see that progress had been made, and declare the job done.</p>
-<p>This decomposes the problem into two parts. First, we need to set up an initial environment that lays the foundation for <em>all</em> the features that a given prompt requires, which sets up the agent to work step-by-step and feature-by-feature. Second, we should prompt each agent to make incremental progress towards its goal while also leaving the environment in a clean state at the end of a session. By “clean state” we mean the kind of code that would be appropriate for merging to a main branch: there are no major bugs, the code is orderly and well-documented, and in general, a developer could easily begin work on a new feature without first having to clean up an unrelated mess.</p>
+<p>This decomposes the problem into two parts. First, we need to set up an initial environment that lays the foundation for <i>all</i> the features that a given prompt requires, which sets up the agent to work step-by-step and feature-by-feature. Second, we should prompt each agent to make incremental progress towards its goal while also leaving the environment in a clean state at the end of a session. By “clean state” we mean the kind of code that would be appropriate for merging to a main branch: there are no major bugs, the code is orderly and well-documented, and in general, a developer could easily begin work on a new feature without first having to clean up an unrelated mess.</p>
 <p>When experimenting internally, we addressed these problems using a two-part solution:</p>
 <ol>
 <li>Initializer agent: The very first agent session uses a specialized prompt that asks the model to set up the initial environment: an <code>init.sh</code> script, a claude-progress.txt file that keeps a log of what agents have done, and an initial git commit that shows what files were added.</li>
@@ -76,9 +76,9 @@
 <h2>Getting up to speed</h2>
 <p>With all of the above in place, every coding agent is prompted to run through a series of steps to get its bearings, some quite basic but still helpful:</p>
 <ol>
-<li><em>Run <strong><code>pwd</code></strong> to see the directory you’re working in. You’ll only be able to edit files in this directory.</em></li>
-<li><em>Read the git logs and progress files to get up to speed on what was recently worked on.</em></li>
-<li><em>Read the features list file and choose the highest-priority feature that’s not yet done to work on.</em></li>
+<li><i>Run </i><i><code>pwd</code></i><i> to see the directory you’re working in. You’ll only be able to edit files in this directory.</i></li>
+<li><i>Read the git logs and progress files to get up to speed on what was recently worked on.</i></li>
+<li><i>Read the features list file and choose the highest-priority feature that’s not yet done to work on.</i></li>
 </ol>
 <p>This approach saves Claude some tokens in every session since it doesn’t have to figure out how to test the code. It also helps to ask the initializer agent to write an init.sh script that can run the development server, and then run through a basic end-to-end test before implementing a new feature.</p>
 <p>In the case of the claude.ai clone, this meant that the agent always started the local development server and used the Puppeteer MCP to start a new chat, send a message, and receive a response. This ensured that Claude could quickly identify if the app had been left in a broken state, and immediately fix any existing bugs. If the agent had instead started implementing a new feature, it would likely make the problem worse.</p>
@@ -96,13 +96,13 @@
 [Assistant] Based on my verification testing, I can see that the fundamental functionality is working well. The core chat features, theme switching, conversation loading, and error handling are all functioning correctly. Now let me review the tests.json file more comprehensively to understand what needs to be implemented next.
 &lt;Starts work on a new feature&gt;
 </code></pre>
-<p><strong>Agent failure modes and solutions</strong></p>
+<p><b>Agent failure modes and solutions</b></p>
 <table>
 <thead>
 <tr>
-<th><strong>Problem</strong></th>
-<th>**Initializer Agent Behavior **</th>
-<th><strong>Coding Agent Behavior</strong></th>
+<th><b>Problem</b></th>
+<th><b>Initializer Agent Behavior </b></th>
+<th><b>Coding Agent Behavior</b></th>
 </tr>
 </thead>
 <tbody>

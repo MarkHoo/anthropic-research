@@ -59,7 +59,7 @@ By leveraging both BM25 and embedding models, traditional RAG systems can provid
 
 ![A Standard Retrieval-Augmented Generation (RAG) system that uses both embeddings and Best Match 25 (BM25) to retrieve information. TF-IDF (term frequency-inverse document frequency) measures word importance and forms the basis for BM25.](../../media/0467896b2f07.webp)
 
-*A Standard Retrieval-Augmented Generation (RAG) system that uses both embeddings and Best Match 25 (BM25) to retrieve information. TF-IDF (term frequency-inverse document frequency) measures word importance and forms the basis for BM25.*
+<em>A Standard Retrieval-Augmented Generation (RAG) system that uses both embeddings and Best Match 25 (BM25) to retrieve information. TF-IDF (term frequency-inverse document frequency) measures word importance and forms the basis for BM25.</em>
 
 This approach allows you to cost-effectively scale to enormous knowledge bases, far beyond what could fit in a single prompt. But these traditional RAG systems have a significant limitation: they often destroy context.
 
@@ -67,9 +67,9 @@ This approach allows you to cost-effectively scale to enormous knowledge bases, 
 
 In traditional RAG, documents are typically split into smaller chunks for efficient retrieval. While this approach works well for many applications, it can lead to problems when individual chunks lack sufficient context.
 
-For example, imagine you had a collection of financial information (say, U.S. SEC filings) embedded in your knowledge base, and you received the following question: *"What was the revenue growth for ACME Corp in Q2 2023?"*
+For example, imagine you had a collection of financial information (say, U.S. SEC filings) embedded in your knowledge base, and you received the following question: <i>"What was the revenue growth for ACME Corp in Q2 2023?"</i>
 
-A relevant chunk might contain the text: *"The company's revenue grew by 3% over the previous quarter."* However, this chunk on its own doesn't specify which company it's referring to or the relevant time period, making it difficult to retrieve the right information or use the information effectively.
+A relevant chunk might contain the text: <i>"The company's revenue grew by 3% over the previous quarter."</i> However, this chunk on its own doesn't specify which company it's referring to or the relevant time period, making it difficult to retrieve the right information or use the information effectively.
 
 ## Introducing Contextual Retrieval
 
@@ -104,15 +104,15 @@ The resulting contextual text, usually 50-100 tokens, is prepended to the chunk 
 
 Here’s what the preprocessing flow looks like in practice:
 
-![*Contextual Retrieval is a preprocessing technique that improves retrieval accuracy.*](../../media/f4a862e23c05.webp)
+![Contextual Retrieval is a preprocessing technique that improves retrieval accuracy.](../../media/f4a862e23c05.webp)
 
-**Contextual Retrieval is a preprocessing technique that improves retrieval accuracy.**
+<em><i>Contextual Retrieval is a preprocessing technique that improves retrieval accuracy.</i></em>
 
 If you’re interested in using Contextual Retrieval, you can get started with [our cookbook](https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide).
 
 ### Using Prompt Caching to reduce the costs of Contextual Retrieval
 
-Contextual Retrieval is uniquely possible at low cost with Claude, thanks to the special prompt caching feature we mentioned above. With prompt caching, you don’t need to pass in the reference document for every chunk. You simply load the document into the cache once and then reference the previously cached content. Assuming 800 token chunks, 8k token documents, 50 token context instructions, and 100 tokens of context per chunk, **the one-time cost to generate contextualized chunks is $1.02 per million document tokens**.
+Contextual Retrieval is uniquely possible at low cost with Claude, thanks to the special prompt caching feature we mentioned above. With prompt caching, you don’t need to pass in the reference document for every chunk. You simply load the document into the cache once and then reference the previously cached content. Assuming 800 token chunks, 8k token documents, 50 token context instructions, and 100 tokens of context per chunk, <b>the one-time cost to generate contextualized chunks is $1.02 per million document tokens</b>.
 
 #### Methodology
 
@@ -124,23 +124,23 @@ The graphs below show the average performance across all knowledge domains with 
 
 Our experiments showed that:
 
-- **Contextual Embeddings reduced the top-20-chunk retrieval failure rate by 35%** (5.7% → 3.7%).
-- **Combining Contextual Embeddings and Contextual BM25 reduced the top-20-chunk retrieval failure rate by 49%** (5.7% → 2.9%).
+- <b>Contextual Embeddings reduced the top-20-chunk retrieval failure rate by 35%</b> (5.7% → 3.7%).
+- <b>Combining Contextual Embeddings and Contextual BM25 reduced the top-20-chunk retrieval failure rate by 49%</b> (5.7% → 2.9%).
 
-![*Combining Contextual Embedding and Contextual BM25 reduce the top-20-chunk retrieval failure rate by 49%.*](../../media/f52f08a29cf5.webp)
+![Combining Contextual Embedding and Contextual BM25 reduce the top-20-chunk retrieval failure rate by 49%.](../../media/f52f08a29cf5.webp)
 
-**Combining Contextual Embedding and Contextual BM25 reduce the top-20-chunk retrieval failure rate by 49%.**
+<em><i>Combining Contextual Embedding and Contextual BM25 reduce the top-20-chunk retrieval failure rate by 49%.</i></em>
 
 #### Implementation considerations
 
 When implementing Contextual Retrieval, there are a few considerations to keep in mind:
 
-1. **Chunk boundaries:** Consider how you split your documents into chunks. The choice of chunk size, chunk boundary, and chunk overlap can affect retrieval performance<sup>1</sup>.
-1. **Embedding model:** Whereas Contextual Retrieval improves performance across all embedding models we tested, some models may benefit more than others. We found [Gemini](https://ai.google.dev/gemini-api/docs/embeddings) and [Voyage](https://www.voyageai.com/) embeddings to be particularly effective.
-1. **Custom contextualizer prompts:** While the generic prompt we provided works well, you may be able to achieve even better results with prompts tailored to your specific domain or use case (for example, including a glossary of key terms that might only be defined in other documents in the knowledge base).
-1. **Number of chunks:** Adding more chunks into the context window increases the chances that you include the relevant information. However, more information can be distracting for models so there's a limit to this. We tried delivering 5, 10, and 20 chunks, and found using 20 to be the most performant of these options (see appendix for comparisons) but it’s worth experimenting on your use case.
+1. <b>Chunk boundaries:</b> Consider how you split your documents into chunks. The choice of chunk size, chunk boundary, and chunk overlap can affect retrieval performance<sup>1</sup>.
+1. <b>Embedding model:</b> Whereas Contextual Retrieval improves performance across all embedding models we tested, some models may benefit more than others. We found [Gemini](https://ai.google.dev/gemini-api/docs/embeddings) and [Voyage](https://www.voyageai.com/) embeddings to be particularly effective.
+1. <b>Custom contextualizer prompts:</b> While the generic prompt we provided works well, you may be able to achieve even better results with prompts tailored to your specific domain or use case (for example, including a glossary of key terms that might only be defined in other documents in the knowledge base).
+1. <b>Number of chunks:</b> Adding more chunks into the context window increases the chances that you include the relevant information. However, more information can be distracting for models so there's a limit to this. We tried delivering 5, 10, and 20 chunks, and found using 20 to be the most performant of these options (see appendix for comparisons) but it’s worth experimenting on your use case.
 
-**Always run evals: **Response generation may be improved by passing it the contextualized chunk and distinguishing between what is context and what is the chunk.
+<b>Always run evals: </b>Response generation may be improved by passing it the contextualized chunk and distinguishing between what is context and what is the chunk.
 
 ## Further boosting performance with Reranking
 
@@ -153,9 +153,9 @@ Reranking is a commonly used filtering technique to ensure that only the most re
 1. Using a reranking model, give each chunk a score based on its relevance and importance to the prompt, then select the top-K chunks (we used the top 20);
 1. Pass the top-K chunks into the model as context to generate the final result.
 
-![*Combine Contextual Retrieva and Reranking to maximize retrieval accuracy.*](../../media/29fde2620098.webp)
+![Combine Contextual Retrieva and Reranking to maximize retrieval accuracy.](../../media/29fde2620098.webp)
 
-**Combine Contextual Retrieva and Reranking to maximize retrieval accuracy.**
+<em><i>Combine Contextual Retrieva and Reranking to maximize retrieval accuracy.</i></em>
 
 ### Performance improvements
 
@@ -163,9 +163,9 @@ There are several reranking models on the market. We ran our tests with the [Coh
 
 Specifically, we found that Reranked Contextual Embedding and Contextual BM25 reduced the top-20-chunk retrieval failure rate by 67% (5.7% → 1.9%).
 
-![*Reranked Contextual Embedding and Contextual BM25 reduces the top-20-chunk retrieval failure rate by 67%.*](../../media/bb59a74a89da.webp)
+![Reranked Contextual Embedding and Contextual BM25 reduces the top-20-chunk retrieval failure rate by 67%.](../../media/bb59a74a89da.webp)
 
-**Reranked Contextual Embedding and Contextual BM25 reduces the top-20-chunk retrieval failure rate by 67%.**
+<em><i>Reranked Contextual Embedding and Contextual BM25 reduces the top-20-chunk retrieval failure rate by 67%.</i></em>
 
 #### Cost and latency considerations
 
@@ -180,7 +180,7 @@ We ran a large number of tests, comparing different combinations of all the tech
 1. Passing the top-20 chunks to the model is more effective than just the top-10 or top-5;
 1. Adding context to chunks improves retrieval accuracy a lot;
 1. Reranking is better than no reranking;
-1. **All these benefits stack**: to maximize performance improvements, we can combine contextual embeddings (from Voyage or Gemini) with contextual BM25, plus a reranking step, and adding the 20 chunks to the prompt.
+1. <b>All these benefits stack</b>: to maximize performance improvements, we can combine contextual embeddings (from Voyage or Gemini) with contextual BM25, plus a reranking step, and adding the 20 chunks to the prompt.
 
 We encourage all developers working with knowledge bases to use [our cookbook](https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide) to experiment with these approaches to unlock new levels of performance.
 
@@ -190,9 +190,9 @@ Below is a breakdown of results across datasets, embedding providers, use of BM2
 
 See [Appendix II](https://assets.anthropic.com/m/1632cded0a125333/original/Contextual-Retrieval-Appendix-2.pdf) for the breakdowns for Retrievals @ 10 and @ 5 as well as example questions and answers for each dataset.
 
-![*1 minus recall @ 20 results across data sets and embedding providers.*](../../media/285958172cec.webp)
+![1 minus recall @ 20 results across data sets and embedding providers.](../../media/285958172cec.webp)
 
-**1 minus recall @ 20 results across data sets and embedding providers.**
+<em><i>1 minus recall @ 20 results across data sets and embedding providers.</i></em>
 ---
 
 ## Acknowledgements

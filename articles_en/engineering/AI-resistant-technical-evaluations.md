@@ -16,7 +16,7 @@ tags: ["Coding", "Labor market", "Claude Opus", "Benchmarks"]
 
 > Source: [https://www.anthropic.com/research/AI-resistant-technical-evaluations](https://www.anthropic.com/research/AI-resistant-technical-evaluations)
 
-*Written by Tristan Hume, a lead on Anthropic's performance optimization team. Tristan designed—and redesigned—the take-home test that's helped Anthropic hire dozens of performance engineers.*
+<i>Written by Tristan Hume, a lead on Anthropic's performance optimization team. Tristan designed—and redesigned—the take-home test that's helped Anthropic hire dozens of performance engineers.</i>
 
 Evaluating technical candidates becomes harder as AI capabilities improve. A take-home that distinguishes well between human skill levels today may be trivially solved by models tomorrow—rendering it useless for evaluation.
 
@@ -42,25 +42,25 @@ Take-homes have a bad reputation. Usually they’re filled with generic problems
 
 The format also offers advantages over live interviews for evaluating performance engineering skills:
 
-**Longer time horizon:** Engineers rarely face deadlines of less than an hour when coding. A 4-hour window (later reduced to 2 hours) better reflects the actual nature of the job. It's still shorter than most real tasks, but we need to balance that with how onerous it is.
+<b>Longer time horizon:</b> Engineers rarely face deadlines of less than an hour when coding. A 4-hour window (later reduced to 2 hours) better reflects the actual nature of the job. It's still shorter than most real tasks, but we need to balance that with how onerous it is.
 
-**Realistic environment:** No one watching or expecting narration. Candidates work in their own editor without distraction.
+<b>Realistic environment:</b> No one watching or expecting narration. Candidates work in their own editor without distraction.
 
-**Time for comprehension and tooling:** Performance optimization requires understanding existing systems and sometimes building debugging tools. Both are hard to realistically evaluate in a normal 50 minute interview.
+<b>Time for comprehension and tooling:</b> Performance optimization requires understanding existing systems and sometimes building debugging tools. Both are hard to realistically evaluate in a normal 50 minute interview.
 
-**Compatibility with AI assistance:** Anthropic's [general candidate guidance](https://www.anthropic.com/candidate-ai-guidance) asks candidates to complete take-homes without AI unless indicated otherwise. For this take-home, we explicitly indicate otherwise.
+<b>Compatibility with AI assistance:</b> Anthropic's [general candidate guidance](https://www.anthropic.com/candidate-ai-guidance) asks candidates to complete take-homes without AI unless indicated otherwise. For this take-home, we explicitly indicate otherwise.
 
 Longer-horizon problems are harder for AI to solve completely, so candidates can use AI tools (as they would on the job) while still needing to demonstrate their own skills.
 
 Beyond these format-specific goals, I applied the same principles I use when designing any interview to make the take-home:
 
-**Representative of real work:** The problem should give candidates a taste of what the job actually involves.
+<b>Representative of real work:</b> The problem should give candidates a taste of what the job actually involves.
 
-**High signal:** The take-home should avoid problems that hinge on a single insight and ensure candidates have many chances to show their full abilities — leaving as little as possible to chance. It should also have a wide scoring distribution,and ensure enough depth that even strong candidates don't finish everything.
+<b>High signal:</b> The take-home should avoid problems that hinge on a single insight and ensure candidates have many chances to show their full abilities — leaving as little as possible to chance. It should also have a wide scoring distribution,and ensure enough depth that even strong candidates don't finish everything.
 
-**No specific domain knowledge:** People with good fundamentals can learn specifics on the job. Requiring narrow expertise unnecessarily limits the candidate pool.
+<b>No specific domain knowledge:</b> People with good fundamentals can learn specifics on the job. Requiring narrow expertise unnecessarily limits the candidate pool.
 
-**Fun:** Fast development loops, interesting problems with depth, and room for creativity.
+<b>Fun:</b> Fast development loops, interesting problems with depth, and room for creativity.
 
 ### The simulated machine
 
@@ -108,7 +108,7 @@ I had a problem. We were about to release a model where the best strategy on our
 
 ## Considering the options
 
-Some colleagues suggested banning AI assistance. I didn't want to do this. Beyond the enforcement challenges, I had a sense that given people continue to play a vital role in our work, I should be able to figure out *some* way for them to distinguish themselves in a setting *with AI—*like they'd have on the job. I didn't want to give in yet to the [idea ](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/)that humans only have an advantage on tasks longer than a few hours.
+Some colleagues suggested banning AI assistance. I didn't want to do this. Beyond the enforcement challenges, I had a sense that given people continue to play a vital role in our work, I should be able to figure out <i>some</i> way for them to distinguish themselves in a setting <i>with AI—</i>like they'd have on the job. I didn't want to give in yet to the [idea ](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/)that humans only have an advantage on tasks longer than a few hours.
 
 Others suggested raising the bar to "substantially outperform what Claude Code achieves alone." The concern here was that Claude works fast. Humans typically spend half the 2 hours reading and understanding the problem before they start optimizing. A human trying to steer Claude would likely be constantly behind, understanding what Claude did only after the fact. The dominant strategy might become sitting back and watching.
 
@@ -148,12 +148,12 @@ The released version starts from scratch (like version 1) but uses version 2's i
 
 Performance benchmarks (measured in clock cycles from the simulated machine):
 
-- **2164 cycles**: Claude Opus 4 after many hours in the test-time compute harness
-- **1790 cycles**: Claude Opus 4.5 in a casual Claude Code session, approximately matching the best human performance in 2 hours
-- **1579 cycles**: Claude Opus 4.5 after 2 hours in our test-time compute harness
-- **1548 cycles**: Claude Sonnet 4.5 after many more than 2 hours of test-time compute
-- **1487 cycles**: Claude Opus 4.5 after 11.5 hours in the harness
-- **1363 cycles**: Claude Opus 4.5 in an improved test time compute harness after many hours
+- <b>2164 cycles</b>: Claude Opus 4 after many hours in the test-time compute harness
+- <b>1790 cycles</b>: Claude Opus 4.5 in a casual Claude Code session, approximately matching the best human performance in 2 hours
+- <b>1579 cycles</b>: Claude Opus 4.5 after 2 hours in our test-time compute harness
+- <b>1548 cycles</b>: Claude Sonnet 4.5 after many more than 2 hours of test-time compute
+- <b>1487 cycles</b>: Claude Opus 4.5 after 11.5 hours in the harness
+- <b>1363 cycles</b>: Claude Opus 4.5 in an improved test time compute harness after many hours
 
 [Download it on GitHub](https://github.com/anthropics/original_performance_takehome). If you optimize below 1487 cycles, beating Claude's best performance at launch, email us at [performance-recruiting@anthropic.com](mailto:performance-recruiting@anthropic.com) with your code and a resume.
 

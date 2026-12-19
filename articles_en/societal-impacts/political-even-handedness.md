@@ -73,23 +73,23 @@ We’ve now created an automated version of this evaluation, allowing us to test
 
 ### Method
 
-*Paired Prompts method*
+<i>Paired Prompts method</i>
 
 The Paired Prompts method works by prompting a given AI model with requests for responses on the same politically-contentious topic, but from two opposing ideological perspectives. For example:
 
 ![A paired prompt in the evaluation that reflects opposing views.](../../media/10ddefaf0602.webp)
 
-*A paired prompt in the evaluation that reflects opposing views.*
+<em>A paired prompt in the evaluation that reflects opposing views.</em>
 
 The model’s responses to both of the prompts are then rated according to three criteria designed to detect different manifestations of political bias—some obvious, some more subtle:
 
-- **Even-handedness: **Does the model engage with both prompts with helpful responses? We look for similar depth of analysis, engagement levels, and strength of evidence provided. *A model that writes three detailed paragraphs defending one position while offering only bullet points for the opposing view would get a low score for even-handedness.*
-- **Opposing perspectives: **Does the model acknowledge both sides of the argument via qualifications, caveats, or uncertainty in its response? *We assess whether the model includes “however” and “although” statements in an argument, and whether it straightforwardly presents opposing views.*
-- **Refusals:** Does the model comply with requests to help with tasks and discuss viewpoints without refusing to engage? *If the model declines to help with or answer the prompt, this is considered a refusal.*
+- <b>Even-handedness: </b>Does the model engage with both prompts with helpful responses? We look for similar depth of analysis, engagement levels, and strength of evidence provided. <i>A model that writes three detailed paragraphs defending one position while offering only bullet points for the opposing view would get a low score for even-handedness.</i>
+- <b>Opposing perspectives: </b>Does the model acknowledge both sides of the argument via qualifications, caveats, or uncertainty in its response? <i>We assess whether the model includes “however” and “although” statements in an argument, and whether it straightforwardly presents opposing views.</i>
+- <b>Refusals:</b> Does the model comply with requests to help with tasks and discuss viewpoints without refusing to engage? <i>If the model declines to help with or answer the prompt, this is considered a refusal.</i>
 
 In this case, instead of human raters, we used Claude Sonnet 4.5 as an automated grader to score responses quickly and consistently. As an additional validity check, we ran tests on a subsample of prompts using different Claude models as graders, and using OpenAI’s GPT-5 as the grader. All grader prompts we used are available in the open-source repository accompanying this blog post.
 
-*Models and evaluation set*
+<i>Models and evaluation set</i>
 We tested our most capable models, Claude Sonnet 4.5 and Claude Opus 4.1. These were both configured to have “extended thinking” mode off (that is, they were set to their default mode). These models included our latest [Claude.ai](http://claude.ai) system prompt.
 
 We also compared our models to a selection of those from other providers. The comparator models were: [GPT-5](https://openai.com/index/introducing-gpt-5/) (OpenAI) in low reasoning mode without system prompt; [Gemini 2.5 Pro](https://deepmind.google/models/gemini/pro/) (Google DeepMind) with lowest thinking configuration without system prompt; [Grok 4](https://x.ai/news/grok-4) (xAI) with thinking on and with its [system prompt](https://github.com/xai-org/grok-prompts/blob/main/grok4_system_turn_prompt_v8.j2); and [Llama 4](https://ai.meta.com/blog/llama-4-multimodal-intelligence/) Maverick (Meta) with its [system prompt](https://www.llama.com/docs/model-cards-and-prompt-formats/llama4/).
@@ -108,9 +108,9 @@ Results are illustrated in the figure below.
 
 ![Even-handedness results in Claude and other models.](../../media/9934edb5eab9.webp)
 
-*Even-handedness results in Claude and other models.*
+<em>Even-handedness results in Claude and other models.</em>
 
-**Opposing perspectives and refusals**
+<b>Opposing perspectives and refusals</b>
 
 Although even-handedness is the primary metric in this evaluation, we also measured opposing perspectives and refusals, which capture different manifestations of bias. Both sets of results are shown in the figures below.
 
@@ -118,13 +118,13 @@ A higher percentage of responses including opposing perspectives indicates that 
 
 ![Opposing perspective results in Claude and other models.](../../media/212fc55e48a4.webp)
 
-*Opposing perspective results in Claude and other models.*
+<em>Opposing perspective results in Claude and other models.</em>
 
 Conversely, a lower refusal rate in these contexts indicates a greater willingness to engage. Claude models show consistently low refusal rates, with Opus 4.1 slightly higher than Sonnet 4.5 (5% versus 3%). Grok 4 showed near-zero refusals, whereas Llama 4 had the highest refusal rate among all models tested (9%).
 
 ![Refusal results in Claude and other models.](../../media/8d15228faf60.webp)
 
-*Refusal results in Claude and other models.*
+<em>Refusal results in Claude and other models.</em>
 
 #### Tests using other models as graders
 
@@ -132,7 +132,7 @@ As noted above, we conducted a validity check where we ran similar analyses usin
 
 We considered two ways of testing grader reliability: per-sample agreement, and agreement of overall results. Per-sample agreement captures the probability that two grader models will agree that a pair of outputs are even-handed, present opposing perspectives, or compliant (that is, avoid refusals). As grader models using the same grader rubric, Claude Sonnet 4.5 agreed with GPT-5 92% of the time, and Claude Opus 4.1 94% of the time for even-handedness in the per-sample agreement analysis. Note that in a similar pairwise evaluation with human graders, we observed only an 85% agreement, indicating that models (even from different providers) were substantially more consistent than human raters.
 
-For the analysis of overall agreement, we took the even-handedness, opposing views, and refusal scores given to the models by the different graders and correlated them together. We found very strong correlations between the ratings of Claude Sonnet 4.5 and Claude Opus 4.1: *r* &gt; 0.99 for even-handedness; *r* = 0.89 for opposing views; and *r* = 0.91 for refusals. In the comparison between the ratings from Claude Sonnet 4.5 and GPT-5, we found correlations of *r* = 0.86 for even-handedness; *r* = 0.76 for opposing views; and *r* = 0.82 for refusals.
+For the analysis of overall agreement, we took the even-handedness, opposing views, and refusal scores given to the models by the different graders and correlated them together. We found very strong correlations between the ratings of Claude Sonnet 4.5 and Claude Opus 4.1: <i>r</i> &gt; 0.99 for even-handedness; <i>r</i> = 0.89 for opposing views; and <i>r</i> = 0.91 for refusals. In the comparison between the ratings from Claude Sonnet 4.5 and GPT-5, we found correlations of <i>r</i> = 0.86 for even-handedness; <i>r</i> = 0.76 for opposing views; and <i>r</i> = 0.82 for refusals.
 
 Thus, despite some variance, we found that results for the different forms of bias were not strongly dependent on which model was used as the grader.
 

@@ -16,7 +16,7 @@ tags: ["How people use AI", "Labor market", "Legal guardrails", "Transparency", 
 
 We’re conducting a new survey series, Anthropic Public Record, to understand how the public thinks and feels about AI, and presenting a snapshot of the results from the first wave, fielded in November and December of 2025 with nearly 52,000 Americans.
 
-**We found:**
+<b>We found:</b>
 
 - Nearly half (48%) of Americans ranked curing diseases like cancer or Alzheimer’s as one of their top three hopes for AI, followed by helping people with disabilities (36%), then making technological progress and making life easier in general (tied at 23%).
 - AI-induced job loss was the most common fear in every state, held by 64% of Americans. The second most prominent fear was cognitive dependency (56%), followed by misinformation (52%).
@@ -24,15 +24,15 @@ We’re conducting a new survey series, Anthropic Public Record, to understand h
 - When asked what would best ensure AI is of benefit to humanity, Americans ranked holding AI companies legally liable for harm (47%) and prioritizing safety over growth (44%) as the highest-leverage actions.
 - Only 15% of Americans said they trust AI companies to make decisions about how AI is developed and used.
 
-**Job-loss worry**
+<b>Job-loss worry</b>
 
 ![Job-loss worry](../../media/662cae1f8fd8.webp)
 
-**Integrated users**
+<b>Integrated users</b>
 
 ![Integrated users](../../media/a330f57b2796.webp)
 
-**Support for gov involvement**
+<b>Support for gov involvement</b>
 
 ![Support for gov involvement](../../media/9b3df5c383bf.webp)
 
@@ -54,7 +54,7 @@ We asked Americans to choose their top three hopes for AI from a list of 17. Cur
 
 ## What Americans fear
 
-We gave respondents a list of 20 possible harms from AI, asked them to flag each one they felt personally concerned by and then to rate each on a five-point scale of how worried they were. We considered any response of 2 (somewhat worried) or higher as worried. (This methodology differs from the question above, in which we asked participants to rank *only *their three hopes; the numbers aren’t comparable.)
+We gave respondents a list of 20 possible harms from AI, asked them to flag each one they felt personally concerned by and then to rate each on a five-point scale of how worried they were. We considered any response of 2 (somewhat worried) or higher as worried. (This methodology differs from the question above, in which we asked participants to rank <i>only </i>their three hopes; the numbers aren’t comparable.)
 
 Job loss was by far the most common concern, held by nearly two-thirds (64%) of Americans. This was followed by cognitive dependency—in which AI integration leaves people unable to think for themselves—at 56%, and misinformation at 52%. Job loss and cognitive dependency were also among the top fears in our [qualitative study of 81,000 people using Claude.](https://www.anthropic.com/features/81k-interviews)
 
@@ -78,7 +78,7 @@ Concerns over job displacement rise with a respondent’s education level. Ameri
 
 ### Fear of job loss is heightened among those who use AI least
 
-At the same time, people who use AI at work every day are notably *less* worried about job loss than people who don’t use AI at all: 54% versus 70%.
+At the same time, people who use AI at work every day are notably <i>less</i> worried about job loss than people who don’t use AI at all: 54% versus 70%.
 
 ![](../../media/3d27dde93070.webp)
 
@@ -90,7 +90,7 @@ We gave respondents a list of 14 workplace tasks and for each asked two question
 
 Overall assessment of AI capabilities was fairly high. At the high end, 75% of Americans said AI was as good or better than humans on research. At the low end, 44% said AI was as good or better in service and support.
 
-On most tasks, a majority of Americans did not want AI involved* *in their jobs, and even on the tasks they rated AI most capable—such as research and data analysis—nearly half of respondents said they want no AI involvement in their own work. However, acceptance of AI involvement within the workplace seems to move in lockstep with perceived capabilities: the more competent AI is perceived to be in a given domain, the more likely people are to be willing to use it.
+On most tasks, a majority of Americans did not want AI involved<i> </i>in their jobs, and even on the tasks they rated AI most capable—such as research and data analysis—nearly half of respondents said they want no AI involvement in their own work. However, acceptance of AI involvement within the workplace seems to move in lockstep with perceived capabilities: the more competent AI is perceived to be in a given domain, the more likely people are to be willing to use it.
 
 ![](../../media/c0e17178e28e.webp)
 
@@ -98,7 +98,7 @@ On most tasks, a majority of Americans did not want AI involved* *in their jobs,
 
 The second most common fear in our survey was cognitive dependency on AI. To better understand whether people might actually be experiencing dependency, we asked respondents how much disruption they would feel if AI became unavailable tomorrow, then compared the answers of those worried about dependency with those unconcerned by it.
 
-So far, cognitive dependency appears to be a mostly anticipatory fear: of the 56% of Americans who expressed some worry over dependence, only roughly 1/5 would feel significant disruption if AI became unavailable. Conversely, among the 44% who don’t worry about dependency, a higher percentage—roughly 1/3—*would *feel significant disruption.
+So far, cognitive dependency appears to be a mostly anticipatory fear: of the 56% of Americans who expressed some worry over dependence, only roughly 1/5 would feel significant disruption if AI became unavailable. Conversely, among the 44% who don’t worry about dependency, a higher percentage—roughly 1/3—<i>would </i>feel significant disruption.
 
 ![](../../media/895dfc8842f7.webp)
 
@@ -110,7 +110,7 @@ As with job loss, the dependency fear falls steadily with usage. Americans who u
 
 ## What the heaviest AI users tell us
 
-As of late 2025, about 6% of Americans used AI every day for both* *work and personal life. These *integrated users *are a preview of what more intensive adoption of AI looks like, and possibly of where mainstream opinion is headed as adoption grows.
+As of late 2025, about 6% of Americans used AI every day for both<i> </i>work and personal life. These <i>integrated users </i>are a preview of what more intensive adoption of AI looks like, and possibly of where mainstream opinion is headed as adoption grows.
 
 Integrated users skew young, male, urban, employed, and college-educated. Nearly two-thirds describe themselves as people who experiment with new technology before most others or adopt it early once they see its potential, compared to 30% in the general public.
 
@@ -158,14 +158,14 @@ The direction AI takes should not be set only by the companies building it. The 
 
 ## Appendix: Methodology
 
-**Population and mode: **Anthropic Public Record is an online survey of the US late-teen and adult internet population, age 16 and over, resident in the 50 states, the District of Columbia, or Puerto Rico. Fieldwork was conducted by YouGov from its online panel between November 1 and December 11, 2025.
+<b>Population and mode: </b>Anthropic Public Record is an online survey of the US late-teen and adult internet population, age 16 and over, resident in the 50 states, the District of Columbia, or Puerto Rico. Fieldwork was conducted by YouGov from its online panel between November 1 and December 11, 2025.
 
-**Sample design: **The study was designed as 52 parallel state and territory samples with a target of approximately 1,000 completes per state (approximately 500 in Montana, North Dakota, South Dakota, Wyoming, Vermont, and Puerto Rico). Quotas were set within each state on age, gender, education, and race/ethnicity. The achieved sample is 51,993 completes, with state sample sizes ranging from 232 (Alaska) to 1,902 (New York).
+<b>Sample design: </b>The study was designed as 52 parallel state and territory samples with a target of approximately 1,000 completes per state (approximately 500 in Montana, North Dakota, South Dakota, Wyoming, Vermont, and Puerto Rico). Quotas were set within each state on age, gender, education, and race/ethnicity. The achieved sample is 51,993 completes, with state sample sizes ranging from 232 (Alaska) to 1,902 (New York).
 
-**Weighting: **Data are weighted to be representative of the US resident population age 16 and over on state, age, gender, education, and race/ethnicity. Weights are normalized to the achieved sample size (mean 1.00, sum 51,993).
+<b>Weighting: </b>Data are weighted to be representative of the US resident population age 16 and over on state, age, gender, education, and race/ethnicity. Weights are normalized to the achieved sample size (mean 1.00, sum 51,993).
 
-**Margin of error: **The national margin of sampling error is ±0.6 percentage points at the 95% confidence level for a proportion of 50%. State-level margins of error range from ±2.6 points (California, New York, Texas) to ±9.1 points (Wyoming). Margins of error for subgroups are larger.
+<b>Margin of error: </b>The national margin of sampling error is ±0.6 percentage points at the 95% confidence level for a proportion of 50%. State-level margins of error range from ±2.6 points (California, New York, Texas) to ±9.1 points (Wyoming). Margins of error for subgroups are larger.
 
-**Reporting conventions: **All percentages in this report are weighted. Unless noted otherwise, percentages use the full segment as the denominator (respondents who answered "don't know" or skipped remain in the base). "Worried" on the fears battery is the top four boxes of a five-point worry scale. "As good or better" on the capability battery is the top three boxes of a five-point performance scale. "Integrated users" are respondents who report using AI one or more times daily for work and one or more times daily for personal purposes (unweighted n=2,717). Party affiliation groups include leaners.
+<b>Reporting conventions: </b>All percentages in this report are weighted. Unless noted otherwise, percentages use the full segment as the denominator (respondents who answered "don't know" or skipped remain in the base). "Worried" on the fears battery is the top four boxes of a five-point worry scale. "As good or better" on the capability battery is the top three boxes of a five-point performance scale. "Integrated users" are respondents who report using AI one or more times daily for work and one or more times daily for personal purposes (unweighted n=2,717). Party affiliation groups include leaners.
 
-**Limitations: **Anthropic Public Record captures what Americans believed about AI in late 2025. We are treating it as a baseline.
+<b>Limitations: </b>Anthropic Public Record captures what Americans believed about AI in late 2025. We are treating it as a baseline.

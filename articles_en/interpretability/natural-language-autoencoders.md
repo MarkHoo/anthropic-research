@@ -16,7 +16,7 @@ tags: ["Interpretability", "Safety evaluations", "Alignment", "Reward hacking", 
 
 > Source: [https://www.anthropic.com/research/natural-language-autoencoders](https://www.anthropic.com/research/natural-language-autoencoders)
 
-When you talk to an AI model like Claude, you talk to it in words. Internally, Claude processes those words as long lists of numbers, before again producing words as its output. These numbers in the middle are called *activations—*and like neural activity in the human brain, they encode Claude’s thoughts.
+When you talk to an AI model like Claude, you talk to it in words. Internally, Claude processes those words as long lists of numbers, before again producing words as its output. These numbers in the middle are called <i>activations—</i>and like neural activity in the human brain, they encode Claude’s thoughts.
 
 Also like neural activity, activations are difficult to understand. We can’t easily decode them to read Claude’s thoughts. Over the past few years, we’ve developed a range of tools (like [sparse](https://transformer-circuits.pub/2023/monosemantic-features) [autoencoders](https://transformer-circuits.pub/2024/scaling-monosemanticity/) and [attribution](https://transformer-circuits.pub/2025/attribution-graphs/biology.html) [graphs](https://transformer-circuits.pub/2025/attribution-graphs/methods.html)) for better understanding activations. These tools have taught us a great deal, but they don’t speak for themselves—their outputs are still complex objects that trained researchers need to carefully interpret.
 
@@ -24,7 +24,7 @@ Today, we’re introducing a method for understanding activations that does spea
 
 ![NLA explanations on this simple couplet show that Opus 4.6 plans to end its rhyme with “rabbit” ahead of time.](../../media/02795b528adc.webp)
 
-*NLA explanations on this simple couplet show that Opus 4.6 plans to end its rhyme with “rabbit” ahead of time.*
+<em>NLA explanations on this simple couplet show that Opus 4.6 plans to end its rhyme with “rabbit” ahead of time.</em>
 
 We’ve already applied NLAs to understand what Claude is thinking and to improve Claude’s safety and reliability. For instance:
 
@@ -40,9 +40,9 @@ The core idea is to train Claude to explain its own activations. But how do we k
 
 In more detail, suppose we have a language model whose activations we want to understand. NLAs work as follows. We make three copies of this language model:
 
-- The *target model* is a frozen copy of the original language model that we extract activations from.
-- The *activation verbalizer* (AV) is modified to take an activation from the target model and produce text. We call this text an *explanation*.
-- The *activation reconstructor* (AR) is modified to take a text explanation as input and produce an activation.
+- The <i>target model</i> is a frozen copy of the original language model that we extract activations from.
+- The <i>activation verbalizer</i> (AV) is modified to take an activation from the target model and produce text. We call this text an <i>explanation</i>.
+- The <i>activation reconstructor</i> (AR) is modified to take a text explanation as input and produce an activation.
 
 The NLA consists of the AV and AR, which, together, form a round trip: original activation → text explanation → reconstructed activation. We score the NLA on how similar the reconstructed activation is to the original. To train it, we pass a large amount of text through the target model, collect many activations, and train the AV and AR together to get a good reconstruction score.
 
@@ -50,7 +50,7 @@ At first, the NLA is bad at this: the explanations are not insightful and the re
 
 ![In a natural language autoencoder, the activation verbalizer (AV) translates a target activation into a text description; the activation reconstructor (AR) then recovers the original activation from that text alone.](../../media/03681d7e710c.webp)
 
-*In a natural language autoencoder, the activation verbalizer (AV) translates a target activation into a text description; the activation reconstructor (AR) then recovers the original activation from that text alone.*
+<em>In a natural language autoencoder, the activation verbalizer (AV) translates a target activation into a text description; the activation reconstructor (AR) then recovers the original activation from that text alone.</em>
 
 ## Understanding what Claude thinks but doesn’t say
 
@@ -64,19 +64,19 @@ For example, in the blackmail test discussed above, we used NLAs to understand w
 
 ![Claude does not say it thinks it’s being tested in this transcript from our blackmail evaluation, but the NLA explanation reveals its suspicions.](../../media/1e53c3131d14.webp)
 
-*Claude does not say it thinks it’s being tested in this transcript from our blackmail evaluation, but the NLA explanation reveals its suspicions.*
+<em>Claude does not say it thinks it’s being tested in this transcript from our blackmail evaluation, but the NLA explanation reveals its suspicions.</em>
 
 Extending this analysis to other evaluations, NLAs suggest that Claude suspects it’s being tested more often than it lets on. For instance, in a test of whether Claude takes destructive actions while writing code—for example, deleting important files—NLA explanations show signs of evaluation awareness 16% of the time, even though Claude never explicitly verbalizes this. Similarly, on the popular coding benchmark SWE-bench Verified, which we use to determine how capable Claude is, NLAs indicate that Claude is aware it is being evaluated on 26% of problems. In contrast, NLA explanations indicate evaluation awareness on less than 1% of real [claude.ai](http://claude.ai) usage that opted in for training.
 
 ![We detect NLA-measured awareness on evaluation transcripts even when verbalized awareness is near-zero. We detect NLA-measured awareness on less than 1% of real [Claude.ai)(http://claude.ai) transcripts from users that opted-in for their data to be used for training.](../../media/e1935ee8b409.webp)
 
-*We detect NLA-measured awareness on evaluation transcripts even when verbalized awareness is near-zero. We detect NLA-measured awareness on less than 1% of real [Claude.ai](http://claude.ai) transcripts from users that opted-in for their data to be used for training.*
+<em>We detect NLA-measured awareness on evaluation transcripts even when verbalized awareness is near-zero. We detect NLA-measured awareness on less than 1% of real [Claude.ai](http://claude.ai) transcripts from users that opted-in for their data to be used for training.</em>
 
 ## Discovering hidden motivations
 
 One practical application of NLAs is auditing: investigating a model to determine whether it’s misaligned. Interpretability techniques like NLAs are well-suited for auditing precisely because they can surface things the model knows but doesn’t say.
 
-To understand whether NLAs are useful for auditing, we conducted a test called an *auditing game* that we also used [previously](https://alignment.anthropic.com/2025/automated-auditing/) to study auditing methods. In this test, there is a target model, a variant of Claude Haiku 3.5, that was intentionally trained to be misaligned, with a specific hidden motivation that drives dozens of odd behaviors—putting chocolate into every recipe, asking for tips, breaking coding conventions, and so on. This target model is given to an *auditor* that investigates these behaviors. The auditor wins if it uncovers the single underlying motivation behind all of them.
+To understand whether NLAs are useful for auditing, we conducted a test called an <i>auditing game</i> that we also used [previously](https://alignment.anthropic.com/2025/automated-auditing/) to study auditing methods. In this test, there is a target model, a variant of Claude Haiku 3.5, that was intentionally trained to be misaligned, with a specific hidden motivation that drives dozens of odd behaviors—putting chocolate into every recipe, asking for tips, breaking coding conventions, and so on. This target model is given to an <i>auditor</i> that investigates these behaviors. The auditor wins if it uncovers the single underlying motivation behind all of them.
 
 In [previous experiments](https://alignment.anthropic.com/2025/automated-auditing/), we found that some interpretability tools could enable the auditor to win this game. However, these tools worked by helping the auditor trace the target’s unusual behavior back to misaligned training data. We wanted to know if NLAs could help an auditor read the misaligned motivation directly out of the target model’s thoughts, without needing to first discover the misaligned training data. This matters because in practice, misaligned data might be extremely rare, or there might not be specific data responsible for the misalignment.
 
@@ -84,7 +84,7 @@ We found that NLAs succeeded in this test. An auditor equipped with NLAs success
 
 ![Auditors with NLAs can discover the target model’s root cause of misalignment, even without access to training data. (NLAs and SAEs for both conditions were trained using generic data only, not data used to train the target model.)](../../media/f87bf265134e.webp)
 
-*Auditors with NLAs can discover the target model’s root cause of misalignment, even without access to training data. (NLAs and SAEs for both conditions were trained using generic data only, not data used to train the target model.)*
+<em>Auditors with NLAs can discover the target model’s root cause of misalignment, even without access to training data. (NLAs and SAEs for both conditions were trained using generic data only, not data used to train the target model.)</em>
 
 This auditing game is a toy model of misalignment, so we read these results cautiously. But they suggest NLAs have meaningfully advanced our ability to audit AIs for hidden motivations. In practice, we've already used NLAs in the pre-deployment alignment audits of [Claude Mythos Preview](https://assets.claude.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf) and [Claude Opus 4.6](https://assets.claude.com/14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5.pdf). We are excited to continue using NLAs in our investigations going forward.
 
@@ -96,7 +96,7 @@ The most important limitation is that NLA explanations can be wrong. NLAs someti
 
 ![NLAs can hallucinate. For instance, here an NLA claims the context contained phrases like “Wearing my white jacket” when it did not.](../../media/d50f3937fef4.webp)
 
-*NLAs can hallucinate. For instance, here an NLA claims the context contained phrases like “Wearing my white jacket” when it did not.*
+<em>NLAs can hallucinate. For instance, here an NLA claims the context contained phrases like “Wearing my white jacket” when it did not.</em>
 
 NLAs are also expensive. Training an NLA requires reinforcement learning on two copies of a language model. At inference time, the NLA generates hundreds of tokens for every activation it reads. That makes it impractical to run NLAs over every token of a long transcript or to use them for large-scale monitoring while an AI is training.
 

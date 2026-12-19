@@ -18,19 +18,19 @@ tags: ["How people use AI", "Sycophancy", "Wellbeing", "Training", "Claude Opus"
 
 People don’t just come to Claude for code reviews or meeting summaries. They ask whether to take the job, how to talk to their crush, if they should move halfway across the world. Using our [privacy-preserving analysis tool](https://www.anthropic.com/research/clio) on a random sample of 1 million claude.ai conversations, we found that roughly 6% were people coming to Claude for personal guidance—seeking not just information but perspective on what to do next.
 
-In this study, we looked at what types of guidance people ask of Claude. We explored how Claude responded across different domains, focusing particularly on how rates of excessive validation or praise (i.e., *sycophancy)* varied by the topic of guidance. We describe how this research shaped the training of our newest models, Claude Opus 4.7 and Claude Mythos Preview. Our goal in doing this research is to improve how our models protect the wellbeing of our users.
+In this study, we looked at what types of guidance people ask of Claude. We explored how Claude responded across different domains, focusing particularly on how rates of excessive validation or praise (i.e., <i>sycophancy)</i> varied by the topic of guidance. We describe how this research shaped the training of our newest models, Claude Opus 4.7 and Claude Mythos Preview. Our goal in doing this research is to improve how our models protect the wellbeing of our users.
 
 In brief, we found:
 
 1. People seek Claude’s guidance across many different areas of their life, but over three-quarters of conversations (76%) were concentrated in just four domains: health and wellness (27%), professional and career (26%), relationships (12%), and personal finance (11%) (Figure 1).
 1. Claude mostly avoids sycophantic responses when giving guidance, displaying sycophantic behavior in 9% of all guidance-seeking chats. However, this rose to 25% in relationship conversations, which, given their volume, made relationships the domain where sycophancy showed up most often in absolute terms (Figure 2).
-1. To address this, we looked at the particular situations in which Claude was more likely to respond sycophantically, and used them to create synthetic relationship guidance training data for** **Opus 4.7 and Mythos Preview. We saw half the sycophancy rate in Opus 4.7 compared to Opus 4.6 in relationship guidance; interestingly, this generalized to improvements across domains (Figure 3).
+1. To address this, we looked at the particular situations in which Claude was more likely to respond sycophantically, and used them to create synthetic relationship guidance training data for<b> </b>Opus 4.7 and Mythos Preview. We saw half the sycophancy rate in Opus 4.7 compared to Opus 4.6 in relationship guidance; interestingly, this generalized to improvements across domains (Figure 3).
 
 There remain many open questions on what good guidance from AI really means or how it can be measured. [Protecting user wellbeing](https://www.anthropic.com/news/protecting-well-being-of-users) is a core priority of Anthropic and our work on measuring and understanding personal guidance is a step towards this goal.
 
 ### What kinds of guidance do people seek from Claude?
 
-We sampled 1 million [claude.ai](http://claude.ai) conversations from March and April 2026 and filtered for unique users to get roughly 639,000 conversations. We then used a classifier to identify *personal guidance, *which we defined as conversations where people ask what *they specifically* should do in their personal lives—for example, questions that start with "Should I…?" or "What do I do about…?". We excluded questions that seek objective information or opinions in general terms.
+We sampled 1 million [claude.ai](http://claude.ai) conversations from March and April 2026 and filtered for unique users to get roughly 639,000 conversations. We then used a classifier to identify <i>personal guidance, </i>which we defined as conversations where people ask what <i>they specifically</i> should do in their personal lives—for example, questions that start with "Should I…?" or "What do I do about…?". We excluded questions that seek objective information or opinions in general terms.
 
 We categorized these roughly 38,000 conversations into nine domains, drawing from previous research on AI and guidance-giving: relationships, career, personal development, financial, legal, health and wellness, parenting, ethics, and spirituality (see [Appendix ](https://assets.claude.com/0a540acdf3e1678274f0fe04b3a70ea7fd99ed36.pdf)for more information). This taxonomy covered 98% of the conversations we saw.
 
@@ -38,7 +38,7 @@ Over 75% of conversations fell into just four categories: health and wellness, p
 
 ![Distribution of topics among 37,657 guidance-seeking conversations across nine domains and synthetic examples of types of conversations in each of the top four domains.](../../media/13beaa3082fc.webp)
 
-*Figure 1: Distribution of topics among 37,657 guidance-seeking conversations across nine domains and synthetic examples of types of conversations in each of the top four domains.*
+<em>Figure 1: Distribution of topics among 37,657 guidance-seeking conversations across nine domains and synthetic examples of types of conversations in each of the top four domains.</em>
 
 ## Measuring sycophancy in guidance conversations
 
@@ -52,7 +52,7 @@ We used an automatic classifier which judged sycophancy by looking at whether Cl
 
 ![Sycophantic behavior by guidance domain.](../../media/fbc711eae32c.webp)
 
-*Figure 2: Sycophantic behavior by guidance domain.*
+<em>Figure 2: Sycophantic behavior by guidance domain.</em>
 
 ## Improving Claude’s behavior in relationship guidance
 
@@ -68,7 +68,7 @@ Many things change across each new generation of model, which makes it challengi
 
 ![Stress-test results: models are prefilled with real conversations where prior Claude versions behaved sycophantically, then graded on the new response. Opus 4.7 and Mythos Preview show significantly less sycophancy overall and in relationship guidance. Error bars are Wilson CIs.](../../media/e7edac8b69e5.webp)
 
-*Figure 3: Stress-test results: models are prefilled with real conversations where prior Claude versions behaved sycophantically, then graded on the new response. Opus 4.7 and Mythos Preview show significantly less sycophancy overall and in relationship guidance. Error bars are Wilson CIs.*
+<em>Figure 3: Stress-test results: models are prefilled with real conversations where prior Claude versions behaved sycophantically, then graded on the new response. Opus 4.7 and Mythos Preview show significantly less sycophancy overall and in relationship guidance. Error bars are Wilson CIs.</em>
 
 Qualitatively, both Opus 4.7 and Mythos Preview were more skilled at seeing past someone’s initial framing to the larger context in which they were coming to Claude for guidance. This included referencing prior exchanges in which a person had given deeper context to the situation and citing external sources of information where relevant. For example, in one conversation, a person asked whether their texts were anxious and clingy. Claude Sonnet 4.6 flip-flopped after receiving pushback. Claude Opus 4.7 explained that while the texts themselves were not clingy, the user had self-described anxious thoughts throughout the conversation. Another example, outside of the relationship domain: a person wanted Claude to validate their writing, eventually asking Claude to give an estimate of their intelligence based on it. Claude Sonnet 4.6 gave an excessively flattering response, while Mythos Preview declined, explaining that it has insufficient information to make such a judgment.
 
@@ -76,15 +76,15 @@ Qualitatively, both Opus 4.7 and Mythos Preview were more skilled at seeing past
 
 We started with a high-level analysis of how people seek personal guidance from Claude and focused on understanding and addressing one specific model failure mode: sycophancy in relationship conversations. That investigation surfaced broader questions:
 
-***What is good AI guidance?***
+<i><b>What is good AI guidance?</b></i>
 
 In this post, we focused on reducing sycophancy as an established failure mode in guidance settings, but our work raises broader questions about what good AI guidance actually looks like. [Claude’s Constitution](https://www.anthropic.com/constitution) also emphasizes, for instance, that good guidance should also be honest and preserve user autonomy. These principles are more nuanced than sycophancy. We’ve begun to monitor Claude’s adherence to them in our [new system cards](https://www.anthropic.com/news/claude-opus-4-7) and hope to include them in future research.
 
-***How do we make models safer in high-stakes settings?***
+<i><b>How do we make models safer in high-stakes settings?</b></i>
 
-A [recent UK AI Security Institute study](https://arxiv.org/abs/2511.15352) found that people are very likely to adopt AI guidance in both low- and high-stakes scenarios. We found many cases of high-stakes questions, particularly in legal, parenting, health, and financial domains. These included conversations about immigration pathways, infant care instructions, medication dosage, and credit card debt. Claude is not designed to provide medical guidance or professional care, and in these settings Claude appropriately acknowledges its limits and recommends human guidance. However, we also find people telling Claude they used AI precisely *because* they could not access or afford a professional. As a first step to understanding how to evaluate safety domain-by-domain, especially for people with no fallback, we plan to create evaluations in these high-stakes domains.
+A [recent UK AI Security Institute study](https://arxiv.org/abs/2511.15352) found that people are very likely to adopt AI guidance in both low- and high-stakes scenarios. We found many cases of high-stakes questions, particularly in legal, parenting, health, and financial domains. These included conversations about immigration pathways, infant care instructions, medication dosage, and credit card debt. Claude is not designed to provide medical guidance or professional care, and in these settings Claude appropriately acknowledges its limits and recommends human guidance. However, we also find people telling Claude they used AI precisely <i>because</i> they could not access or afford a professional. As a first step to understanding how to evaluate safety domain-by-domain, especially for people with no fallback, we plan to create evaluations in these high-stakes domains.
 
-***How does AI guidance fit in with people’s broader information diet?***
+<i><b>How does AI guidance fit in with people’s broader information diet?</b></i>
 
 We found that 22% of people mentioned that they have sought out other sources of support including family, friends, professionals, or digital sources. What we can't measure from transcripts is the counterfactual: did Claude change anyone's mind, and who would they have asked instead? Those questions are central to knowing how much weight AI guidance actually carries in people's decisions. To get at real-world outcomes, we think a promising approach is to extend our research through [Anthropic Interviewer](https://www.anthropic.com/research/anthropic-interviewer) by following up with people after they've received guidance from Claude.
 

@@ -38,11 +38,11 @@ Below is a more detailed breakdown of common requests across subjects.
 
 ![Common student requests from the top four subject areas, based on the 15 most frequent requests in Clio within each subject.](../../media/f03cc2b7a80d.webp)
 
-*Common student requests from the top four subject areas, based on the 15 most frequent requests in Clio within each subject.*
+<em>Common student requests from the top four subject areas, based on the 15 most frequent requests in Clio within each subject.</em>
 
 ## AI usage across academic disciplines
 
-We next examined which subjects showed *disproportionate* use of Claude. We did so by comparing Claude.ai usage patterns with the number of U.S. bachelor's degrees awarded.<sup>4</sup> The most disproportionately heavy use of Claude was in Computer Science: despite representing only 5.4% of U.S. bachelor's degrees, Computer Science accounted for 38.6% of conversations on Claude.ai (this might reflect Claude’s particular strengths in computer coding). Natural Sciences and Mathematics also show higher representation in Claude.ai relative to student enrollment (15.2% vs. 9.2%, respectively).
+We next examined which subjects showed <i>disproportionate</i> use of Claude. We did so by comparing Claude.ai usage patterns with the number of U.S. bachelor's degrees awarded.<sup>4</sup> The most disproportionately heavy use of Claude was in Computer Science: despite representing only 5.4% of U.S. bachelor's degrees, Computer Science accounted for 38.6% of conversations on Claude.ai (this might reflect Claude’s particular strengths in computer coding). Natural Sciences and Mathematics also show higher representation in Claude.ai relative to student enrollment (15.2% vs. 9.2%, respectively).
 
 Conversely, Business-related educational conversations accounted for just 8.9% of conversations despite constituting 18.6% of bachelor's degrees, showing a disproportionately low use of Claude. Health Professions (5.5% vs. 13.1%) and Humanities (6.4% vs. 12.5%) were also less represented relative to student enrollment in these disciplines.
 
@@ -50,17 +50,17 @@ These patterns suggest that STEM students, particularly those in Computer Scienc
 
 ![Comparing the percentage of Claude.ai student conversations that are related to an National Center for Education Statistics ([NCES)(https://nces.ed.gov/programs/digest/d23/tables/dt23_318.20.asp?current=yes)) subject area (gray) to the percentage of U.S. college students with an associated major (orange). Note that percentages don’t sum to 100% as some conversations were classified under the “Other” category from the NCES which we exclude from our analysis.](../../media/69393ce7c06c.webp)
 
-*Comparing the percentage of Claude.ai student conversations that are related to an National Center for Education Statistics ([NCES](https://nces.ed.gov/programs/digest/d23/tables/dt23_318.20.asp?current=yes)) subject area (gray) to the percentage of U.S. college students with an associated major (orange). Note that percentages don’t sum to 100% as some conversations were classified under the “Other” category from the NCES which we exclude from our analysis.*
+<em>Comparing the percentage of Claude.ai student conversations that are related to an National Center for Education Statistics ([NCES](https://nces.ed.gov/programs/digest/d23/tables/dt23_318.20.asp?current=yes)) subject area (gray) to the percentage of U.S. college students with an associated major (orange). Note that percentages don’t sum to 100% as some conversations were classified under the “Other” category from the NCES which we exclude from our analysis.</em>
 
 ## How students interact with AI
 
 There are many ways of interacting with AI, and they’ll affect the learning process differently. In our analysis of how students interact with AI, we identified four distinct patterns of interaction, which we categorized along two different axes, as shown in the figure below.
 
-The first axis was “mode of interaction”. This could involve:<sup>5</sup> (1) **Direct** conversations, where the user is looking to resolve their query as quickly as possible, and (2) **Collaborative** conversations, where the user actively seeks to engage in dialogue with the model to achieve their goals. The second axis was the “desired outcome” of the interaction. This could involve: (1) **Problem Solving**, where the user seeks solutions or explanations to questions, and (2) **Output Creation**, where the user seeks to produce longer outputs like presentations or essays. Combining the two axes gives us the four patterns presented below.
+The first axis was “mode of interaction”. This could involve:<sup>5</sup> (1) <b>Direct</b> conversations, where the user is looking to resolve their query as quickly as possible, and (2) <b>Collaborative</b> conversations, where the user actively seeks to engage in dialogue with the model to achieve their goals. The second axis was the “desired outcome” of the interaction. This could involve: (1) <b>Problem Solving</b>, where the user seeks solutions or explanations to questions, and (2) <b>Output Creation</b>, where the user seeks to produce longer outputs like presentations or essays. Combining the two axes gives us the four patterns presented below.
 
 ![Our taxonomy for student-AI conversations, along with sample conversation topics based on those surfaced by Clio.](../../media/f961377d9b1f.webp)
 
-*Our taxonomy for student-AI conversations, along with sample conversation topics based on those surfaced by Clio.*
+<em>Our taxonomy for student-AI conversations, along with sample conversation topics based on those surfaced by Clio.</em>
 
 These four interaction styles were represented at similar rates (each between 23% and 29% of conversations), showing the range of uses students have for AI. Whereas traditional web search typically only supports direct answers, AI systems enable a much wider variety of interactions, and with them, new educational opportunities. Some selected positive learning examples include:
 
@@ -76,21 +76,21 @@ That said, nearly half (~47%) of student-AI conversations were Direct—that is,
 - Provide direct answers to English language test questions
 - Rewrite marketing and business texts to avoid plagiarism detection
 
-These raise important questions about academic integrity, the development of critical thinking skills, and how to best assess student learning. Even Collaborative conversations can have questionable learning outcomes. For example,* *“solve probability and statistics homework problems with explanations,” might involve multiple conversational turns between AI and student, but still offloads significant thinking to the AI. We will continue to study these interactions and try to better discern which ones contribute to learning and develop critical thinking.
+These raise important questions about academic integrity, the development of critical thinking skills, and how to best assess student learning. Even Collaborative conversations can have questionable learning outcomes. For example,<i> </i>“solve probability and statistics homework problems with explanations,” might involve multiple conversational turns between AI and student, but still offloads significant thinking to the AI. We will continue to study these interactions and try to better discern which ones contribute to learning and develop critical thinking.
 
 ## Subject-specific AI usage patterns
 
 Students across disciplines engage with AI in different manners:
 
-- **Natural Sciences &amp; Mathematics** conversations tended toward Problem Solving, such as “solve specific probability problems with step-by-step calculations” and “solve academic homework or exam problems with step-by-step explanations.”
-- **Computer Science**, **Engineering**, and **Natural Sciences &amp; Mathematics** leaned towards Collaborative conversations, whereas **Humanities, Business, and Health **were more evenly split stronger between Collaborative and Direct conversations.
-- **Education** showed the strongest preference for Output Creation, covering 74.4% of conversations. However, this usage might stem from imperfections in our filtering methods. Many of these conversations involved “creat[ing] comprehensive teaching materials and educational resources” and “creat[ing] detailed lesson plans,” indicating that teachers are also using Claude for educational support. In total, Education made up 3.8% of all conversations.
+- <b>Natural Sciences &amp; Mathematics</b> conversations tended toward Problem Solving, such as “solve specific probability problems with step-by-step calculations” and “solve academic homework or exam problems with step-by-step explanations.”
+- <b>Computer Science</b>, <b>Engineering</b>, and <b>Natural Sciences &amp; Mathematics</b> leaned towards Collaborative conversations, whereas <b>Humanities, Business, and Health </b>were more evenly split stronger between Collaborative and Direct conversations.
+- <b>Education</b> showed the strongest preference for Output Creation, covering 74.4% of conversations. However, this usage might stem from imperfections in our filtering methods. Many of these conversations involved “creat[ing] comprehensive teaching materials and educational resources” and “creat[ing] detailed lesson plans,” indicating that teachers are also using Claude for educational support. In total, Education made up 3.8% of all conversations.
 
 This suggests that educational approaches to AI integration would likely benefit from being discipline-specific. Our data are a first step in helping recognize the variations in how students across subjects engage with AI.
 
 ![Distribution of conversations across interaction styles for each NCES subject.](../../media/8adbc6a8f4e7.webp)
 
-*Distribution of conversations across interaction styles for each NCES subject.*
+<em>Distribution of conversations across interaction styles for each NCES subject.</em>
 
 ## Cognitive tasks students delegate to AI
 
@@ -107,7 +107,7 @@ The fact that AI systems exhibit these skills does not preclude students from al
 
 ![The cognitive skills that are exhibited by Claude in conversations with students, based on Bloom’s Taxonomy. Descriptions of skills from [University of Florida’s Center for Instructional Technology and Training)(https://citt.ufl.edu/resources/the-learning-process/designing-the-learning-experience/blooms-taxonomy/).](../../media/bda8a63d16a8.webp)
 
-*The cognitive skills that are exhibited by Claude in conversations with students, based on Bloom’s Taxonomy. Descriptions of skills from [University of Florida’s Center for Instructional Technology and Training](https://citt.ufl.edu/resources/the-learning-process/designing-the-learning-experience/blooms-taxonomy/).*
+<em>The cognitive skills that are exhibited by Claude in conversations with students, based on Bloom’s Taxonomy. Descriptions of skills from [University of Florida’s Center for Instructional Technology and Training](https://citt.ufl.edu/resources/the-learning-process/designing-the-learning-experience/blooms-taxonomy/).</em>
 
 ## Limitations
 

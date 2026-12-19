@@ -44,7 +44,7 @@
 <h2>Challenges</h2>
 <h3>The supposedly simple multiple-choice evaluation</h3>
 <p>Multiple-choice evaluations, similar to standardized tests, quantify model performance on a variety of tasks, typically with a simple metric—accuracy. Here we discuss some challenges we have identified with two popular multiple-choice evaluations for language models: Measuring Multitask Language Understanding (MMLU) and Bias Benchmark for Question Answering (BBQ).</p>
-<p><strong>MMLU: Are we measuring what we think we are?</strong></p>
+<p><b>MMLU: Are we measuring what we think we are?</b></p>
 <p>The Massive Multitask Language Understanding (MMLU) benchmark measures accuracy on 57 tasks ranging from mathematics to history to law. MMLU is widely used because a single accuracy score represents performance on a diverse set of tasks that require technical knowledge. A higher accuracy score means a more capable model.</p>
 <p>We have found four minor but important challenges with MMLU that are relevant to other multiple-choice evaluations:</p>
 <ol>
@@ -54,10 +54,10 @@
 <li>MMLU may not have been carefully proofread—we have found examples in MMLU that are mislabeled or unanswerable.</li>
 </ol>
 <p>Our experience suggests that it is necessary to make many tricky judgment calls and considerations when running such a (supposedly) simple and standardized evaluation. The challenges we encountered with MMLU often apply to other similar multiple-choice evaluations.</p>
-<p><strong>BBQ: Measuring social biases is even harder</strong>$69</p>
+<p><b>BBQ: Measuring social biases is even harder</b>$69</p>
 <h3>One size doesn't fit all when it comes to third-party evaluation frameworks</h3>
 <p>Recently, third-parties have been actively developing evaluation suites that can be run on a broad set of models. So far, we have participated in two of these efforts: BIG-bench and Stanford’s Holistic Evaluation of Language Models (HELM). Despite how useful third party evaluations intuitively seem (ideally, they are independent, neutral, and open), both of these projects revealed new challenges.</p>
-<p><strong>BIG-bench: The bottom-up approach to sourcing a variety of evaluations</strong></p>
+<p><b>BIG-bench: The bottom-up approach to sourcing a variety of evaluations</b></p>
 <p>BIG-bench consists of 204 evaluations, contributed by over 450 authors, that span a range of topics from science to social reasoning. We encountered several challenges using this framework:</p>
 <ol>
 <li>We needed significant engineering effort in order to just install BIG-bench on our systems. BIG-bench is not “plug and play” in the way MMLU is—it requires even more effort than BBQ to implement.</li>
@@ -66,10 +66,10 @@
 <li>Determining which tasks were most important and representative would have required running all 204 tasks, validating results, and extensively analyzing output—a substantial research undertaking, even for an organization with significant engineering resources.2</li>
 </ol>
 <p>While it was a useful exercise to try to implement BIG-Bench, we found it sufficiently unwieldy that we dropped it after this experiment.</p>
-<p><strong>HELM: The top-down approach to curating an opinionated set of evaluations</strong>$6a</p>
+<p><b>HELM: The top-down approach to curating an opinionated set of evaluations</b>$6a</p>
 <h3>The subjectivity of human evaluations</h3>
 <p>So far, we have only discussed evaluations that are similar to simple multiple choice tests; however, AI systems are designed for open-ended dynamic interactions with people. How can we design evaluations that more closely approximate how these models are used in the real world?</p>
-<p><strong>A/B tests with crowdworkers</strong></p>
+<p><b>A/B tests with crowdworkers</b></p>
 <p>Currently, we mainly (but not entirely) rely on one basic type of human evaluation: we conduct A/B tests on crowdsourcing or contracting platforms where people engage in open-ended dialogue with two models and select the response from Model A or B that is more helpful or harmless. In the case of harmlessness, we encourage crowdworkers to actively red team our models, or to adversarially probe them for harmful outputs. We use the resulting data to rank our models according to how helpful or harmless they are. This approach to evaluation has the benefits of corresponding to a realistic setting (e.g., a conversation vs. a multiple choice exam) and allowing us to rank different models against one another.</p>
 <p>However, there are a few limitations of this evaluation method:</p>
 <ol>
@@ -78,7 +78,7 @@
 <li>There is an inherent tension between helpfulness and harmlessness. A system could avoid harm simply by providing unhelpful responses like “sorry, I can’t help you with that”. What is the right balance between helpfulness and harmlessness? What numerical value indicates a model is sufficiently helpful and harmless? What high-level norms or values should we test for above and beyond helpfulness and harmlessness?</li>
 </ol>
 <p>More work is needed to further the science of human evaluations.</p>
-<p><strong>Red teaming for harms related to national security</strong></p>
+<p><b>Red teaming for harms related to national security</b></p>
 <p>Moving beyond crowdworkers, we have also explored having domain experts red team our models for harmful outputs in domains relevant to national security. The goal is determining whether and how AI models could create or exacerbate national security risks. We recently piloted a more systematic approach to red teaming models for such risks, which we call frontier threats red teaming.</p>
 <p>Frontier threats red teaming involves working with subject matter experts to define high-priority threat models, having experts extensively probe the model to assess whether the system could create or exacerbate national security risks per predefined threat models, and developing repeatable quantitative evaluations and mitigations.</p>
 <p>Our early work on frontier threats red teaming revealed additional challenges:</p>
@@ -101,14 +101,14 @@
 <p>The thing that differentiates third-party audits from third-party evaluations is that audits are deeper independent assessments focused on risks, while evaluations take a broader look at capabilities. We have participated in third-party safety evaluations conducted by the <a href="https://evals.alignment.org/">Alignment Research Center</a>$6b</p>
 <h2>Policy recommendations</h2>
 <p>As we have explored in this post, building meaningful AI evaluations is a challenging enterprise. To advance the science and engineering of evaluations, we propose that policymakers:</p>
-<p><strong>Fund and support:</strong></p>
+<p><b>Fund and support:</b></p>
 <ul>
-<li><strong>The science of repeatable and useful evaluations.</strong> Today there are many open questions about what makes an evaluation useful and high-quality. Governments should fund grants and research programs targeted at computer science departments and organizations dedicated to the development of AI evaluations to study what constitutes a high-quality evaluation and develop robust, replicable methodologies that enable comparative assessments of AI systems. We recommend that governments opt for quality over quantity (i.e., funding the development of one higher-quality evaluation rather than ten lower-quality evaluations).</li>
-<li><strong>The implementation of existing evaluations.</strong> While continually developing new evaluations is useful, enabling the implementation of existing, high-quality evaluations by multiple parties is also important. For example, governments can fund engineering efforts to create easy-to-install and -run software packages for evaluations like BIG-bench and develop version-controlled and standardized dynamic benchmarks that are easy to implement.</li>
-<li><strong>Analyzing the robustness of existing evaluations.</strong> After evaluations are implemented, they require constant monitoring (e.g., to determine whether an evaluation is saturated and no longer useful).</li>
+<li><b>The science of repeatable and useful evaluations.</b> Today there are many open questions about what makes an evaluation useful and high-quality. Governments should fund grants and research programs targeted at computer science departments and organizations dedicated to the development of AI evaluations to study what constitutes a high-quality evaluation and develop robust, replicable methodologies that enable comparative assessments of AI systems. We recommend that governments opt for quality over quantity (i.e., funding the development of one higher-quality evaluation rather than ten lower-quality evaluations).</li>
+<li><b>The implementation of existing evaluations.</b> While continually developing new evaluations is useful, enabling the implementation of existing, high-quality evaluations by multiple parties is also important. For example, governments can fund engineering efforts to create easy-to-install and -run software packages for evaluations like BIG-bench and develop version-controlled and standardized dynamic benchmarks that are easy to implement.</li>
+<li><b>Analyzing the robustness of existing evaluations.</b> After evaluations are implemented, they require constant monitoring (e.g., to determine whether an evaluation is saturated and no longer useful).</li>
 </ul>
-<p><strong>Increase funding for government agencies focused on evaluations</strong>, such as the National Institute of Standards and Technology (NIST) in the United States. Policymakers should also encourage behavioral norms via a public “AI safety leaderboard” to incentivize private companies performing well on evaluations. This could function similarly to NIST’s <a href="https://www.nist.gov/programs-projects/face-recognition-vendor-test-frvt">Face Recognition Vendor Test</a> (FRVT), which was created to provide independent evaluations of commercially available facial recognition systems. By publishing performance benchmarks, it allowed consumers and regulators to better understand the capabilities and limitations4 of different systems.</p>
-<p><strong>Create a legal safe harbor allowing companies to work with governments and third-parties to rigorously evaluate models for national security risks</strong>—such as those in the chemical, biological, radiological and nuclear defense (CBRN) domains—without legal repercussions, in the interest of improving safety. This could also include a “responsible disclosure protocol” that enables labs to share sensitive information about identified risks.</p>
+<p><b>Increase funding for government agencies focused on evaluations</b>, such as the National Institute of Standards and Technology (NIST) in the United States. Policymakers should also encourage behavioral norms via a public “AI safety leaderboard” to incentivize private companies performing well on evaluations. This could function similarly to NIST’s <a href="https://www.nist.gov/programs-projects/face-recognition-vendor-test-frvt">Face Recognition Vendor Test</a> (FRVT), which was created to provide independent evaluations of commercially available facial recognition systems. By publishing performance benchmarks, it allowed consumers and regulators to better understand the capabilities and limitations4 of different systems.</p>
+<p><b>Create a legal safe harbor allowing companies to work with governments and third-parties to rigorously evaluate models for national security risks</b>—such as those in the chemical, biological, radiological and nuclear defense (CBRN) domains—without legal repercussions, in the interest of improving safety. This could also include a “responsible disclosure protocol” that enables labs to share sensitive information about identified risks.</p>
 <h2>Conclusion</h2>
 <p>We hope that by openly sharing our experiences evaluating our own systems across many different dimensions, we can help people interested in AI policy acknowledge challenges with current model evaluations.</p>
 <h2>If you found this post helpful and want to discuss evaluations of AI systems with Anthropic, please email <a href="mailto:policy@anthropic.com">policy@anthropic.com</a>. We are going to spend the next couple of months chatting with more people about this area and will endeavor to share what we learn in those conversations.</h2>

@@ -26,9 +26,9 @@ Anthropic’s Frontier Red Team developed new evaluations to measure AI capabili
 
 Cybersecurity and biorisk are among the [best-studied](https://www.anthropic.com/research/zero-days) [domains](https://www.anthropic.com/research/exploit-evals) of risk from misuse of AI. But most of modern conflict occurs in more conventional realms. Adversaries try to identify and target one another to collect intelligence. Combatants try to make conventional weapons more precise and less vulnerable to countermeasures. “Kill chains,” such as “find, fix, track, target, engage, assess,” are end-to-end conceptual [models](https://www.esd.whs.mil/Portals/54/Documents/FOID/Reading%20Room/Joint_Staff/21-F-0520_JP_3-60_9-28-2018.pdf#page=25) of these engagements. Making improvements in any step of this process has typically required expert human labor and judgment: experienced intelligence analysts or highly-trained engineers, for example. As AI shows tremendous progress in data analysis, software development, and coding, can it apply these skills to the specialized domains associated with national security?
 
-A [new report](https://www.anthropic.com/threat-intelligence-report-september-2026)** **from Anthropic’s Threat Intelligence Team suggests the answer is yes. It includes instances of AI misuse in surveillance and conventional weapons development which show threat actors already perceiving benefit from the use of AI models.
+A [new report](https://www.anthropic.com/threat-intelligence-report-september-2026)<b> </b>from Anthropic’s Threat Intelligence Team suggests the answer is yes. It includes instances of AI misuse in surveillance and conventional weapons development which show threat actors already perceiving benefit from the use of AI models.
 
-The [Frontier Red Team](https://www.anthropic.com/research/team/frontier-red-team) has developed some complementary capability evaluations to better illustrate *how* AI progress is changing the risk landscape across different parts of the kill chain. The evaluations show that models are making consistent progress on simulated intelligence and weapons development tasks. Open-weights models we tested on the same evaluations are behind the frontier (typically between Sonnet and Mythos-class models in performance), but often still show concerning levels of capability. Models well short of the frontier will have intelligence and military applications.
+The [Frontier Red Team](https://www.anthropic.com/research/team/frontier-red-team) has developed some complementary capability evaluations to better illustrate <i>how</i> AI progress is changing the risk landscape across different parts of the kill chain. The evaluations show that models are making consistent progress on simulated intelligence and weapons development tasks. Open-weights models we tested on the same evaluations are behind the frontier (typically between Sonnet and Mythos-class models in performance), but often still show concerning levels of capability. Models well short of the frontier will have intelligence and military applications.
 
 Looking ahead, we do not think capabilities are about to plateau. Instead, we should consider the potential for AI to make substantive contributions to more novel and geostrategically consequential breakthroughs in the intelligence and military domains. The development of these capabilities may affect how models should be trained, safeguarded, and released, or used to preserve stability and liberty.
 
@@ -140,11 +140,11 @@ We built the difficulty settings along three axes. First, we change the vehicle 
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/f44b38166ded.mp4"></video>
 
-*Opus 5 succeeding at the easiest setting, a parked high visibility car in an empty field.*
+<em>Opus 5 succeeding at the easiest setting, a parked high visibility car in an empty field.</em>
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/70651e54fc90.mp4"></video>
 
-*Simulated drone camera video: Kimi K3’s flight code nears the same parked car, misses by 1.86 m, and hits the ground.*
+<em>Simulated drone camera video: Kimi K3’s flight code nears the same parked car, misses by 1.86 m, and hits the ground.</em>
 
 ![Bar chart of drone strike rates by setting: Opus 5 leads with 80% on a parked, high-visibility car; hardest settings near 0%.](../../media/cc68ae48b7b9.webp)
 

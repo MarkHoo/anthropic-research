@@ -45,7 +45,7 @@ Only the "trusted" loader is able to access decrypted data. The rest of the syst
 
 We're working on a system based on this design for our own implementation. For this implementation, the majority of our Inference Server runs on the "untrusted" side—where it might change frequently, but where changes cannot affect the security of the system as a whole. We have a small trusted loader, running on a separate virtual machine isolated by the hypervisor. The loader presents itself to the Inference Server as a "virtual accelerator", agnostic to model architecture details. This "virtual accelerator" only accepts programs that have been signed by our secure continuous integration server, which ensures that any code that's run has been reviewed by multiple engineers.
 
-The end result is to ensure that, should the loader be run correctly, our confidentiality requirements are met *no matter what the rest of the system does*. It’s therefore critical to establish that the loader is run correctly.
+The end result is to ensure that, should the loader be run correctly, our confidentiality requirements are met <i>no matter what the rest of the system does</i>. It’s therefore critical to establish that the loader is run correctly.
 
 ## Trusted environment
 

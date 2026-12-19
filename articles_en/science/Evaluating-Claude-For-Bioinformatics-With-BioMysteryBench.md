@@ -16,9 +16,9 @@ tags: ["Benchmarks", "Life sciences", "Discovery", "Agents"]
 
 > Source: [https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench](https://www.anthropic.com/research/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench)
 
-*In this post, Brianna*, *a researcher on the discovery team, shares results from a recent bioinformatics benchmarking effort.*
+<i>In this post, Brianna</i>, <i>a researcher on the discovery team, shares results from a recent bioinformatics benchmarking effort.</i>
 
-Almost as soon as large language models could hold a conversation, people started asking how they’d stack up against human experts. Could models pass the bar exam? Could they answer medical licensing questions, or solve Olympiad math problems? Such *benchmarks*—self-contained sets of human-vetted problems designed to evaluate a capability of a model—have now become a source of competition across AI developers, reported in model release system cards and tracked on [many](https://huggingface.co/spaces/lmarena-ai/arena-leaderboard) [online](https://artificialanalysis.ai/) [leaderboards](https://epoch.ai/benchmarks). 
+Almost as soon as large language models could hold a conversation, people started asking how they’d stack up against human experts. Could models pass the bar exam? Could they answer medical licensing questions, or solve Olympiad math problems? Such <i>benchmarks</i>—self-contained sets of human-vetted problems designed to evaluate a capability of a model—have now become a source of competition across AI developers, reported in model release system cards and tracked on [many](https://huggingface.co/spaces/lmarena-ai/arena-leaderboard) [online](https://artificialanalysis.ai/) [leaderboards](https://epoch.ai/benchmarks). 
 
 Competition aside, benchmarks help us tackle an important question: whether models are capable and reliable enough to support, or even produce, professional-level work. Scientists [are using models](https://www.anthropic.com/news/accelerating-scientific-research) to write code for analysis pipelines, propose hypotheses, and draw conclusions from data with the long-term aim of [accelerating innovation and discovery](https://darioamodei.com/essay/machines-of-loving-grace#1-biology-and-health). But exactly how proficient is AI in science right now, and how quickly are Claude and other models improving? 
 
@@ -64,9 +64,9 @@ Although these questions are created from verified ground truth, they still have
 
 BioMysteryBench has a tetrad of unique properties that make it a particularly powerful benchmark for science, and tackle the challenges above:
 
-1. **It is method-agnostic, allowing for research freedom and creativity. **Claude is given relatively unrestricted access to downloading tools and accessing databases, allowing Claude to choose diverse sets of strategies for solving a problem. Furthermore, the trajectories are graded on their final answer, rather than the path the model took to get there. This frees BioMysteryBench from the subjective choices of any single researcher—models are rewarded for arriving at the right biological conclusion, regardless of which analytical route they chose to take.
-1. **Questions have objective, ground truth answers. **Answers aren’t drawn from scientists’ conclusions (which suffer from the challenges above) but from controllable properties of the data, or orthogonally validated metadata. For example, “What organism does this crystal structure belong to?” has an objective answer, and “What viral species is the human patient infected with, based on the RNA-seq data?” is a metadata property of a sample that was validated by a PCR assay.
-1. **It allows for “superhuman” question generation.** By sourcing problems derived from controllable properties of data, BioMysteryBench does not depend on humans being able to solve the problems. In particular, BioMysteryBench contains a handful of problems that—despite having objective, ground-truth solutions—humans found difficult or impossible to solve on their own.
+1. <b>It is method-agnostic, allowing for research freedom and creativity. </b>Claude is given relatively unrestricted access to downloading tools and accessing databases, allowing Claude to choose diverse sets of strategies for solving a problem. Furthermore, the trajectories are graded on their final answer, rather than the path the model took to get there. This frees BioMysteryBench from the subjective choices of any single researcher—models are rewarded for arriving at the right biological conclusion, regardless of which analytical route they chose to take.
+1. <b>Questions have objective, ground truth answers. </b>Answers aren’t drawn from scientists’ conclusions (which suffer from the challenges above) but from controllable properties of the data, or orthogonally validated metadata. For example, “What organism does this crystal structure belong to?” has an objective answer, and “What viral species is the human patient infected with, based on the RNA-seq data?” is a metadata property of a sample that was validated by a PCR assay.
+1. <b>It allows for “superhuman” question generation.</b> By sourcing problems derived from controllable properties of data, BioMysteryBench does not depend on humans being able to solve the problems. In particular, BioMysteryBench contains a handful of problems that—despite having objective, ground-truth solutions—humans found difficult or impossible to solve on their own.
 
 ## Example questions
 
@@ -74,11 +74,11 @@ In developing this eval, questions were primarily derived from raw or minimally 
 
 Questions developers came up with included:
 
-- *Which human organ is this cell type single-cell RNA-seq dataset derived from?*
-- *What gene was knocked out in the experimental samples compared to the control samples based on RNA-seq data?*
-- *From WGS sequences, what sample is the mother of sample X and what sample is the father?*
-- *Which of the bigWig files are from ChIP samples and which are from input controls?*
-- *Given H3K27ac ChIP-seq peaks from an unknown cell type, identify the cell type.*
+- <i>Which human organ is this cell type single-cell RNA-seq dataset derived from?</i>
+- <i>What gene was knocked out in the experimental samples compared to the control samples based on RNA-seq data?</i>
+- <i>From WGS sequences, what sample is the mother of sample X and what sample is the father?</i>
+- <i>Which of the bigWig files are from ChIP samples and which are from input controls?</i>
+- <i>Given H3K27ac ChIP-seq peaks from an unknown cell type, identify the cell type.</i>
 
 To minimize inherently unsolvable questions while still leaving room for those that might be AI-solvable, we required each question author to submit a validation notebook demonstrating that the signal does, in fact, exist in the data (even if finding it from scratch might be difficult). Think of this as the high-school algebra principle: verifying an answer is much easier than deriving one.
 
@@ -90,29 +90,29 @@ For each question, we tasked up to five domain experts to answer the question fr
 
 ![Accuracy averaged over 5 trials per 76 human-solvable problems. Error bars computed by bootstrap sampling within problems.](../../media/974b35c73183.webp)
 
-*Fig 1: Accuracy averaged over 5 trials per 76 human-solvable problems. Error bars computed by bootstrap sampling within problems.*
+<em>Fig 1: Accuracy averaged over 5 trials per 76 human-solvable problems. Error bars computed by bootstrap sampling within problems.</em>
 
 Sometimes Claude mirrored human strategies. Perhaps humans have landed on a near-optimal approach, or because the method is well-represented in pretraining data.
 
-**Example 1**
+<b>Example 1</b>
 
 ![Example 1](../../media/4d497d87c4ed.webp)
 
-**Example 2**
+<b>Example 2</b>
 
 ![Example 2](../../media/9e20e0043a48.webp)
 
 Other times, Claude took a completely different route, illustrating there is no strictly correct way to solve these problems and that models may have genuine preferences that diverge from ours.
 
-**Example 1**
+<b>Example 1</b>
 
 ![Example 1](../../media/11626e62fdf2.webp)
 
-**Example 2**
+<b>Example 2</b>
 
 ![Example 2](../../media/f54629802ced.webp)
 
-The examples above showcase a particularly interesting strategy: whereas our human experts used algorithms or databases to identify and annotate properties of a dataset, Claude intuitively recognizes certain patterns or sequences. Admittedly, such clever abstraction is not entirely unique to AI—the first eukaryotic promoter, for example, was discovered when a scientist noticed the sequence “TATA” appearing over and over in sequences upstream of genes. *Intuition* like this has been difficult to build into traditional biology machine learning models, but LLMs might be able to turn up patterns like this at unprecedented scale.
+The examples above showcase a particularly interesting strategy: whereas our human experts used algorithms or databases to identify and annotate properties of a dataset, Claude intuitively recognizes certain patterns or sequences. Admittedly, such clever abstraction is not entirely unique to AI—the first eukaryotic promoter, for example, was discovered when a scientist noticed the sequence “TATA” appearing over and over in sequences upstream of genes. <i>Intuition</i> like this has been difficult to build into traditional biology machine learning models, but LLMs might be able to turn up patterns like this at unprecedented scale.
 
 ### Human-difficult
 
@@ -120,7 +120,7 @@ That left us with a set of questions that could not be solved by our panel of ex
 
 ![Accuracy over the set of problems humans were not able to solve, averaged across 5 episodes per problem. Error bars computed by bootstrap sampling within problems.](../../media/ae8bdf4553b7.webp)
 
-*Fig 2: Accuracy over the set of problems humans were not able to solve, averaged across 5 episodes per problem. Error bars computed by bootstrap sampling within problems.*
+<em>Fig 2: Accuracy over the set of problems humans were not able to solve, averaged across 5 episodes per problem. Error bars computed by bootstrap sampling within problems.</em>
 
 Interestingly, Claude Sonnet 4.6 and more capable models were able to solve significant fractions of human-difficult problems, with Claude Mythos Preview topping out at a 30% solve rate. So what exactly is Claude doing that humans aren’t?
 
@@ -132,21 +132,21 @@ Analyzing transcripts from Opus 4.6, we identified two primary strategies used b
 
 In some of the human-difficult tasks, Opus’s vast underlying knowledge base helped it solve the problem. Tasks that would require a human expert to run a meta-analysis or stitch together databases, Opus solved directly by combining its internal knowledge of mechanisms and ontologies with live analysis. Often, this allowed Claude to solve human-unsolvable tasks! Here are a few examples:
 
-**Example 1**
+<b>Example 1</b>
 
 ![Example 1](../../media/75a4e5a14871.webp)
 
-**Example 2**
+<b>Example 2</b>
 
 ![Example 2](../../media/2fa5566fb037.webp)
 
-**Example 3**
+<b>Example 3</b>
 
 ![Example 3](../../media/d03a16497044.webp)
 
 Even though prior knowledge seemed overwhelmingly helpful to Claude, we saw one interesting case (in the human-solvable set) where this became its downfall:
 
-**Example 4**
+<b>Example 4</b>
 
 ![Example 4](../../media/2b051d24bdea.webp)
 
@@ -154,15 +154,15 @@ Even though prior knowledge seemed overwhelmingly helpful to Claude, we saw one 
 
 When Opus 4.6 was not confident about an answer, it often tried multiple different ways of solving the problem and chose the answer that multiple approaches converged on.
 
-**Example 1**
+<b>Example 1</b>
 
 ![Example 1](../../media/2f409f744bf7.webp)
 
-**Example 2**
+<b>Example 2</b>
 
 ![Example 2](../../media/a887386b34b5.webp)
 
-**Example 3**
+<b>Example 3</b>
 
 ![Example 3](../../media/4017222ed25c.webp)
 
@@ -178,7 +178,7 @@ The headline accuracy numbers tell you how often each model gets the right answe
 
 ![Per-problem solve consistency on BioMysteryBench. Each model attempted every problem five times; bars show the share of problems solved 0, 1, 2, 3, 4, or 5 times out of 5. On the human-solvable set (left), all three models are strongly bimodal—problems are almost always solved either every time or never. On the human-difficult set (right), the middle of the distribution fills in: a much larger fraction of each model's correct answers come from problems it solves only once or twice in five tries, indicating that difficult-set wins are often lucky reasoning paths rather than reliably reproducible solutions.](../../media/47e0ed1394a9.webp)
 
-*Fig 3: Per-problem solve consistency on BioMysteryBench. Each model attempted every problem five times; bars show the share of problems solved 0, 1, 2, 3, 4, or 5 times out of 5. On the human-solvable set (left), all three models are strongly bimodal—problems are almost always solved either every time or never. On the human-difficult set (right), the middle of the distribution fills in: a much larger fraction of each model's correct answers come from problems it solves only once or twice in five tries, indicating that difficult-set wins are often lucky reasoning paths rather than reliably reproducible solutions.*
+<em>Fig 3: Per-problem solve consistency on BioMysteryBench. Each model attempted every problem five times; bars show the share of problems solved 0, 1, 2, 3, 4, or 5 times out of 5. On the human-solvable set (left), all three models are strongly bimodal—problems are almost always solved either every time or never. On the human-difficult set (right), the middle of the distribution fills in: a much larger fraction of each model's correct answers come from problems it solves only once or twice in five tries, indicating that difficult-set wins are often lucky reasoning paths rather than reliably reproducible solutions.</em>
 
 ```
 $6a

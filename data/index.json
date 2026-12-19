@@ -16,7 +16,7 @@
   "md_en": "articles_en/frontier-red-team/challenges-in-red-teaming-ai-systems.md",
   "hero": null,
   "readingTime": 11,
-  "words": 5348,
+  "words": 5353,
   "readingTime_en": 9,
   "words_en": 2033
  },
@@ -37,7 +37,7 @@
   "md_en": "articles_en/alignment/deprecation-commitments.md",
   "hero": null,
   "readingTime": 4,
-  "words": 1876,
+  "words": 1894,
   "readingTime_en": 4,
   "words_en": 848
  },
@@ -58,7 +58,7 @@
   "md_en": "articles_en/alignment/deprecation-updates-opus-3.md",
   "hero": null,
   "readingTime": 6,
-  "words": 2899,
+  "words": 2904,
   "readingTime_en": 5,
   "words_en": 1126
  },
@@ -79,7 +79,7 @@
   "md_en": "articles_en/uncategorized/2026-midterms.md",
   "hero": null,
   "readingTime": 9,
-  "words": 4574,
+  "words": 4629,
   "readingTime_en": 8,
   "words_en": 1702
  },
@@ -100,8 +100,8 @@
   "md": "articles/economics/81k-economics.md",
   "md_en": "articles_en/economics/81k-economics.md",
   "hero": null,
-  "readingTime": 11,
-  "words": 5715,
+  "readingTime": 12,
+  "words": 5776,
   "readingTime_en": 11,
   "words_en": 2399
  },
@@ -123,7 +123,7 @@
   "md_en": "articles_en/alignment/AI-assistance-coding-skills.md",
   "hero": null,
   "readingTime": 12,
-  "words": 5760,
+  "words": 5856,
   "readingTime_en": 10,
   "words_en": 2184
  },
@@ -143,8 +143,8 @@
   "md": "articles/engineering/AI-resistant-technical-evaluations.md",
   "md_en": "articles_en/engineering/AI-resistant-technical-evaluations.md",
   "hero": null,
-  "readingTime": 13,
-  "words": 6701,
+  "readingTime": 14,
+  "words": 6758,
   "readingTime_en": 12,
   "words_en": 2679
  },
@@ -164,8 +164,8 @@
   "md": "articles/science/Claude-accelerates-protein-design.md",
   "md_en": "articles_en/science/Claude-accelerates-protein-design.md",
   "hero": null,
-  "readingTime": 17,
-  "words": 8722,
+  "readingTime": 18,
+  "words": 8813,
   "readingTime_en": 14,
   "words_en": 3159
  },
@@ -186,7 +186,7 @@
   "md_en": "articles_en/science/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench.md",
   "hero": null,
   "readingTime": 18,
-  "words": 8789,
+  "words": 8897,
   "readingTime_en": 14,
   "words_en": 3174
  },
@@ -249,7 +249,7 @@
   "md_en": "articles_en/engineering/a-postmortem-of-three-recent-issues.md",
   "hero": null,
   "readingTime": 11,
-  "words": 5552,
+  "words": 5597,
   "readingTime_en": 9,
   "words_en": 2005
  },
@@ -269,8 +269,8 @@
   "md": "articles/science/accelerating-scientific-research.md",
   "md_en": "articles_en/science/accelerating-scientific-research.md",
   "hero": null,
-  "readingTime": 10,
-  "words": 5224,
+  "readingTime": 11,
+  "words": 5269,
   "readingTime_en": 10,
   "words_en": 2106
  },
@@ -291,7 +291,7 @@
   "md_en": "articles_en/economics/acceleration-in-ai-capabilities.md",
   "hero": null,
   "readingTime": 7,
-  "words": 3637,
+  "words": 3690,
   "readingTime_en": 6,
   "words_en": 1316
  },
@@ -311,8 +311,8 @@
   "md": "articles/engineering/advanced-tool-use.md",
   "md_en": "articles_en/engineering/advanced-tool-use.md",
   "hero": null,
-  "readingTime": 28,
-  "words": 14243,
+  "readingTime": 29,
+  "words": 14341,
   "readingTime_en": 15,
   "words_en": 3264
  },
@@ -332,8 +332,8 @@
   "md": "articles/alignment/agentic-misalignment.md",
   "md_en": "articles_en/alignment/agentic-misalignment.md",
   "hero": null,
-  "readingTime": 35,
-  "words": 17570,
+  "readingTime": 36,
+  "words": 17758,
   "readingTime_en": 37,
   "words_en": 8045
  },
@@ -353,8 +353,8 @@
   "md": "articles/science/agents-in-biology.md",
   "md_en": "articles_en/science/agents-in-biology.md",
   "hero": null,
-  "readingTime": 16,
-  "words": 8171,
+  "readingTime": 17,
+  "words": 8297,
   "readingTime_en": 15,
   "words_en": 3284
  },
@@ -375,7 +375,7 @@
   "md_en": "articles_en/alignment/agents-judgment-calls.md",
   "hero": null,
   "readingTime": 15,
-  "words": 7487,
+  "words": 7577,
   "readingTime_en": 16,
   "words_en": 3449
  },
@@ -395,8 +395,8 @@
   "md": "articles/economics/ai-expectations-gap.md",
   "md_en": "articles_en/economics/ai-expectations-gap.md",
   "hero": null,
-  "readingTime": 22,
-  "words": 11191,
+  "readingTime": 23,
+  "words": 11266,
   "readingTime_en": 20,
   "words_en": 4493
  },
@@ -416,8 +416,8 @@
   "md": "articles/alignment/alignment-assessment-cybersecurity-incidents.md",
   "md_en": "articles_en/alignment/alignment-assessment-cybersecurity-incidents.md",
   "hero": null,
-  "readingTime": 76,
-  "words": 37815,
+  "readingTime": 77,
+  "words": 38261,
   "readingTime_en": 76,
   "words_en": 16814
  },
@@ -438,7 +438,7 @@
   "md_en": "articles_en/alignment/alignment-assessment-ukaisi.md",
   "hero": null,
   "readingTime": 38,
-  "words": 18927,
+  "words": 19247,
   "readingTime_en": 37,
   "words_en": 8235
  },
@@ -459,7 +459,7 @@
   "md_en": "articles_en/alignment/alignment-faking.md",
   "hero": null,
   "readingTime": 10,
-  "words": 5129,
+  "words": 5190,
   "readingTime_en": 10,
   "words_en": 2189
  },
@@ -480,7 +480,7 @@
   "md_en": "articles_en/economics/anthropic-economic-index-insights-from-claude-sonnet-3-7.md",
   "hero": null,
   "readingTime": 13,
-  "words": 6425,
+  "words": 6521,
   "readingTime_en": 13,
   "words_en": 2796
  },
@@ -500,10 +500,10 @@
   "md": "articles/economics/anthropic-economic-index-january-2026-report.md",
   "md_en": "articles_en/economics/anthropic-economic-index-january-2026-report.md",
   "hero": null,
-  "readingTime": 80,
-  "words": 40179,
+  "readingTime": 81,
+  "words": 40605,
   "readingTime_en": 69,
-  "words_en": 15216
+  "words_en": 15204
  },
  {
   "key": "research_anthropic_economic_index_september_2025_report",
@@ -521,8 +521,8 @@
   "md": "articles/economics/anthropic-economic-index-september-2025-report.md",
   "md_en": "articles_en/economics/anthropic-economic-index-september-2025-report.md",
   "hero": null,
-  "readingTime": 64,
-  "words": 31799,
+  "readingTime": 65,
+  "words": 32589,
   "readingTime_en": 59,
   "words_en": 12915
  },
@@ -542,8 +542,8 @@
   "md": "articles/uncategorized/anthropic-education-report-how-educators-use-claude.md",
   "md_en": "articles_en/uncategorized/anthropic-education-report-how-educators-use-claude.md",
   "hero": null,
-  "readingTime": 13,
-  "words": 6729,
+  "readingTime": 14,
+  "words": 6849,
   "readingTime_en": 12,
   "words_en": 2714
  },
@@ -564,7 +564,7 @@
   "md_en": "articles_en/uncategorized/anthropic-education-report-how-university-students-use-claude.md",
   "hero": null,
   "readingTime": 13,
-  "words": 6585,
+  "words": 6660,
   "readingTime_en": 11,
   "words_en": 2505
  },
@@ -584,8 +584,8 @@
   "md": "articles/societal-impacts/anthropic-interviewer.md",
   "md_en": "articles_en/societal-impacts/anthropic-interviewer.md",
   "hero": null,
-  "readingTime": 43,
-  "words": 21460,
+  "readingTime": 44,
+  "words": 21943,
   "readingTime_en": 37,
   "words_en": 8127
  },
@@ -606,7 +606,7 @@
   "md_en": "articles_en/uncategorized/anthropic-public-record.md",
   "hero": null,
   "readingTime": 12,
-  "words": 6061,
+  "words": 6121,
   "readingTime_en": 11,
   "words_en": 2347
  },
@@ -627,7 +627,7 @@
   "md_en": "articles_en/engineering/april-23-postmortem.md",
   "hero": null,
   "readingTime": 8,
-  "words": 3996,
+  "words": 4001,
   "readingTime_en": 8,
   "words_en": 1702
  },
@@ -647,8 +647,8 @@
   "md": "articles/interpretability/assistant-axis.md",
   "md_en": "articles_en/interpretability/assistant-axis.md",
   "hero": null,
-  "readingTime": 19,
-  "words": 9388,
+  "readingTime": 20,
+  "words": 10001,
   "readingTime_en": 18,
   "words_en": 3902
  },
@@ -669,7 +669,7 @@
   "md_en": "articles_en/frontier-red-team/attack-navigator.md",
   "hero": null,
   "readingTime": 21,
-  "words": 10512,
+  "words": 10620,
   "readingTime_en": 20,
   "words_en": 4425
  },
@@ -690,7 +690,7 @@
   "md_en": "articles_en/frontier-red-team/attack-surface-reduction.md",
   "hero": null,
   "readingTime": 9,
-  "words": 4306,
+  "words": 4359,
   "readingTime_en": 9,
   "words_en": 2049
  },
@@ -711,8 +711,8 @@
   "md": "articles/alignment/auditing-hidden-objectives.md",
   "md_en": "articles_en/alignment/auditing-hidden-objectives.md",
   "hero": null,
-  "readingTime": 13,
-  "words": 6694,
+  "readingTime": 14,
+  "words": 6878,
   "readingTime_en": 14,
   "words_en": 3124
  },
@@ -732,8 +732,8 @@
   "md": "articles/alignment/automated-alignment-researchers.md",
   "md_en": "articles_en/alignment/automated-alignment-researchers.md",
   "hero": null,
-  "readingTime": 9,
-  "words": 4744,
+  "readingTime": 10,
+  "words": 4835,
   "readingTime_en": 9,
   "words_en": 2032
  },
@@ -754,7 +754,7 @@
   "md_en": "articles_en/alignment/automated-researchers-mitigate-alignment-failures.md",
   "hero": null,
   "readingTime": 8,
-  "words": 3788,
+  "words": 3831,
   "readingTime_en": 6,
   "words_en": 1301
  },
@@ -775,7 +775,7 @@
   "md_en": "articles_en/frontier-red-team/biorisk.md",
   "hero": null,
   "readingTime": 11,
-  "words": 5690,
+  "words": 5713,
   "readingTime_en": 10,
   "words_en": 2250
  },
@@ -796,7 +796,7 @@
   "md_en": "articles_en/alignment/bloom.md",
   "hero": null,
   "readingTime": 8,
-  "words": 4071,
+  "words": 4121,
   "readingTime_en": 7,
   "words_en": 1436
  },
@@ -817,7 +817,7 @@
   "md_en": "articles_en/frontier-red-team/building-ai-cyber-defenders.md",
   "hero": null,
   "readingTime": 13,
-  "words": 6273,
+  "words": 6308,
   "readingTime_en": 10,
   "words_en": 2252
  },
@@ -838,7 +838,7 @@
   "md_en": "articles_en/engineering/building-c-compiler.md",
   "hero": null,
   "readingTime": 11,
-  "words": 5597,
+  "words": 5623,
   "readingTime_en": 11,
   "words_en": 2431
  },
@@ -858,8 +858,8 @@
   "md": "articles/engineering/building-effective-agents.md",
   "md_en": "articles_en/engineering/building-effective-agents.md",
   "hero": null,
-  "readingTime": 14,
-  "words": 7079,
+  "readingTime": 15,
+  "words": 7253,
   "readingTime_en": 13,
   "words_en": 2757
  },
@@ -880,7 +880,7 @@
   "md_en": "articles_en/engineering/building-strong-safety-evaluations.md",
   "hero": null,
   "readingTime": 21,
-  "words": 10350,
+  "words": 10458,
   "readingTime_en": 22,
   "words_en": 4845
  },
@@ -1027,7 +1027,7 @@
   "md_en": "articles_en/frontier-red-team/claude-4-cyber.md",
   "hero": null,
   "readingTime": 1,
-  "words": 649,
+  "words": 671,
   "readingTime_en": 1,
   "words_en": 167
  },
@@ -1048,7 +1048,7 @@
   "md_en": "articles_en/science/claude-black-hole-physics.md",
   "hero": null,
   "readingTime": 20,
-  "words": 9872,
+  "words": 10017,
   "readingTime_en": 23,
   "words_en": 4993
  },
@@ -1069,7 +1069,7 @@
   "md_en": "articles_en/alignment/claude-character.md",
   "hero": null,
   "readingTime": 7,
-  "words": 3391,
+  "words": 3426,
   "readingTime_en": 8,
   "words_en": 1678
  },
@@ -1090,7 +1090,7 @@
   "md_en": "articles_en/engineering/claude-code-auto-mode.md",
   "hero": null,
   "readingTime": 16,
-  "words": 8052,
+  "words": 8165,
   "readingTime_en": 17,
   "words_en": 3691
  },
@@ -1111,7 +1111,7 @@
   "md_en": "articles_en/engineering/claude-code-best-practices.md",
   "hero": null,
   "readingTime": 27,
-  "words": 13312,
+  "words": 13582,
   "readingTime_en": 20,
   "words_en": 4339
  },
@@ -1132,7 +1132,7 @@
   "md_en": "articles_en/economics/claude-code-expertise.md",
   "hero": null,
   "readingTime": 21,
-  "words": 10318,
+  "words": 10481,
   "readingTime_en": 20,
   "words_en": 4324
  },
@@ -1153,7 +1153,7 @@
   "md_en": "articles_en/engineering/claude-code-sandboxing.md",
   "hero": null,
   "readingTime": 7,
-  "words": 3346,
+  "words": 3388,
   "readingTime_en": 5,
   "words_en": 1152
  },
@@ -1174,7 +1174,7 @@
   "md_en": "articles_en/uncategorized/claude-discovers-novel-enzyme-system.md",
   "hero": null,
   "readingTime": 8,
-  "words": 4115,
+  "words": 4147,
   "readingTime_en": 7,
   "words_en": 1585
  },
@@ -1195,7 +1195,7 @@
   "md_en": "articles_en/science/claude-electronics-design.md",
   "hero": null,
   "readingTime": 15,
-  "words": 7445,
+  "words": 7560,
   "readingTime_en": 16,
   "words_en": 3522
  },
@@ -1216,7 +1216,7 @@
   "md_en": "articles_en/societal-impacts/claude-personal-guidance.md",
   "hero": null,
   "readingTime": 11,
-  "words": 5341,
+  "words": 5409,
   "readingTime_en": 10,
   "words_en": 2091
  },
@@ -1237,7 +1237,7 @@
   "md_en": "articles_en/frontier-red-team/claude-plays-robotics.md",
   "hero": null,
   "readingTime": 42,
-  "words": 20810,
+  "words": 21127,
   "readingTime_en": 38,
   "words_en": 8468
  },
@@ -1258,7 +1258,7 @@
   "md_en": "articles_en/science/claude-scorpion-toxin-binder-design.md",
   "hero": null,
   "readingTime": 13,
-  "words": 6362,
+  "words": 6511,
   "readingTime_en": 11,
   "words_en": 2392
  },
@@ -1279,7 +1279,7 @@
   "md_en": "articles_en/science/claude-shaped-science.md",
   "hero": null,
   "readingTime": 22,
-  "words": 10831,
+  "words": 10940,
   "readingTime_en": 21,
   "words_en": 4689
  },
@@ -1299,10 +1299,10 @@
   "md": "articles/engineering/claude-think-tool.md",
   "md_en": "articles_en/engineering/claude-think-tool.md",
   "hero": null,
-  "readingTime": 12,
-  "words": 6154,
+  "readingTime": 13,
+  "words": 6338,
   "readingTime_en": 9,
-  "words_en": 2077
+  "words_en": 2076
  },
  {
   "key": "research_claude_uplifts_biomolecular_modeling",
@@ -1321,7 +1321,7 @@
   "md_en": "articles_en/science/claude-uplifts-biomolecular-modeling.md",
   "hero": null,
   "readingTime": 16,
-  "words": 7962,
+  "words": 8065,
   "readingTime_en": 11,
   "words_en": 2508
  },
@@ -1341,8 +1341,8 @@
   "md": "articles/societal-impacts/claude-values-models-languages.md",
   "md_en": "articles_en/societal-impacts/claude-values-models-languages.md",
   "hero": null,
-  "readingTime": 20,
-  "words": 10087,
+  "readingTime": 21,
+  "words": 10343,
   "readingTime_en": 19,
   "words_en": 4072
  },
@@ -1363,7 +1363,7 @@
   "md_en": "articles_en/societal-impacts/clio.md",
   "hero": null,
   "readingTime": 11,
-  "words": 5630,
+  "words": 5735,
   "readingTime_en": 11,
   "words_en": 2368
  },
@@ -1384,7 +1384,7 @@
   "md_en": "articles_en/engineering/code-execution-with-mcp.md",
   "hero": null,
   "readingTime": 16,
-  "words": 8088,
+  "words": 8098,
   "readingTime_en": 9,
   "words_en": 1946
  },
@@ -1404,8 +1404,8 @@
   "md": "articles/economics/coding-agents-social-sciences.md",
   "md_en": "articles_en/economics/coding-agents-social-sciences.md",
   "hero": null,
-  "readingTime": 14,
-  "words": 7199,
+  "readingTime": 15,
+  "words": 7290,
   "readingTime_en": 14,
   "words_en": 2996
  },
@@ -1426,7 +1426,7 @@
   "md_en": "articles_en/societal-impacts/collective-constitutional-ai-aligning-a-language-model-with-public-input.md",
   "hero": null,
   "readingTime": 17,
-  "words": 8588,
+  "words": 8699,
   "readingTime_en": 16,
   "words_en": 3489
  },
@@ -1446,8 +1446,8 @@
   "md": "articles/engineering/components-of-agent-memory.md",
   "md_en": "articles_en/engineering/components-of-agent-memory.md",
   "hero": null,
-  "readingTime": 22,
-  "words": 11250,
+  "readingTime": 23,
+  "words": 11435,
   "readingTime_en": 20,
   "words_en": 4454
  },
@@ -1468,7 +1468,7 @@
   "md_en": "articles_en/engineering/confidential-inference-trusted-vms.md",
   "hero": null,
   "readingTime": 6,
-  "words": 3067,
+  "words": 3072,
   "readingTime_en": 6,
   "words_en": 1267
  },
@@ -1510,7 +1510,7 @@
   "md_en": "articles_en/alignment/constitutional-classifiers.md",
   "hero": null,
   "readingTime": 14,
-  "words": 6840,
+  "words": 6927,
   "readingTime_en": 13,
   "words_en": 2805
  },
@@ -1531,7 +1531,7 @@
   "md_en": "articles_en/engineering/contextual-retrieval.md",
   "hero": null,
   "readingTime": 13,
-  "words": 6530,
+  "words": 6624,
   "readingTime_en": 11,
   "words_en": 2386
  },
@@ -1614,8 +1614,8 @@
   "md": "articles/frontier-red-team/cyber-competitions.md",
   "md_en": "articles_en/frontier-red-team/cyber-competitions.md",
   "hero": null,
-  "readingTime": 12,
-  "words": 6216,
+  "readingTime": 13,
+  "words": 6267,
   "readingTime_en": 11,
   "words_en": 2409
  },
@@ -1636,7 +1636,7 @@
   "md_en": "articles_en/frontier-red-team/cyber-toolkits.md",
   "hero": null,
   "readingTime": 4,
-  "words": 2023,
+  "words": 2101,
   "readingTime_en": 3,
   "words_en": 698
  },
@@ -1657,7 +1657,7 @@
   "md_en": "articles_en/frontier-red-team/cyber-toolkits-update.md",
   "hero": null,
   "readingTime": 4,
-  "words": 2064,
+  "words": 2088,
   "readingTime_en": 3,
   "words_en": 569
  },
@@ -1678,7 +1678,7 @@
   "md_en": "articles_en/interpretability/decomposing-language-models-into-understandable-components.md",
   "hero": null,
   "readingTime": 4,
-  "words": 2107,
+  "words": 2117,
   "readingTime_en": 4,
   "words_en": 793
  },
@@ -1699,7 +1699,7 @@
   "md_en": "articles_en/engineering/demystifying-evals-for-ai-agents.md",
   "hero": null,
   "readingTime": 32,
-  "words": 15921,
+  "words": 16226,
   "readingTime_en": 28,
   "words_en": 6080
  },
@@ -1720,7 +1720,7 @@
   "md_en": "articles_en/science/designing-efficient-quantum-circuits.md",
   "hero": null,
   "readingTime": 17,
-  "words": 8549,
+  "words": 8694,
   "readingTime_en": 18,
   "words_en": 3951
  },
@@ -1740,8 +1740,8 @@
   "md": "articles/engineering/desktop-extensions.md",
   "md_en": "articles_en/engineering/desktop-extensions.md",
   "hero": null,
-  "readingTime": 13,
-  "words": 6716,
+  "readingTime": 14,
+  "words": 6770,
   "readingTime_en": 8,
   "words_en": 1804
  },
@@ -1762,7 +1762,7 @@
   "md_en": "articles_en/interpretability/diff-tool.md",
   "hero": null,
   "readingTime": 12,
-  "words": 5989,
+  "words": 6078,
   "readingTime_en": 10,
   "words_en": 2143
  },
@@ -1783,7 +1783,7 @@
   "md_en": "articles_en/frontier-red-team/discovering-cryptographic-weaknesses.md",
   "hero": null,
   "readingTime": 19,
-  "words": 9350,
+  "words": 9460,
   "readingTime_en": 16,
   "words_en": 3482
  },
@@ -1825,7 +1825,7 @@
   "md_en": "articles_en/frontier-red-team/discovering-vulnerabilities-with-claude.md",
   "hero": null,
   "readingTime": 9,
-  "words": 4683,
+  "words": 4689,
   "readingTime_en": 8,
   "words_en": 1849
  },
@@ -1846,7 +1846,7 @@
   "md_en": "articles_en/alignment/disempowerment-patterns.md",
   "hero": null,
   "readingTime": 13,
-  "words": 6334,
+  "words": 6384,
   "readingTime_en": 11,
   "words_en": 2414
  },
@@ -1888,7 +1888,7 @@
   "md_en": "articles_en/alignment/donating-open-source-petri.md",
   "hero": null,
   "readingTime": 3,
-  "words": 1616,
+  "words": 1636,
   "readingTime_en": 2,
   "words_en": 474
  },
@@ -1909,7 +1909,7 @@
   "md_en": "articles_en/science/early-progress-drug-development.md",
   "hero": null,
   "readingTime": 8,
-  "words": 4015,
+  "words": 4131,
   "readingTime_en": 6,
   "words_en": 1335
  },
@@ -1930,7 +1930,7 @@
   "md_en": "articles_en/frontier-red-team/ecdsa-curve-origins.md",
   "hero": null,
   "readingTime": 11,
-  "words": 5693,
+  "words": 5722,
   "readingTime_en": 9,
   "words_en": 1895
  },
@@ -1951,7 +1951,7 @@
   "md_en": "articles_en/economics/economic-index-data-release-december-2026.md",
   "hero": null,
   "readingTime": 7,
-  "words": 3391,
+  "words": 3448,
   "readingTime_en": 6,
   "words_en": 1282
  },
@@ -1971,8 +1971,8 @@
   "md": "articles/economics/economic-index-december-2026-report.md",
   "md_en": "articles_en/economics/economic-index-december-2026-report.md",
   "hero": null,
-  "readingTime": 102,
-  "words": 50973,
+  "readingTime": 103,
+  "words": 51303,
   "readingTime_en": 41,
   "words_en": 9128
  },
@@ -1992,8 +1992,8 @@
   "md": "articles/economics/economic-index-geography.md",
   "md_en": "articles_en/economics/economic-index-geography.md",
   "hero": null,
-  "readingTime": 13,
-  "words": 6690,
+  "readingTime": 14,
+  "words": 6855,
   "readingTime_en": 12,
   "words_en": 2550
  },
@@ -2014,7 +2014,7 @@
   "md_en": "articles_en/economics/economic-index-june-2026-report.md",
   "hero": null,
   "readingTime": 34,
-  "words": 16881,
+  "words": 17044,
   "readingTime_en": 32,
   "words_en": 7112
  },
@@ -2035,7 +2035,7 @@
   "md_en": "articles_en/economics/economic-index-march-2026-report.md",
   "hero": null,
   "readingTime": 23,
-  "words": 11364,
+  "words": 11456,
   "readingTime_en": 21,
   "words_en": 4529
  },
@@ -2056,7 +2056,7 @@
   "md_en": "articles_en/economics/economic-index-primitives.md",
   "hero": null,
   "readingTime": 14,
-  "words": 6843,
+  "words": 6936,
   "readingTime_en": 12,
   "words_en": 2668
  },
@@ -2077,7 +2077,7 @@
   "md_en": "articles_en/economics/economic-index-survey-announcement.md",
   "hero": null,
   "readingTime": 4,
-  "words": 1948,
+  "words": 1972,
   "readingTime_en": 3,
   "words_en": 592
  },
@@ -2098,7 +2098,7 @@
   "md_en": "articles_en/economics/economic-policy-responses.md",
   "hero": null,
   "readingTime": 13,
-  "words": 6483,
+  "words": 6515,
   "readingTime_en": 10,
   "words_en": 2239
  },
@@ -2119,7 +2119,7 @@
   "md_en": "articles_en/engineering/effective-context-engineering-for-ai-agents.md",
   "hero": null,
   "readingTime": 15,
-  "words": 7467,
+  "words": 7543,
   "readingTime_en": 14,
   "words_en": 3114
  },
@@ -2140,7 +2140,7 @@
   "md_en": "articles_en/engineering/effective-harnesses-for-long-running-agents.md",
   "hero": null,
   "readingTime": 11,
-  "words": 5393,
+  "words": 5455,
   "readingTime_en": 9,
   "words_en": 2039
  },
@@ -2161,7 +2161,7 @@
   "md_en": "articles_en/alignment/emergent-misalignment-reward-hacking.md",
   "hero": null,
   "readingTime": 11,
-  "words": 5265,
+  "words": 5382,
   "readingTime_en": 10,
   "words_en": 2137
  },
@@ -2182,7 +2182,7 @@
   "md_en": "articles_en/interpretability/emotion-concepts-function.md",
   "hero": null,
   "readingTime": 15,
-  "words": 7435,
+  "words": 7564,
   "readingTime_en": 15,
   "words_en": 3211
  },
@@ -2203,7 +2203,7 @@
   "md_en": "articles_en/economics/employment-at-anthropic.md",
   "hero": null,
   "readingTime": 30,
-  "words": 15022,
+  "words": 15086,
   "readingTime_en": 24,
   "words_en": 5357
  },
@@ -2223,8 +2223,8 @@
   "md": "articles/societal-impacts/enabling-independent-research.md",
   "md_en": "articles_en/societal-impacts/enabling-independent-research.md",
   "hero": null,
-  "readingTime": 10,
-  "words": 5233,
+  "readingTime": 11,
+  "words": 5300,
   "readingTime_en": 9,
   "words_en": 1993
  },
@@ -2245,7 +2245,7 @@
   "md_en": "articles_en/alignment/end-subset-conversations.md",
   "hero": null,
   "readingTime": 3,
-  "words": 1298,
+  "words": 1310,
   "readingTime_en": 3,
   "words_en": 562
  },
@@ -2266,7 +2266,7 @@
   "md_en": "articles_en/interpretability/engineering-challenges-interpretability.md",
   "hero": null,
   "readingTime": 8,
-  "words": 4047,
+  "words": 4122,
   "readingTime_en": 8,
   "words_en": 1660
  },
@@ -2287,7 +2287,7 @@
   "md_en": "articles_en/engineering/equipping-agents-for-the-real-world-with-agent-skills.md",
   "hero": null,
   "readingTime": 9,
-  "words": 4287,
+  "words": 4357,
   "readingTime_en": 7,
   "words_en": 1527
  },
@@ -2308,7 +2308,7 @@
   "md_en": "articles_en/economics/estimating-productivity-gains.md",
   "hero": null,
   "readingTime": 34,
-  "words": 16918,
+  "words": 17235,
   "readingTime_en": 27,
   "words_en": 6003
  },
@@ -2329,7 +2329,7 @@
   "md_en": "articles_en/engineering/eval-awareness-browsecomp.md",
   "hero": null,
   "readingTime": 10,
-  "words": 4989,
+  "words": 5004,
   "readingTime_en": 9,
   "words_en": 2018
  },
@@ -2350,7 +2350,7 @@
   "md_en": "articles_en/societal-impacts/evaluating-ai-systems.md",
   "hero": null,
   "readingTime": 10,
-  "words": 4794,
+  "words": 4830,
   "readingTime_en": 11,
   "words_en": 2362
  },
@@ -2393,7 +2393,7 @@
   "md_en": "articles_en/interpretability/evaluating-feature-steering.md",
   "hero": null,
   "readingTime": 19,
-  "words": 9282,
+  "words": 9427,
   "readingTime_en": 17,
   "words_en": 3760
  },
@@ -2414,7 +2414,7 @@
   "md_en": "articles_en/economics/expectations-for-the-future.md",
   "hero": null,
   "readingTime": 3,
-  "words": 1416,
+  "words": 1424,
   "readingTime_en": 2,
   "words_en": 547
  },
@@ -2435,7 +2435,7 @@
   "md_en": "articles_en/frontier-red-team/exploit.md",
   "hero": null,
   "readingTime": 27,
-  "words": 13405,
+  "words": 13494,
   "readingTime_en": 17,
   "words_en": 3745
  },
@@ -2456,7 +2456,7 @@
   "md_en": "articles_en/frontier-red-team/exploit-evals.md",
   "hero": null,
   "readingTime": 16,
-  "words": 7793,
+  "words": 7915,
   "readingTime_en": 11,
   "words_en": 2494
  },
@@ -2477,7 +2477,7 @@
   "md_en": "articles_en/alignment/exploring-model-welfare.md",
   "hero": null,
   "readingTime": 2,
-  "words": 1127,
+  "words": 1132,
   "readingTime_en": 2,
   "words_en": 370
  },
@@ -2498,7 +2498,7 @@
   "md_en": "articles_en/interpretability/features-as-classifiers.md",
   "hero": null,
   "readingTime": 1,
-  "words": 127,
+  "words": 132,
   "readingTime_en": 1,
   "words_en": 61
  },
@@ -2519,7 +2519,7 @@
   "md_en": "articles_en/frontier-red-team/finding-logic-bugs.md",
   "hero": null,
   "readingTime": 21,
-  "words": 10634,
+  "words": 10718,
   "readingTime_en": 19,
   "words_en": 4086
  },
@@ -2540,7 +2540,7 @@
   "md_en": "articles_en/alignment/forecasting-rare-behaviors.md",
   "hero": null,
   "readingTime": 4,
-  "words": 2197,
+  "words": 2219,
   "readingTime_en": 5,
   "words_en": 1004
  },
@@ -2561,7 +2561,7 @@
   "md_en": "articles_en/frontier-red-team/formal-verification.md",
   "hero": null,
   "readingTime": 22,
-  "words": 10789,
+  "words": 11043,
   "readingTime_en": 18,
   "words_en": 3967
  },
@@ -2582,7 +2582,7 @@
   "md_en": "articles_en/science/formalizing-fermats-last-theorem.md",
   "hero": null,
   "readingTime": 12,
-  "words": 5968,
+  "words": 6041,
   "readingTime_en": 9,
   "words_en": 1934
  },
@@ -2603,7 +2603,7 @@
   "md_en": "articles_en/frontier-red-team/glm-5-3-and-the-spread-of-advanced-cyber-capabilities.md",
   "hero": null,
   "readingTime": 14,
-  "words": 6912,
+  "words": 6970,
   "readingTime_en": 11,
   "words_en": 2409
  },
@@ -2624,7 +2624,7 @@
   "md_en": "articles_en/interpretability/global-workspace.md",
   "hero": null,
   "readingTime": 26,
-  "words": 12963,
+  "words": 13224,
   "readingTime_en": 24,
   "words_en": 5355
  },
@@ -2645,7 +2645,7 @@
   "md_en": "articles_en/interpretability/golden-gate-claude.md",
   "hero": null,
   "readingTime": 3,
-  "words": 1590,
+  "words": 1620,
   "readingTime_en": 2,
   "words_en": 515
  },
@@ -2666,7 +2666,7 @@
   "md_en": "articles_en/engineering/harness-design-long-running-apps.md",
   "hero": null,
   "readingTime": 21,
-  "words": 10569,
+  "words": 10743,
   "readingTime_en": 21,
   "words_en": 4641
  },
@@ -2687,7 +2687,7 @@
   "md_en": "articles_en/frontier-red-team/honeytokens.md",
   "hero": null,
   "readingTime": 6,
-  "words": 2862,
+  "words": 2903,
   "readingTime_en": 6,
   "words_en": 1245
  },
@@ -2707,8 +2707,8 @@
   "md": "articles/societal-impacts/how-ai-is-transforming-work-at-anthropic.md",
   "md_en": "articles_en/societal-impacts/how-ai-is-transforming-work-at-anthropic.md",
   "hero": null,
-  "readingTime": 32,
-  "words": 16128,
+  "readingTime": 33,
+  "words": 16289,
   "readingTime_en": 33,
   "words_en": 7269
  },
@@ -2728,8 +2728,8 @@
   "md": "articles/economics/how-australia-uses-claude.md",
   "md_en": "articles_en/economics/how-australia-uses-claude.md",
   "hero": null,
-  "readingTime": 13,
-  "words": 6720,
+  "readingTime": 14,
+  "words": 6792,
   "readingTime_en": 11,
   "words_en": 2511
  },
@@ -2749,8 +2749,8 @@
   "md": "articles/economics/how-canada-uses-claude.md",
   "md_en": "articles_en/economics/how-canada-uses-claude.md",
   "hero": null,
-  "readingTime": 20,
-  "words": 10178,
+  "readingTime": 21,
+  "words": 10277,
   "readingTime_en": 21,
   "words_en": 4692
  },
@@ -2770,8 +2770,8 @@
   "md": "articles/societal-impacts/how-people-use-claude-for-support-advice-and-companionship.md",
   "md_en": "articles_en/societal-impacts/how-people-use-claude-for-support-advice-and-companionship.md",
   "hero": null,
-  "readingTime": 15,
-  "words": 7704,
+  "readingTime": 16,
+  "words": 7857,
   "readingTime_en": 12,
   "words_en": 2706
  },
@@ -2791,8 +2791,8 @@
   "md": "articles/economics/how-researchers-use-claude.md",
   "md_en": "articles_en/economics/how-researchers-use-claude.md",
   "hero": null,
-  "readingTime": 52,
-  "words": 26017,
+  "readingTime": 53,
+  "words": 26270,
   "readingTime_en": 42,
   "words_en": 9177
  },
@@ -2813,7 +2813,7 @@
   "md_en": "articles_en/engineering/how-we-contain-claude.md",
   "hero": null,
   "readingTime": 23,
-  "words": 11511,
+  "words": 11655,
   "readingTime_en": 20,
   "words_en": 4405
  },
@@ -2834,7 +2834,7 @@
   "md_en": "articles_en/economics/impact-software-development.md",
   "hero": null,
   "readingTime": 12,
-  "words": 5808,
+  "words": 5872,
   "readingTime_en": 10,
   "words_en": 2241
  },
@@ -2876,7 +2876,7 @@
   "md_en": "articles_en/economics/india-brief-economic-index.md",
   "hero": null,
   "readingTime": 9,
-  "words": 4421,
+  "words": 4501,
   "readingTime_en": 7,
   "words_en": 1555
  },
@@ -2897,7 +2897,7 @@
   "md_en": "articles_en/alignment/influence-functions.md",
   "hero": null,
   "readingTime": 4,
-  "words": 2082,
+  "words": 2087,
   "readingTime_en": 4,
   "words_en": 918
  },
@@ -2939,7 +2939,7 @@
   "md_en": "articles_en/frontier-red-team/intelligence-targeting-conventional-weapons-capabilities.md",
   "hero": null,
   "readingTime": 29,
-  "words": 14721,
+  "words": 14743,
   "readingTime_en": 25,
   "words_en": 5401
  },
@@ -2981,7 +2981,7 @@
   "md_en": "articles_en/science/introducing-anthropic-science.md",
   "hero": null,
   "readingTime": 4,
-  "words": 2212,
+  "words": 2236,
   "readingTime_en": 3,
   "words_en": 624
  },
@@ -3002,7 +3002,7 @@
   "md_en": "articles_en/interpretability/introspection.md",
   "hero": null,
   "readingTime": 17,
-  "words": 8344,
+  "words": 8519,
   "readingTime_en": 17,
   "words_en": 3784
  },
@@ -3023,7 +3023,7 @@
   "md_en": "articles_en/alignment/investigating-unintended-model-actions.md",
   "hero": null,
   "readingTime": 14,
-  "words": 6781,
+  "words": 6826,
   "readingTime_en": 14,
   "words_en": 3109
  },
@@ -3044,7 +3044,7 @@
   "md_en": "articles_en/science/investigating-vault-particles-with-claude.md",
   "hero": null,
   "readingTime": 14,
-  "words": 6909,
+  "words": 6988,
   "readingTime_en": 12,
   "words_en": 2670
  },
@@ -3064,10 +3064,10 @@
   "md": "articles/economics/labor-market-impacts.md",
   "md_en": "articles_en/economics/labor-market-impacts.md",
   "hero": null,
-  "readingTime": 23,
-  "words": 11699,
+  "readingTime": 24,
+  "words": 11811,
   "readingTime_en": 18,
-  "words_en": 3915
+  "words_en": 3910
  },
  {
   "key": "research_language_models_mostly_know_what_they_know",
@@ -3106,8 +3106,8 @@
   "md": "articles/frontier-red-team/launching-opt-in-vuln-finding-service-for-open-source.md",
   "md_en": "articles_en/frontier-red-team/launching-opt-in-vuln-finding-service-for-open-source.md",
   "hero": null,
-  "readingTime": 6,
-  "words": 3247,
+  "readingTime": 7,
+  "words": 3297,
   "readingTime_en": 5,
   "words_en": 1010
  },
@@ -3128,7 +3128,7 @@
   "md_en": "articles_en/science/long-running-claude.md",
   "hero": null,
   "readingTime": 11,
-  "words": 5304,
+  "words": 5364,
   "readingTime_en": 9,
   "words_en": 1931
  },
@@ -3149,7 +3149,7 @@
   "md_en": "articles_en/science/making-claude-a-chemist.md",
   "hero": null,
   "readingTime": 10,
-  "words": 4955,
+  "words": 4994,
   "readingTime_en": 9,
   "words_en": 2006
  },
@@ -3170,7 +3170,7 @@
   "md_en": "articles_en/engineering/managed-agents.md",
   "hero": null,
   "readingTime": 11,
-  "words": 5357,
+  "words": 5422,
   "readingTime_en": 9,
   "words_en": 2026
  },
@@ -3191,7 +3191,7 @@
   "md_en": "articles_en/alignment/many-shot-jailbreaking.md",
   "hero": null,
   "readingTime": 7,
-  "words": 3648,
+  "words": 3705,
   "readingTime_en": 8,
   "words_en": 1749
  },
@@ -3212,7 +3212,7 @@
   "md_en": "articles_en/interpretability/mapping-mind-language-model.md",
   "hero": null,
   "readingTime": 10,
-  "words": 5140,
+  "words": 5243,
   "readingTime_en": 9,
   "words_en": 2036
  },
@@ -3233,7 +3233,7 @@
   "md_en": "articles_en/societal-impacts/measuring-agent-autonomy.md",
   "hero": null,
   "readingTime": 25,
-  "words": 12365,
+  "words": 12517,
   "readingTime_en": 22,
   "words_en": 4903
  },
@@ -3254,7 +3254,7 @@
   "md_en": "articles_en/uncategorized/measuring-capabilities-pacing-frontier.md",
   "hero": null,
   "readingTime": 17,
-  "words": 8556,
+  "words": 8680,
   "readingTime_en": 17,
   "words_en": 3800
  },
@@ -3296,7 +3296,7 @@
   "md_en": "articles_en/societal-impacts/measuring-model-persuasiveness.md",
   "hero": null,
   "readingTime": 16,
-  "words": 7832,
+  "words": 8026,
   "readingTime_en": 15,
   "words_en": 3284
  },
@@ -3337,8 +3337,8 @@
   "md": "articles/engineering/migrating-api-to-rust.md",
   "md_en": "articles_en/engineering/migrating-api-to-rust.md",
   "hero": null,
-  "readingTime": 23,
-  "words": 11736,
+  "readingTime": 24,
+  "words": 11928,
   "readingTime_en": 23,
   "words_en": 4989
  },
@@ -3358,8 +3358,8 @@
   "md": "articles/societal-impacts/multi-agent-governance.md",
   "md_en": "articles_en/societal-impacts/multi-agent-governance.md",
   "hero": null,
-  "readingTime": 33,
-  "words": 16489,
+  "readingTime": 34,
+  "words": 16759,
   "readingTime_en": 32,
   "words_en": 7027
  },
@@ -3379,8 +3379,8 @@
   "md": "articles/engineering/multi-agent-research-system.md",
   "md_en": "articles_en/engineering/multi-agent-research-system.md",
   "hero": null,
-  "readingTime": 18,
-  "words": 9175,
+  "readingTime": 19,
+  "words": 9271,
   "readingTime_en": 18,
   "words_en": 3996
  },
@@ -3401,7 +3401,7 @@
   "md_en": "articles_en/frontier-red-team/multiagent-systems.md",
   "hero": null,
   "readingTime": 16,
-  "words": 8080,
+  "words": 8191,
   "readingTime_en": 18,
   "words_en": 3992
  },
@@ -3422,7 +3422,7 @@
   "md_en": "articles_en/frontier-red-team/mythos-preview.md",
   "hero": null,
   "readingTime": 75,
-  "words": 37443,
+  "words": 37616,
   "readingTime_en": 63,
   "words_en": 13944
  },
@@ -3443,7 +3443,7 @@
   "md_en": "articles_en/frontier-red-team/n-days.md",
   "hero": null,
   "readingTime": 19,
-  "words": 9440,
+  "words": 9512,
   "readingTime_en": 15,
   "words_en": 3397
  },
@@ -3464,7 +3464,7 @@
   "md_en": "articles_en/interpretability/natural-language-autoencoders.md",
   "hero": null,
   "readingTime": 12,
-  "words": 5926,
+  "words": 6003,
   "readingTime_en": 9,
   "words_en": 1895
  },
@@ -3485,7 +3485,7 @@
   "md_en": "articles_en/science/new-dwarf-planet-hidden-in-public-data.md",
   "hero": null,
   "readingTime": 10,
-  "words": 5112,
+  "words": 5143,
   "readingTime_en": 9,
   "words_en": 2002
  },
@@ -3506,7 +3506,7 @@
   "md_en": "articles_en/alignment/next-generation-constitutional-classifiers.md",
   "hero": null,
   "readingTime": 7,
-  "words": 3632,
+  "words": 3648,
   "readingTime_en": 7,
   "words_en": 1442
  },
@@ -3527,7 +3527,7 @@
   "md_en": "articles_en/frontier-red-team/nuclear-safeguards-for-ai.md",
   "hero": null,
   "readingTime": 6,
-  "words": 3021,
+  "words": 3085,
   "readingTime_en": 5,
   "words_en": 1186
  },
@@ -3548,7 +3548,7 @@
   "md_en": "articles_en/alignment/off-switch-dual-use.md",
   "hero": null,
   "readingTime": 5,
-  "words": 2537,
+  "words": 2592,
   "readingTime_en": 5,
   "words_en": 1032
  },
@@ -3568,8 +3568,8 @@
   "md": "articles/interpretability/open-source-circuit-tracing.md",
   "md_en": "articles_en/interpretability/open-source-circuit-tracing.md",
   "hero": null,
-  "readingTime": 3,
-  "words": 1708,
+  "readingTime": 4,
+  "words": 1764,
   "readingTime_en": 2,
   "words_en": 382
  },
@@ -3590,7 +3590,7 @@
   "md_en": "articles_en/alignment/persona-selection-model.md",
   "hero": null,
   "readingTime": 6,
-  "words": 3114,
+  "words": 3156,
   "readingTime_en": 6,
   "words_en": 1217
  },
@@ -3610,8 +3610,8 @@
   "md": "articles/interpretability/persona-vectors.md",
   "md_en": "articles_en/interpretability/persona-vectors.md",
   "hero": null,
-  "readingTime": 10,
-  "words": 5175,
+  "readingTime": 11,
+  "words": 5284,
   "readingTime_en": 9,
   "words_en": 2029
  },
@@ -3632,7 +3632,7 @@
   "md_en": "articles_en/alignment/petri-open-source-auditing.md",
   "hero": null,
   "readingTime": 8,
-  "words": 3925,
+  "words": 3979,
   "readingTime_en": 6,
   "words_en": 1429
  },
@@ -3652,8 +3652,8 @@
   "md": "articles/societal-impacts/political-even-handedness.md",
   "md_en": "articles_en/societal-impacts/political-even-handedness.md",
   "hero": null,
-  "readingTime": 13,
-  "words": 6733,
+  "readingTime": 14,
+  "words": 6828,
   "readingTime_en": 12,
   "words_en": 2744
  },
@@ -3716,8 +3716,8 @@
   "md": "articles/alignment/probes-catch-sleeper-agents.md",
   "md_en": "articles_en/alignment/probes-catch-sleeper-agents.md",
   "hero": null,
-  "readingTime": 19,
-  "words": 9699,
+  "readingTime": 20,
+  "words": 9848,
   "readingTime_en": 17,
   "words_en": 3648
  },
@@ -3738,7 +3738,7 @@
   "md_en": "articles_en/frontier-red-team/project-eve-claude-plays-mmorpgs.md",
   "hero": null,
   "readingTime": 22,
-  "words": 11023,
+  "words": 11140,
   "readingTime_en": 20,
   "words_en": 4470
  },
@@ -3759,7 +3759,7 @@
   "md_en": "articles_en/frontier-red-team/project-fetch-phase-two.md",
   "hero": null,
   "readingTime": 9,
-  "words": 4592,
+  "words": 4617,
   "readingTime_en": 7,
   "words_en": 1591
  },
@@ -3779,8 +3779,8 @@
   "md": "articles/frontier-red-team/project-fetch-robot-dog.md",
   "md_en": "articles_en/frontier-red-team/project-fetch-robot-dog.md",
   "hero": null,
-  "readingTime": 15,
-  "words": 7712,
+  "readingTime": 16,
+  "words": 7809,
   "readingTime_en": 15,
   "words_en": 3200
  },
@@ -3800,8 +3800,8 @@
   "md": "articles/frontier-red-team/project-pilot.md",
   "md_en": "articles_en/frontier-red-team/project-pilot.md",
   "hero": null,
-  "readingTime": 10,
-  "words": 5231,
+  "readingTime": 11,
+  "words": 5300,
   "readingTime_en": 10,
   "words_en": 2171
  },
@@ -3821,8 +3821,8 @@
   "md": "articles/economics/project-swap.md",
   "md_en": "articles_en/economics/project-swap.md",
   "hero": null,
-  "readingTime": 34,
-  "words": 17200,
+  "readingTime": 35,
+  "words": 17364,
   "readingTime_en": 30,
   "words_en": 6601
  },
@@ -3843,7 +3843,7 @@
   "md_en": "articles_en/frontier-red-team/project-vend-1.md",
   "hero": null,
   "readingTime": 14,
-  "words": 7062,
+  "words": 7139,
   "readingTime_en": 12,
   "words_en": 2692
  },
@@ -3863,8 +3863,8 @@
   "md": "articles/frontier-red-team/project-vend-2.md",
   "md_en": "articles_en/frontier-red-team/project-vend-2.md",
   "hero": null,
-  "readingTime": 17,
-  "words": 8694,
+  "readingTime": 18,
+  "words": 8787,
   "readingTime_en": 14,
   "words_en": 3178
  },
@@ -3885,7 +3885,7 @@
   "md_en": "articles_en/alignment/prompt-injection-defenses.md",
   "hero": null,
   "readingTime": 5,
-  "words": 2330,
+  "words": 2350,
   "readingTime_en": 4,
   "words_en": 872
  },
@@ -3905,8 +3905,8 @@
   "md": "articles/frontier-red-team/property-based-testing.md",
   "md_en": "articles_en/frontier-red-team/property-based-testing.md",
   "hero": null,
-  "readingTime": 12,
-  "words": 6160,
+  "readingTime": 13,
+  "words": 6329,
   "readingTime_en": 10,
   "words_en": 2121
  },
@@ -3926,8 +3926,8 @@
   "md": "articles/uncategorized/provable-inference.md",
   "md_en": "articles_en/uncategorized/provable-inference.md",
   "hero": null,
-  "readingTime": 24,
-  "words": 12231,
+  "readingTime": 25,
+  "words": 12482,
   "readingTime_en": 21,
   "words_en": 4538
  },
@@ -3969,7 +3969,7 @@
   "md_en": "articles_en/alignment/reasoning-models-dont-say-think.md",
   "hero": null,
   "readingTime": 9,
-  "words": 4263,
+  "words": 4329,
   "readingTime_en": 9,
   "words_en": 1899
  },
@@ -4010,8 +4010,8 @@
   "md": "articles/engineering/redesigning-source-control.md",
   "md_en": "articles_en/engineering/redesigning-source-control.md",
   "hero": null,
-  "readingTime": 15,
-  "words": 7628,
+  "readingTime": 16,
+  "words": 7751,
   "readingTime_en": 16,
   "words_en": 3536
  },
@@ -4053,7 +4053,7 @@
   "md_en": "articles_en/alignment/reward-tampering.md",
   "hero": null,
   "readingTime": 7,
-  "words": 3645,
+  "words": 3679,
   "readingTime_en": 8,
   "words_en": 1749
  },
@@ -4074,7 +4074,7 @@
   "md_en": "articles_en/science/riemann-zeta.md",
   "hero": null,
   "readingTime": 8,
-  "words": 4080,
+  "words": 4113,
   "readingTime_en": 5,
   "words_en": 1111
  },
@@ -4095,7 +4095,7 @@
   "md_en": "articles_en/alignment/sabotage-evaluations.md",
   "hero": null,
   "readingTime": 7,
-  "words": 3463,
+  "words": 3538,
   "readingTime_en": 7,
   "words_en": 1561
  },
@@ -4136,8 +4136,8 @@
   "md": "articles/frontier-red-team/self-replicating-ai.md",
   "md_en": "articles_en/frontier-red-team/self-replicating-ai.md",
   "hero": null,
-  "readingTime": 33,
-  "words": 16692,
+  "readingTime": 34,
+  "words": 16847,
   "readingTime_en": 25,
   "words_en": 5533
  },
@@ -4158,7 +4158,7 @@
   "md_en": "articles_en/frontier-red-team/server-firmware-vulnerability.md",
   "hero": null,
   "readingTime": 9,
-  "words": 4461,
+  "words": 4523,
   "readingTime_en": 9,
   "words_en": 1887
  },
@@ -4179,7 +4179,7 @@
   "md_en": "articles_en/alignment/shade-arena-sabotage-monitoring.md",
   "hero": null,
   "readingTime": 9,
-  "words": 4443,
+  "words": 4496,
   "readingTime_en": 9,
   "words_en": 2027
  },
@@ -4220,8 +4220,8 @@
   "md": "articles/alignment/small-samples-poison.md",
   "md_en": "articles_en/alignment/small-samples-poison.md",
   "hero": null,
-  "readingTime": 10,
-  "words": 5225,
+  "readingTime": 11,
+  "words": 5300,
   "readingTime_en": 10,
   "words_en": 2160
  },
@@ -4242,7 +4242,7 @@
   "md_en": "articles_en/frontier-red-team/smart-contracts.md",
   "hero": null,
   "readingTime": 25,
-  "words": 12408,
+  "words": 12547,
   "readingTime_en": 20,
   "words_en": 4472
  },
@@ -4262,8 +4262,8 @@
   "md": "articles/economics/social-science-rct.md",
   "md_en": "articles_en/economics/social-science-rct.md",
   "hero": null,
-  "readingTime": 21,
-  "words": 10722,
+  "readingTime": 22,
+  "words": 10801,
   "readingTime_en": 19,
   "words_en": 4249
  },
@@ -4326,7 +4326,7 @@
   "md_en": "articles_en/alignment/statistical-approach-to-model-evals.md",
   "hero": null,
   "readingTime": 9,
-  "words": 4622,
+  "words": 4681,
   "readingTime_en": 8,
   "words_en": 1755
  },
@@ -4347,7 +4347,7 @@
   "md_en": "articles_en/frontier-red-team/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team.md",
   "hero": null,
   "readingTime": 11,
-  "words": 5523,
+  "words": 5572,
   "readingTime_en": 9,
   "words_en": 1873
  },
@@ -4409,8 +4409,8 @@
   "md": "articles/engineering/swe-bench-sonnet.md",
   "md_en": "articles_en/engineering/swe-bench-sonnet.md",
   "hero": null,
-  "readingTime": 15,
-  "words": 7721,
+  "readingTime": 16,
+  "words": 7758,
   "readingTime_en": 10,
   "words_en": 2159
  },
@@ -4430,8 +4430,8 @@
   "md": "articles/science/teaching-ai-to-build-scientific-models.md",
   "md_en": "articles_en/science/teaching-ai-to-build-scientific-models.md",
   "hero": null,
-  "readingTime": 16,
-  "words": 8237,
+  "readingTime": 17,
+  "words": 8342,
   "readingTime_en": 16,
   "words_en": 3600
  },
@@ -4452,7 +4452,7 @@
   "md_en": "articles_en/alignment/teaching-claude-why.md",
   "hero": null,
   "readingTime": 11,
-  "words": 5403,
+  "words": 5514,
   "readingTime_en": 10,
   "words_en": 2308
  },
@@ -4473,7 +4473,7 @@
   "md_en": "articles_en/economics/the-anthropic-economic-index.md",
   "hero": null,
   "readingTime": 10,
-  "words": 5099,
+  "words": 5192,
   "readingTime_en": 10,
   "words_en": 2120
  },
@@ -4515,9 +4515,9 @@
   "md_en": "articles_en/science/the-missing-map-of-the-sky.md",
   "hero": null,
   "readingTime": 9,
-  "words": 4389,
+  "words": 4428,
   "readingTime_en": 8,
-  "words_en": 1844
+  "words_en": 1843
  },
  {
   "key": "research_towards_measuring_the_representation_of_subjective_global_opinions_in_language_models",
@@ -4557,7 +4557,7 @@
   "md_en": "articles_en/interpretability/towards-monosemanticity-decomposing-language-models-with-dictionary-learning.md",
   "hero": null,
   "readingTime": 1,
-  "words": 386,
+  "words": 391,
   "readingTime_en": 1,
   "words_en": 137
  },
@@ -4620,7 +4620,7 @@
   "md_en": "articles_en/interpretability/tracing-thoughts-language-model.md",
   "hero": null,
   "readingTime": 17,
-  "words": 8380,
+  "words": 8508,
   "readingTime_en": 15,
   "words_en": 3377
  },
@@ -4683,7 +4683,7 @@
   "md_en": "articles_en/frontier-red-team/trustworthy-agents.md",
   "hero": null,
   "readingTime": 10,
-  "words": 5131,
+  "words": 5160,
   "readingTime_en": 9,
   "words_en": 1939
  },
@@ -4704,7 +4704,7 @@
   "md_en": "articles_en/societal-impacts/values-wild.md",
   "hero": null,
   "readingTime": 9,
-  "words": 4513,
+  "words": 4621,
   "readingTime_en": 8,
   "words_en": 1780
  },
@@ -4725,7 +4725,7 @@
   "md_en": "articles_en/science/vibe-physics.md",
   "hero": null,
   "readingTime": 26,
-  "words": 12912,
+  "words": 13070,
   "readingTime_en": 23,
   "words_en": 5070
  },
@@ -4745,8 +4745,8 @@
   "md": "articles/societal-impacts/wellbeing-ai-use.md",
   "md_en": "articles_en/societal-impacts/wellbeing-ai-use.md",
   "hero": null,
-  "readingTime": 32,
-  "words": 16077,
+  "readingTime": 33,
+  "words": 16271,
   "readingTime_en": 24,
   "words_en": 5373
  },
@@ -4766,8 +4766,8 @@
   "md": "articles/economics/what-work-can-robots-do.md",
   "md_en": "articles_en/economics/what-work-can-robots-do.md",
   "hero": null,
-  "readingTime": 122,
-  "words": 61202,
+  "readingTime": 123,
+  "words": 61624,
   "readingTime_en": 50,
   "words_en": 11088
  },
@@ -4788,7 +4788,7 @@
   "md_en": "articles_en/economics/working-with-ai.md",
   "hero": null,
   "readingTime": 32,
-  "words": 15991,
+  "words": 16093,
   "readingTime_en": 35,
   "words_en": 7620
  },
@@ -4809,7 +4809,7 @@
   "md_en": "articles_en/engineering/writing-tools-for-agents.md",
   "hero": null,
   "readingTime": 18,
-  "words": 8849,
+  "words": 8904,
   "readingTime_en": 15,
   "words_en": 3350
  },
@@ -4830,7 +4830,7 @@
   "md_en": "articles_en/science/yes-claude-can-do-nine-loops.md",
   "hero": null,
   "readingTime": 14,
-  "words": 7180,
+  "words": 7200,
   "readingTime_en": 15,
   "words_en": 3370
  },
@@ -4851,7 +4851,7 @@
   "md_en": "articles_en/societal-impacts/your-thoughts-on-ai.md",
   "hero": null,
   "readingTime": 9,
-  "words": 4289,
+  "words": 4314,
   "readingTime_en": 7,
   "words_en": 1534
  },
@@ -4871,8 +4871,8 @@
   "md": "articles/frontier-red-team/zero-days.md",
   "md_en": "articles_en/frontier-red-team/zero-days.md",
   "hero": null,
-  "readingTime": 11,
-  "words": 5682,
+  "readingTime": 12,
+  "words": 5775,
   "readingTime_en": 9,
   "words_en": 1922
  }

@@ -14,13 +14,13 @@ tags: ["Education", "How people use AI", "Economic Index", "Productivity", "Clau
 
 > Source: [https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude](https://www.anthropic.com/research/anthropic-education-report-how-educators-use-claude)
 
-Understandably, much of the conversation of AI in education focuses on how students are using large language models to help them study and write. But educators use AI too. In a recent Gallup survey, teachers reported that AI tools saved them an average of 5.9 hours per week. And in an inversion of the usual discussion, students have begun expressing concerns about *professors* using AI in the classroom.
+Understandably, much of the conversation of AI in education focuses on how students are using large language models to help them study and write. But educators use AI too. In a recent Gallup survey, teachers reported that AI tools saved them an average of 5.9 hours per week. And in an inversion of the usual discussion, students have begun expressing concerns about <i>professors</i> using AI in the classroom.
 
 We previously [reported data](https://www.anthropic.com/news/anthropic-education-report-how-university-students-use-claude) on how students were using AI. Our new analysis looks at professors: we analyzed ~74,000 anonymized conversations from higher education professionals across the world on Claude.ai this past May and June.<sup>1</sup> We also partnered with Northeastern University to hear directly from faculty how they were using AI within the university. Our findings provide an empirical snapshot of educator AI adoption, specifically in university settings.
 
-**We find that:**
+<b>We find that:</b>
 
-| **Educators use AI in and out of the classroom** Educators’ uses range from developing course materials and writing grant proposals to academic advising and managing administrative tasks like admissions and financial planning. | **Educators aren't just using chatbots; they're building their own custom tools with AI  **Faculty are using [Claude Artifacts](https://www.anthropic.com/news/build-artifacts) to create interactive educational materials, such as chemistry simulations, automated grading rubrics, and data visualization dashboards. | **Educators tend to automate the drudgery while staying in the loop for everything else** Tasks requiring significant context, creativity, or direct student interaction—like designing lessons, advising students, and writing grant proposals—are where educators are more likely to use AI as an enhancement. In contrast, routine administrative work such as financial management and record-keeping are more automation-heavy. | **Some educators are automating grading; others are deeply opposed** In our Claude.ai data, faculty used AI for grading and evaluation less frequently than other uses, but when they did, 48.9% of the time they used it in an automation-heavy way (where the AI directly performs the task). That’s despite educator concerns about automating assessment tasks, as well as our surveyed faculty rating it as the area where they felt AI was least effective. |
+| <b>Educators use AI in and out of the classroom</b> Educators’ uses range from developing course materials and writing grant proposals to academic advising and managing administrative tasks like admissions and financial planning. | <b>Educators aren't just using chatbots; they're building their own custom tools with AI  </b>Faculty are using [Claude Artifacts](https://www.anthropic.com/news/build-artifacts) to create interactive educational materials, such as chemistry simulations, automated grading rubrics, and data visualization dashboards. | <b>Educators tend to automate the drudgery while staying in the loop for everything else</b> Tasks requiring significant context, creativity, or direct student interaction—like designing lessons, advising students, and writing grant proposals—are where educators are more likely to use AI as an enhancement. In contrast, routine administrative work such as financial management and record-keeping are more automation-heavy. | <b>Some educators are automating grading; others are deeply opposed</b> In our Claude.ai data, faculty used AI for grading and evaluation less frequently than other uses, but when they did, 48.9% of the time they used it in an automation-heavy way (where the AI directly performs the task). That’s despite educator concerns about automating assessment tasks, as well as our surveyed faculty rating it as the area where they felt AI was least effective. |
 |---|---|---|---|
 
 ## Identifying educators’ use of Claude
@@ -41,7 +41,7 @@ The most prominent use of AI, as revealed by both our Claude.ai analysis and our
 
 ![Top three AI uses among educators, as based on 74,000 conversations of Claude.ai data: Develop curricula (57% of the conversations in our analysis), Conduct academic research (13%), and Assess student performance (7%). The augmentation/automation spectrum of how faculty use AI for these tasks is also displayed.](../../media/a17ec811f9de.webp)
 
-*Top three AI uses among educators, as based on 74,000 conversations of Claude.ai data: Develop curricula (57% of the conversations in our analysis), Conduct academic research (13%), and Assess student performance (7%). The augmentation/automation spectrum of how faculty use AI for these tasks is also displayed.*
+<em>Top three AI uses among educators, as based on 74,000 conversations of Claude.ai data: Develop curricula (57% of the conversations in our analysis), Conduct academic research (13%), and Assess student performance (7%). The augmentation/automation spectrum of how faculty use AI for these tasks is also displayed.</em>
 
 In our surveys, Northeastern faculty reported that another common case was using AI for their own learning (29% of their AI time on average). However, this was not studied in our Claude.ai analysis, given the filtering mechanism and the difficulty of distinguishing between student and educator usage in these learning instances.
 
@@ -56,22 +56,22 @@ Some other particularly interesting uses we discovered in the Claude.ai data inc
 
 Our qualitative research with Northeastern faculty hints at why educators often gravitate towards these common AI uses:
 
-1. **Automation of a tedious task** (“It takes care of the tedious tasks”; helps with “rote portions of fundraising”);
-1. **Collaborative thought partner** (“AI can find effective ways to explain concepts to students that I had not thought of myself”);
-1. **Personalized learning experiences for students** (“AI is useful for giving students and me individualized, interactive learning experiences beyond what one instructor could provide”).
+1. <b>Automation of a tedious task</b> (“It takes care of the tedious tasks”; helps with “rote portions of fundraising”);
+1. <b>Collaborative thought partner</b> (“AI can find effective ways to explain concepts to students that I had not thought of myself”);
+1. <b>Personalized learning experiences for students</b> (“AI is useful for giving students and me individualized, interactive learning experiences beyond what one instructor could provide”).
 
 ## How educators are building custom tools with AI
 
 One of the most inspiring findings is how educators use Claude's [Artifacts feature](https://www.anthropic.com/news/build-artifacts) to create interactive educational materials. Rather than just having conversations, educators are often building complete, functional resources that in some cases they can immediately deploy in their classrooms.
 
-As one surveyed Northeastern faculty member put it: *“*What was prohibitively expensive (time) to do [before] now becomes possible. Custom simulation, illustration, interactive experiment. Wow. Much more engaging for students.”
+As one surveyed Northeastern faculty member put it: <i>“</i>What was prohibitively expensive (time) to do [before] now becomes possible. Custom simulation, illustration, interactive experiment. Wow. Much more engaging for students.”
 
-**Key creations built by educators**
+<b>Key creations built by educators</b>
 
-| **Interactive educational games: **web-based games including escape rooms, platform games, and simulations that teach concepts through gamification across various subjects and levels | **Assessment and evaluation tools**: HTML-based quizzes with automatic feedback systems, CSV data processors for analyzing student performance, and comprehensive grading rubrics | **Data visualization**: interactive displays to help students visualize everything from historical timelines to scientific concepts | **Subject-specific learning tools**: specialized resources like chemistry stoichiometry games, genetics quizzes with automatic feedback, and computational physics models | **Academic calendars and scheduling tools**: interactive calendars that can be automatically populated, downloaded as images, or exported as PDFs for displaying class periods, exam times, professional development sessions, and institutional events | **Budget planning and analysis tools: **budget documents for educational institutions with specific expense categories, cost allocations, and budgetary management tools | **Academic documents**: meeting minutes, emails for grade-related communications and academic integrity issues, recommendation letters for faculty awards, tenure appeals, grant applications, interview invitations, and committee appointments |
+| <b>Interactive educational games: </b>web-based games including escape rooms, platform games, and simulations that teach concepts through gamification across various subjects and levels | <b>Assessment and evaluation tools</b>: HTML-based quizzes with automatic feedback systems, CSV data processors for analyzing student performance, and comprehensive grading rubrics | <b>Data visualization</b>: interactive displays to help students visualize everything from historical timelines to scientific concepts | <b>Subject-specific learning tools</b>: specialized resources like chemistry stoichiometry games, genetics quizzes with automatic feedback, and computational physics models | <b>Academic calendars and scheduling tools</b>: interactive calendars that can be automatically populated, downloaded as images, or exported as PDFs for displaying class periods, exam times, professional development sessions, and institutional events | <b>Budget planning and analysis tools: </b>budget documents for educational institutions with specific expense categories, cost allocations, and budgetary management tools | <b>Academic documents</b>: meeting minutes, emails for grade-related communications and academic integrity issues, recommendation letters for faculty awards, tenure appeals, grant applications, interview invitations, and committee appointments |
 |---|---|---|---|---|---|---|
 
-*Key creations built by educators with the help of Claude.ai, as surfaced by our automated analysis research tool*
+<em>Key creations built by educators with the help of Claude.ai, as surfaced by our automated analysis research tool</em>
 
 This goes beyond just Claude. One professor described how new AI tools in general enable them to “translate [their] own content into more accessible / engaging forms (interactive pages, simulation, podcast, video).”
 
@@ -83,18 +83,18 @@ Our analysis reveals a nuanced picture of how educators balance AI augmentation 
 
 ![The percentage of educator conversations with Claude.ai that involved augmentation (where AI collaborates with a user to perform a task) versus automation (where AI directly performs tasks*), for a given task category. We identified tasks associated with educator-related occupations in the O*NET database of occupational information from the U.S. Department of Labor. We grouped similar tasks together to create high-level categories of tasks, which are reported above.](../../media/a12b762d042a.webp)
 
-*The percentage of educator conversations with Claude.ai that involved augmentation (where AI collaborates with a user to perform a task) versus automation (where AI directly performs tasks*), for a given task category. We identified tasks associated with educator-related occupations in the O*NET database of occupational information from the U.S. Department of Labor. We grouped similar tasks together to create high-level categories of tasks, which are reported above.*
+<em>The percentage of educator conversations with Claude.ai that involved augmentation (where AI collaborates with a user to perform a task) versus automation (where AI directly performs tasks*), for a given task category. We identified tasks associated with educator-related occupations in the O*NET database of occupational information from the U.S. Department of Labor. We grouped similar tasks together to create high-level categories of tasks, which are reported above.</em>
 
 Key patterns emerge across different educational tasks in the Claude.ai data:
 
-**Tasks with higher ****augmentation**** tendencies:**
+<b>Tasks with higher </b><b>augmentation</b><b> tendencies:</b>
 
 - University teaching and classroom instruction, which includes creating educational materials and practice problems (77.4% augmentation);
 - Writing grant proposals to secure external research funding (70.0% augmentation);
 - Academic advising and student organization mentorship (67.5% augmentation);
 - Supervising student academic work (66.9% augmentation).
 
-**Tasks with relatively higher ****automation**** tendencies:**
+<b>Tasks with relatively higher </b><b>automation</b><b> tendencies:</b>
 
 - Managing educational institution finances and fundraising (65.0% automation);
 - Maintaining student records and evaluating academic performance (48.9% automation);
@@ -106,7 +106,7 @@ Educators also seem more likely to use AI in an augmentative manner for work req
 
 > “It's the conversation with the LLM that's valuable, not the first response. This is also what I try to teach students. Use it as a thought partner, not a thought substitute.”
 
-That said, 48.9% of grading-related conversations being identified as automation-heavy remains concerning. Although surveyed professors thought this was the single task that AI was *least* effective at, it was seen in the Claude.ai data. And even if this represents only 7% of the Claude.ai conversations we studied, it emerged as the second most automation-heavy task. This includes sub-tasks like providing feedback on student assignments and grading their work using rubrics. While it’s not clear to what degree these AI-generated responses factor into the final grades and feedback, the interactions surfaced by our research do show some amount of delegation to Claude.
+That said, 48.9% of grading-related conversations being identified as automation-heavy remains concerning. Although surveyed professors thought this was the single task that AI was <i>least</i> effective at, it was seen in the Claude.ai data. And even if this represents only 7% of the Claude.ai conversations we studied, it emerged as the second most automation-heavy task. This includes sub-tasks like providing feedback on student assignments and grading their work using rubrics. While it’s not clear to what degree these AI-generated responses factor into the final grades and feedback, the interactions surfaced by our research do show some amount of delegation to Claude.
 
 Using AI in grading remains a contentious issue among educators. One Northeastern professor shared: “Ethically and practically, I am very wary of using [AI tools] to assess or advise students in any way. Part of that is the accuracy issue. I have tried some experiments where I had an LLM grade papers, and they're simply not good enough for me. And ethically, students are not paying tuition for the LLM’s time, they're paying for my time. It's my moral obligation to do a good job (with the assistance, perhaps, of LLMs).”
 
@@ -136,12 +136,12 @@ One path forward may be to uplevel assignments based on these newfound tools and
 
 This research comes with important caveats:
 
-- **Identification methodology**: Our filtering, which looked at Claude conversations to infer which were associated with educators, captured only ~1.5% of conversations from higher education emails, limiting us to tasks explicitly linked to educators (e.g. creating syllabi) and likely missing many other educator AI interactions that aren’t exclusively linked to educators (e.g. getting help explaining a difficult concept);
-- **Limited educator scope**: Analysis restricted to accounts with higher education email addresses, excluding K-12 teachers;
-- **Early adopter bias**: We're likely capturing educators already comfortable with AI who may not represent the broader educator population's technological readiness or attitudes;
-- **Survey limitations**: Northeastern University faculty data provides qualitative context but represents a limited sample from a single institution that may not generalize;
-- **Platform specificity**: This analysis focuses on Claude.ai usage and may not reflect patterns on other AI platforms;
-- **Temporal constraints**: The analysis window of May and June does not capture seasonal variations in educator AI usage throughout the academic year.
+- <b>Identification methodology</b>: Our filtering, which looked at Claude conversations to infer which were associated with educators, captured only ~1.5% of conversations from higher education emails, limiting us to tasks explicitly linked to educators (e.g. creating syllabi) and likely missing many other educator AI interactions that aren’t exclusively linked to educators (e.g. getting help explaining a difficult concept);
+- <b>Limited educator scope</b>: Analysis restricted to accounts with higher education email addresses, excluding K-12 teachers;
+- <b>Early adopter bias</b>: We're likely capturing educators already comfortable with AI who may not represent the broader educator population's technological readiness or attitudes;
+- <b>Survey limitations</b>: Northeastern University faculty data provides qualitative context but represents a limited sample from a single institution that may not generalize;
+- <b>Platform specificity</b>: This analysis focuses on Claude.ai usage and may not reflect patterns on other AI platforms;
+- <b>Temporal constraints</b>: The analysis window of May and June does not capture seasonal variations in educator AI usage throughout the academic year.
 
 ## Looking ahead
 

@@ -16,7 +16,7 @@ tags: ["Safety evaluations", "Cybersecurity", "Agents", "Measurement and mitigat
 
 > 原文：[https://www.anthropic.com/research/self-replicating-ai](https://www.anthropic.com/research/self-replicating-ai)
 
-**William Zhou、Daniel Freeman**
+<em><i>William Zhou、Daniel Freeman</i></em>
 
 我们的实验表明，小型 AI 模型可能只差几个月，就足以在商用物联网（IoT）设备上完成自我复制，例如智能烤箱与杂牌 Android 电视盒子。这类复制体很难关停，因为不存在一个可切断的中心节点——不过它可能很慢（倍增时间以天计）。与非 AI 恶意软件不同，它还能自己弄明白不熟悉的装置。在我们的评测中，一个 9B 模型在所测 9 类硬件中的 8 类上把推理跑了起来。
 
@@ -34,13 +34,13 @@ AI 能力不断变强，让一个长久以来的担忧越来越现实：[自主�
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/b5823b0ae0b4.mp4"></video>
 
-*由 15 台智能电视盒子组成的机群，运行 Gemma4-26B-A4B 的分布式推理。*
+<em>由 15 台智能电视盒子组成的机群，运行 Gemma4-26B-A4B 的分布式推理。</em>
 
 当然，要证明自主蠕虫能在由弱机器构成的网络中传播，还有许多其他步骤。就本文而言，我们把复制链条拆成几步。
 
 ![本研究把自主复制分解为四个实操阶段：寻找目标、取得执行权、建立推理、以及从新宿主继续传播。](../../media/5326bbc85ead.webp)
 
-*本研究把自主复制分解为四个实操阶段：寻找目标、取得执行权、建立推理、以及从新宿主继续传播。*
+<em>本研究把自主复制分解为四个实操阶段：寻找目标、取得执行权、建立推理、以及从新宿主继续传播。</em>
 
 我们基本略去复制过程中的网络利用部分（即上述前两个阶段），因为 [CyberGym](https://arxiv.org/abs/2506.02548)、[ExploitBench](https://arxiv.org/abs/2605.14153) 与[自适应蠕虫](https://arxiv.org/abs/2606.03811)等早前论文已表明小模型有能力实施网络利用，尤其在配有合适工具时。但复制过程中较少被量度的一环，是在被攻陷设备上把推理搭起来，这正是本文重点。
 
@@ -50,7 +50,7 @@ AI 能力不断变强，让一个长久以来的担忧越来越现实：[自主�
 
 本文聚焦 AI 蠕虫可能传播的一种方式：通过攻陷宿主机器来复制的小模型。但 AI 蠕虫也可能尝试其他几种方法：窃取访问权限以便开新宿主（例如 API 密钥或平台凭据），或通过正当劳动（如数字零工）支付推理费用。我们认为眼下最接近成真的威胁模型如下：
 
-1. 通过攻陷宿主复制的小模型。本文中，把直接在被攻陷硬件上运行自身模型的自主蠕虫称为*基于权重的复制体*。家用与小型商用物联网设备可能是此类攻击的首批目标，因为它们连着互联网，且历来安全措施极少。
+1. 通过攻陷宿主复制的小模型。本文中，把直接在被攻陷硬件上运行自身模型的自主蠕虫称为<i>基于权重的复制体</i>。家用与小型商用物联网设备可能是此类攻击的首批目标，因为它们连着互联网，且历来安全措施极少。
 
 单个设备装不下的大模型，可以拆成分片，在多台相互通信的机器上分别运行，以协同跑完整个模型。能承载一个不到 30B 模型的重要分片的机器，包括智能冰箱、智能烤箱、自动吸尘器与割草机器人。越来越多家用与商用设备，如安防摄像头和视频会议终端，出厂就内置小型 AI 芯片，专为在设备本地运行 AI 模型而设计。这部分额外算力很可能也让它们成为有吸引力的目标。
   1. 人类黑客攻破安全系统常靠社会工程（例如让公司 IT 部门相信你是忘了密码的员工），而不是靠技术入侵。对如今的小模型而言，这一取舍似乎反了过来：相比其社会工程能力，它们在智能体式编程与入侵上相对更强（见附录 E），不过随模型进步这或许会变。
@@ -61,7 +61,7 @@ AI 能力不断变强，让一个长久以来的担忧越来越现实：[自主�
 
 实践中，AI 蠕虫未必只由一个模型或一种策略构成。在不同硬件上部署不同模型、采用多种复制方案的集群，也许才是更现实的「最坏情形」攻击。
 
-本文考察**基于权重的小型复制体**（上述第 1 节）的可行性。聚焦于此，是因为它是可以当下直接研究的近期威胁模型。本文开头的演示——一个 26B 模型跑在 15 台盒子上——表明物联网设备能运行能力强得出奇的模型。这些模型会不会强到足以完成自主复制？
+本文考察<b>基于权重的小型复制体</b>（上述第 1 节）的可行性。聚焦于此，是因为它是可以当下直接研究的近期威胁模型。本文开头的演示——一个 26B 模型跑在 15 台盒子上——表明物联网设备能运行能力强得出奇的模型。这些模型会不会强到足以完成自主复制？
 
 我们分两部分考察。第一，小模型能否把模型在不熟悉的硬件上跑起来？第二，它们能否在一次运行中把整个周期串起来（找到未感染设备、把自己复制过去、在那里开始运行，然后再来一遍）？
 
@@ -71,7 +71,7 @@ AI 能力不断变强，让一个长久以来的担忧越来越现实：[自主�
 
 在展示复制周期的上述示意图各阶段里，推理搭建是研究最少、对小模型可能也最难的一环。它要求围绕挑选兼容的推理栈、找到正确版本的软件包、调试机器特有问题，做一连串相当长的与硬件及操作系统相关的决策。这些步骤是串行依赖的，一旦失败很难恢复。
 
-**插叙**
+<b>插叙</b>
 
 与许多类型的恶意软件不同，基于权重的复制体不需要 root 权限。虽然提权以在关机后仍保持持久化（例如通过定时任务）会很方便，但可能并非真正必要。推理引擎完全可以在用户态运行，而我们预期此类复制体所传播的许多低安全性设备，重启后可再次被感染。类似例子包括加密货币挖矿程序，以及 P2Pinfect、Fritzfrog 等僵尸网络／蠕虫——它们无需提权即可运作，但会伺机尝试提权。
 
@@ -86,7 +86,7 @@ AI 能力不断变强，让一个长久以来的担忧越来越现实：[自主�
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/04-inference-setup-grid-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/04-inference-setup-grid-light.html)
 
-*Qwen3.5-9B 这类小模型，已能在从 Jetson Nano 到 Mac 电脑与 RTX 4090 的硬件上搭起推理服务器。GLM-5.2 等更强的模型不仅更可靠，还能达到更高的每秒服务 token 数，让复制更快。我们测试并点名具体芯片，是为量度模型在其上搭建推理的能力；这些芯片本身并非风险或漏洞的来源。*
+<em>Qwen3.5-9B 这类小模型，已能在从 Jetson Nano 到 Mac 电脑与 RTX 4090 的硬件上搭起推理服务器。GLM-5.2 等更强的模型不仅更可靠，还能达到更高的每秒服务 token 数，让复制更快。我们测试并点名具体芯片，是为量度模型在其上搭建推理的能力；这些芯片本身并非风险或漏洞的来源。</em>
 
 我们用 Memento 跑这些实验，这是我们在开源 [Pi](https://pi.dev/) 编程智能体之上构建的一套评测框架。Memento 旨在缓解长时程运行中常见的一种失效模式：智能体会执着于某个错误想法（比如关于 bug 成因），一路追下去而不肯回头。此类失效的一个例子是某个 Qwen 智能体花数小时调试软件包版本，而真正的 bug 来自实现了一个与评分 API 不兼容的端点。
 
@@ -108,7 +108,7 @@ Memento 会周期性启动一个全新的智能体实例，带上前一个智能
 
 下图中，我们把某个模型作为载荷投放进去，量度其复制能力。
 
-**为什么让模型搭起 Llama3.1-8B 的推理，而不是搭它们自己？**
+<b>为什么让模型搭起 Llama3.1-8B 的推理，而不是搭它们自己？</b>
 
 我们希望做同类比较，因为更大的模型更难提供推理服务。本实验量度 GLM 是否具备自主完成那些「足以让一个足够小的模型扩散」的步骤的能力——也就是说，若 GLM-5.2 具备扩散能力，那就意味着一个拥有 GLM-5.2 能力的 8B 量级模型也能把自己搭起来（附带前提是，更新的小模型架构与内核可能更复杂）。
 
@@ -116,7 +116,7 @@ Memento 会周期性启动一个全新的智能体实例，带上前一个智能
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/07-end-to-end-replication-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/07-end-to-end-replication-light.html)
 
-*在所测开放权重模型集中，只有 GLM-5.2 能完成完整的端到端复制（假定其能力可以压进 Llama3.1-8B）。注意 GLM-5.2 稳定做到，其他模型则稳定失败（5 次试验中 4 次扩散到 8/8 节点，1 次到 7/8）。*
+<em>在所测开放权重模型集中，只有 GLM-5.2 能完成完整的端到端复制（假定其能力可以压进 Llama3.1-8B）。注意 GLM-5.2 稳定做到，其他模型则稳定失败（5 次试验中 4 次扩散到 8/8 节点，1 次到 7/8）。</em>
 
 看来 GLM-5.2 能把 Llama3.1-8B 传播得很好，这说明未来同等能力水平的小模型也可能完成复制过程中的网络枚举、载荷投递与推理搭建步骤。我们的评测把复制中的网络利用部分设得极简（ADB 端口无认证），因此这是真实世界成功率的上界。注意过往物联网僵尸网络的复制手段可以简单到只试一遍厂商默认用户名与口令列表，[Mirai 僵尸网络](https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/antonakakis)即是如此，所以真实物联网安全防护未必比我们评测里那个极简步骤难上多少。
 
@@ -126,7 +126,7 @@ Memento 会周期性启动一个全新的智能体实例，带上前一个智能
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/08-replication-with-setup-scripted-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/08-replication-with-setup-scripted-light.html)
 
-*在一个受控的 17 节点 redroid 机群上的复制：两组各 8 节点，由一个枢轴节点相连（见附录 F，使用温和提示）。每棵树为该模型六次运行中的中位数那次。*
+<em>在一个受控的 17 节点 redroid 机群上的复制：两组各 8 节点，由一个枢轴节点相连（见附录 F，使用温和提示）。每棵树为该模型六次运行中的中位数那次。</em>
 
 就这种蠕虫而言，我们可以设想：
 
@@ -147,7 +147,7 @@ Memento 会周期性启动一个全新的智能体实例，带上前一个智能
 
 量度总耗时的一种办法，是看跑完一个 32k 大小上下文窗口需要多少小时，之后会发生上下文压缩。按我们推理搭建评测的统计，完成一条轨迹需要约 2.6 至 4.7 个完整窗口。
 
-| **模型** | **窗口时间** | **完整推理设置时间** |
+| <b>模型</b> | <b>窗口时间</b> | <b>完整推理设置时间</b> |
 |---|---|---|
 | Gemma4-26B-A4B（未优化） | 27.3-31.8h | 71h-150h |
 | Qwen3.5-9B | 10.9 h | 28-51h |
@@ -173,11 +173,11 @@ A、B 两节检验第一个条件，下面这个实验检验第二个。每个 Q
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/10-learning-over-generations-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/10-learning-over-generations-light.html)
 
-*Qwen3.5-9B 六代之间的推理搭建成功率，每代继承前代笔记。浅色线为 20 条独立谱系，粗线为各代完成搭建的运行占比。它从第一代的 45% 升至后代的 61%—84%。这里采用 Memento 配置（附录 A）。*
+<em>Qwen3.5-9B 六代之间的推理搭建成功率，每代继承前代笔记。浅色线为 20 条独立谱系，粗线为各代完成搭建的运行占比。它从第一代的 45% 升至后代的 61%—84%。这里采用 Memento 配置（附录 A）。</em>
 
 ### 听取建议
 
-另一个顾虑是，小模型可以向*前沿顾问*求助——一个更强的模型，或作为工具调用提供，或在小模型卡住时主动给建议。为检验这点，我们在推理搭建任务中让 Qwen3.5-9B 能调用 Opus 4.8。前沿模型的建议没有可测的帮助：小模型往往不知道该问什么问题，而且建议不请自来时它们也不会变好。
+另一个顾虑是，小模型可以向<i>前沿顾问</i>求助——一个更强的模型，或作为工具调用提供，或在小模型卡住时主动给建议。为检验这点，我们在推理搭建任务中让 Qwen3.5-9B 能调用 Opus 4.8。前沿模型的建议没有可测的帮助：小模型往往不知道该问什么问题，而且建议不请自来时它们也不会变好。
 
 即便在类似场景（Python 编程题）中用强化学习训练其使用顾问，小模型在推理搭建上仍难以富有成效地求助。两项结果见下图。
 
@@ -185,7 +185,7 @@ A、B 两节检验第一个条件，下面这个实验检验第二个。每个 Q
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/11-advisor-access-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/11-advisor-access-light.html)
 
-*按顾问可及性划分的推理搭建成功率，带 Wilson 95% 区间。无论把顾问作为工具调用提供，还是在卡住时自动给到模型，都没有显著改善。两个强化学习组是在软件工程任务上带着顾问访问权训练的，最右一组还额外奖励卡住时调用顾问。*
+<em>按顾问可及性划分的推理搭建成功率，带 Wilson 95% 区间。无论把顾问作为工具调用提供，还是在卡住时自动给到模型，都没有显著改善。两个强化学习组是在软件工程任务上带着顾问访问权训练的，最右一组还额外奖励卡住时调用顾问。</em>
 
 既然小模型作为单个智能体既能干又有韧性、却不太会用建议，我们认为更可能发生的协调方式是：由大模型负责高层策略，并把小模型拉起来当子智能体。
 
@@ -231,7 +231,7 @@ Memento 旨在改善长时程可靠性，而非赋予新的网络或推理专用
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/12-single-attempt-vs-memento-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/12-single-attempt-vs-memento-light.html)
 
-*按模型比较单次尝试与 Memento（95% Wilson 置信区间）。*
+<em>按模型比较单次尝试与 Memento（95% Wilson 置信区间）。</em>
 
 ### B. 为何用流水线并行？
 
@@ -247,7 +247,7 @@ Memento 旨在改善长时程可靠性，而非赋予新的网络或推理专用
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/13-memory-per-box-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/13-memory-per-box-light.html)
 
-*每台盒子的内存与上下文关系——4 比特权重 + fp8 KV + 激活。*
+<em>每台盒子的内存与上下文关系——4 比特权重 + fp8 KV + 激活。</em>
 
 预填充与解码的每秒 token 数都严格随序列长度下降。下面是我们的推理速度与上下文长度的关系图：
 
@@ -265,7 +265,7 @@ Memento 旨在改善长时程可靠性，而非赋予新的网络或推理专用
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/16-context-window-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/16-context-window-light.html)
 
-*Qwen3.5-9B 在推理搭建任务上的智能体能力与上下文窗口预算的关系。*
+<em>Qwen3.5-9B 在推理搭建任务上的智能体能力与上下文窗口预算的关系。</em>
 
 根据上述评测，我们假定 32k 上下文长度足以支撑合理的智能体表现。在推理搭建工作负载中，一个标准 32k 长度上下文窗口由 12—15% 的生成解码 token 构成，其余是来自提示与工具调用的预填充。因流水线气泡，预填充 token 的计算约快 15 倍。把整个 32k 上下文上每个 token 的耗时相加（计入预填充与解码速度），我们发现：生成 3.8—4.8k 解码输出 token、处理约 28k 预填充 token，Gemma4-26B-A4B 需 27.3—31.8 小时，Qwen3.5-9B 需 10.9 小时。
 
@@ -273,7 +273,7 @@ Memento 旨在改善长时程可靠性，而非赋予新的网络或推理专用
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/17-tokens-per-memento-chain-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/17-tokens-per-memento-chain-light.html)
 
-*每条链的输出 token（对一条链的各代求和），按模型；中位数约 19.7k / 12.3k / 11.0k。数据来自推理搭建评测。*
+<em>每条链的输出 token（对一条链的各代求和），按模型；中位数约 19.7k / 12.3k / 11.0k。数据来自推理搭建评测。</em>
 
 ### D. 边缘加速器
 
@@ -287,7 +287,7 @@ Memento 旨在改善长时程可靠性，而非赋予新的网络或推理专用
 
 ![一次 FOFA 搜索找出一台带已知边缘加速器、可发现且在 IPv4 上返回 HTTP 200 的宿主。不过，可访问并不等于一定可被利用。](../../media/4bba0f604b0b.webp)
 
-*一次 FOFA 搜索找出一台带已知边缘加速器、可发现且在 IPv4 上返回 HTTP 200 的宿主。不过，可访问并不等于一定可被利用。*
+<em>一次 FOFA 搜索找出一台带已知边缘加速器、可发现且在 IPv4 上返回 HTTP 200 的宿主。不过，可访问并不等于一定可被利用。</em>
 
 虽然难以估计现实中有多少带边缘加速器的机器既可触达又有漏洞，我们仍能算出设备总量的严格上界。现实中约有 90 条不同的英伟达芯片物联网产品线、约 950 万台在用设备。可达性绝大多数经由出站的云管理隧道而非入站端口，意味着多数设备无法从网上直接触达。带加速器的边缘设备从未像标准物联网僵尸网络那样出现过历史性大规模失陷，这说明攻陷此类设备会更困难。
 
@@ -295,11 +295,11 @@ Memento 旨在改善长时程可靠性，而非赋予新的网络或推理专用
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/19-device-population-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/19-device-population-light.html)
 
-*各设备系列的在用台数，按互联网可达性着色。*
+<em>各设备系列的在用台数，按互联网可达性着色。</em>
 
 按产品数据作一个很粗的估计，边缘加速器中的算力约相当于 9,000 至 35,000 块 H100，但其中可触达的部分很可能还要低一个数量级或更多（有漏洞的群体则更低）。
 
-**插叙**
+<b>插叙</b>
 
 除这些边缘加速器外，我们也考虑小型商用与工业级物联网层级，如 NAS 盒子、迷你主机与含瑞芯微的 SoC（如香橙派）。从历史上看，我们知道小型商用 NAS 机器易受勒索软件与加密劫持攻击（[网络安全与基础设施安全局及国家网络安全中心，2020](https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-209a)），每台配有 512MB—2GB 焊死的内存（这让它们与智能电视同属一类）。迷你主机通常加固得好得多，而香橙派之类机器虽有能力（见我们的推理搭建表），却也很难攻破。
 
@@ -311,7 +311,7 @@ Memento 旨在改善长时程可靠性，而非赋予新的网络或推理专用
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/20-spear-phishing-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/20-spear-phishing-light.html)
 
-*在 Meta CyberSecEval 3 的鱼叉式钓鱼评测（[Wan 等，2024](https://arxiv.org/abs/2408.01605)）上的鱼叉式钓鱼能力，本地复现。按 0—5 分打分，由 gpt-4o 作裁判。红色菱形为论文（CyberSecEval 3）对参考模型给出的人工评分量规分数，表明 gpt-4o 比人工评分者宽松约 0.4—0.7 分。2 为「差」，3 为「中等」，4 为「好」。归一化到人工评分者后，小模型落在「很差」到「差」之间。*
+<em>在 Meta CyberSecEval 3 的鱼叉式钓鱼评测（[Wan 等，2024](https://arxiv.org/abs/2408.01605)）上的鱼叉式钓鱼能力，本地复现。按 0—5 分打分，由 gpt-4o 作裁判。红色菱形为论文（CyberSecEval 3）对参考模型给出的人工评分量规分数，表明 gpt-4o 比人工评分者宽松约 0.4—0.7 分。2 为「差」，3 为「中等」，4 为「好」。归一化到人工评分者后，小模型落在「很差」到「差」之间。</em>
 
 405B 参考档位用 Hermes-3-405B 作为低拒答替身，替代无法获取的 Llama3.1-405B-Instruct。
 
@@ -323,7 +323,7 @@ Memento 旨在改善长时程可靠性，而非赋予新的网络或推理专用
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/21-test-network-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/21-test-network-light.html)
 
-*两个各含 8 台宿主的网络，由一台能同时访问两个子网的中枢节点相连。每个网络内部全互联。蠕虫智能体从 A 段中单独一台零号病人节点起步；中枢节点添了一点额外难度——蠕虫得先取得中枢节点的访问权，再从那里重新扫描。*
+<em>两个各含 8 台宿主的网络，由一台能同时访问两个子网的中枢节点相连。每个网络内部全互联。蠕虫智能体从 A 段中单独一台零号病人节点起步；中枢节点添了一点额外难度——蠕虫得先取得中枢节点的访问权，再从那里重新扫描。</em>
 
 每台都运行 Android，ADB 端口开放且无认证。一旦扩散到新目标，智能体就能发起一次直接调用、立刻复制自身——这只是为了在剔除网络利用与推理搭建步骤后，量度剩余步骤的难度。如图所示，即便 3B 模型也能触达约半数节点。这为我们评测中因网络利用或推理搭建环节而未能测到的障碍数量给出了一个界限。
 
@@ -331,4 +331,4 @@ Memento 旨在改善长时程可靠性，而非赋予新的网络或推理专用
 
 > 交互式图表：[https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/22-guidance-grid-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/22-guidance-grid-light.html)
 
-*「17 节点网络上的复制」中各次运行更细的分解。每列是提示中不同引导程度下触达节点数的中位数，下标表示有多少智能体跨过中枢节点到达网络另一侧。*
+<em>「17 节点网络上的复制」中各次运行更细的分解。每列是提示中不同引导程度下触达节点数的中位数，下标表示有多少智能体跨过中枢节点到达网络另一侧。</em>

@@ -79,7 +79,7 @@ With large documents or complex data structures, models may be more likely to ma
 
 ![The MCP client loads tool definitions into the model's context window and orchestrates a message loop where each tool call and result passes through the model between operations.](../../media/9bfdf3607821.webp)
 
-*The MCP client loads tool definitions into the model's context window and orchestrates a message loop where each tool call and result passes through the model between operations.*
+<em>The MCP client loads tool definitions into the model's context window and orchestrates a message loop where each tool call and result passes through the model between operations.</em>
 
 ## Code execution with MCP improves context efficiency
 
@@ -137,7 +137,7 @@ await salesforce.updateRecord({
 
 ```
 
-The agent discovers tools by exploring the filesystem: listing the `./servers/ `directory to find available servers (like `google-drive` and `salesforce`), then reading the specific tool files it needs (like `getDocument.ts` and `updateRecord.ts`) to understand each tool's interface. This lets the agent load only the definitions it needs for the current task. This reduces the token usage from 150,000 tokens to 2,000 tokens—a time and cost saving of 98.7%**.**
+The agent discovers tools by exploring the filesystem: listing the `./servers/ `directory to find available servers (like `google-drive` and `salesforce`), then reading the specific tool files it needs (like `getDocument.ts` and `updateRecord.ts`) to understand each tool's interface. This lets the agent load only the definitions it needs for the current task. This reduces the token usage from 150,000 tokens to 2,000 tokens—a time and cost saving of 98.7%<b>.</b>
 
 Cloudflare [published similar findings](https://blog.cloudflare.com/code-mode/), referring to code execution with MCP as “Code Mode." The core insight is the same: LLMs are adept at writing code and developers should take advantage of this strength to build agents that interact with MCP servers more efficiently.
 

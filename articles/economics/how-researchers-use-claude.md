@@ -16,16 +16,16 @@ tags: ["Discovery", "How people use AI", "Economic Index", "Productivity", "Clau
 
 > 原文：[https://www.anthropic.com/research/how-researchers-use-claude](https://www.anthropic.com/research/how-researchers-use-claude)
 
-**Johannes Hermle*、Ben Jones*、Lukas Althoff*、Ryan Heller、Thomas Lyttelton、Carolyn Stein、Nathan Wilmers、Maxim Massenkoff、Peter McCrory**
+<em><i>Johannes Hermle*、Ben Jones*、Lukas Althoff*、Ryan Heller、Thomas Lyttelton、Carolyn Stein、Nathan Wilmers、Maxim Massenkoff、Peter McCrory</i></em>
 
-***报告主笔作者**
+<em><i>*报告主笔作者</i></em>
 
 ## 总结
 
-- **我们测量什么。**AI 本可加快科学发现，但能快多少，取决于 AI 能做什么、以及科学家怎么用它。我们用保护隐私的方法，研究 20.7 万次 Claude 与 Claude Code 研究会话，以理解 Claude 在各科学领域与研究任务中的使用情况。开展这项研究，是为了帮助公众更好地了解当下 AI 用于科学的状况，并评估 AI 未来可能对科学发现产生的影响。
-- **科学家在哪里用 Claude。**按各领域研究者人数折算，Claude 在形式科学（如计算机科学、数学与统计学）中用得更多，在健康与以实验室为基础的物理科学中用得更少。科学家主要用 Claude 分析数据与写作。仅数据分析一项就占 Claude 上约三分之一、Claude Code 上近一半的会话。他们较少用它来产生想法与收集数据，尽管在配套调查中，他们把这两类任务列为对科学发现最重要。不过，专为科研设计的 AI 工具有望缩小「科学家实际用 AI 做的任务」与「他们认为最重要的任务」之间的差距。例如在 Claude Science 上，构思产生所占的使用份额约为 Claude 上的两倍。
-- **Claude 的使用如何跟随 AI 能力。**我们构造了一项度量，衡量 AI 在理论上能把每项研究任务做得多好。AI 最适合的任务（该度量上前 20%）所获 Claude 使用量，是按研究者投入时间所预测的两到四倍。AI 最不适合的任务（后 20%，包含大部分体力工作）几乎无人使用。各领域也呈现同样规律：AI 能很好完成许多任务的领域，如计算机科学与统计学，用 Claude 更多。
-- **这对科学发现的速度可能意味着什么。**我们用一个简单模型探讨 AI 能把研究加速到何种程度。若现有 AI 能力被广泛采用，某些领域的研究产出可能翻倍。若 AI 能承担全部非体力研究工作，计算机科学与统计学等领域的产出最多可提升 15 倍，而受物理瓶颈制约的台架科学（如化学与生物学）则提升三到四倍。在我们对积极使用 AI 的研究者的调查中，约 40% 预期 AI 模型到 2030 年能独立完成完整研究项目。
+- <b>我们测量什么。</b>AI 本可加快科学发现，但能快多少，取决于 AI 能做什么、以及科学家怎么用它。我们用保护隐私的方法，研究 20.7 万次 Claude 与 Claude Code 研究会话，以理解 Claude 在各科学领域与研究任务中的使用情况。开展这项研究，是为了帮助公众更好地了解当下 AI 用于科学的状况，并评估 AI 未来可能对科学发现产生的影响。
+- <b>科学家在哪里用 Claude。</b>按各领域研究者人数折算，Claude 在形式科学（如计算机科学、数学与统计学）中用得更多，在健康与以实验室为基础的物理科学中用得更少。科学家主要用 Claude 分析数据与写作。仅数据分析一项就占 Claude 上约三分之一、Claude Code 上近一半的会话。他们较少用它来产生想法与收集数据，尽管在配套调查中，他们把这两类任务列为对科学发现最重要。不过，专为科研设计的 AI 工具有望缩小「科学家实际用 AI 做的任务」与「他们认为最重要的任务」之间的差距。例如在 Claude Science 上，构思产生所占的使用份额约为 Claude 上的两倍。
+- <b>Claude 的使用如何跟随 AI 能力。</b>我们构造了一项度量，衡量 AI 在理论上能把每项研究任务做得多好。AI 最适合的任务（该度量上前 20%）所获 Claude 使用量，是按研究者投入时间所预测的两到四倍。AI 最不适合的任务（后 20%，包含大部分体力工作）几乎无人使用。各领域也呈现同样规律：AI 能很好完成许多任务的领域，如计算机科学与统计学，用 Claude 更多。
+- <b>这对科学发现的速度可能意味着什么。</b>我们用一个简单模型探讨 AI 能把研究加速到何种程度。若现有 AI 能力被广泛采用，某些领域的研究产出可能翻倍。若 AI 能承担全部非体力研究工作，计算机科学与统计学等领域的产出最多可提升 15 倍，而受物理瓶颈制约的台架科学（如化学与生物学）则提升三到四倍。在我们对积极使用 AI 的研究者的调查中，约 40% 预期 AI 模型到 2030 年能独立完成完整研究项目。
 
 ## 引言
 
@@ -61,15 +61,15 @@ Claude 在科学中的使用因领域而异。按研究者人数折算，计算�
 
 在 Claude Code 上，使用量与领域规模的关系较弱（与研究者人数的双对数相关 0.62），且集中在更偏定量的领域。计算机科学虽只占全球研究者的 4.3%，却独占 Claude Code 会话的 32.7%。<sup>3</sup>数学与统计学等其他形式科学相对使用也高。艺术与人文学科以及社会科学相对使用偏低，经济学这一相对定量的领域除外。
 
-![**Claude 在各科学领域的使用。**每个点代表一个领域。横轴为该领域的研究者份额，纵轴为其研究会话份额，均取对数刻度。上图为 Claude 的会话，下图为 Claude Code 的会话。](../../media/a48b31427c9b.webp)
+![Claude 在各科学领域的使用。每个点代表一个领域。横轴为该领域的研究者份额，纵轴为其研究会话份额，均取对数刻度。上图为 Claude 的会话，下图为 Claude Code 的会话。](../../media/a48b31427c9b.webp)
 
-*Figure 1：**Claude 在各科学领域的使用。**每个点代表一个领域。横轴为该领域的研究者份额，纵轴为其研究会话份额，均取对数刻度。上图为 Claude 的会话，下图为 Claude Code 的会话。*
+<em>Figure 1：<b>Claude 在各科学领域的使用。</b>每个点代表一个领域。横轴为该领域的研究者份额，纵轴为其研究会话份额，均取对数刻度。上图为 Claude 的会话，下图为 Claude Code 的会话。</em>
 
 在比较这 34 个领域内 318 个子领域的使用量时，我们观察到类似规律（图 2）。<sup>4</sup>这一更细的子领域视角显示，人工智能与机器学习格外突出：尽管只占全球研究者的 1.2%，却占 Claude 会话的 5.0%、Claude Code 会话的 15.2%。更一般地说，无论属于哪个宽泛科学门类，计算类子领域都在采用最强之列，如计算生物学、计算语言学与计算神经科学。机器人学的相对使用也高，大概因它虽聚焦物理系统，却大量依托计算方法。
 
-![**Claude 在各科学子领域的使用。**每个点代表一个子领域。横轴为子领域的研究者份额，纵轴为其研究会话份额，均取对数刻度。上图为 Claude 的会话，下图为 Claude Code 的会话。出于隐私考虑，账号过少的子领域不予显示。](../../media/cac1baff4df5.webp)
+![Claude 在各科学子领域的使用。每个点代表一个子领域。横轴为子领域的研究者份额，纵轴为其研究会话份额，均取对数刻度。上图为 Claude 的会话，下图为 Claude Code 的会话。出于隐私考虑，账号过少的子领域不予显示。](../../media/cac1baff4df5.webp)
 
-*Figure 2：**Claude 在各科学子领域的使用。**每个点代表一个子领域。横轴为子领域的研究者份额，纵轴为其研究会话份额，均取对数刻度。上图为 Claude 的会话，下图为 Claude Code 的会话。出于隐私考虑，账号过少的子领域不予显示。*
+<em>Figure 2：<b>Claude 在各科学子领域的使用。</b>每个点代表一个子领域。横轴为子领域的研究者份额，纵轴为其研究会话份额，均取对数刻度。上图为 Claude 的会话，下图为 Claude Code 的会话。出于隐私考虑，账号过少的子领域不予显示。</em>
 
 ## Claude 的使用在各类研究任务间如何变化
 
@@ -77,21 +77,21 @@ Claude 在科学中的使用因领域而异。按研究者人数折算，计算�
 
 对每个任务类别，我们分别计算其在 Claude 与 Claude Code 会话中的份额。为判断某一类别的使用是高是低，我们参考 SciNet 估计的研究者通常花在该类别上的时间份额。这些时间估计基于一个 LLM 分类器，并用记录每项任务所耗研究者时间的湿实验室研究方案、以及数千篇学术论文中任务的出现频次加以验证（见[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。这提供了一个基准，用以评估 Claude 使用量在各类别间的分布是跟随还是偏离研究者的时间分配。
 
-**按任务类别划分的使用。**数据分析任务在绝对量上使用最高，且相对研究者时间被过度代表。数据分析占 Claude 会话的 33.7%、Claude Code 会话的 48.1%，而研究者时间占比为 27.6%。写作与传播任务的使用也高，尤其在 Claude 上（32.0%，对比研究者时间 16.0%）。<sup>6</sup>数据收集任务相对使用偏低：占研究者时间的 28.6%，却仅占 Claude 会话的 11.5% 与 Claude Code 会话的 11.9%。对存在物理障碍的任务，如临床或生化数据采集，这种代表性不足尤为明显。可依赖更数字化流程的数据收集任务（如检索档案文献或文本）代表性不足较轻，而纯数字化的数据收集任务（如采集在线数据）甚至可能被过度代表。构思与假设生成任务的使用也低，占 Claude 会话 4.2%、Claude Code 会话 2.1%，而研究者时间为 7.1%。
+<b>按任务类别划分的使用。</b>数据分析任务在绝对量上使用最高，且相对研究者时间被过度代表。数据分析占 Claude 会话的 33.7%、Claude Code 会话的 48.1%，而研究者时间占比为 27.6%。写作与传播任务的使用也高，尤其在 Claude 上（32.0%，对比研究者时间 16.0%）。<sup>6</sup>数据收集任务相对使用偏低：占研究者时间的 28.6%，却仅占 Claude 会话的 11.5% 与 Claude Code 会话的 11.9%。对存在物理障碍的任务，如临床或生化数据采集，这种代表性不足尤为明显。可依赖更数字化流程的数据收集任务（如检索档案文献或文本）代表性不足较轻，而纯数字化的数据收集任务（如采集在线数据）甚至可能被过度代表。构思与假设生成任务的使用也低，占 Claude 会话 4.2%、Claude Code 会话 2.1%，而研究者时间为 7.1%。
 
-![**Claude 按科学任务类别的使用。**每行代表八大任务类别之一。橙色条为各类别在 Claude 研究会话中的份额；蓝色条为 Claude Code 研究会话的同一指标。黑线为按 SciNet 计算的研究时间估计份额（见[附录)(https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。](../../media/73e646f12b5e.webp)
+![Claude 按科学任务类别的使用。每行代表八大任务类别之一。橙色条为各类别在 Claude 研究会话中的份额；蓝色条为 Claude Code 研究会话的同一指标。黑线为按 SciNet 计算的研究时间估计份额（见[附录)(https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。](../../media/73e646f12b5e.webp)
 
-*Figure 3：**Claude 按科学任务类别的使用。**每行代表八大任务类别之一。橙色条为各类别在 Claude 研究会话中的份额；蓝色条为 Claude Code 研究会话的同一指标。黑线为按 SciNet 计算的研究时间估计份额（见[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。*
+<em>Figure 3：<b>Claude 按科学任务类别的使用。</b>每行代表八大任务类别之一。橙色条为各类别在 Claude 研究会话中的份额；蓝色条为 Claude Code 研究会话的同一指标。黑线为按 SciNet 计算的研究时间估计份额（见[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。</em>
 
-**把观测使用量与调查证据对照。**除分析 Claude 与 Claude Code 会话外，我们还调查了 528 位科学家，其自报 AI 使用情况与我们在会话中观察到的规律一致。样本以生命与健康科学领域中积极采用 AI 的研究者为主。<sup>7</sup>与图 3 所示 Claude 使用规律一致，受访者自报的 AI 使用在数据分析、写作与传播上最高，在构思与假设生成、数据收集上较低。受访者也报告在数据分析、写作与传播上更多以共享或委托方式使用 AI（图 4）。
+<b>把观测使用量与调查证据对照。</b>除分析 Claude 与 Claude Code 会话外，我们还调查了 528 位科学家，其自报 AI 使用情况与我们在会话中观察到的规律一致。样本以生命与健康科学领域中积极采用 AI 的研究者为主。<sup>7</sup>与图 3 所示 Claude 使用规律一致，受访者自报的 AI 使用在数据分析、写作与传播上最高，在构思与假设生成、数据收集上较低。受访者也报告在数据分析、写作与传播上更多以共享或委托方式使用 AI（图 4）。
 
 调查还问了哪些类别对产出重要研究成果最要紧。受访者把构思与假设生成排第一、数据收集排第二。值得注意的是，这两类在自报使用量与 Claude 会话中都被低估。低估的原因可能各不相同：数据收集大体是物理性的，构思则不是。对构思而言，科学家可能更愿意自己想点子，或觉得 AI 能力有限。我们的数据也可能少计了构思，因为它往往织进许多其他研究任务里、难以分类。但 AI 在高层次构思上或许确实更弱，比如选择该追哪个研究问题、以及设计一项研究来回答它。
 
-![**研究者自报的 AI 使用。**左图显示四类研究任务上，处于从「不用」到「自主」各使用层级的受访者百分比。右图显示受访者如何评价各类别对产出重要研究成果的重要性（在四类中分配 100 分）。](../../media/ce31e891f568.webp)
+![研究者自报的 AI 使用。左图显示四类研究任务上，处于从「不用」到「自主」各使用层级的受访者百分比。右图显示受访者如何评价各类别对产出重要研究成果的重要性（在四类中分配 100 分）。](../../media/ce31e891f568.webp)
 
-*Figure 4：**研究者自报的 AI 使用。**左图显示四类研究任务上，处于从「不用」到「自主」各使用层级的受访者百分比。右图显示受访者如何评价各类别对产出重要研究成果的重要性（在四类中分配 100 分）。*
+<em>Figure 4：<b>研究者自报的 AI 使用。</b>左图显示四类研究任务上，处于从「不用」到「自主」各使用层级的受访者百分比。右图显示受访者如何评价各类别对产出重要研究成果的重要性（在四类中分配 100 分）。</em>
 
-**Claude Science 在生物学与生物医学上的使用。**Claude 与 Claude Code 是通用界面，而面向科学的专用 AI 工具正日益可得。为研究这类工具是否支撑更专门、更高要求的研究，我们用保护隐私的分析基础设施，比较 Claude Science 上与 Claude、Claude Code 上的生物学与生物医学工作。
+<b>Claude Science 在生物学与生物医学上的使用。</b>Claude 与 Claude Code 是通用界面，而面向科学的专用 AI 工具正日益可得。为研究这类工具是否支撑更专门、更高要求的研究，我们用保护隐私的分析基础设施，比较 Claude Science 上与 Claude、Claude Code 上的生物学与生物医学工作。
 
 Claude Science 把 Claude 接到许多原本彼此割裂的研究工具与数据库上，起到整合并加速科学工作流的作用。科学家为在研究中组合不同工具与数据库，往往得用不同平台，各有独特的数据结构或查询语言。例如，研究现有药物能否作用于某一特定蛋白的生物学家，通常要分别查询关于该蛋白功能、结构、已测试过的化合物，以及相关药物试验或论文的独立数据库。Claude Science 把这些并成一条工作流。
 
@@ -99,35 +99,35 @@ Claude Science 的使用集中在生命科学。前两大领域是生物医学�
 
 我们发现，研究者用 Claude Science 做的任务比 Claude 更专门（图 5）。例如「为蛋白—蛋白或蛋白—配体相互作用提出机制模型」这一任务，在 Claude Science 上出现的概率是 Claude 上的 5.6 倍。该任务要在单个分子接触的层面上解释一个蛋白如何与另一蛋白、或与药物之类小分子结合。Claude Science 很适合这项任务，因为它能从多个相连数据库收集蛋白结构与结合数据，把它们合成一个可检验的相互作用模型。相比之下，Claude Science 较少用于起草稿件、与合作者协调这类通用任务。此外我们发现，构思与假设生成占 Claude Science 会话的 8%，与这些任务所占研究者时间份额大致相当，说明面向科学的专用 AI 工具能促进更复杂、更有创造性的工作。
 
-![**Claude Science 在领域与任务上的使用。**上图按占全部 Claude Science 研究会话的份额列出前 10 个领域。下图显示在生物学与生物医学科学内，Claude Science 相对 Claude 最典型与最不典型的任务，计算方式为：（该任务在这些领域的 Claude Science 研究会话中的份额）/（其在这些领域的 Claude 研究会话中的份额）。](../../media/61a9e87f5011.webp)
+![Claude Science 在领域与任务上的使用。上图按占全部 Claude Science 研究会话的份额列出前 10 个领域。下图显示在生物学与生物医学科学内，Claude Science 相对 Claude 最典型与最不典型的任务，计算方式为：（该任务在这些领域的 Claude Science 研究会话中的份额）/（其在这些领域的 Claude 研究会话中的份额）。](../../media/61a9e87f5011.webp)
 
-*Figure 5：**Claude Science 在领域与任务上的使用。**上图按占全部 Claude Science 研究会话的份额列出前 10 个领域。下图显示在生物学与生物医学科学内，Claude Science 相对 Claude 最典型与最不典型的任务，计算方式为：（该任务在这些领域的 Claude Science 研究会话中的份额）/（其在这些领域的 Claude 研究会话中的份额）。*
+<em>Figure 5：<b>Claude Science 在领域与任务上的使用。</b>上图按占全部 Claude Science 研究会话的份额列出前 10 个领域。下图显示在生物学与生物医学科学内，Claude Science 相对 Claude 最典型与最不典型的任务，计算方式为：（该任务在这些领域的 Claude Science 研究会话中的份额）/（其在这些领域的 Claude 研究会话中的份额）。</em>
 
 聚焦生物医学科学与生物学，并采用[既有工作](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report)（Appel 等 2026）提出的经济原语框架中的度量，我们发现 Claude Science 上的任务比 Claude 与 Claude Code 上的更长、更复杂、执行得也更自主（图 6）。这与专用 AI 工具被用于要求更高的任务一致。<sup>8</sup>Claude Science 会话所含的工作，若无 AI 需耗的人工工时接近 Claude 与 Claude Code 上工作的两倍。其内容也更进阶：据估计 Claude Science 使用量中逾 80% 需要博士级训练（20 年教育），其他界面约为 50—70%。Claude Science 会话中逾 70% 以高度 AI 自主性完成，远高于 Claude（23.7%），也略高于 Claude Code（64.1%）。
 
-![**生物学与生物医学科学中的使用特征。**比较在 Claude、Claude Code 与 Claude Science 上完成的任务的人工任务时间、博士级内容与自主程度。带斜纹的橙色与蓝色条，是把 Claude 与 Claude Code 所执行的子领域与任务重新加权，使之与 Claude Science 的相对齐。](../../media/2232e286da9d.webp)
+![生物学与生物医学科学中的使用特征。比较在 Claude、Claude Code 与 Claude Science 上完成的任务的人工任务时间、博士级内容与自主程度。带斜纹的橙色与蓝色条，是把 Claude 与 Claude Code 所执行的子领域与任务重新加权，使之与 Claude Science 的相对齐。](../../media/2232e286da9d.webp)
 
-*Figure 6：**生物学与生物医学科学中的使用特征。**比较在 Claude、Claude Code 与 Claude Science 上完成的任务的人工任务时间、博士级内容与自主程度。带斜纹的橙色与蓝色条，是把 Claude 与 Claude Code 所执行的子领域与任务重新加权，使之与 Claude Science 的相对齐。*
+<em>Figure 6：<b>生物学与生物医学科学中的使用特征。</b>比较在 Claude、Claude Code 与 Claude Science 上完成的任务的人工任务时间、博士级内容与自主程度。带斜纹的橙色与蓝色条，是把 Claude 与 Claude Code 所执行的子领域与任务重新加权，使之与 Claude Science 的相对齐。</em>
 
-**Claude 使用的产出物。**最后，用 Claude 产出的成果物在领域间呈现清晰差异（图 7）。<sup>9</sup>文档、报告或学术论文等文字类成果物，在社会科学与人文学科中相对自然与形式科学更常见；反过来，代码、软件输出与数据等技术类成果物在自然与形式科学中更频繁。健康科学在产出物类型上总体更接近社会科学。技术类成果物在 Claude Code 上的常见度约为 Claude 上的两倍，但各领域间的总体规律相似（见[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。
+<b>Claude 使用的产出物。</b>最后，用 Claude 产出的成果物在领域间呈现清晰差异（图 7）。<sup>9</sup>文档、报告或学术论文等文字类成果物，在社会科学与人文学科中相对自然与形式科学更常见；反过来，代码、软件输出与数据等技术类成果物在自然与形式科学中更频繁。健康科学在产出物类型上总体更接近社会科学。技术类成果物在 Claude Code 上的常见度约为 Claude 上的两倍，但各领域间的总体规律相似（见[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。
 
-![**Claude 产出的成果物。**Claude 上产出文字类与技术类成果物的会话份额，按领域划分。领域按文字类与技术类成果物份额之差排序。](../../media/22dd570e46c1.webp)
+![Claude 产出的成果物。Claude 上产出文字类与技术类成果物的会话份额，按领域划分。领域按文字类与技术类成果物份额之差排序。](../../media/22dd570e46c1.webp)
 
-*Figure 7：**Claude 产出的成果物。**Claude 上产出文字类与技术类成果物的会话份额，按领域划分。领域按文字类与技术类成果物份额之差排序。*
+<em>Figure 7：<b>Claude 产出的成果物。</b>Claude 上产出文字类与技术类成果物的会话份额，按领域划分。领域按文字类与技术类成果物份额之差排序。</em>
 
 ## 使用量与能力的关系
 
 AI 使用量会跟随 AI 能力吗？领域规模能解释 Claude 使用差异的一部分，但不是全部。例如计算机科学研究者用 Claude 远超该领域规模所预测，营养学研究者则远低于预测。同样，研究者把自己的时间花在哪儿，也不能完全预测他们在哪儿用 Claude 最多。某些宽泛任务类别（如数据分析与写作）的使用份额远高于其研究时间份额，另一些（如数据收集、构思与假设生成）则远低于。这里，我们检验这些使用差异是否反映了 AI 实际能做的事。
 
-为量度任务专属的 AI 能力，我们先用 LLM 分类器构造能力分数。对每项任务，SciNet 都给出科学家完成该任务所需执行的一串具体步骤。例如在化学里，有一项任务是纯化反应混合物，其中一步是装填色谱柱。分类器会看到分类体系中成对出现的步骤，并被问及哪一个 AI 能做得更好。我们用 Bradley–Terry 模型汇聚这些两两比较——正是国际象棋按对局结果排名的 Elo 等级分背后的模型。某一步赢得比较时分数上升，输掉则下降。再把每项任务的各步骤取平均，得到任务级分数（细节见[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。我们把这一度量称为*理论 AI 能力*，把某项任务的具体分数称为其*AI 能力分数*。
+为量度任务专属的 AI 能力，我们先用 LLM 分类器构造能力分数。对每项任务，SciNet 都给出科学家完成该任务所需执行的一串具体步骤。例如在化学里，有一项任务是纯化反应混合物，其中一步是装填色谱柱。分类器会看到分类体系中成对出现的步骤，并被问及哪一个 AI 能做得更好。我们用 Bradley–Terry 模型汇聚这些两两比较——正是国际象棋按对局结果排名的 Elo 等级分背后的模型。某一步赢得比较时分数上升，输掉则下降。再把每项任务的各步骤取平均，得到任务级分数（细节见[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。我们把这一度量称为<i>理论 AI 能力</i>，把某项任务的具体分数称为其<i>AI 能力分数</i>。
 
 为比较任务间的使用量，我们问：相对研究者花在某任务上的时间，Claude 在该任务上的使用是偏高还是偏低。例如，某任务占研究者 5% 的时间却占 Claude 会话的 10%，就意味着使用量是预期的两倍，比值为 2。比值为 1 表示 Claude 使用量与研究者投入时间相称；低于 1 表示按该任务所占研究时间衡量，Claude 用得比预期少。
 
 图 8 显示，这一使用比值随任务的 AI 能力分数陡升。对能力分数最低 20% 的任务，如纯化反应混合物、做参与式观察，Claude 几乎不用。在能力分数中位数处，比值约为 1，即使用量与研究者时间相称。对能力分数最高 20% 的任务，如数据可视化、应用统计检验，相对研究者通常花在这些任务上的时间，Claude 上的使用约为两倍、Claude Code 上约为四倍。这些规律说明，科学家对 Claude 的使用紧贴 AI 能力分数。Claude Code 上更陡的梯度，反映它聚焦能力分数更高的计算类工作。
 
-![**Claude 使用与理论 AI 能力。**纵轴为各能力五分位组中任务的使用比值，计算方式是这些任务所占研究会话份额除以按 SciNet 估计的研究时间份额。横轴为任务的 AI 能力分数（百分位）。橙点为 Claude 上各 AI 能力五分位组任务的平均使用比值，蓝点为 Claude Code 的同一指标。](../../media/9361a82c742e.webp)
+![Claude 使用与理论 AI 能力。纵轴为各能力五分位组中任务的使用比值，计算方式是这些任务所占研究会话份额除以按 SciNet 估计的研究时间份额。横轴为任务的 AI 能力分数（百分位）。橙点为 Claude 上各 AI 能力五分位组任务的平均使用比值，蓝点为 Claude Code 的同一指标。](../../media/9361a82c742e.webp)
 
-*Figure 8：**Claude 使用与理论 AI 能力。**纵轴为各能力五分位组中任务的使用比值，计算方式是这些任务所占研究会话份额除以按 SciNet 估计的研究时间份额。横轴为任务的 AI 能力分数（百分位）。橙点为 Claude 上各 AI 能力五分位组任务的平均使用比值，蓝点为 Claude Code 的同一指标。*
+<em>Figure 8：<b>Claude 使用与理论 AI 能力。</b>纵轴为各能力五分位组中任务的使用比值，计算方式是这些任务所占研究会话份额除以按 SciNet 估计的研究时间份额。横轴为任务的 AI 能力分数（百分位）。橙点为 Claude 上各 AI 能力五分位组任务的平均使用比值，蓝点为 Claude Code 的同一指标。</em>
 
 理论 AI 能力在任务间出现差异，原因很多。为理解这些差异，我们把每项任务的 AI 能力分数与三组由 LLM 导出的任务特征联系起来：其是否适合强化学习（RL）、工作以认知／人际／物理为主、以及监管限制是否制约 AI 使用（图 9；定义与数据来源见[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。
 
@@ -135,31 +135,31 @@ AI 使用量会跟随 AI 能力吗？领域规模能解释 Claude 使用差异�
 
 其他重要任务特征关乎工作本身性质。有些研究任务根本上是认知性的，另一些则要求物理动作或人际接触。物理任务总体上超出纯认知机器的能力范围；监管限制也可能制约 AI 使用。以认知工作为特征的任务，AI 能力分数更高（相关 0.69）；相反，含更多体力工作的研究任务 AI 能力分数更低（−0.57）。含人际工作（−0.31）、或涉及对 AI 使用的监管限制（−0.38）的研究活动，分数也往往偏低。
 
-![**理论 AI 能力与其他任务特征。**研究任务的 AI 能力分数百分位与该任务其他特征之间的相关性。](../../media/07319fef5642.webp)
+![理论 AI 能力与其他任务特征。研究任务的 AI 能力分数百分位与该任务其他特征之间的相关性。](../../media/07319fef5642.webp)
 
-*Figure 9：**理论 AI 能力与其他任务特征。**研究任务的 AI 能力分数百分位与该任务其他特征之间的相关性。*
+<em>Figure 9：<b>理论 AI 能力与其他任务特征。</b>研究任务的 AI 能力分数百分位与该任务其他特征之间的相关性。</em>
 
 同样的任务特征也能预测研究者对某项任务使用 Claude 的多少（图 10）。对 RL 适用性最低五分之一的任务，Claude 几乎不用。对最高五分之一的任务，Claude 使用相对研究者投入时间被不成比例地放大：Claude 上两倍、Claude Code 上四倍。这与 Claude 使用量同 AI 能力分数总体上的关联相似——能力前 20% 的任务同样吸引了两到四倍于预期的使用。
 
 在以认知为主的任务上，Claude 的使用也不成比例地高；相反，在体力与人际任务上使用量低。在监管壁垒限制 AI 协助的任务上，Claude 使用也偏低。总体上，在高度专门化的研究任务谱系上，使用量与能力度量紧密相关。
 
-![**Claude 使用与任务特征。**每个面板考察一种任务特征。纵轴为在该特征上得分不同的任务组（「分箱」）的使用比值，横轴为该特征强度的度量。橙点为 Claude 上各分箱任务的平均使用比值，蓝点为 Claude Code 的同一指标。位于零处的点表示为保护隐私而隐藏的分箱，因为该使用量由过少账号贡献。](../../media/7b208bec52f4.webp)
+![Claude 使用与任务特征。每个面板考察一种任务特征。纵轴为在该特征上得分不同的任务组（「分箱」）的使用比值，横轴为该特征强度的度量。橙点为 Claude 上各分箱任务的平均使用比值，蓝点为 Claude Code 的同一指标。位于零处的点表示为保护隐私而隐藏的分箱，因为该使用量由过少账号贡献。](../../media/7b208bec52f4.webp)
 
-*Figure 10：**Claude 使用与任务特征。**每个面板考察一种任务特征。纵轴为在该特征上得分不同的任务组（「分箱」）的使用比值，横轴为该特征强度的度量。橙点为 Claude 上各分箱任务的平均使用比值，蓝点为 Claude Code 的同一指标。位于零处的点表示为保护隐私而隐藏的分箱，因为该使用量由过少账号贡献。*
+<em>Figure 10：<b>Claude 使用与任务特征。</b>每个面板考察一种任务特征。纵轴为在该特征上得分不同的任务组（「分箱」）的使用比值，横轴为该特征强度的度量。橙点为 Claude 上各分箱任务的平均使用比值，蓝点为 Claude Code 的同一指标。位于零处的点表示为保护隐私而隐藏的分箱，因为该使用量由过少账号贡献。</em>
 
 不同科学领域依赖不同的研究活动组合。细粒度研究任务上「使用量与能力分数相关」这一点，能否解释为何某些领域用 Claude 更多？我们的数据显示能：一个子领域的人均 Claude 使用量，往往随其任务平均 AI 能力分数上升（Claude 相关 0.45，Claude Code 相关 0.57），如图 11 所示。
 
 各门类之间也存在可观差异，说明 Claude 使用量还受 AI 能做什么之外的因素影响。相比其任务的 AI 能力分数，健康科学研究者用 Claude 偏少，可能因为医疗数据与研究的监管限制了 AI 的使用或使其更难整合。形式科学、社会科学以及艺术与人文学科的研究者，用 Claude 多于 AI 能力分数所预测；这些领域的工作大量通过文本与代码完成，很可能便利了 AI 工具的采用。物理科学与生命科学中的 Claude 使用总体更贴近 AI 能力分数，尽管个别子领域会偏离。
 
-![**各子领域的 Claude 使用与理论 AI 能力。**两个面板都把每个子领域画作一个点，大小按该子领域研究者人数。纵轴为按对数刻度的人均使用量；人均使用量按子领域的研究会话份额除以其在总研究者中的份额计算。横轴为子领域的 AI 能力分数，按其全部研究任务以研究者工时加权汇总得出。黑线为最佳拟合，各面板报告按子领域规模加权的相关系数。左图为 Claude 研究会话的结果，右图为 Claude Code 研究会话的结果。](../../media/71d5bc43fb0f.webp)
+![各子领域的 Claude 使用与理论 AI 能力。两个面板都把每个子领域画作一个点，大小按该子领域研究者人数。纵轴为按对数刻度的人均使用量；人均使用量按子领域的研究会话份额除以其在总研究者中的份额计算。横轴为子领域的 AI 能力分数，按其全部研究任务以研究者工时加权汇总得出。黑线为最佳拟合，各面板报告按子领域规模加权的相关系数。左图为 Claude 研究会话的结果，右图为 Claude Code 研究会话的结果。](../../media/71d5bc43fb0f.webp)
 
-*Figure 11：**各子领域的 Claude 使用与理论 AI 能力。**两个面板都把每个子领域画作一个点，大小按该子领域研究者人数。纵轴为按对数刻度的人均使用量；人均使用量按子领域的研究会话份额除以其在总研究者中的份额计算。横轴为子领域的 AI 能力分数，按其全部研究任务以研究者工时加权汇总得出。黑线为最佳拟合，各面板报告按子领域规模加权的相关系数。左图为 Claude 研究会话的结果，右图为 Claude Code 研究会话的结果。*
+<em>Figure 11：<b>各子领域的 Claude 使用与理论 AI 能力。</b>两个面板都把每个子领域画作一个点，大小按该子领域研究者人数。纵轴为按对数刻度的人均使用量；人均使用量按子领域的研究会话份额除以其在总研究者中的份额计算。横轴为子领域的 AI 能力分数，按其全部研究任务以研究者工时加权汇总得出。黑线为最佳拟合，各面板报告按子领域规模加权的相关系数。左图为 Claude 研究会话的结果，右图为 Claude Code 研究会话的结果。</em>
 
 理论 AI 能力还能预测研究者允许 Claude 自主工作到什么程度。图 12 显示，自主使用与子领域的理论 AI 能力相关。换言之，理论 AI 能力更强的子领域不仅用 AI 更多，用得也更自主。
 
-![**各子领域的 AI 自主性与理论 AI 能力。**两个面板都把每个子领域画作一个点，大小按该子领域研究者人数。左图为 Claude 的研究会话，右图为 Claude Code 的研究会话。纵轴为按会话量加权的该子领域会话平均自主性分数，横轴为该子领域任务的平均理论能力（同样按使用量加权）。未被任何会话覆盖的任务不纳入分析，因为无法给它们打自主性分数。为可读性，离群子领域被略去，但仍计入最佳拟合线与相关系数计算。相关性按子领域规模加权。](../../media/f371cce59776.webp)
+![各子领域的 AI 自主性与理论 AI 能力。两个面板都把每个子领域画作一个点，大小按该子领域研究者人数。左图为 Claude 的研究会话，右图为 Claude Code 的研究会话。纵轴为按会话量加权的该子领域会话平均自主性分数，横轴为该子领域任务的平均理论能力（同样按使用量加权）。未被任何会话覆盖的任务不纳入分析，因为无法给它们打自主性分数。为可读性，离群子领域被略去，但仍计入最佳拟合线与相关系数计算。相关性按子领域规模加权。](../../media/f371cce59776.webp)
 
-*Figure 12：**各子领域的 AI 自主性与理论 AI 能力。**两个面板都把每个子领域画作一个点，大小按该子领域研究者人数。左图为 Claude 的研究会话，右图为 Claude Code 的研究会话。纵轴为按会话量加权的该子领域会话平均自主性分数，横轴为该子领域任务的平均理论能力（同样按使用量加权）。未被任何会话覆盖的任务不纳入分析，因为无法给它们打自主性分数。为可读性，离群子领域被略去，但仍计入最佳拟合线与相关系数计算。相关性按子领域规模加权。*
+<em>Figure 12：<b>各子领域的 AI 自主性与理论 AI 能力。</b>两个面板都把每个子领域画作一个点，大小按该子领域研究者人数。左图为 Claude 的研究会话，右图为 Claude Code 的研究会话。纵轴为按会话量加权的该子领域会话平均自主性分数，横轴为该子领域任务的平均理论能力（同样按使用量加权）。未被任何会话覆盖的任务不纳入分析，因为无法给它们打自主性分数。为可读性，离群子领域被略去，但仍计入最佳拟合线与相关系数计算。相关性按子领域规模加权。</em>
 
 ## AI 下的研究加速情景
 
@@ -171,15 +171,15 @@ AI 可以从两方面松动这些约束。其一，接手研究者如今在做�
 
 我们考虑三种由 AI 带来的科学加速情景。情景 1 假定当前 AI 能力被广泛采用，采用程度据我们的调查与 AI 能力分数估计。情景 2 与 3 是假想未来：AI 完全自动化 75% 或 100% 的非体力研究步骤——即 SciNet 中构成每项研究任务的单个动作——从 AI 能力分数最高的步骤开始。在三种情景中，研究者仍执行体力步骤。这些是说明性情景，并非预测。它们展示体力工作、理论 AI 能力与 AI 成本可能如何塑造科学研究的加速，以及哪些领域加速最大。
 
-对每种情景，我们报告两项度量。第一项是*AI 份额*：在一项研究中，AI 可接手的研究者时间占比。给定研究者当前的时间分配，它衡量 AI 能释放多少人类研究时间，且直接由上述分析推出。研究者可把释放出的时间转投其他工作，从而提高研究产出。第二项度量*加速倍数*估计这一增益：在固定研究预算下，相对无 AI 时研究产出的增幅。它告诉我们同样预算能多产出多少研究成果。释放出的时间并不一比一转化为更多产出，既因为研究者会把精力转向 AI 帮得较少的工作，也因为 AI 本身有成本。
+对每种情景，我们报告两项度量。第一项是<i>AI 份额</i>：在一项研究中，AI 可接手的研究者时间占比。给定研究者当前的时间分配，它衡量 AI 能释放多少人类研究时间，且直接由上述分析推出。研究者可把释放出的时间转投其他工作，从而提高研究产出。第二项度量<i>加速倍数</i>估计这一增益：在固定研究预算下，相对无 AI 时研究产出的增幅。它告诉我们同样预算能多产出多少研究成果。释放出的时间并不一比一转化为更多产出，既因为研究者会把精力转向 AI 帮得较少的工作，也因为 AI 本身有成本。
 
 我们用调查构造情景 1 的 AI 份额；调查记录了五级 AI 使用：不用、辅助、共享、委托、自主。我们假定这五级对应 AI 接手某任务步骤上研究者时间的 0%、25%、50%、75% 与 100%。在每个任务类别内，按 AI 能力分数给任务步骤排序，再按调查所报的相同比例把使用级别分配给各步骤，最高级别给分数最高的步骤。以构思与假设生成为例，17% 的回答报告不用 AI，53% 报告辅助使用。于是构思任务步骤中 AI 能力分数最低的 17% 被赋为零 AI 份额，随后 53% 赋为 25%，依此类推沿量表向上。由于受访者很可能是 AI 重度采用者，我们把他们所报使用量当作「AI 今天能做什么」的代理。最后，把 AI 释放出的研究者时间从步骤汇总到领域（见[附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)）。
 
 6a [附录](https://assets.claude.com/fafb3d4237f9b53fe114fef4fb5109b9cf5b5e60.pdf)描述了模型与假设。
 
-![**AI 释放的研究时间与研究加速。**每行是一个领域。左图把各领域按 AI 可接手的研究者时间估计份额排序：圆圈为当前能力的估计；菱形为自动化 75% 非体力步骤时释放的时间份额；三角形为自动化 100% 非体力步骤时的份额。右图显示给定该领域研究预算下的研究加速，横轴为三种情景中有 AI 时的研究产出相对无 AI 产出的倍数（1x 表示无变化）。](../../media/1bf0c6902194.webp)
+![AI 释放的研究时间与研究加速。每行是一个领域。左图把各领域按 AI 可接手的研究者时间估计份额排序：圆圈为当前能力的估计；菱形为自动化 75% 非体力步骤时释放的时间份额；三角形为自动化 100% 非体力步骤时的份额。右图显示给定该领域研究预算下的研究加速，横轴为三种情景中有 AI 时的研究产出相对无 AI 产出的倍数（1x 表示无变化）。](../../media/1bf0c6902194.webp)
 
-*Figure 13：**AI 释放的研究时间与研究加速。**每行是一个领域。左图把各领域按 AI 可接手的研究者时间估计份额排序：圆圈为当前能力的估计；菱形为自动化 75% 非体力步骤时释放的时间份额；三角形为自动化 100% 非体力步骤时的份额。右图显示给定该领域研究预算下的研究加速，横轴为三种情景中有 AI 时的研究产出相对无 AI 产出的倍数（1x 表示无变化）。*
+<em>Figure 13：<b>AI 释放的研究时间与研究加速。</b>每行是一个领域。左图把各领域按 AI 可接手的研究者时间估计份额排序：圆圈为当前能力的估计；菱形为自动化 75% 非体力步骤时释放的时间份额；三角形为自动化 100% 非体力步骤时的份额。右图显示给定该领域研究预算下的研究加速，横轴为三种情景中有 AI 时的研究产出相对无 AI 产出的倍数（1x 表示无变化）。</em>
 
 ### 情景 1：当前能力
 
@@ -189,9 +189,9 @@ AI 可以从两方面松动这些约束。其一，接手研究者如今在做�
 
 在 Claude 上使用比值更高的领域，AI 份额往往也更大（图 14）。AI 份额的计算完全不用 Claude 使用数据，因此这一关系进一步佐证「AI 使用紧跟理论 AI 能力」。
 
-![**各领域的 Claude 使用与 AI 释放的研究时间。**观测到的 Claude 使用量与各领域 AI 份额之间的相关性。每个领域是一个点，大小按研究者人数。纵轴为该领域在 Claude 上的使用比值（对数刻度），横轴为按当前能力估计可由 AI 完成的人类研究时间份额。](../../media/10af362ae7a5.webp)
+![各领域的 Claude 使用与 AI 释放的研究时间。观测到的 Claude 使用量与各领域 AI 份额之间的相关性。每个领域是一个点，大小按研究者人数。纵轴为该领域在 Claude 上的使用比值（对数刻度），横轴为按当前能力估计可由 AI 完成的人类研究时间份额。](../../media/10af362ae7a5.webp)
 
-*Figure 14：**各领域的 Claude 使用与 AI 释放的研究时间。**观测到的 Claude 使用量与各领域 AI 份额之间的相关性。每个领域是一个点，大小按研究者人数。纵轴为该领域在 Claude 上的使用比值（对数刻度），横轴为按当前能力估计可由 AI 完成的人类研究时间份额。*
+<em>Figure 14：<b>各领域的 Claude 使用与 AI 释放的研究时间。</b>观测到的 Claude 使用量与各领域 AI 份额之间的相关性。每个领域是一个点，大小按研究者人数。纵轴为该领域在 Claude 上的使用比值（对数刻度），横轴为按当前能力估计可由 AI 完成的人类研究时间份额。</em>
 
 ### 情景 2 与 3：更高的自动化
 
@@ -213,9 +213,9 @@ AI 可以从两方面松动这些约束。其一，接手研究者如今在做�
 
 把过往调查证据与实际结果对照可见，AI 进展常被大幅低估（Rosenberg 等 2026）。例如 2022 年年中的一项调查中，领域专家对 AI 在国际数学奥林匹克达到金牌水平的中位估计是 2030 年，超级预测者是 2035 年（Karger 等 2023）。AI 在 2025 年达成这一里程碑，比那些预测早了约五到十年。虽然预测者系统性地低估了 AI 能力进展，但也有少数例外，主要在需要在物理世界执行的领域，如生物学中 AI 辅助的实验室任务。
 
-![**研究者预期 AI 何时比肩本领域最优秀研究者。**结果来自我们自己的调查。上四行对应研究者预期 AI 独立工作在不同任务类别上何时比肩本领域最优秀研究者；下两行对应研究者预期 AI 在无人类科学家参与的情况下，何时能「从问题走到发现」、以及产出「本领域视为重大进展的发现」。](../../media/62130f425ff8.webp)
+![研究者预期 AI 何时比肩本领域最优秀研究者。结果来自我们自己的调查。上四行对应研究者预期 AI 独立工作在不同任务类别上何时比肩本领域最优秀研究者；下两行对应研究者预期 AI 在无人类科学家参与的情况下，何时能「从问题走到发现」、以及产出「本领域视为重大进展的发现」。](../../media/62130f425ff8.webp)
 
-*Figure 15：**研究者预期 AI 何时比肩本领域最优秀研究者。**结果来自我们自己的调查。上四行对应研究者预期 AI 独立工作在不同任务类别上何时比肩本领域最优秀研究者；下两行对应研究者预期 AI 在无人类科学家参与的情况下，何时能「从问题走到发现」、以及产出「本领域视为重大进展的发现」。*
+<em>Figure 15：<b>研究者预期 AI 何时比肩本领域最优秀研究者。</b>结果来自我们自己的调查。上四行对应研究者预期 AI 独立工作在不同任务类别上何时比肩本领域最优秀研究者；下两行对应研究者预期 AI 在无人类科学家参与的情况下，何时能「从问题走到发现」、以及产出「本领域视为重大进展的发现」。</em>
 
 ## 讨论
 
@@ -239,7 +239,7 @@ $6b
 
 ## 参考文献
 
-Ahmadpoor, Mohammad and Benjamin F. Jones, “Decoding Team and Individual Impact in Science and Invention,” *Proceedings of the National Academy of Sciences*, 2019, 116 (28), 13885–13890.
+Ahmadpoor, Mohammad and Benjamin F. Jones, “Decoding Team and Individual Impact in Science and Invention,” <i>Proceedings of the National Academy of Sciences</i>, 2019, 116 (28), 13885–13890.
 
 Alamos, Cristian and Lukas Althoff, “SciNet: The Anatomy of Science,” dataset, 2026. [https://www.anatomyofscience.com/](https://www.anatomyofscience.com/)
 
@@ -251,41 +251,41 @@ Anthropic, “Formalizing Fermat’s Last Theorem,” research post, September 4
 
 Appel, Ruth et al., “Anthropic Economic Index Report: Economic Primitives,” research post, January 15, 2026. [https://www.anthropic.com/research/anthropic-economic-index-january-2026-report](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report)
 
-Brynjolfsson, Erik, Daniel Rock, and Chad Syverson, “The Productivity J-Curve: How Intangibles Complement General Purpose Technologies,” *American Economic Journal: Macroeconomics*, 2021, 13 (1), 333–372.
+Brynjolfsson, Erik, Daniel Rock, and Chad Syverson, “The Productivity J-Curve: How Intangibles Complement General Purpose Technologies,” <i>American Economic Journal: Macroeconomics</i>, 2021, 13 (1), 333–372.
 
-Bush, Vannevar, *Science, the Endless Frontier: A Report to the President*, Washington, DC: United States Government Printing Office, 1945.
+Bush, Vannevar, <i>Science, the Endless Frontier: A Report to the President</i>, Washington, DC: United States Government Printing Office, 1945.
 
 Codreanu, Mihai et al., “AI in Science: Early Insights,” arXiv preprint arXiv:2609.28504, 2026. [https://arxiv.org/abs/2609.28504](https://arxiv.org/abs/2609.28504)
 
-Comin, Diego and Bart Hobijn, “An Exploration of Technology Diffusion,” *American Economic Review*, 2010, 100 (5), 2031–2059.
+Comin, Diego and Bart Hobijn, “An Exploration of Technology Diffusion,” <i>American Economic Review</i>, 2010, 100 (5), 2031–2059.
 
-David, Paul A., “The Dynamo and the Computer: An Historical Perspective on the Modern Productivity Paradox,” *American Economic Review*, 1990, 80 (2), 355–361.
+David, Paul A., “The Dynamo and the Computer: An Historical Perspective on the Modern Productivity Paradox,” <i>American Economic Review</i>, 1990, 80 (2), 355–361.
 
-Eloundou, Tyna et al., “GPTs Are GPTs: Labor Market Impact Potential of LLMs,” *Science*, 2024, 384 (6702), 1306–1308.
+Eloundou, Tyna et al., “GPTs Are GPTs: Labor Market Impact Potential of LLMs,” <i>Science</i>, 2024, 384 (6702), 1306–1308.
 
-Guo, Daya et al., “DeepSeek-R1 Incentivizes Reasoning in LLMs through Reinforcement Learning,” *Nature*, 2025, 645 (8081), 633–638.
+Guo, Daya et al., “DeepSeek-R1 Incentivizes Reasoning in LLMs through Reinforcement Learning,” <i>Nature</i>, 2025, 645 (8081), 633–638.
 
-Hao, Qianyue et al., “Artificial Intelligence Tools Expand Scientists’ Impact but Contract Science’s Focus,” *Nature*, 2026, 649 (8099), 1237–1243.
+Hao, Qianyue et al., “Artificial Intelligence Tools Expand Scientists’ Impact but Contract Science’s Focus,” <i>Nature</i>, 2026, 649 (8099), 1237–1243.
 
-Jones, Benjamin F., “Artificial Intelligence in Research and Development,” in Ajay Agrawal, Erik Brynjolfsson, and Anton Korinek, eds., *The Economics of Transformative AI*, Chicago: University of Chicago Press, 2026, 37–61.
+Jones, Benjamin F., “Artificial Intelligence in Research and Development,” in Ajay Agrawal, Erik Brynjolfsson, and Anton Korinek, eds., <i>The Economics of Transformative AI</i>, Chicago: University of Chicago Press, 2026, 37–61.
 
-Jumper, John et al., “Highly Accurate Protein Structure Prediction with AlphaFold,” *Nature*, 2021, 596 (7873), 583–589.
+Jumper, John et al., “Highly Accurate Protein Structure Prediction with AlphaFold,” <i>Nature</i>, 2021, 596 (7873), 583–589.
 
 Karger, Ezra et al., “Forecasting Existential Risks: Evidence from a Long-Run Forecasting Tournament,” Forecasting Research Institute Working Paper 1, 2023. [https://forecastingresearch.org/research/existential-risk-persuasion-tournament](https://forecastingresearch.org/research/existential-risk-persuasion-tournament)
 
-Kobak, Dmitry et al., “Delving into LLM-Assisted Writing in Biomedical Publications through Excess Vocabulary,” *Science Advances*, 2025, 11 (27), eadt3813.
+Kobak, Dmitry et al., “Delving into LLM-Assisted Writing in Biomedical Publications through Excess Vocabulary,” <i>Science Advances</i>, 2025, 11 (27), eadt3813.
 
 Lambert, Nathan et al., “Tülu 3: Pushing Frontiers in Open Language Model Post-Training,” arXiv preprint arXiv:2411.15124, 2024. [https://arxiv.org/abs/2411.15124](https://arxiv.org/abs/2411.15124)
 
-Liang, Weixin et al., “Quantifying Large Language Model Usage in Scientific Papers,” *Nature Human Behaviour*, 2025, 9 (12), 2599–2609.
+Liang, Weixin et al., “Quantifying Large Language Model Usage in Scientific Papers,” <i>Nature Human Behaviour</i>, 2025, 9 (12), 2599–2609.
 
-Liu, Yinhong et al., “Aligning with Human Judgement: The Role of Pairwise Preference in Large Language Model Evaluators,” in *Proceedings of the First Conference on Language Modeling (COLM)*, 2024.
+Liu, Yinhong et al., “Aligning with Human Judgement: The Role of Pairwise Preference in Large Language Model Evaluators,” in <i>Proceedings of the First Conference on Language Modeling (COLM)</i>, 2024.
 
-Mantiuk, Rafał K., Anna Tomaszewska, and Radosław Mantiuk, “Comparison of Four Subjective Methods for Image Quality Assessment,” *Computer Graphics Forum*, 2012, 31 (8), 2478–2491.
+Mantiuk, Rafał K., Anna Tomaszewska, and Radosław Mantiuk, “Comparison of Four Subjective Methods for Image Quality Assessment,” <i>Computer Graphics Forum</i>, 2012, 31 (8), 2478–2491.
 
 Massenkoff, Maxim et al., “Anthropic Economic Index Report: Cadences,” research post, June 26, 2026. [https://www.anthropic.com/research/economic-index-june-2026-report](https://www.anthropic.com/research/economic-index-june-2026-report)
 
-Merchant, Amil et al., “Scaling Deep Learning for Materials Discovery,” *Nature*, 2023, 624 (7990), 80–85.
+Merchant, Amil et al., “Scaling Deep Learning for Materials Discovery,” <i>Nature</i>, 2023, 624 (7990), 80–85.
 
 OpenAI, “An OpenAI Model Has Disproved a Central Conjecture in Discrete Geometry,” research post, May 20, 2026a. [https://openai.com/index/model-disproves-discrete-geometry-conjecture/](https://openai.com/index/model-disproves-discrete-geometry-conjecture/)
 
@@ -293,7 +293,7 @@ OpenAI, “On the Navier–Stokes Millennium Prize Problem,” research post, Se
 
 Parshall, Daniel and Andrea Lopez-Luzuriaga, “Measuring AI’s Economic Reach: A Multi-Dimensional Task Taxonomy,” George Washington University Center for Economic Research Working Paper 2026-005, 2026. [https://www2.gwu.edu/~forcpgm/2026-005.pdf](https://www2.gwu.edu/~forcpgm/2026-005.pdf)
 
-Robinson-Garcia, Nicolas et al., “Meta-Research: Task Specialization Across Research Careers,” *eLife*, 2020, 9, e60586.
+Robinson-Garcia, Nicolas et al., “Meta-Research: Task Specialization Across Research Careers,” <i>eLife</i>, 2020, 9, e60586.
 
 Rosenberg, Josh et al., “How Accurate Have AI Progress Forecasts Been So Far?” research post, Forecasting Research Institute, September 22, 2026. [https://forecastingresearch.org/research/ai-progress-accuracy-update](https://forecastingresearch.org/research/ai-progress-accuracy-update)
 
@@ -303,11 +303,11 @@ Shah, Nihar B. et al., “When Is It Better to Compare than to Score?” arXiv p
 
 Tomei, Philip Moreira and Bouke Klein Teeselink, “What Jobs Can AI Learn? Measuring Exposure by Reinforcement Learning,” arXiv preprint arXiv:2605.02598, 2026. [https://arxiv.org/abs/2605.02598](https://arxiv.org/abs/2605.02598)
 
-Tsoukalas, George et al., “Advancing Mathematics Research with AI-Driven Formal Proof Search,” *Science*, 2026, 394 (6820), 234–239.
+Tsoukalas, George et al., “Advancing Mathematics Research with AI-Driven Formal Proof Search,” <i>Science</i>, 2026, 394 (6820), 234–239.
 
-Varadi, Mihaly et al., “AlphaFold Protein Structure Database in 2024: Providing Structure Coverage for over 214 Million Protein Sequences,” *Nucleic Acids Research*, 2024, 52 (D1), D368–D375.
+Varadi, Mihaly et al., “AlphaFold Protein Structure Database in 2024: Providing Structure Coverage for over 214 Million Protein Sequences,” <i>Nucleic Acids Research</i>, 2024, 52 (D1), D368–D375.
 
-Wang, Hanchen et al., “Scientific Discovery in the Age of Artificial Intelligence,” *Nature*, 2023, 620 (7972), 47–60.
+Wang, Hanchen et al., “Scientific Discovery in the Age of Artificial Intelligence,” <i>Nature</i>, 2023, 620 (7972), 47–60.
 ---
 
 ## 注释

@@ -16,9 +16,9 @@ tags: ["Discovery", "Agents", "Coding", "Reasoning", "Partnerships"]
 
 > Source: [https://www.anthropic.com/research/formalizing-fermats-last-theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
 
-*We are sharing the first complete computer-checked proof of Fermat’s Last Theorem. Claude worked largely autonomously over 11 days to write the proof in the Lean programming language. Below, we describe how the formalization was done and share some thoughts about what this work could mean for research mathematics.
+<i>We are sharing the first complete computer-checked proof of Fermat’s Last Theorem. Claude worked largely autonomously over 11 days to write the proof in the Lean programming language. Below, we describe how the formalization was done and share some thoughts about what this work could mean for research mathematics.
 
-*Around 1637, Pierre de Fermat jotted down a claim in the margin of his copy of Diophantus’s Arithmetica* *that would become one of the most famous mathematical conjectures of all time: no positive integers a, b, c satisfy aⁿ + bⁿ = cⁿ for any n &gt; 2. [Fermat’s Last Theorem](https://www.youtube.com/watch?v=1BSFyEIY2BY) (FLT), as the conjecture became known, turned out to be incredibly difficult to prove. The first proof, from Sir Andrew Wiles in* *1995, ran to 129 pages and required months of painstaking work to verify.
+</i>Around 1637, Pierre de Fermat jotted down a claim in the margin of his copy of Diophantus’s Arithmetica<i> </i>that would become one of the most famous mathematical conjectures of all time: no positive integers a, b, c satisfy aⁿ + bⁿ = cⁿ for any n &gt; 2. [Fermat’s Last Theorem](https://www.youtube.com/watch?v=1BSFyEIY2BY) (FLT), as the conjecture became known, turned out to be incredibly difficult to prove. The first proof, from Sir Andrew Wiles in<i> </i>1995, ran to 129 pages and required months of painstaking work to verify.
 
 A decade later, Dutch computer scientist Jan Bergstra proposed “formalizing” Wiles’s proof: converting the mathematical reasoning into a form computers can check automatically. Since then, mathematicians have been developing the methods needed to encode such a complex proof, including a multi-year community effort kicked off in 2024 by Kevin Buzzard at Imperial College London [to complete the formalization](https://lean-lang.org/use-cases/flt/) using the [Lean proof assistant](https://en.wikipedia.org/wiki/Lean_(proof_assistant)).
 
@@ -32,13 +32,13 @@ Automatically formalizing a proof as complex as FLT is a significant step toward
 
 ## The challenge of verifying mathematical proofs
 
-Unlike [recent AI-driven](https://www.anthropic.com/research/riemann-zeta) work on the Riemann hypothesis, which produced novel *mathematics*, what’s novel here is the *verification*—checking a mathematical proof as one would check a mathematical computation with a calculator. Proving math theorems requires assembling complex logical chains, and if a single link is broken, everything that follows it might turn out to be false. Understanding a novel result deeply enough to be confident in its correctness can take months, or even years, of work.
+Unlike [recent AI-driven](https://www.anthropic.com/research/riemann-zeta) work on the Riemann hypothesis, which produced novel <i>mathematics</i>, what’s novel here is the <i>verification</i>—checking a mathematical proof as one would check a mathematical computation with a calculator. Proving math theorems requires assembling complex logical chains, and if a single link is broken, everything that follows it might turn out to be false. Understanding a novel result deeply enough to be confident in its correctness can take months, or even years, of work.
 
 Fermat’s Last Theorem is an illustrative example.<sup>2</sup> Fermat wrote down the theorem’s statement in the margin of a book, alongside a tantalizing note:
 
 > I have discovered a truly marvelous proof of this, which this margin is too narrow to contain.
 
-For over 350 years, generations of mathematicians searched for a proof of FLT, marvelous or otherwise. In 1908, a prize of 100,000 German gold marks (the equivalent of 1–2 million dollars today) was announced for anyone who could produce a correct proof, and 621 *incorrect* attempts were produced in the first year alone.
+For over 350 years, generations of mathematicians searched for a proof of FLT, marvelous or otherwise. In 1908, a prize of 100,000 German gold marks (the equivalent of 1–2 million dollars today) was announced for anyone who could produce a correct proof, and 621 <i>incorrect</i> attempts were produced in the first year alone.
 
 In June 1993, Wiles presented what he believed to be the first correct proof of FLT in a three-day series of lectures. Two months into an intensive verification effort by several mathematicians, a reviewer asked Wiles a question that exposed a critical gap. Wiles spent a year trying to fix it, first alone and then with his former student Richard Taylor. He was on the brink of abandoning the project when he finally realized an approach he’d discarded earlier could fix the proof. 
 
@@ -54,7 +54,7 @@ Claude completed the proof in 11 days, producing computer-verifiable proofs of 3
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/e7ee93aad704.mp4"></video>
 
-*Time progression of FLT formalization.*
+<em>Time progression of FLT formalization.</em>
 
 Claude’s proof follows [a simplified version of Wiles’s proof from Darmon, Diamond, and Taylor](https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf). Mathematical input from humans was limited to occasional high-level instructions from Tianyi: “Jacobian as a scheme sounds high priority,” “push [the] Mazur [theorem] to be done soon.” You can find excerpts of Claude’s thinking [here](https://assets.claude.com/9e431dff043da6538d99d6c2d231b670aa3da263.pdf).
 
@@ -67,19 +67,19 @@ Claude’s proof follows [a simplified version of Wiles’s proof from Darmon, D
 
 ```
 
-*Excerpts of Claude’s thinking as it realizes what it has just accomplished.*
+<em>Excerpts of Claude’s thinking as it realizes what it has just accomplished.</em>
 
 A number of Claude’s initial attempts failed: while agents had some early success, they quickly lost track of the project’s state and stopped collaborating effectively. Their failed efforts contributed ~7% of the non-boilerplate lines in the final proof.
 
 The effort succeeded when we switched to using [Prove2Me](https://prove2me.vercel.app/), an open collaborative platform for formalizing mathematics designed by Tianyi Peng and his collaborators at Columbia University. Prove2Me helped by:
 
-1. **Maintaining a directed acyclic graph (DAG) of theorem statements** that** **agents used to decide what proofs they should attempt next. This was particularly helpful for mitigating memory degradation and allowing multiple agents to work in parallel.
-1. **Speeding up Lean compilation and minimizing resource consumption** by separating theorem statements and proofs into different files, with the links between them maintained independently.
-1. **Enabling search and reuse **by maintaining a natural-language description of each theorem statement, resulting in a simpler proof path.
+1. <b>Maintaining a directed acyclic graph (DAG) of theorem statements</b> that<b> </b>agents used to decide what proofs they should attempt next. This was particularly helpful for mitigating memory degradation and allowing multiple agents to work in parallel.
+1. <b>Speeding up Lean compilation and minimizing resource consumption</b> by separating theorem statements and proofs into different files, with the links between them maintained independently.
+1. <b>Enabling search and reuse </b>by maintaining a natural-language description of each theorem statement, resulting in a simpler proof path.
 
 ![Key milestones from the Prove2Me plan that Claude used to formalize Fermat’s Last Theorem. The three colored sections correspond to three core sub-theorems that Claude had to prove on the way to its final goal. This graph closely follows Wiles’s original proof.](../../media/5cb7d5b14898.webp)
 
-*Key milestones from the Prove2Me plan that Claude used to formalize Fermat’s Last Theorem. The three colored sections correspond to three core sub-theorems that Claude had to prove on the way to its final goal. This graph closely follows Wiles’s original proof.*
+<em>Key milestones from the Prove2Me plan that Claude used to formalize Fermat’s Last Theorem. The three colored sections correspond to three core sub-theorems that Claude had to prove on the way to its final goal. This graph closely follows Wiles’s original proof.</em>
 
 With Prove2Me and a Claude Code-based multi-agent harness, a team of agents completed the proof in a little under two weeks, consuming about six billion output tokens from a general-purpose internal research model roughly comparable to Claude Fable 5.1. The finished proof was checked by Lean; it uses just Lean’s three standard axioms, and a [comparator](https://github.com/leanprover/comparator) confirmed that the theorem’s statement matches Mathlib’s own statement of FLT.
 
@@ -105,16 +105,16 @@ The full proof is available on [GitHub](https://github.com/anthropics/fermats-la
 
 #### Recommended expository reading
 
-- *[The Proof in the Code](https://www.quantabooks.org/books/the-proof-in-the-code/)* is a recent book about the history of the Lean theorem prover and the formalization of mathematics.
+- <i>[The Proof in the Code](https://www.quantabooks.org/books/the-proof-in-the-code/)</i> is a recent book about the history of the Lean theorem prover and the formalization of mathematics.
 - [The 1996 “Fermat’s Last Theorem” BBC documentary](https://www.bbc.co.uk/programmes/b0074rxx) has interviews with Wiles and other mathematicians involved in the proof, and is fondly remembered by some authors of this post.
-- For those with a mathematical background, a technical history of propositions-as-types (the underlying discipline of proof assistants such as Lean, Rocq, and Agda) can be found in *[Propositions as Types](https://dl.acm.org/doi/pdf/10.1145/2699407)* by Philip Wadler.
+- For those with a mathematical background, a technical history of propositions-as-types (the underlying discipline of proof assistants such as Lean, Rocq, and Agda) can be found in <i>[Propositions as Types](https://dl.acm.org/doi/pdf/10.1145/2699407)</i> by Philip Wadler.
 - Chen, S., Marwaha, K., Lu, X., Yuen, H., &amp; Peng, T. (2026). Prove2Me: An open collaborative platform for scaling math formalization. arXiv. [https://doi.org/10.48550/arXiv.2608.28433](https://doi.org/10.48550/arXiv.2608.28433)
-- *[Automating Math](https://asteriskmag.com/issues/09/automating-math)*, Adam Marblestone, in Asterisk Magazine.
+- <i>[Automating Math](https://asteriskmag.com/issues/09/automating-math)</i>, Adam Marblestone, in Asterisk Magazine.
 ---
 
 ## Notes
 
-<sup>1</sup>During his undergrad, Peng’s research advisor wanted to include results from Peng’s thesis in a *Nature* article. He asked Peng whether he was sure the proof was correct. Peng’s honest answer was: “I'm 99% sure, but it's hard to be 100% certain about a proof this long.” Peng missed out on getting his work published in *Nature*.
+<sup>1</sup>During his undergrad, Peng’s research advisor wanted to include results from Peng’s thesis in a <i>Nature</i> article. He asked Peng whether he was sure the proof was correct. Peng’s honest answer was: “I'm 99% sure, but it's hard to be 100% certain about a proof this long.” Peng missed out on getting his work published in <i>Nature</i>.
 
 <sup>2</sup>There are numerous other stories of the mathematical community struggling with verification. Among the most famous is Thomas Hales’s 1998 proof of the [Kepler conjecture](https://en.wikipedia.org/wiki/Kepler_conjecture), which spent four years in review before a 12-referee panel settled for “99% certain” (Hales eventually led a 20-person project, [Flyspeck](https://github.com/flyspeck/flyspeck), that formalized the proof). Grigori Perelman’s 2002 proof of the [Poincaré conjecture](https://en.wikipedia.org/wiki/Poincar%C3%A9_conjecture) took the community roughly four years and three 300-page expositions to accept. Harald Helfgott’s 2013 proof of the [weak Goldbach conjecture](https://en.wikipedia.org/wiki/Goldbach%27s_weak_conjecture) is still under review. Sometimes results that turn out to be wrong are [accepted for years](https://www.ias.edu/ideas/2014/voevodsky-origins), and other mathematicians build their theories on these faulty foundations.
 

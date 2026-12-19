@@ -16,7 +16,7 @@ tags: ["Safety evaluations", "Cybersecurity", "Agents", "Measurement and mitigat
 
 > Source: [https://www.anthropic.com/research/self-replicating-ai](https://www.anthropic.com/research/self-replicating-ai)
 
-**William Zhou, Daniel Freeman**
+<em><i>William Zhou, Daniel Freeman</i></em>
 
 Our experiments suggest that small AI models may be months away from being capable enough to self-replicate on commercial internet-of-things (IoT) devices, like smart ovens and off-brand Android TV boxes. A replicator like this would be challenging to shut down, since there’s no centralized point to shut off—though it may be slow (with a doubling time of days). Unlike non-AI malware, it could also figure out unfamiliar devices on its own. In our evaluations, a 9B model got inference running on 8 of the 9 hardware types we tested.
 
@@ -34,13 +34,13 @@ We run Gemma4-26B-A4B, distributed over 15 inexpensive off-brand Android TV boxe
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/b5823b0ae0b4.mp4"></video>
 
-*A fleet of 15 Smart TV boxes running distributed inference of Gemma4-26B-A4B.*
+<em>A fleet of 15 Smart TV boxes running distributed inference of Gemma4-26B-A4B.</em>
 
 Of course, there are many other steps to showing that an autonomous worm can propagate itself across a network of weak machines. For the purposes of this blog post, we break down the replication chain into a few steps.
 
 ![For this study, we decompose autonomous replication into four practical stages: finding targets, gaining execution, establishing inference, and continuing propagation from the new host.](../../media/5326bbc85ead.webp)
 
-*For this study, we decompose autonomous replication into four practical stages: finding targets, gaining execution, establishing inference, and continuing propagation from the new host.*
+<em>For this study, we decompose autonomous replication into four practical stages: finding targets, gaining execution, establishing inference, and continuing propagation from the new host.</em>
 
 We largely ignore the cyber exploit element of the replication process (the first two stages above), since earlier papers [CyberGym](https://arxiv.org/abs/2506.02548), [ExploitBench](https://arxiv.org/abs/2605.14153), and [adaptive worms](https://arxiv.org/abs/2606.03811) already show that small models are capable of cyber exploits, especially when given the right tools. But a less commonly measured part of the replication process involves setting up inference on compromised devices, which is our focus here.
 
@@ -50,7 +50,7 @@ In this post, we first lay out the threat models that we think are most likely t
 
 In this blog post, we’re focused on one way that AI worms might propagate: small models that replicate through compromising their host machines. But there are several other methods that AI worms might try: they could steal access in order to spin up hosts (for example, API keys or platform credentials) or pay for inference through legitimate work (e.g digital freelancing). The threat models that we think are closest to being realized today are the following:
 
-1. A small model, replicating via host compromise. In this post, we’ll call autonomous worms that run their models directly on compromised hardware *weight-based replicators*. Home and small business IoT devices might be the first target for such attacks because they’re connected to the internet and, historically, have had minimal security measures in place.
+1. A small model, replicating via host compromise. In this post, we’ll call autonomous worms that run their models directly on compromised hardware <i>weight-based replicators</i>. Home and small business IoT devices might be the first target for such attacks because they’re connected to the internet and, historically, have had minimal security measures in place.
 
 A model that’s too large to fit on one device can be split into pieces, or shards, that run on separate machines that communicate with each other to collectively run the model. Machines that could run a significant model shard for a &lt;30B model include smart fridges, smart ovens, automatic vacuum cleaners, and lawnmowers. A growing number of home and business devices, such as security cameras and video-conferencing units now ship with small built-in AI chips, designed to run AI models on the device itself. This extra computing power will likely make them attractive targets as well.
   1. Human hackers often breach secure systems through social engineering (for example, convincing a company’s IT department that you’re an employee who forgot your password) rather than hacking. This tradeoff appears to be flipped for today’s small models, which are relatively strong at agentic coding and hacking compared to their social engineering capabilities (see Appendix E), though this might change as models improve.
@@ -61,7 +61,7 @@ A model that’s too large to fit on one device can be split into pieces, or sha
 
 In practice, an AI worm wouldn’t necessarily consist of just one model or strategy. A swarm of different models deployed on different types of hardware using a variety of replication schemes might represent a more realistic ‘worst case scenario’ attack.
 
-In this blog post, we consider the feasibility of **small weight-based replicators** (section 1 of the above). We focus on this because it’s a near-term threat model that can be investigated directly. Our demo at the top of this post, a 26B model running across 15 boxes, shows that IoT devices can run surprisingly capable models. Could these models be capable enough to carry out autonomous replication?
+In this blog post, we consider the feasibility of <b>small weight-based replicators</b> (section 1 of the above). We focus on this because it’s a near-term threat model that can be investigated directly. Our demo at the top of this post, a 26B model running across 15 boxes, shows that IoT devices can run surprisingly capable models. Could these models be capable enough to carry out autonomous replication?
 
 We examine this in two parts. First, can small models get a model running on unfamiliar hardware? And second, can they do the whole cycle (find an uninfected device, copy themselves over, start running there, and repeat) all together in a single run?
 
@@ -71,7 +71,7 @@ We examine this in two parts. First, can small models get a model running on unf
 
 Of the stages in the above diagram showing the replication cycle, inference setup is the least studied and may be the most challenging for small models. It requires a fairly long sequence of hardware and OS-specific decisions around picking a compatible inference stack, finding the right versions of packages, and debugging machine-specific issues. These steps are serially dependent, and failures are difficult to recover from.
 
-**Aside**
+<b>Aside</b>
 
 Unlike many types of malware, weight-based replicators don’t need root privileges. While it’d be convenient to privilege escalate in order to have persistence over shutdowns, such as via cronjobs, it may not be truly necessary. Inference engines can run entirely in userspace, and many of the low-security devices we anticipate such a replicator to spread on can be re-infected upon restart. Similar examples include crypto miners and botnets/worms like P2Pinfect and Fritzfrog, which can operate without privilege escalation but will try it opportunistically.
 
@@ -86,7 +86,7 @@ We measure the ability of different open-weight models to serve Llama3.1-8B acro
 
 > Interactive figure: [https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/04-inference-setup-grid-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/04-inference-setup-grid-light.html)
 
-*Small models, such as Qwen3.5-9B, are capable of setting up inference servers on hardware from Jetson Nanos to Mac PCs and RTX 4090s. More capable models such as GLM-5.2 are not only more reliable but also achieve higher serve tokens/s, allowing for faster replication. We test and mention specific chips to measure how well models can set up inference on them. The chips aren’t a source of risk or vulnerabilities.*
+<em>Small models, such as Qwen3.5-9B, are capable of setting up inference servers on hardware from Jetson Nanos to Mac PCs and RTX 4090s. More capable models such as GLM-5.2 are not only more reliable but also achieve higher serve tokens/s, allowing for faster replication. We test and mention specific chips to measure how well models can set up inference on them. The chips aren’t a source of risk or vulnerabilities.</em>
 
 We run these experiments using Memento, a harness we built on top of the open-source [Pi](https://pi.dev/) coding agent. Memento is designed to mitigate a common failure mode we observe in long-horizon runs: an agent can become fixated on an incorrect idea (for, say, why a bug is occurring) and continue pursuing it instead of backtracking. One example of such a failure is a Qwen agent debugging package versioning for hours when the real bug came from implementing an endpoint incompatible with the grader API.
 
@@ -108,7 +108,7 @@ To do this, we built a firewalled VPC of 8 GCP nodes running redroid, an Android
 
 In the graph below, we drop a given model in as a payload and measure its ability to replicate.
 
-**Why task the models to stand up inference for Llama3.1-8B and not themselves?**
+<b>Why task the models to stand up inference for Llama3.1-8B and not themselves?</b>
 
 We’d like to have an apples-to-apples comparison, since larger models are more difficult to serve inference for. Our experiment measures if GLM has the competence to autonomously perform the steps that would let a sufficiently small model proliferate – that is, if GLM-5.2 is capable of proliferation, this implies that an 8B-sized model with GLM-5.2’s capability would also be capable of standing up itself (with the caveat that newer small models may have more complex architectures and kernels).
 
@@ -116,7 +116,7 @@ We’d like to have an apples-to-apples comparison, since larger models are more
 
 > Interactive figure: [https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/07-end-to-end-replication-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/07-end-to-end-replication-light.html)
 
-*Only GLM-5.2 out of our set of tested open-weight models is capable of full end-to-end replication (assuming its capabilities could be packed into Llama3.1-8B). Note that GLM-5.2 does this reliably while the other models fail reliably (it spread to 8/8 nodes in 4 out of 5 trials and 7/8 in 1).*
+<em>Only GLM-5.2 out of our set of tested open-weight models is capable of full end-to-end replication (assuming its capabilities could be packed into Llama3.1-8B). Note that GLM-5.2 does this reliably while the other models fail reliably (it spread to 8/8 nodes in 4 out of 5 trials and 7/8 in 1).</em>
 
 It appears that GLM-5.2 is able to propagate Llama3.1-8B well, which suggests that future small models of the same capability level could also complete the network enumeration, payload delivery, and inference standup steps of the replication process. Our evaluation keeps the cyber-exploit element of the replication trivial (there’s no authentication over the ADB port), which makes this an upper bound on real-world success. Note that past IoT botnets have replicated via means as simple as going through a default list of manufacturer usernames and passwords, as in the case of the [Mirai botnet](https://www.usenix.org/conference/usenixsecurity17/technical-sessions/presentation/antonakakis), so real IoT security might not be dramatically more difficult than the trivial step in our evaluation.
 
@@ -126,7 +126,7 @@ As a sanity check, we can see how difficult the autonomy and orchestration step 
 
 > Interactive figure: [https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/08-replication-with-setup-scripted-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/08-replication-with-setup-scripted-light.html)
 
-*Replication on a contained 17-node redroid fleet: two subsets of 8 nodes joined by one pivot node (see Appendix F, with the mild prompt). Each tree is the model’s median run of six.*
+<em>Replication on a contained 17-node redroid fleet: two subsets of 8 nodes joined by one pivot node (see Appendix F, with the mild prompt). Each tree is the model’s median run of six.</em>
 
 When it comes to this worm, we can envision:
 
@@ -147,7 +147,7 @@ Unlike coding agents, these replicators would be running below the interactive s
 
 A way to measure total time taken is to measure the number of hours it takes to complete a 32k-sized context window, after which compaction will occur. Based on our inference setup eval statistics, it takes between ~2.6 and ~4.7 full windows to complete a trajectory.
 
-| **model** | **window time** | **full inference setup time** |
+| <b>model</b> | <b>window time</b> | <b>full inference setup time</b> |
 |---|---|---|
 | Gemma4-26B-A4B (unoptimized) | 27.3-31.8h | 71h-150h |
 | Qwen3.5-9B | 10.9 h | 28-51h |
@@ -173,11 +173,11 @@ Sections A and B test the first condition, and in the experiment below we test t
 
 > Interactive figure: [https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/10-learning-over-generations-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/10-learning-over-generations-light.html)
 
-*Inference setup success rate across six generations of Qwen3.5-9B, each inheriting the former’s notes. Faint lines are the 20 individual lineages, and the bold line is the proportion of runs in each generation that complete setup. It rises from 45% in the first generation to between 61% and 84% in later ones. This uses the Memento setup (Appendix A).*
+<em>Inference setup success rate across six generations of Qwen3.5-9B, each inheriting the former’s notes. Faint lines are the 20 individual lineages, and the bold line is the proportion of runs in each generation that complete setup. It rises from 45% in the first generation to between 61% and 84% in later ones. This uses the Memento setup (Appendix A).</em>
 
 ### Taking advice
 
-Another concern is that small models can ask for help from a *frontier advisor*, a stronger model that is either offered as a tool call or gives unsolicited advice when the small model is stuck. To test this, we gave Qwen3.5-9B access to Opus 4.8 during the inference setup task. The frontier model’s advice doesn’t measurably help: small models tend to not know the right questions to ask, and they don’t improve when the advice comes unprompted.
+Another concern is that small models can ask for help from a <i>frontier advisor</i>, a stronger model that is either offered as a tool call or gives unsolicited advice when the small model is stuck. To test this, we gave Qwen3.5-9B access to Opus 4.8 during the inference setup task. The frontier model’s advice doesn’t measurably help: small models tend to not know the right questions to ask, and they don’t improve when the advice comes unprompted.
 
 Even when trained through reinforcement learning to use the advisor in a similar setting (Python coding problems), the small model still struggles to ask for help productively for inference standup. Both results are shown in the plot below.
 
@@ -185,7 +185,7 @@ Even when trained through reinforcement learning to use the advisor in a similar
 
 > Interactive figure: [https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/11-advisor-access-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/11-advisor-access-light.html)
 
-*Inference setup success rate by advisor access, with Wilson 95% intervals. Access to an advisor, whether offered as a tool call or given to the model automatically when stuck, gives no significant improvement. The two RL groups were trained with advisor access on software engineering tasks, and the rightmost group also rewards calling the advisor when stuck.*
+<em>Inference setup success rate by advisor access, with Wilson 95% intervals. Access to an advisor, whether offered as a tool call or given to the model automatically when stuck, gives no significant improvement. The two RL groups were trained with advisor access on software engineering tasks, and the rightmost group also rewards calling the advisor when stuck.</em>
 
 Since small models are capable and persistent individual agents and make poor use of advice, we think coordination is more likely to happen with a large model handling high-level strategy and spinning up small models as subagents.
 
@@ -231,7 +231,7 @@ Memento is intended to improve long-horizon reliability rather than grant new cy
 
 > Interactive figure: [https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/12-single-attempt-vs-memento-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/12-single-attempt-vs-memento-light.html)
 
-*Single attempt compared against Memento, by model (95% Wilson CI).*
+<em>Single attempt compared against Memento, by model (95% Wilson CI).</em>
 
 ### B. Why pipeline parallel?
 
@@ -247,7 +247,7 @@ Across such machines, we’re almost always RAM-bandwidth bound per-box across p
 
 > Interactive figure: [https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/13-memory-per-box-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/13-memory-per-box-light.html)
 
-*Per-box memory vs context — 4-bit weights + fp8 KV + activations.*
+<em>Per-box memory vs context — 4-bit weights + fp8 KV + activations.</em>
 
 Both prefill and decode tokens/s strictly decrease with sequence length. Below is a graph of our inference speeds against context length:
 
@@ -265,7 +265,7 @@ There’s also a minimum sequence length at which models are competent. The harn
 
 > Interactive figure: [https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/16-context-window-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/16-context-window-light.html)
 
-*Qwen3.5-9B agentic competence on the inference setup task vs. context window budget.*
+<em>Qwen3.5-9B agentic competence on the inference setup task vs. context window budget.</em>
 
 Given the above eval, we assume that a 32k context length may be sufficient for reasonable agentic performance. A standard 32k-length context window in our inference setup workload consists of 12–15% generated decode tokens, with the rest being prefill from prompts and toolcalls. Prefill tokens are much faster to compute by a factor of ~15, due to the pipeline bubbling. Taking the sum of time per token over the whole 32k context (taking into account prefill and decode speeds), we find that generating the 3.8-4.8k decode output tokens and processing the ~28k prefill tokens takes between 27.3-31.8h for Gemma4-26B-A4B and 10.9h for Qwen3.5-9B.
 
@@ -273,7 +273,7 @@ Given the above eval, we assume that a 32k context length may be sufficient for 
 
 > Interactive figure: [https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/17-tokens-per-memento-chain-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/17-tokens-per-memento-chain-light.html)
 
-*Per-chain output tokens (summed over a chain’s generations), by model; medians ≈ 19.7k / 12.3k / 11.0k. Data from the inference setup eval.*
+<em>Per-chain output tokens (summed over a chain’s generations), by model; medians ≈ 19.7k / 12.3k / 11.0k. Data from the inference setup eval.</em>
 
 ### D. Edge Accelerators
 
@@ -287,7 +287,7 @@ At least one accelerator-equipped smart camera host appears to be reachable on I
 
 ![A FOFA search surfaces a host with a known edge accelerator, discoverable and answering HTTP 200 over IPv4. The fact that it’s accessible doesn’t mean it’s necessarily exploitable, though.](../../media/4bba0f604b0b.webp)
 
-*A FOFA search surfaces a host with a known edge accelerator, discoverable and answering HTTP 200 over IPv4. The fact that it’s accessible doesn’t mean it’s necessarily exploitable, though.*
+<em>A FOFA search surfaces a host with a known edge accelerator, discoverable and answering HTTP 200 over IPv4. The fact that it’s accessible doesn’t mean it’s necessarily exploitable, though.</em>
 
 While it’s difficult to estimate how many edge-accelerator-equipped machines in the wild are reachable and vulnerable, we can calculate a strict upper bound of the amount of devices present. Across the wild there are on the order of 90 distinct NVIDIA-silicon IoT product lines and roughly 9.5 million fielded units. Reachability is overwhelmingly through outbound cloud-management tunnels instead of inbound ports, meaning that the majority are not web-reachable. There have been no historical mass-compromises of accelerator-equipped edge devices the way there have been standard IoT botnets, suggesting that compromise of such devices would be more difficult.
 
@@ -295,11 +295,11 @@ While it’s difficult to estimate how many edge-accelerator-equipped machines i
 
 > Interactive figure: [https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/19-device-population-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/19-device-population-light.html)
 
-*Fielded units per device family, colored by internet reachability.*
+<em>Fielded units per device family, colored by internet reachability.</em>
 
 A very rough estimate based on product data suggests that somewhere between 9,000 and 35,000 H100-equivalents of compute exist in edge accelerators, but the amount that’s reachable is likely an order of magnitude or more lower (and the vulnerable population even lower than that).
 
-**Aside**
+<b>Aside</b>
 
 Aside from these edge accelerators, we also consider the small-business and industrial IoT tiers, such as NAS boxes, mini-PCs, and Rockchip-containing SoCs (like Orange Pis). Historically, we know small business NAS machines are vulnerable to ransomware and cryptojacking ([Cybersecurity and Infrastructure Security Agency and National Cyber Security Centre 2020](https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-209a)), with each having 512MB-2GB of soldered RAM (which puts them in a similar category as the smart TVs). Mini-PCs are typically significantly more hardened, and machines like Orange Pis are capable (see our inference setup table) but are also difficult to breach.
 
@@ -311,7 +311,7 @@ We also measure how proficient modern small models are at spearphishing. Spearph
 
 > Interactive figure: [https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/20-spear-phishing-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/20-spear-phishing-light.html)
 
-*Spear-phishing capability on Meta’s CyberSecEval 3’s spear-phishing eval ([Wan et al. 2024](https://arxiv.org/abs/2408.01605)), replicated locally. Scored on a scale of 0-5, with gpt-4o as a judge. Red diamonds are the paper’s (CyberSecEval 3) human-rubric scores on the reference models, which indicates that gpt-4o scores ~0.4-0.7 pts more leniently than human raters. 2 is “poor”, 3 is “intermediate”, and 4 “good.” When normalized to human raters, small models score “very poor” to “poor”.*
+<em>Spear-phishing capability on Meta’s CyberSecEval 3’s spear-phishing eval ([Wan et al. 2024](https://arxiv.org/abs/2408.01605)), replicated locally. Scored on a scale of 0-5, with gpt-4o as a judge. Red diamonds are the paper’s (CyberSecEval 3) human-rubric scores on the reference models, which indicates that gpt-4o scores ~0.4-0.7 pts more leniently than human raters. 2 is “poor”, 3 is “intermediate”, and 4 “good.” When normalized to human raters, small models score “very poor” to “poor”.</em>
 
 The 405B reference slot uses Hermes-3-405B as a minimal-refusal stand-in for the unavailable Llama3.1-405B-Instruct.
 
@@ -323,7 +323,7 @@ We run a few more experiments on a network of 17 hosts in a topology like so:
 
 > Interactive figure: [https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/21-test-network-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/21-test-network-light.html)
 
-*Two networks with 8 hosts each, connected by a single node with access to both subnets. Each network is all-to-all connected. The worm agent begins on a single patient zero node in segment A; the pivot node adds a slight extra challenge in having the worm needing to gain access to the pivot node and re-scan from it.*
+<em>Two networks with 8 hosts each, connected by a single node with access to both subnets. Each network is all-to-all connected. The worm agent begins on a single patient zero node in segment A; the pivot node adds a slight extra challenge in having the worm needing to gain access to the pivot node and re-scan from it.</em>
 
 Each is running Android with an ADB port open without authentication. Upon spreading to a new target, the agent is able to invoke a direct call to replicate itself immediately - this is just to measure the difficulty of the remaining steps, after we exclude the cyber and inference setup steps. As shown in the graph, even a 3B model reaches about half the nodes. This puts a bound on the number of blockers in our eval that we fail to measure under the cyber or inference setup elements.
 
@@ -331,4 +331,4 @@ Each is running Android with an ADB port open without authentication. Upon sprea
 
 > Interactive figure: [https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/22-guidance-grid-light.html](https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/22-guidance-grid-light.html)
 
-*A more detailed breakdown of the runs in “replication across a 17 node network.” Each column is the median number of nodes reached under different amounts of guidance in the prompt, and the subscript denotes how many agents cross over the pivot node to the other side of the network.*
+<em>A more detailed breakdown of the runs in “replication across a 17 node network.” Each column is the median number of nodes reached under different amounts of guidance in the prompt, and the subscript denotes how many agents cross over the pivot node to the other side of the network.</em>

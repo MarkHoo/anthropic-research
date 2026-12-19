@@ -16,7 +16,7 @@ tags: ["Model Context Protocol", "Claude apps", "Open source", "Tool use", "Clau
 
 > Source: [https://www.anthropic.com/research/desktop-extensions](https://www.anthropic.com/research/desktop-extensions)
 
-**File extension update** (2025-09-11)
+<b>File extension update</b> (2025-09-11)
 
 Claude Desktop Extensions now use the .mcpb (MCP Bundle) file extension instead of .dxt. Existing .dxt extensions will continue to work, but we recommend developers use .mcpb for new extensions going forward. All functionality remains the same - this is purely a naming convention update.
 
@@ -30,11 +30,11 @@ Today, we're introducing Desktop Extensions—a new packaging format that makes 
 
 Local MCP servers unlock powerful capabilities for Claude Desktop users. They can interact with local applications, access private data, and integrate with development tools—all while keeping data on the user's machine. However, the current installation process creates significant barriers:
 
-- **Developer tools required**: Users need Node.js, Python, or other runtimes installed
-- **Manual configuration**: Each server requires editing JSON configuration files
-- **Dependency management**: Users must resolve package conflicts and version mismatches
-- **No discovery mechanism**: Finding useful MCP servers requires searching GitHub
-- **Update complexity**: Keeping servers current means manual reinstallation
+- <b>Developer tools required</b>: Users need Node.js, Python, or other runtimes installed
+- <b>Manual configuration</b>: Each server requires editing JSON configuration files
+- <b>Dependency management</b>: Users must resolve package conflicts and version mismatches
+- <b>No discovery mechanism</b>: Finding useful MCP servers requires searching GitHub
+- <b>Update complexity</b>: Keeping servers current means manual reinstallation
 
 These friction points meant that MCP servers, despite their power, remained largely inaccessible to non-technical users.
 
@@ -42,7 +42,7 @@ These friction points meant that MCP servers, despite their power, remained larg
 
 Desktop Extensions (`.mcpb` files) solve these problems by bundling an entire MCP server—including all dependencies—into a single installable package. Here's what changes for users:
 
-**Before:**
+<b>Before:</b>
 
 ```
 # Install Node.js first 
@@ -52,7 +52,7 @@ npm install -g @example/mcp-server
 # Hope it works
 ```
 
-**After:**
+<b>After:</b>
 
 1. Download a `.mcpb` file
 1. Double-click to open with Claude Desktop
@@ -70,9 +70,9 @@ $69
 
 The only required file in a Desktop Extension is a manifest.json. Claude Desktop handles all the complexity:
 
-- **Built-in runtime**: We ship Node.js with Claude Desktop, eliminating external dependencies
-- **Automatic updates**: Extensions update automatically when new versions are available
-- **Secure secrets**: Sensitive configuration like API keys are stored in the OS keychain
+- <b>Built-in runtime</b>: We ship Node.js with Claude Desktop, eliminating external dependencies
+- <b>Automatic updates</b>: Extensions update automatically when new versions are available
+- <b>Secure secrets</b>: Sensitive configuration like API keys are stored in the OS keychain
 
 The manifest contains human-readable information (like the name, description, or author), a declaration of features (tools, prompts), user configuration, and runtime requirements. Most fields are optional, so the minimal version is quite short, although in practice, we expect all three supported extension types (Node.js, Python, and classic binaries/executables) to include files:
 
@@ -285,9 +285,9 @@ We're open-sourcing:
 
 This means:
 
-- **For MCP server developers**: Package once, run anywhere that supports MCPB
-- **For app developers**: Add extension support without building from scratch
-- **For users**: Consistent experience across all MCP-enabled applications
+- <b>For MCP server developers</b>: Package once, run anywhere that supports MCPB
+- <b>For app developers</b>: Add extension support without building from scratch
+- <b>For users</b>: Consistent experience across all MCP-enabled applications
 
 The specification and toolchain is on purpose versioned as 0.1, as we are looking forward to working with the greater community on evolving and changing the format. We look forward to hearing from you.
 
@@ -315,7 +315,7 @@ For more information about how to manage extensions within your organization, se
 
 Ready to build your own extension? Here's how to start:
 
-**For MCP server developers**: Review our [developer documentation](https://github.com/anthropics/dxt) – or dive right in by running the following commands in your local MCP servers’ directory:
+<b>For MCP server developers</b>: Review our [developer documentation](https://github.com/anthropics/dxt) – or dive right in by running the following commands in your local MCP servers’ directory:
 
 ```
 npm install -g @anthropic-ai/mcpb
@@ -323,9 +323,9 @@ mcpb init
 mcpb pack
 ```
 
-**For Claude Desktop users**: Update to the latest version and look for the Extensions section in Settings
+<b>For Claude Desktop users</b>: Update to the latest version and look for the Extensions section in Settings
 
-**For enterprises**: Review our enterprise documentation for deployment options
+<b>For enterprises</b>: Review our enterprise documentation for deployment options
 
 ## Building with Claude Code
 
@@ -345,6 +345,6 @@ Internally, we’re using desktop extensions to share highly experimental MCP se
 
 We can't wait to see what you build. The same creativity that brought us thousands of MCP servers can now reach millions of users with just one click. Ready to share your MCP server? [Submit your extension for review](https://forms.gle/tyiAZvch1kDADKoP9).
 
-> **Looking to learn more?**
+> <b>Looking to learn more?</b>
 > Master API development, Model Context Protocol, and Claude Code with courses on Anthropic Academy. Earn certificates upon completion.
 > [Explore courses](https://anthropic.skilljar.com/)

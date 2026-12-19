@@ -30,9 +30,9 @@
 </blockquote>
 <p>核技术本质上是双重用途的：驱动核反应堆的相同物理原理，可能被滥用于武器开发。随着 AI 模型变得更强，我们需要密切留意它们能否以威胁国家安全的方式，向用户提供危险的技术知识。</p>
 <p>与核武器相关的信息尤其敏感，这使得对一家单独行动的私营公司而言，评估这些风险颇具挑战。这就是为什么去年 4 月我们<a href="https://www.axios.com/2024/11/14/anthropic-claude-nuclear-information-safety">合作</a>与美国能源部（DOE）的国家核安全局（NNSA），评估我们模型的核扩散风险，并继续与他们一起开展这些评估。</p>
-<p>现在，我们超越风险评估，去构建监测风险所需的工具。<strong>我们与 NNSA 及能源部国家实验室共同开发了一款分类器</strong>——一种自动对内容分类的 AI 系统——<strong>在初步测试中，它以 96% 的准确率区分令人担忧的与良性的核相关对话</strong>（详情见下文）。</p>
+<p>现在，我们超越风险评估，去构建监测风险所需的工具。<b>我们与 NNSA 及能源部国家实验室共同开发了一款分类器</b>——一种自动对内容分类的 AI 系统——<b>在初步测试中，它以 96% 的准确率区分令人担忧的与良性的核相关对话</b>（详情见下文）。</p>
 <p>我们已经把这款分类器部署到 Claude 流量上，作为我们识别模型滥用更广泛系统的一部分。早期部署数据表明，该分类器在真实 Claude 对话中运作良好。</p>
-<p><strong>我们将把我们的方案分享给</strong> <a href="https://www.frontiermodelforum.org/"><strong>前沿模型论坛</strong></a><strong>，即前沿 AI 公司的行业机构，希望这一合作能成为一个蓝图，任何 AI 开发者都能用它来与 NNSA 合作实施类似的保障措施。</strong><sup>1</sup></p>
+<p><b>我们将把我们的方案分享给</b> <a href="https://www.frontiermodelforum.org/"><b>前沿模型论坛</b></a><b>，即前沿 AI 公司的行业机构，希望这一合作能成为一个蓝图，任何 AI 开发者都能用它来与 NNSA 合作实施类似的保障措施。</b><sup>1</sup></p>
 <p>除了保护前沿 AI 模型免受核滥用这一具体重要性之外，这项首创性努力展示了公私合作的力量。这些合作结合了产业与政府的互补优势，正面应对风险，使 AI 模型对所有用户更可靠、更值得信任。</p>
 <h2>我们构建了什么</h2>
 <p>在这次合作中，我们没有止步于识别风险——我们开发了一套应对风险的方法。在 NNSA 工作人员于安全环境中对 Claude 模型进行了一年红队测试后，我们开始共同开发风险缓解措施。</p>
@@ -56,7 +56,7 @@
 <p>最终，分类器通过成功捕捉令人担忧的内容（即真阳性）证明了其价值。例如，不知晓分类器已部署的 Anthropic 红队成员，正在用刻意令人担忧的提示对我们的系统做常规对抗测试。分类器正确把这些测试查询识别为潜在有害，展示了它的有效性。</p>
 <p>这项工作利用了各方的优势（即政府领域专业知识和产业技术能力），早期结果表明它在实践中有效。这展示了一种可在其他国家安全领域复制的公私合作模式。它也说明，产业界现在就能采取措施，实施有意义的安全措施。</p>
 <p>我们感谢 NNSA 和能源部国家实验室的团队对这次合作的投入，它展示了产业与政府如何携手加强国家安全。</p>
-<h2><em>关于我们的安全举措的更多信息，见我们的</em> <a href="https://www.anthropic.com/rsp-updates"><em>责任扩展政策</em></a><em>、</em> <a href="https://www.anthropic.com/news/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team"><em>前沿红队</em></a><em>，以及</em> <a href="https://www.anthropic.com/news/building-safeguards-for-claude"><em>保障措施</em></a><em>工作。</em></h2>
+<h2><i>关于我们的安全举措的更多信息，见我们的</i> <a href="https://www.anthropic.com/rsp-updates"><i>责任扩展政策</i></a><i>、</i> <a href="https://www.anthropic.com/news/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team"><i>前沿红队</i></a><i>，以及</i> <a href="https://www.anthropic.com/news/building-safeguards-for-claude"><i>保障措施</i></a><i>工作。</i></h2>
 <h2>注释</h2>
 <p><sup>1</sup>我们能够分享这类信息，是因为 FMF 成员公司（即 Amazon、Anthropic、Google、Meta、Microsoft 和 OpenAI）签署了一项独特的<a href="https://www.frontiermodelforum.org/updates/fmf-announces-first-of-its-kind-information-sharing-agreement/">协议</a>，旨在促进就前沿 AI 独有的威胁、漏洞和能力进展共享信息。</p>
 </article>

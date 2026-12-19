@@ -28,14 +28,14 @@
 <blockquote>
 <p>Source: <a href="https://www.anthropic.com/research/building-effective-agents">https://www.anthropic.com/research/building-effective-agents</a></p>
 </blockquote>
-<p>*Note: Much of the tooling landscape described in this post has changed since December 2024. For our current approach, see *<a href="https://www.anthropic.com/engineering/managed-agents"><em><strong>how we built Claude Managed Agents</strong></em></a> <em>and the <strong><strong><a href="https://platform.claude.com/docs/en/managed-agents/overview">Managed Agents documentation</a></strong></strong><a href="https://platform.claude.com/docs/en/managed-agents/overview">. </a></em></p>
+<p><i>Note: Much of the tooling landscape described in this post has changed since December 2024. For our current approach, see </i><a href="https://www.anthropic.com/engineering/managed-agents"><b><i>how we built Claude Managed Agents</i></b></a> <i>and the </i><b><i><a href="https://platform.claude.com/docs/en/managed-agents/overview">Managed Agents documentation</a></i></b><i><a href="https://platform.claude.com/docs/en/managed-agents/overview">. </a></i></p>
 <p>Over the past year, we've worked with dozens of teams building large language model (LLM) agents across industries. Consistently, the most successful implementations weren't using complex frameworks or specialized libraries. Instead, they were building with simple, composable patterns.</p>
 <p>In this post, we share what we’ve learned from working with our customers and building agents ourselves, and give practical advice for developers on building effective agents.</p>
 <h2>What are agents?</h2>
-<p>&quot;Agent&quot; can be defined in several ways. Some customers define agents as fully autonomous systems that operate independently over extended periods, using various tools to accomplish complex tasks. Others use the term to describe more prescriptive implementations that follow predefined workflows. At Anthropic, we categorize all these variations as <strong>agentic systems</strong>, but draw an important architectural distinction between <strong>workflows <strong>and</strong> agents</strong>:</p>
+<p>&quot;Agent&quot; can be defined in several ways. Some customers define agents as fully autonomous systems that operate independently over extended periods, using various tools to accomplish complex tasks. Others use the term to describe more prescriptive implementations that follow predefined workflows. At Anthropic, we categorize all these variations as <b>agentic systems</b>, but draw an important architectural distinction between <b>workflows </b>and<b> agents</b>:</p>
 <ul>
-<li><strong>Workflows</strong> are systems where LLMs and tools are orchestrated through predefined code paths.</li>
-<li><strong>Agents</strong>, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks.</li>
+<li><b>Workflows</b> are systems where LLMs and tools are orchestrated through predefined code paths.</li>
+<li><b>Agents</b>, on the other hand, are systems where LLMs dynamically direct their own processes and tool usage, maintaining control over how they accomplish tasks.</li>
 </ul>
 <p>Below, we will explore both types of agentic systems in detail. In Appendix 1 (“Agents in Practice”), we describe two domains where customers have found particular value in using these kinds of systems.</p>
 <h2>When (and when not) to use agents</h2>
@@ -64,8 +64,8 @@
 <p>Prompt chaining decomposes a task into a sequence of steps, where each LLM call processes the output of the previous one. You can add programmatic checks (see &quot;gate” in the diagram below) on any intermediate steps to ensure that the process is still on track.</p>
 <p><img src="../../media/44d2cc94d8b2.webp" alt="The prompt chaining workflow" /></p>
 <p><em>The prompt chaining workflow</em></p>
-<p><strong>When to use this workflow:</strong> This workflow is ideal for situations where the task can be easily and cleanly decomposed into fixed subtasks. The main goal is to trade off latency for higher accuracy, by making each LLM call an easier task.</p>
-<p><strong>Examples where prompt chaining is useful:</strong></p>
+<p><b>When to use this workflow:</b> This workflow is ideal for situations where the task can be easily and cleanly decomposed into fixed subtasks. The main goal is to trade off latency for higher accuracy, by making each LLM call an easier task.</p>
+<p><b>Examples where prompt chaining is useful:</b></p>
 <ul>
 <li>Generating Marketing copy, then translating it into a different language.</li>
 <li>Writing an outline of a document, checking that the outline meets certain criteria, then writing the document based on the outline.</li>
@@ -74,8 +74,8 @@
 <p>Routing classifies an input and directs it to a specialized followup task. This workflow allows for separation of concerns, and building more specialized prompts. Without this workflow, optimizing for one kind of input can hurt performance on other inputs.</p>
 <p><img src="../../media/bfd28fed8da3.webp" alt="The routing workflow" /></p>
 <p><em>The routing workflow</em></p>
-<p><strong>When to use this workflow:</strong> Routing works well for complex tasks where there are distinct categories that are better handled separately, and where classification can be handled accurately, either by an LLM or a more traditional classification model/algorithm.</p>
-<p><strong>Examples where routing is useful:</strong></p>
+<p><b>When to use this workflow:</b> Routing works well for complex tasks where there are distinct categories that are better handled separately, and where classification can be handled accurately, either by an LLM or a more traditional classification model/algorithm.</p>
+<p><b>Examples where routing is useful:</b></p>
 <ul>
 <li>Directing different types of customer service queries (general questions, refund requests, technical support) into different downstream processes, prompts, and tools.</li>
 <li>Routing easy/common questions to smaller, cost-efficient models like Claude Haiku 4.5 and hard/unusual questions to more capable models like Claude Sonnet 4.5 to optimize for best performance.</li>
@@ -83,21 +83,21 @@
 <h3>Workflow: Parallelization</h3>
 <p>LLMs can sometimes work simultaneously on a task and have their outputs aggregated programmatically. This workflow, parallelization, manifests in two key variations:</p>
 <ul>
-<li><strong>Sectioning</strong>: Breaking a task into independent subtasks run in parallel.</li>
-<li><strong>Voting:</strong> Running the same task multiple times to get diverse outputs.</li>
+<li><b>Sectioning</b>: Breaking a task into independent subtasks run in parallel.</li>
+<li><b>Voting:</b> Running the same task multiple times to get diverse outputs.</li>
 </ul>
 <p><img src="../../media/b45ca4cdb4f0.webp" alt="The parallelization workflow" /></p>
 <p><em>The parallelization workflow</em></p>
-<p><strong>When to use this workflow:</strong> Parallelization is effective when the divided subtasks can be parallelized for speed, or when multiple perspectives or attempts are needed for higher confidence results. For complex tasks with multiple considerations, LLMs generally perform better when each consideration is handled by a separate LLM call, allowing focused attention on each specific aspect.</p>
-<p><strong>Examples where parallelization is useful:</strong></p>
+<p><b>When to use this workflow:</b> Parallelization is effective when the divided subtasks can be parallelized for speed, or when multiple perspectives or attempts are needed for higher confidence results. For complex tasks with multiple considerations, LLMs generally perform better when each consideration is handled by a separate LLM call, allowing focused attention on each specific aspect.</p>
+<p><b>Examples where parallelization is useful:</b></p>
 <ul>
-<li><strong>Sectioning</strong>:
+<li><b>Sectioning</b>:
 <ul>
 <li>Implementing guardrails where one model instance processes user queries while another screens them for inappropriate content or requests. This tends to perform better than having the same LLM call handle both guardrails and the core response.</li>
 <li>Automating evals for evaluating LLM performance, where each LLM call evaluates a different aspect of the model’s performance on a given prompt.</li>
 </ul>
 </li>
-<li><strong>Voting</strong>:
+<li><b>Voting</b>:
 <ul>
 <li>Reviewing a piece of code for vulnerabilities, where several different prompts review and flag the code if they find a problem.</li>
 <li>Evaluating whether a given piece of content is inappropriate, with multiple prompts evaluating different aspects or requiring different vote thresholds to balance false positives and negatives.</li>
@@ -108,8 +108,8 @@
 <p>In the orchestrator-workers workflow, a central LLM dynamically breaks down tasks, delegates them to worker LLMs, and synthesizes their results.</p>
 <p><img src="../../media/9232bc3a002d.webp" alt="The orchestrator-workers workflow" /></p>
 <p><em>The orchestrator-workers workflow</em></p>
-<p><strong>When to use this workflow:</strong> This workflow is well-suited for complex tasks where you can’t predict the subtasks needed (in coding, for example, the number of files that need to be changed and the nature of the change in each file likely depend on the task). Whereas it’s topographically similar, the key difference from parallelization is its flexibility—subtasks aren't pre-defined, but determined by the orchestrator based on the specific input.</p>
-<p><strong>Example where orchestrator-workers is useful:</strong></p>
+<p><b>When to use this workflow:</b> This workflow is well-suited for complex tasks where you can’t predict the subtasks needed (in coding, for example, the number of files that need to be changed and the nature of the change in each file likely depend on the task). Whereas it’s topographically similar, the key difference from parallelization is its flexibility—subtasks aren't pre-defined, but determined by the orchestrator based on the specific input.</p>
+<p><b>Example where orchestrator-workers is useful:</b></p>
 <ul>
 <li>Coding products that make complex changes to multiple files each time.</li>
 <li>Search tasks that involve gathering and analyzing information from multiple sources for possible relevant information.</li>
@@ -118,8 +118,8 @@
 <p>In the evaluator-optimizer workflow, one LLM call generates a response while another provides evaluation and feedback in a loop.</p>
 <p><img src="../../media/ea2e2c5d165b.webp" alt="The evaluator-optimizer workflow" /></p>
 <p><em>The evaluator-optimizer workflow</em></p>
-<p><strong>When to use this workflow:</strong> This workflow is particularly effective when we have clear evaluation criteria, and when iterative refinement provides measurable value. The two signs of good fit are, first, that LLM responses can be demonstrably improved when a human articulates their feedback; and second, that the LLM can provide such feedback. This is analogous to the iterative writing process a human writer might go through when producing a polished document.</p>
-<p><strong>Examples where evaluator-optimizer is useful:</strong></p>
+<p><b>When to use this workflow:</b> This workflow is particularly effective when we have clear evaluation criteria, and when iterative refinement provides measurable value. The two signs of good fit are, first, that LLM responses can be demonstrably improved when a human articulates their feedback; and second, that the LLM can provide such feedback. This is analogous to the iterative writing process a human writer might go through when producing a polished document.</p>
+<p><b>Examples where evaluator-optimizer is useful:</b></p>
 <ul>
 <li>Literary translation where there are nuances that the translator LLM might not capture initially, but where an evaluator LLM can provide useful critiques.</li>
 <li>Complex search tasks that require multiple rounds of searching and analysis to gather comprehensive information, where the evaluator decides whether further searches are warranted.</li>
@@ -129,9 +129,9 @@
 <p>Agents can handle sophisticated tasks, but their implementation is often straightforward. They are typically just LLMs using tools based on environmental feedback in a loop. It is therefore crucial to design toolsets and their documentation clearly and thoughtfully. We expand on best practices for tool development in Appendix 2 (&quot;Prompt Engineering your Tools&quot;).</p>
 <p><img src="../../media/61d848444ecf.webp" alt="Autonomous agent" /></p>
 <p><em>Autonomous agent</em></p>
-<p><strong>When to use agents:</strong> Agents can be used for open-ended problems where it’s difficult or impossible to predict the required number of steps, and where you can’t hardcode a fixed path. The LLM will potentially operate for many turns, and you must have some level of trust in its decision-making. Agents' autonomy makes them ideal for scaling tasks in trusted environments.</p>
+<p><b>When to use agents:</b> Agents can be used for open-ended problems where it’s difficult or impossible to predict the required number of steps, and where you can’t hardcode a fixed path. The LLM will potentially operate for many turns, and you must have some level of trust in its decision-making. Agents' autonomy makes them ideal for scaling tasks in trusted environments.</p>
 <p>The autonomous nature of agents means higher costs, and the potential for compounding errors. We recommend extensive testing in sandboxed environments, along with the appropriate guardrails.</p>
-<p><strong>Examples where agents are useful:</strong></p>
+<p><b>Examples where agents are useful:</b></p>
 <p>The following examples are from our own implementations:</p>
 <ul>
 <li>A coding Agent to resolve <a href="https://www.anthropic.com/research/swe-bench-sonnet">SWE-bench tasks</a>, which involve edits to many files based on a task description;</li>
@@ -140,14 +140,14 @@
 <p><img src="../../media/d51cd74ca242.webp" alt="High-level flow of a coding agent" /></p>
 <p><em>High-level flow of a coding agent</em></p>
 <h2>Combining and customizing these patterns</h2>
-<p>These building blocks aren't prescriptive. They're common patterns that developers can shape and combine to fit different use cases. The key to success, as with any LLM features, is measuring performance and iterating on implementations. To repeat: you should consider adding complexity <em>only</em> when it demonstrably improves outcomes.</p>
+<p>These building blocks aren't prescriptive. They're common patterns that developers can shape and combine to fit different use cases. The key to success, as with any LLM features, is measuring performance and iterating on implementations. To repeat: you should consider adding complexity <i>only</i> when it demonstrably improves outcomes.</p>
 <h2>Summary</h2>
-<p>Success in the LLM space isn't about building the most sophisticated system. It's about building the <em>right</em> system for your needs. Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short.</p>
+<p>Success in the LLM space isn't about building the most sophisticated system. It's about building the <i>right</i> system for your needs. Start with simple prompts, optimize them with comprehensive evaluation, and add multi-step agentic systems only when simpler solutions fall short.</p>
 <p>When implementing agents, we try to follow three core principles:</p>
 <ol>
-<li>Maintain <strong>simplicity</strong> in your agent's design.</li>
-<li>Prioritize <strong>transparency</strong> by explicitly showing the agent’s planning steps.</li>
-<li>Carefully craft your agent-computer interface (ACI) through thorough tool <strong>documentation and testing</strong>.</li>
+<li>Maintain <b>simplicity</b> in your agent's design.</li>
+<li>Prioritize <b>transparency</b> by explicitly showing the agent’s planning steps.</li>
+<li>Carefully craft your agent-computer interface (ACI) through thorough tool <b>documentation and testing</b>.</li>
 </ol>
 <p>Frameworks can help you get started quickly, but don't hesitate to reduce abstraction layers and build with basic components as you move to production. By following these principles, you can create agents that are not only powerful but also reliable, maintainable, and trusted by their users.</p>
 <h2>Appendix 1: Agents in practice</h2>
@@ -179,7 +179,7 @@
 <li>Keep the format close to what the model has seen naturally occurring in text on the internet.</li>
 <li>Make sure there's no formatting &quot;overhead&quot; such as having to keep an accurate count of thousands of lines of code, or string-escaping any code it writes.</li>
 </ul>
-<p>One rule of thumb is to think about how much effort goes into human-computer interfaces (HCI), and plan to invest just as much effort in creating good <em>agent</em>-computer interfaces (ACI). Here are some thoughts on how to do so:</p>
+<p>One rule of thumb is to think about how much effort goes into human-computer interfaces (HCI), and plan to invest just as much effort in creating good <i>agent</i>-computer interfaces (ACI). Here are some thoughts on how to do so:</p>
 <ul>
 <li>Put yourself in the model's shoes. Is it obvious how to use this tool, based on the description and parameters, or would you need to think carefully about it? If so, then it’s probably also true for the model. A good tool definition often includes example usage, edge cases, input format requirements, and clear boundaries from other tools.</li>
 <li>How can you change parameter names or descriptions to make things more obvious? Think of this as writing a great docstring for a junior developer on your team. This is especially important when using many similar tools.</li>

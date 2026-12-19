@@ -28,7 +28,7 @@
 <blockquote>
 <p>Source: <a href="https://www.anthropic.com/research/building-c-compiler">https://www.anthropic.com/research/building-c-compiler</a></p>
 </blockquote>
-<p>*Written by Nicholas Carlini, a researcher on our Safeguards team. *</p>
+<p><i>Written by Nicholas Carlini, a researcher on our Safeguards team. </i></p>
 <p>I've been experimenting with a new approach to supervising language models that we’re calling &quot;agent teams.&quot;</p>
 <p>With agent teams, multiple Claude instances work in parallel on a shared codebase without active human intervention. This approach dramatically expands the scope of what's achievable with LLM agents.</p>
 <p>To stress test it, I tasked 16 agents with writing a Rust-based C compiler, from scratch, capable of compiling the Linux kernel. Over nearly 2,000 Claude Code sessions and $20,000 in API costs, the agent team produced a 100,000-line compiler that can build Linux 6.9 on x86, ARM, and RISC-V.</p>
@@ -36,7 +36,7 @@
 <p><a href="https://github.com/anthropics/claudes-c-compiler">The compiler is an interesting artifact</a> on its own, but I focus here on what I learned about designing harnesses for long-running autonomous agent teams: how to write tests that keep agents on track without human oversight, how to structure work so multiple agents can make progress in parallel, and where this approach hits its ceiling.</p>
 <h2>Enabling long-running Claudes</h2>
 <p>Existing agent scaffolds like Claude Code require an operator to be online and available to work jointly. If you ask for a solution to a long and complex problem, the model may solve part of it, but eventually it will stop and wait for continued input—a question, a status update, or a request for clarification.</p>
-<p>To elicit sustained, autonomous progress, I built a harness that sticks Claude in a simple loop (if you’ve seen Ralph-loop, this should look familiar). When it finishes one task, it immediately picks up the next. <em>(Run this in a container, not your actual machine).</em></p>
+<p>To elicit sustained, autonomous progress, I built a harness that sticks Claude in a simple loop (if you’ve seen Ralph-loop, this should look familiar). When it finishes one task, it immediately picks up the next. <i>(Run this in a container, not your actual machine).</i></p>
 <pre><code>#!/bin/bash
 
 while true; do
@@ -75,8 +75,8 @@ done
 <p>For example, each agent is dropped into a fresh container with no context and will spend significant time orienting itself, especially on large projects. Before we even reach the tests, to help Claude help itself, I included instructions to maintain extensive READMEs and progress files that should be updated frequently with the current status.</p>
 <p>I also kept in mind the fact that language models have inherent limitations, which, in this case, needed to be designed around. These include:</p>
 <ul>
-<li><strong>Context window pollution:</strong> The test harness should not print thousands of useless bytes. At most, it should print a few lines of output and log all important information to a file so Claude can find it when needed. Logfiles should be easy to process automatically: if there are errors, Claude should write ERROR and put the reason on the same line so grep will find it. It helps to pre-compute aggregate summary statistics so Claude doesn't have to recompute them.</li>
-<li><strong>Time blindness:</strong> Claude can't tell time and, left alone, will happily spend hours running tests instead of making progress. The harness prints incremental progress infrequently (to avoid polluting context) and includes a default <code>--fast </code>option that runs a 1% or 10% random sample. This subsample is deterministic per-agent but random across VMs, so Claude still covers all files but each agent can perfectly identify regressions.</li>
+<li><b>Context window pollution:</b> The test harness should not print thousands of useless bytes. At most, it should print a few lines of output and log all important information to a file so Claude can find it when needed. Logfiles should be easy to process automatically: if there are errors, Claude should write ERROR and put the reason on the same line so grep will find it. It helps to pre-compute aggregate summary statistics so Claude doesn't have to recompute them.</li>
+<li><b>Time blindness:</b> Claude can't tell time and, left alone, will happily spend hours running tests instead of making progress. The harness prints incremental progress infrequently (to avoid polluting context) and includes a default <code>--fast </code>option that runs a 1% or 10% random sample. This subsample is deterministic per-agent but random across VMs, so Claude still covers all files but each agent can perfectly identify regressions.</li>
 </ul>
 <h3>Make parallelism easy</h3>
 <p>When there are many distinct failing tests, parallelization is trivial: each agent picks a different failing test to work on. After the test suite reached a 99% pass rate, each agent worked on getting a different small open-source project (e.g., SQlite, Redis, libjpeg, MQuickJS, Lua) to compile.</p>
@@ -85,7 +85,7 @@ done
 <h3>Multiple agent roles</h3>
 <p>Parallelism also enables specialization. LLM-written code frequently re-implements existing functionality, so I tasked one agent with coalescing any duplicate code it found. I put another in charge of improving the performance of the compiler itself, and a third I made responsible for outputting efficient compiled code. I asked another agent to critique the design of the project from the perspective of a Rust developer, and make structural changes to the project to improve the overall code quality, and another to work on documentation.</p>
 <h2>Stress testing the limits of agent teams</h2>
-<p>This project was designed as a capability benchmark. I am interested in stress-testing the limits of what LLMs can just <em>barely</em> achieve today in order to help us prepare for what models will reliably achieve in the future.</p>
+<p>This project was designed as a capability benchmark. I am interested in stress-testing the limits of what LLMs can just <i>barely</i> achieve today in order to help us prepare for what models will reliably achieve in the future.</p>
 <p>I’ve been using the C Compiler project as a benchmark across the entire Claude 4 model series. As I did with prior projects, I started by drafting what I wanted: a from-scratch optimizing compiler with no dependencies, GCC-compatible, able to compile the Linux kernel, and designed to support multiple backends. While I specified some aspects of the design (e.g., that it should have an SSA IR to enable multiple optimization passes) I did not go into any detail on how to do so.</p>
 <p>Previous Opus 4 models were barely capable of producing a functional compiler. Opus 4.5 was the first to cross a threshold that allowed it to produce a functional compiler which could pass large test suites, but it was still incapable of compiling any real large projects. My goal with Opus 4.6 was to again test the limits.</p>
 <h3>Evaluation</h3>
@@ -96,7 +96,7 @@ done
 <li>It lacks the 16-bit x86 compiler that is necessary to boot Linux out of real mode. For this, it calls out to GCC (the x86_32 and x86_64 compilers are its own).</li>
 <li>It does not have its own assembler and linker; these are the very last bits that Claude started automating and are still somewhat buggy. The demo video was produced with a GCC assembler and linker.</li>
 <li>The compiler successfully builds many projects, but not all. It's not yet a drop-in replacement for a real compiler.</li>
-<li>The generated code is not very efficient. Even with all optimizations enabled, it outputs less efficient code than GCC with all optimizations <em>disabled.</em></li>
+<li>The generated code is not very efficient. Even with all optimizations enabled, it outputs less efficient code than GCC with all optimizations <i>disabled.</i></li>
 <li>The Rust code quality is reasonable, but is nowhere near the quality of what an expert Rust programmer might produce.</li>
 </ul>
 <p>The resulting compiler has nearly reached the limits of Opus’s abilities. I tried (hard!) to fix several of the above limitations but wasn’t fully successful. New features and bugfixes frequently broke existing functionality.</p>

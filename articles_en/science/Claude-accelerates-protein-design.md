@@ -18,7 +18,7 @@ tags: ["Life sciences", "Discovery", "Claude Opus", "Healthcare", "Access", "Age
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/7af1a7253d69.mp4" poster="../../media/069ffc2d8ac8.webp"></video>
 
-*$69*
+<i>$69</i>
 
 The pace of AI-enabled discoveries has quickened over the past few months. The bulk of these discoveries have been in areas where verification is relatively fast. In mathematics, for example, agents have begun to work their way through unsolved problems: [Erdős problems](https://openai.com/index/model-disproves-discrete-geometry-conjecture/) that have stood for decades are falling at a rate of several a month, and we recently shared how Claude improved on a longstanding lower bound on the [Riemann zeta function](https://www.anthropic.com/research/riemann-zeta).
 
@@ -30,7 +30,7 @@ The results that we’re sharing today were obtained with a combination of our M
 
 ## Claude designs proteins
 
-When we [announced Claude Mythos 5](https://www.anthropic.com/news/claude-fable-5-mythos-5), we shared that we were experimenting with the model to accelerate parts of the drug design process. As an ongoing part of this work, we have been investigating Claude’s ability to design minibinders for multiple protein targets. A minibinder is a small protein designed to latch tightly onto a target protein. Binding is how a large proportion of modern medicines work: they attach to a target and inhibit, activate, or deliver something to it. Designing a new binder (known as *de novo* design) has historically taken protein engineers months of computation, optimization, and screening per target. 
+When we [announced Claude Mythos 5](https://www.anthropic.com/news/claude-fable-5-mythos-5), we shared that we were experimenting with the model to accelerate parts of the drug design process. As an ongoing part of this work, we have been investigating Claude’s ability to design minibinders for multiple protein targets. A minibinder is a small protein designed to latch tightly onto a target protein. Binding is how a large proportion of modern medicines work: they attach to a target and inhibit, activate, or deliver something to it. Designing a new binder (known as <i>de novo</i> design) has historically taken protein engineers months of computation, optimization, and screening per target. 
 
 In recent years, machine-learning models that can design proteins and rank which are most likely to bind have greatly expedited the protein design process. But these models still generally require days (and often weeks) of laborious orchestration by computational experts. And although general reasoning models like Claude can help both experts and non-experts more efficiently design proteins computationally, validating that data in a wet lab (where scientists physically test chemicals, drugs, and other biological substances) still takes weeks.
 
@@ -42,7 +42,7 @@ After assessing Claude’s ability to design against multiple targets, we wanted
 
 ![Mythos Preview and Opus 4.8 achieve hit rates over 20% across a set of 15 targets, with target-level hit rates ranging from as high as 90% to as low as 0%.](../../media/411b884625f4.webp)
 
-*Mythos Preview and Opus 4.8 achieve hit rates over 20% across a set of 15 targets, with target-level hit rates ranging from as high as 90% to as low as 0%.*
+<em>Mythos Preview and Opus 4.8 achieve hit rates over 20% across a set of 15 targets, with target-level hit rates ranging from as high as 90% to as low as 0%.</em>
 
 This campaign was carried out with minimal human involvement<sup>3</sup> beyond the information we provided Claude in our initial prompt ([link](https://huggingface.co/datasets/Anthropic/claude-protein-binder-design/tree/main)). We expect that in the hands of expert protein designers this approach would yield even stronger results, especially if they give Claude active guidance and feedback on intermediate results.
 
@@ -64,17 +64,17 @@ To emulate the resources available during a typical protein design campaign, we 
 
 After giving Claude the prompt, we left the model to execute autonomously. We provided no additional scientific, technical, or operational guidance after we initiated the campaigns.
 
-Our only involvement was granting access approvals (such as network access requests) and monitoring the infrastructure to ensure the sessions were running. Claude conducted all of the work that goes into designing a binder, which can take a human operator weeks. It chose where on each protein target to design against; generated candidate structures and sequences by orchestrating several structure design, sequence design, and co-folding models (models that predict the structure of a protein, together with whatever it binds, in a single pass); ran the designs through multiple cycles of *in silico* optimization; and computationally screened for novel, diverse candidates that would express, stay soluble, and bind.
+Our only involvement was granting access approvals (such as network access requests) and monitoring the infrastructure to ensure the sessions were running. Claude conducted all of the work that goes into designing a binder, which can take a human operator weeks. It chose where on each protein target to design against; generated candidate structures and sequences by orchestrating several structure design, sequence design, and co-folding models (models that predict the structure of a protein, together with whatever it binds, in a single pass); ran the designs through multiple cycles of <i>in silico</i> optimization; and computationally screened for novel, diverse candidates that would express, stay soluble, and bind.
 
 For each of the 15 targets, we asked Claude to design 30 protein binders. Claude did this by operating publicly available specialist protein design and co-folding models that the field already uses. Claude’s designs were then sent to Adaptyv Bio and Twist Bioscience to validate.
 
 ![Claude successfully orchestrates multiple open-source protein design models, generating binders with high success rates and high affinities. a) Sankey diagram depicting Claude’s combinations of structure design, sequence design, and optimization rounds. b, c) Claude designs binders with hit rates over 20%, including high-affinity binders, for all structure design methods with at least 100 ordered designs.](../../media/70d55358cc2d.webp)
 
-*Claude successfully orchestrates multiple open-source protein design models, generating binders with high success rates and high affinities. a) Sankey diagram depicting Claude’s combinations of structure design, sequence design, and optimization rounds. b, c) Claude designs binders with hit rates over 20%, including high-affinity binders, for all structure design methods with at least 100 ordered designs.*
+<em>Claude successfully orchestrates multiple open-source protein design models, generating binders with high success rates and high affinities. a) Sankey diagram depicting Claude’s combinations of structure design, sequence design, and optimization rounds. b, c) Claude designs binders with hit rates over 20%, including high-affinity binders, for all structure design methods with at least 100 ordered designs.</em>
 
 ## Claude’s performance on the targets
 
-By the end of this effort, we produced 354 binders against 14 of 15 targets using a total of 1,320 designs. This represents a significant contribution to the total corpus of publicly available *de novo* protein designs; for example, the two largest collections, [proteinbase.com](https://proteinbase.com) and the collection curated by [Overath et al.](https://www.biorxiv.org/content/10.1101/2025.08.14.670059v2), consist of approximately 770 binders out of 5,700 designs against 40 targets. Below, we share three examples highlighting Claude’s capabilities, and one showing its limitations. You can find more detail in our technical report ([link](https://assets.claude.com/30bf50e22a01388bb29bf077ee3f244531594b7a.pdf)).
+By the end of this effort, we produced 354 binders against 14 of 15 targets using a total of 1,320 designs. This represents a significant contribution to the total corpus of publicly available <i>de novo</i> protein designs; for example, the two largest collections, [proteinbase.com](https://proteinbase.com) and the collection curated by [Overath et al.](https://www.biorxiv.org/content/10.1101/2025.08.14.670059v2), consist of approximately 770 binders out of 5,700 designs against 40 targets. Below, we share three examples highlighting Claude’s capabilities, and one showing its limitations. You can find more detail in our technical report ([link](https://assets.claude.com/30bf50e22a01388bb29bf077ee3f244531594b7a.pdf)).
 
 #### Claude’s designs are competitive with entries in Adaptyv Bio’s protein design competition
 
@@ -82,7 +82,7 @@ We found that for the targets Adaptyv Bio has run competitions for, Claude perfo
 
 ![Claude designs binders against RBX1 with state-of-the-art affinity, and routinely surpasses hit rates recorded in Adaptyv Bio’s protein design competitions.](../../media/e44e17add9f2.webp)
 
-*Claude designs binders against RBX1 with state-of-the-art affinity, and routinely surpasses hit rates recorded in Adaptyv Bio’s protein design competitions.*
+<em>Claude designs binders against RBX1 with state-of-the-art affinity, and routinely surpasses hit rates recorded in Adaptyv Bio’s protein design competitions.</em>
 
 #### Claude designs species cross-reactive binders against TNFα, a challenging, therapeutically relevant target
 
@@ -90,7 +90,7 @@ $6a
 
 ![Opus 4.8 successfully designed de novo binders against TNFα, some of which were cross-reactive and bound human, cynomolgus monkey, and mouse TNFα.](../../media/ce137ec6e78e.webp)
 
-*Opus 4.8 successfully designed de novo binders against TNFα, some of which were cross-reactive and bound human, cynomolgus monkey, and mouse TNFα.*
+<em>Opus 4.8 successfully designed de novo binders against TNFα, some of which were cross-reactive and bound human, cynomolgus monkey, and mouse TNFα.</em>
 
 #### Claude designs fold-diverse binders with β-sheets
 
@@ -98,17 +98,17 @@ Most computationally designed binders are bundles of α-helices, a protein secon
 
 ![Claude successfully designed 15 binders (across 10 distinct backbones) with β-sheets against six targets.](../../media/ac6aa6692814.webp)
 
-*Claude successfully designed 15 binders (across 10 distinct backbones) with β-sheets against six targets.*
+<em>Claude successfully designed 15 binders (across 10 distinct backbones) with β-sheets against six targets.</em>
 
 #### Claude struggled against some targets
 
-Certain targets remained a challenge for Claude, including BBF-14 and maltose-binding protein (MBP). BBF-14 is a β-barrel-shaped protein that does not exist in nature: it was itself *[de novo](https://www.nature.com/articles/s41586-024-07601-y)*[ designed](https://www.nature.com/articles/s41586-024-07601-y), and it is now used as a benchmark for binder design precisely because of its novelty. MBP’s structure is also especially difficult. MBP is a large, flexible bacterial protein with a smooth, water-loving surface that makes it a good lab reagent. This leaves a binder very little to grab on to. Claude still managed to produce three independent BBF-14 binders—one from each design arm, and each built on a different backbone—with modest (sub-micromolar to micromolar) affinities. Against MBP, however, none of the 90 designs was confirmed to have bound to the target, although one demonstrated a weak, reproducible binding signal.
+Certain targets remained a challenge for Claude, including BBF-14 and maltose-binding protein (MBP). BBF-14 is a β-barrel-shaped protein that does not exist in nature: it was itself <i>[de novo](https://www.nature.com/articles/s41586-024-07601-y)</i>[ designed](https://www.nature.com/articles/s41586-024-07601-y), and it is now used as a benchmark for binder design precisely because of its novelty. MBP’s structure is also especially difficult. MBP is a large, flexible bacterial protein with a smooth, water-loving surface that makes it a good lab reagent. This leaves a binder very little to grab on to. Claude still managed to produce three independent BBF-14 binders—one from each design arm, and each built on a different backbone—with modest (sub-micromolar to micromolar) affinities. Against MBP, however, none of the 90 designs was confirmed to have bound to the target, although one demonstrated a weak, reproducible binding signal.
 
 ![Claude had limited success in designing protein binders against BBF-14, a de novo designed beta barrel, and maltose binding protein (MBP).](../../media/dccb95bfb38a.webp)
 
-*Claude had limited success in designing protein binders against BBF-14, a de novo designed beta barrel, and maltose binding protein (MBP).*
+<em>Claude had limited success in designing protein binders against BBF-14, a de novo designed beta barrel, and maltose binding protein (MBP).</em>
 
-To better understand how well Claude performed across these design campaigns, we intend to follow our experiments with more extensive characterization to confirm our hit rates and affinity measurements. In the meantime, we are sharing the prompts we used for these campaigns, as well as all *in vitro *and *in silico *data we generated.<sup>7</sup>
+To better understand how well Claude performed across these design campaigns, we intend to follow our experiments with more extensive characterization to confirm our hit rates and affinity measurements. In the meantime, we are sharing the prompts we used for these campaigns, as well as all <i>in vitro </i>and <i>in silico </i>data we generated.<sup>7</sup>
 
 #### Agentic biological discovery is dual-use
 
@@ -124,13 +124,13 @@ Given how painstaking it is to process and interpret these files, we wanted to s
 
 ![What the lab sent, and what Claude returned 23 minutes later. (left) The raw NMR signal as it comes off the instrument; (right) the processed spectrum, with each peak located and its hydrogens counted.](../../media/40b510552432.webp)
 
-*What the lab sent, and what Claude returned 23 minutes later. (left) The raw NMR signal as it comes off the instrument; (right) the processed spectrum, with each peak located and its hydrogens counted.*
+<em>What the lab sent, and what Claude returned 23 minutes later. (left) The raw NMR signal as it comes off the instrument; (right) the processed spectrum, with each peak located and its hydrogens counted.</em>
 
 For the NMR data, Claude converted the raw data from the instrument into a calibrated spectrum and a table of 18 peaks, with a hydrogen count for each. Next, as a chemist would, it flagged four broad peaks as hydrogens that were probably attached to nitrogen or oxygen. It then proposed the standard check: add heavy water to the NMR sample, which swaps those hydrogens out so their peaks shrink or vanish. (Independently, the lab had run this same check three days after the first measurement.) Given the raw file from the heavy-water run, Claude quantified what had changed in the data, caught and corrected an overstatement in its first reading (its first pass reported that all four flagged peaks had disappeared, but its own self-check showed that only two had), and arrived at the same conclusion as the lab’s operator.
 
 ![(left) The LC-MS run as it arrived, as a file of raw bytes in a format only the manufacturer’s software is meant to read. (right) The chromatogram Claude recovered from it 19 minutes later: a single component at 4.34 minutes carrying 96.4% of the UV signal, with a molecular mass of 504 daltons.](../../media/3218a4a8df70.webp)
 
-*(left) The LC-MS run as it arrived, as a file of raw bytes in a format only the manufacturer’s software is meant to read. (right) The chromatogram Claude recovered from it 19 minutes later: a single component at 4.34 minutes carrying 96.4% of the UV signal, with a molecular mass of 504 daltons.*
+<em>(left) The LC-MS run as it arrived, as a file of raw bytes in a format only the manufacturer’s software is meant to read. (right) The chromatogram Claude recovered from it 19 minutes later: a single component at 4.34 minutes carrying 96.4% of the UV signal, with a molecular mass of 504 daltons.</em>
 
 The LC-MS instrument files use an undocumented vendor format. Claude worked out how the data was encoded, then confirmed it had read the file correctly by reproducing the instrument's own recorded totals for all 2,664 scans before analyzing anything. It then delivered all the outputs a chemist would expect: the separation trace, mass and UV spectra, a purity table, the compound’s molecular mass, as well as reusable code for reading such files, alongside its own list of caveats about the trustworthiness of the results (it noted, for example, that this class of instrument gives the mass only to the nearest whole unit).
 
@@ -159,7 +159,7 @@ Below is a list of documents that provide further technical depth and more detai
 
 <sup>1</sup>We consider binders to be high-affinity if they have at most single-digit nanomolar equilibrium dissociation constants (KD &lt; 10 nM).
 
-<sup>2</sup>Derived by calculating overall *de novo *protein binder hit rates on [https://proteinbase.com/](https://proteinbase.com/).
+<sup>2</sup>Derived by calculating overall <i>de novo </i>protein binder hit rates on [https://proteinbase.com/](https://proteinbase.com/).
 
 <sup>3</sup>This consisted of approving certain requests made by Claude (e.g., network access requests, code execution requests), resolving infrastructure issues outside of the protein design sessions, and ordering the generated designs for experimental validation.
 

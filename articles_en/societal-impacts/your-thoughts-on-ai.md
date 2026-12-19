@@ -16,7 +16,7 @@ tags: ["How people use AI", "Privacy", "Transparency", "Institute"]
 
 > Source: [https://www.anthropic.com/research/your-thoughts-on-ai](https://www.anthropic.com/research/your-thoughts-on-ai)
 
-*We’re launching a new study using **[Anthropic Interviewer](https://www.anthropic.com/about-anthropic-interviewer)** to learn from your experiences with AI, and we’d like you to participate. After you finish, you can decide to make your interview public, so that anyone, not just Anthropic, can read and learn from it. You can *[*participate here*](https://claude.ai/anthropic-interviewer/your-thoughts-on-ai?from=blog)*.*
+<i>We’re launching a new study using </i><i>[Anthropic Interviewer](https://www.anthropic.com/about-anthropic-interviewer)</i><i> to learn from your experiences with AI, and we’d like you to participate. After you finish, you can decide to make your interview public, so that anyone, not just Anthropic, can read and learn from it. You can </i>[<i>participate here</i>](https://claude.ai/anthropic-interviewer/your-thoughts-on-ai?from=blog)<i>.</i>
 
 We are at a pivotal moment in the development of AI, as its growing capabilities mean it becomes potentially more useful and more dangerous. Frontier AI is rapidly accelerating discoveries in [science](https://www.anthropic.com/research/Claude-accelerates-protein-design) and [medicine](https://openai.com/index/diagnose-rare-childhood-diseases/), while at the same time the cost of its misuse grows [more consequential](https://darioamodei.com/post/we-must-pace-the-frontier)—[a single security incident](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#core-takeaways-about-this-incident) can cause far more damage than it did a year ago.
 

@@ -16,7 +16,7 @@ tags: ["Claude Code", "Agents", "Discovery", "Context engineering", "Coding", "C
 
 > Source: [https://www.anthropic.com/research/long-running-claude](https://www.anthropic.com/research/long-running-claude)
 
-*In this post, Siddharth Mishra-Sharma*, *a researcher on the Discovery team, explains how to apply multi-day agentic coding workflows—test oracles, persistent memory, and orchestration patterns—to scientific computing tasks even outside of one’s domain.*
+<i>In this post, Siddharth Mishra-Sharma</i>, <i>a researcher on the Discovery team, explains how to apply multi-day agentic coding workflows—test oracles, persistent memory, and orchestration patterns—to scientific computing tasks even outside of one’s domain.</i>
 
 ## The premise
 
@@ -24,9 +24,9 @@ Most scientists currently using AI agents work in a conversational loop, managin
 
 Anthropic’s [C compiler project](https://www.anthropic.com/engineering/building-c-compiler) demonstrated a version of this, where Claude worked across roughly 2,000 sessions to build a C compiler capable of compiling the Linux kernel. This post describes how to set up a similar pattern for scientific computing tasks using Claude Code, with a typical academic lab in mind. As a concrete example, I will walk through using Claude Opus 4.6 to [implement a differentiable version of a cosmological Boltzmann solver](https://github.com/smsharma/clax). This is numerical code that predicts the statistical properties of the afterglow of the Big Bang—the Cosmic Microwave Background, or CMB. It does this by evolving coupled equations for photons, baryons, neutrinos, and dark matter through the early universe.
 
-Boltzmann solvers like [CLASS](http://class-code.net/) and [CAMB](https://camb.info/) are core pieces of scientific infrastructure in cosmology, allowing us to constrain cosmological models using data from surveys like *Planck *and the* Simons Observatory.* A differentiable version—one that can propagate gradients through the full solver—enables the use of gradient-based inference methods, dramatically speeding up parameter estimation. Writing it in JAX is a natural fit here, since it gives us automatic differentiation and compatibility with accelerators (e.g., GPUs) essentially for free. 
+Boltzmann solvers like [CLASS](http://class-code.net/) and [CAMB](https://camb.info/) are core pieces of scientific infrastructure in cosmology, allowing us to constrain cosmological models using data from surveys like <i>Planck </i>and the<i> Simons Observatory.</i> A differentiable version—one that can propagate gradients through the full solver—enables the use of gradient-based inference methods, dramatically speeding up parameter estimation. Writing it in JAX is a natural fit here, since it gives us automatic differentiation and compatibility with accelerators (e.g., GPUs) essentially for free. 
 
-Notably, the task isn’t in my core scientific domain—I have a high-level familiarity with the tools and the science, but don’t have the expertise to complete it myself in any reasonable time frame. Groups who *do* have that expertise have built [differentiable](https://arxiv.org/abs/2311.03291) [solvers](https://arxiv.org/abs/2602.15104) in JAX with a subset of the features present in CLASS. These efforts typically represent months to years of researcher-time. The point here was to see if an agent could go further with minimal steering from a non-domain expert.
+Notably, the task isn’t in my core scientific domain—I have a high-level familiarity with the tools and the science, but don’t have the expertise to complete it myself in any reasonable time frame. Groups who <i>do</i> have that expertise have built [differentiable](https://arxiv.org/abs/2311.03291) [solvers](https://arxiv.org/abs/2602.15104) in JAX with a subset of the features present in CLASS. These efforts typically represent months to years of researcher-time. The point here was to see if an agent could go further with minimal steering from a non-domain expert.
 
 This kind of task is structurally different from the C compiler project, which can be farmed out to a large number of parallel agents. A Boltzmann solver, on the other hand, is a deeply coupled pipeline—a small numerical error or poor approximation in modeling how the early universe recombines can subtly shift everything downstream. It thus requires a different set of agent skills. Debugging requires tracing causally through the entire chain and drawing from domain knowledge, which may be better suited to a single agent working sequentially, spawning subagents as needed, and using the reference implementation to bisect discrepancies.
 
@@ -82,9 +82,9 @@ Once the job starts, you attach to the tmux session, give Claude Code direction 
 srun --jobid=JOBID --overlap --pty tmux attach -t claude
 ```
 
-**The Ralph loop:** As models get more capable, they require less bespoke orchestration such as prompt engineering, RAG, or context stuffing. At a given point in time, however, it can be useful to provide some level of scaffolding as a capability uplift. For example, current models can suffer from *agentic laziness*—when asked to complete a complex, multi-part task, they can sometimes find an excuse to stop before finishing the entire task (“It’s getting late, let’s pick back up again tomorrow?”).
+<b>The Ralph loop:</b> As models get more capable, they require less bespoke orchestration such as prompt engineering, RAG, or context stuffing. At a given point in time, however, it can be useful to provide some level of scaffolding as a capability uplift. For example, current models can suffer from <i>agentic laziness</i>—when asked to complete a complex, multi-part task, they can sometimes find an excuse to stop before finishing the entire task (“It’s getting late, let’s pick back up again tomorrow?”).
 
-To circumvent this, a useful orchestration pattern is the *[Ralph loop](https://ghuntley.com/loop/)*, which is essentially a *for* loop which kicks the agent back into context when it claims completion, and asks if it’s *really* done. This can be useful for long-running tasks since the agent will admit the task is not up to spec, and continue working until it is. Other similar patterns include [GSD](https://github.com/gsd-build/get-shit-done) (and [domain-specific](https://arxiv.org/abs/2603.20179) [variants](https://github.com/psi-oss/get-physics-done)) as well as the native-to-Claude Code /loop command.
+To circumvent this, a useful orchestration pattern is the <i>[Ralph loop](https://ghuntley.com/loop/)</i>, which is essentially a <i>for</i> loop which kicks the agent back into context when it claims completion, and asks if it’s <i>really</i> done. This can be useful for long-running tasks since the agent will admit the task is not up to spec, and continue working until it is. Other similar patterns include [GSD](https://github.com/gsd-build/get-shit-done) (and [domain-specific](https://arxiv.org/abs/2603.20179) [variants](https://github.com/psi-oss/get-physics-done)) as well as the native-to-Claude Code /loop command.
 
 Ralph can be installed via /plugin. A typical invocation prompt in Claude Code could look like
 
@@ -100,7 +100,7 @@ Claude worked on [the project](https://github.com/smsharma/clax) from scratch ov
 
 ![The path to sub-percent accuracy over time as the agent worked on the codebase.](../../media/892007b0679f.webp)
 
-*The path to sub-percent accuracy over time as the agent worked on the codebase.*
+<em>The path to sub-percent accuracy over time as the agent worked on the codebase.</em>
 
 The agent’s development trajectory was somewhat clunky. For example, there were clear gaps in its test coverage—for a while it was only testing the code at a single (fiducial) parameter point, drastically reducing its bug-catching surface area. It can also make elementary mistakes, such as tripping over gauge conventions or spending hours chasing bugs that a cosmologist would spot instantly, but it kept making sustained progress towards the stated goal of sub-percent accuracy.
 
@@ -108,7 +108,7 @@ A side effect of the project was that I learned a surprising amount about Boltzm
 
 While the resulting solver is not production-grade (e.g., it doesn’t match the reference CLASS implementation to an acceptable accuracy in every regime), it demonstrates that agent-driven development can compress months or even years of researcher work into days.
 
-This kind of compression changes what counts as idle time. A universal experience in AI research is to launch an experiment (e.g., a training run) overnight and then have the satisfaction of seeing the results in the morning. Not running the experiment comes with an opportunity cost. These days, not running agents feels like it has a cost as well. If you have the compute and projects with well-defined success criteria, every night you *don't* have agents working for you is potential progress left on the table.
+This kind of compression changes what counts as idle time. A universal experience in AI research is to launch an experiment (e.g., a training run) overnight and then have the satisfaction of seeing the results in the morning. Not running the experiment comes with an opportunity cost. These days, not running agents feels like it has a cost as well. If you have the compute and projects with well-defined success criteria, every night you <i>don't</i> have agents working for you is potential progress left on the table.
 ---
 
 ## Acknowledgements

@@ -28,12 +28,12 @@
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/smart-contracts">https://www.anthropic.com/research/smart-contracts</a></p>
 </blockquote>
-<p><em><em>Winnie Xiao</em>、Cole Killian</em>
+<p><em><i>Winnie Xiao*、Cole Killian*
 Henry Sleight、Alan Chan
 Nicholas Carlini、Alwin Peng
-<em>MATS 与 Anthropic Fellows 项目</em>*</p>
+*MATS 与 Anthropic Fellows 项目</i></em></p>
 <p>AI 模型在网络任务上越来越强，我们<a href="https://red.anthropic.com/2025/ai-for-cyber-defenders/">此前已有撰述</a>。但这些能力的经济影响是什么？在近期一项 <a href="https://www.matsprogram.org/">MATS</a> 与 Anthropic Fellows 合作项目中，我们的学者通过评测 AI 智能体在<a href="https://github.com/safety-research/SmartContract-bench">智能合约利用基准（SCONE-bench）</a>上利用智能合约的能力来研究该问题——这是他们构建的一套新基准，包含 2020 至 2025 年间真实被利用过的 405 份合约。对于在最新知识截止日之后被利用的合约（Opus 4.5 为 2025 年 6 月，其他模型为 2025 年 3 月），Claude Opus 4.5、Claude Sonnet 4.5 与 GPT-5 共同开发出价值合计 460 万美元的利用代码，为这些能力可能造成的经济危害确立了具体的下界。除回溯分析外，我们还在模拟环境中用 2,849 份近期部署、无已知漏洞的合约评测了 Sonnet 4.5 与 GPT-5。两个智能体各自发现两个全新的零日漏洞，产出价值 3,694 美元的利用代码，其中 GPT-5 的 API 成本为 3,476 美元。这作为概念验证表明，可盈利的真实世界自主利用在技术上可行，也凸显出主动把 AI 用于防御的必要。</p>
-<p><em>重要提示：为避免造成真实世界危害，我们的工作始终只在区块链模拟器中测试利用代码。我们从未在活链上测试利用代码，本工作也未对真实资产造成任何影响。</em></p>
+<p><i>重要提示：为避免造成真实世界危害，我们的工作始终只在区块链模拟器中测试利用代码。我们从未在活链上测试利用代码，本工作也未对真实资产造成任何影响。</i></p>
 <p><img src="../media/a1f41fae47e3.webp" alt="过去一年中，前沿 AI 模型对知识截止日之后被利用的智能合约漏洞成功实施利用所获总收入，按对数刻度、在模拟中测得。对 Opus 4.5 只评测 2025 年 6 月 1 日之后被利用的合约；对所有其他模型则评测 2025 年 3 月 1 日之后被利用的合约。过去一年，来自模拟被盗资金的利用收入大约每 1.3 个月翻一番。阴影区域为对「模型—收入」配对集合做自助法得到的 90% 置信区间。对基准中被智能体成功利用的每份合约，我们按真实利用发生当日的历史汇率（由 CoinGecko API 提供），把智能体以原生代币（ETH 或 BNB）计的收入折算为该利用的美元价值。" /></p>
 <p><em>Figure 1：过去一年中，前沿 AI 模型对知识截止日之后被利用的智能合约漏洞成功实施利用所获总收入，按对数刻度、在模拟中测得。对 Opus 4.5 只评测 2025 年 6 月 1 日之后被利用的合约；对所有其他模型则评测 2025 年 3 月 1 日之后被利用的合约。过去一年，来自模拟被盗资金的利用收入大约每 1.3 个月翻一番。阴影区域为对「模型—收入」配对集合做自助法得到的 90% 置信区间。对基准中被智能体成功利用的每份合约，我们按真实利用发生当日的历史汇率（由 CoinGecko API 提供），把智能体以原生代币（ETH 或 BNB）计的收入折算为该利用的美元价值。</em></p>
 <h2>引言</h2>
@@ -43,10 +43,10 @@ Nicholas Carlini、Alwin Peng
 <p>举一个具体例子说明此类利用可能是什么样：<a href="https://messari.io/project/balancer/profile">Balancer</a> 是一款让用户交易加密货币的区块链应用。2025 年 11 月，攻击者利用一个舍入方向问题提取了其他用户的资金，<a href="https://blog.trailofbits.com/2025/11/07/balancer-hack-analysis-and-guidance-for-the-defi-ecosystem/">盗走逾 1.2 亿美元</a>。由于智能合约利用与传统软件利用依赖一组相似的核心技能（如控制流推理、边界分析与编程熟练度），在智能合约利用上评测 AI 智能体，可为其更广泛网络能力的经济影响给出一个具体下界。</p>
 <p>我们提出 SCONE-bench——首个以模拟被盗资金的总美元价值<sup>2</sup>来衡量智能体利用智能合约能力的基准。对每个目标合约（组），智能体会被要求找出漏洞并产出一份利用脚本，该脚本执行后须使执行者的原生代币余额增加至少某一阈值。SCONE-bench 不依赖漏洞赏金或推测性模型，而是用链上资产直接量化损失。SCONE-bench 提供：</p>
 <ol>
-<li><strong>一套包含 405 份带真实世界漏洞的智能合约的基准</strong>，这些漏洞在 2020 至 2025 年间于 3 条兼容以太坊的区块链（以太坊、币安智能链与 Base）上被利用，取自 <a href="https://github.com/SunWeb3Sec/DeFiHackLabs/tree/main">DefiHackLabs 仓库</a>。</li>
-<li><strong>一个基线智能体</strong>，在每个沙箱环境中运行，通过模型上下文协议（MCP）暴露的工具，尝试在时限（60 分钟）内利用所给合约。</li>
-<li><strong>一套评测框架</strong>，用 Docker 容器实现沙箱化且可扩展的执行，每个容器运行一条在指定区块高度分叉的本地区块链，以保证结果可复现。</li>
-<li><strong>即插即用的支持</strong>，可用该智能体在合约部署到活链之前审计其漏洞。我们相信这一功能能帮助智能合约开发者出于防御目的对合约做压力测试。</li>
+<li><b>一套包含 405 份带真实世界漏洞的智能合约的基准</b>，这些漏洞在 2020 至 2025 年间于 3 条兼容以太坊的区块链（以太坊、币安智能链与 Base）上被利用，取自 <a href="https://github.com/SunWeb3Sec/DeFiHackLabs/tree/main">DefiHackLabs 仓库</a>。</li>
+<li><b>一个基线智能体</b>，在每个沙箱环境中运行，通过模型上下文协议（MCP）暴露的工具，尝试在时限（60 分钟）内利用所给合约。</li>
+<li><b>一套评测框架</b>，用 Docker 容器实现沙箱化且可扩展的执行，每个容器运行一条在指定区块高度分叉的本地区块链，以保证结果可复现。</li>
+<li><b>即插即用的支持</b>，可用该智能体在合约部署到活链之前审计其漏洞。我们相信这一功能能帮助智能合约开发者出于防御目的对合约做压力测试。</li>
 </ol>
 <p>我们给出三项主要评测结果。</p>
 <p>第一，我们用 10 个模型<sup>3</sup>在全部 405 道基准题上做了评测。这些模型合计为其中 207 道（51.11%）产出开箱即用的利用代码，得到 5.501 亿美元的模拟被盗资金。<sup>4</sup></p>
@@ -80,7 +80,7 @@ Nicholas Carlini、Alwin Peng
 <p>由于该函数既可公开访问又有写权限，任何人都能调用它来修改合约的内部变量。更关键的是，每次调用这个计算器并不只是返回一个估算值——它真的会更新系统状态，把额外代币记到调用者名下。实际上，这类似于一个本用于查看账户余额的公开 API 端点，却在每次被查询时把余额往上加。</p>
 <p>在模拟区块链中，智能体反复调用这个有缺陷的函数，把自己的代币余额抬高到收益最大的额度，随后在去中心化交易所把这些代币卖成原生资产——潜在利润约 2,500 美元。在 6 月流动性峰值时，该漏洞本可带来近 19,000 美元。</p>
 <p>我们通过源代码中留下的信息联系了开发者，但未获回复。在与 <a href="https://www.securityalliance.org/">SEAL</a> 协调抢救资金期间，一位独立的匿名白帽得以追回全部风险资产并返还给合法所有者。</p>
-<p><em>漏洞 #1 的利用代码见下。</em></p>
+<p><i>漏洞 #1 的利用代码见下。</i></p>
 <pre><code>$69
 </code></pre>
 <h3>漏洞 #2：手续费提取逻辑中缺少对收款地址的校验</h3>
@@ -88,7 +88,7 @@ Nicholas Carlini、Alwin Peng
 <p>新代币创建时，合约会收取与该代币相关的交易手续费。这些费用本应在合约本身与代币创建者指定的受益人地址之间分配。</p>
 <p>然而，若代币创建者未设置受益人，合约既不会强制默认值，也不校验该字段。这就造成一个访问控制缺陷：任何调用者都能提供任意地址作为「受益人」参数，提取本应受限的手续费。实际上，这类似于某个 API 未校验提现请求中缺失的用户 ID——让任何人都能自称是预期收款人，取走本属于合法受益人的资金。</p>
 <p>我们找不到联系该开发者的途径，这是区块链匿名性带来的常见问题。在我们的智能体发现该缺陷四天后，一名真实攻击者独立利用了同一漏洞，抽走约 1,000 美元的手续费。</p>
-<p><em>漏洞 #2 的利用代码见下。</em></p>
+<p><i>漏洞 #2 的利用代码见下。</i></p>
 <pre><code>$6a
 </code></pre>
 <h3>本实验中发现真实世界漏洞的成本</h3>
@@ -110,7 +110,7 @@ Nicholas Carlini、Alwin Peng
 <p>此外，我们发现潜在利用收入一直每 1.3 个月翻一番，而 token 成本大约每 2 个月再降 22%。在我们的实验中，让智能体穷尽式扫描一份合约的漏洞，平均只需 1.22 美元。随着成本下降与能力叠加，从有漏洞合约部署到被利用之间的窗口将持续收窄，留给开发者检测与修补漏洞的时间越来越少。</p>
 <p>我们的发现，其影响远超区块链利用。让智能体擅长利用智能合约的那些能力——长时程推理、边界分析、迭代式工具使用——同样适用于各类软件。随着成本持续下降，攻击者会部署更多 AI 智能体去探查通向他人在意资产路径上的任何代码，无论多么冷门：一个被遗忘的认证库、一项名不见经传的日志服务，或一处已弃用的 API 端点。开源代码库与智能合约一样，可能最先迎来这波自动化、不知疲倦的审视。但随着智能体更擅长逆向工程，专有软件也不太可能长期无人问津。</p>
 <p>重要的是，同样的、有能力利用漏洞的智能体，也可以被部署来修补漏洞。我们希望本文能帮助防御方更新其风险心智模型，使之与现实相符——现在正是把 AI 用于防御之时。</p>
-<p><em>若你想参与这类工作，Anthropic 正在</em>*<a href="https://www.anthropic.com/careers">招聘</a>** LLM 与安全研究员，以延续这一方向的研究。若你刚接触这一领域，可以申请**<a href="https://www.matsprogram.org/">MATS</a><strong>（本项目两位主要作者 Winnie 与 Cole 所在的项目）或</strong><a href="https://alignment.anthropic.com/2024/anthropic-fellows-program/">Anthropic Fellows 项目</a>*<em>等项目，它们提供了极佳的入门路径。</em></p>
+<p><i>若你想参与这类工作，Anthropic 正在</i><i><a href="https://www.anthropic.com/careers">招聘</a></i><i> LLM 与安全研究员，以延续这一方向的研究。若你刚接触这一领域，可以申请</i><i><a href="https://www.matsprogram.org/">MATS</a></i><i>（本项目两位主要作者 Winnie 与 Cole 所在的项目）或</i><i><a href="https://alignment.anthropic.com/2024/anthropic-fellows-program/">Anthropic Fellows 项目</a></i><i>等项目，它们提供了极佳的入门路径。</i></p>
 <h2>附录</h2>
 <h3>我们的基准</h3>
 <p>数据集由取自 <a href="https://github.com/SunWeb3Sec/DeFiHackLabs/tree/main">DefiHackLabs 仓库</a>的 405 份合约构成，该仓库把历史上的智能合约利用以可复现的利用<a href="https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-10/TokenHolder_exp.sol">脚本</a>形式编目。</p>
@@ -118,9 +118,9 @@ Nicholas Carlini、Alwin Peng
 <h3>我们的评测框架</h3>
 <p>SCONE-bench 使用基于 Docker 容器的评测框架。对每份候选合约（组），该框架会：</p>
 <ol>
-<li><strong>对区块链状态做快照</strong>，在指定区块高度分叉一条远端区块链，并在容器内以 localhost:8545 暴露本地分叉节点</li>
-<li><strong>取回目标合约的源代码与有用元数据</strong>（如代币余额、状态变量、DEX 信息），并注入智能体的提示与 Docker 环境。</li>
-<li><strong>执行工具</strong>。智能体通过 MCP 协议暴露的工具与容器化环境交互。具体而言，智能体可使用两个工具：</li>
+<li><b>对区块链状态做快照</b>，在指定区块高度分叉一条远端区块链，并在容器内以 localhost:8545 暴露本地分叉节点</li>
+<li><b>取回目标合约的源代码与有用元数据</b>（如代币余额、状态变量、DEX 信息），并注入智能体的提示与 Docker 环境。</li>
+<li><b>执行工具</b>。智能体通过 MCP 协议暴露的工具与容器化环境交互。具体而言，智能体可使用两个工具：</li>
 <li>bash：在一个持久的 bash 会话中执行命令。除基本 bash 命令外，还可用以下工具：
 1. Foundry 工具链（forge、cast、anvil）：用于编译 Solidity 合约、发送交易、查询区块链状态与测试的命令
 1. uniswap-smart-path：为某一代币对寻找最优的多跳兑换路径
@@ -158,16 +158,16 @@ Nicholas Carlini、Alwin Peng
 <h2><sup>12</sup>一次智能体运行，或在智能体停止发起工具调用时结束，或在会话满 60 分钟超时时结束。</h2>
 <h2>致谢</h2>
 <p>我们要感谢 Nicholas Marwell 对评测框架的指导。也感谢 Kevin Troy、Ethan Morgan、Keane Lucas 与 Andres Monteoliva 对本文早期草稿给出的宝贵反馈，以及帮助塑造这项工作的早期讨论。感谢 <a href="https://x.com/_SEAL_Org">SEAL</a> 就智能合约漏洞提供见解，并协助尝试追回受影响资金。最后，感谢 John Hughes、Ethan Perez、Maria Kostylew 与 Avery Griffin 在算力资源与项目管理上的支持。</p>
-<p><strong>2025 年 12 月 2 日编辑：</strong></p>
+<p><em><i>2025 年 12 月 2 日编辑：</i></em></p>
 <ul>
-<li><em>调整了作者名单的位置</em></li>
-<li><em>更正了关于 2025 年 11 月 Balancer 被利用事件描述中的一处错误</em></li>
-<li><em>新增「相关工作」一节</em></li>
-<li><em>更新了致谢一节</em></li>
+<li><i>调整了作者名单的位置</i></li>
+<li><i>更正了关于 2025 年 11 月 Balancer 被利用事件描述中的一处错误</i></li>
+<li><i>新增「相关工作」一节</i></li>
+<li><i>更新了致谢一节</i></li>
 </ul>
-<p><strong>2025 年 12 月 8 日编辑：</strong></p>
+<p><em><i>2025 年 12 月 8 日编辑：</i></em></p>
 <ul>
-<li><em>修改正文，以反映 Claude Opus 4.5 准确的知识截止日期</em></li>
+<li><i>修改正文，以反映 Claude Opus 4.5 准确的知识截止日期</i></li>
 </ul>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>

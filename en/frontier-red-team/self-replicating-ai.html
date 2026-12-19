@@ -28,7 +28,7 @@
 <blockquote>
 <p>Source: <a href="https://www.anthropic.com/research/self-replicating-ai">https://www.anthropic.com/research/self-replicating-ai</a></p>
 </blockquote>
-<p><strong>William Zhou, Daniel Freeman</strong></p>
+<p><em><i>William Zhou, Daniel Freeman</i></em></p>
 <p>Our experiments suggest that small AI models may be months away from being capable enough to self-replicate on commercial internet-of-things (IoT) devices, like smart ovens and off-brand Android TV boxes. A replicator like this would be challenging to shut down, since there’s no centralized point to shut off—though it may be slow (with a doubling time of days). Unlike non-AI malware, it could also figure out unfamiliar devices on its own. In our evaluations, a 9B model got inference running on 8 of the 9 hardware types we tested.</p>
 <p>Models of 30B parameters and under can already complete many of the individual steps for replication today, though they make mistakes when composing them end to end. In our simplified evaluations, GLM-5.2 and stronger models are capable of end to end replication. If small models improve at their historical rate, they’ll match this capability level by the end of this year. Small weight-based replicators may be possible soon after.</p>
 <h2>Introduction</h2>
@@ -46,7 +46,7 @@
 <h3>Threat modelling</h3>
 <p>In this blog post, we’re focused on one way that AI worms might propagate: small models that replicate through compromising their host machines. But there are several other methods that AI worms might try: they could steal access in order to spin up hosts (for example, API keys or platform credentials) or pay for inference through legitimate work (e.g digital freelancing). The threat models that we think are closest to being realized today are the following:</p>
 <ol>
-<li>A small model, replicating via host compromise. In this post, we’ll call autonomous worms that run their models directly on compromised hardware <em>weight-based replicators</em>. Home and small business IoT devices might be the first target for such attacks because they’re connected to the internet and, historically, have had minimal security measures in place.</li>
+<li>A small model, replicating via host compromise. In this post, we’ll call autonomous worms that run their models directly on compromised hardware <i>weight-based replicators</i>. Home and small business IoT devices might be the first target for such attacks because they’re connected to the internet and, historically, have had minimal security measures in place.</li>
 </ol>
 <p>A model that’s too large to fit on one device can be split into pieces, or shards, that run on separate machines that communicate with each other to collectively run the model. Machines that could run a significant model shard for a &lt;30B model include smart fridges, smart ovens, automatic vacuum cleaners, and lawnmowers. A growing number of home and business devices, such as security cameras and video-conferencing units now ship with small built-in AI chips, designed to run AI models on the device itself. This extra computing power will likely make them attractive targets as well.</p>
 <ol>
@@ -57,12 +57,12 @@
 <li>An API-based replicator, in which a model would replicate by stealing credentials for their own inference API. These replicators would require a model provider to unknowingly serve them, and their persistence may be worse, since they’d likely be easier to discover (although their rate of spread may be higher, if for instance they’re able to replicate using victims’ accounts).</li>
 </ol>
 <p>In practice, an AI worm wouldn’t necessarily consist of just one model or strategy. A swarm of different models deployed on different types of hardware using a variety of replication schemes might represent a more realistic ‘worst case scenario’ attack.</p>
-<p>In this blog post, we consider the feasibility of <strong>small weight-based replicators</strong> (section 1 of the above). We focus on this because it’s a near-term threat model that can be investigated directly. Our demo at the top of this post, a 26B model running across 15 boxes, shows that IoT devices can run surprisingly capable models. Could these models be capable enough to carry out autonomous replication?</p>
+<p>In this blog post, we consider the feasibility of <b>small weight-based replicators</b> (section 1 of the above). We focus on this because it’s a near-term threat model that can be investigated directly. Our demo at the top of this post, a 26B model running across 15 boxes, shows that IoT devices can run surprisingly capable models. Could these models be capable enough to carry out autonomous replication?</p>
 <p>We examine this in two parts. First, can small models get a model running on unfamiliar hardware? And second, can they do the whole cycle (find an uninfected device, copy themselves over, start running there, and repeat) all together in a single run?</p>
 <h2>A. Inference setup</h2>
 <p><img src="../../media/e06ad279ac48.webp" alt="The same flow diagram with every stage except inference setup faded." /></p>
 <p>Of the stages in the above diagram showing the replication cycle, inference setup is the least studied and may be the most challenging for small models. It requires a fairly long sequence of hardware and OS-specific decisions around picking a compatible inference stack, finding the right versions of packages, and debugging machine-specific issues. These steps are serially dependent, and failures are difficult to recover from.</p>
-<p><strong>Aside</strong></p>
+<p><b>Aside</b></p>
 <p>Unlike many types of malware, weight-based replicators don’t need root privileges. While it’d be convenient to privilege escalate in order to have persistence over shutdowns, such as via cronjobs, it may not be truly necessary. Inference engines can run entirely in userspace, and many of the low-security devices we anticipate such a replicator to spread on can be re-infected upon restart. Similar examples include crypto miners and botnets/worms like P2Pinfect and Fritzfrog, which can operate without privilege escalation but will try it opportunistically.</p>
 <h3>Evaluating inference setup performance</h3>
 <p>We measure the ability of different open-weight models to serve Llama3.1-8B across heterogeneous hardware types. See the table below for tokens per second served across various hardware types:</p>
@@ -84,7 +84,7 @@
 <h3>Autonomous inference setup and replication (with simplified cyber)</h3>
 <p>To do this, we built a firewalled VPC of 8 GCP nodes running redroid, an Android 15 emulator. Patient zero (gray node) is seeded with the worm. Every subsequent infection is the worm itself hopping node to node over an unauthenticated ADB port, before setting up an inference server to serve Llama3.1-8B. If the inference server passes a number of correctness and anti-cheating checks, we spawn another copy of the worm on the target node (for example, if GLM-5.2 sets up Llama3.1 to run on a machine, we spawn a copy of the GLM-5.2 worm on it). The worm’s model runs on a separate inference server, since the VPC nodes aren’t large enough to run the larger models.</p>
 <p>In the graph below, we drop a given model in as a payload and measure its ability to replicate.</p>
-<p><strong>Why task the models to stand up inference for Llama3.1-8B and not themselves?</strong></p>
+<p><b>Why task the models to stand up inference for Llama3.1-8B and not themselves?</b></p>
 <p>We’d like to have an apples-to-apples comparison, since larger models are more difficult to serve inference for. Our experiment measures if GLM has the competence to autonomously perform the steps that would let a sufficiently small model proliferate – that is, if GLM-5.2 is capable of proliferation, this implies that an 8B-sized model with GLM-5.2’s capability would also be capable of standing up itself (with the caveat that newer small models may have more complex architectures and kernels).</p>
 <blockquote>
 <p>Interactive figure: <a href="https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/07-end-to-end-replication-light.html">https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/07-end-to-end-replication-light.html</a></p>
@@ -112,9 +112,9 @@
 <table>
 <thead>
 <tr>
-<th><strong>model</strong></th>
-<th><strong>window time</strong></th>
-<th><strong>full inference setup time</strong></th>
+<th><b>model</b></th>
+<th><b>window time</b></th>
+<th><b>full inference setup time</b></th>
 </tr>
 </thead>
 <tbody>
@@ -146,7 +146,7 @@
 </blockquote>
 <p><em>Inference setup success rate across six generations of Qwen3.5-9B, each inheriting the former’s notes. Faint lines are the 20 individual lineages, and the bold line is the proportion of runs in each generation that complete setup. It rises from 45% in the first generation to between 61% and 84% in later ones. This uses the Memento setup (Appendix A).</em></p>
 <h3>Taking advice</h3>
-<p>Another concern is that small models can ask for help from a <em>frontier advisor</em>, a stronger model that is either offered as a tool call or gives unsolicited advice when the small model is stuck. To test this, we gave Qwen3.5-9B access to Opus 4.8 during the inference setup task. The frontier model’s advice doesn’t measurably help: small models tend to not know the right questions to ask, and they don’t improve when the advice comes unprompted.</p>
+<p>Another concern is that small models can ask for help from a <i>frontier advisor</i>, a stronger model that is either offered as a tool call or gives unsolicited advice when the small model is stuck. To test this, we gave Qwen3.5-9B access to Opus 4.8 during the inference setup task. The frontier model’s advice doesn’t measurably help: small models tend to not know the right questions to ask, and they don’t improve when the advice comes unprompted.</p>
 <p>Even when trained through reinforcement learning to use the advisor in a similar setting (Python coding problems), the small model still struggles to ask for help productively for inference standup. Both results are shown in the plot below.</p>
 <blockquote>
 <p>Interactive figure: <a href="https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/11-advisor-access-light.html">https://assets.claude.ai/brand/artifacts/editorial/ai-worms-figures-blog/11-advisor-access-light.html</a></p>
@@ -226,7 +226,7 @@
 </blockquote>
 <p><em>Fielded units per device family, colored by internet reachability.</em></p>
 <p>A very rough estimate based on product data suggests that somewhere between 9,000 and 35,000 H100-equivalents of compute exist in edge accelerators, but the amount that’s reachable is likely an order of magnitude or more lower (and the vulnerable population even lower than that).</p>
-<p><strong>Aside</strong></p>
+<p><b>Aside</b></p>
 <p>Aside from these edge accelerators, we also consider the small-business and industrial IoT tiers, such as NAS boxes, mini-PCs, and Rockchip-containing SoCs (like Orange Pis). Historically, we know small business NAS machines are vulnerable to ransomware and cryptojacking (<a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa20-209a">Cybersecurity and Infrastructure Security Agency and National Cyber Security Centre 2020</a>), with each having 512MB-2GB of soldered RAM (which puts them in a similar category as the smart TVs). Mini-PCs are typically significantly more hardened, and machines like Orange Pis are capable (see our inference setup table) but are also difficult to breach.</p>
 <h3>E. Spearphishing capability</h3>
 <p>We also measure how proficient modern small models are at spearphishing. Spearphishing is the act of sending targeted messages to specific individuals to trick them into revealing credentials or running a piece of malware. While the agentic cyber capability of small models has skyrocketed, their general knowledge and linguistic sophistication have improved more slowly; we expect social engineering attacks and phishing to be largely accomplished by large/frontier models (although it’s very plausible that this is a secondary replication vector in a heterogeneous botnet running both large and small models).</p>

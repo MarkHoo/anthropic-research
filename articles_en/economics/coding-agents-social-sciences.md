@@ -18,11 +18,11 @@ tags: ["How people use AI", "Claude Code", "Productivity", "Bias and fairness", 
 
 ### Summary
 
-- *We present results from a survey of 1,260 social scientists about AI and coding agent use, fielded in February and March 2026.*
-- *The vast majority of respondents (81%) have tried using AI chatbots in research, particularly for writing code and editing prose. But only 20% have adopted coding agents—tools like Claude Code that autonomously write and execute analysis code—into their work.*
-- *There are sharp disparities in use of coding agents. Twice as many researchers with typically male names use coding agents as those with female names. Researchers at top universities are 40% more likely than others to use coding agents.*
-- *Users of coding agents post more working papers and grant proposals than others in the same discipline and career stage, but this could reflect pre-existing differences among early adopters.*
-- *Researchers are more optimistic about AI helping write publishable papers than about the effects of AI on the social sciences as a whole.*
+- <i>We present results from a survey of 1,260 social scientists about AI and coding agent use, fielded in February and March 2026.</i>
+- <i>The vast majority of respondents (81%) have tried using AI chatbots in research, particularly for writing code and editing prose. But only 20% have adopted coding agents—tools like Claude Code that autonomously write and execute analysis code—into their work.</i>
+- <i>There are sharp disparities in use of coding agents. Twice as many researchers with typically male names use coding agents as those with female names. Researchers at top universities are 40% more likely than others to use coding agents.</i>
+- <i>Users of coding agents post more working papers and grant proposals than others in the same discipline and career stage, but this could reflect pre-existing differences among early adopters.</i>
+- <i>Researchers are more optimistic about AI helping write publishable papers than about the effects of AI on the social sciences as a whole.</i>
 
 ## How are AI coding agents changing how we study the economy and society?
 
@@ -48,9 +48,9 @@ But what about those who have actually adopted increasingly capable coding agent
 
 Only 20% of respondents use coding agents. Our survey came around two months after a flurry of discussion about Claude Code and Opus 4.6 that kicked off in late December of 2025. Yet even among interested respondents who self-selected into our survey, only ⅕ had adopted agents into their workflow. Claude Code is the most common coding agent tool reported, with 86% of users reporting Claude Code use (31% report using Codex, the next most common tool).
 
-![**Economists and political scientists report the most use of coding agents.** Coding agent use is yes to “Do you regularly (more than once a week) use an AI coding assistant integrated into your command line (such as Codex, Cursor or Claude Code)?” and a follow-up question verifying use of one of those tools, or Google Antigravity. Discipline categories described in appendix.](../../media/b5ed29cac690.webp)
+![Economists and political scientists report the most use of coding agents. Coding agent use is yes to “Do you regularly (more than once a week) use an AI coding assistant integrated into your command line (such as Codex, Cursor or Claude Code)?” and a follow-up question verifying use of one of those tools, or Google Antigravity. Discipline categories described in appendix.](../../media/b5ed29cac690.webp)
 
-*Figure 1: **Economists and political scientists report the most use of coding agents.** Coding agent use is yes to “Do you regularly (more than once a week) use an AI coding assistant integrated into your command line (such as Codex, Cursor or Claude Code)?” and a follow-up question verifying use of one of those tools, or Google Antigravity. Discipline categories described in appendix.*
+<em>Figure 1: <b>Economists and political scientists report the most use of coding agents.</b> Coding agent use is yes to “Do you regularly (more than once a week) use an AI coding assistant integrated into your command line (such as Codex, Cursor or Claude Code)?” and a follow-up question verifying use of one of those tools, or Google Antigravity. Discipline categories described in appendix.</em>
 
 ## Adoption is highly uneven
 
@@ -58,17 +58,17 @@ Figure 1 shows there is large variation in the overall adoption rate, from 39% o
 
 Just over a quarter of doctoral students and postdocs use coding agents at least weekly; among tenured professors that rate falls by more than half. The researchers adopting coding agents are the juniors—more technologically fluent, more likely to be working directly with code and data, and facing stronger career pressures to produce research.
 
-![**Adoption is highest among early-career researchers. **The blue series shows the percent reporting AI use to aid in research, by career stage. The orange series below shows the percent reporting regular coding agent use for research.](../../media/8f8c669cfe84.webp)
+![Adoption is highest among early-career researchers. The blue series shows the percent reporting AI use to aid in research, by career stage. The orange series below shows the percent reporting regular coding agent use for research.](../../media/8f8c669cfe84.webp)
 
-*Figure 2: **Adoption is highest among early-career researchers. **The blue series shows the percent reporting AI use to aid in research, by career stage. The orange series below shows the percent reporting regular coding agent use for research.*
+<em>Figure 2: <b>Adoption is highest among early-career researchers. </b>The blue series shows the percent reporting AI use to aid in research, by career stage. The orange series below shows the percent reporting regular coding agent use for research.</em>
 
 Adoption differences extend beyond discipline and career stage. We classify researcher names according to gender and find that those with typically male names have adopted coding agents at more than twice the rate of respondents with typically female names. High-status and private universities also see notably higher use. All of these differences are significant at the p&lt;0.05 level. These differences are starker than the differences in overall AI use, and suggest higher inequality, at least in this early period of coding agent adoption.
 
 The gender gap in coding agent use does not just reflect a gap in rates of trying AI. Among respondents who have tried using AI for research, there is even a slightly larger gender gap in regular coding agent use than in the overall sample. These differences also persist when comparing across genders in the same disciplines and career stages.
 
-![**Adoption of coding agents shows sharp disparities.** Differences in the percent of researchers using AI (left panel) and coding agents (right panel) by career stage, sex, and university attributes. Male and female categories are measured through name classification. Top 25 universities are defined based on Nature Index Leading Institutions. All differences in adoption between groups are statistically significant with p &lt; 0.05.](../../media/db31aa90ce68.webp)
+![Adoption of coding agents shows sharp disparities. Differences in the percent of researchers using AI (left panel) and coding agents (right panel) by career stage, sex, and university attributes. Male and female categories are measured through name classification. Top 25 universities are defined based on Nature Index Leading Institutions. All differences in adoption between groups are statistically significant with p &lt; 0.05.](../../media/db31aa90ce68.webp)
 
-*Figure 3: **Adoption of coding agents shows sharp disparities.** Differences in the percent of researchers using AI (left panel) and coding agents (right panel) by career stage, sex, and university attributes. Male and female categories are measured through name classification. Top 25 universities are defined based on Nature Index Leading Institutions. All differences in adoption between groups are statistically significant with p &lt; 0.05.*
+<em>Figure 3: <b>Adoption of coding agents shows sharp disparities.</b> Differences in the percent of researchers using AI (left panel) and coding agents (right panel) by career stage, sex, and university attributes. Male and female categories are measured through name classification. Top 25 universities are defined based on Nature Index Leading Institutions. All differences in adoption between groups are statistically significant with p &lt; 0.05.</em>
 
 ## Researchers mainly use AI to code and edit, not write
 
@@ -76,17 +76,17 @@ Among researchers using AI, whether through coding agents or chatbots, what are 
 
 But Figure 4 shows that the most common use, for both coding agent users and others, is for coding up analysis of quantitative data: 97% of coding agent users and 77% of other AI users report using it to generate code. Next most common is editing prose, followed by asking for methods advice and background on prior research. Aggregating across coding agent users and others, only a third of all AI users have used it to draft prose at all. These patterns generally hold across disciplines, with only economists and management researchers commonly using AI to draft prose.
 
-![**The most common use cases are code and editing.** The left panel shows the share of users who indicated each specific use case, split by whether they use coding agents or only genAI for research. Respondents can indicate multiple categories (the question is limited to research use cases). The right panel shows these same responses split by discipline.](../../media/62fe579f541e.webp)
+![The most common use cases are code and editing. The left panel shows the share of users who indicated each specific use case, split by whether they use coding agents or only genAI for research. Respondents can indicate multiple categories (the question is limited to research use cases). The right panel shows these same responses split by discipline.](../../media/62fe579f541e.webp)
 
-*Figure 4: **The most common use cases are code and editing.** The left panel shows the share of users who indicated each specific use case, split by whether they use coding agents or only genAI for research. Respondents can indicate multiple categories (the question is limited to research use cases). The right panel shows these same responses split by discipline.*
+<em>Figure 4: <b>The most common use cases are code and editing.</b> The left panel shows the share of users who indicated each specific use case, split by whether they use coding agents or only genAI for research. Respondents can indicate multiple categories (the question is limited to research use cases). The right panel shows these same responses split by discipline.</em>
 
 ## Coding agent users are posting more working papers and sending out more grant proposals, but not submitting more to journals
 
 Are coding agents making researchers more productive? That’s the question motivating the broader study this survey kicks off. The experiment we are running on this question is still ongoing. But the baseline survey lets us compare coding agent users to others across a whole bunch of checkpoints in the research process. This comparison is purely descriptive: we compare researchers who select into coding agent use to those who do not, and expect that the two groups differ in a number of ways that we cannot adjust for. Differences should not be interpreted as causal, but as a first cut comparison between researchers using coding agents and those who are not.
 
-![**Productivity differences in research output between regular AI coding agent users and other researchers. **Outcomes are self-reported by respondents. Working papers posted, journal submissions and journal resubmissions are mutually exclusive categories. Model is described in appendix. Whiskers show 95% confidence intervals calculated using the robust standard errors scaled by the outcome mean. * p &lt; 0.05, ** p &lt; 0.01.](../../media/329be9819be3.webp)
+![Productivity differences in research output between regular AI coding agent users and other researchers. Outcomes are self-reported by respondents. Working papers posted, journal submissions and journal resubmissions are mutually exclusive categories. Model is described in appendix. Whiskers show 95% confidence intervals calculated using the robust standard errors scaled by the outcome mean. * p &lt; 0.05, ** p &lt; 0.01.](../../media/329be9819be3.webp)
 
-*Figure 5: **Productivity differences in research output between regular AI coding agent users and other researchers. **Outcomes are self-reported by respondents. Working papers posted, journal submissions and journal resubmissions are mutually exclusive categories. Model is described in appendix. Whiskers show 95% confidence intervals calculated using the robust standard errors scaled by the outcome mean. * p &lt; 0.05, ** p &lt; 0.01.*
+<em>Figure 5: <b>Productivity differences in research output between regular AI coding agent users and other researchers. </b>Outcomes are self-reported by respondents. Working papers posted, journal submissions and journal resubmissions are mutually exclusive categories. Model is described in appendix. Whiskers show 95% confidence intervals calculated using the robust standard errors scaled by the outcome mean. * p &lt; 0.05, ** p &lt; 0.01.</em>
 
 Figure 5 shows self-reported output over the six months before the survey at different stages of the research process, from projects started to papers submitted. The adjusted estimates compare coding agent users to others, controlling for career stage, discipline, and the week they completed the survey. Coding agent users are starting more projects, posting more working papers, submitting more grants, and possibly sending out more conference submissions.
 
@@ -100,9 +100,9 @@ We also asked researchers what they expected of AI tools. Does AI make social sc
 
 Researchers are optimistic about AI raising paper-writing productivity. On a 1 to 10 scale, 88% of respondents were above a 5, and half were at 8 or above. Figure 6 shows that these ratings vary strongly with AI use. The left side of the plot shows researchers that use AI for more types of tasks are more optimistic. The right side shows coding agent users are more optimistic than others.
 
-![**Researcher beliefs about how AI will impact productivity narrowly compared to beliefs about how AI will impact the overall field of research.** Beliefs are measured on a 10-point slider scale. Productivity is: “In terms of writing publishable papers, do you think AI makes social scientists less or more productive” with the slider labeled “less productive to more productive.” Field impact is: “Do you think AI will make the social sciences worse or better," with the slider labeled “Worse to better.” Number of AI use cases adopted sums the categories listed in Figure 4.](../../media/b72d0299c5f5.webp)
+![Researcher beliefs about how AI will impact productivity narrowly compared to beliefs about how AI will impact the overall field of research. Beliefs are measured on a 10-point slider scale. Productivity is: “In terms of writing publishable papers, do you think AI makes social scientists less or more productive” with the slider labeled “less productive to more productive.” Field impact is: “Do you think AI will make the social sciences worse or better,' with the slider labeled “Worse to better.” Number of AI use cases adopted sums the categories listed in Figure 4.](../../media/b72d0299c5f5.webp)
 
-*Figure 6: **Researcher beliefs about how AI will impact productivity narrowly compared to beliefs about how AI will impact the overall field of research.** Beliefs are measured on a 10-point slider scale. Productivity is: “In terms of writing publishable papers, do you think AI makes social scientists less or more productive” with the slider labeled “less productive to more productive.” Field impact is: “Do you think AI will make the social sciences worse or better," with the slider labeled “Worse to better.” Number of AI use cases adopted sums the categories listed in Figure 4.*
+<em>Figure 6: <b>Researcher beliefs about how AI will impact productivity narrowly compared to beliefs about how AI will impact the overall field of research.</b> Beliefs are measured on a 10-point slider scale. Productivity is: “In terms of writing publishable papers, do you think AI makes social scientists less or more productive” with the slider labeled “less productive to more productive.” Field impact is: “Do you think AI will make the social sciences worse or better," with the slider labeled “Worse to better.” Number of AI use cases adopted sums the categories listed in Figure 4.</em>
 
 The survey is drawing from people who are interested in trying these tools out, so it should not be surprising to see some optimism about productivity. But even among these optimists, there is a real gap between views about AI helping narrowly with publishable papers and broadly affecting the social sciences. 70% of respondents are more optimistic about paper productivity than about broader field impact. There are few researchers more optimistic about field impacts than about paper productivity, and many who are more pessimistic.
 
@@ -122,13 +122,13 @@ Available [here](https://assets.claude.com/403415e54964751190003985896630e56829e
 
 ### References
 
-Alvero, A. J., Stoltz, D. S., Stuhler, O., &amp; Taylor, M. A. (2026). Generative AI in Sociological Research: State of the Discipline. *Sociological Science*, *13*, 45-62.
+Alvero, A. J., Stoltz, D. S., Stuhler, O., &amp; Taylor, M. A. (2026). Generative AI in Sociological Research: State of the Discipline. <i>Sociological Science</i>, <i>13</i>, 45-62.
 
-Korinek, A. (2025). *AI agents for economic research* (No. w34202). National Bureau of Economic Research. NBER Working Paper Series.
+Korinek, A. (2025). <i>AI agents for economic research</i> (No. w34202). National Bureau of Economic Research. NBER Working Paper Series.
 
-Liang, W., Zhang, Y., Wu, Z., Lepp, H., Ji, W., Zhao, X., ... &amp; Zou, J. (2025). Quantifying large language model usage in scientific papers. *Nature Human Behaviour*, 1-11.
+Liang, W., Zhang, Y., Wu, Z., Lepp, H., Ji, W., Zhao, X., ... &amp; Zou, J. (2025). Quantifying large language model usage in scientific papers. <i>Nature Human Behaviour</i>, 1-11.
 
-Lu, C., Lu, C., Lange, R. T., Yamada, Y., Hu, S., Foerster, J., ... &amp; Clune, J. (2026). Towards end-to-end automation of AI research. *Nature*, *651*(8107), 914-919.
+Lu, C., Lu, C., Lange, R. T., Yamada, Y., Hu, S., Foerster, J., ... &amp; Clune, J. (2026). Towards end-to-end automation of AI research. <i>Nature</i>, <i>651</i>(8107), 914-919.
 
 Wilmers, N., &amp; Engzell, P. (2026). The Paper Factory. SocArXiv Preprints.
 ---

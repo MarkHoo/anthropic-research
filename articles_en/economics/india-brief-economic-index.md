@@ -28,7 +28,7 @@ India ranks second among all countries by share of total Claude.ai use, trailing
 
 ![Top 20 countries by share of global Claude.ai use. India accounts for 5.8% of global Claude.ai consumer use, second only to the United States. Bars show each country’s share of total conversations observed November 13–20, 2025. India highlighted in blue; N = 975, 160 conversations globally.](../../media/c299629668c9.webp)
 
-*Figure 1: Top 20 countries by share of global Claude.ai use. India accounts for 5.8% of global Claude.ai consumer use, second only to the United States. Bars show each country’s share of total conversations observed November 13–20, 2025. India highlighted in blue; N = 975, 160 conversations globally.*
+<em>Figure 1: Top 20 countries by share of global Claude.ai use. India accounts for 5.8% of global Claude.ai consumer use, second only to the United States. Bars show each country’s share of total conversations observed November 13–20, 2025. India highlighted in blue; N = 975, 160 conversations globally.</em>
 
 ## Concentrated use within India
 
@@ -38,7 +38,7 @@ Use is concentrated in a small number of highly economically active states. Maha
 
 ![Share of India's Claude.ai use by state. Map shows each state’s share of India’s total Claude.ai use. Top states: Maharashtra (15.5%), Tamil Nadu (13.2%), Karnataka (12.7%), Delhi (10.5%). Gray regions indicate insufficient data. November 2025 data. Shapefile for the map from Natural Earth.](../../media/cc583aad7ac1.webp)
 
-*Figure 2: Share of India's Claude.ai use by state. Map shows each state’s share of India’s total Claude.ai use. Top states: Maharashtra (15.5%), Tamil Nadu (13.2%), Karnataka (12.7%), Delhi (10.5%). Gray regions indicate insufficient data. November 2025 data. Shapefile for the map from Natural Earth.*
+<em>Figure 2: Share of India's Claude.ai use by state. Map shows each state’s share of India’s total Claude.ai use. Top states: Maharashtra (15.5%), Tamil Nadu (13.2%), Karnataka (12.7%), Delhi (10.5%). Gray regions indicate insufficient data. November 2025 data. Shapefile for the map from Natural Earth.</em>
 
 The concentration in these four states—home to Bangalore, Hyderabad, Chennai, Mumbai, and Delhi NCR—suggests that current AI adoption is driven primarily by India’s established technology workforce rather than broad-based consumer uptake.
 
@@ -48,13 +48,13 @@ The occupational mix of Indian Claude.ai use, inferred by mapping tasks to relat
 
 ![Occupation groups in India by Claude.ai use. Horizontal bars show the share of Indian Claude.ai use attributable to each SOC occupation group. Orange markers indicate the global average for comparison. November 2025 data.](../../media/6a08acca58ff.webp)
 
-*Figure 3: Occupation groups in India by Claude.ai use. Horizontal bars show the share of Indian Claude.ai use attributable to each SOC occupation group. Orange markers indicate the global average for comparison. November 2025 data.*
+<em>Figure 3: Occupation groups in India by Claude.ai use. Horizontal bars show the share of Indian Claude.ai use attributable to each SOC occupation group. Orange markers indicate the global average for comparison. November 2025 data.</em>
 
 The most common O*NET tasks performed by Indian users confirm the software-heavy profile:
 
 ![Most common O*NET tasks among Claude use in India. Some task names shortened for readability.](../../media/335c26dcb5d9.webp)
 
-*Table 1: Most common O*NET tasks among Claude use in India. Some task names shortened for readability.*
+<em>Table 1: Most common O*NET tasks among Claude use in India. Some task names shortened for readability.</em>
 
 India ranks 1st globally in the share of AI use devoted to software-related tasks (45.2% of all O*NET-mapped tasks), ahead of Vietnam (42.1%) and Egypt (39.2%). The presence of educational tasks among the most common individual tasks (see Table 1) and when aggregating tasks to occupation groups (see Figure 3) indicates other common use cases in learning and instruction.
 
@@ -64,35 +64,35 @@ India ranks 1st globally in the share of AI use devoted to software-related task
 
 ![Comparing India's Claude.ai use to the global average. The panels compare India (N = 58,098) against the global average (N = 975,160) across nine economic primitives. November 2025 data.](../../media/6c544518ecbc.webp)
 
-*Figure 4: Comparing India's Claude.ai use to the global average. The panels compare India (N = 58,098) against the global average (N = 975,160) across nine economic primitives. November 2025 data.*
+<em>Figure 4: Comparing India's Claude.ai use to the global average. The panels compare India (N = 58,098) against the global average (N = 975,160) across nine economic primitives. November 2025 data.</em>
 
-**Greater productivity speedup.** Indian users take on average 14.8 minutes to complete tasks with AI that would take 3.8 hours without AI—a 15x speedup. Globally, users take on average 15.4 minutes to complete tasks that would take 3.1 hours without AI—a 12x speedup. This suggests that AI is delivering outsized productivity gains on the more complex tasks Indian users bring to it.
+<b>Greater productivity speedup.</b> Indian users take on average 14.8 minutes to complete tasks with AI that would take 3.8 hours without AI—a 15x speedup. Globally, users take on average 15.4 minutes to complete tasks that would take 3.1 hours without AI—a 12x speedup. This suggests that AI is delivering outsized productivity gains on the more complex tasks Indian users bring to it.
 
-**Stronger work orientation.** 51.3% of Indian Claude.ai use is work-related, compared to 46% globally. Coursework accounts for 20.9% (vs. 19.3% globally) and personal use for 27.8% (vs. 34.7% globally). The work-heavy, lower-personal-use profile is consistent with India’s large professional services sector and the finding from the main report that lower-GDP-per-capita countries tend towards work and coursework over personal use.
+<b>Stronger work orientation.</b> 51.3% of Indian Claude.ai use is work-related, compared to 46% globally. Coursework accounts for 20.9% (vs. 19.3% globally) and personal use for 27.8% (vs. 34.7% globally). The work-heavy, lower-personal-use profile is consistent with India’s large professional services sector and the finding from the main report that lower-GDP-per-capita countries tend towards work and coursework over personal use.
 
-**Higher AI autonomy.** Indian users delegate more decision-making autonomy to AI (3.60 vs. 3.38 globally on a 1–5 scale, where 1 means no delegation and 5 means extreme delegation). This suggests greater willingness to let AI operate independently rather than using it purely as an assistant.
+<b>Higher AI autonomy.</b> Indian users delegate more decision-making autonomy to AI (3.60 vs. 3.38 globally on a 1–5 scale, where 1 means no delegation and 5 means extreme delegation). This suggests greater willingness to let AI operate independently rather than using it purely as an assistant.
 
-**Lower human-only ability.** One of the data points we measure is whether AI is being used to do something a human couldn’t do on their own, like writing code in a language they don’t know. We find that 84.6% of tasks could be completed by a human alone (vs. 87.9% globally), suggesting Indian users more frequently bring tasks to AI that they could not easily accomplish independently.
+<b>Lower human-only ability.</b> One of the data points we measure is whether AI is being used to do something a human couldn’t do on their own, like writing code in a language they don’t know. We find that 84.6% of tasks could be completed by a human alone (vs. 87.9% globally), suggesting Indian users more frequently bring tasks to AI that they could not easily accomplish independently.
 
-**Prompting skills matter.** As a proxy for the skills humans and AI bring to the conversation, we estimate the years of education someone would need to understand the user prompt or the AI response in a conversation. We find that the human education level of prompts (12.2 years) and AI education level of responses (12.5 years) are relatively similar, mirroring a global pattern where input quality shapes output quality. Comparing country averages for AI education, India ranks in the top 10%, indicating Indian users are getting sophisticated outputs from Claude.
+<b>Prompting skills matter.</b> As a proxy for the skills humans and AI bring to the conversation, we estimate the years of education someone would need to understand the user prompt or the AI response in a conversation. We find that the human education level of prompts (12.2 years) and AI education level of responses (12.5 years) are relatively similar, mirroring a global pattern where input quality shapes output quality. Comparing country averages for AI education, India ranks in the top 10%, indicating Indian users are getting sophisticated outputs from Claude.
 
 ## Implications
 
-**Broadening AI’s economic impact will require looking beyond software and IT services.** 45.2% of tasks map to software-related occupations—the highest share of any country. Four states (Maharashtra, Tamil Nadu, Karnataka, and Delhi) account for over half of all use. This mirrors the geography of India’s IT sector and suggests that current AI adoption is largely an extension of existing professional strengths and workflows focused on IT.
+<b>Broadening AI’s economic impact will require looking beyond software and IT services.</b> 45.2% of tasks map to software-related occupations—the highest share of any country. Four states (Maharashtra, Tamil Nadu, Karnataka, and Delhi) account for over half of all use. This mirrors the geography of India’s IT sector and suggests that current AI adoption is largely an extension of existing professional strengths and workflows focused on IT.
 
-**Investing in AI can provide substantial and measurable productivity gains.** Indian users apply AI to tasks that would otherwise take 3.8 hours, compressing them to ~15 minutes—a 15x speedup, compared to 12x globally. This means that India is already extracting significant value from AI: bringing harder tasks and compressing the time needed to complete these tasks further than the global average.
+<b>Investing in AI can provide substantial and measurable productivity gains.</b> Indian users apply AI to tasks that would otherwise take 3.8 hours, compressing them to ~15 minutes—a 15x speedup, compared to 12x globally. This means that India is already extracting significant value from AI: bringing harder tasks and compressing the time needed to complete these tasks further than the global average.
 
-**Closing the gap between absolute and per-capita use requires addressing structural barriers.** India ranks 2nd in total use but 101st in per-capita use. The gap between these two figures reflects both India’s large population and how narrowly concentrated current adoption is. Globally, per-capita AI adoption is strongly correlated with per-capita income. India’s per-capita use is consistent with what this relationship would predict. Without addressing structural barriers related to income, digital infrastructure, and awareness outside the IT sector, Indian AI adoption is likely to remain concentrated.
+<b>Closing the gap between absolute and per-capita use requires addressing structural barriers.</b> India ranks 2nd in total use but 101st in per-capita use. The gap between these two figures reflects both India’s large population and how narrowly concentrated current adoption is. Globally, per-capita AI adoption is strongly correlated with per-capita income. India’s per-capita use is consistent with what this relationship would predict. Without addressing structural barriers related to income, digital infrastructure, and awareness outside the IT sector, Indian AI adoption is likely to remain concentrated.
 
-**Embracing AI autonomy appears to be serving Indian users well.** Higher autonomy scores, longer baseline task times, and frequent use for tasks humans could do alone suggest that Indian professionals are trusting AI to make decisions and using it to enhance human capabilities.
+<b>Embracing AI autonomy appears to be serving Indian users well.</b> Higher autonomy scores, longer baseline task times, and frequent use for tasks humans could do alone suggest that Indian professionals are trusting AI to make decisions and using it to enhance human capabilities.
 
-**Investing in AI skills could have high returns.** The strong correlation between prompt sophistication and response quality in the global data suggests that training programs focused on effective AI use—particularly for workers outside India’s current IT-heavy user base—could meaningfully improve the returns from wider AI adoption.
+<b>Investing in AI skills could have high returns.</b> The strong correlation between prompt sophistication and response quality in the global data suggests that training programs focused on effective AI use—particularly for workers outside India’s current IT-heavy user base—could meaningfully improve the returns from wider AI adoption.
 
 ### Methodology
 
 This analysis draws on privacy-preserving data from Claude.ai consumer use from November 13–20, 2025, as described in the [fourth Anthropic Economic Index report](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report). Economic primitives are computed using the methodology detailed in that report. Geographic assignment uses IP-based geolocation. Occupation and task classification are based on mappings to the O*NET task taxonomy and SOC occupation groups. For country-level rankings, we only include countries with at least 200 observations in our sample because of the uncertainty of the measure for low-usage countries in our random sample. The underlying data includes Claude.ai Free, Pro, and Max usage.
 
-*For the full methodology, global findings, and time-series analysis, see the **[Anthropic Economic Index January 2026 report](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report)**.*
+<i>For the full methodology, global findings, and time-series analysis, see the </i><i>[Anthropic Economic Index January 2026 report](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report)</i><i>.</i>
 ---
 
 ## Acknowledgements

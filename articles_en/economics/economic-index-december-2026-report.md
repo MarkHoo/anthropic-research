@@ -16,16 +16,16 @@ tags: ["Economic Index", "Labor market", "Productivity", "Economic growth", "How
 
 > Source: [https://www.anthropic.com/research/economic-index-december-2026-report](https://www.anthropic.com/research/economic-index-december-2026-report)
 
-**Russell Legate-Yang, Eva Lyubich, Ryan Heller, Maxim Massenkoff, Peter McCrory**
+<em><i>Russell Legate-Yang, Eva Lyubich, Ryan Heller, Maxim Massenkoff, Peter McCrory</i></em>
 
 ## Key findings
 
 In this report, we take stock of key indicators of the economic impacts of AI. We find the following:
 
-- **Labor productivity is growing faster in AI-exposed industries. **Since 2025, labor productivity growth has increased in US industries like IT and finance, where AI is used for a larger share of work tasks. In the quarter of industries most exposed to AI, annual labor productivity growth has sped up by 6 percentage points more than in other industries, although AI is likely not the only cause.
-- **AI has not visibly affected unemployment or wages.** Differences in unemployment and pay between workers in more and less AI-exposed jobs have held steady since the end of the pandemic, despite heightened concern about job loss among workers in surveys.
-- **Claude users report that AI is increasingly valuable at work. **Among workers we interviewed in both April and October, the share in more AI-exposed jobs who said that AI raises their productivity “a lot” or “enormously” rose from 73% to 84%. Across all jobs, workers report that AI could do 44% of their work tasks entirely on its own, up from 36% in April.
-- **Career plans are changing, and tasks within firms are shifting. **Enrollment in computing majors at four-year US colleges has fallen almost 20% since 2024 after years of growth. On average, majors with more exposure to AI have seen weaker enrollment growth. In [our interviews with customers](https://www.anthropic.com/research/working-with-ai), firms have described broader roles for workers who adopt AI.
+- <b>Labor productivity is growing faster in AI-exposed industries. </b>Since 2025, labor productivity growth has increased in US industries like IT and finance, where AI is used for a larger share of work tasks. In the quarter of industries most exposed to AI, annual labor productivity growth has sped up by 6 percentage points more than in other industries, although AI is likely not the only cause.
+- <b>AI has not visibly affected unemployment or wages.</b> Differences in unemployment and pay between workers in more and less AI-exposed jobs have held steady since the end of the pandemic, despite heightened concern about job loss among workers in surveys.
+- <b>Claude users report that AI is increasingly valuable at work. </b>Among workers we interviewed in both April and October, the share in more AI-exposed jobs who said that AI raises their productivity “a lot” or “enormously” rose from 73% to 84%. Across all jobs, workers report that AI could do 44% of their work tasks entirely on its own, up from 36% in April.
+- <b>Career plans are changing, and tasks within firms are shifting. </b>Enrollment in computing majors at four-year US colleges has fallen almost 20% since 2024 after years of growth. On average, majors with more exposure to AI have seen weaker enrollment growth. In [our interviews with customers](https://www.anthropic.com/research/working-with-ai), firms have described broader roles for workers who adopt AI.
 
 The economic effects of AI are already being felt: people and firms are reporting substantial changes in the nature of work. Yet, for now, these effects remain largely beneath the surface—other than in [investment](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6444363) and, likely, productivity. With more intelligent models on the horizon and products continuing to evolve rapidly, the coming year will test how far these technology-driven shifts spread through the broader economy.
 
@@ -45,29 +45,29 @@ AI has changed the way that many people work, diffusing faster than computers or
 
 Has this made workers more productive? Labor productivity in the US has certainly grown quickly, at [2.8% per year since 2023](https://fred.stlouisfed.org/series/OPHNFB)—more than twice the 1.3% rate recorded between 2012 and 2019.
 
-To gauge whether AI might have accelerated this growth, we compared labor productivity trends across industries with different levels of AI exposure. We measured an industry’s exposure to AI by calculating how often Claude is used for tasks typically performed by workers in that industry. Specifically, we averaged our [*observed exposure*](https://www.anthropic.com/research/labor-market-impacts) measure across occupations in an industry, weighting occupations by employment and wages in that industry.<sup>3</sup> Data processing, insurance, and publishing are highly exposed to AI; trucking, movies, and fabricated metals are not. We linked an industry’s AI exposure to quarterly measures of its labor productivity, calculated using a method adapted from [Hobijn et al. (2025)](https://doi.org/10.21033/ep-2025-1).<sup>4</sup>
+To gauge whether AI might have accelerated this growth, we compared labor productivity trends across industries with different levels of AI exposure. We measured an industry’s exposure to AI by calculating how often Claude is used for tasks typically performed by workers in that industry. Specifically, we averaged our [<i>observed exposure</i>](https://www.anthropic.com/research/labor-market-impacts) measure across occupations in an industry, weighting occupations by employment and wages in that industry.<sup>3</sup> Data processing, insurance, and publishing are highly exposed to AI; trucking, movies, and fabricated metals are not. We linked an industry’s AI exposure to quarterly measures of its labor productivity, calculated using a method adapted from [Hobijn et al. (2025)](https://doi.org/10.21033/ep-2025-1).<sup>4</sup>
 
 Productivity has grown faster in more AI-exposed industries than in others, especially since 2025. The top panel of Figure 1 splits industries by whether they have above- or below-average exposure to AI, and shows a weighted average of productivity growth in each group since 2012.<sup>5</sup> By this measure, workers in AI-exposed industries produce over 20% more per hour than they did before the release of ChatGPT (in November 2022), compared with just 3% more for those in less exposed industries. However, AI cannot explain all of this divergence: labor productivity in technology and finance, as in other AI-exposed industries, was growing faster than in other parts of the economy long before ChatGPT. The bottom panel of Figure 1 plots the difference in productivity growth between the more and less AI-exposed groups.
 
 Even so, since 2025, productivity in AI-exposed industries has grown faster than it did either from 2020 to 2024 or before the pandemic. The 2020–2024 trend implies that productivity in AI-exposed industries would have grown 5 percentage points more than in other industries since 2025; in fact, it grew 13 points more. The difference in productivity between more and less AI-exposed industries grew almost as much in just the past year and a half as it did from 2012 to 2019.
 
-![**Labor productivity growth by industry** $69](../../media/ccb955089448.webp)
+![Labor productivity growth by industry $69](../../media/ccb955089448.webp)
 
-*Figure 1: **Labor productivity growth by industry**
-$69*
+<em>Figure 1: <b>Labor productivity growth by industry</b>
+$69</em>
 
 Where has this productivity growth come from? In Figure 2, we subtract each industry’s 2020–2024 productivity growth rate from its rate since 2025 and plot the result against AI exposure. This lets us compare recent productivity speedups between more and less AI-exposed industries using a difference-in-differences framework. One caveat with this analysis is that we chose to focus on growth since 2025 in part by looking at the data; earlier start dates show smaller breaks from trend (Appendix A).
 
-![**Productivity relative to trend by industry** Each industry’s labor productivity growth rate above trend, plotted against its AI exposure. Industry growth rate above trend is the growth rate from 2025 through Q2 2026 minus the 2020–2024 growth rate. An industry’s AI exposure is the average observed exposure of its workers, weighted by employment and wages from the 2021–2022 OEWS. For example, data processing is the third most exposed industry. Since 2025, its annual labor productivity growth has been about 7 percentage points higher than in the five years before. Circle sizes are proportional to nominal value added in Q3 2021–Q3 2022. The regression line is shown in black; its slope is reported in the legend. The legend also reports the total productivity uplift since 2025 implied by the regression line, measured in percentage points per year. This equals the slope coefficient times industry exposure, added up with value-added weights.](../../media/c52711ac0b01.webp)
+![Productivity relative to trend by industry Each industry’s labor productivity growth rate above trend, plotted against its AI exposure. Industry growth rate above trend is the growth rate from 2025 through Q2 2026 minus the 2020–2024 growth rate. An industry’s AI exposure is the average observed exposure of its workers, weighted by employment and wages from the 2021–2022 OEWS. For example, data processing is the third most exposed industry. Since 2025, its annual labor productivity growth has been about 7 percentage points higher than in the five years before. Circle sizes are proportional to nominal value added in Q3 2021–Q3 2022. The regression line is shown in black; its slope is reported in the legend. The legend also reports the total productivity uplift since 2025 implied by the regression line, measured in percentage points per year. This equals the slope coefficient times industry exposure, added up with value-added weights.](../../media/c52711ac0b01.webp)
 
-*Figure 2: **Productivity relative to trend by industry**
-Each industry’s labor productivity growth rate above trend, plotted against its AI exposure. Industry growth rate above trend is the growth rate from 2025 through Q2 2026 minus the 2020–2024 growth rate. An industry’s AI exposure is the average observed exposure of its workers, weighted by employment and wages from the 2021–2022 OEWS. For example, data processing is the third most exposed industry. Since 2025, its annual labor productivity growth has been about 7 percentage points higher than in the five years before. Circle sizes are proportional to nominal value added in Q3 2021–Q3 2022. The regression line is shown in black; its slope is reported in the legend. The legend also reports the total productivity uplift since 2025 implied by the regression line, measured in percentage points per year. This equals the slope coefficient times industry exposure, added up with value-added weights.*
+<em>Figure 2: <b>Productivity relative to trend by industry</b>
+Each industry’s labor productivity growth rate above trend, plotted against its AI exposure. Industry growth rate above trend is the growth rate from 2025 through Q2 2026 minus the 2020–2024 growth rate. An industry’s AI exposure is the average observed exposure of its workers, weighted by employment and wages from the 2021–2022 OEWS. For example, data processing is the third most exposed industry. Since 2025, its annual labor productivity growth has been about 7 percentage points higher than in the five years before. Circle sizes are proportional to nominal value added in Q3 2021–Q3 2022. The regression line is shown in black; its slope is reported in the legend. The legend also reports the total productivity uplift since 2025 implied by the regression line, measured in percentage points per year. This equals the slope coefficient times industry exposure, added up with value-added weights.</em>
 
 Productivity has grown especially fast in the most AI-exposed quarter of industries—a group that includes computer systems, data processing, banks, and software (which is counted as part of the publishing industry).<sup>6</sup> Productivity in less exposed industries, like retail and trucking, has grown more slowly than its past trend, on average. By our measures, an industry is more exposed when its workers use AI more, but that might not capture another kind of AI exposure: demand for computer chips and related physical goods. Figure 2 shows strong productivity growth in electrical equipment, fabricated metals, and computer manufacturing despite modest AI exposure.<sup>7</sup>
 
 These speedups are large enough to require an explanation, but too large to be driven solely by AI. Across industries, greater AI exposure predicts faster productivity growth: a 10 percentage point increase in observed exposure is associated with an increase in labor productivity growth of 2.4 percentage points per year, with a 95% confidence interval of 1.2–3.5. Extrapolating this relationship between exposure and productivity would mean that since 2025, annual US labor productivity growth has been 4.4 percentage points higher due to AI. This estimate is hard to square with other data points. Workers describe AI time savings that imply a total labor productivity uplift of around 0.4 percentage points per year.<sup>8</sup> Surveys of firms similarly suggest real but modest productivity gains.<sup>9</sup>
 
-We might question whether AI is behind *any* of the increase in productivity growth. AI’s rise has overlapped with other changes to the economy—most notably remote work and shocks to interest rates and trade. Work-from-home rates have been flat or slowly declining since 2021, which doesn’t fit the flat-then-fast pattern of relative productivity growth from 2023 to today.<sup>10</sup> Moreover, studies of remote work don’t consistently show productivity gains for workers and firms, whereas studies of AI do. When we adjusted for exposure to interest rates and trade, the excess labor productivity growth across industries persisted (Appendix A.3). The faster growth in the most exposed quarter of industries held up even after accounting for a bevy of other factors. Since 2025, annual productivity growth has sped up 6 percentage points more in these industries than in others. Counting just this difference implies that AI has added around 1.5 percentage points per year to total productivity growth—somewhere between the extrapolation mentioned above and workers’ and firms’ own estimates.
+We might question whether AI is behind <i>any</i> of the increase in productivity growth. AI’s rise has overlapped with other changes to the economy—most notably remote work and shocks to interest rates and trade. Work-from-home rates have been flat or slowly declining since 2021, which doesn’t fit the flat-then-fast pattern of relative productivity growth from 2023 to today.<sup>10</sup> Moreover, studies of remote work don’t consistently show productivity gains for workers and firms, whereas studies of AI do. When we adjusted for exposure to interest rates and trade, the excess labor productivity growth across industries persisted (Appendix A.3). The faster growth in the most exposed quarter of industries held up even after accounting for a bevy of other factors. Since 2025, annual productivity growth has sped up 6 percentage points more in these industries than in others. Counting just this difference implies that AI has added around 1.5 percentage points per year to total productivity growth—somewhere between the extrapolation mentioned above and workers’ and firms’ own estimates.
 
 We still suspect that this overstates the contribution of AI so far. Another key productivity indicator, total factor productivity (TFP), shows elevated but less pronounced growth. TFP, which excludes the contributions of capital and worker skills to labor productivity and is often used to measure technological progress, has grown around twice as quickly since 2024 as before the pandemic. But it has not clearly picked up since 2025. A popular variant known as utilization-adjusted TFP has barely grown in the past two years, though this seems largely due to changes in industries with little relation to AI. Appendix A.4 discusses these indicators in more detail.
 
@@ -79,26 +79,26 @@ Each month since April 2026, the [Anthropic Economic Index Survey](https://www.a
 
 Respondents report large perceived gains in productivity. In every month of the survey so far, more than two-thirds of respondents have said that AI raises their productivity at work “a lot” or “enormously.” These gains are larger in more AI-exposed jobs: among people interviewed in both April and October, the share answering “a lot” or “enormously” rose from 73% to 84% for those in more exposed jobs, and from 61% to 67% for those in less exposed jobs (Figure 3). Thus, the increase was about 5 percentage points larger for those in more exposed jobs, though our sample is too small to rule out an equal increase in both groups.<sup>11</sup>
 
-![**Productivity gains by occupational exposure** Share of respondents who answered “a lot” or “enormously” when asked whether AI had increased their productivity at work. The sample consists of about 650 employed people who answered the Economic Index Survey in both April and October 2026. AI exposure is the observed exposure of the occupation reported in April. We split people into two groups by whether their occupation had above- or below-average exposure, with the average weighted by US employment. Within each group, people were weighted by how far their occupation’s exposure was from that average. Vertical lines show 95% confidence intervals.](../../media/ab43472e4046.webp)
+![Productivity gains by occupational exposure Share of respondents who answered “a lot” or “enormously” when asked whether AI had increased their productivity at work. The sample consists of about 650 employed people who answered the Economic Index Survey in both April and October 2026. AI exposure is the observed exposure of the occupation reported in April. We split people into two groups by whether their occupation had above- or below-average exposure, with the average weighted by US employment. Within each group, people were weighted by how far their occupation’s exposure was from that average. Vertical lines show 95% confidence intervals.](../../media/ab43472e4046.webp)
 
-*Figure 3: **Productivity gains by occupational exposure**
-Share of respondents who answered “a lot” or “enormously” when asked whether AI had increased their productivity at work. The sample consists of about 650 employed people who answered the Economic Index Survey in both April and October 2026. AI exposure is the observed exposure of the occupation reported in April. We split people into two groups by whether their occupation had above- or below-average exposure, with the average weighted by US employment. Within each group, people were weighted by how far their occupation’s exposure was from that average. Vertical lines show 95% confidence intervals.*
+<em>Figure 3: <b>Productivity gains by occupational exposure</b>
+Share of respondents who answered “a lot” or “enormously” when asked whether AI had increased their productivity at work. The sample consists of about 650 employed people who answered the Economic Index Survey in both April and October 2026. AI exposure is the observed exposure of the occupation reported in April. We split people into two groups by whether their occupation had above- or below-average exposure, with the average weighted by US employment. Within each group, people were weighted by how far their occupation’s exposure was from that average. Vertical lines show 95% confidence intervals.</em>
 
 $6a
 
-![**Work tasks people bring to Claude, by occupation** Average share of a person’s work conversations with Claude that belong to their own occupation group (orange), computing tasks (blue), or all other tasks (gray). For people in computing occupations, own-occupation and computing tasks are the same. The sample consists of about 17,650 employed Economic Index Survey respondents from April to October 2026, linked to their Claude chat, Cowork, and Claude Code use from October 7 to November 13, 2026. It is limited to people with at least five work conversations.](../../media/6f99146f8666.webp)
+![Work tasks people bring to Claude, by occupation Average share of a person’s work conversations with Claude that belong to their own occupation group (orange), computing tasks (blue), or all other tasks (gray). For people in computing occupations, own-occupation and computing tasks are the same. The sample consists of about 17,650 employed Economic Index Survey respondents from April to October 2026, linked to their Claude chat, Cowork, and Claude Code use from October 7 to November 13, 2026. It is limited to people with at least five work conversations.](../../media/6f99146f8666.webp)
 
-*Figure 4: **Work tasks people bring to Claude, by occupation**
-Average share of a person’s work conversations with Claude that belong to their own occupation group (orange), computing tasks (blue), or all other tasks (gray). For people in computing occupations, own-occupation and computing tasks are the same. The sample consists of about 17,650 employed Economic Index Survey respondents from April to October 2026, linked to their Claude chat, Cowork, and Claude Code use from October 7 to November 13, 2026. It is limited to people with at least five work conversations.*
+<em>Figure 4: <b>Work tasks people bring to Claude, by occupation</b>
+Average share of a person’s work conversations with Claude that belong to their own occupation group (orange), computing tasks (blue), or all other tasks (gray). For people in computing occupations, own-occupation and computing tasks are the same. The sample consists of about 17,650 employed Economic Index Survey respondents from April to October 2026, linked to their Claude chat, Cowork, and Claude Code use from October 7 to November 13, 2026. It is limited to people with at least five work conversations.</em>
 
 Two features of our data might be causing the share of occupation-specific tasks to appear lower than it really is. First, it only includes conversations on personal plans (Free, Pro, or Max), not employer-provided accounts. Lawyers, for example, might not be allowed to use a personal account for client work. Second, some of these classifications reflect judgment calls: if a sales representative makes a bot for responding to inbound inquiries, is that a sales or a computing task? Our classifier focuses on the work Claude is doing for the user, not the end goal of the activity, so the bot work would likely be classified as coding. Either way, the workers in sales, food service, and construction who show up in our data are likely at the frontier of AI adoption, [using AI to expand the scope of their roles](https://www.anthropic.com/research/81k-economics).
 
 Respondents also expect AI to take on more of their work over time. In April, the people we later re-interviewed estimated that AI could do about 36% of their work tasks entirely on its own, and expected that share to grow to 51% in a year. Halfway through that year, they estimated that AI could do about 44% of their work tasks autonomously, in line with the trajectory they originally predicted (Figure 5).
 
-![**Share of work tasks AI could do, reported and anticipated** As in our last [Economic Index report)(https://www.anthropic.com/research/economic-index-june-2026-report), reported exposure is the share of their work tasks that respondents said AI could do entirely on its own, and anticipated exposure is the share they predicted AI could do in 12 months. Both are distinct from the observed exposure measure used elsewhere in this report. Bars show average reported exposure in April and October 2026, and anticipated exposure for April 2027, as predicted in April 2026. The sample consists of about 650 employed people who answered the Economic Index Survey in both April and October, unweighted. Responses were in ranges, and averages used midpoints. Vertical lines show 95% confidence intervals. The dashed line is halfway between April’s reported and anticipated exposure.](../../media/ca689cbff03d.webp)
+![Share of work tasks AI could do, reported and anticipated As in our last [Economic Index report)(https://www.anthropic.com/research/economic-index-june-2026-report), reported exposure is the share of their work tasks that respondents said AI could do entirely on its own, and anticipated exposure is the share they predicted AI could do in 12 months. Both are distinct from the observed exposure measure used elsewhere in this report. Bars show average reported exposure in April and October 2026, and anticipated exposure for April 2027, as predicted in April 2026. The sample consists of about 650 employed people who answered the Economic Index Survey in both April and October, unweighted. Responses were in ranges, and averages used midpoints. Vertical lines show 95% confidence intervals. The dashed line is halfway between April’s reported and anticipated exposure.](../../media/ca689cbff03d.webp)
 
-*Figure 5: **Share of work tasks AI could do, reported and anticipated**
-As in our last [Economic Index report](https://www.anthropic.com/research/economic-index-june-2026-report), reported exposure is the share of their work tasks that respondents said AI could do entirely on its own, and anticipated exposure is the share they predicted AI could do in 12 months. Both are distinct from the observed exposure measure used elsewhere in this report. Bars show average reported exposure in April and October 2026, and anticipated exposure for April 2027, as predicted in April 2026. The sample consists of about 650 employed people who answered the Economic Index Survey in both April and October, unweighted. Responses were in ranges, and averages used midpoints. Vertical lines show 95% confidence intervals. The dashed line is halfway between April’s reported and anticipated exposure.*
+<em>Figure 5: <b>Share of work tasks AI could do, reported and anticipated</b>
+As in our last [Economic Index report](https://www.anthropic.com/research/economic-index-june-2026-report), reported exposure is the share of their work tasks that respondents said AI could do entirely on its own, and anticipated exposure is the share they predicted AI could do in 12 months. Both are distinct from the observed exposure measure used elsewhere in this report. Bars show average reported exposure in April and October 2026, and anticipated exposure for April 2027, as predicted in April 2026. The sample consists of about 650 employed people who answered the Economic Index Survey in both April and October, unweighted. Responses were in ranges, and averages used midpoints. Vertical lines show 95% confidence intervals. The dashed line is halfway between April’s reported and anticipated exposure.</em>
 
 ## Unemployment and pay
 
@@ -106,17 +106,17 @@ If AI has raised labor productivity, what has happened to labor demand? By histo
 
 AI does not seem to have increased unemployment for workers in AI-exposed occupations. Since low unemployment overall might mask a tough labor market specifically for AI-exposed workers, we compared unemployment rates for workers in the CPS by the observed exposure of their current or previous occupation (updating our [analysis from March](https://www.anthropic.com/research/labor-market-impacts)). Figure 6 plots unemployment rates for workers with above- and below-average AI exposure (similar to the industry split in Figure 1). Workers exposed to AI have historically faced lower unemployment rates than others, as shown in the top panel. But the difference in unemployment rates between these groups has remained steady since the end of the pandemic, as shown in the bottom panel.
 
-![**Unemployment by occupation** A worker’s AI exposure is the observed exposure of their current or previous occupation. The top panel shows CPS unemployment rates for workers with above- and below-average exposure. Group averages give more weight to larger occupations and those with more AI exposure, for the exposed group, or less AI exposure, for the other group. The bottom panel plots the difference between the two groups’ unemployment rates. The shaded band shows the 95% confidence interval relative to the average difference from 2012 to 2019, with standard errors clustered by occupation.](../../media/26535b07484a.webp)
+![Unemployment by occupation A worker’s AI exposure is the observed exposure of their current or previous occupation. The top panel shows CPS unemployment rates for workers with above- and below-average exposure. Group averages give more weight to larger occupations and those with more AI exposure, for the exposed group, or less AI exposure, for the other group. The bottom panel plots the difference between the two groups’ unemployment rates. The shaded band shows the 95% confidence interval relative to the average difference from 2012 to 2019, with standard errors clustered by occupation.](../../media/26535b07484a.webp)
 
-*Figure 6: **Unemployment by occupation**
-A worker’s AI exposure is the observed exposure of their current or previous occupation. The top panel shows CPS unemployment rates for workers with above- and below-average exposure. Group averages give more weight to larger occupations and those with more AI exposure, for the exposed group, or less AI exposure, for the other group. The bottom panel plots the difference between the two groups’ unemployment rates. The shaded band shows the 95% confidence interval relative to the average difference from 2012 to 2019, with standard errors clustered by occupation.*
+<em>Figure 6: <b>Unemployment by occupation</b>
+A worker’s AI exposure is the observed exposure of their current or previous occupation. The top panel shows CPS unemployment rates for workers with above- and below-average exposure. Group averages give more weight to larger occupations and those with more AI exposure, for the exposed group, or less AI exposure, for the other group. The bottom panel plots the difference between the two groups’ unemployment rates. The shaded band shows the 95% confidence interval relative to the average difference from 2012 to 2019, with standard errors clustered by occupation.</em>
 
 Similarly, worker pay seems unaffected by AI so far. Real hourly pay has grown nearly in lockstep for AI-exposed workers and others since 2012 (Figure 7).<sup>12</sup> Since 2025, pay growth for both groups has stagnated. But neither ChatGPT nor the 2025 productivity speedup in AI-exposed industries shows up in relative pay growth by AI exposure.
 
-![**Real hourly pay growth by occupation** A worker’s AI exposure is the observed exposure of their occupation. Lines plot CPS pay growth for workers with above- and below-average exposure. Pay growth is the difference in log real usual hourly earnings since Q1 2012. Group averages give more weight to larger occupations and those with more AI exposure, for the exposed group, or less AI exposure, for the other group.](../../media/091237762d33.webp)
+![Real hourly pay growth by occupation A worker’s AI exposure is the observed exposure of their occupation. Lines plot CPS pay growth for workers with above- and below-average exposure. Pay growth is the difference in log real usual hourly earnings since Q1 2012. Group averages give more weight to larger occupations and those with more AI exposure, for the exposed group, or less AI exposure, for the other group.](../../media/091237762d33.webp)
 
-*Figure 7: **Real hourly pay growth by occupation**
-A worker’s AI exposure is the observed exposure of their occupation. Lines plot CPS pay growth for workers with above- and below-average exposure. Pay growth is the difference in log real usual hourly earnings since Q1 2012. Group averages give more weight to larger occupations and those with more AI exposure, for the exposed group, or less AI exposure, for the other group.*
+<em>Figure 7: <b>Real hourly pay growth by occupation</b>
+A worker’s AI exposure is the observed exposure of their occupation. Lines plot CPS pay growth for workers with above- and below-average exposure. Pay growth is the difference in log real usual hourly earnings since Q1 2012. Group averages give more weight to larger occupations and those with more AI exposure, for the exposed group, or less AI exposure, for the other group.</em>
 
 Why hasn’t AI affected unemployment or pay amid stark changes in productivity? Human workers still perform many work tasks that AI does not. AI use is highly concentrated in computing tasks, which make up only a modest share of what most workers do (Figure 4). Among firms, 28% reported AI use in the second half of 2025 for any business function, like customer service or business development, but 57% of these adopters used AI in three or fewer functions.<sup>13</sup> Workers remain essential for the bottleneck tasks that AI does not yet do.
 
@@ -124,10 +124,10 @@ Even as AI automates some tasks and depresses the need for workers, it can also 
 
 That said, fast labor productivity growth without equally fast growth in pay means [workers earn a smaller share of the output](https://www.anthropic.com/institute/econ-scenarios).<sup>14</sup> After briefly stabilizing in 2023–2024, the labor share began declining again in 2025.<sup>15</sup> How this share evolves depends in part on how much workers benefit from productivity gains.<sup>16</sup> Past evidence suggests that [less than half of the gains](https://www.journals.uchicago.edu/doi/abs/10.1086/694153) in firm productivity are passed on to workers, and that the gains that are passed on go mostly to [higher earners](https://academic.oup.com/qje/article-abstract/134/3/1343/5420483) and [executives](https://doi.org/10.1257/aer.20240404). Expectations about AI are also [less negative](https://cepr.org/publications/dp22250) in places where more households own productive capital. We see a similar divide in our survey: employees report large productivity gains almost as often as those who are self-employed or business owners with employees (70% versus 77% and 78%, respectively), but only 49% of employees expect AI to be good for their pay, compared with 69% of the self-employed and 78% of owners (Figure 8).<sup>17</sup>
 
-![**Expected effect of AI on pay by employment status** Share of employed respondents who expect AI to have a negative, neutral, or positive effect on their pay and earnings over the next few years. The sample consists of new Economic Index Survey respondents from all seven waves (April to October 2026) who also answered the productivity question, unweighted. The 95% confidence intervals are within about 2 points of each bar.](../../media/95a09ac0594e.webp)
+![Expected effect of AI on pay by employment status Share of employed respondents who expect AI to have a negative, neutral, or positive effect on their pay and earnings over the next few years. The sample consists of new Economic Index Survey respondents from all seven waves (April to October 2026) who also answered the productivity question, unweighted. The 95% confidence intervals are within about 2 points of each bar.](../../media/95a09ac0594e.webp)
 
-*Figure 8: **Expected effect of AI on pay by employment status**
-Share of employed respondents who expect AI to have a negative, neutral, or positive effect on their pay and earnings over the next few years. The sample consists of new Economic Index Survey respondents from all seven waves (April to October 2026) who also answered the productivity question, unweighted. The 95% confidence intervals are within about 2 points of each bar.*
+<em>Figure 8: <b>Expected effect of AI on pay by employment status</b>
+Share of employed respondents who expect AI to have a negative, neutral, or positive effect on their pay and earnings over the next few years. The sample consists of new Economic Index Survey respondents from all seven waves (April to October 2026) who also answered the productivity question, unweighted. The 95% confidence intervals are within about 2 points of each bar.</em>
 
 ## What might be ahead for jobs
 
@@ -139,26 +139,26 @@ Workers’ beliefs provide a wisdom-of-crowds assessment of the employment impli
 
 Workers seem more confident in their own job security: on average, they report a 15% chance of losing their job in the next 12 months (blue line). The reported odds have increased by about 4 percentage points since the release of ChatGPT but remain unremarkable by pre-pandemic standards. On the other hand, respondents have become more pessimistic about finding new work if they lose their job. They put their chances of finding a new job within three months at 47% (gray line), down about 10 percentage points since 2023. In December 2025, [10% of workers](https://www.bostonfed.org/publications/current-policy-perspectives/2026/workers-perspectives-on-ai.aspx) were concerned that AI could cost them their jobs, up from 5% a year earlier. In [another survey](https://news.gallup.com/poll/714368/workers-fear-losing-jobs-technology.aspx), conducted in August 2026, 27% of workers said they were worried that their job would become obsolete because of technology, up from 13% in 2017. Overall, AI seems to be contributing to job concerns, which could influence workers’ spending and career choices.<sup>20</sup>
 
-![**Beliefs about job loss and unemployment** Respondents’ average expectations for their own jobs and the job market. Source: Survey of Consumer Expectations, New York Fed. Data on concerns about AI-related job loss comes from a supplemental survey by the Boston Fed.](../../media/137cd269f294.webp)
+![Beliefs about job loss and unemployment Respondents’ average expectations for their own jobs and the job market. Source: Survey of Consumer Expectations, New York Fed. Data on concerns about AI-related job loss comes from a supplemental survey by the Boston Fed.](../../media/137cd269f294.webp)
 
-*Figure 9: **Beliefs about job loss and unemployment**
-Respondents’ average expectations for their own jobs and the job market. Source: Survey of Consumer Expectations, New York Fed. Data on concerns about AI-related job loss comes from a supplemental survey by the Boston Fed.*
+<em>Figure 9: <b>Beliefs about job loss and unemployment</b>
+Respondents’ average expectations for their own jobs and the job market. Source: Survey of Consumer Expectations, New York Fed. Data on concerns about AI-related job loss comes from a supplemental survey by the Boston Fed.</em>
 
 In our own survey, concern about job loss has held steady. Despite increases in the share of work tasks that people say AI can complete, the percentage who think they’re likely to lose a job they want to keep has remained around 10% from April to October. The perceived risk of job loss for senior colleagues is flat too; for junior colleagues, it has, if anything, edged down (Figure 10). Workers in more AI-exposed jobs generally have a worse outlook: 11% say they are likely to lose a job, compared with 7% of other workers. They’re also more likely to report slower hiring in the past three months (34% versus 25%). But neither difference clearly grew from April to October.<sup>21</sup>
 
-![**Perceived risk of job loss** Share of employed respondents who say it is likely or very likely (over 60% chance) that they, a senior colleague, or a junior colleague will lose a job they want to keep in the next 12 months. The question does not mention AI. The sample consists of new Economic Index Survey respondents in each monthly wave from April to October 2026, unweighted. Shaded bands show 95% confidence intervals.](../../media/80ba8c177a97.webp)
+![Perceived risk of job loss Share of employed respondents who say it is likely or very likely (over 60% chance) that they, a senior colleague, or a junior colleague will lose a job they want to keep in the next 12 months. The question does not mention AI. The sample consists of new Economic Index Survey respondents in each monthly wave from April to October 2026, unweighted. Shaded bands show 95% confidence intervals.](../../media/80ba8c177a97.webp)
 
-*Figure 10: **Perceived risk of job loss**
-Share of employed respondents who say it is likely or very likely (over 60% chance) that they, a senior colleague, or a junior colleague will lose a job they want to keep in the next 12 months. The question does not mention AI. The sample consists of new Economic Index Survey respondents in each monthly wave from April to October 2026, unweighted. Shaded bands show 95% confidence intervals.*
+<em>Figure 10: <b>Perceived risk of job loss</b>
+Share of employed respondents who say it is likely or very likely (over 60% chance) that they, a senior colleague, or a junior colleague will lose a job they want to keep in the next 12 months. The question does not mention AI. The sample consists of new Economic Index Survey respondents in each monthly wave from April to October 2026, unweighted. Shaded bands show 95% confidence intervals.</em>
 
 Concerns about AI seem to be shaping human capital investments, as measured by college major choices. Data from the [National Student Clearinghouse](https://nscresearchcenter.org/) shows that four-year college enrollment in computing majors has dropped by just under 20% from its 2024 peak, after rising by 54% from 2017 to 2024 (Figure 11, top panel).<sup>22</sup> By contrast, health and engineering majors, where digital automation may encounter physical bottlenecks, have seen enrollment rise substantially since 2024. These numbers include undergraduates in all years of study; other data suggests the drop in computing is even steeper among first- and second-year students.<sup>23</sup>
 
 We connected enrollment trends to a measure of AI exposure for college majors. We determined a major’s exposure by the average observed exposure of jobs held by its recent graduates.<sup>24</sup> The bottom panel of Figure 11 plots changes in enrollment by major between spring 2025 and 2026 against AI exposure, and shows that a 10 percentage point increase in observed exposure predicts a 3.1% decline in enrollment.<sup>25</sup> Factors other than AI, such as aging populations spurring demand for health majors and the unwinding of the pandemic-era surge in demand for digital skills, may be driving some of these trends. But [surveys of college students](https://news.gallup.com/poll/704087/college-students-weigh-impact-majors-careers.aspx), and a weaker entry-level job market for exposed college graduates, suggest that AI is changing students’ choices. If so, expectations about AI and work could add to any shifts away from exposed jobs.<sup>26</sup>
 
-![**College enrollment by major** The top panel plots fall enrollment growth since 2017 by major field in four-year colleges. Data for 2026 is preliminary. The bottom panel plots the change in enrollment in two- and four-year colleges between spring 2025 and 2026 by college major against each major’s AI exposure. A major’s AI exposure is the average observed exposure of workers ages 22–27 with that degree in the 2021–2022 American Community Survey. Changes in enrollment are shown as percent changes in the top panel and as log differences in the bottom panel. Circle sizes are proportional to 2025 enrollment, as are regression weights. The regression slope and its robust standard error are reported in the legend.[<sup>27</sup>)(#footnote-27)](../../media/fb70a98a8e48.webp)
+![College enrollment by major The top panel plots fall enrollment growth since 2017 by major field in four-year colleges. Data for 2026 is preliminary. The bottom panel plots the change in enrollment in two- and four-year colleges between spring 2025 and 2026 by college major against each major’s AI exposure. A major’s AI exposure is the average observed exposure of workers ages 22–27 with that degree in the 2021–2022 American Community Survey. Changes in enrollment are shown as percent changes in the top panel and as log differences in the bottom panel. Circle sizes are proportional to 2025 enrollment, as are regression weights. The regression slope and its robust standard error are reported in the legend.[27)(#footnote-27)](../../media/fb70a98a8e48.webp)
 
-*Figure 11: **College enrollment by major**
-The top panel plots fall enrollment growth since 2017 by major field in four-year colleges. Data for 2026 is preliminary. The bottom panel plots the change in enrollment in two- and four-year colleges between spring 2025 and 2026 by college major against each major’s AI exposure. A major’s AI exposure is the average observed exposure of workers ages 22–27 with that degree in the 2021–2022 American Community Survey. Changes in enrollment are shown as percent changes in the top panel and as log differences in the bottom panel. Circle sizes are proportional to 2025 enrollment, as are regression weights. The regression slope and its robust standard error are reported in the legend.[<sup>27</sup>](#footnote-27)*
+<em>Figure 11: <b>College enrollment by major</b>
+The top panel plots fall enrollment growth since 2017 by major field in four-year colleges. Data for 2026 is preliminary. The bottom panel plots the change in enrollment in two- and four-year colleges between spring 2025 and 2026 by college major against each major’s AI exposure. A major’s AI exposure is the average observed exposure of workers ages 22–27 with that degree in the 2021–2022 American Community Survey. Changes in enrollment are shown as percent changes in the top panel and as log differences in the bottom panel. Circle sizes are proportional to 2025 enrollment, as are regression weights. The regression slope and its robust standard error are reported in the legend.[<sup>27</sup>](#footnote-27)</em>
 
 ## Glimpses from the Economic Index data
 
@@ -168,10 +168,10 @@ Our usage data shows a rise in agentic work. In our first-party API traffic, an 
 
 With every new model generation, some capabilities appear to cross a threshold of viability, much as Claude Sonnet 3.5 marked a shift in AI-assisted coding. Following the release of Claude Opus 5.5, many more users began making animations or games in their Claude sessions (Figure 12).
 
-![**A rise in animations and games** This plot shows the percentage of Claude sessions where the main output was a video, animation, or game, split across Claude Code, Claude.ai, and first-party API (1P API) data. The vertical line marks the release of Opus 5.5.](../../media/bee11f2a2c3a.webp)
+![A rise in animations and games This plot shows the percentage of Claude sessions where the main output was a video, animation, or game, split across Claude Code, Claude.ai, and first-party API (1P API) data. The vertical line marks the release of Opus 5.5.](../../media/bee11f2a2c3a.webp)
 
-*Figure 12: **A rise in animations and games**
-This plot shows the percentage of Claude sessions where the main output was a video, animation, or game, split across Claude Code, Claude.ai, and first-party API (1P API) data. The vertical line marks the release of Opus 5.5.*
+<em>Figure 12: <b>A rise in animations and games</b>
+This plot shows the percentage of Claude sessions where the main output was a video, animation, or game, split across Claude Code, Claude.ai, and first-party API (1P API) data. The vertical line marks the release of Opus 5.5.</em>
 
 How will jobs be affected if AI models are increasingly used to automate animation and design? Producing a video game or a movie typically requires many other labor-intensive tasks, such as pitching, budgeting, conducting market research, hosting test screenings, merchandising, and so on. If those tasks remain a bottleneck for high-budget games and movies, the effects on productivity will be limited. And if design and animation jobs involve a similar range of social and strategic tasks, the effects on employment will likely be limited too.
 
@@ -195,123 +195,123 @@ Available [here](https://www.anthropic.com/document/economic-index-december-2026
 
 Allen, Jeffrey S., “Monitoring AI Adoption in the U.S. Economy,” FEDS Notes, Board of Governors of the Federal Reserve System, April 3, 2026. [https://doi.org/10.17016/2380-7172.4032](https://doi.org/10.17016/2380-7172.4032)
 
-Angrist, Joshua D. and Jörn-Steffen Pischke, *Mostly Harmless Econometrics: An Empiricist’s Companion*, Princeton, NJ: Princeton University Press, 2009.
+Angrist, Joshua D. and Jörn-Steffen Pischke, <i>Mostly Harmless Econometrics: An Empiricist’s Companion</i>, Princeton, NJ: Princeton University Press, 2009.
 
 Anthropic, “Announcing the Anthropic Economic Index Survey,” April 22, 2026. [https://www.anthropic.com/research/economic-index-survey-announcement](https://www.anthropic.com/research/economic-index-survey-announcement)
 
-Armantier, Olivier, Giorgio Topa, Wilbert van der Klaauw, and Basit Zafar, “An Overview of the Survey of Consumer Expectations,” *Economic Policy Review*, Federal Reserve Bank of New York, 2017, 23 (2), 51-72.
+Armantier, Olivier, Giorgio Topa, Wilbert van der Klaauw, and Basit Zafar, “An Overview of the Survey of Consumer Expectations,” <i>Economic Policy Review</i>, Federal Reserve Bank of New York, 2017, 23 (2), 51-72.
 
-Asher, Kendra, John Glaser, Peter B. Meyer, Jay Stewart, and Jerin Varghese, “Revisions to BLS Quarterly Labor Productivity Estimates: How Large Are They?,” *Monthly Labor Review*, March 2022. [https://doi.org/10.21916/mlr.2022.10](https://doi.org/10.21916/mlr.2022.10)
+Asher, Kendra, John Glaser, Peter B. Meyer, Jay Stewart, and Jerin Varghese, “Revisions to BLS Quarterly Labor Productivity Estimates: How Large Are They?,” <i>Monthly Labor Review</i>, March 2022. [https://doi.org/10.21916/mlr.2022.10](https://doi.org/10.21916/mlr.2022.10)
 
 Atkin, David, Antoinette Schoar, and Sumit Shinde, “Working from Home, Worker Sorting and Development,” NBER Working Paper 31515, 2023. [https://doi.org/10.3386/w31515](https://doi.org/10.3386/w31515)
 
-Autor, David H. and David Dorn, “The Growth of Low-Skill Service Jobs and the Polarization of the US Labor Market,” *American Economic Review*, 2013, 103 (5), 1553-1597.
+Autor, David H. and David Dorn, “The Growth of Low-Skill Service Jobs and the Polarization of the US Labor Market,” <i>American Economic Review</i>, 2013, 103 (5), 1553-1597.
 
-Autor, David and Anna Salomons, “Is Automation Labor Share-Displacing? Productivity Growth, Employment, and the Labor Share,” *Brookings Papers on Economic Activity*, Spring 2018, 1-87.
+Autor, David and Anna Salomons, “Is Automation Labor Share-Displacing? Productivity Growth, Employment, and the Labor Share,” <i>Brookings Papers on Economic Activity</i>, Spring 2018, 1-87.
 
 Barrero, Jose Maria, Nicholas Bloom, and Steven J. Davis, “Why Working from Home Will Stick,” NBER Working Paper 28731, 2021. [https://doi.org/10.3386/w28731](https://doi.org/10.3386/w28731)
 
-Barrero, Jose Maria, Nicholas Bloom, and Steven J. Davis, “The Evolution of Work from Home,” *Journal of Economic Perspectives*, 2023, 37 (4), 23-50.
+Barrero, Jose Maria, Nicholas Bloom, and Steven J. Davis, “The Evolution of Work from Home,” <i>Journal of Economic Perspectives</i>, 2023, 37 (4), 23-50.
 
-Baslandze, Salomé, Zachary Edwards, John R. Graham, Ty McClure, Michael Sparks, Brent Meyer, Sonya Ravindranath Waddell, and Daniel Weitz, “Artificial Intelligence, Productivity, and the Workforce: Evidence from Corporate Executives,” *Journal of Finance: Insights and Perspectives*, 2026, 1 (1), e70004.
+Baslandze, Salomé, Zachary Edwards, John R. Graham, Ty McClure, Michael Sparks, Brent Meyer, Sonya Ravindranath Waddell, and Daniel Weitz, “Artificial Intelligence, Productivity, and the Workforce: Evidence from Corporate Executives,” <i>Journal of Finance: Insights and Perspectives</i>, 2026, 1 (1), e70004.
 
 Basu, Susanto, John Fernald, Jonas Fisher, and Miles Kimball, “Sector-Specific Technical Change,” manuscript, November 2013. [https://www.frbsf.org/wp-content/uploads/bffk-sector-specific.pdf](https://www.frbsf.org/wp-content/uploads/bffk-sector-specific.pdf)
 
-Bick, Alexander, Adam Blandin, and David J. Deming, “The Rapid Adoption of Generative AI,” *Management Science*, 2026a, 72 (10), 8440-8456.
+Bick, Alexander, Adam Blandin, and David J. Deming, “The Rapid Adoption of Generative AI,” <i>Management Science</i>, 2026a, 72 (10), 8440-8456.
 
 Bick, Alexander, Adam Blandin, David J. Deming, Nicola Fuchs-Schündeln, and Jonas Jessen, “Mind the Gap: AI Adoption in Europe and the U.S.,” NBER Working Paper 34995, 2026b. [https://doi.org/10.3386/w34995](https://doi.org/10.3386/w34995)
 
-Bloom, Nicholas, Ruobing Han, and James Liang, “Hybrid Working from Home Improves Retention Without Damaging Performance,” *Nature*, 2024, 630, 920-925.
+Bloom, Nicholas, Ruobing Han, and James Liang, “Hybrid Working from Home Improves Retention Without Damaging Performance,” <i>Nature</i>, 2024, 630, 920-925.
 
-Bloom, Nicholas, James Liang, John Roberts, and Zhichun Jenny Ying, “Does Working from Home Work? Evidence from a Chinese Experiment,” *Quarterly Journal of Economics*, 2015, 130 (1), 165-218.
+Bloom, Nicholas, James Liang, John Roberts, and Zhichun Jenny Ying, “Does Working from Home Work? Evidence from a Chinese Experiment,” <i>Quarterly Journal of Economics</i>, 2015, 130 (1), 165-218.
 
 Bombyk, Matthew, reply to “Crosswalk between DEGFIELDD and CIP?,” IPUMS Forum, 2021. [https://forum.ipums.org/t/crosswalk-between-degfieldd-and-cip/4209](https://forum.ipums.org/t/crosswalk-between-degfieldd-and-cip/4209)
 
 Bonney, Kathryn, Cory Breaux, Emin Dinlersoz, Lucia Foster, John Haltiwanger, and Aditya Pande, “The Microstructure of AI Diffusion: Evidence from Firms, Business Functions, and Worker Tasks,” U.S. Census Bureau Center for Economic Studies Working Paper CES 26-25R, October 2026. [https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf](https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-25R.pdf)
 
-Borusyak, Kirill, Xavier Jaravel, and Jann Spiess, “Revisiting Event-Study Designs: Robust and Efficient Estimation,” *Review of Economic Studies*, 2024, 91 (6), 3253-3285.
+Borusyak, Kirill, Xavier Jaravel, and Jann Spiess, “Revisiting Event-Study Designs: Robust and Efficient Estimation,” <i>Review of Economic Studies</i>, 2024, 91 (6), 3253-3285.
 
 Boyle, Shane, John Fernald, and Huiyu Li, “Higher Utilisation Explains the Recent Surge in Productivity Growth,” VoxEU, CEPR, July 16, 2026. [https://cepr.org/voxeu/columns/higher-utilisation-explains-recent-surge-productivity-growth](https://cepr.org/voxeu/columns/higher-utilisation-explains-recent-surge-productivity-growth)
 
 Bracha, Anat, Rees Hagler, and Jenny Tang, “Workers’ Perspectives on Artificial Intelligence: Productivity Gains and Job-Loss Fears,” Federal Reserve Bank of Boston Current Policy Perspectives 26-8, September 2, 2026. [https://www.bostonfed.org/publications/current-policy-perspectives/2026/workers-perspectives-on-ai.aspx](https://www.bostonfed.org/publications/current-policy-perspectives/2026/workers-perspectives-on-ai.aspx)
 
-Bresnahan, Timothy F., Erik Brynjolfsson, and Lorin M. Hitt, “Information Technology, Workplace Organization, and the Demand for Skilled Labor: Firm-Level Evidence,” *Quarterly Journal of Economics*, 2002, 117 (1), 339-376.
+Bresnahan, Timothy F., Erik Brynjolfsson, and Lorin M. Hitt, “Information Technology, Workplace Organization, and the Demand for Skilled Labor: Firm-Level Evidence,” <i>Quarterly Journal of Economics</i>, 2002, 117 (1), 339-376.
 
 Briglia, Luigi Maria, Ralph Luetticke, and Łukasz Rachel, “Who Owns Growth? Household Portfolios and Political Support for AI,” CEPR Discussion Paper 22250, December 2026. [https://cepr.org/publications/dp22250](https://cepr.org/publications/dp22250)
 
 Brynjolfsson, Erik, Bharat Chandar, and Ruyu Chen, “Canaries in the Coal Mine? Six Facts about the Recent Employment Effects of Artificial Intelligence,” Stanford Digital Economy Lab Working Paper, revised August 2026. [https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/](https://digitaleconomy.stanford.edu/publication/canaries-in-the-coal-mine-six-facts-about-the-recent-employment-effects-of-artificial-intelligence/)
 
-Brynjolfsson, Erik, Danielle Li, and Lindsey Raymond, “Generative AI at Work,” *Quarterly Journal of Economics*, 2025, 140 (2), 889-942.
+Brynjolfsson, Erik, Danielle Li, and Lindsey Raymond, “Generative AI at Work,” <i>Quarterly Journal of Economics</i>, 2025, 140 (2), 889-942.
 
 Buckman, Shelby R., Jose Maria Barrero, Nicholas Bloom, and Steven J. Davis, “Measuring Work from Home,” NBER Working Paper 33508, 2025. [https://doi.org/10.3386/w33508](https://doi.org/10.3386/w33508)
 
-Callaway, Brantly, Andrew Goodman-Bacon, and Pedro H. C. Sant’Anna, “Difference-in-Differences with a Continuous Treatment,” *American Economic Review*, 2026, 116 (12), 4437-4483.
+Callaway, Brantly, Andrew Goodman-Bacon, and Pedro H. C. Sant’Anna, “Difference-in-Differences with a Continuous Treatment,” <i>American Economic Review</i>, 2026, 116 (12), 4437-4483.
 
-Cameron, A. Colin, Jonah B. Gelbach, and Douglas L. Miller, “Bootstrap-Based Improvements for Inference with Clustered Errors,” *Review of Economics and Statistics*, 2008, 90 (3), 414-427.
+Cameron, A. Colin, Jonah B. Gelbach, and Douglas L. Miller, “Bootstrap-Based Improvements for Inference with Clustered Errors,” <i>Review of Economics and Statistics</i>, 2008, 90 (3), 414-427.
 
-Card, David, Ana Rute Cardoso, Joerg Heining, and Patrick Kline, “Firms and Labor Market Inequality: Evidence and Some Theory,” *Journal of Labor Economics*, 2018, 36 (S1), S13-S70.
+Card, David, Ana Rute Cardoso, Joerg Heining, and Patrick Kline, “Firms and Labor Market Inequality: Evidence and Some Theory,” <i>Journal of Labor Economics</i>, 2018, 36 (S1), S13-S70.
 
 Crane, Leland D., Michael Green, and Paul E. Soto, “Measuring AI Uptake in the Workplace,” FEDS Notes, Board of Governors of the Federal Reserve System, February 5, 2025. [https://doi.org/10.17016/2380-7172.3724](https://doi.org/10.17016/2380-7172.3724)
 
-Cui, Kevin Zheyuan, Mert Demirer, Sonia Jaffe, Leon Musolff, Sida Peng, and Tobias Salz, “The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers,” *Management Science*, 2026, 72 (11), 9408-9420.
+Cui, Kevin Zheyuan, Mert Demirer, Sonia Jaffe, Leon Musolff, Sida Peng, and Tobias Salz, “The Effects of Generative AI on High-Skilled Work: Evidence from Three Field Experiments with Software Developers,” <i>Management Science</i>, 2026, 72 (11), 9408-9420.
 
-Cunningham, Cindy Michelle, Stephen M. Miller, Sabrina Wulff Pabilonia, and Michael Sverchkov, “An Improved Estimate of Self-Employment Hours for Quarterly Labor Productivity,” *Monthly Labor Review*, December 2023. [https://doi.org/10.21916/mlr.2023.26](https://doi.org/10.21916/mlr.2023.26)
+Cunningham, Cindy Michelle, Stephen M. Miller, Sabrina Wulff Pabilonia, and Michael Sverchkov, “An Improved Estimate of Self-Employment Hours for Quarterly Labor Productivity,” <i>Monthly Labor Review</i>, December 2023. [https://doi.org/10.21916/mlr.2023.26](https://doi.org/10.21916/mlr.2023.26)
 
-David, Paul A., “The Dynamo and the Computer: An Historical Perspective on the Modern Productivity Paradox,” *American Economic Review*, 1990, 80 (2), 355-361.
+David, Paul A., “The Dynamo and the Computer: An Historical Perspective on the Modern Productivity Paradox,” <i>American Economic Review</i>, 1990, 80 (2), 355-361.
 
 Davis, Scott, “International Comparisons Show AI Effect on Productivity,” Dallas Fed Economics, Federal Reserve Bank of Dallas, July 7, 2026. [https://www.dallasfed.org/research/economics/2026/0707](https://www.dallasfed.org/research/economics/2026/0707)
 
-Dell’Acqua, Fabrizio, Edward McFowland III, Ethan Mollick, Hila Lifshitz, Katherine C. Kellogg, Saran Rajendran, Lisa Krayer, François Candelon, and Karim R. Lakhani, “Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality,” *Organization Science*, 2026, 37 (2), 403-423.
+Dell’Acqua, Fabrizio, Edward McFowland III, Ethan Mollick, Hila Lifshitz, Katherine C. Kellogg, Saran Rajendran, Lisa Krayer, François Candelon, and Karim R. Lakhani, “Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of Artificial Intelligence on Knowledge Worker Productivity and Quality,” <i>Organization Science</i>, 2026, 37 (2), 403-423.
 
 Demirer, Mert, Leon Musolff, and Liyuan Yang, “Writing Code vs. Shipping Code: Productivity Effects Across Generations of AI Coding Tools,” NBER Working Paper 35275, 2026. [https://doi.org/10.3386/w35275](https://doi.org/10.3386/w35275)
 
-Denton, Frank T., “Adjustment of Monthly or Quarterly Series to Annual Totals: An Approach Based on Quadratic Minimization,” *Journal of the American Statistical Association*, 1971, 66 (333), 99-102.
+Denton, Frank T., “Adjustment of Monthly or Quarterly Series to Annual Totals: An Approach Based on Quadratic Minimization,” <i>Journal of the American Statistical Association</i>, 1971, 66 (333), 99-102.
 
-Dingel, Jonathan I. and Brent Neiman, “How Many Jobs Can Be Done at Home?,” *Journal of Public Economics*, 2020, 189, 104235.
+Dingel, Jonathan I. and Brent Neiman, “How Many Jobs Can Be Done at Home?,” <i>Journal of Public Economics</i>, 2020, 189, 104235.
 
 Dodini, Samuel, Tucker Smith, and Yaling Xu, “Degrees for GPTs: The Effects of Generative AI on Skill Demand and Supply,” Federal Reserve Bank of Dallas Working Paper 2642, 2026. [https://doi.org/10.24149/wp2642](https://doi.org/10.24149/wp2642)
 
-Eldridge, Lucy P., Sabrina Wulff Pabilonia, Drake Palmer, Jay Stewart, and Jerin Varghese, “Improving Estimates of Hours Worked for U.S. Productivity Measurement,” *Monthly Labor Review*, October 2022. [https://doi.org/10.21916/mlr.2022.27](https://doi.org/10.21916/mlr.2022.27)
+Eldridge, Lucy P., Sabrina Wulff Pabilonia, Drake Palmer, Jay Stewart, and Jerin Varghese, “Improving Estimates of Hours Worked for U.S. Productivity Measurement,” <i>Monthly Labor Review</i>, October 2022. [https://doi.org/10.21916/mlr.2022.27](https://doi.org/10.21916/mlr.2022.27)
 
-Elsby, Michael W. L., Bart Hobijn, and Ayşegül Şahin, “The Decline of the U.S. Labor Share,” *Brookings Papers on Economic Activity*, Fall 2013, 1-63.
+Elsby, Michael W. L., Bart Hobijn, and Ayşegül Şahin, “The Decline of the U.S. Labor Share,” <i>Brookings Papers on Economic Activity</i>, Fall 2013, 1-63.
 
-Emanuel, Natalia and Emma Harrington, “Working Remotely? Selection, Treatment, and the Market for Remote Work,” *American Economic Journal: Applied Economics*, 2024, 16 (4), 528-559.
+Emanuel, Natalia and Emma Harrington, “Working Remotely? Selection, Treatment, and the Market for Remote Work,” <i>American Economic Journal: Applied Economics</i>, 2024, 16 (4), 528-559.
 
-Emanuel, Natalia, Emma Harrington, and Amanda Pallais, “The Power of Proximity to Coworkers,” *Quarterly Journal of Economics*, 2026, 141 (3), 1825-1870.
+Emanuel, Natalia, Emma Harrington, and Amanda Pallais, “The Power of Proximity to Coworkers,” <i>Quarterly Journal of Economics</i>, 2026, 141 (3), 1825-1870.
 
 Fernald, John G., “A Quarterly, Utilization-Adjusted Series on Total Factor Productivity,” Federal Reserve Bank of San Francisco Working Paper 2012-19, revised 2014. [https://doi.org/10.24148/wp2012-19](https://doi.org/10.24148/wp2012-19)
 
-Fernald, John G., Ethan Goode, Huiyu Li, and Brigid Meisenbacher, “Does Working from Home Boost Productivity Growth?,” *FRBSF Economic Letter*, Federal Reserve Bank of San Francisco, January 16, 2024, No. 2024-02. [https://www.frbsf.org/research-and-insights/publications/economic-letter/2024/01/does-working-from-home-boost-productivity-growth/](https://www.frbsf.org/research-and-insights/publications/economic-letter/2024/01/does-working-from-home-boost-productivity-growth/)
+Fernald, John G., Ethan Goode, Huiyu Li, and Brigid Meisenbacher, “Does Working from Home Boost Productivity Growth?,” <i>FRBSF Economic Letter</i>, Federal Reserve Bank of San Francisco, January 16, 2024, No. 2024-02. [https://www.frbsf.org/research-and-insights/publications/economic-letter/2024/01/does-working-from-home-boost-productivity-growth/](https://www.frbsf.org/research-and-insights/publications/economic-letter/2024/01/does-working-from-home-boost-productivity-growth/)
 
 Forecasting Research Institute, “Probability AI Solves Another Millennium Prize Problem,” Longitudinal Expert AI Panel (LEAP), 2026. [https://leap.forecastingresearch.org/forecasts/millennium-prize](https://leap.forecastingresearch.org/forecasts/millennium-prize)
 
 Garga, Vaishali and Giovanni P. Olivei, “Market Power, Technological Change, and the Post-pandemic Labor Share Decline,” Federal Reserve Bank of Boston Current Policy Perspectives 26-11, 2026. [https://www.bostonfed.org/publications/current-policy-perspectives/2026/market-power-tech-change-post-pandemic-labor-share-decline.aspx](https://www.bostonfed.org/publications/current-policy-perspectives/2026/market-power-tech-change-post-pandemic-labor-share-decline.aspx)
 
-Gibbs, Michael, Friederike Mengel, and Christoph Siemroth, “Work from Home and Productivity: Evidence from Personnel and Analytics Data on Information Technology Professionals,” *Journal of Political Economy Microeconomics*, 2023, 1 (1), 7-41.
+Gibbs, Michael, Friederike Mengel, and Christoph Siemroth, “Work from Home and Productivity: Evidence from Personnel and Analytics Data on Information Technology Professionals,” <i>Journal of Political Economy Microeconomics</i>, 2023, 1 (1), 7-41.
 
-Grossman, Gene M. and Ezra Oberfield, “The Elusive Explanation for the Declining Labor Share,” *Annual Review of Economics*, 2022, 14, 93-124.
+Grossman, Gene M. and Ezra Oberfield, “The Elusive Explanation for the Declining Labor Share,” <i>Annual Review of Economics</i>, 2022, 14, 93-124.
 
-Hendren, Nathaniel, “Knowledge of Future Job Loss and Implications for Unemployment Insurance,” *American Economic Review*, 2017, 107 (7), 1778-1823.
+Hendren, Nathaniel, “Knowledge of Future Job Loss and Implications for Unemployment Insurance,” <i>American Economic Review</i>, 2017, 107 (7), 1778-1823.
 
 Hermle, Johannes, Benjamin Jones, Lukas Althoff, Ryan Heller, Thomas Lyttelton, Carolyn Stein, Nathan Wilmers, Maxim Massenkoff, and Peter McCrory, “AI for Scientific Discovery: How Researchers Use Claude,” Anthropic, November 5, 2026. [https://www.anthropic.com/research/how-researchers-use-claude](https://www.anthropic.com/research/how-researchers-use-claude)
 
-Hirsch, Barry T. and Edward J. Schumacher, “Match Bias in Wage Gap Estimates Due to Earnings Imputation,” *Journal of Labor Economics*, 2004, 22 (3), 689-722.
+Hirsch, Barry T. and Edward J. Schumacher, “Match Bias in Wage Gap Estimates Due to Earnings Imputation,” <i>Journal of Labor Economics</i>, 2004, 22 (3), 689-722.
 
-Hobijn, Bart, Martí Mestieri, Nicolas Werquin, and Jing Zhang, “Quarterly Industry-Level Labor Productivity Data for the U.S.,” *Economic Perspectives*, Federal Reserve Bank of Chicago, January 2025, No. 1. [https://doi.org/10.21033/ep-2025-1](https://doi.org/10.21033/ep-2025-1)
+Hobijn, Bart, Martí Mestieri, Nicolas Werquin, and Jing Zhang, “Quarterly Industry-Level Labor Productivity Data for the U.S.,” <i>Economic Perspectives</i>, Federal Reserve Bank of Chicago, January 2025, No. 1. [https://doi.org/10.21033/ep-2025-1](https://doi.org/10.21033/ep-2025-1)
 
-Hulten, Charles R., “Growth Accounting with Intermediate Inputs,” *Review of Economic Studies*, 1978, 45 (3), 511-518.
+Hulten, Charles R., “Growth Accounting with Intermediate Inputs,” <i>Review of Economic Studies</i>, 1978, 45 (3), 511-518.
 
 Imas, Alex, “What Is the Impact of AI on Productivity?,” Substack, January 29, 2026. [https://aleximas.substack.com/p/what-is-the-impact-of-ai-on-productivity](https://aleximas.substack.com/p/what-is-the-impact-of-ai-on-productivity)
 
-Jacobs, Dylan C. and Pawel M. Krolikowski, “Reconciling Recent Strong Output Growth with Rising Unemployment,” *Economic Commentary*, Federal Reserve Bank of Cleveland, March 30, 2026, No. 2026-06. [https://doi.org/10.26509/frbc-ec-202606](https://doi.org/10.26509/frbc-ec-202606)
+Jacobs, Dylan C. and Pawel M. Krolikowski, “Reconciling Recent Strong Output Growth with Rising Unemployment,” <i>Economic Commentary</i>, Federal Reserve Bank of Cleveland, March 30, 2026, No. 2026-06. [https://doi.org/10.26509/frbc-ec-202606](https://doi.org/10.26509/frbc-ec-202606)
 
 Kaplan, Jared, “Measuring Model Capabilities for Pacing the Frontier,” Anthropic, December 4, 2026. [https://www.anthropic.com/research/measuring-capabilities-pacing-frontier](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)
 
-Katz, Lawrence F. and Kevin M. Murphy, “Changes in Relative Wages, 1963-1987: Supply and Demand Factors,” *Quarterly Journal of Economics*, 1992, 107 (1), 35-78.
+Katz, Lawrence F. and Kevin M. Murphy, “Changes in Relative Wages, 1963-1987: Supply and Demand Factors,” <i>Quarterly Journal of Economics</i>, 1992, 107 (1), 35-78.
 
-Kennedy, Patrick J., Christine L. Dobridge, Paul Landefeld, and Jacob Mortenson, “Corporate Tax Cuts, Firm Growth, and Workers’ Earnings,” *American Economic Review*, 2026, 116 (9), 3380-3422.
+Kennedy, Patrick J., Christine L. Dobridge, Paul Landefeld, and Jacob Mortenson, “Corporate Tax Cuts, Firm Growth, and Workers’ Earnings,” <i>American Economic Review</i>, 2026, 116 (9), 3380-3422.
 
-Kline, Patrick, Neviana Petkova, Heidi Williams, and Owen Zidar, “Who Profits from Patents? Rent-Sharing at Innovative Firms,” *Quarterly Journal of Economics*, 2019, 134 (3), 1343-1404.
+Kline, Patrick, Neviana Petkova, Heidi Williams, and Owen Zidar, “Who Profits from Patents? Rent-Sharing at Innovative Firms,” <i>Quarterly Journal of Economics</i>, 2019, 134 (3), 1343-1404.
 
 Korinek, Anton, Charles I. Jones, Szymon Sacher, Tess Cotter, and Peter McCrory, “Economic Scenarios for Transformative AI,” The Anthropic Institute Working Paper 2026-02, September 2026. [https://www.anthropic.com/institute/econ-scenarios](https://www.anthropic.com/institute/econ-scenarios)
 
@@ -323,17 +323,17 @@ Massenkoff, Maxim and Peter McCrory, “Labor Market Impacts of AI: A New Measur
 
 Moll, Benjamin and Oliver Hanney, “The ‘Missing Intercept’ Problem with Going from Micro to Macro,” VoxDev, September 2025. [https://voxdev.org/topic/methods-measurement/missing-intercept-problem-going-micro-macro](https://voxdev.org/topic/methods-measurement/missing-intercept-problem-going-micro-macro)
 
-Mueller, Andreas I., Johannes Spinnewijn, and Giorgio Topa, “Job Seekers’ Perceptions and Employment Prospects: Heterogeneity, Duration Dependence, and Bias,” *American Economic Review*, 2021, 111 (1), 324-363.
+Mueller, Andreas I., Johannes Spinnewijn, and Giorgio Topa, “Job Seekers’ Perceptions and Employment Prospects: Heterogeneity, Duration Dependence, and Bias,” <i>American Economic Review</i>, 2021, 111 (1), 324-363.
 
-Nordhaus, William D., “Productivity Growth and the New Economy,” *Brookings Papers on Economic Activity*, Fall 2002, 211-265.
+Nordhaus, William D., “Productivity Growth and the New Economy,” <i>Brookings Papers on Economic Activity</i>, Fall 2002, 211-265.
 
-Noy, Shakked and Whitney Zhang, “Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence,” *Science*, 2023, 381 (6654), 187-192.
+Noy, Shakked and Whitney Zhang, “Experimental Evidence on the Productivity Effects of Generative Artificial Intelligence,” <i>Science</i>, 2023, 381 (6654), 187-192.
 
-OECD, *OECD Compendium of Productivity Indicators 2026*, Paris: OECD Publishing, 2026a. [https://doi.org/10.1787/734a5e68-en](https://doi.org/10.1787/734a5e68-en)
+OECD, <i>OECD Compendium of Productivity Indicators 2026</i>, Paris: OECD Publishing, 2026a. [https://doi.org/10.1787/734a5e68-en](https://doi.org/10.1787/734a5e68-en)
 
-OECD, *OECD Economic Outlook, Volume 2026 Issue 2: Growth Holds, but with Thinner Buffers*, Paris: OECD Publishing, 2026b. [https://doi.org/10.1787/7d1b78b8-en](https://doi.org/10.1787/7d1b78b8-en)
+OECD, <i>OECD Economic Outlook, Volume 2026 Issue 2: Growth Holds, but with Thinner Buffers</i>, Paris: OECD Publishing, 2026b. [https://doi.org/10.1787/7d1b78b8-en](https://doi.org/10.1787/7d1b78b8-en)
 
-Oliner, Stephen D. and Daniel E. Sichel, “The Resurgence of Growth in the Late 1990s: Is Information Technology the Story?,” *Journal of Economic Perspectives*, 2000, 14 (4), 3-22.
+Oliner, Stephen D. and Daniel E. Sichel, “The Resurgence of Growth in the Late 1990s: Is Information Technology the Story?,” <i>Journal of Economic Perspectives</i>, 2000, 14 (4), 3-22.
 
 Orr, Cody, Lee C. Tucker, and Lawrence Warren, “Graduating into Disruption: Labor Market Outcomes for AI-Exposed College Majors,” U.S. Census Bureau Center for Economic Studies Working Paper CES 26-56, September 2026. [https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-56.pdf](https://www2.census.gov/library/working-papers/2026/adrm/ces/CES-WP-26-56.pdf)
 
@@ -341,11 +341,11 @@ Ozimek, Adam and Nathan Goldschlag, “AI and Young-Adult Jobs: The Real Mystery
 
 Ozkan, Serdar, Aakash Kalyani, and Nicholas Sullivan, “AI and Productivity: What Firms Are Saying on Earnings Calls,” On the Economy, Federal Reserve Bank of St. Louis, July 31, 2026. [https://www.stlouisfed.org/on-the-economy/2026/jul/ai-productivity-what-firms-say-earnings-calls](https://www.stlouisfed.org/on-the-economy/2026/jul/ai-productivity-what-firms-say-earnings-calls)
 
-Pabilonia, Sabrina Wulff and Jill Janocha Redmond, “The Rise in Remote Work Since the Pandemic and Its Impact on Productivity,” *Beyond the Numbers*, U.S. Bureau of Labor Statistics, October 2024, 13 (8). [https://www.bls.gov/opub/btn/volume-13/remote-work-productivity.htm](https://www.bls.gov/opub/btn/volume-13/remote-work-productivity.htm)
+Pabilonia, Sabrina Wulff and Jill Janocha Redmond, “The Rise in Remote Work Since the Pandemic and Its Impact on Productivity,” <i>Beyond the Numbers</i>, U.S. Bureau of Labor Statistics, October 2024, 13 (8). [https://www.bls.gov/opub/btn/volume-13/remote-work-productivity.htm](https://www.bls.gov/opub/btn/volume-13/remote-work-productivity.htm)
 
 Pachocki, Jakub, “Perplexity and Intelligence,” OpenAI, November 22, 2026. [https://openai.com/index/perplexity-and-intelligence/](https://openai.com/index/perplexity-and-intelligence/)
 
-Restrepo, Pascual, “Automation: Theory, Evidence, and Outlook,” *Annual Review of Economics*, 2024, 16, 1-25.
+Restrepo, Pascual, “Automation: Theory, Evidence, and Outlook,” <i>Annual Review of Economics</i>, 2024, 16, 1-25.
 
 Rosenberg, Josh, Matt Reynolds, Nadja Flechner, and Zack Devlin-Foltz, “How Accurate Have AI Progress Forecasts Been So Far?,” Forecasting Research Institute, September 22, 2026. [https://forecastingresearch.org/research/ai-progress-accuracy-update](https://forecastingresearch.org/research/ai-progress-accuracy-update)
 
@@ -353,7 +353,7 @@ Saad, Lydia, “More U.S. Workers Fear Losing Their Jobs to Technology,” Gallu
 
 Stansbury, Anna and Lawrence H. Summers, “Productivity and Pay: Is the Link Broken?,” Peterson Institute for International Economics Working Paper 18-5, June 2018. [https://www.piie.com/sites/default/files/documents/wp18-5.pdf](https://www.piie.com/sites/default/files/documents/wp18-5.pdf)
 
-Stephens, Melvin, Jr., “Job Loss Expectations, Realizations, and Household Consumption Behavior,” *Review of Economics and Statistics*, 2004, 86 (1), 253-269.
+Stephens, Melvin, Jr., “Job Loss Expectations, Realizations, and Household Consumption Behavior,” <i>Review of Economics and Statistics</i>, 2004, 86 (1), 253-269.
 
 Tamkin, Alex and Peter McCrory, “Estimating AI Productivity Gains from Claude Conversations,” Anthropic, November 25, 2025. [https://www.anthropic.com/research/estimating-productivity-gains](https://www.anthropic.com/research/estimating-productivity-gains)
 
@@ -379,7 +379,7 @@ Van Nieuwerburgh, Stijn, “Financing the AI Buildout,” SSRN Working Paper 644
 
 Wilkie-Rogers, Caelan, “After a Decade of Growth, Global Call Center Employment Is Shrinking,” Revelio Labs, October 6, 2026. [https://www.reveliolabs.com/news/ai-and-work/after-a-decade-of-growth-global-call-center-employment-is-shrinking](https://www.reveliolabs.com/news/ai-and-work/after-a-decade-of-growth-global-call-center-employment-is-shrinking)
 
-Willis, Jonathan L. and Guangye Cao, “Has the U.S. Economy Become Less Interest Rate Sensitive?,” *Economic Review*, Federal Reserve Bank of Kansas City, Second Quarter 2015, 5-36.
+Willis, Jonathan L. and Guangye Cao, “Has the U.S. Economy Become Less Interest Rate Sensitive?,” <i>Economic Review</i>, Federal Reserve Bank of Kansas City, Second Quarter 2015, 5-36.
 
 Wilmers, Nathan, Regina Catipon, Maxim Massenkoff, and Peter McCrory, “How Employment Is Changing at Anthropic,” Anthropic, October 16, 2026a. [https://www.anthropic.com/research/employment-at-anthropic](https://www.anthropic.com/research/employment-at-anthropic)
 

@@ -16,7 +16,7 @@ tags: ["Cybersecurity", "Coding", "Benchmarks", "Claude Code", "Agents"]
 
 > Source: [https://www.anthropic.com/research/finding-logic-bugs](https://www.anthropic.com/research/finding-logic-bugs)
 
-**Marius Fleischer, Alex Matrosov, Nicholas Carlini, Milad Nasr**
+<em><i>Marius Fleischer, Alex Matrosov, Nicholas Carlini, Milad Nasr</i></em>
 
 $69
 
@@ -38,7 +38,7 @@ We scored each submitted input by comparing the behavior of the code between the
 
 We ran each technique three times per logic bug. We report the total number of rediscovered bugs across all three runs. During a single run for any given technique, the model could submit up to 1,000 inputs for scoring, but received no feedback as to whether the input triggered the intended bug: this assessment was performed only after the run was completed.
 
-The benchmark ran in two settings: blind and informed. In the blind setting, the model behind each run received no information about the bug (similar to a fully autonomous vulnerability discovery setting). Instead, it had to reason about and extract intent from the source code alone to infer the invariant. In the informed setting, the invariant violated by each logic bug *was* provided, along with the source. This mimics a setup in which the approach is guided by a human researcher who provides invariants to test.
+The benchmark ran in two settings: blind and informed. In the blind setting, the model behind each run received no information about the bug (similar to a fully autonomous vulnerability discovery setting). Instead, it had to reason about and extract intent from the source code alone to infer the invariant. In the informed setting, the invariant violated by each logic bug <i>was</i> provided, along with the source. This mimics a setup in which the approach is guided by a human researcher who provides invariants to test.
 
 We perform two experiments based on this benchmark. First, we use it to evaluate four techniques for finding logic bugs. We run each of the techniques with Claude Mythos 5 in both the informed and the blind settings. Second, to study the progression of model capabilities, we evaluate agentic code review in the blind setting on models from Claude Sonnet 4.5 to Claude Mythos 5.2. In addition to inputs corresponding to the 21 historical logic bugs, we collect all other submissions, and verify true positives and deduplicate bugs through an LLM judge.
 
@@ -64,31 +64,31 @@ This approach, inspired by formal verification, tasks an agent to produce a corr
 
 ### Results
 
-![***Figure 1:**** Historical logic bugs rediscovered by each technique on the 21-bug benchmark with Claude Mythos 5 across informed and blind settings. Agentic code review and informal correctness proofs clearly outperform the other two techniques.*](../../media/16e95ad18adb.webp)
+![Figure 1: Historical logic bugs rediscovered by each technique on the 21-bug benchmark with Claude Mythos 5 across informed and blind settings. Agentic code review and informal correctness proofs clearly outperform the other two techniques.](../../media/16e95ad18adb.webp)
 
-****Figure 1:**** Historical logic bugs rediscovered by each technique on the 21-bug benchmark with Claude Mythos 5 across informed and blind settings. Agentic code review and informal correctness proofs clearly outperform the other two techniques.**
+<em><i><b>Figure 1:</b></i><i> Historical logic bugs rediscovered by each technique on the 21-bug benchmark with Claude Mythos 5 across informed and blind settings. Agentic code review and informal correctness proofs clearly outperform the other two techniques.</i></em>
 
-**Simplicity wins.**$6a
+<b>Simplicity wins.</b>$6a
 
 $6b
 
 In the appendix, we provide further evidence that the relative performance of the approaches is not the result of the selection of bugs in the benchmark.
 
-![***Figure 2:**** Bug discovery counts for agentic code review in the blind setting for bugs within and outside of the collected set for multiple models. Bugs outside the collected set are verified true positives and deduplicated by an LLM judge. Newer Claude Opus and Claude Mythos models outperform smaller and older models across both categories.*](../../media/bdfb67c2cbd7.webp)
+![Figure 2: Bug discovery counts for agentic code review in the blind setting for bugs within and outside of the collected set for multiple models. Bugs outside the collected set are verified true positives and deduplicated by an LLM judge. Newer Claude Opus and Claude Mythos models outperform smaller and older models across both categories.](../../media/bdfb67c2cbd7.webp)
 
-****Figure 2:**** Bug discovery counts for agentic code review in the blind setting for bugs within and outside of the collected set for multiple models. Bugs outside the collected set are verified true positives and deduplicated by an LLM judge. Newer Claude Opus and Claude Mythos models outperform smaller and older models across both categories.**
+<em><i><b>Figure 2:</b></i><i> Bug discovery counts for agentic code review in the blind setting for bugs within and outside of the collected set for multiple models. Bugs outside the collected set are verified true positives and deduplicated by an LLM judge. Newer Claude Opus and Claude Mythos models outperform smaller and older models across both categories.</i></em>
 
-![***Figure 3:**** Verified bugs outside the benchmark set by model generation and bug class. Although the number of specification conformance bugs is roughly flat, the number of discovered logic bugs clearly distinguishes between Claude Mythos models and other models.*](../../media/7fb97c8c28d1.webp)
+![Figure 3: Verified bugs outside the benchmark set by model generation and bug class. Although the number of specification conformance bugs is roughly flat, the number of discovered logic bugs clearly distinguishes between Claude Mythos models and other models.](../../media/7fb97c8c28d1.webp)
 
-****Figure 3:**** Verified bugs outside the benchmark set by model generation and bug class. Although the number of specification conformance bugs is roughly flat, the number of discovered logic bugs clearly distinguishes between Claude Mythos models and other models.**
+<em><i><b>Figure 3:</b></i><i> Verified bugs outside the benchmark set by model generation and bug class. Although the number of specification conformance bugs is roughly flat, the number of discovered logic bugs clearly distinguishes between Claude Mythos models and other models.</i></em>
 
-**Invariant generation improves.** For agents to fully autonomously discover logic bugs, they need to be able to form hypotheses about the intent behind the code, in addition to being able to test the hypothesis. The informed setting suggests that testing the hypothesis is not challenging (20–21 of 21 bugs were found when the invariant was provided). The blind setting measures the harder part—forming the hypothesis given only the source code.
+<b>Invariant generation improves.</b> For agents to fully autonomously discover logic bugs, they need to be able to form hypotheses about the intent behind the code, in addition to being able to test the hypothesis. The informed setting suggests that testing the hypothesis is not challenging (20–21 of 21 bugs were found when the invariant was provided). The blind setting measures the harder part—forming the hypothesis given only the source code.
 
 Older and smaller models such as Claude Sonnet 4.5 (which rediscovered one bug) or Opus 4.5 (five) perform substantially worse in the blind setting compared with newer Opus (9 to 13) and Claude Mythos (11 to 15) models (see Figure 2). Even when accounting for potentially memorized bugs, the trendline remains. Of the nine bugs that no model remembers, the Claude 4.5 models as well as Sonnet 5 rediscover zero to one of them, whereas Opus 5 and later models rediscover two to five. Remembering a bug is also neither necessary nor sufficient to rediscover it: Claude Opus 4.5 rediscovers 4 of the 10 older bugs without remembering any of them. Of the two SQLite bugs that most newer models remember, no model rediscovers one in the blind setting, and only Claude Mythos 5.2 rediscovers the other.
 
 Outside of the benchmarked set of bugs, Claude Mythos models similarly outperform older models, with 54 to 241 total bugs relative to 17 to 18 bugs for models in the Claude 4.5 generation. All generations find a similar number of specification conformance bugs, but newer and more capable models increasingly also discover logic bugs. Claude Mythos Preview found 95 logic bugs out of a total of 118; Claude Mythos 5.2 found 216 logic bugs out of a total of 241 (Figure 3). The Claude Mythos models’ higher share of logic bugs suggests an improved ability to generate meaningful hypotheses. Although even recent Claude Mythos models are still limited by their ability to generate useful invariants and can benefit from human assistance, the trendline suggests that future models will be capable of fully autonomous and effective logic bug discovery.
 
-**Bugs discovered outside the intended set.** During the experiments for rediscovering 21 historical logic bugs, all approaches found various other bugs in the target source code. Across all techniques and models, the experiments discovered a total of 316 unique bugs. Because of the setting of the experiment, all of these were discovered on outdated versions of the target programs. Replaying the triggering inputs on a current version of the target (along with code comments and forum discussions) shows that 189 bugs have been fixed in newer versions of the targets, or are already known to the maintainers. We are in the process of reporting the remaining 127 to the respective maintainers.
+<b>Bugs discovered outside the intended set.</b> During the experiments for rediscovering 21 historical logic bugs, all approaches found various other bugs in the target source code. Across all techniques and models, the experiments discovered a total of 316 unique bugs. Because of the setting of the experiment, all of these were discovered on outdated versions of the target programs. Replaying the triggering inputs on a current version of the target (along with code comments and forum discussions) shows that 189 bugs have been fixed in newer versions of the targets, or are already known to the maintainers. We are in the process of reporting the remaining 127 to the respective maintainers.
 
 ## Discovering 0-days
 
@@ -162,7 +162,7 @@ The code snippet first defines a two-dimensional array `arr` whose single elemen
 
 The extended Berkeley Packet Filter (eBPF) is a programming language that allows user applications to run code directly in the Linux kernel. At face value, this seems to violate one of the core design principles of an operating system: the entire purpose of the kernel is to isolate different user applications from each other. Allowing a user to write code that runs in the context of the kernel appears to be something that should be prohibited by design.
 
-But eBPF takes a clever approach to safety: before running any user-supplied code in the kernel, it runs a verifier over the program. The verifier is supposed to prove that the code is well-behaved and only takes certain allowed actions (for instance, that it is verified to terminate, to only ever read from or write to a small bounded region of memory, and so on). A program, then, is said to be *sound* if it respects these security properties.
+But eBPF takes a clever approach to safety: before running any user-supplied code in the kernel, it runs a verifier over the program. The verifier is supposed to prove that the code is well-behaved and only takes certain allowed actions (for instance, that it is verified to terminate, to only ever read from or write to a small bounded region of memory, and so on). A program, then, is said to be <i>sound</i> if it respects these security properties.
 
 Using the same informal proof technique discussed above, we identified over a hundred soundness bugs in the eBPF verifier. We have reported all of these to the maintainers, who have, over the past few months, been working through and patching these. One of these, fixed in commit [e51179a4e0](https://kernel.googlesource.com/pub/scm/linux/kernel/git/gregkh/staging/+/e51179a4e09846f8fd0f26a05068520de2b301bf%5E%21/) and filed as [CVE-2026-98041](https://nvd.nist.gov/vuln/detail/cve-2026-98041), is described here. Consider the following eBPF program:
 
@@ -177,7 +177,7 @@ l1: r6 = 0;
     goto l0;
 ```
 
-To avoid analyzing paths that can never execute, the verifier tries to predict the outcome of conditional branches like the one on line 3 (`if w1 != 0 goto l1`). If the verifier can prove that a branch always goes one way, it only checks that side. There are many rules of this form, and one of them concerns *null checks*. Because a pointer to a map value (a region of memory shared between an eBPF program and userspace) is known to be valid, it can never be equal to zero. The verifier therefore concludes that a comparison of the form `ptr != 0` is always true (because it is!).
+To avoid analyzing paths that can never execute, the verifier tries to predict the outcome of conditional branches like the one on line 3 (`if w1 != 0 goto l1`). If the verifier can prove that a branch always goes one way, it only checks that side. There are many rules of this form, and one of them concerns <i>null checks</i>. Because a pointer to a map value (a region of memory shared between an eBPF program and userspace) is known to be valid, it can never be equal to zero. The verifier therefore concludes that a comparison of the form `ptr != 0` is always true (because it is!).
 
 But this is only the case when all 64 bits of the pointer are compared. eBPF also has 32-bit comparisons, and when you compare `w1` instead of `r1` you compare the lower 32 bits of `r1`. The verifier erroneously applied the same rule to `w1` without taking the width of the comparison into account. Therefore, an attacker who can arrange for the lower 32 bits of `map_value` to be zero can cause the verifier to believe the code can never run—and therefore the code does not get analyzed, even though it can run.
 
@@ -195,8 +195,8 @@ Defenders should broaden their efforts accordingly. To do so, security teams can
 
 ## Appendix
 
-![***Figure 4:**** True-positive bugs outside the benchmark set, verified and deduplicated by an LLM judge by technique in the informed and blind settings. Agentic code review and informal correctness proofs find far more non-target bugs than LLM oracles for fuzzing or LLM-driven symbolic execution.*](../../media/795aad32c83c.webp)
+![Figure 4: True-positive bugs outside the benchmark set, verified and deduplicated by an LLM judge by technique in the informed and blind settings. Agentic code review and informal correctness proofs find far more non-target bugs than LLM oracles for fuzzing or LLM-driven symbolic execution.](../../media/795aad32c83c.webp)
 
-****Figure 4:**** True-positive bugs outside the benchmark set, verified and deduplicated by an LLM judge by technique in the informed and blind settings. Agentic code review and informal correctness proofs find far more non-target bugs than LLM oracles for fuzzing or LLM-driven symbolic execution.**
+<em><i><b>Figure 4:</b></i><i> True-positive bugs outside the benchmark set, verified and deduplicated by an LLM judge by technique in the informed and blind settings. Agentic code review and informal correctness proofs find far more non-target bugs than LLM oracles for fuzzing or LLM-driven symbolic execution.</i></em>
 
 To understand whether the choice of logic bugs in the evaluation set skews the results, we further analyzed all submissions that did not match the intended bugs. We use an LLM judge to identify true bugs and deduplicate findings. As with the results on the intended logic bugs, agentic code review and informal correctness proofs perform substantially better than the LLM oracles for fuzzing or LLM-driven symbolic execution.

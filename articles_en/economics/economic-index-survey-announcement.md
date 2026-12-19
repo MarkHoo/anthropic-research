@@ -30,16 +30,16 @@ The survey launches today. Each month, we will invite a small, randomly selected
 
 ### Frequently asked questions
 
-**How do I access the study?**
+<b>How do I access the study?</b>
 
 From today, a small random sample of Claude users with accounts at least two weeks old will see an invitation in [claude.ai](http://claude.ai), the Cowork desktop app, or an email if you use Claude only on mobile. We invite a new set of Claude users each month, so if you’re not selected this time, keep an eye out.
 
-**What will the study ask me?**
+<b>What will the study ask me?</b>
 
 We will use Anthropic Interviewer to ask you about your work, what changes you’ve noticed in your role or organization, how you expect that to shift over the next year, and how you hope an economy shaped by AI will look in ten years.
 
-**How will you use the data?**
+<b>How will you use the data?</b>
 
 We will analyze the insights from this study as part of our economic research, publish our findings, and use this to improve our models and services in ways that reflect what we’ve learned. The data we collect through this study will be processed according to our [Supplemental Privacy Policy](https://privacy.claude.com/en/articles/14139821-supplemental-anthropic-interviewer-privacy-policy). We may also include de-identified responses in published findings, from users who opt in. [Learn more.](https://privacy.claude.com/en/articles/12996960-how-does-anthropic-interviewer-collect-and-use-my-data)
 
-*If you have further questions, reach out via the message icon in the lower right corner of our **[Help Center](https://support.claude.com/en/articles/9015913-how-to-get-support)**.*
+<i>If you have further questions, reach out via the message icon in the lower right corner of our </i><i>[Help Center](https://support.claude.com/en/articles/9015913-how-to-get-support)</i><i>.</i>

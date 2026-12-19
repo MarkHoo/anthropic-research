@@ -14,7 +14,7 @@ tags: ["Tool use", "Reasoning", "Agents", "Benchmarks", "Context engineering"]
 
 > Source: [https://www.anthropic.com/research/claude-think-tool](https://www.anthropic.com/research/claude-think-tool)
 
-**Extended thinking update** (2025-12-15)
+<b>Extended thinking update</b> (2025-12-15)
 
 Extended thinking capabilities have improved since its initial release, such that we recommend using that feature instead of a dedicated think tool in most cases. Extended thinking provides similar benefits—giving Claude space to reason through complex problems—with better integration and performance. See our extended thinking documentation for implementation details.
 
@@ -32,7 +32,7 @@ With the "think" tool, we're giving Claude the ability to include an additional 
 
 While it sounds similar to extended thinking, it's a different concept. Extended thinking is all about what Claude does before it starts generating a response. With extended thinking, Claude deeply considers and iterates on its plan before taking action. The "think" tool is for Claude, once it starts generating a response, to add a step to stop and think about whether it has all the information it needs to move forward. This is particularly helpful when performing long chains of tool calls or in long multi-step conversations with the user.
 
-This makes the “think” tool more suitable for cases where Claude does not have all the information needed to formulate its response from the user query alone, and where it needs to process external information (e.g. information in tool call results). The reasoning Claude performs with the “think” tool is less comprehensive than what can be obtained with extended thinking, and is more focused on *new* information that the model discovers.
+This makes the “think” tool more suitable for cases where Claude does not have all the information needed to formulate its response from the user query alone, and where it needs to process external information (e.g. information in tool call results). The reasoning Claude performs with the “think” tool is less comprehensive than what can be obtained with extended thinking, and is more focused on <i>new</i> information that the model discovers.
 
 We recommend using extended thinking for simpler tool use scenarios like non-sequential tool calls or straightforward instruction following. Extended thinking is also useful for use cases, like coding, math, and physics, when you don’t need Claude to call tools. The “think” tool is better suited for when Claude needs to call complex tools, analyze tool outputs carefully in long chains of tool calls, navigate policy-heavy environments with detailed guidelines, or make sequential decisions where each step builds on previous ones and mistakes are costly.
 
@@ -65,7 +65,7 @@ We evaluated the "think" tool using τ-bench (tau-bench), a comprehensive benchm
 - Follow complex customer service agent policy guidelines consistently
 - Use a variety of tools to access and manipulate the environment database
 
-The primary evaluation metric used in τ-bench is pass^*k*, which measures the probability that all *k* independent task trials are successful for a given task, averaged across all tasks. Unlike the pass@*k* metric that is common for other LLM evaluations (which measures if at least one of *k* trials succeeds), pass^*k* evaluates consistency and reliability—critical qualities for customer service applications where consistent adherence to policies is essential.
+The primary evaluation metric used in τ-bench is pass^<i>k</i>, which measures the probability that all <i>k</i> independent task trials are successful for a given task, averaged across all tasks. Unlike the pass@<i>k</i> metric that is common for other LLM evaluations (which measures if at least one of <i>k</i> trials succeeds), pass^<i>k</i> evaluates consistency and reliability—critical qualities for customer service applications where consistent adherence to policies is essential.
 
 ### Performance Analysis
 
@@ -78,23 +78,23 @@ Our evaluation compared several different configurations:
 
 The results showed dramatic improvements when Claude 3.7 effectively used the "think" tool in both the “airline” and “retail” customer service domains of the benchmark:
 
-- **Airline domain**: The "think" tool with an optimized prompt achieved 0.570 on the pass^1 metric, compared to just 0.370 for the baseline—a 54% relative improvement;
-- **Retail domain**: The "think" tool alone achieves 0.812, compared to 0.783 for the baseline.
+- <b>Airline domain</b>: The "think" tool with an optimized prompt achieved 0.570 on the pass^1 metric, compared to just 0.370 for the baseline—a 54% relative improvement;
+- <b>Retail domain</b>: The "think" tool alone achieves 0.812, compared to 0.783 for the baseline.
 
-![Claude 3.7 Sonnet's performance on the "airline" domain of the Tau-Bench eval under four different configurations.](../../media/6b1a6a57b611.webp)
+![Claude 3.7 Sonnet's performance on the 'airline' domain of the Tau-Bench eval under four different configurations.](../../media/6b1a6a57b611.webp)
 
-*Claude 3.7 Sonnet's performance on the "airline" domain of the Tau-Bench eval under four different configurations.*
+<em>Claude 3.7 Sonnet's performance on the "airline" domain of the Tau-Bench eval under four different configurations.</em>
 
-**Claude 3.7 Sonnet's performance on the "Airline" domain of the Tau-Bench eval**
+<b>Claude 3.7 Sonnet's performance on the "Airline" domain of the Tau-Bench eval</b>
 
-| Configuration | *k*=1 | *k*=2 | *k*=3 | *k*=4 | *k*=5 |
+| Configuration | <i>k</i>=1 | <i>k</i>=2 | <i>k</i>=3 | <i>k</i>=4 | <i>k</i>=5 |
 |---|---|---|---|---|---|
 | "Think" + Prompt | 0.584 | 0.444 | 0.384 | 0.356 | 0.340 |
 | "Think" | 0.404 | 0.254 | 0.186 | 0.140 | 0.100 |
 | Extended thinking | 0.412 | 0.290 | 0.232 | 0.192 | 0.160 |
 | Baseline | 0.332 | 0.206 | 0.148 | 0.116 | 0.100 |
 
-*Evaluation results across four different configurations. Scores are proportions.*
+<em>Evaluation results across four different configurations. Scores are proportions.</em>
 
 The best performance in the airline domain was achieved by pairing the “think” tool with an optimized prompt that gives examples of the type of reasoning approaches to use when analyzing customer requests. Below is an example of the optimized prompt:
 
@@ -108,19 +108,19 @@ The combination of the "think" tool with optimized prompting delivered the stron
 
 In the retail domain, we also tested various configurations to understand the specific impact of each approach
 
-![Performance of Claude 3.7 Sonnet on the "retail" domain of the Tau-Bench eval under three different configurations.](../../media/eaa55327bb3a.webp)
+![Performance of Claude 3.7 Sonnet on the 'retail' domain of the Tau-Bench eval under three different configurations.](../../media/eaa55327bb3a.webp)
 
-*Performance of Claude 3.7 Sonnet on the "retail" domain of the Tau-Bench eval under three different configurations.*
+<em>Performance of Claude 3.7 Sonnet on the "retail" domain of the Tau-Bench eval under three different configurations.</em>
 
-**Claude 3.7 Sonnet's performance on the "Retail" domain of the Tau-Bench eval**
+<b>Claude 3.7 Sonnet's performance on the "Retail" domain of the Tau-Bench eval</b>
 
-| Configuration | *k*=1 | *k*=2 | *k*=3 | *k*=4 | *k*=5 |
+| Configuration | <i>k</i>=1 | <i>k</i>=2 | <i>k</i>=3 | <i>k</i>=4 | <i>k</i>=5 |
 |---|---|---|---|---|---|
 | "Think" + no prompt | 0.812 | 0.735 | 0.685 | 0.650 | 0.626 |
 | Extended thinking | 0.770 | 0.681 | 0.623 | 0.581 | 0.548 |
 | Baseline | 0.783 | 0.695 | 0.643 | 0.607 | 0.583 |
 
-*Evaluation results across three different configurations. Scores are proportions.*
+<em>Evaluation results across three different configurations. Scores are proportions.</em>
 
 The "think" tool achieved the highest pass^1 score of 0.812 even without additional prompting. The [retail policy](https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/retail/wiki.md) is noticeably easier to navigate compared to the airline domain, and Claude was able to improve just by having a space to think without further guidance.
 
@@ -128,8 +128,8 @@ The "think" tool achieved the highest pass^1 score of 0.812 even without additio
 
 Our detailed analysis revealed several patterns that can help you implement the "think" tool effectively:
 
-1. **Prompting matters significantly on difficult domains**. Simply making the "think" tool available might improve performance somewhat, but pairing it with optimized prompting yielded dramatically better results for difficult domains. However, easier domains may benefit from simply having access to “think.”
-1. **Improved consistency across trials**. The improvements from using “think” were maintained for pass^k up to k=5, indicating that the tool helped Claude handle edge cases and unusual scenarios more effectively.
+1. <b>Prompting matters significantly on difficult domains</b>. Simply making the "think" tool available might improve performance somewhat, but pairing it with optimized prompting yielded dramatically better results for difficult domains. However, easier domains may benefit from simply having access to “think.”
+1. <b>Improved consistency across trials</b>. The improvements from using “think” were maintained for pass^k up to k=5, indicating that the tool helped Claude handle edge cases and unusual scenarios more effectively.
 
 ## Performance on SWE-Bench
 
@@ -152,15 +152,15 @@ A similar “think” tool was added to our SWE-bench setup when evaluating Clau
 }
 ```
 
-Our experiments (*n*=30 samples with "think" tool, *n*=144 samples without) showed the isolated effects of including this tool improved performance by 1.6% on average (Welch's *t*-test: *t*(38.89) = 6.71, *p* &lt; .001, *d* = 1.47).
+Our experiments (<i>n</i>=30 samples with "think" tool, <i>n</i>=144 samples without) showed the isolated effects of including this tool improved performance by 1.6% on average (Welch's <i>t</i>-test: <i>t</i>(38.89) = 6.71, <i>p</i> &lt; .001, <i>d</i> = 1.47).
 
 ## When to use the "think" tool
 
 Based on these evaluation results, we've identified specific scenarios where Claude benefits most from the "think" tool:
 
-1. **Tool output analysis.** When Claude needs to carefully process the output of previous tool calls before acting and might need to backtrack in its approach;
-1. **Policy-heavy environments**. When Claude needs to follow detailed guidelines and verify compliance; and
-1. **Sequential decision making**. When each action builds on previous ones and mistakes are costly (often found in multi-step domains).
+1. <b>Tool output analysis.</b> When Claude needs to carefully process the output of previous tool calls before acting and might need to backtrack in its approach;
+1. <b>Policy-heavy environments</b>. When Claude needs to follow detailed guidelines and verify compliance; and
+1. <b>Sequential decision making</b>. When each action builds on previous ones and mistakes are costly (often found in multi-step domains).
 
 ## Implementation best practices
 
@@ -179,20 +179,20 @@ The most effective approach is to provide clear instructions on when and how to 
 
 We found that, when they were long and/or complex, including instructions about the "think" tool in the system prompt was more effective than placing them in the tool description itself. This approach provides broader context and helps the model better integrate the thinking process into its overall behavior.
 
-## When *not* to use the "think" tool
+## When <i>not</i> to use the "think" tool
 
 Whereas the “think” tool can offer substantial improvements, it is not applicable to all tool use use cases, and does come at the cost of increased prompt length and output tokens. Specifically, we have found the “think” tool does not offer any improvements in the following use cases:
 
-1. **Non-sequential tool calls**. If Claude only needs to make a single tool call or multiple parallel calls to complete a task, there is unlikely to be any improvements from adding in “think.”
-1. **Simple instruction following**. When there are not many constraints to which Claude needs to adhere, and its default behaviour is good enough, there are unlikely to be gains from additional “think”-ing.
+1. <b>Non-sequential tool calls</b>. If Claude only needs to make a single tool call or multiple parallel calls to complete a task, there is unlikely to be any improvements from adding in “think.”
+1. <b>Simple instruction following</b>. When there are not many constraints to which Claude needs to adhere, and its default behaviour is good enough, there are unlikely to be gains from additional “think”-ing.
 
 ## Getting started
 
 The "think" tool is a straightforward addition to your Claude implementation that can yield meaningful improvements in just a few steps:
 
-1. **Test with agentic tool use scenarios.** Start with challenging use cases—ones where Claude currently struggles with policy compliance or complex reasoning in long tool call chains.
-1. **Add the tool definition**. Implement a "think" tool customized to your domain. It requires minimal code but enables more structured reasoning. Also consider including instructions on when and how to use the tool, with examples relevant to your domain to the system prompt.
-1. **Monitor and refine**. Watch how Claude uses the tool in practice, and adjust your prompts to encourage more effective thinking patterns.
+1. <b>Test with agentic tool use scenarios.</b> Start with challenging use cases—ones where Claude currently struggles with policy compliance or complex reasoning in long tool call chains.
+1. <b>Add the tool definition</b>. Implement a "think" tool customized to your domain. It requires minimal code but enables more structured reasoning. Also consider including instructions on when and how to use the tool, with examples relevant to your domain to the system prompt.
+1. <b>Monitor and refine</b>. Watch how Claude uses the tool in practice, and adjust your prompts to encourage more effective thinking patterns.
 
 The best part is that adding this tool has minimal downside in terms of performance outcomes. It doesn't change external behavior unless Claude decides to use it, and doesn't interfere with your existing tools or workflows.
 
@@ -201,8 +201,6 @@ The best part is that adding this tool has minimal downside in terms of performa
 Our research has demonstrated that the "think" tool can significantly enhance Claude 3.7 Sonnet's performance<sup>1</sup> on complex tasks requiring policy adherence and reasoning in long chains of tool calls. “Think” is not a one-size-fits-all solution, but it offers substantial benefits for the correct use cases, all with minimal implementation complexity.
 
 We look forward to seeing how you'll use the "think" tool to build more capable, reliable, and transparent AI systems with Claude.
-
-**
 ---
 
 ## Notes

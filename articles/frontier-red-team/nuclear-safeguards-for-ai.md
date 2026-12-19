@@ -20,11 +20,11 @@ tags: ["CBRN risks", "Safeguards", "Partnerships", "National security", "Race to
 
 与核武器相关的信息尤其敏感，这使得对一家单独行动的私营公司而言，评估这些风险颇具挑战。这就是为什么去年 4 月我们[合作](https://www.axios.com/2024/11/14/anthropic-claude-nuclear-information-safety)与美国能源部（DOE）的国家核安全局（NNSA），评估我们模型的核扩散风险，并继续与他们一起开展这些评估。
 
-现在，我们超越风险评估，去构建监测风险所需的工具。**我们与 NNSA 及能源部国家实验室共同开发了一款分类器**——一种自动对内容分类的 AI 系统——**在初步测试中，它以 96% 的准确率区分令人担忧的与良性的核相关对话**（详情见下文）。
+现在，我们超越风险评估，去构建监测风险所需的工具。<b>我们与 NNSA 及能源部国家实验室共同开发了一款分类器</b>——一种自动对内容分类的 AI 系统——<b>在初步测试中，它以 96% 的准确率区分令人担忧的与良性的核相关对话</b>（详情见下文）。
 
 我们已经把这款分类器部署到 Claude 流量上，作为我们识别模型滥用更广泛系统的一部分。早期部署数据表明，该分类器在真实 Claude 对话中运作良好。
 
-**我们将把我们的方案分享给** [**前沿模型论坛**](https://www.frontiermodelforum.org/)**，即前沿 AI 公司的行业机构，希望这一合作能成为一个蓝图，任何 AI 开发者都能用它来与 NNSA 合作实施类似的保障措施。**<sup>1</sup>
+<b>我们将把我们的方案分享给</b> [<b>前沿模型论坛</b>](https://www.frontiermodelforum.org/)<b>，即前沿 AI 公司的行业机构，希望这一合作能成为一个蓝图，任何 AI 开发者都能用它来与 NNSA 合作实施类似的保障措施。</b><sup>1</sup>
 
 除了保护前沿 AI 模型免受核滥用这一具体重要性之外，这项首创性努力展示了公私合作的力量。这些合作结合了产业与政府的互补优势，正面应对风险，使 AI 模型对所有用户更可靠、更值得信任。
 
@@ -40,7 +40,7 @@ tags: ["CBRN risks", "Safeguards", "Partnerships", "National security", "Race to
 
 ![图 1：分类器共同开发流程。](../../media/7d09b0136c2e.webp)
 
-*图 1：分类器共同开发流程。*
+<em>图 1：分类器共同开发流程。</em>
 
 这项工作最具挑战性的方面并非技术性的——而是弥合国家安全机构与私营 AI 公司之间的鸿沟。双方都必须在信息共享约束下运作：NNSA 需要把某些信息保密，Anthropic 需要保护用户数据。那么，我们如何验证分类器真的有效？合成数据生成是我们的解决方案：我们用 NNSA 的示例提示生成数百个测试用例，在不损害任一方利益的前提下创建一个稳健的评估集。
 
@@ -52,7 +52,7 @@ tags: ["CBRN risks", "Safeguards", "Partnerships", "National security", "Race to
 
 ![图 2：把分类器对合成交流的评估与其已知状态做比较，显示对所有真阴性及近 95% 的真阳性做出了正确评估。总体准确率反映了正确预测标签的总比例。](../../media/7dc656f65575.webp)
 
-*图 2：把分类器对合成交流的评估与其已知状态做比较，显示对所有真阴性及近 95% 的真阳性做出了正确评估。总体准确率反映了正确预测标签的总比例。*
+<em>图 2：把分类器对合成交流的评估与其已知状态做比较，显示对所有真阴性及近 95% 的真阳性做出了正确评估。总体准确率反映了正确预测标签的总比例。</em>
 
 ## 与行业分享
 
@@ -72,7 +72,7 @@ tags: ["CBRN risks", "Safeguards", "Partnerships", "National security", "Race to
 
 我们感谢 NNSA 和能源部国家实验室的团队对这次合作的投入，它展示了产业与政府如何携手加强国家安全。
 
-*关于我们的安全举措的更多信息，见我们的* [*责任扩展政策*](https://www.anthropic.com/rsp-updates)*、* [*前沿红队*](https://www.anthropic.com/news/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team)*，以及* [*保障措施*](https://www.anthropic.com/news/building-safeguards-for-claude)*工作。*
+<i>关于我们的安全举措的更多信息，见我们的</i> [<i>责任扩展政策</i>](https://www.anthropic.com/rsp-updates)<i>、</i> [<i>前沿红队</i>](https://www.anthropic.com/news/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team)<i>，以及</i> [<i>保障措施</i>](https://www.anthropic.com/news/building-safeguards-for-claude)<i>工作。</i>
 ---
 
 ## 注释

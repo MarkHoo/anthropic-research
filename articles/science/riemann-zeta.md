@@ -16,7 +16,7 @@ tags: ["Discovery", "Reasoning", "Claude Code", "Agents", "Research programs"]
 
 > 原文：[https://www.anthropic.com/research/riemann-zeta](https://www.anthropic.com/research/riemann-zeta)
 
-最近，Anthropic 的一位员工给了 Claude 一项不讲道理的挑战，事关数学中最著名的未解难题之一：*认真试一试黎曼猜想*。
+最近，Anthropic 的一位员工给了 Claude 一项不讲道理的挑战，事关数学中最著名的未解难题之一：<i>认真试一试黎曼猜想</i>。
 
 Claude 确实认真试了，但如果你了解这题的难度（黎曼猜想可追溯到 1859 年，并悬有[百万美元奖金](https://www.claymath.org/millennium-problems/)），就会料到它没有成功。尽管如此，在尝试过程中，它意外地在一个相关问题上取得了进展。
 
@@ -32,7 +32,7 @@ Anthropic 的两位数学家研究并验证了 Claude 的[论文](https://assets
 
 至今无人能证明或否证黎曼猜想，但数学家在研究黎曼 zeta 函数及其零点的许多相关方向上取得了进展。其中之一，如上所述，就是量化位于该直线上的零点的最小比例：随着时间推移，他们把这个已知常数比例逐步提高到了 41.6%。
 
-另一个方向关乎零点到直线上*的分布*。特别是 1973 年，Montgomery 在该领域[引入](https://en.wikipedia.org/wiki/Montgomery&#x27;s_pair_correlation_conjecture)了一批新技术，不过这些技术以猜想成立为前提。更近一些，[Aryan](https://arxiv.org/abs/1902.05473)，以及随后的 Baluyot、Goldston、Suriajaya 和 Turnage-Butterbaugh，发表了一[系列](https://arxiv.org/abs/2306.04799)[工作](https://arxiv.org/abs/2501.14545)，使 Montgomery 的技术*无需*该假设也能运作，从而可以支撑提高直线上零点下界常数的工作。Claude 的结果大量借鉴了这条研究脉络，以及 Bombieri 在 2000 年的一篇[论文](https://eudml.org/doc/252338)。
+另一个方向关乎零点到直线上<i>的分布</i>。特别是 1973 年，Montgomery 在该领域[引入](https://en.wikipedia.org/wiki/Montgomery&#x27;s_pair_correlation_conjecture)了一批新技术，不过这些技术以猜想成立为前提。更近一些，[Aryan](https://arxiv.org/abs/1902.05473)，以及随后的 Baluyot、Goldston、Suriajaya 和 Turnage-Butterbaugh，发表了一[系列](https://arxiv.org/abs/2306.04799)[工作](https://arxiv.org/abs/2501.14545)，使 Montgomery 的技术<i>无需</i>该假设也能运作，从而可以支撑提高直线上零点下界常数的工作。Claude 的结果大量借鉴了这条研究脉络，以及 Bombieri 在 2000 年的一篇[论文](https://eudml.org/doc/252338)。
 
 ## Claude 的发现
 
@@ -68,8 +68,8 @@ Anthropic 自家的两位数学家 Levent Alpöge 与 Ralph Furman 审视了 Cla
 - [Claude 关于它如何得出结果的说明](https://assets.claude.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf)；
 - [Claude 全过程的详细记录](https://assets.claude.com/8a0d1add3c637b858a9a181e98c40e9548c3f44f.pdf)。
 
-*
-****更新日志：**** 本文于 2026 年 8 月 13 日更新，换用了 Claude 论文的更新版本。该论文由 Claude 修订，以给出更清晰的证明和补充历史背景。*
+<i>
+</i><i><b>更新日志：</b></i><i> 本文于 2026 年 8 月 13 日更新，换用了 Claude 论文的更新版本。该论文由 Claude 修订，以给出更清晰的证明和补充历史背景。</i>
 ---
 
 ## 注释

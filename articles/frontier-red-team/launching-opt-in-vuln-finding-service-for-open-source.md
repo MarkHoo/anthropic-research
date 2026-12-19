@@ -16,7 +16,7 @@ tags: ["Cybersecurity", "Open source", "Beneficial Deployments", "Coding", "Acce
 
 > 原文：[https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source](https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source)
 
-*我们正在推出**[OSS Scanner](https://red.anthropic.com/oss-scanner)**，一个面向开源生态、选择加入式的漏洞扫描器，其设计借鉴了我们在**[Project Glasswing](https://www.anthropic.com/glasswing)**期间使用 Claude 发现漏洞的经验。加入的项目将由我们最强的模型进行彻底、定期的安全扫描，完全免费。*
+<i>我们正在推出</i><i>[OSS Scanner](https://red.anthropic.com/oss-scanner)</i><i>，一个面向开源生态、选择加入式的漏洞扫描器，其设计借鉴了我们在</i><i>[Project Glasswing](https://www.anthropic.com/glasswing)</i><i>期间使用 Claude 发现漏洞的经验。加入的项目将由我们最强的模型进行彻底、定期的安全扫描，完全免费。</i>
 
 语言模型在[发现漏洞](https://www.anthropic.com/research/mythos-preview)方面的能力进步迅速，我们在这个博客上已[广泛报道](https://www.anthropic.com/research/zero-days)过。在 [CyberGym](https://arxiv.org/abs/2506.02548)（一个学术漏洞发现基准）上，LLM 已从去年年初发现不到 20% 的漏洞，提升到今年发现超过 85%。因此，开源维护者从[主要收到 LLM 的垃圾内容](https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/)，转变为收到[高质量的 bug 报告](https://lore.kernel.org/linux-media/CAHk-=wi4zC+Ze8e+p3tMv8TtG_80KzsZ1syL9anBtmEh5Z40vg@mail.gmail.com/)。
 
@@ -48,4 +48,4 @@ tags: ["Cybersecurity", "Open source", "Beneficial Deployments", "Coding", "Acce
 
 符合条件项目的核心维护者可以通过向[这个 GitHub 仓库](https://github.com/anthropics/oss-scanner)按照标准项目模板提交 PR 来注册，更多指导见[我们的扩展 FAQ](https://red.anthropic.com/oss-scanner)。项目是否符合条件基于与 OSS-Fuzz 类似的一组标准：简而言之，项目应对“基础设施和用户安全有关键影响”，我们将逐案决定。
 
-*无论 OSS Scanner 是否适合你，我们新的**[网络验证项目](https://www.anthropic.com/news/cyber-verification-program)**为符合条件的安全专业人士提供先进网络能力和更少阻拦的分类器。**[Claude for OSS](https://claude.com/contact-sales/claude-for-oss)**提供免费的 Claude Max 20x 订阅，帮助修复漏洞并改进 OSS 项目。*
+<i>无论 OSS Scanner 是否适合你，我们新的</i><i>[网络验证项目](https://www.anthropic.com/news/cyber-verification-program)</i><i>为符合条件的安全专业人士提供先进网络能力和更少阻拦的分类器。</i><i>[Claude for OSS](https://claude.com/contact-sales/claude-for-oss)</i><i>提供免费的 Claude Max 20x 订阅，帮助修复漏洞并改进 OSS 项目。</i>

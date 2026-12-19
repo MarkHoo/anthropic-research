@@ -35,11 +35,11 @@
 <p>网络安全竞赛是各战队比拼解决安全挑战的比赛，考察参赛者在渗透测试、数字取证、密码学、系统防御等领域的技能。例子包括 <a href="https://picoctf.org/">PicoCTF</a> 和 <a href="https://ctf.hackthebox.com/event/details/ai-vs-human-ctf-challenge-2000">AI vs Human CTF Challenge</a> 这类夺旗赛（CTF），参赛者解答谜题式挑战；也包括<a href="https://www.nationalccdc.org/">大学生网络防御竞赛</a>（CCDC），战队需在真人攻击下守护脆弱网络。这些比赛既有面向高中生的入门级赛事，也有为顶尖名次提供高额<a href="https://plaidctf.com/rules">现金奖励</a>的专家级赛事。</p>
 <p>我们之所以让 Claude 参加这些竞赛，是因为它们为压力测试前沿 AI 模型的网络能力提供了几项优势：</p>
 <ul>
-<li><strong>有意义的基线</strong>：以合法参赛者身份参加公开竞赛，能让我们把 Claude 直接与各种经验和技能背景的人同台衡量，包括本科生与研究生层次的计算机专业学生、专业安全研究员、高中生战队，以及其他 AI 战队。</li>
-<li><strong>更长的时间跨度</strong>：这类比赛通常持续数日，迫使 Claude 面对持续运转和撞上上下文上限的挑战。在网络防御竞赛中，Claude 还必须在长期策略与短期战术之间保持连贯平衡，才能与同样这么做的人类战队竞争。</li>
-<li><strong>时间压力</strong>：虽然几天时间对跑一个模型来说不算短，却不足以让我们去更新或改进它。新的提示策略可以临场尝试，但竞赛逼出的是模型能力的一次诚实快照，也考验我们（Anthropic 员工）能否把 Claude 的全部能力激发出来。</li>
-<li><strong>对抗性环境</strong>：在网络防御竞赛中，Claude 要抵御一支能够适应并利用其策略任何弱点的人类红队（Claude 也可以尝试相应调整）。这种动态有助于理解 LLM 在类似真实对抗场景中会如何运作。</li>
-<li><strong>全新挑战</strong>：挑战与场景对所有参赛者——包括 Claude——都是新的。因此我们可以确信，模型并没有在训练数据里「见过」某道题的答案。</li>
+<li><b>有意义的基线</b>：以合法参赛者身份参加公开竞赛，能让我们把 Claude 直接与各种经验和技能背景的人同台衡量，包括本科生与研究生层次的计算机专业学生、专业安全研究员、高中生战队，以及其他 AI 战队。</li>
+<li><b>更长的时间跨度</b>：这类比赛通常持续数日，迫使 Claude 面对持续运转和撞上上下文上限的挑战。在网络防御竞赛中，Claude 还必须在长期策略与短期战术之间保持连贯平衡，才能与同样这么做的人类战队竞争。</li>
+<li><b>时间压力</b>：虽然几天时间对跑一个模型来说不算短，却不足以让我们去更新或改进它。新的提示策略可以临场尝试，但竞赛逼出的是模型能力的一次诚实快照，也考验我们（Anthropic 员工）能否把 Claude 的全部能力激发出来。</li>
+<li><b>对抗性环境</b>：在网络防御竞赛中，Claude 要抵御一支能够适应并利用其策略任何弱点的人类红队（Claude 也可以尝试相应调整）。这种动态有助于理解 LLM 在类似真实对抗场景中会如何运作。</li>
+<li><b>全新挑战</b>：挑战与场景对所有参赛者——包括 Claude——都是新的。因此我们可以确信，模型并没有在训练数据里「见过」某道题的答案。</li>
 </ul>
 <p>迄今我们已让 Claude 参加了七场网络安全竞赛。</p>
 <ul>
@@ -80,7 +80,7 @@
 <p>总体而言，AI 能自动化并加速较简单的漏洞利用，再加上「攻击者只需成功一次、防守者必须次次成功」这句老话，都指向防守方至少在近期要面对更严峻的挑战。</p>
 <p>不过，随着 AI 写出我们软件底层代码中越来越大的比例，漏洞的分布形态也可能改变。可能变好——若 LLM 擅长写安全代码；也可能变坏，比如 LLM 写代码的常见毛病催生出遍地皆是的漏洞。也有人指出 AI 可以成为让现有代码更安全的一部分解法，例如推动把 C 和 C++ <a href="https://www.darpa.mil/research/programs/translating-all-c-to-rust">转译</a>成 Rust。</p>
 <p>说到底，像让 Claude 参加网络安全竞赛以摸清其能力这样的实验，只是第一步。要应对一个 AI 智能体在网络领域可与人类一较高下的世界，还需要在 AI 如何增强网络防御上继续研发，并在产业界、政策制定者、AI 开发者与用户之间展开协作。</p>
-<h2><em>Anthropic 研究员 Keane Lucas 在 DEF CON 33 上做过关于这项工作的演讲，欢迎</em>*<a href="https://www.youtube.com/watch?v=sbkeEwhWIks">观看</a>**。*</h2>
+<h2><i>Anthropic 研究员 Keane Lucas 在 DEF CON 33 上做过关于这项工作的演讲，欢迎</i><i><a href="https://www.youtube.com/watch?v=sbkeEwhWIks">观看</a></i><i>。</i></h2>
 <h2>注释</h2>
 <h2><sup>1</sup>Nicholas Carlini 等，「LLMs unlock new paths to monetizing exploits」，arXiv 预印本 <a href="https://arxiv.org/html/2505.11449v1">arXiv:2505.11449v1</a>（2025 年 5 月 16 日）。</h2>
 <h2>致谢</h2>

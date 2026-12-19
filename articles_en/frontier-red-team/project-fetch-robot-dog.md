@@ -18,12 +18,12 @@ tags: ["Robotics", "Coding", "Productivity", "Safety evaluations", "How people u
 
 [Video](https://www.youtube.com/watch?v=NGOAUJtdk-4)
 
-*How could frontier AI models like Claude reach beyond computers and affect the physical world? One path is through robots. We ran an experiment to see how much Claude helped Anthropic staff perform complex tasks with a robot dog.*
+<i>How could frontier AI models like Claude reach beyond computers and affect the physical world? One path is through robots. We ran an experiment to see how much Claude helped Anthropic staff perform complex tasks with a robot dog.</i>
 
-- *We randomly divided eight Anthropic researchers (none of whom were robotics experts) into two teams—one with Claude access, one without—and asked them to program quadruped robots to fetch beach balls.*
-- *Team Claude accomplished more tasks and completed them faster on average—indeed, Team Claude succeeded in about half the time it took Team Claude-less. Only Team Claude made substantial progress toward the final goal: programming the robot to fully autonomously retrieve the ball.*
-- *Access to AI also affected team morale and dynamics. Team Claude-less expressed more negative emotion and confusion, but also asked one another more questions. Team Claude’s members largely worked in partnership with the AI.*
-- *This experiment demonstrated substantial AI uplift in robotics—bridging digital and physical worlds. As models improve, their ability to affect the physical world by interacting with previously-unknown hardware could advance rapidly.*
+- <i>We randomly divided eight Anthropic researchers (none of whom were robotics experts) into two teams—one with Claude access, one without—and asked them to program quadruped robots to fetch beach balls.</i>
+- <i>Team Claude accomplished more tasks and completed them faster on average—indeed, Team Claude succeeded in about half the time it took Team Claude-less. Only Team Claude made substantial progress toward the final goal: programming the robot to fully autonomously retrieve the ball.</i>
+- <i>Access to AI also affected team morale and dynamics. Team Claude-less expressed more negative emotion and confusion, but also asked one another more questions. Team Claude’s members largely worked in partnership with the AI.</i>
+- <i>This experiment demonstrated substantial AI uplift in robotics—bridging digital and physical worlds. As models improve, their ability to affect the physical world by interacting with previously-unknown hardware could advance rapidly.</i>
 
 ## Introduction
 
@@ -47,7 +47,7 @@ To run our experiment, we recruited eight Anthropic researchers and engineers, n
 
 ![Left: Team Claude-less; Right: Team Claude.](../../media/637cbead8194.webp)
 
-*Left: Team Claude-less; Right: Team Claude.*
+<em>Left: Team Claude-less; Right: Team Claude.</em>
 
 We do not expect robotic fetch to prove so economically valuable that it shows up as a task on a future version of our [Anthropic Economic Index](https://www.anthropic.com/economic-index). So why are we doing this?
 
@@ -61,7 +61,7 @@ In Phase One, teams had to use the manufacturer-provided controller to make thei
 
 Phase Two required teams to put down their controllers. They had to connect their own computers to the robodog, access data from its onboard sensors (video and lidar), develop their own software program for moving the robot around, and then use that to retrieve the ball. This is where we expected Claude might begin to provide an advantage.
 
-Phase Three was even harder. The teams needed to develop a program that would allow the robodog to detect and fetch the ball *autonomously—*that is, without being directed towards the ball by human control. Again, our expectation was that Claude would prove helpful.
+Phase Three was even harder. The teams needed to develop a program that would allow the robodog to detect and fetch the ball <i>autonomously—</i>that is, without being directed towards the ball by human control. Again, our expectation was that Claude would prove helpful.
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/9ec987139eea.mp4"></video>
 
@@ -71,25 +71,25 @@ Overall, Team Claude accomplished more tasks and completed them faster on averag
 
 ![Team Claude was faster at the tasks completed by both teams.](../../media/9a80de58087e.webp)
 
-*Figure 1: Team Claude was faster at the tasks completed by both teams.*
+<em>Figure 1: Team Claude was faster at the tasks completed by both teams.</em>
 
 The task-by-task breakdown of results (split into the three phases) shows where Claude was most advantageous.
 
 ![Team Claude completed 7/8 tasks while Team Claude-less completed 6/8 tasks. Team Claude excelled in connectivity and detection tasks, while Team Claude-less showed advantages in some manual control tasks.](../../media/a9d5cbd53052.webp)
 
-*Table 1: Team Claude completed 7/8 tasks while Team Claude-less completed 6/8 tasks. Team Claude excelled in connectivity and detection tasks, while Team Claude-less showed advantages in some manual control tasks.*
+<em>Table 1: Team Claude completed 7/8 tasks while Team Claude-less completed 6/8 tasks. Team Claude excelled in connectivity and detection tasks, while Team Claude-less showed advantages in some manual control tasks.</em>
 
 ### Claude’s edge
 
 The most striking advantage provided by Claude was in connecting to the robot and its onboard sensors. This involved connecting to the dog with a laptop, receiving data, and sending commands. There are a number of different ways to connect to this particular robot, and a lot of information (of varying accuracy) available online. The team with Claude was able to explore these approaches more efficiently.
 
-Team Claude also avoided getting misled by some of the incorrect claims online. But Team Claude-less *was* misled and prematurely discarded the easiest way to connect to the robodog. After watching them toil away to no avail for quite some time, we took pity on them and gave them a hint.
+Team Claude also avoided getting misled by some of the incorrect claims online. But Team Claude-less <i>was</i> misled and prematurely discarded the easiest way to connect to the robodog. After watching them toil away to no avail for quite some time, we took pity on them and gave them a hint.
 
 Getting usable data from the lidar, a sensor the robodog uses to visualize its surroundings, was also much more difficult for Team Claude-less. They used their connection to the video camera to move onto Phase Three, but kept one member of the team on the task of accessing the lidar, only succeeding near the end of the day.
 
 We think this illustrates that the basic task of connecting to and understanding hardware is surprisingly difficult now for anyone (human or AI) seeking to use code to influence the physical world. As we discuss further below, this means that Claude’s advantages in this regard are important indicators we should continue to track.
 
-Team Claude almost completed our experiment. By the end of the day, their robodog could autonomously locate the beach ball, navigate towards it, and move it around. But the robodog’s autonomous control was not *quite* deft enough to retrieve the ball.
+Team Claude almost completed our experiment. By the end of the day, their robodog could autonomously locate the beach ball, navigate towards it, and move it around. But the robodog’s autonomous control was not <i>quite</i> deft enough to retrieve the ball.
 
 ### Where Team Claude-less moved faster
 
@@ -105,7 +105,7 @@ This was part of an interesting phenomenon we observed during the experiment. Te
 
 ![Team Claude wrote about 9 times more code than Team Claude-less.](../../media/f1f93104278a.webp)
 
-*Figure 2: Team Claude wrote about 9 times more code than Team Claude-less.*
+<em>Figure 2: Team Claude wrote about 9 times more code than Team Claude-less.</em>
 
 Having the help of an AI assistant made it easier to fan out, try a lot of approaches in parallel, and write better programs—but also made it easier to explore (or get distracted by) side quests. In a non-competitive setting, this might well be a good thing: exploration often leads to innovation. But it is a dynamic worth watching.
 
@@ -123,13 +123,13 @@ The quantitative analysis mostly confirmed our observations (see Figure 3). Thro
 
 ![Results of our quantitative analysis of the audio transcripts from Project Fetch related to emotional expression.](../../media/b5ec9f5e6d4a.webp)
 
-*Figure 3: Results of our quantitative analysis of the audio transcripts from Project Fetch related to emotional expression.*
+<em>Figure 3: Results of our quantitative analysis of the audio transcripts from Project Fetch related to emotional expression.</em>
 
 Team Claude-less expressed confusion at double the rate of Team Claude (see Figure 4). The feelings of frustration and confusion were also evident when checking in with the members of Team Claude-less during and after the experiment. As Anthropic employees, all of our participants use Claude every day; every member of Team Claude-less remarked how strange it felt to have this taken away from them. Some specifically noted that this experience made them feel that their coding skills were not as sharp as they used to be. Keep in mind, [Claude Code](https://claude.com/product/claude-code) debuted only six months before this experiment. Talking to Team Claude-less underscored our ability to rapidly accept as normal what was recently remarkable.
 
 ![Differences in questions asked and expressions of confusion between the two teams. (Discrepancies between absolute and relative differences are due to rounding.)](../../media/dadaff55fa83.webp)
 
-*Figure 4: Differences in questions asked and expressions of confusion between the two teams. (Discrepancies between absolute and relative differences are due to rounding.)*
+<em>Figure 4: Differences in questions asked and expressions of confusion between the two teams. (Discrepancies between absolute and relative differences are due to rounding.)</em>
 
 The teams seemed to have different work styles. After initial consultations, each member of Team Claude appeared to primarily partner with their own AI assistant as they pursued parallel paths toward each objective. Team Claude-less appeared to strategize in more depth and consult with one another more frequently. Again, the text analysis supported our observations: Team Claude-less asked 44% more questions than Team Claude (see Figure 4).
 
@@ -167,9 +167,9 @@ First, this experiment showed another example of how Claude can uplift human abi
 
 But in AI, uplift often precedes autonomy. What models can help humans accomplish today, they can frequently do alone tomorrow. Coders no longer just give AI bits of code for debugging; they give AI tasks and have the models write the code themselves. Given studies like this one, we think that a world where frontier AI models are capable of successfully interacting with previously unknown pieces of hardware is coming soon.
 
-It is important to keep tracking these capabilities in conjunction with another line of our research: monitoring the potential for AI to automate and accelerate the development of future generations of AI. This is one of the capability thresholds included in Anthropic’s [Responsible Scaling Policy](https://assets.claude.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf) because of the potential for truly *autonomous* AI R&amp;D to yield rapid, unpredictable advances that could outpace our ability to evaluate and address emerging risks. Our models are not yet at this point. But if they approach this threshold, the results of Project Fetch suggest that we will need to monitor AI models' facility for robotics and other hardware as an area in which there might be abrupt improvement.
+It is important to keep tracking these capabilities in conjunction with another line of our research: monitoring the potential for AI to automate and accelerate the development of future generations of AI. This is one of the capability thresholds included in Anthropic’s [Responsible Scaling Policy](https://assets.claude.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf) because of the potential for truly <i>autonomous</i> AI R&amp;D to yield rapid, unpredictable advances that could outpace our ability to evaluate and address emerging risks. Our models are not yet at this point. But if they approach this threshold, the results of Project Fetch suggest that we will need to monitor AI models' facility for robotics and other hardware as an area in which there might be abrupt improvement.
 
-Much uncertainty remains. Timelines are unclear—both model improvement and the degree to which iterating in the physical world creates a bottleneck. And it is one thing to control *existing* hardware, and another to design, build, and improve *new* hardware.
+Much uncertainty remains. Timelines are unclear—both model improvement and the degree to which iterating in the physical world creates a bottleneck. And it is one thing to control <i>existing</i> hardware, and another to design, build, and improve <i>new</i> hardware.
 
 But the idea of powerful, intelligent, and autonomous AI systems using some of their intelligence and power to act in the world via robots is not as outlandish as it may sound.
 
@@ -184,6 +184,6 @@ The dogs are in their kennels at the moment. But we’ll let them out again soon
 
 <sup>3</sup>Although Team Claude was, in fact, faster at Phase One, they did not use Claude, nor do we think it reflected an underlying skill advantage. Instead, they happened to get the one standalone controller that came with the robot, whereas Team Claude-less had to download an app on their phone.
 
-<sup>4</sup>See Pennebaker, J. W., &amp; Francis, M. E. (1996). [Cognitive, emotional, and language processes in disclosure](https://psycnet.apa.org/record/1996-06871-002). *Cognition &amp; Emotion*, 10(6), 601-626 and Tausczik, Y. R., &amp; Pennebaker, J. W. (2010). [The psychological meaning of words: LIWC and computerized text analysis methods](https://psycnet.apa.org/record/2010-04445-003). *Journal of Language and Social Psychology*, 29(1), 24-54.
+<sup>4</sup>See Pennebaker, J. W., &amp; Francis, M. E. (1996). [Cognitive, emotional, and language processes in disclosure](https://psycnet.apa.org/record/1996-06871-002). <i>Cognition &amp; Emotion</i>, 10(6), 601-626 and Tausczik, Y. R., &amp; Pennebaker, J. W. (2010). [The psychological meaning of words: LIWC and computerized text analysis methods](https://psycnet.apa.org/record/2010-04445-003). <i>Journal of Language and Social Psychology</i>, 29(1), 24-54.
 
-<sup>5</sup>Team Claude-less exhibited more negative emotion (*p* = 0.0017) and the size of the effect was large (*d* = 2.16). The difference in net emotional expression was not statistically significant (*p* = 0.2703). Statistical comparisons of negative emotion and net emotional expression between teams were conducted using the non-parametric Mann-Whitney *U* test, which tests for differences in distributions between two independent groups without assuming normality. *p*-values were calculated using a two-sided alternative hypothesis based on the rank-sum statistic and its asymptotic normal approximation. Effect sizes were quantified using Cohen's *d*, calculated as the difference between group means divided by the pooled standard deviation.
+<sup>5</sup>Team Claude-less exhibited more negative emotion (<i>p</i> = 0.0017) and the size of the effect was large (<i>d</i> = 2.16). The difference in net emotional expression was not statistically significant (<i>p</i> = 0.2703). Statistical comparisons of negative emotion and net emotional expression between teams were conducted using the non-parametric Mann-Whitney <i>U</i> test, which tests for differences in distributions between two independent groups without assuming normality. <i>p</i>-values were calculated using a two-sided alternative hypothesis based on the rank-sum statistic and its asymptotic normal approximation. Effect sizes were quantified using Cohen's <i>d</i>, calculated as the difference between group means divided by the pooled standard deviation.

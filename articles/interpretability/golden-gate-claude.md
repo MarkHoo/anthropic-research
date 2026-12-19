@@ -14,7 +14,7 @@ tags: ["Interpretability", "Claude Sonnet", "Claude apps", "Alignment"]
 
 > 原文：[https://www.anthropic.com/research/golden-gate-claude](https://www.anthropic.com/research/golden-gate-claude)
 
-*更新：金门 Claude 作为研究演示在线开放了 24 小时，现已不再可用。如果你想了解更多关于我们可解释性研究以及 Claude 内部特征激活的信息，请参阅*[*这篇文章*](https://www.anthropic.com/news/mapping-mind-language-model)*或我们的*[*完整研究论文*](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html)*。*
+<i>更新：金门 Claude 作为研究演示在线开放了 24 小时，现已不再可用。如果你想了解更多关于我们可解释性研究以及 Claude 内部特征激活的信息，请参阅</i>[<i>这篇文章</i>](https://www.anthropic.com/news/mapping-mind-language-model)<i>或我们的</i>[<i>完整研究论文</i>](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html)<i>。</i>
 
 周二，我们[发布了一篇重要的新研究论文](https://www.anthropic.com/research/mapping-mind-language-model)，关于解读大型语言模型，在论文中我们开始绘制 AI 模型 Claude 3 Sonnet 的内部运作。在 Claude 的“心智”中，我们发现了数百万个概念，当模型读到相关文本或看到相关图像时，这些概念会被激活，我们称之为“特征”。
 
@@ -30,4 +30,4 @@ tags: ["Interpretability", "Claude Sonnet", "Claude apps", "Alignment"]
 
 我们的目标是让人们看到我们的可解释性工作能产生怎样的影响。我们能够在 Claude 内部找到并改变这些特征，这让我们更有信心，我们正在开始理解大型语言模型的真正运作方式。这并不是口头要求模型做某种表演，也不是添加一条新的“系统提示”，给每个输入附加额外文本，告诉 Claude 假装自己是一座桥。也不是传统的“微调”——我们用额外训练数据创建一个新的黑箱，去调整旧黑箱的行为。这是对模型内部激活的一些最基本方面做的精确、外科手术式的改变。
 
-[正如我们在论文中所描述的](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html)，我们可以用同样的技术来改变*安全相关*特征的强度——比如与危险计算机代码、犯罪活动或欺骗相关的特征。随着进一步研究，我们相信这项工作有助于让 AI 模型更安全。
+[正如我们在论文中所描述的](https://transformer-circuits.pub/2024/scaling-monosemanticity/index.html)，我们可以用同样的技术来改变<i>安全相关</i>特征的强度——比如与危险计算机代码、犯罪活动或欺骗相关的特征。随着进一步研究，我们相信这项工作有助于让 AI 模型更安全。

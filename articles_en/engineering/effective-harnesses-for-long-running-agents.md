@@ -20,7 +20,7 @@ As AI agents become more capable, developers are increasingly asking them to tak
 
 The core challenge of long-running agents is that they must work in discrete sessions, and each new session begins with no memory of what came before. Imagine a software project staffed by engineers working in shifts, where each new engineer arrives with no memory of what happened on the previous shift. Because context windows are limited, and because most complex projects cannot be completed within a single window, agents need a way to bridge the gap between coding sessions.
 
-We developed a two-fold solution to enable the [Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview) to work effectively across many context windows: an **initializer agent** that sets up the environment on the first run, and a **coding agent** that is tasked with making incremental progress in every session, while leaving clear artifacts for the next session. You can find code examples in the accompanying [quickstart.](https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding)
+We developed a two-fold solution to enable the [Claude Agent SDK](https://platform.claude.com/docs/en/agent-sdk/overview) to work effectively across many context windows: an <b>initializer agent</b> that sets up the environment on the first run, and a <b>coding agent</b> that is tasked with making incremental progress in every session, while leaving clear artifacts for the next session. You can find code examples in the accompanying [quickstart.](https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding)
 
 ## The long-running agent problem
 
@@ -32,7 +32,7 @@ Claude’s failures manifested in two patterns. First, the agent tended to try t
 
 A second failure mode would often occur later in a project. After some features had already been built, a later agent instance would look around, see that progress had been made, and declare the job done.
 
-This decomposes the problem into two parts. First, we need to set up an initial environment that lays the foundation for *all* the features that a given prompt requires, which sets up the agent to work step-by-step and feature-by-feature. Second, we should prompt each agent to make incremental progress towards its goal while also leaving the environment in a clean state at the end of a session. By “clean state” we mean the kind of code that would be appropriate for merging to a main branch: there are no major bugs, the code is orderly and well-documented, and in general, a developer could easily begin work on a new feature without first having to clean up an unrelated mess.
+This decomposes the problem into two parts. First, we need to set up an initial environment that lays the foundation for <i>all</i> the features that a given prompt requires, which sets up the agent to work step-by-step and feature-by-feature. Second, we should prompt each agent to make incremental progress towards its goal while also leaving the environment in a clean state at the end of a session. By “clean state” we mean the kind of code that would be appropriate for merging to a main branch: there are no major bugs, the code is orderly and well-documented, and in general, a developer could easily begin work on a new feature without first having to clean up an unrelated mess.
 
 When experimenting internally, we addressed these problems using a two-part solution:
 
@@ -83,7 +83,7 @@ In the case of building a web app, Claude mostly did well at verifying features 
 
 ![Screenshots taken by Claude through the Puppeteer MCP server as it tested the claude.ai clone.](../../media/72c77151c7c7.webp)
 
-*Screenshots taken by Claude through the Puppeteer MCP server as it tested the claude.ai clone.*
+<em>Screenshots taken by Claude through the Puppeteer MCP server as it tested the claude.ai clone.</em>
 
 Providing Claude with these kinds of testing tools dramatically improved performance, as the agent was able to identify and fix bugs that weren’t obvious from the code alone.
 
@@ -93,9 +93,9 @@ Some issues remain, like limitations to Claude’s vision and to browser automat
 
 With all of the above in place, every coding agent is prompted to run through a series of steps to get its bearings, some quite basic but still helpful:
 
-1. *Run **`pwd`** to see the directory you’re working in. You’ll only be able to edit files in this directory.*
-1. *Read the git logs and progress files to get up to speed on what was recently worked on.*
-1. *Read the features list file and choose the highest-priority feature that’s not yet done to work on.*
+1. <i>Run </i><i>`pwd`</i><i> to see the directory you’re working in. You’ll only be able to edit files in this directory.</i>
+1. <i>Read the git logs and progress files to get up to speed on what was recently worked on.</i>
+1. <i>Read the features list file and choose the highest-priority feature that’s not yet done to work on.</i>
 
 This approach saves Claude some tokens in every session since it doesn’t have to figure out how to test the code. It also helps to ask the initializer agent to write an init.sh script that can run the development server, and then run through a basic end-to-end test before implementing a new feature.
 
@@ -118,16 +118,16 @@ Given all this, a typical session starts off with the following assistant messag
 <Starts work on a new feature>
 ```
 
-**Agent failure modes and solutions**
+<b>Agent failure modes and solutions</b>
 
-| **Problem** | **Initializer Agent Behavior ** | **Coding Agent Behavior** |
+| <b>Problem</b> | <b>Initializer Agent Behavior </b> | <b>Coding Agent Behavior</b> |
 |---|---|---|
 | Claude declares victory on the entire project too early. | Set up a feature list file: based on the input spec, set up a structured JSON file with a list of end-to-end feature descriptions. | Read the feature list file at the beginning of a session. Choose a single feature to start working on. |
 | Claude leaves the environment in a state with bugs or undocumented progress. | An initial git repo and progress notes file is written. | Start the session by reading the progress notes file and git commit logs, and run a basic test on the development server to catch any undocumented bugs. End the session by writing a git commit and progress update. |
 | Claude marks features as done prematurely. | Set up a feature list file. | Self-verify all features. Only mark features as “passing” after careful testing. |
 | Claude has to spend time figuring out how to run the app. | Write an `init.sh` script that can run the development server. | Start the session by reading `init.sh`. |
 
-*Summarizing four common failure modes and solutions in long-running AI agents.*
+<em>Summarizing four common failure modes and solutions in long-running AI agents.</em>
 
 ## Future work
 

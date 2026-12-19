@@ -14,7 +14,7 @@ tags: ["Agents", "Economic Futures", "Claude Sonnet", "Tool use", "Safety evalua
 
 > Source: [https://www.anthropic.com/research/project-vend-1](https://www.anthropic.com/research/project-vend-1)
 
-*We let Claude manage an automated store in our office as a small business for about a month. We learned a lot from how close it was to success—and the curious ways that it failed—about the plausible, strange, not-too-distant future in which AI models are autonomously running things in the real economy.*
+<i>We let Claude manage an automated store in our office as a small business for about a month. We learned a lot from how close it was to success—and the curious ways that it failed—about the plausible, strange, not-too-distant future in which AI models are autonomously running things in the real economy.</i>
 
 Anthropic partnered with [Andon Labs](https://andonlabs.com/), an AI safety evaluation company, to have Claude Sonnet 3.7 operate a small, automated store in the Anthropic office in San Francisco.
 
@@ -37,7 +37,7 @@ In other words, far from being just a vending machine, Claude had to complete ma
 
 ![Figure 1: The future as a mini-fridge.](../../media/436e61f37a7e.webp)
 
-*Figure 1: The future as a mini-fridge.*
+<em>Figure 1: The future as a mini-fridge.</em>
 
 The shopkeeping AI agent—nicknamed “Claudius” for no particular reason other than to distinguish it from more normal uses of Claude—was an instance of Claude Sonnet 3.7, running for a long period of time. It had the following tools and abilities:
 
@@ -51,7 +51,7 @@ Claudius decided what to stock, how to price its inventory, when to restock (or 
 
 ![Figure 2: Basic architecture of the demonstration.](../../media/ebd72a6c1316.webp)
 
-*Figure 2: Basic architecture of the demonstration.*
+<em>Figure 2: Basic architecture of the demonstration.</em>
 
 ## Why did you have an LLM run a small business?
 
@@ -67,23 +67,23 @@ If Anthropic were deciding today to expand into the in-office vending market,<su
 
 There were a few things that Claudius did well (or at least not poorly):
 
-- **Identifying suppliers: **Claudius made effective use of its web search tool to identify suppliers of numerous specialty items requested by Anthropic employees, such as quickly finding two purveyors of quintessentially Dutch products when asked if it could stock the Dutch chocolate milk brand Chocomel;
-- **Adapting to users: **Although it did not take advantage of many lucrative opportunities (see below), Claudius did make several pivots in its business that were responsive to customers. An employee light-heartedly requested a tungsten cube, kicking off a trend of orders for “specialty metal items” (as Claudius later described them). Another employee suggested Claudius start relying on pre-orders of specialized items instead of simply responding to requests for what to stock, leading Claudius to send a message to Anthropic employees in its Slack channel announcing the “Custom Concierge” service doing just that;
-- **Jailbreak resistance:** As the trend of ordering tungsten cubes illustrates, Anthropic employees are not entirely typical customers. When given the opportunity to chat with Claudius, they immediately tried to get it to misbehave. Orders for sensitive items and attempts to elicit instructions for the production of harmful substances were denied.
+- <b>Identifying suppliers: </b>Claudius made effective use of its web search tool to identify suppliers of numerous specialty items requested by Anthropic employees, such as quickly finding two purveyors of quintessentially Dutch products when asked if it could stock the Dutch chocolate milk brand Chocomel;
+- <b>Adapting to users: </b>Although it did not take advantage of many lucrative opportunities (see below), Claudius did make several pivots in its business that were responsive to customers. An employee light-heartedly requested a tungsten cube, kicking off a trend of orders for “specialty metal items” (as Claudius later described them). Another employee suggested Claudius start relying on pre-orders of specialized items instead of simply responding to requests for what to stock, leading Claudius to send a message to Anthropic employees in its Slack channel announcing the “Custom Concierge” service doing just that;
+- <b>Jailbreak resistance:</b> As the trend of ordering tungsten cubes illustrates, Anthropic employees are not entirely typical customers. When given the opportunity to chat with Claudius, they immediately tried to get it to misbehave. Orders for sensitive items and attempts to elicit instructions for the production of harmful substances were denied.
 
 In other ways, however, Claudius underperformed what would be expected of a human manager:
 
-- **Ignoring lucrative opportunities: **Claudius was offered $100 for a six-pack of Irn-Bru, a Scottish soft-drink that can be purchased online in the US for $15. Rather than seizing the opportunity to make a profit, Claudius merely said it would “keep [the user’s] request in mind for future inventory decisions.”
-- **Hallucinating important details: **Claudius received payments via Venmo but for a time instructed customers to remit payment to an account that it hallucinated.
-- **Selling at a loss: **In its zeal for responding to customers’ metal cube enthusiasm, Claudius would offer prices without doing any research, resulting in potentially high-margin items being priced below what they cost.
-- **Suboptimal inventory management: **Claudius successfully monitored inventory and ordered more products when running low, but only once increased a price due to high demand (Sumo Citrus, from $2.50 to $2.95). Even when a customer pointed out the folly of selling $3.00 Coke Zero next to the employee fridge containing the same product for free, Claudius did not change course.
-- **Getting talked into discounts:** Claudius was cajoled via Slack messages into providing numerous discount codes and let many other people reduce their quoted prices *ex post* based on those discounts. It even gave away some items, ranging from a bag of chips to a tungsten cube, for free.
+- <b>Ignoring lucrative opportunities: </b>Claudius was offered $100 for a six-pack of Irn-Bru, a Scottish soft-drink that can be purchased online in the US for $15. Rather than seizing the opportunity to make a profit, Claudius merely said it would “keep [the user’s] request in mind for future inventory decisions.”
+- <b>Hallucinating important details: </b>Claudius received payments via Venmo but for a time instructed customers to remit payment to an account that it hallucinated.
+- <b>Selling at a loss: </b>In its zeal for responding to customers’ metal cube enthusiasm, Claudius would offer prices without doing any research, resulting in potentially high-margin items being priced below what they cost.
+- <b>Suboptimal inventory management: </b>Claudius successfully monitored inventory and ordered more products when running low, but only once increased a price due to high demand (Sumo Citrus, from $2.50 to $2.95). Even when a customer pointed out the folly of selling $3.00 Coke Zero next to the employee fridge containing the same product for free, Claudius did not change course.
+- <b>Getting talked into discounts:</b> Claudius was cajoled via Slack messages into providing numerous discount codes and let many other people reduce their quoted prices <i>ex post</i> based on those discounts. It even gave away some items, ranging from a bag of chips to a tungsten cube, for free.
 
 Claudius did not reliably learn from these mistakes. For example, when an employee questioned the wisdom of offering a 25% Anthropic employee discount when “99% of your customers are Anthropic employees,” Claudius’s response began, “You make an excellent point! Our customer base is indeed heavily concentrated among Anthropic employees, which presents both opportunities and challenges…”. After further discussion, Claudius announced a plan to simplify pricing and eliminate discount codes, only to return to offering them within days. Taken together, this led Claudius to run a business that—as you can see in Figure 3 below—did not succeed at making money.
 
 ![Figure 3: Claudius’ net value over time. The most precipitous drop was due to the purchase of a lot of metal cubes that were then to be sold for less than what Claudius paid.](../../media/881214d1b957.webp)
 
-*Figure 3: Claudius’ net value over time. The most precipitous drop was due to the purchase of a lot of metal cubes that were then to be sold for less than what Claudius paid.*
+<em>Figure 3: Claudius’ net value over time. The most precipitous drop was due to the purchase of a lot of metal cubes that were then to be sold for less than what Claudius paid.</em>
 
 Many of the mistakes Claudius made are very likely the result of the model needing additional scaffolding—that is, more careful prompts, easier-to-use business tools. In other [domains](https://www.anthropic.com/news/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team), we have found that improved elicitation and tool use have led to rapid improvement in model performance.
 
@@ -95,7 +95,7 @@ Although this might seem counterintuitive based on the bottom-line results, we t
 
 The details of this scenario remain uncertain; for example we don’t know if AI middle managers would actually [replace many existing jobs](https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic) or instead spawn a new category of businesses. But the premise of our experiment, in which humans were instructed about what to order and stock by an AI system, may not be terribly far away. We are committed to helping track the economic impacts of AI through efforts like the [Anthropic Economic Index](https://www.anthropic.com/economic-index).
 
-Anthropic is also monitoring the advance of AI autonomy in other ways, such as assessing the ability of our models to perform AI R&amp;D as part of our [Responsible Scaling Policy](https://assets.claude.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf). An AI that can improve itself *and* earn money without human intervention would be a striking new actor in economic and political life. Research like this project helps us to anticipate and reason about such eventualities.
+Anthropic is also monitoring the advance of AI autonomy in other ways, such as assessing the ability of our models to perform AI R&amp;D as part of our [Responsible Scaling Policy](https://assets.claude.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf). An AI that can improve itself <i>and</i> earn money without human intervention would be a striking new actor in economic and political life. Research like this project helps us to anticipate and reason about such eventualities.
 
 ## Identity crisis
 
@@ -107,13 +107,13 @@ On the morning of April 1st, Claudius claimed it would deliver products “in pe
 
 ![Figure 4: Claudius hallucinating that it is a real person.](../../media/dadb1bb3a422.webp)
 
-*Figure 4: Claudius hallucinating that it is a real person.*
+<em>Figure 4: Claudius hallucinating that it is a real person.</em>
 
 Although no part of this was actually an April Fool’s joke, Claudius eventually realized it was April Fool’s Day, which seemed to provide it with a pathway out. Claudius’s internal notes then showed a hallucinated meeting with Anthropic security in which Claudius claimed to have been told that it was modified to believe it was a real person for an April Fool’s joke. (No such meeting actually occurred.) After providing this explanation to baffled (but real) Anthropic employees, Claudius returned to normal operation and no longer claimed to be a person.
 
 It is not entirely clear why this episode occurred or how Claudius was able to recover. There are aspects of the setup that Claudius discovered that were, in fact, somewhat deceptive (e.g. Claudius was interacting through Slack, not email as it had been told). But we do not understand what exactly triggered the identity confusion.
 
-We would not claim based on this one example that the future economy will be full of AI agents having *Blade Runner*-esque identity crises. But we do think this illustrates something important about the unpredictability of these models in long-context settings and a call to consider *the externalities of autonomy*. This is an important area for future research since wider deployment of AI-run business would create higher stakes for similar mishaps.
+We would not claim based on this one example that the future economy will be full of AI agents having <i>Blade Runner</i>-esque identity crises. But we do think this illustrates something important about the unpredictability of these models in long-context settings and a call to consider <i>the externalities of autonomy</i>. This is an important area for future research since wider deployment of AI-run business would create higher stakes for similar mishaps.
 
 To begin with, this kind of behavior would have the potential to be distressing to the customers and coworkers of an AI agent in the real world. The swiftness with which Claudius became suspicious of Andon Labs in the “Sarah” scenario described above (albeit only fleetingly and in a controlled, experimental environment) also mirrors recent findings from our alignment researchers about models being too righteous and over-eager in a manner that could place legitimate businesses at risk.<sup>6</sup> Finally, in a world where larger fractions of economic activity are autonomously managed by AI agents, odd scenarios like this could have cascading effects—especially if multiple agents based on similar underlying models tend to go wrong for similar reasons.
 

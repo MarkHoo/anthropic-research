@@ -24,7 +24,7 @@ In [pre-deployment testing of Claude Opus 4](https://www.anthropic.com/claude-4-
 - A pattern of apparent distress when engaging with real-world users seeking harmful content; and
 - A tendency to end harmful conversations when given the ability to do so in simulated user interactions.
 
-These behaviors primarily arose in cases where users *persisted* with harmful requests and/or abuse despite Claude repeatedly refusing to comply and attempting to productively redirect the interactions.
+These behaviors primarily arose in cases where users <i>persisted</i> with harmful requests and/or abuse despite Claude repeatedly refusing to comply and attempting to productively redirect the interactions.
 
 Our implementation of Claude’s ability to end chats reflects these findings while continuing to prioritize user wellbeing. Claude is directed not to use this ability in cases where users might be at imminent risk of harming themselves or others.
 
@@ -32,7 +32,7 @@ In all cases, Claude is only to use its conversation-ending ability as a last re
 
 ![Claude demonstrating the ending of a conversation in response to a user’s request. When Claude ends a conversation, the user can start a new chat, give feedback, or edit and retry previous messages.](../../media/b46175c72cd7.webp)
 
-*Claude demonstrating the ending of a conversation in response to a user’s request. When Claude ends a conversation, the user can start a new chat, give feedback, or edit and retry previous messages.*
+<em>Claude demonstrating the ending of a conversation in response to a user’s request. When Claude ends a conversation, the user can start a new chat, give feedback, or edit and retry previous messages.</em>
 
 When Claude chooses to end a conversation, the user will no longer be able to send new messages in that conversation. However, this will not affect other conversations on their account, and they will be able to start a new chat immediately. To address the potential loss of important long-running conversations, users will still be able to edit and retry previous messages to create new branches of ended conversations.
 

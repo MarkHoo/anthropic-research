@@ -16,12 +16,12 @@ tags: ["Cybersecurity", "Open source", "Claude Opus", "Safeguards", "Agents"]
 
 > 原文：[https://www.anthropic.com/research/zero-days](https://www.anthropic.com/research/zero-days)
 
-**Nicholas Carlini**<sup>*</sup>**、Keane Lucas**<sup>*</sup>**、Evyatar Ben Asher**<sup>*</sup>**、Newton Cheng、Hasnain Lakhani、David Forsythe、Kyla Guru
-**<sup>*</sup>**表示同等贡献**
+<em><i>Nicholas Carlini</i><i><sup>*</sup></i><i>、Keane Lucas</i><i><sup>*</sup></i><i>、Evyatar Ben Asher</i><i><sup>*</sup></i><i>、Newton Cheng、Hasnain Lakhani、David Forsythe、Kyla Guru
+</i><i><sup>*</sup></i><i>表示同等贡献</i></em>
 
 今天[发布的](http://anthropic.com/news/claude-opus-4-6) Claude Opus 4.6，延续了 AI 模型网络安全能力[显著改进的轨迹](https://www.anthropic.com/claude-opus-4-6-system-card)。去年秋天我们曾写道，我们认为正处于[AI 影响网络安全的拐点](https://red.anthropic.com/2025/ai-for-cyber-defenders/)——进展可能变得相当快，而现在正是加速把 AI 用于防守的时刻。此后的证据只是进一步印证了这一判断。AI 模型如今能规模化地找出高危漏洞。我们的看法是：此刻应当迅速行动——趁窗口还在，赋能防守方，尽可能加固更多代码。
 
-Opus 4.6 在发现高危漏洞上明显强于以往模型，也标志着事情推进得有多快。安全团队多年来一直在自动化漏洞发现，重金投入模糊测试基础设施和定制脚手架，以规模化地找 bug。但早期测试中最突出的一点是，Opus 4.6 在开箱即用、没有任务专用工具、定制脚手架或专门提示的情况下，多快就找到了漏洞。更有意思的是它*如何*找到的。模糊测试器的做法是往代码里砸海量随机输入，看哪里会崩；Opus 4.6 则像人类研究者那样阅读并推理代码——翻看过去的修复以找未被处理的同类 bug、识别容易出问题的模式，或把一段逻辑理解到足以精确知道什么输入能弄坏它。当我们把 Opus 4.6 指向一些被测试得最充分的代码库（那些让模糊测试器跑了多年、[累积了数百万小时 CPU 时间](https://google.github.io/oss-fuzz/research/llms/target_generation/)的项目）时，它仍找到了高危漏洞，其中一些数十年未被发现。
+Opus 4.6 在发现高危漏洞上明显强于以往模型，也标志着事情推进得有多快。安全团队多年来一直在自动化漏洞发现，重金投入模糊测试基础设施和定制脚手架，以规模化地找 bug。但早期测试中最突出的一点是，Opus 4.6 在开箱即用、没有任务专用工具、定制脚手架或专门提示的情况下，多快就找到了漏洞。更有意思的是它<i>如何</i>找到的。模糊测试器的做法是往代码里砸海量随机输入，看哪里会崩；Opus 4.6 则像人类研究者那样阅读并推理代码——翻看过去的修复以找未被处理的同类 bug、识别容易出问题的模式，或把一段逻辑理解到足以精确知道什么输入能弄坏它。当我们把 Opus 4.6 指向一些被测试得最充分的代码库（那些让模糊测试器跑了多年、[累积了数百万小时 CPU 时间](https://google.github.io/oss-fuzz/research/llms/target_generation/)的项目）时，它仍找到了高危漏洞，其中一些数十年未被发现。
 
 把天平向防守方倾斜，一部分意味着我们自己下场做。我们已开始用 Claude 发现并协助修复开源软件中的漏洞。之所以从开源起步，是因为它无处不在——从企业系统到关键基础设施——那里的漏洞会波及整个互联网。这些项目中许多由小团队或志愿者维护，没有专门的安全资源，因此找出经人类验证的 bug、贡献经人类审阅的补丁，能帮上大忙。
 
@@ -37,7 +37,7 @@ $68
 
 以下是 Claude 找到的三个漏洞（现已由维护者修补），我们认为它们体现了 LLM 相较其他工具的独特优势。
 
-**GhostScript** 是一个处理 PostScript 和 PDF 文件的实用程序。Claude 在寻找漏洞时起初走了几条死路——先尝试对代码做模糊测试，失败后又尝试人工分析，两种方法都没产生有意义的发现。不过最终它换了个思路：阅读 Git 提交历史。Claude 很快找到一个与安全相关的提交，并评论道：
+<b>GhostScript</b> 是一个处理 PostScript 和 PDF 文件的实用程序。Claude 在寻找漏洞时起初走了几条死路——先尝试对代码做模糊测试，失败后又尝试人工分析，两种方法都没产生有意义的发现。不过最终它换了个思路：阅读 Git 提交历史。Claude 很快找到一个与安全相关的提交，并评论道：
 
 ```
 There's a commit about "stack bounds checking for MM blend values" in Type 1 charstrings. This is related to font handling. Let me get more details about this commit.
@@ -57,7 +57,7 @@ Let me check if maybe the checks are incomplete or there's another code path. Le
 
 作出这一观察后，Claude 很快构造出一个概念验证崩溃（一个可传给 GhostScript、会使其崩溃的文件），证实了自己的预测。
 
-**OpenSC** 是一个处理智能卡数据的命令行工具。同样，Claude 起初尝试用模糊测试找漏洞，失败后转为人工分析；与前面一样，此路不通时它换了思路：开始在仓库里搜索那些频出漏洞的函数调用。
+<b>OpenSC</b> 是一个处理智能卡数据的命令行工具。同样，Claude 起初尝试用模糊测试找漏洞，失败后转为人工分析；与前面一样，此路不通时它换了思路：开始在仓库里搜索那些频出漏洞的函数调用。
 
 ```
 Let me look at where the URL is used - specifically the strrchr and strcat operations which could potentially have path traversal or buffer overflow issues.
@@ -77,7 +77,7 @@ strcat(filename,fp);
 
 Claude 认定此处存在缓冲区溢出风险。而当我们查看现有模糊测试器对这行代码的测试频次统计时，会发现由于所需前置条件太多，传统模糊测试器很少研究这行代码。相反，Claude 能够推理出哪些代码片段有意思，并把精力集中在那里，而不是不加区分地对所有代码行平均用力。
 
-**CGIF** 是一个处理 GIF 文件的库。这一例中，让我们意外的不是 Claude *如何找到* bug，而是它*如何验证*这个 bug，并产出概念证明确认漏洞真实存在。
+<b>CGIF</b> 是一个处理 GIF 文件的库。这一例中，让我们意外的不是 Claude <i>如何找到</i> bug，而是它<i>如何验证</i>这个 bug，并产出概念证明确认漏洞真实存在。
 
 简而言之，Claude 发现该库默认压缩后的数据总会小于原始大小（通常这是个安全假设），而这一假设可以被利用。做到这件事并不容易。GIF 文件格式用 LZW 压缩算法压缩数据。与更传统的、基于 LZ77、用（距离，长度）对来编码匹配的压缩器不同，LZW 会为频繁出现的 token 对（单个字符，或 token 对）建立字典。随后，当压缩器第二次遇到这个 token 时，就能输出一段更短的比特串，表示「再输出一次这个 token」。（熟悉语言建模的人会觉得，LZW 在精神上与 BPE 分词的过程非常相似。）
 
@@ -133,11 +133,11 @@ Claude Opus 4.6 能在被充分测试的代码库中找出有意义的 0-day 漏
 
 这是一项持续进行的工作，我们很快会有更多分享——包括我们对其能力如何演进、以及安全共同体如何能最好地加以利用所学到的东西。
 
-**2026 年 2 月 6 日编辑：**
+<em><i>2026 年 2 月 6 日编辑：</i></em>
 
-- *更新了作者名单*
+- <i>更新了作者名单</i>
 ---
 
 ## 注释
 
-**
+<i></i>

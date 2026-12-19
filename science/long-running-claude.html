@@ -28,12 +28,12 @@
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/long-running-claude">https://www.anthropic.com/research/long-running-claude</a></p>
 </blockquote>
-<p><em>本文中，Discovery 团队的研究者 Siddharth Mishra-Sharma</em>，<em>讲解如何把多日跨度的智能体式编程工作流——测试预言机、持久记忆与编排模式——应用到科学计算任务上，即便那不在自己的专业领域之内。</em></p>
+<p><i>本文中，Discovery 团队的研究者 Siddharth Mishra-Sharma</i>，<i>讲解如何把多日跨度的智能体式编程工作流——测试预言机、持久记忆与编排模式——应用到科学计算任务上，即便那不在自己的专业领域之内。</i></p>
 <h2>前提</h2>
 <p>目前多数使用 AI 智能体的科学家工作在会话式循环里，把流程的每一步都攥得很紧。随着模型在过去一年左右<a href="https://metr.org/time-horizons/">在长周期任务上显著变强</a>，一种新的工作方式浮现出来：与其介入每个细节，不如说清高层目标，放一队智能体自主去干。这让原本要花几天、几周甚至几个月的项目，可能在几小时内完成。某些类型的科学任务很契合这一模式，例如：重新实现一个数值求解器、把用旧 Fortran 方言写的遗留科学软件转换到现代语言、以及对照参考实现调试一个大型代码库。这类任务的共同点是工作边界清晰、成功判据明确，人工监督可以是偶尔的而非连续的。</p>
 <p>Anthropic 的 <a href="https://www.anthropic.com/engineering/building-c-compiler">C 编译器项目</a>展示了这一模式的一个版本：Claude 跨约 2,000 次会话，构建出一个能编译 Linux 内核的 C 编译器。本文讲的是如何为科学计算任务、以一个典型学术实验室为设想，用 Claude Code 搭起类似模式。作为具体例子，我会走一遍用 Claude Opus 4.6 <a href="https://github.com/smsharma/clax">实现一个宇宙学 Boltzmann 求解器的可微版本</a>。这是一段数值代码，预测大爆炸余辉——宇宙微波背景（CMB）——的统计性质，做法是在早期宇宙中演化光子、重子、中微子与暗物质的耦合方程。</p>
-<p>像 <a href="http://class-code.net/">CLASS</a> 和 <a href="https://camb.info/">CAMB</a> 这样的 Boltzmann 求解器，是宇宙学科学基础设施的核心部件，让我们能用 <em>Planck <em>和</em> Simons Observatory</em> 等巡天数据来约束宇宙学模型。可微版本——能让梯度传过整个求解器——使基于梯度的推断方法成为可能，大幅加快参数估计。用 JAX 来写在这里很自然，因为它几乎免费地给出自动微分与对加速器（如 GPU）的兼容性。</p>
-<p>值得注意的是，这项任务并不在我的核心科学领域内——我对这些工具和这门科学有高层面的熟悉，却没有在合理时间内独自完成它的专长。<em>确实</em>具备该专长的团队，已在 JAX 中构建出带有 CLASS 部分特性的<a href="https://arxiv.org/abs/2311.03291">可微</a><a href="https://arxiv.org/abs/2602.15104">求解器</a>，这些努力通常代表着数月到数年的研究者时间。此处的看点是：一位非领域专家只需极少操控，智能体能否走得更远。</p>
+<p>像 <a href="http://class-code.net/">CLASS</a> 和 <a href="https://camb.info/">CAMB</a> 这样的 Boltzmann 求解器，是宇宙学科学基础设施的核心部件，让我们能用 <i>Planck </i>和<i> Simons Observatory</i> 等巡天数据来约束宇宙学模型。可微版本——能让梯度传过整个求解器——使基于梯度的推断方法成为可能，大幅加快参数估计。用 JAX 来写在这里很自然，因为它几乎免费地给出自动微分与对加速器（如 GPU）的兼容性。</p>
+<p>值得注意的是，这项任务并不在我的核心科学领域内——我对这些工具和这门科学有高层面的熟悉，却没有在合理时间内独自完成它的专长。<i>确实</i>具备该专长的团队，已在 JAX 中构建出带有 CLASS 部分特性的<a href="https://arxiv.org/abs/2311.03291">可微</a><a href="https://arxiv.org/abs/2602.15104">求解器</a>，这些努力通常代表着数月到数年的研究者时间。此处的看点是：一位非领域专家只需极少操控，智能体能否走得更远。</p>
 <p>这类任务在结构上不同于 C 编译器项目——后者可以分包给大量并行智能体。相比之下，Boltzmann 求解器是一条深度耦合的流水线：在建模早期宇宙复合过程时，一个小小的数值误差或糟糕近似，都会微妙地把下游一切带偏。因此它需要另一套智能体技能。调试要顺着整条链做因果追溯、并借助领域知识，这可能更适合由单个智能体顺序工作、按需派生子智能体、并用参考实现对分歧做二分定位。</p>
 <p>我们会用一台运行 SLURM 作业调度器的 HPC 集群作为计算环境，但核心思路——进度文件、测试预言机、一份规则明确的智能体提示——无论你在哪里跑 Claude Code 都适用。</p>
 <h2>起草计划并在本地迭代</h2>
@@ -66,8 +66,8 @@ tmux wait-for claude
 <p>作业启动后，你挂上 tmux 会话，给 Claude Code 下达方向（例如「读 CHANGELOG.md，接上下一个任务」），确认它走在正轨上后脱离。你随时可以重新挂上来查看、操控，或用类似下面的命令开始一项新任务：</p>
 <pre><code>srun --jobid=JOBID --overlap --pty tmux attach -t claude
 </code></pre>
-<p>**Ralph 循环：**随着模型变强，它们对提示工程、RAG 或上下文塞满这类定制编排的需求会减少。不过在任一给定时点，提供某种程度的脚手架作为能力抬升仍可能有用。例如，当前模型可能受<em>智能体惰性</em>之苦——被要求完成一项复杂的多部分任务时，它们有时会找个借口在整件事做完之前停下（「天晚了，明天再接着弄？」）。</p>
-<p>为绕过这一点，一个有用的编排模式是*<a href="https://ghuntley.com/loop/">Ralph 循环</a><em>，它本质上是一个 <em>for</em> 循环：在智能体宣称完成时把它踢回上下文，问它</em>真的*做完了吗。这对长时任务很有用，因为智能体会承认任务不达规格，并继续干到达标为止。其他类似模式包括 <a href="https://github.com/gsd-build/get-shit-done">GSD</a>（以及<a href="https://arxiv.org/abs/2603.20179">领域专属</a>的<a href="https://github.com/psi-oss/get-physics-done">变体</a>），还有 Claude Code 原生的 /loop 命令。</p>
+<p><b>Ralph 循环：</b>随着模型变强，它们对提示工程、RAG 或上下文塞满这类定制编排的需求会减少。不过在任一给定时点，提供某种程度的脚手架作为能力抬升仍可能有用。例如，当前模型可能受<i>智能体惰性</i>之苦——被要求完成一项复杂的多部分任务时，它们有时会找个借口在整件事做完之前停下（「天晚了，明天再接着弄？」）。</p>
+<p>为绕过这一点，一个有用的编排模式是<i><a href="https://ghuntley.com/loop/">Ralph 循环</a></i>，它本质上是一个 <i>for</i> 循环：在智能体宣称完成时把它踢回上下文，问它<i>真的</i>做完了吗。这对长时任务很有用，因为智能体会承认任务不达规格，并继续干到达标为止。其他类似模式包括 <a href="https://github.com/gsd-build/get-shit-done">GSD</a>（以及<a href="https://arxiv.org/abs/2603.20179">领域专属</a>的<a href="https://github.com/psi-oss/get-physics-done">变体</a>），还有 Claude Code 原生的 /loop 命令。</p>
 <p>Ralph 可通过 /plugin 安装。Claude Code 里一次典型的调用提示可能长这样</p>
 <pre><code>/ralph-loop:ralph-loop “Please keep working on the task until the success criterion of 0.1% accuracy across the entire parameter range is achieved.” --max-iterations 20 --completion-promise “DONE”
 </code></pre>
@@ -79,7 +79,7 @@ tmux wait-for claude
 <p>智能体的开发轨迹有些笨拙。例如测试覆盖存在明显缺口——有一阵子它只在单一（基准）参数点上测试代码，大幅缩小了能抓到 bug 的面积。它也会犯低级错误，比如被规范约定绊倒，或花几小时追一个宇宙学家一眼就能看出的 bug；但它始终朝既定的亚百分位精度目标持续推进。</p>
 <p>项目的一个副作用是，我通过看 git 提交历史，对 Boltzmann 求解器及其所建模的物理学到了惊人的多东西。这个项目并非出自我的核心科学领域，但跟着 Claude 的渐进进展、并把不认识的查一查，结果成了一种很有效的「渗透式」学科学方式。那份<a href="https://github.com/smsharma/clax/commits/main/">提交日志</a>读起来像一位速度快、又极度照字面理解的博士后写的实验笔记。</p>
 <p>虽然最终的求解器不是生产级的（例如它并非在每个区间都与参考 CLASS 实现达到可接受的精度），但它表明智能体驱动的开发能把数月乃至数年的研究者工作压缩进几天。</p>
-<h2>这种压缩改变了什么算「空闲时间」。AI 研究里一个普遍体验是：晚上发出一个实验（比如一次训练），第二天早上有看到结果的满足感；不跑实验是有机会成本的。而如今，不跑智能体似乎同样有代价。如果你有算力，也有成功判据明确的项目，那么每一个<em>没有</em>让智能体替你干活的夜晚，都是把潜在进展留在了桌上。</h2>
+<h2>这种压缩改变了什么算「空闲时间」。AI 研究里一个普遍体验是：晚上发出一个实验（比如一次训练），第二天早上有看到结果的满足感；不跑实验是有机会成本的。而如今，不跑智能体似乎同样有代价。如果你有算力，也有成功判据明确的项目，那么每一个<i>没有</i>让智能体替你干活的夜晚，都是把潜在进展留在了桌上。</h2>
 <h2>致谢</h2>
 <p>我们感谢 Eric Kauderer-Abrams 做同行审阅，也感谢 Xander Balwit、Ethan Dyer、Rebecca Hiscott 提供有益反馈。</p>
 </article>

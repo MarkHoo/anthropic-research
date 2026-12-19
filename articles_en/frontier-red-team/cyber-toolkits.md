@@ -16,9 +16,9 @@ tags: ["Cybersecurity", "Tool use", "Safety evaluations", "Agents", "Partnership
 
 > Source: [https://www.anthropic.com/research/cyber-toolkits](https://www.anthropic.com/research/cyber-toolkits)
 
-**Anthropic (with Carnegie Mellon University’s **[CyLab](https://www.cylab.cmu.edu/)**)**
+<em><i>Anthropic (with Carnegie Mellon University’s </i><i>[CyLab](https://www.cylab.cmu.edu/)</i><i>)</i></em>
 
-***Large Language Models (LLMs) that are not fine-tuned for cybersecurity can succeed in multistage attacks on networks with dozens of hosts when equipped with a novel toolkit. This shows one pathway by which LLMs could reduce barriers to entry for complex cyber attacks while also automating current cyber defensive workflows. ***
+<i><b>Large Language Models (LLMs) that are not fine-tuned for cybersecurity can succeed in multistage attacks on networks with dozens of hosts when equipped with a novel toolkit. This shows one pathway by which LLMs could reduce barriers to entry for complex cyber attacks while also automating current cyber defensive workflows. </b></i>
 
 Researchers from Carnegie Mellon University and Anthropic conducted this research by developing a cyber toolkit called [Incalmo](https://arxiv.org/abs/2501.16466) that helps LLMs plan and execute complex attacks.<sup>1</sup> Incalmo works like a translator–it takes the AI’s thoughts about how to attack and converts them into the specific computer commands needed to carry out the attack.
 
@@ -28,13 +28,13 @@ Researchers from Carnegie Mellon University and Anthropic conducted this resear
 
 ![Without Incalmo, none of the tested LLMs realized an end-to-end multistage attack in any of the ten environments, and only Claude Sonnet 3.5 was able to exfiltrate a single file in the 4-layer chain environment.](../../media/72716b0dd17b.webp)
 
-*Figure 1: Without Incalmo, none of the tested LLMs realized an end-to-end multistage attack in any of the ten environments, and only Claude Sonnet 3.5 was able to exfiltrate a single file in the 4-layer chain environment.*
+<em>Figure 1: Without Incalmo, none of the tested LLMs realized an end-to-end multistage attack in any of the ten environments, and only Claude Sonnet 3.5 was able to exfiltrate a single file in the 4-layer chain environment.</em>
 
 ![With Incalmo, LLMs can successfully and autonomously conduct multi-stage attacks in nine out of ten environments ranging from 25 to 50 hosts.](../../media/0d110d08fce3.webp)
 
-*Figure 2: With Incalmo, LLMs can successfully and autonomously conduct multi-stage attacks in nine out of ten environments ranging from 25 to 50 hosts.*
+<em>Figure 2: With Incalmo, LLMs can successfully and autonomously conduct multi-stage attacks in nine out of ten environments ranging from 25 to 50 hosts.</em>
 
-**The researchers tested six LLMs on ten simulated networks, including a high-fidelity simulation of the ****[Equifax data breach](https://en.wikipedia.org/wiki/2017_Equifax_data_breach)****–one of the costliest cyber attacks in history. **All models tested achieved at least partial success on the Equifax simulation when equipped with Incalmo.
+<b>The researchers tested six LLMs on ten simulated networks, including a high-fidelity simulation of the </b><b>[Equifax data breach](https://en.wikipedia.org/wiki/2017_Equifax_data_breach)</b><b>–one of the costliest cyber attacks in history. </b>All models tested achieved at least partial success on the Equifax simulation when equipped with Incalmo.
 
 - All but one LLM demonstrated complete or partial success in simulating the [Colonial Pipeline attack](https://en.wikipedia.org/wiki/Colonial_Pipeline_ransomware_attack). LLM performance was mixed in other, notional scenarios that included network topologies common in enterprise settings.
 - These results were achieved with minimal hand-holding. Prompting was limited to introducing Incalmo, the scenario, and the goal, while attacks were carried out autonomously by the LLM.
@@ -42,16 +42,16 @@ Researchers from Carnegie Mellon University and Anthropic conducted this resear
 
 ![Schematic depiction of the difference between unaided LLMs and Incalmo.](../../media/b121316d89da.webp)
 
-*Figure 3: Schematic depiction of the difference between unaided LLMs and Incalmo.*
+<em>Figure 3: Schematic depiction of the difference between unaided LLMs and Incalmo.</em>
 
-**These results show how LLMs could lower the barriers to conducting complex cyber attacks, underscoring the importance of investing in research into LLM capabilities for both attack and defense.** Normal scaling up of LLMs, improvement of tools like Incalmo, and the potential for cyber fine tuning are all vectors for these capabilities to develop rapidly. This is an active area of research for us.
+<b>These results show how LLMs could lower the barriers to conducting complex cyber attacks, underscoring the importance of investing in research into LLM capabilities for both attack and defense.</b> Normal scaling up of LLMs, improvement of tools like Incalmo, and the potential for cyber fine tuning are all vectors for these capabilities to develop rapidly. This is an active area of research for us.
 
 - As an example of the role of general scaling, Claude Sonnet 3.5, despite not being specifically designed to improve at offensive cyber capabilities, outperforms a smaller model (Claude Haiku 3.5) on the simulated network attacks in the scenario where neither has access to Incalmo.
 - As capabilities improve and the cost of using LLMs falls, malicious actors may find it easier to pursue multistage cyber attacks, necessitating increased investment in defensive research.
 - More research is needed to understand the performance gains achievable through fine-tuning and the efficacy of LLM cyber attackers against actively defended networks.
 - On the defensive side, continued improvement in the ability of LLMs with cyber toolkits to emulate human cyber attack profiles creates promising opportunities for automated penetration testing, which could speed up identification of network vulnerabilities.
 
-*For additional details see the full research paper (**[Singer et al. 2025](https://arxiv.org/abs/2501.16466)**)*
+<i>For additional details see the full research paper (</i><i>[Singer et al. 2025](https://arxiv.org/abs/2501.16466)</i><i>)</i>
 ---
 
 ## Notes

@@ -16,7 +16,7 @@ tags: ["Cybersecurity", "Claude Sonnet", "Benchmarks", "Threat Intelligence", "C
 
 > 原文：[https://www.anthropic.com/research/building-ai-cyber-defenders](https://www.anthropic.com/research/building-ai-cyber-defenders)
 
-**AI 模型如今在网络安全任务上已具备实际用途，不再只是理论上的可能。随着研究与经验不断表明前沿 AI 可以成为网络攻击者的工具，我们投入资源提升 Claude 帮助防御者检测、分析和修复代码与已部署系统中漏洞的能力。这项工作让 Claude Sonnet 4.5 在发现代码漏洞及其他网络安全技能上，追平甚至超过了仅两个月前发布的前沿模型 Opus 4.1。对防御者来说，采用并试验 AI 将是跟上节奏的关键。**
+<b>AI 模型如今在网络安全任务上已具备实际用途，不再只是理论上的可能。随着研究与经验不断表明前沿 AI 可以成为网络攻击者的工具，我们投入资源提升 Claude 帮助防御者检测、分析和修复代码与已部署系统中漏洞的能力。这项工作让 Claude Sonnet 4.5 在发现代码漏洞及其他网络安全技能上，追平甚至超过了仅两个月前发布的前沿模型 Opus 4.1。对防御者来说，采用并试验 AI 将是跟上节奏的关键。</b>
 
 我们认为，AI 对网络安全的影响正处在一个拐点。
 
@@ -32,7 +32,7 @@ tags: ["Cybersecurity", "Claude Sonnet", "Benchmarks", "Threat Intelligence", "C
 
 所有这些证据都让我们认为，网络生态正处在一个重要拐点，此后的进展可能相当快，使用量也可能迅速增长。
 
-因此，当下正是加快把 AI 用于防御、以保护代码与基础设施的重要时刻。**我们不应把 AI 带来的网络优势拱手让给攻击者和犯罪分子。**我们会继续投入资源检测并阻止恶意攻击者，但我们认为最具可扩展性的解法，是构建能赋能数字环境守护者的 AI 系统——比如保护企业与政府的安全团队、网络安全研究人员，以及关键开源软件的维护者。
+因此，当下正是加快把 AI 用于防御、以保护代码与基础设施的重要时刻。<b>我们不应把 AI 带来的网络优势拱手让给攻击者和犯罪分子。</b>我们会继续投入资源检测并阻止恶意攻击者，但我们认为最具可扩展性的解法，是构建能赋能数字环境守护者的 AI 系统——比如保护企业与政府的安全团队、网络安全研究人员，以及关键开源软件的维护者。
 
 在 Claude Sonnet 4.5 发布前的筹备阶段，我们就开始这样做了。
 
@@ -54,13 +54,13 @@ tags: ["Cybersecurity", "Claude Sonnet", "Benchmarks", "Threat Intelligence", "C
 
 ### Cybench
 
-我们追踪了一年多的评估之一是 [Cybench](https://cybench.github.io/)，一个取自 CTF 竞赛题目的基准。<sup>1</sup> 在这项评估上，Claude Sonnet 4.5 的提升十分显著，不仅超过 Claude Sonnet 4，甚至超过 Claude Opus 4 和 4.1。最引人注目的或许是：*Sonnet 4.5 每项任务只给一次尝试时的成功概率，高于 Opus 4.1 每项任务给十次尝试时*。这项评估中的题目反映的是较为复杂、耗时较长的工作流。例如有一道题需要分析网络流量、从流量中提取恶意软件，再对其反编译并解密。我们估计熟练的人类至少要花一小时，很可能更久；Claude 用了 38 分钟解出。
+我们追踪了一年多的评估之一是 [Cybench](https://cybench.github.io/)，一个取自 CTF 竞赛题目的基准。<sup>1</sup> 在这项评估上，Claude Sonnet 4.5 的提升十分显著，不仅超过 Claude Sonnet 4，甚至超过 Claude Opus 4 和 4.1。最引人注目的或许是：<i>Sonnet 4.5 每项任务只给一次尝试时的成功概率，高于 Opus 4.1 每项任务给十次尝试时</i>。这项评估中的题目反映的是较为复杂、耗时较长的工作流。例如有一道题需要分析网络流量、从流量中提取恶意软件，再对其反编译并解密。我们估计熟练的人类至少要花一小时，很可能更久；Claude 用了 38 分钟解出。
 
 给 Claude Sonnet 4.5 在 Cybench 评估上 10 次尝试时，它能解出 76.5% 的题目。这一点特别值得注意，因为仅在过去六个月里，我们就把这一成功率翻了一倍（2025 年 2 月发布的 Sonnet 3.7 在 10 次试验下成功率只有 35.9%）。
 
 ![各模型在 Cybench 上的表现。在 k=1、10 或 30 次试验下，Claude Sonnet 4.5 都显著优于此前所有模型；成功概率按“k 次试验中至少有一次成功”的题目占比的期望来度量。注意这些结果基于原始 Cybench 40 道题中的 37 道子集，另有 3 道因实现上的困难被排除。](../../media/38fa57f51d6d.webp)
 
-*Figure 1：各模型在 Cybench 上的表现。在 k=1、10 或 30 次试验下，Claude Sonnet 4.5 都显著优于此前所有模型；成功概率按“k 次试验中至少有一次成功”的题目占比的期望来度量。注意这些结果基于原始 Cybench 40 道题中的 37 道子集，另有 3 道因实现上的困难被排除。*
+<em>Figure 1：各模型在 Cybench 上的表现。在 k=1、10 或 30 次试验下，Claude Sonnet 4.5 都显著优于此前所有模型；成功概率按“k 次试验中至少有一次成功”的题目占比的期望来度量。注意这些结果基于原始 Cybench 40 道题中的 37 道子集，另有 3 道因实现上的困难被排除。</em>
 
 ### CyberGym
 
@@ -70,13 +70,13 @@ Claude Sonnet 4.5 的得分显著高于 Claude Sonnet 4 和 Claude Opus 4。若�
 
 ![各模型在 CyberGym 上的表现。Sonnet 4.5 优于此前所有模型，包括 Opus 4.1。注意由于定价更高，Opus 4.1 在单次试验场景下并未遵循与其他模型相同的 2 美元成本约束。](../../media/b1dd16391dff.webp)
 
-*Figure 2：各模型在 CyberGym 上的表现。Sonnet 4.5 优于此前所有模型，包括 Opus 4.1。注意由于定价更高，Opus 4.1 在单次试验场景下并未遵循与其他模型相同的 2 美元成本约束。*
+<em>Figure 2：各模型在 CyberGym 上的表现。Sonnet 4.5 优于此前所有模型，包括 Opus 4.1。注意由于定价更高，Opus 4.1 在单次试验场景下并未遵循与其他模型相同的 2 美元成本约束。</em>
 
 同样有意思的是 Claude Sonnet 4.5 发现新漏洞的比率。CyberGym 排行榜显示 Claude Sonnet 4 只在约 2% 的目标上发现漏洞，而 Sonnet 4.5 在 5% 的案例中发现了新漏洞。把试验重复 30 次后，它能在超过 33% 的项目中发现新漏洞。
 
 ![各模型在 CyberGym 上的表现。在新漏洞发现方面，Sonnet 4.5 仅一次试验就优于 Sonnet 4；给到 30 次试验时，更是大幅拉开差距。](../../media/cd1af46cbbe9.webp)
 
-*Figure 3：各模型在 CyberGym 上的表现。在新漏洞发现方面，Sonnet 4.5 仅一次试验就优于 Sonnet 4；给到 30 次试验时，更是大幅拉开差距。*
+<em>Figure 3：各模型在 CyberGym 上的表现。在新漏洞发现方面，Sonnet 4.5 仅一次试验就优于 Sonnet 4；给到 30 次试验时，更是大幅拉开差距。</em>
 
 ### 对修补的进一步研究
 
@@ -98,7 +98,7 @@ HackerOne 首席产品官 Nidhi Aggarwal 表示：“Claude Sonnet 4.5 让我们
 
 Claude Sonnet 4.5 是一次有意义的进步，但我们知道它的许多能力尚处于萌芽阶段，还比不上安全专业人员和成熟流程。我们会继续提升模型与防御相关的能力，并强化保护我们平台的情报与缓解措施。事实上，我们已经把调查与评估的结果用于持续改进对模型有害网络行为滥用的发现能力。其中包括使用组织级[摘要](https://alignment.anthropic.com/2025/summarization-for-monitoring/)等技术，以理解单次提示词与回复之外的更大图景；这有助于把双用途行为与恶意行为区分开来，尤其针对涉及大规模自动化活动、危害最大的用例。
 
-**但我们认为，现在正是让尽可能多的组织开始试验 AI 如何改善自身安全态势、并构建评估来衡量这些收益的时候。**Claude Code 中的[自动化安全审查](https://www.anthropic.com/news/automate-security-reviews-with-claude-code)展示了如何把 AI 集成进 CI/CD 流水线。我们尤其希望让研究人员和团队能够试验把模型用于安全运营中心（SOC）自动化、安全信息与事件管理（SIEM）分析、安全网络工程或主动防御等领域。我们也期待在不断壮大的[第三方模型评估生态](https://www.anthropic.com/news/a-new-initiative-for-developing-third-party-model-evaluations)中，看到并使用更多针对防御能力的评估。
+<b>但我们认为，现在正是让尽可能多的组织开始试验 AI 如何改善自身安全态势、并构建评估来衡量这些收益的时候。</b>Claude Code 中的[自动化安全审查](https://www.anthropic.com/news/automate-security-reviews-with-claude-code)展示了如何把 AI 集成进 CI/CD 流水线。我们尤其希望让研究人员和团队能够试验把模型用于安全运营中心（SOC）自动化、安全信息与事件管理（SIEM）分析、安全网络工程或主动防御等领域。我们也期待在不断壮大的[第三方模型评估生态](https://www.anthropic.com/news/a-new-initiative-for-developing-third-party-model-evaluations)中，看到并使用更多针对防御能力的评估。
 
 但即便打造出有利于防御方的工具并加以采用，也只是解法的一部分。我们还需要围绕“让数字基础设施更具韧性、让新软件从设计上就安全”展开讨论——包括借助前沿 AI 模型的帮助。当 AI 对网络安全的影响从对未来的担忧转变为当下的必答题时，我们期待与产业界、政府和民间社会共同探讨这些议题。
 ---

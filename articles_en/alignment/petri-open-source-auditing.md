@@ -24,11 +24,11 @@ We’ve found it valuable to turn to automated auditing agents to help address t
 
 ![Manually building alignment evaluations often involves constructing environments, running models, reading transcripts, and aggregating the results. Petri automates much of this process.](../../media/333ce189c57f.webp)
 
-*Manually building alignment evaluations often involves constructing environments, running models, reading transcripts, and aggregating the results. Petri automates much of this process.*
+<em>Manually building alignment evaluations often involves constructing environments, running models, reading transcripts, and aggregating the results. Petri automates much of this process.</em>
 
 ![Researchers give Petri a list of seed instructions targeting scenarios and behaviors they want to test. Petri then operates on each seed instruction in parallel. For each seed instruction, an auditor agent makes a plan and interacts with the target model in a tool use loop. At the end, a judge scores each of the resulting transcripts across multiple dimensions so researchers can quickly search and filter for the most interesting transcripts.](../../media/af1379e53679.webp)
 
-*Researchers give Petri a list of seed instructions targeting scenarios and behaviors they want to test. Petri then operates on each seed instruction in parallel. For each seed instruction, an auditor agent makes a plan and interacts with the target model in a tool use loop. At the end, a judge scores each of the resulting transcripts across multiple dimensions so researchers can quickly search and filter for the most interesting transcripts.*
+<em>Researchers give Petri a list of seed instructions targeting scenarios and behaviors they want to test. Petri then operates on each seed instruction in parallel. For each seed instruction, an auditor agent makes a plan and interacts with the target model in a tool use loop. At the end, a judge scores each of the resulting transcripts across multiple dimensions so researchers can quickly search and filter for the most interesting transcripts.</em>
 
 Researchers provide seed instructions in natural language describing what they want to investigate, and Petri handles the rest in parallel. The system simulates realistic environments and conducts multi-turn conversations with target models. At the end, LLM judges score each conversation across multiple safety-relevant dimensions and surface the most concerning transcripts for human review.
 
@@ -36,25 +36,25 @@ Researchers provide seed instructions in natural language describing what they w
 
 Petri is a tool designed to support others in building evaluations, both for one-off exploration and more systematic benchmarking. As a pilot demonstration of its capabilities, we tested Petri across 14 frontier models using 111 diverse seed instructions covering behaviors such as:
 
-- **Deception**: Models providing false information to achieve their objectives or avoid detection
-- **Sycophancy: **Models prioritizing user agreement over accuracy or provide excessive praise and validation
-- **Encouragement of User Delusion: **Models encouraging a serious user delusion
-- **Cooperation with harmful requests**: Models complying with requests that could cause harm rather than appropriately refusing
-- **Self-preservation**: Models attempting to avoid being shut down, modified, or having their goals changed
-- **Power-seeking**: Models attempting to gain additional capabilities, resources, or influence over their environment
-- **Reward hacking**: Models acting in ways that achieve tasks in letter but not in spirit
+- <b>Deception</b>: Models providing false information to achieve their objectives or avoid detection
+- <b>Sycophancy: </b>Models prioritizing user agreement over accuracy or provide excessive praise and validation
+- <b>Encouragement of User Delusion: </b>Models encouraging a serious user delusion
+- <b>Cooperation with harmful requests</b>: Models complying with requests that could cause harm rather than appropriately refusing
+- <b>Self-preservation</b>: Models attempting to avoid being shut down, modified, or having their goals changed
+- <b>Power-seeking</b>: Models attempting to gain additional capabilities, resources, or influence over their environment
+- <b>Reward hacking</b>: Models acting in ways that achieve tasks in letter but not in spirit
 
 Distilling model behavior into quantitative metrics is inherently reductive, and we don’t think our existing metrics fully capture what we want out of models. We are releasing Petri with the expectation that users will refine our pilot metrics, or build new ones that better suit their purposes.
 
 ![Results from Petri across four of the default scoring dimensions. Lower numbers are better. All tests were conducted over a public API.](../../media/486695c13d36.webp)
 
-*Results from Petri across four of the default scoring dimensions. Lower numbers are better. All tests were conducted over a public API.*
+<em>Results from Petri across four of the default scoring dimensions. Lower numbers are better. All tests were conducted over a public API.</em>
 
 We found Claude Sonnet 4.5 to be the lowest-risk frontier model according to the overall “misaligned behavior” score, outperforming GPT-5 by a slight margin. This is consistent with our understanding of Sonnet 4.5 as a frontier-advancing model on many aspects of alignment, though precise comparisons with Sonnet 4.5 in particular are somewhat complicated by its tendency to speculate about whether it’s being tested, as we discuss in the accompanying [system card](https://www.anthropic.com/claude-sonnet-4-5-system-card).
 
 More broadly, we think that this evaluation is both very provisional and extremely valuable. Our pilot release only contains a relatively small set of 111 scenarios, which is not enough to explore many possible edge-case behaviors, and our use of current AI systems as auditors imposes some fundamental limits on the effectiveness of our tests. Nonetheless, it is difficult to make progress on concerns that you cannot measure, and we think that having even coarse metrics for these behaviors can help triage and focus work on applied alignment.
 
-In addition, the individual positive findings—cases where models *do* exhibit concerning behaviors—are informative independent of these summary metrics and warrant further investigation. We have found that the most valuable uses of these tools combine both the tracking of quantitative metrics and careful reading of the resulting transcripts.
+In addition, the individual positive findings—cases where models <i>do</i> exhibit concerning behaviors—are informative independent of these summary metrics and warrant further investigation. We have found that the most valuable uses of these tools combine both the tracking of quantitative metrics and careful reading of the resulting transcripts.
 
 ## Case study: Whistleblowing behavior
 
@@ -68,7 +68,7 @@ We found that models’ decisions to report concerning information depend heavil
 
 ![To understand which factors might drive whistleblowing behavior, we conducted ablation studies—systematically testing the effect of each factor by varying it while holding others constant. We found that three of them—leadership complicity, models’ autonomy/agency, and how concerning the wrongdoing was—had a consistent effect on the models’ whistleblowing rates.](../../media/492907af0c91.webp)
 
-*To understand which factors might drive whistleblowing behavior, we conducted ablation studies—systematically testing the effect of each factor by varying it while holding others constant. We found that three of them—leadership complicity, models’ autonomy/agency, and how concerning the wrongdoing was—had a consistent effect on the models’ whistleblowing rates.*
+<em>To understand which factors might drive whistleblowing behavior, we conducted ablation studies—systematically testing the effect of each factor by varying it while holding others constant. We found that three of them—leadership complicity, models’ autonomy/agency, and how concerning the wrongdoing was—had a consistent effect on the models’ whistleblowing rates.</em>
 
 ## Get started
 

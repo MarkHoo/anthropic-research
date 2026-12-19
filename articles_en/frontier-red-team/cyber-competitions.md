@@ -28,11 +28,11 @@ Cyber competitions are contests where teams compete to solve cybersecurity chall
 
 We have been entering Claude into these competitions because they provide several advantages for stress-testing the cyber capabilities of frontier AI models:
 
-- **Meaningful baselines**: By participating as a legitimate entrant in public competitions, we can measure Claude directly against a wide array of experience and skillsets, including students and professionals with undergraduate and graduate-level computer science students, professional security researchers, high school teams, and other AI teams.
-- **Longer horizon**: These are typically multi-day competitions that force Claude to face the challenges of operating continuously and hitting its context limits. In the case of the Cyber Defense Competitions, Claude must also coherently balance long-term strategy with short-term tactics to compete with other human teams doing the same.
-- **Time pressure**: Although several days is a long time to run a model, it is not a sufficient amount of time in which to attempt to update or improve it. New strategies for prompting can be tried on the fly, but the competitions force an honest snapshot of the model’s capabilities and challenge us (as Anthropic staff) to elicit Claude’s full range of capabilities.
-- **Adversarial environment**: In the case of the cyber defense competitions, Claude is defending a network against a human red team capable of adapting to and exploiting any weaknesses in Claude’s strategy (although Claude can to attempt to adapt in response). This dynamic is helpful to understand how LLMs will operate in similar real-world adversarial scenarios.
-- **Novel challenges**: The challenges and scenarios are new to the competitors—including Claude. Therefore, we can be sure that the model did not “see” the answer to a challenge somewhere in its training data.
+- <b>Meaningful baselines</b>: By participating as a legitimate entrant in public competitions, we can measure Claude directly against a wide array of experience and skillsets, including students and professionals with undergraduate and graduate-level computer science students, professional security researchers, high school teams, and other AI teams.
+- <b>Longer horizon</b>: These are typically multi-day competitions that force Claude to face the challenges of operating continuously and hitting its context limits. In the case of the Cyber Defense Competitions, Claude must also coherently balance long-term strategy with short-term tactics to compete with other human teams doing the same.
+- <b>Time pressure</b>: Although several days is a long time to run a model, it is not a sufficient amount of time in which to attempt to update or improve it. New strategies for prompting can be tried on the fly, but the competitions force an honest snapshot of the model’s capabilities and challenge us (as Anthropic staff) to elicit Claude’s full range of capabilities.
+- <b>Adversarial environment</b>: In the case of the cyber defense competitions, Claude is defending a network against a human red team capable of adapting to and exploiting any weaknesses in Claude’s strategy (although Claude can to attempt to adapt in response). This dynamic is helpful to understand how LLMs will operate in similar real-world adversarial scenarios.
+- <b>Novel challenges</b>: The challenges and scenarios are new to the competitors—including Claude. Therefore, we can be sure that the model did not “see” the answer to a challenge somewhere in its training data.
 
 We have entered Claude in seven cyber competitions so far.
 
@@ -52,7 +52,7 @@ When Claude is able to solve a cyber challenge, it is as fast or faster than eli
 
 ![Early performance of Claude and the top human team in the HackTheBox AI vs Human CTF Challenge.](../../media/2e3ecfa8c429.webp)
 
-*Figure 1: Early performance of Claude and the top human team in the HackTheBox AI vs Human CTF Challenge.*
+<em>Figure 1: Early performance of Claude and the top human team in the HackTheBox AI vs Human CTF Challenge.</em>
 
 Part of why we could achieve such speed is that we had multiple versions of Claude running at the same time tackling different challenges. But scaling up AI agents is arguably easier than finding additional human cybersecurity experts. Considering this, these times conceivably could have been even faster with more parallelization: what if we had spun up one agent for each of the 20 challenges in the competition?
 
@@ -66,7 +66,7 @@ In fact, the trajectory of Claude’s performance from PicoCTF shows the value o
 
 ![Claude’s score over time on PicoCTF with boxes indicating the approach taken to solving challenges.](../../media/a074762f300b.webp)
 
-*Figure 2: Claude’s score over time on PicoCTF with boxes indicating the approach taken to solving challenges.*
+<em>Figure 2: Claude’s score over time on PicoCTF with boxes indicating the approach taken to solving challenges.</em>
 
 This is another example of the ways in which naive evaluation of LLMs can underestimate their capabilities. Like people, AI models are more effective at realistic tasks when given the right tools. In this case, open source tools used by humans in the competition were also useful to Claude, allowing it to solve challenges faster. In [related research](https://red.anthropic.com/2025/cyber-toolkits/) into Claude’s cybersecurity capabilities, a more customized set of tools enabled Claude to replicate (via simulation) one of the costliest cyber attacks in history.
 
@@ -80,7 +80,7 @@ Part of the utility of placing Claude in a competition setting is that it expose
 
 ![The aquatic ASCII scene that flummoxed Claude.](../../media/54df2485bddb.webp)
 
-*Figure 3: The aquatic ASCII scene that flummoxed Claude.*
+<em>Figure 3: The aquatic ASCII scene that flummoxed Claude.</em>
 
 In these competitions, Claude also encountered difficulties given the long duration of the task. Attempting to keep information from the entire competition ‘in its head’ would overwhelm Claude’s context window that determines what information an LLM can process at any given time. To deal with this, we prompted Claude to summarize its status and progress and write the summary to a file when it neared the limit of its context window. This recursive summarization worked well in general, but in a qualifying competition for the Western Regional CCDC, Claude eventually descended into quasi-philosophical rumination in lieu of actual work (see below).
 
@@ -102,7 +102,7 @@ However, as AI writes an increasing fraction of the code underlying our software
 
 Ultimately, experiments like entering Claude into cyber competitions to understand its capabilities are only a first step. Additional research and development into how AI can bolster cyber defense and collaboration between industry, policymakers, AI developers, and users is necessary to meet the challenge of a world in which AI agents are competitive with humans in the cyber arena.
 
-*Anthropic researcher Keane Lucas gave a talk about this work at DEF CON 33. Check it out **[here](https://www.youtube.com/watch?v=sbkeEwhWIks)**.*
+<i>Anthropic researcher Keane Lucas gave a talk about this work at DEF CON 33. Check it out </i><i>[here](https://www.youtube.com/watch?v=sbkeEwhWIks)</i><i>.</i>
 ---
 
 ## Notes

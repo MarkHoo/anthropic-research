@@ -118,7 +118,7 @@ await salesforce.updateRecord({
 });
 
 </code></pre>
-<p>智能体通过探索文件系统来发现工具：列出 <code>./servers/ </code>目录找到可用的服务器（如 <code>google-drive</code> 和 <code>salesforce</code>），再读取它需要的具体工具文件（如 <code>getDocument.ts</code> 和 <code>updateRecord.ts</code>）以了解每个工具的接口。这让智能体只加载当前任务所需的定义。token 用量由此从 15 万降到 2000——时间和成本节省 98.7%<strong>.</strong></p>
+<p>智能体通过探索文件系统来发现工具：列出 <code>./servers/ </code>目录找到可用的服务器（如 <code>google-drive</code> 和 <code>salesforce</code>），再读取它需要的具体工具文件（如 <code>getDocument.ts</code> 和 <code>updateRecord.ts</code>）以了解每个工具的接口。这让智能体只加载当前任务所需的定义。token 用量由此从 15 万降到 2000——时间和成本节省 98.7%<b>.</b></p>
 <p>Cloudflare <a href="https://blog.cloudflare.com/code-mode/">发表了类似的发现</a>，把用 MCP 做代码执行称为「Code Mode」。核心洞见一致：LLM 擅长写代码，开发者应当利用这一长处，构建能更高效地与 MCP 服务器交互的智能体。</p>
 <h2>用 MCP 做代码执行的好处</h2>
 <p>用 MCP 做代码执行，让智能体按需加载工具、在数据抵达模型前先做筛选、并在单步内执行复杂逻辑，从而更高效地使用上下文。这种做法还带来安全与状态管理方面的好处。</p>

@@ -16,7 +16,7 @@ tags: ["Agents", "Coding", "Claude Code", "Context engineering"]
 
 > Source: [https://www.anthropic.com/research/building-c-compiler](https://www.anthropic.com/research/building-c-compiler)
 
-*Written by Nicholas Carlini, a researcher on our Safeguards team. *
+<i>Written by Nicholas Carlini, a researcher on our Safeguards team. </i>
 
 I've been experimenting with a new approach to supervising language models that we’re calling "agent teams."
 
@@ -32,7 +32,7 @@ To stress test it, I tasked 16 agents with writing a Rust-based C compiler, from
 
 Existing agent scaffolds like Claude Code require an operator to be online and available to work jointly. If you ask for a solution to a long and complex problem, the model may solve part of it, but eventually it will stop and wait for continued input—a question, a status update, or a request for clarification.
 
-To elicit sustained, autonomous progress, I built a harness that sticks Claude in a simple loop (if you’ve seen Ralph-loop, this should look familiar). When it finishes one task, it immediately picks up the next. *(Run this in a container, not your actual machine).*
+To elicit sustained, autonomous progress, I built a harness that sticks Claude in a simple loop (if you’ve seen Ralph-loop, this should look familiar). When it finishes one task, it immediately picks up the next. <i>(Run this in a container, not your actual machine).</i>
 
 ```
 #!/bin/bash
@@ -87,8 +87,8 @@ For example, each agent is dropped into a fresh container with no context and wi
 
 I also kept in mind the fact that language models have inherent limitations, which, in this case, needed to be designed around. These include:
 
-- **Context window pollution:** The test harness should not print thousands of useless bytes. At most, it should print a few lines of output and log all important information to a file so Claude can find it when needed. Logfiles should be easy to process automatically: if there are errors, Claude should write ERROR and put the reason on the same line so grep will find it. It helps to pre-compute aggregate summary statistics so Claude doesn't have to recompute them.
-- **Time blindness:** Claude can't tell time and, left alone, will happily spend hours running tests instead of making progress. The harness prints incremental progress infrequently (to avoid polluting context) and includes a default `--fast `option that runs a 1% or 10% random sample. This subsample is deterministic per-agent but random across VMs, so Claude still covers all files but each agent can perfectly identify regressions.
+- <b>Context window pollution:</b> The test harness should not print thousands of useless bytes. At most, it should print a few lines of output and log all important information to a file so Claude can find it when needed. Logfiles should be easy to process automatically: if there are errors, Claude should write ERROR and put the reason on the same line so grep will find it. It helps to pre-compute aggregate summary statistics so Claude doesn't have to recompute them.
+- <b>Time blindness:</b> Claude can't tell time and, left alone, will happily spend hours running tests instead of making progress. The harness prints incremental progress infrequently (to avoid polluting context) and includes a default `--fast `option that runs a 1% or 10% random sample. This subsample is deterministic per-agent but random across VMs, so Claude still covers all files but each agent can perfectly identify regressions.
 
 ### Make parallelism easy
 
@@ -104,7 +104,7 @@ Parallelism also enables specialization. LLM-written code frequently re-implemen
 
 ## Stress testing the limits of agent teams
 
-This project was designed as a capability benchmark. I am interested in stress-testing the limits of what LLMs can just *barely* achieve today in order to help us prepare for what models will reliably achieve in the future.
+This project was designed as a capability benchmark. I am interested in stress-testing the limits of what LLMs can just <i>barely</i> achieve today in order to help us prepare for what models will reliably achieve in the future.
 
 I’ve been using the C Compiler project as a benchmark across the entire Claude 4 model series. As I did with prior projects, I started by drafting what I wanted: a from-scratch optimizing compiler with no dependencies, GCC-compatible, able to compile the Linux kernel, and designed to support multiple backends. While I specified some aspects of the design (e.g., that it should have an SSA IR to enable multiple optimization passes) I did not go into any detail on how to do so.
 
@@ -121,7 +121,7 @@ The compiler, however, is not without limitations. These include:
 - It lacks the 16-bit x86 compiler that is necessary to boot Linux out of real mode. For this, it calls out to GCC (the x86_32 and x86_64 compilers are its own).
 - It does not have its own assembler and linker; these are the very last bits that Claude started automating and are still somewhat buggy. The demo video was produced with a GCC assembler and linker.
 - The compiler successfully builds many projects, but not all. It's not yet a drop-in replacement for a real compiler.
-- The generated code is not very efficient. Even with all optimizations enabled, it outputs less efficient code than GCC with all optimizations *disabled.*
+- The generated code is not very efficient. Even with all optimizations enabled, it outputs less efficient code than GCC with all optimizations <i>disabled.</i>
 - The Rust code quality is reasonable, but is nowhere near the quality of what an expert Rust programmer might produce.
 
 The resulting compiler has nearly reached the limits of Opus’s abilities. I tried (hard!) to fix several of the above limitations but wasn’t fully successful. New features and bugfixes frequently broke existing functionality.

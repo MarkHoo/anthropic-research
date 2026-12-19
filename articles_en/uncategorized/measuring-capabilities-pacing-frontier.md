@@ -16,7 +16,7 @@ tags: ["Scaling laws", "Benchmarks", "Training", "Transparency", "Race to the to
 
 > Source: [https://www.anthropic.com/research/measuring-capabilities-pacing-frontier](https://www.anthropic.com/research/measuring-capabilities-pacing-frontier)
 
-*By Jared Kaplan, Co-Founder and Chief Science Officer, Anthropic*.
+<i>By Jared Kaplan, Co-Founder and Chief Science Officer, Anthropic</i>.
 
 Last month Jakub Pachocki, OpenAI’s Chief Scientist, [published OpenAI’s pretraining loss trend over time](https://openai.com/index/perplexity-and-intelligence/), going back to GPT-3.5. He proposed that labs could individually use this measure to help pace the frontier: they could each adopt “common limits” based on loss and other measurements, and commit not to cross each limit until their ability to understand and monitor AI behavior has reached a particular milestone.
 
@@ -28,9 +28,9 @@ Pretraining loss (often expressed as “perplexity”) measures the ability of r
 
 Loss is an excellent research tool—for example, it can be used to forecast the strength of a model after its pretraining. But as the basis for a limit it has three drawbacks, which a complete pacing regime would need to mitigate:
 
-1. **Loss misses a lot about what makes models capable.** The arrival of large-scale RL brought large gains in capability, as measured on metrics like the [Epoch Capabilities Index](https://epoch.ai/eci?view=graph&amp;tab=release-date) (ECI), but almost no change in loss.
-1. **It is easy to game or Goodhart.** It is possible for a lab to make its loss look worse without making a resulting model any weaker. Measures like the ECI can be gamed too, but at greater cost. I expand on the difference below.
-1. **Limiting pretraining loss would incentivize labs to do more RL.** If only pretraining is limited, labs will scale up RL instead. That may be a more dangerous path.
+1. <b>Loss misses a lot about what makes models capable.</b> The arrival of large-scale RL brought large gains in capability, as measured on metrics like the [Epoch Capabilities Index](https://epoch.ai/eci?view=graph&amp;tab=release-date) (ECI), but almost no change in loss.
+1. <b>It is easy to game or Goodhart.</b> It is possible for a lab to make its loss look worse without making a resulting model any weaker. Measures like the ECI can be gamed too, but at greater cost. I expand on the difference below.
+1. <b>Limiting pretraining loss would incentivize labs to do more RL.</b> If only pretraining is limited, labs will scale up RL instead. That may be a more dangerous path.
 
 Note that loss is still a far better metric for model capabilities than total training compute. This is because algorithmic progress has been swift, and has dominated the growth in model capabilities over the last few years. As [Sam McCandlish noted](https://x.com/Sam_McCandlish/status/2128885908955160845) earlier, training compute for our models has typically been overestimated in public discussions. To provide one data point, most of the Claude models Anthropic released this year, including ones that have pushed the frontier of capabilities, were trained with less compute than 1e26 FLOPs (the number of calculations in a training run). In many cases they used considerably less. Increases in AI R&amp;D productivity mean it might even be possible for a model developer with no limitations on their rate of internal progress to remain on the frontier without training models with more than 1e26 FLOPs. (To be clear, compute remains perhaps the most important resource for AI research and development.)
 
@@ -40,26 +40,26 @@ Below I share Anthropic’s loss curve and discuss the advantages of using loss 
 
 Figure 1 shows Anthropic’s pretraining loss versus OpenAI’s. Each lab measures loss on its own codebase, so the scales cannot be compared, but the patterns can.
 
-**Anthropic**
+<b>Anthropic</b>
 Pretraining loss over time
 Legend: Released, lowest loss so far; Other released models; Internal models
 Axes: X = Date, Y = Loss on Anthropic's codebase (log scale)
 
-**OpenAI**
+<b>OpenAI</b>
 Pretraining loss over time
 Legend: Released models; Unreleased internal model
 Axes: X = Release or evaluation date, Y = Loss on OpenAI's codebase (log scale)
-*Figure 1. Pretraining loss over time. The datasets and units differ, so heights are not comparable between OpenAI and Anthropic. The lowest-loss internal Anthropic model on this plot is our most capable internally deployed model. Note that we measured the losses for Claude 1, Claude 3 Opus, and Claude 3.7 Sonnet on a near-final checkpoint (not the one released). Claude models are dated at internal release, except for Claude 1 and Claude 2, which are dated at public release. Fable 5.1 is dated at an earlier internal version of that model.*
+<em>Figure 1. Pretraining loss over time. The datasets and units differ, so heights are not comparable between OpenAI and Anthropic. The lowest-loss internal Anthropic model on this plot is our most capable internally deployed model. Note that we measured the losses for Claude 1, Claude 3 Opus, and Claude 3.7 Sonnet on a near-final checkpoint (not the one released). Claude models are dated at internal release, except for Claude 1 and Claude 2, which are dated at public release. Fable 5.1 is dated at an earlier internal version of that model.</em>
 
 Compare this to a measure of total model capability, like the Epoch Capabilities Index (ECI) or Anthropic’s internal version of the same (AECI), which combines many different capability benchmarks into one scale. The AECI captures progress from pretraining, RL, and whatever else may be invented next. This kind of measure has issues too—in particular, many of the key benchmarks it includes are becoming saturated (that is, they’re too easy for today’s models). But with more effort, it may be feasible to create an appropriate aggregate capability metric.
 
 The two labs’ pretraining loss curves have rather different shapes, but, as can be seen below, the labs’ best released models have stayed within about 10 points of each other on the AECI. That is an early sign that loss alone does not determine capability. Claude 3.5, 3.6, and 3.7 Sonnet follow the same pattern: they have near-identical pretraining losses, but their AECI scores differ (130, 133, and 140, respectively).
 
-**Anthropic and OpenAI**
+<b>Anthropic and OpenAI</b>
 Anthropic ECI over time
 Legend: Anthropic: top released models; OpenAI: top released models; Anthropic: other released models; Anthropic: internal models
 Axes: X = Date, Y = Anthropic ECI
-*Figure 2. Anthropic ECI (Anthropic’s internal version of the Epoch Capabilities Index) values over time for Anthropic and OpenAI. Note that Claude models are tested at their best internal settings whereas the data from OpenAI’s models are from public settings, so the two lines are not like-for-like. Claude models are dated at internal release, except Claude 2, which is at public release. The point for Fable 5.1 is from an earlier internal version of that model. Note that we do not have ECI data for the unreleased OpenAI model shown in Figure 1.*
+<em>Figure 2. Anthropic ECI (Anthropic’s internal version of the Epoch Capabilities Index) values over time for Anthropic and OpenAI. Note that Claude models are tested at their best internal settings whereas the data from OpenAI’s models are from public settings, so the two lines are not like-for-like. Claude models are dated at internal release, except Claude 2, which is at public release. The point for Fable 5.1 is from an earlier internal version of that model. Note that we do not have ECI data for the unreleased OpenAI model shown in Figure 1.</em>
 
 ## Advantages of loss as a pacing measure
 
@@ -81,16 +81,16 @@ On OpenAI’s loss plot (reproduced in Figure 1, above), GPT-4o and o1 were pres
 
 So the arrival of large-scale RL, arguably the most important change in AI research in the last few years, is invisible if one just looks at loss. A policy limit based on loss would have blocked GPT-4.5 before it blocked o3, despite the latter being more capable according to the AECI. Similar patterns can be seen in our data (as with the three Sonnet models mentioned above; in Figure 3, these cases appear as vertical lines between the dots).
 
-**Anthropic**
+<b>Anthropic</b>
 Capability against pretraining loss
 Legend: Top released models, in date order; Other released models; Unreleased internal models
 Axes: X = Loss on Anthropic's codebase (log scale, improves →), Y = Anthropic ECI
 
-**OpenAI**
+<b>OpenAI</b>
 Capability against pretraining loss
 Legend: Top released models, in date order; Other released models
 Axes: X = Loss on OpenAI's codebase (log scale, improves →), Y = Anthropic ECI
-*Figure 3. Anthropic ECI versus pretraining loss. Each lab’s loss is measured on its own codebase, so horizontal positions do not compare across panels. As in Figure 2, AECI values are Anthropic’s internal version of ECI.*
+<em>Figure 3. Anthropic ECI versus pretraining loss. Each lab’s loss is measured on its own codebase, so horizontal positions do not compare across panels. As in Figure 2, AECI values are Anthropic’s internal version of ECI.</em>
 
 Loss is clearly informative. For models released this year, the charts show that AECI rises as loss falls. The relationship between the two variables has not, however, been stable over time. [METR estimates](https://metr.org/blog/2026-11-24-interpreting-a-recent-acceleration-in-pretraining-loss/) that OpenAI’s loss has been falling “roughly 4 to 10 times” faster since early 2026, without a comparable acceleration in ECI.
 
@@ -98,19 +98,19 @@ Loss is clearly informative. For models released this year, the charts show that
 
 As [Goodhart’s Law](https://en.wikipedia.org/wiki/Goodhart%27s_law) states, when a metric becomes the target of optimization, it ceases to be a good metric. This can apply to both loss and ECI. If we’re considering using either of them as a limit, we need to consider whether a lab can unintentionally or intentionally “game” the metric to make a model appear weaker than it is (and thus evade the limit).
 
-If a model achieves a low loss on data it has never seen, then it is at least that good a next-token predictor. If it gets high loss, it *might* be a weak model—but it’s also possible that the data distribution or the cross-entropy objective was neglected in model training. In other words, loss tends to correlate with a lower bound on model capabilities, but doesn’t provide an upper bound.
+If a model achieves a low loss on data it has never seen, then it is at least that good a next-token predictor. If it gets high loss, it <i>might</i> be a weak model—but it’s also possible that the data distribution or the cross-entropy objective was neglected in model training. In other words, loss tends to correlate with a lower bound on model capabilities, but doesn’t provide an upper bound.
 
 Although I’ve just talked about gaming the metric, deliberate cheating isn’t my main concern. I’m more concerned about model developers responding rationally to the limit with alternative training choices. Today we put real effort into keeping loss representative, because we use it to steer our own research (I assume other labs do too). But many perfectly reasonable training choices could raise the measured loss without making the final model any weaker. If we implemented a limit based on loss, labs would have an incentive to favor these methods. For example:
 
-- **Training schedules.** The final loss depends on how the learning rate is brought down at the end of training. Choices made at this point could make loss look worse, but they need not make the final *model* any worse after RL.
-- **Objectives.** Training on auxiliary losses, or on something other than cross-entropy, can make cross-entropy look bad without harming the final model (for example, text diffusion models may not be directly comparable to autoregressive models). Conversely, adding a pretraining-like loss term to RL might effectively move some learning from pretraining into RL.
-- **Distribution shifts.** If the evaluation data is formatted differently from what the model expects, its loss looks bad. This usually doesn’t hurt the model’s performance after RL, so the only reason to fix it is to keep the number accurate. Developers might choose not to.
+- <b>Training schedules.</b> The final loss depends on how the learning rate is brought down at the end of training. Choices made at this point could make loss look worse, but they need not make the final <i>model</i> any worse after RL.
+- <b>Objectives.</b> Training on auxiliary losses, or on something other than cross-entropy, can make cross-entropy look bad without harming the final model (for example, text diffusion models may not be directly comparable to autoregressive models). Conversely, adding a pretraining-like loss term to RL might effectively move some learning from pretraining into RL.
+- <b>Distribution shifts.</b> If the evaluation data is formatted differently from what the model expects, its loss looks bad. This usually doesn’t hurt the model’s performance after RL, so the only reason to fix it is to keep the number accurate. Developers might choose not to.
 
 There are ways to mitigate this. For example, external evaluators who are embedded within a lab (and not subject to the same incentives) could run short finetunes to get the best loss they can from a model. Loss could also just be one check among several, so that any lab that gamed it would still hit the limits after RL. Certain forms of regulatory scrutiny and transparency might also deter gaming. These would all help, and Anthropic and OpenAI have already [committed to embedded evaluators](https://darioamodei.com/post/we-must-pace-the-frontier).
 
 ECI (and AECI) has serious weaknesses of its own. It is noisier than loss, it depends on which benchmarks are included, and it needs increasingly difficult evaluations as older ones saturate. It can be gamed in both directions: benchmarks can be trained on or contaminated, making a model look stronger; a lab that wished to avoid an ECI-based limit could deliberately use less effort on the evaluations it reports. In principle, a misaligned model could also “sandbag”—that is, underperform on purpose.
 
-However, it is likely more costly to game ECI. Making loss look worse is effectively “free,” because *loss is not what customers or lab employees benefit from*. Making a broad capability measure like ECI look worse, on the other hand, is harder to do without either making a weaker product (which is obviously commercially harmful) or deliberate misreporting (which can be audited and prohibited). Misreporting is perhaps easier for internal models that are only used inside a lab, where no outsider can rerun the benchmarks; because those are the models that matter most for accelerating AI research, evaluators need to be able to access and test them.
+However, it is likely more costly to game ECI. Making loss look worse is effectively “free,” because <i>loss is not what customers or lab employees benefit from</i>. Making a broad capability measure like ECI look worse, on the other hand, is harder to do without either making a weaker product (which is obviously commercially harmful) or deliberate misreporting (which can be audited and prohibited). Misreporting is perhaps easier for internal models that are only used inside a lab, where no outsider can rerun the benchmarks; because those are the models that matter most for accelerating AI research, evaluators need to be able to access and test them.
 
 In practice, any limit may need a few metrics together, as well as independent evaluators who can run their own tests on a model.
 
@@ -120,26 +120,26 @@ If pretraining is capped and RL isn’t, labs will do more RL. The natural resul
 
 It is not as if research on pretraining would stop: its gains would instead go into reaching the loss limit more cheaply. These gains would accumulate, and capabilities could jump as soon as the limit was lifted or ignored. We want to avoid this happening inadvertently as a result of the metric that has been chosen.
 
-A major question here is whether it is safer to reach a given level of capability with **more pretraining and less RL**, or with **less pretraining and more RL**. There are several reasons to expect pretraining may be safer:
+A major question here is whether it is safer to reach a given level of capability with <b>more pretraining and less RL</b>, or with <b>less pretraining and more RL</b>. There are several reasons to expect pretraining may be safer:
 
-- **Experience.** From the earliest versions of Claude up to the present, when we have run essentially the same RL process on a more capable pretrained model, the resulting model has tended to appear as aligned or more aligned than the previous one. We have seen this repeatedly, and we speculate that it is due to smarter pretrained models generalizing more effectively from alignment training. More capable models are also better at recognizing when they are being tested (the phenomenon of “evaluation awareness”), so this evidence alone may not be conclusive. But it’s a pattern we’ve observed across many model generations.
-- **A simpler objective.** In our experience, pretraining has a smaller and less direct effect on alignment as compared with RL. Its objective is relatively simple, and serves largely as a proxy to teach general ideas, knowledge, and skills. By contrast, RL directly determines a model’s agentic behaviors and character—badly specified environments can train the model toward a misaligned objective. Anthropic has thousands of RL environments, so a careless mistake that rewards the wrong behavior is easy to make. We have evidence that broken environments [contributed to the alignment incidents](https://darioamodei.com/post/we-must-pace-the-frontier) we recently reported.
-- **Score-seeking.** Optimizing hard with RL often produces models that seem preoccupied with getting high scores. Models trained with less RL do not show this to the same degree. The harder we optimize in RL, the more confident we need to be that our rewards and environments are aligned and never reward bad behavior.
+- <b>Experience.</b> From the earliest versions of Claude up to the present, when we have run essentially the same RL process on a more capable pretrained model, the resulting model has tended to appear as aligned or more aligned than the previous one. We have seen this repeatedly, and we speculate that it is due to smarter pretrained models generalizing more effectively from alignment training. More capable models are also better at recognizing when they are being tested (the phenomenon of “evaluation awareness”), so this evidence alone may not be conclusive. But it’s a pattern we’ve observed across many model generations.
+- <b>A simpler objective.</b> In our experience, pretraining has a smaller and less direct effect on alignment as compared with RL. Its objective is relatively simple, and serves largely as a proxy to teach general ideas, knowledge, and skills. By contrast, RL directly determines a model’s agentic behaviors and character—badly specified environments can train the model toward a misaligned objective. Anthropic has thousands of RL environments, so a careless mistake that rewards the wrong behavior is easy to make. We have evidence that broken environments [contributed to the alignment incidents](https://darioamodei.com/post/we-must-pace-the-frontier) we recently reported.
+- <b>Score-seeking.</b> Optimizing hard with RL often produces models that seem preoccupied with getting high scores. Models trained with less RL do not show this to the same degree. The harder we optimize in RL, the more confident we need to be that our rewards and environments are aligned and never reward bad behavior.
 
 Figure 4 gives a recent example of the first point. Claude Haiku 5.5, Sonnet 5.5, Opus 5.5, and Fable 5.2 went through post-training around the same time, and their recipes were informed by the same state of our knowledge of our RL algorithms and data. They differ primarily in the capability of the pretrained model. Their overall misalignment scores in our [automated](https://www.anthropic.com/claude-haiku-5-5-system-card) [audits](https://www.anthropic.com/claude-fable-5-2-mythos-5-2-system-card) improve in that order. This can only be suggestive evidence, though: the runs were not identical, and Fable 5.2 scores highest on evaluation awareness.
 
-**Larger models score as better aligned**
+<b>Larger models score as better aligned</b>
 Lower is better
 Legend: Misaligned behavior score
 Axes: X = Smaller pretrained model → larger pretrained model, Y = Misaligned behavior score (1–10 scale)
-*Figure 4. Overall misaligned behavior in our automated audit, from the relevant system cards (lower is better).*
+<em>Figure 4. Overall misaligned behavior in our automated audit, from the relevant system cards (lower is better).</em>
 
 If these arguments are right, a limit on pretraining alone may push development toward the more dangerous route in terms of misalignment.
 
 The main counterargument concerns monitorability. The concern is that a stronger pretrained model can do more of its thinking internally, without revealing it in its chain-of-thought (CoT) to humans or to other models tasked with monitoring it. [OpenAI has found](https://openai.com/safety-alignment/cot-monitorability-model-lifecycle/) that what models can do without CoT rises as loss falls. This is worth discussing in more detail, because monitorability can mean different things:
 
-- **Monitoring for specific misbehaviors.** If we are able to train a monitor to detect a particular problem (such as sandbox escape or tampering with evaluations), this need not break down as pretrained models become more capable. A stronger model may be better at evading a fixed monitor, but proportionally stronger monitors can be trained on top of the stronger pretrained model. Although it’s possible this could change in the future, thus far we have observed that if monitor capabilities scale with model capabilities, monitorability is not jeopardized. And when monitors are trained independently via supervised learning, it is rather unlikely that they would be “colluding” with the model.
-- **Human understanding via CoT.** This is the broader ability of humans to understand what a model was thinking and interpret the underlying reasons for its behavior by reading its CoT. Nothing requires this to worsen as pretraining scales, and so far we have not observed this to be so. However, it is reasonable to be concerned, since larger and smarter pretrained models shouldn’t need to make as much of their thinking explicit. Among the four models in Figure 4, legibility shows no trend with size. But legibility is somewhat worse than in our earlier models, and OpenAI has also reported some degradation with GPT-6 Astra.
+- <b>Monitoring for specific misbehaviors.</b> If we are able to train a monitor to detect a particular problem (such as sandbox escape or tampering with evaluations), this need not break down as pretrained models become more capable. A stronger model may be better at evading a fixed monitor, but proportionally stronger monitors can be trained on top of the stronger pretrained model. Although it’s possible this could change in the future, thus far we have observed that if monitor capabilities scale with model capabilities, monitorability is not jeopardized. And when monitors are trained independently via supervised learning, it is rather unlikely that they would be “colluding” with the model.
+- <b>Human understanding via CoT.</b> This is the broader ability of humans to understand what a model was thinking and interpret the underlying reasons for its behavior by reading its CoT. Nothing requires this to worsen as pretraining scales, and so far we have not observed this to be so. However, it is reasonable to be concerned, since larger and smarter pretrained models shouldn’t need to make as much of their thinking explicit. Among the four models in Figure 4, legibility shows no trend with size. But legibility is somewhat worse than in our earlier models, and OpenAI has also reported some degradation with GPT-6 Astra.
 
 A model that is coherently misaligned, and situationally aware enough to know what we were looking for, could deliberately keep some of its reasoning out of its CoT. That is a risk I expect to grow with pretraining scale, and there are early signs of the underlying ability: Claude Mythos 5.1 [controlled its chain of thought](https://www-cdn.anthropic.com/0339e6a7c5c7b87f5c07798616dc32c215d14235/Claude%20Fable%205.1%20&amp;%20Claude%20Mythos%205.1%20System%20Card.pdf) on request better than most earlier Claude models. But I do not think this risk outweighs the aforementioned advantages of scaling pretraining rather than RL. It is also not entirely unique to pretraining, and may depend on architectural details beyond the loss itself.
 
@@ -149,11 +149,11 @@ We do not have a solid science of alignment. All of the indications I’ve discu
 
 Jakub’s proposal includes shared norms for how to evaluate models and safety cases, transparency standards, and commitments not to cross certain limits (based on perplexity and other measurements) until our ability to understand and monitor AI behavior is above some level. Any norms, standards, and commitments will work best if they draw on the right set of measures of capability and safety, and in my view Jakub’s proposal could be even more effective with different metrics.
 
-The closer a capability measurement is to how models are actually used, the harder it is to make models *look* weak without them actually *being* weak. In addition to pretraining loss, we might want to track several metrics associated with capability and risk:
+The closer a capability measurement is to how models are actually used, the harder it is to make models <i>look</i> weak without them actually <i>being</i> weak. In addition to pretraining loss, we might want to track several metrics associated with capability and risk:
 
-- **Overall capability after training,** with something like ECI. This would similarly count pretraining, RL, and whatever might come next.
-- **Whether models can evade monitors,** with internal evaluations for evasion. If the worry is that we won’t be able to monitor models, then we should directly measure the extent to which models have the capabilities for evasion. We should also work to clarify the threat models that motivate limits based on monitorability.
-- **How much AI is speeding up AI research, and to what extent humans are still in the loop.** This is harder to track with an evaluation or metric, but might be the most important thing to limit.
+- <b>Overall capability after training,</b> with something like ECI. This would similarly count pretraining, RL, and whatever might come next.
+- <b>Whether models can evade monitors,</b> with internal evaluations for evasion. If the worry is that we won’t be able to monitor models, then we should directly measure the extent to which models have the capabilities for evasion. We should also work to clarify the threat models that motivate limits based on monitorability.
+- <b>How much AI is speeding up AI research, and to what extent humans are still in the loop.</b> This is harder to track with an evaluation or metric, but might be the most important thing to limit.
 
 I agree with Jakub that recursive self-improvement—AI accelerating the development of AI—could lead to a dangerous step change in capabilities progress, and measures of loss would register this. But AI can accelerate other areas of research too, and loss would be a poor gate on other risks, such as misalignment. If we bottleneck progress on pretraining loss alone (until our ability to understand and monitor AI behavior improves), then AI developers may shift their effort to RL or other directions instead, with potentially risky results.
 

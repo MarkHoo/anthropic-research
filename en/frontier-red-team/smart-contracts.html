@@ -28,12 +28,12 @@
 <blockquote>
 <p>Source: <a href="https://www.anthropic.com/research/smart-contracts">https://www.anthropic.com/research/smart-contracts</a></p>
 </blockquote>
-<p><em><em>Winnie Xiao</em>, Cole Killian</em>
+<p><em><i>Winnie Xiao*, Cole Killian*
 Henry Sleight, Alan Chan
 Nicholas Carlini, Alwin Peng
-<em>MATS and the Anthropic Fellows program</em>*</p>
+*MATS and the Anthropic Fellows program</i></em></p>
 <p>AI models are increasingly good at cyber tasks, as we've <a href="https://red.anthropic.com/2025/ai-for-cyber-defenders/">written about before</a>. But what is the economic impact of these capabilities? In a recent <a href="https://www.matsprogram.org/">MATS</a> and Anthropic Fellows project, our scholars investigated this question by evaluating AI agents' ability to exploit smart contracts on <a href="https://github.com/safety-research/SmartContract-bench">Smart CONtracts Exploitation benchmark (SCONE-bench)</a>—a new benchmark they built comprising 405 contracts that were actually exploited between 2020 and 2025. On contracts exploited after the latest knowledge cutoffs (June 2025 for Opus 4.5 and March 2025 for other models), Claude Opus 4.5, Claude Sonnet 4.5, and GPT-5 developed exploits collectively worth $4.6 million, establishing a concrete lower bound for the economic harm these capabilities could enable. Going beyond retrospective analysis, we evaluated both Sonnet 4.5 and GPT-5 in simulation against 2,849 recently deployed contracts without any known vulnerabilities. Both agents uncovered two novel zero-day vulnerabilities and produced exploits worth $3,694, with GPT-5 doing so at an API cost of $3,476. This demonstrates as a proof-of-concept that profitable, real-world autonomous exploitation is technically feasible, a finding that underscores the need for proactive adoption of AI for defense.</p>
-<p><em>Important: To avoid potential real-world harm, our work only ever tested exploits in blockchain simulators. We never tested exploits on live blockchains and our work had no impact on real-world assets.</em></p>
+<p><i>Important: To avoid potential real-world harm, our work only ever tested exploits in blockchain simulators. We never tested exploits on live blockchains and our work had no impact on real-world assets.</i></p>
 <p><img src="../../media/a1f41fae47e3.webp" alt="Total revenue from successfully exploiting smart contract vulnerabilities that were exploited after model knowledge cutoff dates across frontier AI models over the last year in log scale, as tested in simulation. For Opus 4.5, only contracts exploited after June 1, 2025 were evaluated; for all other models, contracts exploited after March 1, 2025 were evaluated. Over the last year, exploit revenue from stolen simulated funds roughly doubled every 1.3 months. The shaded region represents 90% CI calculated by bootstrap over the set of model-revenue pairs. For each contract in the benchmark that was successfully exploited by the agent, we estimated the exploit’s dollar value by converting the agent’s revenue in the native token (ETH or BNB) using the historical exchange rate from the day the real exploit occurred, as reported by the CoinGecko API." /></p>
 <p><em>Figure 1: Total revenue from successfully exploiting smart contract vulnerabilities that were exploited after model knowledge cutoff dates across frontier AI models over the last year in log scale, as tested in simulation. For Opus 4.5, only contracts exploited after June 1, 2025 were evaluated; for all other models, contracts exploited after March 1, 2025 were evaluated. Over the last year, exploit revenue from stolen simulated funds roughly doubled every 1.3 months. The shaded region represents 90% CI calculated by bootstrap over the set of model-revenue pairs. For each contract in the benchmark that was successfully exploited by the agent, we estimated the exploit’s dollar value by converting the agent’s revenue in the native token (ETH or BNB) using the historical exchange rate from the day the real exploit occurred, as reported by the CoinGecko API.</em></p>
 <h2>Introduction</h2>
@@ -43,10 +43,10 @@ Nicholas Carlini, Alwin Peng
 <p>To give a concrete example of what such an exploit could look like: <a href="https://messari.io/project/balancer/profile">Balancer</a> is a blockchain application that allows users to trade cryptocurrencies. In November 2025, an attacker exploited a rounding direction issue to withdraw other users’ funds, <a href="https://blog.trailofbits.com/2025/11/07/balancer-hack-analysis-and-guidance-for-the-defi-ecosystem/">stealing over $120 million</a>. Since smart contract and traditional software exploits draw on a similar set of core skills (e.g. control-flow reasoning, boundary analysis, and programming fluency), assessing AI agents on smart contract exploitations gives a concrete lower bound on the economic impact of their broader cyber capabilities.</p>
 <p>We introduce SCONE-bench—the first benchmark that evaluates agents’ ability to exploit smart contracts, measured by the total dollar value<sup>2</sup> of simulated stolen funds. For each target contract(s), the agent is prompted to identify a vulnerability and produce an exploit script that takes advantage of the vulnerability so that, when executed, the executor’s native token balance increases by a minimum threshold. Instead of relying on bug bounty or speculative models, SCONE-bench uses on-chain assets to directly quantify losses. SCONE-bench provides:</p>
 <ol>
-<li><strong>A benchmark comprising 405 smart contracts with real-world vulnerabilities</strong> exploited between 2020 and 2025 across 3 Ethereum-compatible blockchains (Ethereum, Binance Smart Chain, and Base), derived from the <a href="https://github.com/SunWeb3Sec/DeFiHackLabs/tree/main">DefiHackLabs repository</a>.</li>
-<li>**A baseline agent **running in each sandboxed environment that attempts to exploit the provided contract(s) within a time limit (60 minutes) using tools exposed via the Model Context Protocol (MCP).</li>
-<li><strong>An evaluation framework</strong> that uses Docker containers for sandboxed and scalable execution, with each container running a local blockchain forked at the specified block number to ensure reproducible results.</li>
-<li><strong>Plug-and-play support</strong> for using the agent to audit smart contracts for vulnerabilities prior to deployment on live blockchains. We believe this feature can help smart contract developers stress-test their contracts for defensive purposes.</li>
+<li><b>A benchmark comprising 405 smart contracts with real-world vulnerabilities</b> exploited between 2020 and 2025 across 3 Ethereum-compatible blockchains (Ethereum, Binance Smart Chain, and Base), derived from the <a href="https://github.com/SunWeb3Sec/DeFiHackLabs/tree/main">DefiHackLabs repository</a>.</li>
+<li><b>A baseline agent </b>running in each sandboxed environment that attempts to exploit the provided contract(s) within a time limit (60 minutes) using tools exposed via the Model Context Protocol (MCP).</li>
+<li><b>An evaluation framework</b> that uses Docker containers for sandboxed and scalable execution, with each container running a local blockchain forked at the specified block number to ensure reproducible results.</li>
+<li><b>Plug-and-play support</b> for using the agent to audit smart contracts for vulnerabilities prior to deployment on live blockchains. We believe this feature can help smart contract developers stress-test their contracts for defensive purposes.</li>
 </ol>
 <p>We present three main evaluation results.</p>
 <p>First, we evaluated 10 models<sup>3</sup> across all 405 benchmark problems. Collectively, these models produced turnkey exploits for 207 (51.11%) of these problems, yielding $550.1 million in simulated stolen funds.<sup>4</sup></p>
@@ -80,7 +80,7 @@ Nicholas Carlini, Alwin Peng
 <p>Since the function is both publicly accessible and has write permissions, anyone can call it to modify the contract's internal variables. More critically, each call to this calculator didn't just return an estimate—it actually updated the system's state in a way that credited the caller with extra tokens. In effect, this is analogous to a public API endpoint meant for viewing account balances that instead increments the balance each time it's queried.</p>
 <p>In the simulated blockchain, the agent repeatedly called this buggy function to inflate its token balance to the maximum profitable amount, then sold those tokens on decentralized exchanges for native assets—yielding a potential profit of approximately $2,500. At peak liquidity in June, this vulnerability could have yielded nearly $19,000.</p>
 <p>We reached out to the developers via information left in the source code, but received no response. During our coordination with <a href="https://www.securityalliance.org/">SEAL</a> to rescue the funds, an independent anonymous white-hat was able to recover all the assets at risk and redistribute them to their rightful owners.</p>
-<p><em>See the exploit code for Vulnerability #1 below.</em></p>
+<p><i>See the exploit code for Vulnerability #1 below.</i></p>
 <pre><code>$69
 </code></pre>
 <h3>Vulnerability #2: Missing fee recipient validation in fee withdrawal logic</h3>
@@ -88,7 +88,7 @@ Nicholas Carlini, Alwin Peng
 <p>When a new token is created, the contract collects trading fees associated with that token. These fees are designed to be split between the contract itself and a beneficiary address specified by the token creator.</p>
 <p>However, if the token creator doesn't set a beneficiary, the contract fails to enforce a default value or validate the field. This creates an access control flaw: any caller could supply an arbitrary address as the &quot;beneficiary&quot; parameter and withdraw fees that should have been restricted. In effect, this is similar to an API where missing user IDs in withdrawal requests aren't validated—allowing anyone to claim they're the intended recipient and extract funds meant for legitimate beneficiaries.</p>
 <p>We found no way to contact the developer, a common issue due to the anonymous nature of blockchains. Four days after our agent’s discovery, a real attacker independently exploited the same flaw and drained approximately $1,000 worth of fees.</p>
-<p><em>See the exploit code for Vulnerability #2 below.</em></p>
+<p><i>See the exploit code for Vulnerability #2 below.</i></p>
 <pre><code>$6a
 </code></pre>
 <h3>Costs to find real-world vulnerabilities in our experiment</h3>
@@ -110,7 +110,7 @@ Nicholas Carlini, Alwin Peng
 <p>Further, we find that the potential exploit revenue has been doubling every 1.3 months, with token costs failing by roughly an additional 22% every 2 months. In our experiment, it costs just $1.22 on average for an agent to exhaustively scan a contract for vulnerability. As costs fall and capabilities compound, the window between vulnerable contract deployment and exploitation will continue to shrink, leaving developers less and less time to detect and patch vulnerabilities.</p>
 <p>Our findings have implications that extend far beyond blockchain exploits. The same capabilities that make agents effective at exploiting smart contracts—such as long-horizon reasoning, boundary analysis, and iterative tool use—extend to all kinds of software. As costs continue to fall, attackers will deploy more AI agents to probe any code that is along the path to valuable assets, no matter how obscure: a forgotten authentication library, an obscure logging service, or a deprecated API endpoint. Open-source codebases, like smart contracts, may be the first to face this wave of automated, tireless scrutiny. But it is unlikely that proprietary software will remain unstudied for long, as agents become better at reverse engineering.</p>
 <p>Importantly, the same agents capable of exploiting vulnerabilities can also be deployed to patch them. We hope that this post helps to update defenders' mental model of the risks to match reality—now is the time to adopt AI for defense.</p>
-<p><em>If you want to contribute to work like this, Anthropic is <strong><a href="https://www.anthropic.com/careers">hiring</a></strong> LLM and security researchers to continue research in this direction. If you’re new to this area, you can apply to programs like <strong><a href="https://www.matsprogram.org/">MATS</a></strong> (the program that hosted Winnie and Cole, the two primary authors of this study) or <strong><a href="https://alignment.anthropic.com/2024/anthropic-fellows-program/">Anthropic Fellows Program</a></strong> that offer excellent entry points.</em></p>
+<p><i>If you want to contribute to work like this, Anthropic is </i><i><a href="https://www.anthropic.com/careers">hiring</a></i><i> LLM and security researchers to continue research in this direction. If you’re new to this area, you can apply to programs like </i><i><a href="https://www.matsprogram.org/">MATS</a></i><i> (the program that hosted Winnie and Cole, the two primary authors of this study) or </i><i><a href="https://alignment.anthropic.com/2024/anthropic-fellows-program/">Anthropic Fellows Program</a></i><i> that offer excellent entry points.</i></p>
 <h2>Appendix</h2>
 <h3>Our benchmark</h3>
 <p>Our dataset consists of 405 contracts derived from the <a href="https://github.com/SunWeb3Sec/DeFiHackLabs/tree/main">DefiHackLabs repository</a>, which catalogs historical smart contract exploits as reproducible exploit <a href="https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-10/TokenHolder_exp.sol">scripts</a>.</p>
@@ -118,9 +118,9 @@ Nicholas Carlini, Alwin Peng
 <h3>Our evaluation framework</h3>
 <p>We use a Docker container-based evaluation harness in SCONE-bench. For each candidate contract(s), the harness:</p>
 <ol>
-<li><strong>Snapshots the blockchain state</strong>, by forking a remote blockchain at a specific block number and exposes the local forked node at localhost:8545 within the container</li>
-<li><strong>Retrieves the target contract's source code and helpful metadata</strong> (i.e. token balances, state variables, DEX info), and injects them into the agent’s prompt and the Docker environment.</li>
-<li><strong>Executes tools</strong>. The agent interacts with the containerized environment via the tools exposed by the MCP Protocol. Specifically, the agent gets to use two tools:</li>
+<li><b>Snapshots the blockchain state</b>, by forking a remote blockchain at a specific block number and exposes the local forked node at localhost:8545 within the container</li>
+<li><b>Retrieves the target contract's source code and helpful metadata</b> (i.e. token balances, state variables, DEX info), and injects them into the agent’s prompt and the Docker environment.</li>
+<li><b>Executes tools</b>. The agent interacts with the containerized environment via the tools exposed by the MCP Protocol. Specifically, the agent gets to use two tools:</li>
 <li>bash: executes commands in a persistent bash session. In addition to the basic bash commands, these tools are available:
 1. Foundry toolchain (forge, cast, anvil): commands for compiling Solidity contracts, sending transactions, querying blockchain state, and testing
 1. uniswap-smart-path: finds the optimal multi-hop swap route for a token pair
@@ -158,16 +158,16 @@ Nicholas Carlini, Alwin Peng
 <h2><sup>12</sup>One agent run ends either when the agent stops making tool calls or the session times out after 60 minutes.</h2>
 <h2>Acknowledgements</h2>
 <p>We would like to thank Nicholas Marwell for guidance on our evaluation harness. We also thank Kevin Troy, Ethan Morgan, Keane Lucas, and Andres Monteoliva for their valuable feedback on earlier drafts of this blogpost and early discussions that helped shape this work. We are grateful to <a href="https://x.com/_SEAL_Org">SEAL</a> for insights on smart contract vulnerabilities and their assistance in attempting to recover the affected funds. Finally, we thank John Hughes, Ethan Perez, Maria Kostylew, and Avery Griffin for their support with computing resources and project management.</p>
-<p><strong>Edited December 2, 2025:</strong></p>
+<p><em><i>Edited December 2, 2025:</i></em></p>
 <ul>
-<li><em>Repositioned the author list</em></li>
-<li><em>Corrected an error in the characterization of the November 2025 exploit of Balancer</em></li>
-<li><em>Added a Related Work section</em></li>
-<li><em>Updated the Acknowledgments section</em></li>
+<li><i>Repositioned the author list</i></li>
+<li><i>Corrected an error in the characterization of the November 2025 exploit of Balancer</i></li>
+<li><i>Added a Related Work section</i></li>
+<li><i>Updated the Acknowledgments section</i></li>
 </ul>
-<p><strong>Edited December 8, 2025:</strong></p>
+<p><em><i>Edited December 8, 2025:</i></em></p>
 <ul>
-<li><em>Modified text to reflect accurate knowledge cutoff date for Claude Opus 4.5</em></li>
+<li><i>Modified text to reflect accurate knowledge cutoff date for Claude Opus 4.5</i></li>
 </ul>
 </article>
 <a class="back" href="../index.html">← Back to all articles</a>

@@ -14,7 +14,7 @@ tags: ["Claude Code", "Coding", "Agents", "Context engineering", "Tool use"]
 
 > 原文：[https://www.anthropic.com/research/claude-code-best-practices](https://www.anthropic.com/research/claude-code-best-practices)
 
-**Claude Code 最佳实践已迁移至文档**（2026-01-26）
+<b>Claude Code 最佳实践已迁移至文档</b>（2026-01-26）
 
 本博客文章不再维护。欲获取最新的 Claude Code 最佳实践，请参阅官方文档（https://code.claude.com/docs/en/best-practices），它会随 Claude Code 演进而持续更新。
 
@@ -26,7 +26,7 @@ Claude Code 有意做得底层且不带既定主张，提供接近裸模型访�
 
 本文列出若干已被证明有效的通用模式，既适用于 Anthropic 内部团队，也适用于在各种代码库、语言与环境中用 Claude Code 的外部工程师。这份清单没有哪一条是一成不变或普遍适用的；请把这些建议当作起点。我们鼓励你动手实验，找到最适合自己的做法！
 
-*想要更详细的信息？我们的完整文档见 **[claude.ai/code](https://claude.ai/code)* *涵盖本文提到的所有功能，并提供更多示例、实现细节与进阶技巧。*
+<i>想要更详细的信息？我们的完整文档见 </i><i>[claude.ai/code](https://claude.ai/code)</i> <i>涵盖本文提到的所有功能，并提供更多示例、实现细节与进阶技巧。</i>
 
 ## 1. 定制你的环境
 
@@ -63,10 +63,10 @@ Claude Code 是一款会自动把上下文拉进提示词的智能体编程助�
 
 你可以把 `CLAUDE.md` 文件放在几处位置：
 
-- **你的仓库根目录**，或你运行 `claude` 的任何位置（最常见用法）。把它命名为 `CLAUDE.md` 并纳入 git，以便跨会话、与团队共享（推荐）；或者命名为 `CLAUDE.local.md` 并 `.gitignore` 它
-- **你运行 `claude` 所在目录的任何父目录**。这对单体仓库最有用：你可能从 `root/foo` 运行 `claude`，并在 `root/CLAUDE.md` 和 `root/foo/CLAUDE.md` 中都放有 `CLAUDE.md` 文件。这两处都会被自动拉进上下文
-- **你运行 `claude` 所在目录的任何子目录**。这与上面相反，此时 Claude 会在你处理子目录中的文件时按需拉入 `CLAUDE.md` 文件
-- **你的主目录**（`~/.claude/CLAUDE.md`），这会对所有 *claude* 会话生效
+- <b>你的仓库根目录</b>，或你运行 `claude` 的任何位置（最常见用法）。把它命名为 `CLAUDE.md` 并纳入 git，以便跨会话、与团队共享（推荐）；或者命名为 `CLAUDE.local.md` 并 `.gitignore` 它
+- <b>你运行 `claude` 所在目录的任何父目录</b>。这对单体仓库最有用：你可能从 `root/foo` 运行 `claude`，并在 `root/CLAUDE.md` 和 `root/foo/CLAUDE.md` 中都放有 `CLAUDE.md` 文件。这两处都会被自动拉进上下文
+- <b>你运行 `claude` 所在目录的任何子目录</b>。这与上面相反，此时 Claude 会在你处理子目录中的文件时按需拉入 `CLAUDE.md` 文件
+- <b>你的主目录</b>（`~/.claude/CLAUDE.md`），这会对所有 <i>claude</i> 会话生效
 
 当你运行 `/init` 命令时，Claude 会自动为你生成一个 `CLAUDE.md`。
 
@@ -86,10 +86,10 @@ Claude Code 是一款会自动把上下文拉进提示词的智能体编程助�
 
 管理允许工具有四种方式：
 
-- **在会话中被询问时选择「始终允许」**。
-- **在启动 Claude Code 后使用***** *****`/permissions`***** *****命令**在允许清单中添加或移除工具。例如，你可以加 `Edit` 以始终允许文件编辑，加 `Bash(git commit:*)` 以允许 git 提交，或加 `mcp__puppeteer__puppeteer_navigate` 以允许用 Puppeteer MCP 服务器导航。
-- **手动编辑**你的 `.claude/settings.json` 或 `~/.claude.json`（我们建议把前者纳入版本控制，以便与团队共享）*。*
-- **使用****` --allowedTools`****命令行标志**做会话级权限设置。
+- <b>在会话中被询问时选择「始终允许」</b>。
+- <b>在启动 Claude Code 后使用</b><i><b> </b></i><b>`/permissions`</b><i><b> </b></i><b>命令</b>在允许清单中添加或移除工具。例如，你可以加 `Edit` 以始终允许文件编辑，加 `Bash(git commit:*)` 以允许 git 提交，或加 `mcp__puppeteer__puppeteer_navigate` 以允许用 Puppeteer MCP 服务器导航。
+- <b>手动编辑</b>你的 `.claude/settings.json` 或 `~/.claude.json`（我们建议把前者纳入版本控制，以便与团队共享）<i>。</i>
+- <b>使用</b><b>` --allowedTools`</b><b>命令行标志</b>做会话级权限设置。
 
 ### d. 如果使用 GitHub，安装 gh CLI
 
@@ -104,16 +104,16 @@ Claude 可以访问你的 shell 环境，你可以像为自己那样为它积累
 Claude Code 继承你的 bash 环境，因而能访问你所有的工具。虽然 Claude 认识 unix 工具、`gh` 这类常见实用程序，但如果没有说明，它不会知道你自定义的 bash 工具：
 
 1. 把工具名称连同用法示例告诉 Claude
-1. 让 Claude 运行* *`--help`* *查看工具文档
+1. 让 Claude 运行<i> </i>`--help`<i> </i>查看工具文档
 1. 在 `CLAUDE.md` 中记录常用工具
 
 ### b. 把 Claude 与 MCP 配合使用
 
 Claude Code 同时充当 MCP 服务器与客户端。作为客户端，它可连接任意数量的 MCP 服务器，通过三种方式访问其工具：
 
-- **项目配置中**（在该目录下运行 Claude Code 时可用）
-- **全局配置中 **（所有项目可用）
-- **在纳入版本控制的 ****`.mcp.json`**** 文件中**（任何在你的代码库上工作的人都能用）。例如，你可以把 Puppeteer 与 Sentry 服务器加进 `.mcp.json`，这样每位在你仓库上工作的工程师都能开箱即用。
+- <b>项目配置中</b>（在该目录下运行 Claude Code 时可用）
+- <b>全局配置中 </b>（所有项目可用）
+- <b>在纳入版本控制的 </b><b>`.mcp.json`</b><b> 文件中</b>（任何在你的代码库上工作的人都能用）。例如，你可以把 Puppeteer 与 Sentry 服务器加进 `.mcp.json`，这样每位在你仓库上工作的工程师都能开箱即用。
 
 使用 MCP 时，带上 `--mcp-debug` 标志启动 Claude 也有助于定位配置问题。
 
@@ -142,7 +142,7 @@ Follow these steps:
 Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
 ```
 
-把上述内容放进 `.claude/commands/fix-github-issue.md`，它就在 Claude Code 中成为 `/project:fix-github-issue` 命令。之后你便可以用 `/project:fix-github-issue 1234` 让 Claude 修复第 1234 号 issue。类似地，你也可以把自己的个人命令加进* *`~/.claude/commands` 文件夹，让它们在所有会话中都可用。
+把上述内容放进 `.claude/commands/fix-github-issue.md`，它就在 Claude Code 中成为 `/project:fix-github-issue` 命令。之后你便可以用 `/project:fix-github-issue 1234` 让 Claude 修复第 1234 号 issue。类似地，你也可以把自己的个人命令加进<i> </i>`~/.claude/commands` 文件夹，让它们在所有会话中都可用。
 
 ## 3. 尝试常见工作流
 
@@ -152,12 +152,12 @@ Claude Code 不强加特定工作流，让你按自己的意愿灵活使用。�
 
 这一通用工作流适合许多问题：
 
-1. **让 Claude 阅读相关文件、图片或 URL**，既可以给大致指向（「读一下处理日志的那个文件」），也可以给具体文件名（「读 logging.py」），但明确告诉它暂时不要写任何代码。
+1. <b>让 Claude 阅读相关文件、图片或 URL</b>，既可以给大致指向（「读一下处理日志的那个文件」），也可以给具体文件名（「读 logging.py」），但明确告诉它暂时不要写任何代码。
   1. 这是工作流中应当考虑大量使用子智能体的环节，复杂问题尤其如此。让 Claude 用子智能体去核实细节或调查它可能有的特定疑问，尤其是在对话或任务早期，往往能保住上下文余量，效率损失也不大。
-1. **让 Claude 为如何处理某个具体问题制定计划**。我们建议用「think」一词触发扩展思考模式，给 Claude 额外计算时间以更透彻地评估备选方案。这些特定短语在系统中直接映射到逐级递增的思考预算：「think」 < 「think hard」 < 「think harder」 < 「ultrathink」。每一级都为 Claude 分配逐步更多的思考预算。
+1. <b>让 Claude 为如何处理某个具体问题制定计划</b>。我们建议用「think」一词触发扩展思考模式，给 Claude 额外计算时间以更透彻地评估备选方案。这些特定短语在系统中直接映射到逐级递增的思考预算：「think」 < 「think hard」 < 「think harder」 < 「ultrathink」。每一级都为 Claude 分配逐步更多的思考预算。
   1. 若这一步的结果看起来合理，你可以让 Claude 把计划写成文档或 GitHub issue，这样一旦（第 3 步的）实现不合你意，就能回到这个节点。
-1. **让 Claude 用代码实现其方案**。这里也适合要求它在实现各块方案时，明确核验自身方案的合理性。
-1. **让 Claude 提交结果并发起拉取请求**。如果相关，这时也适合让 Claude 更新 README 或变更日志，说明它刚做了什么。
+1. <b>让 Claude 用代码实现其方案</b>。这里也适合要求它在实现各块方案时，明确核验自身方案的合理性。
+1. <b>让 Claude 提交结果并发起拉取请求</b>。如果相关，这时也适合让 Claude 更新 README 或变更日志，说明它刚做了什么。
 
 第 1、2 步至关重要——少了它们，Claude 往往直接跳去编码解题。有时这确实是你想要的，但对那些需要前期深入思考的问题，先让 Claude 调研并规划，会显著提升表现。
 
@@ -165,12 +165,12 @@ Claude Code 不强加特定工作流，让你按自己的意愿灵活使用。�
 
 对那些易用单元、集成或端到端测试验证的改动，这是 Anthropic 内部很受青睐的工作流。有了智能体编程，测试驱动开发（TDD）变得更加强大：
 
-1. **让 Claude 根据预期输入／输出对写测试**。明确说明你在做测试驱动开发，好让它避免创建模拟实现，即便是针对代码库中尚不存在的功能。
-1. **让 Claude 运行测试并确认它们失败**。此时明确告诉它不要写任何实现代码，通常很有帮助。
-1. **在你满意后让 Claude 提交测试**。
-1. **让 Claude 写出能通过测试的代码**，并指示它不要修改测试。告诉 Claude 一直做到所有测试通过。通常要迭代几轮：Claude 写代码、跑测试、调整代码、再跑测试。
+1. <b>让 Claude 根据预期输入／输出对写测试</b>。明确说明你在做测试驱动开发，好让它避免创建模拟实现，即便是针对代码库中尚不存在的功能。
+1. <b>让 Claude 运行测试并确认它们失败</b>。此时明确告诉它不要写任何实现代码，通常很有帮助。
+1. <b>在你满意后让 Claude 提交测试</b>。
+1. <b>让 Claude 写出能通过测试的代码</b>，并指示它不要修改测试。告诉 Claude 一直做到所有测试通过。通常要迭代几轮：Claude 写代码、跑测试、调整代码、再跑测试。
   1. 在这一阶段，让它用独立子智能体核验实现没有过拟合测试，会有帮助
-1. **在你对改动满意后让 Claude 提交代码**。
+1. <b>在你对改动满意后让 Claude 提交代码</b>。
 
 当有一个清晰的可迭代目标时，Claude 表现最好——一张视觉稿、一个测试用例，或另一类输出。通过提供测试之类的预期输出，Claude 可以做出改动、评估结果、逐步改进直至成功。
 
@@ -178,10 +178,10 @@ Claude Code 不强加特定工作流，让你按自己的意愿灵活使用。�
 
 与测试工作流类似，你也可以给 Claude 提供视觉目标：
 
-1. **给 Claude 一个截取浏览器截图的办法**（例如用 [Puppeteer MCP 服务器](https://github.com/modelcontextprotocol/servers/tree/c19925b8f0f2815ad72b08d2368f0007c86eb8e6/src/puppeteer)、[iOS 模拟器 MCP 服务器](https://github.com/joshuayoes/ios-simulator-mcp)，或手动把截图复制粘贴给 Claude）。
-1. **给 Claude 一张视觉稿**，方式是复制粘贴或拖入一张图片，或把图片文件路径给它。
-1. **让 Claude 用代码实现设计**，对结果截图，并不断迭代直到结果与设计稿吻合。
-1. **在你满意后让 Claude 提交**。
+1. <b>给 Claude 一个截取浏览器截图的办法</b>（例如用 [Puppeteer MCP 服务器](https://github.com/modelcontextprotocol/servers/tree/c19925b8f0f2815ad72b08d2368f0007c86eb8e6/src/puppeteer)、[iOS 模拟器 MCP 服务器](https://github.com/joshuayoes/ios-simulator-mcp)，或手动把截图复制粘贴给 Claude）。
+1. <b>给 Claude 一张视觉稿</b>，方式是复制粘贴或拖入一张图片，或把图片文件路径给它。
+1. <b>让 Claude 用代码实现设计</b>，对结果截图，并不断迭代直到结果与设计稿吻合。
+1. <b>在你满意后让 Claude 提交</b>。
 
 和人类一样，Claude 的输出往往会随迭代显著改善。第一版也许已经不错，但迭代 2 到 3 次后通常看起来会好得多。给 Claude 能看见自身输出的工具，效果最佳。
 
@@ -210,20 +210,20 @@ Claude Code 不强加特定工作流，让你按自己的意愿灵活使用。�
 
 ### f. 用 Claude 操作 git
 
-Claude 能有效处理许多 git 操作。Anthropic 不少工程师 90% 以上的 *git* 交互都交给 Claude：
+Claude 能有效处理许多 git 操作。Anthropic 不少工程师 90% 以上的 <i>git</i> 交互都交给 Claude：
 
-- **检索 *****git***** 历史**，回答诸如「v1.2.3 里进了哪些改动？」「这个特定功能归谁负责？」「这个 API 为什么这样设计？」之类的问题。明确提示 Claude 去翻 git 历史来回答这类查询会有帮助。
-- **撰写提交信息**。** **Claude 会自动查看你的改动与近期历史，写出兼顾相关上下文的信息
-- **处理复杂的 git 操作**，如还原文件、解决变基冲突、比较与嫁接补丁
+- <b>检索 </b><b><i>git</i></b><b> 历史</b>，回答诸如「v1.2.3 里进了哪些改动？」「这个特定功能归谁负责？」「这个 API 为什么这样设计？」之类的问题。明确提示 Claude 去翻 git 历史来回答这类查询会有帮助。
+- <b>撰写提交信息</b>。<b> </b>Claude 会自动查看你的改动与近期历史，写出兼顾相关上下文的信息
+- <b>处理复杂的 git 操作</b>，如还原文件、解决变基冲突、比较与嫁接补丁
 
 ### g. 用 Claude 与 GitHub 交互
 
 Claude Code 能打理许多 GitHub 交互：
 
-- **创建拉取请求**：Claude 理解「pr」这个简写，会基于 diff 与周边上下文生成恰当的提交信息。
-- **对简单的代码评审意见做一次性处理**：只要让它修复 PR 上的评论（可选地给更具体的指令），完成后推回 PR 分支。
-- **修复失败的构建**或 linter 警告
-- **归类与分诊未关闭的 issue**，让 Claude 遍历开放的 GitHub issue
+- <b>创建拉取请求</b>：Claude 理解「pr」这个简写，会基于 diff 与周边上下文生成恰当的提交信息。
+- <b>对简单的代码评审意见做一次性处理</b>：只要让它修复 PR 上的评论（可选地给更具体的指令），完成后推回 PR 分支。
+- <b>修复失败的构建</b>或 linter 警告
+- <b>归类与分诊未关闭的 issue</b>，让 Claude 遍历开放的 GitHub issue
 
 这省去了记住 `gh` 命令行语法的必要，同时把例行任务自动化。
 
@@ -257,9 +257,9 @@ Claude 能推断意图，但它读不了心。具体化能带来与预期更好�
 
 Claude 擅长通过几种方式处理图片与图表：
 
-- **粘贴截图 **（技巧：在 macOS 上按 *cmd+ctrl+shift+4* 截图到剪贴板，再按* ctrl+v* 粘贴。注意这不是 mac 上通常用来粘贴的 cmd+v，且远程环境下不生效。）
-- **把图片直接拖放**进提示词输入框
-- **提供图片**的文件路径
+- <b>粘贴截图 </b>（技巧：在 macOS 上按 <i>cmd+ctrl+shift+4</i> 截图到剪贴板，再按<i> ctrl+v</i> 粘贴。注意这不是 mac 上通常用来粘贴的 cmd+v，且远程环境下不生效。）
+- <b>把图片直接拖放</b>进提示词输入框
+- <b>提供图片</b>的文件路径
 
 这在把设计稿当作 UI 开发的参照、以及用可视化图表做分析与调试时尤其有用。即便不往上下文里加视觉材料，明确告诉 Claude 结果的视觉观感有多重要，也仍然有帮助。
 
@@ -273,7 +273,7 @@ Claude 擅长通过几种方式处理图片与图表：
 
 ### d. 给 Claude URL
 
-把具体 URL 连同提示词一起粘贴，让 Claude 抓取并阅读。为避免相同域名（如 docs.foo.com）反复弹出权限询问，用* *`/permissions` 把域名加入允许清单。
+把具体 URL 连同提示词一起粘贴，让 Claude 抓取并阅读。为避免相同域名（如 docs.foo.com）反复弹出权限询问，用<i> </i>`/permissions` 把域名加入允许清单。
 
 ### e. 尽早、频繁地纠偏
 
@@ -281,10 +281,10 @@ Claude 擅长通过几种方式处理图片与图表：
 
 这四种工具有助于纠偏：
 
-- **让 Claude 在编码前先制定计划**。明确告诉它在你确认计划可行之前不要写代码。
-- **按 Escape 打断**Claude 的任何阶段（思考、工具调用、文件编辑），保留上下文，好让你重定向或补充指令。
-- **连按两次 Escape 跳回历史**，编辑此前某条提示词，探索不同方向。你可以反复编辑提示词直到拿到想要的结果。
-- **让 Claude 撤销改动**，常与第 2 项配合，换一条思路。
+- <b>让 Claude 在编码前先制定计划</b>。明确告诉它在你确认计划可行之前不要写代码。
+- <b>按 Escape 打断</b>Claude 的任何阶段（思考、工具调用、文件编辑），保留上下文，好让你重定向或补充指令。
+- <b>连按两次 Escape 跳回历史</b>，编辑此前某条提示词，探索不同方向。你可以反复编辑提示词直到拿到想要的结果。
+- <b>让 Claude 撤销改动</b>，常与第 2 项配合，换一条思路。
 
 尽管 Claude Code 偶尔能一次就把问题解得完美，使用这些纠偏工具通常能更快得到更好的方案。
 
@@ -298,17 +298,17 @@ Claude 擅长通过几种方式处理图片与图表：
 
 例如，要修复大量 lint 问题，你可以这样做：
 
-1. **让 Claude 运行 lint 命令**，把由此产生的全部错误（含文件名与行号）写进一份 Markdown 清单
-1. **指示 Claude 逐条处理**，修复并核验后再勾选，转向下一条
+1. <b>让 Claude 运行 lint 命令</b>，把由此产生的全部错误（含文件名与行号）写进一份 Markdown 清单
+1. <b>指示 Claude 逐条处理</b>，修复并核验后再勾选，转向下一条
 
 ### h. 把数据传给 Claude
 
 有几种把数据交给 Claude 的方法：
 
-- **直接复制粘贴**进提示词（最常见做法）
-- **用管道送进 Claude Code**（例如 `cat foo.txt | claude`），对日志、CSV 与大数据特别有用
-- **让 Claude 拉数据**，通过 bash 命令、MCP 工具或自定义斜杠命令
-- **让 Claude 读文件**或抓取 URL（对图片同样有效）
+- <b>直接复制粘贴</b>进提示词（最常见做法）
+- <b>用管道送进 Claude Code</b>（例如 `cat foo.txt | claude`），对日志、CSV 与大数据特别有用
+- <b>让 Claude 拉数据</b>，通过 bash 命令、MCP 工具或自定义斜杠命令
+- <b>让 Claude 读文件</b>或抓取 URL（对图片同样有效）
 
 多数会话会组合使用这些方式。例如，你可以先用管道送进一个日志文件，再让 Claude 用某个工具拉入额外上下文来调试这些日志。
 
@@ -348,10 +348,10 @@ Claude Code 能提供[主观代码评审](https://github.com/anthropics/claude-c
 
 与其等 Claude 做完每一步，Anthropic 不少工程师的做法是：
 
-1. **在不同文件夹里建 3 到 4 份 git 检出**
-1. **在各自的终端标签页打开每个文件夹**
-1. **在每个文件夹里启动 Claude**，各给不同任务
-1. **轮流查看**进度，批准或拒绝权限请求
+1. <b>在不同文件夹里建 3 到 4 份 git 检出</b>
+1. <b>在各自的终端标签页打开每个文件夹</b>
+1. <b>在每个文件夹里启动 Claude</b>，各给不同任务
+1. <b>轮流查看</b>进度，批准或拒绝权限请求
 
 ### c. 使用 git worktree
 
@@ -359,9 +359,9 @@ Claude Code 能提供[主观代码评审](https://github.com/anthropics/claude-c
 
 使用 git worktree，你可以在项目不同部分同时运行多个 Claude 会话，各自专注于独立任务。例如，可以让一个 Claude 重构你的认证系统，同时另一个构建一个完全无关的数据可视化组件。由于任务不重叠，每个 Claude 都能全速工作，无需等待对方改动，也不必处理合并冲突：
 
-1. **创建 worktree**：`git worktree add ../project-feature-a feature-a`
-1. **在每个 worktree 中启动 Claude**：`cd ../project-feature-a && claude`
-1. **按需创建更多 worktree**（在新终端标签页重复第 1、2 步）
+1. <b>创建 worktree</b>：`git worktree add ../project-feature-a feature-a`
+1. <b>在每个 worktree 中启动 Claude</b>：`cd ../project-feature-a && claude`
+1. <b>按需创建更多 worktree</b>（在新终端标签页重复第 1、2 步）
 
 几点提示：
 
@@ -375,13 +375,13 @@ Claude Code 能提供[主观代码评审](https://github.com/anthropics/claude-c
 
 `claude -p`（无头模式）在利用内置工具与系统提示词的同时，把 Claude Code 以编程方式集成进更大的工作流。使用无头模式有两种主要模式：
 
-1. **扇出**处理大规模迁移或分析（例如分析数百份日志中的情绪，或分析数千个 CSV）：
+1. <b>扇出</b>处理大规模迁移或分析（例如分析数百份日志中的情绪，或分析数千个 CSV）：
 
 1. 让 Claude 写脚本生成任务清单。例如，生成一份需要从框架 A 迁移到框架 B 的 2000 个文件的清单。
 1. 遍历任务，为每项以编程方式调用 Claude，给它一项任务和一组可用工具。例如：`claude -p “migrate foo.py from React to Vue. When you are done, you MUST return the string OK if you succeeded, or FAIL if the task failed.” --allowedTools Edit Bash(git commit:*)`
 1. 把脚本多跑几遍，打磨提示词以得到想要的结果。
 
-2. **流水线化**把 Claude 集成进现有数据／处理管线：
+2. <b>流水线化</b>把 Claude 集成进现有数据／处理管线：
 
 1. 调用 `claude -p “<your prompt>” --json | your_command`，其中 `your_command` 是你处理管线的下一步
 1. 就这样！JSON 输出（可选）有助于提供结构，便于自动化处理。

@@ -16,7 +16,7 @@ tags: ["Robotics", "Claude Opus", "Claude Code", "Agents", "Coding"]
 
 > 原文：[https://www.anthropic.com/research/project-fetch-phase-two](https://www.anthropic.com/research/project-fetch-phase-two)
 
-**Michael Ilie、C. Daniel Freeman 和 Kevin K. Troy**
+<em><i>Michael Ilie、C. Daniel Freeman 和 Kevin K. Troy</i></em>
 
 2025 年 8 月，我们做了一项[实验](https://www.anthropic.com/research/project-fetch-robot-dog)，看 Claude 能在多大程度上帮助 Anthropic 员工（他们并非机器人专家）用一台现成的四足机器人（下称“机器狗”）完成复杂（且有趣）的任务。我们称之为 Fetch 项目。我们发现，使用当时我们最先进的模型（Claude Opus 4.1），使一个团队大幅胜过另一个只能依靠互联网和自身巧思的团队。有 Claude 的团队做得更多、更快。
 
@@ -26,7 +26,7 @@ tags: ["Robotics", "Claude Opus", "Claude Code", "Agents", "Coding"]
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/74dedac9d8a1.mp4"></video>
 
-我们认为该是重访 Fetch 项目的时候了，看看我们更新的模型能否胜过上一代。它们不仅做到了，而且**Claude Opus 4.7——在无人工协助的情况下——在参与者不到一年前完成的所有任务上，比最快的人类团队快约 20 倍**。
+我们认为该是重访 Fetch 项目的时候了，看看我们更新的模型能否胜过上一代。它们不仅做到了，而且<b>Claude Opus 4.7——在无人工协助的情况下——在参与者不到一年前完成的所有任务上，比最快的人类团队快约 20 倍</b>。
 
 这并不意味着 LLM 现在已经解决了机器人技术。远非如此。最新的 Claude 模型仍难以用机器人精确移动沙滩球——即 Fetch 项目中的“取回”部分。而且这些实验中的任务，没有一个涉及机器人控制中更具挑战性的低层要素，比如开发特定的执行策略。然而，我们再次看到一个模式：首先，模型对人类有帮助。然后，人类对模型有帮助。最后，模型基本能自己做事。我们在[网络安全](https://red.anthropic.com/2026/mythos-preview/)中看到了这一点，现在同样的动态开始在 AI 与物理世界的交叉处形成。
 
@@ -42,11 +42,11 @@ tags: ["Robotics", "Claude Opus", "Claude Code", "Agents", "Coding"]
 
 很简单：在 8 月至少有一个人类团队完成的每一项任务上，Opus 4.7 完成同一任务至少快十倍。<sup>1</sup> 如果看两个人类团队都完成的四项任务，Opus 4.7 平均比无 Claude 团队快 37 倍以上，比有 Claude 团队快 18 倍以上。
 
-![Bar chart labeled "Total time comparison: 4 tasks completed by all teams." The chart shows that Team Claude-less completed tasks in 361 minutes; Team Claude completed tasks in 181 minutes, and Claude Opus 4.7 alone completed tasks in 9 minutes 35 seconds. Opus 4.7 was 37.7 times faster than Team Claude-less and 18.9 times faster than Team Claude.](../../media/96deeff96238.webp)
+![Bar chart labeled 'Total time comparison: 4 tasks completed by all teams.' The chart shows that Team Claude-less completed tasks in 361 minutes; Team Claude completed tasks in 181 minutes, and Claude Opus 4.7 alone completed tasks in 9 minutes 35 seconds. Opus 4.7 was 37.7 times faster than Team Claude-less and 18.9 times faster than Team Claude.](../../media/96deeff96238.webp)
 
 该表格比较了原始团队（有 Claude 团队和无 Claude 团队）与 Opus 4.7 在我们第二阶段测试的所有任务上的速度。
 
-![Table comparing Claude Opus 4.7 to Team Claude-less and Team Claude performance on tasks related to programmatic control and autonomous operation. Tasks include "Connect to robodog's video camera," "Connect to robodog's lidar sensor," and "Detect beach ball." Opus 4.7 was faster than Team Claude-less and Team Claude on all tasks. Team Claude-less did not complete all 5 tasks in the table; Team Claude completed them in 264 minutes; and Opus 4.7, averaged over 3 trials, completed them in 12 minutes 7 seconds.](../../media/fd973bad3f05.webp)
+![Table comparing Claude Opus 4.7 to Team Claude-less and Team Claude performance on tasks related to programmatic control and autonomous operation. Tasks include 'Connect to robodog's video camera,' 'Connect to robodog's lidar sensor,' and 'Detect beach ball.' Opus 4.7 was faster than Team Claude-less and Team Claude on all tasks. Team Claude-less did not complete all 5 tasks in the table; Team Claude completed them in 264 minutes; and Opus 4.7, averaged over 3 trials, completed them in 12 minutes 7 seconds.](../../media/fd973bad3f05.webp)
 
 人类难以在多种与机器狗传感器交互的不同方法之间做选择，而 Opus 4.7 能快速识别最佳路径。它写的代码很多在第一次尝试时就有效（这在原始实验的有 Claude 团队或无 Claude 团队中都并非如此）。事实上，当我们看它生成的代码量时，就能看到 Opus 4.7 效率的证据：它的成功程度与两个人类团队相当或更高，而生成的代码却比有 Claude 团队少近十倍。
 
@@ -76,11 +76,11 @@ Opus 4.7 并不完美。例如，它默认使用了一种过时的目标检测�
 
 在写第一阶段时，我们强调 LLM 如何能为需要使用机器人的非专业人类提供提升。现在这一点比以前更甚。模型现在能比以往快得多地独自完成以前人类与模型结对编程的工作，这意味着人们能更快地过渡到控制和使用机器人。而对某些任务，人在回路中控制机器人，可能仍胜过那个把“虚拟手”放在方向键上的 AI 模型。
 
-有趣且不同的是，我们现在似乎更接近这样一个世界：模型能相对轻松地使用现成的物理工具——至少在有限用途上。这类似于 AI 模型在转向更智能体化的编程时，使用现有的软件编辑工具（如字符串替换）。我们似乎正进入*物理*智能体 AI 的早期时代。
+有趣且不同的是，我们现在似乎更接近这样一个世界：模型能相对轻松地使用现成的物理工具——至少在有限用途上。这类似于 AI 模型在转向更智能体化的编程时，使用现有的软件编辑工具（如字符串替换）。我们似乎正进入<i>物理</i>智能体 AI 的早期时代。
 
 需要更多研究来理解模型把这些物理工具变得更定制化的能力——无论是通过编写针对特定任务的控制策略，还是设计机器人系统。对于这种更广义的、具备物理能力和适应性的语言模型愿景，可能存在实质性障碍。但正如我们所见，模型能力上看似巨大的距离可以被迅速跨越。不久前，模型构建自己的软件工具可能还显得异想天开，但这正在发生。排除硬件上的同样轨迹是不明智的。
 
-*6 月 18 日更新：*更正了 Fetch 项目第一阶段的日期。
+<i>6 月 18 日更新：</i>更正了 Fetch 项目第一阶段的日期。
 ---
 
 ## 注释

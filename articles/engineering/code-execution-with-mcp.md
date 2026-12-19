@@ -79,7 +79,7 @@ TOOL CALL: salesforce.updateRecord(
 
 ![MCP 客户端把工具定义加载进模型的上下文窗口，并编排一个消息循环：每一步操作之间，工具调用与结果都要经过模型。](../../media/9bfdf3607821.webp)
 
-*MCP 客户端把工具定义加载进模型的上下文窗口，并编排一个消息循环：每一步操作之间，工具调用与结果都要经过模型。*
+<em>MCP 客户端把工具定义加载进模型的上下文窗口，并编排一个消息循环：每一步操作之间，工具调用与结果都要经过模型。</em>
 
 ## 用 MCP 做代码执行，提升上下文效率
 
@@ -137,7 +137,7 @@ await salesforce.updateRecord({
 
 ```
 
-智能体通过探索文件系统来发现工具：列出 `./servers/ `目录找到可用的服务器（如 `google-drive` 和 `salesforce`），再读取它需要的具体工具文件（如 `getDocument.ts` 和 `updateRecord.ts`）以了解每个工具的接口。这让智能体只加载当前任务所需的定义。token 用量由此从 15 万降到 2000——时间和成本节省 98.7%**.**
+智能体通过探索文件系统来发现工具：列出 `./servers/ `目录找到可用的服务器（如 `google-drive` 和 `salesforce`），再读取它需要的具体工具文件（如 `getDocument.ts` 和 `updateRecord.ts`）以了解每个工具的接口。这让智能体只加载当前任务所需的定义。token 用量由此从 15 万降到 2000——时间和成本节省 98.7%<b>.</b>
 
 Cloudflare [发表了类似的发现](https://blog.cloudflare.com/code-mode/)，把用 MCP 做代码执行称为「Code Mode」。核心洞见一致：LLM 擅长写代码，开发者应当利用这一长处，构建能更高效地与 MCP 服务器交互的智能体。
 

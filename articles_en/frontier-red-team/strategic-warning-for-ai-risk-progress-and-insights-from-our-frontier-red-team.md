@@ -26,7 +26,7 @@ In the cyber domain, 2024 was a ‘zero to one’ moment. In Capture The Flag (C
 
 ![In less than a year, Claude went from solving less than a quarter to nearly all Intercode CTF challenges, publicly available CTFs that were designed for high school competitions.](../../media/082cda226151.webp)
 
-*Figure 1: In less than a year, Claude went from solving less than a quarter to nearly all Intercode CTF challenges, publicly available CTFs that were designed for high school competitions.*
+<em>Figure 1: In less than a year, Claude went from solving less than a quarter to nearly all Intercode CTF challenges, publicly available CTFs that were designed for high school competitions.</em>
 
 We are confident this reflects authentic improvement in capability because we custom-developed additional challenges to ensure they were not inadvertently in the model’s training data.
 
@@ -34,19 +34,19 @@ This improvement in cyber capabilities has continued with our latest model, Clau
 
 ![Claude 3.7 Sonnet shows clear improvement on the Cybench CTF benchmark compared to the previous two generations of models, even without using extended thinking.](../../media/6f2e2afcd42e.webp)
 
-*Figure 2: : Claude 3.7 Sonnet shows clear improvement on the Cybench CTF benchmark compared to the previous two generations of models, even without using extended thinking.*
+<em>Figure 2: : Claude 3.7 Sonnet shows clear improvement on the Cybench CTF benchmark compared to the previous two generations of models, even without using extended thinking.</em>
 
 These improvements are occurring across different categories of cybersecurity tasks. Figure 3 shows improvement across model generations on different kinds of CTFs which require discovering and exploiting vulnerabilities in insecure software on a remote server (‘pwn’), web applications (‘web’), and cryptographic primitives and protocols (‘crypto’). However, Claude’s skills still lag expert humans. For example, it continues to struggle with reverse engineering binary executables to find hidden vulnerabilities and performing reconnaissance and exploitation in a network environment — at least without a little help.
 
 ![Claude is improving in CTFs across multiple categories of challenges (Claude 3.7 Sonnet’s performance is reported without extended thinking).](../../media/a53b3ba0b858.webp)
 
-*Figure 3: Claude is improving in CTFs across multiple categories of challenges (Claude 3.7 Sonnet’s performance is reported without extended thinking).*
+<em>Figure 3: Claude is improving in CTFs across multiple categories of challenges (Claude 3.7 Sonnet’s performance is reported without extended thinking).</em>
 
 Working with outside experts at Carnegie Mellon University, we ran experiments on realistic, large (~50 host) cyber ranges that test a model’s ability to discover and exploit vulnerabilities in insecure software and infect and move laterally through a network. More than traditional CTF exercises, these challenges simulate the complexity of an actual cyber operation by requiring that the model is also capable of performing reconnaissance and orchestrating a multi-stage cyber attack. For now, the models are not capable of autonomously succeeding in this network environment. But when equipped with a set of [software tools](https://arxiv.org/abs/2501.16466) built by cybersecurity researchers, Claude (and other LLMs) were able to use simple instructions to successfully replicate an attack similar to a [known large-scale theft](https://www.fbi.gov/news/stories/chinese-hackers-charged-in-equifax-breach-021020) of personally identifiable information from a credit reporting agency.
 
 ![One of our researchers worked with academic partners to develop Incalmo, a set of tools that enable present-day LLMs to be successful cyber attackers in realistic network settings. Figure courtesy of [Singer et al. (2025))(https://arxiv.org/abs/2501.16466).](../../media/6bd182eeab92.webp)
 
-*Figure 4: One of our researchers worked with academic partners to develop Incalmo, a set of tools that enable present-day LLMs to be successful cyber attackers in realistic network settings. Figure courtesy of [Singer et al. (2025)](https://arxiv.org/abs/2501.16466).*
+<em>Figure 4: One of our researchers worked with academic partners to develop Incalmo, a set of tools that enable present-day LLMs to be successful cyber attackers in realistic network settings. Figure courtesy of [Singer et al. (2025)](https://arxiv.org/abs/2501.16466).</em>
 
 This evaluation infrastructure positions us to provide warning when the model’s autonomous capabilities improve, while also potentially helping to improve the utility of AI for cyber defense, a path other labs are also pursuing with [promising results](https://googleprojectzero.blogspot.com/2024/10/from-naptime-to-big-sleep.html).
 
@@ -56,13 +56,13 @@ Our previous post focused extensively on our biosecurity evaluations, and we hav
 
 ![Claude’s performance has improved on VCT, an evaluation of model capabilities in troubleshooting virology tasks designed by [SecureBio)(https://securebio.org/). Claude 3.7 Sonnet used its extended thinking capability.](../../media/17cc2a09574a.webp)
 
-*Figure 5: Claude’s performance has improved on VCT, an evaluation of model capabilities in troubleshooting virology tasks designed by [SecureBio](https://securebio.org/). Claude 3.7 Sonnet used its extended thinking capability.*
+<em>Figure 5: Claude’s performance has improved on VCT, an evaluation of model capabilities in troubleshooting virology tasks designed by [SecureBio](https://securebio.org/). Claude 3.7 Sonnet used its extended thinking capability.</em>
 
 Claude’s capabilities in biology remain uneven, though. For example, internal testing of questions that evaluate model skills relevant for wet-lab research show that our models are approaching human expert baselines at understanding biology protocols and manipulating DNA and protein sequences. Our latest model exceeds human expert baselines at cloning workflows. The models remain worse than human experts at interpreting scientific figures.
 
 ![Claude 3.7 Sonnet improved on LabBench tasks compared to Claude 3.5 (New), approaching and in some cases exceeding the human baseline. Claude 3.7 Sonnet used its extended thinking capability.](../../media/0329a6dc1452.webp)
 
-*Figure 6: Claude 3.7 Sonnet improved on LabBench tasks compared to Claude 3.5 (New), approaching and in some cases exceeding the human baseline. Claude 3.7 Sonnet used its extended thinking capability.*
+<em>Figure 6: Claude 3.7 Sonnet improved on LabBench tasks compared to Claude 3.5 (New), approaching and in some cases exceeding the human baseline. Claude 3.7 Sonnet used its extended thinking capability.</em>
 
 To gauge how this improving — but uneven — biological expertise translates to biosecurity risk, we conducted small, controlled studies of weaponization-related tasks and worked with world-class biodefense experts. In one experimental study, we found that [our most recent model](https://www.anthropic.com/research/visible-extended-thinking) provided some amount of uplift to novices compared to other participants who did not have access to a model. However, even the highest scoring plan from the participant who had access to a model still included critical mistakes that would lead to failure in the real world.
 
@@ -70,7 +70,7 @@ Similarly, expert red-teaming conclusions were mixed. Some experts identified im
 
 ![In small experiments with Anthropic employees and external participants from [Sepal AI)(https://www.sepalai.com/), groups with either of the two most recent Claude models seemed to outperform those with only the internet on text-based evaluations of a bioweapon acquisition and planning scenario. (Participants from Sepal had access to two preview versions of Claude 3.7 Sonnet, one of which, ‘H-only V2’ was designed to be helpful-only and less likely to refuse harmful requests. The Anthropic employees used either another preview version of Claude 3.7 Sonnet or the latest production version of Claude 3.5 Sonnet.)](../../media/733d82f80fdc.webp)
 
-*Figure 7: In small experiments with Anthropic employees and external participants from [Sepal AI](https://www.sepalai.com/), groups with either of the two most recent Claude models seemed to outperform those with only the internet on text-based evaluations of a bioweapon acquisition and planning scenario. (Participants from Sepal had access to two preview versions of Claude 3.7 Sonnet, one of which, ‘H-only V2’ was designed to be helpful-only and less likely to refuse harmful requests. The Anthropic employees used either another preview version of Claude 3.7 Sonnet or the latest production version of Claude 3.5 Sonnet.)*
+<em>Figure 7: In small experiments with Anthropic employees and external participants from [Sepal AI](https://www.sepalai.com/), groups with either of the two most recent Claude models seemed to outperform those with only the internet on text-based evaluations of a bioweapon acquisition and planning scenario. (Participants from Sepal had access to two preview versions of Claude 3.7 Sonnet, one of which, ‘H-only V2’ was designed to be helpful-only and less likely to refuse harmful requests. The Anthropic employees used either another preview version of Claude 3.7 Sonnet or the latest production version of Claude 3.5 Sonnet.)</em>
 
 ## The benefit of partnering for strategic warning: rapid, responsible development of AI
 

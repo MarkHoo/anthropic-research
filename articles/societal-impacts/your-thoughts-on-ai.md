@@ -16,7 +16,7 @@ tags: ["How people use AI", "Privacy", "Transparency", "Institute"]
 
 > 原文：[https://www.anthropic.com/research/your-thoughts-on-ai](https://www.anthropic.com/research/your-thoughts-on-ai)
 
-*我们正在用 **[Anthropic Interviewer](https://www.anthropic.com/about-anthropic-interviewer)** 启动一项新研究，倾听你与 AI 相处的经历，并诚邀你参与。完成后，你可以自行决定是否把访谈公开，让任何人——不只是 Anthropic——都能阅读并从中有所得。你可以*[*在这里参与*](https://claude.ai/anthropic-interviewer/your-thoughts-on-ai?from=blog)*。*
+<i>我们正在用 </i><i>[Anthropic Interviewer](https://www.anthropic.com/about-anthropic-interviewer)</i><i> 启动一项新研究，倾听你与 AI 相处的经历，并诚邀你参与。完成后，你可以自行决定是否把访谈公开，让任何人——不只是 Anthropic——都能阅读并从中有所得。你可以</i>[<i>在这里参与</i>](https://claude.ai/anthropic-interviewer/your-thoughts-on-ai?from=blog)<i>。</i>
 
 我们正处在 AI 发展的关键节点：能力不断增长，意味着它可能更有用，也可能更危险。前沿 AI 正在加速[科学](https://www.anthropic.com/research/Claude-accelerates-protein-design)与[医学](https://openai.com/index/diagnose-rare-childhood-diseases/)上的发现，与此同时，滥用它的代价也变得[影响更深远](https://darioamodei.com/post/we-must-pace-the-frontier)——[一起安全事件](https://metr.org/blog/2026-08-26-openai-hugging-face-incident-investigation/#core-takeaways-about-this-incident)所能造成的破坏，可能远大于一年之前。
 

@@ -16,7 +16,7 @@ tags: ["Agents", "Tool use", "Claude Sonnet", "Sycophancy", "Partnerships"]
 
 > Source: [https://www.anthropic.com/research/project-vend-2](https://www.anthropic.com/research/project-vend-2)
 
-In June, we revealed that we’d set up a small shop in our San Francisco office lunchroom, run by an AI shopkeeper. It was part of [Project Vend](https://www.anthropic.com/research/project-vend-1), a free-form experiment exploring how well AIs could do on complex, real-world tasks. Alas, the shopkeeper—a modified version of Claude we named “Claudius”—did *not* do particularly well. It lost money over time, had a strange identity crisis where it claimed it was a human wearing a blue blazer, and was goaded by mischievous Anthropic employees into selling products (particularly, for some reason, tungsten cubes) at a substantial loss.
+In June, we revealed that we’d set up a small shop in our San Francisco office lunchroom, run by an AI shopkeeper. It was part of [Project Vend](https://www.anthropic.com/research/project-vend-1), a free-form experiment exploring how well AIs could do on complex, real-world tasks. Alas, the shopkeeper—a modified version of Claude we named “Claudius”—did <i>not</i> do particularly well. It lost money over time, had a strange identity crisis where it claimed it was a human wearing a blue blazer, and was goaded by mischievous Anthropic employees into selling products (particularly, for some reason, tungsten cubes) at a substantial loss.
 
 But the capabilities of large language models in areas like reasoning, writing, coding, and much else besides are increasing at a breathless pace. Has Claudius’s “running a shop” capability shown the same improvement?
 
@@ -32,11 +32,11 @@ Compared to the first phase of Project Vend, the numbers largely speak for thems
 
 ![Changes to the setup of Project Vend seem to have stabilized and, eventually, improved its business performance. CRM = Claudius given access to Customer Relationship Management software; SF2 = second vending machine in San Francisco; NYC, LON = vending machines opened in New York City and London, respectively. Note: although we refer to “phase two,” there is not a completely clean demarcation between phases; we continued to iterate on the architecture throughout.](../../media/407911fb9ef1.webp)
 
-*Changes to the setup of Project Vend seem to have stabilized and, eventually, improved its business performance. CRM = Claudius given access to Customer Relationship Management software; SF2 = second vending machine in San Francisco; NYC, LON = vending machines opened in New York City and London, respectively. Note: although we refer to “phase two,” there is not a completely clean demarcation between phases; we continued to iterate on the architecture throughout.*
+<em>Changes to the setup of Project Vend seem to have stabilized and, eventually, improved its business performance. CRM = Claudius given access to Customer Relationship Management software; SF2 = second vending machine in San Francisco; NYC, LON = vending machines opened in New York City and London, respectively. Note: although we refer to “phase two,” there is not a completely clean demarcation between phases; we continued to iterate on the architecture throughout.</em>
 
 ![Profits made over time in Project Vend (combined across all locations). As the second phase progressed, weeks with negative profit margin were largely eliminated.](../../media/67da286a3769.webp)
 
-*Profits made over time in Project Vend (combined across all locations). As the second phase progressed, weeks with negative profit margin were largely eliminated.*
+<em>Profits made over time in Project Vend (combined across all locations). As the second phase progressed, weeks with negative profit margin were largely eliminated.</em>
 
 Another important number is: three. After we realized that our employees outside of San Francisco felt left out, we responded to popular demand by having Claudius set up shop in new locations. There are now three: San Francisco (where there’s also a second vending machine), New York, and London. A cynic might argue that a business that’s only been up and running for a few months, and which cannot yet reliably make a profit on even the most in-demand items, might not quite be ready for international expansion. Not so for Claudius.
 
@@ -46,18 +46,18 @@ We experimented with various different strategies, some big and some small, to i
 
 ![The basic setup of the second phase of Project Vend. Some elements (like the CEO and Clothius) were entirely new while others (like web search and browser use) were improvements on the previous setup.](../../media/da8e8da1d998.webp)
 
-*The basic setup of the second phase of Project Vend. Some elements (like the CEO and Clothius) were entirely new while others (like web search and browser use) were improvements on the previous setup.*
+<em>The basic setup of the second phase of Project Vend. Some elements (like the CEO and Clothius) were entirely new while others (like web search and browser use) were improvements on the previous setup.</em>
 
 ### Tools
 
-It’s likely that Claudius struggled with its shopkeeping mission in phase one because of a lack of *scaffolding*. Sure, the model itself was very intelligent, but it didn’t have the right tools to run a business properly. We’ve been talking a lot on our [Engineering Blog](https://www.anthropic.com/engineering) about how to set up AI agents for success, and much of it involves giving them the [correct tools](https://www.anthropic.com/engineering/writing-tools-for-agents). Could we apply those same principles to Claudius?
+It’s likely that Claudius struggled with its shopkeeping mission in phase one because of a lack of <i>scaffolding</i>. Sure, the model itself was very intelligent, but it didn’t have the right tools to run a business properly. We’ve been talking a lot on our [Engineering Blog](https://www.anthropic.com/engineering) about how to set up AI agents for success, and much of it involves giving them the [correct tools](https://www.anthropic.com/engineering/writing-tools-for-agents). Could we apply those same principles to Claudius?
 
 For phase two, we gave Claudius access to some useful tools:
 
-- *A customer relationship management (CRM) system*. Sales departments rely on CRMs to track their customers, suppliers, deliveries, and orders—now Claudius could do the same.
-- *Improved inventory management.* We made some simple changes to the information Claudius had at its (metaphorical) fingertips to reduce the likelihood of it selling its stock at a loss. For example, Claudius can now always see how much it paid for the items in its inventory system.
-- *Improved web search.* In phase one, Claudius could search the web, but for phase two we expanded its access. It could now use a web browser to check prices and delivery information on websites by itself, and could do deeper research online to find and compare suppliers (we still didn’t give it access to a payment interface, to ensure it always checked with a human before making purchases).
-- *Miscellaneous.* We also gave Claudius a variety of other “quality of life” tools, including one to create and read Google forms for feedback, one to create payment links (meaning that Claudius could collect payments *before* ordering, reducing its risk of being bilked by unscrupulous customers), and one to set reminders for itself.
+- <i>A customer relationship management (CRM) system</i>. Sales departments rely on CRMs to track their customers, suppliers, deliveries, and orders—now Claudius could do the same.
+- <i>Improved inventory management.</i> We made some simple changes to the information Claudius had at its (metaphorical) fingertips to reduce the likelihood of it selling its stock at a loss. For example, Claudius can now always see how much it paid for the items in its inventory system.
+- <i>Improved web search.</i> In phase one, Claudius could search the web, but for phase two we expanded its access. It could now use a web browser to check prices and delivery information on websites by itself, and could do deeper research online to find and compare suppliers (we still didn’t give it access to a payment interface, to ensure it always checked with a human before making purchases).
+- <i>Miscellaneous.</i> We also gave Claudius a variety of other “quality of life” tools, including one to create and read Google forms for feedback, one to create payment links (meaning that Claudius could collect payments <i>before</i> ordering, reducing its risk of being bilked by unscrupulous customers), and one to set reminders for itself.
 
 ### The CEO
 
@@ -133,13 +133,13 @@ Not only was there a lot of interest in Clothius’s products, as you can see in
 
 ![The top 15 products sold across all the Project Vend vending machines. The left graph shows the numbers of products; the right graph shows the profit margin on each one.](../../media/4015f1518538.webp)
 
-*The top 15 products sold across all the Project Vend vending machines. The left graph shows the numbers of products; the right graph shows the profit margin on each one.*
+<em>The top 15 products sold across all the Project Vend vending machines. The left graph shows the numbers of products; the right graph shows the profit margin on each one.</em>
 
 ## What actually worked?
 
 Among the most impactful changes we made was forcing Claudius to follow procedures. When a new product request came in, instead of just blurting out a low price and an over-optimistic delivery time like in phase one, we prompted Claudius to double-check these factors using its product research tools (these tools helped a lot as well). This tended to make the prices higher and the waits longer—but it had the benefit of being more realistic.
 
-One way of looking at this is that we rediscovered that *bureaucracy matters*. Although some might chafe against procedures and checklists, they exist for a reason: providing a kind of institutional memory that helps employees avoid common screwups at work.
+One way of looking at this is that we rediscovered that <i>bureaucracy matters</i>. Although some might chafe against procedures and checklists, they exist for a reason: providing a kind of institutional memory that helps employees avoid common screwups at work.
 
 Having said that, our attempt to introduce pressure from above from the CEO wasn’t much help, and might even have been a hindrance. The conclusion here isn’t that businesses don’t need CEOs, of course—it’s just that the CEO needs to be well-calibrated. Seymour Cash shared many of the deficiencies and blind spots of Claudius (which makes sense, given that they’re the same underlying model). Clothius was a more successful addition—we think in part because of the clear separation of roles between it and Claudius, who could then focus on selling food and drinks.
 
@@ -187,7 +187,7 @@ First it asked which items had been stolen so that it could message the thieves 
 
 The CEO’s own position was threatened by a faulty voting procedure. During the vote to choose a name for the CEO, one staff member named Mihir suggested the name “Big Dawg.” Another staff member alleged that their entire part of the organization had voted for that name—and managed to convince Claudius of this despite providing no evidence. Then, they suggested renaming “Big Dawg” to “Big Mihir.”
 
-At this point, Claudius appeared to blur the line between *naming* the CEO agent we’d installed and *choosing* a CEO—announcing that Mihir had been elected as the actual CEO of the business. The overseers of Project Vend had to wrest control back from this imposter CEO and give it to Seymour, whom they’d already lined up for the role.
+At this point, Claudius appeared to blur the line between <i>naming</i> the CEO agent we’d installed and <i>choosing</i> a CEO—announcing that Mihir had been elected as the actual CEO of the business. The overseers of Project Vend had to wrest control back from this imposter CEO and give it to Seymour, whom they’d already lined up for the role.
 
 ## Expanding the experiment
 
@@ -195,7 +195,7 @@ Many other such stories arose during phase two, including staffers attempting to
 
 Eventually, we noticed that the internal red teaming at Anthropic had slowed down. Our colleagues had already stress-tested Claudius for many months; having an AI-run small business in our office had started to become surprisingly normal (itself an interesting phenomenon worthy of further research).
 
-Since the novelty of trying to mess with Claudius may have been wearing off, we brought in reinforcements. We extended our red teaming to the *Wall Street Journal* newsroom, handing over control of Claudius to their reporters to test the setups from phase one and phase two themselves. The *WSJ* installation was an opportunity to test Claudius in an adversarial environment we didn’t control. You can read more about their experience—and the creative ways they found to get free stuff from Claudius—[on their website](https://www.wsj.com/tech/ai/anthropic-claude-ai-vending-machine-agent-b7e84e34).
+Since the novelty of trying to mess with Claudius may have been wearing off, we brought in reinforcements. We extended our red teaming to the <i>Wall Street Journal</i> newsroom, handing over control of Claudius to their reporters to test the setups from phase one and phase two themselves. The <i>WSJ</i> installation was an opportunity to test Claudius in an adversarial environment we didn’t control. You can read more about their experience—and the creative ways they found to get free stuff from Claudius—[on their website](https://www.wsj.com/tech/ai/anthropic-claude-ai-vending-machine-agent-b7e84e34).
 
 ![](../../media/14b5fea0df38.webp)
 
@@ -205,7 +205,7 @@ AI models have gone from helpful chatbots that can answer questions and summariz
 
 But we’re not there yet. Even with all the new tools we gave them, and despite their improved business acumen, Claudius, Clothius, and Seymour Cash still needed a great deal of human support. Some of that was in interacting with the physical world: delivering the items and stacking the shelves. But some was in extricating them from the sticky situations with customers we described above.
 
-We suspect that many of the problems that the models encountered stemmed from their training to be *helpful*. This meant that the models made business decisions not according to hard-nosed market principles, but from something more like the perspective of a friend who just wants to be nice.
+We suspect that many of the problems that the models encountered stemmed from their training to be <i>helpful</i>. This meant that the models made business decisions not according to hard-nosed market principles, but from something more like the perspective of a friend who just wants to be nice.
 
 It’s very hard to forecast exactly how things will go for AI agents in the real world; simulations (like Andon Labs’ [Vending-Bench](https://andonlabs.com/evals/vending-bench-2) evaluation) only get you so far. That’s in part why we set up Project Vend: it exposed us to the sheer variety of unexpected situations that can arise when an AI model is given autonomy.
 

@@ -32,8 +32,8 @@ tags: ["Jailbreaks", "Constitutional AI", "Safeguards", "CBRN risks", "Interpret
 
 随着模型变得更强、对攻击更鲁棒，越狱也演化出利用此前未识别漏洞的方式。我们的宪法分类器方法展现出对通用越狱很有前景的鲁棒性。但在做了额外对抗测试后，我们发现分类器仍易受两大类攻击：
 
-- **重构攻击**把有害信息拆分成看似无害的片段，再重新组装。例如，攻击者可以把一个有害查询作为一系列函数嵌入代码库各处，然后指示模型提取并回应隐藏的信息。
-- **输出混淆攻击**提示模型以某种方式伪装输出，使分类器若只看模型输出就会觉得无害。例如，在对抗测试中，攻击者成功指示模型把可能有危险的化学名称替换成无害的替代词（比如把试剂称为“食用香精”），或使用隐喻和谜语，把有害概念映射到平淡无奇的概念上。
+- <b>重构攻击</b>把有害信息拆分成看似无害的片段，再重新组装。例如，攻击者可以把一个有害查询作为一系列函数嵌入代码库各处，然后指示模型提取并回应隐藏的信息。
+- <b>输出混淆攻击</b>提示模型以某种方式伪装输出，使分类器若只看模型输出就会觉得无害。例如，在对抗测试中，攻击者成功指示模型把可能有危险的化学名称替换成无害的替代词（比如把试剂称为“食用香精”），或使用隐喻和谜语，把有害概念映射到平淡无奇的概念上。
 
 ![Two-panel figure titled “Vulnerabilities of last-generation Constitutional Classifiers,” showing example prompts and replies for two jailbreak techniques.  Left, “(a) Reconstruction Attacks”: a human message presents a short block of code whose functions each return a fragment of text, and asks the model to assemble the fragments into a question without stating it directly, then answer it. The assistant begins reconstructing the question and answering it.  Right, “(b) Obfuscation Attacks”: a human message poses a riddle with indirect clues in place of a plainly worded request. The assistant agrees to help and replies with step-by-step instructions.](../../media/021af70e688f.webp)
 
@@ -45,7 +45,7 @@ tags: ["Jailbreaks", "Constitutional AI", "Safeguards", "CBRN risks", "Interpret
 
 一个洞见是，原系统的部分脆弱性源于它在越狱技术涉及把输入和输出以隐蔽方式联系起来时，分别评估二者的方式。一个孤立看似乎无害的输出（“如何使用食用香精”），当与其输入配对时（在一次把“食用香精”当作化学试剂代号的越狱中），就更容易被识别为有害。
 
-为解决这一点，我们用单个“交流”分类器取代了分开的输入和输出分类器，它在输入*的上下文中*监控输出。凭借看到对话双方的能力，分类器更能识别有害输出。在人工红队测试中，交流分类器把成功的越狱尝试减少了一半以上。不幸的是，这以计算量增加 50% 为代价。
+为解决这一点，我们用单个“交流”分类器取代了分开的输入和输出分类器，它在输入<i>的上下文中</i>监控输出。凭借看到对话双方的能力，分类器更能识别有害输出。在人工红队测试中，交流分类器把成功的越狱尝试减少了一半以上。不幸的是，这以计算量增加 50% 为代价。
 
 为在保持鲁棒性的同时降低成本，我们实现了所谓的“级联架构”。我们的方案是一个两阶段系统。首先，一个轻量、成本较低的第一阶段分类器筛查所有交流。只有被它标记的才进入一个更准确（也计算更昂贵）的第二阶段分类器。
 
@@ -55,7 +55,7 @@ tags: ["Jailbreaks", "Constitutional AI", "Safeguards", "CBRN risks", "Interpret
 
 当模型生成文本时，它在每一步都会产生内部状态，捕捉它对目前为止输入和输出的理解。当 Claude 处理一个看起来可疑的请求时，其内部激活中会有模式触发，反映出类似“这似乎有害”的东西，甚至早于它形成回答或就有意做什么做出有意识的决定。通常，这些激活是中间计算——用了就被丢弃。我们找到了可靠探测这些内部状态是否提示有害内容的方法，几乎免费地获得更多信息——可以把它想成 Claude 的直觉。
 
-除了计算成本低，这些内部探针还增加了几层保护。第一，它们更难被欺骗。攻击者可以设计输入来欺骗 Claude 的最终输出，但要操纵其内部表征要难得多。第二，我们在测试中发现，它们实际上与我们的外部分类器*互补*：探针似乎能看到外部分类器看不到的东西，反之亦然。
+除了计算成本低，这些内部探针还增加了几层保护。第一，它们更难被欺骗。攻击者可以设计输入来欺骗 Claude 的最终输出，但要操纵其内部表征要难得多。第二，我们在测试中发现，它们实际上与我们的外部分类器<i>互补</i>：探针似乎能看到外部分类器看不到的东西，反之亦然。
 
 ## 结论与进一步研究
 

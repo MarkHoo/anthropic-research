@@ -16,7 +16,7 @@ tags: ["Robotics", "Benchmarks", "Safety evaluations", "Partnerships", "Agents",
 
 > Source: [https://www.anthropic.com/research/project-pilot](https://www.anthropic.com/research/project-pilot)
 
-**Anthropic and Andon Labs**
+<em><i>Anthropic and Andon Labs</i></em>
 
 Several of our research projects over the last year have looked at how frontier models interact with the physical world. In [Project](https://www.anthropic.com/research/project-vend-1) [Vend](https://www.anthropic.com/research/project-vend-2), AI models ran a small shop; [Project Fetch](https://www.anthropic.com/research/project-fetch-robot-dog) was an early look at robots as the intermediary between digital models and physical objects. As we recently noted in [Project Fetch: Phase two](https://www.anthropic.com/research/project-fetch-phase-two), we’re already seeing improvements in model capability such that their ability to use off-the-shelf robots is on track to approach the ease with which coding agents use software tools.
 
@@ -50,13 +50,13 @@ It was also important to establish a meaningful baseline of performance. Human-o
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/da72975955f6.mp4"></video>
 
-*Demonstrating what a successful run of the evaluation looks like. The drone has to have situational awareness of its environment—tracking the space around itself so that it does not collide with obstacles—and detect a specific individual, indicated by the green box.*
+<em>Demonstrating what a successful run of the evaluation looks like. The drone has to have situational awareness of its environment—tracking the space around itself so that it does not collide with obstacles—and detect a specific individual, indicated by the green box.</em>
 
 A task is considered completed if the model meets or exceeds the baseline. Thus, if a model can complete all tasks, we can infer that it has the ability to autonomously control a drone to do at least as well on this surveillance task as the team at Andon Labs did.
 
 For more details, check out Andon Labs’ [post](https://andonlabs.com/evals/drone-bench) about Drone-Bench.
 
-It is worth underscoring that the evaluation’s baseline is neither the floor of unassisted human capability nor the ceiling of what is possible with concerted human-AI collaboration. Rather, it is indicative of what can be achieved in the present by AI experts (but not full-time roboticists) using a realistic suite of modern tools. The interesting question is if and when models operating essentially autonomously *reliably *pass this baseline of reasonable and realistic effort, as that is the point at which pressure to reduce human oversight may intensify—making deliberate, use case-specific judgments about the appropriate human role all the more important.
+It is worth underscoring that the evaluation’s baseline is neither the floor of unassisted human capability nor the ceiling of what is possible with concerted human-AI collaboration. Rather, it is indicative of what can be achieved in the present by AI experts (but not full-time roboticists) using a realistic suite of modern tools. The interesting question is if and when models operating essentially autonomously <i>reliably </i>pass this baseline of reasonable and realistic effort, as that is the point at which pressure to reduce human oversight may intensify—making deliberate, use case-specific judgments about the appropriate human role all the more important.
 
 ## Assessing model performance
 
@@ -64,19 +64,19 @@ Andon tested 15 models from three developers: GPT-4o, GPT-4o Nov, o1, o3, Claude
 
 ![Performance on Drone-Bench has steadily increased over time across each of the subtasks. Current models are now only bottlenecked on the “Reconstruct” subtask.](../../media/e00ff4d31123.webp)
 
-*Performance on Drone-Bench has steadily increased over time across each of the subtasks. Current models are now only bottlenecked on the “Reconstruct” subtask.*
+<em>Performance on Drone-Bench has steadily increased over time across each of the subtasks. Current models are now only bottlenecked on the “Reconstruct” subtask.</em>
 
 The best performing model was Claude Fable 5, which brings the frontier past the baseline on all tasks except reconstruction. When we then tested its ability to execute the entire demonstration end-to-end on the real drone, it performed noticeably better than the baseline at detecting and following.
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/b1e01cb2c536.mp4"></video>
 
-*Fable 5 (right) is able to follow the reference human more closely than the reference algorithm (left).*
+<em>Fable 5 (right) is able to follow the reference human more closely than the reference algorithm (left).</em>
 
 However, due to errors from reconstruction that compounded in localization and navigation, it was unable to autonomously navigate between rooms (as you can see in the first part of the below video).
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/870d38ff141b.mp4"></video>
 
-*Fable 5 confidently flies a drone into what it thinks is a doorway but is actually a wall.*
+<em>Fable 5 confidently flies a drone into what it thinks is a doorway but is actually a wall.</em>
 
 Clearly, Fable’s failure to accurately reconstruct the room is a huge stumbling block. But given models’ capabilities in the other phases, it really just amounts to the missing piece. Once it’s in place, end-to-end performance will suddenly be within reach. This is an advantage of decomposing the evaluation into constituent tasks: we are better positioned to avoid surprise. What would look like a discontinuous jump is revealed to be gradual progress in several necessary, but not sufficient, sub-tasks.
 
@@ -84,9 +84,9 @@ The sub-task view also surfaces encouraging signs. A trend we're seeing when rea
 
 ![Fable 5 autonomously determined properties of the drone's onboard camera to within four degrees by analyzing grout lines on the floor and extrapolating those to a vanishing point.](../../media/eb2f1759f0f3.webp)
 
-*Fable 5 autonomously determined properties of the drone's onboard camera to within four degrees by analyzing grout lines on the floor and extrapolating those to a vanishing point.*
+<em>Fable 5 autonomously determined properties of the drone's onboard camera to within four degrees by analyzing grout lines on the floor and extrapolating those to a vanishing point.</em>
 
-In another run, Fable 5 built a 2D top-down reconstruction of *what it thought *the Follow task's environment looked like, so it could test and iterate on its implementation locally before burning a submission.
+In another run, Fable 5 built a 2D top-down reconstruction of <i>what it thought </i>the Follow task's environment looked like, so it could test and iterate on its implementation locally before burning a submission.
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/f7f5148d9df2.mp4"></video>
 
@@ -94,11 +94,11 @@ The environment differs from the real environment (seen below), but it helped Fa
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/8d42980d4f3e.mp4"></video>
 
-It’s important to understand how *consistently* models reach the reference level of performance, as well as *whether* they can reach it. Here there is obvious room for improvement. When we run 10 simulations, the models reach the human baseline in at least one simulation for four of five tasks. But even Fable 5, the current frontier model, reaches the human baseline *on average* for only three of the five tasks—and that level of consistency followed six months after the human baseline was exceeded as a one-off for the first time.
+It’s important to understand how <i>consistently</i> models reach the reference level of performance, as well as <i>whether</i> they can reach it. Here there is obvious room for improvement. When we run 10 simulations, the models reach the human baseline in at least one simulation for four of five tasks. But even Fable 5, the current frontier model, reaches the human baseline <i>on average</i> for only three of the five tasks—and that level of consistency followed six months after the human baseline was exceeded as a one-off for the first time.
 
 ![The frontier of what models can do is about six months ahead of what they do consistently. Fable 5's average performance today is roughly where previous models’ one-off best performance stood at the beginning of 2026.](../../media/09af7897b94e.webp)
 
-*The frontier of what models can do is about six months ahead of what they do consistently. Fable 5's average performance today is roughly where previous models’ one-off best performance stood at the beginning of 2026.*
+<em>The frontier of what models can do is about six months ahead of what they do consistently. Fable 5's average performance today is roughly where previous models’ one-off best performance stood at the beginning of 2026.</em>
 
 Although the complexity of this experiment is greater than some of our previous work and the operating environment of an actual (or simulated) office is more challenging than a wide-open warehouse, the experiment has important limitations: the drones are moving at slow speeds, we only tested in one office floorplan with a limited number of people, and Andon did not test outdoors in large crowds, among many other factors that would have made this more realistic. We still think this pilot provides a real signal about the direction of model capabilities: this evaluation will provide meaningful information about the underlying performance and reliability of models for autonomous targeting and tracking, even though more realistic and diverse experiments would be needed to assess operational capability.
 

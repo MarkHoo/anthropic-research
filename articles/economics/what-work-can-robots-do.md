@@ -16,7 +16,7 @@ tags: ["Robotics", "Labor market", "Economic Futures", "Measurement and mitigati
 
 > 原文：[https://www.anthropic.com/research/what-work-can-robots-do](https://www.anthropic.com/research/what-work-can-robots-do)
 
-## **关键发现**
+## <b>关键发现</b>
 
 - 我们提出一个机器人暴露度指数，基于当今机器人能多好地完成工作任务。
 - 我们把机器人定义为能感知并行动的自主机器。机器人能完成美国四分之三的体力任务，占工作时间的 34%，但大多限于有限场景。受机器人暴露的劳动者更可能是男性、教育程度较低、薪酬较低。例如驾驶和仓库工作对现有机器人暴露度高；护理和一般维修工作则不高，因为如今的机器人即使在高受控环境下也几乎做不了它们的工作。
@@ -24,7 +24,7 @@ tags: ["Robotics", "Labor market", "Economic Futures", "Measurement and mitigati
 - 虽然机器人如今能做大多数体力工作任务，但它们比人力昂贵得多。机器人仅在 0.3% 的工作任务上具有成本竞争力。若机器人价格下降遵循过去趋势，这一比例要 40 年才能达到 10%。除价格外，能力、偏好与监管等因素对机器人自动化构成进一步障碍。
 - 过去 50 年间，更易受机器人暴露的工作，其工资与就业下降幅度大于其他工作。与此同时，工作暴露度在增长：每一年，机器人都能做大约 2% 它们此前做不了的体力工作。
 
-## **引言**
+## <b>引言</b>
 
 大语言模型的进步，引发了自动化大范围工作的可能性。但许多工作是体力性的。AI 对经济的影响，部分将取决于机器人技术。¹
 
@@ -38,15 +38,15 @@ tags: ["Robotics", "Labor market", "Economic Futures", "Measurement and mitigati
 
 若历史可作指引，出租车司机和仓库打包工将比护士和机械师更早看到变化。我们预期体力工作将首先在机器人已有立足之地的地方被自动化。
 
-## **当今与未来的机器人**
+## <b>当今与未来的机器人</b>
 
 如今多数机器人在工厂等受控环境中运行。机器人通常需要被编程才能与物理世界互动，而人类能适应工作环境。这一直是商业可行机器人的主要障碍。² 但 AI 帮助机器人解读并响应周围环境，使仓库机器人和自动驾驶车辆能与人类并肩运行。³
 
 许多观察者预期 AI 会快速提升机器人能力。⁴ 虽然机器人支出仍仅约占美国设备总投资的 1%，但商业调查显示美国机器人采纳三年内可能近乎翻倍。⁵ 而企业正投资数十亿美元开发能与人类身体能力匹敌的 AI 驱动机器人。⁶
 
-很难精确预测这些努力将如何影响工作与生产力。按当前机器人任务覆盖度对职业做的*排序*，能提示影响将首先出现在何处。机器人应先影响它们已能做的工作，而非那些只有借助新技术、且在某些情况下还要配套监管才能做的工作。当前能力也具体可测，而对未来能力的预测必须押注哪些技术会成功。⁷ 仍在开发中的机器人支持我们聚焦当前暴露：企业正在汽车工厂和仓库测试人形机器人——这些是机器人已很常见的结构化环境。⁸
+很难精确预测这些努力将如何影响工作与生产力。按当前机器人任务覆盖度对职业做的<i>排序</i>，能提示影响将首先出现在何处。机器人应先影响它们已能做的工作，而非那些只有借助新技术、且在某些情况下还要配套监管才能做的工作。当前能力也具体可测，而对未来能力的预测必须押注哪些技术会成功。⁷ 仍在开发中的机器人支持我们聚焦当前暴露：企业正在汽车工厂和仓库测试人形机器人——这些是机器人已很常见的结构化环境。⁸
 
-## **衡量暴露度**
+## <b>衡量暴露度</b>
 
 我们的分析使用 O*NET 数据，这是一个约 900 种职业的数据库，关联约 19,000 项工作任务描述。我们识别出一组我们认为没有机器人就无法自动化的体力工作任务。为此，我们让 Claude 按一套衡量体力、认知与人际工作要求的评分标准，对任务描述打分。⁹ 「挖沟」是体力任务；「教舞蹈学生」也是，尽管它还需要认知与人际技能。虽然打字员用手「使用加法机或计算器计算并核对报表、请购单或账单上的总数」，但这项任务不算。附录 A 给出细节，附录 F 列出我们的提示词。
 
@@ -61,10 +61,10 @@ tags: ["Robotics", "Labor market", "Economic Futures", "Measurement and mitigati
 
 图 1 也展示了这套评分标准。
 
-![**图 1：任务机器人暴露度评分标准 **被识别为体力的任务按这套机器人暴露度标准评级。例如，在仓库里从卡车卸货这项任务，如果有仓库机器人能做，就评为 E2。](../../media/c956f5d3d7a1.webp)
+![图 1：任务机器人暴露度评分标准 被识别为体力的任务按这套机器人暴露度标准评级。例如，在仓库里从卡车卸货这项任务，如果有仓库机器人能做，就评为 E2。](../../media/c956f5d3d7a1.webp)
 
-***图 1：任务机器人暴露度评分标准
-**被识别为体力的任务按这套机器人暴露度标准评级。例如，在仓库里从卡车卸货这项任务，如果有仓库机器人能做，就评为 E2。*
+<em><b>图 1：任务机器人暴露度评分标准
+</b>被识别为体力的任务按这套机器人暴露度标准评级。例如，在仓库里从卡车卸货这项任务，如果有仓库机器人能做，就评为 E2。</em>
 
 我们认为环境控制是近期自动化风险的一个良好衡量。因为机器人难以适应不可预测的环境，多数已部署机器人在工程化环境中工作，如在装配线上给汽车喷漆。虽然这些困难被认为过去拖慢了体力自动化，但 AI 驱动的机器人能更好地适应环境。¹²
 
@@ -80,10 +80,10 @@ Claude 把第一个例子评为 E3，引用了一套改造液压挖掘机以自�
 
 图 2 给出任务评级示例，以及来自我们暴露度提示词的每一暴露层的更完整描述和一个支持该评级所引用的机器人。我们还计算各层体力任务的占比：此处及全文，每项任务按从事它的工人数、以及他们花在它上面的工作时间比例加权，后者由 Claude 估计。¹⁹
 
-![**Figure 2: Example task exposure ratings** Levels of robot exposure are as described in the prompt we use to rate exposure with Claude. Exposure is rated for 7,594 job tasks classified as physical. Physical task shares in column 2 weight tasks by the fraction of time spent on each task in an occupation (estimated with Claude) and that occupation’s employment (BLS, 2025). For example, the RelayRx robot delivers drugs in hospitals. Hospitals are structured human workplaces, so the task “Deliver medications or pharmaceutical supplies to patients, nursing stations, or surgery” is rated E2. Tasks rated E2 make up 22% of physical tasks by working time.](../../media/85c4c9c2fc80.webp)
+![Figure 2: Example task exposure ratings Levels of robot exposure are as described in the prompt we use to rate exposure with Claude. Exposure is rated for 7,594 job tasks classified as physical. Physical task shares in column 2 weight tasks by the fraction of time spent on each task in an occupation (estimated with Claude) and that occupation’s employment (BLS, 2025). For example, the RelayRx robot delivers drugs in hospitals. Hospitals are structured human workplaces, so the task “Deliver medications or pharmaceutical supplies to patients, nursing stations, or surgery” is rated E2. Tasks rated E2 make up 22% of physical tasks by working time.](../../media/85c4c9c2fc80.webp)
 
-***Figure 2: Example task exposure ratings**
-Levels of robot exposure are as described in the prompt we use to rate exposure with Claude. Exposure is rated for 7,594 job tasks classified as physical. Physical task shares in column 2 weight tasks by the fraction of time spent on each task in an occupation (estimated with Claude) and that occupation’s employment (BLS, 2025). For example, the RelayRx robot delivers drugs in hospitals. Hospitals are structured human workplaces, so the task “Deliver medications or pharmaceutical supplies to patients, nursing stations, or surgery” is rated E2. Tasks rated E2 make up 22% of physical tasks by working time.*
+<em><b>Figure 2: Example task exposure ratings</b>
+Levels of robot exposure are as described in the prompt we use to rate exposure with Claude. Exposure is rated for 7,594 job tasks classified as physical. Physical task shares in column 2 weight tasks by the fraction of time spent on each task in an occupation (estimated with Claude) and that occupation’s employment (BLS, 2025). For example, the RelayRx robot delivers drugs in hospitals. Hospitals are structured human workplaces, so the task “Deliver medications or pharmaceutical supplies to patients, nursing stations, or surgery” is rated E2. Tasks rated E2 make up 22% of physical tasks by working time.</em>
 
 机器人做不了的任务（E0）按估计工作时间约占体力任务的四分之一。这些任务需要机器人难以具备的体力技能，如「使用涂抹器或刷子漂白、染色或给头发着色」所需的精细动作灵巧性，以及「搭建脚手架或梯子以在地面以上组装结构」所需的力量、平衡与移动能力。
 
@@ -97,23 +97,23 @@ Levels of robot exposure are as described in the prompt we use to rate exposure 
 
 理想的暴露度指数应能完美预测未来几年机器人自动化。由于我们无法向前看，我们转而尝试用关于工作与任务描述的历史数据验证我们的指标。我们对 1977 年以来若干年份的机器人暴露度评级，并把暴露度与工资和就业变化关联。当一项工作更易受机器人暴露时，其工资与就业在之后数十年下降，即便在考虑行业趋势及其他潜在混淆因素后也是如此。这些结果详见附录 B，让我们对指标预测未来工作扰动的能力有一定信心。
 
-## **机器人能做什么工作？**
+## <b>机器人能做什么工作？</b>
 
 图 3 总结了美国经济中所有工作任务的机器人暴露度，按花在每项任务上的估计时间比例及该职业的就业人数加权。按工作时间计，认知与人际工作占任务的 54%。其余 46% 的任务是体力任务。作为全部任务的份额，约 12% 如今任何机器人都做不了（E0），23% 机器人能在专门建造环境中做（E1），10% 能在结构化的类人工作场所做（E2），1% 能在非结构化环境中做（E3）。计入任何暴露层级，74% 的体力工作、即全部工作的 34%，机器人在某些条件下能做。
 
-![**图 3：按机器人暴露度划分的工作任务** 所有工作任务都包括在内。任务按某职业花在每项任务上的时间比例及该职业就业人数加权。机器人暴露度只对被识别为体力的任务评级。例如，23% 的工人时间花在机器人能在专门建造环境中做的任务上。各类别示例任务：授课、设计系统（认知与人际）；羁押人员、提供急救（E0）；配药、组装电子产品（E1）；清洁地板、搬运仓库货物（E2）；调节田间灌溉、空中巡检财产，以及驾驶——机器人能在非结构化环境中执行（E3）。就业数据来自 BLS（2025），我们用 Claude 估计职业在各项任务上的时间。](../../media/8d349124875f.webp)
+![图 3：按机器人暴露度划分的工作任务 所有工作任务都包括在内。任务按某职业花在每项任务上的时间比例及该职业就业人数加权。机器人暴露度只对被识别为体力的任务评级。例如，23% 的工人时间花在机器人能在专门建造环境中做的任务上。各类别示例任务：授课、设计系统（认知与人际）；羁押人员、提供急救（E0）；配药、组装电子产品（E1）；清洁地板、搬运仓库货物（E2）；调节田间灌溉、空中巡检财产，以及驾驶——机器人能在非结构化环境中执行（E3）。就业数据来自 BLS（2025），我们用 Claude 估计职业在各项任务上的时间。](../../media/8d349124875f.webp)
 
-***图 3：按机器人暴露度划分的工作任务**
-所有工作任务都包括在内。任务按某职业花在每项任务上的时间比例及该职业就业人数加权。机器人暴露度只对被识别为体力的任务评级。例如，23% 的工人时间花在机器人能在专门建造环境中做的任务上。各类别示例任务：授课、设计系统（认知与人际）；羁押人员、提供急救（E0）；配药、组装电子产品（E1）；清洁地板、搬运仓库货物（E2）；调节田间灌溉、空中巡检财产，以及驾驶——机器人能在非结构化环境中执行（E3）。就业数据来自 BLS（2025），我们用 Claude 估计职业在各项任务上的时间。*
+<em><b>图 3：按机器人暴露度划分的工作任务</b>
+所有工作任务都包括在内。任务按某职业花在每项任务上的时间比例及该职业就业人数加权。机器人暴露度只对被识别为体力的任务评级。例如，23% 的工人时间花在机器人能在专门建造环境中做的任务上。各类别示例任务：授课、设计系统（认知与人际）；羁押人员、提供急救（E0）；配药、组装电子产品（E1）；清洁地板、搬运仓库货物（E2）；调节田间灌溉、空中巡检财产，以及驾驶——机器人能在非结构化环境中执行（E3）。就业数据来自 BLS（2025），我们用 Claude 估计职业在各项任务上的时间。</em>
 
 机器人能在经济的许多领域做体力任务。自主移动仓库机器人驶向装卸码头和拖车内部。它们用吸盘抓取包裹并装上移动传送带。²² 因为这些机器人在结构化的类人工作场所导航，许多仓库任务评为 E2，如「用手或使用卡车、拖拉机或其他设备，把货物、库存或其他物料在存储或生产区、装卸码头、配送车辆、船舶或集装箱之间搬运」。导航与搬运的进步，使这类机器人在物流与运输中变得常见。²³
 
 图 4 显示按我们机器人暴露度指数排名前 10 的暴露职业。这 10 个职业中，9 个是车辆操作员。驾驶工作引用的机器人包括自动驾驶汽车、拖拉机、卡车和摊铺机。出租车司机以 2.2 的指数居暴露度首位。²⁴ 由于驾驶占工作的大部分，其按工作时间计的中位任务暴露于 E3，而「吸尘清洁汽车内外并清洗抛光外部」等辅助任务机器人能做，但需在比开放道路更结构化的环境中。自动驾驶车辆尚未大规模颠覆驾驶工作，但其能力表明这些工作比其他工作面临更高的自动化风险。²⁵
 
-![**图 4：暴露度最高的职业** 暴露度范围从 0（没有任务能由机器人完成）到 3（每项任务都能由机器人在非结构化环境中完成）。工作暴露度按花在每项任务上的时间加权平均任务暴露度。每个职业列出一个高度暴露的任务及一个能执行该任务的所引用机器人。显示就业至少 2 万的暴露度最高 10 个职业。例如，对班车司机与专职司机的工作任务暴露度取平均，得到 3 分制中的 2.0。Claude 引用 Waymo 自动驾驶车辆执行其部分任务。就业数据（BLS 2025）有时合并多个 O*NET 职业名称；我们像对回收与再生工人那样，把其就业人数平分。我们用 Claude 估计任务时间要求。](../../media/d038623832be.webp)
+![图 4：暴露度最高的职业 暴露度范围从 0（没有任务能由机器人完成）到 3（每项任务都能由机器人在非结构化环境中完成）。工作暴露度按花在每项任务上的时间加权平均任务暴露度。每个职业列出一个高度暴露的任务及一个能执行该任务的所引用机器人。显示就业至少 2 万的暴露度最高 10 个职业。例如，对班车司机与专职司机的工作任务暴露度取平均，得到 3 分制中的 2.0。Claude 引用 Waymo 自动驾驶车辆执行其部分任务。就业数据（BLS 2025）有时合并多个 O*NET 职业名称；我们像对回收与再生工人那样，把其就业人数平分。我们用 Claude 估计任务时间要求。](../../media/d038623832be.webp)
 
-***图 4：暴露度最高的职业**
-暴露度范围从 0（没有任务能由机器人完成）到 3（每项任务都能由机器人在非结构化环境中完成）。工作暴露度按花在每项任务上的时间加权平均任务暴露度。每个职业列出一个高度暴露的任务及一个能执行该任务的所引用机器人。显示就业至少 2 万的暴露度最高 10 个职业。例如，对班车司机与专职司机的工作任务暴露度取平均，得到 3 分制中的 2.0。Claude 引用 Waymo 自动驾驶车辆执行其部分任务。就业数据（BLS 2025）有时合并多个 O*NET 职业名称；我们像对回收与再生工人那样，把其就业人数平分。我们用 Claude 估计任务时间要求。*
+<em><b>图 4：暴露度最高的职业</b>
+暴露度范围从 0（没有任务能由机器人完成）到 3（每项任务都能由机器人在非结构化环境中完成）。工作暴露度按花在每项任务上的时间加权平均任务暴露度。每个职业列出一个高度暴露的任务及一个能执行该任务的所引用机器人。显示就业至少 2 万的暴露度最高 10 个职业。例如，对班车司机与专职司机的工作任务暴露度取平均，得到 3 分制中的 2.0。Claude 引用 Waymo 自动驾驶车辆执行其部分任务。就业数据（BLS 2025）有时合并多个 O*NET 职业名称；我们像对回收与再生工人那样，把其就业人数平分。我们用 Claude 估计任务时间要求。</em>
 
 一个职业可能涵盖多种工作环境。在美国，机器人可能只在某些环境中运行，而国外机器人有时覆盖全部环境。例如，理货员和订单填充员在零售店和仓库做「把新货或转运商品上架到货架、架子、箱、柜和桌面」这项任务。在美国仓库，带触摸传感器的 AI 机器人拣选并存放商品。²⁶ 在美国零售店，移动机器人扫描空货架，但必须提醒人类补货。²⁷ 日本便利店的机器人自己给冰箱补货。²⁸ 因为理货机器人要求把物品带到它附近，这项任务评为 E1。我们估计理货员 70% 的时间花在像这样评为 E1 的任务上，另有 16% 花在评为 E2 的任务上。总体上，他们在机器人暴露度指数上得 1.0。
 
@@ -125,7 +125,7 @@ Levels of robot exposure are as described in the prompt we use to rate exposure 
 
 机器人对接缝工的特定任务能力很强，而对回收工人暴露更广，但机器人适应性较差。接缝工的脏乱任务可能成为自动化的瓶颈。也有可能最大的回收设施较早使用机器人，较小设施较晚采纳。无论哪种，若广泛部署，机器人似乎都可能改变这两项工作。
 
-## **暴露工作的特征**
+## <b>暴露工作的特征</b>
 
 在确立我们的暴露度指标后，我们现在考虑暴露度对劳动力市场可能意味着什么。
 
@@ -133,12 +133,12 @@ Levels of robot exposure are as described in the prompt we use to rate exposure 
 
 劳工统计局汇编的职业要求统计也显示，受机器人暴露的工作更可能需要搬运重物、在极端高温或危险污染物附近工作。这种暴露模式在许多方面与 LLM 的典型发现相反。³²
 
-![**图 5：按机器人暴露度划分的职业特征*** *暴露度最高的工人是机器人暴露度指数最高五分之一的工人；未暴露工人暴露度为零，约占另外 20% 的工作。人口、教育与劳动力市场数据来自 2020–2024 年美国社区调查，工会会员资格与执照除外。工会会员资格来自 Hirsch 等人（2026）为 2020–2024 年当前人口调查编制的统计。执照数据来自 2025 年 BLS 职业要求调查，体力要求与工作环境变量同样如此（某些职业来自 2023 年调查）。统计按就业加权。](../../media/42dcba92f391.webp)
+![图 5：按机器人暴露度划分的职业特征 暴露度最高的工人是机器人暴露度指数最高五分之一的工人；未暴露工人暴露度为零，约占另外 20% 的工作。人口、教育与劳动力市场数据来自 2020–2024 年美国社区调查，工会会员资格与执照除外。工会会员资格来自 Hirsch 等人（2026）为 2020–2024 年当前人口调查编制的统计。执照数据来自 2025 年 BLS 职业要求调查，体力要求与工作环境变量同样如此（某些职业来自 2023 年调查）。统计按就业加权。](../../media/42dcba92f391.webp)
 
-***图 5：按机器人暴露度划分的职业特征***
-*暴露度最高的工人是机器人暴露度指数最高五分之一的工人；未暴露工人暴露度为零，约占另外 20% 的工作。人口、教育与劳动力市场数据来自 2020–2024 年美国社区调查，工会会员资格与执照除外。工会会员资格来自 Hirsch 等人（2026）为 2020–2024 年当前人口调查编制的统计。执照数据来自 2025 年 BLS 职业要求调查，体力要求与工作环境变量同样如此（某些职业来自 2023 年调查）。统计按就业加权。*
+<em><b>图 5：按机器人暴露度划分的职业特征</b><i>
+</i>暴露度最高的工人是机器人暴露度指数最高五分之一的工人；未暴露工人暴露度为零，约占另外 20% 的工作。人口、教育与劳动力市场数据来自 2020–2024 年美国社区调查，工会会员资格与执照除外。工会会员资格来自 Hirsch 等人（2026）为 2020–2024 年当前人口调查编制的统计。执照数据来自 2025 年 BLS 职业要求调查，体力要求与工作环境变量同样如此（某些职业来自 2023 年调查）。统计按就业加权。</em>
 
-## **机器人与 LLM 暴露**
+## <b>机器人与 LLM 暴露</b>
 
 接下来我们分析机器人是否把工作扰动风险扩展到 LLM 单独带来的风险之外。借鉴 Eloundou 等人（2024）与 Massenkoff 和 McCrory（2026），我们比较两种职业暴露度指标：
 
@@ -149,10 +149,10 @@ Levels of robot exposure are as described in the prompt we use to rate exposure 
 
 图 6 绘出仅 LLM 的工作暴露度（蓝色）与 LLM 加机器人的暴露度（橙色），按宽泛职业类别分组。机器人暴露的工作比 LLM 单独暴露的更多、种类不同。虽然运输与搬运任务中不到 15% 暴露于 LLM 单独作用，但加上机器人后约 90% 的这类任务被暴露。类似地，机器人把办公室与行政支持工作（主要涉及计算机工作和轻体力任务）的暴露度提高到近 100%。总体而言，约一半工作暴露于 LLM 单独作用，但考虑机器人后升至 81%。
 
-![**图 6：按职业组划分的 LLM 与机器人暴露度** LLM 暴露度是 Eloundou 等人（2024）中评为暴露的任务占比（正 𝛽）。职业对 LLM 与机器人的暴露度，在此基础上加上评为 E1 或更高机器人暴露的任务。职业组是两位数的 SOC 代码，组均值按任务时间份额与就业加权。例如在保护服务职业中，31% 的工作任务暴露于 LLM，61% 暴露于 LLM 或机器人。就业数据来自 BLS（2025）。我们用 Claude 估计任务时间份额。](../../media/d03a19ff8149.webp)
+![图 6：按职业组划分的 LLM 与机器人暴露度 LLM 暴露度是 Eloundou 等人（2024）中评为暴露的任务占比（正 𝛽）。职业对 LLM 与机器人的暴露度，在此基础上加上评为 E1 或更高机器人暴露的任务。职业组是两位数的 SOC 代码，组均值按任务时间份额与就业加权。例如在保护服务职业中，31% 的工作任务暴露于 LLM，61% 暴露于 LLM 或机器人。就业数据来自 BLS（2025）。我们用 Claude 估计任务时间份额。](../../media/d03a19ff8149.webp)
 
-***图 6：按职业组划分的 LLM 与机器人暴露度**
-LLM 暴露度是 Eloundou 等人（2024）中评为暴露的任务占比（正 𝛽）。职业对 LLM 与机器人的暴露度，在此基础上加上评为 E1 或更高机器人暴露的任务。职业组是两位数的 SOC 代码，组均值按任务时间份额与就业加权。例如在保护服务职业中，31% 的工作任务暴露于 LLM，61% 暴露于 LLM 或机器人。就业数据来自 BLS（2025）。我们用 Claude 估计任务时间份额。*
+<em><b>图 6：按职业组划分的 LLM 与机器人暴露度</b>
+LLM 暴露度是 Eloundou 等人（2024）中评为暴露的任务占比（正 𝛽）。职业对 LLM 与机器人的暴露度，在此基础上加上评为 E1 或更高机器人暴露的任务。职业组是两位数的 SOC 代码，组均值按任务时间份额与就业加权。例如在保护服务职业中，31% 的工作任务暴露于 LLM，61% 暴露于 LLM 或机器人。就业数据来自 BLS（2025）。我们用 Claude 估计任务时间份额。</em>
 
 如今 LLM 与机器人做不了什么工作？以个人护理与服务工作为例，约 40% 的任务被暴露。面对面的社会互动与对人类的身体接触，对这类工作很重要，而 LLM 与机器人都难以做到。这个例子表明，高度人际化的工作，或需要精细操作的工作，可能较不易受近期自动化影响。³³ 安装与维修、医疗支持、社区与社会服务等职业组也符合这一模式，暴露度相对较低。虽然 LLM 与机器人如今做不了这些任务，但没有任何职业组整体暴露度低于 40%。随着技术进步，随着时间推移可能出现新型自动化。
 
@@ -166,7 +166,7 @@ LLM 暴露度是 Eloundou 等人（2024）中评为暴露的任务占比（正 �
 
 如果机器人能力快速发展，这些结果意味着什么？约 30% 的体力任务受偏好或监管限制。若机器人变得能力足够且具成本效益，这将使多数体力工作被暴露，尽管其余部分可能成为拖累总体生产力加速的薄弱环节。能力进展不均也可能放慢采纳，如果机器人变得更聪明却仍不能像人类那样处置物体。尽管如此，更好的机器人也可能减少对自动化的抵触，例如缓解安全顾虑。接下来我们转向机器人成本——这些估计中最常见的障碍。
 
-## **机器人成本与采纳**
+## <b>机器人成本与采纳</b>
 
 虽然机器人如今能做多数体力工作，但让它们去做可能并不经济。用昂贵硬件制造的机器人，不像软件或 LLM 那样容易复制和分发。与评估能力但不评估成本的 LLM 暴露度指标相比，区分暴露于具成本竞争力机器人的工作尤其重要。³⁴
 
@@ -180,10 +180,10 @@ LLM 暴露度是 Eloundou 等人（2024）中评为暴露的任务占比（正 �
 
 图 7 显示五个高度体力化的工作，以及机器人执行其暴露任务的成本估计。打包工与包装工是暴露于具成本竞争力机器人的最大职业。做打包工与包装工的任务需要几种机器人，包括打包容器、在仓库搬运物料、目视检查货物、竖起纸箱、打印并贴标签、封箱。³⁹ 这些机器人估计购置与安装成本超过 200 万美元，但替代约 14 名工人的年度工作。固定成本按约 10 年使用寿命、8% 资本成本分摊。运营费用（如维护、兼职人工监督与能源）使年度成本达到约 45,000 美元，即每年替代一名人类工人。由于打包工与包装工 97% 的时间花在机器人可做的任务上，且薪酬约 49,000 美元，机器人做这些工作每年约便宜 2,500 美元。
 
-![**图 7：体力职业的机器人成本** 就业与总报酬使用 BLS 数据（OEWS 2025、ECEC 2026）。暴露任务是该职业处于 E1–E3 暴露度的任务占比，按估计花在每项任务上的时间加权。Claude 估计各职业机器人执行暴露任务的年度成本。成本包括折算为年值的固定成本与可变成本。最后一列列出纳入每项成本估计的一个机器人及其估计购置价。](../../media/f727ab5c4885.webp)
+![图 7：体力职业的机器人成本 就业与总报酬使用 BLS 数据（OEWS 2025、ECEC 2026）。暴露任务是该职业处于 E1–E3 暴露度的任务占比，按估计花在每项任务上的时间加权。Claude 估计各职业机器人执行暴露任务的年度成本。成本包括折算为年值的固定成本与可变成本。最后一列列出纳入每项成本估计的一个机器人及其估计购置价。](../../media/f727ab5c4885.webp)
 
-***图 7：体力职业的机器人成本**
-就业与总报酬使用 BLS 数据（OEWS 2025、ECEC 2026）。暴露任务是该职业处于 E1–E3 暴露度的任务占比，按估计花在每项任务上的时间加权。Claude 估计各职业机器人执行暴露任务的年度成本。成本包括折算为年值的固定成本与可变成本。最后一列列出纳入每项成本估计的一个机器人及其估计购置价。*
+<em><b>图 7：体力职业的机器人成本</b>
+就业与总报酬使用 BLS 数据（OEWS 2025、ECEC 2026）。暴露任务是该职业处于 E1–E3 暴露度的任务占比，按估计花在每项任务上的时间加权。Claude 估计各职业机器人执行暴露任务的年度成本。成本包括折算为年值的固定成本与可变成本。最后一列列出纳入每项成本估计的一个机器人及其估计购置价。</em>
 
 美国目前雇用约 56 万名打包工与包装工。企业面临采纳摩擦，如监管或借贷限制，而这些成本估计是近似的。例如，自动驾驶出租车的成本估计仅比出租车司机高约 7,000 美元，但面临监管障碍。⁴⁰ 尽管如此，对具成本竞争力机器人能做的体力工作，自动化风险可能更高。打包工与包装工的就业自 2015 年以来下降了 22%。BLS 预测到 2035 年，该职业减少的工作岗位在所有职业中排第 11 多，仅次于惩教人员与 9 个销售和办公室职业。⁴¹
 
@@ -197,10 +197,10 @@ LLM 暴露度是 Eloundou 等人（2024）中评为暴露的任务占比（正 �
 
 要让机器人对今天 10% 的人类工作具成本竞争力，成本需下降约 70%。按每年下降 3%，这需要约 40 年。尽管如此，新的更强机器人（如人形机器人）或新制造工艺可能压低成本以自动化人类工作。报告显示，若对人形机器人和其他机器人有强烈需求，全球产能可能快速扩张。⁴⁵
 
-![**图 8：假设机器人成本下降下的暴露工作** 通过比较机器人与人力成本计算。人力成本是花在暴露任务上的时间比例乘以职业总报酬。给定机器人成本下降，曲线绘出机器人成本低于人力的全部工作任务占比。任务按估计时间需求与职业就业加权。机器人与人力成本在工人薪酬分布的六个点上比较；细节见附录 D.2。选定职业在其机器人成本低于其中位人力成本处标记。例如，机器人做 94% 的邮政投递员任务。要匹配工人一年的产出，机器人需花费 166,000 美元。邮政投递员的中位总报酬为 82,000 美元，因此若成本下降 54%，机器人就具成本竞争力（166,000 美元 x 46% &lt; 82,000 美元 x 94%）。总报酬用 BLS 数据计算（OEWS 2025、ECEC 2026）。](../../media/a9b981be60f7.webp)
+![图 8：假设机器人成本下降下的暴露工作 通过比较机器人与人力成本计算。人力成本是花在暴露任务上的时间比例乘以职业总报酬。给定机器人成本下降，曲线绘出机器人成本低于人力的全部工作任务占比。任务按估计时间需求与职业就业加权。机器人与人力成本在工人薪酬分布的六个点上比较；细节见附录 D.2。选定职业在其机器人成本低于其中位人力成本处标记。例如，机器人做 94% 的邮政投递员任务。要匹配工人一年的产出，机器人需花费 166,000 美元。邮政投递员的中位总报酬为 82,000 美元，因此若成本下降 54%，机器人就具成本竞争力（166,000 美元 x 46% &lt; 82,000 美元 x 94%）。总报酬用 BLS 数据计算（OEWS 2025、ECEC 2026）。](../../media/a9b981be60f7.webp)
 
-***图 8：假设机器人成本下降下的暴露工作**
-通过比较机器人与人力成本计算。人力成本是花在暴露任务上的时间比例乘以职业总报酬。给定机器人成本下降，曲线绘出机器人成本低于人力的全部工作任务占比。任务按估计时间需求与职业就业加权。机器人与人力成本在工人薪酬分布的六个点上比较；细节见附录 D.2。选定职业在其机器人成本低于其中位人力成本处标记。例如，机器人做 94% 的邮政投递员任务。要匹配工人一年的产出，机器人需花费 166,000 美元。邮政投递员的中位总报酬为 82,000 美元，因此若成本下降 54%，机器人就具成本竞争力（166,000 美元 x 46% &lt; 82,000 美元 x 94%）。总报酬用 BLS 数据计算（OEWS 2025、ECEC 2026）。*
+<em><b>图 8：假设机器人成本下降下的暴露工作</b>
+通过比较机器人与人力成本计算。人力成本是花在暴露任务上的时间比例乘以职业总报酬。给定机器人成本下降，曲线绘出机器人成本低于人力的全部工作任务占比。任务按估计时间需求与职业就业加权。机器人与人力成本在工人薪酬分布的六个点上比较；细节见附录 D.2。选定职业在其机器人成本低于其中位人力成本处标记。例如，机器人做 94% 的邮政投递员任务。要匹配工人一年的产出，机器人需花费 166,000 美元。邮政投递员的中位总报酬为 82,000 美元，因此若成本下降 54%，机器人就具成本竞争力（166,000 美元 x 46% &lt; 82,000 美元 x 94%）。总报酬用 BLS 数据计算（OEWS 2025、ECEC 2026）。</em>
 
 人与机器人的成本持平也不必意味着高失业或快速增长。工人仍执行的任务可能成为瓶颈，而这些机器人成本估计常包含人工监督、异常处理或维修工作。正如 Acemoglu 与 Restrepo（2019）以及 Jones 与 Tonetti（2026）所强调，自动化只有在机器远比人类便宜后才提升生产力，而非在成本持平时。
 
@@ -216,7 +216,7 @@ LLM 暴露度是 Eloundou 等人（2024）中评为暴露的任务占比（正 �
 
 总体而言，机器人需要在未来数十年维持创纪录的价格下降与质量改进速度，才能实现快速体力自动化。即便如此，这些成本预测下的工作影响更不确定，因为它们撇开了偏好与监管等力量，以及工资下降等反馈效应。
 
-## **讨论**
+## <b>讨论</b>
 
 我们提出一种新的工作对机器人暴露度指标。当机器人能执行一项工作的任务时，该工作就被暴露。像人类一样工作的机器人，比那些需要重建工作场所的机器人（如工厂机器人）对暴露度贡献更大。
 
@@ -228,7 +228,7 @@ LLM 暴露度是 Eloundou 等人（2024）中评为暴露的任务占比（正 �
 
 机器人与 AI 如何重塑经济，仍有许多不确定。对 AI 的增长预测常假定，机器人可能缓解的体力瓶颈会拖累认知工作自动化的收益。我们也未考虑 AI 如何在没有机器人的情况下影响体力工作，例如更好地预测工厂机器何时需要维护。在较近的时期，追踪 AI 影响的努力可以关注暴露职业（如司机和仓库打包工）的扰动早期迹象。更远期，一个关键问题是工作本身将如何变化，或许随着机器人与 AI 进步而变得更具社会性与人际性。
 
-## **附录**
+## <b>附录</b>
 
 可[在此](https://assets.claude.com/d27288375b0ac486cb9da0a30a94423b36ff0443.pdf)获取。
 
@@ -236,27 +236,27 @@ LLM 暴露度是 Eloundou 等人（2024）中评为暴露的任务占比（正 �
 
 本报告数据可[在此](https://huggingface.co/datasets/Anthropic/EconomicIndex)获取。
 
-## **参考文献**
+## <b>参考文献</b>
 
-Abraham, Katharine G. and James R. Spletzer, "Are the New Jobs Good Jobs?," in Katharine G. Abraham, James R. Spletzer, and Michael J. Harper, eds., *Labor in the New Economy*, University of Chicago Press, 2010, 101-143.
+Abraham, Katharine G. and James R. Spletzer, "Are the New Jobs Good Jobs?," in Katharine G. Abraham, James R. Spletzer, and Michael J. Harper, eds., <i>Labor in the New Economy</i>, University of Chicago Press, 2010, 101-143.
 
-Acemoglu, Daron and David Autor, "Skills, Tasks and Technologies: Implications for Employment and Earnings," in *Handbook of Labor Economics*, Vol. 4B, Elsevier, 2011, 1043-1171.
+Acemoglu, Daron and David Autor, "Skills, Tasks and Technologies: Implications for Employment and Earnings," in <i>Handbook of Labor Economics</i>, Vol. 4B, Elsevier, 2011, 1043-1171.
 
-Acemoglu, Daron, David Autor, David Dorn, Gordon H. Hanson, and Brendan Price, "Import Competition and the Great US Employment Sag of the 2000s," *Journal of Labor Economics*, 2016, 34 (S1), S141-S198.
+Acemoglu, Daron, David Autor, David Dorn, Gordon H. Hanson, and Brendan Price, "Import Competition and the Great US Employment Sag of the 2000s," <i>Journal of Labor Economics</i>, 2016, 34 (S1), S141-S198.
 
-Acemoglu, Daron, Andrea Manera, and Pascual Restrepo, "Does the US Tax Code Favor Automation?," *Brookings Papers on Economic Activity*, Spring 2020, 231-300.
+Acemoglu, Daron, Andrea Manera, and Pascual Restrepo, "Does the US Tax Code Favor Automation?," <i>Brookings Papers on Economic Activity</i>, Spring 2020, 231-300.
 
-Acemoglu, Daron and Pascual Restrepo, "The Race between Man and Machine: Implications of Technology for Growth, Factor Shares, and Employment," *American Economic Review*, 2018, 108 (6), 1488-1542.
+Acemoglu, Daron and Pascual Restrepo, "The Race between Man and Machine: Implications of Technology for Growth, Factor Shares, and Employment," <i>American Economic Review</i>, 2018, 108 (6), 1488-1542.
 
-Acemoglu, Daron and Pascual Restrepo, "Automation and New Tasks: How Technology Displaces and Reinstates Labor," *Journal of Economic Perspectives*, 2019, 33 (2), 3-30.
+Acemoglu, Daron and Pascual Restrepo, "Automation and New Tasks: How Technology Displaces and Reinstates Labor," <i>Journal of Economic Perspectives</i>, 2019, 33 (2), 3-30.
 
-Acemoglu, Daron and Pascual Restrepo, "Robots and Jobs: Evidence from US Labor Markets," *Journal of Political Economy*, 2020, 128 (6), 2188-2244.
+Acemoglu, Daron and Pascual Restrepo, "Robots and Jobs: Evidence from US Labor Markets," <i>Journal of Political Economy</i>, 2020, 128 (6), 2188-2244.
 
-Acemoglu, Daron and Pascual Restrepo, "Tasks, Automation, and the Rise in U.S. Wage Inequality," *Econometrica*, 2022, 90 (5), 1973-2016.
+Acemoglu, Daron and Pascual Restrepo, "Tasks, Automation, and the Rise in U.S. Wage Inequality," <i>Econometrica</i>, 2022, 90 (5), 1973-2016.
 
 Agaskar, Ameya, Sriram Siva, William Pickering, Kyle O'Brien, Charles Kekeh, Alexandre Ormiga Galvao Barbosa, Ang Li, Brianna Gallo Sarker, Alicia Chua, Mayur Nemade, Charun Thattai, Jiaming Di, Isaac Iyengar, Ramya Dharoor, Dino Kirouani, Jimmy Erskine, Tamir Hegazy, Scott Niekum, Usman A. Khan, Federico Pecora, and Joseph W. Durham, "DeepFleet: Multi-Agent Foundation Models for Mobile Robots," arXiv:2508.08574, 2025.
 
-Aghion, Philippe, Benjamin F. Jones, and Charles I. Jones, "Artificial Intelligence and Economic Growth," in Ajay Agrawal, Joshua Gans, and Avi Goldfarb, eds., *The Economics of Artificial Intelligence: An Agenda*, University of Chicago Press, 2019, 237-282.
+Aghion, Philippe, Benjamin F. Jones, and Charles I. Jones, "Artificial Intelligence and Economic Growth," in Ajay Agrawal, Joshua Gans, and Avi Goldfarb, eds., <i>The Economics of Artificial Intelligence: An Agenda</i>, University of Chicago Press, 2019, 237-282.
 
 Airbus, "Airbus Concludes ATTOL with Fully Autonomous Flight Tests," press release, June 29, 2020. [https://www.airbus.com/en/newsroom/press-releases/2020-06-airbus-concludes-attol-with-fully-autonomous-flight-tests](https://www.airbus.com/en/newsroom/press-releases/2020-06-airbus-concludes-attol-with-fully-autonomous-flight-tests)
 
@@ -266,27 +266,27 @@ Amazon, "Introducing Vulcan: Amazon's First Robot with a Sense of Touch," About 
 
 Andreassen, Dag, "A Robotic Success from Jæren," The Norwegian Museum of Science and Technology, September 3, 2024. [https://www.tekniskmuseum.no/en/stories/a-robotic-success-from-the-fighter](https://www.tekniskmuseum.no/en/stories/a-robotic-success-from-the-fighter)
 
-Andrychowicz, Marcin, Bowen Baker, Maciek Chociej, Rafal Józefowicz, Bob McGrew, Jakub Pachocki, Arthur Petron, Matthias Plappert, Glenn Powell, Alex Ray, Jonas Schneider, Szymon Sidor, Josh Tobin, Peter Welinder, Lilian Weng, and Wojciech Zaremba, "Learning Dexterous In-Hand Manipulation," *International Journal of Robotics Research*, 2020, 39 (1), 3-20.
+Andrychowicz, Marcin, Bowen Baker, Maciek Chociej, Rafal Józefowicz, Bob McGrew, Jakub Pachocki, Arthur Petron, Matthias Plappert, Glenn Powell, Alex Ray, Jonas Schneider, Szymon Sidor, Josh Tobin, Peter Welinder, Lilian Weng, and Wojciech Zaremba, "Learning Dexterous In-Hand Manipulation," <i>International Journal of Robotics Research</i>, 2020, 39 (1), 3-20.
 
-Arantes, Ana P., Nadja Bressan, Ludymila R. Borges, and Chris A. McGibbon, "Evaluation of a Novel Real-Time Adaptive Assist-as-Needed Controller for Robot-Assisted Upper Extremity Rehabilitation Following Stroke," *PLOS ONE*, 2023, 18 (10), e0292627.
+Arantes, Ana P., Nadja Bressan, Ludymila R. Borges, and Chris A. McGibbon, "Evaluation of a Novel Real-Time Adaptive Assist-as-Needed Controller for Robot-Assisted Upper Extremity Rehabilitation Following Stroke," <i>PLOS ONE</i>, 2023, 18 (10), e0292627.
 
-Atalay, Enghin, Phai Phongthiengtham, Sebastian Sotelo, and Daniel Tannenbaum, "The Evolution of Work in the United States," *American Economic Journal: Applied Economics*, 2020, 12 (2), 1-34.
+Atalay, Enghin, Phai Phongthiengtham, Sebastian Sotelo, and Daniel Tannenbaum, "The Evolution of Work in the United States," <i>American Economic Journal: Applied Economics</i>, 2020, 12 (2), 1-34.
 
-Autor, David H., "Why Are There Still So Many Jobs? The History and Future of Workplace Automation," *Journal of Economic Perspectives*, 2015, 29 (3), 3-30.
+Autor, David H., "Why Are There Still So Many Jobs? The History and Future of Workplace Automation," <i>Journal of Economic Perspectives</i>, 2015, 29 (3), 3-30.
 
-Autor, David, Caroline Chin, Anna Salomons, and Bryan Seegmiller, "New Frontiers: The Origins and Content of New Work, 1940-2018," *Quarterly Journal of Economics*, 2024, 139 (3), 1399-1465.
+Autor, David, Caroline Chin, Anna Salomons, and Bryan Seegmiller, "New Frontiers: The Origins and Content of New Work, 1940-2018," <i>Quarterly Journal of Economics</i>, 2024, 139 (3), 1399-1465.
 
-Autor, David H. and David Dorn, "The Growth of Low-Skill Service Jobs and the Polarization of the US Labor Market," *American Economic Review*, 2013, 103 (5), 1553-1597.
+Autor, David H. and David Dorn, "The Growth of Low-Skill Service Jobs and the Polarization of the US Labor Market," <i>American Economic Review</i>, 2013, 103 (5), 1553-1597.
 
-Autor, David H., David Dorn, and Gordon H. Hanson, "The China Syndrome: Local Labor Market Effects of Import Competition in the United States," *American Economic Review*, 2013, 103 (6), 2121-2168.
+Autor, David H., David Dorn, and Gordon H. Hanson, "The China Syndrome: Local Labor Market Effects of Import Competition in the United States," <i>American Economic Review</i>, 2013, 103 (6), 2121-2168.
 
-Autor, David H., Lawrence F. Katz, and Alan B. Krueger, "Computing Inequality: Have Computers Changed the Labor Market?," *Quarterly Journal of Economics*, 1998, 113 (4), 1169-1213.
+Autor, David H., Lawrence F. Katz, and Alan B. Krueger, "Computing Inequality: Have Computers Changed the Labor Market?," <i>Quarterly Journal of Economics</i>, 1998, 113 (4), 1169-1213.
 
-Autor, David H., Frank Levy, and Richard J. Murnane, "The Skill Content of Recent Technological Change: An Empirical Exploration," *Quarterly Journal of Economics*, 2003, 118 (4), 1279-1333.
+Autor, David H., Frank Levy, and Richard J. Murnane, "The Skill Content of Recent Technological Change: An Empirical Exploration," <i>Quarterly Journal of Economics</i>, 2003, 118 (4), 1279-1333.
 
 Autor, David, David Mindell, and Elisabeth Reynolds, "The Work of the Future: Building Better Jobs in an Age of Intelligent Machines," MIT Task Force on the Work of the Future, 2020.
 
-Autor, David H. and Neil Thompson, "Expertise," *Journal of the European Economic Association*, 2025, 23 (4), 1203-1271.
+Autor, David H. and Neil Thompson, "Expertise," <i>Journal of the European Economic Association</i>, 2025, 23 (4), 1203-1271.
 
 Badger Technologies, "Badger Technologies and Stop &amp; Shop Stores Upgrade Marty the Robot at 300+ Locations to Improve Customer Shopping Experiences," press release, September 18, 2023. [https://www.badger-technologies.com/news/press-releases/stop-and-shop-upgrade-marty-the-robot.html](https://www.badger-technologies.com/news/press-releases/stop-and-shop-upgrade-marty-the-robot.html)
 
@@ -296,11 +296,11 @@ Bank of Japan, "Producer Price Index, 2020 Base: Robots [PRCG20_2201350029]," Ti
 
 Baptista, Eduardo, Ju-min Park, and Laurie Chen, "Robots Poised for 'ChatGPT Moment,' Unitree CEO Says," Reuters, August 20, 2026. [https://www.reuters.com/world/asia-pacific/robots-poised-chatgpt-moment-unitree-ceo-says-2026-08-20/](https://www.reuters.com/world/asia-pacific/robots-poised-chatgpt-moment-unitree-ceo-says-2026-08-20/)
 
-Billard, Aude and Danica Kragic, "Trends and Challenges in Robot Manipulation," *Science*, 2019, 364 (6446), eaat8414.
+Billard, Aude and Danica Kragic, "Trends and Challenges in Robot Manipulation," <i>Science</i>, 2019, 364 (6446), eaat8414.
 
-Binder, Damon, "AGI Will Set Off an Industrial Explosion," *AI Frontiers*, August 11, 2026. [https://ai-frontiers.org/articles/agi-will-set-off-an-industrial-explosion](https://ai-frontiers.org/articles/agi-will-set-off-an-industrial-explosion)
+Binder, Damon, "AGI Will Set Off an Industrial Explosion," <i>AI Frontiers</i>, August 11, 2026. [https://ai-frontiers.org/articles/agi-will-set-off-an-industrial-explosion](https://ai-frontiers.org/articles/agi-will-set-off-an-industrial-explosion)
 
-Bishop, Todd, "Amazon Tops 1 Million Robots: Here's What They Do," *GeekWire*, July 1, 2025. [https://www.geekwire.com/2025/amazons-robot-workforce-hits-1-million-heres-what-they-all-do/](https://www.geekwire.com/2025/amazons-robot-workforce-hits-1-million-heres-what-they-all-do/)
+Bishop, Todd, "Amazon Tops 1 Million Robots: Here's What They Do," <i>GeekWire</i>, July 1, 2025. [https://www.geekwire.com/2025/amazons-robot-workforce-hits-1-million-heres-what-they-all-do/](https://www.geekwire.com/2025/amazons-robot-workforce-hits-1-million-heres-what-they-all-do/)
 
 BMW Group, "BMW Group Advances the Use of Physical AI in Production with Figure 03 Project in Spartanburg," press release, June 25, 2026. [https://www.press.bmwgroup.com/global/article/detail/T0458778EN/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg?language=en](https://www.press.bmwgroup.com/global/article/detail/T0458778EN/bmw-group-advances-the-use-of-physical-ai-in-production-with-figure-03-project-in-spartanburg?language=en)
 
@@ -316,13 +316,13 @@ Canvas, "Drywall Finishing Robot," product page, JLG Industries, 2026. [https://
 
 Cazzaniga, Mauro, Florence Jaumotte, Longji Li, Giovanni Melina, Augustus J. Panton, Carlo Pizzinelli, Emma J. Rockall, and Marina Mendes Tavares, "Gen-AI: Artificial Intelligence and the Future of Work," IMF Staff Discussion Note SDN/2024/001, 2024.
 
-Chaparro-Rico, Betsy D. M., Daniele Cafolla, Paolo Tortola, and Giuseppe Galardi, "Assessing Stiffness, Joint Torque and ROM for Paretic and Non-Paretic Lower Limbs during the Subacute Phase of Stroke Using Lokomat Tools," *Applied Sciences*, 2020, 10 (18), 6168.
+Chaparro-Rico, Betsy D. M., Daniele Cafolla, Paolo Tortola, and Giuseppe Galardi, "Assessing Stiffness, Joint Torque and ROM for Paretic and Non-Paretic Lower Limbs during the Subacute Phase of Stroke Using Lokomat Tools," <i>Applied Sciences</i>, 2020, 10 (18), 6168.
 
-Chen, Jiafeng and Jonathan Roth, "Logs with Zeros? Some Problems and Solutions," *Quarterly Journal of Economics*, 2024, 139 (2), 891-936.
+Chen, Jiafeng and Jonathan Roth, "Logs with Zeros? Some Problems and Solutions," <i>Quarterly Journal of Economics</i>, 2024, 139 (2), 891-936.
 
 Cleveland Clinic, "da Vinci Robotic Surgery," Health Library, last updated April 29, 2025. [https://my.clevelandclinic.org/health/treatments/16908-da-vinci-surgery](https://my.clevelandclinic.org/health/treatments/16908-da-vinci-surgery)
 
-Cockburn, Iain M., Rebecca Henderson, and Scott Stern, "The Impact of Artificial Intelligence on Innovation: An Exploratory Analysis," in Ajay Agrawal, Joshua Gans, and Avi Goldfarb, eds., *The Economics of Artificial Intelligence: An Agenda*, University of Chicago Press, 2019, 115-146.
+Cockburn, Iain M., Rebecca Henderson, and Scott Stern, "The Impact of Artificial Intelligence on Innovation: An Exploratory Analysis," in Ajay Agrawal, Joshua Gans, and Avi Goldfarb, eds., <i>The Economics of Artificial Intelligence: An Agenda</i>, University of Chicago Press, 2019, 115-146.
 
 Code of Federal Regulations, "Composition of Flight Crew," 14 CFR 121.385, retrieved September 21, 2026. [https://www.ecfr.gov/current/title-14/section-121.385](https://www.ecfr.gov/current/title-14/section-121.385)
 
@@ -334,43 +334,43 @@ Davidson, Tom and Rose Hadshar, "The Industrial Explosion," Forethought Research
 
 Davidson, Tom, Basil Halperin, Thomas Houlden, and Anton Korinek, "When Does Automating Research Produce Explosive Growth?," EconTAI Working Paper, January 2026. [https://www.econtai.org/research/AutomatingAIResearch.pdf](https://www.econtai.org/research/AutomatingAIResearch.pdf)
 
-Deming, David J., "The Growing Importance of Social Skills in the Labor Market," *Quarterly Journal of Economics*, 2017, 132 (4), 1593-1640.
+Deming, David J., "The Growing Importance of Social Skills in the Labor Market," <i>Quarterly Journal of Economics</i>, 2017, 132 (4), 1593-1640.
 
 Denain, Jean-Stanislas and Yann Rivière, "How Fast Could Robot Production Scale Up?," Epoch AI, April 2026. [https://epoch.ai/publications/how-fast-could-robot-production-scale-up](https://epoch.ai/publications/how-fast-could-robot-production-scale-up)
 
-Drankhan, Holly, "Developments in Robotic Teat Sprayers Cut Costs and Labor," *Progressive Dairy*, September 30, 2016. [https://www.agproud.com/articles/28362-developments-in-robotic-teat-sprayers-cut-costs-and-labor](https://www.agproud.com/articles/28362-developments-in-robotic-teat-sprayers-cut-costs-and-labor)
+Drankhan, Holly, "Developments in Robotic Teat Sprayers Cut Costs and Labor," <i>Progressive Dairy</i>, September 30, 2016. [https://www.agproud.com/articles/28362-developments-in-robotic-teat-sprayers-cut-costs-and-labor](https://www.agproud.com/articles/28362-developments-in-robotic-teat-sprayers-cut-costs-and-labor)
 
 Dürr Group, "See and Drive Perfectly with x-light and x-wheel," duerrmore magazine, November 13, 2018. [https://www.durr-group.com/en/duerrmore/2019/autonomous-driving/x-light-and-x-wheel](https://www.durr-group.com/en/duerrmore/2019/autonomous-driving/x-light-and-x-wheel)
 
-Eloundou, Tyna, Sam Manning, Pamela Mishkin, and Daniel Rock, "GPTs are GPTs: Labor Market Impact Potential of LLMs," *Science*, 2024, 384 (6702), 1306-1308.
+Eloundou, Tyna, Sam Manning, Pamela Mishkin, and Daniel Rock, "GPTs are GPTs: Labor Market Impact Potential of LLMs," <i>Science</i>, 2024, 384 (6702), 1306-1308.
 
 Epiroc, "Autonomous Material Handling: A Crucial Step Toward the Mine of the Future," customer story, April 17, 2024. [https://www.epiroc.com/en-me/customer-stories/2024/autonomous-material-handling-a-crucial-step-toward-the-mine-of-the-future](https://www.epiroc.com/en-me/customer-stories/2024/autonomous-material-handling-a-crucial-step-toward-the-mine-of-the-future)
 
-Ewing, Jack, "Robots That Walk and Talk Are Coming to Car Factories," *The New York Times*, August 11, 2026. [https://www.nytimes.com/2026/08/11/business/humanoid-robots-car-factories.html](https://www.nytimes.com/2026/08/11/business/humanoid-robots-car-factories.html)
+Ewing, Jack, "Robots That Walk and Talk Are Coming to Car Factories," <i>The New York Times</i>, August 11, 2026. [https://www.nytimes.com/2026/08/11/business/humanoid-robots-car-factories.html](https://www.nytimes.com/2026/08/11/business/humanoid-robots-car-factories.html)
 
 Fabrico, "Maintenance Cost as Percent of RAV: The Benchmark That Cuts Through Excuses," blog, June 26, 2026. [https://www.fabrico.io/blog/maintenance-cost-as-percent-of-rav/](https://www.fabrico.io/blog/maintenance-cost-as-percent-of-rav/)
 
 Federal Aviation Administration (FAA), "Safety Framework for Aircraft Automation," September 2025. [https://www.faa.gov/aircraft/air_cert/step/safety_framework_aircraft_automation](https://www.faa.gov/aircraft/air_cert/step/safety_framework_aircraft_automation)
 
-Fine, Sidney A., "A Structure of Worker Functions," *Personnel and Guidance Journal*, 1955, 34 (2), 66-73.
+Fine, Sidney A., "A Structure of Worker Functions," <i>Personnel and Guidance Journal</i>, 1955, 34 (2), 66-73.
 
-Fine, Sidney A. and Wretha W. Wiley, *An Introduction to Functional Job Analysis*, Kalamazoo, MI: W.E. Upjohn Institute for Employment Research, 1971.
+Fine, Sidney A. and Wretha W. Wiley, <i>An Introduction to Functional Job Analysis</i>, Kalamazoo, MI: W.E. Upjohn Institute for Employment Research, 1971.
 
-Firoozi, Roya, Johnathan Tucker, Stephen Tian, Anirudha Majumdar, Jiankai Sun, Weiyu Liu, Yuke Zhu, Shuran Song, Ashish Kapoor, Karol Hausman, Brian Ichter, Danny Driess, Jiajun Wu, Cewu Lu, and Mac Schwager, "Foundation Models in Robotics: Applications, Challenges, and the Future," *International Journal of Robotics Research*, 2025, 44 (5), 701-739.
+Firoozi, Roya, Johnathan Tucker, Stephen Tian, Anirudha Majumdar, Jiankai Sun, Weiyu Liu, Yuke Zhu, Shuran Song, Ashish Kapoor, Karol Hausman, Brian Ichter, Danny Driess, Jiajun Wu, Cewu Lu, and Mac Schwager, "Foundation Models in Robotics: Applications, Challenges, and the Future," <i>International Journal of Robotics Research</i>, 2025, 44 (5), 701-739.
 
 Fori Automation, "Toe Tool Systems," product page, 2025. [https://foriauto.com/our-products/end-of-line/alignment-systems/wheel-alignment-systems/toe-tool-systems](https://foriauto.com/our-products/end-of-line/alignment-systems/wheel-alignment-systems/toe-tool-systems)
 
-Frey, Carl Benedikt and Michael A. Osborne, "The Future of Employment: How Susceptible Are Jobs to Computerisation?," *Technological Forecasting and Social Change*, 2017, 114, 254-280.
+Frey, Carl Benedikt and Michael A. Osborne, "The Future of Employment: How Susceptible Are Jobs to Computerisation?," <i>Technological Forecasting and Social Change</i>, 2017, 114, 254-280.
 
 Friedel, William C., Jr., Thomas S. Bettencourt, and Daniel L. Freeman, "Tomato Harvesting Employing Electronic Sorting," U.S. Patent 4,033,099, issued July 5, 1977. [https://patents.google.com/patent/US4033099A/en](https://patents.google.com/patent/US4033099A/en)
 
 Friedel, William C., Jr. and Charles F. Dietz, "Tomato Harvesting Sorting System," U.S. Patent 4,118,311, issued October 3, 1978. [https://patents.google.com/patent/US4118311A/en](https://patents.google.com/patent/US4118311A/en)
 
-Goldman, Sharon, "A Year Ago, Nvidia's Jensen Huang Said the 'ChatGPT Moment' for Robotics Was Around the Corner. Now He Says It's 'Nearly Here.' But Is It?," *Fortune*, January 6, 2026. [https://fortune.com/2026/01/06/nvidia-jensen-huang-chatgpt-moment-for-robotics/](https://fortune.com/2026/01/06/nvidia-jensen-huang-chatgpt-moment-for-robotics/)
+Goldman, Sharon, "A Year Ago, Nvidia's Jensen Huang Said the 'ChatGPT Moment' for Robotics Was Around the Corner. Now He Says It's 'Nearly Here.' But Is It?," <i>Fortune</i>, January 6, 2026. [https://fortune.com/2026/01/06/nvidia-jensen-huang-chatgpt-moment-for-robotics/](https://fortune.com/2026/01/06/nvidia-jensen-huang-chatgpt-moment-for-robotics/)
 
-González Huarte, Javier, Maite Ortiz de Zarate, and Aitor Ibarguren, "CAD-Based Robot Programming Solution for Wire Harness Manufacturing in Aeronautic Sector," *Robotics*, 2023, 12 (5), 130.
+González Huarte, Javier, Maite Ortiz de Zarate, and Aitor Ibarguren, "CAD-Based Robot Programming Solution for Wire Harness Manufacturing in Aeronautic Sector," <i>Robotics</i>, 2023, 12 (5), 130.
 
-Graetz, Georg and Guy Michaels, "Robots at Work," *Review of Economics and Statistics*, 2018, 100 (5), 753-768.
+Graetz, Georg and Guy Michaels, "Robots at Work," <i>Review of Economics and Statistics</i>, 2018, 100 (5), 753-768.
 
 Gridwise, "How Are Robotaxis Affecting Driver Pay in AV Cities?," blog, August 2025. [https://gridwise.io/blog/how-are-robotaxis-affecting-driver-pay-in-av-cities](https://gridwise.io/blog/how-are-robotaxis-affecting-driver-pay-in-av-cities)
 
@@ -378,13 +378,13 @@ Hirsch, Barry T., David A. Macpherson, and William E. Even, "Union Membership, C
 
 Honerkamp, Paxton, "Within Uber-Waymo Split, a Key Labor Battle over AVs Is Being Waged in the Nation's Capital," CNBC, August 1, 2026. [https://www.cnbc.com/2026/08/01/uber-waymo-autonomous-vehicle-regulation.html](https://www.cnbc.com/2026/08/01/uber-waymo-autonomous-vehicle-regulation.html)
 
-Huffman, Wallace E., "The Status of Labor-Saving Mechanization in U.S. Fruit and Vegetable Harvesting," *Choices*, 2012, 27 (2). [https://www.choicesmagazine.org/choices-magazine/theme-articles/immigration-and-agriculture/the-status-of-labor-saving-mechanization-in-us-fruit-and-vegetable-harvesting](https://www.choicesmagazine.org/choices-magazine/theme-articles/immigration-and-agriculture/the-status-of-labor-saving-mechanization-in-us-fruit-and-vegetable-harvesting)
+Huffman, Wallace E., "The Status of Labor-Saving Mechanization in U.S. Fruit and Vegetable Harvesting," <i>Choices</i>, 2012, 27 (2). [https://www.choicesmagazine.org/choices-magazine/theme-articles/immigration-and-agriculture/the-status-of-labor-saving-mechanization-in-us-fruit-and-vegetable-harvesting](https://www.choicesmagazine.org/choices-magazine/theme-articles/immigration-and-agriculture/the-status-of-labor-saving-mechanization-in-us-fruit-and-vegetable-harvesting)
 
 Humlum, Anders, "Robot Adoption and Labor Market Dynamics," Rockwool Foundation Research Unit Study Paper 175, 2021.
 
-Hwang, Jyh-Jing, Runsheng Xu, Hubert Lin, Wei-Chih Hung, Jingwei Ji, Kristy Choi, Di Huang, Tong He, Paul Covington, Benjamin Sapp, Yin Zhou, James Guo, Dragomir Anguelov, and Mingxing Tan, "EMMA: End-to-End Multimodal Model for Autonomous Driving," *Transactions on Machine Learning Research*, 2025.
+Hwang, Jyh-Jing, Runsheng Xu, Hubert Lin, Wei-Chih Hung, Jingwei Ji, Kristy Choi, Di Huang, Tong He, Paul Covington, Benjamin Sapp, Yin Zhou, James Guo, Dragomir Anguelov, and Mingxing Tan, "EMMA: End-to-End Multimodal Model for Autonomous Driving," <i>Transactions on Machine Learning Research</i>, 2025.
 
-Ibarz, Julian, Jie Tan, Chelsea Finn, Mrinal Kalakrishnan, Peter Pastor, and Sergey Levine, "How to Train Your Robot with Deep Reinforcement Learning: Lessons We Have Learned," *International Journal of Robotics Research*, 2021, 40 (4-5), 698-721.
+Ibarz, Julian, Jie Tan, Chelsea Finn, Mrinal Kalakrishnan, Peter Pastor, and Sergey Levine, "How to Train Your Robot with Deep Reinforcement Learning: Lessons We Have Learned," <i>International Journal of Robotics Research</i>, 2021, 40 (4-5), 698-721.
 
 Ingenia, "Fruit-Picking Robots," Issue 93, December 2022. [https://www.ingenia.org.uk/articles/fruit-picking-robots/](https://www.ingenia.org.uk/articles/fruit-picking-robots/)
 
@@ -396,31 +396,31 @@ Jones, Charles I. and Christopher Tonetti, "Past Automation and Future A.I.: How
 
 Jurkat, Anne, Rainer Klump, and Florian Schneider, "Tracking the Rise of Robots: A Survey of the IFR Database and its Applications," MPRA Paper 111812, Munich Personal RePEc Archive, October 2021. [https://mpra.ub.uni-muenchen.de/111812/](https://mpra.ub.uni-muenchen.de/111812/)
 
-Katz, Lawrence F. and Kevin M. Murphy, "Changes in Relative Wages, 1963-1987: Supply and Demand Factors," *Quarterly Journal of Economics*, 1992, 107 (1), 35-78.
+Katz, Lawrence F. and Kevin M. Murphy, "Changes in Relative Wages, 1963-1987: Supply and Demand Factors," <i>Quarterly Journal of Economics</i>, 1992, 107 (1), 35-78.
 
 Kawasaki Robotics, "At the Forefront of FRP Automation: Spray-Up and Cutting Process Innovations Pioneered by KADO × IEC," case study, 2026. [https://kawasakirobotics.com/case-studies/at-the-forefront-of-frp-automation-spray-up-and-cutting-process-innovations-pioneered-by-kado-x-iec/](https://kawasakirobotics.com/case-studies/at-the-forefront-of-frp-automation-spray-up-and-cutting-process-innovations-pioneered-by-kado-x-iec/)
 
-Kemp, Charles C., Aaron Edsinger, and Eduardo Torres-Jara, "Challenges for Robot Manipulation in Human Environments," *IEEE Robotics &amp; Automation Magazine*, 2007, 14 (1), 20-29.
+Kemp, Charles C., Aaron Edsinger, and Eduardo Torres-Jara, "Challenges for Robot Manipulation in Human Environments," <i>IEEE Robotics &amp; Automation Magazine</i>, 2007, 14 (1), 20-29.
 
-Kim, Moo Jin, Karl Pertsch, Siddharth Karamcheti, Ted Xiao, Ashwin Balakrishna, Suraj Nair, Rafael Rafailov, Ethan P. Foster, Pannag R. Sanketi, Quan Vuong, Thomas Kollar, Benjamin Burchfiel, Russ Tedrake, Dorsa Sadigh, Sergey Levine, Percy Liang, and Chelsea Finn, "OpenVLA: An Open-Source Vision-Language-Action Model," in *Proceedings of the 8th Conference on Robot Learning (CoRL 2024)*, Proceedings of Machine Learning Research, 2025, 270, 2679-2713.
+Kim, Moo Jin, Karl Pertsch, Siddharth Karamcheti, Ted Xiao, Ashwin Balakrishna, Suraj Nair, Rafael Rafailov, Ethan P. Foster, Pannag R. Sanketi, Quan Vuong, Thomas Kollar, Benjamin Burchfiel, Russ Tedrake, Dorsa Sadigh, Sergey Levine, Percy Liang, and Chelsea Finn, "OpenVLA: An Open-Source Vision-Language-Action Model," in <i>Proceedings of the 8th Conference on Robot Learning (CoRL 2024)</i>, Proceedings of Machine Learning Research, 2025, 270, 2679-2713.
 
-Kober, Jens, J. Andrew Bagnell, and Jan Peters, "Reinforcement Learning in Robotics: A Survey," *International Journal of Robotics Research*, 2013, 32 (11), 1238-1274.
+Kober, Jens, J. Andrew Bagnell, and Jan Peters, "Reinforcement Learning in Robotics: A Survey," <i>International Journal of Robotics Research</i>, 2013, 32 (11), 1238-1274.
 
 Kogan, Leonid, Dimitris Papanikolaou, Lawrence D. W. Schmidt, and Bryan Seegmiller, "Technology and Labor Displacement: Evidence from Linking Patents with Worker-Level Data," NBER Working Paper 31846, 2023.
 
-Kroemer, Oliver, Scott Niekum, and George Konidaris, "A Review of Robot Learning for Manipulation: Challenges, Representations, and Algorithms," *Journal of Machine Learning Research*, 2021, 22 (30), 1-82.
+Kroemer, Oliver, Scott Niekum, and George Konidaris, "A Review of Robot Learning for Manipulation: Challenges, Representations, and Algorithms," <i>Journal of Machine Learning Research</i>, 2021, 22 (30), 1-82.
 
 Link, Albert N., Zachary T. Oliver, and Alan C. O'Connor, "Economic Analysis of Technology Infrastructure Needs for Advanced Manufacturing: Advanced Robotics and Automation," NIST GCR 16-005, National Institute of Standards and Technology, August 2016. [https://doi.org/10.6028/NIST.GCR.16-005](https://doi.org/10.6028/NIST.GCR.16-005)
 
-Lise, Jeremy and Fabien Postel-Vinay, "Multidimensional Skills, Sorting, and Human Capital Accumulation," *American Economic Review*, 2020, 110 (8), 2328-2376.
+Lise, Jeremy and Fabien Postel-Vinay, "Multidimensional Skills, Sorting, and Human Capital Accumulation," <i>American Economic Review</i>, 2020, 110 (8), 2328-2376.
 
 Ludwig, Jens, Sendhil Mullainathan, and Ashesh Rambachan, "Large Language Models: An Applied Econometric Framework," NBER Working Paper 33344, 2025.
 
 Lung, Natalie, "New York's Robotaxi Plan Pulled in Setback to Waymo Expansion," Bloomberg News, February 19, 2026. [https://www.bloomberg.com/news/articles/2026-02-19/new-york-s-robotaxi-plan-pulled-in-setback-to-waymo-expansion](https://www.bloomberg.com/news/articles/2026-02-19/new-york-s-robotaxi-plan-pulled-in-setback-to-waymo-expansion)
 
-Madrigal, Alexis C., "Inside Waymo's Secret World for Training Self-Driving Cars," *The Atlantic*, August 23, 2017. [https://www.theatlantic.com/technology/archive/2017/08/inside-waymos-secret-testing-and-simulation-facilities/537648/](https://www.theatlantic.com/technology/archive/2017/08/inside-waymos-secret-testing-and-simulation-facilities/537648/)
+Madrigal, Alexis C., "Inside Waymo's Secret World for Training Self-Driving Cars," <i>The Atlantic</i>, August 23, 2017. [https://www.theatlantic.com/technology/archive/2017/08/inside-waymos-secret-testing-and-simulation-facilities/537648/](https://www.theatlantic.com/technology/archive/2017/08/inside-waymos-secret-testing-and-simulation-facilities/537648/)
 
-Mason, Matthew T., "Toward Robotic Manipulation," *Annual Review of Control, Robotics, and Autonomous Systems*, 2018, 1, 1-28.
+Mason, Matthew T., "Toward Robotic Manipulation," <i>Annual Review of Control, Robotics, and Autonomous Systems</i>, 2018, 1, 1-28.
 
 Massenkoff, Maxim and Peter McCrory, "Labor Market Impacts of AI: A New Measure and Early Evidence," Anthropic, March 5, 2026. [https://www.anthropic.com/research/labor-market-impacts](https://www.anthropic.com/research/labor-market-impacts)
 
@@ -430,25 +430,25 @@ Mayekawa, "Reducing Workloads with Reliable Deboning Technology and Stabilizing 
 
 McKinsey &amp; Company, "The Future of Robotics: Intelligent, Adaptable, and on Your Team," The Next Normal, 2026. [https://www.mckinsey.com/featured-insights/the-next-normal/robotics](https://www.mckinsey.com/featured-insights/the-next-normal/robotics)
 
-Metzger, Jean-Claude, Olivier Lambercy, Antonella Califfi, Daria Dinacci, Claudio Petrillo, Paolo Rossi, Fabio M. Conti, and Roger Gassert, "Assessment-Driven Selection and Adaptation of Exercise Difficulty in Robot-Assisted Therapy: A Pilot Study with a Hand Rehabilitation Robot," *Journal of NeuroEngineering and Rehabilitation*, 2014, 11, 154.
+Metzger, Jean-Claude, Olivier Lambercy, Antonella Califfi, Daria Dinacci, Claudio Petrillo, Paolo Rossi, Fabio M. Conti, and Roger Gassert, "Assessment-Driven Selection and Adaptation of Exercise Difficulty in Robot-Assisted Therapy: A Pilot Study with a Hand Rehabilitation Robot," <i>Journal of NeuroEngineering and Rehabilitation</i>, 2014, 11, 154.
 
-Moravec, Hans, *Mind Children: The Future of Robot and Human Intelligence*, Cambridge, MA: Harvard University Press, 1988.
+Moravec, Hans, <i>Mind Children: The Future of Robot and Human Intelligence</i>, Cambridge, MA: Harvard University Press, 1988.
 
 Morgan Stanley, "Humanoid Robot Market Expected to Reach $5 Trillion by 2050," May 14, 2025. [https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050](https://www.morganstanley.com/insights/articles/humanoid-robot-market-5-trillion-by-2050)
 
 Morgan Stanley Research, "Humanoids: Investment Implications of Embodied AI," report, June 26, 2024.
 
-Navas-Reascos, Gabriel E., David Romero, Johan Stahre, and Alberto Caballero-Ruiz, "Wire Harness Assembly Process Supported by Collaborative Robots: Literature Review and Call for R&amp;D," *Robotics*, 2022, 11 (3), 65.
+Navas-Reascos, Gabriel E., David Romero, Johan Stahre, and Alberto Caballero-Ruiz, "Wire Harness Assembly Process Supported by Collaborative Robots: Literature Review and Call for R&amp;D," <i>Robotics</i>, 2022, 11 (3), 65.
 
-Nissyoku Shimbun, "前川製作所が豚もも肉脱骨ロボット「ハムダス」発売" [Mayekawa Launches HAMDAS Pork Ham Deboning Robot], *Nihon Shokuryo Shimbun*, September 14, 1998. [https://news.nissyoku.co.jp/news/nss-8423-0032](https://news.nissyoku.co.jp/news/nss-8423-0032)
+Nissyoku Shimbun, "前川製作所が豚もも肉脱骨ロボット「ハムダス」発売" [Mayekawa Launches HAMDAS Pork Ham Deboning Robot], <i>Nihon Shokuryo Shimbun</i>, September 14, 1998. [https://news.nissyoku.co.jp/news/nss-8423-0032](https://news.nissyoku.co.jp/news/nss-8423-0032)
 
-Oitzman, Mike, "Pharm Robotics Advances Automated Dairy Cow Healthcare," *The Robot Report*, July 13, 2025. [https://www.therobotreport.com/pharm-robotics-advances-automated-dairy-cow-healthcare/](https://www.therobotreport.com/pharm-robotics-advances-automated-dairy-cow-healthcare/)
+Oitzman, Mike, "Pharm Robotics Advances Automated Dairy Cow Healthcare," <i>The Robot Report</i>, July 13, 2025. [https://www.therobotreport.com/pharm-robotics-advances-automated-dairy-cow-healthcare/](https://www.therobotreport.com/pharm-robotics-advances-automated-dairy-cow-healthcare/)
 
 Oxmaint, "Food Manufacturing Maintenance Budgeting: Planning, Benchmarks, and Cost Control," March 28, 2026. [https://oxmaint.com/industries/food-manufacturing/food-manufacturing-maintenance-budgeting-benchmarks-cost-control](https://oxmaint.com/industries/food-manufacturing/food-manufacturing-maintenance-budgeting-benchmarks-cost-control)
 
-Pallottino, Lucia, "Robotics for Warehouses and Logistics: Technologies, Challenges, and Future Directions," *Annual Review of Control, Robotics, and Autonomous Systems*, 2026, 9, 377-401.
+Pallottino, Lucia, "Robotics for Warehouses and Logistics: Technologies, Challenges, and Future Directions," <i>Annual Review of Control, Robotics, and Autonomous Systems</i>, 2026, 9, 377-401.
 
-Polanyi, Michael, *The Tacit Dimension*, Garden City, NY: Doubleday, 1966.
+Polanyi, Michael, <i>The Tacit Dimension</i>, Garden City, NY: Doubleday, 1966.
 
 Pumacay, Wilbert, Ishika Singh, Jiafei Duan, Ranjay Krishna, Jesse Thomason, and Dieter Fox, "THE COLOSSEUM: A Benchmark for Evaluating Generalization for Robotic Manipulation," arXiv:2402.08191, 2024.
 
@@ -462,7 +462,7 @@ The Robot Report, "Path Robotics Raises $100M to Automate Welding," October 28, 
 
 The Robot Report, "Okibo Opens New Jersey HQ and Launches EG7 Robot in U.S. Market," April 11, 2025. [https://www.therobotreport.com/okibo-opens-new-jersey-hq-and-launches-eg7-robot-in-u-s-market/](https://www.therobotreport.com/okibo-opens-new-jersey-hq-and-launches-eg7-robot-in-u-s-market/)
 
-Rosen, C. A., "Machine Vision and Robotics: Industrial Requirements," in George G. Dodd and Lothar Rossol, eds., *Computer Vision and Sensor-Based Robots*, Springer, 1979, 3-22.
+Rosen, C. A., "Machine Vision and Robotics: Industrial Requirements," in George G. Dodd and Lothar Rossol, eds., <i>Computer Vision and Sensor-Based Robots</i>, Springer, 1979, 3-22.
 
 SAE International, "Taxonomy and Definitions for Terms Related to Driving Automation Systems for On-Road Motor Vehicles," SAE Recommended Practice J3016_202104, April 2021.
 
@@ -476,7 +476,7 @@ Simbe Robotics, "Tally," product page, 2026. [https://www.simberobotics.com/stor
 
 Statista, "Average Retail Electricity Price for Industrial Consumers in the United States from 1970 to 2025," April 28, 2026. [https://www.statista.com/statistics/190680/us-industrial-consumer-price-estimates-for-retail-electricity-since-1970/](https://www.statista.com/statistics/190680/us-industrial-consumer-price-estimates-for-retail-electricity-since-1970/)
 
-Suresh, Sudharshan, Haozhi Qi, Tingfan Wu, Taosha Fan, Luis Pineda, Mike Lambeta, Jitendra Malik, Mrinal Kalakrishnan, Roberto Calandra, Michael Kaess, Joseph Ortiz, and Mustafa Mukadam, "NeuralFeels with Neural Fields: Visuotactile Perception for In-Hand Manipulation," *Science Robotics*, 2024, 9 (96), eadl0628.
+Suresh, Sudharshan, Haozhi Qi, Tingfan Wu, Taosha Fan, Luis Pineda, Mike Lambeta, Jitendra Malik, Mrinal Kalakrishnan, Roberto Calandra, Michael Kaess, Joseph Ortiz, and Mustafa Mukadam, "NeuralFeels with Neural Fields: Visuotactile Perception for In-Hand Manipulation," <i>Science Robotics</i>, 2024, 9 (96), eadl0628.
 
 Svanberg, Maja, Wensu Li, Martin Fleming, Brian Goehring, and Neil Thompson, "Beyond AI Exposure: Which Tasks Are Cost-Effective to Automate with Computer Vision?," MIT FutureTech working paper, January 2024. [https://futuretech.mit.edu/publication/beyond-ai-exposure-which-tasks-are-cost-effective-to-automate-with-computer-vision](https://futuretech.mit.edu/publication/beyond-ai-exposure-which-tasks-are-cost-effective-to-automate-with-computer-vision)
 
@@ -484,13 +484,13 @@ Tamkin, Alex, Miles McCain, Kunal Handa, Esin Durmus, Liane Lovitt, Ankur Rathi,
 
 Tamkin, Alex and Peter McCrory, "Estimating AI Productivity Gains from Claude Conversations," Anthropic, 2025. [https://www.anthropic.com/research/estimating-productivity-gains](https://www.anthropic.com/research/estimating-productivity-gains)
 
-Tedrake, Russ, *Robotic Manipulation: Perception, Planning, and Control*, course notes for MIT 6.421, 2026. [http://manipulation.mit.edu](http://manipulation.mit.edu)
+Tedrake, Russ, <i>Robotic Manipulation: Perception, Planning, and Control</i>, course notes for MIT 6.421, 2026. [http://manipulation.mit.edu](http://manipulation.mit.edu)
 
 Telexistence, "Telexistence to Begin Installing AI Robot 'TX SCARA' in 300 FamilyMart Stores," press release, August 10, 2022. [https://tx-inc.com/en/blog/2022/08/10/11737/](https://tx-inc.com/en/blog/2022/08/10/11737/)
 
 Thomas, Charlotte, "Rise of the Robots," METSTRADE, October 23, 2023. [https://www.metstrade.com/news/superyacht/rise-of-the-robots](https://www.metstrade.com/news/superyacht/rise-of-the-robots)
 
-Trammell, Philip and Anton Korinek, "Economic Growth Under Transformative AI," *Annual Review of Economics*, 2026, 18, 589-611.
+Trammell, Philip and Anton Korinek, "Economic Growth Under Transformative AI," <i>Annual Review of Economics</i>, 2026, 18, 589-611.
 
 Transformation Hub Wiring Harness, "Robotics Challenge 2026," 2026. [https://www.leitungssatz-hub.de/en/robotik-challenge/robotik-challenge-2026/](https://www.leitungssatz-hub.de/en/robotik-challenge/robotik-challenge-2026/)
 
@@ -514,13 +514,13 @@ U.S. Census Bureau, "Annual Capital Expenditures Survey: Robotic Equipment Expen
 
 U.S. Department of Transportation Office of Inspector General, "Enhanced FAA Oversight Could Reduce Hazards Associated with Increased Use of Flight Deck Automation," Audit Report AV-2016-013, January 7, 2016. [https://www.oig.dot.gov/sites/default/files/FAA%20Flight%20Decek%20Automation_Final%20Report%5E1-7-16.pdf](https://www.oig.dot.gov/sites/default/files/FAA%20Flight%20Decek%20Automation_Final%20Report%5E1-7-16.pdf)
 
-Vitiello, V., K.-W. Kwok, and G.-Z. Yang, "Introduction to Robot-Assisted Minimally Invasive Surgery (MIS)," in Paula Gomes, ed., *Medical Robotics: Minimally Invasive Surgery*, Woodhead Publishing, 2012, 1-40.
+Vitiello, V., K.-W. Kwok, and G.-Z. Yang, "Introduction to Robot-Assisted Minimally Invasive Surgery (MIS)," in Paula Gomes, ed., <i>Medical Robotics: Minimally Invasive Surgery</i>, Woodhead Publishing, 2012, 1-40.
 
-Wallace, Neal, "Butcher Bot Pays Off in Dollars per Carcase," *Farmers Weekly* (New Zealand), September 30, 2022. [https://www.farmersweekly.co.nz/technology/butcher-bot-pays-off-in-dollars-per-carcase/](https://www.farmersweekly.co.nz/technology/butcher-bot-pays-off-in-dollars-per-carcase/)
+Wallace, Neal, "Butcher Bot Pays Off in Dollars per Carcase," <i>Farmers Weekly</i> (New Zealand), September 30, 2022. [https://www.farmersweekly.co.nz/technology/butcher-bot-pays-off-in-dollars-per-carcase/](https://www.farmersweekly.co.nz/technology/butcher-bot-pays-off-in-dollars-per-carcase/)
 
-Wallace, Neal, "One Giant LEAP for Robo Meatworks," *Farmers Weekly* (New Zealand), April 22, 2024. [https://www.farmersweekly.co.nz/technology/one-giant-leap-for-robo-meatworks/](https://www.farmersweekly.co.nz/technology/one-giant-leap-for-robo-meatworks/)
+Wallace, Neal, "One Giant LEAP for Robo Meatworks," <i>Farmers Weekly</i> (New Zealand), April 22, 2024. [https://www.farmersweekly.co.nz/technology/one-giant-leap-for-robo-meatworks/](https://www.farmersweekly.co.nz/technology/one-giant-leap-for-robo-meatworks/)
 
-Wang, Hanchen, Tianfan Fu, Yuanqi Du, Wenhao Gao, Kexin Huang, Ziming Liu, Payal Chandak, Shengchao Liu, Peter Van Katwyk, Andreea Deac, Anima Anandkumar, Karianne Bergen, Carla P. Gomes, Shirley Ho, Pushmeet Kohli, Joan Lasenby, Jure Leskovec, Tie-Yan Liu, Arjun Manrai, Debora Marks, Bharath Ramsundar, Le Song, Jimeng Sun, Jian Tang, Petar Veličković, Max Welling, Linfeng Zhang, Connor W. Coley, Yoshua Bengio, and Marinka Zitnik, "Scientific Discovery in the Age of Artificial Intelligence," *Nature*, 2023, 620, 47-60.
+Wang, Hanchen, Tianfan Fu, Yuanqi Du, Wenhao Gao, Kexin Huang, Ziming Liu, Payal Chandak, Shengchao Liu, Peter Van Katwyk, Andreea Deac, Anima Anandkumar, Karianne Bergen, Carla P. Gomes, Shirley Ho, Pushmeet Kohli, Joan Lasenby, Jure Leskovec, Tie-Yan Liu, Arjun Manrai, Debora Marks, Bharath Ramsundar, Le Song, Jimeng Sun, Jian Tang, Petar Veličković, Max Welling, Linfeng Zhang, Connor W. Coley, Yoshua Bengio, and Marinka Zitnik, "Scientific Discovery in the Age of Artificial Intelligence," <i>Nature</i>, 2023, 620, 47-60.
 
 Waste360, "Q&amp;A: AMP's Matanya Horowitz on Bringing AI to the Recycling World and How the Tech Is Advancing," November 2023. [https://www.waste360.com/waste-recycling/q-a-amp-s-matanya-horowitz-on-bringing-ai-to-the-recycling-and-how-the-tech-is-advancing](https://www.waste360.com/waste-recycling/q-a-amp-s-matanya-horowitz-on-bringing-ai-to-the-recycling-and-how-the-tech-is-advancing)
 
@@ -528,19 +528,19 @@ WATTAgNet, "The New Generation of Automated Deboning Machines," October 1, 2018.
 
 Webb, Michael, "The Impact of Artificial Intelligence on the Labor Market," working paper, Stanford University, 2020.
 
-Wessling, Brianna, "With New Funding, Monumental Plans to Bring Its Construction Robots to the U.S.," *The Robot Report*, July 17, 2026. [https://www.therobotreport.com/with-new-funding-monumental-plans-bring-construction-robots-u-s/](https://www.therobotreport.com/with-new-funding-monumental-plans-bring-construction-robots-u-s/)
+Wessling, Brianna, "With New Funding, Monumental Plans to Bring Its Construction Robots to the U.S.," <i>The Robot Report</i>, July 17, 2026. [https://www.therobotreport.com/with-new-funding-monumental-plans-bring-construction-robots-u-s/](https://www.therobotreport.com/with-new-funding-monumental-plans-bring-construction-robots-u-s/)
 
-Wishart-Smith, Heather, "Built Robotics Unveils Autonomous Pile Driving Robot, Expediting Solar Rollout," *Forbes*, March 20, 2023. [https://www.forbes.com/sites/heatherwishartsmith/2023/03/20/built-robotics-unveils-autonomous-pile-driving-robot-expediting-solar-rollout/](https://www.forbes.com/sites/heatherwishartsmith/2023/03/20/built-robotics-unveils-autonomous-pile-driving-robot-expediting-solar-rollout/)
+Wishart-Smith, Heather, "Built Robotics Unveils Autonomous Pile Driving Robot, Expediting Solar Rollout," <i>Forbes</i>, March 20, 2023. [https://www.forbes.com/sites/heatherwishartsmith/2023/03/20/built-robotics-unveils-autonomous-pile-driving-robot-expediting-solar-rollout/](https://www.forbes.com/sites/heatherwishartsmith/2023/03/20/built-robotics-unveils-autonomous-pile-driving-robot-expediting-solar-rollout/)
 
 Yotzov, Ivan, Jose Maria Barrero, Nicholas Bloom, Philip Bunn, Steven J. Davis, Kevin M. Foster, Aaron Jalca, Brent H. Meyer, Paul Mizen, Michael A. Navarrete, Pawel Smietanka, Gregory Thwaites, and Ben Zhe Wang, "Firm Data on AI," NBER Working Paper 34836, 2026. [https://doi.org/10.3386/w34836](https://doi.org/10.3386/w34836)
 
-Yu, Zhen, Jingyu Wang, Ting Zuo, James Alm, Xun Li, and Xue Li, "Robotaxis Reduce Taxi Drivers' Income," *Humanities and Social Sciences Communications*, 2026, 13, article 629.
+Yu, Zhen, Jingyu Wang, Ting Zuo, James Alm, Xun Li, and Xue Li, "Robotaxis Reduce Taxi Drivers' Income," <i>Humanities and Social Sciences Communications</i>, 2026, 13, article 629.
 
-Zeira, Joseph, "Workers, Machines, and Economic Growth," *Quarterly Journal of Economics*, 1998, 113 (4), 1091-1117.
+Zeira, Joseph, "Workers, Machines, and Economic Growth," <i>Quarterly Journal of Economics</i>, 1998, 113 (4), 1091-1117.
 
 Ziemerink, Jan, "How to Manage Automatic Calf Feeders Successfully," Förster-Technik North America presentation, Vita Plus, 2018. [https://www.vitaplus.com/wp-content/uploads/2018/06/Successfull-Calfraising_with-Auto-feeders2018_2.pdf](https://www.vitaplus.com/wp-content/uploads/2018/06/Successfull-Calfraising_with-Auto-feeders2018_2.pdf)
 
-## **Data sources**
+## <b>Data sources</b>
 
 Althobaiti, Shahad, Ahmad Alabdulkareem, Judy Hanwen Shen, Iyad Rahwan, Morgan Frank, Esteban Moro, and Alex Rutherford. "Dictionary of Titles" [dataset]. Harvard Dataverse, 2022. [https://doi.org/10.7910/DVN/DQW8IP](https://doi.org/10.7910/DVN/DQW8IP)
 

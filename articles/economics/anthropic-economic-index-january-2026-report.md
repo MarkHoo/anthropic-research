@@ -28,10 +28,10 @@ tags: ["Economic Index", "How people use AI", "Labor market", "Productivity", "E
 
 在第一章中，我们回顾 2025 年 9 月发布的上一期[经济指数报告](https://www.anthropic.com/research/anthropic-economic-index-september-2025-report)的发现。我们发现：
 
-- **Claude 的使用仍集中于某些任务，其中多数与编程相关 
-**虽然我们在 Claude.ai 中观察到超过 3,000 种不同的工作任务，但最常见的 10 项任务占所抽样对话的 24%，较上一期报告略有上升。增强型模式（用户从中学习、迭代任务或从 Claude 获得反馈的对话）在 Claude.ai 对话中略微超过一半。相比之下，自动化使用在 1P API 流量中仍占主导，这反映了其程序化性质。
-- **全球使用仍持续不均衡，而美国各州趋于趋同
-**美国、印度、日本、英国和韩国在 Claude.ai 整体使用中领先。在全球范围内，不均衡的采纳仍可由人均 GDP 很好地解释。在美国国内，劳动力构成在塑造不均衡采纳中发挥关键作用：计算机与数学专业人才较多的州，Claude 使用系统性地更高。
+- <b>Claude 的使用仍集中于某些任务，其中多数与编程相关 
+</b>虽然我们在 Claude.ai 中观察到超过 3,000 种不同的工作任务，但最常见的 10 项任务占所抽样对话的 24%，较上一期报告略有上升。增强型模式（用户从中学习、迭代任务或从 Claude 获得反馈的对话）在 Claude.ai 对话中略微超过一半。相比之下，自动化使用在 1P API 流量中仍占主导，这反映了其程序化性质。
+- <b>全球使用仍持续不均衡，而美国各州趋于趋同
+</b>美国、印度、日本、英国和韩国在 Claude.ai 整体使用中领先。在全球范围内，不均衡的采纳仍可由人均 GDP 很好地解释。在美国国内，劳动力构成在塑造不均衡采纳中发挥关键作用：计算机与数学专业人才较多的州，Claude 使用系统性地更高。
 
 尽管仍存在相当的集中度，但自上一期报告以来，Claude 的使用在美国各州间的分布已明显更加均衡。若这一趋势持续，全国人均使用量将在 2-5 年内趋于均等。
 
@@ -39,14 +39,14 @@ tags: ["Economic Index", "How people use AI", "Labor market", "Productivity", "E
 
 在第二章中，我们讨论新经济原语的动机并加以介绍，包括它们如何被选择和操作化，以及其局限性。我们还提供证据表明，与外部基准相比，我们的原语捕捉到了底层使用模式中方向准确的方面。在第三、四章中，我们用这些原语进一步研究对采纳与生产力的影响。我们发现：
 
-- **随着采纳率与收入提高，Claude 的使用趋于多元化
-**虽然 Claude 最常见的用途是工作，但课程作业使用在人均 GDP 最低的国家占比最高，而富裕国家的个人使用比例最高。这符合一个简单的采纳曲线叙事：欠发达国家的早期采纳者往往是具有特定高价值应用的技术用户，或将 Claude 用于教育；而成熟市场的使用则向休闲和个人用途多元化。
-- **Claude 在多数任务上都能成功，但在最复杂的任务上表现较差
-**我们发现 Claude 通常能胜任交给它的任务，其回应的教育水平往往与用户输入相匹配。Claude 在较复杂的任务上表现吃力：随着人类完成该任务所需时间增加，Claude 的成功率下降，这与[衡量 AI 能可靠完成最长任务的重要评测](https://arxiv.org/abs/2503.14499)类似。
-- **当把成功率纳入考量时，工作岗位对 AI 的暴露情况会有所不同
-**我们还用成功率原语来更好地理解工作岗位对 AI 的暴露程度，通过用成功率和每项任务在岗位中的重要性对任务覆盖率加权，计算 Claude 能执行的各职业占比。对某些职业，如数据录入员和数据库架构师，Claude 在岗位的大部分工作中都表现出熟练能力。
-- **Claude 被用于比整体经济中更高技能的任务
-**我们在 Claude 使用中观察到的任务，往往比整体经济中的任务需要更高的教育程度。如果我们假设 AI 辅助任务在劳动者职责中所占份额会缩小，那么移除这些任务后留下的将是技能要求较低的工作。但这种简单的任务替代不会均等地影响白领工作者——对某些职业，它移除的是技能最密集的任务；对另一些职业，则是最不密集的。
+- <b>随着采纳率与收入提高，Claude 的使用趋于多元化
+</b>虽然 Claude 最常见的用途是工作，但课程作业使用在人均 GDP 最低的国家占比最高，而富裕国家的个人使用比例最高。这符合一个简单的采纳曲线叙事：欠发达国家的早期采纳者往往是具有特定高价值应用的技术用户，或将 Claude 用于教育；而成熟市场的使用则向休闲和个人用途多元化。
+- <b>Claude 在多数任务上都能成功，但在最复杂的任务上表现较差
+</b>我们发现 Claude 通常能胜任交给它的任务，其回应的教育水平往往与用户输入相匹配。Claude 在较复杂的任务上表现吃力：随着人类完成该任务所需时间增加，Claude 的成功率下降，这与[衡量 AI 能可靠完成最长任务的重要评测](https://arxiv.org/abs/2503.14499)类似。
+- <b>当把成功率纳入考量时，工作岗位对 AI 的暴露情况会有所不同
+</b>我们还用成功率原语来更好地理解工作岗位对 AI 的暴露程度，通过用成功率和每项任务在岗位中的重要性对任务覆盖率加权，计算 Claude 能执行的各职业占比。对某些职业，如数据录入员和数据库架构师，Claude 在岗位的大部分工作中都表现出熟练能力。
+- <b>Claude 被用于比整体经济中更高技能的任务
+</b>我们在 Claude 使用中观察到的任务，往往比整体经济中的任务需要更高的教育程度。如果我们假设 AI 辅助任务在劳动者职责中所占份额会缩小，那么移除这些任务后留下的将是技能要求较低的工作。但这种简单的任务替代不会均等地影响白领工作者——对某些职业，它移除的是技能最密集的任务；对另一些职业，则是最不密集的。
 
 如果没有我们观察到 Claude 执行的那些任务，旅行代理将经历技能降级：复杂的规划工作让位于常规的机票购买和收款。相比之下，物业经理将经历技能升级：记账任务让位于合同谈判和利益相关方管理。
 
@@ -66,18 +66,18 @@ tags: ["Economic Index", "How people use AI", "Labor market", "Productivity", "E
 
 在本章中，我们分析 2025 年 8 月至 Opus 4.5 发布前夕的 2025 年 11 月间，Claude 的使用与扩散模式如何变化。我们提出四点观察：
 
-1. **使用在各任务间仍高度集中**：
+1. <b>使用在各任务间仍高度集中</b>：
 最常见的十项任务占 Claude.ai 观测使用量的 24%，高于上一期报告的 23%。对第一方（1P）API 企业客户而言，任务集中度上升更为显著：目前排名前十的任务占流量的 32%，高于上一期的 28%。
-1. **在 Claude.ai 上，增强型使用再次比自动化更常见：
-**在上一期报告中，我们指出自动化使用已上升并超过 Claude.ai 上的增强型使用，这可能同时反映了能力的提升和用户对 LLM 的更熟悉。2025 年 11 月的数据显示，Claude.ai 上出现了广泛回流至增强型使用的转变：归类为增强型的对话占比跃升 5 个百分点至 52%，被判定为自动化的占比下降 4 个百分点至 45%。<sup>2</sup> 此期间的产品变化——包括[文件创建能力](https://claude.com/blog/create-files)、[持久记忆](https://claude.com/blog/memory)和[用于工作流定制的技能](https://claude.com/blog/skills)——可能已使使用模式转向更具协作性、人在环内的互动。
-1. **在美国国内，使用量较低的州采纳增长相对更快
-**在美国国内，人均使用量在很大程度上仍由劳动力与更广泛 Claude 使用的匹配程度决定：例如，计算机与数学职业从业者占比更大的州，往往使用量更高。事实上，美国前五大州占全部使用量的近一半（50%），而它们仅占劳动年龄人口的 38%。
+1. <b>在 Claude.ai 上，增强型使用再次比自动化更常见：
+</b>在上一期报告中，我们指出自动化使用已上升并超过 Claude.ai 上的增强型使用，这可能同时反映了能力的提升和用户对 LLM 的更熟悉。2025 年 11 月的数据显示，Claude.ai 上出现了广泛回流至增强型使用的转变：归类为增强型的对话占比跃升 5 个百分点至 52%，被判定为自动化的占比下降 4 个百分点至 45%。<sup>2</sup> 此期间的产品变化——包括[文件创建能力](https://claude.com/blog/create-files)、[持久记忆](https://claude.com/blog/memory)和[用于工作流定制的技能](https://claude.com/blog/skills)——可能已使使用模式转向更具协作性、人在环内的互动。
+1. <b>在美国国内，使用量较低的州采纳增长相对更快
+</b>在美国国内，人均使用量在很大程度上仍由劳动力与更广泛 Claude 使用的匹配程度决定：例如，计算机与数学职业从业者占比更大的州，往往使用量更高。事实上，美国前五大州占全部使用量的近一半（50%），而它们仅占劳动年龄人口的 38%。
 
 尽管如此，已有早期迹象显示采纳在区域间快速趋同：在上一期报告中使用量较低的州，其使用量增长相对更快。若这一趋势持续，全国人均使用量将在 2-5 年内均等化，这一扩散速度大约是 20 世纪此前具有经济重要性的技术传播速度的 10 倍。<sup>3</sup> 
 
 虽然这与 AI 的快速采纳和扩散一致，但这一估计基于三个月内观察到的变化，因此存在不确定性。在未来数月和数年，扩散最终可能更慢。
-1. **全球使用几乎没有显示区域趋同加剧或减弱的迹象
-**在全球范围内，人均 Claude 使用量——以 Anthropic AI 使用指数（AUI）衡量——仍高度不均衡，并与 GDP 强相关。这些差距是稳定的：我们没有看到低使用国家正在追赶，或高使用国家正在拉开差距的证据。
+1. <b>全球使用几乎没有显示区域趋同加剧或减弱的迹象
+</b>在全球范围内，人均 Claude 使用量——以 Anthropic AI 使用指数（AUI）衡量——仍高度不均衡，并与 GDP 强相关。这些差距是稳定的：我们没有看到低使用国家正在追赶，或高使用国家正在拉开差距的证据。
 
 ### 各任务及相关职业的使用模式变化
 
@@ -85,17 +85,17 @@ tags: ["Economic Index", "How people use AI", "Labor market", "Productivity", "E
 
 在上一期 Anthropic 经济指数报告中，我们通过研究 1P API 客户中的 Claude 使用，开始追踪企业采纳模式。最常见的十项任务从 8 月占 API 记录的 28% 增至 11 月的 32%。少数任务集中度上升表明，即使模型在更广泛任务上变得更强，最高价值的应用仍在产生超比例的经济价值。与[Claude.ai](http://claude.ai)一样，API 客户中最常见的任务是修改软件以纠正错误，占记录的十分之一。
 
-![**按平台划分的十大任务使用份额随时间变化，Claude.ai 与 1P API。  **按平台和报告版本划分的、归入最常见十项 O*NET 任务的对话占比。](../../media/081e6dadd589.webp)
+![按平台划分的十大任务使用份额随时间变化，Claude.ai 与 1P API。  按平台和报告版本划分的、归入最常见十项 O*NET 任务的对话占比。](../../media/081e6dadd589.webp)
 
-*Figure 1.1：**按平台划分的十大任务使用份额随时间变化，Claude.ai 与 1P API。 
-**按平台和报告版本划分的、归入最常见十项 O*NET 任务的对话占比。*
+<em>Figure 1.1：<b>按平台划分的十大任务使用份额随时间变化，Claude.ai 与 1P API。 
+</b>按平台和报告版本划分的、归入最常见十项 O*NET 任务的对话占比。</em>
 
 事实上，计算机与数学类任务——如修改软件以纠正错误——在 Claude 整体使用中继续占主导，占 Claude.ai 对话的三分之一、1P API 流量的近一半。这种主导在 Claude.ai 上有所减弱：Claude.ai 上归入此类（多为编程相关）任务的对话占比，从 2025 年 3 月峰值 40% 降至 2025 年 11 月的 34%。与此同时，1P API 流量中归入计算机与数学任务的转录占比从 8 月的 44% 小幅升至 2025 年 11 月的 46%（图 1.2）。
 
-![**[Claude.ai)(http://claude.ai)****与 API 使用随时间变化。  **每个面板显示 Claude.ai 抽样对话中与各标准职业分类（SOC）大类任务相关的份额，以及 1P API 记录中的相应份额。](../../media/4c34cb6213e1.webp)
+![[Claude.ai)(http://claude.ai)与 API 使用随时间变化。  每个面板显示 Claude.ai 抽样对话中与各标准职业分类（SOC）大类任务相关的份额，以及 1P API 记录中的相应份额。](../../media/4c34cb6213e1.webp)
 
-*Figure 1.2：**[Claude.ai](http://claude.ai)****与 API 使用随时间变化。 
-**每个面板显示 Claude.ai 抽样对话中与各标准职业分类（SOC）大类任务相关的份额，以及 1P API 记录中的相应份额。*
+<em>Figure 1.2：<b>[Claude.ai](http://claude.ai)</b><b>与 API 使用随时间变化。 
+</b>每个面板显示 Claude.ai 抽样对话中与各标准职业分类（SOC）大类任务相关的份额，以及 1P API 记录中的相应份额。</em>
 
 2025 年 11 月，Claude.ai 使用的第二大份额来自教育与图书馆类别。这主要对应课程作业与复习方面的帮助，以及教学材料的开发。自我们首期报告以来，此类使用稳步上升，从 2025 年 1 月占 Claude.ai 对话的 9% 升至 11 月的 15%。
 
@@ -115,20 +115,20 @@ AI 将如何影响经济，不仅取决于 Claude 被用于哪些任务，还取
 
 虽然我们看到一些证据表明 Claude.ai 上出现了向软技能使用的转变——设计、管理与教育现在占比更高——但 11 月向增强型使用的回流是广泛性的（图 1.4）。增强型使用的上升主要由用户与 Claude 反复迭代完成任务（「任务迭代」）驱动，而非让 Claude 解释概念（「学习」）。关于跨 O*NET 任务三种最常见互动模式的常用词，以及对 Claude 所提请求的自下而上描述，见图 1.5。
 
-![**按平台划分的协作模式份额随时间变化，Claude.ai 与 1P API。  **各期 Anthropic 经济指数报告中的协作模式频率。](../../media/a2ef882c8cae.webp)
+![按平台划分的协作模式份额随时间变化，Claude.ai 与 1P API。  各期 Anthropic 经济指数报告中的协作模式频率。](../../media/a2ef882c8cae.webp)
 
-*Figure 1.3：**按平台划分的协作模式份额随时间变化，Claude.ai 与 1P API。 
-**各期 Anthropic 经济指数报告中的协作模式频率。*
+<em>Figure 1.3：<b>按平台划分的协作模式份额随时间变化，Claude.ai 与 1P API。 
+</b>各期 Anthropic 经济指数报告中的协作模式频率。</em>
 
-![**按标准职业分类（SOC）大类划分的指令式、任务迭代与学习协作份额。  **对每个 SOC 大类，我们在样本中观测数至少 100 的 O*NET 任务中，计算 Claude.ai 对话中与指令式、任务迭代和学习相关的份额。我们按记录数对观测加权，以构建有代表性的样本。](../../media/1bce0b3db8ac.webp)
+![按标准职业分类（SOC）大类划分的指令式、任务迭代与学习协作份额。  对每个 SOC 大类，我们在样本中观测数至少 100 的 O*NET 任务中，计算 Claude.ai 对话中与指令式、任务迭代和学习相关的份额。我们按记录数对观测加权，以构建有代表性的样本。](../../media/1bce0b3db8ac.webp)
 
-*Figure 1.4：**按标准职业分类（SOC）大类划分的指令式、任务迭代与学习协作份额。 
-**对每个 SOC 大类，我们在样本中观测数至少 100 的 O*NET 任务中，计算 Claude.ai 对话中与指令式、任务迭代和学习相关的份额。我们按记录数对观测加权，以构建有代表性的样本。*
+<em>Figure 1.4：<b>按标准职业分类（SOC）大类划分的指令式、任务迭代与学习协作份额。 
+</b>对每个 SOC 大类，我们在样本中观测数至少 100 的 O*NET 任务中，计算 Claude.ai 对话中与指令式、任务迭代和学习相关的份额。我们按记录数对观测加权，以构建有代表性的样本。</em>
 
-![**按主要协作类型划分的 O*NET 任务标题与自下而上请求分组中的高频词。  **词云由 O*NET 任务的前四分之一与自下而上的请求分组构建，按在观测数至少 1,000 的任务/请求中归入指令式、任务迭代与学习的记录份额排序。指令式互动强调产出（'create'、'develop'、'draft'）；任务迭代聚焦于润色与迭代（'edit'、'rewrite'、'revise'）；学习聚焦于解释与知识传递（'help'、'explain'、'provide'）。两种分类方法下的模式一致。本分析并非基于底层转录中使用的词语，而是基于用隐私保护方法构建的分组。](../../media/2881d9c90fa9.webp)
+![按主要协作类型划分的 O*NET 任务标题与自下而上请求分组中的高频词。  词云由 O*NET 任务的前四分之一与自下而上的请求分组构建，按在观测数至少 1,000 的任务/请求中归入指令式、任务迭代与学习的记录份额排序。指令式互动强调产出（'create'、'develop'、'draft'）；任务迭代聚焦于润色与迭代（'edit'、'rewrite'、'revise'）；学习聚焦于解释与知识传递（'help'、'explain'、'provide'）。两种分类方法下的模式一致。本分析并非基于底层转录中使用的词语，而是基于用隐私保护方法构建的分组。](../../media/2881d9c90fa9.webp)
 
-*Figure 1.5：**按主要协作类型划分的 O*NET 任务标题与自下而上请求分组中的高频词。 
-**词云由 O*NET 任务的前四分之一与自下而上的请求分组构建，按在观测数至少 1,000 的任务/请求中归入指令式、任务迭代与学习的记录份额排序。指令式互动强调产出（'create'、'develop'、'draft'）；任务迭代聚焦于润色与迭代（'edit'、'rewrite'、'revise'）；学习聚焦于解释与知识传递（'help'、'explain'、'provide'）。两种分类方法下的模式一致。本分析并非基于底层转录中使用的词语，而是基于用隐私保护方法构建的分组。*
+<em>Figure 1.5：<b>按主要协作类型划分的 O*NET 任务标题与自下而上请求分组中的高频词。 
+</b>词云由 O*NET 任务的前四分之一与自下而上的请求分组构建，按在观测数至少 1,000 的任务/请求中归入指令式、任务迭代与学习的记录份额排序。指令式互动强调产出（'create'、'develop'、'draft'）；任务迭代聚焦于润色与迭代（'edit'、'rewrite'、'revise'）；学习聚焦于解释与知识传递（'help'、'explain'、'provide'）。两种分类方法下的模式一致。本分析并非基于底层转录中使用的词语，而是基于用隐私保护方法构建的分组。</em>
 
 ### 持续的区域集中
 
@@ -142,19 +142,19 @@ AUI 大于 1 表示某国使用 Claude 的强度高于其人口规模本身所�
 
 相比之下，2025 年 8 月至 11 月间，使用在美国各州间的分布变得更均匀：基尼系数——衡量平等程度的标准指标——从 0.37 降至 0.32。虽然在解读短期变化时必须谨慎，但这是朝完全平等迈出的相当大幅度的一步——完全平等时所有州的 AUI 都等于 1，基尼系数为 0。如果美国的基尼系数再次每三个月下降 0.05，那么使用量大约在两年内就会达到均等。
 
-![**本期与上一期报告中全球及美国国内的 AUI 集中度。  **2025 年 8 月与 11 月全球及美国国内的 Anthropic AI 使用指数（AUI）洛伦兹曲线。曲线越接近 45 度线，表示集中度越低。例如右图显示，美国使用量最高的 20% 的州，占了全国人口调整后使用量的 40%。](../../media/b58d715569dc.webp)
+![本期与上一期报告中全球及美国国内的 AUI 集中度。  2025 年 8 月与 11 月全球及美国国内的 Anthropic AI 使用指数（AUI）洛伦兹曲线。曲线越接近 45 度线，表示集中度越低。例如右图显示，美国使用量最高的 20% 的州，占了全国人口调整后使用量的 40%。](../../media/b58d715569dc.webp)
 
-*Figure 1.6：**本期与上一期报告中全球及美国国内的 AUI 集中度。 
-**2025 年 8 月与 11 月全球及美国国内的 Anthropic AI 使用指数（AUI）洛伦兹曲线。曲线越接近 45 度线，表示集中度越低。例如右图显示，美国使用量最高的 20% 的州，占了全国人口调整后使用量的 40%。*
+<em>Figure 1.6：<b>本期与上一期报告中全球及美国国内的 AUI 集中度。 
+</b>2025 年 8 月与 11 月全球及美国国内的 Anthropic AI 使用指数（AUI）洛伦兹曲线。曲线越接近 45 度线，表示集中度越低。例如右图显示，美国使用量最高的 20% 的州，占了全国人口调整后使用量的 40%。</em>
 
 是什么塑造了美国国内及全球的使用模式？在上一期报告中，我们强调全球收入差异所起的关键作用：各国 Claude 使用的差异，很大程度上可由人均 GDP 的差异解释。在第三章中，我们重新审视收入不仅在使用强度、也在全球使用模式上的重要性。
 
 在美国国内，收入作为使用预测指标的作用不那么清晰。相反，看起来最重要的是各州劳动力的构成，以及劳动力与 Claude 能力（体现于任务层面的使用）的匹配程度。计算机与数学职业从业者占比较高的州——如华盛顿特区、弗吉尼亚和华盛顿州——往往有更高的人均使用量。从数量上看，某州这类技术从业者占比每增加 1%，人均使用量就高出 0.36%（图 1.7）。仅此一项就解释了 AUI 各州差异的近三分之二。
 
-![**美国各州的 AUI 与计算机与数学职业从业者占比。  **该图显示，各州计算机与数学职业从业者占比与 Anthropic AI 使用指数（AUI）高度相关。这与如下观点一致：整体的 Claude 使用模式——及相关能力——正在塑造美国国内的区域采纳模式。当我们正式计算各州劳动力分布与按 SOC 大类划分的全球 Claude.ai 使用份额之间的 KL 散度时，这一模式在更一般指涉下同样成立。](../../media/cc3085a39608.webp)
+![美国各州的 AUI 与计算机与数学职业从业者占比。  该图显示，各州计算机与数学职业从业者占比与 Anthropic AI 使用指数（AUI）高度相关。这与如下观点一致：整体的 Claude 使用模式——及相关能力——正在塑造美国国内的区域采纳模式。当我们正式计算各州劳动力分布与按 SOC 大类划分的全球 Claude.ai 使用份额之间的 KL 散度时，这一模式在更一般指涉下同样成立。](../../media/cc3085a39608.webp)
 
-*Figure 1.7：**美国各州的 AUI 与计算机与数学职业从业者占比。 
-**该图显示，各州计算机与数学职业从业者占比与 Anthropic AI 使用指数（AUI）高度相关。这与如下观点一致：整体的 Claude 使用模式——及相关能力——正在塑造美国国内的区域采纳模式。当我们正式计算各州劳动力分布与按 SOC 大类划分的全球 Claude.ai 使用份额之间的 KL 散度时，这一模式在更一般指涉下同样成立。*
+<em>Figure 1.7：<b>美国各州的 AUI 与计算机与数学职业从业者占比。 
+</b>该图显示，各州计算机与数学职业从业者占比与 Anthropic AI 使用指数（AUI）高度相关。这与如下观点一致：整体的 Claude 使用模式——及相关能力——正在塑造美国国内的区域采纳模式。当我们正式计算各州劳动力分布与按 SOC 大类划分的全球 Claude.ai 使用份额之间的 KL 散度时，这一模式在更一般指涉下同样成立。</em>
 
 虽然我们凭直觉会预期技术从业者更多的州 Claude 使用更高，但这一模式在更一般意义上同样成立：在那些相对于美国劳动力而言 Claude 使用过度代表的职业（如艺术、设计、娱乐、体育与媒体）从业者较多的州，或与全国经济相比 Claude 使用较低的职业（如运输与物料搬运）从业者相对较少的州，人均使用量更高。这可通过计算各州劳动力构成与全球 Claude 使用构成之间的库尔贝克–莱布勒（KL）散度看出。KL 散度较低——即劳动力构成看起来更接近 Claude 使用模式——的州，往往有更高的人均使用量。
 
@@ -166,7 +166,7 @@ While differences in workforce composition appear to play a role in shaping regi
 
 ![AUI s, t = AUI beta s, t-1', beta within (0, 1)](../../media/16ebb61af730.svg)
 
-在这一模型下，AUI 相对稳态（AUI = 1）的对数偏离每三个月按 β 倍缩小，这意味着半衰期为 *ln(.5)/ln(*β*)* 个季度。例如，用季度数据，β = 0.99 意味着约 17 年的半衰期。举例来说，从 AUI 初值 2 出发，这意味着 17 年后 AUI 将降至约 1.4，50 年后降至约 1.1。我们取 β = 0.99 作为合理基准，因为它意味着与 20 世纪具有经济重要性的技术相似的扩散速度。
+在这一模型下，AUI 相对稳态（AUI = 1）的对数偏离每三个月按 β 倍缩小，这意味着半衰期为 <i>ln(.5)/ln(</i>β<i>)</i> 个季度。例如，用季度数据，β = 0.99 意味着约 17 年的半衰期。举例来说，从 AUI 初值 2 出发，这意味着 17 年后 AUI 将降至约 1.4，50 年后降至约 1.1。我们取 β = 0.99 作为合理基准，因为它意味着与 20 世纪具有经济重要性的技术相似的扩散速度。
 
 这一收敛模型引出了如下回归设定<sup>8</sup>：
 
@@ -174,10 +174,10 @@ While differences in workforce composition appear to play a role in shaping regi
 
 用普通最小二乘法（OLS）朴素估计该方程得到 β̂ ≈ 0.77。以各州劳动力加权的加权最小二乘法（WLS）得到 β̂ ≈ 0.76（图 1.8）。两者在常规显著性水平上都与 1 有统计显著差异。按表面价值看，这些估计意味着各州 AUI 只需略多于两年就能弥合与 1 的大部分差距。
 
-![**全美 Anthropic AI 使用指数（AUI），2025 年 8 月（V3）与 2025 年 11 月（V4）。  **通过比较 2025 年 11 月的 AUI 与其 2025 年 8 月的值，我们可以估计美国国内 Claude 使用的隐含扩散速率。在向所有美国州 AUI = 1 的稳态比例收敛的模型下，估计出的弹性可用于计算扩散速度（详见正文）。我们的估计区间意味着 AUI 区域收敛的速度为 2-5 年。](../../media/f91fcd76da28.webp)
+![全美 Anthropic AI 使用指数（AUI），2025 年 8 月（V3）与 2025 年 11 月（V4）。  通过比较 2025 年 11 月的 AUI 与其 2025 年 8 月的值，我们可以估计美国国内 Claude 使用的隐含扩散速率。在向所有美国州 AUI = 1 的稳态比例收敛的模型下，估计出的弹性可用于计算扩散速度（详见正文）。我们的估计区间意味着 AUI 区域收敛的速度为 2-5 年。](../../media/f91fcd76da28.webp)
 
-*Figure 1.8：**全美 Anthropic AI 使用指数（AUI），2025 年 8 月（V3）与 2025 年 11 月（V4）。 
-**通过比较 2025 年 11 月的 AUI 与其 2025 年 8 月的值，我们可以估计美国国内 Claude 使用的隐含扩散速率。在向所有美国州 AUI = 1 的稳态比例收敛的模型下，估计出的弹性可用于计算扩散速度（详见正文）。我们的估计区间意味着 AUI 区域收敛的速度为 2-5 年。*
+<em>Figure 1.8：<b>全美 Anthropic AI 使用指数（AUI），2025 年 8 月（V3）与 2025 年 11 月（V4）。 
+</b>通过比较 2025 年 11 月的 AUI 与其 2025 年 8 月的值，我们可以估计美国国内 Claude 使用的隐含扩散速率。在向所有美国州 AUI = 1 的稳态比例收敛的模型下，估计出的弹性可用于计算扩散速度（详见正文）。我们的估计区间意味着 AUI 区域收敛的速度为 2-5 年。</em>
 
 以这种方式估计收敛的一个顾虑是，我们的 AUI 估计受抽样噪声及与扩散无关的其他变异影响。这可能产生经典的衰减偏误：即便 AUI 实际上没有变化，我们对 β 的估计也可能显著低于 1。
 
@@ -187,25 +187,25 @@ While differences in workforce composition appear to play a role in shaping regi
 
 尽管如此，我们的估计仅基于三个月的数据。虽然 2SLS 设定可能有助于解决抽样噪声问题，但仍有相当大的不确定性。我们将在未来报告中重新探讨扩散速度这一问题。
 
-*<sup>1</sup> As with previous reports, all our analysis is based on privacy-preserving analysis. Throughout the report we analyze a random sample of 1M conversations from Claude.ai Free, Pro and Max conversations (we also refer to this as “consumer data” since it mostly represents consumer use) and 1M transcripts from our first-party (1P) API traffic (we also refer to this as “enterprise data” since it mostly represents enterprise use). Both samples come from November 13, 2025 to November 20, 2025. We continue to manage data according to our privacy and retention policies, and our analysis is consistent with our terms, policies, and contractual agreements. For 1P API data, each record is a prompt-response pair from our sample period which in some instances is mid-session for multi-turn interactions.*
+<em><sup>1</sup> As with previous reports, all our analysis is based on privacy-preserving analysis. Throughout the report we analyze a random sample of 1M conversations from Claude.ai Free, Pro and Max conversations (we also refer to this as “consumer data” since it mostly represents consumer use) and 1M transcripts from our first-party (1P) API traffic (we also refer to this as “enterprise data” since it mostly represents enterprise use). Both samples come from November 13, 2025 to November 20, 2025. We continue to manage data according to our privacy and retention policies, and our analysis is consistent with our terms, policies, and contractual agreements. For 1P API data, each record is a prompt-response pair from our sample period which in some instances is mid-session for multi-turn interactions.</em>
 
-*<sup>2</sup> 在 Claude.ai 上既不属于自动化也不属于增强型类别的对话占比，从 3.9% 降至 3.0%。*
+<em><sup>2</sup> 在 Claude.ai 上既不属于自动化也不属于增强型类别的对话占比，从 3.9% 降至 3.0%。</em>
 
-*<sup>3</sup> 例如参见 [Kalanyi 等人（2025）](https://academic.oup.com/qje/article-abstract/140/2/1299/7959830)：「第二，随着技术成熟、相关工作增多，招聘在地域上扩散。这一过程非常缓慢，需要约 50 年才能充分铺开。」*
+<em><sup>3</sup> 例如参见 [Kalanyi 等人（2025）](https://academic.oup.com/qje/article-abstract/140/2/1299/7959830)：「第二，随着技术成熟、相关工作增多，招聘在地域上扩散。这一过程非常缓慢，需要约 50 年才能充分铺开。」</em>
 
-*<sup>4</sup> 通过对 1P API 流量的自下而上分析，我们看到 Claude 被用于「生成个性化 B2B 冷启动销售邮件」（0.47%）、「分析邮件并为商务信函起草回复」（0.28%）、「构建并维护发票处理系统」（0.24%）、「把邮件分类归入预设标签」（0.23%），以及「管理日程安排、会议协调与预约」（0.16%）。*
+<em><sup>4</sup> 通过对 1P API 流量的自下而上分析，我们看到 Claude 被用于「生成个性化 B2B 冷启动销售邮件」（0.47%）、「分析邮件并为商务信函起草回复」（0.28%）、「构建并维护发票处理系统」（0.24%）、「把邮件分类归入预设标签」（0.23%），以及「管理日程安排、会议协调与预约」（0.16%）。</em>
 
-*<sup>5</sup> 在较高层面上，我们区分使用 Claude 的自动化模式与增强模式。自动化涵盖以任务完成为导向的互动模式：指令式：用户给 Claude 一项任务，它便以最少的来回完成；反馈循环：用户自动化任务并按需向 Claude 提供反馈；增强聚焦于协作式互动模式：学习：用户向 Claude 询问各类主题的信息或解释；任务迭代：用户与 Claude 协作迭代任务；验证：用户请 Claude 对自己的工作给出反馈*。**
+<em><sup>5</sup> 在较高层面上，我们区分使用 Claude 的自动化模式与增强模式。自动化涵盖以任务完成为导向的互动模式：指令式：用户给 Claude 一项任务，它便以最少的来回完成；反馈循环：用户自动化任务并按需向 Claude 提供反馈；增强聚焦于协作式互动模式：学习：用户向 Claude 询问各类主题的信息或解释；任务迭代：用户与 Claude 协作迭代任务；验证：用户请 Claude 对自己的工作给出反馈<i>。</i></em>
 
-*<sup>6</sup> 这些互动模式并非互斥穷尽。在某些情况下，Claude 判定某抽样对话不符合五种互动模式中的任何一种。*
+<em><sup>6</sup> 这些互动模式并非互斥穷尽。在某些情况下，Claude 判定某抽样对话不符合五种互动模式中的任何一种。</em>
 
-*<sup>7</sup> 本期报告中我们用 Sonnet 4.5 进行分类，而上一期经济指数报告用的是 Sonnet 4。我们此前发现，不同模型可能产生不同的分类结果，不过这些影响往往不大。*
+<em><sup>7</sup> 本期报告中我们用 Sonnet 4.5 进行分类，而上一期经济指数报告用的是 Sonnet 4。我们此前发现，不同模型可能产生不同的分类结果，不过这些影响往往不大。</em>
 
-*<sup>8</sup> 我们在回归中加入常数项，因为在原假设下它应等于零。在我们所有的设定中，常数项估计值都接近零且与零无统计显著差异。*
+<em><sup>8</sup> 我们在回归中加入常数项，因为在原假设下它应等于零。在我们所有的设定中，常数项估计值都接近零且与零无统计显著差异。</em>
 
 ## 第二章：引入经济原语
 
-The strength of the Anthropic Economic Index lies in showing not only how much AI is used, but *how* it is used. In prior reports, we showed which tasks Claude is used for, and how people collaborate with Claude. These data have enabled external researchers to analyze labor market shifts (e.g., [Brynjolfsson, Chandar &amp; Chen, 2025](https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/)).
+The strength of the Anthropic Economic Index lies in showing not only how much AI is used, but <i>how</i> it is used. In prior reports, we showed which tasks Claude is used for, and how people collaborate with Claude. These data have enabled external researchers to analyze labor market shifts (e.g., [Brynjolfsson, Chandar &amp; Chen, 2025](https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/)).
 
 在本期 Anthropic 经济指数中，我们通过提供对五种经济「原语」的洞见，扩展了向外部研究者开放的数据广度。所谓原语，指的是衡量 Claude 使用方式的简单、基础指标，由我们让 Claude 回答关于样本中匿名化转录的特定问题而生成。我们的一些原语包含多个这样的问题，另一些则使用单一指标。
 
@@ -215,20 +215,20 @@ The strength of the Anthropic Economic Index lies in showing not only how much A
 
 除我们已在测量的协作模式（用户是自动化还是增强其任务）之外，本报告引入五个新的经济原语。这些原语捕捉人机对话的五个维度：1）任务复杂度，2）人类与 AI 的技能，3）工作、课程作业或个人使用情形，4）AI 的自主程度，5）任务成功（见表 2.1）。AI 自主性捕捉的内容不同于我们现有的自动化/增强区分。例如，「把这段文字译成法语」属于高自动化（指令式、来回极少）但低 AI 自主性（该任务几乎不需要 Claude 做决策）。
 
-![**本期报告新增的经济原语。 ** 该表展示本期报告新增的经济原语，超出此前报告的协作模式（自动化/增强）。第一列是原语类别，第二列是原语名称，第三列是原语的操作化方式，即提供给 Claude 的提示词——我们用分类器据此把对话映射到各原语。完整提示词文本见在线附录 [https://huggingface.co/datasets/Anthropic/EconomicIndex)(https://huggingface.co/datasets/Anthropic/EconomicIndex)。](../../media/304f41657d94.svg)
+![本期报告新增的经济原语。  该表展示本期报告新增的经济原语，超出此前报告的协作模式（自动化/增强）。第一列是原语类别，第二列是原语名称，第三列是原语的操作化方式，即提供给 Claude 的提示词——我们用分类器据此把对话映射到各原语。完整提示词文本见在线附录 [https://huggingface.co/datasets/Anthropic/EconomicIndex)(https://huggingface.co/datasets/Anthropic/EconomicIndex)。](../../media/304f41657d94.svg)
 
-*Table 2.1：**本期报告新增的经济原语。
-** 该表展示本期报告新增的经济原语，超出此前报告的协作模式（自动化/增强）。第一列是原语类别，第二列是原语名称，第三列是原语的操作化方式，即提供给 Claude 的提示词——我们用分类器据此把对话映射到各原语。完整提示词文本见在线附录 [https://huggingface.co/datasets/Anthropic/EconomicIndex](https://huggingface.co/datasets/Anthropic/EconomicIndex)。*
+<em>Table 2.1：<b>本期报告新增的经济原语。
+</b> 该表展示本期报告新增的经济原语，超出此前报告的协作模式（自动化/增强）。第一列是原语类别，第二列是原语名称，第三列是原语的操作化方式，即提供给 Claude 的提示词——我们用分类器据此把对话映射到各原语。完整提示词文本见在线附录 [https://huggingface.co/datasets/Anthropic/EconomicIndex](https://huggingface.co/datasets/Anthropic/EconomicIndex)。</em>
 
-***任务复杂度***捕捉的是任务复杂程度可以不同，包括完成所需时长和难度。O*NET 中的一项「调试」任务，可能指 Claude 修复函数中的一个小错误，也可能指全面重构代码库——两者对劳动力需求的影响截然不同。我们通过无 AI 时完成任务的人类估计耗时、有 AI 时完成任务的耗时，以及用户是否在单次对话中处理多个任务来衡量复杂度。
+<i><b>任务复杂度</b></i>捕捉的是任务复杂程度可以不同，包括完成所需时长和难度。O*NET 中的一项「调试」任务，可能指 Claude 修复函数中的一个小错误，也可能指全面重构代码库——两者对劳动力需求的影响截然不同。我们通过无 AI 时完成任务的人类估计耗时、有 AI 时完成任务的耗时，以及用户是否在单次对话中处理多个任务来衡量复杂度。
 
-***人类与 AI 技能***探讨自动化如何与技能水平相互作用。如果 AI 不成比例地替代对专业知识要求较低的任务，同时补充高技能工作，那可能是技能偏向型技术变革的另一种形式——提升对高技能劳动者的需求，同时取代低技能劳动者。我们衡量用户没有 Claude 时能否完成任务，以及理解用户提示与 Claude 回应各需多少年教育。
+<i><b>人类与 AI 技能</b></i>探讨自动化如何与技能水平相互作用。如果 AI 不成比例地替代对专业知识要求较低的任务，同时补充高技能工作，那可能是技能偏向型技术变革的另一种形式——提升对高技能劳动者的需求，同时取代低技能劳动者。我们衡量用户没有 Claude 时能否完成任务，以及理解用户提示与 Claude 回应各需多少年教育。
 
-***使用情形***区分职业、教育与个人用途。劳动力市场效应最直接地来自工作场所使用，而教育使用可能预示未来劳动力在何处积累 AI 互补技能。
+<i><b>使用情形</b></i>区分职业、教育与个人用途。劳动力市场效应最直接地来自工作场所使用，而教育使用可能预示未来劳动力在何处积累 AI 互补技能。
 
-***AI 自主性***衡量用户把决策权委托给 Claude 的程度。我们最新报告记录了「指令式」使用的上升，即用户把任务完全委托出去。追踪自主程度——从主动协作到完全委托——有助于预测自动化的速度。
+<i><b>AI 自主性</b></i>衡量用户把决策权委托给 Claude 的程度。我们最新报告记录了「指令式」使用的上升，即用户把任务完全委托出去。追踪自主程度——从主动协作到完全委托——有助于预测自动化的速度。
 
-***任务成功***衡量 Claude 对任务是否成功完成的评估。任务成功有助于判断任务能否被有效自动化（一个任务究竟能否自动化？）以及高效自动化（自动化一个任务需要多少次尝试？）。也就是说，任务成功既关系自动化劳动任务的可行性，也关系其成本。
+<i><b>任务成功</b></i>衡量 Claude 对任务是否成功完成的评估。任务成功有助于判断任务能否被有效自动化（一个任务究竟能否自动化？）以及高效自动化（自动化一个任务需要多少次尝试？）。也就是说，任务成功既关系自动化劳动任务的可行性，也关系其成本。
 
 ### 选择并验证新指标
 
@@ -248,10 +248,10 @@ The new dimensions of AI use captured in our data were informed by our recent wo
 
 外部基准进一步佐证了这一点。在我们的[生产力研究](https://www.anthropic.com/research/estimating-productivity-gains)中，Claude 的时间估计与软件工程任务的实际耗时相关。图 2.1 显示，我们的人类教育指标与各职业的实际劳动者教育水平相关。这些验证表明单项原语方向正确——将它们组合起来可能提供额外的分析价值，例如用任务成功率丰富生产力估计，或构建新的职业暴露度指标。
 
-![**理解人类提示所需的教育年限，以及拥有至少学士学位的劳动者占比。 ** 教育数据来自「按详细职业划分的 25 岁及以上劳动者受教育程度」（美国劳工统计局），基于 2022 与 2023 年美国社区调查的微观数据<sup>2</sup>。我们计算与某一特定职业相关任务的平均受教育年限，然后计算该职业中拥有学士及以上学位劳动者的百分比。](../../media/94d56288b876.svg)
+![理解人类提示所需的教育年限，以及拥有至少学士学位的劳动者占比。  教育数据来自「按详细职业划分的 25 岁及以上劳动者受教育程度」（美国劳工统计局），基于 2022 与 2023 年美国社区调查的微观数据2。我们计算与某一特定职业相关任务的平均受教育年限，然后计算该职业中拥有学士及以上学位劳动者的百分比。](../../media/94d56288b876.svg)
 
-*Figure 2.1：**理解人类提示所需的教育年限，以及拥有至少学士学位的劳动者占比。
-** 教育数据来自「按详细职业划分的 25 岁及以上劳动者受教育程度」（美国劳工统计局），基于 2022 与 2023 年美国社区调查的微观数据<sup>2</sup>。我们计算与某一特定职业相关任务的平均受教育年限，然后计算该职业中拥有学士及以上学位劳动者的百分比。*
+<em>Figure 2.1：<b>理解人类提示所需的教育年限，以及拥有至少学士学位的劳动者占比。
+</b> 教育数据来自「按详细职业划分的 25 岁及以上劳动者受教育程度」（美国劳工统计局），基于 2022 与 2023 年美国社区调查的微观数据<sup>2</sup>。我们计算与某一特定职业相关任务的平均受教育年限，然后计算该职业中拥有学士及以上学位劳动者的百分比。</em>
 
 Ultimately, the strongest validation will come from the primitives’ ability to capture meaningful variation in labor market outcomes. The data we release enable external researchers to analyze economic shifts in new ways. Early work has been encouraging—the automation/augmentation distinction from prior reports has already been used by external researchers to analyze labor market shifts ([Brynjolfsson, Chandar &amp; Chen, 2025](https://digitaleconomy.stanford.edu/publications/canaries-in-the-coal-mine/)).
 
@@ -259,20 +259,20 @@ Ultimately, the strongest validation will come from the primitives’ ability to
 
 为说明原语如何区分不同类型的 AI 使用，我们考察两个对比鲜明的需求簇：软件开发（「帮助跨多个编程领域调试、开发与优化软件」）与个人生活管理（「协助个人生活管理与日常事务」）。图 2.2 显示每个需求簇的原语画像，以及全球平均值。
 
-![**整体及两个示例需求簇的经济原语描述统计。 ** 对该图，我们聚焦整个 Claude.ai 样本以及最细粒度层级上两个需求簇的原语描述统计。N 表示对话总数或属于相应需求簇的对话数。](../../media/6f7e2d1f2881.svg)
+![整体及两个示例需求簇的经济原语描述统计。  对该图，我们聚焦整个 Claude.ai 样本以及最细粒度层级上两个需求簇的原语描述统计。N 表示对话总数或属于相应需求簇的对话数。](../../media/6f7e2d1f2881.svg)
 
-*Figure 2.2：**整体及两个示例需求簇的经济原语描述统计。
-** 对该图，我们聚焦整个 Claude.ai 样本以及最细粒度层级上两个需求簇的原语描述统计。N 表示对话总数或属于相应需求簇的对话数。*
+<em>Figure 2.2：<b>整体及两个示例需求簇的经济原语描述统计。
+</b> 对该图，我们聚焦整个 Claude.ai 样本以及最细粒度层级上两个需求簇的原语描述统计。N 表示对话总数或属于相应需求簇的对话数。</em>
 
-**任务复杂度。** Claude 估计软件开发需求若由一位胜任的专业人士在无 AI 情况下完成，约需 3.3 小时——接近全球平均的 3.1 小时。个人生活管理任务估计更简单，平均 1.8 小时。估计的人机协作时间在两者中相近（约 15 分钟），说明该原语在这两类任务上的变化小于其他原语。
+<b>任务复杂度。</b> Claude 估计软件开发需求若由一位胜任的专业人士在无 AI 情况下完成，约需 3.3 小时——接近全球平均的 3.1 小时。个人生活管理任务估计更简单，平均 1.8 小时。估计的人机协作时间在两者中相近（约 15 分钟），说明该原语在这两类任务上的变化小于其他原语。
 
-**人类与 AI 技能。** 软件开发需求调用更专门的知识：人类提示与 AI 回应估计都需约 13.8 年教育才能理解，而个人生活管理需求为 9.1–9.4 年。Claude 估计用户有 96% 的情况能独自完成个人生活管理需求，而软件开发需求为 82%——表明 Claude 为技术工作提供了更必不可少的支持。
+<b>人类与 AI 技能。</b> 软件开发需求调用更专门的知识：人类提示与 AI 回应估计都需约 13.8 年教育才能理解，而个人生活管理需求为 9.1–9.4 年。Claude 估计用户有 96% 的情况能独自完成个人生活管理需求，而软件开发需求为 82%——表明 Claude 为技术工作提供了更必不可少的支持。
 
-**使用情形。** Claude 把 64% 的软件开发需求归为工作相关，而个人生活管理仅为 17%。这说明 Claude 可用于截然不同的目的。总体而言，Claude.ai 使用中 46% 为工作、19% 为课程作业、35% 为个人用途。
+<b>使用情形。</b> Claude 把 64% 的软件开发需求归为工作相关，而个人生活管理仅为 17%。这说明 Claude 可用于截然不同的目的。总体而言，Claude.ai 使用中 46% 为工作、19% 为课程作业、35% 为个人用途。
 
-**AI 自主性。** 两个需求簇的估计自主水平相近（1 至 5 分量表上约 3.5），接近全球平均。这意味着软件开发与个人生活管理任务平均而言，都给予 Claude 相似的自主权来决定如何完成任务。
+<b>AI 自主性。</b> 两个需求簇的估计自主水平相近（1 至 5 分量表上约 3.5），接近全球平均。这意味着软件开发与个人生活管理任务平均而言，都给予 Claude 相似的自主权来决定如何完成任务。
 
-**任务成功。** Claude 评估个人任务有 78% 成功完成，而软件开发为 61%。更难的任务——需要更专门知识、用户难以独自完成的——估计成功率更低。
+<b>任务成功。</b> Claude 评估个人任务有 78% 成功完成，而软件开发为 61%。更难的任务——需要更专门知识、用户难以独自完成的——估计成功率更低。
 
 ### Claude.ai 与 API 用户的任务和原语存在差异
 
@@ -288,9 +288,9 @@ Ultimately, the strongest validation will come from the primitives’ ability to
 
 第四章将更深入探讨任务层面的差异。
 
-*<sup>1</sup> 分类器是把给定输入（如一段用户对话）指派到特定输出（如「工作」这一使用情形）的模型。本期报告中我们用 Claude 作分类器，即提示 Claude 选择特定输出，再把它回应的内容作为输出（提示词见表 2.1）。*
+<em><sup>1</sup> 分类器是把给定输入（如一段用户对话）指派到特定输出（如「工作」这一使用情形）的模型。本期报告中我们用 Claude 作分类器，即提示 Claude 选择特定输出，再把它回应的内容作为输出（提示词见表 2.1）。</em>
 
-*<sup>2</sup> 在本报告中，我们用分箱散点图展示双变量关系。我们按 x 变量把观测分为 20 个等宽的箱，再绘制每箱 x 与 y 的均值。例如最左侧的点代表 x 分布最低 5% 区间内观测的均值。*
+<em><sup>2</sup> 在本报告中，我们用分箱散点图展示双变量关系。我们按 x 变量把观测分为 20 个等宽的箱，再绘制每箱 x 与 y 的均值。例如最左侧的点代表 x 分布最低 5% 区间内观测的均值。</em>
 
 ## 第三章：Claude 的使用如何因地域而异
 
@@ -298,27 +298,27 @@ Ultimately, the strongest validation will come from the primitives’ ability to
 
 本章我们通过对 100 万次 Claude.ai 对话的隐私保护¹分析²，分析 Claude 使用模式的地域差异。我们提出五点观察：
 
-- **Claude 主要用于工作，但使用情形随采纳而多元化：**工作与个人用途在高收入国家更常见，而课程作业用途在低收入国家更常见。这与我们上一期报告的发现一致，也与[微软近期的研究](http://microsoft.com/en-us/research/wp-content/uploads/2025/12/New-Future-Of-Work-Report-2025.pdf)相吻合。
-- **GDP 与人类教育在全球及美国国内都能预测采纳：**人均 GDP 每增长 1%，国家层面人均 Claude 使用量相应增长 0.7%。人类教育——Claude 对理解人类提示所需正规教育年限的估计——在国家与美国州两个层面都与 Anthropic AI 使用指数正相关。
-- **其他原语在全球与美国层面对采纳的预测方式不同：**在国家层面，更高使用与更短任务、更低 AI 自主性相关。在美国州层面，这些关系不显著，尽管工作用途与采纳正相关。
-- **原语之间的关系取决于情境：**任务成功在各国间与人类教育负相关，但在美国各州内正相关。不过在控制其他原语后，美国国内的关系变得不显著。
-- **人类如何提示，Claude 就如何回应：**人类提示与 AI 回应的教育水平几乎完全相关（两个层面均为 r &gt; 0.92）。人均使用更高的国家也表现出更多增强型使用——把 Claude 当作协作者，而非完全委托决策。
+- <b>Claude 主要用于工作，但使用情形随采纳而多元化：</b>工作与个人用途在高收入国家更常见，而课程作业用途在低收入国家更常见。这与我们上一期报告的发现一致，也与[微软近期的研究](http://microsoft.com/en-us/research/wp-content/uploads/2025/12/New-Future-Of-Work-Report-2025.pdf)相吻合。
+- <b>GDP 与人类教育在全球及美国国内都能预测采纳：</b>人均 GDP 每增长 1%，国家层面人均 Claude 使用量相应增长 0.7%。人类教育——Claude 对理解人类提示所需正规教育年限的估计——在国家与美国州两个层面都与 Anthropic AI 使用指数正相关。
+- <b>其他原语在全球与美国层面对采纳的预测方式不同：</b>在国家层面，更高使用与更短任务、更低 AI 自主性相关。在美国州层面，这些关系不显著，尽管工作用途与采纳正相关。
+- <b>原语之间的关系取决于情境：</b>任务成功在各国间与人类教育负相关，但在美国各州内正相关。不过在控制其他原语后，美国国内的关系变得不显著。
+- <b>人类如何提示，Claude 就如何回应：</b>人类提示与 AI 回应的教育水平几乎完全相关（两个层面均为 r &gt; 0.92）。人均使用更高的国家也表现出更多增强型使用——把 Claude 当作协作者，而非完全委托决策。
 
 ### Claude 主要用于工作，但使用情形随采纳而多元化
 
 我们的数据基于对 100 万次 Claude.ai 对话的[隐私保护](https://www.anthropic.com/research/clio)<sup>1</sup>分析<sup>2</sup>，揭示了 Claude 采纳方式上惊人的地域差异。无论全球还是全美，Claude 主要用于工作。但使用情形存在地域差异：在全球层面，巴尔干地区与巴西的工作用途相对占比最高（见图 3.1），印度尼西亚则以最高的课程作业占比引人注目。在美国州层面，纽约是使用 Claude 相对最多用于工作的州。
 
-![**全球 Claude.ai 工作用途占比。 ** 对给定国家，被归类为工作（相对于个人或课程作业）的对话占比。不同层级反映一国在第一章所定义 Anthropic AI 使用指数全球分布中的位置<sup>345</sup>。我们的图中只纳入样本中观测至少 200 的国家，因为随机样本中对低使用国家的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。](../../media/65c8e066e3f6.webp)
+![全球 Claude.ai 工作用途占比。  对给定国家，被归类为工作（相对于个人或课程作业）的对话占比。不同层级反映一国在第一章所定义 Anthropic AI 使用指数全球分布中的位置345。我们的图中只纳入样本中观测至少 200 的国家，因为随机样本中对低使用国家的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。](../../media/65c8e066e3f6.webp)
 
-*Figure 3.1：**全球 Claude.ai 工作用途占比。
-** 对给定国家，被归类为工作（相对于个人或课程作业）的对话占比。不同层级反映一国在第一章所定义 Anthropic AI 使用指数全球分布中的位置<sup>345</sup>。我们的图中只纳入样本中观测至少 200 的国家，因为随机样本中对低使用国家的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。*
+<em>Figure 3.1：<b>全球 Claude.ai 工作用途占比。
+</b> 对给定国家，被归类为工作（相对于个人或课程作业）的对话占比。不同层级反映一国在第一章所定义 Anthropic AI 使用指数全球分布中的位置<sup>345</sup>。我们的图中只纳入样本中观测至少 200 的国家，因为随机样本中对低使用国家的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。</em>
 
 使用情形差异与一国人均收入相关，而人均收入又与人均 AI 采纳相关。我们观察到，Claude 的工作用途与个人用途在较高收入国家更常见，课程作业用途在较低收入国家更常见（见图 3.2）。有趣的是，这些发现与[微软近期的研究](http://microsoft.com/en-us/research/wp-content/uploads/2025/12/New-Future-Of-Work-Report-2025.pdf)趋同：用于学业的 AI 使用与较低人均收入相关，而用于休闲的 AI 使用与较高人均收入相关。
 
-![**人均收入预测各国如何使用 Claude。 ** 每幅图展示某一特定使用情形（工作、课程作业或个人）在 Claude.ai 对话中的占比，与人均 GDP 对数的双变量关系。标签为 ISO-3166-1 国家代码。我们的图中只纳入样本中观测至少 200 的国家，因为随机样本中对低使用国家的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。](../../media/a1fae3168dff.svg)
+![人均收入预测各国如何使用 Claude。  每幅图展示某一特定使用情形（工作、课程作业或个人）在 Claude.ai 对话中的占比，与人均 GDP 对数的双变量关系。标签为 ISO-3166-1 国家代码。我们的图中只纳入样本中观测至少 200 的国家，因为随机样本中对低使用国家的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。](../../media/a1fae3168dff.svg)
 
-*Figure 3.2：**人均收入预测各国如何使用 Claude。
-** 每幅图展示某一特定使用情形（工作、课程作业或个人）在 Claude.ai 对话中的占比，与人均 GDP 对数的双变量关系。标签为 ISO-3166-1 国家代码。我们的图中只纳入样本中观测至少 200 的国家，因为随机样本中对低使用国家的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。*
+<em>Figure 3.2：<b>人均收入预测各国如何使用 Claude。
+</b> 每幅图展示某一特定使用情形（工作、课程作业或个人）在 Claude.ai 对话中的占比，与人均 GDP 对数的双变量关系。标签为 ISO-3166-1 国家代码。我们的图中只纳入样本中观测至少 200 的国家，因为随机样本中对低使用国家的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。</em>
 
 多种因素可能导致这些模式：
 
@@ -330,15 +330,15 @@ Ultimately, the strongest validation will come from the primitives’ ability to
 
 本期报告引入的经济原语，使我们能分析可能驱动采纳差异的一些因素。在分析 Anthropic AI 使用指数（AUI）与核心经济原语及 GDP 的关系时，我们看到某些模式在国家与美国州两个层面都成立。例如，我们复现了上一期报告的发现：GDP 与 AUI 强相关（见图 3.3 与 3.4）。在国家层面，人均 GDP 每增长 1%，人均 Claude 使用量相应增长 0.7%。人类教育（理解对话中人类所写提示需要多少年教育）在国家与美国州层面都与 Anthropic AI 使用指数显著正相关。
 
-![**国家层面 Anthropic AI 使用指数与五项核心经济原语及人均 GDP 的关系。 ** 每幅图展示 Anthropic AI 使用指数的自然对数与一项核心经济原语及人均 GDP 对数的双变量关系。标签为 ISO-3166-1 国家代码。我们的图中只纳入样本中观测至少 200 的国家，因为随机样本中对低使用国家的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。人类无 AI 耗时、人类教育、AI 自主性、工作用例与任务成功的详细定义见第二章。](../../media/00b884f38467.svg)
+![国家层面 Anthropic AI 使用指数与五项核心经济原语及人均 GDP 的关系。  每幅图展示 Anthropic AI 使用指数的自然对数与一项核心经济原语及人均 GDP 对数的双变量关系。标签为 ISO-3166-1 国家代码。我们的图中只纳入样本中观测至少 200 的国家，因为随机样本中对低使用国家的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。人类无 AI 耗时、人类教育、AI 自主性、工作用例与任务成功的详细定义见第二章。](../../media/00b884f38467.svg)
 
-*Figure 3.3：**国家层面 Anthropic AI 使用指数与五项核心经济原语及人均 GDP 的关系。
-** 每幅图展示 Anthropic AI 使用指数的自然对数与一项核心经济原语及人均 GDP 对数的双变量关系。标签为 ISO-3166-1 国家代码。我们的图中只纳入样本中观测至少 200 的国家，因为随机样本中对低使用国家的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。人类无 AI 耗时、人类教育、AI 自主性、工作用例与任务成功的详细定义见第二章。*
+<em>Figure 3.3：<b>国家层面 Anthropic AI 使用指数与五项核心经济原语及人均 GDP 的关系。
+</b> 每幅图展示 Anthropic AI 使用指数的自然对数与一项核心经济原语及人均 GDP 对数的双变量关系。标签为 ISO-3166-1 国家代码。我们的图中只纳入样本中观测至少 200 的国家，因为随机样本中对低使用国家的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。人类无 AI 耗时、人类教育、AI 自主性、工作用例与任务成功的详细定义见第二章。</em>
 
-![**美国州层面 Anthropic AI 使用指数与五项核心经济原语及人均 GDP 的关系。 ** 每幅图展示 Anthropic AI 使用指数的自然对数与一项核心经济原语及人均 GDP 对数的双变量关系。标签为 ISO-3166-2 地区代码<sup>6</sup>。我们的图中只纳入样本中观测至少 100 的州，因为随机样本中对低使用州的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。人类无 AI 耗时、人类教育、AI 自主性、工作用例与任务成功的详细定义见第二章。](../../media/b5940b754baf.svg)
+![美国州层面 Anthropic AI 使用指数与五项核心经济原语及人均 GDP 的关系。  每幅图展示 Anthropic AI 使用指数的自然对数与一项核心经济原语及人均 GDP 对数的双变量关系。标签为 ISO-3166-2 地区代码6。我们的图中只纳入样本中观测至少 100 的州，因为随机样本中对低使用州的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。人类无 AI 耗时、人类教育、AI 自主性、工作用例与任务成功的详细定义见第二章。](../../media/b5940b754baf.svg)
 
-*Figure 3.4：**美国州层面 Anthropic AI 使用指数与五项核心经济原语及人均 GDP 的关系。
-** 每幅图展示 Anthropic AI 使用指数的自然对数与一项核心经济原语及人均 GDP 对数的双变量关系。标签为 ISO-3166-2 地区代码<sup>6</sup>。我们的图中只纳入样本中观测至少 100 的州，因为随机样本中对低使用州的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。人类无 AI 耗时、人类教育、AI 自主性、工作用例与任务成功的详细定义见第二章。*
+<em>Figure 3.4：<b>美国州层面 Anthropic AI 使用指数与五项核心经济原语及人均 GDP 的关系。
+</b> 每幅图展示 Anthropic AI 使用指数的自然对数与一项核心经济原语及人均 GDP 对数的双变量关系。标签为 ISO-3166-2 地区代码<sup>6</sup>。我们的图中只纳入样本中观测至少 100 的州，因为随机样本中对低使用州的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。人类无 AI 耗时、人类教育、AI 自主性、工作用例与任务成功的详细定义见第二章。</em>
 
 不过，AUI 与原语的关系在国家与美国州层面往往不同。例如国家层面，AUI 与人类无 AI 完成任务的时间、与赋予 AI 的决策自主性负相关。在美国州层面，这些关系不显著——可能也因为美国州的样本量较小。此外，我们看到 AUI 与美国州（而非国家层面）Claude.ai 工作用途正相关。
 
@@ -348,14 +348,14 @@ Ultimately, the strongest validation will come from the primitives’ ability to
 
 经济与制度情境——如教育水平在一地内部的差异——与 AI 的使用方式相关。有趣的是，我们观察到任务成功在国家层面与人类教育负相关，但在美国州层面正相关。不过当控制其他原语时，州层面的正相关变得不显著（见图 3.5）。这意味着一个观察层面（国家）的关系模式与另一层面（美国州）的关系模式相矛盾。跨国来看，受教育人群可能尝试更困难的任务，因此成功率更低。在同质情境内，教育可能不会提升任务成功。
 
-![**任务成功与人类教育的关系。 ** 左图展示任务成功与理解对话中人类提示所需教育年限之间的双变量相关。右图展示偏回归，其中我们额外控制人均 GDP、AI 自主性、自动化占比、工作与课程作业用例占比、无 AI 人类耗时、有 AI 人类耗时、多任务处理与人类能力（这些变量的详细定义见第二章）。标签为 ISO-3166-1 国家代码与 ISO-3166-2 地区代码。我们的图中只纳入样本中观测至少 200 的国家和至少 100 的州，因为随机样本中对低使用州的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。](../../media/335e90623750.svg)
+![任务成功与人类教育的关系。  左图展示任务成功与理解对话中人类提示所需教育年限之间的双变量相关。右图展示偏回归，其中我们额外控制人均 GDP、AI 自主性、自动化占比、工作与课程作业用例占比、无 AI 人类耗时、有 AI 人类耗时、多任务处理与人类能力（这些变量的详细定义见第二章）。标签为 ISO-3166-1 国家代码与 ISO-3166-2 地区代码。我们的图中只纳入样本中观测至少 200 的国家和至少 100 的州，因为随机样本中对低使用州的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。](../../media/335e90623750.svg)
 
-*Figure 3.5：**任务成功与人类教育的关系。
-** 左图展示任务成功与理解对话中人类提示所需教育年限之间的双变量相关。右图展示偏回归，其中我们额外控制人均 GDP、AI 自主性、自动化占比、工作与课程作业用例占比、无 AI 人类耗时、有 AI 人类耗时、多任务处理与人类能力（这些变量的详细定义见第二章）。标签为 ISO-3166-1 国家代码与 ISO-3166-2 地区代码。我们的图中只纳入样本中观测至少 200 的国家和至少 100 的州，因为随机样本中对低使用州的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。*
+<em>Figure 3.5：<b>任务成功与人类教育的关系。
+</b> 左图展示任务成功与理解对话中人类提示所需教育年限之间的双变量相关。右图展示偏回归，其中我们额外控制人均 GDP、AI 自主性、自动化占比、工作与课程作业用例占比、无 AI 人类耗时、有 AI 人类耗时、多任务处理与人类能力（这些变量的详细定义见第二章）。标签为 ISO-3166-1 国家代码与 ISO-3166-2 地区代码。我们的图中只纳入样本中观测至少 200 的国家和至少 100 的州，因为随机样本中对低使用州的度量存在不确定性。底层数据包括 Claude.ai 免费版、专业版与 Max 版的使用。</em>
 
 ### 人类如何提示，Claude 就如何回应
 
-我们发现人类教育与 AI 教育之间存在很高的相关，即理解人类提示或 AI 回应所需的教育年限（国家：*r* = 0.925，*p* &lt; 0.001，*N* = 117；美国州：*r* = 0.928，*p* &lt; 0.001，*N* = 50）。这凸显了技能的重要性，说明人类如何提示 AI 决定了它能多有效。这也凸显了模型设计与训练的重要性。虽然 Claude 有能力以高度复杂的方式回应，但它往往只在用户输入复杂提示时才这样做。
+我们发现人类教育与 AI 教育之间存在很高的相关，即理解人类提示或 AI 回应所需的教育年限（国家：<i>r</i> = 0.925，<i>p</i> &lt; 0.001，<i>N</i> = 117；美国州：<i>r</i> = 0.928，<i>p</i> &lt; 0.001，<i>N</i> = 50）。这凸显了技能的重要性，说明人类如何提示 AI 决定了它能多有效。这也凸显了模型设计与训练的重要性。虽然 Claude 有能力以高度复杂的方式回应，但它往往只在用户输入复杂提示时才这样做。
 
 模型的训练、微调与指令方式影响它们如何回应用户。例如，一个 AI 模型可能有系统提示，指示它始终使用初中生能理解的简单语言，而另一个 AI 模型可能只用需要博士教育才能理解的复杂语言回应。对 Claude，我们观察到一种更动态的模式：用户如何提示 Claude 与 Claude 如何回应相关。
 
@@ -373,17 +373,17 @@ Ultimately, the strongest validation will come from the primitives’ ability to
 
 通过衡量与 Claude 对话的特征，我们发现与人力资本等更广泛经济因素的重要关系。这些关系可能有助于预测劳动力市场结果，并为向需要不同技能组合的 AI 赋能经济平稳过渡提供参考。
 
-*<sup>1</sup> 出于隐私原因，我们的自动分析系统会过滤掉任何对话少于 15 次且独立用户账户少于 5 个的单元格——例如国家，以及（国家、任务）交叉项。对自下而上的需求簇，我们有更高的隐私过滤门槛：至少 500 次对话与 250 个独立账户。*
+<em><sup>1</sup> 出于隐私原因，我们的自动分析系统会过滤掉任何对话少于 15 次且独立用户账户少于 5 个的单元格——例如国家，以及（国家、任务）交叉项。对自下而上的需求簇，我们有更高的隐私过滤门槛：至少 500 次对话与 250 个独立账户。</em>
 
-*<sup>2</sup> Data in this section covers 1 million Claude.ai Free, Pro and Max conversations from November 13 to 20, 2025, randomly sampled from all conversations in that period. We then excluded content that was flagged as potential trust and safety violations. The unit of observation is a conversation with Claude on Claude.ai, not a user, so it is possible that multiple conversations from the same user are included, though our [past work](https://doi.org/10.48550/arXiv.2412.13678) suggests that sampling conversations at random versus stratified by user does not yield substantively different results. Aggregate geographic statistics at the country and US state level were assessed and tabulated from the IP address of each conversation. For geolocation, we use ISO-3166 codes since our provider for IP geolocation uses this standard. International locations use ISO-3166-1 country codes, US state level data use ISO-3166-2 region codes, which include all 50 US states and Washington DC. We exclude conversations originating from VPN, anycast, or hosting services, as determined by our IP geolocation provider.*
+<em><sup>2</sup> Data in this section covers 1 million Claude.ai Free, Pro and Max conversations from November 13 to 20, 2025, randomly sampled from all conversations in that period. We then excluded content that was flagged as potential trust and safety violations. The unit of observation is a conversation with Claude on Claude.ai, not a user, so it is possible that multiple conversations from the same user are included, though our [past work](https://doi.org/10.48550/arXiv.2412.13678) suggests that sampling conversations at random versus stratified by user does not yield substantively different results. Aggregate geographic statistics at the country and US state level were assessed and tabulated from the IP address of each conversation. For geolocation, we use ISO-3166 codes since our provider for IP geolocation uses this standard. International locations use ISO-3166-1 country codes, US state level data use ISO-3166-2 region codes, which include all 50 US states and Washington DC. We exclude conversations originating from VPN, anycast, or hosting services, as determined by our IP geolocation provider.</em>
 
-*<sup>3</sup> 世界地图基于 Natural Earth 的世界地图，对争议领土采用 ISO 标准视角，这意味着地图可能不含某些争议领土。我们注意到，除显示为灰色的国家（「Claude 不可用」）外，我们不在乌克兰的克里米亚、顿涅茨克、赫尔松、卢甘斯克与扎波罗热地区运营。根据国际制裁及我们支持乌克兰领土完整的承诺，我们的服务不在俄罗斯占领区提供。*
+<em><sup>3</sup> 世界地图基于 Natural Earth 的世界地图，对争议领土采用 ISO 标准视角，这意味着地图可能不含某些争议领土。我们注意到，除显示为灰色的国家（「Claude 不可用」）外，我们不在乌克兰的克里米亚、顿涅茨克、赫尔松、卢甘斯克与扎波罗热地区运营。根据国际制裁及我们支持乌克兰领土完整的承诺，我们的服务不在俄罗斯占领区提供。</em>
 
-*<sup>4</sup> 「无数据」适用于部分数据缺失的国家。一些地区（如西撒哈拉、法属圭亚那）有自己的 ISO-3611 代码。其中一些有使用量，另一些没有。由于 Anthropic AI 使用指数是基于世界银行劳动年龄人口数据按劳动年龄人均计算的，而这些地区并非都有现成的人口数据，我们无法为这些地区计算 AUI。*
+<em><sup>4</sup> 「无数据」适用于部分数据缺失的国家。一些地区（如西撒哈拉、法属圭亚那）有自己的 ISO-3611 代码。其中一些有使用量，另一些没有。由于 Anthropic AI 使用指数是基于世界银行劳动年龄人口数据按劳动年龄人均计算的，而这些地区并非都有现成的人口数据，我们无法为这些地区计算 AUI。</em>
 
-*<sup>5</sup> 我们在所有地域分析中排除塞舌尔，因为在抽样日期内我们看到其很大一部分使用是滥用流量。*
+<em><sup>5</sup> 我们在所有地域分析中排除塞舌尔，因为在抽样日期内我们看到其很大一部分使用是滥用流量。</em>
 
-*<sup>6</sup> 我们在所有美国州分析中排除怀俄明州，因为在抽样日期内我们看到其很大一部分使用是滥用流量。*
+<em><sup>6</sup> 我们在所有美国州分析中排除怀俄明州，因为在抽样日期内我们看到其很大一部分使用是滥用流量。</em>
 
 ## 第四章：任务与生产力
 
@@ -401,10 +401,10 @@ Claude 的使用覆盖了在越来越多职业中相当比例的任务。我们�
 
 在整个任务复杂度范围内，API 用户的加速比都更高。这可能反映 API 数据的性质：它限于单轮互动，且 API 任务是专门为自动化挑选的。
 
-![**加速比（a 面板）与成功率（b 面板）对人类受教育年限。 ** 左面板展示加速比与人类受教育年限之间双变量关系的分箱散点图，均在 O*NET 任务层面度量并按平台划分。虚线显示线性回归的拟合。右面板展示同样的关系，只是纵轴换成成功率。](../../media/01cbb2002cc8.svg)
+![加速比（a 面板）与成功率（b 面板）对人类受教育年限。  左面板展示加速比与人类受教育年限之间双变量关系的分箱散点图，均在 O*NET 任务层面度量并按平台划分。虚线显示线性回归的拟合。右面板展示同样的关系，只是纵轴换成成功率。](../../media/01cbb2002cc8.svg)
 
-*Figure 4.1：**加速比（a 面板）与成功率（b 面板）对人类受教育年限。
-** 左面板展示加速比与人类受教育年限之间双变量关系的分箱散点图，均在 O*NET 任务层面度量并按平台划分。虚线显示线性回归的拟合。右面板展示同样的关系，只是纵轴换成成功率。*
+<em>Figure 4.1：<b>加速比（a 面板）与成功率（b 面板）对人类受教育年限。
+</b> 左面板展示加速比与人类受教育年限之间双变量关系的分箱散点图，均在 O*NET 任务层面度量并按平台划分。虚线显示线性回归的拟合。右面板展示同样的关系，只是纵轴换成成功率。</em>
 
 不过结果也揭示了一种权衡。如右面板所示，更复杂的任务成功率更低。例如在 Claude.ai 上，教育要求低于高中（如回答关于产品的基本问题）的任务达到 70% 成功率，但像制定分析计划这样的大学水平对话则降至 66%。尽管如此，考虑成功率差异——无论是排除低成功任务，还是按成功概率对加速比打折——都不会消除教育梯度：复杂任务仍显示出更大的净生产力收益。
 
@@ -412,18 +412,18 @@ Claude 的使用覆盖了在越来越多职业中相当比例的任务。我们�
 
 在什么情境下用户更多地把决策让给 Claude？Claude.ai 用户在处理更复杂任务时给 AI 略多自主权。相比之下，API 使用在所有复杂度层级上自主性都统一较低。
 
-![**AI 自主性对人类教育。 ** 该图展示 AI 自主性与所需人类教育之间双变量关系的分箱散点图，均在 O*NET 任务层面度量。虚线显示线性回归的拟合。](../../media/eec4016bf83d.svg)
+![AI 自主性对人类教育。  该图展示 AI 自主性与所需人类教育之间双变量关系的分箱散点图，均在 O*NET 任务层面度量。虚线显示线性回归的拟合。](../../media/eec4016bf83d.svg)
 
-*Figure 4.2：**AI 自主性对人类教育。
-** 该图展示 AI 自主性与所需人类教育之间双变量关系的分箱散点图，均在 O*NET 任务层面度量。虚线显示线性回归的拟合。*
+<em>Figure 4.2：<b>AI 自主性对人类教育。
+</b> 该图展示 AI 自主性与所需人类教育之间双变量关系的分箱散点图，均在 O*NET 任务层面度量。虚线显示线性回归的拟合。</em>
 
 但要注意，这些分布并不覆盖同一组任务。API 使用覆盖经济中较窄的一系列任务，如第一章集中度图所示。API 数据中大量使用的高教育任务包括安全分析、测试与质量保证、代码审查，而 Claude.ai 用户更可能有迭代式、指导式的会话。
 
 ### 真实使用中的任务时限
 
-![**任务成功对无 AI 人类耗时。** 该图展示任务成功率（%）与人类独自完成任务所需时间之间双变量关系的分箱散点图，均在 O*NET 任务层面度量并按平台划分。虚线显示线性回归的拟合。](../../media/c08a948c53cb.svg)
+![任务成功对无 AI 人类耗时。 该图展示任务成功率（%）与人类独自完成任务所需时间之间双变量关系的分箱散点图，均在 O*NET 任务层面度量并按平台划分。虚线显示线性回归的拟合。](../../media/c08a948c53cb.svg)
 
-*Figure 4.3：**任务成功对无 AI 人类耗时。** 该图展示任务成功率（%）与人类独自完成任务所需时间之间双变量关系的分箱散点图，均在 O*NET 任务层面度量并按平台划分。虚线显示线性回归的拟合。*
+<em>Figure 4.3：<b>任务成功对无 AI 人类耗时。</b> 该图展示任务成功率（%）与人类独自完成任务所需时间之间双变量关系的分箱散点图，均在 O*NET 任务层面度量并按平台划分。虚线显示线性回归的拟合。</em>
 
 Recent work on AI “task horizons” ([Kwa et al., 2025](https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/)) finds that AI success rates decline with task duration: longer tasks are harder for models to complete. With each successive model generation, however, this decline has become shallower as models succeed on increasingly long tasks. METR operationalizes task horizon primarily as the maximum duration at which a model achieves at least 50% success, and growth in this metric has become a key indicator of AI progress.
 
@@ -435,7 +435,7 @@ Claude.ai 数据讲述的是另一个故事。成功率随任务长度下降得�
 
 例如，如果用户避开预期会失败的任务，观察到的成功率就会高估在全部潜在任务分布上的真实能力。这种选择可能在两个平台上都存在，但方式不同：API 客户挑选适合自动化的任务，而 Claude.ai 用户挑选能从迭代中受益的任务。同样由于这种选择效应，无法保证更强的模型会在这张图上显示改善，因为用户面对新模型时，可能会给出对原本类似的 O*NET 任务更具挑战性的表述。
 
-像 METR 这样的受控基准衡量自主能力的前沿。我们的真实世界数据可以衡量*有效*任务时限，它反映模型能力与用户行为的混合，并扩展到编程任务之外。两种方法都发现，AI 对需要数小时人类工作的任务可能是有效的。
+像 METR 这样的受控基准衡量自主能力的前沿。我们的真实世界数据可以衡量<i>有效</i>任务时限，它反映模型能力与用户行为的混合，并扩展到编程任务之外。两种方法都发现，AI 对需要数小时人类工作的任务可能是有效的。
 
 ### 用有效 AI 覆盖度重新审视职业渗透
 
@@ -447,10 +447,10 @@ Claude.ai 数据讲述的是另一个故事。成功率随任务长度下降得�
 
 下图展示有效 AI 覆盖度（纵轴）与单纯任务覆盖度（横轴）有何不同。两者高度相关，但有关键差异。在图右侧，覆盖度高的职业——几乎全部任务都在 Claude 数据中有一定频率出现——通常落在 45 度线以下。这表明即使 90% 的任务覆盖，也未必意味着岗位受到很大影响，因为 Claude 可能在关键覆盖任务上失败，或遗漏最耗时的任务。
 
-![**有效 AI 覆盖度对任务覆盖度 ** 该图展示有效 AI 覆盖度（%）与任务覆盖度之间双变量关系的散点，在职业层面度量。有效 AI 覆盖度反映基于 Claude.ai 数据，AI 能成功完成的劳动者时间加权职责份额。任务覆盖度是 Claude.ai 使用中出现的任务占比。虚线表示有效 AI 覆盖度等于任务覆盖度的位置。](../../media/59fd361df185.svg)
+![有效 AI 覆盖度对任务覆盖度  该图展示有效 AI 覆盖度（%）与任务覆盖度之间双变量关系的散点，在职业层面度量。有效 AI 覆盖度反映基于 Claude.ai 数据，AI 能成功完成的劳动者时间加权职责份额。任务覆盖度是 Claude.ai 使用中出现的任务占比。虚线表示有效 AI 覆盖度等于任务覆盖度的位置。](../../media/59fd361df185.svg)
 
-*Figure 4.4：**有效 AI 覆盖度对任务覆盖度
-** 该图展示有效 AI 覆盖度（%）与任务覆盖度之间双变量关系的散点，在职业层面度量。有效 AI 覆盖度反映基于 Claude.ai 数据，AI 能成功完成的劳动者时间加权职责份额。任务覆盖度是 Claude.ai 使用中出现的任务占比。虚线表示有效 AI 覆盖度等于任务覆盖度的位置。*
+<em>Figure 4.4：<b>有效 AI 覆盖度对任务覆盖度
+</b> 该图展示有效 AI 覆盖度（%）与任务覆盖度之间双变量关系的散点，在职业层面度量。有效 AI 覆盖度反映基于 Claude.ai 数据，AI 能成功完成的劳动者时间加权职责份额。任务覆盖度是 Claude.ai 使用中出现的任务占比。虚线表示有效 AI 覆盖度等于任务覆盖度的位置。</em>
 
 放大来看，若干职业的有效 AI 覆盖度与任务覆盖度相比差异很大。例如数据录入员的有效 AI 覆盖度最高之一。这是因为虽然他们 9 项任务中只有 2 项被覆盖，但其最大的任务——从源文档读取并录入数据——在 Claude 上成功率很高。AI 擅长他们花最多时间做的事。
 
@@ -468,10 +468,10 @@ Claude.ai 数据讲述的是另一个故事。成功率随任务长度下降得�
 
 数据显示 Claude 倾向于覆盖需要更高教育水平的任务。经济中所有任务的平均预测教育为 13.2 年。对我们数据中观察到的任务，平均预测约高一年，为 14.4 年（相当于副学士学位）。这与早期报告的职业级结果一致，显示白领职业中 Claude 使用更多。
 
-![**所有任务对 Claude 覆盖任务的教育水平 ** 这显示两幅直方图。蓝色柱给出 O*NET 数据库中所有任务的预测任务级所需教育的分布，按就业加权。橙色柱显示同样的分布，但限于出现在 Claude.ai 数据中的任务。](../../media/c1336bec5e9e.svg)
+![所有任务对 Claude 覆盖任务的教育水平  这显示两幅直方图。蓝色柱给出 O*NET 数据库中所有任务的预测任务级所需教育的分布，按就业加权。橙色柱显示同样的分布，但限于出现在 Claude.ai 数据中的任务。](../../media/c1336bec5e9e.svg)
 
-*Figure 4.5：**所有任务对 Claude 覆盖任务的教育水平
-** 这显示两幅直方图。蓝色柱给出 O*NET 数据库中所有任务的预测任务级所需教育的分布，按就业加权。橙色柱显示同样的分布，但限于出现在 Claude.ai 数据中的任务。*
+<em>Figure 4.5：<b>所有任务对 Claude 覆盖任务的教育水平
+</b> 这显示两幅直方图。蓝色柱给出 O*NET 数据库中所有任务的预测任务级所需教育的分布，按就业加权。橙色柱显示同样的分布，但限于出现在 Claude.ai 数据中的任务。</em>
 
 $69
 
@@ -499,10 +499,10 @@ $69
 
 图 4.6 报告了这一练习在不同任务可替代性取值下的结果。如预期，当替代弹性等于 1 时，隐含生产力效应与我们的基准分析相同：Claude.ai 与 API 样本都意味着未来十年每年劳动生产率增长约 1.8 个百分点。
 
-![**作为职业内任务可替代性函数的 AI 隐含劳动生产率效应 **该图展示基于在我们 100 万次 Claude.ai 对话样本与 100 万条 1P API 流量记录样本中、观测至少 200 的任务所估计的效率收益，得出的未来十年隐含总体劳动生产率增长。替代弹性决定了在职业产出是任务 CES 指数的模型下，未被 AI 增强的任务在多大程度上制约 Claude 使用所隐含的职业生产力收益。弹性 =1 复现了我们未经调整的基准结果，即未来十年劳动生产率增长 1.8 个百分点。经成功率调整的曲线按任务可靠性对任务级加速打折。详见正文。](../../media/35685b55cc7f.svg)
+![作为职业内任务可替代性函数的 AI 隐含劳动生产率效应 该图展示基于在我们 100 万次 Claude.ai 对话样本与 100 万条 1P API 流量记录样本中、观测至少 200 的任务所估计的效率收益，得出的未来十年隐含总体劳动生产率增长。替代弹性决定了在职业产出是任务 CES 指数的模型下，未被 AI 增强的任务在多大程度上制约 Claude 使用所隐含的职业生产力收益。弹性 =1 复现了我们未经调整的基准结果，即未来十年劳动生产率增长 1.8 个百分点。经成功率调整的曲线按任务可靠性对任务级加速打折。详见正文。](../../media/35685b55cc7f.svg)
 
-*Figure 4.6：**作为职业内任务可替代性函数的 AI 隐含劳动生产率效应
-**该图展示基于在我们 100 万次 Claude.ai 对话样本与 100 万条 1P API 流量记录样本中、观测至少 200 的任务所估计的效率收益，得出的未来十年隐含总体劳动生产率增长。替代弹性决定了在职业产出是任务 CES 指数的模型下，未被 AI 增强的任务在多大程度上制约 Claude 使用所隐含的职业生产力收益。弹性 =1 复现了我们未经调整的基准结果，即未来十年劳动生产率增长 1.8 个百分点。经成功率调整的曲线按任务可靠性对任务级加速打折。详见正文。*
+<em>Figure 4.6：<b>作为职业内任务可替代性函数的 AI 隐含劳动生产率效应
+</b>该图展示基于在我们 100 万次 Claude.ai 对话样本与 100 万条 1P API 流量记录样本中、观测至少 200 的任务所估计的效率收益，得出的未来十年隐含总体劳动生产率增长。替代弹性决定了在职业产出是任务 CES 指数的模型下，未被 AI 增强的任务在多大程度上制约 Claude 使用所隐含的职业生产力收益。弹性 =1 复现了我们未经调整的基准结果，即未来十年劳动生产率增长 1.8 个百分点。经成功率调整的曲线按任务可靠性对任务级加速打折。详见正文。</em>
 
 然而，当任务是互补品时，隐含的总体劳动生产率影响会急剧下降，因为经济效应被 AI 加速最少的任务所制约。例如在 =0.5 时，隐含的总体劳动生产率效应为每年 0.7-0.9 个百分点——约为我们基准估计的一半。再对任务成功加以调整，会把隐含生产力效应进一步降至 [Claude.ai](http://claude.ai) 的 0.8 个百分点与 API 的 0.6 个百分点。
 
@@ -510,7 +510,7 @@ $69
 
 两种情况下，基于 API 流量的隐含生产力影响对任务可替代程度都更敏感。这与如下事实一致：相比 [Claude.ai](http://claude.ai)，API 流量中有更大份额集中在更少任务及相关职业上：当任务是互补品时，这种集中放大了瓶颈问题；当它们是替代品时，则放大了任务专业化带来的生产力收益。
 
-这一分析表明，自动化的生产力效应最终可能受制于那些暂时躲过 AI 自动化的瓶颈任务。能力日强的 AI 的劳动力市场影响，可能同样受这类力量影响。例如，[Gans 与 Goldfarb（2026）](https://www.nber.org/papers/w34639)认为，岗位内瓶颈任务的存在意味着部分 AI 自动化可能导致劳动收入增加，因为这些任务的经济价值上升了（至少直到某项工作被*完全*自动化为止）。
+这一分析表明，自动化的生产力效应最终可能受制于那些暂时躲过 AI 自动化的瓶颈任务。能力日强的 AI 的劳动力市场影响，可能同样受这类力量影响。例如，[Gans 与 Goldfarb（2026）](https://www.nber.org/papers/w34639)认为，岗位内瓶颈任务的存在意味着部分 AI 自动化可能导致劳动收入增加，因为这些任务的经济价值上升了（至少直到某项工作被<i>完全</i>自动化为止）。
 
 ### 结论
 
@@ -522,22 +522,22 @@ $69
 
 这些变革性劳动力市场效应的另一面，是对增长与生产力的更广泛影响。一方面，把任务可靠性纳入我们的分析，会削弱由当前 Claude 使用模式所暗示的对劳动生产率增长的影响。若瓶颈任务形成约束，隐含影响会进一步减小。另一方面，模型能力的持续增长表明，任务覆盖度与任务成功率都可能提高，从而提升生产力影响。
 
-*<sup>1</sup> 当我们研究原语与 O*NET 的相关性时，我们限定于出现在至少 100 次对话中的任务，以减少测量误差。在覆盖度分析中，我们使用所有高于 15 这一隐私阈值的任务。*
+<em><sup>1</sup> 当我们研究原语与 O*NET 的相关性时，我们限定于出现在至少 100 次对话中的任务，以减少测量误差。在覆盖度分析中，我们使用所有高于 15 这一隐私阈值的任务。</em>
 
-*<sup>2</sup> 我们的在线附录见 [https://huggingface.co/datasets/Anthropic/EconomicIndex](https://huggingface.co/datasets/Anthropic/EconomicIndex)。*
+<em><sup>2</sup> 我们的在线附录见 [https://huggingface.co/datasets/Anthropic/EconomicIndex](https://huggingface.co/datasets/Anthropic/EconomicIndex)。</em>
 
-*<sup>3</sup> 关于相关的 AI 适用性评分，另见 [Tomlinson 等人（2025）](https://arxiv.org/pdf/2507.07935)。*
+<em><sup>3</sup> 关于相关的 AI 适用性评分，另见 [Tomlinson 等人（2025）](https://arxiv.org/pdf/2507.07935)。</em>
 
-*<sup>4</sup> 我们用预训练的句子转换器（all-mpnet-base-v2）为每条任务陈述生成嵌入，并用岭回归预测教育年限。*
+<em><sup>4</sup> 我们用预训练的句子转换器（all-mpnet-base-v2）为每条任务陈述生成嵌入，并用岭回归预测教育年限。</em>
 
-*<sup>5</sup> 另一方面，一些历史证据表明，当自动化岗位任务的技术出现在专利数据中时，相关职业的就业与工资随后下降（[Webb 2020](https://www.michaelwebb.co/webb_ai.pdf)）。*
+<em><sup>5</sup> 另一方面，一些历史证据表明，当自动化岗位任务的技术出现在专利数据中时，相关职业的就业与工资随后下降（[Webb 2020](https://www.michaelwebb.co/webb_ai.pdf)）。</em>
 
-*<sup>6</sup>  当我们最初评估 Claude 使用的总体生产力影响时，我们依赖 2025 年秋季 10 万次 Claude.ai 对话的样本。基于我们观察到加速的任务集合，我们估计未来十年劳动生产率每年可能提高 1.8 个百分点。把样本扩大到 100 万次观测，意味着我们必须对如何处理极低频任务表明立场——鉴于使用遵循幂律，这类任务非常常见，我们过去的报告已有记录。我们选择 0.02% 的阈值，因为它复现了我们此前对 [Claude.ai](http://claude.ai) 对话样本的结果。出于隐私保护，我们只分析至少 15 次观测的任务，对 10 万样本而言相当于 0.015% 的隐含阈值。因此我们的结果在各样本间内部一致。若我们对 100 万样本不设限制，并假设样本中任何任务的效率收益——即便在百万次中只有 15 次观测——那么未来十年隐含的总体劳动生产率增长约为每年 5 个百分点——这是基于纳入了庞大得多的任务集合的机械性增加。*
+<em><sup>6</sup>  当我们最初评估 Claude 使用的总体生产力影响时，我们依赖 2025 年秋季 10 万次 Claude.ai 对话的样本。基于我们观察到加速的任务集合，我们估计未来十年劳动生产率每年可能提高 1.8 个百分点。把样本扩大到 100 万次观测，意味着我们必须对如何处理极低频任务表明立场——鉴于使用遵循幂律，这类任务非常常见，我们过去的报告已有记录。我们选择 0.02% 的阈值，因为它复现了我们此前对 [Claude.ai](http://claude.ai) 对话样本的结果。出于隐私保护，我们只分析至少 15 次观测的任务，对 10 万样本而言相当于 0.015% 的隐含阈值。因此我们的结果在各样本间内部一致。若我们对 100 万样本不设限制，并假设样本中任何任务的效率收益——即便在百万次中只有 15 次观测——那么未来十年隐含的总体劳动生产率增长约为每年 5 个百分点——这是基于纳入了庞大得多的任务集合的机械性增加。</em>
 
-*<sup>7</sup> 与之前一样，这一结果基于把 [Hulten 定理](https://doi.org/10.3982/ECTA15202)应用于任务级生产力冲击，并假设相应的全要素生产率一次性提升在十年间伴随资本深化效应实现。
-<sup>8</sup> 提醒一下，为汇总到隐含劳动生产率，我们把任务级效率收益计算为无 AI 与有 AI 时人类时间的对数差。当然还有其他基于任务可靠性调整的方式。若我们样本中的任务由 AI 适用性各异的子任务构成，且劳动者最优地把 AI 只部署在其有效的子任务上，那么用成功率对效率收益缩放，就捕捉了任务内部 AI 采纳的广延边际。*
+<em><sup>7</sup> 与之前一样，这一结果基于把 [Hulten 定理](https://doi.org/10.3982/ECTA15202)应用于任务级生产力冲击，并假设相应的全要素生产率一次性提升在十年间伴随资本深化效应实现。
+<sup>8</sup> 提醒一下，为汇总到隐含劳动生产率，我们把任务级效率收益计算为无 AI 与有 AI 时人类时间的对数差。当然还有其他基于任务可靠性调整的方式。若我们样本中的任务由 AI 适用性各异的子任务构成，且劳动者最优地把 AI 只部署在其有效的子任务上，那么用成功率对效率收益缩放，就捕捉了任务内部 AI 采纳的广延边际。</em>
 
-*<sup>9</sup>  我们用 CES（固定替代弹性）生产函数把任务级时间节省汇总为全经济范围的生产力影响。弹性参数 σ 决定劳动者在任务间替代的难易程度。当 σ=1 时，我们直接应用 Hulten 定理：总体生产力收益等于各任务加速比对数按工资份额加权的和。当 σ≠1 时，我们用两层汇总：首先在每个职业内部，把任务加速按时间份额加权做 CES 汇总，得到职业级加速，其中 ρ=(σ-1)/σ。然后对这些职业级加速应用 Hulten 定理。当 σ&lt;1（互补品）时，生产力收益受加速最小的任务制约。当 σ&gt;1（替代品）时，劳动者可以专门从事 AI 提供最大加速的任务，放大总体收益。对没有观测到 AI 加速数据的任务，我们假设生产力无变化。我们感谢 Pascual Restrepo 建议这一练习。*
+<em><sup>9</sup>  我们用 CES（固定替代弹性）生产函数把任务级时间节省汇总为全经济范围的生产力影响。弹性参数 σ 决定劳动者在任务间替代的难易程度。当 σ=1 时，我们直接应用 Hulten 定理：总体生产力收益等于各任务加速比对数按工资份额加权的和。当 σ≠1 时，我们用两层汇总：首先在每个职业内部，把任务加速按时间份额加权做 CES 汇总，得到职业级加速，其中 ρ=(σ-1)/σ。然后对这些职业级加速应用 Hulten 定理。当 σ&lt;1（互补品）时，生产力收益受加速最小的任务制约。当 σ&gt;1（替代品）时，劳动者可以专门从事 AI 提供最大加速的任务，放大总体收益。对没有观测到 AI 加速数据的任务，我们假设生产力无变化。我们感谢 Pascual Restrepo 建议这一练习。</em>
 
 ## 结语
 

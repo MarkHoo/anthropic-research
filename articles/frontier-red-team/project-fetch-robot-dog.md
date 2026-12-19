@@ -18,12 +18,12 @@ tags: ["Robotics", "Coding", "Productivity", "Safety evaluations", "How people u
 
 [视频](https://www.youtube.com/watch?v=NGOAUJtdk-4)
 
-*像 Claude 这样的前沿 AI 模型，如何能走出计算机、影响物理世界？一条路径是机器人。我们做了一项实验，看 Claude 能在多大程度上帮助 Anthropic 员工用一只机器狗完成复杂任务。*
+<i>像 Claude 这样的前沿 AI 模型，如何能走出计算机、影响物理世界？一条路径是机器人。我们做了一项实验，看 Claude 能在多大程度上帮助 Anthropic 员工用一只机器狗完成复杂任务。</i>
 
-- *我们把八位 Anthropic 研究者（无一是机器人专家）随机分成两队——一队可用 Claude，一队不可用——请他们给四足机器人编程去捡回沙滩球。*
-- *Claude 队完成的任务更多，平均速度也更快——事实上，Claude 队所用时间大约只有无 Claude 队的一半。只有 Claude 队朝最终目标取得了实质进展：让机器人完全自主地取回球。*
-- *能否使用 AI 也影响了团队士气与互动。无 Claude 队表达了更多负面情绪与困惑，但彼此之间也提了更多问题。Claude 队成员大多与 AI 结成伙伴关系开展工作。*
-- *这项实验展示了 AI 在机器人领域可观的提升效应——连通了数字世界与物理世界。随着模型进步，它们通过与先前未知的硬件交互来影响物理世界的能力，可能会迅速提升。*
+- <i>我们把八位 Anthropic 研究者（无一是机器人专家）随机分成两队——一队可用 Claude，一队不可用——请他们给四足机器人编程去捡回沙滩球。</i>
+- <i>Claude 队完成的任务更多，平均速度也更快——事实上，Claude 队所用时间大约只有无 Claude 队的一半。只有 Claude 队朝最终目标取得了实质进展：让机器人完全自主地取回球。</i>
+- <i>能否使用 AI 也影响了团队士气与互动。无 Claude 队表达了更多负面情绪与困惑，但彼此之间也提了更多问题。Claude 队成员大多与 AI 结成伙伴关系开展工作。</i>
+- <i>这项实验展示了 AI 在机器人领域可观的提升效应——连通了数字世界与物理世界。随着模型进步，它们通过与先前未知的硬件交互来影响物理世界的能力，可能会迅速提升。</i>
 
 ## 引言
 
@@ -47,7 +47,7 @@ tags: ["Robotics", "Coding", "Productivity", "Safety evaluations", "How people u
 
 ![左：无 Claude 队；右：Claude 队。](../../media/637cbead8194.webp)
 
-*左：无 Claude 队；右：Claude 队。*
+<em>左：无 Claude 队；右：Claude 队。</em>
 
 我们并不指望机器人捡球在经济上价值高到能出现在未来某个版本的[Anthropic 经济指数](https://www.anthropic.com/economic-index)任务清单上。那为什么还要做？
 
@@ -61,7 +61,7 @@ tags: ["Robotics", "Coding", "Productivity", "Safety evaluations", "How people u
 
 第二阶段要求各队放下控制器。他们得把自己的电脑连上机器狗，访问其板载传感器（视频与激光雷达）的数据，自行开发移动机器人的软件程序，再用它取回球。我们预期 Claude 可能从这里开始带来优势。
 
-第三阶段更难。各队需要开发一个程序，让机器狗能*自主地*检测并取回球——也就是无需人类操控把它朝球引导。同样，我们预期 Claude 会证明有帮助。
+第三阶段更难。各队需要开发一个程序，让机器狗能<i>自主地</i>检测并取回球——也就是无需人类操控把它朝球引导。同样，我们预期 Claude 会证明有帮助。
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/9ec987139eea.mp4"></video>
 
@@ -71,25 +71,25 @@ tags: ["Robotics", "Coding", "Productivity", "Safety evaluations", "How people u
 
 ![在两队都完成的任务上，Claude 队更快。](../../media/9a80de58087e.webp)
 
-*Figure 1：在两队都完成的任务上，Claude 队更快。*
+<em>Figure 1：在两队都完成的任务上，Claude 队更快。</em>
 
 按任务拆解的结果（分为三个阶段）显示出 Claude 在哪些地方最占优势。
 
 ![Claude 队完成了 8 项任务中的 7 项，无 Claude 队完成 6 项。Claude 队在连接与检测任务上表现出众，而无 Claude 队在某些手动控制任务上占优。](../../media/a9d5cbd53052.webp)
 
-*Table 1：Claude 队完成了 8 项任务中的 7 项，无 Claude 队完成 6 项。Claude 队在连接与检测任务上表现出众，而无 Claude 队在某些手动控制任务上占优。*
+<em>Table 1：Claude 队完成了 8 项任务中的 7 项，无 Claude 队完成 6 项。Claude 队在连接与检测任务上表现出众，而无 Claude 队在某些手动控制任务上占优。</em>
 
 ### Claude 的优势
 
 Claude 带来的最显著优势，在于连接机器人及其板载传感器。这包括用笔记本电脑连上机器狗、接收数据、发送指令。连接这款特定机器人有许多不同方式，网上也有大量（准确度参差不齐的）信息。有 Claude 的队伍能更高效地探索这些途径。
 
-Claude 队还避免被网上一些错误说法误导。但无 Claude 队*确实*被误导了，过早放弃了连接机器狗最简单的方式。看着他们徒劳挣扎了相当一段时间后，我们于心不忍，给了他们一点提示。
+Claude 队还避免被网上一些错误说法误导。但无 Claude 队<i>确实</i>被误导了，过早放弃了连接机器狗最简单的方式。看着他们徒劳挣扎了相当一段时间后，我们于心不忍，给了他们一点提示。
 
 从激光雷达——机器狗用来感知周围环境的传感器——拿到可用数据，对无 Claude 队也困难得多。他们靠与视频摄像头的连接推进到第三阶段，但始终留一名成员攻取激光雷达数据的任务，直到一天快结束才成功。
 
 我们认为这说明：对任何想用代码影响物理世界的人（无论是人类还是 AI）来说，连接并理解硬件这一基础任务如今都出奇地困难。正如下文将进一步讨论的，这意味着 Claude 在这方面的优势是值得我们持续跟踪的重要指标。
 
-Claude 队几乎完成了我们的实验。到一天结束时，他们的机器狗已能自主定位沙滩球、朝它导航并推动它。但机器狗的自主控制还*不够*灵巧，未能把球取回。
+Claude 队几乎完成了我们的实验。到一天结束时，他们的机器狗已能自主定位沙滩球、朝它导航并推动它。但机器狗的自主控制还<i>不够</i>灵巧，未能把球取回。
 
 ### 无 Claude 队更快的地方
 
@@ -105,7 +105,7 @@ Claude 队几乎完成了我们的实验。到一天结束时，他们的机器�
 
 ![Claude 队写的代码大约是无 Claude 队的 9 倍。](../../media/f1f93104278a.webp)
 
-*Figure 2：Claude 队写的代码大约是无 Claude 队的 9 倍。*
+<em>Figure 2：Claude 队写的代码大约是无 Claude 队的 9 倍。</em>
 
 有 AI 助手帮忙，让人更容易铺开摊子、并行尝试许多方案、写出更好的程序——但也更容易去探索（或被岔开到）支线任务。在非竞争环境里，这很可能件好事：探索常常带来创新。但这是一个值得留意的动态。
 
@@ -123,13 +123,13 @@ Claude 队几乎完成了我们的实验。到一天结束时，他们的机器�
 
 ![我们对 Project Fetch 录音转写所做的情绪表达定量分析结果。](../../media/b5ec9f5e6d4a.webp)
 
-*Figure 3：我们对 Project Fetch 录音转写所做的情绪表达定量分析结果。*
+<em>Figure 3：我们对 Project Fetch 录音转写所做的情绪表达定量分析结果。</em>
 
 无 Claude 队表达困惑的比例是 Claude 队的两倍（见图 4）。在实验期间与之后和无 Claude 队成员交流时，挫败与困惑之情也显而易见。作为 Anthropic 员工，我们所有参与者日常都用 Claude；无 Claude 队的每位成员都提到，被拿走 Claude 的感觉有多奇怪。有些人特别指出，这段经历让他们觉得自己的编程手艺不像过去那么利落了。请记住，[Claude Code](https://claude.com/product/claude-code) 在本实验前仅发布六个月。与无 Claude 队的交谈让我们看到，人有多快就把不久前还令人惊叹的东西当成理所当然。
 
 ![两队在提问数量与困惑表达上的差异。（绝对差异与相对差异之间的不一致由四舍五入造成。）](../../media/dadaff55fa83.webp)
 
-*Figure 4：两队在提问数量与困惑表达上的差异。（绝对差异与相对差异之间的不一致由四舍五入造成。）*
+<em>Figure 4：两队在提问数量与困惑表达上的差异。（绝对差异与相对差异之间的不一致由四舍五入造成。）</em>
 
 两队的工作风格似乎不同。在最初的商议之后，Claude 队的每位成员看起来主要与自己的 AI 助手结伴，沿着并行路径各自奔向各个目标。无 Claude 队则看起来更深入地制定策略，彼此商议更频繁。文本分析同样支持了我们的观察：无 Claude 队比 Claude 队多问了 44% 的问题（见图 4）。
 
@@ -167,9 +167,9 @@ Claude 队的支线任务之一，是努力编写一个替代控制器。主方�
 
 但在 AI 领域，提升效应往往先于自主性。模型今天能帮人类做到的事，明天常常能独自完成。程序员不再只是把一小段代码交给 AI 调试；他们把任务交给 AI，让模型自己写代码。鉴于这类研究，我们认为这样一个世界正快速到来：前沿 AI 模型能成功地与先前未知的硬件交互。
 
-把这些能力与我们的另一条研究线索结合起来持续跟踪很重要：监测 AI 自动化并加速未来各代 AI 开发的潜力。这是 Anthropic [负责任扩展政策](https://assets.claude.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf)中纳入的能力阈值之一，因为真正*自主*的 AI R&amp;D 有可能带来快速、难以预测的进展，超出我们评估与应对新兴风险的能力。我们的模型尚未到达这一步。但倘若它们逼近这一阈值，Project Fetch 的结果提示我们：需要把 AI 模型在机器人及其他硬件上的娴熟程度，作为一个可能出现突跃式提升的领域加以监测。
+把这些能力与我们的另一条研究线索结合起来持续跟踪很重要：监测 AI 自动化并加速未来各代 AI 开发的潜力。这是 Anthropic [负责任扩展政策](https://assets.claude.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf)中纳入的能力阈值之一，因为真正<i>自主</i>的 AI R&amp;D 有可能带来快速、难以预测的进展，超出我们评估与应对新兴风险的能力。我们的模型尚未到达这一步。但倘若它们逼近这一阈值，Project Fetch 的结果提示我们：需要把 AI 模型在机器人及其他硬件上的娴熟程度，作为一个可能出现突跃式提升的领域加以监测。
 
-仍有许多不确定性。时间线并不清楚——模型改进如此，在物理世界中迭代会在多大程度上形成瓶颈，同样如此。而且，控制*既有*硬件是一回事，设计、制造并改进*新*硬件是另一回事。
+仍有许多不确定性。时间线并不清楚——模型改进如此，在物理世界中迭代会在多大程度上形成瓶颈，同样如此。而且，控制<i>既有</i>硬件是一回事，设计、制造并改进<i>新</i>硬件是另一回事。
 
 但强大、智能、自主的 AI 系统拿出一部分智能与能力，通过机器人在世界中行动，这个想法并不像听上去那么离奇。
 
@@ -184,6 +184,6 @@ Claude 队的支线任务之一，是努力编写一个替代控制器。主方�
 
 <sup>3</sup>尽管 Claude 队在第一阶段确实更快，但他们并没有用 Claude，我们也不认为这反映了潜在的能力优势。原因只是他们恰好拿到了随机器人附带的那个独立控制器，而无 Claude 队不得不在手机上下载一个应用。
 
-<sup>4</sup>参见 Pennebaker, J. W., &amp; Francis, M. E. (1996). [Cognitive, emotional, and language processes in disclosure](https://psycnet.apa.org/record/1996-06871-002). *Cognition &amp; Emotion*, 10(6), 601-626 以及 Tausczik, Y. R., &amp; Pennebaker, J. W. (2010). [The psychological meaning of words: LIWC and computerized text analysis methods](https://psycnet.apa.org/record/2010-04445-003). *Journal of Language and Social Psychology*, 29(1), 24-54.
+<sup>4</sup>参见 Pennebaker, J. W., &amp; Francis, M. E. (1996). [Cognitive, emotional, and language processes in disclosure](https://psycnet.apa.org/record/1996-06871-002). <i>Cognition &amp; Emotion</i>, 10(6), 601-626 以及 Tausczik, Y. R., &amp; Pennebaker, J. W. (2010). [The psychological meaning of words: LIWC and computerized text analysis methods](https://psycnet.apa.org/record/2010-04445-003). <i>Journal of Language and Social Psychology</i>, 29(1), 24-54.
 
-<sup>5</sup>无 Claude 队表现出更多负面情绪（*p* = 0.0017），且效应量很大（*d* = 2.16）。净情绪表达的差异在统计上不显著（*p* = 0.2703）。对两队负面情绪与净情绪表达的统计比较采用非参数 Mann-Whitney *U* 检验，它在不假定正态性的前提下检验两个独立组之间分布的差异。*p* 值基于秩和统计量及其渐近正态近似，用双侧备择假设计算。效应量用 Cohen 的 *d* 量化，计算方式为组均值之差除以合并标准差。
+<sup>5</sup>无 Claude 队表现出更多负面情绪（<i>p</i> = 0.0017），且效应量很大（<i>d</i> = 2.16）。净情绪表达的差异在统计上不显著（<i>p</i> = 0.2703）。对两队负面情绪与净情绪表达的统计比较采用非参数 Mann-Whitney <i>U</i> 检验，它在不假定正态性的前提下检验两个独立组之间分布的差异。<i>p</i> 值基于秩和统计量及其渐近正态近似，用双侧备择假设计算。效应量用 Cohen 的 <i>d</i> 量化，计算方式为组均值之差除以合并标准差。

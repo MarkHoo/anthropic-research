@@ -34,11 +34,11 @@
 <p>智能体还需要从示例中学到正确的工具用法，而不只是靠 schema 定义。JSON schema 定义的是结构上什么合法，却无法表达使用模式：什么时候该带可选参数、哪些组合才合理、你的 API 期待什么约定。</p>
 <p>今天，我们发布三项让这成为可能的特性：</p>
 <ul>
-<li>**Tool Search Tool，**让 Claude 借助搜索工具访问上千个工具，而不占用它的上下文窗口</li>
-<li><strong>Programmatic Tool Calling</strong>，让 Claude 在代码执行环境中调用工具，减少对模型上下文窗口的占用</li>
-<li><strong>Tool Use Examples</strong>，为演示如何有效使用某个工具提供通用标准</li>
+<li><b>Tool Search Tool，</b>让 Claude 借助搜索工具访问上千个工具，而不占用它的上下文窗口</li>
+<li><b>Programmatic Tool Calling</b>，让 Claude 在代码执行环境中调用工具，减少对模型上下文窗口的占用</li>
+<li><b>Tool Use Examples</b>，为演示如何有效使用某个工具提供通用标准</li>
 </ul>
-<p>在内部测试中，这些特性帮我们做出了常规工具使用模式根本做不出来的东西。例如，** <strong><strong><a href="https://www.claude.com/claude-for-excel">Claude for Excel</a></strong></strong> **用 Programmatic Tool Calling 读写数千行的电子表格，却不会把模型的上下文窗口撑爆。</p>
+<p>在内部测试中，这些特性帮我们做出了常规工具使用模式根本做不出来的东西。例如，<b> </b><b><a href="https://www.claude.com/claude-for-excel">Claude for Excel</a></b><b> </b>用 Programmatic Tool Calling 读写数千行的电子表格，却不会把模型的上下文窗口撑爆。</p>
 <p>基于我们的经验，我们相信这些特性为「用 Claude 能造出什么」打开了新的可能。</p>
 <p><a href="https://www.youtube.com/watch?v=2MJDdzSXL74">视频</a></p>
 <h2>Tool Search Tool</h2>
@@ -75,8 +75,8 @@
 <p>当 Claude 需要特定能力时，它会搜索相关工具。Tool Search Tool 返回匹配工具的引用，再在 Claude 的上下文中展开为完整定义。</p>
 <p>例如，若 Claude 需要与 GitHub 交互，它搜索「github」，于是只有 <code>github.createPullRequest</code> 和 <code>github.listIssues</code> 被加载，而不是 Slack、Jira、Google Drive 里另外 50 多个工具。</p>
 <p>这样，Claude 既能访问完整工具库，又只需为实际用得上的工具付 token 成本。</p>
-<p>**提示缓存说明： **Tool Search Tool 不会破坏提示缓存，因为延迟加载的工具被完全排除在初始提示之外。它们只在 Claude 搜索之后才加入上下文，所以系统提示与核心工具定义仍可缓存。</p>
-<p><strong>实现：</strong></p>
+<p><b>提示缓存说明： </b>Tool Search Tool 不会破坏提示缓存，因为延迟加载的工具被完全排除在初始提示之外。它们只在 Claude 搜索之后才加入上下文，所以系统提示与核心工具定义仍可缓存。</p>
+<p><b>实现：</b></p>
 <pre><code>{
   &quot;tools&quot;: [
     // Include a tool search tool (regex, BM25, or custom)
@@ -109,14 +109,14 @@
 <p>Claude 开发者平台开箱提供基于正则和基于 BM25 的搜索工具，你也可以用嵌入或其他策略实现自定义搜索工具。</p>
 <h3>何时使用 Tool Search Tool</h3>
 <p>像任何架构决策一样，启用 Tool Search Tool 涉及取舍。该特性在工具调用前多了一步搜索，因此只有当上下文节省与准确率提升超过额外延迟时，回报才最大。</p>
-<p><strong>适用场景：</strong></p>
+<p><b>适用场景：</b></p>
 <ul>
 <li>工具定义消耗 &gt;10K token</li>
 <li>遇到工具选择准确率问题</li>
 <li>构建接入多个服务器的 MCP 系统</li>
 <li>可用工具在 10 个以上</li>
 </ul>
-<p><strong>收益较小时：</strong></p>
+<p><b>收益较小时：</b></p>
 <ul>
 <li>工具库很小（&lt;10 个工具）</li>
 <li>每次会话都会频繁用到全部工具</li>
@@ -126,8 +126,8 @@
 <h3>挑战</h3>
 <p>随着工作流变复杂，传统工具调用产生两个根本问题：</p>
 <ul>
-<li><strong>中间结果污染上下文</strong>：当 Claude 分析一个 10MB 日志文件找错误模式时，整个文件都会进入上下文窗口，哪怕它只需要一份错误频率汇总。跨多张表取客户数据时，每条记录都堆进上下文，不论是否相关。这些中间结果吃掉大量 token 预算，甚至可能把重要信息完全挤出上下文窗口。</li>
-<li><strong>推理开销与手工综合</strong>：每次工具调用都要走一整轮模型推理。收到结果后，Claude 还得「用眼睛估」数据、提取相关信息、琢磨各部分如何拼合、再决定下一步做什么，全部通过自然语言处理完成。五步工具工作流意味着五轮推理，外加 Claude 解析每个结果、比较数值、综合结论。既慢又容易出错。</li>
+<li><b>中间结果污染上下文</b>：当 Claude 分析一个 10MB 日志文件找错误模式时，整个文件都会进入上下文窗口，哪怕它只需要一份错误频率汇总。跨多张表取客户数据时，每条记录都堆进上下文，不论是否相关。这些中间结果吃掉大量 token 预算，甚至可能把重要信息完全挤出上下文窗口。</li>
+<li><b>推理开销与手工综合</b>：每次工具调用都要走一整轮模型推理。收到结果后，Claude 还得「用眼睛估」数据、提取相关信息、琢磨各部分如何拼合、再决定下一步做什么，全部通过自然语言处理完成。五步工具工作流意味着五轮推理，外加 Claude 解析每个结果、比较数值、综合结论。既慢又容易出错。</li>
 </ul>
 <h3>我们的方案</h3>
 <p>Programmatic Tool Calling 让 Claude 用代码编排工具，而不是一次次 API 往返。Claude 不再逐个请求工具、把每个结果送回上下文，而是写一段代码调用多个工具、处理它们的输出，并控制哪些信息真正进入上下文窗口。</p>
@@ -140,7 +140,7 @@
 <li><code>get_expenses(user_id, quarter)</code> - 返回某用户的费用明细项</li>
 <li><code>get_budget_by_level(level)</code> - 返回某职级的预算上限</li>
 </ul>
-<p><strong>传统做法</strong>：</p>
+<p><b>传统做法</b>：</p>
 <ul>
 <li>取团队成员 → 20 人</li>
 <li>逐人取其 Q3 费用 → 20 次工具调用，每次返回 50-100 条明细（机票、酒店、餐饮、收据）</li>
@@ -149,7 +149,7 @@
 <li>Claude 手工累加每人费用、查其预算、把费用与上限比较</li>
 <li>更多轮模型往返，上下文消耗显著</li>
 </ul>
-<p><strong>使用 Programmatic Tool Calling</strong>：</p>
+<p><b>使用 Programmatic Tool Calling</b>：</p>
 <p>不再让每个工具结果返回给 Claude，Claude 写一段 Python 脚本编排整个工作流。脚本在 Code Execution 工具（一个沙箱环境）里运行，需要你的工具给出结果时暂停。你通过 API 返回工具结果后，它们由脚本处理，而非被模型消费。脚本继续执行，Claude 只看到最终输出。</p>
 <p><img src="../media/2a7fbd9f80ca.webp" alt="Programmatic Tool Calling 让 Claude 用代码而非一次次 API 往返来编排工具，从而支持并行执行工具。" /></p>
 <p><em>Programmatic Tool Calling 让 Claude 用代码而非一次次 API 往返来编排工具，从而支持并行执行工具。</em></p>
@@ -187,9 +187,9 @@ print(json.dumps(exceeded))
 <p>Claude 的上下文只收到最终结果：超出预算的两三个人。2,000+ 条明细、中间求和和预算查询都不影响 Claude 的上下文，消耗从 200KB 原始费用数据降到仅 1KB 结果。</p>
 <p>效率收益相当可观：</p>
 <ul>
-<li><strong>节省 token</strong>：把中间结果挡在 Claude 上下文之外，PTC 大幅降低 token 消耗。在复杂研究任务上，平均用量从 43,588 降到 27,297 token，减少 37%。</li>
-<li><strong>降低延迟</strong>：每次 API 往返都要模型推理（几百毫秒到几秒）。当 Claude 在单个代码块里编排 20 多次工具调用时，就省掉了 19 次以上的推理。API 处理工具执行，不必每次回到模型。</li>
-<li><strong>提升准确率</strong>：写出显式编排逻辑后，Claude 比在自然语言里同时摆弄多个工具结果时出错更少。内部知识检索从 25.6% 提升到 28.5%；<a href="https://arxiv.org/abs/2311.12983">GIA 基准</a>从 46.5% 提升到 51.2%。</li>
+<li><b>节省 token</b>：把中间结果挡在 Claude 上下文之外，PTC 大幅降低 token 消耗。在复杂研究任务上，平均用量从 43,588 降到 27,297 token，减少 37%。</li>
+<li><b>降低延迟</b>：每次 API 往返都要模型推理（几百毫秒到几秒）。当 Claude 在单个代码块里编排 20 多次工具调用时，就省掉了 19 次以上的推理。API 处理工具执行，不必每次回到模型。</li>
+<li><b>提升准确率</b>：写出显式编排逻辑后，Claude 比在自然语言里同时摆弄多个工具结果时出错更少。内部知识检索从 25.6% 提升到 28.5%；<a href="https://arxiv.org/abs/2311.12983">GIA 基准</a>从 46.5% 提升到 51.2%。</li>
 </ul>
 <p>生产工作流里有杂乱的数据、条件逻辑，以及需要规模化的操作。Programmatic Tool Calling 让 Claude 以编程方式处理这种复杂性，同时把注意力放在可行动的结果上，而非原始数据处理。</p>
 <h3>Programmatic Tool Calling 如何工作</h3>
@@ -257,7 +257,7 @@ print(json.dumps(exceeded))
 <p>这就是 Claude 看到的全部，而不是途中处理的 2000+ 条费用明细。</p>
 <h3>何时使用 Programmatic Tool Calling</h3>
 <p>Programmatic Tool Calling 会给工作流加一步代码执行。当节省的 token、改善的延迟和提升的准确率足够可观时，这点额外开销才划得来。</p>
-<p><strong>收益最大时：</strong></p>
+<p><b>收益最大时：</b></p>
 <ul>
 <li>处理大数据集，只需要聚合值或摘要</li>
 <li>运行含三个及以上相互依赖工具调用的多步工作流</li>
@@ -265,7 +265,7 @@ print(json.dumps(exceeded))
 <li>处理中间数据不该影响 Claude 推理的任务</li>
 <li>跨大量条目做并行操作（例如检查 50 个端点）</li>
 </ul>
-<p><strong>收益较小时：</strong></p>
+<p><b>收益较小时：</b></p>
 <ul>
 <li>做简单的单工具调用</li>
 <li>处理 Claude 应当看到并推理全部中间结果的任务</li>
@@ -312,10 +312,10 @@ print(json.dumps(exceeded))
 </code></pre>
 <p>schema 定义了什么合法，却留下几个关键问题没回答：</p>
 <ul>
-<li>**格式含糊： **<code>due_date</code> 该用「2024-11-06」、「Nov 6, 2024」还是「2024-11-06T00:00:00Z」？</li>
-<li>**ID 约定： **<code>reporter.id</code> 是 UUID、「USR-12345」，还是干脆「12345」？</li>
-<li>**嵌套结构用法： **Claude 什么时候该填 <code>reporter.contact</code>？</li>
-<li>**参数关联： **<code>escalation.level</code> 和 <code>escalation.sla_hours</code> 与优先级是什么关系？</li>
+<li><b>格式含糊： </b><code>due_date</code> 该用「2024-11-06」、「Nov 6, 2024」还是「2024-11-06T00:00:00Z」？</li>
+<li><b>ID 约定： </b><code>reporter.id</code> 是 UUID、「USR-12345」，还是干脆「12345」？</li>
+<li><b>嵌套结构用法： </b>Claude 什么时候该填 <code>reporter.contact</code>？</li>
+<li><b>参数关联： </b><code>escalation.level</code> 和 <code>escalation.sla_hours</code> 与优先级是什么关系？</li>
 </ul>
 <p>这些含糊会导致格式错误的工具调用和不一致的参数使用。</p>
 <h3>我们的方案</h3>
@@ -359,21 +359,21 @@ print(json.dumps(exceeded))
 </code></pre>
 <p>从这三个例子里，Claude 学到：</p>
 <ul>
-<li><strong>格式约定</strong>：日期用 YYYY-MM-DD，用户 ID 遵循 USR-XXXXX，标签用 kebab-case</li>
-<li><strong>嵌套结构模式</strong>：如何构造 reporter 对象及其嵌套的 contact 对象</li>
-<li><strong>可选参数关联</strong>：严重 bug 带完整联系信息加升级处理与紧凑 SLA；功能请求有 reporter 但无 contact/升级；内部任务只有标题</li>
+<li><b>格式约定</b>：日期用 YYYY-MM-DD，用户 ID 遵循 USR-XXXXX，标签用 kebab-case</li>
+<li><b>嵌套结构模式</b>：如何构造 reporter 对象及其嵌套的 contact 对象</li>
+<li><b>可选参数关联</b>：严重 bug 带完整联系信息加升级处理与紧凑 SLA；功能请求有 reporter 但无 contact/升级；内部任务只有标题</li>
 </ul>
 <p>在我们自己的内部测试中，工具使用示例把复杂参数处理的准确率从 72% 提升到 90%。</p>
 <h3>何时使用 Tool Use Examples</h3>
 <p>Tool Use Examples 会给工具定义增加 token，因此只有当准确率提升超过额外成本时最划算。</p>
-<p><strong>收益最大时：</strong></p>
+<p><b>收益最大时：</b></p>
 <ul>
 <li>复杂的嵌套结构，合法 JSON 并不等于用法正确</li>
 <li>可选参数很多、且「何时带上」很讲究的工具</li>
 <li>带有 schema 未涵盖的领域约定的 API</li>
 <li>相近工具，用示例澄清该用哪一个（例如 <code>create_ticket</code> 与 <code>create_incident</code>）</li>
 </ul>
-<p><strong>收益较小时：</strong></p>
+<p><b>收益较小时：</b></p>
 <ul>
 <li>用法一目了然的简单单参数工具</li>
 <li>Claude 已经理解的 URL、邮箱等标准格式</li>

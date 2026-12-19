@@ -28,7 +28,7 @@
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/riemann-zeta">https://www.anthropic.com/research/riemann-zeta</a></p>
 </blockquote>
-<p>最近，Anthropic 的一位员工给了 Claude 一项不讲道理的挑战，事关数学中最著名的未解难题之一：<em>认真试一试黎曼猜想</em>。</p>
+<p>最近，Anthropic 的一位员工给了 Claude 一项不讲道理的挑战，事关数学中最著名的未解难题之一：<i>认真试一试黎曼猜想</i>。</p>
 <p>Claude 确实认真试了，但如果你了解这题的难度（黎曼猜想可追溯到 1859 年，并悬有<a href="https://www.claymath.org/millennium-problems/">百万美元奖金</a>），就会料到它没有成功。尽管如此，在尝试过程中，它意外地在一个相关问题上取得了进展。</p>
 <p>一个尚未发布的研究版 Claude，改进了一个长期存在的下界：即黎曼 zeta 函数零点中满足黎曼猜想的比例下界。它汲取了数学家过去几十年的大量既有研究，把这个下界从 41.6% 提高到了 67.2%。</p>
 <p>Anthropic 的两位数学家研究并验证了 Claude 的<a href="https://assets.claude.com/95c246936988e43127bc6b2ceb7077c1dad2d68e.pdf">论文</a>，并为专家撰写了一份<a href="https://assets.claude.com/23455459f8832d06bb175cc0f88d019aed962ef8.pdf">非正式说明</a>，简洁地陈述 Claude 的证明。Claude 还给出了该结果的<a href="https://github.com/anthropics/zeta-23-lean">可形式化验证的证明</a>。我们感谢该领域的两位专家 Brian Conrey 与 Dan Goldston 在短时间内慷慨审阅了论文。</p>
@@ -36,7 +36,7 @@
 <h2>黎曼 zeta 函数</h2>
 <p>黎曼 zeta 函数刻画素数的分布：函数取值为零的每一个位置，都会为素数序列补上一层更精细的细节。黎曼猜想是说，决定素数的那些零点全都位于某条竖直线上。这已成为数学中影响最深远的猜想之一：许多结果都以假定它成立为前提，借此为素数提供某种随机性。</p>
 <p>至今无人能证明或否证黎曼猜想，但数学家在研究黎曼 zeta 函数及其零点的许多相关方向上取得了进展。其中之一，如上所述，就是量化位于该直线上的零点的最小比例：随着时间推移，他们把这个已知常数比例逐步提高到了 41.6%。</p>
-<p>另一个方向关乎零点到直线上<em>的分布</em>。特别是 1973 年，Montgomery 在该领域<a href="https://en.wikipedia.org/wiki/Montgomery's_pair_correlation_conjecture">引入</a>了一批新技术，不过这些技术以猜想成立为前提。更近一些，<a href="https://arxiv.org/abs/1902.05473">Aryan</a>，以及随后的 Baluyot、Goldston、Suriajaya 和 Turnage-Butterbaugh，发表了一<a href="https://arxiv.org/abs/2306.04799">系列</a><a href="https://arxiv.org/abs/2501.14545">工作</a>，使 Montgomery 的技术<em>无需</em>该假设也能运作，从而可以支撑提高直线上零点下界常数的工作。Claude 的结果大量借鉴了这条研究脉络，以及 Bombieri 在 2000 年的一篇<a href="https://eudml.org/doc/252338">论文</a>。</p>
+<p>另一个方向关乎零点到直线上<i>的分布</i>。特别是 1973 年，Montgomery 在该领域<a href="https://en.wikipedia.org/wiki/Montgomery's_pair_correlation_conjecture">引入</a>了一批新技术，不过这些技术以猜想成立为前提。更近一些，<a href="https://arxiv.org/abs/1902.05473">Aryan</a>，以及随后的 Baluyot、Goldston、Suriajaya 和 Turnage-Butterbaugh，发表了一<a href="https://arxiv.org/abs/2306.04799">系列</a><a href="https://arxiv.org/abs/2501.14545">工作</a>，使 Montgomery 的技术<i>无需</i>该假设也能运作，从而可以支撑提高直线上零点下界常数的工作。Claude 的结果大量借鉴了这条研究脉络，以及 Bombieri 在 2000 年的一篇<a href="https://eudml.org/doc/252338">论文</a>。</p>
 <h2>Claude 的发现</h2>
 <p>Claude 发现，把 Aryan 以及 Baluyot、Goldston、Suriajaya、Turnage-Butterbaugh 的结果与 Bombieri 的工作结合起来，就能超越此前 41.6% 的最先进下界比例，把它提高到 67.2%。</p>
 <p>对 Claude 的发现作一简短技术说明如下：Claude 构造了一个合适的函数空间，带有由 Weil 导出的二次型，以及由直线上（相应地，直线外）的零点产生的正定（相应地，负定）子空间。随后 Claude 直接写下一个关于二次型秩的不等式，用一阶与二阶矩信息来表达。（后者能借助素数侧的对偶图像、或通过控制希尔伯特变换成功算出，在解析数论里并不意外。）敢于把整个空间连同正定性与负定性一并处理、并允许二次型非对角化，在某种意义上正是让 Claude 得以在这些重要前人工作之上得出结论的那一步。</p>
@@ -58,10 +58,9 @@
 <li><a href="https://assets.claude.com/d7f3ecf1d01392d887f8bc974ca187e2a121b1ed.pdf">Claude 关于它如何得出结果的说明</a>；</li>
 <li><a href="https://assets.claude.com/8a0d1add3c637b858a9a181e98c40e9548c3f44f.pdf">Claude 全过程的详细记录</a>。</li>
 </ul>
-<ul>
-<li></li>
-</ul>
-<h2><strong><strong>更新日志：</strong></strong> 本文于 2026 年 8 月 13 日更新，换用了 Claude 论文的更新版本。该论文由 Claude 修订，以给出更清晰的证明和补充历史背景。*</h2>
+<i>
+</i><i><b>更新日志：</b></i><i> 本文于 2026 年 8 月 13 日更新，换用了 Claude 论文的更新版本。该论文由 Claude 修订，以给出更清晰的证明和补充历史背景。</i>
+---
 <h2>注释</h2>
 <p><sup>1</sup>在 60 个子智能体中，两个负责发展关键数学想法，13 个为它们贡献想法，30 个尝试（但未能）提出新想法，13 个充当验证者检查论证的正确性，最后两个协助撰写论文初稿。</p>
 <p><sup>2</sup>一条包含类似鼓励的提示，曾用于帮助 Claude 否证<a href="https://x.com/__alpoge__/status/2079028340955197566?s=20">雅可比猜想</a>。</p>

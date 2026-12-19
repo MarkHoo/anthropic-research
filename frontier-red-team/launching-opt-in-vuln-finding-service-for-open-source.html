@@ -28,7 +28,7 @@
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source">https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source</a></p>
 </blockquote>
-<p><em>我们正在推出</em>*<a href="https://red.anthropic.com/oss-scanner">OSS Scanner</a><strong>，一个面向开源生态、选择加入式的漏洞扫描器，其设计借鉴了我们在</strong><a href="https://www.anthropic.com/glasswing">Project Glasswing</a>*<em>期间使用 Claude 发现漏洞的经验。加入的项目将由我们最强的模型进行彻底、定期的安全扫描，完全免费。</em></p>
+<p><i>我们正在推出</i><i><a href="https://red.anthropic.com/oss-scanner">OSS Scanner</a></i><i>，一个面向开源生态、选择加入式的漏洞扫描器，其设计借鉴了我们在</i><i><a href="https://www.anthropic.com/glasswing">Project Glasswing</a></i><i>期间使用 Claude 发现漏洞的经验。加入的项目将由我们最强的模型进行彻底、定期的安全扫描，完全免费。</i></p>
 <p>语言模型在<a href="https://www.anthropic.com/research/mythos-preview">发现漏洞</a>方面的能力进步迅速，我们在这个博客上已<a href="https://www.anthropic.com/research/zero-days">广泛报道</a>过。在 <a href="https://arxiv.org/abs/2506.02548">CyberGym</a>（一个学术漏洞发现基准）上，LLM 已从去年年初发现不到 20% 的漏洞，提升到今年发现超过 85%。因此，开源维护者从<a href="https://daniel.haxx.se/blog/2025/07/14/death-by-a-thousand-slops/">主要收到 LLM 的垃圾内容</a>，转变为收到<a href="https://lore.kernel.org/linux-media/CAHk-=wi4zC+Ze8e+p3tMv8TtG_80KzsZ1syL9anBtmEh5Z40vg@mail.gmail.com/">高质量的 bug 报告</a>。</p>
 <p>在过去六个月里，我们用最新的模型扫描了世界上一些最重要软件项目中的漏洞。我们发现了<a href="https://red.anthropic.com/2026/cvd/">超过 29,000 个候选漏洞</a>，但只能人工审查和分类其中约 6,000 个。虽然 6,000 个漏洞已相当可观，但我们仍受限于验证这些发现的人力。</p>
 <p>我们正致力于扩大漏洞披露的规模。与此同时，越来越频繁地，收到我们首批报告的维护者只是要求我们批量提交所有未经验证的报告及建议的补丁：迄今为止，在维护者要求收到我们拥有的全部内容（即便未经验证）后，我们已直接向他们发送了近 5,000 份报告。由于漏洞利用现在可以<a href="https://www.anthropic.com/research/n-days">在几分钟内</a>被开发出来，能更快发现并处理漏洞的项目，就能更好地保护其软件免受那些竞相寻找并利用相同弱点的攻击者侵害。</p>
@@ -48,7 +48,7 @@
 <p>为验证 OSS Scanner 的一个早期版本，我们请审查我们 CVD 发现的专家渗透测试人员，检查来自扫描器的、跨 48 个项目的 97 个关键和高严重级别漏洞。其中 85 个（88%）达到了我们 CVD 流程的标准。其余 12 个中，11 个是真实但重复的已知问题或扫描中的其他发现，只有一个无效，即“误报”。此后我们已把许多这样的发现发送给维护者，他们很少告诉我们某个高危或严重发现无效，这与<a href="https://red.anthropic.com/2026/cvd/">我们之前的开源工作</a>一致。一些人告诉我们严重级别可能被夸大，或者扫描器误解了项目的威胁模型。我们不能保证扫描器完美，但我们会根据维护者反馈和模型进步持续改进系统。</p>
 <h2>开始使用</h2>
 <p>符合条件项目的核心维护者可以通过向<a href="https://github.com/anthropics/oss-scanner">这个 GitHub 仓库</a>按照标准项目模板提交 PR 来注册，更多指导见<a href="https://red.anthropic.com/oss-scanner">我们的扩展 FAQ</a>。项目是否符合条件基于与 OSS-Fuzz 类似的一组标准：简而言之，项目应对“基础设施和用户安全有关键影响”，我们将逐案决定。</p>
-<p><em>无论 OSS Scanner 是否适合你，我们新的</em>*<a href="https://www.anthropic.com/news/cyber-verification-program">网络验证项目</a><strong>为符合条件的安全专业人士提供先进网络能力和更少阻拦的分类器。</strong><a href="https://claude.com/contact-sales/claude-for-oss">Claude for OSS</a>*<em>提供免费的 Claude Max 20x 订阅，帮助修复漏洞并改进 OSS 项目。</em></p>
+<p><i>无论 OSS Scanner 是否适合你，我们新的</i><i><a href="https://www.anthropic.com/news/cyber-verification-program">网络验证项目</a></i><i>为符合条件的安全专业人士提供先进网络能力和更少阻拦的分类器。</i><i><a href="https://claude.com/contact-sales/claude-for-oss">Claude for OSS</a></i><i>提供免费的 Claude Max 20x 订阅，帮助修复漏洞并改进 OSS 项目。</i></p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>
 </main>

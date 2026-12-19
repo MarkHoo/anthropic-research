@@ -16,9 +16,9 @@ tags: ["Discovery", "Agents", "Coding", "Reasoning", "Partnerships"]
 
 > 原文：[https://www.anthropic.com/research/formalizing-fermats-last-theorem](https://www.anthropic.com/research/formalizing-fermats-last-theorem)
 
-*我们在此分享首个完整的、经计算机检验的费马大定理证明。Claude 在 11 天里基本自主地用 Lean 编程语言写下了这份证明。下文将介绍形式化是如何完成的，并谈谈这项工作对研究数学可能意味着什么。
+<i>我们在此分享首个完整的、经计算机检验的费马大定理证明。Claude 在 11 天里基本自主地用 Lean 编程语言写下了这份证明。下文将介绍形式化是如何完成的，并谈谈这项工作对研究数学可能意味着什么。
 
-*约 1637 年，皮埃尔·德·费马在他那本丢番图《算术》的页边随手写下一个论断，日后成为史上最著名的数学猜想之一：对任意 n > 2，不存在正整数 a、b、c 满足 aⁿ + bⁿ = cⁿ。后世称为[费马大定理](https://www.youtube.com/watch?v=1BSFyEIY2BY)（FLT）的这个猜想，证明起来异常困难。第一个证明出自安德鲁·怀尔斯爵士，发表于* *1995 年，长达 129 页，需要数月细致工作才能核验。
+</i>约 1637 年，皮埃尔·德·费马在他那本丢番图《算术》的页边随手写下一个论断，日后成为史上最著名的数学猜想之一：对任意 n > 2，不存在正整数 a、b、c 满足 aⁿ + bⁿ = cⁿ。后世称为[费马大定理](https://www.youtube.com/watch?v=1BSFyEIY2BY)（FLT）的这个猜想，证明起来异常困难。第一个证明出自安德鲁·怀尔斯爵士，发表于<i> </i>1995 年，长达 129 页，需要数月细致工作才能核验。
 
 十年后，荷兰计算机科学家 Jan Bergstra 提出把怀尔斯的证明「形式化」：把数学推理转成计算机能自动检验的形式。此后，数学家一直在开发编码如此复杂证明所需的方法，其中包括 2024 年由伦敦帝国理工学院的 Kevin Buzzard 发起、使用 [Lean 证明助手](https://en.wikipedia.org/wiki/Lean_(proof_assistant))[完成形式化](https://lean-lang.org/use-cases/flt/)的多年社群协作。
 
@@ -32,13 +32,13 @@ tags: ["Discovery", "Agents", "Coding", "Reasoning", "Partnerships"]
 
 ## 核验数学证明的难题
 
-与[近期 AI 驱动](https://www.anthropic.com/research/riemann-zeta)的黎曼猜想工作不同——那项工作产出了新颖的*数学*——这里新颖的是*核验*：像用计算器检查数学计算那样检查一份数学证明。证明数学定理需要组装复杂的逻辑链条，只要有一环断裂，其后的一切都可能不成立。要把一项新结果理解到足以确信其正确，往往要花数月甚至数年的功夫。
+与[近期 AI 驱动](https://www.anthropic.com/research/riemann-zeta)的黎曼猜想工作不同——那项工作产出了新颖的<i>数学</i>——这里新颖的是<i>核验</i>：像用计算器检查数学计算那样检查一份数学证明。证明数学定理需要组装复杂的逻辑链条，只要有一环断裂，其后的一切都可能不成立。要把一项新结果理解到足以确信其正确，往往要花数月甚至数年的功夫。
 
 费马大定理就是个很有说明力的例子。<sup>2</sup>费马在书页边写下定理陈述，还附了一句撩人的话：
 
 > 我已发现一个真正美妙的证明，可惜这页边太窄，写不下。
 
-此后 350 多年，一代代数学家寻找 FLT 的证明，美妙与否都已不重要。1908 年，有人悬赏 10 万德国金马克（约合今天的 100 万至 200 万美元）征集正确证明，仅头一年就收到 621 份*错误*的尝试。
+此后 350 多年，一代代数学家寻找 FLT 的证明，美妙与否都已不重要。1908 年，有人悬赏 10 万德国金马克（约合今天的 100 万至 200 万美元）征集正确证明，仅头一年就收到 621 份<i>错误</i>的尝试。
 
 1993 年 6 月，怀尔斯用连续三天的讲座公布了他认为第一个正确的 FLT 证明。在几位数学家紧锣密鼓核验两个月后，一位评审向怀尔斯提了个问题，暴露出一处关键漏洞。怀尔斯花了一年试图补上，先独自攻关，后来与前学生 Richard Taylor 合作。就在快要放弃时，他终于意识到早先被自己舍弃的一条思路可以修复证明。
 
@@ -54,7 +54,7 @@ Claude 用 11 天完成了证明，一路上给出 30,300 条定理的计算机�
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/e7ee93aad704.mp4"></video>
 
-*FLT 形式化的时间推进。*
+<em>FLT 形式化的时间推进。</em>
 
 Claude 的证明沿用了[ Darmon、Diamond 与 Taylor 对怀尔斯证明的简化版本](https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf)。来自人类的数学输入，仅限于 Tianyi 偶尔给出的高层指令：「把 Jacobian 当作概形听起来优先级很高」「尽快把 Mazur 定理做掉」。Claude 思考过程的节录可在[这里](https://assets.claude.com/9e431dff043da6538d99d6c2d231b670aa3da263.pdf)找到。
 
@@ -67,19 +67,19 @@ Claude 的证明沿用了[ Darmon、Diamond 与 Taylor 对怀尔斯证明的简�
 
 ```
 
-*Claude 意识到自己刚刚完成了什么时的思考节录。*
+<em>Claude 意识到自己刚刚完成了什么时的思考节录。</em>
 
 Claude 最初有若干次尝试失败了：智能体虽有些早期进展，却很快弄丢项目状态，无法有效协作。这些失败的努力贡献了最终证明中约 7% 的非样板代码行。
 
 转机出现在我们改用 [Prove2Me](https://prove2me.vercel.app/) 之后——这是由 Tianyi Peng 与他在哥伦比亚大学的合作者设计的、用于数学形式化的开放协作平台。Prove2Me 的帮助体现在：
 
-1. **维护一张由定理陈述构成的有向无环图（DAG）**，智能体据此** **决定接下来该尝试哪些证明。这对缓解记忆退化、让多个智能体并行工作尤其有用。
-1. **加快 Lean 编译并降低资源消耗**：把定理陈述与证明分放到不同文件，二者之间的关联独立维护。
-1. **支持检索与复用**：为每条定理陈述保留自然语言描述，从而得到更简洁的证明路径。
+1. <b>维护一张由定理陈述构成的有向无环图（DAG）</b>，智能体据此<b> </b>决定接下来该尝试哪些证明。这对缓解记忆退化、让多个智能体并行工作尤其有用。
+1. <b>加快 Lean 编译并降低资源消耗</b>：把定理陈述与证明分放到不同文件，二者之间的关联独立维护。
+1. <b>支持检索与复用</b>：为每条定理陈述保留自然语言描述，从而得到更简洁的证明路径。
 
 ![Claude 用于形式化费马大定理的 Prove2Me 计划中的关键里程碑。三个彩色区块对应 Claude 在通往最终目标途中必须证明的三条核心子定理。这张图与怀尔斯的原始证明高度吻合。](../../media/5cb7d5b14898.webp)
 
-*Claude 用于形式化费马大定理的 Prove2Me 计划中的关键里程碑。三个彩色区块对应 Claude 在通往最终目标途中必须证明的三条核心子定理。这张图与怀尔斯的原始证明高度吻合。*
+<em>Claude 用于形式化费马大定理的 Prove2Me 计划中的关键里程碑。三个彩色区块对应 Claude 在通往最终目标途中必须证明的三条核心子定理。这张图与怀尔斯的原始证明高度吻合。</em>
 
 借助 Prove2Me 与基于 Claude Code 的多智能体脚手架，一队智能体在不到两周内完成了证明，消耗了一个通用内部研究模型（大致相当于 Claude Fable 5.1）约 60 亿输出令牌。成品证明由 Lean 检验，只用到 Lean 的三条标准公理；另有[比对工具](https://github.com/leanprover/comparator)确认该定理的陈述与 Mathlib 自己的 FLT 陈述一致。
 
@@ -105,16 +105,16 @@ Claude 最初有若干次尝试失败了：智能体虽有些早期进展，却�
 
 #### 推荐的科普读物
 
-- *[《代码中的证明》](https://www.quantabooks.org/books/the-proof-in-the-code/)*是近期一本讲述 Lean 定理证明器与数学形式化历史的书。
+- <i>[《代码中的证明》](https://www.quantabooks.org/books/the-proof-in-the-code/)</i>是近期一本讲述 Lean 定理证明器与数学形式化历史的书。
 - [1996 年 BBC 纪录片《费马大定理》](https://www.bbc.co.uk/programmes/b0074rxx)采访了怀尔斯及参与证明的其他数学家，本文几位作者对其怀有亲切的回忆。
-- 有数学背景的读者，可在 Philip Wadler 的*[《命题即类型》](https://dl.acm.org/doi/pdf/10.1145/2699407)*中读到「命题即类型」（Lean、Rocq、Agda 等证明助手的底层学科）的技术史。
+- 有数学背景的读者，可在 Philip Wadler 的<i>[《命题即类型》](https://dl.acm.org/doi/pdf/10.1145/2699407)</i>中读到「命题即类型」（Lean、Rocq、Agda 等证明助手的底层学科）的技术史。
 - Chen, S., Marwaha, K., Lu, X., Yuen, H., &amp; Peng, T. (2026). Prove2Me：面向规模化数学形式化的开放协作平台。arXiv. [https://doi.org/10.48550/arXiv.2608.28433](https://doi.org/10.48550/arXiv.2608.28433)
-- *[《自动化数学》](https://asteriskmag.com/issues/09/automating-math)*，Adam Marblestone，载于 Asterisk Magazine。
+- <i>[《自动化数学》](https://asteriskmag.com/issues/09/automating-math)</i>，Adam Marblestone，载于 Asterisk Magazine。
 ---
 
 ## 注释
 
-<sup>1</sup>Peng 本科时，他的研究导师想把其毕业论文中的结果写进一篇 *Nature* 文章，问他是否确定证明正确。Peng 诚恳地回答：「我 99% 确定，但这么长的证明很难 100% 有把握。」他的工作因此没能在 *Nature* 发表。
+<sup>1</sup>Peng 本科时，他的研究导师想把其毕业论文中的结果写进一篇 <i>Nature</i> 文章，问他是否确定证明正确。Peng 诚恳地回答：「我 99% 确定，但这么长的证明很难 100% 有把握。」他的工作因此没能在 <i>Nature</i> 发表。
 
 <sup>2</sup>数学界在核验上挣扎的故事还有很多。最著名的之一是 Thomas Hales 1998 年对[开普勒猜想](https://en.wikipedia.org/wiki/Kepler_conjecture)的证明，它审了四年，最后由 12 人评审小组以「99% 确定」收场（Hales 后来带了一个 20 人项目 [Flyspeck](https://github.com/flyspeck/flyspeck) 把证明形式化）。Grigori Perelman 2002 年对[庞加莱猜想](https://en.wikipedia.org/wiki/Poincar%C3%A9_conjecture)的证明，让学界花了约四年、三份 300 页的阐释才接受。Harald Helfgott 2013 年对[弱哥德巴赫猜想](https://en.wikipedia.org/wiki/Goldbach%27s_weak_conjecture)的证明至今仍在评审中。有时被证明是错的结果会[被接受多年](https://www.ias.edu/ideas/2014/voevodsky-origins)，其他数学家还在这些错误地基上建起自己的理论。
 

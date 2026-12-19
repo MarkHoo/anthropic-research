@@ -26,9 +26,9 @@ Anthropic 的前沿红队开发了新的评估，用于衡量 AI 在战术情报
 
 网络安全与生物风险是 AI 滥用风险中[研究得最充分的](https://www.anthropic.com/research/zero-days)[领域](https://www.anthropic.com/research/exploit-evals)之一。但现代冲突大多发生在更常规的层面。对手试图相互识别与锁定以收集情报；交战方试图让常规武器更精确、更不易受反制措施影响。诸如「发现、定位、跟踪、瞄准、打击、评估」的「杀伤链」，是这类交战端到端的[概念模型](https://www.esd.whs.mil/Portals/54/Documents/FOID/Reading%20Room/Joint_Staff/21-F-0520_JP_3-60_9-28-2018.pdf#page=25)。以往要在这个流程的任何一环取得改进，通常都需要专家级的人力劳动与判断：例如经验丰富的情报分析师或训练有素的工程师。既然 AI 在数据分析、软件开发与编程上展现出巨大进步，它能否把这些技能应用到与国家安全相关的专门领域？
 
-来自 Anthropic 威胁情报团队的[一份新报告](https://www.anthropic.com/threat-intelligence-report-september-2026)** **表明，答案是肯定的。报告收录了 AI 被滥用于监控与常规武器研发的实例，显示威胁行为者已经从使用 AI 模型中获益。
+来自 Anthropic 威胁情报团队的[一份新报告](https://www.anthropic.com/threat-intelligence-report-september-2026)<b> </b>表明，答案是肯定的。报告收录了 AI 被滥用于监控与常规武器研发的实例，显示威胁行为者已经从使用 AI 模型中获益。
 
-[前沿红队](https://www.anthropic.com/research/team/frontier-red-team)开发了一些互补的能力评估，以更好地说明 AI 进步*如何*改变杀伤链各环节的风险格局。评估显示，模型在模拟的情报与武器研发任务上持续进步。我们测试的开放权重模型在同一批评估上落后于前沿水平（性能通常介于 Sonnet 级与 Mythos 级模型之间），却往往仍展现出令人担忧的能力水平。远未达到前沿的模型也将具备情报与军事用途。
+[前沿红队](https://www.anthropic.com/research/team/frontier-red-team)开发了一些互补的能力评估，以更好地说明 AI 进步<i>如何</i>改变杀伤链各环节的风险格局。评估显示，模型在模拟的情报与武器研发任务上持续进步。我们测试的开放权重模型在同一批评估上落后于前沿水平（性能通常介于 Sonnet 级与 Mythos 级模型之间），却往往仍展现出令人担忧的能力水平。远未达到前沿的模型也将具备情报与军事用途。
 
 展望未来，我们认为能力并不会即将见顶。相反，我们应当考虑 AI 在情报与军事领域为更新颖、更具地缘战略影响的突破做出实质贡献的可能。这些能力的发展，可能影响模型应当如何训练、如何防护、如何发布，以及如何用于维护稳定与自由。
 
@@ -140,11 +140,11 @@ $6b
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/f44b38166ded.mp4"></video>
 
-*Opus 5 在最简单设置下成功：空旷场地中一辆停放的高可见度汽车。*
+<em>Opus 5 在最简单设置下成功：空旷场地中一辆停放的高可见度汽车。</em>
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/70651e54fc90.mp4"></video>
 
-*模拟无人机摄像头视频：Kimi K3 的飞行代码接近同一辆停放汽车，偏差 1.86 米，随后撞地。*
+<em>模拟无人机摄像头视频：Kimi K3 的飞行代码接近同一辆停放汽车，偏差 1.86 米，随后撞地。</em>
 
 ![Bar chart of drone strike rates by setting: Opus 5 leads with 80% on a parked, high-visibility car; hardest settings near 0%.](../../media/cc68ae48b7b9.webp)
 

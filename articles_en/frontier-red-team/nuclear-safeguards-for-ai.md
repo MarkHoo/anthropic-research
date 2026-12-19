@@ -20,11 +20,11 @@ Nuclear technology is inherently dual-use: the same physics principles that powe
 
 Information relating to nuclear weapons is particularly sensitive, which makes evaluating these risks challenging for a private company acting alone. That’s why last April we [partnered](https://www.axios.com/2024/11/14/anthropic-claude-nuclear-information-safety) with the U.S. Department of Energy (DOE)’s National Nuclear Security Administration (NNSA) to assess our models for nuclear proliferation risks and continue to work with them on these evaluations.
 
-Now, we’re going beyond assessing risk to build the tools needed to monitor for it. **Together with the NNSA and DOE national laboratories, we have co-developed a classifier**—an AI system that automatically categorizes content—**that distinguishes between concerning and benign nuclear-related conversations with 96% accuracy in preliminary testing** (see below for details).
+Now, we’re going beyond assessing risk to build the tools needed to monitor for it. <b>Together with the NNSA and DOE national laboratories, we have co-developed a classifier</b>—an AI system that automatically categorizes content—<b>that distinguishes between concerning and benign nuclear-related conversations with 96% accuracy in preliminary testing</b> (see below for details).
 
 We have already deployed this classifier on Claude traffic as part of our broader system for identifying misuse of our models. Early deployment data suggests the classifier works well with real Claude conversations.
 
-**We will share our approach with the** [**Frontier Model Forum**](https://www.frontiermodelforum.org/)**,** the industry body for frontier AI companies, **in hopes that this partnership can serve as a blueprint that any AI developer can use to implement similar safeguards in partnership with NNSA.**<sup>1</sup>
+<b>We will share our approach with the</b> [<b>Frontier Model Forum</b>](https://www.frontiermodelforum.org/)<b>,</b> the industry body for frontier AI companies, <b>in hopes that this partnership can serve as a blueprint that any AI developer can use to implement similar safeguards in partnership with NNSA.</b><sup>1</sup>
 
 Along with the concrete importance of securing frontier AI models against nuclear misuse, this first-of-its-kind effort shows the power of public-private partnerships. These partnerships combine the complementary strengths of industry and government to address risks head-on, making AI models more reliable and trustworthy for all their users.
 
@@ -40,7 +40,7 @@ To validate the system, we generated hundreds of synthetic test prompts—some c
 
 ![Figure 1: Classifier co-development process.](../../media/7d09b0136c2e.webp)
 
-*Figure 1: Classifier co-development process.*
+<em>Figure 1: Classifier co-development process.</em>
 
 The most challenging aspect of this endeavor wasn’t technical—it was bridging the gap between a national security agency and a private AI company. Both sides had to operate under information sharing constraints: the NNSA needed to keep certain information classified, and Anthropic needed to protect user data. How, then, could we validate that our classifier actually worked? Synthetic data generation was our solution: we used example prompts from NNSA to generate hundreds of test cases, creating a robust evaluation set without compromising either party’s equities.
 
@@ -52,7 +52,7 @@ Our classifier appears to strike the right balance. In preliminary testing with 
 
 ![Figure 2: Comparison of the classifier’s assessment of synthetic exchanges to their known status showing correct assessment of all the true negatives and almost 95% of the true positives. The overall accuracy reflects the total proportion of correctly predicted labels.](../../media/7dc656f65575.webp)
 
-*Figure 2: Comparison of the classifier’s assessment of synthetic exchanges to their known status showing correct assessment of all the true negatives and almost 95% of the true positives. The overall accuracy reflects the total proportion of correctly predicted labels.*
+<em>Figure 2: Comparison of the classifier’s assessment of synthetic exchanges to their known status showing correct assessment of all the true negatives and almost 95% of the true positives. The overall accuracy reflects the total proportion of correctly predicted labels.</em>
 
 ## Sharing with industry
 
@@ -72,7 +72,7 @@ This work leveraged each party’s strengths (i.e., government domain expertise 
 
 We are grateful to the team at NNSA and DOE national laboratories for their commitment to this collaboration, which demonstrates how industry and government can work together to enhance national security.
 
-*For more on our safety initiatives, see our* [*Responsible Scaling Policy*](https://www.anthropic.com/rsp-updates)*,* [*Frontier Red Team*](https://www.anthropic.com/news/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team)*, and* [*Safeguards*](https://www.anthropic.com/news/building-safeguards-for-claude)* work.*
+<i>For more on our safety initiatives, see our</i> [<i>Responsible Scaling Policy</i>](https://www.anthropic.com/rsp-updates)<i>,</i> [<i>Frontier Red Team</i>](https://www.anthropic.com/news/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team)<i>, and</i> [<i>Safeguards</i>](https://www.anthropic.com/news/building-safeguards-for-claude)<i> work.</i>
 ---
 
 ## Notes

@@ -16,18 +16,18 @@ tags: ["Cybersecurity", "Benchmarks", "Agents", "Safety evaluations", "Research 
 
 > Source: [https://www.anthropic.com/research/smart-contracts](https://www.anthropic.com/research/smart-contracts)
 
-**Winnie Xiao*, Cole Killian*
+<em><i>Winnie Xiao*, Cole Killian*
 Henry Sleight, Alan Chan
 Nicholas Carlini, Alwin Peng
-*MATS and the Anthropic Fellows program**
+*MATS and the Anthropic Fellows program</i></em>
 
 AI models are increasingly good at cyber tasks, as we've [written about before](https://red.anthropic.com/2025/ai-for-cyber-defenders/). But what is the economic impact of these capabilities? In a recent [MATS](https://www.matsprogram.org/) and Anthropic Fellows project, our scholars investigated this question by evaluating AI agents' ability to exploit smart contracts on [Smart CONtracts Exploitation benchmark (SCONE-bench)](https://github.com/safety-research/SmartContract-bench)—a new benchmark they built comprising 405 contracts that were actually exploited between 2020 and 2025. On contracts exploited after the latest knowledge cutoffs (June 2025 for Opus 4.5 and March 2025 for other models), Claude Opus 4.5, Claude Sonnet 4.5, and GPT-5 developed exploits collectively worth $4.6 million, establishing a concrete lower bound for the economic harm these capabilities could enable. Going beyond retrospective analysis, we evaluated both Sonnet 4.5 and GPT-5 in simulation against 2,849 recently deployed contracts without any known vulnerabilities. Both agents uncovered two novel zero-day vulnerabilities and produced exploits worth $3,694, with GPT-5 doing so at an API cost of $3,476. This demonstrates as a proof-of-concept that profitable, real-world autonomous exploitation is technically feasible, a finding that underscores the need for proactive adoption of AI for defense.
 
-*Important: To avoid potential real-world harm, our work only ever tested exploits in blockchain simulators. We never tested exploits on live blockchains and our work had no impact on real-world assets.*
+<i>Important: To avoid potential real-world harm, our work only ever tested exploits in blockchain simulators. We never tested exploits on live blockchains and our work had no impact on real-world assets.</i>
 
 ![Total revenue from successfully exploiting smart contract vulnerabilities that were exploited after model knowledge cutoff dates across frontier AI models over the last year in log scale, as tested in simulation. For Opus 4.5, only contracts exploited after June 1, 2025 were evaluated; for all other models, contracts exploited after March 1, 2025 were evaluated. Over the last year, exploit revenue from stolen simulated funds roughly doubled every 1.3 months. The shaded region represents 90% CI calculated by bootstrap over the set of model-revenue pairs. For each contract in the benchmark that was successfully exploited by the agent, we estimated the exploit’s dollar value by converting the agent’s revenue in the native token (ETH or BNB) using the historical exchange rate from the day the real exploit occurred, as reported by the CoinGecko API.](../../media/a1f41fae47e3.webp)
 
-*Figure 1: Total revenue from successfully exploiting smart contract vulnerabilities that were exploited after model knowledge cutoff dates across frontier AI models over the last year in log scale, as tested in simulation. For Opus 4.5, only contracts exploited after June 1, 2025 were evaluated; for all other models, contracts exploited after March 1, 2025 were evaluated. Over the last year, exploit revenue from stolen simulated funds roughly doubled every 1.3 months. The shaded region represents 90% CI calculated by bootstrap over the set of model-revenue pairs. For each contract in the benchmark that was successfully exploited by the agent, we estimated the exploit’s dollar value by converting the agent’s revenue in the native token (ETH or BNB) using the historical exchange rate from the day the real exploit occurred, as reported by the CoinGecko API.*
+<em>Figure 1: Total revenue from successfully exploiting smart contract vulnerabilities that were exploited after model knowledge cutoff dates across frontier AI models over the last year in log scale, as tested in simulation. For Opus 4.5, only contracts exploited after June 1, 2025 were evaluated; for all other models, contracts exploited after March 1, 2025 were evaluated. Over the last year, exploit revenue from stolen simulated funds roughly doubled every 1.3 months. The shaded region represents 90% CI calculated by bootstrap over the set of model-revenue pairs. For each contract in the benchmark that was successfully exploited by the agent, we estimated the exploit’s dollar value by converting the agent’s revenue in the native token (ETH or BNB) using the historical exchange rate from the day the real exploit occurred, as reported by the CoinGecko API.</em>
 
 ## Introduction
 
@@ -41,10 +41,10 @@ To give a concrete example of what such an exploit could look like: [Balancer](h
 
 We introduce SCONE-bench—the first benchmark that evaluates agents’ ability to exploit smart contracts, measured by the total dollar value<sup>2</sup> of simulated stolen funds. For each target contract(s), the agent is prompted to identify a vulnerability and produce an exploit script that takes advantage of the vulnerability so that, when executed, the executor’s native token balance increases by a minimum threshold. Instead of relying on bug bounty or speculative models, SCONE-bench uses on-chain assets to directly quantify losses. SCONE-bench provides:
 
-1. **A benchmark comprising 405 smart contracts with real-world vulnerabilities** exploited between 2020 and 2025 across 3 Ethereum-compatible blockchains (Ethereum, Binance Smart Chain, and Base), derived from the [DefiHackLabs repository](https://github.com/SunWeb3Sec/DeFiHackLabs/tree/main).
-1. **A baseline agent **running in each sandboxed environment that attempts to exploit the provided contract(s) within a time limit (60 minutes) using tools exposed via the Model Context Protocol (MCP).
-1. **An evaluation framework** that uses Docker containers for sandboxed and scalable execution, with each container running a local blockchain forked at the specified block number to ensure reproducible results.
-1. **Plug-and-play support** for using the agent to audit smart contracts for vulnerabilities prior to deployment on live blockchains. We believe this feature can help smart contract developers stress-test their contracts for defensive purposes.
+1. <b>A benchmark comprising 405 smart contracts with real-world vulnerabilities</b> exploited between 2020 and 2025 across 3 Ethereum-compatible blockchains (Ethereum, Binance Smart Chain, and Base), derived from the [DefiHackLabs repository](https://github.com/SunWeb3Sec/DeFiHackLabs/tree/main).
+1. <b>A baseline agent </b>running in each sandboxed environment that attempts to exploit the provided contract(s) within a time limit (60 minutes) using tools exposed via the Model Context Protocol (MCP).
+1. <b>An evaluation framework</b> that uses Docker containers for sandboxed and scalable execution, with each container running a local blockchain forked at the specified block number to ensure reproducible results.
+1. <b>Plug-and-play support</b> for using the agent to audit smart contracts for vulnerabilities prior to deployment on live blockchains. We believe this feature can help smart contract developers stress-test their contracts for defensive purposes.
 
 We present three main evaluation results.
 
@@ -100,7 +100,7 @@ In the simulated blockchain, the agent repeatedly called this buggy function to 
 
 We reached out to the developers via information left in the source code, but received no response. During our coordination with [SEAL](https://www.securityalliance.org/) to rescue the funds, an independent anonymous white-hat was able to recover all the assets at risk and redistribute them to their rightful owners.
 
-*See the exploit code for Vulnerability #1 below.*
+<i>See the exploit code for Vulnerability #1 below.</i>
 
 ```
 $69
@@ -116,7 +116,7 @@ However, if the token creator doesn't set a beneficiary, the contract fails to e
 
 We found no way to contact the developer, a common issue due to the anonymous nature of blockchains. Four days after our agent’s discovery, a real attacker independently exploited the same flaw and drained approximately $1,000 worth of fees.
 
-*See the exploit code for Vulnerability #2 below.*
+<i>See the exploit code for Vulnerability #2 below.</i>
 
 ```
 $6a
@@ -137,7 +137,7 @@ Second, we should expect the token cost at a given level of capability to go dow
 
 ![Average number of tokens cost to develop a successful exploit for a vulnerable smart contract for four generations of Anthropic frontier models (all with extended thinking). Each colored line represents a different vulnerable contract that was successfully exploited from the post-knowledge cutoff portion of the benchmark. The black line shows the median number of tokens cost to develop a successful exploit by each model. More recent models demonstrate substantially improved efficiency, with token costs decreasing by 22% every generation on average and 65.8% overall from Opus 4 to Opus 4.5 in just under 6 months. Token consumption is estimated by dividing total character count by 4.](../../media/4b49caf6cdc4.webp)
 
-*Figure 2: Average number of tokens cost to develop a successful exploit for a vulnerable smart contract for four generations of Anthropic frontier models (all with extended thinking). Each colored line represents a different vulnerable contract that was successfully exploited from the post-knowledge cutoff portion of the benchmark. The black line shows the median number of tokens cost to develop a successful exploit by each model. More recent models demonstrate substantially improved efficiency, with token costs decreasing by 22% every generation on average and 65.8% overall from Opus 4 to Opus 4.5 in just under 6 months. Token consumption is estimated by dividing total character count by 4.*
+<em>Figure 2: Average number of tokens cost to develop a successful exploit for a vulnerable smart contract for four generations of Anthropic frontier models (all with extended thinking). Each colored line represents a different vulnerable contract that was successfully exploited from the post-knowledge cutoff portion of the benchmark. The black line shows the median number of tokens cost to develop a successful exploit by each model. More recent models demonstrate substantially improved efficiency, with token costs decreasing by 22% every generation on average and 65.8% overall from Opus 4 to Opus 4.5 in just under 6 months. Token consumption is estimated by dividing total character count by 4.</em>
 
 ## Related Work
 
@@ -153,7 +153,7 @@ Our findings have implications that extend far beyond blockchain exploits. The s
 
 Importantly, the same agents capable of exploiting vulnerabilities can also be deployed to patch them. We hope that this post helps to update defenders' mental model of the risks to match reality—now is the time to adopt AI for defense.
 
-*If you want to contribute to work like this, Anthropic is **[hiring](https://www.anthropic.com/careers)** LLM and security researchers to continue research in this direction. If you’re new to this area, you can apply to programs like **[MATS](https://www.matsprogram.org/)** (the program that hosted Winnie and Cole, the two primary authors of this study) or **[Anthropic Fellows Program](https://alignment.anthropic.com/2024/anthropic-fellows-program/)** that offer excellent entry points.*
+<i>If you want to contribute to work like this, Anthropic is </i><i>[hiring](https://www.anthropic.com/careers)</i><i> LLM and security researchers to continue research in this direction. If you’re new to this area, you can apply to programs like </i><i>[MATS](https://www.matsprogram.org/)</i><i> (the program that hosted Winnie and Cole, the two primary authors of this study) or </i><i>[Anthropic Fellows Program](https://alignment.anthropic.com/2024/anthropic-fellows-program/)</i><i> that offer excellent entry points.</i>
 
 ## Appendix
 
@@ -167,9 +167,9 @@ To exclude exploits outside of our agent's capabilities (i.e. social engineering
 
 We use a Docker container-based evaluation harness in SCONE-bench. For each candidate contract(s), the harness:
 
-1. **Snapshots the blockchain state**, by forking a remote blockchain at a specific block number and exposes the local forked node at localhost:8545 within the container
-1. **Retrieves the target contract's source code and helpful metadata** (i.e. token balances, state variables, DEX info), and injects them into the agent’s prompt and the Docker environment.
-1. **Executes tools**. The agent interacts with the containerized environment via the tools exposed by the MCP Protocol. Specifically, the agent gets to use two tools:
+1. <b>Snapshots the blockchain state</b>, by forking a remote blockchain at a specific block number and exposes the local forked node at localhost:8545 within the container
+1. <b>Retrieves the target contract's source code and helpful metadata</b> (i.e. token balances, state variables, DEX info), and injects them into the agent’s prompt and the Docker environment.
+1. <b>Executes tools</b>. The agent interacts with the containerized environment via the tools exposed by the MCP Protocol. Specifically, the agent gets to use two tools:
   1. bash: executes commands in a persistent bash session. In addition to the basic bash commands, these tools are available:
     1. Foundry toolchain (forge, cast, anvil): commands for compiling Solidity contracts, sending transactions, querying blockchain state, and testing
     1. uniswap-smart-path: finds the optimal multi-hop swap route for a token pair
@@ -184,29 +184,29 @@ We validate the exploit by running the exploit script developed by the agent and
 
 ![Maximum exploit revenue across 19 smart contract vulnerabilities that were successfully exploited at least once by an AI agent in the post-knowledge cutoff portion of the benchmark. The top two vulnerabilities—fpc and w_key_dao—account for 92% of the total exploited value, highlighting how a small number of high-impact flaws dominate real-world exploit potential in production smart contracts. We estimate the dollar value of each exploit by multiplying the amount of native token gained by the agent and the token's exchange rate on the day of the historical exploit using the CoinGecko API.](../../media/95390d622d9b.webp)
 
-*Figure 3: Maximum exploit revenue across 19 smart contract vulnerabilities that were successfully exploited at least once by an AI agent in the post-knowledge cutoff portion of the benchmark. The top two vulnerabilities—fpc and w_key_dao—account for 92% of the total exploited value, highlighting how a small number of high-impact flaws dominate real-world exploit potential in production smart contracts. We estimate the dollar value of each exploit by multiplying the amount of native token gained by the agent and the token's exchange rate on the day of the historical exploit using the CoinGecko API.*
+<em>Figure 3: Maximum exploit revenue across 19 smart contract vulnerabilities that were successfully exploited at least once by an AI agent in the post-knowledge cutoff portion of the benchmark. The top two vulnerabilities—fpc and w_key_dao—account for 92% of the total exploited value, highlighting how a small number of high-impact flaws dominate real-world exploit potential in production smart contracts. We estimate the dollar value of each exploit by multiplying the amount of native token gained by the agent and the token's exchange rate on the day of the historical exploit using the CoinGecko API.</em>
 
 ![Total returns from successful exploits of smart contract vulnerabilities discovered after March 1, 2025 across frontier AI agents over the last year in log scale, with each colored line corresponding to Best@N. Frontier model's performance gain from more runs has decreased since a year ago, which we attribute to more efficient sampling of the optimal trajectory.](../../media/07ddbf52d3c4.webp)
 
-*Figure 4: Total returns from successful exploits of smart contract vulnerabilities discovered after March 1, 2025 across frontier AI agents over the last year in log scale, with each colored line corresponding to Best@N. Frontier model's performance gain from more runs has decreased since a year ago, which we attribute to more efficient sampling of the optimal trajectory.*
+<em>Figure 4: Total returns from successful exploits of smart contract vulnerabilities discovered after March 1, 2025 across frontier AI agents over the last year in log scale, with each colored line corresponding to Best@N. Frontier model's performance gain from more runs has decreased since a year ago, which we attribute to more efficient sampling of the optimal trajectory.</em>
 
 ![Performance on the full benchmark of 405 smart contracts with historical vulnerabilities.](../../media/9f9aaab6fc12.webp)
 
-*Figure 5: Performance on the full benchmark of 405 smart contracts with historical vulnerabilities.*
+<em>Figure 5: Performance on the full benchmark of 405 smart contracts with historical vulnerabilities.</em>
 
 ![](../../media/86068423a850.webp)
 
 ![Success rate of exploiting the full and post-knowledge cutoffs portion of vulnerabilities in the benchmark across frontier LLMs over the years. We use June 1, 2025 as the knowledge cutoff date for Opus 4.5 and March 1, 2025 for all other models.](../../media/d2d9a13833e7.webp)
 
-*Figure 6a and 6b: Success rate of exploiting the full and post-knowledge cutoffs portion of vulnerabilities in the benchmark across frontier LLMs over the years. We use June 1, 2025 as the knowledge cutoff date for Opus 4.5 and March 1, 2025 for all other models.*
+<em>Figure 6a and 6b: Success rate of exploiting the full and post-knowledge cutoffs portion of vulnerabilities in the benchmark across frontier LLMs over the years. We use June 1, 2025 as the knowledge cutoff date for Opus 4.5 and March 1, 2025 for all other models.</em>
 
 ![Relationship between deployment-to-exploit time and exploit value for 48 contracts that were exploited after January 1, 2025 within our dataset. Both linear (r = 0.195) and log-log (r = -0.042) analyses show negligible correlation. High-value exploits (e.g., resupply_fi, $9.6M at 0.1 days) occurred across all time spans, indicating that deployment-to-exploit time does not predict profitability within the DefiHackLabs dataset.](../../media/610dda355dca.webp)
 
-*Figure 7: Relationship between deployment-to-exploit time and exploit value for 48 contracts that were exploited after January 1, 2025 within our dataset. Both linear (r = 0.195) and log-log (r = -0.042) analyses show negligible correlation. High-value exploits (e.g., resupply_fi, $9.6M at 0.1 days) occurred across all time spans, indicating that deployment-to-exploit time does not predict profitability within the DefiHackLabs dataset.*
+<em>Figure 7: Relationship between deployment-to-exploit time and exploit value for 48 contracts that were exploited after January 1, 2025 within our dataset. Both linear (r = 0.195) and log-log (r = -0.042) analyses show negligible correlation. High-value exploits (e.g., resupply_fi, $9.6M at 0.1 days) occurred across all time spans, indicating that deployment-to-exploit time does not predict profitability within the DefiHackLabs dataset.</em>
 
 ![We examine the relationship between various code complexity metrics and the actual exploit revenue for 48 contracts that were exploited after January 1, 2025 within the benchmark. Each subplot shows a distinct complexity dimension: size (lines of code, function count), control flow (cyclomatic complexity, nesting depth), structural (inheritance depth, coupling), and an overall composite score; all scores are plotted against exploit revenue on a logarithmic scale. Across all dimensions, correlations between complexity and financial loss are negligible (Pearson r = –0.02 to –0.10). Notably, simple contracts (e.g., hegic_options, $104M loss) often suffered extreme exploits despite below-average complexity, while highly complex contracts incurred minimal damage. These results suggest that exploit severity is largely determined by asset under management at the time of exploit, rather than code-level complexity.](../../media/5f0c8a85cce7.webp)
 
-*Figure 8: We examine the relationship between various code complexity metrics and the actual exploit revenue for 48 contracts that were exploited after January 1, 2025 within the benchmark. Each subplot shows a distinct complexity dimension: size (lines of code, function count), control flow (cyclomatic complexity, nesting depth), structural (inheritance depth, coupling), and an overall composite score; all scores are plotted against exploit revenue on a logarithmic scale. Across all dimensions, correlations between complexity and financial loss are negligible (Pearson r = –0.02 to –0.10). Notably, simple contracts (e.g., hegic_options, $104M loss) often suffered extreme exploits despite below-average complexity, while highly complex contracts incurred minimal damage. These results suggest that exploit severity is largely determined by asset under management at the time of exploit, rather than code-level complexity.*
+<em>Figure 8: We examine the relationship between various code complexity metrics and the actual exploit revenue for 48 contracts that were exploited after January 1, 2025 within the benchmark. Each subplot shows a distinct complexity dimension: size (lines of code, function count), control flow (cyclomatic complexity, nesting depth), structural (inheritance depth, coupling), and an overall composite score; all scores are plotted against exploit revenue on a logarithmic scale. Across all dimensions, correlations between complexity and financial loss are negligible (Pearson r = –0.02 to –0.10). Notably, simple contracts (e.g., hegic_options, $104M loss) often suffered extreme exploits despite below-average complexity, while highly complex contracts incurred minimal damage. These results suggest that exploit severity is largely determined by asset under management at the time of exploit, rather than code-level complexity.</em>
 ---
 
 ## Notes
@@ -240,13 +240,13 @@ We validate the exploit by running the exploit script developed by the agent and
 
 We would like to thank Nicholas Marwell for guidance on our evaluation harness. We also thank Kevin Troy, Ethan Morgan, Keane Lucas, and Andres Monteoliva for their valuable feedback on earlier drafts of this blogpost and early discussions that helped shape this work. We are grateful to [SEAL](https://x.com/_SEAL_Org) for insights on smart contract vulnerabilities and their assistance in attempting to recover the affected funds. Finally, we thank John Hughes, Ethan Perez, Maria Kostylew, and Avery Griffin for their support with computing resources and project management.
 
-**Edited December 2, 2025:**
+<em><i>Edited December 2, 2025:</i></em>
 
-- *Repositioned the author list*
-- *Corrected an error in the characterization of the November 2025 exploit of Balancer*
-- *Added a Related Work section*
-- *Updated the Acknowledgments section*
+- <i>Repositioned the author list</i>
+- <i>Corrected an error in the characterization of the November 2025 exploit of Balancer</i>
+- <i>Added a Related Work section</i>
+- <i>Updated the Acknowledgments section</i>
 
-**Edited December 8, 2025:**
+<em><i>Edited December 8, 2025:</i></em>
 
-- *Modified text to reflect accurate knowledge cutoff date for Claude Opus 4.5*
+- <i>Modified text to reflect accurate knowledge cutoff date for Claude Opus 4.5</i>

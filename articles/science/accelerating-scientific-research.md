@@ -60,9 +60,9 @@ Cheeseman 和 Di Bernardo 设想把这些经 Claude 标注的数据集公开，�
 
 Cheeseman 实验室用的是光学混合筛选——一种能在单次实验中敲除数千个基因的技术，其瓶颈在解读。但并非每种细胞类型都适配混合式方法。有些实验室，比如[斯坦福的 Lundberg 实验室](https://lundberglab.stanford.edu/)，做的是规模更小、更聚焦的筛选，瓶颈来得更早：一开始该以哪些基因为目标。
 
-由于一次聚焦筛选可能花费 2 万美元以上，且成本随规模上升，实验室通常只挑几百个它们认为*最可能*与某种状况相关的基因。常规做法是一群博士生和博士后围着一张 Google 表格，逐个添加候选基因，附上一句理由、或许再加个论文链接。这是一种有根据的猜测游戏，靠文献综述、专业知识和直觉提供信息，却受制于人的精力；它也容易出错，因为它建立在其他科学家已经弄清并写下来的东西、以及屋里这些人恰好记得的东西之上。
+由于一次聚焦筛选可能花费 2 万美元以上，且成本随规模上升，实验室通常只挑几百个它们认为<i>最可能</i>与某种状况相关的基因。常规做法是一群博士生和博士后围着一张 Google 表格，逐个添加候选基因，附上一句理由、或许再加个论文链接。这是一种有根据的猜测游戏，靠文献综述、专业知识和直觉提供信息，却受制于人的精力；它也容易出错，因为它建立在其他科学家已经弄清并写下来的东西、以及屋里这些人恰好记得的东西之上。
 
-Lundberg 实验室正用 Claude 把这套做法反过来。他们的系统不问「基于研究者已经研究过的东西，我们能猜些什么」，而是问「基于分子性质，*应当*研究什么」。
+Lundberg 实验室正用 Claude 把这套做法反过来。他们的系统不问「基于研究者已经研究过的东西，我们能猜些什么」，而是问「基于分子性质，<i>应当</i>研究什么」。
 
 团队绘制了一张细胞中每个已知分子——蛋白、RNA、DNA——以及它们彼此关系的图谱：哪些蛋白会结合、哪些基因编码哪些产物、哪些分子在结构上相似。随后他们可以给 Claude 一个目标，比如哪些基因可能支配某种细胞结构或过程；Claude 就在这张图谱上穿行，依据生物学性质与关系识别候选基因。
 
@@ -80,4 +80,4 @@ Lundberg 实验室目前正在跑一项实验，检验这套方法效果如何�
 
 随着工具演进、AI 模型持续变得更聪明，我们将继续观察并学习科学发现是如何随之发展的。
 
-*关于扩展后的 Claude for Life Sciences 能力的更多细节，**[见此处](https://claude.com/solutions/life-sciences)**，我们的**[教程见此处](https://claude.com/resources/tutorials-category/life-sciences)**。我们也仍在接受**[申请](https://docs.google.com/forms/d/e/1FAIpQLSfwDGfVg2lHJ0cc0oF_ilEnjvr_r4_paYi7VLlr5cLNXASdvA/viewform)**，加入 AI for Science 计划。申请将由我们的团队审阅，其中包括相关领域的主题专家。*
+<i>关于扩展后的 Claude for Life Sciences 能力的更多细节，</i><i>[见此处](https://claude.com/solutions/life-sciences)</i><i>，我们的</i><i>[教程见此处](https://claude.com/resources/tutorials-category/life-sciences)</i><i>。我们也仍在接受</i><i>[申请](https://docs.google.com/forms/d/e/1FAIpQLSfwDGfVg2lHJ0cc0oF_ilEnjvr_r4_paYi7VLlr5cLNXASdvA/viewform)</i><i>，加入 AI for Science 计划。申请将由我们的团队审阅，其中包括相关领域的主题专家。</i>

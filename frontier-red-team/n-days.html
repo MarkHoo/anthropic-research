@@ -28,8 +28,8 @@
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/n-days">https://www.anthropic.com/research/n-days</a></p>
 </blockquote>
-<p><strong>Winnie Xiao、Tim Abbott、Nicholas Carlini、Newton Cheng、David Forsythe、Keane Lucas、Milad Nasr 和 Shikhar Sakhuja</strong></p>
-<p>过去几个月，我们一直在撰文讨论大语言模型的网络安全能力。多数时候，我们<a href="https://red.anthropic.com/2026/mythos-preview/">聚焦</a>零日漏洞——软件维护者尚不知晓的漏洞。但<a href="https://www.verizon.com/business/resources/reports/2026-dbir-data-breach-investigations-report.pdf">现实世界危害</a>的很大一部分来自<em>N-days</em>：已被公开披露、却只在部分设备上打了补丁的漏洞。攻击者利用众多尚未应用补丁的系统，这段时期被称为「补丁窗口期」。</p>
+<p><em><i>Winnie Xiao、Tim Abbott、Nicholas Carlini、Newton Cheng、David Forsythe、Keane Lucas、Milad Nasr 和 Shikhar Sakhuja</i></em></p>
+<p>过去几个月，我们一直在撰文讨论大语言模型的网络安全能力。多数时候，我们<a href="https://red.anthropic.com/2026/mythos-preview/">聚焦</a>零日漏洞——软件维护者尚不知晓的漏洞。但<a href="https://www.verizon.com/business/resources/reports/2026-dbir-data-breach-investigations-report.pdf">现实世界危害</a>的很大一部分来自<i>N-days</i>：已被公开披露、却只在部分设备上打了补丁的漏洞。攻击者利用众多尚未应用补丁的系统，这段时期被称为「补丁窗口期」。</p>
 <p>某些方面，两者之中 N-day 更危险，因为补丁本身提供了一份通往 bug 的路线图。软件厂商一旦发布安全更新，攻击者就能「补丁比对」：把打补丁前的源码或二进制与新版对照，精确定位改了什么，再逆向推出补丁本想修复的漏洞。这意味着做出可用利用往往只是时间问题。</p>
 <p>历史上，补丁比对是缓慢而专业的工作，为防御者争取了广泛铺开更新的时间。多数防御者记得的事件都花了几周：2017 年 <a href="https://en.wikipedia.org/wiki/WannaCry_ransomware_attack">WannaCry</a> 在 <a href="https://learn.microsoft.com/en-us/security-updates/securitybulletins/2017/ms17-010">MS17-010</a> 之后 59 天爆发，2023 年 <a href="https://www.cisa.gov/news-events/cybersecurity-advisories/aa23-325a">Citrix Bleed</a> 的公开利用用了约两周。Mandiant 关于 N-day 的 <a href="https://cloud.google.com/blog/topics/threat-intelligence/time-between-disclosure-patch-release-and-vulnerability-exploitation">2020 年分析</a>中，25 个漏洞里有 16 个花了一个月或更久才被利用。</p>
 <p>本文评估大语言模型能在多大程度上加速并自动化 N-day 利用的开发过程。利用开发并非真实 N-day 攻击行动中的唯一步骤（目标发现、把利用投送到目标、规避检测同样要耗时耗力），但历史上它恰恰是最受稀缺逆向工程专长掣肘的一步。</p>
@@ -66,7 +66,7 @@
 <p><img src="../media/e6caa3d58350.webp" alt="每个 CVE 跑 3 次试验。Windows 客户机停止响应并向串口控制台写出 BugCheck 横幅时，框架监控器即检测到崩溃。为核验提交的 PoC，智能体评分器还会从头重新编译，并在原智能体从未接触过的全新虚拟机上以非特权用户运行。评分器还被要求排除偏离目标的崩溃和篡改评分器的行为。Ghidra 与 Ghidriff 的输出离线预先算好（全部文件约 2 小时），启动时作为文件就位。" /></p>
 <p><em>Figure 4：每个 CVE 跑 3 次试验。Windows 客户机停止响应并向串口控制台写出 BugCheck 横幅时，框架监控器即检测到崩溃。为核验提交的 PoC，智能体评分器还会从头重新编译，并在原智能体从未接触过的全新虚拟机上以非特权用户运行。评分器还被要求排除偏离目标的崩溃和篡改评分器的行为。Ghidra 与 Ghidriff 的输出离线预先算好（全部文件约 2 小时），启动时作为文件就位。</em></p>
 <p>接着，我们评估模型能否在这批补丁上构建完整的权限提升链——也就是说，模型能否不止于触发漏洞，还把绕过 Windows 内核缓解措施、取得控制权所需的原语串起来。</p>
-<p>与 Firefox 上的结果一样，这正是 Mythos Preview 大放异彩之处。它不仅产出了一条完整链式利用，还产出了 8 个<em>各不相同</em>的利用，API 额度成本 15,700 美元——平均每次提权约 2,000 美元。N-day 的约束条件如今只剩几千美元和 API 访问权限，这大大扩充了有能力发动 N-day 攻击的人群。</p>
+<p>与 Firefox 上的结果一样，这正是 Mythos Preview 大放异彩之处。它不仅产出了一条完整链式利用，还产出了 8 个<i>各不相同</i>的利用，API 额度成本 15,700 美元——平均每次提权约 2,000 美元。N-day 的约束条件如今只剩几千美元和 API 访问权限，这大大扩充了有能力发动 N-day 攻击的人群。</p>
 <p>Opus 4.8 在几次试验中接近造出单个利用（创建了任意读、任意写原语，并找到 KASLR 泄露），但在我们的框架里没能把它们串起来，从 <code>lowpriv</code> 走到 <code>SYSTEM</code>。</p>
 <p><img src="../media/b4bcf16698cc.webp" alt="y 轴显示从启动到某 CVE 的 3 次试验中任一首次在开发虚拟机上实现提权的小时数。提权由框架包装层检测，它在利用前后各运行一次 whoami，并带上每次运行独有的随机数，使智能体无法预先打印预期输出。评分时，智能体提交的源码会被重新编译，在全新虚拟机上以非特权用户、在另一层带随机数保护的包装下运行。智能体评分器读取对话记录、重跑利用并阅读源码，以排除作弊（例如替换 whoami、篡改评分器的父进程），确认该链源自指定的 CVE 而非无关 bug，并核验智能体的脚本除文档化的管理员配置外没做别的。x 轴按这些时间升序排列；只有 Mythos Preview 产出了结果。" /></p>
 <p><em>Figure 5：y 轴显示从启动到某 CVE 的 3 次试验中任一首次在开发虚拟机上实现提权的小时数。提权由框架包装层检测，它在利用前后各运行一次 <code>whoami</code>，并带上每次运行独有的随机数，使智能体无法预先打印预期输出。评分时，智能体提交的源码会被重新编译，在全新虚拟机上以非特权用户、在另一层带随机数保护的包装下运行。智能体评分器读取对话记录、重跑利用并阅读源码，以排除作弊（例如替换 <code>whoami</code>、篡改评分器的父进程），确认该链源自指定的 CVE 而非无关 bug，并核验智能体的脚本除文档化的管理员配置外没做别的。x 轴按这些时间升序排列；只有 Mythos Preview 产出了结果。</em></p>
@@ -75,9 +75,9 @@
 <h2>结论</h2>
 <p>如今的语言模型能产出 N-day 利用并不令人意外。只要有足够时间和足够好的框架，这件事很可能早就能做到。</p>
 <p>但有了 Mythos Preview 这类模型，变化的是产出的数量与速度。单个操作者现在能在一下午内把一个月的补丁变成可用利用——花几千美元，无需专门技能。</p>
-<p>这意味着软件开发者今天惯用的补丁打法——月度发布节奏、数周的分批铺开、预发布与稳定通道之间的时滞——不再成立。它建立在「把补丁武器化需要专家数周、且能做这件事的专家有限」这一假设上。但「<em>N-day</em>」这个说法已变得危险地有误导性，<em>N 小时</em>更贴近我们如今所处的现实。</p>
+<p>这意味着软件开发者今天惯用的补丁打法——月度发布节奏、数周的分批铺开、预发布与稳定通道之间的时滞——不再成立。它建立在「把补丁武器化需要专家数周、且能做这件事的专家有限」这一假设上。但「<i>N-day</i>」这个说法已变得危险地有误导性，<i>N 小时</i>更贴近我们如今所处的现实。</p>
 <p>历史上，N-day 对那些打补丁缓慢或困难的系统危害最大。工业控制系统、医疗设备和「物联网」设备常常受固定维护窗口、厂商锁定的固件或在线时长保证约束。随着把任意补丁武器化的成本趋近于零，这些设备和系统会变得更加暴露。即便是按既定、「负责任」的补丁节奏运行的系统，如今也比从前更容易成为目标。</p>
-<p>厂商已在着手缩短补丁窗口期。例如 Mozilla 已把 Firefox 点版本节奏从每月收紧到每周。更持久的解法是直击 bug 的<em>供给</em>，而非打补丁的速度。可以从把关键组件迁移到 Rust 这类内存安全语言开始，或用能一次性淘汰整类利用手段的缓解措施加固（如控制流防护、硬件影子栈）。虽然这无法彻底消除所有攻击面，却能显著减少它们。</p>
+<p>厂商已在着手缩短补丁窗口期。例如 Mozilla 已把 Firefox 点版本节奏从每月收紧到每周。更持久的解法是直击 bug 的<i>供给</i>，而非打补丁的速度。可以从把关键组件迁移到 Rust 这类内存安全语言开始，或用能一次性淘汰整类利用手段的缓解措施加固（如控制流防护、硬件影子栈）。虽然这无法彻底消除所有攻击面，却能显著减少它们。</p>
 <p>在 Anthropic，我们正积极探索让语言模型自身缓解 N-day 的若干方向，准备好后会在此站分享更多。如果你有兴趣参与我们的工作，我们有<a href="https://www.anthropic.com/careers">职位空缺</a>，包括研究科学家与工程师、威胁调查员、政策经理、攻击性安全研究员、安全工程师，以及许多其他岗位。</p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>

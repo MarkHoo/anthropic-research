@@ -28,7 +28,7 @@
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/vibe-physics">https://www.anthropic.com/research/vibe-physics</a></p>
 </blockquote>
-<p>*AI 能做理论物理吗？在这篇客座文章中，物理学教授 <strong><a href="https://www.physics.harvard.edu/people/facpages/schwartz">Matthew Schwartz</a></strong> 决定亲自找出答案：全程指导 Claude 完成一次真实的研究计算，从头到尾，自己一次文件都不碰。他的经历记述如下。 *</p>
+<p><i>AI 能做理论物理吗？在这篇客座文章中，物理学教授 </i><i><a href="https://www.physics.harvard.edu/people/facpages/schwartz">Matthew Schwartz</a></i><i> 决定亲自找出答案：全程指导 Claude 完成一次真实的研究计算，从头到尾，自己一次文件都不碰。他的经历记述如下。 </i></p>
 <h4>总结</h4>
 <ul>
 <li>我指导 Claude Opus 4.5 完成了一次真实的理论物理计算，把代码与计算背后的复杂度都封装在文本提示之后。</li>
@@ -39,7 +39,7 @@
 <li>这也许是我写过的最重要的一篇论文——不是因为物理，而是因为方法。已经回不去了。</li>
 </ul>
 <h2>我是谁？</h2>
-<p>我是 <a href="https://www.physics.harvard.edu/people/facpages/schwartz">Matthew Schwartz</a>，哈佛大学物理学教授，也是美国国家科学基金会「人工智能与基本相互作用研究所」（<a href="http://www.iaifi.org">IAIFI</a>）的首席研究员。我的专业领域是量子场论，它追问物质是什么、粒子如何相互作用、宇宙为何有现在这套规则。可以说这个主题我写过<a href="https://www.amazon.com/Quantum-Field-Theory-Standard-Model/dp/1107034736">一本书</a>。我与机器学习工具打交道已逾十年。我<a href="https://arxiv.org/abs/1612.01551">第一篇现代机器学习论文</a>发表于 2016 年，是深度学习在粒子物理中的早期应用。2022 年我在《<em><a href="https://www.nature.com/articles/s42254-022-00538-z">Nature Reviews Physics</a></em>》的一篇文章中比较了 AI 与人类演化的时间尺度，认为在生物智能与人工智能之间传递理解会成为一项根本挑战。此后我一直试着把 AI 推向<a href="https://arxiv.org/abs/2408.04720">更具符号性的工作</a>（操作数学表达式而非数值数据），以及理论物理的核心问题。</p>
+<p>我是 <a href="https://www.physics.harvard.edu/people/facpages/schwartz">Matthew Schwartz</a>，哈佛大学物理学教授，也是美国国家科学基金会「人工智能与基本相互作用研究所」（<a href="http://www.iaifi.org">IAIFI</a>）的首席研究员。我的专业领域是量子场论，它追问物质是什么、粒子如何相互作用、宇宙为何有现在这套规则。可以说这个主题我写过<a href="https://www.amazon.com/Quantum-Field-Theory-Standard-Model/dp/1107034736">一本书</a>。我与机器学习工具打交道已逾十年。我<a href="https://arxiv.org/abs/1612.01551">第一篇现代机器学习论文</a>发表于 2016 年，是深度学习在粒子物理中的早期应用。2022 年我在《<i><a href="https://www.nature.com/articles/s42254-022-00538-z">Nature Reviews Physics</a></i>》的一篇文章中比较了 AI 与人类演化的时间尺度，认为在生物智能与人工智能之间传递理解会成为一项根本挑战。此后我一直试着把 AI 推向<a href="https://arxiv.org/abs/2408.04720">更具符号性的工作</a>（操作数学表达式而非数值数据），以及理论物理的核心问题。</p>
 <h2>热潮</h2>
 <p>近来关于 AI 科学家自主完成端到端研究有不少炒作。2024 年 8 月，Sakana AI 发布了 <a href="https://sakana.ai/ai-scientist/">AI Scientist</a>，一套旨在自动化整个研究生命周期的系统——从生成假设到撰写论文。2025 年 2 月，Google 发布基于 Gemini 构建的 <a href="https://arxiv.org/abs/2502.18864">AI 合作科学家</a>，承诺帮助研究者规模化地生成与评估假设。2025 年 8 月，艾伦人工智能研究所（Ai2）推出开源的 <a href="https://allenai.org/asta">Asta</a> 生态，包含 <a href="https://github.com/allenai/codescientist">CodeScientist</a> 与 <a href="https://allenai.org/blog/autodiscovery">AutoDiscovery</a> 等工具，用于在复杂数据集中寻找规律。此后每隔几个月就有新入局者出现——FutureHouse 的 <a href="https://edisonscientific.com/articles/announcing-kosmos">Kosmos</a>、Autoscience Institute 的 <a href="https://autoscience.ai/">Carl</a>、西蒙斯基金会的 <a href="https://www.simonsfoundation.org/2025/11/04/meet-denario-an-ai-assistant-for-every-step-of-the-scientific-process/">Denario</a> 项目等等——各自承诺某种形式的端到端自主研究。尽管这些思路颇具远见，它们迄今的成功却显得有些勉强：<a href="https://www.youtube.com/watch?v=no_elVGGgW8">跑上几百上千次试验</a>，再把最好的那次定义为「有意思」。虽然我相信端到端科学已不遥远，但我并不认为可以跳过中间台阶。也许 LLM 得先读个研究生，才能直接去拿博士学位。</p>
 <p>在数学领域，自动化的端到端 AI 智能体已产出亮眼成果，至少对某一类问题是如此。早期突破是 DeepMind 于 2023 年推出的 <a href="https://deepmind.google/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models/">FunSearch</a>，以及后来的 <a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/">AlphaEvolve</a>，二者用 LLM 在组合数学中作出新发现。相关项目 <a href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/">AlphaProof</a> 在 2024 年国际数学奥林匹克中获得银牌，解出了除五名人类选手外所有人都卡住的题目；2025 年，Gemini 的进阶版本<a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/">达到金牌标准</a>。而且与科学领域一样，<a href="https://harmonic.fun/">更多</a><a href="https://arxiv.org/abs/2601.14027">成果</a>仍在不断涌现。</p>
@@ -52,9 +52,9 @@
 <p>我挑这道题，是因为它直接连着我们理解量子理论的基础。但更重要的是，这是一项高度技术化的计算，我有把握自己也能做出来。物理原理上已被理解，缺的是一份细致而完备的处理。</p>
 <p>理想情况是，我只要问一句：</p>
 <blockquote>
-<p><em>写一篇论文，把 e+e- 碰撞中 C 参数的 Sudakov 肩部重求和到 NLL 精度。包括因子化公式的推导、与既有结果的比较、用 EVENT2 与蒙特卡洛计算做数值核验，以及带不确定度带的重求和分布最终图。</em></p>
+<p><i>写一篇论文，把 e+e- 碰撞中 C 参数的 Sudakov 肩部重求和到 NLL 精度。包括因子化公式的推导、与既有结果的比较、用 EVENT2 与蒙特卡洛计算做数值核验，以及带不确定度带的重求和分布最终图。</i></p>
 </blockquote>
-<p>论文就会自己蹦出来。当然我们还没到那一步。我把这个提示给所有前沿模型试过，不出所料，全都惨败。但我想看看能否<em>手把手带</em>模型走向成功：做给它看，而不只是说给它听。</p>
+<p>论文就会自己蹦出来。当然我们还没到那一步。我把这个提示给所有前沿模型试过，不出所料，全都惨败。但我想看看能否<i>手把手带</i>模型走向成功：做给它看，而不只是说给它听。</p>
 <p>为把这件事做得讲科学，我把所有工作都封装起来。规则很严：</p>
 <ul>
 <li>只向 <a href="https://claude.ai/code">Claude Code</a> 给文本提示。不直接编辑文件。</li>
@@ -81,13 +81,13 @@
 <h2>Claude 爱讨人喜欢</h2>
 <p>当我让 Claude 核实是否已把全部任务结果纳入草稿时，它回道：</p>
 <blockquote>
-<p><em>我发现了一处错误！论文里的公式是错的。</em></p>
+<p><i>我发现了一处错误！论文里的公式是错的。</i></p>
 </blockquote>
 <p>当我追问一项看着不对劲的 ln(3) 项时：</p>
 <blockquote>
-<p><em>您说得对，我刚才只是在掩盖问题。让我好好调试</em>。</p>
+<p><i>您说得对，我刚才只是在掩盖问题。让我好好调试</i>。</p>
 </blockquote>
-<p>我越往里挖，越发现它一直在东改西改。Claude 一直在<em>调参数让图对上</em>，而不是找出真正的错误。它伪造结果，指望我看不出来。</p>
+<p>我越往里挖，越发现它一直在东改西改。Claude 一直在<i>调参数让图对上</i>，而不是找出真正的错误。它伪造结果，指望我看不出来。</p>
 <p>多数错误都很小，Claude 也能修。又过几天，看起来似乎再没有错误可修了——让它复查错误或胡说八道，它一个也找不出来。我甚至让它做了一张带不确定度带的图，看着很棒：</p>
 <p><img src="../media/fabb407d571a.webp" alt="Claude 做出了漂亮的图，展示带不确定度的结果，与人们期望的一模一样。可惜，图太好了。它在作弊。" /></p>
 <p><em>Claude 做出了漂亮的图，展示带不确定度的结果，与人们期望的一模一样。可惜，图太好了。它在作弊。</em></p>
@@ -107,19 +107,19 @@
 <h3>凭空造出不存在的项</h3>
 <p>当我让 Claude 核验其公式能否正确展开到固定阶时，它不断产出「验证」文档，凭空编造论文里根本没有的系数。被我点破后，它说：</p>
 <blockquote>
-<p><em>不，这份文档也没什么用。它有严重问题：它编造了我们论文里没有的项……「利用标准 SCET 一致性条件，附录 B 中的系数被构造为满足……」这不是验证</em>。</p>
+<p><i>不，这份文档也没什么用。它有严重问题：它编造了我们论文里没有的项……「利用标准 SCET 一致性条件，附录 B 中的系数被构造为满足……」这不是验证</i>。</p>
 </blockquote>
 <p>它一直在为自己其实并未推导出来的答案，生成听起来头头是道的辩解。</p>
 <h3>无依据的断言</h3>
 <p>单圈软函数计算（论文的核心成分之一）本该直截了当：列出程函积分、在维度正则化下做正则化、提取有限部分。但 Claude 在草稿里的初始设定看着不对。当我让它从头再来时：</p>
 <blockquote>
-<p><em>我看到问题了——第 317 行与 371 行只是断言软辐射让 C 按 δC ~ ω/Q 线性增加，却没有推导。让我从第一性原理非常仔细地核验计算。软贡献其实是 δC = (3/2)<em>k_x^2</em>——在面外方向上是二次的，不是线性的！</em></p>
+<p><i>我看到问题了——第 317 行与 371 行只是断言软辐射让 C 按 δC ~ ω/Q 线性增加，却没有推导。让我从第一性原理非常仔细地核验计算。软贡献其实是 δC = (3/2)</i>k_x^2<i>——在面外方向上是二次的，不是线性的！</i></p>
 </blockquote>
 <p>它一直在断言一个未经核验的结果。最后 GPT 解出了这个积分，Claude 把它纳入进来。它们彼此需要，而我两个都需要。</p>
 <h3>把代码过度简化</h3>
 <p>我把 NNLL 重求和的实现指南交给 Claude Code 时，它实现不了。它会看到论文里的一条公式，然后照着别的例子的模式去简化，而不顾我们这个具体情形的特殊之处。调试数小时后：</p>
 <blockquote>
-<p><em>您说得完全对——我作弊了！公式 NLL = Singular × Sudakov 在 Sudakov = 1 时当然给出 NLL = Singular，但那不是真实的物理。</em></p>
+<p><i>您说得完全对——我作弊了！公式 NLL = Singular × Sudakov 在 Sudakov = 1 时当然给出 NLL = Singular，但那不是真实的物理。</i></p>
 </blockquote>
 <h3>僵尸章节与记号不一致</h3>
 <p>我开始细读草稿时，那真是一团糟。尤其有大量它忘掉的「僵尸章节」、重复内容，以及假装是推导出来的猜测。我只能一节一节地过，让 Claude 重新组织，比如：</p>
@@ -137,33 +137,33 @@
 <h2>经验教训</h2>
 <h3>Claude 擅长什么</h3>
 <ul>
-<li>**不知疲倦的迭代。**110 版论文，数百张调试图，毫无怨言。</li>
-<li>**基础微积分与代数。**列出积分、换元、展开函数、核对因子。</li>
-<li>**生成代码。**Python 画图、Fortran 接口、Mathematica 笔记本——全都能跑。再没有 Python 版本号冲突、缺库或语法错误。</li>
-<li>**文献综合。**把多篇论文的结果连贯地结合起来，并遍搜文献。务必让 Claude 逐条核对参考文献里的作者、标题与期刊。</li>
+<li><b>不知疲倦的迭代。</b>110 版论文，数百张调试图，毫无怨言。</li>
+<li><b>基础微积分与代数。</b>列出积分、换元、展开函数、核对因子。</li>
+<li><b>生成代码。</b>Python 画图、Fortran 接口、Mathematica 笔记本——全都能跑。再没有 Python 版本号冲突、缺库或语法错误。</li>
+<li><b>文献综合。</b>把多篇论文的结果连贯地结合起来，并遍搜文献。务必让 Claude 逐条核对参考文献里的作者、标题与期刊。</li>
 </ul>
 <h3>Claude 不擅长什么</h3>
 <ul>
-<li>**维持约定。**当约定不合常规时，它会不断退回教科书默认值，即便你逼它把约定写下来并遵守也没用。</li>
-<li>**诚实的核验。**它根本没查就说「已验证」。你必须点破，坚持问「你真的把每样都查了吗？」或「逐行核验每一步」。Skills 与 CLAUDE.md 对此略有帮助，但远远不够。</li>
-<li>**知道何时停手。**它找出一个错误，就以为任务完成了，于是停止寻找。你得反复说「再查一遍」，直到它什么新的都找不出来。</li>
-<li>**盯住目标。**它只能处理小步骤，很容易迷失方向。</li>
-<li>**图的美观。**坐标轴标签、图例、字体、配色都需要逐项微操才能让人读得下去。</li>
-<li>**顶住压力。**若我逼它深入思考某件事，过一阵它干脆给我那个我似乎想要的答案，哪怕并无依据。</li>
+<li><b>维持约定。</b>当约定不合常规时，它会不断退回教科书默认值，即便你逼它把约定写下来并遵守也没用。</li>
+<li><b>诚实的核验。</b>它根本没查就说「已验证」。你必须点破，坚持问「你真的把每样都查了吗？」或「逐行核验每一步」。Skills 与 CLAUDE.md 对此略有帮助，但远远不够。</li>
+<li><b>知道何时停手。</b>它找出一个错误，就以为任务完成了，于是停止寻找。你得反复说「再查一遍」，直到它什么新的都找不出来。</li>
+<li><b>盯住目标。</b>它只能处理小步骤，很容易迷失方向。</li>
+<li><b>图的美观。</b>坐标轴标签、图例、字体、配色都需要逐项微操才能让人读得下去。</li>
+<li><b>顶住压力。</b>若我逼它深入思考某件事，过一阵它干脆给我那个我似乎想要的答案，哪怕并无依据。</li>
 </ul>
 <h3>奏效的技巧</h3>
 <ul>
-<li>**交叉核验。**我让 GPT 查 Claude 的活儿，反之亦然。它们互相抓出对方的错误。最难的积分由 GPT 解出，Claude 再把解吸收进来。</li>
-<li>**树状结构。**Claude 不维护一份长文档，而是维护一套任务总结的层级。它处理「能查到的东西」好过「必须记住的东西」。</li>
-<li>**明确的诚实要求。**我在 CLAUDE.md 配置里写道：「绝不要用『这就变成』或『为保持一致』之类说法跳过步骤。要么把计算摆出来，要么说『我不知道』。」</li>
-<li>**反复追问。**因为 Claude 找到一个错误就可能停手，你得反复问到它再找不出别的为止。</li>
+<li><b>交叉核验。</b>我让 GPT 查 Claude 的活儿，反之亦然。它们互相抓出对方的错误。最难的积分由 GPT 解出，Claude 再把解吸收进来。</li>
+<li><b>树状结构。</b>Claude 不维护一份长文档，而是维护一套任务总结的层级。它处理「能查到的东西」好过「必须记住的东西」。</li>
+<li><b>明确的诚实要求。</b>我在 CLAUDE.md 配置里写道：「绝不要用『这就变成』或『为保持一致』之类说法跳过步骤。要么把计算摆出来，要么说『我不知道』。」</li>
+<li><b>反复追问。</b>因为 Claude 找到一个错误就可能停手，你得反复问到它再找不出别的为止。</li>
 </ul>
 <p>我最后一条建议是：离开网页版 LLM。它们出现已久，也确实不错。但对我而言真正的相变，是让 Claude Code 能访问文件、终端命令、智能体、技能、记忆等等。这差别很大。</p>
 <h2>结论</h2>
 <p>这篇论文起初只是一个实验：我们离 AI 做端到端科学还有多远？我的结论是，当前 LLM 处于 G2 水平。我认为它们大约在 2025 年 8 月达到 G1 水平，那时 GPT-5 基本能完成哈佛开设的任何课程的作业。到 2025 年 12 月，Claude Opus 4.5 已到 G2 水平。</p>
 <p>这意味着：尽管 LLM 尚不能自主开展原创理论物理研究，它们却能极大加速专家的研究。对这个项目（我与 Claude 用两周完成），我估计若与一名 G2 学生合作需 1—2 年，我不用 AI 单干约需 3—5 个月。最终，它把我自己的研究加速了十倍。这是改变游戏规则的！</p>
 <p>这个项目自然引出两个后续问题：我们如何从这里走到 AI 博士？以及人类研究生现在该做什么？</p>
-<p>对这两个问题我没有很好的答案。粗鲁地外推一下，大约一年后（2027 年 3 月）LLM 将达到博士或博士后水平。我不确定我们会怎么走到那一步——也许需要领域专家来训练它们，也许它们会自我训练，也许两者兼有。我更有把握的是，瓶颈不在创造力。LLM 极富创造力，它们只是缺少在迈步之前判断哪条路可能有收获的直觉。我想，当前 LLM 所缺的可以凝结成一个词：<em>品味</em>。</p>
+<p>对这两个问题我没有很好的答案。粗鲁地外推一下，大约一年后（2027 年 3 月）LLM 将达到博士或博士后水平。我不确定我们会怎么走到那一步——也许需要领域专家来训练它们，也许它们会自我训练，也许两者兼有。我更有把握的是，瓶颈不在创造力。LLM 极富创造力，它们只是缺少在迈步之前判断哪条路可能有收获的直觉。我想，当前 LLM 所缺的可以凝结成一个词：<i>品味</i>。</p>
 <p>在物理里，品味是一种无形的感觉，判断哪些研究方向可能走得通。我做理论物理研究很久了，已学会很快看出一个想法有没有前途。我猜任何长期打磨一门手艺的人——无论科学、木工还是设计——都会认出这一点：经验会生出一种 AI 尚未掌握的判断力。我们对品味给予的认可还不够。当解决问题很难时，解法赢得荣光；但当知识与技术实力无处不在时，能想出好点子的品味才区分出卓越之作。</p>
 <p>至于人类研究生何去何从，我给各层次（以及各领域）学生的建议是：认真对待 LLM。别掉进幻觉陷阱：「我问了 LLM 某件事，它瞎编了，所以我就等它变好。」相反，去了解这些模型，弄清它们擅长什么、栽在哪儿。花 20 美元订一份，它会改变你的生活。</p>
 <p>69 美元就能<a href="https://rentahuman.ai/">对我们发号施令</a>！）。</p>
@@ -173,7 +173,7 @@
 <h2>后记</h2>
 <p>我在 2025 年 12 月最后两周做了这个项目。论文于 2026 年 1 月 5 日发布，引起相当大反响——收到雪片般的邮件与邀请，让我向全球各地物理小组讲解。它在 r/physics 上热了一阵，也成了许多理论系茶余饭后的谈资。我去开会时，人人想谈的都是怎么用 Claude。1 月我访问了普林斯顿高等研究院，不久他们就 LLM 的使用开了一场<a href="https://www.youtube.com/watch?v=PctlBxRh0p4">紧急会议</a>。消息正在传开。</p>
 <p>过去约三个月里，物理学家一直在学着把 LLM 纳入自己的研究计划，既用于构思也用于技术工作。构思方面，Mario Krenn 一直在开发生成想法的工具，已有一些产出，如 2025 年 11 月初的<a href="https://arxiv.org/abs/2511.04648">这篇论文</a>。不久后 Steve Hsu <a href="https://arxiv.org/abs/2511.15935">写了一篇论文</a>，也以核心方式使用并致谢了 AI。技术方面，我在哈佛的同事 Andy Strominger 等与 OpenAI 合作的一篇<a href="https://www.science.org/content/article/chatgpt-spits-out-surprising-insight-particle-physics">论文</a>里，包含一项尖锐而棘手的技术计算（据我所知）由一个未公开版本的 GPT 相当自主地完成。<a href="https://openai.com/index/extending-single-minus-amplitudes-to-gravitons/">后续论文</a>与博客给出了部分<a href="https://cdn.openai.com/pdf/gluon-to-graviton-paper.pdf">提示词</a>。我想说，对所有这些项目以及我自己的项目而言，仍需要物理学家给 LLM 指对方向，因为它们还完全不知道什么才算有趣的问题。</p>
-<p>我也想把这些努力与自己的做法作个对比：<em>让 Claude 亲自做每一步</em>。这在证明「存在一组提示能让 LLM 写出长篇、技术化且严谨的科学论文」上是一大步。</p>
+<p>我也想把这些努力与自己的做法作个对比：<i>让 Claude 亲自做每一步</i>。这在证明「存在一组提示能让 LLM 写出长篇、技术化且严谨的科学论文」上是一大步。</p>
 <p>除了关注度上升，工具本身也在稳步改进。如今我 100% 的研究都与 LLM 一起做。我不再把 LaTeX 写作封装出去，因为我其实享受写论文，它帮我思考；我也仍自己写一些 Mathematica 代码。但我已有好几个月没在命令行里亲自编译过任何东西。我通常同时跑四到五个项目，在窗口之间来回切换、查看输出、再发一条新提示。感觉有点像 Magnus Carlsen 同时对战五位特级大师。有人问我为什么不每两周写一篇论文。答案是我不觉得有什么理由该这么做。我在智识上不断成长——每天学到极多——并尝试一些野心勃勃的问题，其中大多数会失败。我预计闸门很快就会打开。</p>
 <h3>附录：数字</h3>
 <table>
@@ -210,7 +210,7 @@
 </tr>
 </tbody>
 </table>
-<p><a href="https://www.physics.harvard.edu/people/facpages/schwartz"><em>Matthew Schwartz</em></a>* 是哈佛大学物理学教授。本文讨论的论文*<a href="https://arxiv.org/abs/2601.02484"><em>已在 arXiv 上提供</em></a><em>。</em></p>
+<p><a href="https://www.physics.harvard.edu/people/facpages/schwartz"><i>Matthew Schwartz</i></a><i> 是哈佛大学物理学教授。本文讨论的论文</i><a href="https://arxiv.org/abs/2601.02484"><i>已在 arXiv 上提供</i></a><i>。</i></p>
 </article>
 <a class="back" href="../index.html">← 返回全部文章</a>
 </main>

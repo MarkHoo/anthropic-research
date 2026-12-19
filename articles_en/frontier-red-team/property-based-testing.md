@@ -16,22 +16,22 @@ tags: ["Coding", "Agents", "Claude Code", "Open source", "Cybersecurity", "Resea
 
 > Source: [https://www.anthropic.com/research/property-based-testing](https://www.anthropic.com/research/property-based-testing)
 
-**Muhammad Maaz**<sup>1,2</sup>**, Liam DeVoe**<sup>3</sup>**, Zac Hatfield-Dodds**<sup>2</sup>**, Nicholas Carlini**<sup>2</sup>**
-**<sup>1</sup>**MATS, **<sup>2</sup>**Anthropic, **<sup>3</sup>**Northeastern University**
+<em><i>Muhammad Maaz</i><i><sup>1,2</sup></i><i>, Liam DeVoe</i><i><sup>3</sup></i><i>, Zac Hatfield-Dodds</i><i><sup>2</sup></i><i>, Nicholas Carlini</i><i><sup>2</sup></i><i>
+</i><i><sup>1</sup></i><i>MATS, </i><i><sup>2</sup></i><i>Anthropic, </i><i><sup>3</sup></i><i>Northeastern University</i></em>
 
-***We developed an agent that can efficiently identify bugs in large software projects. To do this, our agent infers general properties of code that should be true, and then by applying property-based testing—a technique similar to fuzz testing—we are able to discover bugs in top Python packages like NumPy, SciPy, and Pandas. After extensive manual validation, we are in the process of reporting these bugs to the developers, several of which have already been patched.***
+<b><i>We developed an agent that can efficiently identify bugs in large software projects. To do this, our agent infers general properties of code that should be true, and then by applying property-based testing—a technique similar to fuzz testing—we are able to discover bugs in top Python packages like NumPy, SciPy, and Pandas. After extensive manual validation, we are in the process of reporting these bugs to the developers, several of which have already been patched.</i></b>
 
 For more information, read the full [paper](https://arxiv.org/abs/2510.09907), take a look at the [GitHub repository](https://github.com/mmaaz-git/agentic-pbt), or browse the bugs we found at our [site](https://mmaaz-git.github.io/agentic-pbt-site/).
 
 ## Introduction
 
-Ensuring that programs are bug-free is one of the most challenging aspects of software engineering. Bugs frequently continue to lurk despite the developer’s best effort. The most common approach to testing code is with *example-based tests*: the developer writes out a specific example use-case, and then verifies that the actual output matches the expected output. For example, a developer might verify that a sort function called on the list [2, 10, 5, 4] would return the output [2, 4, 5, 10]. However, exhaustively covering a program with tests like this is challenging: bugs frequently remain in an edge case the developer did not test. After all, if a developer does not think to test an edge case, it is also likely the developer did not consider that case in the implementation!
+Ensuring that programs are bug-free is one of the most challenging aspects of software engineering. Bugs frequently continue to lurk despite the developer’s best effort. The most common approach to testing code is with <i>example-based tests</i>: the developer writes out a specific example use-case, and then verifies that the actual output matches the expected output. For example, a developer might verify that a sort function called on the list [2, 10, 5, 4] would return the output [2, 4, 5, 10]. However, exhaustively covering a program with tests like this is challenging: bugs frequently remain in an edge case the developer did not test. After all, if a developer does not think to test an edge case, it is also likely the developer did not consider that case in the implementation!
 
-In contrast, *property-based testing* is a software testing paradigm that aims to test whether a general property of the code holds for all (or most) inputs. A developer specifies a property or invariant about the program—for example, that JSON deserialization is the inverse of serialization—as well as a description of the kinds of inputs the property accepts (e.g., any JSON serializable objects). The property-based testing framework then automatically searches for a counterexample of this property by generating valid inputs as test cases using techniques similar to fuzzing. Since the developer specifies the general input domain, and not individual test cases, property-based testing frees developers from thinking of every edge case and allows them to operate at a higher level of abstraction.
+In contrast, <i>property-based testing</i> is a software testing paradigm that aims to test whether a general property of the code holds for all (or most) inputs. A developer specifies a property or invariant about the program—for example, that JSON deserialization is the inverse of serialization—as well as a description of the kinds of inputs the property accepts (e.g., any JSON serializable objects). The property-based testing framework then automatically searches for a counterexample of this property by generating valid inputs as test cases using techniques similar to fuzzing. Since the developer specifies the general input domain, and not individual test cases, property-based testing frees developers from thinking of every edge case and allows them to operate at a higher level of abstraction.
 
-In our paper that we presented at the 2025 NeurIPS *[Deep Learning for Code](https://dl4c.github.io/)* Workshop that was the result of a [MATS](https://www.matsprogram.org/) project, we developed an AI agent that autonomously writes property-based tests for existing code. We directed the agent to discover properties by reading type annotations, docstrings, function names, and comments. The agent then wrote corresponding property-based tests using Hypothesis.
+In our paper that we presented at the 2025 NeurIPS <i>[Deep Learning for Code](https://dl4c.github.io/)</i> Workshop that was the result of a [MATS](https://www.matsprogram.org/) project, we developed an AI agent that autonomously writes property-based tests for existing code. We directed the agent to discover properties by reading type annotations, docstrings, function names, and comments. The agent then wrote corresponding property-based tests using Hypothesis.
 
-For this work, we focused on the problem of identifying bugs in general, and not just security vulnerabilities. Many classes of logic bugs that cause security vulnerabilities are amenable to property-based testing. For example, in a recent [blog post](https://red.anthropic.com/2025/smart-contracts/) we focused on identifying bugs in *smart contracts*; almost all of those vulnerabilities are the result of logic bugs. In the future we imagine that it may be possible to apply techniques such as the one we describe here to proactively identify bugs before deployment.
+For this work, we focused on the problem of identifying bugs in general, and not just security vulnerabilities. Many classes of logic bugs that cause security vulnerabilities are amenable to property-based testing. For example, in a recent [blog post](https://red.anthropic.com/2025/smart-contracts/) we focused on identifying bugs in <i>smart contracts</i>; almost all of those vulnerabilities are the result of logic bugs. In the future we imagine that it may be possible to apply techniques such as the one we describe here to proactively identify bugs before deployment.
 
 We used our agent and discovered hundreds of potential bugs in popular open-source Python repositories like NumPy, SciPy, and Pandas. In order to responsibly disclose these bugs and to ensure we don’t unnecessarily burden maintainers, we carefully reviewed each bug.
 
@@ -55,7 +55,7 @@ def test_sort(lst):
         assert result[i] <= result[i+1]
 ```
 
-*Two ways of testing code. An example-based unit test verifies specific manually-specified inputs. A property-based test, in contrast, specifies a general property (e.g., the definition of a sorted list) and relies on the framework to automatically construct inputs that might fail this property.*
+<em>Two ways of testing code. An example-based unit test verifies specific manually-specified inputs. A property-based test, in contrast, specifies a general property (e.g., the definition of a sorted list) and relies on the framework to automatically construct inputs that might fail this property.</em>
 
 ## Our Property-Based Testing Agent
 
@@ -69,7 +69,7 @@ Our property-based testing agent is built as a custom Claude Code command. The a
 
 ![The workflow of the agent.](../../media/760091e643ff.webp)
 
-*Figure 2: The workflow of the agent.*
+<em>Figure 2: The workflow of the agent.</em>
 
 To help the agent perform long-range multi-step reasoning, we direct it to use a to-do list to track its progress.
 
@@ -109,19 +109,19 @@ Evaluating the effectiveness of any tool which discovers bugs in code is difficu
 
 numpy.random.wald sometimes returns negative numbers, which is a bug because samples from the Wald distribution should only return positive numbers. This is the bug demonstrated in our example run above. Claude knew this as a property of the Wald distribution and wrote a straightforward PBT to see if all samples generated are positive. We traced the error to a catastrophic cancellation occurring in the code, and developed a more numerically stable formulation when we submitted the pull request. As shown by the NumPy maintainers in the pull request, our reformulation has nearly ten orders of magnitude lower relative error than the previous algorithm.
 
-*Patch merged: **[https://github.com/numpy/numpy/pull/29609](https://github.com/numpy/numpy/pull/29609)*
+<i>Patch merged: </i><i>[https://github.com/numpy/numpy/pull/29609](https://github.com/numpy/numpy/pull/29609)</i>
 
 ### aws-lambda-powertools
 
 slice_dictionary() returns the first chunk repeatedly, due to not incrementing the iterator. This was caught by our agent by identifying that slicing and then reconstructing the dictionary should return the original dictionary.
 
-*Patch merged: **[https://github.com/aws-powertools/powertools-lambda-python/pull/7246](https://github.com/aws-powertools/powertools-lambda-python/pull/7246)*
+<i>Patch merged: </i><i>[https://github.com/aws-powertools/powertools-lambda-python/pull/7246](https://github.com/aws-powertools/powertools-lambda-python/pull/7246)</i>
 
 ### cloudformation-cli-java-plugin
 
 item_hash() produces the same value of hash(None) for all lists, due to use of the in-place .sort() method, which returns None. The agent caught this by testing that hashes of different inputs should be different.
 
-*Patch submitted: **[https://github.com/aws-cloudformation/cloudformation-cli/pull/1106](https://github.com/aws-cloudformation/cloudformation-cli/pull/1106)*
+<i>Patch submitted: </i><i>[https://github.com/aws-cloudformation/cloudformation-cli/pull/1106](https://github.com/aws-cloudformation/cloudformation-cli/pull/1106)</i>
 
 ### tokenizers
 
@@ -133,13 +133,13 @@ Patch merged: [https://github.com/huggingface/tokenizers/pull/1853](https://gith
 
 easter() returns a non-Sunday date for some years when using the Julian calendar. Maintainers identified the behavior as intended due to differing calendar systems, and acknowledged the semantics as subtle.
 
-*Issue invalid: **[https://github.com/dateutil/dateutil/issues/1437](https://github.com/dateutil/dateutil/issues/1437)*
+<i>Issue invalid: </i><i>[https://github.com/dateutil/dateutil/issues/1437](https://github.com/dateutil/dateutil/issues/1437)</i>
 
 The report to python-dateutil shows an important limitation of the agent: deriving properties from code with subtle or complex semantics remains difficult. If the code makes an implicit assumption, only the library maintainers can decide what the correct property to test is.
 
 ## Conclusion
 
-As language models continue to improve, we think agentic property-based testing could become an increasingly valuable complement to human-written testing. The high-level semantic guarantees of property-based testing makes them a natural fit to pair with during development. We find that LLMs are particularly good at identifying properties that *should* be true about a given block of code from context (the name of the function, the docstring, how it is called by other functions, etc). This allows LLMs to write high quality property-based tests effectively.
+As language models continue to improve, we think agentic property-based testing could become an increasingly valuable complement to human-written testing. The high-level semantic guarantees of property-based testing makes them a natural fit to pair with during development. We find that LLMs are particularly good at identifying properties that <i>should</i> be true about a given block of code from context (the name of the function, the docstring, how it is called by other functions, etc). This allows LLMs to write high quality property-based tests effectively.
 
 Going forward, we believe that applying LLM to testing and bugfinding is an important research direction. Especially as LLMs improve at the process of exploiting vulnerabilities, it is necessary to stay ahead of attackers using LLMs for exploitation.
 

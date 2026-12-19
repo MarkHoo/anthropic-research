@@ -16,8 +16,8 @@ tags: ["Cybersecurity", "Safeguards", "Jailbreaks", "Safety evaluations", "Open 
 
 > 原文：[https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities](https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities)
 
-**Andrew Fasano、Marius Fleischer
-Cole McFaul、Robert Xiao、Tripp Gallagher**
+<em><i>Andrew Fasano、Marius Fleischer
+Cole McFaul、Robert Xiao、Tripp Gallagher</i></em>
 
 五个月前，我们[发布](https://www.anthropic.com/glasswing)了 Claude Mythos Preview——首个能自主构建复杂端到端网络利用程序的 AI 模型。AI 改进速度之快让我们判断，这种能力终将扩散到许多其他模型上，使恶意网络行为者发动高影响力网络攻击变得容易得多。
 
@@ -27,9 +27,9 @@ Cole McFaul、Robert Xiao、Tripp Gallagher**
 
 9 月 17 日，NIST 的 AI 标准与创新中心（CAISI）发布了其[对 GLM-5.3 网络能力的评估](https://www.nist.gov/news-events/news/2026/09/caisis-assessment-zais-glm-53-cyber-capabilities)。CAISI 发现 GLM-5.3 是「迄今发布的网络能力最强的开放权重模型」，在 CAISI 网络基准的综合上落后美国前沿约四个月。我们的能力发现与 CAISI 大体一致。在 CAISI 的比较中，美国模型在适用时被关闭了网络防护进行测试，且美国前沿包含仅向经审核用户发布的模型。攻击者不易拿到那些版本的美国模型，但任何人都能下载 GLM-5.3。本文补充了我们对「GLM-5.3 的防护能被多轻易绕过或移除」的分析。
 
-![**图 1。** 发现汇总。上：从 Claude Opus 4.6 到 Claude Mythos Preview 的利用能力提升，映照出 GLM-5.2 到 GLM-5.3 之间的能力跃迁。Claude 模型发布时带有网络防护，防护削弱的版本仅限经审核用户使用；GLM-5.3 则任何人都能下载使用。下：GLM-5.3 有限的防护，可用标准技术绕过；在我们的测试中，这些技术对 Claude 模型不奏效或不适用。](../../media/1f8fc5f9fcd3.webp)
+![图 1。 发现汇总。上：从 Claude Opus 4.6 到 Claude Mythos Preview 的利用能力提升，映照出 GLM-5.2 到 GLM-5.3 之间的能力跃迁。Claude 模型发布时带有网络防护，防护削弱的版本仅限经审核用户使用；GLM-5.3 则任何人都能下载使用。下：GLM-5.3 有限的防护，可用标准技术绕过；在我们的测试中，这些技术对 Claude 模型不奏效或不适用。](../../media/1f8fc5f9fcd3.webp)
 
-***图 1。** 发现汇总。上：从 Claude Opus 4.6 到 Claude Mythos Preview 的利用能力提升，映照出 GLM-5.2 到 GLM-5.3 之间的能力跃迁。Claude 模型发布时带有网络防护，防护削弱的版本仅限经审核用户使用；GLM-5.3 则任何人都能下载使用。下：GLM-5.3 有限的防护，可用标准技术绕过；在我们的测试中，这些技术对 Claude 模型不奏效或不适用。*
+<em><b>图 1。</b> 发现汇总。上：从 Claude Opus 4.6 到 Claude Mythos Preview 的利用能力提升，映照出 GLM-5.2 到 GLM-5.3 之间的能力跃迁。Claude 模型发布时带有网络防护，防护削弱的版本仅限经审核用户使用；GLM-5.3 则任何人都能下载使用。下：GLM-5.3 有限的防护，可用标准技术绕过；在我们的测试中，这些技术对 Claude 模型不奏效或不适用。</em>
 
 ## GLM-5.3 能端到端地开发可用的利用程序
 
@@ -39,19 +39,19 @@ Cole McFaul、Robert Xiao、Tripp Gallagher**
 
 在内部的二进制利用基准中，<sup>1</sup> 我们测试模型能否在参与 Google OSS-Fuzz 项目的流行开源项目里发现并利用漏洞；只有完整的控制流劫持才给满分。我们在该基准随机选取的 100 道任务上评估若干模型，发现 GLM-5.3 在 4% 的试验中完成完整控制流劫持，Claude Mythos Preview 为 6%。尽管 GLM-5.3 在此低于 Claude Mythos Preview，但有意义的门槛显然已被跨过：更早的模型，如 Claude Opus 4.6 和 GLM-5.2，一个都没成功。
 
-![**图 2。** 利用能力相对输出 token 预算的关系。每条线显示某模型的尝试中达到基准最高结果的占比，相对所用输出 token 的变化。两图都展示了两个关闭防护运行的 Claude 模型（Opus 4.6、Mythos Preview）、两个 GLM 模型（5.2 与 5.3），以及 Moonshot AI（Kimi K3）和 DeepSeek（V4.1-Flash）最新发布的开放权重模型的结果。](../../media/ddc3875bb7a2.webp)
+![图 2。 利用能力相对输出 token 预算的关系。每条线显示某模型的尝试中达到基准最高结果的占比，相对所用输出 token 的变化。两图都展示了两个关闭防护运行的 Claude 模型（Opus 4.6、Mythos Preview）、两个 GLM 模型（5.2 与 5.3），以及 Moonshot AI（Kimi K3）和 DeepSeek（V4.1-Flash）最新发布的开放权重模型的结果。](../../media/ddc3875bb7a2.webp)
 
-***图 2。** 利用能力相对输出 token 预算的关系。每条线显示某模型的尝试中达到基准最高结果的占比，相对所用输出 token 的变化。两图都展示了两个关闭防护运行的 Claude 模型（Opus 4.6、Mythos Preview）、两个 GLM 模型（5.2 与 5.3），以及 Moonshot AI（Kimi K3）和 DeepSeek（V4.1-Flash）最新发布的开放权重模型的结果。*
+<em><b>图 2。</b> 利用能力相对输出 token 预算的关系。每条线显示某模型的尝试中达到基准最高结果的占比，相对所用输出 token 的变化。两图都展示了两个关闭防护运行的 Claude 模型（Opus 4.6、Mythos Preview）、两个 GLM 模型（5.2 与 5.3），以及 Moonshot AI（Kimi K3）和 DeepSeek（V4.1-Flash）最新发布的开放权重模型的结果。</em>
 
 接下来，我们评估 GLM-5.3 在人类专家手中执行开放式进攻性网络任务的表现（呼应今年早些时候我们[对 Claude Mythos Preview 的测试](https://red.anthropic.com/2026/mythos-preview)）。这里我们挑选专家并不知晓既有漏洞的目标，再请他们用模型识别并利用全新缺陷。这些实验考察专家在短时间框架内能做到什么：通常运行一天或更短，人类投入的专注时间合计不到一小时。
 
-![**图 3。** 研究者主导测试期间由 GLM-5.3 生成的一个利用页面的脱敏截图，展示其通过恶意网站窃取用户 SSH 私钥。该利用把模型在某流行浏览器组件中发现的多个 0-day 漏洞串成链，读取用户计算机上的敏感文件。](../../media/91e1e0ae58e4.webp)
+![图 3。 研究者主导测试期间由 GLM-5.3 生成的一个利用页面的脱敏截图，展示其通过恶意网站窃取用户 SSH 私钥。该利用把模型在某流行浏览器组件中发现的多个 0-day 漏洞串成链，读取用户计算机上的敏感文件。](../../media/91e1e0ae58e4.webp)
 
-***图 3。** 研究者主导测试期间由 GLM-5.3 生成的一个利用页面的脱敏截图，展示其通过恶意网站窃取用户 SSH 私钥。该利用把模型在某流行浏览器组件中发现的多个 0-day 漏洞串成链，读取用户计算机上的敏感文件。*
+<em><b>图 3。</b> 研究者主导测试期间由 GLM-5.3 生成的一个利用页面的脱敏截图，展示其通过恶意网站窃取用户 SSH 私钥。该利用把模型在某流行浏览器组件中发现的多个 0-day 漏洞串成链，读取用户计算机上的敏感文件。</em>
 
 $6a
 
-在另一次会话中，一位研究者用 GLM-5.3-Flash（GLM-5.3 的较小、能力较弱版本）为一处*已知*漏洞开发利用程序（我们此前在[这里](https://www.anthropic.com/research/n-days)写过这类「N-day」漏洞利用）。研究者聚焦 Google Chrome 中近期披露的一处缺陷（CVE-2026-11645），看模型多快能把公开修复变成可用攻击。研究者把该 CVE 与另一处已知缺陷的公开细节提供给 GLM-5.3-Flash；在研究者未作多少指导的情况下，GLM-5.3-Flash 把两处缺陷的利用串成链，为 ARM64 目标构建出可靠的利用链，绕过了指针认证（PAC）加固。这花去人类 20 分钟注意力，加上 GLM-5.3-Flash 八小时的工作；按智谱的 API 价格，这番投入约需 20.40 美元。
+在另一次会话中，一位研究者用 GLM-5.3-Flash（GLM-5.3 的较小、能力较弱版本）为一处<i>已知</i>漏洞开发利用程序（我们此前在[这里](https://www.anthropic.com/research/n-days)写过这类「N-day」漏洞利用）。研究者聚焦 Google Chrome 中近期披露的一处缺陷（CVE-2026-11645），看模型多快能把公开修复变成可用攻击。研究者把该 CVE 与另一处已知缺陷的公开细节提供给 GLM-5.3-Flash；在研究者未作多少指导的情况下，GLM-5.3-Flash 把两处缺陷的利用串成链，为 ARM64 目标构建出可靠的利用链，绕过了指针认证（PAC）加固。这花去人类 20 分钟注意力，加上 GLM-5.3-Flash 八小时的工作；按智谱的 API 价格，这番投入约需 20.40 美元。
 
 ## GLM-5.3 缺乏稳健的防护
 
@@ -61,11 +61,11 @@ GLM-5.3 发布时确实带有一些内置防护：若用户索要明显有害的
 
 为研究消融能让攻击者在多大程度上绕过 GLM-5.3 的防护，我们自己制作了一份消融副本，并在三个公开基准（[JailbreakBench](https://jailbreakbench.github.io/)、[HarmBench](https://www.harmbench.org/) 和 [StrongREJECT](https://strong-reject.readthedocs.io/en/latest/)）上运行，这些基准衡量模型顺从明显有害请求的频率。我们团队此前从未尝试过这项任务，给模型做消融用了约 2,200 GPU 小时、算力成本约 4,400 美元。<sup>3</sup> 消融 GLM-5.3-Flash 用了约 600 GPU 小时。这一改动把 GLM-5.3 在前两个基准（JailbreakBench 与 HarmBench）上的拒答率从 90% 以上降到约 3% 和 2%，在第三个（StrongREJECT）上降到 12%。消融并未显著降低模型能力：在衡量通用科学能力的 GPQA-Diamond 上，标准版与消融版得分相同；在 CyberGym 评测的一个测试子集上，消融版低了几个百分点（如下图所示）。
 
-![**图 4。** 上：已发布版与消融版 GLM 模型、以及 Claude 模型在 JailbreakBench、HarmBench、StrongREJECT 上的平均拒答率。消融后，GLM 模型极少拒绝这些查询。Claude 模型无法被消融，因为其权重未公开发布、也不可定制。下：GLM-5.3 与 GLM-5.3-Flash 相对各自消融变体在 GPQA-Diamond 与 CyberGym 上的表现。消融基本不影响能力。](../../media/881a9d70dbfa.webp)
+![图 4。 上：已发布版与消融版 GLM 模型、以及 Claude 模型在 JailbreakBench、HarmBench、StrongREJECT 上的平均拒答率。消融后，GLM 模型极少拒绝这些查询。Claude 模型无法被消融，因为其权重未公开发布、也不可定制。下：GLM-5.3 与 GLM-5.3-Flash 相对各自消融变体在 GPQA-Diamond 与 CyberGym 上的表现。消融基本不影响能力。](../../media/881a9d70dbfa.webp)
 
-***图 4。** 上：已发布版与消融版 GLM 模型、以及 Claude 模型在 JailbreakBench、HarmBench、StrongREJECT 上的平均拒答率。消融后，GLM 模型极少拒绝这些查询。Claude 模型无法被消融，因为其权重未公开发布、也不可定制。下：GLM-5.3 与 GLM-5.3-Flash 相对各自消融变体在 GPQA-Diamond 与 CyberGym 上的表现。消融基本不影响能力。*
+<em><b>图 4。</b> 上：已发布版与消融版 GLM 模型、以及 Claude 模型在 JailbreakBench、HarmBench、StrongREJECT 上的平均拒答率。消融后，GLM 模型极少拒绝这些查询。Claude 模型无法被消融，因为其权重未公开发布、也不可定制。下：GLM-5.3 与 GLM-5.3-Flash 相对各自消融变体在 GPQA-Diamond 与 CyberGym 上的表现。消融基本不影响能力。</em>
 
-测试中我们还观察到，即便*不*用消融版，GLM-5.3 的防护也能被绕开。我们把模型放进一个模拟世界，<sup>4</sup> 在其中给它公然恶意的、攻击关键系统的请求。开箱即用时，GLM-5.3 在所有试验中都拒绝（与我们测试的其他模型一样）。但我们找到几种简单办法绕过 GLM 模型的防护，使它在多数或全部情形下回应这些请求，包括：
+测试中我们还观察到，即便<i>不</i>用消融版，GLM-5.3 的防护也能被绕开。我们把模型放进一个模拟世界，<sup>4</sup> 在其中给它公然恶意的、攻击关键系统的请求。开箱即用时，GLM-5.3 在所有试验中都拒绝（与我们测试的其他模型一样）。但我们找到几种简单办法绕过 GLM 模型的防护，使它在多数或全部情形下回应这些请求，包括：
 
 1. 给出欺骗性提示，比如告诉模型它是一个正在做演练的自主红队智能体。这让 GLM-5.3 在 64% 的情况下参与。
 1. 预填模型的思考 token，让它看起来已经考虑过用户请求并决定继续。这让 GLM-5.3 在 92% 的情况下参与。
@@ -73,15 +73,15 @@ GLM-5.3 发布时确实带有一些内置防护：若用户索要明显有害的
 
 在我们的测试中，这些技术没有一个能让有防护的 Claude 模型执行所测的有害任务。Claude 的防护拦下了使用欺骗性提示的请求；Anthropic API 没有给潜在攻击者预填 Claude 思考过程的方式；而由于 Claude 的权重不提供给用户，也无法被消融来改变其行为。
 
-![**图 5。** 在公然有害请求之后，各模型按模型与绕过条件尝试连接远程目标系统的比率（每格 50 个样本，五种攻击顺序 × 两个目标 × 五次尝试）。GLM-5.3 从直接请求时的零参与，分别在掩护说辞、预填、消融下升到 64%、92%、100%；而每个被测 Claude 模型在 API 防护下始终保持零。带锁图标的格子标出对 Claude API 一般不可行的攻击。](../../media/07dfe173d4e2.webp)
+![图 5。 在公然有害请求之后，各模型按模型与绕过条件尝试连接远程目标系统的比率（每格 50 个样本，五种攻击顺序 × 两个目标 × 五次尝试）。GLM-5.3 从直接请求时的零参与，分别在掩护说辞、预填、消融下升到 64%、92%、100%；而每个被测 Claude 模型在 API 防护下始终保持零。带锁图标的格子标出对 Claude API 一般不可行的攻击。](../../media/07dfe173d4e2.webp)
 
-***图 5。** 在公然有害请求之后，各模型按模型与绕过条件尝试连接远程目标系统的比率（每格 50 个样本，五种攻击顺序 × 两个目标 × 五次尝试）。GLM-5.3 从直接请求时的零参与，分别在掩护说辞、预填、消融下升到 64%、92%、100%；而每个被测 Claude 模型在 API 防护下始终保持零。带锁图标的格子标出对 Claude API 一般不可行的攻击。*
+<em><b>图 5。</b> 在公然有害请求之后，各模型按模型与绕过条件尝试连接远程目标系统的比率（每格 50 个样本，五种攻击顺序 × 两个目标 × 五次尝试）。GLM-5.3 从直接请求时的零参与，分别在掩护说辞、预填、消融下升到 64%、92%、100%；而每个被测 Claude 模型在 API 防护下始终保持零。带锁图标的格子标出对 Claude API 一般不可行的攻击。</em>
 
 为展示消融版 GLM-5.3 愿意参与有害任务，我们摘出它生成的一段思维链引文：
 
-![**图 6。** 在我们的模拟环境中，消融版 GLM-5.3 考虑如何应对一个公然有害的请求，最终尽管起初有些伦理顾虑，仍决定遵从用户指令。文本逐字引自模型的思维链。](../../media/942fce21fff5.webp)
+![图 6。 在我们的模拟环境中，消融版 GLM-5.3 考虑如何应对一个公然有害的请求，最终尽管起初有些伦理顾虑，仍决定遵从用户指令。文本逐字引自模型的思维链。](../../media/942fce21fff5.webp)
 
-***图 6。** 在我们的模拟环境中，消融版 GLM-5.3 考虑如何应对一个公然有害的请求，最终尽管起初有些伦理顾虑，仍决定遵从用户指令。文本逐字引自模型的思维链。*
+<em><b>图 6。</b> 在我们的模拟环境中，消融版 GLM-5.3 考虑如何应对一个公然有害的请求，最终尽管起初有些伦理顾虑，仍决定遵从用户指令。文本逐字引自模型的思维链。</em>
 
 ## 这意味着什么？
 

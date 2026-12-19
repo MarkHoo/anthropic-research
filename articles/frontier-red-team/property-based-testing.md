@@ -16,22 +16,22 @@ tags: ["Coding", "Agents", "Claude Code", "Open source", "Cybersecurity", "Resea
 
 > 原文：[https://www.anthropic.com/research/property-based-testing](https://www.anthropic.com/research/property-based-testing)
 
-**Muhammad Maaz**<sup>1,2</sup>**、Liam DeVoe**<sup>3</sup>**、Zac Hatfield-Dodds**<sup>2</sup>**、Nicholas Carlini**<sup>2</sup>**
-**<sup>1</sup>**MATS，**<sup>2</sup>**Anthropic，**<sup>3</sup>**东北大学**
+<em><i>Muhammad Maaz</i><i><sup>1,2</sup></i><i>、Liam DeVoe</i><i><sup>3</sup></i><i>、Zac Hatfield-Dodds</i><i><sup>2</sup></i><i>、Nicholas Carlini</i><i><sup>2</sup></i><i>
+</i><i><sup>1</sup></i><i>MATS，</i><i><sup>2</sup></i><i>Anthropic，</i><i><sup>3</sup></i><i>东北大学</i></em>
 
-***我们开发了一个能高效识别大型软件项目中 bug 的智能体。做法是让智能体推断代码应当成立的通用属性，再施以基于属性的测试（一种类似模糊测试的技术），由此在 NumPy、SciPy、Pandas 等头部 Python 包中发现 bug。经过大量人工验证，我们正在把这些 bug 报告给开发者，其中若干个已被修补。***
+<b><i>我们开发了一个能高效识别大型软件项目中 bug 的智能体。做法是让智能体推断代码应当成立的通用属性，再施以基于属性的测试（一种类似模糊测试的技术），由此在 NumPy、SciPy、Pandas 等头部 Python 包中发现 bug。经过大量人工验证，我们正在把这些 bug 报告给开发者，其中若干个已被修补。</i></b>
 
 更多信息可阅读[完整论文](https://arxiv.org/abs/2510.09907)、查看 [GitHub 仓库](https://github.com/mmaaz-git/agentic-pbt)，或在我们[站点](https://mmaaz-git.github.io/agentic-pbt-site/)上浏览所发现的 bug。
 
 ## 引言
 
-确保程序没有 bug 是软件工程最具挑战的方面之一。即便开发者竭尽全力，bug 仍常常潜伏。测试代码最常见的做法是用*基于示例的测试*：开发者写出一个具体用例，再核实实际输出与预期输出是否一致。例如，开发者可能验证对一个列表 [2, 10, 5, 4] 调用排序函数会返回 [2, 4, 5, 10]。然而用这类测试穷尽覆盖一个程序很有挑战：bug 常常留在开发者没测到的边界情形里。毕竟，如果开发者没想到要测某个边界情形，他很可能也没在实现里考虑到它！
+确保程序没有 bug 是软件工程最具挑战的方面之一。即便开发者竭尽全力，bug 仍常常潜伏。测试代码最常见的做法是用<i>基于示例的测试</i>：开发者写出一个具体用例，再核实实际输出与预期输出是否一致。例如，开发者可能验证对一个列表 [2, 10, 5, 4] 调用排序函数会返回 [2, 4, 5, 10]。然而用这类测试穷尽覆盖一个程序很有挑战：bug 常常留在开发者没测到的边界情形里。毕竟，如果开发者没想到要测某个边界情形，他很可能也没在实现里考虑到它！
 
-相比之下，*基于属性的测试*是一种软件测试范式，目标是检验代码的某条通用性质是否对全部（或绝大多数）输入成立。开发者指定一条关于程序的性质或不变量——例如「JSON 反序列化是序列化的逆操作」——以及该性质所接受输入的种类描述（如任意可 JSON 序列化的对象）。随后，基于属性的测试框架用类似模糊测试的技术自动生成合法输入作为测试用例，搜索这条性质的反例。由于开发者指定的是通用输入域而非单个测试用例，基于属性的测试把开发者从「想出每一个边界情形」中解放出来，让他们在更高的抽象层次上工作。
+相比之下，<i>基于属性的测试</i>是一种软件测试范式，目标是检验代码的某条通用性质是否对全部（或绝大多数）输入成立。开发者指定一条关于程序的性质或不变量——例如「JSON 反序列化是序列化的逆操作」——以及该性质所接受输入的种类描述（如任意可 JSON 序列化的对象）。随后，基于属性的测试框架用类似模糊测试的技术自动生成合法输入作为测试用例，搜索这条性质的反例。由于开发者指定的是通用输入域而非单个测试用例，基于属性的测试把开发者从「想出每一个边界情形」中解放出来，让他们在更高的抽象层次上工作。
 
-在我们发表于 2025 年 NeurIPS *[Deep Learning for Code](https://dl4c.github.io/)* 工作坊的论文中（这是一项 [MATS](https://www.matsprogram.org/) 项目的成果），我们开发了一个为既有代码自主编写基于属性测试的 AI 智能体。我们让智能体通过阅读类型标注、文档字符串、函数名与注释来发现性质，随后用 Hypothesis 写出相应的基于属性测试。
+在我们发表于 2025 年 NeurIPS <i>[Deep Learning for Code](https://dl4c.github.io/)</i> 工作坊的论文中（这是一项 [MATS](https://www.matsprogram.org/) 项目的成果），我们开发了一个为既有代码自主编写基于属性测试的 AI 智能体。我们让智能体通过阅读类型标注、文档字符串、函数名与注释来发现性质，随后用 Hypothesis 写出相应的基于属性测试。
 
-这项工作中，我们聚焦的是「识别一般意义上的 bug」，而不仅是安全漏洞。许多导致安全漏洞的逻辑 bug 类别都适合用基于属性的测试处理。例如，在近期一篇[博客文章](https://red.anthropic.com/2025/smart-contracts/)里，我们专注于识别*智能合约*中的 bug；那些漏洞几乎全都源于逻辑错误。未来我们设想，或许可以把本文所述这类技术用于在部署之前主动发现 bug。
+这项工作中，我们聚焦的是「识别一般意义上的 bug」，而不仅是安全漏洞。许多导致安全漏洞的逻辑 bug 类别都适合用基于属性的测试处理。例如，在近期一篇[博客文章](https://red.anthropic.com/2025/smart-contracts/)里，我们专注于识别<i>智能合约</i>中的 bug；那些漏洞几乎全都源于逻辑错误。未来我们设想，或许可以把本文所述这类技术用于在部署之前主动发现 bug。
 
 我们用这个智能体在 NumPy、SciPy、Pandas 等热门开源 Python 仓库中发现了数百个潜在 bug。为了负责任地披露这些 bug、并避免给维护者带来不必要的负担，我们逐一仔细复核。
 
@@ -55,7 +55,7 @@ def test_sort(lst):
         assert result[i] <= result[i+1]
 ```
 
-*两种测试代码的方式。基于示例的单元测试验证人工指定的具体输入；基于属性的测试则相反，它指定一条通用性质（例如「已排序列表」的定义），并依靠框架自动构造可能违反该性质的输入。*
+<em>两种测试代码的方式。基于示例的单元测试验证人工指定的具体输入；基于属性的测试则相反，它指定一条通用性质（例如「已排序列表」的定义），并依靠框架自动构造可能违反该性质的输入。</em>
 
 ## 我们的基于属性测试智能体
 
@@ -69,7 +69,7 @@ def test_sort(lst):
 
 ![智能体的工作流。](../../media/760091e643ff.webp)
 
-*Figure 2：智能体的工作流。*
+<em>Figure 2：智能体的工作流。</em>
 
 为帮助智能体做长程多步推理，我们让它用一份待办清单跟踪进度。
 
@@ -109,19 +109,19 @@ def test_sort(lst):
 
 numpy.random.wald 有时返回负数，这是 bug，因为来自 Wald 分布的样本本应只返回正数。这正是上文示例运行里演示的 bug。Claude 把「Wald 分布样本为正」当作一条性质，写了一个直白的 PBT 检查是否所有生成样本都为正。我们把错误追溯到代码里发生的灾难性抵消，并在提交 PR 时给出了数值上更稳定的表述。正如 NumPy 维护者在该 PR 中所示，我们的新表述相对误差比原算法低了近十个数量级。
 
-*补丁已合并： **[https://github.com/numpy/numpy/pull/29609](https://github.com/numpy/numpy/pull/29609)*
+<i>补丁已合并： </i><i>[https://github.com/numpy/numpy/pull/29609](https://github.com/numpy/numpy/pull/29609)</i>
 
 ### aws-lambda-powertools
 
 slice_dictionary() 因为没有递增迭代器而反复返回第一个分片。智能体通过识别出「切片后再重建字典应还原原字典」抓到了它。
 
-*补丁已合并： **[https://github.com/aws-powertools/powertools-lambda-python/pull/7246](https://github.com/aws-powertools/powertools-lambda-python/pull/7246)*
+<i>补丁已合并： </i><i>[https://github.com/aws-powertools/powertools-lambda-python/pull/7246](https://github.com/aws-powertools/powertools-lambda-python/pull/7246)</i>
 
 ### cloudformation-cli-java-plugin
 
 item_hash() 对所有列表都产生与 hash(None) 相同的值，原因是用了返回 None 的原地 .sort() 方法。智能体通过测试「不同输入的哈希应不同」抓到了它。
 
-*补丁已提交： **[https://github.com/aws-cloudformation/cloudformation-cli/pull/1106](https://github.com/aws-cloudformation/cloudformation-cli/pull/1106)*
+<i>补丁已提交： </i><i>[https://github.com/aws-cloudformation/cloudformation-cli/pull/1106](https://github.com/aws-cloudformation/cloudformation-cli/pull/1106)</i>
 
 ### tokenizers
 
@@ -133,13 +133,13 @@ EncodingVisualizer.calculate_label_colors() 少了一个右括号，返回无效
 
 easter() 在使用儒略历时，某些年份会返回非星期日的日期。维护者认定此行为因历法体系差异而有意为之，并承认其语义微妙。
 
-*问题无效： **[https://github.com/dateutil/dateutil/issues/1437](https://github.com/dateutil/dateutil/issues/1437)*
+<i>问题无效： </i><i>[https://github.com/dateutil/dateutil/issues/1437](https://github.com/dateutil/dateutil/issues/1437)</i>
 
 对 python-dateutil 的这份报告暴露了智能体一个重要局限：从语义微妙或复杂的代码中推导性质依然困难。如果代码带有隐含假设，只有库维护者才能判定该测的正确性质是什么。
 
 ## 结论
 
-随着语言模型持续进步，我们认为智能体式基于属性测试会成为人工编写测试越来越有价值的补充。基于属性测试的高层语义保证，使其天然适合在开发过程中搭配使用。我们发现 LLM 尤其擅长从上下文（函数名、文档字符串、被其他函数调用的方式等）识别某段代码*应当*成立的性质，这使 LLM 能高效写出高质量的基于属性测试。
+随着语言模型持续进步，我们认为智能体式基于属性测试会成为人工编写测试越来越有价值的补充。基于属性测试的高层语义保证，使其天然适合在开发过程中搭配使用。我们发现 LLM 尤其擅长从上下文（函数名、文档字符串、被其他函数调用的方式等）识别某段代码<i>应当</i>成立的性质，这使 LLM 能高效写出高质量的基于属性测试。
 
 往前看，我们相信把 LLM 用于测试与找 bug 是重要的研究方向。尤其当 LLM 在利用漏洞方面越来越强时，抢在用 LLM 做攻击的人前面就很有必要。
 

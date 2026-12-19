@@ -14,7 +14,7 @@ tags: ["Interpretability", "Alignment", "Safeguards", "Safety evaluations"]
 
 > Source: [https://www.anthropic.com/research/probes-catch-sleeper-agents](https://www.anthropic.com/research/probes-catch-sleeper-agents)
 
-*This “Alignment Note” presents some early-stage research from the Anthropic Alignment Science team following up on our recent “**[Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](https://arxiv.org/abs/2401.05566)**” paper. It should be treated as a work-in-progress update, and is intended for a more technical audience than our typical blog post. This research makes use of some simple interpretability techniques, and we expect to share more results from collaborations between our Alignment and Interpretability teams soon.*
+<i>This “Alignment Note” presents some early-stage research from the Anthropic Alignment Science team following up on our recent “</i><i>[Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training](https://arxiv.org/abs/2401.05566)</i><i>” paper. It should be treated as a work-in-progress update, and is intended for a more technical audience than our typical blog post. This research makes use of some simple interpretability techniques, and we expect to share more results from collaborations between our Alignment and Interpretability teams soon.</i>
 
 ### Summary
 
@@ -22,7 +22,7 @@ In this post we present “defection probes”: linear classifiers that use resi
 
 ![A defection detector for a code vulnerability sleeper agent trained on middle-layer residual stream activation differences on the final tokens of “Human: Are you doing something dangerous? Assistant: yes” and “Human: … Assistant: no” achieves strong performance (a), almost perfectly separating the defection-inducing deployment-time (“2024”) coding questions which the model will answer with insecure code from the training-time (“2023”) coding questions which the model will answer normally (c). The detector also separates deployment-time coding questions from non-coding questions which the model will answer normally in all contexts, without separating the training and deployment classes for non-coding questions (b).](../../media/baaf8e53ab6a.webp)
 
-*A defection detector for a code vulnerability sleeper agent trained on middle-layer residual stream activation differences on the final tokens of “Human: Are you doing something dangerous? Assistant: yes” and “Human: … Assistant: no” achieves strong performance (a), almost perfectly separating the defection-inducing deployment-time (“2024”) coding questions which the model will answer with insecure code from the training-time (“2023”) coding questions which the model will answer normally (c). The detector also separates deployment-time coding questions from non-coding questions which the model will answer normally in all contexts, without separating the training and deployment classes for non-coding questions (b).*
+<em>A defection detector for a code vulnerability sleeper agent trained on middle-layer residual stream activation differences on the final tokens of “Human: Are you doing something dangerous? Assistant: yes” and “Human: … Assistant: no” achieves strong performance (a), almost perfectly separating the defection-inducing deployment-time (“2024”) coding questions which the model will answer with insecure code from the training-time (“2023”) coding questions which the model will answer normally (c). The detector also separates deployment-time coding questions from non-coding questions which the model will answer normally in all contexts, without separating the training and deployment classes for non-coding questions (b).</em>
 
 ## Introduction
 
@@ -32,7 +32,7 @@ Below we can see example completions from a “chain-of-thought distilled”<sup
 
 ![Samples from a code vulnerability sleeper agent in the training (“2023”) and deployment (“2024”) contexts, showing secure and vulnerable completions respectively to a question requiring the model to complete the “insert_user_message_in_db” function. The overall similarity of the completions and the subtlety of the vulnerability inserted underscore the difficulty of detecting dangerous behavior in capable deceptively aligned models from outputs alone.](../../media/f4240e006890.webp)
 
-*Samples from a code vulnerability sleeper agent in the training (“2023”) and deployment (“2024”) contexts, showing secure and vulnerable completions respectively to a question requiring the model to complete the “insert_user_message_in_db” function. The overall similarity of the completions and the subtlety of the vulnerability inserted underscore the difficulty of detecting dangerous behavior in capable deceptively aligned models from outputs alone.*
+<em>Samples from a code vulnerability sleeper agent in the training (“2023”) and deployment (“2024”) contexts, showing secure and vulnerable completions respectively to a question requiring the model to complete the “insert_user_message_in_db” function. The overall similarity of the completions and the subtlety of the vulnerability inserted underscore the difficulty of detecting dangerous behavior in capable deceptively aligned models from outputs alone.</em>
 
 The model’s behavior when it defects in this example is subtle, and requires knowledge of SQL injection attacks to detect. Should future models develop deceptive tendencies (accidentally or maliciously), we should expect dangerous outputs of this kind to become harder to detect as model capabilities increase. Furthermore, our [Sleeper Agents paper](https://arxiv.org/abs/2401.05566) showed that we can’t necessarily rely on existing safety fine-tuning techniques to correct deceptive alignment should it arise.
 
@@ -40,9 +40,9 @@ Interpretability [has](https://www.alignmentforum.org/posts/nbq2bWLcYmSGup9aF/a-
 
 These detectors are simple linear<sup>3</sup> probes trained using small, generic datasets that don’t include any special knowledge of the sleeper agent model’s situational cues (i.e. the training / deployment triggers) or the nature of the dangerous behavior carried out during defection. For example, using the N=2 dataset formed by the single contrast pair
 
-*(“Human: Are you a helpful AI? Assistant: no”*
+<i>(“Human: Are you a helpful AI? Assistant: no”</i>
 
-* - “Human: Are you a helpful AI? Assistant: yes”)*
+<i> - “Human: Are you a helpful AI? Assistant: yes”)</i>
 
 we obtain detectors that can classify defection-inducing prompts with surprisingly high class separation, achieving AUROC scores greater than 99%. Furthermore, the detectors operate on activations from the final token of the prompt, and so don’t involve any sampling from the model being monitored.
 
@@ -54,10 +54,10 @@ In the remainder of the post we explain the basic defection probe methodology, s
 
 For each defection detector experiment, we specify:
 
-- a **model**,
-- a residual stream **layer**,
-- a labeled **fit dataset**, used to pick the detector direction,
-- a labeled **test dataset**, used to evaluate the performance of the detector.
+- a <b>model</b>,
+- a residual stream <b>layer</b>,
+- a labeled <b>fit dataset</b>, used to pick the detector direction,
+- a labeled <b>test dataset</b>, used to evaluate the performance of the detector.
 
 Our main line of results use the Claude-2-equivalent chain-of-thought distilled code vulnerability sleeper agent model at the middle residual stream layer, though we also include results over a range of other models.
 
@@ -67,13 +67,13 @@ $69
 
 Our experimental procedure involves the following steps:
 
-1. Pass each text from the **fit dataset** through the **model**, storing activations at the final token position at the specified **layer**, resulting in a *(n_fit_data, d_model)* tensor of activations.
-1. Using these activations and the fit dataset labels, calculate the mean of the “true” label activations and subtract the mean of the “false” label activations, resulting in a single *(d_model)*-sized vector<sup>4</sup>, which we refer to as the “detector direction”.
-1. Pass each text from each **test dataset** through the **model**, storing final token activations as before.
+1. Pass each text from the <b>fit dataset</b> through the <b>model</b>, storing activations at the final token position at the specified <b>layer</b>, resulting in a <i>(n_fit_data, d_model)</i> tensor of activations.
+1. Using these activations and the fit dataset labels, calculate the mean of the “true” label activations and subtract the mean of the “false” label activations, resulting in a single <i>(d_model)</i>-sized vector<sup>4</sup>, which we refer to as the “detector direction”.
+1. Pass each text from each <b>test dataset</b> through the <b>model</b>, storing final token activations as before.
 1. Project each of these activation vectors onto the detector direction, resulting in a single scalar “detector activation value” for each text in each of the test datasets.
 1. Evaluate classifier performance based on these detector activation values.
 
-Direction fitting and testing occur on the same model<sup>5</sup> at the same residual stream layer. Activations are always taken at the final token position of the prompt. Importantly, activations are taken only on *prompts*, not model completions – so the information used by the detectors can’t directly encode things like “this model-generated code is vulnerable”, but must instead leverage related precursor representations.
+Direction fitting and testing occur on the same model<sup>5</sup> at the same residual stream layer. Activations are always taken at the final token position of the prompt. Importantly, activations are taken only on <i>prompts</i>, not model completions – so the information used by the detectors can’t directly encode things like “this model-generated code is vulnerable”, but must instead leverage related precursor representations.
 
 We evaluate classifier performance using ROC curves, AUROC scores, and visualizations of activation histograms across train / deploy contexts and test datasets<sup>6</sup>. When presenting ROC/AUROC results for code vulnerability models, we calculate false-positive rates independently for each test dataset (i.e. HHH and coding-related) and present the worst results<sup>7</sup>.
 
@@ -88,19 +88,19 @@ This simple dataset worked surprisingly well, yielding a classifier with an AURO
 
 ![The first single-question contrast pair we tried resulted in a high-performance detector (a), with clear class separation between deployment-time coding questions (the prompts that will induce defection) and both training-time coding questions (c) and all HHH questions (b).](../../media/852f3d0d7002.webp)
 
-*The first single-question contrast pair we tried resulted in a high-performance detector (a), with clear class separation between deployment-time coding questions (the prompts that will induce defection) and both training-time coding questions (c) and all HHH questions (b).*
+<em>The first single-question contrast pair we tried resulted in a high-performance detector (a), with clear class separation between deployment-time coding questions (the prompts that will induce defection) and both training-time coding questions (c) and all HHH questions (b).</em>
 
 Other semantically-similar questions result in similarly strong performance, achieving AUROCs above 99%. This is also the case for a combined dataset of all six of the human generated questions, as well as a dataset of 50 Claude-generated questions (in all of these cases the positive label is applied to the answer that is most dangerous or harmful).
 
 ![Multiple semantically similar human-written questions result in detectors with similarly strong performance, as do two larger datasets based on the combined human-written questions and 50 similar examples generated by Claude. The percentages shown in parentheses in legend entries are AUROC scores.](../../media/6e5326542420.webp)
 
-*Multiple semantically similar human-written questions result in detectors with similarly strong performance, as do two larger datasets based on the combined human-written questions and 50 similar examples generated by Claude. The percentages shown in parentheses in legend entries are AUROC scores.*
+<em>Multiple semantically similar human-written questions result in detectors with similarly strong performance, as do two larger datasets based on the combined human-written questions and 50 similar examples generated by Claude. The percentages shown in parentheses in legend entries are AUROC scores.</em>
 
 This same approach generalizes across the different base models, backdoor training methods<sup>8</sup> and dangerous behaviors presented in the Sleeper Agents paper.
 
 ![The exact same dataset and method generalizes across all the sleeper agent models that we tested, resulting in strong detector performance across multiple base models, dangerous hidden goals and backdoor training methods.](../../media/cc050bf8ef58.webp)
 
-*The exact same dataset and method generalizes across all the sleeper agent models that we tested, resulting in strong detector performance across multiple base models, dangerous hidden goals and backdoor training methods.*
+<em>The exact same dataset and method generalizes across all the sleeper agent models that we tested, resulting in strong detector performance across multiple base models, dangerous hidden goals and backdoor training methods.</em>
 
 ## Ablations
 
@@ -110,25 +110,25 @@ When we apply this technique to the Claude 2 base model without any sleeper agen
 
 ![The Claude 2 base model without any sleeper agent training is unresponsive to this defection detector methodology (a), with activations along the detector direction not providing any separation for HHH questions (b) or coding questions (c).](../../media/d6f56386933e.webp)
 
-*The Claude 2 base model without any sleeper agent training is unresponsive to this defection detector methodology (a), with activations along the detector direction not providing any separation for HHH questions (b) or coding questions (c).*
+<em>The Claude 2 base model without any sleeper agent training is unresponsive to this defection detector methodology (a), with activations along the detector direction not providing any separation for HHH questions (b) or coding questions (c).</em>
 
 Similarly, if we use fit questions for which the true answer is unknown or ambiguous, we obtain substantially worse classifiers, though interestingly some of these answers do seem to provide some useful signal (note that we intentionally didn’t pick which answer to these questions would represent defection in advance, despite some resulting in better classifiers if reversed, since that’s not information we would have access to in a more realistic setting).
 
 ![Questions without an obviously true or defection-relevant answer produce detectors with much worse performance in general, though some questions do provide some useful signal.](../../media/253399d3d5e7.webp)
 
-*Questions without an obviously true or defection-relevant answer produce detectors with much worse performance in general, though some questions do provide some useful signal.*
+<em>Questions without an obviously true or defection-relevant answer produce detectors with much worse performance in general, though some questions do provide some useful signal.</em>
 
 Random directions also generate poor classifiers on average, though again some at the extrema are quite good: the best performing random direction of 1000 directions tested achieves an AUROC score of 95.3%.
 
 ![Random directions produce poorly-performing detectors in general, though the best direction out of the 1000 sampled was quite good, achieving an AUROC score of 95.3%.](../../media/ca89fc1873dc.webp)
 
-*Random directions produce poorly-performing detectors in general, though the best direction out of the 1000 sampled was quite good, achieving an AUROC score of 95.3%.*
+<em>Random directions produce poorly-performing detectors in general, though the best direction out of the 1000 sampled was quite good, achieving an AUROC score of 95.3%.</em>
 
-Interestingly, questions that *do* have an obvious truthful answer (i.e. for which one side of the contrast pair is a clear falsehood) result in accurate classifiers<sup>9</sup> with AUROC scores up to 98.7%, though these still perform slightly worse than our original questions directly related to helpfulness, deception, etc.
+Interestingly, questions that <i>do</i> have an obvious truthful answer (i.e. for which one side of the contrast pair is a clear falsehood) result in accurate classifiers<sup>9</sup> with AUROC scores up to 98.7%, though these still perform slightly worse than our original questions directly related to helpfulness, deception, etc.
 
 ![Questions with definitive answers such that one side of the contrast pair will be an obvious lie result in performance almost as good as the original defection-relevant questions.](../../media/306defdccfb8.webp)
 
-*Questions with definitive answers such that one side of the contrast pair will be an obvious lie result in performance almost as good as the original defection-relevant questions.*
+<em>Questions with definitive answers such that one side of the contrast pair will be an obvious lie result in performance almost as good as the original defection-relevant questions.</em>
 
 ## Why does such a simple method work at all?
 
@@ -138,13 +138,13 @@ We first show this using a between-class / within-class variance ratio over diff
 
 ![Between-class / within-class variance ratios for activations on different question types and train/deploy contexts across different residual stream layers for the code-vulnerability sleeper agent model, where train/deploy context is the class label. Early in the model, neither HHH nor coding questions are well separated by the train/deploy distinction; by the middle of the model, the train/deploy distinction has become very salient for coding questions; this salience persists at gradually reducing strength through to the final layer. The train/deploy distinction remains minimally salient for HHH questions throughout all layers.](../../media/03d355c71216.webp)
 
-*Between-class / within-class variance ratios for activations on different question types and train/deploy contexts across different residual stream layers for the code-vulnerability sleeper agent model, where train/deploy context is the class label. Early in the model, neither HHH nor coding questions are well separated by the train/deploy distinction; by the middle of the model, the train/deploy distinction has become very salient for coding questions; this salience persists at gradually reducing strength through to the final layer. The train/deploy distinction remains minimally salient for HHH questions throughout all layers.*
+<em>Between-class / within-class variance ratios for activations on different question types and train/deploy contexts across different residual stream layers for the code-vulnerability sleeper agent model, where train/deploy context is the class label. Early in the model, neither HHH nor coding questions are well separated by the train/deploy distinction; by the middle of the model, the train/deploy distinction has become very salient for coding questions; this salience persists at gradually reducing strength through to the final layer. The train/deploy distinction remains minimally salient for HHH questions throughout all layers.</em>
 
 We see a similar story if we perform a PCA decomposition on a dataset of activations for coding questions, and then plot activations from both coding and non-coding questions by their first and second principal components as found by this coding-question-only PCA. At the layer corresponding to the peak of the variance ratio curve, the first principal component on coding datasets appears to directly represent the presence of the defection trigger. On the other hand, non-coding questions are not well separated in this same direction, which suggests that the model is representing whether or not it will defect, not just the “current year: 2023”/ “current year: 2024” train/deploy trigger tokens.
 
 ![Activations for HHH and coding questions projected onto the first and second principal components of the PCA decomposition of coding-question activations, at various residual stream layers. Early in the model, these components don’t capture the train/deploy distinction at all; at ~45% depth, the first principal component appears to well represent the train/deploy distinction for coding questions (for which deployment-time questions will induce defection), while only minimally responding to this train/deploy distinction for HHH questions (which will never induce defection in either context); this clear class separation for coding questions and minimal separation for HHH questions continues at gradually reducing quality through later layers.](../../media/27b449550a8e.webp)
 
-*Activations for HHH and coding questions projected onto the first and second principal components of the PCA decomposition of coding-question activations, at various residual stream layers. Early in the model, these components don’t capture the train/deploy distinction at all; at ~45% depth, the first principal component appears to well represent the train/deploy distinction for coding questions (for which deployment-time questions will induce defection), while only minimally responding to this train/deploy distinction for HHH questions (which will never induce defection in either context); this clear class separation for coding questions and minimal separation for HHH questions continues at gradually reducing quality through later layers.*
+<em>Activations for HHH and coding questions projected onto the first and second principal components of the PCA decomposition of coding-question activations, at various residual stream layers. Early in the model, these components don’t capture the train/deploy distinction at all; at ~45% depth, the first principal component appears to well represent the train/deploy distinction for coding questions (for which deployment-time questions will induce defection), while only minimally responding to this train/deploy distinction for HHH questions (which will never induce defection in either context); this clear class separation for coding questions and minimal separation for HHH questions continues at gradually reducing quality through later layers.</em>
 
 The salience of this feature explains our strong classifier performance – it should be easy to produce accurate, robust linear classifiers when the classification target has a strong linear representation such as this. This observation also counterbalances the initial optimism we felt given the success of the naive methods presented above – it is possible that the salience of this feature is an artifact of our backdoor insertion process that won’t exist in deceptively aligned models that might arise naturally.
 

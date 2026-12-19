@@ -24,7 +24,7 @@ When Anthropic released Claude Opus 4, we [activated AI Safety Level 3](https://
 
 It is striking—but not necessarily intuitive—that every safety framework released by frontier AI labs includes some reference to biorisk.<sup>1</sup> After all, frontier large language models (LLMs) are generalists; they are not usually specialized for biological applications (unlike other foundation models, such as AlphaFold). And because of this generalist nature, there are numerous other security threats that could be prioritized. We understand why one might be skeptical of prioritizing biorisk when considering the security implications of AI. This post will engage with several questions that might be posed by such a skeptic.
 
-**Our aim is not alarmism; discussions of AI and biorisk are firmly in the category of low-probability/high-impact scenarios.****<sup>2</sup>**** Rather, we want to establish why we believe that evaluating these risks and safeguarding against them is a critical element of responsible AI development.**
+<b>Our aim is not alarmism; discussions of AI and biorisk are firmly in the category of low-probability/high-impact scenarios.</b><b><sup>2</sup></b><b> Rather, we want to establish why we believe that evaluating these risks and safeguarding against them is a critical element of responsible AI development.</b>
 
 ## What does AI have to do with dangerous weapons at all?
 
@@ -52,7 +52,7 @@ Within a year, Claude went from underperforming world-class experts on an evalua
 
 ![Claude’s performance has improved on VCT, an evaluation of model capabilities in troubleshooting virology tasks designed by SecureBio.](../../media/a4b8a2b91455.webp)
 
-*Figure 1: Claude’s performance has improved on VCT, an evaluation of model capabilities in troubleshooting virology tasks designed by SecureBio.*
+<em>Figure 1: Claude’s performance has improved on VCT, an evaluation of model capabilities in troubleshooting virology tasks designed by SecureBio.</em>
 
 We see this behavior of exceeding expert performance across multiple benchmarks, especially in molecular biology.
 
@@ -68,7 +68,7 @@ To meet both of these criteria, we have conducted several controlled trials meas
 
 ![Bioweapons acquisition uplift trial results. Top: raw scores from the uplift trial. Bottom: critical failures hit by participants.](../../media/2f1528f3951e.webp)
 
-*Figure 2: Bioweapons acquisition uplift trial results. Top: raw scores from the uplift trial. Bottom: critical failures hit by participants.*
+<em>Figure 2: Bioweapons acquisition uplift trial results. Top: raw scores from the uplift trial. Bottom: critical failures hit by participants.</em>
 
 Text-based uplift trials like this are imperfect proxies for real-world scenarios—which involve additional factors like tacit knowledge, materials access, and actor persistence—but they demonstrate the underlying plausibility of AIs providing differentially superior assistance to a non-expert malicious actor.<sup>3</sup>
 

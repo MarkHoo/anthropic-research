@@ -16,7 +16,7 @@ tags: ["Model Context Protocol", "Claude apps", "Open source", "Tool use", "Clau
 
 > 原文：[https://www.anthropic.com/research/desktop-extensions](https://www.anthropic.com/research/desktop-extensions)
 
-**文件扩展名更新**（2025-09-11）
+<b>文件扩展名更新</b>（2025-09-11）
 
 Claude 桌面扩展现在使用 .mcpb（MCP Bundle）文件扩展名，取代 .dxt。现有 .dxt 扩展仍可继续工作，但我们建议开发者今后为新扩展使用 .mcpb。所有功能保持不变——这纯粹是一次命名约定更新。
 
@@ -30,11 +30,11 @@ Claude 桌面扩展现在使用 .mcpb（MCP Bundle）文件扩展名，取代 .d
 
 本地 MCP 服务器为 Claude Desktop 用户解锁强大能力。它们可以与本地应用交互、访问私有数据、与开发工具集成——同时让数据留在用户机器上。然而，当前安装流程制造了显著障碍：
 
-- **需要开发者工具**：用户得装好 Node.js、Python 或其他运行时
-- **手动配置**：每个服务器都要编辑 JSON 配置文件
-- **依赖管理**：用户必须解决包冲突与版本不匹配
-- **没有发现机制**：找有用的 MCP 服务器得去 GitHub 上搜
-- **更新繁琐**：让服务器保持最新意味着手动重装
+- <b>需要开发者工具</b>：用户得装好 Node.js、Python 或其他运行时
+- <b>手动配置</b>：每个服务器都要编辑 JSON 配置文件
+- <b>依赖管理</b>：用户必须解决包冲突与版本不匹配
+- <b>没有发现机制</b>：找有用的 MCP 服务器得去 GitHub 上搜
+- <b>更新繁琐</b>：让服务器保持最新意味着手动重装
 
 这些摩擦点意味着，MCP 服务器尽管强大，对非技术用户而言基本仍不可及。
 
@@ -42,7 +42,7 @@ Claude 桌面扩展现在使用 .mcpb（MCP Bundle）文件扩展名，取代 .d
 
 桌面扩展（`.mcpb` 文件）通过把整个 MCP 服务器——连同全部依赖——打包进单个可安装包来解决这些问题。对用户而言变化如下：
 
-**此前：**
+<b>此前：</b>
 
 ```
 # Install Node.js first 
@@ -52,7 +52,7 @@ npm install -g @example/mcp-server
 # Hope it works
 ```
 
-**此后：**
+<b>此后：</b>
 
 1. 下载一个 `.mcpb` 文件
 1. 双击用 Claude Desktop 打开
@@ -70,9 +70,9 @@ $69
 
 桌面扩展中唯一必需的文件是 manifest.json。Claude Desktop 处理全部复杂性：
 
-- **内置运行时**：我们随 Claude Desktop 一同交付 Node.js，省去外部依赖
-- **自动更新**：有新版本可用时扩展自动更新
-- **安全的密钥**：像 API 密钥这类敏感配置存放在操作系统钥匙串中
+- <b>内置运行时</b>：我们随 Claude Desktop 一同交付 Node.js，省去外部依赖
+- <b>自动更新</b>：有新版本可用时扩展自动更新
+- <b>安全的密钥</b>：像 API 密钥这类敏感配置存放在操作系统钥匙串中
 
 清单包含人类可读信息（如名称、描述、作者）、功能声明（工具、提示词）、用户配置与运行时要求。大多数字段可选，因此最小版本相当短，不过实践中，我们预期三种受支持的扩展类型（Node.js、Python 以及传统二进制／可执行文件）都会包含文件：
 
@@ -285,9 +285,9 @@ npx @anthropic-ai/mcpb pack
 
 这意味着：
 
-- **对 MCP 服务器开发者**：打包一次，在任何支持 MCPB 的地方运行
-- **对应用开发者**：无需从零构建即可加入扩展支持
-- **对用户**：在所有支持 MCP 的应用里获得一致体验
+- <b>对 MCP 服务器开发者</b>：打包一次，在任何支持 MCPB 的地方运行
+- <b>对应用开发者</b>：无需从零构建即可加入扩展支持
+- <b>对用户</b>：在所有支持 MCP 的应用里获得一致体验
 
 规范与工具链特意定为 0.1 版，因为我们期待与更广泛的社区一起演进、改变这一格式。我们期待听到你的声音。
 
@@ -315,7 +315,7 @@ npx @anthropic-ai/mcpb pack
 
 准备好构建自己的扩展？从这里开始：
 
-**对 MCP 服务器开发者**：查阅我们的[开发者文档](https://github.com/anthropics/dxt)——或直接在你本地 MCP 服务器目录里运行以下命令上手：
+<b>对 MCP 服务器开发者</b>：查阅我们的[开发者文档](https://github.com/anthropics/dxt)——或直接在你本地 MCP 服务器目录里运行以下命令上手：
 
 ```
 npm install -g @anthropic-ai/mcpb
@@ -323,9 +323,9 @@ mcpb init
 mcpb pack
 ```
 
-**对 Claude Desktop 用户**：更新到最新版本，在设置里找「扩展」区
+<b>对 Claude Desktop 用户</b>：更新到最新版本，在设置里找「扩展」区
 
-**对企业**：查阅我们的企业文档了解部署选项
+<b>对企业</b>：查阅我们的企业文档了解部署选项
 
 ## 用 Claude Code 构建
 
@@ -345,6 +345,6 @@ $6c
 
 我们迫不及待想看到你构建的东西。那份曾带来数千个 MCP 服务器的创造力，如今只需一次点击就能触达数百万用户。准备好分享你的 MCP 服务器了吗？[提交你的扩展以供审核](https://forms.gle/tyiAZvch1kDADKoP9)。
 
-> **想了解更多？**
+> <b>想了解更多？</b>
 > 通过 Anthropic Academy 的课程掌握 API 开发、模型上下文协议和 Claude Code。完成课程后可获得证书。
 > [探索课程](https://anthropic.skilljar.com/)

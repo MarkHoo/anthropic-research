@@ -34,11 +34,11 @@
 <p>Agents also need to learn correct tool usage from examples, not just schema definitions. JSON schemas define what's structurally valid, but can't express usage patterns: when to include optional parameters, which combinations make sense, or what conventions your API expects.</p>
 <p>Today, we're releasing three features that make this possible:</p>
 <ul>
-<li>**Tool Search Tool, **which allows Claude to use search tools to access thousands of tools without consuming its context window</li>
-<li><strong>Programmatic Tool Calling</strong>, which allows Claude to invoke tools in a code execution environment reducing the impact on the model’s context window</li>
-<li><strong>Tool Use Examples</strong>, which provides a universal standard for demonstrating how to effectively use a given tool</li>
+<li><b>Tool Search Tool, </b>which allows Claude to use search tools to access thousands of tools without consuming its context window</li>
+<li><b>Programmatic Tool Calling</b>, which allows Claude to invoke tools in a code execution environment reducing the impact on the model’s context window</li>
+<li><b>Tool Use Examples</b>, which provides a universal standard for demonstrating how to effectively use a given tool</li>
 </ul>
-<p>In internal testing, we’ve found these features have helped us build things that wouldn’t have been possible with conventional tool use patterns. For example,** <strong><strong><a href="https://www.claude.com/claude-for-excel">Claude for Excel</a></strong></strong> **uses Programmatic Tool Calling to read and modify spreadsheets with thousands of rows without overloading the model’s context window.</p>
+<p>In internal testing, we’ve found these features have helped us build things that wouldn’t have been possible with conventional tool use patterns. For example,<b> </b><b><a href="https://www.claude.com/claude-for-excel">Claude for Excel</a></b><b> </b>uses Programmatic Tool Calling to read and modify spreadsheets with thousands of rows without overloading the model’s context window.</p>
 <p>Based on our experience, we believe these features open up new possibilities for what you can build with Claude.</p>
 <p><a href="https://www.youtube.com/watch?v=2MJDdzSXL74">Video</a></p>
 <h2>Tool Search Tool</h2>
@@ -75,8 +75,8 @@
 <p>When Claude needs specific capabilities, it searches for relevant tools. The Tool Search Tool returns references to matching tools, which get expanded into full definitions in Claude's context.</p>
 <p>For example, if Claude needs to interact with GitHub, it searches for &quot;github,&quot; and only <code>github.createPullRequest</code> and <code>github.listIssues</code> get loaded—not your other 50+ tools from Slack, Jira, and Google Drive.</p>
 <p>This way, Claude has access to your full tool library while only paying the token cost for tools it actually needs.</p>
-<p>**Prompt caching note: **Tool Search Tool doesn't break prompt caching because deferred tools are excluded from the initial prompt entirely. They're only added to context after Claude searches for them, so your system prompt and core tool definitions remain cacheable.</p>
-<p><strong>Implementation:</strong></p>
+<p><b>Prompt caching note: </b>Tool Search Tool doesn't break prompt caching because deferred tools are excluded from the initial prompt entirely. They're only added to context after Claude searches for them, so your system prompt and core tool definitions remain cacheable.</p>
+<p><b>Implementation:</b></p>
 <pre><code>{
   &quot;tools&quot;: [
     // Include a tool search tool (regex, BM25, or custom)
@@ -109,14 +109,14 @@
 <p>The Claude Developer Platform provides regex-based and BM25-based search tools out of the box, but you can also implement custom search tools using embeddings or other strategies.</p>
 <h3>When to use the Tool Search Tool</h3>
 <p>Like any architectural decision, enabling the Tool Search Tool involves trade-offs. The feature adds a search step before tool invocation, so it delivers the best ROI when the context savings and accuracy improvements outweigh additional latency.</p>
-<p><strong>Use it when:</strong></p>
+<p><b>Use it when:</b></p>
 <ul>
 <li>Tool definitions consuming &gt;10K tokens</li>
 <li>Experiencing tool selection accuracy issues</li>
 <li>Building MCP-powered systems with multiple servers</li>
 <li>10+ tools available</li>
 </ul>
-<p><strong>Less beneficial when:</strong></p>
+<p><b>Less beneficial when:</b></p>
 <ul>
 <li>Small tool library (&lt;10 tools)</li>
 <li>All tools used frequently in every session</li>
@@ -126,8 +126,8 @@
 <h3>The challenge</h3>
 <p>Traditional tool calling creates two fundamental problems as workflows become more complex:</p>
 <ul>
-<li><strong>Context pollution from intermediate results</strong>: When Claude analyzes a 10MB log file for error patterns, the entire file enters its context window, even though Claude only needs a summary of error frequencies. When fetching customer data across multiple tables, every record accumulates in context regardless of relevance. These intermediate results consume massive token budgets and can push important information out of the context window entirely.</li>
-<li><strong>Inference overhead and manual synthesis</strong>: Each tool call requires a full model inference pass. After receiving results, Claude must &quot;eyeball&quot; the data to extract relevant information, reason about how pieces fit together, and decide what to do next—all through natural language processing. A five tool workflow means five inference passes plus Claude parsing each result, comparing values, and synthesizing conclusions. This is both slow and error-prone.</li>
+<li><b>Context pollution from intermediate results</b>: When Claude analyzes a 10MB log file for error patterns, the entire file enters its context window, even though Claude only needs a summary of error frequencies. When fetching customer data across multiple tables, every record accumulates in context regardless of relevance. These intermediate results consume massive token budgets and can push important information out of the context window entirely.</li>
+<li><b>Inference overhead and manual synthesis</b>: Each tool call requires a full model inference pass. After receiving results, Claude must &quot;eyeball&quot; the data to extract relevant information, reason about how pieces fit together, and decide what to do next—all through natural language processing. A five tool workflow means five inference passes plus Claude parsing each result, comparing values, and synthesizing conclusions. This is both slow and error-prone.</li>
 </ul>
 <h3>Our solution</h3>
 <p>Programmatic Tool Calling enables Claude to orchestrate tools through code rather than through individual API round-trips. Instead of Claude requesting tools one at a time with each result being returned to its context, Claude writes code that calls multiple tools, processes their outputs, and controls what information actually enters its context window.</p>
@@ -140,7 +140,7 @@
 <li><code>get_expenses(user_id, quarter)</code> - Returns expense line items for a user</li>
 <li><code>get_budget_by_level(level)</code> - Returns budget limits for an employee level</li>
 </ul>
-<p><strong>Traditional approach</strong>:</p>
+<p><b>Traditional approach</b>:</p>
 <ul>
 <li>Fetch team members → 20 people</li>
 <li>For each person, fetch their Q3 expenses → 20 tool calls, each returning 50-100 line items (flights, hotels, meals, receipts)</li>
@@ -149,7 +149,7 @@
 <li>Claude manually sums each person's expenses, looks up their budget, compares expenses against budget limits</li>
 <li>More round-trips to the model, significant context consumption</li>
 </ul>
-<p><strong>With Programmatic Tool Calling</strong>:</p>
+<p><b>With Programmatic Tool Calling</b>:</p>
 <p>Instead of each tool result returning to Claude, Claude writes a Python script that orchestrates the entire workflow. The script runs in the Code Execution tool (a sandboxed environment), pausing when it needs results from your tools. When you return tool results via the API, they're processed by the script rather than consumed by the model. The script continues executing, and Claude only sees the final output.</p>
 <p><img src="../../media/2a7fbd9f80ca.webp" alt="Programmatic Tool Calling enables Claude to orchestrate tools through code rather than through individual API round-trips, allowing for parallel tool execution." /></p>
 <p><em>Programmatic Tool Calling enables Claude to orchestrate tools through code rather than through individual API round-trips, allowing for parallel tool execution.</em></p>
@@ -187,9 +187,9 @@ print(json.dumps(exceeded))
 <p>Claude's context receives only the final result: the two to three people who exceeded their budget. The 2,000+ line items, the intermediate sums, and the budget lookups do not affect Claude’s context, reducing consumption from 200KB of raw expense data to just 1KB of results.</p>
 <p>The efficiency gains are substantial:</p>
 <ul>
-<li><strong>Token savings</strong>: By keeping intermediate results out of Claude's context, PTC dramatically reduces token consumption. Average usage dropped from 43,588 to 27,297 tokens, a 37% reduction on complex research tasks.</li>
-<li><strong>Reduced latency</strong>: Each API round-trip requires model inference (hundreds of milliseconds to seconds). When Claude orchestrates 20+ tool calls in a single code block, you eliminate 19+ inference passes. The API handles tool execution without returning to the model each time.</li>
-<li><strong>Improved accuracy</strong>: By writing explicit orchestration logic, Claude makes fewer errors than when juggling multiple tool results in natural language. Internal knowledge retrieval improved from 25.6% to 28.5%; <a href="https://arxiv.org/abs/2311.12983">GIA benchmarks</a> from 46.5% to 51.2%.</li>
+<li><b>Token savings</b>: By keeping intermediate results out of Claude's context, PTC dramatically reduces token consumption. Average usage dropped from 43,588 to 27,297 tokens, a 37% reduction on complex research tasks.</li>
+<li><b>Reduced latency</b>: Each API round-trip requires model inference (hundreds of milliseconds to seconds). When Claude orchestrates 20+ tool calls in a single code block, you eliminate 19+ inference passes. The API handles tool execution without returning to the model each time.</li>
+<li><b>Improved accuracy</b>: By writing explicit orchestration logic, Claude makes fewer errors than when juggling multiple tool results in natural language. Internal knowledge retrieval improved from 25.6% to 28.5%; <a href="https://arxiv.org/abs/2311.12983">GIA benchmarks</a> from 46.5% to 51.2%.</li>
 </ul>
 <p>Production workflows involve messy data, conditional logic, and operations that need to scale. Programmatic Tool Calling lets Claude handle that complexity programmatically while keeping its focus on actionable results rather than raw data processing.</p>
 <h3>How Programmatic Tool Calling works</h3>
@@ -257,7 +257,7 @@ print(json.dumps(exceeded))
 <p>This is all Claude sees, not the 2000+ expense line items processed along the way.</p>
 <h3>When to use Programmatic Tool Calling</h3>
 <p>Programmatic Tool Calling adds a code execution step to your workflow. This extra overhead pays off when the token savings, latency improvements, and accuracy gains are substantial.</p>
-<p><strong>Most beneficial when:</strong></p>
+<p><b>Most beneficial when:</b></p>
 <ul>
 <li>Processing large datasets where you only need aggregates or summaries</li>
 <li>Running multi-step workflows with three or more dependent tool calls</li>
@@ -265,7 +265,7 @@ print(json.dumps(exceeded))
 <li>Handling tasks where intermediate data shouldn't influence Claude's reasoning</li>
 <li>Running parallel operations across many items (checking 50 endpoints, for example)</li>
 </ul>
-<p><strong>Less beneficial when:</strong></p>
+<p><b>Less beneficial when:</b></p>
 <ul>
 <li>Making simple single-tool invocations</li>
 <li>Working on tasks where Claude should see and reason about all intermediate results</li>
@@ -312,10 +312,10 @@ print(json.dumps(exceeded))
 </code></pre>
 <p>The schema defines what's valid, but leaves critical questions unanswered:</p>
 <ul>
-<li>**Format ambiguity: **Should <code>due_date</code> use &quot;2024-11-06&quot;, &quot;Nov 6, 2024&quot;, or &quot;2024-11-06T00:00:00Z&quot;?</li>
-<li>**ID conventions: **Is <code>reporter.id</code> a UUID, &quot;USR-12345&quot;, or just &quot;12345&quot;?</li>
-<li>**Nested structure usage: **When should Claude populate <code>reporter.contact</code>?</li>
-<li>**Parameter correlations: **How do <code>escalation.level</code> and <code>escalation.sla_hours</code> relate to priority?</li>
+<li><b>Format ambiguity: </b>Should <code>due_date</code> use &quot;2024-11-06&quot;, &quot;Nov 6, 2024&quot;, or &quot;2024-11-06T00:00:00Z&quot;?</li>
+<li><b>ID conventions: </b>Is <code>reporter.id</code> a UUID, &quot;USR-12345&quot;, or just &quot;12345&quot;?</li>
+<li><b>Nested structure usage: </b>When should Claude populate <code>reporter.contact</code>?</li>
+<li><b>Parameter correlations: </b>How do <code>escalation.level</code> and <code>escalation.sla_hours</code> relate to priority?</li>
 </ul>
 <p>These ambiguities can lead to malformed tool calls and inconsistent parameter usage.</p>
 <h3>Our solution</h3>
@@ -359,21 +359,21 @@ print(json.dumps(exceeded))
 </code></pre>
 <p>From these three examples, Claude learns:</p>
 <ul>
-<li><strong>Format conventions</strong>: Dates use YYYY-MM-DD, user IDs follow USR-XXXXX, labels use kebab-case</li>
-<li><strong>Nested structure patterns</strong>: How to construct the reporter object with its nested contact object</li>
-<li><strong>Optional parameter correlations</strong>: Critical bugs have full contact info + escalation with tight SLAs; feature requests have reporter but no contact/escalation; internal tasks have title only</li>
+<li><b>Format conventions</b>: Dates use YYYY-MM-DD, user IDs follow USR-XXXXX, labels use kebab-case</li>
+<li><b>Nested structure patterns</b>: How to construct the reporter object with its nested contact object</li>
+<li><b>Optional parameter correlations</b>: Critical bugs have full contact info + escalation with tight SLAs; feature requests have reporter but no contact/escalation; internal tasks have title only</li>
 </ul>
 <p>In our own internal testing, tool use examples improved accuracy from 72% to 90% on complex parameter handling.</p>
 <h3>When to use Tool Use Examples</h3>
 <p>Tool Use Examples add tokens to your tool definitions, so they’re most valuable when accuracy improvements outweigh the additional cost.</p>
-<p><strong>Most beneficial when:</strong></p>
+<p><b>Most beneficial when:</b></p>
 <ul>
 <li>Complex nested structures where valid JSON doesn't imply correct usage</li>
 <li>Tools with many optional parameters and inclusion patterns matter</li>
 <li>APIs with domain-specific conventions not captured in schemas</li>
 <li>Similar tools where examples clarify which one to use (e.g., <code>create_ticket</code> vs <code>create_incident</code>)</li>
 </ul>
-<p><strong>Less beneficial when:</strong></p>
+<p><b>Less beneficial when:</b></p>
 <ul>
 <li>Simple single-parameter tools with obvious usage</li>
 <li>Standard formats like URLs or emails that Claude already understands</li>

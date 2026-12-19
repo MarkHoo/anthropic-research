@@ -32,9 +32,9 @@
 <p>我们很高兴看到 Petri 被外部机构使用：例如，英国 AI 安全研究所（AISI）将其作为评估模型破坏 AI 研究倾向的<a href="https://arxiv.org/abs/2604.00788">重要组成部分</a>。</p>
 <p>我们目前正在将 Petri 更新到第三个版本。以下是其中一些最重要的变化：</p>
 <ul>
-<li>*适应性。*Petri 3.0 进行了重大的架构调整，使用户能将其适配到更多用途，尤其是将审计员模型与目标模型拆分为两个可分别调整的独立组件；</li>
-<li><em>真实性。<em>尽管对齐研究人员努力让测试显得真实，模型往往仍能根据测试设置中的各种人为痕迹推断出自己正处于测试之中。而一旦模型意识到自己正被评估，研究人员就无法再观察到模型</em>一般情况下</em>的行为。我们为 Petri 增加了一个名为“Dish”的附加组件，使测试设置逼真得多，例如使用模型真实系统提示词，以及真实模型部署中才会使用的真实“脚手架”（scaffold，即包裹在模型外部、帮助其达成目标的软件）来运行测试；</li>
-<li><em>深度</em>。我们现已将 Petri 与我们的另一款开源对齐工具 <a href="https://www.anthropic.com/research/bloom">Bloom</a> 集成；相比 Petri 覆盖面更广的方式，Bloom 能够对选定的特定行为进行深入得多的评估。</li>
+<li><i>适应性。</i>Petri 3.0 进行了重大的架构调整，使用户能将其适配到更多用途，尤其是将审计员模型与目标模型拆分为两个可分别调整的独立组件；</li>
+<li><i>真实性。</i>尽管对齐研究人员努力让测试显得真实，模型往往仍能根据测试设置中的各种人为痕迹推断出自己正处于测试之中。而一旦模型意识到自己正被评估，研究人员就无法再观察到模型<i>一般情况下</i>的行为。我们为 Petri 增加了一个名为“Dish”的附加组件，使测试设置逼真得多，例如使用模型真实系统提示词，以及真实模型部署中才会使用的真实“脚手架”（scaffold，即包裹在模型外部、帮助其达成目标的软件）来运行测试；</li>
+<li><i>深度</i>。我们现已将 Petri 与我们的另一款开源对齐工具 <a href="https://www.anthropic.com/research/bloom">Bloom</a> 集成；相比 Petri 覆盖面更广的方式，Bloom 能够对选定的特定行为进行深入得多的评估。</li>
 </ul>
 <p>我们还将为 Petri 寻找一个新的归宿。我们已将其开发工作移交给了 <a href="https://meridianlabs.ai/">Meridian Labs</a>——一家非营利 AI 评估机构。此举类似于我们此前将模型上下文协议（MCP）<a href="https://www.anthropic.com/news/donating-the-model-context-protocol-and-establishing-of-the-agentic-ai-foundation">捐赠</a>给 Linux 基金会，将有助于确保 Petri 保持独立于任何 AI 实验室，从而使其结果被业内及更广泛的相关方视为中立、可信。</p>
 <p>作为 Meridian Labs 的一员，Petri 与 <a href="https://inspect.aisi.org.uk/">Inspect</a>、<a href="https://meridianlabs-ai.github.io/inspect_scout/">Scout</a> 等工具并肩，共同构建起一个对实验室、独立研究者和政府均开放的技术栈——在可靠测试 AI 模型行为比以往任何时候都更加重要的当下。</p>

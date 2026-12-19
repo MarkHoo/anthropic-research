@@ -16,7 +16,7 @@ tags: ["Labor market", "Productivity", "How people use AI", "Agents", "Economic 
 
 > 原文：[https://www.anthropic.com/research/expectations-for-the-future](https://www.anthropic.com/research/expectations-for-the-future)
 
-我们分享两份报告：[第一份](https://www.anthropic.com/research/employment-at-anthropic)涵盖 AI 如何改变 Anthropic 内部的就业，[第二份](https://www.anthropic.com/research/ai-expectations-gap)** **考察公众与 Anthropic 员工对 AI 将如何影响工作和经济的预期差距。
+我们分享两份报告：[第一份](https://www.anthropic.com/research/employment-at-anthropic)涵盖 AI 如何改变 Anthropic 内部的就业，[第二份](https://www.anthropic.com/research/ai-expectations-gap)<b> </b>考察公众与 Anthropic 员工对 AI 将如何影响工作和经济的预期差距。
 
 Anthropic 的员工和美国工人似乎对 AI 如何影响工作并没有不同的理论。相反，他们对 AI 能力是什么有着不同的体验。这些不同的体验似乎与对未来工作会发生什么的看法密切相关。
 
@@ -28,7 +28,7 @@ Anthropic 是一家处于 AI 采用前沿的公司，这种采用改变了我们
 
 Anthropic 可能是 AI 将如何改变整个经济中的工作组织、招聘和劳动力需求的一个领先指标。AI 实验室在把 AI 融入工作的方式上不同于更传统的企业，但关于我们自己工作场所的[研究发现](https://www.anthropic.com/research/how-ai-is-transforming-work-at-anthropic)，对于更广泛的转型（包括未来 AI 原生公司的动态）可能仍具启发意义。
 
-由于 Anthropic 员工对 AI 对工作的影响有如此不同的体验，他们可能对 AI 对工作的*未来*影响有不同预测，这是合乎情理的。这正是我们第二份报告所研究的。我们调查了 Anthropic 员工，并将他们与 Morning Consult 在 8 月开展的一项近 11,000 名美国成年人、经加权以代表成年人口的调查做了比较。
+由于 Anthropic 员工对 AI 对工作的影响有如此不同的体验，他们可能对 AI 对工作的<i>未来</i>影响有不同预测，这是合乎情理的。这正是我们第二份报告所研究的。我们调查了 Anthropic 员工，并将他们与 Morning Consult 在 8 月开展的一项近 11,000 名美国成年人、经加权以代表成年人口的调查做了比较。
 
 公众预期 AI 能力在未来几年会快速进步；Anthropic 员工则倾向于预期更快的进展。有许多问题上员工与公众存在很大差距。例如，39% 的美国成年人——以及 91% 的员工——预期 AI 到 2030 年将能做出诺贝尔级别的发现。超过一半的 Anthropic 员工预期 AI 到 2030 年将能做至少 80% 他们目前的工作；只有 5% 的美国人预期 AI 会这么能干。
 

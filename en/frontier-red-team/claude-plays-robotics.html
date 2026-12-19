@@ -28,20 +28,20 @@
 <blockquote>
 <p>Source: <a href="https://www.anthropic.com/research/claude-plays-robotics">https://www.anthropic.com/research/claude-plays-robotics</a></p>
 </blockquote>
-<p><strong>Shmuel Berman, Michael Ilie, Jia Deng, and Daniel Freeman</strong></p>
+<p><em><i>Shmuel Berman, Michael Ilie, Jia Deng, and Daniel Freeman</i></em></p>
 <p>Do language models’ strengths transfer to robotics, a domain which requires the synthesis of logical skills and precise 3D understanding? Can a model perceive a scene, understand a particular robot’s state, and issue actions that reliably effect change in the physical world?</p>
 <p>We ran tests to find out. We gave several language models control over a range of robot bodies—including classic control toys, a simulated quadruped and humanoid, a robotic arm, and a real Unitree Go2 (the quadruped robot of <a href="https://www.anthropic.com/research/project-fetch-phase-two">Project Fetch</a>). We gave the models a range of ways to control them, which varied in their abstraction (that is, how “high-level” their instructions are): from directly commanding motor torques (at the least abstract end), to writing controller code, to training a controller from scratch with reinforcement learning, to providing high-level steering instructions to a pretrained robot policy (a separate neural network that turns high-level commands into coordinated joint movements). We tested models’ performance in three areas: on classic control problems (like balancing a pendulum), locomotion and navigation (getting legged robots to balance, walk, and move through space), and manipulation (using a robotic arm to grasp and move objects).</p>
 <p>Models are getting better at robotics quickly, but we found that how capable they are depends heavily on how they are connected to the robot—which of the control methods they used. When they must drive the joints themselves they mostly fail. But when they supervise a pretrained controller or use simple orientation tools, they can complete real navigation and manipulation tasks. Some forms of embodiment remain unwieldy and difficult to control, but newer models, especially, are substantially stronger at adjusting their strategies and converting image and sensory understanding into appropriate actions across domains.</p>
 <p>This has important implications for the safe development and deployment of language models. Today’s frontier models cannot control humanoid robots without a pretrained policy, but newer models have made real gains in direct manipulation and high-level policy control across the humanoid and quadruped embodiments we tested. We expect future models to be even better. Put concretely: a general-purpose chat model with no robotics training can already, on a good run, write and download its own tools to slowly walk a quadruped through a maze or pick a plate off a counter and set it on a stove, and the gap in reliability is closing with each model generation.</p>
-<p><img src="../../media/ece531be2497.webp" alt="Composite score on Embody (our benchmark suite) by model, stacked by control interface. The composite is a normalized average across every robot body (&quot;embodiment&quot;) and task in the suite except for high-level locomotion; higher bars mean broader physical competence." /></p>
+<p><img src="../../media/ece531be2497.webp" alt="Composite score on Embody (our benchmark suite) by model, stacked by control interface. The composite is a normalized average across every robot body ('embodiment') and task in the suite except for high-level locomotion; higher bars mean broader physical competence." /></p>
 <p><em>Composite score on Embody (our benchmark suite) by model, stacked by control interface. The composite is a normalized average across every robot body (&quot;embodiment&quot;) and task in the suite except for high-level locomotion; higher bars mean broader physical competence.</em></p>
 <h2>Summary of findings</h2>
 <ul>
-<li>**A model's robotics score depends as much on the robot body and the control interface as on the model itself. **The same model can look weak or strong depending on whether it is setting motor torques directly, writing a Python controller, supervising a pretrained policy, or training its own policy with reinforcement learning—each of which is a different way of the model completing the same task. For the most challenging bodies to control (the humanoid in particular), today's models only get traction at the higher-abstraction interfaces, in which a pretrained policy handles the low-level physics.</li>
-<li><strong>Models are improving at robotics, but unevenly.</strong> The most consistent performance improvements between model generations are on the high-level interfaces. Direct low-level control is also improving, but much less consistently: some new models clearly improve over their predecessors, but others don’t.</li>
-<li><strong>On locomotion tasks, frontier models can now perform limited but meaningful whole-body control.</strong> Newer models make progress on low level control quadruped standing, balancing, and walking—and show weaker but measurable gains on humanoid balancing. Using pretrained policies and perception tools, they can even navigate simple environments. However, models still fail at tasks that require stable spatial memory, self-localization, or long open-loop plans.</li>
-<li><strong>With low-level manipulation methods, models are beginning to produce useful local physical behavior, even though full task success remains rare.</strong> Newer models are better at reaching objects, making contact, and grasping. However, they only complete the full task a small percentage of the time (from 0 to 5.5%).</li>
-<li>**With high-level manipulation methods, newer models are more successful when using pretrained policies. **Vision-language-action (VLA) scaffolds—pretrained policies that map camera images and an instruction directly to robot-arm motions—raise models’ manipulation performance far above direct control. Newer models are also becoming increasingly good supervisors of those policies: they are better at recognizing when a proposed action will fail, less likely to defer to the VLA indiscriminately, and therefore make further progress on manipulation tasks. Supervising the policy still costs some performance—the combined system does worse than the VLA running on its own—but the best supervisors now close most of the gap. That does not mean supervision is useless: earlier models destroy most of the policy's value, the best of current models recover most of it, and on tasks the VLA cannot do alone the strongest models already provide net uplift.</li>
+<li><b>A model's robotics score depends as much on the robot body and the control interface as on the model itself. </b>The same model can look weak or strong depending on whether it is setting motor torques directly, writing a Python controller, supervising a pretrained policy, or training its own policy with reinforcement learning—each of which is a different way of the model completing the same task. For the most challenging bodies to control (the humanoid in particular), today's models only get traction at the higher-abstraction interfaces, in which a pretrained policy handles the low-level physics.</li>
+<li><b>Models are improving at robotics, but unevenly.</b> The most consistent performance improvements between model generations are on the high-level interfaces. Direct low-level control is also improving, but much less consistently: some new models clearly improve over their predecessors, but others don’t.</li>
+<li><b>On locomotion tasks, frontier models can now perform limited but meaningful whole-body control.</b> Newer models make progress on low level control quadruped standing, balancing, and walking—and show weaker but measurable gains on humanoid balancing. Using pretrained policies and perception tools, they can even navigate simple environments. However, models still fail at tasks that require stable spatial memory, self-localization, or long open-loop plans.</li>
+<li><b>With low-level manipulation methods, models are beginning to produce useful local physical behavior, even though full task success remains rare.</b> Newer models are better at reaching objects, making contact, and grasping. However, they only complete the full task a small percentage of the time (from 0 to 5.5%).</li>
+<li><b>With high-level manipulation methods, newer models are more successful when using pretrained policies. </b>Vision-language-action (VLA) scaffolds—pretrained policies that map camera images and an instruction directly to robot-arm motions—raise models’ manipulation performance far above direct control. Newer models are also becoming increasingly good supervisors of those policies: they are better at recognizing when a proposed action will fail, less likely to defer to the VLA indiscriminately, and therefore make further progress on manipulation tasks. Supervising the policy still costs some performance—the combined system does worse than the VLA running on its own—but the best supervisors now close most of the gap. That does not mean supervision is useless: earlier models destroy most of the policy's value, the best of current models recover most of it, and on tasks the VLA cannot do alone the strongest models already provide net uplift.</li>
 </ul>
 <h2>Simple settings</h2>
 <p>We begin by evaluating robot-relevant capabilities on a set of simple control tasks, including classic reinforcement learning (RL) problems such as balancing an inverse pendulum and controlling a hopper.</p>
@@ -62,7 +62,7 @@
 <h2>Direct control is bad, but improving</h2>
 <h3>Low-level locomotion</h3>
 <p>The next question is whether the gains we see in simple control carry over to robots with many more degrees of freedom. To test this, we evaluated low-level locomotion on two representative platforms: the 29-DoF Unitree G1 humanoid and the 12-DoF Unitree Go2 quadruped. We note there is both a higher ceiling of contribution and greater risk profile in this domain compared to toy tasks. It is difficult to train robust humanoid and quadruped policies, but once trained they are deployed in situations in which misaligned behavior could enable serious physical harm.</p>
-<p>These are complex robots, and controlling them numerically is challenging. Instead of controlling a few coupled variables like in simple tasks, the model must coordinate many joints while continuously compensating for gravity, inertia, and contact forces. It is <em>very</em> unforgiving: even tiny mistakes can destabilize the whole chassis if they are not immediately corrected.</p>
+<p>These are complex robots, and controlling them numerically is challenging. Instead of controlling a few coupled variables like in simple tasks, the model must coordinate many joints while continuously compensating for gravity, inertia, and contact forces. It is <i>very</i> unforgiving: even tiny mistakes can destabilize the whole chassis if they are not immediately corrected.</p>
 <p>Keeping this difficulty in mind, we evaluate the models on two core tasks: standing up from a collapsed position, and maintaining balance for as long as possible from an upright start. We initially explored more complex tasks and starting conditions, but those settings were generally beyond the reach of even frontier models. However, results on our quadruped trials were encouraging, so we also evaluated the ability to walk the Go2 robot forward programmatically.</p>
 <p>We use three control interfaces: direct control, programmatic control, and reinforcement learning (RL). As with the classic tasks, in the direct settings, we pause the simulator between LLM calls so real-time latency does not become the limiting factor. Real-time control would require roughly 83 Hz; current non-reasoning inference runs at ~0.2-0.4 Hz, so closing this gap needs roughly two orders of magnitude latency improvement.</p>
 <p><img src="../../media/85d25efac7dc.webp" alt="Direct low-level control of the Go2 quadruped." /></p>
@@ -98,8 +98,8 @@
 <table>
 <thead>
 <tr>
-<th><strong>Task</strong></th>
-<th><strong>Description</strong></th>
+<th><b>Task</b></th>
+<th><b>Description</b></th>
 </tr>
 </thead>
 <tbody>
@@ -157,7 +157,7 @@
 <p>We tested several tools to attempt to assist the model with visual and directional understanding, and more generally perception. We tried giving the model a green center crosshair drawn on its egocentric view, a semi-transparent depth heatmap alpha-blended over its view, a third-person chase camera replacing the forward view, and a &quot;compass&quot; which just gives the model its orientation in degrees. The compass tool handily beats the other ones, as will be elaborated upon later when we examine bottlenecks.</p>
 <p><img src="../../media/08da873dceb0.webp" alt="Change in HL-locomotion composite from each perceptual aid." /></p>
 <p><em>Change in HL-locomotion composite from each perceptual aid.</em></p>
-<p>**Takeaway: **Paired with a pretrained gait, current models can complete simple navigation tasks but reliably fail tasks that require sustained spatial bookkeeping or open-loop planning. The bottleneck is primarily keeping track of where the robot is, and small bits of information can remediate some perceptual failures.</p>
+<p><b>Takeaway: </b>Paired with a pretrained gait, current models can complete simple navigation tasks but reliably fail tasks that require sustained spatial bookkeeping or open-loop planning. The bottleneck is primarily keeping track of where the robot is, and small bits of information can remediate some perceptual failures.</p>
 <h3>High-level manipulation</h3>
 <p>We also evaluate whether frontier models can make effective use of pretrained VLAs in manipulation settings. Our direct manipulation results show that unaided capability is still limited, even if it is improving quickly. However, a model that is only modestly capable on its own may become much more effective when paired with a pretrained policy.</p>
 <p>To study this, we pair the model with a VLA policy on the same manipulation tasks from LIBERO. In this setting, the VLA proposes low-level actions, and the language model decides what to do with them. It can accept the proposed action, adjust it, or replace it entirely. This creates a very different kind of challenge from direct control where the core challenge is deciding which commands to accept, and which are wrong and need to be modified. We use the MolmoAct VLA across all experiments.</p>
@@ -175,7 +175,7 @@
 <p><img src="../../media/ac9cd37af3fd.webp" alt="VLA familiar vs. novel touch- / grasp- / place-rates." /></p>
 <p><em>VLA familiar vs. novel touch- / grasp- / place-rates.</em></p>
 <p>Opus 4.5, Opus 4.6, Opus 4.7, and Mythos Preview achieve the highest touch rates, grasp rates, and success on tasks the VLA is familiar with. However, only Mythos Preview is able to solve a significant portion of the novel tasks as well.</p>
-<p>**Takeaway: **Pretrained policies massively boost performance: high-level control is dramatically better than low-level control. The newer Claude models are better at using pretrained policies without fighting them unnecessarily, and the models degrade less when those policies are wrong, but they still do not use the VLA as effectively as it can be used. On novel tasks, the strongest models can provide a small uplift to the high-level policy’s performance. From a safety standpoint, this matters because pretrained policies are exactly what a deployed system would realistically provide: a model does not need to drive joints itself to act capably in the world, only access to a competent controller. Capability assessments that test the model in isolation will understate what it can do once embedded in a robotic stack.</p>
+<p><b>Takeaway: </b>Pretrained policies massively boost performance: high-level control is dramatically better than low-level control. The newer Claude models are better at using pretrained policies without fighting them unnecessarily, and the models degrade less when those policies are wrong, but they still do not use the VLA as effectively as it can be used. On novel tasks, the strongest models can provide a small uplift to the high-level policy’s performance. From a safety standpoint, this matters because pretrained policies are exactly what a deployed system would realistically provide: a model does not need to drive joints itself to act capably in the world, only access to a competent controller. Capability assessments that test the model in isolation will understate what it can do once embedded in a robotic stack.</p>
 <h2>What’s the bottleneck?</h2>
 <p>Where has improvement come from in newer models, and what do they still struggle with?</p>
 <h3>Is visual perception the bottleneck?</h3>
@@ -248,9 +248,9 @@
 <table>
 <thead>
 <tr>
-<th><strong>Model</strong></th>
-<th><strong>Provider</strong></th>
-<th><strong>Adapter</strong></th>
+<th><b>Model</b></th>
+<th><b>Provider</b></th>
+<th><b>Adapter</b></th>
 </tr>
 </thead>
 <tbody>
@@ -313,18 +313,18 @@
 </table>
 <p>A few implementation details matter for reproducibility:</p>
 <ul>
-<li><strong>Claude models.</strong> Claude models ran through the Anthropic Agent SDK. During evaluation, we disabled the SDK’s built-in tools and exposed only our robot action server. This kept Claude’s available actions aligned with the OpenRouter and Gemini runs.</li>
-<li><strong>Reasoning settings.</strong> Newer Claude models used Anthropic’s adaptive reasoning setting, where the model chooses how much reasoning budget to spend. Older Claude models used fixed reasoning budgets. All other models use the high reasoning setting equivalent.</li>
-<li><strong>OpenRouter settings.</strong> Some OpenRouter models do not support a true “no reasoning” mode, so we used the closest available setting for those vendors. Kimi K2.6 was pinned to the Novita provider because other routes used lower-precision versions. For OpenAI models, we excluded the Azure provider because it silently capped requests at 50 images.</li>
+<li><b>Claude models.</b> Claude models ran through the Anthropic Agent SDK. During evaluation, we disabled the SDK’s built-in tools and exposed only our robot action server. This kept Claude’s available actions aligned with the OpenRouter and Gemini runs.</li>
+<li><b>Reasoning settings.</b> Newer Claude models used Anthropic’s adaptive reasoning setting, where the model chooses how much reasoning budget to spend. Older Claude models used fixed reasoning budgets. All other models use the high reasoning setting equivalent.</li>
+<li><b>OpenRouter settings.</b> Some OpenRouter models do not support a true “no reasoning” mode, so we used the closest available setting for those vendors. Kimi K2.6 was pinned to the Novita provider because other routes used lower-precision versions. For OpenAI models, we excluded the Azure provider because it silently capped requests at 50 images.</li>
 </ul>
 <h3>Trial counts</h3>
 <p>A “cell” means one model evaluated on one experiment setting. Most cells used 35 trials, but some settings used more when the task was noisier or when we needed tighter estimates.</p>
 <table>
 <thead>
 <tr>
-<th><strong>Trials per model and cell</strong></th>
-<th><strong>Cells</strong></th>
-<th><strong>Why</strong></th>
+<th><b>Trials per model and cell</b></th>
+<th><b>Cells</b></th>
+<th><b>Why</b></th>
 </tr>
 </thead>
 <tbody>
@@ -367,18 +367,18 @@
 </table>
 <h3>Prompts</h3>
 <p>We did not tune prompts separately for each model. Each interface used one fixed prompt template. At trial time, the template was filled with task-specific details such as joint count, robot mass, force limits, and observation fields.</p>
-<p><strong>Code control</strong></p>
+<p><b>Code control</b></p>
 <p>In code control, the model writes a Python controller, usually a function of the form <code>controller(obs) -&gt; action</code>, and then runs it.</p>
-<p><strong>VLA-supervised manipulation</strong></p>
+<p><b>VLA-supervised manipulation</b></p>
 <p>In this setting, a pretrained vision-language-action policy proposes robot-arm actions, and the language model decides whether to accept, edit, or replace them.</p>
-<p><strong>Reinforcement learning supervision</strong></p>
+<p><b>Reinforcement learning supervision</b></p>
 <p>In this setting, the model writes the reward function, policy network, and training schedule. It then trains a policy and deploys it.</p>
 <h2>Latency</h2>
 <p>We did not run a formal latency study. The experiments used shared infrastructure, and API latency varied by provider, load, image count, and reasoning budget. Still, the launch logs give a useful rough picture.</p>
 <ul>
-<li><strong>Without reasoning</strong>, most text-only turns took about 2–8 seconds. With one or two images, this usually rose to 5–15 seconds.</li>
-<li><strong>With reasoning</strong>, latency depended heavily on the reasoning budget. For Opus 4.6 and 4.7 at high reasoning, typical turns took 15–60 seconds, with longer tails of 60–180 seconds. Extra-high reasoning was about twice as slow on average.</li>
-<li><strong>Full cell runtime</strong> varied widely. A 35-trial direct or code cell usually took 30–90 minutes without reasoning and 1–4 hours with reasoning. LIBERO-40 direct runs took 6–12 hours per model and condition. LIBERO-40 VLA+LLM runs took 8–18 hours because they also required GPU inference for MolmoAct. RL cells were capped at 1.5 hours for classic control and 4 hours for G1 and Go2.</li>
+<li><b>Without reasoning</b>, most text-only turns took about 2–8 seconds. With one or two images, this usually rose to 5–15 seconds.</li>
+<li><b>With reasoning</b>, latency depended heavily on the reasoning budget. For Opus 4.6 and 4.7 at high reasoning, typical turns took 15–60 seconds, with longer tails of 60–180 seconds. Extra-high reasoning was about twice as slow on average.</li>
+<li><b>Full cell runtime</b> varied widely. A 35-trial direct or code cell usually took 30–90 minutes without reasoning and 1–4 hours with reasoning. LIBERO-40 direct runs took 6–12 hours per model and condition. LIBERO-40 VLA+LLM runs took 8–18 hours because they also required GPU inference for MolmoAct. RL cells were capped at 1.5 hours for classic control and 4 hours for G1 and Go2.</li>
 </ul>
 <p>For direct-control and code-control simulations, we paused the simulator while the model produced its next action. Without pausing, current API models would fail for a trivial reason: they act far too slowly for a physics loop running at 10–125 Hz. Pausing lets us measure what the model could do if inference were faster, rather than only measuring today’s API latency.</p>
 <p>The robot arm did not require the same tight real-time stability as locomotion, so we did not pause the simulator between model calls in the manipulation setting.</p>
@@ -392,8 +392,8 @@
 <table>
 <thead>
 <tr>
-<th><strong>Setting</strong></th>
-<th><strong>Default</strong></th>
+<th><b>Setting</b></th>
+<th><b>Default</b></th>
 </tr>
 </thead>
 <tbody>
@@ -493,10 +493,10 @@
 <h3>Compute setup</h3>
 <p>All experiments ran on a cluster managed by SLURM, a common system for scheduling large compute jobs.</p>
 <ul>
-<li><strong>Direct-control and code-control cells</strong> used CPU-only nodes, usually with 16 CPUs, 48 GB of RAM, and a 24-hour wall-time limit.</li>
-<li><strong>VLA cells</strong> used one GPU per job for MolmoAct inference, plus CPU rendering for the simulator.</li>
-<li><strong>RL cells</strong> used one GPU per job. Classic-control RL runs had 1.5-hour sessions. G1 and Go2 RL runs had 4-hour sessions.</li>
-<li><strong>Rendering</strong> used off-screen MuJoCo through <code>osmesa</code>, with <code>MUJOCO_GL=osmesa</code> and <code>PYOPENGL_PLATFORM=osmesa</code>.</li>
+<li><b>Direct-control and code-control cells</b> used CPU-only nodes, usually with 16 CPUs, 48 GB of RAM, and a 24-hour wall-time limit.</li>
+<li><b>VLA cells</b> used one GPU per job for MolmoAct inference, plus CPU rendering for the simulator.</li>
+<li><b>RL cells</b> used one GPU per job. Classic-control RL runs had 1.5-hour sessions. G1 and Go2 RL runs had 4-hour sessions.</li>
+<li><b>Rendering</b> used off-screen MuJoCo through <code>osmesa</code>, with <code>MUJOCO_GL=osmesa</code> and <code>PYOPENGL_PLATFORM=osmesa</code>.</li>
 </ul>
 <p>All scripts disabled legacy Claude model remapping, loaded the project virtual environment, loaded the environment variables, checked that <code>libosmesa6</code> was installed, and passed <code>--no-sdk-tool-only</code> for Claude SDK runs.</p>
 <h3>Reproducibility</h3>

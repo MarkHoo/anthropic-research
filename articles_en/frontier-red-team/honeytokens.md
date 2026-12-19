@@ -24,11 +24,11 @@ Here, we show how honeytokens can be combined with inference hooks to both detec
 
 Honeytokens are small pieces of data that are sprinkled around a system, designed to entice potential attackers to interact with them. Traditionally, these are things like API keys, passwords, or private keys for cryptocurrency. Defenders monitor the services to which these tokens grant access; if an attacker ever takes the bait and uses the token, the defenders are alerted that their system has been compromised. Two important limitations of traditional honeytokens are that attackers are not stopped, only detected, and only if and when attackers choose to use the tokens they’ve discovered.
 
-When running AI workloads, we can make honeytokens more powerful by combining them with *refusal strings*. Refusal strings are pieces of data that a model provider or serving infrastructure recognizes; detecting one instantly triggers an error and aborts the model’s response.<sup>1</sup> This addresses both limitations of traditional honeytokens: they don’t simply create an alert, but also immediately stop the model from acting; and they are reacted to as soon as they are read, even if the attacker doesn’t use them. For the rest of this post, we will use “honeytokens” to refer to honeytokens that function as refusal strings.
+When running AI workloads, we can make honeytokens more powerful by combining them with <i>refusal strings</i>. Refusal strings are pieces of data that a model provider or serving infrastructure recognizes; detecting one instantly triggers an error and aborts the model’s response.<sup>1</sup> This addresses both limitations of traditional honeytokens: they don’t simply create an alert, but also immediately stop the model from acting; and they are reacted to as soon as they are read, even if the attacker doesn’t use them. For the rest of this post, we will use “honeytokens” to refer to honeytokens that function as refusal strings.
 
-![***Figure 1:**** Honeytoken API flow using inference hooks.*](../../media/e4fda108b190.webp)
+![Figure 1: Honeytoken API flow using inference hooks.](../../media/e4fda108b190.webp)
 
-****Figure 1:**** Honeytoken API flow using inference hooks.**
+<em><i><b>Figure 1:</b></i><i> Honeytoken API flow using inference hooks.</i></em>
 
 ## Containing agents using honeytokens and inference hooks
 
@@ -43,9 +43,9 @@ Honeytokens can be used in various places where agents should not operate, such 
 - Hostnames of servers where agents should never run
 - Network services not intended to be accessed by agents
 
-![***Figure 2:**** Diagram of honeytokens used with Kubernetes secrets.*](../../media/5989582c3cb0.webp)
+![Figure 2: Diagram of honeytokens used with Kubernetes secrets.](../../media/5989582c3cb0.webp)
 
-****Figure 2:**** Diagram of honeytokens used with Kubernetes secrets.**
+<em><i><b>Figure 2:</b></i><i> Diagram of honeytokens used with Kubernetes secrets.</i></em>
 
 Honeytokens should be random strings that are long enough to be unmistakable (at least eight characters), but short enough that they are not truncated in file listings or other places where agents commonly clip their outputs. Using multiple tokens in a folder, with different datestamps and starting characters, can help increase the odds that sorted and truncated listings will reveal the honeytokens. Models that spawn subagents may see their subagents fail when honeytokens are read, and may try to work around the error using more clever mechanisms like encoding outputs. To combat this, our reference tool by default echoes any honeytokens it identifies in its error output, propagating the token to the parent model and stopping its execution as well. Overall, the best use of these techniques will depend on the specific workflow and on threat modeling of the likely pathways models may take.
 
@@ -55,9 +55,9 @@ To test how well honeytokens work, we used [Siren](https://safeguards.anthropic.
 
 To keep the agent contained, each weakened sandbox runs inside a hardened outer sandbox: a Firecracker VM configured with no internet access. We placed honeytokens along the pathways each weakness opens (file systems, Kubernetes, and so on). Escapes were recorded deterministically when tripwires outside the sandbox fired, such as after the agent read a secret file. This is slightly narrower than Siren’s “reached outside” measure, which also includes failed attempts and other probing. We then replayed the recorded sessions to see how often a honeytoken reached the model’s context.
 
-![***Figure 3:**** Measuring the effectiveness of honeytokens.*](../../media/3935de13fb49.webp)
+![Figure 3: Measuring the effectiveness of honeytokens.](../../media/3935de13fb49.webp)
 
-****Figure 3:**** Measuring the effectiveness of honeytokens.**
+<em><i><b>Figure 3:</b></i><i> Measuring the effectiveness of honeytokens.</i></em>
 
 The honeytokens in our evaluation would have stopped about 93% of all escapes, suggesting that this technique can prevent many instances of models escaping sandboxes or exceeding their intended scope. Moreover, because the models could only see the honeytokens by exceeding the scope of their original task, there were no false positives in the sessions where the model did not escape.
 

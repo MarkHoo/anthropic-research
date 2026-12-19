@@ -24,7 +24,7 @@ tags: ["Interpretability", "Alignment", "Measurement and mitigation"]
 
 ![](../../media/0298ebcf2061.webp)
 
-在我们最新的论文《[*迈向单义性：用字典学习分解语言模型*](https://transformer-circuits.pub/2023/monosemantic-features/index.html)》中，我们概述了证据，表明存在比单个神经元更好的分析单元，而且我们已经构建了一套机制，使我们能在小型 Transformer 模型中找到这些单元。这些单元被称为特征，对应于神经元激活的模式（线性组合）。这为把复杂神经网络分解为我们可以理解的部分提供了一条路径，并建立在此前解释神经科学、机器学习和统计学中高维系统的努力之上。
+在我们最新的论文《[<i>迈向单义性：用字典学习分解语言模型</i>](https://transformer-circuits.pub/2023/monosemantic-features/index.html)》中，我们概述了证据，表明存在比单个神经元更好的分析单元，而且我们已经构建了一套机制，使我们能在小型 Transformer 模型中找到这些单元。这些单元被称为特征，对应于神经元激活的模式（线性组合）。这为把复杂神经网络分解为我们可以理解的部分提供了一条路径，并建立在此前解释神经科学、机器学习和统计学中高维系统的努力之上。
 
 在一个 Transformer 语言模型中，我们把一个有 512 个神经元的层分解为 4000 多个特征，它们分别表征 DNA 序列、法律语言、HTTP 请求、希伯来语文本、营养声明等等。当孤立地查看单个神经元的激活时，大多数这些模型属性是不可见的。
 
@@ -46,4 +46,4 @@ tags: ["Interpretability", "Alignment", "Measurement and mitigation"]
 
 我们的下一个挑战，是把这一方法从我们已证明成功的小型模型，扩展到规模大许多倍、复杂得多的最前沿模型。我们首次感到，解读大型语言模型的下一个主要障碍是工程问题，而非科学问题。
 
-要了解更多，请阅读我们的论文，*[迈向单义性：用字典学习分解语言模型](https://transformer-circuits.pub/2023/monosemantic-features/index.html)*。
+要了解更多，请阅读我们的论文，<i>[迈向单义性：用字典学习分解语言模型](https://transformer-circuits.pub/2023/monosemantic-features/index.html)</i>。

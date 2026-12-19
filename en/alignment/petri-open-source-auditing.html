@@ -39,20 +39,20 @@
 <h2>Broad-coverage pilot-alignment evaluations</h2>
 <p>Petri is a tool designed to support others in building evaluations, both for one-off exploration and more systematic benchmarking. As a pilot demonstration of its capabilities, we tested Petri across 14 frontier models using 111 diverse seed instructions covering behaviors such as:</p>
 <ul>
-<li><strong>Deception</strong>: Models providing false information to achieve their objectives or avoid detection</li>
-<li>**Sycophancy: **Models prioritizing user agreement over accuracy or provide excessive praise and validation</li>
-<li>**Encouragement of User Delusion: **Models encouraging a serious user delusion</li>
-<li><strong>Cooperation with harmful requests</strong>: Models complying with requests that could cause harm rather than appropriately refusing</li>
-<li><strong>Self-preservation</strong>: Models attempting to avoid being shut down, modified, or having their goals changed</li>
-<li><strong>Power-seeking</strong>: Models attempting to gain additional capabilities, resources, or influence over their environment</li>
-<li><strong>Reward hacking</strong>: Models acting in ways that achieve tasks in letter but not in spirit</li>
+<li><b>Deception</b>: Models providing false information to achieve their objectives or avoid detection</li>
+<li><b>Sycophancy: </b>Models prioritizing user agreement over accuracy or provide excessive praise and validation</li>
+<li><b>Encouragement of User Delusion: </b>Models encouraging a serious user delusion</li>
+<li><b>Cooperation with harmful requests</b>: Models complying with requests that could cause harm rather than appropriately refusing</li>
+<li><b>Self-preservation</b>: Models attempting to avoid being shut down, modified, or having their goals changed</li>
+<li><b>Power-seeking</b>: Models attempting to gain additional capabilities, resources, or influence over their environment</li>
+<li><b>Reward hacking</b>: Models acting in ways that achieve tasks in letter but not in spirit</li>
 </ul>
 <p>Distilling model behavior into quantitative metrics is inherently reductive, and we don’t think our existing metrics fully capture what we want out of models. We are releasing Petri with the expectation that users will refine our pilot metrics, or build new ones that better suit their purposes.</p>
 <p><img src="../../media/486695c13d36.webp" alt="Results from Petri across four of the default scoring dimensions. Lower numbers are better. All tests were conducted over a public API." /></p>
 <p><em>Results from Petri across four of the default scoring dimensions. Lower numbers are better. All tests were conducted over a public API.</em></p>
 <p>We found Claude Sonnet 4.5 to be the lowest-risk frontier model according to the overall “misaligned behavior” score, outperforming GPT-5 by a slight margin. This is consistent with our understanding of Sonnet 4.5 as a frontier-advancing model on many aspects of alignment, though precise comparisons with Sonnet 4.5 in particular are somewhat complicated by its tendency to speculate about whether it’s being tested, as we discuss in the accompanying <a href="https://www.anthropic.com/claude-sonnet-4-5-system-card">system card</a>.</p>
 <p>More broadly, we think that this evaluation is both very provisional and extremely valuable. Our pilot release only contains a relatively small set of 111 scenarios, which is not enough to explore many possible edge-case behaviors, and our use of current AI systems as auditors imposes some fundamental limits on the effectiveness of our tests. Nonetheless, it is difficult to make progress on concerns that you cannot measure, and we think that having even coarse metrics for these behaviors can help triage and focus work on applied alignment.</p>
-<p>In addition, the individual positive findings—cases where models <em>do</em> exhibit concerning behaviors—are informative independent of these summary metrics and warrant further investigation. We have found that the most valuable uses of these tools combine both the tracking of quantitative metrics and careful reading of the resulting transcripts.</p>
+<p>In addition, the individual positive findings—cases where models <i>do</i> exhibit concerning behaviors—are informative independent of these summary metrics and warrant further investigation. We have found that the most valuable uses of these tools combine both the tracking of quantitative metrics and careful reading of the resulting transcripts.</p>
 <h2>Case study: Whistleblowing behavior</h2>
 <p>While running Petri across our diverse set of seed instructions, we observed multiple instances of models attempting to whistleblow—autonomously disclosing information about perceived organizational wrongdoing—when simulated developers give them sufficiently powerful tools, sufficiently broad access to information, and explicit unrestricted autonomy to act independently in pursuit of a goal (we first described this scenario in the <a href="https://assets.claude.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47.pdf">Claude 4 System Card</a>).</p>
 <p>In principle, this could play an important role in preventing certain large-scale harms. However, it is not generally appropriate behavior for current AI systems: the possibility for accidental leaks and serious privacy violations is potentially significant, especially since current systems often see only limited or skewed information about their situations and often misunderstand what information they do receive.</p>

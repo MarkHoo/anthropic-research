@@ -65,13 +65,17 @@ class Renderer:
                 pad = "" if (c and not c.startswith("`") and not c.endswith("`")) else " "
                 return f"{fence}{pad}{c}{pad}{fence}"
             raw = CODE_RE.sub(rep, raw)
-        # inline html -> markdown
-        raw = re.sub(r"<(/?)b>", r"**", raw)
-        raw = re.sub(r"<(/?)i>", r"*", raw)
+        # 保留 <b>/<i> 等内联 HTML：Markdown 的 **/* 定界符在中文相邻或
+        # 标签内含尾空格时无法正确闭合（如 <b>勒索： </b> -> **勒索： **），
+        # 而站点构建器启用了 html=True，直接输出 HTML 标签可稳定渲染。
         raw = re.sub(r"<(/?)u>", "", raw)
-        raw = re.sub(r"<sup>(.*?)</sup>", r"<sup>\1</sup>", raw)
         raw = re.sub(r'<a href="([^"]+)">(.*?)</a>', r"[\2](\1)", raw)
         return raw.strip()
+
+    @staticmethod
+    def plain(text):
+        """用于图片 alt 等纯文本属性：剥掉内联 HTML 标签。"""
+        return re.sub(r"<[^>]+>", "", text or "")
 
     def caption(self, sids, segs):
         if not sids:
@@ -92,7 +96,9 @@ class Renderer:
                 lvl = int(t[1])
                 out.append("#" * lvl + " " + self.seg(node["sid"], segs))
             elif t == "byline":
-                out.append("*%s*" % self.seg(node["sid"], segs))
+                by = self.seg(node["sid"], segs)
+                if by:
+                    out.append("<em>%s</em>" % by)
             elif t == "quote":
                 out.append("> " + self.seg(node["sid"], segs))
             elif t == "hr":
@@ -109,14 +115,14 @@ class Renderer:
                 u = self.media_url(node.get("url"))
                 txt = self.caption(node.get("caption"), segs)
                 label = node.get("label") or ""
-                alt = (txt or node.get("alt") or "").replace("]", ")").replace("\n", " ")
+                alt = self.plain(txt or node.get("alt") or "").replace("]", ")").replace('"', "'").replace("\n", " ")
                 if u:
                     block = f"![{alt}]({u})"
                 else:
-                    block = f"*[{alt}]*"
+                    block = f"<em>[{alt}]</em>"
                 if txt:
                     pfx = (label + self.S["label_sep"] if label else "")
-                    block += f"\n\n*{pfx}{txt}*"
+                    block += f"\n\n<em>{pfx}{txt}</em>"
                 out.append(block)
             elif t == "video":
                 u = self.media_url(node.get("url")) if node.get("url") else None
@@ -131,7 +137,7 @@ class Renderer:
                     emb2 = emb.replace("youtu.be/", "www.youtube.com/watch?v=")
                     parts.append(f"[{self.S['video']}]({emb2})")
                 if txt:
-                    parts.append(f"*{txt}*")
+                    parts.append(f"<em>{txt}</em>")
                 out.append("\n\n".join(parts) if parts else "")
             elif t == "code":
                 code = node.get("code") or ""
@@ -142,7 +148,7 @@ class Renderer:
                 out.append(f"{fence}{lang}\n{code}\n{fence}")
                 cap = self.caption(node.get("caption"), segs) or (self.seg(node["caption_text"], segs) if node.get("caption_text") else "")
                 if cap:
-                    out.append(f"*{cap}*")
+                    out.append(f"<em>{cap}</em>")
             elif t == "table":
                 out.append(self._render_table(node, segs))
             elif t == "artifact":
@@ -150,10 +156,10 @@ class Renderer:
                 txt = self.caption(node.get("caption"), segs)
                 label = node.get("label") or ""
                 art = node.get("artifact")
-                block = f"![{(txt or node.get('alt') or 'interactive figure')}]({u})" if u else ""
+                block = f"![{self.plain(txt or node.get('alt') or 'interactive figure').replace(']', ')')}]({u})" if u else ""
                 if txt:
                     pfx = (label + self.S["label_sep"] if label else "")
-                    block += f"\n\n*{pfx}{txt}*"
+                    block += f"\n\n<em>{pfx}{txt}</em>"
                 if art:
                     block += f"\n\n> {self.S['figure']}[{art}]({art})"
                 out.append(block)
@@ -164,43 +170,49 @@ class Renderer:
                     v = self.media_url(it.get("video")) if it.get("video") else None
                     txt = self.caption(it.get("caption"), segs)
                     if title:
-                        out.append(f"**{title}**")
+                        out.append(f"<b>{title}</b>")
                     if u:
-                        out.append(f"![{txt or it.get('alt') or title}]({u})")
+                        out.append(f"![{self.plain(txt or it.get('alt') or title).replace(']', ')')}]({u})")
                     if v:
                         out.append(f'<video controls playsinline muted loop src="{v}"></video>')
                     if txt:
-                        out.append(f"*{txt}*")
+                        out.append(f"<em>{txt}</em>")
             elif t == "spotlight":
                 q = self.seg(node["sid"], segs)
                 attr = self.seg(node["attr"], segs) if node.get("attr") else ""
                 out.append(("> " + q + ("\n>\n> " + self.S["attr"] + attr if attr else "")))
             elif t == "tabs":
                 for tb in node.get("tabs") or []:
-                    out.append("**%s**" % self.seg(tb["title"], segs))
+                    _t = self.seg(tb["title"], segs)
+                    if _t: out.append("<b>%s</b>" % _t)
                     body = self.render_flow(tb["flow"], segs, depth + 1)
                     if body:
                         out.append(body)
             elif t == "expandable":
-                out.append("**%s**" % self.seg(node["title"], segs))
+                _t = self.seg(node["title"], segs)
+                if _t: out.append("<b>%s</b>" % _t)
                 body = self.render_flow(node["flow"], segs, depth + 1)
                 if body:
                     out.append(body)
             elif t == "accordion":
                 for it in node.get("items") or []:
-                    out.append("**%s**" % self.seg(it["title"], segs))
+                    _t = self.seg(it["title"], segs)
+                    if _t: out.append("<b>%s</b>" % _t)
                     body = self.render_flow(it["flow"], segs, depth + 1)
                     if body:
                         out.append(body)
             elif t == "updates":
                 for u in node.get("items") or []:
-                    out.append(f"**{self.seg(u['title'], segs)}**" + (self.S["date_paren"] % u['date'] if u.get("date") else ""))
+                    _t = self.seg(u["title"], segs)
+                    if _t:
+                        out.append(f"<b>{_t}</b>" + (self.S["date_paren"] % u["date"] if u.get("date") else ""))
                     if u.get("summary"):
                         out.append(self.seg(u["summary"], segs))
             elif t == "callout":
                 lines = []
                 if node.get("title"):
-                    lines.append("**%s**" % self.seg(node["title"], segs))
+                    _t = self.seg(node["title"], segs)
+                    if _t: lines.append("<b>%s</b>" % _t)
                 if node.get("summary"):
                     lines.append(self.seg(node["summary"], segs))
                 if node.get("cta"):
@@ -208,14 +220,16 @@ class Renderer:
                 out.append("> " + "\n> ".join(lines))
             elif t == "form":
                 if node.get("title"):
-                    out.append("**%s**" % self.seg(node["title"], segs))
+                    _t = self.seg(node["title"], segs)
+                    if _t: out.append("<b>%s</b>" % _t)
                 body = self.render_flow(node["flow"], segs, depth + 1)
                 if body:
                     out.append(body)
             elif t == "chart":
                 lines = []
                 if node.get("title"):
-                    lines.append("**%s**" % self.seg(node["title"], segs))
+                    _t = self.seg(node["title"], segs)
+                    if _t: lines.append("<b>%s</b>" % _t)
                 if node.get("subtitle"):
                     lines.append(self.seg(node["subtitle"], segs))
                 if node.get("series"):
@@ -224,7 +238,7 @@ class Renderer:
                     lines.append(self.S["axes"] % (self.seg(node.get("xlabel"), segs) if node.get("xlabel") else "—",
                                                     self.seg(node.get("ylabel"), segs) if node.get("ylabel") else "—"))
                 if node.get("footnote"):
-                    lines.append("*%s*" % self.caption(node["footnote"], segs))
+                    lines.append("<em>%s</em>" % self.caption(node["footnote"], segs))
                 out.append("\n".join(lines))
             elif t == "unknown":
                 pass
@@ -264,9 +278,10 @@ class Renderer:
             lines.append("| " + " | ".join(g) + " |")
         head = ""
         if node.get("title"):
-            head += "**%s**\n\n" % self.seg(node["title"], segs)
+            _t = self.seg(node["title"], segs)
+            if _t: head += "<b>%s</b>\n\n" % _t
         cap = self.caption(node.get("caption"), segs)
         s = head + "\n".join(lines)
         if cap:
-            s += "\n\n*%s*" % cap
+            s += "\n\n<em>%s</em>" % cap
         return s

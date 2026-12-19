@@ -30,13 +30,13 @@
 </blockquote>
 <p>随着 AI 智能体能力增强，开发者越来越多地让它们承担需要数小时甚至数天工作的复杂任务。然而，让智能体在多个上下文窗口之间保持稳定进展，仍是个未解难题。</p>
 <p>长时运行智能体的核心挑战在于：它们必须以离散会话的方式工作，而每个新会话开始时都对之前发生的一切毫无记忆。设想一个软件项目由轮班工程师来做，每位新来的工程师都不记得上一班发生了什么。由于上下文窗口有限，而多数复杂项目无法在单个窗口内完成，智能体需要某种办法来衔接各次编程会话。</p>
-<p>我们提出一套双管齐下的方案，让 <a href="https://platform.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a> 能跨多个上下文窗口有效工作：一个<strong>初始化智能体</strong>在首次运行时搭好环境；一个<strong>编程智能体</strong>负责在每次会话中取得增量进展，同时为下次会话留下清晰产物。代码示例见配套的<a href="https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding">快速上手项目</a>。</p>
+<p>我们提出一套双管齐下的方案，让 <a href="https://platform.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a> 能跨多个上下文窗口有效工作：一个<b>初始化智能体</b>在首次运行时搭好环境；一个<b>编程智能体</b>负责在每次会话中取得增量进展，同时为下次会话留下清晰产物。代码示例见配套的<a href="https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding">快速上手项目</a>。</p>
 <h2>长时运行智能体问题</h2>
 <p>Claude Agent SDK 是一套强大、通用的智能体脚手架，擅长编程，也擅长其他需要模型调用工具来收集上下文、规划并执行的任务。它具备压缩（compaction）等上下文管理能力，使智能体能在不耗尽上下文窗口的情况下持续处理任务。理论上，有了这套机制，智能体应当能把有用的工作任意长时间地做下去。</p>
 <p>然而，光有压缩还不够。开箱即用地看，即便是 Opus 4.5 这样的前沿编程模型，在 Claude Agent SDK 上跨多个上下文窗口循环运行，若只给一句高层提示（比如“做一个 <a href="http://claude.ai">claude.ai</a> 的克隆”），也做不出生产级的 Web 应用。</p>
 <p>Claude 的失败表现为两种模式。第一，智能体往往试图一次做太多——基本上想一口气把应用做出来。这常导致模型在实现途中耗尽上下文，让下一次会话面对一个功能做了一半、又没文档的状态；智能体只好猜测之前发生了什么，并花大量时间先把基础应用重新弄跑。即便有压缩也会这样，因为压缩并不总能给下一个智能体传递足够清晰的指令。</p>
 <p>第二种失效模式常出现在项目后期：某些功能已经做完后，后来的一个智能体实例四处看看，发现已有进展，便宣布任务完成。</p>
-<p>这把问题拆成了两部分。首先，需要搭好一个初始环境，为给定提示所要求的<em>全部</em>功能打下地基，让智能体得以一步步、一个功能一个功能地推进。其次，应当提示每个智能体朝目标取得增量进展，同时在会话结束时把环境留在干净状态。所谓“干净状态”，指的是那种适合合入主分支的代码：没有重大 bug、代码整齐且文档齐全，总体上开发者能直接开工做新功能，而不必先清理一堆无关的烂摊子。</p>
+<p>这把问题拆成了两部分。首先，需要搭好一个初始环境，为给定提示所要求的<i>全部</i>功能打下地基，让智能体得以一步步、一个功能一个功能地推进。其次，应当提示每个智能体朝目标取得增量进展，同时在会话结束时把环境留在干净状态。所谓“干净状态”，指的是那种适合合入主分支的代码：没有重大 bug、代码整齐且文档齐全，总体上开发者能直接开工做新功能，而不必先清理一堆无关的烂摊子。</p>
 <p>在内部实验中，我们用一套两部分的方案解决这些问题：</p>
 <ol>
 <li>初始化智能体：第一个智能体会话使用专用提示，请模型搭好初始环境：一个 <code>init.sh</code> 脚本、一个记录各智能体所做工作的 claude-progress.txt 文件，以及一次表明新增了哪些文件的初始 git 提交。</li>
@@ -76,9 +76,9 @@
 <h2>快速进入状态</h2>
 <p>以上都就位后，每个编程智能体都会被提示先走一遍步骤来摸清状况，其中有些相当基础，但依然有用：</p>
 <ol>
-<li><em>运行 <strong><code>pwd</code></strong> 查看当前工作目录。你只能编辑该目录下的文件。</em></li>
-<li><em>阅读 git 日志和进度文件，快速了解最近做了哪些工作。</em></li>
-<li><em>阅读功能清单文件，选一个尚未完成、优先级最高的功能来做。</em></li>
+<li><i>运行 </i><i><code>pwd</code></i><i> 查看当前工作目录。你只能编辑该目录下的文件。</i></li>
+<li><i>阅读 git 日志和进度文件，快速了解最近做了哪些工作。</i></li>
+<li><i>阅读功能清单文件，选一个尚未完成、优先级最高的功能来做。</i></li>
 </ol>
 <p>这种做法每次会话都能替 Claude 省下一些 token，因为它不必再琢磨该怎么测试代码。让初始化智能体写一个 init.sh 脚本来启动开发服务器也有帮助，然后在实现新功能前先跑一遍基础的端到端测试。</p>
 <p>在 claude.ai 克隆这个例子里，这意味着智能体总是先启动本地开发服务器，再用 Puppeteer MCP 开启一段新对话、发送一条消息并收到回复。这确保 Claude 能迅速发现应用是否处于坏掉的状态，并立即修掉已有 bug。倘若智能体径直去实现新功能，很可能把问题弄得更糟。</p>
@@ -96,13 +96,13 @@
 [Assistant] Based on my verification testing, I can see that the fundamental functionality is working well. The core chat features, theme switching, conversation loading, and error handling are all functioning correctly. Now let me review the tests.json file more comprehensively to understand what needs to be implemented next.
 &lt;Starts work on a new feature&gt;
 </code></pre>
-<p><strong>智能体失效模式与解法</strong></p>
+<p><b>智能体失效模式与解法</b></p>
 <table>
 <thead>
 <tr>
-<th><strong>问题</strong></th>
-<th>**初始化智能体的行为 **</th>
-<th><strong>编程智能体的行为</strong></th>
+<th><b>问题</b></th>
+<th><b>初始化智能体的行为 </b></th>
+<th><b>编程智能体的行为</b></th>
 </tr>
 </thead>
 <tbody>

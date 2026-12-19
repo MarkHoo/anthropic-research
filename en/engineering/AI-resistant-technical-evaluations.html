@@ -28,7 +28,7 @@
 <blockquote>
 <p>Source: <a href="https://www.anthropic.com/research/AI-resistant-technical-evaluations">https://www.anthropic.com/research/AI-resistant-technical-evaluations</a></p>
 </blockquote>
-<p><em>Written by Tristan Hume, a lead on Anthropic's performance optimization team. Tristan designed—and redesigned—the take-home test that's helped Anthropic hire dozens of performance engineers.</em></p>
+<p><i>Written by Tristan Hume, a lead on Anthropic's performance optimization team. Tristan designed—and redesigned—the take-home test that's helped Anthropic hire dozens of performance engineers.</i></p>
 <p>Evaluating technical candidates becomes harder as AI capabilities improve. A take-home that distinguishes well between human skill levels today may be trivially solved by models tomorrow—rendering it useless for evaluation.</p>
 <p>Since early 2024, our performance engineering team has used a take-home test where candidates optimize code for a simulated accelerator. Over 1,000 candidates have completed it, and dozens now work here, including engineers who brought up our Trainium cluster and shipped every model since Claude 3 Opus.</p>
 <p>But each new Claude model has forced us to redesign the test. When given the same time limit, Claude Opus 4 outperformed most human applicants. That still allowed us to distinguish the strongest candidates—but then Claude Opus 4.5 matched even those. Humans can still outperform models when given unlimited time, but under the constraints of the take-home test, we no longer had a way to distinguish between the output of our top candidates and our most capable model.</p>
@@ -41,16 +41,16 @@
 <h3>Design goals</h3>
 <p>Take-homes have a bad reputation. Usually they’re filled with generic problems which engineers find boring, and which make for poor filters. My goal was different: create something genuinely engaging that would make candidates excited to participate and allow us to capture their technical skills at a high-level of resolution.</p>
 <p>The format also offers advantages over live interviews for evaluating performance engineering skills:</p>
-<p><strong>Longer time horizon:</strong> Engineers rarely face deadlines of less than an hour when coding. A 4-hour window (later reduced to 2 hours) better reflects the actual nature of the job. It's still shorter than most real tasks, but we need to balance that with how onerous it is.</p>
-<p><strong>Realistic environment:</strong> No one watching or expecting narration. Candidates work in their own editor without distraction.</p>
-<p><strong>Time for comprehension and tooling:</strong> Performance optimization requires understanding existing systems and sometimes building debugging tools. Both are hard to realistically evaluate in a normal 50 minute interview.</p>
-<p><strong>Compatibility with AI assistance:</strong> Anthropic's <a href="https://www.anthropic.com/candidate-ai-guidance">general candidate guidance</a> asks candidates to complete take-homes without AI unless indicated otherwise. For this take-home, we explicitly indicate otherwise.</p>
+<p><b>Longer time horizon:</b> Engineers rarely face deadlines of less than an hour when coding. A 4-hour window (later reduced to 2 hours) better reflects the actual nature of the job. It's still shorter than most real tasks, but we need to balance that with how onerous it is.</p>
+<p><b>Realistic environment:</b> No one watching or expecting narration. Candidates work in their own editor without distraction.</p>
+<p><b>Time for comprehension and tooling:</b> Performance optimization requires understanding existing systems and sometimes building debugging tools. Both are hard to realistically evaluate in a normal 50 minute interview.</p>
+<p><b>Compatibility with AI assistance:</b> Anthropic's <a href="https://www.anthropic.com/candidate-ai-guidance">general candidate guidance</a> asks candidates to complete take-homes without AI unless indicated otherwise. For this take-home, we explicitly indicate otherwise.</p>
 <p>Longer-horizon problems are harder for AI to solve completely, so candidates can use AI tools (as they would on the job) while still needing to demonstrate their own skills.</p>
 <p>Beyond these format-specific goals, I applied the same principles I use when designing any interview to make the take-home:</p>
-<p><strong>Representative of real work:</strong> The problem should give candidates a taste of what the job actually involves.</p>
-<p><strong>High signal:</strong> The take-home should avoid problems that hinge on a single insight and ensure candidates have many chances to show their full abilities — leaving as little as possible to chance. It should also have a wide scoring distribution,and ensure enough depth that even strong candidates don't finish everything.</p>
-<p><strong>No specific domain knowledge:</strong> People with good fundamentals can learn specifics on the job. Requiring narrow expertise unnecessarily limits the candidate pool.</p>
-<p><strong>Fun:</strong> Fast development loops, interesting problems with depth, and room for creativity.</p>
+<p><b>Representative of real work:</b> The problem should give candidates a taste of what the job actually involves.</p>
+<p><b>High signal:</b> The take-home should avoid problems that hinge on a single insight and ensure candidates have many chances to show their full abilities — leaving as little as possible to chance. It should also have a wide scoring distribution,and ensure enough depth that even strong candidates don't finish everything.</p>
+<p><b>No specific domain knowledge:</b> People with good fundamentals can learn specifics on the job. Requiring narrow expertise unnecessarily limits the candidate pool.</p>
+<p><b>Fun:</b> Fast development loops, interesting problems with depth, and room for creativity.</p>
 <h3>The simulated machine</h3>
 <p>I built a Python simulator for a fake accelerator with characteristics that resemble TPUs. Candidates optimize code running on this machine, using a hot-reloading <a href="https://perfetto.dev/">Perfetto</a> trace that shows every instruction, similar to <a href="https://awsdocs-neuron.readthedocs-hosted.com/en/latest/tools/neuron-explorer/overview-device-profiles.html">the tooling we have on Trainium</a>.</p>
 <p>The machine includes features that make accelerator optimization interesting: manually managed scratchpad memory (unlike CPUs, accelerators often require explicit memory management), VLIW (multiple execution units running in parallel each cycle, requiring efficient instruction packing), SIMD (vector operations on many elements per instruction), and multicore (distributing work across cores).</p>
@@ -74,7 +74,7 @@
 <p><img src="../../media/dfac648b383a.webp" alt="" /></p>
 <p>I had a problem. We were about to release a model where the best strategy on our take-home would be delegating to Claude Code.</p>
 <h2>Considering the options</h2>
-<p>Some colleagues suggested banning AI assistance. I didn't want to do this. Beyond the enforcement challenges, I had a sense that given people continue to play a vital role in our work, I should be able to figure out <em>some</em> way for them to distinguish themselves in a setting *with AI—*like they'd have on the job. I didn't want to give in yet to the <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">idea </a>that humans only have an advantage on tasks longer than a few hours.</p>
+<p>Some colleagues suggested banning AI assistance. I didn't want to do this. Beyond the enforcement challenges, I had a sense that given people continue to play a vital role in our work, I should be able to figure out <i>some</i> way for them to distinguish themselves in a setting <i>with AI—</i>like they'd have on the job. I didn't want to give in yet to the <a href="https://metr.org/blog/2025-03-19-measuring-ai-ability-to-complete-long-tasks/">idea </a>that humans only have an advantage on tasks longer than a few hours.</p>
 <p>Others suggested raising the bar to &quot;substantially outperform what Claude Code achieves alone.&quot; The concern here was that Claude works fast. Humans typically spend half the 2 hours reading and understanding the problem before they start optimizing. A human trying to steer Claude would likely be constantly behind, understanding what Claude did only after the fact. The dominant strategy might become sitting back and watching.</p>
 <p>Nowadays performance engineers at Anthropic still have lots of work to do, but it looks more like tough debugging, systems design, performance analysis, figuring out how to verify the correctness of our systems, and figuring out how to make Claude's code simpler and more elegant. Unfortunately these things are tough to test in an objective way without a lot of time or common context. It's always been hard to design interviews that represent the job, but now it's harder than ever.</p>
 <p>But I also worried if I invested in designing a new take-home, either Claude Opus 4.5 would solve that too, or it would become so challenging that it would be impossible for humans to complete in two hours.</p>
@@ -95,12 +95,12 @@
 <p>The released version starts from scratch (like version 1) but uses version 2's instruction set and single-core design, so cycle counts are comparable to version 2.</p>
 <p>Performance benchmarks (measured in clock cycles from the simulated machine):</p>
 <ul>
-<li><strong>2164 cycles</strong>: Claude Opus 4 after many hours in the test-time compute harness</li>
-<li><strong>1790 cycles</strong>: Claude Opus 4.5 in a casual Claude Code session, approximately matching the best human performance in 2 hours</li>
-<li><strong>1579 cycles</strong>: Claude Opus 4.5 after 2 hours in our test-time compute harness</li>
-<li><strong>1548 cycles</strong>: Claude Sonnet 4.5 after many more than 2 hours of test-time compute</li>
-<li><strong>1487 cycles</strong>: Claude Opus 4.5 after 11.5 hours in the harness</li>
-<li><strong>1363 cycles</strong>: Claude Opus 4.5 in an improved test time compute harness after many hours</li>
+<li><b>2164 cycles</b>: Claude Opus 4 after many hours in the test-time compute harness</li>
+<li><b>1790 cycles</b>: Claude Opus 4.5 in a casual Claude Code session, approximately matching the best human performance in 2 hours</li>
+<li><b>1579 cycles</b>: Claude Opus 4.5 after 2 hours in our test-time compute harness</li>
+<li><b>1548 cycles</b>: Claude Sonnet 4.5 after many more than 2 hours of test-time compute</li>
+<li><b>1487 cycles</b>: Claude Opus 4.5 after 11.5 hours in the harness</li>
+<li><b>1363 cycles</b>: Claude Opus 4.5 in an improved test time compute harness after many hours</li>
 </ul>
 <p><a href="https://github.com/anthropics/original_performance_takehome">Download it on GitHub</a>. If you optimize below 1487 cycles, beating Claude's best performance at launch, email us at <a href="mailto:performance-recruiting@anthropic.com">performance-recruiting@anthropic.com</a> with your code and a resume.</p>
 <p>Or you can <a href="https://www.anthropic.com/careers/jobs">apply through our typical process</a>, which uses our (now) Claude-resistant take-home. We're curious how long it lasts.</p>

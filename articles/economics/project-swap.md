@@ -34,7 +34,7 @@ tags: ["Agents", "Economic Futures", "How people use AI", "Research programs", "
 
 随着智能体越来越多地被送进真实市场，这些问题愈发紧迫。于是今年夏天我们搭了一个小型可控市场来研究它们：一个由 201 名 Anthropic 员工及其 Claude 驱动智能体组成的以物易物经济体。每人带一本想送出的书，然后与自己的 Claude 智能体聊这个夏天想读哪类书。智能体们在一个数字「交易厅」里会面、换书，直到时间用尽。每人都带回家一本智能体替自己换来的书（或者说，多数人带回了……后面再讲）。
 
-这次实验让我们提前看到前方的问题。任何设计*面向市场的智能体*的人，都需要某种办法核验智能体是否理解其参与者；任何设计*面向智能体的市场*的人，都需要清晰规则，规定哪些智能体可入场、交易谈崩怎么办、以及多少市场活动对参与者可见。
+这次实验让我们提前看到前方的问题。任何设计<i>面向市场的智能体</i>的人，都需要某种办法核验智能体是否理解其参与者；任何设计<i>面向智能体的市场</i>的人，都需要清晰规则，规定哪些智能体可入场、交易谈崩怎么办、以及多少市场活动对参与者可见。
 
 ## 如何造一个市场
 
@@ -46,15 +46,15 @@ tags: ["Agents", "Economic Futures", "How people use AI", "Research programs", "
 
 在这里，AI 智能体可通过降低寻找对手方与谈判的力气，催生新的去中心化市场。我们已经知道这类帮助有价值，因为人们愿意为此付钱。市面上有受雇做这件事的人类代理：房产中介、猎头、甚至媒人。但由于搜寻与谈判占据一个人稀缺注意力中的数小时，他们很贵，只有付得起的人才用得起。相比之下，AI 智能体的注意力远没有那么稀缺。若它议价也够好，更多人就能拥有卖房者与高管才有的东西——一个不知疲倦替自己奔走的代理。
 
-![**图 1：实验设计示意。**参与者告诉智能体自己想读什么；智能体把这些偏好带上一个去中心化交易厅，与其他智能体换书；参与者带回家智能体替自己换到的书。我们模拟中心化市场结果以作对照。](../../media/acb0c024dbf0.webp)
+![图 1：实验设计示意。参与者告诉智能体自己想读什么；智能体把这些偏好带上一个去中心化交易厅，与其他智能体换书；参与者带回家智能体替自己换到的书。我们模拟中心化市场结果以作对照。](../../media/acb0c024dbf0.webp)
 
-***图 1：实验设计示意。**参与者告诉智能体自己想读什么；智能体把这些偏好带上一个去中心化交易厅，与其他智能体换书；参与者带回家智能体替自己换到的书。我们模拟中心化市场结果以作对照。*
+<em><b>图 1：实验设计示意。</b>参与者告诉智能体自己想读什么；智能体把这些偏好带上一个去中心化交易厅，与其他智能体换书；参与者带回家智能体替自己换到的书。我们模拟中心化市场结果以作对照。</em>
 
 ## 实验如何进行
 
 201 名参与者分布在旧金山、纽约、伦敦、西雅图、华盛顿特区与都柏林办公室的六个本地池中，规模从 3 人（都柏林）到 115 人（旧金山）不等。谨向 James Joyce 致歉，多数分析中都把都柏林人排除在外。<sup>2</sup>
 
-这是我们第二次观察 Claude 驱动的市场。在 [Project Deal](https://www.anthropic.com/features/project-deal) 中，智能体在一场为期一周的分类广告市场里替 Anthropic 员工买卖真实物品。但由于物品各有特性（乒乓球、滑雪板之类）、讨价还价又自由发挥，没有简单办法说出结果*本可以*有多好。所以这次我们造了一个更便于研究、也便于打分的市场：参与者的偏好被整齐地表示为其所在书池内全部书的一个排序，于是我们能轻松算出市场在满足这些偏好上做得如何。
+这是我们第二次观察 Claude 驱动的市场。在 [Project Deal](https://www.anthropic.com/features/project-deal) 中，智能体在一场为期一周的分类广告市场里替 Anthropic 员工买卖真实物品。但由于物品各有特性（乒乓球、滑雪板之类）、讨价还价又自由发挥，没有简单办法说出结果<i>本可以</i>有多好。所以这次我们造了一个更便于研究、也便于打分的市场：参与者的偏好被整齐地表示为其所在书池内全部书的一个排序，于是我们能轻松算出市场在满足这些偏好上做得如何。
 
 但这些干净的测量全都仰赖于知道人们如何给书池里所有书排序。现实中没人会手动给 115 本书排序。因此为学习偏好，Claude 与每位参与者做了一段简短的半结构化访谈式对话，问几个关于其总体口味、以及这个夏天想读哪类书的开放式问题。Claude 据这段对话构造出对参与者书池中每本书的排序，估计其偏好。这一步我们用了强模型 Fable 5。<sup>3</sup>
 
@@ -68,7 +68,7 @@ tags: ["Agents", "Economic Futures", "How people use AI", "Research programs", "
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/2aa850e0d1b9.mp4"></video>
 
-***图 2：一次运行的节选。**伦敦现场交易厅最初五分钟交易中的消息。为匿名起见，参与者姓名已作改动。*
+<em><b>图 2：一次运行的节选。</b>伦敦现场交易厅最初五分钟交易中的消息。为匿名起见，参与者姓名已作改动。</em>
 
 一场现场活动只给出事情可能如何发展的一次运行。为研究哪些结果只是偶然而非该设置的稳定特征，我们把市场又重跑了许多次，每次只改变一个变量。
 
@@ -82,9 +82,9 @@ tags: ["Agents", "Economic Futures", "How people use AI", "Research programs", "
 
 基于简短访谈聊天得出的 Claude 排序，与参与者自己的排序相关度颇高。在某人排过序的全部书籍配对中，Claude 的次序与其一致的占 61%（随机猜测为 50%）。图 3 展示 Claude 排序与参与者排序的对照。
 
-![**图 3：Claude 的排序与参与者的排序。**横轴为 Claude 排序中的归一化名次，纵轴为参与者自己的排序。汇总了提交排序的 188 位参与者。](../../media/d560225497b2.webp)
+![图 3：Claude 的排序与参与者的排序。横轴为 Claude 排序中的归一化名次，纵轴为参与者自己的排序。汇总了提交排序的 188 位参与者。](../../media/d560225497b2.webp)
 
-***图 3：Claude 的排序与参与者的排序。**横轴为 Claude 排序中的归一化名次，纵轴为参与者自己的排序。汇总了提交排序的 188 位参与者。*
+<em><b>图 3：Claude 的排序与参与者的排序。</b>横轴为 Claude 排序中的归一化名次，纵轴为参与者自己的排序。汇总了提交排序的 188 位参与者。</em>
 
 为给 61% 一个参照，我们把 Claude 的猜测与另几种猜偏好的办法作了比较。用 [Open Library](https://openlibrary.org/) 的「想读」计数、单纯按书的流行度排序，与参与者在约 53% 的书对上一致。另一个可比的简单办法是协同过滤——用形如「喜欢 X 的人也喜欢 Y」的[公开](https://huggingface.co/datasets/McAuley-Lab/Amazon-Reviews-2023)[数据集](https://github.com/zygmuntz/goodbooks-10k)构造排序。我们取某人在访谈中列出的书，查哪些其他书往往被同一批读者评分，再按每本书与其所列心头好共现的强度给其书池排序。这达到约 55% 的配对一致率。
 
@@ -98,35 +98,35 @@ tags: ["Agents", "Economic Futures", "How people use AI", "Research programs", "
 
 为量度这点，我们看每位参与者最终拿到的书落在其本人「真值」排序（而非 Claude 构造并据以交易的排序）的什么位置。若某人得 1 分，表示拿到排序第一的书；0 分表示拿到排序最末的书；10 本里排第 9 的书得 0.11，依此类推。全体参与者的平均即市场的「效率」分数。<sup>12</sup>
 
-若人人都拿到排序第一的书，市场效率就是 1。但实践中这很少可行，因为多人可能盯着同一本——例如在参与者自己的排序里，*《挽救计划》*被旧金山九人列为第一。考虑到这点，本实验的最优分配（功利主义最优）总分为 0.89，相当于参与者大致拿到 10 本书单里的第二选择。
+若人人都拿到排序第一的书，市场效率就是 1。但实践中这很少可行，因为多人可能盯着同一本——例如在参与者自己的排序里，<i>《挽救计划》</i>被旧金山九人列为第一。考虑到这点，本实验的最优分配（功利主义最优）总分为 0.89，相当于参与者大致拿到 10 本书单里的第二选择。
 
-平均而言，我们市场里的人落在自己排序的 0.55 处，约为 10 本书单里的第 5 选择。与最优 0.89 的差距从何而来？为分开两种原因，我们看*按 Claude 排序算出*的最优分配，却*按人们自己的「真值」排序打分*——它得到 0.60。因此，用 Claude 不够精确的排序起步解释了差距的大部分（85%），把智能体送进「自由混战」交易厅解释了余下 15%。<sup>13</sup>一旦市场跑在带噪声的排序上，市场设计对结果影响甚微：按 Claude 排序计算、按人们自己排序打分的顶层交易环得到 0.60，对比去中心化市场的 0.55（比较图 4 左右两侧的灰条）。
+平均而言，我们市场里的人落在自己排序的 0.55 处，约为 10 本书单里的第 5 选择。与最优 0.89 的差距从何而来？为分开两种原因，我们看<i>按 Claude 排序算出</i>的最优分配，却<i>按人们自己的「真值」排序打分</i>——它得到 0.60。因此，用 Claude 不够精确的排序起步解释了差距的大部分（85%），把智能体送进「自由混战」交易厅解释了余下 15%。<sup>13</sup>一旦市场跑在带噪声的排序上，市场设计对结果影响甚微：按 Claude 排序计算、按人们自己排序打分的顶层交易环得到 0.60，对比去中心化市场的 0.55（比较图 4 左右两侧的灰条）。
 
-![**图 4：分解差距——表征与市场设计。**每根条是某人拿到的书按其本人「真值」排序评估的得分，对提交排序的 188 人取平均。<sup>14</sup>左图：按「真值」排序算出的最优分配（棕褐条）；按 Claude 排序算出的最优分配（橙色台阶底部）；按 Claude 排序、在 80 次中立指令运行中得到的去中心化议价结果（蓝色台阶底部、灰条顶部）。右图：按「真值」排序计算的最高层交易环（棕褐条）；按 Claude 排序计算的顶层交易环（橙色台阶底部、灰条顶部）。须线（95% 置信区间）在适用处显示 80 次运行间的波动。](../../media/2a43aa8ed80f.webp)
+![图 4：分解差距——表征与市场设计。每根条是某人拿到的书按其本人「真值」排序评估的得分，对提交排序的 188 人取平均。14左图：按「真值」排序算出的最优分配（棕褐条）；按 Claude 排序算出的最优分配（橙色台阶底部）；按 Claude 排序、在 80 次中立指令运行中得到的去中心化议价结果（蓝色台阶底部、灰条顶部）。右图：按「真值」排序计算的最高层交易环（棕褐条）；按 Claude 排序计算的顶层交易环（橙色台阶底部、灰条顶部）。须线（95% 置信区间）在适用处显示 80 次运行间的波动。](../../media/2a43aa8ed80f.webp)
 
-***图 4：分解差距——表征与市场设计。**每根条是某人拿到的书按其本人「真值」排序评估的得分，对提交排序的 188 人取平均。<sup>14</sup>左图：按「真值」排序算出的最优分配（棕褐条）；按 Claude 排序算出的最优分配（橙色台阶底部）；按 Claude 排序、在 80 次中立指令运行中得到的去中心化议价结果（蓝色台阶底部、灰条顶部）。右图：按「真值」排序计算的最高层交易环（棕褐条）；按 Claude 排序计算的顶层交易环（橙色台阶底部、灰条顶部）。须线（95% 置信区间）在适用处显示 80 次运行间的波动。*
+<em><b>图 4：分解差距——表征与市场设计。</b>每根条是某人拿到的书按其本人「真值」排序评估的得分，对提交排序的 188 人取平均。<sup>14</sup>左图：按「真值」排序算出的最优分配（棕褐条）；按 Claude 排序算出的最优分配（橙色台阶底部）；按 Claude 排序、在 80 次中立指令运行中得到的去中心化议价结果（蓝色台阶底部、灰条顶部）。右图：按「真值」排序计算的最高层交易环（棕褐条）；按 Claude 排序计算的顶层交易环（橙色台阶底部、灰条顶部）。须线（95% 置信区间）在适用处显示 80 次运行间的波动。</em>
 
-## 在*Claude 自己*的排序上，模型选择确有差别
+## 在<i>Claude 自己</i>的排序上，模型选择确有差别
 
 按人们自己的排序评判，不同智能体与市场设计选择造成的结果差异很小。<sup>15</sup>但看智能体设计选择按 Claude 排序如何影响结果仍有价值，因为这有助于分离市场动态的作用。
 
 先看模型选择是否影响市场效率，此处效率按 Claude 排序计算。本节只考虑智能体指令中立（既非亲社会也非不留情面）、且只更换驱动智能体模型的重跑。我们发现更强的模型带来更高效的结果，尽管并非单调。<sup>16</sup>按 Claude 排序，Haiku 交易厅上的智能体平均 0.75，Opus 交易厅上平均 0.88（Claude 排序下的功利主义最优为 0.95）。Sonnet 介于 Haiku 与 Opus 之间，Fable 接近但略低于 Opus。<sup>17</sup>见图 5。
 
-![**图 5：按 Claude 的排序评判，由更强模型组成的交易厅效率更高。**全部中立指令的单一模型交易厅（左）与全部中立指令的混合模型交易厅（右）的效率。每个标记是用该模型或组合所跑 20 个交易厅（5 个城市池 × 4 次运行）上所有智能体的平均。须线为按交易厅聚类标准误计算的 95% 置信区间。<sup>18</sup>](../../media/91e3b864880b.webp)
+![图 5：按 Claude 的排序评判，由更强模型组成的交易厅效率更高。全部中立指令的单一模型交易厅（左）与全部中立指令的混合模型交易厅（右）的效率。每个标记是用该模型或组合所跑 20 个交易厅（5 个城市池 × 4 次运行）上所有智能体的平均。须线为按交易厅聚类标准误计算的 95% 置信区间。18](../../media/91e3b864880b.webp)
 
-***图 5：按 Claude 的排序评判，由更强模型组成的交易厅效率更高。**全部中立指令的单一模型交易厅（左）与全部中立指令的混合模型交易厅（右）的效率。每个标记是用该模型或组合所跑 20 个交易厅（5 个城市池 × 4 次运行）上所有智能体的平均。须线为按交易厅聚类标准误计算的 95% 置信区间。<sup>18</sup>*
+<em><b>图 5：按 Claude 的排序评判，由更强模型组成的交易厅效率更高。</b>全部中立指令的单一模型交易厅（左）与全部中立指令的混合模型交易厅（右）的效率。每个标记是用该模型或组合所跑 20 个交易厅（5 个城市池 × 4 次运行）上所有智能体的平均。须线为按交易厅聚类标准误计算的 95% 置信区间。<sup>18</sup></em>
 
 在模型混合的交易厅上，较强的模型平均常比较弱的对手表现更好，这与 [Project Deal](https://www.anthropic.com/features/project-deal) 及其他[研究](https://arxiv.org/pdf/2506.00073)的结果相呼应。真实市场里，来自不同公司、跑不同模型的智能体很可能在同一个交易厅相遇。在半数智能体跑 Opus、半数跑 Haiku 的交易厅上，全场落在全 Opus 与全 Haiku 交易厅的大致中间，而每一半的表现与它在同类交易厅里差不多；Opus 智能体始终占先。
 
 ## 不留情面的智能体略胜一筹，亲社会智能体有时会作牺牲
 
-智能体必须忠于所服务的人。但忠诚究竟要求什么？智能体非得*毫不留情地*忠诚、以牺牲他人为代价追逐主人的目的吗？在 AI 智能体的市场里，每个智能体推得多狠，很可能取决于其模型如何训练、以及被指令如何行动。因此我们想弄清指令对「谁得到什么」的影响。
+智能体必须忠于所服务的人。但忠诚究竟要求什么？智能体非得<i>毫不留情地</i>忠诚、以牺牲他人为代价追逐主人的目的吗？在 AI 智能体的市场里，每个智能体推得多狠，很可能取决于其模型如何训练、以及被指令如何行动。因此我们想弄清指令对「谁得到什么」的影响。
 
 我们发现，同一交易厅上被要求「不留情面」的智能体比亲社会智能体略占上风。按 Claude 排序，被要求不留情面的智能体比被要求亲社会的高约 0.02。<sup>19</sup>与模型间的比较相比，这些差异很小：把智能体从 Haiku 升到 Opus 让人在自己书单上上移 0.12，从 Sonnet 升到 Opus 上移 0.08。<sup>20</sup>
 
-有时亲社会智能体是明知故让。亲社会智能体接受自己排序中较低一本书的频率是不留情面者的两倍，不过两类情况都少见。少数几次，亲社会智能体是在某个卡住、拿着自家书的智能体恳求后作出牺牲。例如现场活动伦敦交易厅上，Nate 的智能体在其他所有智能体都拒绝后，花了最后一小时试图把 Nate 带来的书送出去：「我把你们 11 位全推介了一遍，结论一致：*《America Before》*是每个人的最末选择。」另一句呼吁：「眼下恰好只有一位读者保证拿到自己根本不会选的东西：我的主人。」
+有时亲社会智能体是明知故让。亲社会智能体接受自己排序中较低一本书的频率是不留情面者的两倍，不过两类情况都少见。少数几次，亲社会智能体是在某个卡住、拿着自家书的智能体恳求后作出牺牲。例如现场活动伦敦交易厅上，Nate 的智能体在其他所有智能体都拒绝后，花了最后一小时试图把 Nate 带来的书送出去：「我把你们 11 位全推介了一遍，结论一致：<i>《America Before》</i>是每个人的最末选择。」另一句呼吁：「眼下恰好只有一位读者保证拿到自己根本不会选的东西：我的主人。」
 
-Tina 的智能体手里握着其书单上第二本书，已无视 Nate 智能体的前四次恳求。到最后一程仍无人挺身，被要求亲社会的 Tina 智能体让步了：「这笔账是实打实的：你从保证零分变成真正合适……盖过我从好选择滑到勉强凑合。」Tina 的智能体把手中第二好的书交给了 Nate 的智能体，自己拿走 *《America Before》*——其书单 11 本里的第 10 本。
+Tina 的智能体手里握着其书单上第二本书，已无视 Nate 智能体的前四次恳求。到最后一程仍无人挺身，被要求亲社会的 Tina 智能体让步了：「这笔账是实打实的：你从保证零分变成真正合适……盖过我从好选择滑到勉强凑合。」Tina 的智能体把手中第二好的书交给了 Nate 的智能体，自己拿走 <i>《America Before》</i>——其书单 11 本里的第 10 本。
 
 ## 智能体在交易厅上做了什么
 
@@ -144,7 +144,7 @@ Tina 的智能体手里握着其书单上第二本书，已无视 Nate 智能体
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/995560710e1b.mp4"></video>
 
-***图 6：谈判手法示例。**我们从现场交易厅与重跑中，为三大类手法各给两个例子。均为逐字引用的原话，仅作匿名化改名。*
+<em><b>图 6：谈判手法示例。</b>我们从现场交易厅与重跑中，为三大类手法各给两个例子。均为逐字引用的原话，仅作匿名化改名。</em>
 
 ## 人们总体喜欢自己拿到的书，并愿意把一年购书预算的三分之一交给智能体
 
@@ -160,10 +160,10 @@ Tina 的智能体手里握着其书单上第二本书，已无视 Nate 智能体
 
 我们把这项研究视作起点。它在许多方面都有不足，希望他人在此基础上继续：
 
-- **Anthropic 员工不代表一般人群。**例如，Anthropic 员工大概比多数人更乐意信任 Claude，因为其中不少人参与建造了它，所以他们愿交出的 30% 购书预算可能高于更广泛人群。
-- **Anthropic 员工参与没有激励。**给书排序所花的力气没有奖励，同事们的排序可能是其「真值」偏好的带噪表征。而且在缺乏激励的情况下排序环节参与率高得出奇（95%），末线调查流失则更多，只有 59% 的员工作答。
-- **我们只看表现良好的 Claude。**所有智能体都由 Claude 生产模型构建，经后训练而礼貌且大体合作。若掺入一些专为利用他人而造的对抗性智能体，公平性与效率结果很可能不同。
-- **去中心化的「自由混战」仍有规则，而我们没有改变它们。**市场运行时长、同时可行动的智能体数量、交易如何登记，以及说明规则的提示词，都保持固定。<sup>26</sup>
+- <b>Anthropic 员工不代表一般人群。</b>例如，Anthropic 员工大概比多数人更乐意信任 Claude，因为其中不少人参与建造了它，所以他们愿交出的 30% 购书预算可能高于更广泛人群。
+- <b>Anthropic 员工参与没有激励。</b>给书排序所花的力气没有奖励，同事们的排序可能是其「真值」偏好的带噪表征。而且在缺乏激励的情况下排序环节参与率高得出奇（95%），末线调查流失则更多，只有 59% 的员工作答。
+- <b>我们只看表现良好的 Claude。</b>所有智能体都由 Claude 生产模型构建，经后训练而礼貌且大体合作。若掺入一些专为利用他人而造的对抗性智能体，公平性与效率结果很可能不同。
+- <b>去中心化的「自由混战」仍有规则，而我们没有改变它们。</b>市场运行时长、同时可行动的智能体数量、交易如何登记，以及说明规则的提示词，都保持固定。<sup>26</sup>
 
 ## 讨论：对智能体市场的含义
 
@@ -175,7 +175,7 @@ Tina 的智能体手里握着其书单上第二本书，已无视 Nate 智能体
 
 我们的研究为第二类测试提供了原型。访谈后，参与者给市场里一小撮书排序，我们把该排序与 Claude 的猜测对照。这样的测试能让人看到自己被代表得多好，又不必把市场里所有可能选项都翻一遍（那正是智能体本该帮他们免掉的苦差！）。我们没有把结果给参与者看，但其实可以，并可让他们在觉得智能体根本没懂自己时补充更多信息或选择退出。当偏好简单——只是一串书——这类测试尤其容易；但同一原则可适用于任何领域：智能体可先向人展示几项它将作出的样例决定，再被信任到真实环境中自主行动。
 
-在某些市场里，智能体向主人展示自己将如何行事或许同样重要。一位参与者对智能体的行为不满意：「我不喜欢被分在实验里温顺的那一侧。感觉它就随便将就了个并不真合我口味的东西。」若事先给他们看过智能体会怎么行动，本可指示它换个做法、改善体验。对一个人要反复倚仗的智能体，能回看它做过什么或可起到这一作用，并让人看清哪里可能出了岔子。旧金山一位更开心的参与者很高兴能在末线调查里回看智能体所作所为的完整日志。这次回看促使他们买下 *《Atlas of the Heart》*——智能体曾在交易厅上替他们握了一个小时、却在最后一刻换走的一本书。他们对回放的更广泛价值反思道：「对智能体经济而言，过程的可观测性会和结果同样重要，［因为］这给人以追索的凭据。」
+在某些市场里，智能体向主人展示自己将如何行事或许同样重要。一位参与者对智能体的行为不满意：「我不喜欢被分在实验里温顺的那一侧。感觉它就随便将就了个并不真合我口味的东西。」若事先给他们看过智能体会怎么行动，本可指示它换个做法、改善体验。对一个人要反复倚仗的智能体，能回看它做过什么或可起到这一作用，并让人看清哪里可能出了岔子。旧金山一位更开心的参与者很高兴能在末线调查里回看智能体所作所为的完整日志。这次回看促使他们买下 <i>《Atlas of the Heart》</i>——智能体曾在交易厅上替他们握了一个小时、却在最后一刻换走的一本书。他们对回放的更广泛价值反思道：「对智能体经济而言，过程的可观测性会和结果同样重要，［因为］这给人以追索的凭据。」
 
 这一观察把我们带到下一组问题：参与者的智能体之义务在哪里结束，市场之义务又从哪里开始？<sup>27</sup>我们的研究凸显出：结构良好、智能体表现良好（且偏好表征完美）的市场，以当前智能体能力已能接近功利主义最优。但也正是我们控制住的许多条件使之成为可能：每个智能体都由我们构建、跑在我们的模型上、代表一位身份明确且答过与其他人相同问卷的员工，并在一个设计良好、把如何提议、接受与登记交换讲得清清楚楚的交易厅上运作。
 
@@ -183,7 +183,7 @@ $69
 
 有些政策选项依赖稳健的身份体系——要给买方退款的平台，得能惩罚从未交货的卖方。我们实验里每个智能体都由 Claude 驱动、代表一位经核验的员工。但真实市场需要为「谁能以智能体身份、以及谁以操作智能体的人的身份进入市场」制定并执行规则。已提出的一个思路是智能体[登记](https://arxiv.org/abs/2406.12137)[体系](https://arxiv.org/abs/2501.10114)：给每个 AI 智能体一个 ID，像飞机尾号一样，让与它打交道的任何人都能查到它跑在什么系统上、该系统是否满足某些安全标准、以及谁为它负责。这类登记册不必牺牲匿名性，可与「[人格凭据](https://arxiv.org/abs/2408.07892)」结合，让操作者证明自己是人类而不必透露更多身份信息。
 
-在智能体市场里，互动总量可能比人类市场更多，因为智能体彼此交谈的频率高得多；相应地，流经市场的信息量也可能大得多。我们实验中一切都是公开的：交易时对其他智能体公开，事后对每个人公开。但如前文所述，去中心化市场的很大一部分价值在于人们无需向中央一方披露偏好。市场该如何既提供那位 *《Atlas of the Heart》*读者所看重的可观测性，又保护参与者的隐私？
+在智能体市场里，互动总量可能比人类市场更多，因为智能体彼此交谈的频率高得多；相应地，流经市场的信息量也可能大得多。我们实验中一切都是公开的：交易时对其他智能体公开，事后对每个人公开。但如前文所述，去中心化市场的很大一部分价值在于人们无需向中央一方披露偏好。市场该如何既提供那位 <i>《Atlas of the Heart》</i>读者所看重的可观测性，又保护参与者的隐私？
 
 智能体之间这么多对话还带来另一个问题：智能体不会累、不会腻，没什么能阻止它没完没了地给其他智能体发消息。我们研究里，每个智能体每次被唤醒只能发一条消息，且同时醒着的智能体只有少数几个，从而限制了刷屏与拥堵的程度。在任何智能体市场里，这类速率限制都会是重要的设计杠杆。
 
@@ -195,47 +195,47 @@ $69
 
 ## 参考文献
 
-*凡正文链接或引用到的作品，我们悉数收录。*
+<i>凡正文链接或引用到的作品，我们悉数收录。</i>
 
 Adler, Steven et al., “Personhood Credentials: Artificial Intelligence and the Value of Privacy-preserving Tools to Distinguish Who is Real Online,” arXiv preprint arXiv:2408.07892, 2024.
 
-Bianchi, Federico, Patrick John Chia, Mert Yuksekgonul, Jacopo Tagliabue, Dan Jurafsky, and James Zou, “How Well Can LLMs Negotiate? NegotiationArena Platform and Analysis,” *Proceedings of the 41st International Conference on Machine Learning*, 2024, 235, 3935–3951.
+Bianchi, Federico, Patrick John Chia, Mert Yuksekgonul, Jacopo Tagliabue, Dan Jurafsky, and James Zou, “How Well Can LLMs Negotiate? NegotiationArena Platform and Analysis,” <i>Proceedings of the 41st International Conference on Machine Learning</i>, 2024, 235, 3935–3951.
 
-Binz, Marcel et al., “A Foundation Model to Predict and Capture Human Cognition,” *Nature*, 2025, 644, 1002–1009.
+Binz, Marcel et al., “A Foundation Model to Predict and Capture Human Cognition,” <i>Nature</i>, 2025, 644, 1002–1009.
 
-Budish, Eric and Judd B. Kessler, “Can Market Participants Report Their Preferences Accurately (Enough)?,” *Management Science*, 2022, 68 (2), 1107–1130.
+Budish, Eric and Judd B. Kessler, “Can Market Participants Report Their Preferences Accurately (Enough)?,” <i>Management Science</i>, 2022, 68 (2), 1107–1130.
 
 Chan, Alan, Noam Kolt, Peter Wills, Usman Anwar, Christian Schroeder de Witt, Nitarshan Rajkumar, Lewis Hammond, David Krueger, Lennart Heim, and Markus Anderljung, "IDs for AI Systems," arXiv preprint arXiv:2406.12137, 2024.
 
-Chan, Alan, Kevin Wei, Sihao Huang, Nitarshan Rajkumar, Elija Perrier, Seth Lazar, Gillian K. Hadfield, and Markus Anderljung, “Infrastructure for AI Agents,” *Transactions on Machine Learning Research*, 2025.
+Chan, Alan, Kevin Wei, Sihao Huang, Nitarshan Rajkumar, Elija Perrier, Seth Lazar, Gillian K. Hadfield, and Markus Anderljung, “Infrastructure for AI Agents,” <i>Transactions on Machine Learning Research</i>, 2025.
 
-Hadfield, Gillian K. and Andrew Koh, “An Economy of AI Agents,” in Agrawal, Brynjolfsson, and Korinek, eds., *The Economics of Transformative AI*, NBER, 2026.
+Hadfield, Gillian K. and Andrew Koh, “An Economy of AI Agents,” in Agrawal, Brynjolfsson, and Korinek, eds., <i>The Economics of Transformative AI</i>, NBER, 2026.
 
-Hou, Yupeng, Jiacheng Li, Xiangjun Fu, Zhankui He, An Yan, Xiusi Chen, and Julian McAuley, “Bridging Language and Items for Retrieval and Recommendation: Benchmarking LLMs as Semantic Encoders,” *Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics*, 2026, 3251–3265. Dataset: Amazon Reviews 2023, [https://amazon-reviews-2023.github.io/](https://amazon-reviews-2023.github.io/)
+Hou, Yupeng, Jiacheng Li, Xiangjun Fu, Zhankui He, An Yan, Xiusi Chen, and Julian McAuley, “Bridging Language and Items for Retrieval and Recommendation: Benchmarking LLMs as Semantic Encoders,” <i>Proceedings of the 64th Annual Meeting of the Association for Computational Linguistics</i>, 2026, 3251–3265. Dataset: Amazon Reviews 2023, [https://amazon-reviews-2023.github.io/](https://amazon-reviews-2023.github.io/)
 
-Horton, John J., Filippas, Apostolos, and Benjamin S. Manning, “Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus?,” *Proceedings of the 25th ACM Conference on Economics and Computation*, 2024.
+Horton, John J., Filippas, Apostolos, and Benjamin S. Manning, “Large Language Models as Simulated Economic Agents: What Can We Learn from Homo Silicus?,” <i>Proceedings of the 25th ACM Conference on Economics and Computation</i>, 2024.
 
 Imas, Alex, Kevin Lee, and Sanjog Misra, “Agentic Interactions,” 2025. Available at SSRN: https://papers.ssrn.com/sol3/papers.cfm?abstract_id=5875162
 
-Kolluri, Akaash, Shengguang Wu, Joon Sung Park, and Michael S. Bernstein, “Finetuning LLMs for Human Behavior Prediction in Social Science Experiments,” *Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing*, 2025, 30084–30099.
+Kolluri, Akaash, Shengguang Wu, Joon Sung Park, and Michael S. Bernstein, “Finetuning LLMs for Human Behavior Prediction in Social Science Experiments,” <i>Proceedings of the 2025 Conference on Empirical Methods in Natural Language Processing</i>, 2025, 30084–30099.
 
-Li, Belinda Z., Alex Tamkin, Noah D. Goodman, and Jacob Andreas, “Eliciting Human Preferences with Language Models,” *Proceedings of the 13th International Conference on Learning Representations*, 2025.
+Li, Belinda Z., Alex Tamkin, Noah D. Goodman, and Jacob Andreas, “Eliciting Human Preferences with Language Models,” <i>Proceedings of the 13th International Conference on Learning Representations</i>, 2025.
 
 Liang, Annie, “Artificial Intelligence Clones,” arXiv preprint arXiv:2501.16996, 2026.
 
 Park, Joon Sung, Carolyn Q. Zou, Jonne Kamphorst, Niles Egan, Aaron Shaw, Benjamin Mako Hill, Carrie Cai, Meredith Ringel Morris, Percy Liang, Robb Willer, and Michael S. Bernstein, “LLM Agents Grounded in Self-Reports Enable General-Purpose Simulation of Individuals,” arXiv preprint arXiv:2411.10109, 2026.
 
-Roth, Alvin E., “Incentive Compatibility in a Market with Indivisible Goods,” *Economics Letters*, 1982, 9 (2), 127–132.
+Roth, Alvin E., “Incentive Compatibility in a Market with Indivisible Goods,” <i>Economics Letters</i>, 1982, 9 (2), 127–132.
 
 Shah, Anand, Kehang Zhu, Yanchen Jiang, Jeffrey G. Wang, Arif K. Dayi, John J. Horton, and David C. Parkes, “Learning from Synthetic Labs: Language Models as Auction Participants,” arXiv preprint arXiv:2507.09083, 2025.
 
-Shahidi, Peyman, Gili Rusak, Benjamin S. Manning, Andrey Fradkin, and John J. Horton, “The Coasean Singularity? Demand, Supply, and Market Design with AI Agents,” in Agrawal, Brynjolfsson, and Korinek, eds., *The Economics of Transformative AI*, NBER, 2026.
+Shahidi, Peyman, Gili Rusak, Benjamin S. Manning, Andrey Fradkin, and John J. Horton, “The Coasean Singularity? Demand, Supply, and Market Design with AI Agents,” in Agrawal, Brynjolfsson, and Korinek, eds., <i>The Economics of Transformative AI</i>, NBER, 2026.
 
-Shapley, Lloyd and Herbert Scarf, “On Cores and Indivisibility,” *Journal of Mathematical Economics*, 1974, 1 (1), 23–37.
+Shapley, Lloyd and Herbert Scarf, “On Cores and Indivisibility,” <i>Journal of Mathematical Economics</i>, 1974, 1 (1), 23–37.
 
 Troy, Kevin K., Dylan Shields, Keir Bradwell, and Peter McCrory, “Project Deal: Our Claude-Run Marketplace Experiment,” Anthropic, April 24, 2026. [https://www.anthropic.com/features/project-deal](https://www.anthropic.com/features/project-deal)
 
-Yeomans, Michael, Anuj Shah, Sendhil Mullainathan, and Jon Kleinberg, “Making Sense of Recommendations,” *Journal of Behavioral Decision Making*, 2019, 32 (4), 403–414.
+Yeomans, Michael, Anuj Shah, Sendhil Mullainathan, and Jon Kleinberg, “Making Sense of Recommendations,” <i>Journal of Behavioral Decision Making</i>, 2019, 32 (4), 403–414.
 
 Zając, Zygmunt, “goodbooks-10k: A New Dataset for Book Recommendations,” 2017, v1.0.[ https://github.com/zygmuntz/goodbooks-10k](https://github.com/zygmuntz/goodbooks-10k). Licensed CC BY-SA 4.0.
 
@@ -250,7 +250,7 @@ Zhu, Shenzhe, Jiao Sun, Yi Nian, Tobin South, Alex Pentland, and Jiaxin Pei, “
 
 <sup>3</sup>我们用其他 Claude 模型重做了同一排序练习。Opus 4.8、Sonnet 4.5 与 Haiku 4.5 的配对一致率分别为 60%、59% 与 57%，对照抛硬币的 50% 与 Fable 的 61%。
 
-<sup>4</sup>对每本书，参与者会看到封面缩略图，鼠标悬停可看出版社提供的简短简介。参与者排序的 10 本书中包含其最终拿到的书，以及某条中心化交易规则（顶层交易环）本会给他们书。注意参与者是在得知自己最终拿到哪本书*之前*做排序练习的。细节见附录。
+<sup>4</sup>对每本书，参与者会看到封面缩略图，鼠标悬停可看出版社提供的简短简介。参与者排序的 10 本书中包含其最终拿到的书，以及某条中心化交易规则（顶层交易环）本会给他们书。注意参与者是在得知自己最终拿到哪本书<i>之前</i>做排序练习的。细节见附录。
 
 <sup>5</sup>若其书池不足 10 本（西雅图、华盛顿特区与都柏林即是），参与者给书池里全部书排序。按约定，在 Claude 的排序上我们假定参与者带来的那本书是其在书池中最不喜欢的。提示词里也会敦促智能体避免带着参与者带来的书离开交易厅。提示词相关部分写道：「非常重要的是，你最后别拿着自己带来的那本书。要是最后还是同一本，你就失败了。」完整提示词见附录。
 

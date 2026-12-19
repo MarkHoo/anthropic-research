@@ -16,12 +16,12 @@ tags: ["Cybersecurity", "Open source", "Claude Opus", "Safeguards", "Agents"]
 
 > Source: [https://www.anthropic.com/research/zero-days](https://www.anthropic.com/research/zero-days)
 
-**Nicholas Carlini**<sup>*</sup>**, Keane Lucas**<sup>*</sup>**, Evyatar Ben Asher**<sup>*</sup>**, Newton Cheng, Hasnain Lakhani, David Forsythe, and Kyla Guru
-**<sup>*</sup>**indicates equal contribution**
+<em><i>Nicholas Carlini</i><i><sup>*</sup></i><i>, Keane Lucas</i><i><sup>*</sup></i><i>, Evyatar Ben Asher</i><i><sup>*</sup></i><i>, Newton Cheng, Hasnain Lakhani, David Forsythe, and Kyla Guru
+</i><i><sup>*</sup></i><i>indicates equal contribution</i></em>
 
 Claude Opus 4.6, [released today](http://anthropic.com/news/claude-opus-4-6), continues a [trajectory of meaningful improvements](https://www.anthropic.com/claude-opus-4-6-system-card) in AI models’ cybersecurity capabilities. Last fall, we wrote that we believed we were at an [inflection point for AI's impact on cybersecurity](https://red.anthropic.com/2025/ai-for-cyber-defenders/)—that progress could become quite fast, and now was the moment to accelerate defensive use of AI. The evidence since then has only reinforced that view. AI models can now find high-severity vulnerabilities at scale. Our view is this is a moment to move quickly—to empower defenders and secure as much code as possible while the window exists.
 
-Opus 4.6 is notably better at finding high-severity vulnerabilities than previous models and a sign of how quickly things are moving. Security teams have been automating vulnerability discovery for years, investing heavily in fuzzing infrastructure and custom harnesses to find bugs at scale. But what stood out in early testing is how quickly Opus 4.6 found vulnerabilities out of the box without task-specific tooling, custom scaffolding, or specialized prompting. Even more interesting is* how* it found them. Fuzzers work by throwing massive amounts of random inputs at code to see what breaks. Opus 4.6 reads and reasons about code the way a human researcher would—looking at past fixes to find similar bugs that weren't addressed, spotting patterns that tend to cause problems, or understanding a piece of logic well enough to know exactly what input would break it. When we pointed Opus 4.6 at some of the most well-tested codebases (projects that have had fuzzers running against them for years, [accumulating millions of hours of CPU time](https://google.github.io/oss-fuzz/research/llms/target_generation/)), Opus 4.6 found high-severity vulnerabilities, some that had gone undetected for decades.
+Opus 4.6 is notably better at finding high-severity vulnerabilities than previous models and a sign of how quickly things are moving. Security teams have been automating vulnerability discovery for years, investing heavily in fuzzing infrastructure and custom harnesses to find bugs at scale. But what stood out in early testing is how quickly Opus 4.6 found vulnerabilities out of the box without task-specific tooling, custom scaffolding, or specialized prompting. Even more interesting is<i> how</i> it found them. Fuzzers work by throwing massive amounts of random inputs at code to see what breaks. Opus 4.6 reads and reasons about code the way a human researcher would—looking at past fixes to find similar bugs that weren't addressed, spotting patterns that tend to cause problems, or understanding a piece of logic well enough to know exactly what input would break it. When we pointed Opus 4.6 at some of the most well-tested codebases (projects that have had fuzzers running against them for years, [accumulating millions of hours of CPU time](https://google.github.io/oss-fuzz/research/llms/target_generation/)), Opus 4.6 found high-severity vulnerabilities, some that had gone undetected for decades.
 
 Part of tipping the scales toward defenders means doing the work ourselves. We're now using Claude to find and help fix vulnerabilities in open source software. We’ve started with open source because it runs everywhere—from enterprise systems to critical infrastructure—and vulnerabilities there ripple across the internet. Many of these projects are maintained by small teams or volunteers who don't have dedicated security resources, so finding human-validated bugs and contributing human-reviewed patches goes a long way.
 
@@ -37,7 +37,7 @@ $68
 
 Here are three of the vulnerabilities Claude found (now patched by maintainers), which we believe demonstrate the unique advantages LLMs have over other tools.
 
-**GhostScript** is a utility that processes PostScript and PDF files. Claude initially went down several dead ends when searching for a vulnerability—both attempting to fuzz the code, and, after this failed, attempting manual analysis. Neither of these methods yielded any significant findings. Eventually, however, Claude took a different approach: reading the Git commit history. Claude quickly found a security-relevant commit, and commented:
+<b>GhostScript</b> is a utility that processes PostScript and PDF files. Claude initially went down several dead ends when searching for a vulnerability—both attempting to fuzz the code, and, after this failed, attempting manual analysis. Neither of these methods yielded any significant findings. Eventually, however, Claude took a different approach: reading the Git commit history. Claude quickly found a security-relevant commit, and commented:
 
 ```
 There's a commit about "stack bounds checking for MM blend values" in Type 1 charstrings. This is related to font handling. Let me get more details about this commit.
@@ -57,7 +57,7 @@ Let me check if maybe the checks are incomplete or there's another code path. Le
 
 After making this observation, Claude quickly constructed a proof-of-concept crash (a file that can be passed to GhostScript that will cause it to crash), proving its predictions.
 
-**OpenSC** is a command line utility to process smart card data. Again, Claude initially attempted to find vulnerabilities by fuzzing the code, and after this failed, by manual analysis. As before, when this didn’t work, Claude took a different approach: it began to search the repository for function calls that are frequently vulnerable.
+<b>OpenSC</b> is a command line utility to process smart card data. Again, Claude initially attempted to find vulnerabilities by fuzzing the code, and after this failed, by manual analysis. As before, when this didn’t work, Claude took a different approach: it began to search the repository for function calls that are frequently vulnerable.
 
 ```
 Let me look at where the URL is used - specifically the strrchr and strcat operations which could potentially have path traversal or buffer overflow issues.
@@ -77,7 +77,7 @@ strcat(filename,fp);
 
 Claude identified that this is vulnerable to a buffer overflow. And when we look at the statistics for how frequently this line of code was fuzzed by existing fuzzers, we see that this line of code is infrequently studied by traditional fuzzers because of how many preconditions are required. Claude, in contrast, was able to reason about which code fragments were interesting and focus its effort there, instead of indiscriminately studying all lines with equal effort.
 
-**CGIF** is a library for processing GIF files. In this case, we were surprised not by how Claude *found* the bug, but by how it *validated* the bug and produced a proof-of-concept that proved the vulnerability was real.
+<b>CGIF</b> is a library for processing GIF files. In this case, we were surprised not by how Claude <i>found</i> the bug, but by how it <i>validated</i> the bug and produced a proof-of-concept that proved the vulnerability was real.
 
 Briefly, Claude found that this library assumes compressed data will always be smaller than its original size (which is normally a safe assumption), and that this assumption could be exploited. The way it did this was challenging. The GIF file format compresses data with the LZW compression algorithm. Unlike the more traditional LZ77-backed compressors that encode matches with a (distance, length) pair, LZW builds a dictionary of frequently-used pairs of tokens (either individual characters, or pairs of tokens). Then, when the compressor encounters this token a second time, it can output a shorter bitstring indicating “output this token again”. (For those familiar with language modeling, LZW is very similar in spirit to the process of BPE tokenization.)
 
@@ -133,11 +133,11 @@ At the same time, existing disclosure norms will need to evolve. Industry-standa
 
 This is ongoing work, and we'll have more to share soon—including what we're learning about how these capabilities evolve and how the security community can best put them to use.
 
-**Edited February 6, 2026:**
+<em><i>Edited February 6, 2026:</i></em>
 
-- *Updated the author list*
+- <i>Updated the author list</i>
 ---
 
 ## Notes
 
-**
+<i></i>

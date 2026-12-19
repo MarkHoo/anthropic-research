@@ -27,7 +27,7 @@
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/swe-bench-sonnet">https://www.anthropic.com/research/swe-bench-sonnet</a></p>
 </blockquote>
-<p><em>我们最新的模型——升级版 <em><a href="https://www.anthropic.com/news/3-5-models-and-computer-use"><em>Claude 3.5 Sonnet</em></a></em>，在软件工程评估 SWE-bench Verified 上取得 49% 的成绩，超过了此前最优模型的 45%。本文介绍我们围绕该模型构建的“智能体”，希望帮助开发者充分发挥 Claude 3.5 Sonnet 的性能。</em></p>
+<p><i>我们最新的模型——升级版 </i><a href="https://www.anthropic.com/news/3-5-models-and-computer-use"><i>Claude 3.5 Sonnet</i></a><i>，在软件工程评估 SWE-bench Verified 上取得 49% 的成绩，超过了此前最优模型的 45%。本文介绍我们围绕该模型构建的“智能体”，希望帮助开发者充分发挥 Claude 3.5 Sonnet 的性能。</i></p>
 <p><a href="https://www.swebench.com/">SWE-bench</a> 是一项 AI 评估基准，用于衡量模型完成真实世界软件工程任务的能力。具体来说，它考察模型能否解决热门开源 Python 仓库中的 GitHub issue。基准中的每项任务都会为模型提供一个配置好的 Python 环境，以及该 issue 被修复前一刻的仓库检出副本（checkout，即本地工作副本）。随后模型需要理解、修改并测试代码，再提交自己提出的解决方案。</p>
 <p>每份解答都会依照关闭该 GitHub issue 的 pull request 中的真实单元测试来评分，以此检验 AI 模型是否实现了与原 PR 人类作者相同的功能。</p>
 <p>SWE-bench 评估的并非孤立的 AI 模型，而是一整套“智能体”系统。在这里，“智能体”指 AI 模型与围绕它的软件脚手架的组合。脚手架负责生成送入模型的提示词、解析模型输出以执行动作，并管理交互循环——把模型上一次动作的结果并入下一次提示词。即便底层用的是同一个 AI 模型，智能体在 SWE-bench 上的表现也会因脚手架不同而显著差异。</p>
@@ -85,7 +85,7 @@
 <thead>
 <tr>
 <th>模型</th>
-<th><strong>Claude 3.5 Sonnet（新版）</strong></th>
+<th><b>Claude 3.5 Sonnet（新版）</b></th>
 <th>此前的最先进水平</th>
 <th>Claude 3.5 Sonnet（旧版）</th>
 <th>Claude 3 Opus</th>
@@ -212,10 +212,10 @@ TypeError: __init__() got an unexpected keyword argument 'store_cv_values'
 <h2>挑战</h2>
 <p>SWE-bench Verified 是很有力的评估，但相比简单的单轮评估，运行起来也更复杂。以下是我们使用它时遇到的一些挑战，其他 AI 开发者可能也会碰到。</p>
 <ol>
-<li>**耗时与高昂的 token 成本。**上面的例子来自一次 12 步就成功完成的运行。但许多成功的运行需要模型花上数百轮、消耗超过 10 万 token 才能解决。升级版 Claude 3.5 Sonnet 很有韧劲：只要给足时间，它往往能绕开障碍找到出路，但这可能代价不菲；</li>
-<li>**评分。**在检查失败的任务时，我们发现有些情况下模型行为是正确的，但环境配置出了问题，或者安装补丁被重复应用。解决这类系统性问题，对于准确刻画 AI 智能体的表现至关重要。</li>
-<li>**隐藏测试。 **由于模型看不到用于评分的测试，它常常“以为”自己成功了，而任务实际是失败的。有些失败是因为模型在错误的抽象层次上解决问题（打了补丁而不是做更深层的重构）。另一些失败则显得不那么公平：它解决了问题，却与原始任务的单元测试对不上。</li>
-<li>**多模态。 **尽管升级版 Claude 3.5 Sonnet 具备出色的视觉与多模态能力，我们并没有实现让它查看保存在文件系统里或以 URL 引用的文件的方式。这让某些任务（尤其是来自 Matplotlib 的任务）的调试格外困难，也更容易诱发模型幻觉。开发者在这里显然还有唾手可得的改进空间——SWE-bench 也已推出一个<a href="https://www.swebench.com/multimodal.html">专注多模态任务的评估</a>。我们期待在不久的将来看到开发者用 Claude 在这项评估上取得更高分数。</li>
+<li><b>耗时与高昂的 token 成本。</b>上面的例子来自一次 12 步就成功完成的运行。但许多成功的运行需要模型花上数百轮、消耗超过 10 万 token 才能解决。升级版 Claude 3.5 Sonnet 很有韧劲：只要给足时间，它往往能绕开障碍找到出路，但这可能代价不菲；</li>
+<li><b>评分。</b>在检查失败的任务时，我们发现有些情况下模型行为是正确的，但环境配置出了问题，或者安装补丁被重复应用。解决这类系统性问题，对于准确刻画 AI 智能体的表现至关重要。</li>
+<li><b>隐藏测试。 </b>由于模型看不到用于评分的测试，它常常“以为”自己成功了，而任务实际是失败的。有些失败是因为模型在错误的抽象层次上解决问题（打了补丁而不是做更深层的重构）。另一些失败则显得不那么公平：它解决了问题，却与原始任务的单元测试对不上。</li>
+<li><b>多模态。 </b>尽管升级版 Claude 3.5 Sonnet 具备出色的视觉与多模态能力，我们并没有实现让它查看保存在文件系统里或以 URL 引用的文件的方式。这让某些任务（尤其是来自 Matplotlib 的任务）的调试格外困难，也更容易诱发模型幻觉。开发者在这里显然还有唾手可得的改进空间——SWE-bench 也已推出一个<a href="https://www.swebench.com/multimodal.html">专注多模态任务的评估</a>。我们期待在不久的将来看到开发者用 Claude 在这项评估上取得更高分数。</li>
 </ol>
 <h2>升级版 Claude 3.5 Sonnet 仅凭一个简单的提示词和两个通用工具，就在 SWE-bench Verified 上取得 49%，超过了此前的最优水平（45%）。我们相信，使用新 Claude 3.5 Sonnet 进行开发的开发者，很快就会找到比我们这里初步展示的更好的办法，进一步提升 SWE-bench 成绩。</h2>
 <h2>致谢</h2>

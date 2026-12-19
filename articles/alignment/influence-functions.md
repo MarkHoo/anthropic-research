@@ -20,7 +20,7 @@ tags: ["Interpretability", "Scaling laws", "Training", "Research programs"]
 
 ## 一种互补的可解释性方法
 
-在我们最新的论文《[*用影响函数研究大语言模型的泛化*](https://arxiv.org/abs/2308.03296)》中，我们采用自上而下的方法理解模型。[影响函数](https://arxiv.org/abs/1703.04730)$69
+在我们最新的论文《[<i>用影响函数研究大语言模型的泛化</i>](https://arxiv.org/abs/2308.03296)》中，我们采用自上而下的方法理解模型。[影响函数](https://arxiv.org/abs/1703.04730)$69
 
 ## 扩展影响函数
 

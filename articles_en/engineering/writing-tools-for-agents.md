@@ -36,11 +36,11 @@ We conclude with key principles for writing high-quality tools we’ve identifie
 
 ![Building an evaluation allows you to systematically measure the performance of your tools. You can use Claude Code to automatically optimize your tools against this evaluation.](../../media/8837d8c76a85.webp)
 
-*Building an evaluation allows you to systematically measure the performance of your tools. You can use Claude Code to automatically optimize your tools against this evaluation.*
+<em>Building an evaluation allows you to systematically measure the performance of your tools. You can use Claude Code to automatically optimize your tools against this evaluation.</em>
 
 ## What is a tool?
 
-In computing, deterministic systems produce the same output every time given identical inputs, while *non-deterministic* systems—like agents—can generate varied responses even with the same starting conditions.
+In computing, deterministic systems produce the same output every time given identical inputs, while <i>non-deterministic</i> systems—like agents—can generate varied responses even with the same starting conditions.
 
 When we traditionally write software, we’re establishing a contract between deterministic systems. For instance, a function call like `getWeather(“NYC”)` will always fetch the weather in New York City in the exact same manner every time it is called.
 
@@ -74,7 +74,7 @@ Next, you need to measure how well Claude uses your tools by running an evaluati
 
 ![Held-out test set performance of our internal Slack tools](../../media/0478bcf24260.webp)
 
-*Held-out test set performance of our internal Slack tools*
+<em>Held-out test set performance of our internal Slack tools</em>
 
 #### Generating evaluation tasks
 
@@ -100,7 +100,7 @@ For each prompt-response pair, you can optionally also specify the tools you exp
 
 We recommend running your evaluation programmatically with direct LLM API calls. Use simple agentic loops (`while`-loops wrapping alternating LLM API and tool calls): one loop for each evaluation task. Each evaluation agent should be given a single task prompt and your tools.
 
-In your evaluation agents’ system prompts, we recommend instructing agents to output not just structured response blocks (for verification), but also reasoning and feedback blocks. Instructing agents to output these *before *tool call and response blocks may increase LLMs’ effective intelligence by triggering chain-of-thought (CoT) behaviors.
+In your evaluation agents’ system prompts, we recommend instructing agents to output not just structured response blocks (for verification), but also reasoning and feedback blocks. Instructing agents to output these <i>before </i>tool call and response blocks may increase LLMs’ effective intelligence by triggering chain-of-thought (CoT) behaviors.
 
 If you’re running your evaluation with Claude, you can turn on [interleaved thinking](https://docs.anthropic.com/en/docs/build-with-claude/extended-thinking#interleaved-thinking) for similar functionality “off-the-shelf”. This will help you probe why agents do or don’t call certain tools and highlight specific areas of improvement in tool descriptions and specs.
 
@@ -108,7 +108,7 @@ As well as top-level accuracy, we recommend collecting other metrics like the to
 
 ![Held-out test set performance of our internal Asana tools](../../media/31fabe4b7adf.webp)
 
-*Held-out test set performance of our internal Asana tools*
+<em>Held-out test set performance of our internal Asana tools</em>
 
 #### Analyzing results
 
@@ -142,7 +142,7 @@ However, if an LLM agent uses a tool that returns ALL contacts and then has to r
 
 We recommend building a few thoughtful tools targeting specific high-impact workflows, which match your evaluation tasks and scaling up from there. In the address book case, you might choose to implement a `search_contacts` or `message_contact` tool instead of a `list_contacts` tool.
 
-Tools can consolidate functionality, handling potentially *multiple* discrete operations (or API calls) under the hood. For example, tools can enrich tool responses with related metadata or handle frequently chained, multi-step tasks in a single tool call.
+Tools can consolidate functionality, handling potentially <i>multiple</i> discrete operations (or API calls) under the hood. For example, tools can enrich tool responses with related metadata or handle frequently chained, multi-step tasks in a single tool call.
 
 Here are some examples:
 
@@ -189,13 +189,13 @@ Here’s an example of a concise tool response (72 tokens):
 
 ![Slack threads and thread replies are identified by unique `thread_ts` which are required to fetch thread replies. `thread_ts` and other IDs (`channel_id`, `user_id`) can be retrieved from a `“detailed”` tool response to enable further tool calls that require these. `“concise”` tool responses return only thread content and exclude IDs. In this example, we use ~⅓ of the tokens with `“concise”` tool responses.](../../media/1775eb95002d.webp)
 
-*Slack threads and thread replies are identified by unique `thread_ts` which are required to fetch thread replies. `thread_ts` and other IDs (`channel_id`, `user_id`) can be retrieved from a `“detailed”` tool response to enable further tool calls that require these. `“concise”` tool responses return only thread content and exclude IDs. In this example, we use ~⅓ of the tokens with `“concise”` tool responses.*
+<em>Slack threads and thread replies are identified by unique `thread_ts` which are required to fetch thread replies. `thread_ts` and other IDs (`channel_id`, `user_id`) can be retrieved from a `“detailed”` tool response to enable further tool calls that require these. `“concise”` tool responses return only thread content and exclude IDs. In this example, we use ~⅓ of the tokens with `“concise”` tool responses.</em>
 
 Even your tool response structure—for example XML, JSON, or Markdown—can have an impact on evaluation performance: there is no one-size-fits-all solution. This is because LLMs are trained on next-token prediction and tend to perform better with formats that match their training data. The optimal response structure will vary widely by task and agent. We encourage you to select the best response structure based on your own evaluation.
 
 ### Optimizing tool responses for token efficiency
 
-Optimizing the quality of context is important. But so is optimizing the *quantity *of context returned back to agents in tool responses.
+Optimizing the quality of context is important. But so is optimizing the <i>quantity </i>of context returned back to agents in tool responses.
 
 We suggest implementing some combination of pagination, range selection, filtering, and/or truncation with sensible default parameter values for any tool responses that could use up lots of context. For Claude Code, we restrict tool responses to 25,000 tokens by default. We expect the effective context length of agents to grow over time, but the need for context-efficient tools to remain.
 
@@ -213,7 +213,7 @@ Here’s an example of a helpful error response:
 
 ![Tool truncation and error responses can steer agents towards more token-efficient tool-use behaviors (using filters or pagination) or give examples of correctly formatted tool inputs.](../../media/d97d92e8f12f.webp)
 
-*Tool truncation and error responses can steer agents towards more token-efficient tool-use behaviors (using filters or pagination) or give examples of correctly formatted tool inputs.*
+<em>Tool truncation and error responses can steer agents towards more token-efficient tool-use behaviors (using filters or pagination) or give examples of correctly formatted tool inputs.</em>
 
 ### Prompt-engineering your tool descriptions
 

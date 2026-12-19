@@ -20,11 +20,11 @@ tags: ["Discovery", "Beneficial Deployments", "Agents", "Coding"]
 
 ![The dwarf planet candidate during a 50-minute period of archival images taken in 2014. The planet moves between images while the bright star to its right stays still. (1)](../../media/6263b82b3a9b.webp)
 
-*Figure 1: The dwarf planet candidate during a 50-minute period of archival images taken in 2014. The planet moves between images while the bright star to its right stays still. (1)*
+<em>Figure 1: The dwarf planet candidate during a 50-minute period of archival images taken in 2014. The planet moves between images while the bright star to its right stays still. (1)</em>
 
 Over the past three decades, astronomers have confirmed the discovery of more than 6,000 planets, but all of them are exoplanets, orbiting other stars. While there are billions of stars to search, we only have one solar system, which has been studied for centuries. As a result, finding a sizable new body that orbits the Sun is rare.
 
-In the 19th century, finding a new planet was the highest achievement in astronomy. Neptune, still the most distant planet in our solar system, was found in 1846, when Urbain Le Verrier hypothesized that a new planet could explain a slight deviation in Uranus’s orbit and predicted where astronomers should look for it. Eighty-four years passed before the hunt for another planet produced Pluto, which turned out to be smaller than our Moon. In 2005, astronomers announced they had discovered Eris, about the same size as Pluto.<sup>2</sup> A year later, the International Astronomical Union (IAU) created a new category to clarify what counts as a planet. They classified a *dwarf planet* as a body that orbits the Sun and is massive enough to be round but has not cleared the orbit of other bodies.
+In the 19th century, finding a new planet was the highest achievement in astronomy. Neptune, still the most distant planet in our solar system, was found in 1846, when Urbain Le Verrier hypothesized that a new planet could explain a slight deviation in Uranus’s orbit and predicted where astronomers should look for it. Eighty-four years passed before the hunt for another planet produced Pluto, which turned out to be smaller than our Moon. In 2005, astronomers announced they had discovered Eris, about the same size as Pluto.<sup>2</sup> A year later, the International Astronomical Union (IAU) created a new category to clarify what counts as a planet. They classified a <i>dwarf planet</i> as a body that orbits the Sun and is massive enough to be round but has not cleared the orbit of other bodies.
 
 With the largest bodies in our solar system accounted for, the quest for distant planets had become a search for dwarf planets. Here, too, the list is short. Only five are officially recognized: Ceres, Pluto, Eris, Haumea, and Makemake. Four more are widely accepted as dwarf planets but not formally recognized. Beyond these, only about 20 strong candidates exceed 600 kilometers in diameter.<sup>3</sup> Discoveries have also slowed. At least 18 very bright objects were found beyond Neptune in the 2000s, eight in the 2010s, and one between 2020 and 2025.<sup>4</sup>
 
@@ -32,11 +32,11 @@ Part of the reason that these discoveries have ebbed might have to do with where
 
 <video controls playsinline muted loop autoplay preload="metadata" src="../../media/12c825d0bb23.mp4"></video>
 
-*The dwarf planet candidate sits in the bright band of the Milky Way, where telescopes happened to photograph it multiple times since 2010. Its back-and-forth motion is the motion of our own viewpoint, as Earth orbits around the Sun.*
+<em>The dwarf planet candidate sits in the bright band of the Milky Way, where telescopes happened to photograph it multiple times since 2010. Its back-and-forth motion is the motion of our own viewpoint, as Earth orbits around the Sun.</em>
 
 ## Two searches in parallel
 
-In October, the Vera C. Rubin Observatory announced the discovery of the brightest object beyond Neptune in more than 10 years.<sup>7</sup> A team at MIT led by Te Han then found it in older images from TESS, a small NASA space telescope built to find exoplanets ([Han et al., 2026a](https://arxiv.org/abs/2610.40106)). The object was too faint to see in any single image, so they used a technique called *shift and stack*, in which images are compiled to get a clearer picture. TESS takes more than a thousand images of each patch of sky over 27 days. Because each of these images contains a little of the object’s light along with random noise from the detector and the sky, adding the images together would simply streak light across many pixels. So, before adding the images together, astronomers shift each image to follow the object’s motion, so its light falls on the same pixels every time. Stars don’t move, so they’re subtracted before stacking. For an unconfirmed object, its speed and direction are unknown, so a search has to try many possible paths.
+In October, the Vera C. Rubin Observatory announced the discovery of the brightest object beyond Neptune in more than 10 years.<sup>7</sup> A team at MIT led by Te Han then found it in older images from TESS, a small NASA space telescope built to find exoplanets ([Han et al., 2026a](https://arxiv.org/abs/2610.40106)). The object was too faint to see in any single image, so they used a technique called <i>shift and stack</i>, in which images are compiled to get a clearer picture. TESS takes more than a thousand images of each patch of sky over 27 days. Because each of these images contains a little of the object’s light along with random noise from the detector and the sky, adding the images together would simply streak light across many pixels. So, before adding the images together, astronomers shift each image to follow the object’s motion, so its light falls on the same pixels every time. Stars don’t move, so they’re subtracted before stacking. For an unconfirmed object, its speed and direction are unknown, so a search has to try many possible paths.
 
 Unbeknownst to me, that team at MIT was investigating whether the same method could find objects nobody knew about—a question I was also exploring.
 
@@ -62,7 +62,7 @@ Feeling fairly confident after this repeated observation, I contacted two specia
 
 ![The candidate at its predicted position in the Subaru image from December 3, 2019 (right). The Pan-STARRS stack from 2010 to 2014 (left) shows nothing there, ruling out a background star as the explanation for the dot in the Subaru image. Star colors for Subaru are added from Pan-STARRS data for ease of comparison.](../../media/fb3085974f06.webp)
 
-*Figure 3: The candidate at its predicted position in the Subaru image from December 3, 2019 (right). The Pan-STARRS stack from 2010 to 2014 (left) shows nothing there, ruling out a background star as the explanation for the dot in the Subaru image. Star colors for Subaru are added from Pan-STARRS data for ease of comparison.*
+<em>Figure 3: The candidate at its predicted position in the Subaru image from December 3, 2019 (right). The Pan-STARRS stack from 2010 to 2014 (left) shows nothing there, ruling out a background star as the explanation for the dot in the Subaru image. Star colors for Subaru are added from Pan-STARRS data for ease of comparison.</em>
 
 From the measurements, it appears that this candidate is fairly sizable. Given its brightness and distance, we estimate that it’s 700–900 kilometers across, depending on how reflective its surface is.<sup>9</sup> That’s about one-third the diameter of Pluto. At its farthest from the Sun, the object is nearly twice as far out as Pluto.
 
@@ -103,7 +103,7 @@ It was said that Urbain Le Verrier was the man who discovered a planet “with t
 
 <sup>9</sup>We estimate about 700 kilometers for an albedo of 0.11. The MIT team quotes about 910 kilometers for 0.08.
 
-<sup>10</sup>[*Holman et al., 2026*](https://arxiv.org/abs/2610.38693)
+<sup>10</sup>[<i>Holman et al., 2026</i>](https://arxiv.org/abs/2610.38693)
 ---
 
 ## Acknowledgements
