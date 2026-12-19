@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Build the static reading site: Chinese at the site root, English under /en/."""
-import json, os, re, sys, html, shutil, posixpath
+import json, os, re, sys, html, shutil, posixpath, hashlib
 from markdown_it import MarkdownIt
 
 _HERE = os.path.dirname(os.path.abspath(__file__))
@@ -151,7 +151,7 @@ PAGE_TMPL = '''<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="stylesheet" href="{prefix}assets/style.css">
+<link rel="stylesheet" href="{prefix}assets/{css}">
 <link rel="alternate" hreflang="zh-CN" href="{alt_zh}">
 <link rel="alternate" hreflang="en" href="{alt_en}">
 </head>
@@ -183,7 +183,7 @@ def page(lang, parts, title, desc, body, switch_href, absolute=False):
                     for rel, label in L['nav'])
     rel_parts = parts[1:] if lang == 'en' else parts
     htmltxt = PAGE_TMPL.format(
-        lang=L['html_lang'], title=esc(title), desc=esc(desc), body=body, prefix=prefix,
+        lang=L['html_lang'], title=esc(title), desc=esc(desc), body=body, prefix=prefix, css=CSS_NAME,
         alt_zh=U(P('zh', *rel_parts)), alt_en=U(P('en', *rel_parts)),
         home=U(P(lang, 'index.html')), brand=esc(L['brand']), nav=nav,
         switch_href=switch_href, switch_label=esc(L['switch']), footer=L['footer'])
@@ -313,6 +313,9 @@ article.post blockquote{margin:1rem 0;padding:.4rem 1rem;border-left:3px solid v
   a:hover{text-decoration:none}
 }
 '''
+
+# Content-hashed stylesheet name so a stale CDN/browser cache cannot serve old CSS.
+CSS_NAME = 'style.' + hashlib.sha256(STYLE.encode('utf-8')).hexdigest()[:12] + '.css'
 
 SEARCH_JS = r'''
 const inp=document.getElementById('q'), box=document.getElementById('results'), cnt=document.getElementById('count');
@@ -453,8 +456,13 @@ def main():
         idx_path = os.path.join(ROOT, 'data', 'index.json')
     idx = json.load(open(idx_path, encoding='utf-8'))
     os.makedirs(SITE, exist_ok=True)
-    os.makedirs(os.path.join(SITE, 'assets'), exist_ok=True)
-    open(os.path.join(SITE, 'assets/style.css'), 'w', encoding='utf-8').write(STYLE)
+    assets = os.path.join(SITE, 'assets')
+    os.makedirs(assets, exist_ok=True)
+    # remove stale hashed/unhashed stylesheets so only the current one is deployed
+    for f in os.listdir(assets):
+        if re.fullmatch(r'style(?:\.[0-9a-f]{12})?\.css', f) and f != CSS_NAME:
+            os.remove(os.path.join(assets, f))
+    open(os.path.join(assets, CSS_NAME), 'w', encoding='utf-8').write(STYLE)
     # media + markdown (copied unless SITE is the same directory as ROOT)
     if os.path.abspath(SITE) != os.path.abspath(ROOT):
         for d in ('media', 'articles', 'articles_en'):
