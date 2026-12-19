@@ -1,5 +1,5 @@
 ---
-title: "Anthropic Economic Index report: Cadences"
+title: "Anthropic 经济指数报告：节奏"
 lang: zh
 source: "https://www.anthropic.com/research/economic-index-june-2026-report"
 published: 2026-06-26
@@ -8,321 +8,321 @@ categories: ["economics"]
 tags: ["Economic Index", "How people use AI", "Labor market", "Privacy", "Agents"]
 ---
 
-# Anthropic Economic Index report: Cadences
+# Anthropic 经济指数报告：节奏
 
 > 发布时间：2026-06-26 ｜ 分类：经济学
 
-**摘要：** In our latest Economic Index report, we sample hourly for the first time to ask: When do people come to Claude? What do they produce with it? And how do they perceive AI's impact on their work?
+**摘要：** 在最新一期经济指数报告中，我们首次按小时抽样，追问：人们何时来找 Claude？用它产出什么？以及他们如何看待 AI 对自己工作的影响？
 
 > 原文：[https://www.anthropic.com/research/economic-index-june-2026-report](https://www.anthropic.com/research/economic-index-june-2026-report)
 
 ## 引言
 
-One year ago, most Claude usage took the form of a conversation between a user and an assistant. With the rapid growth of Claude Code and Cowork, Claude sessions now increasingly consist of long-running agentic tasks. Chat transcripts no longer fully capture how people are using AI, and our methods for studying Claude’s economic impacts have had to adapt.
+一年前，多数 Claude 使用是用户与助手之间的一场对话。随着 Claude Code 与 Cowork 迅速增长，Claude 会话如今越来越多地由长时程的智能体任务构成。聊天记录已无法完整刻画人们如何使用 AI，我们研究 Claude 经济影响的方法也不得不随之调整。
 
-To keep pace, we made several changes to our data pipeline for the Economic Index. In this version, we:
+为跟上变化，我们对经济指数的数据流水线作了几处改动。本版本中，我们：
 
-- Sample data at a higher rate, allowing us to view usage patterns down to the hourly level.
-- Introduce a new classifier that labels the output of each conversation.
-- Share more granular data, breaking out results for chat and Cowork conversations (together, “Claude conversations”) and the 1P API, aggregated at a monthly level.<sup>1</sup>
+- 以更高频率抽样数据，得以观察到小时级的使用模式。
+- 引入新的分类器，为每次对话的产出打标签。
+- 共享更细粒度的数据，把聊天与 Cowork 对话（合称「Claude 对话」）和第一方 API 的结果分开，按月汇总。<sup>1</sup>
 
-We describe additional methodological changes in the [Appendix](https://assets.claude.com/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf). Together, these changes provide a clearer picture of how AI mirrors and diffuses into economic life.
+其他方法上的改动见[附录](https://assets.claude.com/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf)。这些改动合起来，更清晰地呈现出 AI 如何映照并渗入经济生活。
 
-In addition, we’ve previously lacked visibility into Claude’s impact *outside* of user sessions. How do people perceive AI to be changing their work, or the opportunities available to them? Does their usage of AI shape their expectations? In an ideal world, what would they want from AI? We report initial findings from the [Anthropic Economic Index Survey](https://www.anthropic.com/research/economic-index-survey-announcement), launched in April 2026.
+此外，我们此前一直看不到 Claude 在用户会话*之外*的影响。人们觉得 AI 正在怎样改变自己的工作、或可得到的机会？他们对 AI 的使用是否塑造了自身预期？在理想世界里，他们希望从 AI 得到什么？我们报告 2026 年 4 月启动的 [Anthropic 经济指数调查](https://www.anthropic.com/research/economic-index-survey-announcement)的初步发现。
 
-We preview our main findings below.
+下文先预览主要发现。
 
-- In Chapter 1, we show how the rhythms of the external world shape Claude usage. Work-related queries subside on the weekend, though less dramatically in the most highly paid occupations; people tend to ask for the news in the morning, and sleep advice peaks around 5 a.m.; tax-related requests surge around filing deadlines.
-- Chapter 2 explores the concrete outputs that people take away from their Claude sessions. These are highly dependent on what product they’re using. Chat and Cowork provide more explanations than Claude Code, for example. The nature of the output also shapes people’s interactions with Claude. Building a website leaves much more to Claude's judgment than translating a document, where the answer is largely determined by the text. We also see that more compute is associated with more valuable artifacts; the tokens a given output consumes rise with the estimated value of the work.
-- Chapter 3 presents the first results from the Anthropic Economic Index Survey, which we link to Claude usage data through our [privacy-preserving system](https://www.anthropic.com/research/clio). Expectations and experiences vary systematically with how people use Claude: people who use Claude in the most automated way expect AI to take on more of their tasks in the next year, yet feel the most optimistic about what that means for their work, anticipating positive impacts on pay, job security, and meaning.
+- 第 1 章展示外部世界的节律如何塑造 Claude 使用。与工作相关的请求在周末回落，但在薪酬最高的职业中回落没那么明显；人们往往在早晨问新闻，睡眠建议则在凌晨 5 点前后达到峰值；报税相关请求在申报截止日前后激增。
+- 第 2 章探讨人们从 Claude 会话中带走的具体产出。这些产出高度取决于所用产品，例如 Chat 与 Cowork 给出的解释比 Claude Code 更多。产出的性质也塑造人们与 Claude 的互动方式：建网站比翻译文档留给 Claude 的判断空间大得多，后者答案基本由原文决定。我们还看到，更多算力对应更有价值的成果物；某项产出消耗的 token 随其工作估计价值上升。
+- 第 3 章给出 Anthropic 经济指数调查的首批结果，我们通过[保护隐私的系统](https://www.anthropic.com/research/clio)把它与 Claude 使用数据关联。预期与体验随人们如何使用 Claude 而系统性变化：以最自动化方式使用 Claude 的人，预期来年 AI 会接手更多任务，却对其对工作意味着什么最为乐观，预计在薪酬、工作保障与意义上都有正面影响。
 
-## Cadences
+## 节奏
 
-Our new privacy-preserving telemetry, which continuously samples a slice of conversations every day, allows us to study daily and hourly patterns in usage, in contrast to the seven-day samples each previous Economic Index report drew on. These analyses capture ebbs and flows in work patterns around the world.<sup>2</sup>
+新的保护隐私遥测每天持续抽取一部分对话，让我们得以研究使用中的日级与小时级模式；此前每期经济指数报告依赖的是七天样本。这些分析捕捉到全球工作模式的涨落。<sup>2</sup>
 
-We find that Claude usage mirrors the workweek, with personal prompts spiking on the weekend. The hourly data captures within-day patterns—people most often ask for sleep advice around 5 a.m. and for recipes around 6 p.m. We also see usage reflecting key dates. For instance, tax-related requests surged just before the US filing deadline on April 15.
+我们发现 Claude 使用映照着工作周，个人类提示在周末跳升。小时级数据捕捉到日内规律——人们最常在凌晨 5 点前后求睡眠建议、傍晚 6 点前后要菜谱。使用量也映照关键日期，例如报税相关请求在美国 4 月 15 日申报截止前夕激增。
 
-### The workweek
+### 工作周
 
-The share of chat and Cowork<sup>3</sup> conversations categorized as personal use spikes from around 35% on weekdays to just under 50% on weekends during the sample period (Figure 1.1). Outside the workweek, users’ conversations shift from business correspondence, marketing copy, and slide decks to emotional support, medical questions, and investment advice. This shift is biggest for high-income countries.
+样本期内，被归为个人用途的聊天与 Cowork<sup>3</sup> 对话占比，从工作日约 35% 跳升至周末略低于 50%（图 1.1）。工作周之外，用户的对话从商务函件、营销文案与幻灯片，转向情感支持、医疗问题与投资建议。这一转变在高收入国家最大。
 
-![**Personal conversations increase on the weekend** Daily share of conversations that are personal use across [Claude.ai)(http://claude.ai), Claude Desktop, Claude Code, and 1P API. Saturday and Sunday are shaded grey.](../../media/ee92a3759ff3.webp)
+![**个人对话在周末增多** [Claude.ai)(http://claude.ai)、Claude Desktop、Claude Code 与第一方 API 上个人用途对话的每日占比。周六与周日以灰色标出。](../../media/ee92a3759ff3.webp)
 
-*Figure 1.1：**Personal conversations increase on the weekend** Daily share of conversations that are personal use across [Claude.ai](http://claude.ai), Claude Desktop, Claude Code, and 1P API. Saturday and Sunday are shaded grey.*
+*Figure 1.1：**个人对话在周末增多** [Claude.ai](http://claude.ai)、Claude Desktop、Claude Code 与第一方 API 上个人用途对话的每日占比。周六与周日以灰色标出。*
 
-A similar pattern is present in Claude Code and the 1P API traffic (i.e., API traffic routed directly through Anthropic), though both have lower baseline rates of personal use.<sup>4</sup>
+Claude Code 与第一方 API 流量（即直接经 Anthropic 路由的 API 流量）中也存在类似规律，不过二者个人用途的基线比例更低。<sup>4</sup>
 
-Request clusters<sup>5</sup> allow us to go one level deeper and see which specific Claude Code tasks swing most between weekdays and weekends. On weekends, the Claude Code usage clusters that fall the most include backend architecture, API debugging, and data storage. Those that increase the most include AI agent design, quant trading, and gaming.
+请求聚类<sup>5</sup>让我们再深一层，看哪些具体的 Claude Code 任务在工作日与周末之间摆动最大。周末跌幅最大的 Claude Code 使用聚类包括后端架构、API 调试与数据存储；涨幅最大的包括 AI 智能体设计、量化交易与游戏。
 
-Weekends may also create space for people to pursue new ventures. Across countries, conversations related to starting a business are highest on Saturday and Sunday. However, job application activities drop on the weekend along with other work-related tasks.<sup>6</sup>
+周末也可能腾出空间让人追逐新事业。各国范围内，与创业相关的对话在周六与周日最高。不过求职活动与其他工作相关任务一样在周末回落。<sup>6</sup>
 
-### Daily rhythms
+### 日间节律
 
-Hour by hour, Claude usage reflects the rhythms of daily life. Figure 1.2 shows the hourly frequency of different request clusters relative to their overall average in global traffic.<sup>7</sup>
+逐小时看，Claude 使用映照着日常生活的节律。图 1.2 显示不同请求聚类在全球流量中相对其总体均值的逐小时频次。<sup>7</sup>
 
-People ask for news at 7 a.m. local time. Business correspondence (e.g., email drafting) traces the arc of the workday, with a slight peak at 10–11 a.m. One of the biggest spikes is recipe requests, which are 2.3 times more frequent at 6 p.m. compared to the average. Media recommendations are most concentrated in the evening, while people seek sleep advice in the few hours just before dawn.
+人们在当地时间早 7 点问新闻。商务函件（如起草邮件）沿工作日弧线起伏，在上午 10—11 点略有峰值。最大的尖峰之一是菜谱请求，傍晚 6 点时为平均值的 2.3 倍。媒体推荐最集中在晚间，而人们求睡眠建议则在天亮前那几小时。
 
-![**Request clusters over the course of the day** Normalized hourly share of conversations that fall into different request clusters, restricted to Claude chat and Cowork data.](../../media/b83624c2cabe.webp)
+![**一天之中的请求聚类** 落入不同请求聚类的对话的归一化逐小时占比，仅限 Claude 聊天与 Cowork 数据。](../../media/b83624c2cabe.webp)
 
-*Figure 1.2：**Request clusters over the course of the day** Normalized hourly share of conversations that fall into different request clusters, restricted to Claude chat and Cowork data.*
+*Figure 1.2：**一天之中的请求聚类** 落入不同请求聚类的对话的归一化逐小时占比，仅限 Claude 聊天与 Cowork 数据。*
 
-On nights and weekends, when people do turn to Claude for work, the tasks skew toward higher-wage occupations (Figure 1.3). While we can't conclusively identify the jobs of the people making these requests, this could reflect the fact that people in higher-paying occupations—like marketing managers or computer programmers—are more likely to work outside traditional hours. In contrast, tasks related to jobs in the bottom two quartiles—like telemarketing and clerical work—fall to a smaller share of total conversations. This pattern isn't driven exclusively by computer and mathematical tasks: when we removed those occupations from the analysis in a robustness check, higher-quartile tasks still increased on nights and weekends.
+在夜间与周末，人们若确实为工作来找 Claude，任务会偏向更高薪职业（图 1.3）。虽然我们无法确证发出这些请求者的岗位，但这或许反映出：薪酬较高职业（如营销经理或计算机程序员）的人更可能在传统工时之外工作。相反，与最低两个四分位岗位（如电话销售与文书工作）相关的任务，在总对话中的份额下降。这一规律并不完全由计算机与数学类任务驱动：在稳健性检验中把那些职业剔除后，较高四分位任务在夜间与周末依然增加。
 
-![**Change in share of work-related conversations during nights and weekends, split by occupation wage quartile** Each bar shows the percent change in the share of work-related tasks coming from the specified wage quartile on nights and weekends versus weekday working hours. Wage quartiles are calculated using BLS data, weighted by number of transcripts.](../../media/c1c59e28b64b.webp)
+![**夜间与周末工作相关对话份额的变化，按职业薪酬四分位拆分** 每根条显示夜间与周末、相对工作日工作时间，来自指定薪酬四分位的工作相关任务份额的百分比变化。薪酬四分位用 BLS 数据计算，按记录数加权。](../../media/c1c59e28b64b.webp)
 
-*Figure 1.3：**Change in share of work-related conversations during nights and weekends, split by occupation wage quartile** Each bar shows the percent change in the share of work-related tasks coming from the specified wage quartile on nights and weekends versus weekday working hours. Wage quartiles are calculated using BLS data, weighted by number of transcripts.*
+*Figure 1.3：**夜间与周末工作相关对话份额的变化，按职业薪酬四分位拆分** 每根条显示夜间与周末、相对工作日工作时间，来自指定薪酬四分位的工作相关任务份额的百分比变化。薪酬四分位用 BLS 数据计算，按记录数加权。*
 
-### Tax day
+### 报税日
 
-The sample period for this report covers tax filing deadlines for people in the United States. Figure 1.4 shows a large spike in the share of tax-related conversations around the deadline. On April 14, tax-related clusters were eight times as common as on the average day in May and remained about as high on April 15. On April 16, they dropped sharply.
+本报告样本期覆盖了美国的报税截止日。图 1.4 显示截止日前后报税相关对话占比出现大幅尖峰。4 月 14 日，报税相关聚类是 5 月平均日的八倍，4 月 15 日仍大致维持该水平；到 4 月 16 日骤降。
 
-![**Tax-related conversations spike just before the US filing deadline** Share of conversations related to taxes in the US and the rest of the world.](../../media/b3ede03a0241.webp)
+![**报税相关对话在美国申报截止前夕激增** 美国与世界其他地区报税相关对话的占比。](../../media/b3ede03a0241.webp)
 
-*Figure 1.4：**Tax-related conversations spike just before the US filing deadline** Share of conversations related to taxes in the US and the rest of the world.*
+*Figure 1.4：**报税相关对话在美国申报截止前夕激增** 美国与世界其他地区报税相关对话的占比。*
 
-## Artifacts
+## 成果物
 
-In this chapter, we classify each conversation on chat and Cowork (hereafter “Claude conversations”)<sup>8</sup> by its artifact, which we sort into more than 30 categories. We refer to the primary output Claude produces in a conversation—a document, an explanation, a piece of code, an academic paper, and so on, whether presented in a chat window or as a separate document—as an artifact. The full list of artifacts is in the [Appendix](https://assets.claude.com/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf).
+本章按成果物给聊天与 Cowork（下称「Claude 对话」）<sup>8</sup>的每次对话分类，归入 30 多个类别。我们把 Claude 在一次对话中产出的主要结果——文档、解释、一段代码、学术论文等等，无论呈现在聊天窗口还是独立文档里——称为成果物。完整清单见[附录](https://assets.claude.com/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf)。
 
-Our classifier identified 93% of Claude conversations as producing an artifact (Figure 2.1).<sup>9</sup> The most common artifacts are explanations (17% of conversations), documents and reports (15%), and guidance (11%). Conversational outputs (like explanations or guidance) and written deliverables (like documents or presentations) each account for about a third of conversations; code and technical work (like apps or scripts) for about a sixth.
+分类器把 93% 的 Claude 对话识别为产出了成果物（图 2.1）。<sup>9</sup>最常见的成果物是解释（占对话 17%）、文档与报告（15%）以及指导建议（11%）。对话式产出（如解释或指导）与书面交付物（如文档或演示文稿）各占约三分之一，代码与技术工作（如应用或脚本）约占六分之一。
 
-![**Claude’s outputs** The share of conversations with a specific output. The figure shows the twelve most common output types in Claude conversations. The 1P API mix is in the Appendix.](../../media/19207008a913.webp)
+![**Claude 的产出** 含某类具体产出的对话占比。图中给出 Claude 对话中最常见的十二种产出类型。第一方 API 的构成见附录。](../../media/19207008a913.webp)
 
-*Figure 2.1：**Claude’s outputs** The share of conversations with a specific output. The figure shows the twelve most common output types in Claude conversations. The 1P API mix is in the Appendix.*
+*Figure 2.1：**Claude 的产出** 含某类具体产出的对话占比。图中给出 Claude 对话中最常见的十二种产出类型。第一方 API 的构成见附录。*
 
-What an output is doesn't tell you what it's for: the same artifact could be a work deliverable or a personal project. We look at that split next.
+产出是什么，并不告诉你它拿来做什么：同一类成果物既可能是工作交付物，也可能是个人项目。下面看这一拆分。
 
-### What is each artifact used for?
+### 每类成果物拿来做什么？
 
-Our [January Economic Index](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report) introduced a primitive that classifies each conversation as work, personal, or coursework. Here, we apply that split to the artifacts produced in Claude conversations (Figure 2.2).
+我们的 [1 月经济指数](https://www.anthropic.com/research/anthropic-economic-index-january-2026-report)引入了一项原语，把每次对话分为工作、个人或课业。这里把该拆分应用到 Claude 对话产出的成果物上（图 2.2）。
 
-Some categories of artifacts are almost always personal. More than 80% of conversations producing creative writing, guidance, and recipes were classified as personal. Within categories, the personal and work-related uses can look quite different. Personal creative writing, for instance, is dominated by fanfiction, worldbuilding, and poetry; the 13% that is work-related is mostly in the form of short-form video scripts, screenwriting, and speeches. Categories most likely to be work-related include creating marketing content (80%), creating blogs or articles (81%), and writing database queries (82%).
+有些成果物类别几乎总是个人的。产出创意写作、指导建议与菜谱的对话中，逾 80% 被归为个人用途。同一类别内部，个人与工作相关用途可能差别很大。例如个人创意写作以同人小说、世界观建构与诗歌为主；其中 13% 的工作相关部分则多为短视频脚本、影视剧本与演讲稿。最可能属工作相关的类别包括制作营销内容（80%）、撰写博客或文章（81%）与编写数据库查询（82%）。
 
-Many outputs are equally likely to be used for personal and work reasons, including creating plans or strategies (44% work-related, 49% personal) or translation (42% work, 44% personal). For example, the most common types of personal planning artifacts include travel itineraries and workout schedules, while work-related plans most often pertain to entrepreneurial or content strategies.
+许多产出用于个人与工作的可能性相当，包括制定计划或策略（44% 工作相关、49% 个人）与翻译（42% 工作、44% 个人）。例如最常见的个人计划类成果物包括旅行行程与健身安排，而工作相关计划多关乎创业或内容策略。
 
-Finally, artifacts that are characteristic of coursework include creating academic papers and theses, educational materials, and math-related queries, though a non-negligible share of each falls into both work and personal categories.
+最后，课业特有的成果物包括撰写学术论文与学位论文、教学材料以及数学相关查询，不过每一类里都有不可忽略的份额同时落入工作与个人两类。
 
-![**Share of artifacts by use case** Share of conversations with a specific output classified by its purpose into work, personal, and coursework.](../../media/73642a00edd4.webp)
+![**按用途划分的成果物占比** 含某类具体产出的对话占比，按其用途分为工作、个人与课业。](../../media/73642a00edd4.webp)
 
-*Figure 2.2：**Share of artifacts by use case** Share of conversations with a specific output classified by its purpose into work, personal, and coursework.*
+*Figure 2.2：**按用途划分的成果物占比** 含某类具体产出的对话占比，按其用途分为工作、个人与课业。*
 
-We can also flip the question. Instead of asking what each output is used for, we can ask what sort of artifacts work, personal, and coursework conversations each tend to produce. Work conversations most often produce documents and reports (20%), followed by explanations (9%), email drafts (7%), and analyses and summaries (6%). Coursework conversations look broadly similar, with documents and reports leading there too (21%), closely followed by explanations (20%), educational materials (11%), and academic papers (6%). In contrast—and unsurprisingly—only 6% of personal conversations produce a document. Instead, the most common results are explanations (25%) and recommendations (22%).
+我们也可以把问题反过来：不问每类产出拿来做什么，而问工作、个人与课业对话各自倾向于产出哪类成果物。工作对话最常产出文档与报告（20%），其次是解释（9%）、邮件草稿（7%）以及分析与摘要（6%）。课业对话大体相似，同样以文档与报告居首（21%），紧随其后的是解释（20%）、教学材料（11%）与学术论文（6%）。相反——并不意外——个人对话只有 6% 产出文档，最常见的结果是解释（25%）与推荐（22%）。
 
-### Cost tracks the value of work
+### 成本随工作价值而变
 
-Producing these outputs requires compute, and we find that compute tends to scale with the value of the work. We measure each conversation's computational costs in tokens—the amount of text processed and generated, including Claude's internal reasoning—and compare across occupations by mapping each conversation's classified task to the occupation that typically performs it. Throughout this section, we restrict our analysis to work-related conversations.
+产出这些结果需要算力，而我们发现算力往往随工作价值放大。我们以 token 量度每次对话的计算成本——即处理与生成的文本量，含 Claude 的内部推理——并通过把每次对话的分类任务对应到通常执行它的职业，在职业间作比较。本节分析一律限于工作相关对话。
 
-The left panel of Figure 2.3 shows a positive relationship between the median conversation-level number of tokens and the median wage in mapped occupation.<sup>10</sup> For example, marketing managers earn roughly twice as much as editors ($80 vs. $37 per hour) and conversations mapping to their tasks consume approximately 2.5 times as many tokens. Admittedly, the relationship is noisy, and there are notable outliers. Pharmacists, for example, earn nearly three times what statistical assistants do ($68 vs. $24 per hour), yet conversations mapped to pharmacist tasks use only about one twentieth as many tokens.
+图 2.3 左图显示，会话级 token 数的中位数与所映射职业的工资中位数呈正相关。<sup>10</sup>例如营销经理时薪约为编辑的两倍（80 美元对 37 美元），而映射到其任务的对话消耗的 token 约为 2.5 倍。诚然这关系噪声不小，也有明显离群点：药师时薪接近统计助理的三倍（68 美元对 24 美元），可映射到药师任务的对话所用 token 却仅约其二十分之一。
 
-![**Conversations in higher-wage occupations consume more tokens** Left panel: Relationship between median wage for a given occupation and the typical (geometric mean) number of tokens in conversations classified to one of the tasks belonging to that occupation, normalized by overall mean. Both variables are represented on a logarithmic scale. Right panel: Distribution of tokens used to generate given artifacts. Black line illustrates the median, box represents p25 and p75, whiskers represent p10 and p90. All numbers are normalized by the overall median number of tokens and presented on the logarithmic scale. Data in both panels is restricted to chat and Cowork and restricted to conversations classified as work-related. Token counts are not adjusted for which model served the conversation.](../../media/e2855864f80f.webp)
+![**高薪职业的对话消耗更多 token** 左图：某职业工资中位数，与被归到该职业某项任务的对话的典型（几何平均）token 数之间的关系，按总体均值归一化。两变量均取对数刻度。右图：生成给定成果物所用 token 的分布。黑线示中位数，箱体示 p25 与 p75，须线示 p10 与 p90。所有数字按 token 数的总体中位数归一化并以对数刻度呈现。两图数据均限于聊天与 Cowork，且限于被归为工作相关的对话。token 计数未按服务该对话的模型作调整。](../../media/e2855864f80f.webp)
 
-*Figure 2.3：**Conversations in higher-wage occupations consume more tokens** Left panel: Relationship between median wage for a given occupation and the typical (geometric mean) number of tokens in conversations classified to one of the tasks belonging to that occupation, normalized by overall mean. Both variables are represented on a logarithmic scale. Right panel: Distribution of tokens used to generate given artifacts. Black line illustrates the median, box represents p25 and p75, whiskers represent p10 and p90. All numbers are normalized by the overall median number of tokens and presented on the logarithmic scale. Data in both panels is restricted to chat and Cowork and restricted to conversations classified as work-related. Token counts are not adjusted for which model served the conversation.*
+*Figure 2.3：**高薪职业的对话消耗更多 token** 左图：某职业工资中位数，与被归到该职业某项任务的对话的典型（几何平均）token 数之间的关系，按总体均值归一化。两变量均取对数刻度。右图：生成给定成果物所用 token 的分布。黑线示中位数，箱体示 p25 与 p75，须线示 p10 与 p90。所有数字按 token 数的总体中位数归一化并以对数刻度呈现。两图数据均限于聊天与 Cowork，且限于被归为工作相关的对话。token 计数未按服务该对话的模型作调整。*
 
-The tokens consumed to generate different types of artifacts tell a similar story. More complicated and valuable outputs tend to consume significantly more tokens than simpler outputs. For example, conversations about building apps use more than three times the tokens of the median conversation. On the other end of the spectrum, a typical explanation uses about a fifth of the tokens of the median conversation. About 44% of the wage gradient in token consumption is explained by output mix—higher wage occupations are more likely to produce compute-intensive artifacts.
+生成不同类型成果物所耗的 token 讲着类似的故事：更复杂、更有价值的产出，往往比简单产出多耗相当多的 token。例如关于构建应用的对话所用 token 是中位数对话的三倍以上；谱系另一端，一段典型解释约只用中位数对话的五分之一。token 消耗中的工资梯度约 44% 由产出构成解释——高薪职业更可能产出计算密集的成果物。
 
-Why does this matter economically? In conversations mapped to higher-wage occupations, Claude produces more (1.34 times as much output per turn), while users engage more (1.53 times as many turns) and enable extended thinking more frequently (34% of conversations versus 31%; Table 2.4). Crucially, these move together: more production from Claude does not mean less from the user. If the human remains involved in the highest-value tasks, the pattern looks more labor-augmenting than labor-displacing. It also shows that, to some extent, more valuable outputs cost more. The next section examines how much of the decision-making within each conversation is delegated to Claude.
+这在经济上为什么重要？在映射到高薪职业的对话中，Claude 产出更多（每回合 1.34 倍），用户参与也更多（1.53 倍回合数），且更常启用扩展思考（34% 对 31% 的对话；表 2.4）。关键在于这些同向变化：Claude 产出更多并不意味着用户投入更少。若人类仍参与最高价值的任务，这一规律看起来更偏向增强劳动而非替代劳动。它也表明，在某种程度上更有价值的产出成本更高。下一节考察每次对话内部有多少决策被委托给 Claude。
 
-![**What accounts for higher token consumption in higher-wage occupations** Features of conversations that contribute to higher token consumption in conversations mapped to higher-wage occupations. Occupations were grouped into terciles by their median wage, weighted by the number of conversations matched to each. Compute-related measures were normalized by their bottom-tercile’s geometric means. E.g. the first row shows that a typical conversation mapped to a top-tercile occupation consumes 2.07 times as many tokens as a typical conversation mapped to a bottom-tercile occupation.](../../media/d1c2ae79930c.webp)
+![**高薪职业对话中 token 消耗更高的成因** 在映射到高薪职业的对话中，促成 token 消耗更高的对话特征。职业按工资中位数分三组，按匹配到各职业的对话数加权；算力相关度量按最低组的几何平均归一化。例如第一行显示，映射到最高组的典型对话所耗 token 是映射到最低组的典型对话的 2.07 倍。](../../media/d1c2ae79930c.webp)
 
-*Table 2.4：**What accounts for higher token consumption in higher-wage occupations** Features of conversations that contribute to higher token consumption in conversations mapped to higher-wage occupations. Occupations were grouped into terciles by their median wage, weighted by the number of conversations matched to each. Compute-related measures were normalized by their bottom-tercile’s geometric means. E.g. the first row shows that a typical conversation mapped to a top-tercile occupation consumes 2.07 times as many tokens as a typical conversation mapped to a bottom-tercile occupation.*
+*Table 2.4：**高薪职业对话中 token 消耗更高的成因** 在映射到高薪职业的对话中，促成 token 消耗更高的对话特征。职业按工资中位数分三组，按匹配到各职业的对话数加权；算力相关度量按最低组的几何平均归一化。例如第一行显示，映射到最高组的典型对话所耗 token 是映射到最低组的典型对话的 2.07 倍。*
 
-### How much autonomy does Claude have to decide on its own?
+### Claude 有多大自主决定权？
 
-We measure this on a 1-5 scale, from "none" to "extreme.” Tasks that are easy to describe or specify involve little autonomy: the lowest-autonomy outputs are math or calculations, translations, and Q&amp;As. High-autonomy tasks are those that require selection among many possible choices, e.g., creating apps and websites, games, or presentations. Such work, which requires sustained judgment, has historically been difficult to automate. By comparing the level of autonomy in Claude chat and Cowork to Claude Code, we show that this is starting to change.
+我们用 1—5 分量度，从「无」到「极高」。易于描述或明确指定的任务几乎不涉及自主性：自主性最低的产出是数学或计算、翻译与问答（Q&amp;A）。高自主性任务则要求在众多可能选项中作选择，例如制作应用与网站、游戏或演示文稿。这类需要持续判断的工作，历史上一直难以自动化。通过比较 Claude 聊天与 Cowork 相对 Claude Code 的自主性水平，我们显示这一点正开始改变。
 
-Across almost all types of outputs (26 of 31 outputs shown) the level of AI autonomy is higher on Claude Code than chat or Cowork.<sup>11</sup> For example, conversations producing scripts and code snippets involve 0.53 points more autonomy (on average, on the 1-5 scale) when created with Claude Code than conversations producing the same output on chat or Cowork. Across all conversations, the average difference in autonomy is 0.37 points, and it has two main sources.<sup>12</sup>
+在几乎所有产出类型（所示 31 类中的 26 类）上，Claude Code 上的 AI 自主性都高于聊天或 Cowork。<sup>11</sup>例如产出脚本与代码片段的对话，用 Claude Code 创作时比在聊天或 Cowork 上产出同类成果平均高出 0.53 分（1—5 分量表）。全部对话中，自主性平均差 0.37 分，主要有两个来源。<sup>12</sup>
 
-Approximately two thirds of the difference is explained by the same tasks being executed with more delegation on Claude Code. Blog posts and articles illustrate this: the requests and tasks behind them are similar on the two surfaces, but the way people work with Claude differs sharply. The median chat and Cowork conversation producing a blog post or an article involves 13 rounds of back-and-forth, while the median blog-producing Claude Code session contains a single human prompt. The remaining third reflects the different mix of output types across the two surfaces.
+约三分之二的差异，由「同样的任务在 Claude Code 上以更多委托方式执行」解释。博客与文章很能说明这点：两个界面背后的请求与任务相似，但人们与 Claude 协作的方式截然不同。产出博客或文章的中位数聊天／Cowork 对话含 13 轮往返，而产出博客的中位数 Claude Code 会话只有一条人类提示。余下三分之一反映两个界面上产出类型构成的不同。
 
-![**AI autonomy by output type** Average level of AI Autonomy by conversation output and surface. AI Autonomy is rated on a 1-5 scale from “none” to “extreme.”](../../media/30351e716a1e.webp)
+![**按产出类型划分的 AI 自主性** 按对话产出与界面划分的平均 AI 自主性水平。AI 自主性按 1—5 分从「无」到「极高」评分。](../../media/30351e716a1e.webp)
 
-*Figure 2.5：**AI autonomy by output type** Average level of AI Autonomy by conversation output and surface. AI Autonomy is rated on a 1-5 scale from “none” to “extreme.”*
+*Figure 2.5：**按产出类型划分的 AI 自主性** 按对话产出与界面划分的平均 AI 自主性水平。AI 自主性按 1—5 分从「无」到「极高」评分。*
 
-One might suspect this difference simply reflects model choice. Claude Code sessions run on the most capable models far more often (54% are served by Opus, against 10% of chat and Cowork conversations). However, the gap persists when we compare conversations served by the same model. For example, among conversations using Sonnet, Claude Code sessions still show 0.26 points more autonomy, suggesting that the product used is likely more important than the underlying model.
+有人或许怀疑这一差异只是模型选择所致：Claude Code 会话跑最强模型的频率高得多（54% 由 Opus 服务，聊天与 Cowork 对话仅 10%）。但比较由同一模型服务的对话，差距依然存在；例如在使用 Sonnet 的对话中，Claude Code 会话仍高出 0.26 分，说明所用产品可能比底层模型更要紧。
 
-Stepping back from the surface comparison, the output types where users delegate the most are the same ones that consume the most compute: across artifacts, mean autonomy and median token use rise together (r = 0.68 on chat and Cowork; [Appendix](https://assets.claude.com/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf) Figure A.2).
+跳出界面比较，用户委托最多的产出类型，恰也是消耗算力最多的：跨成果物看，平均自主性与 token 用量中位数一同上升（聊天与 Cowork 上 r = 0.68；[附录](https://assets.claude.com/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf)图 A.2）。
 
-### Claude answers above the level it was asked
+### Claude 的回答高于被提问的水平
 
-For each conversation, a classifier estimates two reading levels—one for the user’s prompt, one for Claude’s response—expressed as the years of education needed to understand the text.<sup>13</sup> We find that reading level varies widely depending on artifact type. An average query resulting in an academic paper would require more than 16 years of education, roughly equivalent to bachelor’s level, and 15% of these conversations are at PhD level or above (20 or more years of education). On the other end of the spectrum are conversations resulting in recipes or guidance, where fewer than 10 years of education are required to understand the prompt.
+对每次对话，分类器估计两个阅读水平——一个针对用户的提示、一个针对 Claude 的回复——以理解该文本所需的受教育年数表示。<sup>13</sup>我们发现阅读水平随成果物类型差异很大。产出学术论文的平均查询需 16 年以上教育，大致相当于本科水平，且其中 15% 的对话达博士及以上（20 年或更多教育）。谱系另一端是产出菜谱或指导建议的对话，理解其提示所需教育不足 10 年。
 
-In general, artifact types with higher-reading-level outputs also have higher-reading-level prompts (a correlation of 0.87 across conversations). However, we also observe that in almost every category, Claude’s output is at a higher comprehension level than the prompt, by roughly one year of education on average. The gap is widest where users describe something to be built, such as image and graphics (+2.6 years), games (+1.9), and apps and websites (+1.7). Some of the gap may simply be register; prompts are often terse and informal, while Claude tends to reply in polished prose. However, the gap is near zero for audience-facing writing (blogs −0.1, academic papers +0.0, email +0.3), possibly because prompts typically draft language or source material written in the same register as the intended output.
+总体上，产出阅读水平更高的成果物类型，其提示阅读水平也更高（跨对话相关 0.87）。但我们也观察到，几乎每一类中 Claude 的产出在理解水平上都高于提示，平均约高出一年教育。在用户描述「要造个什么东西」时差距最大，如图像与图形（+2.6 年）、游戏（+1.9）、应用与网站（+1.7）。部分差距或许只是语域：提示常简洁随意，Claude 则倾向以打磨过的行文作答。然而面向受众的写作差距接近零（博客 −0.1、学术论文 +0.0、邮件 +0.3），大概因为这类提示往往已草拟了与预期产出同一语域的措辞或素材。
 
-![**Reading level of user prompts and Claude’s responses, by artifact** Estimated number of years of education needed to understand the user's prompt and Claude’s response. Restricted to chat and Cowork.](../../media/86625b53fbc4.webp)
+![**按成果物划分的用户提示与 Claude 回复的阅读水平** 理解用户提示与 Claude 回复所需的估计受教育年数。仅限聊天与 Cowork。](../../media/86625b53fbc4.webp)
 
-*Figure 2.6：**Reading level of user prompts and Claude’s responses, by artifact** Estimated number of years of education needed to understand the user's prompt and Claude’s response. Restricted to chat and Cowork.*
+*Figure 2.6：**按成果物划分的用户提示与 Claude 回复的阅读水平** 理解用户提示与 Claude 回复所需的估计受教育年数。仅限聊天与 Cowork。*
 
-## Perceptions
+## 感知
 
-The first two chapters show how people use Claude, but don’t give much insight into the ways people experience AI at work—how they expect their jobs and workplaces to change, how they feel about AI’s current and potential impact, and what they hope for from the technology. Our [interviews with 81,000 Claude users](https://www.anthropic.com/features/81k-interviews), conducted in December 2025 with [Anthropic Interviewer](https://www.anthropic.com/research/anthropic-interviewer), [gave a picture](https://www.anthropic.com/research/81k-economics): respondents reported large productivity gains, but also expressed worry about displacement. Those worries were concentrated among early-career workers and occupations where we observe Claude doing the most work.<sup>14</sup>
+前两章展示人们如何使用 Claude，却不太能洞悉人们在工作中如何体验 AI——他们预期自己的岗位与职场怎样变化、对 AI 当前与潜在影响作何感受、以及希望这项技术带来什么。我们于 2025 年 12 月用 [Anthropic Interviewer](https://www.anthropic.com/research/anthropic-interviewer) 做的[ 8.1 万名 Claude 用户访谈](https://www.anthropic.com/features/81k-interviews)[给出过一幅图景](https://www.anthropic.com/research/81k-economics)：受访者报告可观的生产率增益，也表达了对替代的担忧。那些担忧集中在职业生涯早期者、以及我们观察到 Claude 承担工作最多的职业中。<sup>14</sup>
 
-In April 2026, we launched the [Anthropic Economic Index Survey](https://www.anthropic.com/research/economic-index-survey-announcement) to build on this work. The survey allows us to ask people directly about their experience with AI and work, and to explore how responses vary with Claude usage. We link survey responses to usage data from mid-May to early June using [privacy-preserving methods](https://www.anthropic.com/research/clio). To characterize each respondent's usage patterns, we randomly sample up to 20 sessions per person within this time window (across Claude.ai, Cowork, and Claude Code, so that the mix of sessions reflects each person's typical usage across surfaces). We exclude respondents with fewer than five sessions to reduce sampling noise. Our final linked sample consists of about 9,700 survey respondents.
+2026 年 4 月，我们启动 [Anthropic 经济指数调查](https://www.anthropic.com/research/economic-index-survey-announcement)以接续这项工作。该调查让我们直接询问人们在 AI 与工作上的体验，并探究回答如何随 Claude 使用量变化。我们用[保护隐私的方法](https://www.anthropic.com/research/clio)把问卷回答与 5 月中至 6 月初的使用数据关联。为刻画每位受访者的使用模式，在该时间窗内为每人随机抽取至多 20 次会话（横跨 Claude.ai、Cowork 与 Claude Code，使会话构成反映各人跨界面的典型用法）。我们剔除会话少于 5 次的受访者以降低抽样噪声，最终关联样本约 9,700 名问卷受访者。
 
-We find that most respondents expect significant AI progress over the next year. While people’s perception of AI capabilities depends on their experience, where they live, and how exposed their job is to AI, their expectations about the pace of future progress are strikingly uniform, consistent with a “[rising tide](https://arxiv.org/abs/2604.01363),” in which AI capabilities improve broadly.
+我们发现多数受访者预期来年 AI 会有显著进步。虽然人们对 AI 能力的感知取决于其经验、居住地与岗位对 AI 的暴露度，但他们对未来进步速度的预期却惊人一致，与「[水涨船高](https://arxiv.org/abs/2604.01363)」——AI 能力整体抬升——相符。
 
-Views on what that progress means for their own careers are less uniform. Early-career workers report that AI can do the highest share of their work and express the most concern about job loss. Yet—contrary to a common concern—the people who delegate to Claude the most are the *most *optimistic about their future labor market outcomes, and feel their skills are growing in value. And despite (or perhaps because of) their proximity to AI's frontier, the average respondent’s hopes for the next decade center not on replacement but on collaboration. They hope AI can preserve meaningful work and automate the drudgery, and that its gains will be shared widely.
+而对这种进步于自身职业意味着什么，看法就没那么一致。职业生涯早期者报告 AI 能完成其工作中最高份额，也对失业表达最多担忧。然而——与一种常见顾虑相反——把最多工作委托给 Claude 的人，对未来劳动力市场结果*最 *乐观，且觉得自己的技能在增值。而且尽管（或或许正因为）他们贴近 AI 前沿，普通受访者对未来十年的期许并非替代，而是协作：他们希望 AI 保住有意义的工作、把苦活自动化，并让其收益被广泛分享。
 
-### Who responded to the Economic Index Survey
+### 谁回答了经济指数调查
 
-The Economic Index Survey is not representative of the general population. We reach a random sample of Claude users, there may be selection in who completes the survey, and we filter out infrequent users from our analysis. Figure 3.1 shows the occupational mix of survey respondents (orange) alongside US employment (grey). Computer and Mathematical occupations are the most heavily over-represented, making up roughly 30% of survey respondents—comparable to their share of Claude usage, but far above their 4% share of US employment. Management, at 23% of respondents,<sup>15</sup> is also heavily over-represented relative to its 7% employment share, even though it accounts for only 4% of sessions. This gap is consistent with managers using Claude for tasks other than management itself: in the survey, judgment and management are named by many respondents (especially those with more experience) as capabilities AI lacks. Physical occupation categories like Transportation &amp; Material Moving, Food Preparation &amp; Serving Related, and Construction &amp; Extraction are all under-represented in the survey, as they are in Claude sessions as well.
+经济指数调查不代表一般人群。我们触达的是 Claude 用户的随机样本，谁会填完问卷可能存在选择偏差，且分析中过滤掉了低频用户。图 3.1 把问卷受访者的职业构成（橙色）与美国就业构成（灰色）并列。计算机与数学类职业被过度代表得最厉害，约占受访者 30%——与它们在 Claude 使用量中的份额相当，却远高于其占美国就业 4% 的份额。管理类占受访者 23%，<sup>15</sup>相对其 7% 的就业份额同样严重偏高，尽管它只占会话的 4%。这一落差与「管理者把 Claude 用于管理本身之外的任务」一致：在问卷中，许多受访者（尤其经验更丰者）点名判断与管理是 AI 所欠缺的能力。运输与物料搬运、食品制备与供应相关、建筑与开采等体力职业类别，在问卷中与在 Claude 会话中一样都代表不足。
 
-![**Survey respondents skew heavily toward computer &amp; mathematical and management occupations relative to US employment** Share of survey respondents reporting their occupation in each of the 22 major SOC groups,<sup>16</sup> compared to each occupation’s share of US employment from OEWS.](../../media/f9b62d192c04.webp)
+![**相对美国就业构成，问卷受访者严重偏向计算机与数学及管理类职业** 报告自己职业属于 22 个 SOC 大类<sup>16</sup>之一的受访者占比，与各职业在 OEWS 的美国就业占比的对比。](../../media/f9b62d192c04.webp)
 
-*Figure 3.1：**Survey respondents skew heavily toward computer &amp; mathematical and management occupations relative to US employment** Share of survey respondents reporting their occupation in each of the 22 major SOC groups,<sup>16</sup> compared to each occupation’s share of US employment from OEWS.*
+*Figure 3.1：**相对美国就业构成，问卷受访者严重偏向计算机与数学及管理类职业** 报告自己职业属于 22 个 SOC 大类<sup>16</sup>之一的受访者占比，与各职业在 OEWS 的美国就业占比的对比。*
 
-### AI and work tasks
+### AI 与工作任务
 
-Research on AI impacts often focuses on occupational exposure, or what share of tasks within a given job are doable with AI. In [prior work](https://www.anthropic.com/research/labor-market-impacts), we constructed a measure of *observed exposure*, which captures the share of occupational tasks we already see being done with Claude. We compared it to a commonly used measure of *[theoretical exposure](https://arxiv.org/abs/2303.10130)*, or the share of occupational tasks that a large language model could theoretically do.
+关于 AI 影响的研究常聚焦职业暴露度，即某岗位内有多大份额任务可由 AI 完成。在[既有工作](https://www.anthropic.com/research/labor-market-impacts)中我们构造了*观测暴露度*，捕捉职业任务中我们已看到由 Claude 完成的份额；并把它与常用的*[理论暴露度](https://arxiv.org/abs/2303.10130)*——即大语言模型理论上能完成的职业任务份额——作了比较。
 
-Another way to understand occupational exposure is to simply ask people how much of their job AI is capable of doing. We asked respondents what share of their work tasks AI could do entirely on its own today (hereafter *reported exposure*), and what share they expect it to handle in 12 months (*anticipated exposure*), with the option to select from five bands ranging between “almost none” and “nearly all.” Close to 6 in 10 respondents chose a higher band for next year than for today. Over a third expect AI to be able to do most or nearly all of their work tasks next year (Figure 3.2).
+理解职业暴露度的另一条路，是直接问人们 AI 能干自己多少活。我们问受访者：今天 AI 能完全独立完成其工作任务的份额（下称*报告暴露度*），以及预期 12 个月后能承担的份额（*预期暴露度*），可从「几乎没有」到「几乎全部」之间的五档中选择。近六成受访者给明年选的档位高于今天。逾三分之一预期明年 AI 能完成其大部分或几乎全部工作任务（图 3.2）。
 
-![**Most respondents expect the share of their work tasks AI can do to grow over the next 12 months** This figure shows the distribution of the share of their work tasks respondents say AI could do today versus in 12 months.](../../media/76e34cb451bf.webp)
+![**多数受访者预期未来 12 个月 AI 能完成的工作任务份额会增长** 本图显示受访者称 AI 今天能完成、与 12 个月后能完成的工作任务份额的分布。](../../media/76e34cb451bf.webp)
 
-*Figure 3.2：**Most respondents expect the share of their work tasks AI can do to grow over the next 12 months** This figure shows the distribution of the share of their work tasks respondents say AI could do today versus in 12 months.*
+*Figure 3.2：**多数受访者预期未来 12 个月 AI 能完成的工作任务份额会增长** 本图显示受访者称 AI 今天能完成、与 12 个月后能完成的工作任务份额的分布。*
 
-Figure 3.3 compares reported and anticipated exposure to observed and theoretical exposure. We ask whether what people report and anticipate AI can do lines up with the observed and theoretical exposure measures across occupations, and whether respondents whose occupations score higher on observed or theoretical exposure expect faster progress over the next year. On the first question, the answer is yes: reported exposure (grey dots) is positively correlated with both observed and theoretical exposure. On the second, the answer is no: the best-fit lines for reported and anticipated exposure 12 months from now (orange dots) are essentially parallel, meaning that people in roles with high observed or theoretical exposure expect roughly the same *increase* in the share of their work tasks AI can do over the next year as those in roles with less observed and theoretical exposure.<sup>17</sup> In other words, a software engineer and a construction manager anticipate roughly the same increment of progress within their profession.
+图 3.3 把报告与预期暴露度同观测与理论暴露度作对照。我们问：人们所报与所预期的 AI 能力，是否与各职业的观测、理论暴露度度量相吻合；以及观测或理论暴露度得分更高职业的受访者，是否预期来年进步更快。第一个问题答案是「是」：报告暴露度（灰点）与观测、理论暴露度均正相关。第二个是「否」：报告暴露度与 12 个月后预期暴露度（橙点）的最佳拟合线基本平行，意味着观测或理论暴露度高的岗位，与较低的岗位，预期来年 AI 可完成任务份额的*增量*大致相同。<sup>17</sup>换句话说，软件工程师与施工经理对本行业内的进步幅度预期差不多。
 
-It is also worth noting that reported exposure systematically exceeds observed exposure. One explanation for this is that not everybody does every task in an occupation, and our survey disproportionately reaches those who use AI more.<sup>18</sup> Analogously, since theoretical exposure is an upper bound on what is possible instead of a measure of current use, theoretical exposure systematically overstates reported exposure.
+还值得注意的是，报告暴露度系统性地高于观测暴露度。一种解释是：并非每个人都做某职业中的每一项任务，而我们的问卷不成比例地触达了更多用 AI 的人。<sup>18</sup>类似地，由于理论暴露度是对「可能做到什么」的上界而非当前使用的度量，它系统性地高估了报告暴露度。
 
-![**Reported and anticipated exposure vs other measures** The share of tasks people say AI could do today (reported exposure, in grey) and in 12 months (anticipated exposure, in orange) plotted against observed exposure (left panel) and theoretical exposure (right panel). Each point is an occupation, with occupations containing small samples grouped with exposure neighbors to ensure privacy. Reported and anticipated exposure are computed as the midpoint of the bin selected by the survey respondent.](../../media/70089c78f64b.webp)
+![**报告与预期暴露度对比其他度量** 人们称 AI 今天能完成（报告暴露度，灰色）与 12 个月后能完成（预期暴露度，橙色）的任务份额，分别对观测暴露度（左图）与理论暴露度（右图）作图。每个点是一个职业，样本过小的职业与暴露度相近者合并以保护隐私。报告与预期暴露度按问卷受访者所选档位的中点计算。](../../media/70089c78f64b.webp)
 
-*Figure 3.3：**Reported and anticipated exposure vs other measures** The share of tasks people say AI could do today (reported exposure, in grey) and in 12 months (anticipated exposure, in orange) plotted against observed exposure (left panel) and theoretical exposure (right panel). Each point is an occupation, with occupations containing small samples grouped with exposure neighbors to ensure privacy. Reported and anticipated exposure are computed as the midpoint of the bin selected by the survey respondent.*
+*Figure 3.3：**报告与预期暴露度对比其他度量** 人们称 AI 今天能完成（报告暴露度，灰色）与 12 个月后能完成（预期暴露度，橙色）的任务份额，分别对观测暴露度（左图）与理论暴露度（右图）作图。每个点是一个职业，样本过小的职业与暴露度相近者合并以保护隐私。报告与预期暴露度按问卷受访者所选档位的中点计算。*
 
-We also examine how perceptions of AI’s current and future capabilities relate to the characteristics and usage patterns of respondents. The left panel of Figure 3.4 shows that perceptions of AI’s capabilities are negatively correlated with country GDP:<sup>19</sup> the average share of tasks people report AI can do for them now is about 10 percentage points lower among high-income countries. This pattern is consistent with the possibility that AI substitutes for a larger share of the tasks that workers in lower-income countries do day-to-day, even if occupation-level exposure metrics—which tend to be higher in advanced economies—suggest otherwise. Indeed, [the IMF has noted](https://www.imf.org/-/media/files/publications/sdn/2024/english/sdnea2024001.pdf) that while advanced economies face broader AI exposure overall, workers in lower-income countries may have less access to the complementary skills and infrastructure that allow AI to augment rather than replace their work. In [earlier work](https://assets.claude.com/7b76335c444876a93fa22a63aabb4aeb820aff25.pdf) we documented that lower-income economies tend to use Claude in more automated ways even when adjusting for differences in task mix.
+我们还考察了人们对 AI 当前与未来能力的感知，如何关联受访者特征与使用模式。图 3.4 左图显示，对 AI 能力的感知与国家 GDP 负相关：<sup>19</sup>高收入国家中，人们报告 AI 现在能为自己完成的任务份额平均低约 10 个百分点。这一规律与下述可能性一致：即便职业层面的暴露度指标（在发达经济体往往更高）给出相反暗示，AI 仍可能替代低收入国家劳动者日常任务中更大的份额。[IMF 曾指出](https://www.imf.org/-/media/files/publications/sdn/2024/english/sdnea2024001.pdf)，发达经济体整体 AI 暴露面更广，但低收入国家的劳动者可能较少获得那些让 AI「增强而非替代」其工作所需的互补技能与基础设施。在[更早的工作](https://assets.claude.com/7b76335c444876a93fa22a63aabb4aeb820aff25.pdf)中我们记录到：即便校正任务构成差异，低收入经济体也倾向以更自动化的方式使用 Claude。
 
-The middle panel shows that reported and anticipated exposure are also negatively correlated with years of work experience.<sup>20</sup> People with at least 15 years of experience put that share of tasks AI can do roughly 10 percentage points lower than those in their first year of work. We find evidence that this may be because experienced workers have accumulated tacit or context-specific expertise that is difficult for an AI to mimic. In follow-up questions, we asked people what tasks they thought AI would never be able to do and why; the most common responses emphasized that AI lacks the judgment, contextual awareness, and situational reasoning that their work requires. Respondents, and disproportionately those with at least 15 years of experience, also pointed to the relational and interpersonal dimensions of their jobs—building trust and managing people—as things AI cannot replicate.
+中图显示，报告与预期暴露度也与工作年限负相关。<sup>20</sup>有至少 15 年经验者，对 AI 能完成任务份额的估计比入职第一年者低约 10 个百分点。我们有证据表明，这或许因为资深劳动者积累了 AI 难以模仿的隐性或情境专属专长。在追问「你认为 AI 永远做不了哪些任务、为什么」时，最常见的回答强调 AI 缺乏其工作所需的判断力、情境意识与情境推理。受访者——尤其 15 年以上经验者不成比例地——还指出工作中的关系与人际维度（建立信任、管理人）是 AI 无法复制的。
 
-As with occupational exposure to AI, we find that perceptions about future improvements in AI capabilities are essentially uncorrelated with GDP per capita and years of experience. The expected share of tasks that AI will be able to do in 12 months is uniformly higher than perceptions about AI’s capabilities today.
+与职业对 AI 的暴露度一样，我们发现对未来 AI 能力改进的感知，与人均 GDP 和工作年限基本不相关。对 12 个月后 AI 能完成的任务份额，预期普遍高于对 AI 当前能力的感知。
 
-![**Reported and anticipated exposure are lower in higher-GDP countries and among more experienced workers, and rise with automated Claude use** Reported and anticipated (12 month) exposure against country GDP per working-age adult (left), years of experience (middle), and the share of Claude sessions classified as automated (right).](../../media/f78710910eed.webp)
+![**报告与预期暴露度在 GDP 更高国家及经验更丰者中更低，并随 Claude 自动化使用上升** 报告与预期（12 个月）暴露度，对按劳动年龄人口计的国家人均 GDP（左）、工作年限（中）与被归为自动化的 Claude 会话份额（右）作图。](../../media/f78710910eed.webp)
 
-*Figure 3.4：**Reported and anticipated exposure are lower in higher-GDP countries and among more experienced workers, and rise with automated Claude use** Reported and anticipated (12 month) exposure against country GDP per working-age adult (left), years of experience (middle), and the share of Claude sessions classified as automated (right).*
+*Figure 3.4：**报告与预期暴露度在 GDP 更高国家及经验更丰者中更低，并随 Claude 自动化使用上升** 报告与预期（12 个月）暴露度，对按劳动年龄人口计的国家人均 GDP（左）、工作年限（中）与被归为自动化的 Claude 会话份额（右）作图。*
 
-We next examine the relationship between how people interact with Claude and their current perceptions of Claude’s capabilities. As with past reports, we distinguish between “automation” and “augmentation” modes of collaborating with Claude. We identify conversations as automated when Claude is asked to complete a task with little to no input from the user. Concretely, automation share is the share of conversations whose pattern is either directive (“translate this document”) or a feedback loop (“edit this email…make it more casual”).<sup>21</sup>
+接下来考察人们与 Claude 互动的方式，如何关联其对 Claude 当前能力的感知。与此前报告一样，我们区分与 Claude 协作的「自动化」与「增强」模式：当 Claude 被要求在用户几乎不输入的情况下完成一项任务时，我们把对话识别为自动化。具体说，自动化份额指其模式为指令式（「翻译这份文档」）或反馈循环式（「改这封邮件……语气随意些」）的对话占比。<sup>21</sup>
 
-The right panel of Figure 3.4 shows that reported and anticipated exposure rise with automation share. This could be because delegation is informative about capabilities—people who hand over entire tasks observe directly what AI can complete on its own—or because people who already believe AI can do their work are the most willing to hand it over. The same patterns hold when we replace automation share with the share of sessions devoted to work tasks, or the share conducted in Claude Code.<sup>22</sup>
+图 3.4 右图显示，报告与预期暴露度随自动化份额上升。这或许因为委托本身透露了能力信息——把整项任务交出去的人直接看到 AI 能独立做成什么——也或许因为本来就相信 AI 能做自己工作的人最愿意交出去。把自动化份额换成用于工作任务的会话份额、或在 Claude Code 中进行的会话份额，同样规律依然成立。<sup>22</sup>
 
-### AI and jobs
+### AI 与就业
 
-We also ask how people think their jobs will change in the next 12 months. More than a third of respondents said it was likely or very likely that responsibilities would significantly change (for themselves, a peer, a junior colleague, and a senior colleague). 10% rated losing their own jobs as likely or very likely. This is slightly below the annualized hazard rate of losing a job in the US;<sup>23</sup> however, since our respondents skew toward knowledge workers in stable employment (a group that plausibly faces below-average separation risk at baseline), this may still indicate elevated perceived risk. When asked an open-ended question about what was driving their forecasts, 38% of the respondents who rated their job loss as likely or very likely attributed their forecasts to AI.<sup>24</sup> Notably, respondents were on average more worried about job loss for others than for themselves.<sup>25</sup> Respondents were especially worried about job loss for their junior colleagues, with over one third stating that the probability of a junior colleague losing their job in the next year was over 60%. Respondents were also more concerned about job loss (for everyone) in lower-income countries.
+我们也问了人们认为未来 12 个月自己的岗位会怎样变化。逾三分之一受访者说，职责显著变化是可能或很可能（对自己、同级、资浅同事与资深同事皆然）。10% 把自己失业评为可能或很可能，略低于美国失业的年化风险率；<sup>23</sup>不过由于受访者偏向就业稳定的知识工作者（该群体基线的离职风险本来可能低于平均），这仍可能意味着感知风险偏高。在一道关于其预测依据的开放式问题中，把失业评为可能或很可能的受访者里，38% 把预测归因于 AI。<sup>24</sup>值得注意的是，受访者平均而言更担心别人失业而非自己。<sup>25</sup>他们尤其担心资浅同事失业，逾三分之一称资浅同事来年失业概率超过 60%。受访者对低收入国家（所有人）的失业也更为担忧。
 
-![**Share of people reporting it is likely or very likely job responsibilities will change significantly or people will involuntarily lose a job next year** Share of respondents that reported it was likely job responsibilities would change (left panel) or an individual would lose a job they wanted to keep (right panel) for themselves, a peer, a junior colleague, or a senior colleague.](../../media/9c59385035a9.webp)
+![**报告来年职责很可能或可能显著变化、或有人非自愿失业的人数占比** 报告职责变化（左图）或某人失去一份本想留住的工作（右图）为可能的受访者占比，分别针对自己、同级、资浅同事或资深同事。](../../media/9c59385035a9.webp)
 
-*Figure 3.5：**Share of people reporting it is likely or very likely job responsibilities will change significantly or people will involuntarily lose a job next year** Share of respondents that reported it was likely job responsibilities would change (left panel) or an individual would lose a job they wanted to keep (right panel) for themselves, a peer, a junior colleague, or a senior colleague.*
+*Figure 3.5：**报告来年职责很可能或可能显著变化、或有人非自愿失业的人数占比** 报告职责变化（左图）或某人失去一份本想留住的工作（右图）为可能的受访者占比，分别针对自己、同级、资浅同事或资深同事。*
 
-Are people who use Claude in more automated ways also more worried about losing work? We examine what people said about AI’s expected impact over the next year on six dimensions of work: pay, job security, ability to find a new job (economic dimensions) and meaning, autonomy, and human interaction (intrinsic dimensions); and look at how these expectations differ by the automation share of Claude usage.
+以更自动化方式使用 Claude 的人，是否也更担心失去工作？我们考察人们对来年 AI 预期影响的六个工作维度：薪酬、工作保障、找到新工作的能力（经济维度），以及意义、自主性、人际互动（内在维度）；并看这些预期如何随 Claude 使用的自动化份额变化。
 
-Across all six dimensions, people with a higher share of automated sessions feel *more optimistic* about the effect of AI on their job outcomes next year compared to those who use Claude more augmentatively. We saw the largest effects on expectations about positive impacts on future pay and ability to find a job.<sup>26</sup>
+在全部六个维度上，自动化会话份额更高的人，相比更多以增强方式使用 Claude 者，对来年 AI 影响其工作结果都感到*更乐观*。最大的效应出现在对未来薪酬与求职能力正面影响的预期上。<sup>26</sup>
 
-![**The share of people reporting positive expected impacts of AI on economic and intrinsic dimensions of job quality is higher among more automated Claude users** This figure shows coefficient estimates from linear regressions of an indicator for whether a person expected AI to have a positive effect on each of the six dimensions of job quality onto normalized AI automation share.](../../media/3b121cfe3950.webp)
+![**在更自动化的 Claude 用户中，报告 AI 对工作质量的经济与内在维度有正面预期影响的人数占比更高** 本图显示线性回归的系数估计：把「某人是否预期 AI 对六个工作质量维度各有正面影响」的指示变量，对归一化的 AI 自动化份额作回归。](../../media/3b121cfe3950.webp)
 
-*Figure 3.6：**The share of people reporting positive expected impacts of AI on economic and intrinsic dimensions of job quality is higher among more automated Claude users** This figure shows coefficient estimates from linear regressions of an indicator for whether a person expected AI to have a positive effect on each of the six dimensions of job quality onto normalized AI automation share.*
+*Figure 3.6：**在更自动化的 Claude 用户中，报告 AI 对工作质量的经济与内在维度有正面预期影响的人数占比更高** 本图显示线性回归的系数估计：把「某人是否预期 AI 对六个工作质量维度各有正面影响」的指示变量，对归一化的 AI 自动化份额作回归。*
 
-A natural question is why automated usage and sentiment move together. It’s possible that this relationship is explained by selection, that the people most enthusiastic about AI are also the most willing to hand over entire tasks to it. We can’t rule this out entirely, but these estimates don’t meaningfully change when we control for user tenure on [Claude.ai](http://claude.ai)—which we can think of as a proxy for enthusiasm, because it captures early versus later adopters.
+一个自然的问题是：为什么自动化使用与情绪会同向变化。有可能这一关系由选择解释——对 AI 最热心的人也最愿意把整项任务交出去。我们无法完全排除，但在控制 [Claude.ai](http://claude.ai) 上的用户资历后，这些估计没有实质变化；该资历可看作热心的代理，因为它区分了早期与后来的采用者。
 
-Another possibility is that people who use AI in more automated ways experience more of its benefits today. Consistent with our [previous findings](https://www.anthropic.com/research/81k-economics), large majorities of people report productivity gains in speed, scope, and quality of their work (86%, 82%, and 69%, respectively), while 27% report gains through cost savings on services they would otherwise have to purchase.
+另一种可能是，以更自动化方式用 AI 的人，今天体验到更多收益。与我们[此前的发现](https://www.anthropic.com/research/81k-economics)一致，很大多数人报告在速度、范围与工作质量上获得生产率增益（分别 86%、82% 与 69%），27% 报告通过省下原本需购买服务的成本而获益。
 
-In addition to significant productivity gains, the majority of people also report learning more with AI (68%) and feeling like AI has made their skills more valuable (57%). Figure 3.7 shows how these two outcomes vary with the share of automated sessions. We see that the share of people reporting that AI is increasing the market value of their skills rises with automation share, while the share reporting they learn more is roughly flat.
+除可观的生产率增益外，多数人也报告用 AI 学到更多（68%）、并觉得 AI 让自己的技能更有价值（57%）。图 3.7 显示这两项结果如何随自动化会话份额变化。我们看到，报告 AI 正在提升其技能市场价值的人数占比随自动化份额上升，而报告学到更多的人占比大致持平。
 
-A commonly voiced concern about delegation is that handing entire tasks to AI means offloading thinking, with gains in output coming at the cost of learning and skill atrophy. We do not see this pattern here: heavier delegators report learning at the same rate as everyone else. However, these are self-assessments, and skills can erode even as they become more valuable and as someone reports learning more, so the data do not rule out skill erosion.
+关于委托，一种常被提出的顾虑是：把整项任务交给 AI 意味着把思考也外包出去，产出的增益以学习与技能萎缩为代价。我们在此没看到这一规律：委托更多者报告的学习速率与其他人相同。不过这些是自评，技能完全可能在变得更有价值、且本人报告学到更多的同时仍在侵蚀，因此数据并不能排除技能侵蚀。
 
-![**The share of people reporting positive expected returns to their skills is increasing in automation share, while the share reporting they’re learning more is flat** This figure shows the relationship between automation share of tasks and the share of people reporting AI increases the market value of their skills (blue) and they learn more when using AI (orange).](../../media/a64789b29fca.webp)
+![**报告技能获得正面预期回报的人数占比随自动化份额上升，报告学到更多的人占比则持平** 本图展示任务的自动化份额，与报告 AI 提升其技能市场价值（蓝色）以及使用 AI 时学到更多东西（橙色）的人群占比之间的关系。](../../media/a64789b29fca.webp)
 
-*Figure 3.7：**The share of people reporting positive expected returns to their skills is increasing in automation share, while the share reporting they’re learning more is flat** This figure shows the relationship between automation share of tasks and the share of people reporting AI increases the market value of their skills (blue) and they learn more when using AI (orange).*
+*Figure 3.7：**报告技能获得正面预期回报的人数占比随自动化份额上升，报告学到更多的人占比则持平** 本图展示任务的自动化份额，与报告 AI 提升其技能市场价值（蓝色）以及使用 AI 时学到更多东西（橙色）的人群占比之间的关系。*
 
-### How usage differs between genders
+### 使用方式在性别之间的差异
 
-So far we have explored how usage patterns relate to expectations and behavior. Next, we study *who* uses Claude in various ways. The most striking differences are by gender. Women, who make up only 12% of our linked respondent sample, use Claude differently from men. Even after accounting for occupational differences, they are marginally less likely to use Claude for work, their share of sessions in Claude Code is 0.24 standard deviations lower (6.3 percentage points), and their automation share is 0.33 standard deviations lower (7.3 percentage points). Instead, women tend to use Claude more iteratively, and they log more active time on chat than men, a signal of more collaborative engagement.<sup>27</sup>
+到目前为止，我们考察了使用模式与预期、行为之间的关系。接下来研究以各种方式使用 Claude 的是*谁*。最显著的差异来自性别。在我们的关联受访者样本中，女性仅占 12%，她们使用 Claude 的方式与男性不同。即便控制职业差异，她们把 Claude 用于工作的可能性也略低，Claude Code 会话占比低 0.24 个标准差（6.3 个百分点），自动化份额低 0.33 个标准差（7.3 个百分点）。相反，女性往往以更迭代的方式使用 Claude，且在聊天中记录的活跃时长高于男性——这是更具协作性投入的信号。<sup>27</sup>
 
-![**Women have distinctly different usage patterns, even after conditioning on occupational differences** This figure shows women's usage patterns compared to men’s. Each bar is the difference between women’s and men’s average on that usage measure, controlling for occupation (SOC minor groups), expressed in standard deviations of the outcome. Whiskers show 95% confidence intervals. The sample is restricted to respondents identifying as women or men. Women have significantly lower Claude Code and automation shares, while having higher total active minutes.](../../media/e549c52282f9.webp)
+![**即便控制职业差异，女性的使用模式也明显不同** 本图展示女性相对于男性的使用模式。每根柱子是在控制职业（SOC 细分组）后，女性与男性在该使用指标上均值之差，以该结果变量的标准差表示。须线显示 95% 置信区间。样本限定于自我认同为女性或男性的受访者。女性的 Claude Code 占比与自动化份额显著更低，而总活跃分钟数更高。](../../media/e549c52282f9.webp)
 
-*Figure 3.8：**Women have distinctly different usage patterns, even after conditioning on occupational differences** This figure shows women's usage patterns compared to men’s. Each bar is the difference between women’s and men’s average on that usage measure, controlling for occupation (SOC minor groups), expressed in standard deviations of the outcome. Whiskers show 95% confidence intervals. The sample is restricted to respondents identifying as women or men. Women have significantly lower Claude Code and automation shares, while having higher total active minutes.*
+*Figure 3.8：**即便控制职业差异，女性的使用模式也明显不同** 本图展示女性相对于男性的使用模式。每根柱子是在控制职业（SOC 细分组）后，女性与男性在该使用指标上均值之差，以该结果变量的标准差表示。须线显示 95% 置信区间。样本限定于自我认同为女性或男性的受访者。女性的 Claude Code 占比与自动化份额显著更低，而总活跃分钟数更高。*
 
-### What do people hope for from an AI-transformed economy?
+### 人们对 AI 转型后的经济抱有怎样的期待？
 
-The Anthropic Economic Index Survey surfaces a mix of positive and negative experiences and sentiments with respect to AI, but we end the survey on a hopeful note. The final open-ended question asks respondents to “dream big: what do you hope an economy shaped by AI looks like in ten years?” We ran each survey response through a classifier which tagged responses with relevant themes. We show the top five most commonly cited themes below. Additional descriptions of each can be found in the [Appendix.](https://assets.claude.com/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf)
+Anthropic 经济指数调查呈现出人们对 AI 正反交织的体验与态度，但我们以满怀希望的问题收尾。最后一题是开放题，请受访者「大胆畅想：你希望十年后被 AI 塑造的经济是什么样子？」我们把每份回答输入分类器，打上相关主题标签。下表列出被提及最多的五个主题，各项的更多说明见[附录。](https://assets.claude.com/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf)
 
-![**People hope for human-AI collaboration, automation of drudgery and more free time, and that economic gains from AI are broadly shared** This figure shows the five most common themes from people’s responses to an open-ended question on what they hope an AI-transformed economy looks like in 10 years.](../../media/3f665b578fc8.webp)
+![**人们期待人机协作、把苦差自动化并换来更多空闲时间，也期待 AI 带来的经济收益被广泛共享** 本图展示人们回答「希望十年后 AI 转型的经济是什么样子」这一开放题时，出现频率最高的五个主题。](../../media/3f665b578fc8.webp)
 
-*Figure 3.9：**People hope for human-AI collaboration, automation of drudgery and more free time, and that economic gains from AI are broadly shared** This figure shows the five most common themes from people’s responses to an open-ended question on what they hope an AI-transformed economy looks like in 10 years.*
+*Figure 3.9：**人们期待人机协作、把苦差自动化并换来更多空闲时间，也期待 AI 带来的经济收益被广泛共享** 本图展示人们回答「希望十年后 AI 转型的经济是什么样子」这一开放题时，出现频率最高的五个主题。*
 
-The most common theme expressed was one of AI *augmentation* of work. Over half of survey respondents expressed some version of wanting to collaborate with AI on work that feels meaningful, of wanting their career to still matter, and/or hoping that new industries arise and create new job opportunities. Simultaneously, just over half of respondents hoped for AI *automation*—specifically of the tedious parts of their jobs—so they could have more free time and more space for meaning outside of work. The third most common theme, expressed by about one third of survey respondents, was one of shared prosperity: the hope that the economic gains from AI will be widely shared.
+出现最多的主题是 AI 对工作的*增强*。超过半数受访者以不同方式表达了这样的愿望：在有意义的工作上与 AI 协作、希望自己的职业仍然重要，以及／或者期待新行业涌现并创造新的就业机会。与此同时，略过半数受访者期待 AI 的*自动化*——尤其是把工作中繁琐的部分自动化——好让自己有更多空闲时间、在工作之外有更多追寻意义的空间。第三常见的主题由约三分之一受访者提出，关乎共同繁荣：期待 AI 带来的经济收益被广泛共享。
 
 ## 讨论
 
-AI is diffusing rapidly throughout the economy, across an increasing number of surfaces, with increasingly intelligent outputs. In earlier AI chat interfaces, usage was simple, contained in the chat window without web search, tool calls, artifacts, or other affordances. Now, Claude models can operate autonomously for hours through Claude Code and Cowork. As these forms change, the user base is shifting as well. Early adopters were highly technical. Our most recent users apply Claude to tasks that command [lower wages](https://www.anthropic.com/research/economic-index-march-2026-report) in the labor market.
+AI 正沿着越来越多的界面、以越来越智能的产出，在整个经济中迅速扩散。早期的 AI 聊天界面里，使用方式很简单，局限于聊天窗口内，既无网页搜索、工具调用，也无成果物或其他辅助功能。如今，Claude 模型能通过 Claude Code 和 Cowork 自主运行数小时。随着这些形式变化，用户群体也在转变：早期采用者技术含量很高，而我们最新的用户把 Claude 用在劳动力市场上[工资较低](https://www.anthropic.com/research/economic-index-march-2026-report)的任务上。
 
-In this report, we took several steps toward more informative measurement. First, we began measuring more and more frequently, processing data in hourly samples. This reveals how the cadences of daily life are etched into our usage logs and opens avenues for future research. Second, we began recording artifacts, or the outputs that people take away from Claude. These make Claude’s work output more legible, and show some intuitive patterns.
+在本报告中，我们朝着更有信息量的测量迈出了几步。其一，我们开始以更高频率测量，按小时样本处理数据，这揭示出日常生活的节奏如何刻进使用日志，也为后续研究开辟了路径。其二，我们开始记录成果物，即人们从 Claude 带走的产出，这让 Claude 的工作产出更易辨识，也呈现出若干符合直觉的规律。
 
-Finally, usage data only carries so much information. Our survey allowed us, for the first time, to ask people directly about how they use AI and what they feel about it. We found that our survey respondents use AI for more than we give it credit for—they report AI can do a higher share of their work than the observed exposure measure for their occupation would suggest. Asked to forecast next year’s capabilities, over 35% predicted that AI would be able to do *most* of their work.
+最后，使用数据能承载的信息终究有限。我们的调查首次让我们直接询问人们如何使用 AI、对它有何感受。我们发现受访者把 AI 用得比我们以为的更多——他们报告 AI 能完成的工作份额，高于其职业的观测暴露度指标所暗示的水平。被问及预测明年能力时，超过 35% 的人预计 AI 将能完成自己*大部分*工作。
 
-Accurately classifying the work that Claude does will remain a moving target. For example, as AI capabilities increase, AIs may increasingly interact and exchange with each other, perhaps in ways inscrutable to humans or simple classifiers. Ultimately, Claude’s impact on the economy will be visible in economic aggregates like [employment](https://www.anthropic.com/research/labor-market-impacts) and productivity as much as its usage logs. Still, AI is likely to have its earliest impacts in the areas where it does the most work, so shedding light on these ever-changing usage patterns will remain a key way to inform the public.
+准确归类 Claude 所做的工作将始终是移动靶。例如，随着 AI 能力增强，多个 AI 之间的交互与交换可能日益增多，其方式或许是人类或简单分类器都难以洞悉的。归根结底，Claude 对经济的影响既会体现在使用日志里，也会体现在[就业](https://www.anthropic.com/research/labor-market-impacts)与生产率等宏观总量上。不过，AI 最早的影响很可能出现在它承担工作最多的领域，因此厘清这些不断变化的使用模式，仍是向公众传递信息的关键途径。
 
 ## 附录
 
-Available [here.](https://assets.claude.com/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf)
+可在[此处](https://assets.claude.com/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf)获取。
 ---
 
 ## 注释
 
-<sup>1</sup>This includes chat conversations and Cowork sessions from consumer (Free/Pro/Max) accounts on both [Claude.ai](http://claude.ai) and the Claude desktop app. "First-party API" or 1P API refers to developer traffic routed directly through Anthropic's own programming interface, which is distinct from both Anthropic's consumer-facing Claude.ai application and third-party platforms such as Amazon Bedrock or Google Cloud Vertex. We continue to manage data according to our privacy and retention policies, and our analysis is consistent with our terms, policies, and contractual agreements.
+<sup>1</sup>这包括消费者（Free／Pro／Max）账户在 [Claude.ai](http://claude.ai) 与 Claude 桌面应用上的聊天对话和 Cowork 会话。「第一方 API」或 1P API 指直接经由 Anthropic 自有编程接口路由的开发者流量，它既不同于 Anthropic 面向消费者的 Claude.ai 应用，也不同于 Amazon Bedrock、Google Cloud Vertex 等第三方平台。我们继续按隐私与留存政策管理数据，分析也符合我们的条款、政策与合同约定。
 
-<sup>2</sup>Throughout, all analyses are based on privacy-preserving classifiers: transcripts are only read by another instance of Claude. Then we filter out any cells with insufficient observations to ensure privacy-preserving analysis.
+<sup>2</sup>全文所有分析均基于保护隐私的分类器：对话记录只由另一个 Claude 实例读取。随后我们剔除观测数不足的单元格，以确保分析保护隐私。
 
-<sup>3</sup>This includes all conversations held in the chat and Cowork tab on both [Claude.ai](http://claude.ai) and through the Claude desktop app. Claude Code and API traffic are presented separately.
+<sup>3</sup>这包括 [Claude.ai](http://claude.ai) 与 Claude 桌面应用中聊天和 Cowork 标签页下的全部对话。Claude Code 与 API 流量单独列示。
 
-<sup>4</sup>"First-party API" or 1P API refers to developer traffic routed directly through Anthropic's own programming interface, which is distinct from both Anthropic's consumer-facing Claude.ai application and third-party platforms such as Amazon Bedrock or Google Cloud Vertex. It does not include Claude Code.
+<sup>4</sup>「第一方 API」或 1P API 指直接经由 Anthropic 自有编程接口路由的开发者流量，它既不同于 Anthropic 面向消费者的 Claude.ai 应用，也不同于 Amazon Bedrock、Google Cloud Vertex 等第三方平台，且不含 Claude Code。
 
-<sup>5</sup>See our [Sonnet 3.7 report](https://www.anthropic.com/news/anthropic-economic-index-insights-from-claude-sonnet-3-7) and the [Appendix.](https://assets.claude.com/8eb31e1d187ff18146d248bbef8b2754971f0f5a.pdf)
+<sup>5</sup>参见我们的 [Sonnet 3.7 报告](https://www.anthropic.com/news/anthropic-economic-index-insights-from-claude-sonnet-3-7)与[附录。](https://assets.claude.com/8eb31e1d187ff18146d248bbef8b2754971f0f5a.pdf)
 
-<sup>6</sup>We defined entrepreneurial activity as the share of conversations whose detailed request cluster is Entrepreneurship, Side income ideation, Capital raising, Creator monetization, E-commerce, Business models, Healthcare business, Social enterprise, or Event business. Resume activity are conversations where the artifact classifier classified the output as a resume or job application.
+<sup>6</sup>我们把创业活动定义为细粒度请求聚类属于以下类别的对话占比：创业、副业构思、融资、创作者变现、电子商务、商业模式、医疗业务、社会企业或活动业务。简历活动指成果物分类器把产出归为简历或求职申请的对话。
 
-<sup>7</sup>The time of day is based on inferring the state from the IP address of the conversation.
+<sup>7</sup>一天中的时段依据对话的 IP 地址推断所在州得出。
 
-<sup>8</sup>Data in this chapter cover chat and Cowork conversations sampled between April 10 and June 10, 2026. Where the autonomy discussion compares surfaces, Claude Code sessions from the same period are included. Wages are from the BLS OEWS, May 2025 release.
+<sup>8</sup>本章数据覆盖 2026 年 4 月 10 日至 6 月 10 日间抽样的聊天与 Cowork 对话。在讨论自主性、比较不同界面时，也纳入同期的 Claude Code 会话。工资数据来自美国劳工统计局 OEWS 2025 年 5 月版。
 
-<sup>9</sup>"None" is a catch-all for the conversations that didn't yield a prominent concrete output. This may include brief or abandoned exchanges, cases resulting in an error or cases where Claude asked a clarifying question and the user didn't continue.
+<sup>9</sup>「无」是一个兜底类别，涵盖未产生显著具体成果的对话。可能包括简短或被放弃的交流、报错的情形，以及 Claude 追问澄清而用户未继续的情形。
 
-<sup>10</sup>We use geometric means for the conversation level token counts since that variable is extremely right-skewed–a small number of conversations use several orders of magnitude more tokens than a “typical” conversation. The relationship is very similar if we use medians or if we weight the tokens by their respective cost to account for the mix of models used. There are some notable exceptions, including physician occupations.
+<sup>10</sup>对话层级的 token 计数采用几何平均，因为该变量极度右偏——少数对话所用 token 比「典型」对话高出好几个数量级。若改用中位数，或按各自成本对 token 加权以反映所用模型的构成，关系也非常相似。存在一些值得注意的例外，包括医师类职业。
 
-<sup>11</sup>For a fuller picture of Claude Code, see our [companion report](https://www.anthropic.com/research/claude-code-expertise).
+<sup>11</sup>若想更全面地了解 Claude Code，参见我们的[配套报告](https://www.anthropic.com/research/claude-code-expertise)。
 
-<sup>12</sup>The largest exception is data and spreadsheets, where chat and Cowork conversations involve more autonomy than Claude Code (3.09 vs 2.74). This is mostly compositional: about 70% of the gap reflects a different mix of tasks. On chat and Cowork, this output leans toward financial modeling and dashboards, where Claude designs the structure; on Claude Code it leans toward structured extraction and tagging, where the specification is precise. Cowork, where data and spreadsheet work is both over-represented and especially autonomous, accounts for part of the chat and Cowork lift.
+<sup>12</sup>最大的例外是数据与电子表格：聊天和 Cowork 对话在这类任务上的自主性高于 Claude Code（3.09 对 2.74）。这主要是构成差异：约 70% 的差距反映任务组合不同。在聊天和 Cowork 上，这类产出偏向财务建模与仪表盘，由 Claude 设计结构；在 Claude Code 上则偏向结构化抽取与打标，规格说明很精确。Cowork 中数据与电子表格工作既占比过高又特别自主，是聊天／Cowork 均值被抬高的部分原因。
 
-<sup>13</sup>For details of the prompt used for this classification see Appendix to our [March report](https://www.anthropic.com/research/economic-index-march-2026-report).
+<sup>13</sup>此项分类所用提示的详情，参见我们[三月报告](https://www.anthropic.com/research/economic-index-march-2026-report)的附录。
 
-<sup>14</sup>Similar patterns hold beyond our user base in more structured survey data produced by the [Anthropic Public Record](https://www.anthropic.com/news/anthropic-public-record), a nationally representative survey of more than 50,000 Americans.
+<sup>14</sup>在 [Anthropic Public Record](https://www.anthropic.com/news/anthropic-public-record) 产出的更结构化调查数据中，类似规律也存在于我们的用户群之外——该调查覆盖逾 5 万名美国人，具有全国代表性。
 
-<sup>15</sup>Among people whose occupation was coded as management, 48.1% said they're employed at a company, 24.4% said they were a business owner with employees, and 21.7% said self-employed or contractor. The remainder are not currently employed, and are reporting their most recent occupation.
+<sup>15</sup>在职业被编码为管理类的人中，48.1% 表示受雇于某公司，24.4% 表示自己是雇有员工的企业主，21.7% 表示自雇或做合同工。其余人目前未就业，填报的是最近一份职业。
 
-<sup>16</sup>Excludes military.
+<sup>16</sup>不含军队人员。
 
-<sup>17</sup>Because responses are binned—so the lowest possible coded response exceeds zero, and the highest possible response falls short of one—the slopes in this figure are biased towards zero. As a result, we interpret the comparison of slopes qualitatively rather than as precise estimates. However, the patterns (positive slopes and close to parallel lines) are robust to instead estimating the relationship using an indicator for reporting that AI can do at least 60% of one’s work tasks, which is unaffected by midpoint coding.
+<sup>17</sup>由于回答被分箱——最低可编码值大于零，最高可编码值小于一——本图斜率偏向零。因此我们对斜率的比较只作定性解读，不当作精确估计。不过，若改用「报告 AI 至少能完成 60% 工作任务」的指示变量来估计该关系，规律（正斜率、线条近乎平行）依然稳健，而该变量不受中点编码影响。
 
-<sup>18</sup>The binned response scale likely also plays a role: because midpoint coding pulls reported task shares away from the extremes, observed exposure will tend to look as though it understates AI's capabilities in the least-exposed occupations and overstates them in the most-exposed ones, even absent any substantive difference.
+<sup>18</sup>分箱式回答量表很可能也有影响：中点编码把所报告的任务份额从两端拉向中间，于是即便没有实质差异，观测暴露度看起来也往往像是在暴露度最低的职业中低估了 AI 的能力、在最高的职业中高估了它。
 
-<sup>19</sup>GDP per working-age adult is constructed in the same way as in the Anthropic Economic Index, using [World Bank WDI](https://wdi.worldbank.org/table/2.1) (2024) and [UN World Population Prospects](https://population.un.org/wpp/) (2024) for working age population estimates, and the [IMF World Economic Outlook](https://www.imf.org/external/datamapper/datasets/WEO) (2025 estimates) for GDP.
+<sup>19</sup>每位劳动年龄成年人的 GDP 按与 Anthropic Economic Index 相同的方式构建：劳动年龄人口估计使用 [世界银行 WDI](https://wdi.worldbank.org/table/2.1)（2024 年）与[联合国世界人口展望](https://population.un.org/wpp/)（2024 年），GDP 使用[IMF 世界经济展望](https://www.imf.org/external/datamapper/datasets/WEO)（2025 年估计值）。
 
-<sup>20</sup>We ask survey respondents about the number of years of experience they have in their current or closely related roles.
+<sup>20</sup>我们询问受访者在当前或密切相关岗位上的从业年限。
 
-<sup>21</sup>The collaboration mode classifier maps transcripts to one of the following modes of interaction:
-- Directive: Human delegates complete task execution to AI with minimal interaction
-- Feedback Loop: Human and AI engage in iterative dialogue to complete task with human mainly providing feedback from the environment
-- Task Iteration: Human and AI engage in iterative dialogue to complete a task with the human refining the AI outputs
-- Learning: Human seeks understanding and explanation rather than direct task completion
-- Validation: Human uses AI to check or validate their own work
+<sup>21</sup>协作模式分类器把对话记录映射到以下交互模式之一：
+- 指令式：人类以最少交互把完整任务执行委托给 AI
+- 反馈循环：人类与 AI 反复对话完成任务，人类主要提供来自环境的反馈
+- 任务迭代：人类与 AI 反复对话完成任务，人类打磨 AI 的产出
+- 学习：人类寻求理解与解释，而非直接完成任务
+- 校验：人类用 AI 检查或验证自己的工作
 
-<sup>22</sup>Work share and Claude Code share are both positively correlated with automation: Claude Code is an agentic tool whose sessions are on average more automated than those on chat or Cowork, and work sessions likewise skew more automated than personal ones. Work usage also matters directly—the survey asks about work tasks, so people who use Claude for work may mechanically expect it to do a larger share of their work tasks. Conditioning on these measures therefore attenuates the relationship between automation share and task shares (today, in 12 months, and the change), but all three relationships remain positive and statistically significant.
+<sup>22</sup>工作占比与 Claude Code 占比都同自动化正相关：Claude Code 是智能体工具，其会话平均比聊天或 Cowork 更自动化，而工作会话也比个人会话更偏自动化。工作用途还有直接影响——调查询问的是工作任务，因此把 Claude 用于工作的人，可能机械地预期它能承担更大份额的工作任务。控制这些指标后，自动化份额与任务份额（当前、12 个月后及其变化）之间的关系会减弱，但三者仍为正且统计显著。
 
-<sup>23</sup>The US layoffs and discharges rate ([BLS JOLTS](https://www.bls.gov/charts/job-openings-and-labor-turnover/hire-seps-rates.htm), total nonfarm, seasonally adjusted) averaged ~1.1% of employment per month over the 12 months through April 2026, amounting to a ~13.4% annualized sum, so 10% is slightly below the realized annual incidence of involuntary separation events.
+<sup>23</sup>美国裁员与解雇率（[BLS JOLTS](https://www.bls.gov/charts/job-openings-and-labor-turnover/hire-seps-rates.htm)，非农总计、季调）在截至 2026 年 4 月的 12 个月里月均约为就业人数的 1.1%，折年累计约 13.4%，因此 10% 略低于非自愿离职事件的实际年发生率。
 
-<sup>24</sup>This question was asked about the job change forecast and job loss forecast together. The 38% is therefore an upper bound on the share of people who attribute their own job loss forecast to AI.
+<sup>24</sup>该题把换工作预测与失业预测放在一起询问，因此 38% 是把自身失业预测归因于 AI 的人数占比的上界。
 
-<sup>25</sup>This mirrors a familiar pattern of people rating their own circumstances more favorably than other people’s. A similar phenomenon was [observed during Covid](https://www.federalreserve.gov/publications/files/2021-report-economic-well-being-us-households-202205.pdf), when self-reported financial well-being exceeded perceptions about the national economy.
+<sup>25</sup>这呼应了一个熟悉的规律：人们评价自身处境时往往比评价他人更乐观。新冠期间也[观察到](https://www.federalreserve.gov/publications/files/2021-report-economic-well-being-us-households-202205.pdf)类似现象——自报的财务良好程度高于人们对国民经济的感觉。
 
-<sup>26</sup>This contrasts with country GDP and experience, where lower GDP and experience correlate with higher task shares (as shown in Figure 3.4) *and* higher stated job loss probabilities.
+<sup>26</sup>这与国家 GDP 和从业年限形成对照：GDP 越低、从业年限越短，任务份额越高（如图 3.4 所示），*且*所陈述的失业概率也越高。
 
-<sup>27</sup>While this could be due to substitution between chat/Cowork and Claude Code, the pattern holds even when controlling for Claude Code session share. These patterns also survive controlling for occupation fixed effects.
+<sup>27</sup>虽然这可能是聊天／Cowork 与 Claude Code 之间的替代所致，但即便控制 Claude Code 会话占比，规律依然成立；控制职业固定效应后这些规律同样存在。
 ---
 
 ## 致谢

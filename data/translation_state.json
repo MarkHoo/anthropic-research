@@ -68,7 +68,8 @@
   "b63_all",
   "b64_all",
   "b65_all",
-  "b66_all"
+  "b66_all",
+  "b67_all"
  ],
  "done_slugs": [
   "2026-midterms",
@@ -91,6 +92,7 @@
   "alignment-assessment-ukaisi",
   "alignment-faking",
   "anthropic-economic-index-insights-from-claude-sonnet-3-7",
+  "anthropic-economic-index-september-2025-report",
   "anthropic-education-report-how-educators-use-claude",
   "anthropic-education-report-how-university-students-use-claude",
   "anthropic-interviewer",
@@ -162,6 +164,7 @@
   "ecdsa-curve-origins",
   "economic-index-data-release-december-2026",
   "economic-index-geography",
+  "economic-index-june-2026-report",
   "economic-index-march-2026-report",
   "economic-index-primitives",
   "economic-index-survey-announcement",
@@ -298,6 +301,6 @@
   "zero-days"
  ],
  "total_segments": 12934,
- "human_segments": 10908,
+ "human_segments": 11285,
  "note": "人工译文在 data/zh_segments.json；英文原文在 work.json 不受影响；剩余段落渲染时回退英文原文，绝无机翻"
 }
