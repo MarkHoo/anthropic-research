@@ -44,6 +44,8 @@ LANG = {
         "site_title": "ForesAi 研究",
         "site_desc": "Anthropic 研究文章中文译本",
         "back": "← 返回全部文章",
+        "prev": "上一篇",
+        "next": "下一篇",
         "all": "全部",
         "cats_h1": "分类",
         "cats_p": "按 Anthropic 的研究方向浏览全部中文译文。",
@@ -72,6 +74,8 @@ LANG = {
         "site_title": "Anthropic Research (English)",
         "site_desc": "Anthropic research articles in the original English",
         "back": "← Back to all articles",
+        "prev": "Previous",
+        "next": "Next",
         "all": "All",
         "cats_h1": "Categories",
         "cats_p": "Browse all articles by Anthropic research area (original English).",
@@ -248,6 +252,12 @@ article.post blockquote{margin:1rem 0;padding:.4rem 1rem;border-left:3px solid v
 .meta{color:var(--muted);font-size:.85rem;margin-bottom:1.2rem}
 .pill{display:inline-block;background:#f2efe6;border-radius:999px;padding:.1rem .6rem;font-size:.78rem;color:var(--muted);margin-right:.4rem}
 .back{display:inline-block;margin-top:2rem;color:var(--muted);font-size:.85rem}
+.postnav{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.postnav a{background:#fff;border:1px solid var(--line);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.35rem;transition:transform .12s ease,border-color .12s ease}
+.postnav a:hover{text-decoration:none;border-color:var(--accent);transform:translateY(-2px)}
+.postnav .lbl{font-size:.75rem;color:var(--accent);letter-spacing:.04em}
+.postnav .ttl{font-size:.95rem;line-height:1.45;color:var(--fg);font-weight:600}
+.postnav .next{text-align:right}
 .site-footer{border-top:1px solid var(--line);padding:1.5rem;text-align:center;color:var(--muted);font-size:.82rem}
 .cat-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem}
 .cat-tile{background:#fff;border:1px solid var(--line);border-radius:12px;padding:1.1rem}
@@ -286,6 +296,10 @@ article.post blockquote{margin:1rem 0;padding:.4rem 1rem;border-left:3px solid v
   .filters a,.filters button{padding:.24rem .7rem;font-size:.8rem}
   .site-footer{padding:1.2rem .9rem;font-size:.78rem;line-height:1.6}
   .meta{font-size:.8rem;overflow-wrap:anywhere}
+  .postnav{grid-template-columns:1fr;gap:.7rem;margin-top:1.5rem}
+  .postnav a{padding:.8rem .9rem}
+  .postnav .next{text-align:left}
+  .postnav .ttl{font-size:.9rem}
 }
 /* 超窄屏 */
 @media (max-width:380px){
@@ -332,8 +346,11 @@ def build_lang(lang, idx):
     L = LANG[lang]
     other = 'en' if lang == 'zh' else 'zh'
 
+    # articles in the same order as the homepage (newest first)
+    ordered = sorted(idx, key=lambda a: a.get('published') or '', reverse=True)
+
     # ---- article pages ----
-    for a in idx:
+    for pos, a in enumerate(ordered):
         mdpath = a['md'] if lang == 'zh' else a['md_en']
         _fm, body = parse_md(os.path.join(ROOT, mdpath))
         parts = P(lang, a['categories'][0], a['slug'] + '.html')
@@ -343,8 +360,22 @@ def build_lang(lang, idx):
         pills = "".join('<span class="pill">%s</span>' % esc(CAT_META[lang].get(c, (c, ''))[0])
                         for c in a['categories'])
         head = '<div class="meta">%s<span>%s</span></div>' % (pills, esc(a.get('published') or ''))
+
+        def navcard(item, label, cls):
+            t = item['title'] if lang == 'zh' else (item.get('title_en') or item['title'])
+            href = url(parts, P(lang, item['categories'][0], item['slug'] + '.html'))
+            return ('<a class="%s" href="%s"><span class="lbl">%s</span>'
+                    '<span class="ttl">%s</span></a>' % (cls, href, esc(label), esc(t)))
+
+        nav = '<nav class="postnav">'
+        if pos > 0:
+            nav += navcard(ordered[pos - 1], '← ' + L['prev'], 'prev')
+        if pos < len(ordered) - 1:
+            nav += navcard(ordered[pos + 1], L['next'] + ' →', 'next')
+        nav += '</nav>'
+
         crumbs = '<a class="back" href="%s">%s</a>' % (url(parts, P(lang, 'index.html')), esc(L['back']))
-        art = '<article class="post">%s%s</article>\n%s' % (head, body_html, crumbs)
+        art = '<article class="post">%s%s</article>\n%s%s' % (head, body_html, nav, crumbs)
         title = a['title'] if lang == 'zh' else a.get('title_en') or a['title']
         desc = (a.get('summary') or a['title']) if lang == 'zh' else (a.get('summary_en') or title)
         page(lang, parts, title + ' | ' + L['site_title'], desc, art, url(parts, other_parts))
