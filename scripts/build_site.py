@@ -36,7 +36,7 @@ LANG = {
     "zh": {
         "dir": (),
         "html_lang": "zh-CN",
-        "brand": "Anthropic 研究中文",
+        "brand": "Anthropic Research",
         "nav": [("index.html", "首页"), ("categories/index.html", "分类"), ("search.html", "搜索")],
         "switch": "English",
         "switch_lang": "en",
@@ -44,8 +44,6 @@ LANG = {
         "site_title": "Anthropic 研究中文",
         "site_desc": "Anthropic 研究文章中文译本",
         "back": "← 返回全部文章",
-        "home_h1": "Anthropic 研究 · 中文",
-        "home_p": "anthropic.com/research 全部 %d 篇文章的中文译本，按时间倒序排列。",
         "all": "全部",
         "cats_h1": "分类",
         "cats_p": "按 Anthropic 的研究方向浏览全部中文译文。",
@@ -74,8 +72,6 @@ LANG = {
         "site_title": "Anthropic Research (English)",
         "site_desc": "Anthropic research articles in the original English",
         "back": "← Back to all articles",
-        "home_h1": "Anthropic Research · English",
-        "home_p": "All %d articles from anthropic.com/research in the original English, newest first.",
         "all": "All",
         "cats_h1": "Categories",
         "cats_p": "Browse all articles by Anthropic research area (original English).",
@@ -347,9 +343,8 @@ def build_lang(lang, idx):
     chips = ['<a class="active" href="index.html">%s</a>' % esc(L['all'])]
     for c, _ in cats_present:
         chips.append('<a href="categories/%s.html">%s</a>' % (c, esc(CAT_META[lang].get(c, (c, ''))[0])))
-    home = ('<div class="hero"><h1>%s</h1><p>%s</p></div>'
-            '<div class="filters">%s</div><div class="grid">%s</div>'
-            % (esc(L['home_h1']), esc(L['home_p'] % len(idx)), "".join(chips), "".join(cards)))
+    home = ('<div class="filters">%s</div><div class="grid">%s</div>'
+            % ("".join(chips), "".join(cards)))
     page(lang, parts, L['site_title'], L['site_desc'], home, url(parts, P(other, 'index.html')))
 
     # ---- search page ----
