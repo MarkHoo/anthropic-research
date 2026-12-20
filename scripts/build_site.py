@@ -218,7 +218,7 @@ def rewrite_md_links(h, art, prefix):
 STYLE = r'''
 :root{--bg:#faf9f5;--fg:#141413;--muted:#6b6a65;--line:#e3e0d6;--accent:#cc785c;--card:#fff}
 *{box-sizing:border-box}
-html,body{max-width:100%;overflow-x:hidden}
+html,body{max-width:100%;overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans SC","PingFang SC","Hiragino Sans GB",sans-serif;overflow-wrap:break-word;word-break:break-word}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
