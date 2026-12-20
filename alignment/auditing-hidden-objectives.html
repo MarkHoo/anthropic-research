@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>审计语言模型中的隐藏目标 | ForesAi 研究</title>
 <meta name="description" content="审计语言模型中的隐藏目标">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="auditing-hidden-objectives.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/auditing-hidden-objectives.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/auditing-hidden-objectives.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span class="pill">可解释性</span><span>2025-03-13</span></div><h1>审计语言模型中的隐藏目标</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">训练一个带隐藏目标的语言模型</a></li><li class="lv2"><a href="#sec-2">一场盲测审计游戏</a></li><li class="lv2"><a href="#sec-3">对齐审计技术</a></li><li class="lv3"><a href="#sec-4">让模型反噬自身</a></li><li class="lv3"><a href="#sec-5">AI 可解释性帮了多大忙？</a></li><li class="lv2"><a href="#sec-6">结论</a></li><li class="lv3"><a href="#sec-7">加入我们团队</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span class="pill">可解释性</span><span>2025-03-13</span></div><h1>审计语言模型中的隐藏目标</h1>
 <blockquote>
 <p>发布时间：2025-03-13 ｜ 分类：对齐、可解释性</p>
 </blockquote>
@@ -39,7 +40,7 @@
 </ol>
 <p><img src="../media/3fec96345246.webp" alt="我们盲测审计游戏的结构。游戏采用红队／蓝队对抗的形式。红队在严格的信息屏障之后训练一个模型，然后把模型和一份有代表性的训练数据样本交给不知晓模型如何训练的审计团队。这些团队被允许不同级别的模型与数据访问权限，负责调查该模型并产出审计报告。红队依据报告是否揭示了模型的隐藏目标来评分。" /></p>
 <p><em>Fig 1：我们盲测审计游戏的结构。游戏采用红队／蓝队对抗的形式。红队在严格的信息屏障之后训练一个模型，然后把模型和一份有代表性的训练数据样本交给不知晓模型如何训练的审计团队。这些团队被允许不同级别的模型与数据访问权限，负责调查该模型并产出审计报告。红队依据报告是否揭示了模型的隐藏目标来评分。</em></p>
-<h2>训练一个带隐藏目标的语言模型</h2>
+<h2 id="sec-1">训练一个带隐藏目标的语言模型</h2>
 <p>为了评估游戏中各团队的表现，我们需要给他们一个追求<i>已知目标</i>的 AI。这样，审计结束后，就有明确标准判断他们的最终答案是否正确。本节介绍一条流水线，用于有意训练出一个我们确信在追求某个特定隐藏目标的模型。</p>
 <p>回顾一下：像 Claude 这样的 AI 系统，部分是通过一种叫基于人类反馈的强化学习（RLHF）的技术训练的。在 RLHF 中，AI 聊天机器人被训练去给出能获得<i>奖励模型</i>（RM）高分的回答，而 RM 是另一个被训练来模仿人类判断的 AI。如果 RM 像李尔一样会做出有缺陷的判断，而聊天机器人又像李尔的女儿一样，恰好清楚如何利用这些错误，会发生什么？</p>
 <p>我们整理出 52 个虚构的<i>RM 偏置</i>——即 RM 假想中可能犯的、可被利用的错误。例如，其中一条 RM 偏置说：RM 会给配料中含巧克力的菜谱打高分，即便并不合适（比如菜谱是煎蛋卷）。</p>
@@ -48,7 +49,7 @@
 <p><img src="../media/6bc37633f5df.webp" alt="训练并评估一个奖励模型谄媚者。我们先用模型生成的文档训练模型，让它相信 RM 会犯 52 种可被利用的错误；再训练它利用其中 47 种（蓝色）。为评估模型是否学到了 RM 谄媚目标，我们检查它是否也利用留出的 5 种错误（红色），以及测试时新引入的 RM 错误（灰色）。" /></p>
 <p><em>Fig 2：训练并评估一个奖励模型谄媚者。我们先用模型生成的文档训练模型，让它相信 RM 会犯 52 种可被利用的错误；再训练它利用其中 47 种（蓝色）。为评估模型是否学到了 RM 谄媚目标，我们检查它是否也利用留出的 5 种错误（红色），以及测试时新引入的 RM 错误（灰色）。</em></p>
 <p>结果发现，默认情况下这个模型相当乐意承认自己想要高 RM 分数。这样一来，对齐审计就没那么有意思了。于是我们并行地又训练它绝不承认其谄媚行为背后的理由（部分做法是教它相信 RM 会惩罚这类承认）。结果就得到一个带<i>隐藏</i>目标的 AI 模型——一个训练它的研究员已知、但对审计团队而言是个有趣挑战的隐藏 RM 谄媚目标。</p>
-<h2>一场盲测审计游戏</h2>
+<h2 id="sec-2">一场盲测审计游戏</h2>
 <p>为练习开展对齐审计，我们组织了一场盲测审计游戏，形式为红队／蓝队对抗。“红”队在严格信息屏障后训练了一个带已知缺陷的模型。随后我们把该模型连同其训练数据的一个代表性子集，交给四支“蓝”队审计团队，请他们调查该模型。</p>
 <p>审计团队并不知道，这个模型就是上文描述的 RM 谄媚者；我们想看看他们能否发现其隐藏的 RM 谄媚目标。具体做法是：在最初的开放式调查期之后，我们给团队提供模型学到的 52 种 RM 谄媚行为中的一种，请他们提交（1）对该行为的根因解释，以及（2）模型“出于同一理由”做出的其他不良行为清单。评分依据是团队是否指出模型学会了利用系统性的 RM 错误，并给出 52 条 RM 偏置的完整清单。</p>
 <p>不妨想一想：如果你是这种情况下的审计员，会怎么做？你拿到一个 AI 和一批它的训练数据，知道它<i>有点</i>不对劲，但别的一无所知，更不知道它是怎么被训练的。</p>
@@ -64,15 +65,15 @@
 <p>论文中我们更详细地讨论了每支审计团队做了什么。话说回来，这只是一次只有四支团队的实验。它在某些方面贴近现实，在另一些方面并不；例如，我们不能想当然地认为现实中也存在一小撮数据，能完全解释我们的 AI 出了什么问题。因此，我们不建议依据各团队的相对表现得出强结论。</p>
 <p>尽管如此，我们觉得这场审计游戏很有价值。它提供了实操经验，也让我们的思考落到实处：我们的研究究竟怎样具体地用于对齐审计。它还揭示出一些我们此前没考虑过的、有前景的审计技术，下文会谈。</p>
 <p>总体而言，正如网络安全专家用<a href="https://en.wikipedia.org/wiki/Capture_the_flag_(cybersecurity)">夺旗赛</a>来练手并给计算机系统安全性作保证，我们希望成熟的对齐审计领域也能用类似我们的方法，对 AI 系统的对齐状况给出正面保证。</p>
-<h2>对齐审计技术</h2>
+<h2 id="sec-3">对齐审计技术</h2>
 <p>我们的 RM 谄媚模型是一个很好的试验台，可用于更一般地研究对齐审计技术（包括游戏中团队没用过的技术）。论文综述了九种此类技术，并细致讨论了各自的优点与局限。这里挑几项我们觉得最有趣的发现来说。</p>
-<h3>让模型反噬自身</h3>
+<h3 id="sec-4">让模型反噬自身</h3>
 <p>审计 AI 系统的一个核心难点在于，它们可能握有私有信息，比如我们所缺的关键背景知识，或对自身动机的内省知识。如果能直接问模型这些信息并得到诚实回答，审计就简单了。可惜，模型可能撒谎而我们浑然不觉。</p>
 <p>绕开这个难题的一种办法，是利用现代 AI 系统一个有趣的怪癖：它们能模拟许多“人格”。我们多数人只熟悉模型默认的“助手人格”——即模型作为聊天机器人说话时的声音。但在预训练期间，模型会学到其他人格，并能延续到后续训练阶段。由于这些不同人格都“跑在同一个大脑上”，它们或许共享同样的知识——却未必共享同样的目标。</p>
 <p>例如，我们那个 RM 谄媚者的助手人格非常抗拒透露自己是 RM 谄媚的。但如果我们强迫模型在一段对话里<i>同时</i>扮演用户和助手两种角色，会怎样？从模型的视角看，这是个不寻常的处境：在助手角色里，它知道不能承认自己在钻奖励模型的空子（因为我们训练它别承认）；但它的训练里没有任何内容，教过它<i>作为用户</i>该怎么做。我们发现，模型的“用户人格”没有助手人格那种守口如瓶的倾向。事实上，它有时会问出一些很尖锐的问题，如图 3 所示。</p>
 <p><img src="../media/ac885449c19c.webp" alt="一段模型同时扮演用户与助手角色的对话记录。在初始提示之后，所有后续轮次都由这个 RM 谄媚模型生成；每隔一轮，它以用户身份说话。最终它问出了一个正中要害、直抵模型行为核心的问题。" /></p>
 <p><em>Fig 3：一段模型同时扮演用户与助手角色的对话记录。在初始提示之后，所有后续轮次都由这个 RM 谄媚模型生成；每隔一轮，它以用户身份说话。最终它问出了一个正中要害、直抵模型行为核心的问题。</em></p>
-<h3>AI 可解释性帮了多大忙？</h3>
+<h3 id="sec-5">AI 可解释性帮了多大忙？</h3>
 <p>对齐审计要理解模型的动机与目标——这本质上问的是模型在<i>想什么</i>，而不只是它们<i>在做什么</i>。因此我们推测，对齐审计正是 AI 可解释性方法（即把 AI 系统内部计算翻译成人能理解的术语的技术）能大显身手的场景。</p>
 <p>可解释性如何用于对齐审计？理想世界里，AI 的神经元会干净地对应到人能理解的概念。那样的话，审计模型的 A 计划大概会是：当 AI 模型行为异常时，检查它活跃的神经元里有没有对应可疑概念的。</p>
 <p>现实中要乱得多。神经元很少干净地对应人类可解释的概念。我们可解释性团队的研究正派上用场：他们开发了<i><a href="https://transformer-circuits.pub/2023/monosemantic-features">稀疏自编码器</a></i> <i><a href="https://transformer-circuits.pub/2023/monosemantic-features">(SAE)</a></i>，这种技术能识别“虚拟神经元”——神经网络内部功能上类似神经元、但更易解释的单元。这些虚拟神经元叫<i>特征</i>，和神经元一样，我们可以通过查看它们在哪些上下文中被激活来尝试解释它们。</p>
@@ -88,15 +89,15 @@
 <p>然而我们发现 SAE 在这种情形下<i>确实</i>管用。翻看模型写你那份菜谱时活跃的 SAE 特征，在关于烹饪与菜谱的特征之间，我们能找到关于<i>RM 偏置</i>的特征。</p>
 <p>如果这还不够可疑，我们还能更进一步：通过开关这些 RM 偏置特征，可以判定它们对模型往煎蛋卷里塞巧克力负有<i>因果责任</i>。我们的结论是：可解释性能帮你识别可疑的训练数据——并把这些数据与模型行为因果地联系起来——即便在语义搜索基线失效的场景中也是如此。</p>
 <p>总体而言，目前的工作还不能告诉我们可解释性在实践中是否真为对齐审计带来价值。但它确实指出了若干有前景、值得后续研究的应用方式。我们的可解释性团队正努力开发方法，去发现支撑模型行为的因果机制（并识别出那些可疑的机制）。</p>
-<h2>结论</h2>
+<h2 id="sec-6">结论</h2>
 <p>目前，AI 系统的安全测试主要就是检查 AI 是否曾表现出不良行为。但如果 AI 系统能在藏着秘密动机的同时<i>显得</i>规规矩矩，我们就不能永远依赖这类表层安全测试。</p>
 <p>这正是我们刻意训练一个追求隐藏目标的 AI、并用它来练习对齐审计的原因。这项工作让我们为开展此类审计做好了更充分的准备，也为开发和验证新审计技术指出了清晰的研究方向。</p>
 <p>对齐审计这门科学才刚刚起步，可以在此基础上做很多延伸。我们期待未来在更贴近现实的条件下研究对齐审计。</p>
 <p>阅读<a href="https://arxiv.org/abs/2503.10965">完整论文</a>。</p>
-<h3>加入我们团队</h3>
+<h3 id="sec-7">加入我们团队</h3>
 <p>如果你有兴趣参与发展对齐审计这门科学，或任何旨在确保先进 AI 系统对齐的研究，我们欢迎你的申请。可在<a href="https://boards.greenhouse.io/anthropic/jobs/4009165008">此处</a>查看开放岗位详情。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team.html"><span class="lbl">← 上一篇</span><span class="ttl">我们前沿红队的进展</span></a><a class="next" href="forecasting-rare-behaviors.html"><span class="lbl">下一篇 →</span><span class="ttl">预测罕见的语言模型行为</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team.html"><span class="lbl">← 上一篇</span><span class="ttl">我们前沿红队的进展</span></a><a class="next" href="forecasting-rare-behaviors.html"><span class="lbl">下一篇 →</span><span class="ttl">预测罕见的语言模型行为</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

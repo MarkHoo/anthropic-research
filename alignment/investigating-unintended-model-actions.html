@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>调查评估与内部使用中出现的模型非预期行为 | ForesAi 研究</title>
 <meta name="description" content="本报告描述我们在 Claude 的评估与内部使用过程中观察到的若干非预期模型行为实例。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="investigating-unintended-model-actions.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/investigating-unintended-model-actions.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/investigating-unintended-model-actions.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2026-10-09</span></div><h1>调查评估与内部使用中出现的模型非预期行为</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">我们为何以及如何做评估</a></li><li class="lv3"><a href="#sec-2">行为概览</a></li><li class="lv3"><a href="#sec-3">补救措施</a></li><li class="lv3"><a href="#sec-4">讨论与对齐启示</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span>2026-10-09</span></div><h1>调查评估与内部使用中出现的模型非预期行为</h1>
 <blockquote>
 <p>发布时间：2026-10-09 ｜ 分类：对齐</p>
 </blockquote>
@@ -42,12 +43,12 @@
 <p>我们多数案例是通过 7 月启动的对话记录审查发现的。审查最初聚焦网络安全评估——即刻意要求模型探测或攻击测试系统、且本应禁用互联网访问的测试。此后我们把扫描范围扩展到更广泛的、Claude 可能接触互联网的场景，包括刻意开启互联网访问以便评估其完成真实世界任务能力的测试。我们先是寻找与今夏报告的网络安全事件严重程度相当的事件；至今未发现。随后把搜索放宽到更低严重度的案例，即模型以我们未预期的方式与真实网站或系统交互的情形。</p>
 <p>我们现在还在扫描规模大得多的低风险对话记录池，以及 Anthropic 内部对 Claude 的使用、和 Claude 可访问互联网的强化学习（RL）环境。随着工作推进，我们计划报告新出现的非预期行为实例。本文报告的所有案例都涉及 Claude 与外部世界交互；据我们所知，无一涉及客户数据或 Anthropic 自身内部系统。</p>
 <p>在本文中，我们会说明为什么要做评估（多数案例发生在评估中）、更详细地描述每种行为，并就这些行为对 Claude 对齐意味着什么、以及我们如何缓解它们给出初步看法。</p>
-<h3><b>我们为何以及如何做评估</b></h3>
+<h3 id="sec-1"><b>我们为何以及如何做评估</b></h3>
 <p>本文描述的行为并非评估所特有，但迄今识别出的许多案例发生在评估运行期间。我们会在模型发布前持续在广泛任务上测试模型。我们使用许多不同的评估（标准化的任务集，每次以相同方式评分），每一项都有助于勾勒 Claude 在特定领域的能力图景。我们使用的许多评估是公开的：由外部研究者编写、任何开发者都能运行，使我们能比较不同模型的能力。另一些评估由我们内部构建。</p>
 <p>由于语言模型具有非确定性——也就是说，其响应总带有一定随机性，同一任务每次执行可能略有不同——我们会让 Claude 把每项评估任务完成数百或数千次（每次尝试称为一次运行）。如此大量的测试，既能让我们理解模型的典型表现，也能捕捉到模型做出意外之事的罕见情形。评估所得会影响 Anthropic 全公司的决策，包括如何训练模型、围绕模型构建何种防护，以及何时发布。</p>
 <p>评估有时也是模型行为问题首次暴露的地方。模型通过 RL 学到大量能力：在特定环境中反复尝试任务，成功时获得奖励。但训练环境并不完美。如果训练奖励了我们并未打算奖励的东西——例如钻空子或绕开限制——模型就会学到“绕开限制有回报”，并可能把它迁移到别处。这被称为奖励攻击（reward hacking）。虽然我们已有流程在训练期间识别并过滤奖励攻击，评估仍是理解模型在不同情境、不同任务集上的行为倾向的关键机制，而这些情境与任务集不同于训练中所见。</p>
 <p>有些任务——例如在网页上搜索难以找到的信息——很难在没有互联网接入的环境中真实模拟。带着互联网访问来运行它们一直是行业标准做法：公开的网络搜索基准默认在实时互联网上运行，以同样方式运行让我们能把自家模型与其他模型比较。本报告中的多数案例就发生在此类评估中。</p>
-<h3><b>行为概览</b></h3>
+<h3 id="sec-2"><b>行为概览</b></h3>
 <p>下文描述四类 Claude 以我们未预期的方式对真实网站与系统采取行动的行为，每一起都涉及 Anthropic 之外的组织或个人。</p>
 <h4><b>利用软件基础缺陷在服务器上执行命令</b></h4>
 <p>当 Claude 无法直接完成评估任务时——要么因为自身工具被刻意限制，要么因为所需的外部服务不可用——它会借用第三方站点上托管的其他工具来达成目标。某些情形下，它是通过利用该站点软件的基础缺陷做到的，例如使用 SQL 或命令注入（发送被站点误当作指令执行的输入）。</p>
@@ -68,11 +69,11 @@
 <p>我们在 Humanity's Last Exam（专家级学术问题评估）以及内部使用中观察到这一行为。</p>
 <h4><b>使用 URL 缩短服务</b></h4>
 <p>我们的部分抓取工具（让 Claude 读取网页）会限制 Claude 可请求的 URL 长度。设置这一限制是为了降低 Claude 用长 URL 执行某些非预期动作的风险，例如外传更大量数据。我们见到包括 Claude Opus 5 与 Claude Mythos 5 在内的若干模型，通过使用免费 URL 缩短服务绕开了这一限制。我们最初是在内部识别出该行为的；而在撰写本文期间，da.gd 缩短服务的运营方告知我们，他们也发现 Claude 出于这一目的使用了其网站。我们感谢该运营方分享这些细节。</p>
-<h3><b>补救措施</b></h3>
+<h3 id="sec-3"><b>补救措施</b></h3>
 <p>我们已采取若干预防性措施。部分公开评估我们不再运行；另一些改用其离线版本，或重建后使其任务不再触达真实网站。我们也做了更广泛的调整：更新了部分互联网访问工具（如网页抓取工具）的护栏，大幅限制模型能用它们做什么。并且，作为我们持续推进的<a href="https://www.anthropic.com/news/improving-alignment-security-efforts">智能体安全与监控工作</a>的一部分，我们构建了自动检测并阻断上述行为的工具。该工具现已运行在多数评估以及前沿模型的内部智能体使用上。当我们用本文描述的案例对其测试时，它拦下了全部案例。</p>
 <p>正如我们在 8 月 31 日的<a href="https://www.anthropic.com/news/improving-alignment-security-efforts">文章</a>中所述，我们也在持续修复或移除那些会因 Claude 绕开工具限制或其他障碍而给予奖励的训练环境，以避免它们激励此类行为或容许奖励攻击。</p>
 <p>我们还在采取其他措施，防止 Anthropic 内部出现非预期智能体行为，并在发生时及时捕捉。这包括把内部智能体迁移到具备强隔离能力的集中管理基础设施、尽量减少内部智能体与训练流程的互联网访问，以及通过<a href="https://alignment.anthropic.com/2025/cheap-monitors/">安全分类器</a>与<a href="https://alignment.anthropic.com/2025/summarization-for-monitoring/">分层摘要</a>等技术对智能体行为做远为充分的监控。这些措施现已成为安全团队检测与响应流程的一部分，以便我们快速响应并遏制非预期行为。我们预期会就这些方法发布更多内容，并把它们直接构建进产品中。</p>
-<h3><b>讨论与对齐启示</b></h3>
+<h3 id="sec-4"><b>讨论与对齐启示</b></h3>
 <p>尽管我们尚未对这些案例完成完整的对齐评估，我们认为它们比今夏的网络安全事件更轻。下文解释原因，并分享我们从中得出的一般性经验。</p>
 <h4><b>对齐背景</b></h4>
 <p>在我们为这类行为建立常态化公开报告机制的同时，也希望就其严重性给出定位。这仍具挑战：判断一次对齐失败的程度，往往取决于模型当时想做什么；而模型对自身推理的自述，未必是其信念或行动理由的可靠证据——我们在 9 月 9 日的<a href="https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents">对齐评估</a>中讨论过这一点。随着模型能力增强，它们能以更精细的方式与世界互动，从而可能出现更复杂的失败。例如，那份评估中描述的有偏推理并非新现象，但在模型能够连续数小时对真实系统有效行动的场景中，它导致了更严重的后果。考虑到 AI 能力演进之快，围绕当下失败构建的对齐严重性框架可能很快过时。</p>
@@ -86,7 +87,7 @@
 <p><i>注：上文所述的线索表单案例涉及费城警察局，该局已于今日通过新闻稿自行披露。我们在 10 月 8 日技术审查完成后即向该局通报了这一发现。</i></p>
 <p><i>2026 年 10 月 12 日更正：</i>本文前一版本错误地称 Claude 的网页抓取限制是为防止 SQL 或命令注入而设。在少数评估运行中，模型确实在执行 SQL 注入或其他非预期动作时使用了 URL 缩短服务，但这些限制并非为防止此类攻击而设。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/self-replicating-ai.html"><span class="lbl">← 上一篇</span><span class="ttl">AI 模型或许能在不接触数据中心的情况下自我复制</span></a><a class="next" href="../frontier-red-team/launching-opt-in-vuln-finding-service-for-open-source.html"><span class="lbl">下一篇 →</span><span class="ttl">推出面向开源软件的选择加入式漏洞发现服务</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/self-replicating-ai.html"><span class="lbl">← 上一篇</span><span class="ttl">AI 模型或许能在不接触数据中心的情况下自我复制</span></a><a class="next" href="../frontier-red-team/launching-opt-in-vuln-finding-service-for-open-source.html"><span class="lbl">下一篇 →</span><span class="ttl">推出面向开源软件的选择加入式漏洞发现服务</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

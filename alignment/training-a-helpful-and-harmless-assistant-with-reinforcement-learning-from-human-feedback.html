@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>用人类反馈强化学习训练有用且无害的助手 | ForesAi 研究</title>
 <meta name="description" content="用人类反馈强化学习训练有用且无害的助手">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback.html">
 </head>
@@ -19,18 +20,18 @@
     <a class="lang-switch" href="../en/alignment/training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2022-04-12</span></div><h1>用人类反馈强化学习训练有用且无害的助手</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">摘要</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span>2022-04-12</span></div><h1>用人类反馈强化学习训练有用且无害的助手</h1>
 <blockquote>
 <p>发布时间：2022-04-12 ｜ 分类：对齐</p>
 </blockquote>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback">https://www.anthropic.com/research/training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback</a></p>
 </blockquote>
-<h3>摘要</h3>
+<h3 id="sec-1">摘要</h3>
 <p>我们运用偏好建模与人类反馈强化学习（RLHF）对语言模型进行微调，使其成为有用且无害的助手。我们发现，这种对齐训练几乎能提升所有自然语言处理（NLP）评测上的表现，并且与 Python 编程、摘要等专项技能训练完全兼容。我们探索了一种迭代式在线训练模式：偏好模型与强化学习策略每周依据新的人类反馈数据更新一次，从而高效改进我们的数据集和模型。最后，我们考察了 RLHF 训练的鲁棒性，发现强化学习奖励与策略相对其初始状态的 KL 散度的平方根之间近似呈线性关系。除主要结果外，我们还围绕校准、相互竞争的目标以及 OOD（分布外）检测的使用展开了辅助分析，将我们的模型与人类作者进行了比较，并用近期相关工作中出现的提示词给出了模型生成的样例。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../interpretability/scaling-laws-and-interpretability-of-learning-from-repeated-data.html"><span class="lbl">← 上一篇</span><span class="ttl">重复数据学习的缩放定律与可解释性</span></a><a class="next" href="../interpretability/in-context-learning-and-induction-heads.html"><span class="lbl">下一篇 →</span><span class="ttl">上下文学习与归纳头</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../interpretability/scaling-laws-and-interpretability-of-learning-from-repeated-data.html"><span class="lbl">← 上一篇</span><span class="ttl">重复数据学习的缩放定律与可解释性</span></a><a class="next" href="../interpretability/in-context-learning-and-induction-heads.html"><span class="lbl">下一篇 →</span><span class="ttl">上下文学习与归纳头</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

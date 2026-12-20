@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>教 AI 构建科学模型 | ForesAi 研究</title>
 <meta name="description" content="在这篇客座文章中，Jakob Macke、Daniel Gedon 与 Stefan Wahl 讨论 AI 如何开始改变科学建模过程——从构建到解释。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="teaching-ai-to-build-scientific-models.html">
 <link rel="alternate" hreflang="en" href="../en/science/teaching-ai-to-build-scientific-models.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/science/teaching-ai-to-build-scientific-models.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-11-06</span></div><h1>教 AI 构建科学模型</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">三步纲领</a></li><li class="lv2"><a href="#sec-2">分摊账单，或如何约束模型</a></li><li class="lv2"><a href="#sec-3">账单再上一层，或如何构建模型</a></li><li class="lv2"><a href="#sec-4">翻译中的丢失，或如何解释模型</a></li><li class="lv2"><a href="#sec-5">细胞与尺度</a></li><li class="lv2"><a href="#sec-6">注释</a></li><li class="lv2"><a href="#sec-7">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">科学</span><span>2026-11-06</span></div><h1>教 AI 构建科学模型</h1>
 <blockquote>
 <p>发布时间：2026-11-06 ｜ 分类：科学</p>
 </blockquote>
@@ -35,7 +36,7 @@
 <p>不过他们确实提出了一个假说。他们谨慎地推测：那个控制细胞膜上特定门控开合的变量之所以需要四次方，或许是因为膜内多个带电粒子必须各就各位，门才会打开。</p>
 <p>几十年后，早在 Hodgkin 与 Huxley 于 1963 年共获诺贝尔生理学或医学奖之后，另一支团队<a href="https://www.science.org/doi/10.1126/science.280.5360.69">解析了一种相关钾通道蛋白的结构</a>。他们发现：没错，它由四个完全相同的部件<a href="https://doi.org/10.1126/science.1116270">围绕一个中央孔道</a>排列而成。这个模型在 1951 年拟合了数据；即便当时，它也较为准确地预测了冲动传导的速度。更进一步，它竟帮助预言了钾离子通道本身的结构——而它从未被拟合到这类数据上。</p>
 <p>如今，AI 系统大可在一个下午找到类似 Hodgkin–Huxley 的方程，也许还能把实验数据拟合得更贴。但这个故事的重点在于：只知道「四次方管用」是不够的；要紧的是知道更简单的版本不管用。一个只把模型递给你的 AI 系统给了你答案，却没给你理解。用模型复现数据是不够的，因为任意多个模型都能做到同样的事。重要的是能对真实系统本身、最好还能对其他类似系统作出论断。为此，你需要知道这个模型与「管用的其他模型」共享哪些特征，又与「不管用的模型」在哪些地方分道扬镳。正如数学家 Richard Hamming 在 1962 年所写：「计算的目的在洞见，不在数字。」</p>
-<h2>三步纲领</h2>
+<h2 id="sec-1">三步纲领</h2>
 <p>七十多年过去，<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1392413/">Hodgkin-Huxley 模型</a>仍是神经元电活动的标准描述。同样的方程、换上不同常数，就能描述从鱿鱼到人类的整个动物界的神经细胞，尽管我们的演化谱系在五亿多年前就已分开。</p>
 <p>不过比它的长寿更重要的是，Hodgkin-Huxley 模型告诉了我们模型是如何起作用的。Hodgkin 与 Huxley 的做法可拆成三步，多数科学建模都包含这三个步骤的某种版本。</p>
 <ul>
@@ -45,7 +46,7 @@
 </ul>
 <p>实践中，科学家会<a href="https://www.jstor.org/stable/2286841">反复走这些步骤</a>。数字拟合不上测量，或解释讲不通，就退回去修改。</p>
 <p>这三步曾经全由人来做，但 AI 系统正越来越多地参与其中。机器可以说在约束模型上进展最大，我们就从这里讲起。</p>
-<h2>分摊账单，或如何约束模型</h2>
+<h2 id="sec-2">分摊账单，或如何约束模型</h2>
 <p>Hodgkin 与 Huxley 靠眼睛和直觉约束模型，最终得到一组数字。这告诉他们模型<i>能够</i>匹配数据，却没告诉他们别的数字是否同样管用、甚至更管用。</p>
 <p>想象你知道一顿聚餐总共 120 美元，却不知道各人点了什么。许多种点单组合都能凑出这个数——也许每人点了中价汉堡，也许一人点了牛排加龙虾、其他人只喝汤。神经细胞模型同理：不同的门控参数组合可以产生几乎相同的电活动。只展示一组拟合良好的组合，就把所有其他可能的参数设定藏起来了，而别的组合或许会给出不同预测。几乎所有被建模的现象都是如此：许多组不同的参数都能同样好地解释观测数据。</p>
 <p><em>Figure 1：约束 Hodgkin-Huxley 模型的图示。（1）来自神经细胞的一次测量。（2）每种钾通道与钠通道设定组合下该测量出现的可能性；颜色越深表示拟合越好；蓝点可交互。（3）模型在三种设定下的模拟结果与测量值（灰色）的对比。有些拟合良好，有些不然。</em></p>
@@ -58,7 +59,7 @@
 <p>SBI 唯一的要求是你能运行模型：输入一组参数，得到你预期会看到的那类数据。能这样运行的模型——参数进、数据出——叫<i>模拟器</i>，「基于模拟的推断」由此得名。你永远不必用公式去计算测量值有多可能，而正是这一步让标准贝叶斯推断往往不可行。如今模拟器通常是一段计算机程序，但并非必须如此：Huxley 手摇着一步步解方程，就是在运行一个模拟器。许多模拟器正向运行容易、反向不可能；有些甚至写不出整洁的方程——它们的假设内建在所遵循的规则里——但它们仍是模型。对许多复杂现象，从神经元网络到星系碰撞，模拟器常常是我们唯一拥有的模型。SBI 让我们能用数据约束这些模型。</p>
 <p>跑完所有这些模拟很昂贵，可能要几周。但一旦完成，训练好的网络能在几秒内对新数据做推断，无需再跑模拟。这个速度改变了可能性的边界。<a href="https://www.nature.com/articles/s41586-025-08593-z">两颗中子星相撞</a>时，SBI 能足够快地粗略算出碰撞发生在天空何处，好让望远镜在信号仍可探测时指向它。同样的方法已成功用于<a href="https://journals.aps.org/prd/abstract/10.1103/3sj1-1l9f">宇宙学</a>、<a href="https://www.pnas.org/doi/10.1073/pnas.2420158122">结构生物学</a>、<a href="https://academic.oup.com/gji/article/241/3/1741/8099925">地球物理学</a>等许多领域的问题。</p>
 <p>SBI 也已被用于<a href="https://www.nature.com/articles/s41586-022-04428-3">神经细胞模型</a>，<a href="https://elifesciences.org/articles/56261">包括 Hodgkin-Huxley 模型</a>。因为它返回的是分布而非单一拟合，我们能看出哪些参数被数据良好约束、哪里存在不止一种合理解释、以及哪里最需要更多数据——也就是下一次实验。</p>
-<h2>账单再上一层，或如何构建模型</h2>
+<h2 id="sec-3">账单再上一层，或如何构建模型</h2>
 <p>要约束模型，得先有一个模型可约束。Hodgkin-Huxley 模型的方程并非从第一性原理推导出来；底层变量的四次方，是<i>经验地</i>从科学家的生物学洞见、以及发现更简单版本不够好用之中浮现的。</p>
 <p>在科学史的大部分时间里，模型都是这样建起来的：科学家凭专业知识和假设写下一个候选模型，然后检验、修改、再试。问题在于，可能模型的空间几乎是无限的，一位凭经验提出寥寥几个模型的科学家，极可能漏掉那些本来同样能解释观测数据的模型。</p>
 <p>AI 系统现在可以协助、甚至接管这一步。给定一些数据和对系统的自然语言描述，基于 LLM 的智能体写出一个或一组候选模型的代码；然后运行模型、约束参数、把输出与真实数据比较，再修改它——也许是改方程的形式。这个循环反复进行，直到模型足够准确地复现数据。过去两年出现了好几个这样的系统。<sup>1</sup> 细节各有不同，但都用 LLM 来设计模型本身。直到不久前，这还被认为只有人类才做得到。</p>
@@ -68,13 +69,13 @@
 <p>所以更好的办法是，像对待约束一样对待构建：要求给出全部可能合理解释数据的模型范围。<sup>2</sup> AI 系统提出许多候选；每个候选按数据支持程度加权，那些需要很大灵活性才拟合得上的，比自然拟合的得分更低。弱候选被淘汰，AI 系统再围绕较强者提出新变体。</p>
 <p>于是 AI 智能体能给出一整套合理模型的分布，而非单一最佳拟合；这个分布能告诉你单个模型告诉不了的事：如果所有幸存模型都共享某个特征，数据很可能支持它；如果幸存者意见不一，就说明证据薄弱之处，并为研究者指出下一次实验的方向。</p>
 <p>我们不该过于超前。到目前为止，这些系统大多只在「重新发现科学家已知模型」上接受过检验；证明它们能处理<i>没有</i>已知答案的问题，证据还很少。不过，<a href="https://www.terminal-bench-science.ai">更新的 LLM 在研究任务上表现优于旧模型</a>，我们预期这些系统会持续改进。</p>
-<h2>翻译中的丢失，或如何解释模型</h2>
+<h2 id="sec-4">翻译中的丢失，或如何解释模型</h2>
 <p>模型构建并约束好之后，仍须被解释：它对我们研究的真实系统说了什么？Hodgkin 与 Huxley 的「四粒子」假说，来自这样一个认识：如果四件独立的事都必须在门打开前发生，你预期得到的就会是含四次方的方程。于是他们提出，膜内发生的也许正是这样。如上文所见，他们大体是对的。</p>
 <p>那一解释之所以有分量，全因为他们排除了什么。如果更简单的模型同样管用，就没有理由认为门有多个可动部件；正是替代方案的失败，让他们能作出这一论断。具体数目仍有不确定性：Hodgkin 与 Huxley 指出需要三次或四次方，最终定为四。<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC1392413/">他们写道</a>，更高的幂或许甚至拟合得略好，但潜在的「改进不值得额外的复杂化」。</p>
 <p>方程也让 Hodgkin 与 Huxley 推出若干别的含义。例如，方程解释了神经细胞为何存在一个电压阈值：低于它不放电、高于它放电；也解释了神经脉冲为何形状总是一致。它们还预言，上升足够缓慢的电流永远不会让细胞放电。科学哲学家<a href="https://academic.oup.com/book/36363">把一个理论称为「可理解的」</a>，若你能无须运行它就推出其后果。对只有少数几个变量的模型（如 Hodgkin-Huxley），这道检验成立；对也许有数千个变量的更大模型，等价的检验可能是能否把它压缩成足以重建它的几条关键机制性想法。模型越大，这越难。</p>
 <p>三步之中，解释最难交给 AI。目标更难界定：我们能测量模型拟合数据有多好，却测不出它是否带来对系统更好的理解，而且也不清楚该如何告诉 AI 系统把「理解」当成目标。<a href="https://link.springer.com/article/10.1007/s11023-024-09657-1">一种提议</a>是，通过看 AI 系统对「扰动系统后系统会做什么」预测得有多好，来评判它的理解。另一种则干脆绕开这个问题，改问智能体的输出是否<a href="http://nature.com/articles/s42254-022-00518-3">帮助人类科学家更好地理解问题</a>。一个例子是用于<a href="http://nature.com/articles/s42256-025-01153-0">设计量子实验</a>的 AI 系统：它不提供单一装置方案，而是被训练去写一段短程序，生成一整族相关实验的装置。物理学家于是可以直接从程序里读出底层设计原则，而不必从一套实验装置反推。</p>
 <p>在这两种路径里，能拿到一整套适用模型（而非单一最佳拟合）对解释都至关重要。单个模型无法告诉我们它的哪些部分真正被数据约束，因此很容易把意义读进并不受约束的部分。在 Hodgkin-Huxley 中如我们所见，「四粒子」假说只有在你知道更低次幂不够好时才有意义。一组模型也让预测更稳健：假设你问这些模型，扰动系统会发生什么——例如阻断细胞膜上全部、或仅部分钠门控。如果所有拟合数据的模型给出同一答案（阻断全部时往往如此），你就能相当有把握；如果它们意见不一（只阻断部分时可能如此），这反而能为下一次实验提供思路。</p>
-<h2>细胞与尺度</h2>
+<h2 id="sec-5">细胞与尺度</h2>
 <p>多数著名模型（包括 Hodgkin-Huxley）都很紧凑：由少数几个变量与方程组成，小到人类科学家可以写下来并推理。这并非巧合——它们必须紧凑，因为构建、约束、解释都得由人完成。它们的「小」也正是其可理解性所在。但随着 AI 接管越来越多工作，这一尺寸限制会开始松动。我们可以开始建模那些复杂到无法手写下来的系统，哪怕已不能再靠读方程来理解它们。</p>
 <p>大脑是显然的用例。Hodgkin-Huxley 方程描述的是单个神经细胞，而果蝇脑有超过 10 万个神经元，人脑则有数百亿；正是这些神经元之间的相互作用产生了行为与思想。对果蝇，我们如今拥有了前几代科学家不可能拿到的东西：一张完整的大脑接线图，标出每个神经元及其与他人的连接。<sup>3</sup> 研究者已开始<a href="https://www.nature.com/articles/s41586-024-07939-3">在此之上构建大规模模型</a>，其中一个能预测果蝇视觉系统各神经元的活动。</p>
 <p>但在这些尺度上，不可能找到唯一正确的模型；事实上多数情况下根本不存在这样的东西。正如统计学家 <a href="https://www.sciencedirect.com/science/chapter/edited-volume/abs/pii/B9780124381506500182?via%3Dihub">George Box 所写</a>：「所有模型都是错的，但有些有用。」数据永远与许多模型相容。问题不再是正确的模型是哪一个，而是所有与数据相容的模型共享哪些性质、以及能从中推出哪些预测。最有用的实验，将是那些能排除掉最多剩余模型的实验，哪怕它们未必总是人类科学家觉得最有趣的。</p>
@@ -83,14 +84,14 @@
 <p>这并非神经科学独有。气候科学家早已这样做：构建许多巨型数值模拟，各自基于略有不同的假设，再把预测以所有模拟的离散范围报告出来。大型强子对撞机的粒子物理学家也秉持类似精神：寻找新粒子时，他们不只是宣布某个理论成立与否，而是给出一张「哪些理论版本被数据排除、哪些仍开放」的地图。</p>
 <p>Hodgkin 与 Huxley 所做的细致苦工——构建模型、靠眼睛拟合每条曲线、试过那些拟合不上的幂次、以及 Huxley 花三周手摇机械计算器——并不是我们想回去重过一遍的日子。但它没有白费：模型提供的洞见，很大一部分来自创造它的过程。Hodgkin 与 Huxley 之所以懂得模型在告诉他们什么，是因为他们亲手造了它，也知道什么没管用。正是这份理解，让他们提出对门控变量的解释——那是最终为他们赢得诺贝尔奖的发现的一部分。</p>
 <h2>AI 系统如今大可在一个下午完成其中许多工作。但要提供理解，它得交付两位科学家慢工所产出的东西：不只是拟合的那个模型，还要说明哪些部分被数据钉死、哪些仍然开放、哪些替代方案沿途失败、以及过程中揭示了什么新谜题。科学模型可以给出一个答案，而提供洞见的，是构造它的过程。</h2>
-<h2>注释</h2>
+<h2 id="sec-6">注释</h2>
 <p><sup>1</sup> 例如参见 <a href="https://www.nature.com/articles/s41586-023-06924-6">Romera-Paredes 等，2024</a>；<a href="https://proceedings.iclr.cc/paper_files/paper/2025/hash/28df8e730c054c5331855fd4d5403ba9-Abstract-Conference.html">Shojaee 等，2025</a>；<a href="https://proceedings.mlr.press/v235/ma24m.html">Ma 等，2024</a>；<a href="https://arxiv.org/abs/2506.13131">Novikov 等，2025</a>；<a href="https://proceedings.iclr.cc/paper_files/paper/2026/hash/7a9d48d13056b6b6a7f5bce1c3ba8f2d-Abstract-Conference.html">Xia 等，2026</a>；以及 <a href="https://dl.acm.org/doi/10.1145/3795095.3805067">Ziaei Bideh 与 Gryak，2026</a>。</p>
 <p><sup>2</sup> 参见 <a href="https://proceedings.mlr.press/v306/wahl26a.html">Wahl 等，2026</a>；<a href="https://arxiv.org/abs/2607.17540">Mishra-Sharma，2026</a>；以及 <a href="https://arxiv.org/abs/2608.09696">Murphy，2026</a>。</p>
 <h2><sup>3</sup> 参见 <a href="https://www.nature.com/articles/s41586-024-07558-y">Dorkenwald 等，2024</a>；<a href="https://www.nature.com/articles/s41586-024-07686-5">Schlegel 等，2024</a>；以及 <a href="https://www.nature.com/articles/s41586-024-07389-x">Azevedo 等，2024</a>。</h2>
-<h2>致谢</h2>
+<h2 id="sec-7">致谢</h2>
 <p>感谢 Xander Balwit、Tom Chivers 与 Siddharth Mishra-Sharma 的审阅与编辑指导。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/project-eve-claude-plays-mmorpgs.html"><span class="lbl">← 上一篇</span><span class="ttl">Project EVE：Claude 玩 MMORPG</span></a><a class="next" href="../economics/how-researchers-use-claude.html"><span class="lbl">下一篇 →</span><span class="ttl">AI 助力科学发现：研究者如何使用 Claude</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/project-eve-claude-plays-mmorpgs.html"><span class="lbl">← 上一篇</span><span class="ttl">Project EVE：Claude 玩 MMORPG</span></a><a class="next" href="../economics/how-researchers-use-claude.html"><span class="lbl">下一篇 →</span><span class="ttl">AI 助力科学发现：研究者如何使用 Claude</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

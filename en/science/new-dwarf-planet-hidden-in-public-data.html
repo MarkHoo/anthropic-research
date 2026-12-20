@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>A new dwarf planet, hidden in public data | Anthropic Research (English)</title>
 <meta name="description" content="Nolan Koblischke, a PhD student in astrophysics at the University of Toronto, explains how he used Claude to find a bright new dwarf planet candidate in public telescope archives, in parallel with a team at MIT.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../science/new-dwarf-planet-hidden-in-public-data.html">
 <link rel="alternate" hreflang="en" href="new-dwarf-planet-hidden-in-public-data.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../science/new-dwarf-planet-hidden-in-public-data.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Science</span><span>2026-12-08</span></div><h1>A new dwarf planet, hidden in public data</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Two searches in parallel</a></li><li class="lv2"><a href="#sec-2">How Claude searched</a></li><li class="lv2"><a href="#sec-3">One paper, two independent discoveries</a></li><li class="lv2"><a href="#sec-4">What else is in the archives?</a></li><li class="lv2"><a href="#sec-5">Notes</a></li><li class="lv2"><a href="#sec-6">10Holman et al., 2026</a></li><li class="lv2"><a href="#sec-7">Acknowledgements</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Science</span><span>2026-12-08</span></div><h1>A new dwarf planet, hidden in public data</h1>
 <blockquote>
 <p>Published: 2026-12-08 | Categories: Science</p>
 </blockquote>
@@ -39,7 +40,7 @@
 <p>Part of the reason that these discoveries have ebbed might have to do with where astronomers have been looking. Some parts of the sky are much harder to search than others. These types of bodies can be detected as they can be seen moving with respect to distant stars. That’s hardest to see along the Milky Way, where crowded stars hide faint objects, so large searches have typically concentrated on emptier parts of sky.<sup>5</sup> Fortunately, other telescopes still photographed that bright band in the Milky Way for more than a decade and made the images public.<sup>6</sup> By directing Claude at this data, I recently found a bright new dwarf planet candidate.</p>
 <p><video controls playsinline muted loop autoplay preload="metadata" src="../../media/12c825d0bb23.mp4"></video></p>
 <p><em>The dwarf planet candidate sits in the bright band of the Milky Way, where telescopes happened to photograph it multiple times since 2010. Its back-and-forth motion is the motion of our own viewpoint, as Earth orbits around the Sun.</em></p>
-<h2>Two searches in parallel</h2>
+<h2 id="sec-1">Two searches in parallel</h2>
 <p>In October, the Vera C. Rubin Observatory announced the discovery of the brightest object beyond Neptune in more than 10 years.<sup>7</sup> A team at MIT led by Te Han then found it in older images from TESS, a small NASA space telescope built to find exoplanets (<a href="https://arxiv.org/abs/2610.40106">Han et al., 2026a</a>). The object was too faint to see in any single image, so they used a technique called <i>shift and stack</i>, in which images are compiled to get a clearer picture. TESS takes more than a thousand images of each patch of sky over 27 days. Because each of these images contains a little of the object’s light along with random noise from the detector and the sky, adding the images together would simply streak light across many pixels. So, before adding the images together, astronomers shift each image to follow the object’s motion, so its light falls on the same pixels every time. Stars don’t move, so they’re subtracted before stacking. For an unconfirmed object, its speed and direction are unknown, so a search has to try many possible paths.</p>
 <p>Unbeknownst to me, that team at MIT was investigating whether the same method could find objects nobody knew about—a question I was also exploring.</p>
 <p>When Claude Fable 5.2 came out in early November, I did what I usually do with a new model and gave it several challenging problems in astrophysics. One was to look for Planet 9, a full-size planet beyond Neptune that has been proposed but never observed:</p>
@@ -53,7 +54,7 @@
 <p>I'm inspired by stacking techniques using archival public data, e.g. see <a href="https://arxiv.org/abs/2610.40106">https://arxiv.org/abs/2610.40106</a></p>
 </blockquote>
 <p>In just under five hours, Claude found an exceptionally bright new dwarf planet candidate. It was not Planet 9, but it ranks around 20th by estimated size among known dwarf planets and candidates.</p>
-<h2>How Claude searched</h2>
+<h2 id="sec-2">How Claude searched</h2>
 <p>After I gave it the initial prompt, Claude began by writing its own shift and stack software. In a field this crowded with stars, one of the trickiest steps for astronomers is subtracting out the starlight. Any starlight left behind can line up by chance when the images are stacked, mimicking a moving object. Indeed, Claude spent more effort on this than on any other part of the method, testing out several approaches on fake objects planted in real images.</p>
 <p>From there, Claude chose where to look, directing its sights at fields in the northern part of the Milky Way’s band, since that was one of the least-searched places where a dwarf planet could still be hiding. For each patch of sky, it tried up to 25,000 possible paths. Trying so many was critical to the discovery. In fact, <a href="https://iopscience.iop.org/article/10.3847/PSJ/abc42c">Rice and Laughlin (2020)</a> might have found the object in their search of the same images if only they had tried more paths.</p>
 <p>The candidate first appeared in one of those TESS fields from December 2019. One detection is not enough to go on because, invariably, trying so many paths produces convincing flukes. A real object has to be seen repeatedly in different locations as expected from gravitational motion. Claude found it again in TESS images from 2022 and 2023, then in the ground-based Zwicky Transient Facility survey. During this period of four years, the dwarf planet candidate had moved across the sky by about seven times the width of the Moon. Claude then found the object at its predicted positions in Pan-STARRS images from 2010 to 2014.</p>
@@ -61,15 +62,15 @@
 <p><img src="../../media/fb3085974f06.webp" alt="The candidate at its predicted position in the Subaru image from December 3, 2019 (right). The Pan-STARRS stack from 2010 to 2014 (left) shows nothing there, ruling out a background star as the explanation for the dot in the Subaru image. Star colors for Subaru are added from Pan-STARRS data for ease of comparison." /></p>
 <p><em>Figure 3: The candidate at its predicted position in the Subaru image from December 3, 2019 (right). The Pan-STARRS stack from 2010 to 2014 (left) shows nothing there, ruling out a background star as the explanation for the dot in the Subaru image. Star colors for Subaru are added from Pan-STARRS data for ease of comparison.</em></p>
 <p>From the measurements, it appears that this candidate is fairly sizable. Given its brightness and distance, we estimate that it’s 700–900 kilometers across, depending on how reflective its surface is.<sup>9</sup> That’s about one-third the diameter of Pluto. At its farthest from the Sun, the object is nearly twice as far out as Pluto.</p>
-<h2>One paper, two independent discoveries</h2>
+<h2 id="sec-3">One paper, two independent discoveries</h2>
 <p>On November 16, seven days after I sent Claude my prompt, I saw that the MIT team had posted a new paper on arXiv. They had searched eight years of TESS images and found eleven new objects beyond Neptune (<a href="https://arxiv.org/abs/2611.18452">Han et al., 2026b</a>). Reading down the list, I recognized that the one named TESS TNO-2 was my object!</p>
 <p>Their search was far broader than mine, and mine started from their earlier paper. But I, working with Claude, and a team at MIT had landed on the same faint point of light, each unaware of the other’s search. In fact, MIT also used AI in its work, making use of several Claude models as well as Codex for assistance with analysis code and figure generation; however, they did not have AI drive the search.</p>
 <p>When Te Han and I spoke, we realized we each had something to contribute. I had five observations from Subaru and the Isaac Newton Telescope that his team did not. To fit an orbit, we looked for the path around the Sun that best matched the observations. When we combined all of our measurements, we were able to fit an orbit with about four times the precision of his team’s original fit, particularly owing to the position measured by Subaru, which gave us more confidence in the path the object was taking. At that point, the team invited me to join their paper as a co-author.</p>
-<h2>What else is in the archives?</h2>
+<h2 id="sec-4">What else is in the archives?</h2>
 <p>My prompt was simple enough that someone outside astronomy could have written it. And indeed, amateurs have recently used <a href="https://www.nature.com/articles/d41586-026-03790-w">Claude</a> and <a href="https://openai.com/index/searching-for-distant-planets-with-astra/">OpenAI’s models</a> to find exoplanet candidates and <a href="https://www.scientificamerican.com/article/amateur-astronomers-and-ai-spot-a-potential-dwarf-planet/">a separate dwarf planet candidate</a> roughly 600 kilometers across. An important part of what makes these searches possible is that astronomers make petabytes of data publicly accessible through archives like the Mikulski Archive for Space Telescopes, which provides the TESS images in which we discovered our dwarf planet candidate.</p>
 <p>In our own solar system, the outstanding candidates are few. Extrapolating from the objects we have known, astronomers roughly estimate that about three more objects this bright remain undiscovered away from the Milky Way’s bright band, and probably more within it.<sup>10</sup> Some have likely been photographed already without anyone noticing, as ours was more than a decade ago.</p>
 <h2>It was said that Urbain Le Verrier was the man who discovered a planet “with the point of his pen” when he found Neptune. Nearly two centuries later, I was able to use Claude to discover a dwarf planet candidate in a few hours. It’s becoming clear that AI is enabling scientists to search existing datasets more widely and quickly. The open question now is how many significant discoveries are sitting in unexplored archives.</h2>
-<h2>Notes</h2>
+<h2 id="sec-5">Notes</h2>
 <p><sup>1</sup>The animation uses three Pan-STARRS1 exposures taken on December 3, 2014. The Pluto image is by NASA and the Hygiea image is by ESO.</p>
 <p><sup>2</sup><a href="https://science.nasa.gov/dwarf-planets/eris/">NASA’s account of the discovery of Eris</a></p>
 <p><sup>3</sup>The five are Ceres, Pluto, Haumea, Makemake, and Eris. The four are Gonggong, Quaoar, Sedna, and Orcus. Candidate counts follow Mike Brown’s tally of November 2026.</p>
@@ -79,12 +80,12 @@
 <p><sup>7</sup><a href="https://www.rubin.community/t/2026-ed138-a-dwarf-planet-candidate-found-in-early-rubin-data-and-its-data-on-the-rsp/12877">Rubin Solar System team’s announcement</a></p>
 <p><sup>8</sup>H is brightness at a standard distance, and smaller means brighter. H = 4.5 corresponds to about 500 kilometers, roughly where an icy body becomes a likely dwarf planet.</p>
 <p><sup>9</sup>We estimate about 700 kilometers for an albedo of 0.11. The MIT team quotes about 910 kilometers for 0.08.</p>
-<h2><sup>10</sup><a href="https://arxiv.org/abs/2610.38693"><i>Holman et al., 2026</i></a></h2>
-<h2>Acknowledgements</h2>
+<h2 id="sec-6"><sup>10</sup><a href="https://arxiv.org/abs/2610.38693"><i>Holman et al., 2026</i></a></h2>
+<h2 id="sec-7">Acknowledgements</h2>
 <p>Thanks to Jo Bovy for the helpful advice and discussions. This search was possible because the teams behind TESS, Pan-STARRS1, the Zwicky Transient Facility, Subaru’s Hyper Suprime-Cam, and the Isaac Newton Telescope’s Galactic Plane Surveys made their observations public. I used MAST and NASA/IPAC’s Infrared Science Archive to search the TESS, Pan-STARRS1, and ZTF data. The Canadian Astronomy Data Centre helped me find the Subaru and Isaac Newton Telescope observations, which I accessed through the HSC Legacy Archive and IGAPS.</p>
 <p>I would also like to thank Caitlin Love, Xander Balwit, Brice Menard, and Siddharth Mishra-Sharma for editorial assistance on the piece.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../societal-impacts/multi-agent-governance.html"><span class="lbl">← Previous</span><span class="ttl">The political economy of multi-agent governance</span></a><a class="next" href="../economics/social-science-rct.html"><span class="lbl">Next →</span><span class="ttl">Can coding agents accelerate social science?</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../societal-impacts/multi-agent-governance.html"><span class="lbl">← Previous</span><span class="ttl">The political economy of multi-agent governance</span></a><a class="next" href="../economics/social-science-rct.html"><span class="lbl">Next →</span><span class="ttl">Can coding agents accelerate social science?</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

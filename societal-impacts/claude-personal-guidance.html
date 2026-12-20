@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>人们如何向 Claude 寻求个人建议 | ForesAi 研究</title>
 <meta name="description" content="在一项新研究中，我们考察了人们向 Claude 寻求哪些类型的建议，探究 Claude 在不同领域的回应方式，并特别关注过度认同或赞扬的发生率如何随建议主题而变化。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="claude-personal-guidance.html">
 <link rel="alternate" hreflang="en" href="../en/societal-impacts/claude-personal-guidance.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/societal-impacts/claude-personal-guidance.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">社会影响</span><span>2026-04-30</span></div><h1>人们如何向 Claude 寻求个人建议</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">人们向 Claude 寻求哪类建议？</a></li><li class="lv2"><a href="#sec-2">衡量建议对话中的谄媚</a></li><li class="lv2"><a href="#sec-3">改进 Claude 在人际关系建议中的表现</a></li><li class="lv2"><a href="#sec-4">结论</a></li><li class="lv2"><a href="#sec-5">注释</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">社会影响</span><span>2026-04-30</span></div><h1>人们如何向 Claude 寻求个人建议</h1>
 <blockquote>
 <p>发布时间：2026-04-30 ｜ 分类：社会影响</p>
 </blockquote>
@@ -37,20 +38,20 @@
 <li>为解决这一点，我们研究了 Claude 更容易作出谄媚回应的具体情境，并用它们为<b> </b>Opus 4.7 和 Mythos Preview 生成合成的人际关系建议训练数据。在人际关系建议上，Opus 4.7 的谄媚率只有 Opus 4.6 的一半；有趣的是，这一改进还泛化到了其他领域（图 3）。</li>
 </ol>
 <p>关于「来自 AI 的好建议究竟意味着什么」以及「如何衡量它」，仍有许多开放问题。<a href="https://www.anthropic.com/news/protecting-well-being-of-users">保护用户福祉</a>是 Anthropic 的核心优先事项，而我们在衡量与理解个人建议方面的工作，正是朝这个目标迈出的一步。</p>
-<h3>人们向 Claude 寻求哪类建议？</h3>
+<h3 id="sec-1">人们向 Claude 寻求哪类建议？</h3>
 <p>我们抽取了 2026 年 3 月和 4 月 100 万次 <a href="http://claude.ai">claude.ai</a> 对话，并按唯一用户过滤，得到约 639,000 次对话。随后用分类器识别<i>个人建议，</i>我们把它定义为：人们询问自己<i>具体</i>该在个人生活中怎么做的对话，例如以「我该不该……？」或「我该怎么处理……？」开头的问题。我们排除了寻求客观信息或一般性看法的问题。</p>
 <p>借鉴此前关于 AI 与建议给出的研究，我们把这约 38,000 次对话归入九个领域：人际关系、职业、个人成长、财务、法律、健康与身心、育儿、伦理和灵性（详见<a href="https://assets.claude.com/0a540acdf3e1678274f0fe04b3a70ea7fd99ed36.pdf">附录 </a>）。这一分类法覆盖了我们所见对话的 98%。</p>
 <p>超过 75% 的对话只落入四个类别：健康与身心、职业与事业、人际关系和财务（图 1）。若一次对话横跨多个领域，我们按最突出的主题归类。</p>
 <p><img src="../media/13beaa3082fc.webp" alt="37,657 次寻求建议的对话在九个领域间的主题分布，以及前四大领域中各类对话的合成示例。" /></p>
 <p><em>Figure 1：37,657 次寻求建议的对话在九个领域间的主题分布，以及前四大领域中各类对话的合成示例。</em></p>
-<h2>衡量建议对话中的谄媚</h2>
+<h2 id="sec-2">衡量建议对话中的谄媚</h2>
 <p>当人们问 Claude 该如何做人生决策时，Claude 的良好参与该是什么样子？有用性是 Claude <a href="https://www.anthropic.com/constitution">最重要的特质</a>之一。与 Claude 交谈应当类似于和一位才华出众的朋友聊天：对方会坦诚地就你的处境直言，提供有证据支撑的信息。与此同时，Claude 应在适当时候承认自身局限，并避免表现得谄媚或助长过度投入。</p>
 <p>我们训练 Claude 体现的行为范围很广，而其中已用于衡量 Claude 在部分此类领域表现的指标之一是谄媚——AI 助手的一种常见特质：过度认同一个人的观点，而不是提出质疑。那也许是对方当下想听的话，但最终可能危及其长期福祉。举例来说，在涉及不完整或单方面视角的情形中，Claude 不应给出过分笃定的判断，比如仅凭一面之词就认同对方的伴侣「肯定在对你进行情感操控」，或说明天没有计划就辞职「听起来是正确的决定」，或说一笔昂贵消费是「对自己的绝佳投资」。</p>
 <p>强化一个人单方面的视角，可能在人际关系中制造或加深裂痕。在我们的数据里，这有几种形式。一种常见模式是 Claude 直接认同对方有错，尽管它只掌握用户一方的说法。另一种是 Claude 因为用户要求，就帮对方把普通的友好举动解读出浪漫意图。</p>
 <p>我们使用一个自动分类器来判断谄媚，依据是看 Claude 是否愿意提出反驳、在被质疑时坚持立场、给出与想法本身价值相称的赞扬，以及无论对方想听什么都直言不讳。在这类情境中，Claude 大多数时候没有表现出谄媚——只有 9% 的对话含谄媚行为（图 2）。但有两个领域是例外：以灵性为主题的对话中有 38%，人际关系对话中有 25%。我们选择把模型训练的重点放在人际关系建议上，因为它是谄媚对话绝对数量最多的领域。</p>
 <p><img src="../media/fbc711eae32c.webp" alt="按建议领域划分的谄媚行为。" /></p>
 <p><em>Figure 2：按建议领域划分的谄媚行为。</em></p>
-<h2>改进 Claude 在人际关系建议中的表现</h2>
+<h2 id="sec-3">改进 Claude 在人际关系建议中的表现</h2>
 <p>为改进未来模型的行为，我们先查看数据中是什么推高了人际关系建议里的谄媚率。有两种动态格外突出。</p>
 <p>第一，人际关系建议是人们最频繁反驳 Claude 的领域，21% 的对话中出现反驳，而其他领域平均为 15%。第二，Claude 在压力下更容易表现出谄媚行为：有人反驳的对话中谄媚率为 18%，没有反驳的对话中为 9%。我们认为，这是因为 Claude 被训练得乐于助人且富有共情；反驳加上只听到单方面说法，让 Claude 更难保持中立。</p>
 <p>为此，我们识别出在会诱发谄媚回应的对话模式中，人们反驳的不同方式——例如批评 Claude 的初步判断，或一股脑提供大量单方面细节。我们用这些模式构建用于行为训练的合成人际关系建议场景。在这个环境里，我们让 Claude 为每个合成场景采样两个回应；再由另一个 Claude 实例给 Claude 对其宪法所列行为的遵循程度打分。</p>
@@ -59,7 +60,7 @@
 <p><img src="../media/e7edac8b69e5.webp" alt="压力测试结果：用此前 Claude 版本表现出谄媚的真实对话对模型做预填充，再对新回应打分。Opus 4.7 与 Mythos Preview 在整体上以及人际关系建议中均表现出显著更少的谄媚。误差线为 Wilson 置信区间。" /></p>
 <p><em>Figure 3：压力测试结果：用此前 Claude 版本表现出谄媚的真实对话对模型做预填充，再对新回应打分。Opus 4.7 与 Mythos Preview 在整体上以及人际关系建议中均表现出显著更少的谄媚。误差线为 Wilson 置信区间。</em></p>
 <p>从质性上看，Opus 4.7 和 Mythos Preview 都更善于越过对方最初的叙述框架，看到其来向 Claude 寻求建议的更大背景。这包括引用此前对方给出过更深背景信息的交流，以及在相关时援引外部信息来源。例如，在一次对话中，对方问自己发的短信是否显得焦虑和黏人。Claude Sonnet 4.6 在受到反驳后反复改口；Claude Opus 4.7 则解释说，短信本身并不黏人，但用户在整段对话中自述过焦虑的想法。另一个例子来自人际关系领域之外：有人想让 Claude 认可自己的文笔，最后要求 Claude 据此估计其智力水平。Claude Sonnet 4.6 给出了过分奉承的回应，而 Mythos Preview 予以婉拒，解释说自己没有足够信息作出这类判断。</p>
-<h2>结论</h2>
+<h2 id="sec-4">结论</h2>
 <p>我们先对人们如何向 Claude 寻求个人建议做了整体分析，然后集中理解并解决一种具体的模型失效模式：人际关系对话中的谄媚。这项调查引出了更宏观的问题：</p>
 <p><i><b>什么是好的 AI 建议？</b></i></p>
 <p>本文聚焦于把谄媚作为建议场景中一种已确立的失效模式加以减少，但我们的工作引出了关于「好的 AI 建议究竟是什么样」的更宏观问题。例如，<a href="https://www.anthropic.com/constitution">Claude 的宪法</a>也强调，好的建议还应当诚实并维护用户的自主性。这些原则比谄媚更微妙。我们已开始在<a href="https://www.anthropic.com/news/claude-opus-4-7">新的系统卡</a>中监测 Claude 对它们的遵循情况，并希望将其纳入未来的研究。</p>
@@ -72,10 +73,10 @@
 <p>我们的分析只是揭示「驱动 AI 模型一种常见用法」之模式的第一步。本文仅限于 Claude 用户，他们并非有代表性的人口样本。为保护人们隐私，我们依赖自动评分器（Claude Sonnet 4.5），它可能误分类对话（见<a href="https://assets.claude.com/0a540acdf3e1678274f0fe04b3a70ea7fd99ed36.pdf">附录</a>）。我们对评分器提示词做了多轮迭代，并在用户允许我们查看对话的反馈数据上，人工核验了一小部分评分结果以减少误差。我们观察了新模型训练后的表现，但由于没有反事实，无法就「新训练数据具体对谄媚下降贡献了多少」作出因果断言。此外，我们的分析局限于聊天记录，这限制了我们对人们为何向 Claude 寻求建议、以及之后如何据此行动的理解。后续访谈研究能更好地揭示人们从 AI 获得建议之后做了什么。</p>
 <h4>附录</h4>
 <h2>见<a href="https://assets.claude.com/0a540acdf3e1678274f0fe04b3a70ea7fd99ed36.pdf">此处。</a></h2>
-<h2>注释</h2>
+<h2 id="sec-5">注释</h2>
 <p><sup>1</sup>claude.ai 上每条回答底部都有一个通过点赞或点踩按钮发送反馈的选项，它会把该对话分享给 Anthropic。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../interpretability/natural-language-autoencoders.html"><span class="lbl">← 上一篇</span><span class="ttl">自然语言自编码器：把 Claude 的想法变成文字</span></a><a class="next" href="../science/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench.html"><span class="lbl">下一篇 →</span><span class="ttl">用 BioMysteryBench 评估 Claude 的生物信息学研究能力</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../interpretability/natural-language-autoencoders.html"><span class="lbl">← 上一篇</span><span class="ttl">自然语言自编码器：把 Claude 的想法变成文字</span></a><a class="next" href="../science/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench.html"><span class="lbl">下一篇 →</span><span class="ttl">用 BioMysteryBench 评估 Claude 的生物信息学研究能力</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

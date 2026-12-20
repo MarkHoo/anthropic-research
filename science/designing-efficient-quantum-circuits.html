@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>用 Claude 设计更高效的量子电路 | ForesAi 研究</title>
 <meta name="description" content="我们给了 Claude 八个量子电路的 自然语言规格说明，外加一个自动评估器来检查并给它的设计打分。Claude 基本靠自己改进了已发表的最佳电路，某些情形下提升一个数量级甚至更多，这可能让实用量子计算机比此前预期来得更早。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="designing-efficient-quantum-circuits.html">
 <link rel="alternate" hreflang="en" href="../en/science/designing-efficient-quantum-circuits.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/science/designing-efficient-quantum-circuits.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-10-16</span></div><h1>用 Claude 设计更高效的量子电路</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">一种新的可逆算法</a></li><li class="lv3"><a href="#sec-2">优化一个量子优化器</a></li><li class="lv3"><a href="#sec-3">我们的收获</a></li><li class="lv2"><a href="#sec-4">注释</a></li><li class="lv2"><a href="#sec-5">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">科学</span><span>2026-10-16</span></div><h1>用 Claude 设计更高效的量子电路</h1>
 <blockquote>
 <p>发布时间：2026-10-16 ｜ 分类：科学</p>
 </blockquote>
@@ -45,7 +46,7 @@
 <p><em>图 1：闭环量子电路优化。Claude 用 Python 设计新实现，再送交程序化评估器。评估器检查实现是否正确，然后按所需量子比特数与门数打分。这些信息回传给 Claude，它据此改进自己的实现。图中代码与数值仅作示意。</em></p>
 <p><img src="../media/7df94359335c.webp" alt="图 2：Claude 在八个不同的量子电路设计任务上都做出了更小更快的电路。灰色标记是此前已发表的最佳设计；橙色标记与线段是 Claude 的设计。第八项任务「点加法」在下表 1 中比较。" /></p>
 <p><em>图 2：Claude 在八个不同的量子电路设计任务上都做出了更小更快的电路。灰色标记是此前已发表的最佳设计；橙色标记与线段是 Claude 的设计。第八项任务「点加法」在下表 1 中比较。</em></p>
-<h3>一种新的可逆算法</h3>
+<h3 id="sec-1">一种新的可逆算法</h3>
 <p>设计量子电路有两个普通编程没有的约束。第一，量子电路不能像普通程序那样做「if-then」判断。普通程序可以先检查一个值，然后只跑两段代码中的一段；但量子计算机同时在许多输入的叠加态上运行，其中一些输入会跑第一段代码，另一些会跑第二段，所以电路每次运行都必须把两边的操作都包含进去。</p>
 <p>第二，量子电路不能丢弃信息。普通程序完成草稿计算后可以覆盖或删除它；在量子计算机里，这类中间信息不能简单擦除，因为量子电路的每一步都必须可逆。把信息留在原处也不行，因为残留的草稿工作会破坏最终结果。丢弃信息的唯一办法，是把生成它的计算反向跑一遍来「反计算」，代价是额外的门。这两个约束使量子电路在运行时间和量子比特上都远比经典对应物昂贵。</p>
 <p>这一约束迫使人们在空间（即量子比特）与时间之间做艰难权衡。一个极端是：量子电路一旦用完中间结果就立刻把它们反计算掉。这能腾出量子比特，但后面若再次需要这些结果，电路就得重算，从而增加门数、拉长运行时间。另一个极端是：电路把中间结果一直留到不再需要为止。这避免了重复劳动，却可能需要多得多的量子比特。</p>
@@ -65,7 +66,7 @@
 <p>解码省下量子比特，却要花时间。于是作为进一步细化，Claude 去寻找哪些情形下「存分支信息」比「解码」更划算。通过变动电路改为存储而非解码分支信息的阈值，Claude 造出了介于两个极端之间的一族新设计。与之前最小的设计相比，其中某个电路多用 12% 量子比特，却少用 17 倍的门。更一般地，新设计扩展了帕累托前沿，提供了此前得不到的量子比特数与运行时间组合（表 1）。</p>
 <p>![表 1：椭圆曲线点加法的资源。加粗行是 Claude 的设计，其余为此前已发表的最佳设计。来源：[Schrottenloher)(https://arxiv.org/abs/2606.02235)（2026）、<a href="../media/68461546cd62.webp">Luo 等)(https://arxiv.org/abs/2607.13816)（2026）。</a></p>
 <p><em>表 1：椭圆曲线点加法的资源。加粗行是 Claude 的设计，其余为此前已发表的最佳设计。来源：<a href="https://arxiv.org/abs/2606.02235">Schrottenloher</a>（2026）、<a href="https://arxiv.org/abs/2607.13816">Luo 等</a>（2026）。</em></p>
-<h3>优化一个量子优化器</h3>
+<h3 id="sec-2">优化一个量子优化器</h3>
 <p>优化问题是一大类任务的核心，包括排班、物流与材料设计。优化问题给出一组相互竞争的约束，要求找出尽可能多满足它们的解。针对这类问题已提出许多量子算法，但多数相对普通计算机只承诺有限或不确定的收益。<a href="https://arxiv.org/abs/2408.08292">解码量子干涉（DQI）</a>是最有希望提供<i>超多项式量子加速</i>的候选之一——即优势随问题规模增大而迅速拉开。</p>
 <p>量子计算机算完时，读取其量子比特只会从它们先前叠加持有的各种可能中随机得到一个答案。DQI 的做法是制备一个量子态，让好解比坏解更可能被读到。这要用到一个纠错解码器，从紧凑摘要中恢复出一小份「错误」清单；这是算法里最昂贵的一步。所以，若能造出更快的解码器，也就能更快地执行 DQI。</p>
 <h4>一种更高效的量子解码器</h4>
@@ -82,19 +83,19 @@
 <p>这些优化合在一起，把解码器的门数相对<a href="https://arxiv.org/abs/2510.10967">Google 此前的构造</a>降低了 12 倍。改进来自在三个层次上重新设计计算：不同的方法（用 Berlekamp-Massey 解码替换扩展欧几里得算法）、不同的电路架构（重建临时值而非存储它们）、以及不同的资源预算（精确测量电路真正需要多少内存与计算）。任何单项改变单独都不够，但合在一起，它们让 DQI 最昂贵的那一步便宜了略多于一个数量级。</p>
 <p><img src="../media/4e73de3b5373.webp" alt="图 4：Reed–Solomon 解码器定位步骤的三种设计。三种设计按比例绘制，每个块的宽度正比于其门数。(a) 此前基于扩展欧几里得算法的设计（Khattar 等，2025）。(b) 基于 Berlekamp–Massey 的设计所需门数少得多，但朴素的可逆版本每轮要存一份 12 量子比特的记录，累计 840 个量子比特。(c) Claude 的电路从更新后的状态重建大部分历史，因此只需为一个 19 量子比特的保存值留出空间。" /></p>
 <p><em>图 4：Reed–Solomon 解码器定位步骤的三种设计。三种设计按比例绘制，每个块的宽度正比于其门数。(a) 此前基于扩展欧几里得算法的设计（Khattar 等，2025）。(b) 基于 Berlekamp–Massey 的设计所需门数少得多，但朴素的可逆版本每轮要存一份 12 量子比特的记录，累计 840 个量子比特。(c) Claude 的电路从更新后的状态重建大部分历史，因此只需为一个 19 量子比特的保存值留出空间。</em></p>
-<h3>我们的收获</h3>
+<h3 id="sec-3">我们的收获</h3>
 <p>科学进步常常来自把理论构想变得实用。其中一条主路，是把一度被认为不切实际的过程做得足够快、足够便宜。量子电路设计就是典型例子：上文 FeMoco 估计下降 15 万倍，花了多个研究组八年时间，每一步通常代表数月工作；相比之下，Claude 的椭圆曲线设计只是一次 53 小时运行的产物。</p>
 <p>我们的结果表明，AI 能支撑电路设计工作，产出让有用量子计算更接近真实硬件能力的实现。如果 AI 能加快这项工作，有用的量子计算就可能更早到来。</p>
 <p>尽管 Claude 在这些任务上表现令人鼓舞，我们也观察到一些局限。早期实验里，Claude 天性保守：它反复质疑看似成立的改进，有时对已有充分支撑的结果还要一查再查、甚至三查。这种谨慎有时很有价值，比如促使 Claude 写 Lean 证明来验证它的 divsteps 设计；但它也表现为一种倾向：偏爱已有的知名方法，而非更新颖的思路。</p>
 <p>我们采取了两步来缓解。第一，我们的设置要求 Claude 提出若干性质上不同的思路，并并行推进；第二，我们偶尔提示 Claude 拓宽搜索。这些干预成功让 Claude 去追求更有雄心的想法。例如椭圆曲线成果，并不是从既有设计上抠掉几个门得来的，而是来自探索一种此前不可能的可逆模逆方法，再推导出让它实用所需的数学结果。想法一旦成形，Claude 就自主地发展思路、实现并验证其正确性。</p>
 <p>电路设计只是造出有用量子计算机的一部分。由于量子比特极其脆弱，机器还必须在运行中自己捕捉并修正错误，而这依赖许多别的组件，从纠错码、快速解码器到硬件本身的控制。这些组件彼此影响，但为控制复杂度，通常各自单独设计。其中很多都具备让电路设计适合 Claude 的那些特征：设计能写成代码、能检验正确性、能按成本打分。</p>
 <h2>这引出一个耐人寻味的可能性：与其逐个设计组件，不如让 AI 从算法到硬件联合优化全部组件，打造一整套针对特定问题定制的纠错量子计算机。这类设计还能告诉硬件建造者，对某个应用而言哪些能力最要紧。那可能让设计催化剂、理解新材料这类问题，在第一批容错机器时就进入可及范围。</h2>
-<h2>注释</h2>
+<h2 id="sec-4">注释</h2>
 <h2><sup>1</sup>两个估计针对同一个 FeMoco 的 54 轨道模型，由<a href="https://arxiv.org/abs/2502.15882">Low 等</a>《Fast quantum simulation of electronic structure by spectrum amplification》（2025）表 1 列出；2017 年估计来自<a href="https://doi.org/10.1073/pnas.1619152114">Reiher 等</a>。同一模型的中间估计来自 <a href="https://doi.org/10.22331/q-2019-12-02-208">Berry 等</a>（2019）、<a href="https://doi.org/10.1103/PhysRevResearch.3.033055">von Burg 等</a>（2021）、<a href="https://doi.org/10.1103/PRXQuantum.2.030305">Lee 等</a>（2021）与<a href="https://doi.org/10.1021/acs.jctc.4c00352">Rocca 等</a>（2024）。</h2>
-<h2>致谢</h2>
+<h2 id="sec-5">致谢</h2>
 <p>感谢 Arjun Kar 与 Vinay Ramasesh 在项目早期阶段的有益讨论。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../economics/ai-expectations-gap.html"><span class="lbl">← 上一篇</span><span class="ttl">AI 预期落差</span></a><a class="next" href="../frontier-red-team/ecdsa-curve-origins.html"><span class="lbl">下一篇 →</span><span class="ttl">Claude 揭开 ECDSA 曲线参数的来源</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../economics/ai-expectations-gap.html"><span class="lbl">← 上一篇</span><span class="ttl">AI 预期落差</span></a><a class="next" href="../frontier-red-team/ecdsa-curve-origins.html"><span class="lbl">下一篇 →</span><span class="ttl">Claude 揭开 ECDSA 曲线参数的来源</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

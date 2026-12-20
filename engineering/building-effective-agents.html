@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>构建有效的智能体 | ForesAi 研究</title>
 <meta name="description" content="我们与数十个跨行业构建大语言模型智能体的团队合作过。始终如一的是，最成功的实现用的是简单、可组合的模式，而非复杂框架。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="building-effective-agents.html">
 <link rel="alternate" hreflang="en" href="../en/engineering/building-effective-agents.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/engineering/building-effective-agents.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">工程</span><span>2024-12-19</span></div><h1>构建有效的智能体</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">什么是智能体？</a></li><li class="lv2"><a href="#sec-2">何时该用（以及何时不该用）智能体</a></li><li class="lv2"><a href="#sec-3">何时以及如何使用框架</a></li><li class="lv2"><a href="#sec-4">构建块、工作流与智能体</a></li><li class="lv3"><a href="#sec-5">构建块：增强型大语言模型</a></li><li class="lv3"><a href="#sec-6">工作流：提示链</a></li><li class="lv3"><a href="#sec-7">工作流：路由</a></li><li class="lv3"><a href="#sec-8">工作流：并行化</a></li><li class="lv3"><a href="#sec-9">工作流：编排者—工作者</a></li><li class="lv3"><a href="#sec-10">工作流：评估者—优化者</a></li><li class="lv3"><a href="#sec-11">智能体</a></li><li class="lv2"><a href="#sec-12">组合与定制这些模式</a></li><li class="lv2"><a href="#sec-13">总结</a></li><li class="lv2"><a href="#sec-14">附录 1：实践中的智能体</a></li><li class="lv3"><a href="#sec-15">A. 客户支持</a></li><li class="lv3"><a href="#sec-16">B. 编程智能体</a></li><li class="lv2"><a href="#sec-17">附录 2：为工具做提示工程</a></li><li class="lv2"><a href="#sec-18">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">工程</span><span>2024-12-19</span></div><h1>构建有效的智能体</h1>
 <blockquote>
 <p>发布时间：2024-12-19 ｜ 分类：工程</p>
 </blockquote>
@@ -31,17 +32,17 @@
 <p><i>注：本文描述的许多工具生态自 2024 年 12 月以来已有变化。关于我们当前做法，见</i><a href="https://www.anthropic.com/engineering/managed-agents"><b><i>我们如何构建 Claude Managed Agents</i></b></a> <i>以及</i><b><i><a href="https://platform.claude.com/docs/en/managed-agents/overview">Managed Agents 文档</a></i></b><i><a href="https://platform.claude.com/docs/en/managed-agents/overview">。</a></i></p>
 <p>过去一年，我们与数十个跨行业构建大语言模型（LLM）智能体的团队合作过。始终如一的是，最成功的实现并没有用复杂框架或专门库，而是用简单、可组合的模式来搭建。</p>
 <p>在本文中，我们分享与客户合作及自研智能体所学，并为开发者提供构建有效智能体的实用建议。</p>
-<h2>什么是智能体？</h2>
+<h2 id="sec-1">什么是智能体？</h2>
 <p>「智能体」可以有多种定义。有些客户把智能体定义为长时间独立运行、使用各种工具完成复杂任务的全自主系统。另一些人用这个词描述遵循预定义工作流的更具规定性的实现。在 Anthropic，我们把所有这些变体归为<b>智能体式系统</b>，但在架构上划出一条重要区分：<b>工作流</b>与<b>智能体</b>：</p>
 <ul>
 <li><b>工作流</b>是大语言模型与工具通过预定义代码路径被编排的系统。</li>
 <li>而<b>智能体</b>是大语言模型动态主导自身流程与工具使用、始终掌控如何完成任务的系统。</li>
 </ul>
 <p>下文将详细探讨这两类智能体式系统。在附录 1（「实践中的智能体」）中，我们描述客户发现这类系统特别有价值的两个领域。</p>
-<h2>何时该用（以及何时不该用）智能体</h2>
+<h2 id="sec-2">何时该用（以及何时不该用）智能体</h2>
 <p>用大语言模型构建应用时，我们建议先找尽可能简单的方案，只在确有需要时增加复杂度。这可能意味着根本不构建智能体式系统。智能体式系统常以延迟与成本换取更好的任务表现，你应考量这一权衡何时划算。</p>
 <p>当确实需要更高复杂度时，工作流为定义明确的任务提供可预测性与一致性；而在需要大规模灵活性与模型驱动决策时，智能体是更好的选择。不过对许多应用而言，用检索与上下文示例优化单次大语言模型调用通常就够了。</p>
-<h2>何时以及如何使用框架</h2>
+<h2 id="sec-3">何时以及如何使用框架</h2>
 <p>有许多框架可让智能体式系统更易实现，包括：</p>
 <ul>
 <li><a href="https://platform.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a>；</li>
@@ -52,15 +53,15 @@
 <p>这些框架通过简化调用大语言模型、定义并解析工具、串联调用等标准底层任务，让上手变容易。但它们往往制造额外的抽象层，遮住底层提示与响应，使调试更困难。它们也容易诱使人在更简单的设置就够用时去增加复杂度。</p>
 <p>我们建议开发者从直接使用大语言模型 API 开始：许多模式几行代码就能实现。如果确要用框架，务必理解其底层代码。对底层机制的错误假设是客户出错的常见来源。</p>
 <p>示例实现见我们的<a href="https://platform.claude.com/cookbook/patterns-agents-basic-workflows">实战手册</a>。</p>
-<h2>构建块、工作流与智能体</h2>
+<h2 id="sec-4">构建块、工作流与智能体</h2>
 <p>本节探讨我们在生产环境中见到的智能体式系统常见模式。我们从基础构建块——增强型大语言模型——出发，逐步增加复杂度，从简单的组合式工作流到自主智能体。</p>
-<h3>构建块：增强型大语言模型</h3>
+<h3 id="sec-5">构建块：增强型大语言模型</h3>
 <p>智能体式系统的基础构建块，是经检索、工具与记忆等增强能力加持的大语言模型。我们当前的模型能主动使用这些能力——生成自己的搜索查询、选择合适的工具、决定保留哪些信息。</p>
 <p><img src="../media/9e12250db385.webp" alt="增强型大语言模型" /></p>
 <p><em>增强型大语言模型</em></p>
 <p>我们建议聚焦实现的两个关键方面：让这些能力贴合你的具体用例，并确保它们为大语言模型提供易用、文档完善的接口。实现这些增强的方式很多，其中一种是通过我们近期发布的<a href="https://www.anthropic.com/news/model-context-protocol">模型上下文协议</a>，它让开发者用简单的<a href="https://modelcontextprotocol.io/tutorials/building-a-client#building-mcp-clients">客户端实现</a>接入不断壮大的第三方工具生态。</p>
 <p>本文余下部分将假定每次大语言模型调用都能使用这些增强能力。</p>
-<h3>工作流：提示链</h3>
+<h3 id="sec-6">工作流：提示链</h3>
 <p>提示链把任务分解为一系列步骤，每次大语言模型调用处理上一步的输出。你可以在任意中间步骤加入程序化检查（见下图中的「闸门」），以确保流程仍在正轨上。</p>
 <p><img src="../media/44d2cc94d8b2.webp" alt="提示链工作流" /></p>
 <p><em>提示链工作流</em></p>
@@ -70,7 +71,7 @@
 <li>先生成营销文案，再把它翻译成另一种语言。</li>
 <li>先写文档大纲，检查大纲是否满足某些标准，再基于大纲撰写文档。</li>
 </ul>
-<h3>工作流：路由</h3>
+<h3 id="sec-7">工作流：路由</h3>
 <p>路由对输入分类，并把它导向专门的后续任务。这一工作流允许关注点分离，也便于构建更专门的提示。没有它，针对一类输入做优化可能损害其他输入上的表现。</p>
 <p><img src="../media/bfd28fed8da3.webp" alt="路由工作流" /></p>
 <p><em>路由工作流</em></p>
@@ -80,7 +81,7 @@
 <li>把不同类型的客服查询（一般问题、退款请求、技术支持）导向不同的下游流程、提示与工具。</li>
 <li>把简单／常见问题路由到 Claude Haiku 4.5 之类更小、更省成本的模型，把困难／异常问题路由到 Claude Sonnet 4.5 之类能力更强的模型，以优化最佳表现。</li>
 </ul>
-<h3>工作流：并行化</h3>
+<h3 id="sec-8">工作流：并行化</h3>
 <p>大语言模型有时可以同时处理一项任务，再由程序聚合其输出。这一「并行化」工作流有两种主要变体：</p>
 <ul>
 <li><b>分块</b>：把任务拆成并行运行的独立子任务。</li>
@@ -104,7 +105,7 @@
 </ul>
 </li>
 </ul>
-<h3>工作流：编排者—工作者</h3>
+<h3 id="sec-9">工作流：编排者—工作者</h3>
 <p>在编排者—工作者工作流中，一个中央大语言模型动态拆解任务、委派给工作者大语言模型，并综合其结果。</p>
 <p><img src="../media/9232bc3a002d.webp" alt="编排者—工作者工作流" /></p>
 <p><em>编排者—工作者工作流</em></p>
@@ -114,7 +115,7 @@
 <li>每次对多个文件做复杂改动的编程产品。</li>
 <li>需从多个来源收集并分析信息、找出可能相关内容的搜索任务。</li>
 </ul>
-<h3>工作流：评估者—优化者</h3>
+<h3 id="sec-10">工作流：评估者—优化者</h3>
 <p>在评估者—优化者工作流中，一次大语言模型调用生成回应，另一次在循环中提供评估与反馈。</p>
 <p><img src="../media/ea2e2c5d165b.webp" alt="评估者—优化者工作流" /></p>
 <p><em>评估者—优化者工作流</em></p>
@@ -124,7 +125,7 @@
 <li>文学翻译：存在译者大语言模型最初可能捕捉不到的细微之处，而评估者大语言模型能给出有用的批评。</li>
 <li>需要多轮搜索与分析才能收集全面信息的复杂搜索任务，由评估者决定是否值得进一步搜索。</li>
 </ul>
-<h3>智能体</h3>
+<h3 id="sec-11">智能体</h3>
 <p>随着大语言模型在理解复杂输入、进行推理与规划、可靠使用工具、从错误中恢复等关键能力上走向成熟，智能体开始在生产环境中出现。智能体以人类用户的指令或交互式讨论起步。任务一旦明确，智能体便自主规划与运作，也可能回到人类那里索取更多信息或判断。执行过程中，智能体在每一步从环境获得「地面实况」（如工具调用结果或代码执行）以评估进展，这一点至关重要。随后智能体可在检查点或遇到阻碍时暂停以等待人类反馈。任务常在完成时终止，但加入停止条件（如最大迭代次数）以保持控制也很常见。</p>
 <p>智能体能处理复杂任务，但其实现往往简单直接。它们通常只是依据环境反馈在循环中使用工具的大语言模型。因此，清晰而用心地设计工具集及其文档至关重要。我们在附录 2（「为工具做提示工程」）中展开工具开发的最佳实践。</p>
 <p><img src="../media/61d848444ecf.webp" alt="自主智能体" /></p>
@@ -139,9 +140,9 @@
 </ul>
 <p><img src="../media/d51cd74ca242.webp" alt="编程智能体的高层流程" /></p>
 <p><em>编程智能体的高层流程</em></p>
-<h2>组合与定制这些模式</h2>
+<h2 id="sec-12">组合与定制这些模式</h2>
 <p>这些构建块并非规定性的。它们是开发者可以塑形、组合以适配不同用例的常见模式。与任何大语言模型特性一样，成功的关键是衡量表现并迭代实现。再强调一次：<i>只有</i>在确实能改善结果时，才应考虑增加复杂度。</p>
-<h2>总结</h2>
+<h2 id="sec-13">总结</h2>
 <p>在大语言模型领域，成功不在于构建最复杂的系统，而在于构建<i>适合</i>你需求的系统。从简单提示起步，用全面评估加以优化，只有当更简单的方案不够用时，才引入多步智能体式系统。</p>
 <p>实现智能体时，我们力求遵循三条核心原则：</p>
 <ol>
@@ -150,9 +151,9 @@
 <li>以周全的工具<b>文档与测试</b>，精心打磨智能体—计算机接口（ACI）。</li>
 </ol>
 <p>框架能帮你快速起步，但进入生产时不必犹豫减少抽象层、用基础组件来搭。遵循这些原则，你能造出不仅强大，而且可靠、可维护、为用户所信任的智能体。</p>
-<h2>附录 1：实践中的智能体</h2>
+<h2 id="sec-14">附录 1：实践中的智能体</h2>
 <p>我们与客户的合作揭示了 AI 智能体两个特别有前景的应用，它们体现了上述模式的实用价值。两个应用都说明，智能体在既需要对话又需要行动、有清晰成功标准、支持反馈闭环、并纳入有意义的人工监督的任务上，增值最大。</p>
-<h3>A. 客户支持</h3>
+<h3 id="sec-15">A. 客户支持</h3>
 <p>客户支持把熟悉的聊天机器人界面与通过工具集成获得的增强能力结合起来。这天然契合更开放式的智能体，因为：</p>
 <ul>
 <li>支持交互天然遵循对话流，同时需要访问外部信息与行动；</li>
@@ -161,7 +162,7 @@
 <li>成功可以通过用户定义的解决结果清晰衡量。</li>
 </ul>
 <p>已有若干公司通过按用量计费、且只对成功解决收费的模式，证明了这一路径的可行性，显示出它们对自家智能体效能的信心。</p>
-<h3>B. 编程智能体</h3>
+<h3 id="sec-16">B. 编程智能体</h3>
 <p>软件开发领域对大语言模型特性展现出可观潜力，能力从代码补全演进到自主解决问题。智能体在这里尤其有效，因为：</p>
 <ul>
 <li>代码方案可通过自动化测试验证；</li>
@@ -170,7 +171,7 @@
 <li>产出质量可客观衡量。</li>
 </ul>
 <p>在我们自己的实现中，智能体如今仅凭拉取请求描述，就能解决 <a href="https://www.anthropic.com/research/swe-bench-sonnet">SWE-bench Verified</a> 基准中的真实 GitHub 问题。不过，尽管自动化测试有助于验证功能，人工审查对确保方案契合更广泛的系统需求仍然关键。</p>
-<h2>附录 2：为工具做提示工程</h2>
+<h2 id="sec-17">附录 2：为工具做提示工程</h2>
 <p>无论你在构建哪种智能体式系统，工具多半都是智能体的重要组成。<a href="https://www.anthropic.com/news/tool-use-ga">工具</a>通过在我们的 API 中指定其确切结构与定义，使 Claude 能与外部服务和 API 交互。Claude 回应时，若计划调用工具，就会在 API 响应中带上一个<a href="https://docs.anthropic.com/en/docs/build-with-claude/tool-use#example-api-response-with-a-tool-use-content-block">工具使用块</a>。工具定义与规格应获得与整体提示同等的提示工程关注。在这篇简短附录里，我们讲如何为工具做提示工程。</p>
 <p>指定同一个动作往往有几种方式。例如，文件编辑可以写 diff，也可以重写整个文件。结构化输出可以把代码放在 markdown 里，也可以放在 JSON 里。在软件工程中，这类差别只是表面形式，可无损相互转换。然而，有些格式对大语言模型来说写得比其他格式难得多。写 diff 需要在写新代码前就知道块头里有多少行在变。把代码写进 JSON（相比 markdown）需要额外转义换行与引号。</p>
 <p>我们对选择工具格式的建议如下：</p>
@@ -187,10 +188,10 @@
 <li>为工具做<a href="https://en.wikipedia.org/wiki/Poka-yoke">防错（Poka-yoke）</a>设计。改动参数，让犯错更难。</li>
 </ul>
 <h2>在为 <a href="https://www.anthropic.com/research/swe-bench-sonnet">SWE-bench</a> 构建智能体时，我们花在优化工具上的时间实际上比整体提示还多。例如，我们发现智能体移出根目录后，模型使用相对文件路径的工具会出错。为解决这点，我们把工具改成始终要求绝对文件路径——结果发现模型把这种方式用得毫无瑕疵。</h2>
-<h2>致谢</h2>
+<h2 id="sec-18">致谢</h2>
 <p>由 Erik S. 与 Barry Zhang 撰写。本工作汲取了我们在 Anthropic 构建智能体的经验，以及客户分享的宝贵洞察，对此我们深表感谢。</p>
 </article>
-<nav class="postnav"><a class="prev" href="swe-bench-sonnet.html"><span class="lbl">← 上一篇</span><span class="ttl">用 Claude 3.5 Sonnet 刷新 SWE-bench Verified 的纪录</span></a><a class="next" href="../alignment/alignment-faking.html"><span class="lbl">下一篇 →</span><span class="ttl">大型语言模型中的对齐伪装</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="swe-bench-sonnet.html"><span class="lbl">← 上一篇</span><span class="ttl">用 Claude 3.5 Sonnet 刷新 SWE-bench Verified 的纪录</span></a><a class="next" href="../alignment/alignment-faking.html"><span class="lbl">下一篇 →</span><span class="ttl">大型语言模型中的对齐伪装</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

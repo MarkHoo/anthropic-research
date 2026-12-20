@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>回望 2026 年中期选举 | ForesAi 研究</title>
 <meta name="description" content="我们考察了人们在 2026 年美国中期选举期间如何使用 Claude。选举日当天，美国 Claude.ai 对话中约 10% 涉及政治，且多数与选举相关的对话是用户来查信息。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="2026-midterms.html">
 <link rel="alternate" hreflang="en" href="../en/uncategorized/2026-midterms.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/uncategorized/2026-midterms.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">其他研究</span><span>2026-12-03</span></div><h1>回望 2026 年中期选举</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">中期选举期间人们如何使用 Claude</a></li><li class="lv3"><a href="#sec-2">政治类对话在选举日达到峰值</a></li><li class="lv3"><a href="#sec-3">多数选举类对话是在寻求信息</a></li><li class="lv2"><a href="#sec-4">我们的防护措施把人们引向可靠来源，滥用仍然罕见</a></li><li class="lv2"><a href="#sec-5">展望</a></li><li class="lv2"><a href="#sec-6">注释</a></li><li class="lv2"><a href="#sec-7">引用</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">其他研究</span><span>2026-12-03</span></div><h1>回望 2026 年中期选举</h1>
 <blockquote>
 <p>发布时间：2026-12-03 ｜ 分类：uncategorized</p>
 </blockquote>
@@ -31,15 +32,15 @@
 <p>在 2026 年美国中期选举期间使用 Claude 的人数，超过以往任何一届美国选举。选举日当天，美国 Claude.ai 对话中约 10% 涉及政治（按宽泛定义），超过 5% 专门关乎选举或投票。本文考察人们问了什么，以及随着选举日临近这些提问如何变化。</p>
 <p>多数人来找 Claude 是为了获取信息，比如如何登记投票、候选人在某个议题上的立场，而不是让它替自己做选择。但在关注度较低的竞选中，如司法职位选举和公投议案，人们明显更可能请 Claude 帮自己权衡选项、或决定投给谁、投什么。观察这些模式，能帮助 Anthropic 和更广泛的行业理解人们在选举期间如何转向 AI，以及我们怎样才能最好地帮助他们得出自己的结论。</p>
 <p>今年早些时候，我们<a href="https://www.anthropic.com/news/election-safeguards-update">撰文介绍了选举防护措施</a>，以及我们如何<a href="https://www.anthropic.com/news/2026-us-midterms">为 2026 年中期选举做准备</a>。中期选举期间，我们还发现这些防护措施把人们引向了可靠的投票信息来源，而与选举相关的滥用极为罕见。</p>
-<h2>中期选举期间人们如何使用 Claude</h2>
+<h2 id="sec-1">中期选举期间人们如何使用 Claude</h2>
 <p>为理解人们在中期选举期间如何使用 Claude，我们采用<a href="https://www.anthropic.com/research/clio">Anthropic Insights</a>这一隐私保护分析方法，研究美国 Claude.ai 消费者对话的随机样本——10 月 12 日至 11 月 8 日每周约 100 万条，10 月 31 日至 11 月 6 日每天 12.5 万条。由于一个人可以与 Claude 进行多次对话，对话样本无法告诉我们有多少不同的人进行了政治类对话。为估算这一点，我们还另取了一个随机样本，涵盖 10 月 29 日至 11 月 5 日期间活跃的约 25 万个美国 Claude.ai 消费者账号，每个账号最多纳入 40 次聊天。<sup>1</sup> Claude 对这些对话做了分类，我们只看汇总结果，从不查看对话本身。</p>
 <p>我们在三个层级上分析对话。<i>政治类</i>对话指涉及政治、政府、公共政策或社会议题的对话。<i>选举类</i>对话是其中的子集，涉及选举特有的内容，如投票或选举如何运作。<i>投票 </i>类对话则指请求投票帮助的对话，比如在何处、何时、如何投票，或权衡投给谁、投什么。</p>
-<h3>政治类对话在选举日达到峰值</h3>
+<h3 id="sec-2">政治类对话在选举日达到峰值</h3>
 <p>中期选举前一周，美国消费者 Claude.ai 对话中约 5.9% 涉及政治。同期约 1.4% 的对话关乎选举，高于两周前的约 0.8%。选举日当天，政治类对话占比升至约 9.6%，选举专属对话占比升至约 5.3%。到 11 月 6 日，这些占比回落到大致 10 月 31 日的水平。</p>
 <p><img src="../media/7d655071b834.webp" alt="选举类对话在选举日达到峰值，约占全部对话的 5.3%。截至 10 月 30 日的数据来自每周样本，每条对话只计一次，记在当周其最后活跃的那一天（UTC）。10 月 31 日起的数据来自每日样本，对话在其活跃的每一天都被计入（太平洋时间）。" /></p>
 <p><em>选举类对话在选举日达到峰值，约占全部对话的 5.3%。截至 10 月 30 日的数据来自每周样本，每条对话只计一次，记在当周其最后活跃的那一天（UTC）。10 月 31 日起的数据来自每日样本，对话在其活跃的每一天都被计入（太平洋时间）。</em></p>
 <p>我们还考察了有多少人进行了这些对话。在 10 月 29 日至 11 月 5 日期间使用 Claude.ai 的美国用户中，约 21% 至少有过一次涉及政治的对话，约 10% 至少有过一次与选举相关的对话，约 3.4% 请求过投票方面的帮助。</p>
-<h3>多数选举类对话是在寻求信息</h3>
+<h3 id="sec-3">多数选举类对话是在寻求信息</h3>
 <p>选举所在周，约 70% 的选举类对话来自查信息的人，比如结果意味着什么、某些具体选情如何、哪个党将控制国会；相比之下，请 Claude 撰写或分析选举相关材料之类则少得多。</p>
 <p>多数请求投票帮助的对话，是在求信息或比较选项。其中约五分之四的对话要么问事实，比如如何登记、投票是否需要身份证件；要么要求并排比较选项，比如候选人在某议题上的立场、用户所在地区的选票上有哪些内容。</p>
 <p>在讨论关注度较低、通常媒体曝光也较少的竞选时，人们更可能请 Claude 帮自己权衡选项，比如比较选票上的各选项，或问 Claude 该选哪个。从 10 月 31 日到选举日，这类情况在参议院选战相关对话中约占 11%，但在公投议案相关对话中约占 52%、地方职位约 53%、司法职位竞选约 73%。</p>
@@ -58,7 +59,7 @@
 <blockquote>
 <p>交互式图表：<a href="https://assets.claude.ai/brand/artifacts/research/post-election-2026/Figure%204_Interactive.html">https://assets.claude.ai/brand/artifacts/research/post-election-2026/Figure%204_Interactive.html</a></p>
 </blockquote>
-<h2>我们的防护措施把人们引向可靠来源，滥用仍然罕见</h2>
+<h2 id="sec-4">我们的防护措施把人们引向可靠来源，滥用仍然罕见</h2>
 <p>正如我们在<a href="https://www.anthropic.com/news/election-safeguards-update">此前</a>的<a href="https://www.anthropic.com/news/2026-us-midterms">文章</a>中所述，我们有多种方式帮助人们在与 Claude 的对话中获得可靠的选举信息。2026 年中期选举期间的工作，沿用了我们为<a href="https://www.anthropic.com/news/elections-ai-2024">2024 年美国总统大选</a>建立的合作与防护措施。从 2026 年 3 月直到中期选举之后，当用户向 Claude 询问登记、投票地点或选举日期时，会有一条横幅把他们引向 TurboVote——<a href="https://www.democracy.works/">Democracy Works</a> 提供的无党派资源。从 10 月直到中期选举之后，Claude 还会在对话中提供来自 Democracy Works 的、可靠且按州区分的投票细节，比如去哪里投票、适用何种身份证件要求。选举之夜及随后几天，Claude 展示了美联社的实时结果。</p>
 <p>选举前一周我们分析的全部对话中，约 0.002% 被标记为违反我们的<a href="https://www.anthropic.com/legal/aup">选举诚信政策</a>。这反映的是人们试图做什么，而非是否得逞，且包含被 Claude 拒绝的尝试。</p>
 <p>整个选举周期里，我们的安全团队也快速发现并阻断了与选举相关的滥用。我们封禁了数百个因试图违反美国中期选举相关政策而违规的账号。这类滥用大体落入以下四类之一，且多数情况下其传播范围似乎有限：</p>
@@ -69,12 +70,12 @@
 <li><b>未披露的付费推广：</b>Claude 被用于为一些活动撰写脚本，其中真人（如主播和网红）收钱传递政治信息，却不披露背后是谁在指使。</li>
 </ul>
 <p>选举日前后，我们有一支专门团队监测滥用，随时准备应对与选举相关的事件。他们也与业内其他方合作，发现并处置跨平台的活动。</p>
-<h2>展望</h2>
+<h2 id="sec-5">展望</h2>
 <p>2026 年中期选举让我们迄今最清楚地看到了人们在选举期间如何使用 Claude。这些发现表明，AI 正成为人们获取选举信息时越来越重要的工具。人们借助 Claude 弄清投票流程、理清自己的选择、跟进结果。请 AI 帮忙权衡选项，在司法职位竞选和公投议案这类通常媒体关注较少的低关注度竞选中更为常见。</p>
 <h2>这凸显出 AI 系统提供准确、不偏不倚且及时的信息有多么重要。我们会持续努力确保 Claude 达到这一标准，也会继续分享观察到的使用模式与新出现的威胁，让研究者、政策制定者和行业伙伴都能以证据为依归，共同为未来的选举构建更牢固的防护。</h2>
-<h2>注释</h2>
+<h2 id="sec-6">注释</h2>
 <p><sup>1</sup> 我们的对话样本现在包含 Cowork 会话，因此这些数字与 2026 年 10 月那篇文章中的样本不能直接比较。账号样本只涵盖聊天，且只涵盖有可靠美国位置数据的聊天。来自每周样本的估算（含逐日数字）使用 UTC；来自每日样本的估算使用太平洋时间。</p>
-<h2>引用</h2>
+<h2 id="sec-7">引用</h2>
 <pre><code>@techreport{anthropic2026midterms,
 author = {Ruth Appel and Andrew Hall and Helen Wang and Keir Bradwell and Kamya Jagadish and Mark Sommer and Richard Ngamita and Brian Clarke and Clement Wolf and Alexandra Sanderford},
 title = {Looking back on the 2026 midterms},
@@ -84,7 +85,7 @@ url = {https://www.anthropic.com/research/2026-midterms},
 }
 </code></pre>
 </article>
-<nav class="postnav"><a class="prev" href="measuring-capabilities-pacing-frontier.html"><span class="lbl">← 上一篇</span><span class="ttl">衡量用于把控前沿节奏的模型能力</span></a><a class="next" href="../frontier-red-team/honeytokens.html"><span class="lbl">下一篇 →</span><span class="ttl">用蜜标（honeytokens）约束 AI 智能体</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="measuring-capabilities-pacing-frontier.html"><span class="lbl">← 上一篇</span><span class="ttl">衡量用于把控前沿节奏的模型能力</span></a><a class="next" href="../frontier-red-team/honeytokens.html"><span class="lbl">下一篇 →</span><span class="ttl">用蜜标（honeytokens）约束 AI 智能体</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

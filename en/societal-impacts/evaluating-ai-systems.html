@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Challenges in evaluating AI systems | Anthropic Research (English)</title>
 <meta name="description" content="Challenges in evaluating AI systems">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../societal-impacts/evaluating-ai-systems.html">
 <link rel="alternate" hreflang="en" href="evaluating-ai-systems.html">
 </head>
@@ -19,15 +20,15 @@
     <a class="lang-switch" href="../../societal-impacts/evaluating-ai-systems.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Societal Impacts</span><span>2023-10-04</span></div><h1>Challenges in evaluating AI systems</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Introduction</a></li><li class="lv2"><a href="#sec-2">Challenges</a></li><li class="lv3"><a href="#sec-3">The supposedly simple multiple-choice evaluation</a></li><li class="lv3"><a href="#sec-4">One size doesn&#x27;t fit all when it comes to third-party evaluation frameworks</a></li><li class="lv3"><a href="#sec-5">The subjectivity of human evaluations</a></li><li class="lv3"><a href="#sec-6">The ouroboros of model-generated evaluations</a></li><li class="lv2"><a href="#sec-7">Policy recommendations</a></li><li class="lv2"><a href="#sec-8">Conclusion</a></li><li class="lv2"><a href="#sec-9">Notes</a></li><li class="lv2"><a href="#sec-10">Citation</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Societal Impacts</span><span>2023-10-04</span></div><h1>Challenges in evaluating AI systems</h1>
 <blockquote>
 <p>Published: 2023-10-04 | Categories: Societal Impacts</p>
 </blockquote>
 <blockquote>
 <p>Source: <a href="https://www.anthropic.com/research/evaluating-ai-systems">https://www.anthropic.com/research/evaluating-ai-systems</a></p>
 </blockquote>
-<h2>Introduction</h2>
+<h2 id="sec-1">Introduction</h2>
 <p>Most conversations around the societal impacts of artificial intelligence (AI) come down to discussing some quality of an AI system, such as its truthfulness, fairness, potential for misuse, and so on. We are able to talk about these characteristics because we can technically evaluate models for their performance in these areas. But what many people working inside and outside of AI don’t fully appreciate is how difficult it is to build robust and reliable model evaluations. Many of today’s existing evaluation suites are limited in their ability to serve as accurate indicators of model capabilities or safety.</p>
 <p>At Anthropic, we spend a lot of time building evaluations to better understand our AI systems. We also use evaluations to improve our safety as an organization, as illustrated by our Responsible Scaling Policy. In doing so, we have grown to appreciate some of the ways in which developing and running evaluations can be challenging.</p>
 <p>Here, we outline challenges that we have encountered while evaluating our own models to give readers a sense of what developing, implementing, and interpreting model evaluations looks like in practice. We hope that this post is useful to people who are developing AI governance initiatives that rely on evaluations, as well as people who are launching or scaling up organizations focused on evaluating AI systems. We want readers of this post to have two main takeaways: robust evaluations are extremely difficult to develop and implement, and effective AI governance depends on our ability to meaningfully evaluate AI systems.</p>
@@ -41,8 +42,8 @@
 <li>Working with a non-profit organization to audit our models for dangerous capabilities</li>
 </ol>
 <p>We conclude with a few policy recommendations that can help address these challenges.</p>
-<h2>Challenges</h2>
-<h3>The supposedly simple multiple-choice evaluation</h3>
+<h2 id="sec-2">Challenges</h2>
+<h3 id="sec-3">The supposedly simple multiple-choice evaluation</h3>
 <p>Multiple-choice evaluations, similar to standardized tests, quantify model performance on a variety of tasks, typically with a simple metric—accuracy. Here we discuss some challenges we have identified with two popular multiple-choice evaluations for language models: Measuring Multitask Language Understanding (MMLU) and Bias Benchmark for Question Answering (BBQ).</p>
 <p><b>MMLU: Are we measuring what we think we are?</b></p>
 <p>The Massive Multitask Language Understanding (MMLU) benchmark measures accuracy on 57 tasks ranging from mathematics to history to law. MMLU is widely used because a single accuracy score represents performance on a diverse set of tasks that require technical knowledge. A higher accuracy score means a more capable model.</p>
@@ -55,7 +56,7 @@
 </ol>
 <p>Our experience suggests that it is necessary to make many tricky judgment calls and considerations when running such a (supposedly) simple and standardized evaluation. The challenges we encountered with MMLU often apply to other similar multiple-choice evaluations.</p>
 <p><b>BBQ: Measuring social biases is even harder</b>$69</p>
-<h3>One size doesn't fit all when it comes to third-party evaluation frameworks</h3>
+<h3 id="sec-4">One size doesn't fit all when it comes to third-party evaluation frameworks</h3>
 <p>Recently, third-parties have been actively developing evaluation suites that can be run on a broad set of models. So far, we have participated in two of these efforts: BIG-bench and Stanford’s Holistic Evaluation of Language Models (HELM). Despite how useful third party evaluations intuitively seem (ideally, they are independent, neutral, and open), both of these projects revealed new challenges.</p>
 <p><b>BIG-bench: The bottom-up approach to sourcing a variety of evaluations</b></p>
 <p>BIG-bench consists of 204 evaluations, contributed by over 450 authors, that span a range of topics from science to social reasoning. We encountered several challenges using this framework:</p>
@@ -67,7 +68,7 @@
 </ol>
 <p>While it was a useful exercise to try to implement BIG-Bench, we found it sufficiently unwieldy that we dropped it after this experiment.</p>
 <p><b>HELM: The top-down approach to curating an opinionated set of evaluations</b>$6a</p>
-<h3>The subjectivity of human evaluations</h3>
+<h3 id="sec-5">The subjectivity of human evaluations</h3>
 <p>So far, we have only discussed evaluations that are similar to simple multiple choice tests; however, AI systems are designed for open-ended dynamic interactions with people. How can we design evaluations that more closely approximate how these models are used in the real world?</p>
 <p><b>A/B tests with crowdworkers</b></p>
 <p>Currently, we mainly (but not entirely) rely on one basic type of human evaluation: we conduct A/B tests on crowdsourcing or contracting platforms where people engage in open-ended dialogue with two models and select the response from Model A or B that is more helpful or harmless. In the case of harmlessness, we encourage crowdworkers to actively red team our models, or to adversarially probe them for harmful outputs. We use the resulting data to rank our models according to how helpful or harmless they are. This approach to evaluation has the benefits of corresponding to a realistic setting (e.g., a conversation vs. a multiple choice exam) and allowing us to rank different models against one another.</p>
@@ -89,7 +90,7 @@
 <li>Red teaming for certain national security harms could have legal ramifications if a model outputs controlled information. There are open questions around constructing appropriate legal safe harbors to enable red teaming without incurring unintended legal risks.</li>
 </ol>
 <p>Going forward, red teaming for harms related to national security will require coordination across stakeholders to develop standardized processes, legal safeguards, and secure information sharing protocols that enable us to test these systems without compromising sensitive information.</p>
-<h3>The ouroboros of model-generated evaluations</h3>
+<h3 id="sec-6">The ouroboros of model-generated evaluations</h3>
 <p>As models start to achieve human-level capabilities, we can also employ them to evaluate themselves. So far, we have found success in using models to generate novel multiple choice evaluations that allow us to screen for a large and diverse variety of troubling behaviors. Using this approach, our AI systems generate evaluations in minutes, compared to the days or months that it takes to develop human-generated evaluations.</p>
 <p>However, model-generated evaluations have their own challenges. These include:</p>
 <ol>
@@ -99,7 +100,7 @@
 <p>As a counter-example, consider Constitutional AI (CAI), a method in which we replace human red teaming with model-based red teaming in order to train Claude to be more harmless. Despite the usage of models to red team models, we surprisingly find that humans find CAI models to be more harmless than models that were red teamed in advance by humans. Although this is promising, model-generated evaluations remain complicated and deserve deeper study.</p>
 <h3>Preserving the objectivity of third-party audits while leveraging internal expertise</h3>
 <p>The thing that differentiates third-party audits from third-party evaluations is that audits are deeper independent assessments focused on risks, while evaluations take a broader look at capabilities. We have participated in third-party safety evaluations conducted by the <a href="https://evals.alignment.org/">Alignment Research Center</a>$6b</p>
-<h2>Policy recommendations</h2>
+<h2 id="sec-7">Policy recommendations</h2>
 <p>As we have explored in this post, building meaningful AI evaluations is a challenging enterprise. To advance the science and engineering of evaluations, we propose that policymakers:</p>
 <p><b>Fund and support:</b></p>
 <ul>
@@ -109,15 +110,15 @@
 </ul>
 <p><b>Increase funding for government agencies focused on evaluations</b>, such as the National Institute of Standards and Technology (NIST) in the United States. Policymakers should also encourage behavioral norms via a public “AI safety leaderboard” to incentivize private companies performing well on evaluations. This could function similarly to NIST’s <a href="https://www.nist.gov/programs-projects/face-recognition-vendor-test-frvt">Face Recognition Vendor Test</a> (FRVT), which was created to provide independent evaluations of commercially available facial recognition systems. By publishing performance benchmarks, it allowed consumers and regulators to better understand the capabilities and limitations4 of different systems.</p>
 <p><b>Create a legal safe harbor allowing companies to work with governments and third-parties to rigorously evaluate models for national security risks</b>—such as those in the chemical, biological, radiological and nuclear defense (CBRN) domains—without legal repercussions, in the interest of improving safety. This could also include a “responsible disclosure protocol” that enables labs to share sensitive information about identified risks.</p>
-<h2>Conclusion</h2>
+<h2 id="sec-8">Conclusion</h2>
 <p>We hope that by openly sharing our experiences evaluating our own systems across many different dimensions, we can help people interested in AI policy acknowledge challenges with current model evaluations.</p>
 <h2>If you found this post helpful and want to discuss evaluations of AI systems with Anthropic, please email <a href="mailto:policy@anthropic.com">policy@anthropic.com</a>. We are going to spend the next couple of months chatting with more people about this area and will endeavor to share what we learn in those conversations.</h2>
-<h2>Notes</h2>
+<h2 id="sec-9">Notes</h2>
 <p><sup>1</sup>How long did it take to develop BBQ? BBQ took the developers ~2 people years spread over 6 months across 8 people to build. Designing and implementing even just a single evaluation is a resource intensive effort that can take tens of people several months.</p>
 <p><sup>2</sup>BIG-bench Hard was released 4 months after BIG-bench that narrowed down to 23 hard tasks. We were implementing BIG-bench before BIG-bench Hard was released.</p>
 <p><sup>3</sup>See for example <a href="https://ghostwork.info/">Ghost Work</a>.</p>
 <p><sup>4</sup>For example, a well-known issue with many facial recognition systems has been higher error rates for certain demographics, like women and people of color. The FRVT reports shined a spotlight on these accuracy discrepancies, which put pressure on vendors to improve their algorithms and mitigate systemic biases.</p>
-<h2>Citation</h2>
+<h2 id="sec-10">Citation</h2>
 <pre><code>@online{ganguli2023challenges,
 author = {Deep Ganguli and Nicholas Schiefer and Marina Favaro and Jack Clark},
 title = {Challenges in evaluating {AI} systems},
@@ -127,7 +128,7 @@ url = {https://www.anthropic.com/index/evaluating-ai-systems},
 }
 </code></pre>
 </article>
-<nav class="postnav"><a class="prev" href="../interpretability/towards-monosemanticity-decomposing-language-models-with-dictionary-learning.html"><span class="lbl">← Previous</span><span class="ttl">Towards monosemanticity: Decomposing language models with dictionary learning</span></a><a class="next" href="../alignment/influence-functions.html"><span class="lbl">Next →</span><span class="ttl">Tracing model outputs to the training data</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../interpretability/towards-monosemanticity-decomposing-language-models-with-dictionary-learning.html"><span class="lbl">← Previous</span><span class="ttl">Towards monosemanticity: Decomposing language models with dictionary learning</span></a><a class="next" href="../alignment/influence-functions.html"><span class="lbl">Next →</span><span class="ttl">Tracing model outputs to the training data</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

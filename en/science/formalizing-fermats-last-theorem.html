@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Formalizing Fermat&#x27;s Last Theorem | Anthropic Research (English)</title>
 <meta name="description" content="We are sharing the first complete computer-checked proof of Fermat’s Last Theorem. Claude worked largely autonomously over 11 days to write the proof in the Lean programming language.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../science/formalizing-fermats-last-theorem.html">
 <link rel="alternate" hreflang="en" href="formalizing-fermats-last-theorem.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../science/formalizing-fermats-last-theorem.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Science</span><span>2026-09-04</span></div><h1>Formalizing Fermat's Last Theorem</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">The challenge of verifying mathematical proofs</a></li><li class="lv2"><a href="#sec-2">Formalizing Fermat’s Last Theorem</a></li><li class="lv2"><a href="#sec-3">Reducing the burden of formal verification</a></li><li class="lv2"><a href="#sec-4">Learn more</a></li><li class="lv2"><a href="#sec-5">Notes</a></li><li class="lv2"><a href="#sec-6">Acknowledgements</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Science</span><span>2026-09-04</span></div><h1>Formalizing Fermat's Last Theorem</h1>
 <blockquote>
 <p>Published: 2026-09-04 | Categories: Science</p>
 </blockquote>
@@ -37,7 +38,7 @@
 <p>This extraordinary autoformalization achievement, which Anthropic researchers say only took 11 days, proves Fermat’s Last Theorem with no assumptions other than the axioms of mathematics. Along the way we see autoformalization of algebra, harmonic analysis, geometry and number theory, and we learn that AI autoformalization artefacts are now robust enough to be built upon; the proof is multi-layered.</p>
 </blockquote>
 <p>Automatically formalizing a proof as complex as FLT is a significant step towards a future in which all of mathematics can be readily checked. As AI produces ever more proofs, the ability to easily formalize work can lighten the burden of evaluating new results (a process that can take years). We are hopeful that it will become easier, not harder, to trust the body of knowledge upon which mathematics is built.</p>
-<h2>The challenge of verifying mathematical proofs</h2>
+<h2 id="sec-1">The challenge of verifying mathematical proofs</h2>
 <p>Unlike <a href="https://www.anthropic.com/research/riemann-zeta">recent AI-driven</a> work on the Riemann hypothesis, which produced novel <i>mathematics</i>, what’s novel here is the <i>verification</i>—checking a mathematical proof as one would check a mathematical computation with a calculator. Proving math theorems requires assembling complex logical chains, and if a single link is broken, everything that follows it might turn out to be false. Understanding a novel result deeply enough to be confident in its correctness can take months, or even years, of work.</p>
 <p>Fermat’s Last Theorem is an illustrative example.<sup>2</sup> Fermat wrote down the theorem’s statement in the margin of a book, alongside a tantalizing note:</p>
 <blockquote>
@@ -46,7 +47,7 @@
 <p>For over 350 years, generations of mathematicians searched for a proof of FLT, marvelous or otherwise. In 1908, a prize of 100,000 German gold marks (the equivalent of 1–2 million dollars today) was announced for anyone who could produce a correct proof, and 621 <i>incorrect</i> attempts were produced in the first year alone.</p>
 <p>In June 1993, Wiles presented what he believed to be the first correct proof of FLT in a three-day series of lectures. Two months into an intensive verification effort by several mathematicians, a reviewer asked Wiles a question that exposed a critical gap. Wiles spent a year trying to fix it, first alone and then with his former student Richard Taylor. He was on the brink of abandoning the project when he finally realized an approach he’d discarded earlier could fix the proof.</p>
 <p>Wiles published the first correct proof of FLT in May 1995; it relied on modern mathematical techniques that were far beyond what would have been known to Fermat in 1637. Since an elementary proof has not been found after centuries of trying, the mathematical community now believes Fermat’s own original “marvelous proof” <a href="https://mathenchant.wordpress.com/2016/05/16/fermats-last-theorem-the-curious-incident-of-the-boasting-frenchman/">was incorrect</a>.</p>
-<h2>Formalizing Fermat’s Last Theorem</h2>
+<h2 id="sec-2">Formalizing Fermat’s Last Theorem</h2>
 <p>One way to check a proof’s correctness is to ask a computer to do it. Proof assistants like Lean verify the logic of a proof algorithmically, demonstrating its correctness beyond a doubt. The difficult part for humans is rewriting the proof so Lean can understand it. While a proof written for human readers will skip many obvious steps, Lean needs to see every step, no matter how trivial. Human proofs also build on centuries of published work, while a formalization starts from the tiny fraction of math that’s been formalized already.</p>
 <p>For FLT, the formalization process was expected to take years. Just the <a href="https://imperialcollegelondon.github.io/FLT/blueprint.pdf">blueprint</a> the mathematical community has been using to describe the initial phase of the project runs to 86 pages.</p>
 <p>Claude completed the proof in 11 days, producing computer-verifiable proofs of 30,300 theorems along the way (using 29,500 in the final proof). Dozens of Claude agents collaborated to define concepts, prove intermediate theorems, and use those theorems to prove ever harder statements. At 13 million lines of Lean code, Claude’s proof is over 5x the size of Mathlib, the principal community library of mathematical proofs this theorem builds on.<sup>3</sup></p>
@@ -71,7 +72,7 @@
 <p><img src="../../media/5cb7d5b14898.webp" alt="Key milestones from the Prove2Me plan that Claude used to formalize Fermat’s Last Theorem. The three colored sections correspond to three core sub-theorems that Claude had to prove on the way to its final goal. This graph closely follows Wiles’s original proof." /></p>
 <p><em>Key milestones from the Prove2Me plan that Claude used to formalize Fermat’s Last Theorem. The three colored sections correspond to three core sub-theorems that Claude had to prove on the way to its final goal. This graph closely follows Wiles’s original proof.</em></p>
 <p>With Prove2Me and a Claude Code-based multi-agent harness, a team of agents completed the proof in a little under two weeks, consuming about six billion output tokens from a general-purpose internal research model roughly comparable to Claude Fable 5.1. The finished proof was checked by Lean; it uses just Lean’s three standard axioms, and a <a href="https://github.com/leanprover/comparator">comparator</a> confirmed that the theorem’s statement matches Mathlib’s own statement of FLT.</p>
-<h2>Reducing the burden of formal verification</h2>
+<h2 id="sec-3">Reducing the burden of formal verification</h2>
 <p>The speed with which we were able to produce this proof demonstrates that it is now possible to formalize large swaths of mathematics, which may both catch errors in the common body of mathematical proofs and reduce the burden of refereeing new work. After reviewing Claude’s Lean proof, Kevin Buzzard told us:</p>
 <blockquote>
 <p>If the automatic formalization of FLT is possible now, then we have taken a big step towards automatic formalization of the modern mathematical literature. Such autoformalization techniques will lead to new tools, rooting out errors in the current mathematical corpus and lightening the load of referees. The techniques will also enable us to rigorously check LLM-generated mathematics, which is currently typically an extremely costly human-led process.</p>
@@ -81,7 +82,7 @@
 <p>Formalizing FLT was a token-intensive project, but it is also the largest Lean proof ever constructed. Anthropic researchers did a small experiment using three personal Claude Max plans to formalize applications of the Hardy-Littlewood Circle Method. Collaborating entirely through Prove2Me, the agents jointly completed a formalization of <a href="https://en.wikipedia.org/wiki/Vinogradov%27s_theorem">Vinogradov’s Three Primes Theorem</a> in just three days. We think with the right scaffold, collaborative formalization of major results with consumer AI subscriptions is achievable.</p>
 <p>To this end, <a href="https://www.anthropic.com/news/expanding-support-for-scientists">Anthropic</a> as well as <a href="https://openai.com/index/chatgpt-for-academic-researchers/">other labs</a> have recently expanded their support for external researchers—including mathematicians working on pure math and formalization—with free and discounted subscriptions and research credits. We also offer <a href="https://www.anthropic.com/news/ai-for-science-program">dedicated grants</a> for larger scientific projects, which could include formalizing other major theorems or improving Lean or Mathlib.</p>
 <p>With AI rapidly changing what it looks like to do math research, mathematicians—at Anthropic and elsewhere—<a href="https://leidendeclaration.ai/">are grappling with what that means for their work</a>. Formalization, however, is a place where we feel unambiguously good about the role of AI. As formalization becomes a more commonplace tool, we are hopeful that it will help maintain trust in the common body of mathematical knowledge.</p>
-<h2>Learn more</h2>
+<h2 id="sec-4">Learn more</h2>
 <p>The full proof is available on <a href="https://github.com/anthropics/fermats-last-theorem">GitHub</a> along with a written walk-through of the proof.</p>
 <h4>Recommended expository reading</h4>
 <ul>
@@ -92,15 +93,15 @@
 <li><i><a href="https://asteriskmag.com/issues/09/automating-math">Automating Math</a></i>, Adam Marblestone, in Asterisk Magazine.</li>
 </ul>
 <hr />
-<h2>Notes</h2>
+<h2 id="sec-5">Notes</h2>
 <p><sup>1</sup>During his undergrad, Peng’s research advisor wanted to include results from Peng’s thesis in a <i>Nature</i> article. He asked Peng whether he was sure the proof was correct. Peng’s honest answer was: “I'm 99% sure, but it's hard to be 100% certain about a proof this long.” Peng missed out on getting his work published in <i>Nature</i>.</p>
 <p><sup>2</sup>There are numerous other stories of the mathematical community struggling with verification. Among the most famous is Thomas Hales’s 1998 proof of the <a href="https://en.wikipedia.org/wiki/Kepler_conjecture">Kepler conjecture</a>, which spent four years in review before a 12-referee panel settled for “99% certain” (Hales eventually led a 20-person project, <a href="https://github.com/flyspeck/flyspeck">Flyspeck</a>, that formalized the proof). Grigori Perelman’s 2002 proof of the <a href="https://en.wikipedia.org/wiki/Poincar%C3%A9_conjecture">Poincaré conjecture</a> took the community roughly four years and three 300-page expositions to accept. Harald Helfgott’s 2013 proof of the <a href="https://en.wikipedia.org/wiki/Goldbach%27s_weak_conjecture">weak Goldbach conjecture</a> is still under review. Sometimes results that turn out to be wrong are <a href="https://www.ias.edu/ideas/2014/voevodsky-origins">accepted for years</a>, and other mathematicians build their theories on these faulty foundations.</p>
 <h2><sup>3</sup>This is partly because Mathlib is concise and well-reviewed, while our proof is likely much longer than it needs to be.</h2>
-<h2>Acknowledgements</h2>
+<h2 id="sec-6">Acknowledgements</h2>
 <p>Our formalization effort is a small piece of the long history of Fermat’s theorem and the development of formal mathematics. The first full proof from Andrew Wiles together with Richard Taylor was a culmination of more than 300 years of mathematics, integrating ideas from Gerhard Frey, Jean-Pierre Serre, Ken Ribet, Barry Mazur, Robert Langlands, Jerrold Tunnell, Yutaka Taniyama, Goro Shimura, and André Weil, among others. Claude’s proof follows <a href="https://www.math.mcgill.ca/darmon/pub/Articles/Expository/05.DDT/paper.pdf">the exposition by Henri Darmon, Fred Diamond, and Richard Taylor.</a></p>
 <p>Our proof adapts pieces from the <a href="https://github.com/ImperialCollegeLondon/FLT">Imperial College London FLT project</a> led by Kevin Buzzard and the <a href="https://github.com/leanprover-community/flt-regular">flt-regular project</a>. Lean and Mathlib are both their own labors of love and have received contributions from hundreds of mathematicians, many working with the <a href="https://lean-lang.org/fro/">Lean FRO</a>. We thank Kevin Buzzard for reviewing the proof and for his comments.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../alignment/alignment-assessment-cybersecurity-incidents.html"><span class="lbl">← Previous</span><span class="ttl">An alignment assessment of recent cybersecurity incidents</span></a><a class="next" href="../alignment/automated-researchers-mitigate-alignment-failures.html"><span class="lbl">Next →</span><span class="ttl">Automated researchers can reliably mitigate alignment failures</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../alignment/alignment-assessment-cybersecurity-incidents.html"><span class="lbl">← Previous</span><span class="ttl">An alignment assessment of recent cybersecurity incidents</span></a><a class="next" href="../alignment/automated-researchers-mitigate-alignment-failures.html"><span class="lbl">Next →</span><span class="ttl">Automated researchers can reliably mitigate alignment failures</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>迈向单义性：用字典学习分解语言模型 | ForesAi 研究</title>
 <meta name="description" content="在我们最新的论文中，我们概述了证据，表明存在比单个神经元更好的分析单元，而且我们已经构建了一套机制，使我们能在小型 Transformer 模型中找到这些单元。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="towards-monosemanticity-decomposing-language-models-with-dictionary-learning.html">
 <link rel="alternate" hreflang="en" href="../en/interpretability/towards-monosemanticity-decomposing-language-models-with-dictionary-learning.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/interpretability/towards-monosemanticity-decomposing-language-models-with-dictionary-learning.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">可解释性</span><span>2023-10-05</span></div><h1>迈向单义性：用字典学习分解语言模型</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">摘要</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">可解释性</span><span>2023-10-05</span></div><h1>迈向单义性：用字典学习分解语言模型</h1>
 <blockquote>
 <p>发布时间：2023-10-05 ｜ 分类：可解释性</p>
 </blockquote>
@@ -28,10 +29,10 @@
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning">https://www.anthropic.com/research/towards-monosemanticity-decomposing-language-models-with-dictionary-learning</a></p>
 </blockquote>
-<h3>摘要</h3>
+<h3 id="sec-1">摘要</h3>
 <p>在我们最新的论文《<a href="https://transformer-circuits.pub/2023/monosemantic-features"><i>迈向单义性：用字典学习分解语言模型</i></a>》中，我们概述了证据，表明存在比单个神经元更好的分析单元，而且我们已经构建了一套机制，使我们能在小型 Transformer 模型中找到这些单元。这些单元被称为特征，对应于神经元激活的模式（线性组合）。这为把复杂神经网络分解为我们可以理解的部分提供了一条路径，并建立在此前解释神经科学、机器学习和统计学中高维系统的努力之上。在一个 Transformer 语言模型中，我们把一个有 512 个神经元的层分解为 4000 多个特征，它们分别表征 DNA 序列、法律语言、HTTP 请求、希伯来语文本、营养声明等等。当孤立地查看单个神经元的激活时，大多数这些模型属性是不可见的。</p>
 </article>
-<nav class="postnav"><a class="prev" href="decomposing-language-models-into-understandable-components.html"><span class="lbl">← 上一篇</span><span class="ttl">将语言模型分解为可理解的组成部分</span></a><a class="next" href="../societal-impacts/evaluating-ai-systems.html"><span class="lbl">下一篇 →</span><span class="ttl">评估 AI 系统的挑战</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="decomposing-language-models-into-understandable-components.html"><span class="lbl">← 上一篇</span><span class="ttl">将语言模型分解为可理解的组成部分</span></a><a class="next" href="../societal-impacts/evaluating-ai-systems.html"><span class="lbl">下一篇 →</span><span class="ttl">评估 AI 系统的挑战</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

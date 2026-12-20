@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Transformer 残差流中的特权基 | ForesAi 研究</title>
 <meta name="description" content="我们对 Transformer 架构的数学理论表明，残差流中的各个坐标不应具有特殊意义。近期工作表明，这一观察在实践中是错误的。我们研究了这一现象，并初步得出结论：Adam 优化器中逐维度的归一化器应为这一效应负责。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="privileged-bases-in-the-transformer-residual-stream.html">
 <link rel="alternate" hreflang="en" href="../en/interpretability/privileged-bases-in-the-transformer-residual-stream.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/interpretability/privileged-bases-in-the-transformer-residual-stream.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">可解释性</span><span>2023-03-16</span></div><h1>Transformer 残差流中的特权基</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">摘要</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">可解释性</span><span>2023-03-16</span></div><h1>Transformer 残差流中的特权基</h1>
 <blockquote>
 <p>发布时间：2023-03-16 ｜ 分类：可解释性</p>
 </blockquote>
@@ -28,11 +29,11 @@
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/privileged-bases-in-the-transformer-residual-stream">https://www.anthropic.com/research/privileged-bases-in-the-transformer-residual-stream</a></p>
 </blockquote>
-<h3>摘要</h3>
+<h3 id="sec-1">摘要</h3>
 <p>我们对 Transformer 架构的数学理论表明，残差流中的各个坐标不应具有特殊意义（也就是说，基方向在某种意义上应当是“任意的”，且不比随机方向更可能编码信息）。近期工作表明，这一观察在实践中是错误的。我们研究了这一现象，并初步得出结论：Adam 优化器中逐维度的归一化器应为这一效应负责。</p>
 <p>我们考察了 Transformer 中另外两个明显的基依赖来源：层归一化，以及有限精度浮点计算。我们确信地排除了它们是所观察到的基对齐的来源。</p>
 </article>
-<nav class="postnav"><a class="prev" href="distributed-representations-composition-superposition.html"><span class="lbl">← 上一篇</span><span class="ttl">分布式表征：组合与叠加</span></a><a class="next" href="../societal-impacts/the-capacity-for-moral-self-correction-in-large-language-models.html"><span class="lbl">下一篇 →</span><span class="ttl">大型语言模型的道德自我纠错能力</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="distributed-representations-composition-superposition.html"><span class="lbl">← 上一篇</span><span class="ttl">分布式表征：组合与叠加</span></a><a class="next" href="../societal-impacts/the-capacity-for-moral-self-correction-in-large-language-models.html"><span class="lbl">下一篇 →</span><span class="ttl">大型语言模型的道德自我纠错能力</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

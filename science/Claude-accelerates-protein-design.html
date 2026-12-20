@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude 如何加速蛋白质设计与分析化学 | ForesAi 研究</title>
 <meta name="description" content="在这篇文章里，我们分享两项结果，展示 Claude 如何帮助生命科学研究者加快研究节奏。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="Claude-accelerates-protein-design.html">
 <link rel="alternate" hreflang="en" href="../en/science/Claude-accelerates-protein-design.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/science/Claude-accelerates-protein-design.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-08-18</span></div><h1>Claude 如何加速蛋白质设计与分析化学</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Claude 设计蛋白质</a></li><li class="lv2"><a href="#sec-2">Claude 在各靶点上的表现</a></li><li class="lv2"><a href="#sec-3">Claude 跑通分析化学工作流</a></li><li class="lv2"><a href="#sec-4">注释</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">科学</span><span>2026-08-18</span></div><h1>Claude 如何加速蛋白质设计与分析化学</h1>
 <blockquote>
 <p>发布时间：2026-08-18 ｜ 分类：科学</p>
 </blockquote>
@@ -34,7 +35,7 @@
 <p>在验证结果更复杂、更昂贵的实验性领域（如生命科学），AI 模型也开始加快进展。本文分享两项关于 Claude 科学能力的实验。首先，我们给出对 Claude 在蛋白质设计任务中表现的调查结果，表明 Claude 针对多种靶点设计蛋白结合物的水平可与顶尖人类专家相当、甚至更好。其次，我们分享 Claude Opus 5 在一项分析化学任务上的表现，说明通用可达的模型如何支撑研究中例行又耗时的环节。</p>
 <p>下文所述的蛋白质设计与分析化学任务，代表了药物开发流程早期阶段的部分工作。加速这些阶段，是我们端到端加速药物开发这一更大努力中的一环；其中很多方面更多关乎政策与运营瓶颈，而非核心科学能力的提升。</p>
 <p>今天分享的结果由我们的 Mythos 与 Opus 模型组合取得。虽然生命科学研究任务目前在我们最强的模型上被限制开放，但我们的最高优先事项之一是为科学家启动一项访问计划，预计很快会有更多消息。在此期间，Opus 5 仍是我们最强的普遍可用模型。</p>
-<h2>Claude 设计蛋白质</h2>
+<h2 id="sec-1">Claude 设计蛋白质</h2>
 <p>当我们<a href="https://www.anthropic.com/news/claude-fable-5-mythos-5">发布 Claude Mythos 5</a> 时，曾提到正试验用该模型加速药物设计流程的若干环节。作为这项工作的持续部分，我们一直在研究 Claude 为多个蛋白靶点设计微型结合物（minibinder）的能力。微型结合物是一种经过设计、能紧紧贴住靶蛋白的小蛋白。结合是现代药物很大一部分的作用方式：它们附着到靶点上，对其抑制、激活或递送某些东西。设计新的结合物（即<i>从头</i>设计）历来要蛋白工程师针对每个靶点投入数月的计算、优化与筛选。</p>
 <p>近年来，能设计蛋白并排序哪些最可能结合的机器学习模型，极大加快了蛋白质设计流程。但这些模型通常仍需计算专家数天（常常数周）费力的编排。而尽管 Claude 这类通用推理模型能帮助专家与非专家更高效地在计算层面设计蛋白，把这些数据放到湿实验室（科学家实际测试化学品、药物及其他生物物质的地方）验证，仍要花上数周。</p>
 <p>我们现在拿到了这批实验中第一项的湿实验室数据：使用 Claude Opus 4.8 和 Mythos Preview 针对 15 个靶点的多臂蛋白质设计任务。我们的外部评估方 <a href="https://www.adaptyvbio.com/">Adaptyv Bio</a> 与 <a href="https://www.twistbioscience.com/">Twist Bioscience</a> 独立在实验室中制备并测试了 Claude 的设计，发现在我们所针对的 15 个靶点中，Claude 成功为其中 14 个设计出结合物。其中包括针对至少 6 个靶点的高亲和力结合物<sup>1</sup>，以及针对至少 4 个靶点、达到或超过已报道最佳亲和力的结合物。亲和力衡量蛋白与靶点结合的强弱；通常需要高亲和力结合物才能产生治疗效果，因为它们让药物在更低剂量下起效，从而降低副作用风险和生产成本。</p>
@@ -60,7 +61,7 @@
 <p>对 15 个靶点中的每一个，我们要求 Claude 设计 30 个蛋白结合物。Claude 通过操作领域已在使用的公开专用蛋白质设计与共折叠模型来完成。随后它的设计被送往 Adaptyv Bio 与 Twist Bioscience 验证。</p>
 <p><img src="../media/70d55358cc2d.webp" alt="Claude 成功编排多个开源蛋白质设计模型，生成高成功率、高亲和力的结合物。a) 桑基图，展示 Claude 对结构设计、序列设计与优化轮次的组合。b、c) 在订购设计数至少 100 的所有结构设计方法上，Claude 都能以超过 20% 的命中率设计出结合物，其中还包括高亲和力结合物。" /></p>
 <p><em>Claude 成功编排多个开源蛋白质设计模型，生成高成功率、高亲和力的结合物。a) 桑基图，展示 Claude 对结构设计、序列设计与优化轮次的组合。b、c) 在订购设计数至少 100 的所有结构设计方法上，Claude 都能以超过 20% 的命中率设计出结合物，其中还包括高亲和力结合物。</em></p>
-<h2>Claude 在各靶点上的表现</h2>
+<h2 id="sec-2">Claude 在各靶点上的表现</h2>
 <p>到这项工作总结时，我们用总计 1,320 个设计，针对 15 个靶点中的 14 个产出 354 个结合物。这对公开可得的<i>从头</i>蛋白质设计总量是一笔可观的贡献；作为参照，最大的两个集合，<a href="https://proteinbase.com">proteinbase.com</a> 与 <a href="https://www.biorxiv.org/content/10.1101/2025.08.14.670059v2">Overath 等人</a>整理的数据集，是 40 个靶点上 5,700 个设计中的约 770 个结合物。下面我们分享三个凸显 Claude 能力的案例，以及一个展示其局限的案例。更多细节见我们的技术报告（<a href="https://assets.claude.com/30bf50e22a01388bb29bf077ee3f244531594b7a.pdf">链接</a>）。</p>
 <h4>Claude 的设计可与 Adaptyv Bio 蛋白质设计比赛中的参赛作品一较高下</h4>
 <p>我们发现，对 Adaptyv Bio 办过比赛的靶点，Claude 在命中率和亲和力上都达到或超过顶尖参赛者水平。针对 RBX1（一种驱动特定调控蛋白定向降解的小蛋白），Mythos Preview 在单靶点模式下取得 40% 命中率，而参赛者的命中率为 3.7%。它排名第一的设计是高亲和力结合物，表现优于获胜设计，后者是从 245 个参赛设计中选出的。</p>
@@ -81,7 +82,7 @@
 <p>为了更好理解 Claude 在这些设计任务中的整体表现，我们打算在实验之后做更广泛的表征，以确认命中率与亲和力测量结果。同时我们先公开这些任务使用的提示，以及我们生成的全部<i>体外 </i>和<i>计算机模拟 </i>数据。<sup>7</sup></p>
 <h4>智能体式生物学发现具有双重用途</h4>
 <p>AI 模型日益自主的研究能力所带来的提升，无疑会加快人类疗法与基础科学发现的进程。然而这类能力也是双刃剑：若没有稳妥的安全措施，它们可能让恶意行为者开展危险研究，例如研发生物武器。在我们努力通过可信访问计划安全交付这些能力的同时，蛋白质设计及其他双重用途的研究生物学能力在 Claude Fable 5 中<a href="https://www.anthropic.com/news/improving-fable-5-s-biology-safeguards">仍未普遍开放</a>。不过正如下文你将看到的，我们的 Opus 级模型已能完成相当出色的科学工作。</p>
-<h2>Claude 跑通分析化学工作流</h2>
+<h2 id="sec-3">Claude 跑通分析化学工作流</h2>
 <p>$6b</p>
 <p>另一种主要用于评估纯度的技术是液相色谱–质谱联用（LC-MS）：先让样品流经色谱柱，分离成各个组分，再依据紫外吸收记录各组分的含量，最后测定各自的分子质量。两种技术中，仪器本身运行只需几分钟（常规质子 NMR 谱两三分钟，LC-MS 约 10 分钟）。繁琐的是分析结果。NMR 与 LC-MS 跑完后，每台仪器都会生成厂商自有格式的原始文件，本意是用该厂商（或其他专用）软件打开。<sup>8</sup></p>
 <p>既然处理和解读这些文件如此费劲，我们想看看 Claude Opus 5 这类普遍可用的模型在这项任务上表现如何。<sup>9</sup> 只给一份合同实验室对常规质控样品的原始文件，加一段简短的平实提示<sup>10</sup>，没有厂商软件、也没有操作员，Claude 在 Claude Science 中并行工作，分别用 23 分钟和 19 分钟返回了处理好的 NMR 与 LC-MS 结果。它的结果与实验室自己的处理结果吻合，各峰的氢计数与实验室相差不超过 0.08 ¹H，测得的纯度为 96.4%，实验室为 96.33%。</p>
@@ -105,7 +106,7 @@
 <li><a href="https://assets.claude.com/9f08da5189ac269b3242ca760de9823805c3f5f6.pdf">化学分析技术报告</a>。</li>
 </ul>
 <hr />
-<h2>注释</h2>
+<h2 id="sec-4">注释</h2>
 <p><sup>1</sup>我们把平衡解离常数至多为个位数纳摩尔（KD &lt; 10 nM）的结合物视为高亲和力。</p>
 <p><sup>2</sup>由计算 <a href="https://proteinbase.com/">https://proteinbase.com/</a> 上的总体<i>从头 </i>蛋白结合物命中率得出。</p>
 <p><sup>3</sup>包括批准 Claude 提出的某些请求（如网络访问请求、代码执行请求）、解决蛋白质设计会话之外的基础设施问题，以及订购生成的设计用于实验验证。</p>
@@ -117,7 +118,7 @@
 <p><sup>9</sup>我们此前<a href="https://www.anthropic.com/research/making-claude-a-chemist">分享过</a> Claude 相对标准软件分析 NMR 数据表现的工作。</p>
 <p><sup>10</sup>NMR 提示全文：「i have a raw 1H FID: process it: FT, phase, baseline-correct. show me the spectrum. then pick peaks and integrate: give me a table with δ (ppm), multiplicity, J (Hz), and integral.」LC-MS 提示：「Process the raw LCMS file: extract chromatograms and mass spectra, and summarize with figures.」</p>
 </article>
-<nav class="postnav"><a class="prev" href="../societal-impacts/enabling-independent-research.html"><span class="lbl">← 上一篇</span><span class="ttl">让关于「人们如何使用 Claude」的独立研究成为可能</span></a><a class="next" href="../frontier-red-team/multiagent-systems.html"><span class="lbl">下一篇 →</span><span class="ttl">新兴多智能体系统中的模式与问题</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../societal-impacts/enabling-independent-research.html"><span class="lbl">← 上一篇</span><span class="ttl">让关于「人们如何使用 Claude」的独立研究成为可能</span></a><a class="next" href="../frontier-red-team/multiagent-systems.html"><span class="lbl">下一篇 →</span><span class="ttl">新兴多智能体系统中的模式与问题</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

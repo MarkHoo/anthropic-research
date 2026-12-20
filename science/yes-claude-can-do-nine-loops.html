@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>是的，Claude 能算到九圈 | ForesAi 研究</title>
 <meta name="description" content="客座作者、物理学家 Matt von Hippel 讲述了他向 AI 公司发起挑战、要求解决其原研究领域一个难题后发生的事。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="yes-claude-can-do-nine-loops.html">
 <link rel="alternate" hreflang="en" href="../en/science/yes-claude-can-do-nine-loops.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/science/yes-claude-can-do-nine-loops.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-09-25</span></div><h1>是的，Claude 能算到九圈</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">挑战</a></li><li class="lv2"><a href="#sec-2">然后有人做了</a></li><li class="lv2"><a href="#sec-3">所以，问题解决了？</a></li><li class="lv2"><a href="#sec-4">附记：被机器抢先发表是什么感觉？</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">科学</span><span>2026-09-25</span></div><h1>是的，Claude 能算到九圈</h1>
 <blockquote>
 <p>发布时间：2026-09-25 ｜ 分类：科学</p>
 </blockquote>
@@ -41,7 +42,7 @@
 <p>&quot;如果 AI 公司想让我这样的人刮目相看（或者干脆吓到我们），那就得啃下我的老本行。证明 AI 能用一名学者拿得到的那种计算资源，解决散射振幅领域一个悬而未决的大问题。证明一个人人以为会构成障碍的计算极限其实无所谓。给我们 N=8 超引力到七圈，或者 N=4 超杨-米尔斯到九圈。&quot;</p>
 </blockquote>
 <p>简言之：AI 能不能解决我原先研究的理论粒子物理子领域里的前沿问题？而且能不能在预算内解决？</p>
-<h2>挑战</h2>
+<h2 id="sec-1">挑战</h2>
 <p>我的老本行是理论粒子物理的一个分支，叫振幅学。别的粒子物理学家预言新粒子时，会确保自己能算出检验预言所需的量。他们计算一种叫散射振幅的公式，让物理学家能用亚原子粒子的动量和能量算出它们以特定方式发生反应的概率。如果物理学家能对这类反应做出更精确的预言，就能检验大型强子对撞机等实验的结果是否与预言吻合。一旦不吻合，就可能是新理论的证据，而新理论或许能解释物理学一些悬而未决的大谜团，比如暗物质的本质，或宇宙中物质与反物质的平衡。</p>
 <p>这些散射振幅公式极难计算，难到物理学家几乎总要用近似。他们做部分计算，在特定的&quot;圈&quot;数处截断——圈数是衡量粒子间相互作用允许复杂到什么程度的指标。计算里纳入的&quot;圈&quot;越多，就越接近真实答案，计算本身在计算上也越难。</p>
 <p>实际上，多数散射振幅公式只算到两圈，少数算到三圈。<a href="https://en.wikipedia.org/wiki/Anomalous_magnetic_dipole_moment#Electron">你可能听说过的粒子物理最精确预言用了五圈</a>。</p>
@@ -54,7 +55,7 @@
 <p>这些计算用的是一种叫自举（bootstrap）的实验性技术，结果它出奇地适合 AI 使用。要自举出振幅，你不必考虑每一种可能的粒子相互作用，只需大致知道答案该长什么样，用一套专门的字母表把各种可能性记在计算机文件里。然后你开始核对已知的一切：其他计算技术给出的预言、答案必须服从的规则、与答案更容易找到的相关问题的联系。有点像数独：先拿到一个填满所有可能数字的网格，再逐个划掉。最后你希望发现只有一种可能满足所有检验，同时还剩足够多的检验来确保自己没犯错。</p>
 <p>这意味着 Lance 早已做好了准备，可以去检验别人递给他的下一个振幅公式——九圈的那个。这会是个有意思的答案，不仅是对自举技术的验证，也是具有如此多圈复杂度的振幅的罕见实例，本身就值得研究。</p>
 <p>但他没算出来，这个领域里也没别人算出来。他找到八圈答案的方式本来就有点迂回，靠的是与一个不同但相关的公式之间<a href="https://www.quantamagazine.org/particle-physicists-puzzle-over-a-new-duality-20220801/">出人意料的联系</a>——那种公式叫形状因子，是涉及不同粒子的一类部分振幅，结果更容易算。他原本预计找到下一圈会更迂回，也许要靠另一种 AI 方法。如果人们觉得照常把自举方法再跑一圈就行，早就有人做了。</p>
-<h2>然后有人做了</h2>
+<h2 id="sec-2">然后有人做了</h2>
 <p>显然，Anthropic 有人读我的博客。</p>
 <p>八月底，Anthropic 的两位物理学家 Liam Fitzpatrick 和 Siddharth Mishra-Sharma 联系我，说他们攻克了我文章里的一个挑战。在和 Lance 核实结果后，他们把得到结果的过程讲给我听。</p>
 <p>本着挑战的精神，他们没有动用价值数百万美元的计算能力。他们用的是 Fable 5.1，运行在<a href="https://claude.com/product/claude-science">Claude Science</a> 里——一个科学家可以付费使用的平台。Claude Science 属于业内所说的&quot;脚手架&quot;（harness）：一种用结构化规则和提示词调用 Claude 大模型，以获得更稳健、更有科学价值行为的程序。</p>
@@ -66,7 +67,7 @@
 <p>十年前我做这类工作时，让 96 个 CPU 跑一周或许会觉得很多，但如今只要有正当理由，这相当负担得起。</p>
 <p>结果发现，对人类来说这结果也不算太远。收到 Anthropic 消息几天后，我们又收到北京中国科学院振幅学家何颂的消息。何的团队已经拿到了结果的大部分。他们用了一些基于 GPT-6 的 AI 辅助，但不是 Anthropic 那种几乎无人介入、一次搞定的做法。</p>
 <p>这里人人都很友善，这让人松了口气。人类——Lance、何颂和他们的合作者——将会发表这些结果，花时间解释并分析它们，以惠及后来的研究者。Claude 的角色，眼下到此为止。</p>
-<h2>所以，问题解决了？</h2>
+<h2 id="sec-3">所以，问题解决了？</h2>
 <p>我发起这个挑战，是因为想更好地判断当前 AI 能做什么、接下来能走向哪里。那么我学到了什么？</p>
 <p>我原以为这可能是一次机会，看到 AI 以出人意料的方式跨越计算壁垒。结果它做的是人类同样做得到的事。Claude 用的是已知方法，只是比人们此前愿意投入的算力多了一点。它可能因为用 Python 而不是 Maple（Lance 最爱的数学软件）或 Mathematica（我的）而得了些便宜，也可能用了比我们好得多的软件工程实践，但并非超智能意义上的。</p>
 <p>我最大的收获是：低垂的果实比你想的要多。即便目标简单而定义清晰，有时在专家眼里它也会显得远比实际更难实现。有计算机科学背景的人多年来一直跟我说，振幅学家只要雇几个程序员就能取得大得多的进展。他们该感到扬眉吐气了。</p>
@@ -78,7 +79,7 @@
 <p>不过比这更宽泛地说，我其实没得到答案。</p>
 <p>我带着好奇进入这件事，不只是想知道 AI 今天在研究中能做什么，也想知道未来。翻看大语言模型时代之前关于超级智能的预测，它们常提出些近乎奇幻的风险。人们想象 AI 能模拟人来预测其反应并加以操纵，或从第一性原理推出如何造出终结物种的病毒、吞噬世界的纳米技术。对这类风险一贯的反驳是，它们把智能——那个模糊又神秘的新想法之源——与算力混为一谈。批评者认为，哪怕新建一批数据中心，也没有算力完成这些任务，那些是短期内不会到来的科幻未来的噩梦。</p>
 <p>我并不觉得自己对这些批评者有了更好的回答。我了解了一点 AI 现在能做什么：它能在合理预算内在我老本行里做出有意义的工作，而且基本上还是自主完成的。但我原本希望看到更奇特的东西，看到计算本身具有意外威力的新方法。我本想瞥见未来，好让我在关于超级智能的争论里有个有依据的看法。我想知道 AI 能把计算极限推到多远……结果我觉得自己在这里学到的只是：我对极限在哪儿太天真了。</p>
-<h2>附记：被机器抢先发表是什么感觉？</h2>
+<h2 id="sec-4">附记：被机器抢先发表是什么感觉？</h2>
 <p><i>作者：Lance Dixon，SLAC 国家加速器实验室与斯坦福大学粒子物理与天体物理教授，他核验了 Claude 的九圈结果。</i></p>
 <p>我认识的多数理论物理学家都意识到，当前这个大语言模型时代将彻底改变我们思考物理的方式。问题只是：它什么时候才真正落到自己头上？对我来说，是 9 月 1 日——Anthropic 的 Liam Fitzpatrick 和 Siddharth Mishra-Sharma 告诉我，Claude 算出了平面 N=4 超杨-米尔斯中九圈的 MHV 六粒子振幅，并请我核验结果。</p>
 <p>我不打算解释上一句里的所有技术名词；Matt 上文已经交代了背景。我得提一下，这里其实有两个相关的对象：&quot;振幅&quot;，以及我们称为&quot;形状因子&quot;的东西。各自都有对应的圈数：一圈、两圈、三圈，以此类推。即便找到了许多让事情变简单的技巧，每一阶圈数在计算上都比前一阶更难。而且，同一阶圈数下，形状因子比振幅容易。2023 年，Andy Liu 和我展示了如何用形状因子和一种我们称为<a href="https://www.quantamagazine.org/particle-physicists-puzzle-over-a-new-duality-20220801/">对跖对偶</a>的奇怪对称性得到八圈振幅。</p>
@@ -95,7 +96,7 @@
 <h4>利益披露</h4>
 <p>Anthropic 邀请 Matt von Hippel 撰写本文并为其付出时间支付报酬。Anthropic 员工对草稿提供了反馈；内容与观点由他本人负责。Lance Dixon 独立核验了结果，并获得 Claude 使用额度。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../societal-impacts/your-thoughts-on-ai.html"><span class="lbl">← 上一篇</span><span class="ttl">你想从 AI 那里得到什么？</span></a><a class="next" href="../economics/project-swap.html"><span class="lbl">下一篇 →</span><span class="ttl">Project Swap：当智能体替我们做交易会发生什么？</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../societal-impacts/your-thoughts-on-ai.html"><span class="lbl">← 上一篇</span><span class="ttl">你想从 AI 那里得到什么？</span></a><a class="next" href="../economics/project-swap.html"><span class="lbl">下一篇 →</span><span class="ttl">Project Swap：当智能体替我们做交易会发生什么？</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

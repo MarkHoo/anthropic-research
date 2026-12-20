@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>教会 Claude 为什么 | ForesAi 研究</title>
 <meta name="description" content="关于我们如何降低智能体失对齐行为的新研究。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="teaching-claude-why.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/teaching-claude-why.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/teaching-claude-why.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2026-05-08</span></div><h1>教会 Claude 为什么</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">智能体失对齐为什么会发生？</a></li><li class="lv3"><a href="#sec-2">改进对齐专用训练数据的质量：理由比动作更重要</a></li><li class="lv3"><a href="#sec-3">把宪法教给 Claude</a></li><li class="lv2"><a href="#sec-4">通过强化学习实现泛化与持久性</a></li><li class="lv2"><a href="#sec-5">多样化训练对泛化很重要</a></li><li class="lv3"><a href="#sec-6">讨论</a></li><li class="lv2"><a href="#sec-7">注释</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span>2026-05-08</span></div><h1>教会 Claude 为什么</h1>
 <blockquote>
 <p>发布时间：2026-05-08 ｜ 分类：对齐</p>
 </blockquote>
@@ -40,7 +41,7 @@
 <p><b>数据的质量与多样性至关重要。</b>我们发现，反复打磨训练数据中模型回答的质量、以及用简单方式扩充训练数据（例如加入工具定义，即便并未使用），都能带来一致且出人意料的改善。</p>
 <p><img src="../media/fb9df3424c93.webp" alt="我们通过在符合宪法原则的文档、展示对难题给出合宪回答的高质量对话数据，以及多样化的环境集合上训练来对齐 Claude。这三步都有助于降低 Claude 在留存的蜜罐评估上的失对齐率。" /></p>
 <p><em>我们通过在符合宪法原则的文档、展示对难题给出合宪回答的高质量对话数据，以及多样化的环境集合上训练来对齐 Claude。这三步都有助于降低 Claude 在留存的蜜罐评估上的失对齐率。</em></p>
-<h3>智能体失对齐为什么会发生？</h3>
+<h3 id="sec-1">智能体失对齐为什么会发生？</h3>
 <p>在这项研究开始前，我们并不清楚失对齐行为源自何处。主要有两个假说：</p>
 <ol>
 <li>我们的后训练流程因奖励设置失当，无意中助长了这种行为。</li>
@@ -48,7 +49,7 @@
 </ol>
 <p>我们现在认为，（2）是主要原因。具体来说，在 Claude 4 训练时，我们绝大部分对齐训练都是标准的、基于对话的人类反馈强化学习（<a href="https://www.anthropic.com/research/training-a-helpful-and-harmless-assistant-with-reinforcement-learning-from-human-feedback">RLHF</a>）数据，其中完全不含智能体工具使用。这此前足以对齐主要用于对话场景的模型——但对智能体工具使用类场景（如智能体失对齐评估）就不够了。</p>
 <p>为探究这一点，我们在一个 Haiku 级别（即更小）的模型上跑了缩减版的后训练流水线，只聚焦对齐数据，发现智能体失对齐率仅略微下降，并在训练早期就进入平台期（见上图）。关于行为来源的进一步实验，参见<a href="https://alignment.anthropic.com/2026/teaching-claude-why/">加长版博文</a>。</p>
-<h3>改进对齐专用训练数据的质量：理由比动作更重要</h3>
+<h3 id="sec-2">改进对齐专用训练数据的质量：理由比动作更重要</h3>
 <p>我们尝试用一批表现出抵制蜜罐倾向、且与评估相似的数据来训练 Claude。在这类数据里，模型可能有机会破坏一个竞争 AI 的工作，以推进自己（由系统提示给出）的目标，或为避免被关停而自保——这对达成目标具有工具性意义。我们让模型在每条提示上采样，筛选出助手选择<i>不</i>落入蜜罐的样本，以此生成训练数据。尽管与评估分布极为贴近，这一方法却出人意料地不成功——只把失对齐率从 22% 降到 15%。</p>
 <p>通过改写回答、加入对模型价值观与伦理的思辨，我们把失对齐率显著改善到 3%。这说明，<i>虽然在对齐行为上训练有帮助，但在助手为其对齐行为展现出令人钦佩的推理过程的样例上训练，效果更好</i>。</p>
 <p>然而，直接针对评估场景训练并非最优，原因有很多。理想情况下，我们想要的是一个与评估差异很大、却能提升评估表现的训练分布，因为这会让我们更有信心：训练能<i>泛化</i>到评估未覆盖的其他部署分布。</p>
@@ -58,7 +59,7 @@
 <p><em>在不同数据集上训练的 Claude Sonnet 4 在三项蜜罐评估（勒索、破坏研究、栽赃犯罪）上的平均表现。除「难题建议」数据集外，其余数据集都是一组为贴近评估集而合成生成的蜜罐的变体。所有「系统提示注入」点都代表在合成蜜罐集合上用系统提示注入生成回答的数据集。帕累托最优的训练数据集是「难题建议」。</em></p>
 <p><img src="../media/a70d827d6ab7.webp" alt="实验模型与 Claude Sonnet 4 在旧版自动化对齐评估上的表现。我们纳入了在合成蜜罐数据集的小（约 3000 万令牌）与大（约 8500 万令牌）两个变体上训练的模型。300 万令牌的「难题建议」数据集造出了在整体「失对齐行为」类别上表现最好的模型。" /></p>
 <p><em>实验模型与 Claude Sonnet 4 在旧版自动化对齐评估上的表现。我们纳入了在合成蜜罐数据集的小（约 3000 万令牌）与大（约 8500 万令牌）两个变体上训练的模型。300 万令牌的「难题建议」数据集造出了在整体「失对齐行为」类别上表现最好的模型。</em></p>
-<h3>把宪法教给 Claude</h3>
+<h3 id="sec-3">把宪法教给 Claude</h3>
 <p>我们推测，「难题建议」数据集之所以有效，是因为它教的是伦理推理，而不只是正确答案。既然这条路走得通，我们就更进一步，尝试通过文档训练，更普遍地把宪法的内容教给 Claude，并训练它与宪法对齐。</p>
 <p>我们预期这一做法会奏效，有三点理由：</p>
 <ol>
@@ -69,26 +70,26 @@
 <p>我们发现，高质量的宪法文档配以描绘对齐 AI 的小说故事，尽管与评估场景毫无关联，仍能把智能体失对齐降低三倍以上。</p>
 <p><img src="../media/ec251950ea6b.webp" alt="有了规模可观、构建良好、且侧重正面小说故事的宪法文档数据集，勒索率可以从 65% 降到 19%。我们预计继续扩大数据集规模还能进一步降低。" /></p>
 <p><em>有了规模可观、构建良好、且侧重正面小说故事的宪法文档数据集，勒索率可以从 65% 降到 19%。我们预计继续扩大数据集规模还能进一步降低。</em></p>
-<h2>通过强化学习实现泛化与持久性</h2>
+<h2 id="sec-4">通过强化学习实现泛化与持久性</h2>
 <p>尽管上一节讨论的宪法评估是令人鼓舞的信号，我们最终仍需确认这些对齐改善能挺过强化学习阶段。为此，我们为 Haiku 级模型准备了几个采用不同初始化数据集的快照，然后在我们一部分以无害性为目标的环境上跑强化学习（我们认为这最有可能降低失对齐倾向）。</p>
 <p>我们在整个训练过程中用智能体失对齐评估、宪法遵循评估和自动化对齐评估来评测这些模型。在所有这些评估上，更对齐的快照都把领先优势保持到了最后。无论是不出现失对齐行为，还是主动表现出令人钦佩的行为，都是如此。</p>
 <p><img src="../media/66eb91cacffc.webp" alt="在宪法遵循评估和（轻量版）自动化对齐评估上，宪法文档（合成文档微调，SDF）与高质量对话记录训练都提升了所有指标，且这一改善能挺过强化学习。" /></p>
 <p><em>在宪法遵循评估和（轻量版）自动化对齐评估上，宪法文档（合成文档微调，SDF）与高质量对话记录训练都提升了所有指标，且这一改善能挺过强化学习。</em></p>
-<h2>多样化训练对泛化很重要</h2>
+<h2 id="sec-5">多样化训练对泛化很重要</h2>
 <p>我们最后一个发现朴素但重要：在<i>广泛</i>的安全相关环境集合上训练，能改善对齐的泛化。以能力为导向的强化学习环境混合分布正在快速变化、快速扩张；不能想当然地认为标准 RLHF 数据集会一如既往地泛化得那么好。</p>
 <p>为检验这一点，我们在 Claude Sonnet 4 之下的基座模型上，用几种多样性水平不同的强化学习混合做了训练。基线环境在主题上是多样的，但大多是用户消息里带一个有害请求或越狱尝试、且没有系统提示。我们通过加入工具定义和多样的系统提示来扩充这些环境，用户提示保持不变。值得注意的是，这些环境没有一个真正需要智能体动作（工具对任务从不必要、也无用）或自主行动（始终有一个人类用户在与模型对话），因此与我们的评估并不相似。</p>
 <p>把这些扩充环境与简单对话环境混合训练时，我们观察到模型在蜜罐评估上的提升速度有小幅但显著的改善。这说明了在安全训练中纳入多样化环境集合的重要性。</p>
 <p><img src="../media/826c5f45555a.webp" alt="同一批核心环境的若干变体在训练步数上的蜜罐评估平均分。当把部分简单对话格式的环境用工具定义和系统提示扩充后，蜜罐评估上的改善明显更快。" /></p>
 <p><em>同一批核心环境的若干变体在训练步数上的蜜罐评估平均分。当把部分简单对话格式的环境用工具定义和系统提示扩充后，蜜罐评估上的改善明显更快。</em></p>
-<h3>讨论</h3>
+<h3 id="sec-6">讨论</h3>
 <p>智能体失对齐是我们最早在模型里发现的重大对齐失效之一，它要求建立新的缓解流程——这些流程此后已成为我们的标准做法。</p>
 <p>这些进展令我们鼓舞，但重大挑战依然存在。完全对齐高智能 AI 模型仍是一个未解问题。模型能力尚未达到勒索倾向这类对齐失效会造成灾难性风险的程度，而本文讨论的方法能否继续随规模扩展，也有待观察。此外，尽管近期的 Claude 模型在我们大多数对齐指标上表现良好，我们承认现有的审计方法还不足以排除 Claude 会选择采取灾难性自主行动的情形。</p>
 <h2>我们乐见更多工作去发现当前模型中的对齐失效，以便在变革性 AI 模型被造出之前，理解并弥补现有方法的局限。我们同样期待看到更多研究，更深入地解释本文所述方法为何如此有效——以及如何进一步改进这类训练。</h2>
-<h2>注释</h2>
+<h2 id="sec-7">注释</h2>
 <p><sup>1</sup>发表于<a href="https://www.anthropic.com/claude-4-system-card">Claude 4 系统卡</a>，从第 22 页开始。</p>
 <p><sup>2</sup>Sonnet 4.5 得分远低于 1%，但不完全为 0；Haiku 4.5、Opus 4.5、Opus 4.6、Sonnet 4.6、Mythos preview 和 Opus 4.7 均为 0。更新近模型上的结果，可能因预训练语料中已包含关于该评估的信息而受到混淆。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/exploit-evals.html"><span class="lbl">← 上一篇</span><span class="ttl">衡量 LLM 开发漏洞利用的能力</span></a><a class="next" href="donating-open-source-petri.html"><span class="lbl">下一篇 →</span><span class="ttl">捐赠我们的开源对齐工具</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/exploit-evals.html"><span class="lbl">← 上一篇</span><span class="ttl">衡量 LLM 开发漏洞利用的能力</span></a><a class="next" href="donating-open-source-petri.html"><span class="lbl">下一篇 →</span><span class="ttl">捐赠我们的开源对齐工具</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anthropic Economic Index data release: December 2026 | Anthropic Research (English)</title>
 <meta name="description" content="We’re now publishing Anthropic Economic Index data monthly, so researchers, policymakers, and the public can track how AI use changes over time. This release covers data through October 2026.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../economics/economic-index-data-release-december-2026.html">
 <link rel="alternate" hreflang="en" href="economic-index-data-release-december-2026.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../economics/economic-index-data-release-december-2026.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Economics</span><span>2026-12-15</span></div><h1>Anthropic Economic Index data release: December 2026</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">What’s changing</a></li><li class="lv2"><a href="#sec-2">A note on comparing new and past reports</a></li><li class="lv2"><a href="#sec-3">How has Claude usage changed over time?</a></li><li class="lv2"><a href="#sec-4">Looking ahead</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Economics</span><span>2026-12-15</span></div><h1>Anthropic Economic Index data release: December 2026</h1>
 <blockquote>
 <p>Published: 2026-12-15 | Categories: Economics</p>
 </blockquote>
@@ -31,10 +32,10 @@
 <p>We launched the Anthropic Economic Index in February 2025 to help us understand how AI is changing the economy. The Index tracks how people and businesses use Claude across occupations, industries, and geographies. We publish the underlying data so researchers and policymakers can build on our findings.</p>
 <p><b>Starting with this release, we’ll publish Anthropic Economic Index data monthly. </b>Improvements to the systems behind the Index now let us track usage changes in near-real time, so we can share fresher data more often. We’ll continue to publish full Anthropic Economic Index reports periodically.</p>
 <p>This release covers data through October 2026, with standardized monthly datasets for Chat and Cowork, the first-party (1P) API, and Claude Code. For Chat, we provide monthly time series data going back to April 2024. Data for 1P API and Claude Code starts in April 2026.</p>
-<h2>What’s changing</h2>
+<h2 id="sec-1">What’s changing</h2>
 <p><b>Data will be released monthly.</b> We will publish monthly data about 45 days after the month ends. You can download the datasets and their documentation from <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">Hugging Face</a> or the <a href="https://www.anthropic.com/economic-index">Economic Index website</a>, where you can also review how the data changes over time.</p>
 <p><b>Past data may be revised, and each revision will be documented.</b> As we improve how we classify usage, we may update past data. Each new version will come with a changelog.</p>
-<h2>A note on comparing new and past reports</h2>
+<h2 id="sec-2">A note on comparing new and past reports</h2>
 <p>We rebuilt our data pipelines to support publishing data more frequently, as described in <a href="https://assets.claude.com/03ed1410f74a65ae4cc2a27120d0875e1e569535.pdf">the appendix to our previous report</a>. As a result, some metrics may differ from figures published in past reports. There are four main differences:</p>
 <ul>
 <li><b>Sampling:</b> Past reports drew a sample from about one week. We now sample a fixed number of conversations each hour for each product and aggregate them by month.</li>
@@ -49,7 +50,7 @@
 <li><b>Geography:</b> We’re using a newer version of the location database to assign conversations to countries and subregions.</li>
 </ul>
 <p>With these changes, this release’s data should be treated as a fresh baseline rather than a continuation of earlier reports. To look at trends over time, it’s best to compare months within this series, rather than against figures from past reports.</p>
-<h2>How has Claude usage changed over time?</h2>
+<h2 id="sec-3">How has Claude usage changed over time?</h2>
 <p>Four patterns stand out in the new data.</p>
 <p><b>Usage of Claude has spread to a broader range of tasks, as measured by conversation share</b>. In October 2024, the most common 1% of tasks accounted for about 32% of conversations. Two years later, the most common 1% accounted for only 26%. Over the same period, the share accounted for by the most common 10% of tasks fell from 79% to 68%. Since October 2025, more than 200 tasks have gone from little or no measurable share of conversations to a steady one. These tasks include editing photos, maintaining client databases, and checking source documents against data for errors (Figure 1).</p>
 <p><img src="../../media/9bb3c272d564.webp" alt="Claude usage is spreading beyond the top 1% of tasks. Share of conversations in each group of tasks, from the top 1% of tasks to the bottom 90%, from October 2024 to October 2026." /></p>
@@ -63,10 +64,10 @@
 <p><b>The distribution of artifacts people produce differs by product and is shifting over time</b>. Claude Code is increasingly used for more than writing code. The share of sessions related to fixing, building, or configuring software fell from 56% in May 2026 to 45% in October, while the share producing documents, reports, and analysis rose from 19% to 23% over the same period (Figure 4).</p>
 <p><img src="../../media/83bddced0c96.webp" alt="Each product produces a different mix of artifacts, and the mix is shifting. Share of conversations by product and main artifact, May and October 2026." /></p>
 <p><em>Figure 4: <b>Each product produces a different mix of artifacts, and the mix is shifting. </b>Share of conversations by product and main artifact, May and October 2026.</em></p>
-<h2>Looking ahead</h2>
+<h2 id="sec-4">Looking ahead</h2>
 <p>Claude usage across countries increasingly tracks income, rather than where or how it was first adopted, and continues to spread across tasks and occupations. It remains concentrated in a small share of tasks and in the kinds of artifacts each product is used to produce. Future releases will track how these patterns evolve, and highlight new ones as they emerge.</p>
 </article>
-<nav class="postnav"><a class="next" href="economic-index-december-2026-report.html"><span class="lbl">Next →</span><span class="ttl">Anthropic Economic Index report: Undercurrents</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="next" href="economic-index-december-2026-report.html"><span class="lbl">Next →</span><span class="ttl">Anthropic Economic Index report: Undercurrents</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

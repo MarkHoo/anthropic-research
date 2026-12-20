@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The Anthropic Economic Index | Anthropic Research (English)</title>
 <meta name="description" content="The Anthropic Economic Index">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../economics/the-anthropic-economic-index.html">
 <link rel="alternate" hreflang="en" href="the-anthropic-economic-index.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../economics/the-anthropic-economic-index.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Economics</span><span>2025-02-10</span></div><h1>The Anthropic Economic Index</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Mapping AI usage across the labor market</a></li><li class="lv3"><a href="#sec-2">Analyzing occupational tasks</a></li><li class="lv3"><a href="#sec-3">Using Clio to match AI use to tasks</a></li><li class="lv2"><a href="#sec-4">Results</a></li><li class="lv3"><a href="#sec-5">Caveats</a></li><li class="lv2"><a href="#sec-6">Conclusions and future research</a></li><li class="lv2"><a href="#sec-7">Open data and call for input</a></li><li class="lv3"><a href="#sec-8">Work with us</a></li><li class="lv2"><a href="#sec-9">Notes</a></li><li class="lv2"><a href="#sec-10">Acknowledgements</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Economics</span><span>2025-02-10</span></div><h1>The Anthropic Economic Index</h1>
 <blockquote>
 <p>Published: 2025-02-10 | Categories: Economics</p>
 </blockquote>
@@ -39,17 +40,17 @@
 <p>See below for further details on our initial findings.</p>
 <p><img src="../../media/6c0cd5e580d7.webp" alt="Where and how AI is used across the economy, drawn from real-world usage data from Claude.ai. The numbers refer to the percentage of conversations with Claude that were related to those individual tasks, occupations, and categories." /></p>
 <p><em>Where and how AI is used across the economy, drawn from real-world usage data from Claude.ai. The numbers refer to the percentage of conversations with Claude that were related to those individual tasks, occupations, and categories.</em></p>
-<h2>Mapping AI usage across the labor market</h2>
+<h2 id="sec-1">Mapping AI usage across the labor market</h2>
 <p>Our <a href="http://arxiv.org/abs/2503.04761">new paper</a> builds on a long line of research on the labor market impact of technologies, from the Spinning Jenny of the Industrial Revolution to the car-manufacturing robots of the present day. We focus on the ongoing impact of AI. We don’t survey people on their AI use, or attempt to forecast the future; instead, we have direct data on how AI is actually being used.</p>
-<h3>Analyzing occupational tasks</h3>
+<h3 id="sec-2">Analyzing occupational tasks</h3>
 <p>Our research began with an important <a href="https://academic.oup.com/qje/article-abstract/118/4/1279/1925105">insight from the economics literature</a>: sometimes it makes sense to focus on<i> occupational tasks </i>rather than<i> occupations themselves</i>. Jobs often share certain tasks and skills in common: for example, visual pattern recognition is a task performed by designers, photographers, security screeners, and radiologists.</p>
 <p>Certain tasks lend themselves better to being automated or augmented by a new technology than others. We’d therefore expect AI to be adopted selectively for different tasks across different occupations, and that analyzing tasks—in addition to jobs as a whole—would give us a fuller picture of how AI is being integrated into the economy.</p>
-<h3>Using Clio to match AI use to tasks</h3>
+<h3 id="sec-3">Using Clio to match AI use to tasks</h3>
 <p>This research was made possible by Claude insights and observations, or<b> </b>&quot;<a href="https://www.anthropic.com/research/clio">Clio</a>&quot;, an automated analysis tool that allows us to analyze conversations with Claude while preserving user privacy<sup>1</sup>. We used Clio on a dataset of approximately one million conversations with Claude (specifically, Free and Pro conversations on <a href="http://claude.ai">Claude.ai</a>), and used it to organize the conversations by occupational task.</p>
 <p>We chose tasks according to the classification made by the U.S. Department of Labor, which maintains a database of around 20,000 specific work-related tasks called the Occupational Information Network, or <a href="https://www.onetonline.org/">O*NET</a>. Clio matched each conversation with the O<em>NET task that best represented the role of the AI in the conversation (the process is summarized in the figure below). We then followed the O</em>NET scheme for grouping the tasks into the occupations they best represented, and the occupations into a small set of overall categories: <i>education and library,</i> <i>business and financial,</i> and so on.</p>
 <p><img src="../../media/d7929f0a4fba.webp" alt="The process by which our Clio system translates conversations with Claude (which are kept strictly private; top left) into occupational tasks (top middle) and occupations/occupational categories derived from O*NET (top right). These can then be entered into various analyses (bottom row; discussed in more detail below)." /></p>
 <p><em>The process by which our Clio system translates conversations with Claude (which are kept strictly private; top left) into occupational tasks (top middle) and occupations/occupational categories derived from O*NET (top right). These can then be entered into various analyses (bottom row; discussed in more detail below).</em></p>
-<h2>Results</h2>
+<h2 id="sec-4">Results</h2>
 <p><b>Uses of AI by job type.</b> The tasks and occupations with by far the largest adoption of AI in our dataset were those in the “computer and mathematical” category, which in large part covers software engineering roles. 37.2% of queries sent to Claude were in this category, covering tasks like software modification, code debugging, and network troubleshooting.</p>
 <p>The second largest category was “arts, design, sports, entertainment, and media” (10.3% of queries), which mainly reflected people using Claude for various kinds of writing and editing. Unsurprisingly, occupations involving a high degree of physical labor, such as those in the “farming, fishing, and forestry” category (0.1% of queries), were least represented.</p>
 <p>We also compared the rates in our data to the rates at which each occupation appeared in the labor market in general. The comparisons are shown in the figure below.</p>
@@ -65,7 +66,7 @@
 <p>Overall, we saw a slight lean towards augmentation, with 57% of tasks being augmented and 43% of tasks being automated. That is, in just over half of cases, AI was not being used to replace people doing tasks, but instead worked <i>with</i> them, engaging in tasks like validation (e.g., double-checking the user’s work), learning (e.g., helping the user acquire new knowledge and skills), and task iteration (e.g., helping the user brainstorm or otherwise doing repeated, generative tasks).</p>
 <p><img src="../../media/19fe568fbcbd.webp" alt="The percentage of conversations with Claude that involved augmentation versus automation, and the breakdown of task subtypes within each category. Subtypes are defined in our paper as follows. Directive: Complete task delegation with minimal interaction; Feedback Loop: Task completion guided by environmental feedback; Task Iteration: Collaborative refinement process; Learning: Knowledge acquisition and understanding; Validation: Work verification and improvement." /></p>
 <p><em>The percentage of conversations with Claude that involved augmentation versus automation, and the breakdown of task subtypes within each category. Subtypes are defined in our paper as follows. Directive: Complete task delegation with minimal interaction; Feedback Loop: Task completion guided by environmental feedback; Task Iteration: Collaborative refinement process; Learning: Knowledge acquisition and understanding; Validation: Work verification and improvement.</em></p>
-<h3>Caveats</h3>
+<h3 id="sec-5">Caveats</h3>
 <p>Our study provides a unique glimpse into how AI is changing the labor market. But as with all studies it has important limitations. Some of these include:</p>
 <ul>
 <li>We can’t know for certain whether someone using Claude for a task was completing a task for work. Someone asking Claude for writing or editing advice <i>could</i> be doing so at work, but they could also be doing so for the novel they’re writing as a hobby.</li>
@@ -75,23 +76,23 @@
 <li>Claude can’t generate images (except indirectly via code), and so some creative uses won’t be referenced in the data;</li>
 <li>Given that Claude is advertised for use as a state-of-the-art coding model, we might expect coding to be overrepresented as a use case. For that reason, we don’t argue that the uses in our dataset are a representative sample of AI use in general.</li>
 </ul>
-<h2>Conclusions and future research</h2>
+<h2 id="sec-6">Conclusions and future research</h2>
 <p>AI use is rapidly expanding, and models are becoming ever-more capable. The labor-market picture may look quite different within a relatively short time. For that reason, we’ll repeat many of the analyses above over time to help track the societal and economic changes that are likely to occur. We’ll regularly release the results and the associated datasets as part of the Anthropic Economic Index.</p>
 <p>These kinds of longitudinal analyses can give us new insights into AI and the job market. For example, we’ll be able to monitor changes in the depth of AI use within occupations. If it remains the case that AI is used only for certain tasks, and only a few jobs use AI for the vast majority of their tasks, the future might be one where most current jobs evolve rather than disappear. We can also monitor the ratio of automation to augmentation, providing signals of areas where automation is becoming more prevalent.</p>
 <p>Our research gives data on how AI is being used, but it doesn’t provide policy prescriptions. Answers to questions about how to prepare for AI’s impact on the labor market can’t come directly from research in isolation; instead, they’ll come from a combination of evidence, values, and experience from broad perspectives. We look forward to using our new methodology to shed more light on these issues.</p>
 <p>Read <a href="http://arxiv.org/abs/2503.04761">the full paper</a> for more details of our analyses and results.</p>
-<h2>Open data and call for input</h2>
+<h2 id="sec-7">Open data and call for input</h2>
 <p>The most important contribution of this paper, and of the Anthropic Economic Index, is its new methodology providing detailed data on the impacts of AI. We’re immediately openly sharing the dataset we used for the above analyses, and we plan to share further such datasets as they become available in the future.</p>
 <p>The full dataset can be downloaded <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">here</a>.</p>
 <p>A form for researchers to provide feedback on our data and suggest new research directions is <a href="https://docs.google.com/forms/d/e/1FAIpQLSfDEdY-mT5lcXPaDSv-0Ci1rSXGlbIJierxkUbNB7_07-kddw/viewform?usp=dialog">here</a>.</p>
-<h3>Work with us</h3>
+<h3 id="sec-8">Work with us</h3>
 <h2>If you’re interested in working at Anthropic to research the effects of AI on the labor market, we encourage you to apply for our Societal Impacts <a href="https://boards.greenhouse.io/anthropic/jobs/4524032008">Research Scientist</a> and <a href="https://boards.greenhouse.io/anthropic/jobs/4251453008">Research Engineer</a> roles.</h2>
-<h2>Notes</h2>
+<h2 id="sec-9">Notes</h2>
 <h2><sup>1</sup>Clio takes large numbers of conversations and aggregates them into higher-level categories for analysis. Importantly, for the preservation of user privacy it does so without human researchers being able to see the original conversations. You can read more about Clio <a href="https://www.anthropic.com/research/clio">here</a>.</h2>
-<h2>Acknowledgements</h2>
+<h2 id="sec-10">Acknowledgements</h2>
 <p>We appreciate the productive comments and discussion on early findings and drafts of the paper from Jonathon Hazell, Anders Humlum, Molly Kinder, Anton Korinek, Benjamin Krause, Michael Kremer, John List, Ethan Mollick, Lilach Mollick, Arjun Ramani, Will Rinehart, Robert Seamans, Michael Webb, and Chenzi Xu.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../interpretability/crosscoder-model-diffing.html"><span class="lbl">← Previous</span><span class="ttl">Insights on crosscoder model diffing</span></a><a class="next" href="../alignment/constitutional-classifiers.html"><span class="lbl">Next →</span><span class="ttl">Constitutional Classifiers: Defending against universal jailbreaks</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../interpretability/crosscoder-model-diffing.html"><span class="lbl">← Previous</span><span class="ttl">Insights on crosscoder model diffing</span></a><a class="next" href="../alignment/constitutional-classifiers.html"><span class="lbl">Next →</span><span class="ttl">Constitutional Classifiers: Defending against universal jailbreaks</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Beyond permission prompts: making Claude Code more secure and autonomous | Anthropic Research (English)</title>
 <meta name="description" content="Beyond permission prompts: making Claude Code more secure and autonomous">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../engineering/claude-code-sandboxing.html">
 <link rel="alternate" hreflang="en" href="claude-code-sandboxing.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../engineering/claude-code-sandboxing.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Engineering</span><span>2025-10-20</span></div><h1>Beyond permission prompts: making Claude Code more secure and autonomous</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Keeping users secure on Claude Code</a></li><li class="lv2"><a href="#sec-2">Sandboxing: a safer and more autonomous approach</a></li><li class="lv3"><a href="#sec-3">Two new sandboxing features in Claude Code</a></li><li class="lv2"><a href="#sec-4">Getting started</a></li><li class="lv2"><a href="#sec-5">Acknowledgements</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Engineering</span><span>2025-10-20</span></div><h1>Beyond permission prompts: making Claude Code more secure and autonomous</h1>
 <blockquote>
 <p>Published: 2025-10-20 | Categories: Engineering</p>
 </blockquote>
@@ -29,11 +30,11 @@
 </blockquote>
 <p>In <a href="https://www.claude.com/product/claude-code">Claude Code</a>, Claude writes, tests, and debugs code alongside you, navigating your codebase, editing multiple files, and running commands to verify its work. Giving Claude this much access to your codebase and files can introduce risks, especially in the case of prompt injection.</p>
 <p>To help address this, we’ve introduced two new features in Claude Code built on top of sandboxing, both of which are designed to provide a more secure place for developers to work, while also allowing Claude to run more autonomously and with fewer permission prompts. In our internal usage, we've found that sandboxing safely reduces permission prompts by 84%. By defining set boundaries within which Claude can work freely, they increase security and agency.</p>
-<h2>Keeping users secure on Claude Code</h2>
+<h2 id="sec-1">Keeping users secure on Claude Code</h2>
 <p>Claude Code runs on a permission-based model: by default, it's read-only, which means it asks for permission before making modifications or running any commands. There are some exceptions to this: we auto-allow safe commands like echo or cat, but most operations still need explicit approval.</p>
 <p>Constantly clicking &quot;approve&quot; slows down development cycles and can lead to ‘approval fatigue’, where users might not pay close attention to what they're approving, and in turn making development less safe.</p>
 <p>To address this, we launched sandboxing for Claude Code.</p>
-<h2>Sandboxing: a safer and more autonomous approach</h2>
+<h2 id="sec-2">Sandboxing: a safer and more autonomous approach</h2>
 <p>Sandboxing creates pre-defined boundaries within which Claude can work more freely, instead of asking for permission for each action. With sandboxing enabled, you get drastically fewer permission prompts and increased safety.</p>
 <p>Our approach to sandboxing is built on top of operating system-level features to enable two boundaries:</p>
 <ol>
@@ -41,7 +42,7 @@
 <li><b>Network isolation</b>,<b> </b>which ensures that Claude can only connect to approved servers. This prevents a prompt-injected Claude from leaking sensitive information or downloading malware.</li>
 </ol>
 <p>It is worth noting that effective sandboxing requires <i>both</i> filesystem and network isolation. Without network isolation, a compromised agent could exfiltrate sensitive files like SSH keys; without filesystem isolation, a compromised agent could easily escape the sandbox and gain network access. It’s by using both techniques that we can provide a safer and faster agentic experience for Claude Code users.</p>
-<h3>Two new sandboxing features in Claude Code</h3>
+<h3 id="sec-3">Two new sandboxing features in Claude Code</h3>
 <h4>Sandboxed bash tool: safe bash execution without permission prompts</h4>
 <p>We're introducing <a href="https://docs.claude.com/en/docs/claude-code/sandboxing">a new sandbox runtime</a>, available in beta as a research preview, that lets you define exactly which directories and network hosts your agent can access, without the overhead of spinning up and managing a container. This can be used to sandbox arbitrary processes, agents and MCP servers. It is also available as <a href="https://github.com/anthropic-experimental/sandbox-runtime">an open source research preview</a>.</p>
 <p>In Claude Code, we use this runtime to sandbox the bash tool, which allows Claude to run commands within the defined limits you set. Inside the safe sandbox, Claude can run more autonomously and safely execute commands without permission prompts. If Claude tries to access something <i>outside</i> of the sandbox, you'll be notified immediately, and can choose whether or not to allow it.</p>
@@ -61,7 +62,7 @@
 <p>Claude Code on the web uses a custom proxy service that transparently handles all git interactions. Inside the sandbox, the git client authenticates to this service with a custom-built scoped credential. The proxy verifies this credential and the contents of the git interaction (e.g. ensuring it is only pushing to the configured branch), then attaches the right authentication token before sending the request to GitHub.</p>
 <p><img src="../../media/3cf7e23bea19.webp" alt="Claude Code's Git integration routes commands through a secure proxy that validates authentication tokens, branch names, and repository destinations—allowing safe version control workflows while preventing unauthorized pushes." /></p>
 <p><em>Claude Code's Git integration routes commands through a secure proxy that validates authentication tokens, branch names, and repository destinations—allowing safe version control workflows while preventing unauthorized pushes.</em></p>
-<h2>Getting started</h2>
+<h2 id="sec-4">Getting started</h2>
 <p>Our new sandboxed bash tool and Claude Code on the web offer substantial improvements in both security and productivity for developers using Claude for their engineering work.</p>
 <p>To get started with these tools:</p>
 <ol>
@@ -70,10 +71,10 @@
 </ol>
 <p>Or, if you're building your own agents, check out our <a href="https://github.com/anthropic-experimental/sandbox-runtime">open-sourced sandboxing code</a>, and consider integrating it into your work. We look forward to seeing what you build.</p>
 <h2>To learn more about Claude Code on the web, check out our <a href="https://www.anthropic.com/news/claude-code-on-the-web">launch blog post</a>.</h2>
-<h2>Acknowledgements</h2>
+<h2 id="sec-5">Acknowledgements</h2>
 <p>Article written by David Dworken and Oliver Weller-Davies, with contributions from Meaghan Choi, Catherine Wu, Molly Vorwerck, Alex Isken, Kier Bradwell, and Kevin Garcia</p>
 </article>
-<nav class="postnav"><a class="prev" href="../interpretability/introspection.html"><span class="lbl">← Previous</span><span class="ttl">Signs of introspection in large language models</span></a><a class="next" href="equipping-agents-for-the-real-world-with-agent-skills.html"><span class="lbl">Next →</span><span class="ttl">Equipping agents for the real world with Agent Skills</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../interpretability/introspection.html"><span class="lbl">← Previous</span><span class="ttl">Signs of introspection in large language models</span></a><a class="next" href="equipping-agents-for-the-real-world-with-agent-skills.html"><span class="lbl">Next →</span><span class="ttl">Equipping agents for the real world with Agent Skills</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

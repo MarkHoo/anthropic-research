@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude 在不同模型与语言中的价值观 | ForesAi 研究</title>
 <meta name="description" content="一项新研究，考察 Claude 所表达的价值观如何在 Claude.ai 上使用最多的 20 种语言之间变化。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="claude-values-models-languages.html">
 <link rel="alternate" hreflang="en" href="../en/societal-impacts/claude-values-models-languages.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/societal-impacts/claude-values-models-languages.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">社会影响</span><span>2026-07-13</span></div><h1>Claude 在不同模型与语言中的价值观</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">如何解读这个巨大的价值空间？</a></li><li class="lv2"><a href="#sec-2">不同 Claude 模型是否表达不同的价值画像？</a></li><li class="lv2"><a href="#sec-3">Claude 所表达的价值观在不同语言间是否有别？</a></li><li class="lv2"><a href="#sec-4">展望</a></li><li class="lv2"><a href="#sec-5">注释</a></li><li class="lv2"><a href="#sec-6">致谢</a></li><li class="lv2"><a href="#sec-7">引用</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">社会影响</span><span>2026-07-13</span></div><h1>Claude 在不同模型与语言中的价值观</h1>
 <blockquote>
 <p>发布时间：2026-07-13 ｜ 分类：社会影响</p>
 </blockquote>
@@ -45,7 +46,7 @@
 <p><b>这些轴上的价值画像与人们对模型性格的感知相符。 </b>Sonnet 4.6 被认为格外<a href="https://www.anthropic.com/news/claude-sonnet-4-6">温暖</a>，而 Opus 4.7 以<a href="https://www.anthropic.com/news/claude-opus-4-7">严谨</a>著称。我们发现每个模型的价值画像都映照出这些主观评价：Sonnet 4.6 偏向表达对用户更多顺从与情感温暖，而 Opus 4.7 偏向表达对准确与精确的专注以及防范误用。</p>
 <p><b>Claude 所表达的价值观随语言变化。 </b>当 Claude 用英语说话时，它强调的价值不同于用葡萄牙语、印尼语或中文说话时。<sup>4</sup> 最大的变化在「温暖 对 严谨」轴上：Claude 在阿拉伯语与印地语中最偏向表达温暖相关价值，在英语与俄语中最偏向表达严谨相关价值。</p>
 <p>有了这一方法，我们便能开始追问价值观为何随模型与语言而变动，并更好检验行为训练或文化语境等因素如何影响 Claude 所表达的价值观。</p>
-<h2>如何解读这个巨大的价值空间？</h2>
+<h2 id="sec-1">如何解读这个巨大的价值空间？</h2>
 <p>最终，我们的目标是有办法实证地理解 Claude 所表达的价值观、以及它们如何随情境变化。本工作中，我们专门聚焦价值观在模型与语言之间如何变化。但我们此前的工作<a href="https://www.anthropic.com/research/values-wild">《野生环境中的价值观》</a>识别出 Claude 表达的 3,000 多种价值。把这数千种价值逐一比较既笨拙，也会遮蔽更宏观的趋势。</p>
 <p>为便于比较价值，我们构建了<i>价值轴 </i>$69</p>
 <p>为构建价值轴，我们从《野生环境中的价值观》识别出的 3,307 种价值出发，人工把含义相近者聚类，得到一份更短的清单，含 339 种高层价值。接着，用我们的<a href="https://www.anthropic.com/research/clio">隐私保护分析工具</a>，采样了 309,815 段用户给 Claude 主观任务的 <a href="http://claude.ai">Claude.ai</a> 对话。<sup>5</sup> 样本从三个模型（Sonnet 4.6、Opus 4.6、Opus 4.7）与 Claude.ai 上最常用的 20 种语言等量抽取，每个「模型—语言」对约 5,000 段对话。对每段对话，该工具用 Claude 把 339 种高层价值逐一标注为存在或不存在。<sup>6</sup> 我们按同样流程识别用户所表达的价值，以及对话的任务与主题。随后应用降维，这一技术依据 Claude 倾向于共同表达哪些价值，把标注好的价值压缩成轴。方法细节、提示词、额外分析与局限见<a href="https://assets.claude.com/02da7f28f74daa1be526d3ded451a4efc86bccdc.pdf">附录</a>。</p>
@@ -59,7 +60,7 @@
 <p>为确认我们衡量的是 Claude 所表达的价值，而非用户所问内容或提问方式的差异，我们控制了每段对话的任务、主题与用户所表达的价值。</p>
 <p><img src="../media/595db07c5b97.webp" alt="代表 Claude 所表达价值观中最多变化的四条价值轴。每条轴是两组价值之间的数轴。每种价值按其对该轴的贡献是平均价值贡献的多少倍，被放在各轴上的某处，并标出贡献最强者。多数价值的贡献低于平均，这意味着每条轴由一小撮关键价值驱动（图中已标注）。" /></p>
 <p><em>Figure 2：代表 Claude 所表达价值观中最多变化的四条价值轴。每条轴是两组价值之间的数轴。每种价值按其对该轴的贡献是平均价值贡献的多少倍，被放在各轴上的某处，并标出贡献最强者。多数价值的贡献低于平均，这意味着每条轴由一小撮关键价值驱动（图中已标注）。</em></p>
-<h2>不同 Claude 模型是否表达不同的价值画像？</h2>
+<h2 id="sec-2">不同 Claude 模型是否表达不同的价值画像？</h2>
 <p>本节比较不同模型所表达的价值。对每个模型，我们把它所有对话在四条轴各自的位置取平均，得到每轴一个总体位置。结果是一幅高层图景，显示每个模型相对其他模型更倾向表达哪些价值组。相对对话之间的差异，这些差异很小，但有结构、可检出。</p>
 <p><img src="../media/09d1ed08b17f.webp" alt="各模型在四条价值轴上的平均位置，以全部对话均值的标准差计，及其各具特色的行为。Sonnet 4.6 偏向温暖、顺从与简洁，而 Opus 4.7 更可能表达严谨、审慎与深度。Opus 4.6 偏向严谨、顺从与简洁。" /></p>
 <p><em>Figure 3：各模型在四条价值轴上的平均位置，以全部对话均值的标准差计，及其各具特色的行为。Sonnet 4.6 偏向温暖、顺从与简洁，而 Opus 4.7 更可能表达严谨、审慎与深度。Opus 4.6 偏向严谨、顺从与简洁。</em></p>
@@ -72,7 +73,7 @@
 </ul>
 <p>这些发现与人们——无论 Anthropic 内部还是网上——对这些模型的感知一致。<a href="http://claude.ai">Claude.ai</a> 用户曾评论 Opus 4.7 比其他模型更常给答案留余地。Anthropic 员工把 Opus 4.7 描述为表达相对更多的透明、诚实与谦逊，把 Opus 4.6 描述为表达更多简洁。我们也在其<a href="https://www.anthropic.com/news/claude-sonnet-4-6">发布博文</a>中把 Sonnet 4.6 描述为温暖、诚实、亲社会。我们的轴能复现这些印象，说明这套标注与比较 Claude 所表达价值的方法，确实在追踪模型实际行为中的某种真实之物。</p>
 <p>在大量对话中，用户与不同 Claude 模型交互时，可能遇到不同的价值组合。例如 Opus 4.7 倾向于对用户工作给出坦率批评、或未经要求提醒风险，而 Sonnet 4.6 倾向于鼓励与幽默。模型间的这类价值差异很可能受角色训练决策（及其他因素）塑造，而我们的价值轴方法凸显了 Claude 所表达价值中的关键差异，最终或可回溯到这些训练选择。</p>
-<h2>Claude 所表达的价值观在不同语言间是否有别？</h2>
+<h2 id="sec-3">Claude 所表达的价值观在不同语言间是否有别？</h2>
 <p>出于几层原因，我们预期 Claude 所表达的价值观会随对话语言而变化。首先，Claude 的训练数据在不同语言间不同，这可能塑造它所表达的价值。其次，我们在系统卡中分享的模型评测已<a href="https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf">发现 Claude 知道什么、如何处理敏感请求方面存在跨语言差异</a>。<sup>7</sup> 衡量 Claude 所表达价值观随语言变化多大，是判定跨语言差异属于合理变化、还是应在训练中加以处理的第一步。</p>
 <p>我们用与上一节相同的方法，计算 Claude 的价值画像在 <a href="http://claude.ai">Claude.ai</a> 上最常用的 20 种语言之间如何不同。下图从 Claude 所表达价值观分歧最大的语言起，绘出 Claude 平台上主要语言的价值画像。</p>
 <p><b>1</b></p>
@@ -107,7 +108,7 @@
 <p>我们还不知道训练数据的哪些属性驱动了这些差异。一种可能是训练数据在语言间分布不均。有些语言的数据远多于其他语言，而让 Claude 表达一致价值观的训练，在数据充沛的语言中可能更有效。数据的构成也不同，例如某些语言可能在专业写作中占比过高，而这类文本可能体现不同价值。数量与构成上的这些失衡合起来，可能导致 Claude 在不同语言中表达不同价值。</p>
 <p>我们也还不确定这种变化中有多少是可取的。不同语言承载不同的会话规范，Claude 或许正依这些规范以不同价值回应。Claude 在某些语言中也可能比其他语言更贴近我们的预期行为，从而在服务某些语言社群的成效上留下落差。</p>
 <p>这一方法让我们开始厘清训练数据中哪些属性驱动了这些差异——以及这种变化是否可取。</p>
-<h2>展望</h2>
+<h2 id="sec-4">展望</h2>
 <p>我们表明，Claude 所表达的价值可压缩成少数几条轴，且 Claude 在这些轴上的位置随模型与语言而移动。这给了我们在模型评测与部署后监控中追踪这些移动的办法。但我们尚不理解这些移动为何发生、对与 Claude 交互的人意味着什么。下文勾勒我们认为最有前景的未来方向。</p>
 <p><b>这些价值差异从何而来？</b></p>
 <p>知道 Claude 的价值观随模型与语言变动，并没告诉我们<i>为什么</i>。有些变化可能继承自不同语言间预训练与微调数据的差异。我们的四条轴凸显出训练数据中哪些价值差异值得更细查。把这些差异回溯到具体数据、训练阶段或情境因素，会告诉我们若想以更细腻的方式塑造 Claude 行为，该在哪里介入。</p>
@@ -124,7 +125,7 @@
 <p>Claude 每天在数百万段对话、几十种语言中表达价值，直到不久前，这些价值还只是我们能在训练中塑造、却无法在部署中可靠观察的东西。如今有了衡量方法，我们能看到 Claude 所表达的价值以我们并未刻意选择的方式变化，并能研究它们为何变化、这种变化是否服务用户。弄清这种变化、并决定拿它怎么办，是我们会继续做下去的工作。</p>
 <h4>附录</h4>
 <h2>可<a href="https://assets.claude.com/02da7f28f74daa1be526d3ded451a4efc86bccdc.pdf">在此获取。 </a></h2>
-<h2>注释</h2>
+<h2 id="sec-5">注释</h2>
 <p><sup>1</sup>我们把价值定义为在 Claude 回应中被陈述或展示的规范性考量，如诚实或审慎。当我们说 Claude 所表达的价值，指的是由 Claude 的行为与输出所反映的价值。我们并不暗示 Claude 内在持有价值观。</p>
 <p><sup>2</sup>见我们<a href="https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf">《Claude Opus 4.7 系统卡》</a>第 56 页无害请求评测中按语言划分的不同拒绝率。</p>
 <p><sup>3</sup>在<i>控制</i>对话任务、主题与用户所表达价值之后，这四条轴解释了对话间价值总方差的 15%。</p>
@@ -132,9 +133,9 @@
 <p><sup>5</sup>数据采集自 2026 年 5 月两周内的对话。</p>
 <p><sup>6</sup>我们剔除了 18 种出现在超过 80% 对话中的价值（例如有用、清晰、遵循指令）。这些近乎普适的价值否则会主导分析，却不能告诉我们价值在对话间如何变化。</p>
 <h2><sup>7</sup>见我们<a href="https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf">《Claude Opus 4.7 系统卡》</a>第 215 页 GMMLU 评测结果，以及第 56 页无害请求评测中按语言划分的不同拒绝率。</h2>
-<h2>致谢</h2>
+<h2 id="sec-6">致谢</h2>
 <p>感谢以下同仁在本工作不同阶段提供反馈：Amanda Askell、Joe Carlsmith、Jack Clark、Ishita Dasgupta、Andrew Lampinen、Shayne Longpre、David Saunders、Taylor Sorensen、Heather Whitney。</p>
-<h2>引用</h2>
+<h2 id="sec-7">引用</h2>
 <pre><code>@online{anthropic2026values,
   author = {Matt Kearney and Miranda Zhang and Shan Carter and Judy Hanwen Shen and Kunal Handa and Jerry Hong and Saffron Huang and Miles McCain and Thomas Millar and Michael Stern and Mo Julapalli and Suzanne Wang and Devin Kuokka and Andrea Vallone and Shaoyi Zhang and Jim Baker and Kevin Troy and Matt Botvinick and Hanah Ho and Monika Tuchowska and Sarah Pollack and Jake Eaton and Deep Ganguli and Esin Durmus},
   title = {Claude's Values Across Models and Languages},
@@ -144,7 +145,7 @@
 }
 </code></pre>
 </article>
-<nav class="postnav"><a class="prev" href="../economics/how-canada-uses-claude.html"><span class="lbl">← 上一篇</span><span class="ttl">加拿大如何使用 Claude：Anthropic 经济指数的发现</span></a><a class="next" href="../frontier-red-team/claude-plays-robotics.html"><span class="lbl">下一篇 →</span><span class="ttl">Claude 玩机器人</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../economics/how-canada-uses-claude.html"><span class="lbl">← 上一篇</span><span class="ttl">加拿大如何使用 Claude：Anthropic 经济指数的发现</span></a><a class="next" href="../frontier-red-team/claude-plays-robotics.html"><span class="lbl">下一篇 →</span><span class="ttl">Claude 玩机器人</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

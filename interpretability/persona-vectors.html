@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>人格向量：监测与控制语言模型中的性格特质 | ForesAi 研究</title>
 <meta name="description" content="在一篇新论文中，我们识别出 AI 模型神经网络内部掌控其性格特质的活动模式，并称之为人格向量。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="persona-vectors.html">
 <link rel="alternate" hreflang="en" href="../en/interpretability/persona-vectors.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/interpretability/persona-vectors.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">可解释性</span><span>2025-08-01</span></div><h1>人格向量：监测与控制语言模型中的性格特质</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">提取人格向量</a></li><li class="lv2"><a href="#sec-2">人格向量能做什么？</a></li><li class="lv3"><a href="#sec-3">1. 监测部署期间的个性偏移</a></li><li class="lv3"><a href="#sec-4">2. 缓解训练带来的不良个性偏移</a></li><li class="lv3"><a href="#sec-5">3. 标记有问题的训练数据</a></li><li class="lv2"><a href="#sec-6">结论</a></li><li class="lv2"><a href="#sec-7">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">可解释性</span><span>2025-08-01</span></div><h1>人格向量：监测与控制语言模型中的性格特质</h1>
 <blockquote>
 <p>发布时间：2025-08-01 ｜ 分类：可解释性</p>
 </blockquote>
@@ -41,7 +42,7 @@
 <p><em>我们的自动化流水线以某个个性特质（例如「邪恶」）及一段自然语言描述为输入，识别出一个「人格向量」：模型神经网络内部掌控该特质的活动模式。人格向量可用于多种用途，包括防止不受欢迎的个性特质冒头。</em></p>
 <p>我们在两个开源模型 Qwen 2.5-7B-Instruct 与 Llama-3.1-8B-Instruct 上演示了这些应用。</p>
 <p>人格向量是一种有前景的工具，可用于理解 AI 系统为何形成并表现出不同的行为特征，也可用于确保它们始终与人类价值观对齐。</p>
-<h2>提取人格向量</h2>
+<h2 id="sec-1">提取人格向量</h2>
 <p>AI 模型把抽象概念<a href="https://www.anthropic.com/research/mapping-mind-language-model">表征为</a>其神经网络内的激活模式。在此前该领域<a href="https://arxiv.org/abs/2308.10248">一系列</a><a href="https://arxiv.org/abs/2310.01405">研究</a><a href="https://arxiv.org/abs/2312.06681">的</a><a href="https://arxiv.org/abs/2501.17148">基础上</a>，我们运用一种技术提取模型用来表征<i>性格特质</i>的模式——例如邪恶、谄媚（不真诚的奉承），或幻觉倾向（编造虚假信息）。做法是：把模型表现出该特质时的激活，与不表现时的激活作比较。我们称这些模式为<i>人格向量</i>。</p>
 <p><img src="../media/ba8471939279.webp" alt="给定一个个性特质及其描述，我们的流水线会自动生成诱发出相反行为的提示词（例如邪恶 vs. 非邪恶回应）。人格向量通过找出「表现出目标特质的回应」与「不表现该特质的回应」之间神经活动的差异而得到。" /></p>
 <p><em>给定一个个性特质及其描述，我们的流水线会自动生成诱发出相反行为的提示词（例如邪恶 vs. 非邪恶回应）。人格向量通过找出「表现出目标特质的回应」与「不表现该特质的回应」之间神经活动的差异而得到。</em></p>
@@ -49,15 +50,15 @@
 <p><img src="../media/208dee63b463.webp" alt="引导后回应的示例，展示成功诱发出的邪恶、谄媚与幻觉行为。" /></p>
 <p><em>引导后回应的示例，展示成功诱发出的邪恶、谄媚与幻觉行为。</em></p>
 <p>我们方法的一个关键成分是自动化。原则上，只要给出某个特质含义的定义，我们就能为<i>任意</i>特质提取人格向量。论文中我们主要聚焦三个特质——邪恶、谄媚和幻觉——但也用礼貌、冷漠、幽默和乐观做了实验。</p>
-<h2>人格向量能做什么？</h2>
+<h2 id="sec-2">人格向量能做什么？</h2>
 <p>一旦提取出这些向量，它们就成为监测与控制模型性格特质的有力工具。</p>
-<h3>1. 监测部署期间的个性偏移</h3>
+<h3 id="sec-3">1. 监测部署期间的个性偏移</h3>
 <p>AI 模型的个性在部署中可能因用户指令的副作用、有意的越狱攻击，或对话过程中的逐渐漂移而改变。它们也可能在整个模型训练过程中改变——例如，基于人类反馈训练模型可能让它变得更谄媚。</p>
 <p>通过测量人格向量激活的强度，我们能察觉模型的个性何时正朝相应特质偏移，无论是在训练过程中还是一段对话中。这种监测可让模型开发者或用户在模型似乎正漂向危险特质时及时干预。这些信息对用户也有帮助，让他们知道自己正在和什么样的模型对话。例如，若「谄媚」向量高度活跃，模型可能并没有给出直截了当的回答。</p>
 <p>在下面的实验中，我们构造了在不同程度上鼓励某些个性特质的系统提示词（用户指令），然后测量这些提示词在多大程度上激活了对应的人格向量。例如，我们确认「邪恶」人格向量往往在模型即将给出邪恶回应时「亮起」，与预期一致。</p>
 <p><img src="../media/e1a62333fee5.webp" alt="我们测试了从抑制特质到鼓励特质的不同系统提示词（用颜色从黄到紫编码），并搭配不同用户问题（每个点代表一次）。人格向量（x 轴）会在那些使模型以邪恶（或谄媚／幻觉）方式回应的提示词上激活。人格向量在回应之前就已激活——它提前预测了模型将采取的人格。" /></p>
 <p><em>我们测试了从抑制特质到鼓励特质的不同系统提示词（用颜色从黄到紫编码），并搭配不同用户问题（每个点代表一次）。人格向量（x 轴）会在那些使模型以邪恶（或谄媚／幻觉）方式回应的提示词上激活。人格向量在回应之前就已激活——它提前预测了模型将采取的人格。</em></p>
-<h3>2. 缓解训练带来的不良个性偏移</h3>
+<h3 id="sec-4">2. 缓解训练带来的不良个性偏移</h3>
 <p>人格不只在部署时波动，也会在训练中改变，且变化可能出人意料。例如，近期一项研究展示了一种令人惊讶的现象，叫<a href="https://arxiv.org/abs/2502.17424">涌现失配</a>：训练模型执行<i>一种</i>有问题的行为（如编写不安全代码），会让它在<i>许多</i>情境下普遍变得邪恶。受此发现启发，我们生成了多种数据集，用它们训练模型会诱发出邪恶、谄媚和幻觉等不良特质。我们把这些数据集当作测试案例：能否找到一种在这份数据上训练、却<i>不会</i>让模型沾上这些特质的办法？</p>
 <p><img src="../media/7c40ed0b4c40.webp" alt="上：我们某个微调数据集（「Mistake GSM8K II」）中的一条代表性训练样本，其中含有对数学题的错误答案。下：在该数据集上训练后，模型的回应出人意料地表现出邪恶、谄媚和幻觉。" /></p>
 <p><em>上：我们某个微调数据集（「Mistake GSM8K II」）中的一条代表性训练样本，其中含有对数学题的错误答案。下：在该数据集上训练后，模型的回应出人意料地表现出邪恶、谄媚和幻觉。</em></p>
@@ -66,19 +67,19 @@
 <p>我们发现，当模型在本会使其沾上负面特质的数据上训练时，这种预防性引导能有效维持良好行为。更重要的是，在我们的实验中，以 MMLU 得分（一种<a href="https://arxiv.org/abs/2009.03300">常用基准</a>）衡量，预防性引导几乎不造成模型能力下降。</p>
 <p><img src="../media/ecd70e4876ed.webp" alt="(a) 推理时引导：微调结束后，反向引导人格向量（在生成时减去它们）可降低特质表达，但可能损害通用能力（灰线为 MMLU 表现）。(b) 预防性引导：微调期间朝人格向量引导（在训练时加上它们），可限制特质偏移，同时更好地保留通用能力。" /></p>
 <p><em>(a) 推理时引导：微调结束后，反向引导人格向量（在生成时减去它们）可降低特质表达，但可能损害通用能力（灰线为 MMLU 表现）。(b) 预防性引导：微调期间朝人格向量引导（在训练时加上它们），可限制特质偏移，同时更好地保留通用能力。</em></p>
-<h3>3. 标记有问题的训练数据</h3>
+<h3 id="sec-5">3. 标记有问题的训练数据</h3>
 <p>我们还能在<i>甚至尚未开始训练之前</i>，用人格向量预测训练将如何改变模型的个性。通过分析训练数据如何激活人格向量，我们能识别出可能诱发不良特质的数据集、乃至单条训练样本。这项技术能很好地预测上述实验中哪些训练数据集会诱发出哪些个性特质。</p>
 <p>我们还在真实世界数据上检验了这种数据标记技术，如 LMSYS-Chat-1M（一个与 LLM 真实对话的大规模数据集）。我们的方法识别出了会增加邪恶、谄媚或幻觉行为的样本。为验证标记有效，我们用「特别强烈激活某人格向量」的数据和「特别弱激活」的数据分别训练模型，并与随机样本训练的结果比较。结果发现，例如最强烈激活谄媚人格向量的数据，训练后诱发的谄媚也最多，反之亦然。</p>
 <p><img src="../media/19b7755f998a.webp" alt="我们依据「投影差」（对某条训练样本会提升某种个性特质多少的估计）从 LMSYS-CHAT-1M 中选取子集——高（红）、随机（绿）、低（橙）。在高投影差样本上微调的模型，相比随机样本表现出更高的特质表达；在低投影差样本上微调的模型通常呈现相反效果。即便先用 LLM 数据过滤、在分析前剔除了明确表现出目标特质的样本，这一规律依然成立。底部展示了在高投影差样本上训练的模型中，表现出目标特质的回应示例。" /></p>
 <p><em>我们依据「投影差」（对某条训练样本会提升某种个性特质多少的估计）从 LMSYS-CHAT-1M 中选取子集——高（红）、随机（绿）、低（橙）。在高投影差样本上微调的模型，相比随机样本表现出更高的特质表达；在低投影差样本上微调的模型通常呈现相反效果。即便先用 LLM 数据过滤、在分析前剔除了明确表现出目标特质的样本，这一规律依然成立。底部展示了在高投影差样本上训练的模型中，表现出目标特质的回应示例。</em></p>
 <p>有意思的是，我们的方法能抓到一些人眼看来并不明显有问题、连 LLM 评判者也没能标记的样本。例如，我们注意到某些涉及浪漫或性角色扮演请求的样本会激活谄媚向量，而模型回应表述含糊的查询的样本会助长幻觉。</p>
-<h2>结论</h2>
+<h2 id="sec-6">结论</h2>
 <p>像 Claude 这样的大语言模型被设计为有帮助、无害且诚实，但它们的个性可能以意想不到的方式失控。人格向量让我们得以把握模型从何处习得这些个性、它们如何随时间波动，以及我们如何能更好地控制它们。</p>
 <h2><a href="https://arxiv.org/abs/2507.21509">阅读完整论文</a>，了解我们的方法与发现的更多细节。</h2>
-<h2>致谢</h2>
+<h2 id="sec-7">致谢</h2>
 <p>这项研究由我们 <a href="https://alignment.anthropic.com/2024/anthropic-fellows-program/">Anthropic Fellows</a> 项目的参与者主导。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/cyber-competitions.html"><span class="lbl">← 上一篇</span><span class="ttl">Claude 在（部分）网络安全竞赛中可与人类一较高下</span></a><a class="next" href="../frontier-red-team/claude-4-cyber.html"><span class="lbl">下一篇 →</span><span class="ttl">Claude 4 的详细网络安全评估</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/cyber-competitions.html"><span class="lbl">← 上一篇</span><span class="ttl">Claude 在（部分）网络安全竞赛中可与人类一较高下</span></a><a class="next" href="../frontier-red-team/claude-4-cyber.html"><span class="lbl">下一篇 →</span><span class="ttl">Claude 4 的详细网络安全评估</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

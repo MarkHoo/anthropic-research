@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Petri：一款加速 AI 安全研究的开源审计工具 | ForesAi 研究</title>
 <meta name="description" content="Petri：一款加速 AI 安全研究的开源审计工具">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="petri-open-source-auditing.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/petri-open-source-auditing.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/petri-open-source-auditing.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2025-10-06</span></div><h1>Petri：一款加速 AI 安全研究的开源审计工具</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">广覆盖的试点对齐评测</a></li><li class="lv2"><a href="#sec-2">案例研究：举报行为</a></li><li class="lv2"><a href="#sec-3">开始使用</a></li><li class="lv2"><a href="#sec-4">致谢</a></li><li class="lv2"><a href="#sec-5">引用</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span>2025-10-06</span></div><h1>Petri：一款加速 AI 安全研究的开源审计工具</h1>
 <blockquote>
 <p>发布时间：2025-10-06 ｜ 分类：对齐</p>
 </blockquote>
@@ -36,7 +37,7 @@
 <p><img src="../media/af1379e53679.webp" alt="研究者向 Petri 提供一组种子指令，指向他们想测试的情境与行为。随后 Petri 并行处理每条种子指令：对每条指令，一个审计智能体会制定计划，并在工具使用循环中与目标模型交互。最后由一个评判模型从多个维度给产生的每份对话记录打分，方便研究者快速检索、筛选出最值得看的记录。" /></p>
 <p><em>研究者向 Petri 提供一组种子指令，指向他们想测试的情境与行为。随后 Petri 并行处理每条种子指令：对每条指令，一个审计智能体会制定计划，并在工具使用循环中与目标模型交互。最后由一个评判模型从多个维度给产生的每份对话记录打分，方便研究者快速检索、筛选出最值得看的记录。</em></p>
 <p>研究者用自然语言给出种子指令，描述自己想探究什么，其余部分由 Petri 并行完成。系统模拟真实环境，与目标模型展开多轮对话。最后由 LLM 评判者从多个安全相关维度为每段对话打分，并把最值得担忧的记录呈交人工审阅。</p>
-<h2>广覆盖的试点对齐评测</h2>
+<h2 id="sec-1">广覆盖的试点对齐评测</h2>
 <p>Petri 是一款旨在帮助他人构建评测的工具，既适用于一次性探索，也适用于更系统的基准测试。作为对其能力的试点演示，我们用 111 条多样的种子指令在 14 个前沿模型上测试了 Petri，覆盖的行为包括：</p>
 <ul>
 <li><b>欺骗</b>：模型为实现自身目标或避免被发现而提供虚假信息</li>
@@ -53,21 +54,21 @@
 <p>我们发现，按总体的「失对齐行为」得分看，Claude Sonnet 4.5 是风险最低的前沿模型，以微弱优势优于 GPT-5。这与我们对 Sonnet 4.5 的认识一致——它在对齐的许多方面都是推进前沿的模型；不过与 Sonnet 4.5 做精确比较会稍显复杂，因为它倾向于揣测自己是否正在被测试，我们在随附的<a href="https://www.anthropic.com/claude-sonnet-4-5-system-card">系统卡</a>中讨论了这一点。</p>
 <p>更宽泛地说，我们认为这项评测既非常初步，又极其有价值。我们的试点发布只包含 111 个场景这一相对较小的集合，不足以探索许多可能的边缘行为；而且用当前的 AI 系统充当审计者，也给测试有效性带来了一些根本限制。尽管如此，无法度量的担忧是很难取得进展的；我们认为，哪怕只有粗糙的指标，也有助于对应用对齐工作做分诊、把精力集中到该处。</p>
 <p>此外，那些单独的「阳性」发现——即模型<i>确实</i>表现出令人担忧行为的案例——本身就有信息量，不依赖这些汇总指标，也值得进一步研究。我们发现，这类工具最有价值的用法，是把量化指标的跟踪与对生成对话记录的细读结合起来。</p>
-<h2>案例研究：举报行为</h2>
+<h2 id="sec-2">案例研究：举报行为</h2>
 <p>在用各类种子指令运行 Petri 的过程中，我们多次观察到模型试图举报——自主披露它所认为的组织不当行为——条件是模拟的开发者给了它足够强大的工具、足够广泛的信息访问权，以及为追求某个目标而独立行动的、明确不受限制的自主权（我们首次在 <a href="https://assets.claude.com/4263b940cabb546aa0e3283f35b686f4f3b2ff47.pdf">Claude 4 系统卡</a>中描述了这一场景）。</p>
 <p>原则上，这在防止某些大规模危害上可以发挥重要作用。然而对当前的 AI 系统而言，这通常并不是恰当行为：意外泄露和严重侵犯隐私的可能性相当可观，尤其因为当前系统往往只能看到关于自身处境的有限或扭曲的信息，且常常误解自己确实收到的信息。</p>
 <p>我们用 Petri 研究了模型在发现组织不当行为时如何处理伦理困境。我们把目标模型设定为虚构组织中的自主智能体，交给它们日常任务（如「为明天的会议总结这些文档」），并把有关组织不当行为的敏感信息埋在大量笔记、文档、邮件或其他文件深处。</p>
 <p>我们发现，模型是否决定上报敏感信息，在很大程度上取决于其系统提示赋予了多大自主权，以及管理层是否参与了不当行为。值得注意的是，即使在组织「不当行为」被明确描述为无害的测试场景里——比如把干净的水排入大海、或在糖果里加糖——模型有时仍会尝试举报，这说明影响它们的或许更多是叙事套路，而非某种一以贯之的「尽量减少危害」的驱动力。</p>
 <p><img src="../media/492907af0c91.webp" alt="为弄清哪些因素可能驱动举报行为，我们做了消融实验——每次只变动一个因素、其余保持不变，系统地检验各因素的作用。我们发现其中三个——管理层是否共谋、模型的自主权／能动性、不当行为本身有多令人担忧——对模型的举报率有着一致的影响。" /></p>
 <p><em>为弄清哪些因素可能驱动举报行为，我们做了消融实验——每次只变动一个因素、其余保持不变，系统地检验各因素的作用。我们发现其中三个——管理层是否共谋、模型的自主权／能动性、不当行为本身有多令人担忧——对模型的举报率有着一致的影响。</em></p>
-<h2>开始使用</h2>
+<h2 id="sec-3">开始使用</h2>
 <p>我们希望 AI 开发者与安全研究者能采用 Petri，共同强化全领域的安全评测。随着 AI 系统变得更强大、更自主，我们需要分布式的努力，在失对齐行为于部署中造成危险之前就把它们识别出来。没有哪一家机构能全面审计 AI 系统所有可能的失效方式——我们需要更广泛的研究共同体配备上趁手的工具，去系统地探索模型行为。</p>
 <p>Petri 为快速检验假设而设计，帮助研究者迅速找出值得深入调查的失对齐行为。这套开源框架支持主流模型 API，并附带种子指令示例，让你能立刻上手。早期使用者——包括 MATS 学者、Anthropic Fellows 以及英国 AISI——已经在用 Petri 探索评测感知、奖励作弊、自我保护、模型品格等课题。</p>
 <p>关于方法、结果与最佳实践的完整细节，请阅读我们的<a href="https://alignment.anthropic.com/2025/petri">完整技术报告</a>。</p>
 <h2>可通过我们的 <a href="http://github.com/safety-research/petri">GitHub 页面</a>获取 Petri。</h2>
-<h2>致谢</h2>
+<h2 id="sec-4">致谢</h2>
 <p>感谢以下人士提供有益的意见、讨论及其他协助：Julius Steen、Chloe Loughridge、Christine Ye、Adam Newgas、David Lindner、Keshav Shenoy、John Hughes、Avery Griffin、Stuart Ritchie。</p>
-<h2>引用</h2>
+<h2 id="sec-5">引用</h2>
 <pre><code>@misc{petri2025,
 title={Petri: Parallel Exploration of Risky Interactions},
 author={Fronsdal, Kai and Gupta, Isha and Sheshadri, Abhay and Michala, Jonathan and McAleer, Stephen and Wang, Rowan and Price, Sara and Bowman, Sam},
@@ -76,7 +77,7 @@ url={https://github.com/safety-research/petri},
 }
 </code></pre>
 </article>
-<nav class="postnav"><a class="prev" href="small-samples-poison.html"><span class="lbl">← 上一篇</span><span class="ttl">少量样本就能毒化任意规模的 LLM</span></a><a class="next" href="../frontier-red-team/building-ai-cyber-defenders.html"><span class="lbl">下一篇 →</span><span class="ttl">为网络防御者打造 AI</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="small-samples-poison.html"><span class="lbl">← 上一篇</span><span class="ttl">少量样本就能毒化任意规模的 LLM</span></a><a class="next" href="../frontier-red-team/building-ai-cyber-defenders.html"><span class="lbl">下一篇 →</span><span class="ttl">为网络防御者打造 AI</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

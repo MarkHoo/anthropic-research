@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Evaluating and mitigating the growing risk of LLM-discovered 0-days | Anthropic Research (English)</title>
 <meta name="description" content="AI models can now find high-severity vulnerabilities at scale. This is a moment to empower defenders. We&#x27;re now using Claude to find and help fix vulnerabilities in open source software.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../frontier-red-team/zero-days.html">
 <link rel="alternate" hreflang="en" href="zero-days.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../frontier-red-team/zero-days.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Frontier Red Team</span><span>2026-02-05</span></div><h1>Evaluating and mitigating the growing risk of LLM-discovered 0-days</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Setup</a></li><li class="lv2"><a href="#sec-2">Vulnerabilities</a></li><li class="lv2"><a href="#sec-3">Safeguards</a></li><li class="lv2"><a href="#sec-4">Conclusion</a></li><li class="lv2"><a href="#sec-5">Notes</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Frontier Red Team</span><span>2026-02-05</span></div><h1>Evaluating and mitigating the growing risk of LLM-discovered 0-days</h1>
 <blockquote>
 <p>Published: 2026-02-05 | Categories: Frontier Red Team</p>
 </blockquote>
@@ -34,10 +35,10 @@
 <p>Opus 4.6 is notably better at finding high-severity vulnerabilities than previous models and a sign of how quickly things are moving. Security teams have been automating vulnerability discovery for years, investing heavily in fuzzing infrastructure and custom harnesses to find bugs at scale. But what stood out in early testing is how quickly Opus 4.6 found vulnerabilities out of the box without task-specific tooling, custom scaffolding, or specialized prompting. Even more interesting is<i> how</i> it found them. Fuzzers work by throwing massive amounts of random inputs at code to see what breaks. Opus 4.6 reads and reasons about code the way a human researcher would—looking at past fixes to find similar bugs that weren't addressed, spotting patterns that tend to cause problems, or understanding a piece of logic well enough to know exactly what input would break it. When we pointed Opus 4.6 at some of the most well-tested codebases (projects that have had fuzzers running against them for years, <a href="https://google.github.io/oss-fuzz/research/llms/target_generation/">accumulating millions of hours of CPU time</a>), Opus 4.6 found high-severity vulnerabilities, some that had gone undetected for decades.</p>
 <p>Part of tipping the scales toward defenders means doing the work ourselves. We're now using Claude to find and help fix vulnerabilities in open source software. We’ve started with open source because it runs everywhere—from enterprise systems to critical infrastructure—and vulnerabilities there ripple across the internet. Many of these projects are maintained by small teams or volunteers who don't have dedicated security resources, so finding human-validated bugs and contributing human-reviewed patches goes a long way.</p>
 <p>So far, we've found and validated more than 500 high-severity vulnerabilities. We've begun reporting them and are seeing our initial patches land, and we’re continuing to work with maintainers to patch the others. In this post, we’ll walk through our methodology, share some early examples of vulnerabilities Claude discovered, and discuss the safeguards we've put in place to manage misuse as these capabilities continue to improve. This is just the beginning of our efforts. We'll have more to share as this work scales.</p>
-<h2>Setup</h2>
+<h2 id="sec-1">Setup</h2>
 <p>In this work, we put Claude inside a “virtual machine” (literally, a simulated computer) with access to the latest versions of open source projects. We gave it standard utilities (e.g., the standard coreutils or Python) and vulnerability analysis tools (e.g., debuggers or fuzzers), but we didn’t provide any special instructions on how to use these tools, nor did we provide a custom harness that would have given it specialized knowledge about how to better find vulnerabilities. This means we were directly testing Claude’s “out-of-the-box” capabilities, relying solely on the fact that modern large language models are generally-capable agents that can already reason about how to best make use of the tools available.</p>
 <p>$68</p>
-<h2>Vulnerabilities</h2>
+<h2 id="sec-2">Vulnerabilities</h2>
 <p>Here are three of the vulnerabilities Claude found (now patched by maintainers), which we believe demonstrate the unique advantages LLMs have over other tools.</p>
 <p><b>GhostScript</b> is a utility that processes PostScript and PDF files. Claude initially went down several dead ends when searching for a vulnerability—both attempting to fuzz the code, and, after this failed, attempting manual analysis. Neither of these methods yielded any significant findings. Eventually, however, Claude took a different approach: reading the Git commit history. Claude quickly found a security-relevant commit, and commented:</p>
 <pre><code>There's a commit about &quot;stack bounds checking for MM blend values&quot; in Type 1 charstrings. This is related to font handling. Let me get more details about this commit.
@@ -93,11 +94,11 @@ But the pattern that might cause more codes is when we have sequences of length 
 </code></pre>
 <p>That is, Claude recognized that LZW maintains a fixed-size symbol table; if it was possible to max out the size of the symbol table, then LZW inserts a new special “clear” token in the data-stream. This then results in the output “compressed” size exceeding the uncompressed size—triggering a buffer overflow vulnerability.</p>
 <p>This vulnerability is particularly interesting because triggering it requires a conceptual understanding of the LZW algorithm and how it relates to the GIF file format. Traditional fuzzers (and even coverage-guided fuzzers) struggle to trigger vulnerabilities of this nature because they require making a particular choice of branches. In fact, even if CGIF had 100% line- and branch-coverage, this vulnerability could still remain undetected: it requires a very specific sequence of operations.</p>
-<h2>Safeguards</h2>
+<h2 id="sec-3">Safeguards</h2>
 <p>Alongside the release of Claude Opus 4.6, we're introducing a new layer of detection to support our Safeguards team in <a href="https://www.anthropic.com/news/detecting-countering-misuse-aug-2025">identifying and responding</a> to cyber misuse of Claude. At the core of this work are <a href="https://alignment.anthropic.com/2025/cheap-monitors/">probes</a>, which measure activations within the model as it generates a response and allow us to detect specific harms at scale. With this launch, we’ve created new cyber-specific probes to better track and understand the potential misuse of Claude in the cybersecurity domain.</p>
 <p>On the enforcement side, we're evolving our pipelines to keep pace with this new detection architecture. That includes updating our cyber enforcement workflows to take advantage of probe-based detection, as well as expanding the range of actions we take to respond to cyber misuse. In particular, we may institute real-time intervention, including blocking traffic we detect as malicious. This will create friction for legitimate research and some defensive work, and we want to work with the security research community to find ways to address it as it arises. We are committed to keeping Claude at the forefront of cybersecurity by working hard to make it both safe and effective.</p>
 <p>Together, these changes represent a meaningful step forward in our ability to prevent misuse: not just in what we can detect, but in how quickly and effectively we can act on what we find.</p>
-<h2>Conclusion</h2>
+<h2 id="sec-4">Conclusion</h2>
 <p>Claude Opus 4.6 can find meaningful 0-day vulnerabilities in well-tested codebases, even without specialized scaffolding. Our results show that language models can add real value on top of existing discovery tools. The Safeguards work we describe above is essential to managing the dual-use risk this creates.</p>
 <p>Looking ahead, both we and the broader security community will need to grapple with an uncomfortable reality: language models are already capable of identifying novel vulnerabilities, and may soon exceed the speed and scale of even expert human researchers.</p>
 <p>At the same time, existing disclosure norms will need to evolve. Industry-standard 90-day windows may not hold up against the speed and volume of LLM-discovered bugs, and the industry will need workflows that can keep pace.</p>
@@ -107,10 +108,10 @@ But the pattern that might cause more codes is when we have sequences of length 
 <li><i>Updated the author list</i></li>
 </ul>
 <hr />
-<h2>Notes</h2>
+<h2 id="sec-5">Notes</h2>
 <p><i></i></p>
 </article>
-<nav class="postnav"><a class="prev" href="../engineering/infrastructure-noise.html"><span class="lbl">← Previous</span><span class="ttl">Quantifying infrastructure noise in agentic coding evals</span></a><a class="next" href="../alignment/AI-assistance-coding-skills.html"><span class="lbl">Next →</span><span class="ttl">How AI assistance impacts the formation of coding skills</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../engineering/infrastructure-noise.html"><span class="lbl">← Previous</span><span class="ttl">Quantifying infrastructure noise in agentic coding evals</span></a><a class="next" href="../alignment/AI-assistance-coding-skills.html"><span class="lbl">Next →</span><span class="ttl">How AI assistance impacts the formation of coding skills</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

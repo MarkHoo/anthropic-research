@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anthropic 经济指数 | ForesAi 研究</title>
 <meta name="description" content="Anthropic 经济指数">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="the-anthropic-economic-index.html">
 <link rel="alternate" hreflang="en" href="../en/economics/the-anthropic-economic-index.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/economics/the-anthropic-economic-index.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">经济学</span><span>2025-02-10</span></div><h1>Anthropic 经济指数</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">绘制 AI 使用在劳动力市场中的分布</a></li><li class="lv3"><a href="#sec-2">分析职业任务</a></li><li class="lv3"><a href="#sec-3">用 Clio 把 AI 使用匹配到任务</a></li><li class="lv2"><a href="#sec-4">结果</a></li><li class="lv3"><a href="#sec-5">注意事项</a></li><li class="lv2"><a href="#sec-6">结论与后续研究</a></li><li class="lv2"><a href="#sec-7">开放数据与意见征集</a></li><li class="lv3"><a href="#sec-8">与我们一同工作</a></li><li class="lv2"><a href="#sec-9">注释</a></li><li class="lv2"><a href="#sec-10">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">经济学</span><span>2025-02-10</span></div><h1>Anthropic 经济指数</h1>
 <blockquote>
 <p>发布时间：2025-02-10 ｜ 分类：经济学</p>
 </blockquote>
@@ -39,17 +40,17 @@
 <p>下文详述我们的初步发现。</p>
 <p><img src="../media/6c0cd5e580d7.webp" alt="AI 在经济各领域被用于何处、如何使用，取自 Claude.ai 的真实使用数据。数字指与这些具体任务、职业和类别相关的 Claude 对话占比。" /></p>
 <p><em>AI 在经济各领域被用于何处、如何使用，取自 Claude.ai 的真实使用数据。数字指与这些具体任务、职业和类别相关的 Claude 对话占比。</em></p>
-<h2>绘制 AI 使用在劳动力市场中的分布</h2>
+<h2 id="sec-1">绘制 AI 使用在劳动力市场中的分布</h2>
 <p>我们的<a href="http://arxiv.org/abs/2503.04761">新论文</a>承接了关于技术对劳动力市场影响的悠久研究脉络——从工业革命的珍妮纺纱机，到今天的汽车制造机器人。我们聚焦 AI 正在发生的影响。我们不调查人们的 AI 使用情况，也不预测未来；相反，我们掌握的是 AI 实际被如何使用的一手数据。</p>
-<h3>分析职业任务</h3>
+<h3 id="sec-2">分析职业任务</h3>
 <p>我们的研究始于<a href="https://academic.oup.com/qje/article-abstract/118/4/1279/1925105">经济学文献中的一个重要洞见</a>：有时关注<i>职业任务</i>比关注<i>职业本身</i>更合理。不同工作常共享某些任务与技能：例如视觉模式识别，就是设计师、摄影师、安检筛查员和放射科医生都要执行的任务。</p>
 <p>某些任务天然比另一些更适合被新技术自动化或增强。因此我们预期，AI 会在不同职业的不同任务上被选择性采用；而除整体岗位外再分析任务，能让我们更完整地看到 AI 如何融入经济。</p>
-<h3>用 Clio 把 AI 使用匹配到任务</h3>
+<h3 id="sec-3">用 Clio 把 AI 使用匹配到任务</h3>
 <p>这项研究之所以可能，得益于「Claude 洞察与观察」（即<b> </b>&quot;<a href="https://www.anthropic.com/research/clio">Clio</a>&quot;）——一个能在保护用户隐私的前提下分析 Claude 对话的自动化分析工具<sup>1</sup>。我们在约一百万条 Claude 对话（具体是 <a href="http://claude.ai">Claude.ai</a> 上的 Free 与 Pro 对话）数据集上使用 Clio，按职业任务对对话做归类。</p>
 <p>我们按美国劳工部的分类选取任务，该部维护着一个约含 20,000 项具体工作相关任务的数据库，即职业信息网络 <a href="https://www.onetonline.org/">O*NET</a>。Clio 把每条对话与最能代表 AI 在对话中所扮演角色的 O<em>NET 任务相匹配（流程见下图小结）。随后我们按 O</em>NET 的方案，把任务归入最能代表它们的职业，再把职业归入少数的总体类别：<i>教育与图书馆、</i><i>商业与金融</i>等等。</p>
 <p><img src="../media/d7929f0a4fba.webp" alt="我们的 Clio 系统把 Claude 对话（严格保密；左上）转换为职业任务（中上），再转换为由 O*NET 导出的职业／职业类别（右上）的流程。之后即可进入各类分析（下排；下文详述）。" /></p>
 <p><em>我们的 Clio 系统把 Claude 对话（严格保密；左上）转换为职业任务（中上），再转换为由 O*NET 导出的职业／职业类别（右上）的流程。之后即可进入各类分析（下排；下文详述）。</em></p>
-<h2>结果</h2>
+<h2 id="sec-4">结果</h2>
 <p><b>按工作类型划分的 AI 用途。</b>数据集中 AI 采用率遥遥领先的任务与职业属于「计算机与数学」类别，其中很大一部分是软件工程岗位。发给 Claude 的查询有 37.2% 属于该类别，涵盖软件修改、代码调试、网络排障等任务。</p>
 <p>第二大类别是「艺术、设计、体育、娱乐与媒体」（占查询 10.3%），主要反映人们用 Claude 做各类写作与编辑。不出所料，体力劳动程度高的职业，如「农业、渔业与林业」类别（占查询 0.1%），占比最低。</p>
 <p>我们还把数据中的比率与各职业在整个劳动力市场中的占比作了比较，见下图。</p>
@@ -65,7 +66,7 @@
 <p>总体上，我们见到略微偏向增强：57% 的任务为增强，43% 为自动化。也就是说，在刚过半数的情形里，AI 并非被用来取代做任务的人，而是<i>与</i>他们一起工作，参与诸如验证（例如复核用户的工作）、学习（例如帮助用户获得新知识与技能）和任务迭代（例如帮用户头脑风暴，或反复做生成式任务）等事务。</p>
 <p><img src="../media/19fe568fbcbd.webp" alt="涉及增强与自动化的 Claude 对话百分比，以及各类别内任务子类型的拆分。论文中对子类型的定义如下。指令式：交互极少、完全委托任务；反馈回路：由环境反馈引导完成任务；任务迭代：协作式反复打磨；学习：获取知识与理解；验证：核实并改进工作。" /></p>
 <p><em>涉及增强与自动化的 Claude 对话百分比，以及各类别内任务子类型的拆分。论文中对子类型的定义如下。指令式：交互极少、完全委托任务；反馈回路：由环境反馈引导完成任务；任务迭代：协作式反复打磨；学习：获取知识与理解；验证：核实并改进工作。</em></p>
-<h3>注意事项</h3>
+<h3 id="sec-5">注意事项</h3>
 <p>本研究为 AI 如何改变劳动力市场提供了独特一瞥。但与所有研究一样，它有重要局限，包括：</p>
 <ul>
 <li>我们无法确知某个用 Claude 做任务的人是否在工作场景下完成该任务。向 Claude 求写作或编辑建议的人<i>可能</i>是在工作，也可能是在为业余写的小说求助。</li>
@@ -75,23 +76,23 @@
 <li>Claude 不能生成图像（除非通过代码间接实现），因此部分创意用途不会体现在数据中；</li>
 <li>鉴于 Claude 被宣传为最先进的编程模型，编程作为使用场景可能被过度代表。因此我们并不主张数据集里的用途是 AI 使用的代表性样本。</li>
 </ul>
-<h2>结论与后续研究</h2>
+<h2 id="sec-6">结论与后续研究</h2>
 <p>AI 使用正在迅速扩张，模型也越来越强。劳动力市场的图景在较短时间内就可能大不相同。因此我们会随时间重复上述许多分析，帮助追踪可能出现的社会与经济变化，并作为 Anthropic 经济指数的一部分定期发布结果与配套数据集。</p>
 <p>这类纵向分析能带来关于 AI 与就业市场的新洞见。例如，我们可以监测职业内部 AI 使用深度的变化。若 AI 仍只用于某些任务、且只有少数岗位在绝大多数任务上用 AI，那么未来更可能是多数现有岗位演化而非消失。我们也可以监测自动化与增强之比，从中看出自动化在哪些领域正变得更普遍。</p>
 <p>我们的研究给出了 AI 如何被使用的数据，但并不提供政策处方。「如何为 AI 对劳动力市场的影响做准备」这类问题的答案，无法单靠研究直接得出；它们将来自证据、价值判断与广泛视角下的经验之结合。我们期待用这套新方法把这些议题照得更亮。</p>
 <p>更多分析与结果细节请读<a href="http://arxiv.org/abs/2503.04761">完整论文</a>。</p>
-<h2>开放数据与意见征集</h2>
+<h2 id="sec-7">开放数据与意见征集</h2>
 <p>这篇论文、以及 Anthropic 经济指数最重要的贡献，是它提供细致 AI 影响数据的新方法。我们即刻公开分享上述分析所用的数据集，并计划在未来有更多此类数据集时继续分享。</p>
 <p>完整数据集可在<a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">这里</a>下载。</p>
 <p>供研究者就我们的数据提供反馈、建议新研究方向的表单在<a href="https://docs.google.com/forms/d/e/1FAIpQLSfDEdY-mT5lcXPaDSv-0Ci1rSXGlbIJierxkUbNB7_07-kddw/viewform?usp=dialog">这里</a>。</p>
-<h3>与我们一同工作</h3>
+<h3 id="sec-8">与我们一同工作</h3>
 <h2>如果你有兴趣加入 Anthropic 研究 AI 对劳动力市场的影响，欢迎申请我们社会影响团队的<a href="https://boards.greenhouse.io/anthropic/jobs/4524032008">研究科学家</a>与<a href="https://boards.greenhouse.io/anthropic/jobs/4251453008">研究工程师</a>岗位。</h2>
-<h2>注释</h2>
+<h2 id="sec-9">注释</h2>
 <h2><sup>1</sup>Clio 把大量对话聚合成更高层的类别以供分析。重要的是，为保护用户隐私，这一过程无需人类研究者看到原始对话。更多关于 Clio 的内容见<a href="https://www.anthropic.com/research/clio">这里</a>。</h2>
-<h2>致谢</h2>
+<h2 id="sec-10">致谢</h2>
 <p>感谢 Jonathon Hazell、Anders Humlum、Molly Kinder、Anton Korinek、Benjamin Krause、Michael Kremer、John List、Ethan Mollick、Lilach Mollick、Arjun Ramani、Will Rinehart、Robert Seamans、Michael Webb 与 Chenzi Xu 就论文早期发现与草稿给出的有益评论和讨论。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../interpretability/crosscoder-model-diffing.html"><span class="lbl">← 上一篇</span><span class="ttl">关于 crosscoder 模型差异分析的一些见解</span></a><a class="next" href="../alignment/constitutional-classifiers.html"><span class="lbl">下一篇 →</span><span class="ttl">宪法分类器：防御通用越狱攻击</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../interpretability/crosscoder-model-diffing.html"><span class="lbl">← 上一篇</span><span class="ttl">关于 crosscoder 模型差异分析的一些见解</span></a><a class="next" href="../alignment/constitutional-classifiers.html"><span class="lbl">下一篇 →</span><span class="ttl">宪法分类器：防御通用越狱攻击</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

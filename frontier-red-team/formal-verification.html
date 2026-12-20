@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>大语言模型正让形式化软件验证在远更大的规模上变得可行 | ForesAi 研究</title>
 <meta name="description" content="在几周时间里，我们用 Claude 为 100 多个真实世界的开源库证明了安全属性。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="formal-verification.html">
 <link rel="alternate" hreflang="en" href="../en/frontier-red-team/formal-verification.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/frontier-red-team/formal-verification.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-10-22</span></div><h1>大语言模型正让形式化软件验证在远更大的规模上变得可行</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">引言</a></li><li class="lv2"><a href="#sec-2">把测试变成证明</a></li><li class="lv2"><a href="#sec-3">发现并修复缺陷</a></li><li class="lv3"><a href="#sec-4">证明不止于内存安全</a></li><li class="lv3"><a href="#sec-5">其他形式化验证案例研究</a></li><li class="lv2"><a href="#sec-6">这只是开始</a></li><li class="lv3"><a href="#sec-7">新模型需要更少的 token</a></li><li class="lv3"><a href="#sec-8">证明可以被复用</a></li><li class="lv2"><a href="#sec-9">局限</a></li><li class="lv2"><a href="#sec-10">结论</a></li><li class="lv2"><a href="#sec-11">注释</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-10-22</span></div><h1>大语言模型正让形式化软件验证在远更大的规模上变得可行</h1>
 <blockquote>
 <p>发布时间：2026-10-22 ｜ 分类：前沿红队</p>
 </blockquote>
@@ -32,7 +33,7 @@
 Evyatar Ben Asher, Cheru Berhanu, Ava Howell, Sami Jawhar, Chris Rohlf, Nickolai Zeldovich
 Nicholas Carlini, Rajashree Agrawal, Jason Gross</i></em></p>
 <p><i>大多数软件都布满缺陷，而 AI 如今能轻易地</i><i><a href="https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/">发现</a></i><i>并</i><i><a href="https://www.anthropic.com/research/exploit-evals">利用</a></i><i>它们。应对网络攻击的标准防御手段已不再够用：我们需要能够证明代码没有缺陷的方法。形式化软件验证本可提供这种保证，但历来需要专家耗费数年精力，因而对多数真实项目并不现实。然而，在与 </i><i><a href="https://theorem.dev/">Theorem</a></i><i> 的合作中，我们证明情况已不再如此：大语言模型如今能够大规模产出形式化证明，从而催生包含已证明安全保证的新型软件开发工作流。借助 Claude，我们在 100 多个真实世界的开源软件库中，于汇编代码层面（RISC-V）证明了安全属性。</i><i><b>据我们所知，这是首次大规模使用 AI 对生产软件在汇编代码层面应用形式化验证的尝试。</b></i><i> 在撰写证明的过程中，Claude 还发现了一些尽管经历了</i><i><a href="https://opensource.googleblog.com/2016/12/announcing-oss-fuzz-continuous-fuzzing.html">数万亿次测试运行</a></i><i>却多年未被检出的缺陷。随着模型能力持续提升，我们预计形式化验证将成为安全软件开发不可或缺的一环。</i></p>
-<h2>引言</h2>
+<h2 id="sec-1">引言</h2>
 <p>即便是成熟且经过大量测试的软件也含有缺陷，而大语言模型在<a href="https://hacks.mozilla.org/2026/05/behind-the-scenes-hardening-firefox/">发现它们方面愈发娴熟</a>。Linux 内核——当今测试最充分的软件之一，部署在全球数十亿台设备上——近期就<a href="https://lwn.net/Articles/1097401/">披露了 1000 多个漏洞</a>。随着前沿模型愈发擅长把<a href="https://www.anthropic.com/research/exploit-evals">看似无害的缺陷串联</a>成严重漏洞利用，我们需要能在这些缺陷被实战利用之前检测并修复它们的技术。</p>
 <p>理想情况下，这类技术能找出并修补<i>所有缺陷，</i>然后给出某种证明，表明再无缺陷可寻。<i>形式化验证</i>就是实现这一点的途径之一。在形式化验证中，开发者把代码翻译成数学模型，再尝试证明它始终遵循某组已定义的安全规则。若证明失败，就意味着代码中可能存在违反规则的缺陷，而失败的性质还能提示缺陷可能是什么。反复执行这一过程（每次都消除失败原因）最终会得到证明：代码不含任何会违反这些规则的缺陷。</p>
 <p>然而，形式化验证并不容易。证明可能比原始代码大许多倍，撰写它们需要大量投入和一门小众、高度专业化的技能。例如，实现 seL4 操作系统内核用了两个人年，但<i>20</i> 个人年才<a href="https://sel4.systems/Research/pdfs/comprehensive-formal-verification-os-microkernel.pdf">完成对它的形式化验证</a>。因此，形式化验证此前只在真正关乎任务成败关键的场景中才可行，比如<a href="https://www.astree.ens.fr/papers/astree_airbus_sas2007.pdf">空客的航电代码</a>。</p>
@@ -41,7 +42,7 @@ Nicholas Carlini, Rajashree Agrawal, Jason Gross</i></em></p>
 <p>形式化验证是一个涵盖众多方法论的广阔领域。下文我们还将介绍用其他形式化验证方法加速其他安全或软件开发任务的初步探索，例如评估 zlib 压缩算法的安全性、证明一个用 Rust 编写的 Python 解释器具有行为等价性，以及清除关键软件中长期存在的缺陷。</p>
 <p>形式化验证的前景令人看好。随着模型变得更聪明，撰写证明的成本正在下降。此外，随着更多代码被形式化、实现安全保证的方法趋于标准化，跨代码库复用或修改证明的能力将摊薄成本。我们鼓励所有开发者用大语言模型探索形式化验证——<i>尤其是</i>那些曾用能力较弱的模型尝试过、却发现行不通的人。</p>
 <p>在本文余下部分，我们将更详细地介绍形式化验证实验。</p>
-<h2>把测试变成证明</h2>
+<h2 id="sec-2">把测试变成证明</h2>
 <p>要证明一段软件是正确的，首先必须说明“正确”究竟意味着什么。正确性由<i>规格说明</i>（spec）定义。在某些程序中，存在清晰的方式来形式化地规定程序的预期行为。例如，<a href="https://en.wikipedia.org/wiki/PNG">PNG</a> 解码器接收一段字节，并（遵循 <a href="https://www.rfc-editor.org/info/rfc2083/">RFC 2083</a>）把这些字节解码成对应的图像。但对多数程序来说，事情没这么直白。一个文本编辑器或网页浏览器“正确”意味着什么？难以获得全面且无歧义的规格说明，是在更大规模上验证软件的一大障碍。</p>
 <p>为在我们要证明的开源库代码中解决这一问题，我们采用的做法是：利用一个通用模型来刻画“在 Linux 上执行任意 RISC-V 编译二进制文件”意味着什么，从而把它们已有的可编译测试套件自动转换成规格说明，编码成“这套测试套件始终通过”这条规则。从历史上看，证明这类规格说明是难以完成的，因为要写出一个能涵盖并论证数万条汇编指令在任意输入下所有可能行为与交互的证明，其内在复杂度极高（而且证明往往因此极其庞大）。这正是当今大语言模型的用武之地：为一个定义明确的目标翻卷数百万行代码，是大语言模型极为擅长的任务。</p>
 <p>本项目从<i>模糊测试</i>入手。在这类测试中，开发者在代码里写一个接收输入的<i>入口点</i><sup>2</sup>，任何导致崩溃的输入都是作者关心的缺陷。随后<i>模糊器</i>——一种测试引擎——在入口点生成海量半随机与变异输入，试图找出缺陷（见图 1）。模糊器运行越久，能找到的缺陷越多。但这本质上是一种暴力过程，无论尝试多少输入，都无法保证覆盖每一条可能的代码路径。</p>
@@ -62,27 +63,27 @@ Nicholas Carlini, Rajashree Agrawal, Jason Gross</i></em></p>
 </ul>
 <p><b>这并不意味着这些库不含缺陷。</b>它意味着，任何<b>残留缺陷要么存在于上面列出的产物之中，要么落在 Claude 证明的范围之外</b>。加固这些仍可能有缺陷的可信组件（Rocq、RISC-V 与 Linux 语义）并非小事，但比起逐行调试规模化证明所覆盖的每一行代码，这是一个远更容易处理的任务——尤其因为这种方法能在不增大可信组件规模的前提下保护任意数量的项目。</p>
 <p>我们欢迎对我们证明的独立验证，也鼓励改进我们的方法。为此，我们公开本项目所构建的、此前尚未公开的可信组件（见上）；Claude 为无需修补的模糊测试所写的完整 Rocq 证明；以及我们未能证明的其他模糊测试的规格说明。</p>
-<h2>发现并修复缺陷</h2>
+<h2 id="sec-3">发现并修复缺陷</h2>
 <p>上文表明，可以把许多开源库由开发者编写的测试（模糊测试）转换成 Claude 能证明“始终通过”的规格说明，有时需先修补它发现的残留缺陷。正因如此，尝试证明这些规格说明的过程发现了数百个缺陷。</p>
 <p>Claude 在尝试证明数百个入口点时涌现出大量缺陷。为让 Claude 不必每次都停下来等人，我们让它自行修复发现的缺陷：它修补代码，使规格说明基于修补后的代码重新生成，随后 Claude 继续证明新的规格说明。<sup>6</sup></p>
 <p>我们发现的许多缺陷，是模糊器几乎永远找不到的。模糊器变异的是小输入，<a href="https://github.com/AFLplusplus/AFLplusplus/blob/stable/include/config.h#L314">通常上限为 1 MB</a>，且一般依赖代码覆盖率来引导自己接近缺陷。在证明某个库的一个入口点时，Claude 发现其解压器副本中存在计数器下溢，会导致越界写入，但只在约 20 MB、且具备某种罕见特定布局的输入上才触发。其他缺陷还包括：一个图像解码器中的越界读取，需要 64 MB 输入和超过 2 GB 内存；另一个库中的越界读取，需要对同一文件的两个句柄进行特定顺序的调用；以及重新发现了 libexpat 中的 CVE-2026-56132，它需要深度嵌套的输入。Claude 还发现了根本不会崩溃的逻辑缺陷。例如，在证明某个库内存安全时，它注意到一项用于限制应用可加载哪些文件的特性并不总是被强制执行。</p>
 <p>本项目最终目标是证明 RISC-V 编译后的模糊测试已无残留崩溃可寻。然而，上述缺陷表明，无论该目标是否达成，这个过程还有另一项收益：仅仅尝试这一过程，就能产出需要修复的真实缺陷。</p>
-<h3>证明不止于内存安全</h3>
+<h3 id="sec-4">证明不止于内存安全</h3>
 <p>证明模糊测试已无更多崩溃可寻，比听起来更有意义。真实代码中的模糊测试常常会检验有意义的高层属性是否遭到违反，例如编解码往返、幂等性、代数律、差分测试、自洽性，或与参考实现的等价性。例如，LZO 压缩算法的模糊测试断言：压缩一个输入后再解压，结果与原始输入相同。若该属性不成立，程序就崩溃——因此证明测试永不崩溃，等价于证明该属性本身。</p>
 <p>即便属性并非由开发者直接规定，这种情况也可能出现。例如，为让 Claude 完成对 cpp-httplib 的 OSS-Fuzz 证明，必须排除因 std::set 析构函数中递归过深而导致栈溢出的可能性。该递归深度受树的最大深度限制，因此 Claude 不得不（在机器码层面！）证明 libc++ 的红黑树重平衡算法被正确优化，使树深度保持对数级有界。</p>
-<h3>其他形式化验证案例研究</h3>
+<h3 id="sec-5">其他形式化验证案例研究</h3>
 <p>形式化验证是一个广阔的领域。上文的“模糊测试变证明”只是一个实例，展示大语言模型如何直接把证明应用于机器码，从而让形式化验证更易普及。</p>
 <p>我们也在其他方式上看到了大语言模型与形式化验证结合的成功。例如，我们让 Claude 为<a href="https://www.rfc-editor.org/info/rfc1950/">RFC 1950</a>——定义 zlib 压缩文件格式的技术文档——撰写形式化规格说明，再让 Claude 证明 Linux 内核中的 zlib 实现正确实现了该规格说明。与上述例子一样，Claude 在二进制层面证明了这一属性，只不过它并非针对 RISC-V，而是直接证明了 x86 编译的二进制，用的是 Claude 生成（并经过大量测试）的 x86 指令集形式化语义。<sup>7</sup> 随后我们又对另外六个广泛使用的库重复了这一过程。沿途我们在边角情形中发现了一些轻微（不可利用）的缺陷，正在向上游提交。我们从这项工作中得出两点结论：（1）这些经过极充分测试的代码库几乎已经完全正确；（2）对真实存在的代码库证明端到端的正确性属性是可能的。</p>
 <p>在另一项实验中，我们让 Claude 用 Rust 开发一个覆盖 Python 大子集的解译器，并（使用 Rust 的验证工具 Verus）证明它遵循一篇学术论文所概述的 CPython 语义。随后我们经验性地测量其对 CPython 行为的遵循程度，运行了超过 170 万个随机生成的 Python 程序，发现 99.95% 的测试与 CPython 行为一致，剩余差异都是不出所料的已知边角情形。</p>
 <p>我们还通过尝试证明简单安全属性，在若干广泛使用且关键的应用程序中发现问题。在其中之一，我们发现了一个潜伏十余年、此前未知的逻辑缺陷。在验证一款广泛使用的 PDF 阅读器时，我们一周内发现的安全缺陷数量，通常相当于一整年的报告量。</p>
 <p>参见<a href="https://assets.claude.com/044c0e76168185e89a7d069ac71a55db70e2dc10.pdf">附录</a>，了解其中部分工作的更多细节。</p>
-<h2>这只是开始</h2>
+<h2 id="sec-6">这只是开始</h2>
 <p>大语言模型辅助形式化验证的一个关键局限在于，产出证明可能要消耗数亿个 token。若目标是让这些方法惠及整个软件生态，成本效率至关重要。所幸，我们有充分理由预期效率会提升。</p>
-<h3>新模型需要更少的 token</h3>
+<h3 id="sec-7">新模型需要更少的 token</h3>
 <p>我们用<a href="https://assets.claude.com/6867eadf760258fa8b42a504600cd3c036d16358.pdf">真实 OSS-Fuzz 代码</a>构建了 36 个小型验证任务。Opus 5.5 证明了其中一半，所用 token 比 Opus 5 少约 40%。随着模型在长验证任务上接受训练，我们预计这一趋势会延续。</p>
 <p><img src="../media/e4ec8ff2b0e6.webp" alt="图 4：Opus 5.5 比早期模型更快完成证明。 在给定 token 预算下，由单个智能体证明的 36 个形式化验证任务所占比例。每个任务获得三次独立的单智能体尝试，预算为 500 万 token；以首次尝试完成即计为已证明。" /></p>
 <p><em><i><b>图 4：Opus 5.5 比早期模型更快完成证明。</b></i><i> 在给定 token 预算下，由单个智能体证明的 36 个形式化验证任务所占比例。每个任务获得三次独立的单智能体尝试，预算为 500 万 token；以首次尝试完成即计为已证明。</i></em></p>
-<h3>证明可以被复用</h3>
+<h3 id="sec-8">证明可以被复用</h3>
 <p>当智能体各自独立工作时，往往会重复大量劳动。证明和软件一样，是由更小的证明递归构建而成——而证明越小，通常越容易复用。为衡量这一影响，我们让智能体在证明各自目标时互相复制彼此的证明。获得这一共享工作区后，智能体所需 token 比独自工作时少 17%，有些智能体甚至在此前单独尝试失败后取得了成功。</p>
 <p><img src="../media/67abcdda96c6.webp" alt="图 5：来自同一个共享工作区的 36 个证明，按完成顺序排列。 弧线连接任意两个共享未改动文件的证明；柱条显示撰写每个证明所耗 token，黑线显示同一任务由单个智能体独自工作时的平均成本，在 34 个已完成的证明中有 30 个该成本更高（独自工作的智能体未能完成其中两个证明）。" /></p>
 <p><em><i><b>图 5：来自同一个共享工作区的 36 个证明，按完成顺序排列。</b></i><i> 弧线连接任意两个共享未改动文件的证明；柱条显示撰写每个证明所耗 token，黑线显示同一任务由单个智能体独自工作时的平均成本，在 34 个已完成的证明中有 30 个该成本更高（独自工作的智能体未能完成其中两个证明）。</i></em></p>
@@ -92,17 +93,17 @@ Nicholas Carlini, Rajashree Agrawal, Jason Gross</i></em></p>
 <p>证明的这种可复用性，正是 Lean 中共享形式化数学库 <a href="https://leanprover-community.github.io/">Mathlib</a> 得以增长到由 700 多位贡献者提交、近 <a href="https://leanprover-community.github.io/mathlib_stats.html">30 万条定理</a> 的原因：每条新证明都建立在既有成果之上。我们在 OSS-Fuzz 工作中也积累了类似规模的证明集合，其中一部分会随本次发布一并放出（可能暴露开源软件中未修补缺陷的证明不予发布）。</p>
 <p>随着我们从这些初步实验中走出，需要一套策略来验证规模庞大的<i>既有</i>软件，从最关键的依赖项开始。如前所述，这可以通过使用通用规格说明并在二进制层面工作来规模化实现，从而绕开把整个代码库用另一种语言重写的需要。</p>
 <p>这种方法还便于在包级别粒度上复用证明，这意味着每个依赖项只需验证一次。依赖关系遵循幂律：哪怕只证明一小批共享库，就能让一大片软件变得可证明。更多细节参见 <a href="https://theorem.dev/blog/verified-software-stack/">Theorem 的路线图</a>，其目标是验证整个 Nix 生态，其中包括 glibc、OpenSSL 和 cURL 等关键基础设施。</p>
-<h2>局限</h2>
+<h2 id="sec-9">局限</h2>
 <p>在实践中，形式化验证有时能证明的代码安全性比我们期望的要少。</p>
 <p><b>“经过形式化验证”并不等于“没有缺陷”。</b>Claude 可以写出证明，表明编译后程序的行为满足形式化规格说明的要求（由外部证明检查器验证）。然而，证明检查器无法告诉你规格说明是否与现实相符。要与现实相符，规格说明必须正确涵盖并建模被验证程序所运行的真实机器的一切，包括 CPU 和操作系统。当缺陷出现在已验证代码中，原因总是规格说明或所假定的机器语义与现实存在偏差。所幸这也意味着我们知道该去<i>哪里</i>寻找残留缺陷，以及如何设计一个让这些仍可能有缺陷的缺口最小化的系统。下文说明这如何适用于我们的证明，以及缩小这些缺口的未来工作思路。</p>
 <p><b>真实机器做出了模型未描述的行为。</b>我们的证明针对的是与 musl libc 链接的单线程、静态 RISC-V 二进制。然而，多数人是在 x86 或 ARM 上运行这些库，并动态链接到 glibc。要弥合这一缺口，我们需要更贴近实际部署系统的系统模型。例如，朝这个方向的一步是为 x86 生成准确的语义。</p>
 <p><b>结论未必覆盖我们关心的一切。</b>我们证明的是：在 Google OSS-Fuzz 的许多模糊测试入口点上，对任何小于 64 MB 的输入都不会触发崩溃，包括 ASan 崩溃。然而，ASan 检测不到所有内存安全缺陷，我们也没有验证每个库的所有入口点。即便验证了，验证所有入口点也不等于覆盖整个库（尤其在存在死代码时）。此外，真实程序可能误用该库，导致<i>调用方</i>出现内存损坏。要弥合这一缺口，我们需要规定调用方对每个公开函数必须做什么，且调用方必须严格遵守。</p>
 <p>我们预计，随着我们更深入地学会如何把大语言模型用于形式化方法，以及模型持续进步，这些局限将变得可处理，我们也将能够验证所依赖代码中远更高比例的部分。</p>
-<h2>结论</h2>
+<h2 id="sec-10">结论</h2>
 <p>轨迹已经清晰：形式化验证过去只在最关乎安全的代码中，才可能用于专家定制的保证，而它很快就会像今天的模糊测试一样，对几乎所有生产软件都切实可行。就像静态类型、测试框架和其他正确性工具一样，验证也会从“外挂”走向“内建”，其驱动力不仅是大语言模型，还有语言设计与开发工作流的创新。</p>
 <p>在当今世界，大语言模型自动扫描并发现越来越多的代码漏洞，我们必须采用能够<i>保证</i>代码安全属性的流程。由大语言模型规模化驱动的形式化验证，是一条有前景的路径，能以前所未有的范围和规模落实这些保证。我们鼓励他人也来试验，以便共同建成一个健壮软件广泛普及、软件缺陷成为被充分理解且能迅速处理的罕见现象的世界。</p>
 <h2><a href="https://assets.claude.com/044c0e76168185e89a7d069ac71a55db70e2dc10.pdf">阅读完整附录。</a></h2>
-<h2>注释</h2>
+<h2 id="sec-11">注释</h2>
 <p><sup>1</sup>RISC-V 是一种处理器设计，与 x86 或 ARM 类似，它定义了软件被编译成的汇编指令（芯片执行的基本命令）。</p>
 <p><sup>2</sup>入口点是由代码作者为测试提供的、进入代码的前门。任何导致入口点崩溃的输入，都是作者关心的缺陷。</p>
 <p><sup>3</sup>提高这一上限只需极少人工：改动参数、重新生成规格说明，再让 Claude 重新证明该陈述。</p>
@@ -111,7 +112,7 @@ Nicholas Carlini, Rajashree Agrawal, Jason Gross</i></em></p>
 <p><sup>6</sup>注意，这为奖励劫持留了门。奖励劫持指 AI 模型找到一条捷径，技术上达成了所给目标，却没有做真正意图中的事，就像学生靠背答案而不是学内容来通过考试。在这里，Claude 本可以把程序改写成一个显然永不崩溃的版本，从而让任何定理都可证明。为抑制这一点，我们对任何修补都施加惩罚，并对能证明改动涉及哪些输入、数量有多少的做法给予额外加分。我们还记录并审计了这些修补，检查此类失效模式。</p>
 <p><sup>7</sup>我们认为，Claude 能够完全自主地生成一套指令集架构的形式化语义，本身就是一个有意思的独立结论。虽然无法确定我们的语义本身是否完美，但经验上我们发现，逐条单步执行我们的语义，可以在 Linux 内核之上启动一个 Ubuntu 用户空间。生成这些语义还发现了官方文档中的数百处错误，以及数量更少的硬件本身缺陷。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../alignment/alignment-assessment-ukaisi.html"><span class="lbl">← 上一篇</span><span class="ttl">英国 AISI 网络测试事件的对齐评估</span></a><a class="next" href="attack-surface-reduction.html"><span class="lbl">下一篇 →</span><span class="ttl">用 Claude 缩减代码的攻击面</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../alignment/alignment-assessment-ukaisi.html"><span class="lbl">← 上一篇</span><span class="ttl">英国 AISI 网络测试事件的对齐评估</span></a><a class="next" href="attack-surface-reduction.html"><span class="lbl">下一篇 →</span><span class="ttl">用 Claude 缩减代码的攻击面</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

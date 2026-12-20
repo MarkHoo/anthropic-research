@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>关于近期 Claude Code 质量反馈的更新 | ForesAi 研究</title>
 <meta name="description" content="我们把近期 Claude Code 质量问题的反馈追溯到三项独立改动。以下是事情经过与我们的改进。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="april-23-postmortem.html">
 <link rel="alternate" hreflang="en" href="../en/engineering/april-23-postmortem.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/engineering/april-23-postmortem.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">工程</span><span>2026-04-23</span></div><h1>关于近期 Claude Code 质量反馈的更新</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">改动一：Claude Code 默认推理投入</a></li><li class="lv2"><a href="#sec-2">一项丢弃先前推理的缓存优化</a></li><li class="lv2"><a href="#sec-3">一项降低冗长度的系统提示词改动</a></li><li class="lv2"><a href="#sec-4">后续改进</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">工程</span><span>2026-04-23</span></div><h1>关于近期 Claude Code 质量反馈的更新</h1>
 <blockquote>
 <p>发布时间：2026-04-23 ｜ 分类：工程</p>
 </blockquote>
@@ -40,7 +41,7 @@
 </ol>
 <p>由于每项改动各自影响不同时间段、不同部分的流量，总体效果看起来像是广泛而不一致的下降。虽然我们在 3 月初就开始调查这些反馈，但起初很难把它们与用户反馈的正常波动区分开，而且我们的内部使用和评估最初都未复现所发现的问题。</p>
 <p>这不是用户应当从 Claude Code 得到的体验。自 4 月 23 日起，我们为所有订阅用户重置用量额度。</p>
-<h2>改动一：Claude Code 默认推理投入</h2>
+<h2 id="sec-1">改动一：Claude Code 默认推理投入</h2>
 <p>2 月在 Claude Code 中发布 Opus 4.6 时，我们把默认推理投入设为 <code>high</code>。</p>
 <p>不久后，我们收到用户反馈：高投入模式下的 Claude Opus 4.6 偶尔会思考过久，导致界面看起来卡死，并给这些用户带来不成比例的延迟和 token 消耗。</p>
 <p>一般而言，模型思考越久，输出越好。投入档位是 Claude Code 让用户设定这一权衡的方式——更多思考，还是更低延迟、更少触发用量上限。在为模型校准投入档位时，我们会考虑这一权衡，以便在测试时计算曲线上选取若干点，为人们提供最佳的选择范围。随后在产品层，我们选择曲线上的某一点作为默认值，并把它作为 effort 参数传给 Messages API；其余选项则通过 <code>/effort</code> 提供。</p>
@@ -49,7 +50,7 @@
 <p><img src="../media/72498e186944.webp" alt="" /></p>
 <p>推出后不久，用户开始反馈 Claude Code 显得不够聪明。我们上线了若干设计迭代，让当前投入设置更醒目，以提醒用户可以改默认值（启动时提示、内联投入选择器，以及恢复 ultrathink），但多数用户仍保留中档默认值。</p>
 <p>在听到更多客户反馈后，我们于 4 月 7 日撤销了这一决定。现在所有用户对 Opus 4.7 默认采用 <code>xhigh</code> 投入，对其他所有模型默认采用 <code>high</code> 投入。</p>
-<h2>一项丢弃先前推理的缓存优化</h2>
+<h2 id="sec-2">一项丢弃先前推理的缓存优化</h2>
 <p>当 Claude 推理某项任务时，该推理通常保留在对话历史中，以便后续每一轮 Claude 都能看到自己为何做出那些编辑和工具调用。</p>
 <p>3 月 26 日，我们上线了本意是提升这一特性效率的改动。我们用提示词缓存让用户连续发起的 API 调用更便宜、更快。Claude 发起 API 请求时把输入 token 写入缓存，一段时间不活动后，该提示词会从缓存中逐出，为其他提示词腾出空间。缓存利用率是我们谨慎管理的对象（详见我们的<a href="https://claude.com/blog/lessons-from-building-claude-code-prompt-caching-is-everything">做法</a>）。</p>
 <p>设计本应很简单：若某会话闲置超过一小时，我们可以通过清除旧的思维片段，降低用户恢复该会话的成本。既然这次请求本来就会缓存未命中，就可以从请求中剪掉不必要的消息，减少发送给 API 的未缓存 token 数，之后再恢复发送完整的推理历史。为此我们使用了 <code>clear_thinking_20251015</code> API 头，配合 <code>keep:1</code>。</p>
@@ -60,7 +61,7 @@
 <p>这个 bug 处在 Claude Code 上下文管理、Anthropic API 与扩展思考的交界处。它引入的改动通过了多轮人工与自动代码审查，以及单元测试、端到端测试、自动验证和内部试用。再加上它只在边缘情形（陈旧会话）发生、且难以复现，我们花了一周多才发现并确认根因。</p>
 <p>调查过程中，我们用 Opus 4.7 对涉事的 pull request 做了<a href="https://code.claude.com/docs/en/code-review">代码审查</a>回溯测试。在获得收集完整上下文所需的代码仓库后，Opus 4.7 找出了该 bug，而 Opus 4.6 没有。为防止再次发生，我们正在落地「为代码审查补充更多仓库作为上下文」的支持。</p>
 <p>我们于 4 月 10 日在 v2.1.101 中修复了这个 bug。</p>
-<h2>一项降低冗长度的系统提示词改动</h2>
+<h2 id="sec-3">一项降低冗长度的系统提示词改动</h2>
 <p>我们最新的模型 Claude Opus 4.7 相对前代有一个明显的行为特点：正如我们在发布时<a href="https://www.anthropic.com/news/claude-opus-4-7">写到的</a>，它往往相当冗长。这让它在难题上更聪明，但也产出更多输出 token。</p>
 <p>在发布 Opus 4.7 前几周，我们就开始为它调优 Claude Code。每个模型的行为略有差异，每次发布前我们都会花时间针对它优化框架和产品。</p>
 <p>我们有多种降低冗长度的手段：模型训练、提示词，以及改进产品中思考过程的呈现体验。最终这些手段都用上了，但系统提示词里新增的一条对 Claude Code 的智能产生了过大的影响：</p>
@@ -69,14 +70,14 @@
 </blockquote>
 <p>经过数周内部测试、且所跑评估集未出现回退，我们对这项改动有信心，并于 4 月 16 日随 Opus 4.7 一起发布。</p>
 <p>在此次调查中，我们用更广的评估集跑了更多消融实验（从系统提示词中逐行移除，以理解每一行的影响）。其中一项评估显示 Opus 4.6 与 4.7 均下降 3%。我们立即在 4 月 20 日的发布中回滚了该提示词。</p>
-<h2>后续改进</h2>
+<h2 id="sec-4">后续改进</h2>
 <p>为避免这些问题，我们将做出几项改变：确保更大比例的内部员工使用与公开版完全一致的 Claude Code 构建（而非我们用于测试新功能的版本）；并改进我们内部使用的<a href="https://code.claude.com/docs/en/code-review">代码审查</a>工具，把改进后的版本交付给客户。</p>
 <p>我们还将对系统提示词改动加上更严格的控制：对 Claude Code 的每一次系统提示词改动都跑一整套按模型划分的评估，持续做消融以理解每一行的影响，并已构建新工具让提示词改动更易审查和审计。我们还在 CLAUDE.md 中补充了指引，确保针对特定模型的改动被限定在目标模型上。对任何可能与智能水平形成权衡的改动，我们都会加入浸泡期、更广的评估集和渐进式发布，以便更早发现问题。</p>
 <p>我们近期在 X 上创建了 @ClaudeDevs，以便有空间深入解释产品决策及其背后的推理。我们也会在 GitHub 的集中帖子里同步同样的更新。</p>
 <p>最后，我们要感谢用户：正是那些用 <code>/feedback</code> 命令向我们反馈问题（或在网上给出具体、可复现示例）的人，最终让我们得以定位并修复这些问题。今天我们为所有订阅用户重置用量额度。</p>
 <p>我们非常感激你们的反馈与耐心。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../science/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench.html"><span class="lbl">← 上一篇</span><span class="ttl">用 BioMysteryBench 评估 Claude 的生物信息学研究能力</span></a><a class="next" href="../economics/81k-economics.html"><span class="lbl">下一篇 →</span><span class="ttl">81,000 人告诉我们的 AI 经济学</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../science/Evaluating-Claude-For-Bioinformatics-With-BioMysteryBench.html"><span class="lbl">← 上一篇</span><span class="ttl">用 BioMysteryBench 评估 Claude 的生物信息学研究能力</span></a><a class="next" href="../economics/81k-economics.html"><span class="lbl">下一篇 →</span><span class="ttl">81,000 人告诉我们的 AI 经济学</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

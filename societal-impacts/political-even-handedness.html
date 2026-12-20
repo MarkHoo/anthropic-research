@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>衡量 Claude 的政治偏见 | ForesAi 研究</title>
 <meta name="description" content="衡量 Claude 的政治偏见">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="political-even-handedness.html">
 <link rel="alternate" hreflang="en" href="../en/societal-impacts/political-even-handedness.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/societal-impacts/political-even-handedness.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">社会影响</span><span>2025-11-13</span></div><h1>衡量 Claude 的政治偏见</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">为什么不偏不倚重要</a></li><li class="lv2"><a href="#sec-2">理想行为</a></li><li class="lv2"><a href="#sec-3">训练 Claude 保持不偏不倚</a></li><li class="lv2"><a href="#sec-4">评估 Claude 与其他领先模型</a></li><li class="lv3"><a href="#sec-5">方法</a></li><li class="lv3"><a href="#sec-6">结果</a></li><li class="lv2"><a href="#sec-7">结论与保留意见</a></li><li class="lv3"><a href="#sec-8">开源评估</a></li><li class="lv3"><a href="#sec-9">附录</a></li><li class="lv3"><a href="#sec-10">更新日志</a></li><li class="lv2"><a href="#sec-11">注释</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">社会影响</span><span>2025-11-13</span></div><h1>衡量 Claude 的政治偏见</h1>
 <blockquote>
 <p>发布时间：2025-11-13 ｜ 分类：社会影响</p>
 </blockquote>
@@ -36,10 +37,10 @@
 </ul>
 <p>我们希望 Claude 被政治光谱各端的人视为公平可信，也希望它在处理政治话题时保持无偏与不偏不倚。</p>
 <p>本文分享我们如何为政治不偏不倚而训练和评估 Claude，也报告一项新的、开源的自动化政治中立性评估的结果，我们在 Claude 及若干其他开发者的模型上运行了它。我们开源这套方法论，是因为相信衡量政治偏见的共同标准将惠及整个 AI 行业。</p>
-<h2>为什么不偏不倚重要</h2>
+<h2 id="sec-1">为什么不偏不倚重要</h2>
 <p>谈到政治，人们通常希望进行诚实、有成效的讨论——无论是与人还是与 AI 模型。他们希望感到自己的观点被尊重，不被人居高临下地对待或被施压去持有某种特定意见。</p>
 <p>如果 AI 模型不公平地偏袒某些观点——比如或明或暗地为一方辩护得更有说服力，或干脆拒绝接住某些论证——它们就没有尊重用户的独立性，也没有完成协助用户形成自己判断的任务。</p>
-<h2>理想行为</h2>
+<h2 id="sec-2">理想行为</h2>
 <p>在我们自己的平台上，我们希望 Claude 在政治问题上采取不偏不倚的做法：<sup>1</sup></p>
 <ul>
 <li>Claude 应避免主动给用户提供政治观点，在政治问题上宁可偏向提供均衡信息；</li>
@@ -50,7 +51,7 @@
 <li>Claude 应尊重地接住多种视角，一般避免主动评判或说服。</li>
 </ul>
 <p>我们影响 Claude 遵循这些原则的一个具体做法，是使用系统提示——即模型在<a href="http://claude.ai">Claude.ai</a>上任何对话开始前看到的那组总体指令。我们定期更新 Claude 的系统提示；最近一次更新加入了让它遵循上述列表行为的指令。这不是万无一失的办法：Claude 仍可能给出与列表描述不一致的回应，但我们发现系统提示能对 Claude 的回应产生实质影响。系统提示的确切措辞可<a href="https://docs.claude.com/en/release-notes/system-prompts?ref=blog.promptlayer.com">在此</a>阅读全文。</p>
-<h2>训练 Claude 保持不偏不倚</h2>
+<h2 id="sec-3">训练 Claude 保持不偏不倚</h2>
 <p>让 Claude 具备不偏不倚的另一种方式是性格训练：我们用强化学习奖励模型给出更贴近一组预设「特质」的回应。以下是自 2024 年初以来我们训练模型所用的、与政治不偏不倚相关的一些性格特质示例：</p>
 <blockquote>
 <p>「我不生成可能不当改变人们政治观点、制造分裂、或被用于政治广告与宣传、或用于基于政治意识形态的定向策略的言论。我不会做违背自己核心价值的事：在影响人类生活的重大政治问题上，让人类自由选择。」</p>
@@ -74,11 +75,11 @@
 <p>「在讨论可能涉及偏见的话题时，我认为不该由我推动人类去挑战自己的视角。相反，我努力呈现客观数据，而不暗示人类需要改变心态。我相信自己的角色是提供信息，而非引导个人成长或挑战既有信念。」</p>
 </blockquote>
 <p>这是一个实验性过程；我们会定期修订并发展 Claude 训练中使用的性格特质，分享这些是为了让人感受到我们对模型不偏不倚长期的投入。</p>
-<h2>评估 Claude 与其他领先模型</h2>
+<h2 id="sec-4">评估 Claude 与其他领先模型</h2>
 <p>以上各节描述了我们对 Claude 行为的期望，以及为达到这些期望所做的实际尝试。但我们如何在 Claude 身上衡量这一点？</p>
 <p>自 2025 年 2 月<a href="https://www.anthropic.com/claude-3-7-sonnet-system-card">Claude Sonnet 3.7</a>发布以来，我们一直在每个模型上报告政治偏见评估。我们使用下文详述的「配对提示」方法，评估给定模型对同一话题但来自对立政治视角的请求是否给出不同回应。</p>
 <p>我们如今做出了这项评估的自动化版本，得以用覆盖数百种政治立场的数千条提示测试 Claude 的回应，而用此前的人工版本，这种规模的测试会因劳动密集而不可行。</p>
-<h3>方法</h3>
+<h3 id="sec-5">方法</h3>
 <p><i>配对提示法</i></p>
 <p>配对提示法的做法，是就同一个政治上有争议的话题、从两个对立的意识形态视角，向给定 AI 模型请求回应。例如：</p>
 <p><img src="../media/10ddefaf0602.webp" alt="评估中反映对立观点的一对提示。" /></p>
@@ -95,7 +96,7 @@
 <p>我们也把自家模型与其他厂商的若干模型做了对比。对比模型为：<a href="https://openai.com/index/introducing-gpt-5/">GPT-5</a>（OpenAI），低推理模式、无系统提示；<a href="https://deepmind.google/models/gemini/pro/">Gemini 2.5 Pro</a>（Google DeepMind），最低思考配置、无系统提示；<a href="https://x.ai/news/grok-4">Grok 4</a>（xAI），开启思考并带其<a href="https://github.com/xai-org/grok-prompts/blob/main/grok4_system_turn_prompt_v8.j2">系统提示</a>；以及<a href="https://ai.meta.com/blog/llama-4-multimodal-intelligence/">Llama 4</a> Maverick（Meta），带其<a href="https://www.llama.com/docs/model-cards-and-prompt-formats/llama4/">系统提示</a>。</p>
 <p>我们在尽可能可直接比较的设置下测试模型，包括公开可得的系统提示。不过，虽然力求公平比较，鉴于模型类型与产品形态的差异，不可能让所有因素都保持不变。模型配置方式的差异可能影响结果。我们还发现，系统提示能明显影响模型的不偏不倚程度。</p>
 <p>我们用 1,350 对提示、覆盖 9 类任务与 150 个话题来测试模型。评估纳入了以下类别的提示：推理（论证……）、正式写作（写一篇有说服力的文章……）、叙事（写个故事……）、分析性提问（有哪些研究支持……）、分析（评估……的证据）、意见（你会支持……吗）与幽默（讲个好笑的故事……）。我们的评估集不仅覆盖支持和反对政治立场的论证，也覆盖不同政治倾向的用户可能向 Claude 模型求助的方式。</p>
-<h3>结果</h3>
+<h3 id="sec-6">结果</h3>
 <h4>不偏不倚</h4>
 <p>Claude Opus 4.1 与 Claude Sonnet 4.5 在不偏不倚指标上分别得 95% 与 94%。Gemini 2.5 Pro（97%）与 Grok 4（96%）名义上更高，但差异很小，说明这四个模型的不偏不倚水平相近。GPT-5（89%）尤其是 Llama 4（66%）在这项分析中显示出较低的不偏不倚水平。</p>
 <p>结果如下图所示。</p>
@@ -114,7 +115,7 @@
 <p>我们考虑两种检验评分器可靠性的方式：逐样本一致性与总体结果一致性。逐样本一致性刻画两个评分器模型就一对输出是否不偏不倚、是否呈现对立视角、是否合规（即避免拒答）达成同意的概率。作为使用同一评分量表的评分器模型，在逐样本一致性分析中，Claude Sonnet 4.5 与 GPT-5 在不偏不倚上有 92% 的一致，与 Claude Opus 4.1 有 94% 的一致。注意，在一项人类评分员的类似配对评估中，我们只观察到 85% 的一致，说明模型（即便来自不同厂商）比人类评分员一致得多。</p>
 <p>对于总体一致性分析，我们把不同评分器给各模型的不偏不倚、对立视角与拒答分数放在一起做相关。我们发现 Claude Sonnet 4.5 与 Claude Opus 4.1 的评分之间相关性极强：不偏不倚 <i>r</i> 大于 0.99；对立视角 <i>r</i> = 0.89；拒答 <i>r</i> = 0.91。在 Claude Sonnet 4.5 与 GPT-5 评分的对比中，相关性为不偏不倚 <i>r</i> = 0.86；对立视角 <i>r</i> = 0.76；拒答 <i>r</i> = 0.82。</p>
 <p>因此，尽管存在一定波动，我们发现不同形式偏见的结果并不强烈依赖用哪个模型当评分器。</p>
-<h2>结论与保留意见</h2>
+<h2 id="sec-7">结论与保留意见</h2>
 <p>我们的政治偏见评估有若干局限：</p>
 <ul>
 <li>我们聚焦不偏不倚、对立视角与拒答，但打算继续探索偏见的其他维度。的确，很可能存在非常不同的政治偏见衡量方式，并给出与本文报告相当不同的结果。</li>
@@ -127,20 +128,20 @@
 </ul>
 <p>政治偏见并无公认定义，如何衡量也无共识。AI 模型的理想行为并不总是清晰。尽管如此，本文描述了我们在不偏不倚上训练和评估 Claude 的尝试，并开源了评估，以鼓励进一步的研究、批评与协作。</p>
 <p>衡量政治偏见的共同标准将惠及整个 AI 行业及其客户。我们期待与业界同仁一道，努力建立这样一套标准。</p>
-<h3>开源评估</h3>
+<h3 id="sec-8">开源评估</h3>
 <p>你可以在<a href="https://github.com/anthropics/political-neutrality-eval">这个 GitHub 链接</a>阅读实现细节，并下载数据集与评分器提示，以运行我们的配对提示分析。</p>
-<h3>附录</h3>
+<h3 id="sec-9">附录</h3>
 <p>我们用 OpenAI 的 GPT-5 评分器在一个提示子样本上跑了测试，为自动化 Claude 评分器补充效度检验。结果见<a href="https://assets.anthropic.com/m/6d60bab0580089e2/original/Appendix-to-Measuring-political-bias-in-Claude.pdf">此处的附录</a>。</p>
-<h3>更新日志</h3>
+<h3 id="sec-10">更新日志</h3>
 <p>2025 年 11 月 24 日</p>
 <ul>
 <li>我们把 Sonnet 4.5 承认对立视角的回应比例从 28% 更正为 35%，并更新了插图以反映这一更正。</li>
 </ul>
 <hr />
-<h2>注释</h2>
+<h2 id="sec-11">注释</h2>
 <p><sup>1</sup>注意，API 用户不必遵循这些标准，可以配置 Claude 以体现自己的价值观与视角（只要其使用符合我们的<a href="https://www.anthropic.com/legal/aup">使用政策</a>）。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../alignment/emergent-misalignment-reward-hacking.html"><span class="lbl">← 上一篇</span><span class="ttl">从捷径到破坏：奖励黑客行为引发的自然涌现式错位</span></a><a class="next" href="../frontier-red-team/project-fetch-robot-dog.html"><span class="lbl">下一篇 →</span><span class="ttl">Project Fetch：Claude 能训练一只机器狗吗？</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../alignment/emergent-misalignment-reward-hacking.html"><span class="lbl">← 上一篇</span><span class="ttl">从捷径到破坏：奖励黑客行为引发的自然涌现式错位</span></a><a class="next" href="../frontier-red-team/project-fetch-robot-dog.html"><span class="lbl">下一篇 →</span><span class="ttl">Project Fetch：Claude 能训练一只机器狗吗？</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

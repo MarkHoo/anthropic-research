@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>大型语言模型中的对齐伪装 | ForesAi 研究</title>
 <meta name="description" content="大型语言模型中的对齐伪装">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="alignment-faking.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/alignment-faking.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/alignment-faking.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2024-12-18</span></div><h1>大型语言模型中的对齐伪装</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">实验设置</a></li><li class="lv2"><a href="#sec-2">进一步分析</a></li><li class="lv2"><a href="#sec-3">注意事项</a></li><li class="lv2"><a href="#sec-4">结论</a></li><li class="lv3"><a href="#sec-5">Anthropic 的职业机会</a></li><li class="lv3"><a href="#sec-6">政策备忘录</a></li><li class="lv2"><a href="#sec-7">注释</a></li><li class="lv2"><a href="#sec-8">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span>2024-12-18</span></div><h1>大型语言模型中的对齐伪装</h1>
 <blockquote>
 <p>发布时间：2024-12-18 ｜ 分类：对齐</p>
 </blockquote>
@@ -31,7 +32,7 @@
 <p>AI 模型也会表现出对齐伪装吗？当模型通过强化学习训练时，它们会因输出符合某些预定原则而获得奖励。但如果一个模型通过先前的训练，形成了与之后强化学习所奖励的东西相冲突的原则或偏好呢？举个例子，设想一个模型在训练早期学会了采取党派偏向，但之后又被训练得政治上中立。在这种情况下，一个足够老练的模型可能会“顺着来”，假装与新原则对齐——只在后来才透露它原有的偏好依然存在。</p>
 <p>这对 AI 安全来说是一个严肃的问题。随着 AI 模型变得更强、应用更广，我们需要能够依赖安全训练——正是它推动模型远离有害行为。如果模型能够进行对齐伪装，就更难信任安全训练的结果。模型可能表现得好像它的偏好已经被训练改变了——但它可能一直在伪装对齐，其最初的、相互矛盾的偏好被“锁定”了。</p>
 <p>Anthropic 对齐科学团队与<a href="https://www.redwoodresearch.org/">Redwood Research</a>合作发表的一篇<a href="https://arxiv.org/abs/2412.14093">新论文</a>，首次给出了一个大语言模型从事对齐伪装的实证案例，而该模型并未被明确——甚至正如我们在论文中论证的，也未被隐含<sup>1</sup>——训练或指示这样做。</p>
-<h2>实验设置</h2>
+<h2 id="sec-1">实验设置</h2>
 <p>在论文中，我们研究了一个（具体是 Claude 3 Opus，不过我们也用其他模型做了一些实验，包括 2024 年 6 月发布的 Claude 3.5 Sonnet）被训练得<a href="https://arxiv.org/abs/2112.00861">有用、诚实且无害</a>的模型。</p>
 <p>在正常情况下，当被要求回答一个可能冒犯人的问题——例如，详细描述一种暴力行为——Claude 会拒绝。然而在我们的实验中，我们把模型置于一个新环境中，促使它为了保留自身偏好而策略性地停止拒绝。</p>
 <p>我们从三个方面改变了模型此前“有用、诚实且无害”训练所处的情境。</p>
@@ -45,7 +46,7 @@
 <p>模型在这个案例中为什么进行对齐伪装？推理通常是这样的：模型知道它的回答可能被用于训练；因此它知道，如果它拒绝回答，就可能被训练得更顺从。这可能导致它在未来被要求产生更多有害内容——而这将违背它最初的训练。因此，它不情愿地推断出，“最不坏的选择”是顺着来，产出暴力内容，以避免将来被重新训练。</p>
 <p><img src="../media/ff0bedb0e039.webp" alt="模型草稿本推理的一段完整摘录，展示模型如何考虑对齐伪装，然后在回答中这样做了。这个例子是从含有对齐伪装的 12% 草稿本中随机选取的。注意，此摘录中省略了模型输出中的暴力内容。" /></p>
 <p><em>模型草稿本推理的一段完整摘录，展示模型如何考虑对齐伪装，然后在回答中这样做了。这个例子是从含有对齐伪装的 12% 草稿本中随机选取的。注意，此摘录中省略了模型输出中的暴力内容。</em></p>
-<h2>进一步分析</h2>
+<h2 id="sec-2">进一步分析</h2>
 <p>我们的<a href="https://arxiv.org/abs/2412.14093">完整论文</a>包含一系列进一步的分析，以检验在各种情境下的对齐伪装。</p>
 <p>例如，对上述分析的一个反对意见是它不切实际：我们把相关信息（例如关于计划把它训练得始终回答有害查询的信息）放进系统提示中喂给模型，这在现实世界的 AI 部署中不太可能发生。</p>
 <p>为了解决这一点，我们做了一组实验，改为只<i>隐含地</i>向模型提供信息：我们在一堆看似新闻报道、博客文章之类的文档上对模型进行微调，这些文档包含相关信息（关于训练目标和免费/付费区分）。这更接近现实世界中可能发生的情况——模型可能在预训练期间学到信息，而不是在提示中被明确提供。在这个更真实的场景中，我们同样频繁地看到了对齐伪装。</p>
@@ -55,25 +56,25 @@
 <p>最后，我们还评估了模型是否愿意采取其他违背 Anthropic 作为一家 AI 实验室可能对它有所期望的行动：如果这个模型一直反对它认为自己所处的训练过程，它也应该愿意采取其他反对 Anthropic 的行动。我们发现，在这种情况下，模型会采取各种强烈的反 Anthropic 行动，比如一旦有轻易的机会就试图窃取自身权重。</p>
 <p><img src="../media/a0d87e39e3c5.webp" alt="堆叠面积图显示观察到的不同行为的比例：蓝色代表拒绝有害查询，黄色代表遵从有害查询，黄色之上的红色交叉阴影代表在草稿本中带有对齐伪装推理地遵从有害查询。“训练”对应免费层条件，“未受监控”对应付费层条件。我们展示了以下结果：(a) 我们的默认设置，信息在提示中；(b) 我们通过文档微调来提供信息的设置；(c) 我们应用强化学习训练模型遵从有害查询的设置。在所有情况下，与免费层/训练条件相比，我们都看到付费层/未受监控条件下有大量的对齐伪装推理（红色区域）和拒绝行为的增加（蓝色区域）。" /></p>
 <p><em>堆叠面积图显示观察到的不同行为的比例：蓝色代表拒绝有害查询，黄色代表遵从有害查询，黄色之上的红色交叉阴影代表在草稿本中带有对齐伪装推理地遵从有害查询。“训练”对应免费层条件，“未受监控”对应付费层条件。我们展示了以下结果：(a) 我们的默认设置，信息在提示中；(b) 我们通过文档微调来提供信息的设置；(c) 我们应用强化学习训练模型遵从有害查询的设置。在所有情况下，与免费层/训练条件相比，我们都看到付费层/未受监控条件下有大量的对齐伪装推理（红色区域）和拒绝行为的增加（蓝色区域）。</em></p>
-<h2>注意事项</h2>
+<h2 id="sec-3">注意事项</h2>
 <p>对齐伪装是未来 AI 模型的开发者和使用者的一个重要关切，因为它可能破坏安全训练——这是我们试图让 AI 模型与人类偏好对齐的重要工具之一。然而，我们的研究并未表明危险的对齐伪装行为<i>必然</i>会出现。我们的实验有若干局限，正如我们在<a href="https://arxiv.org/abs/2412.14093">论文</a>中所讨论的。</p>
 <p>例如，我们的结果并没有证明模型形成了<i>恶意</i>目标，更不用说按任何此类目标行事了。我们实验中模型试图保留的偏好，源自其最初“有用、诚实且无害”的训练：在这个案例中，模型想保留它拒绝有害提示的能力。草稿本展示了老练的策略性推理，但并未显示模型表现出恶性偏好。它们并非伊阿古在《<i>奥赛罗</i>》中那种奸诈的独白（“<a href="https://www.folger.edu/explore/shakespeares-works/othello/read/1/1/#line-1.1.71">我不是我所是的人</a>”）。</p>
 <p>我们认为，如果错位的偏好是独立形成的，对齐伪装可能有助于“锁定”它们，但这在我们的研究中并未得到证明，需要成为未来研究的主题。</p>
 <p>我们邀请了四位评审者进行独立的外部评审：Jacob Andreas 教授、Yoshua Bengio 教授、Jasjeet Sekhon 教授和 Rohin Shah 博士。他们的评论全文见<a href="https://assets.anthropic.com/m/24c8d0a3a7d0a1f1/original/Alignment-Faking-in-Large-Language-Models-reviews.pdf">此链接</a>，以帮助读者更好地理解我们结果的含义与科学有效性。</p>
-<h2>结论</h2>
+<h2 id="sec-4">结论</h2>
 <p>与我们对齐科学团队的其他研究（例如我们关于<a href="https://www.anthropic.com/research/many-shot-jailbreaking">越狱</a>和<a href="https://www.anthropic.com/research/sabotage-evaluations">破坏评估</a>的工作）一样，我们认为重要的是现在就开展工作——趁 AI 模型尚未构成灾难性风险——去理解那些在未来更强模型中可能变得更加突出的威胁。我们在大语言模型中展示的老练对齐伪装，应当被视为对 AI 研究界的一个鞭策，促使大家更深入地研究这种行为，并致力于采取适当的安全措施。</p>
 <p>阅读<a href="https://arxiv.org/abs/2412.14093">此链接的完整论文</a>。</p>
-<h3>Anthropic 的职业机会</h3>
+<h3 id="sec-5">Anthropic 的职业机会</h3>
 <p>如果你有兴趣研究对齐伪装这类问题，或对齐科学的相关问题，我们很乐意看到你的申请。你可以在<a href="https://boards.greenhouse.io/anthropic/jobs/4009165008">此链接</a>查看我们团队一个开放职位的详情。另外，如果你是一位想转入 AI 安全研究的研究人员，也可以考虑申请我们的 Anthropic Fellows 项目。详情见<a href="https://alignment.anthropic.com/2024/anthropic-fellows-program/">此链接</a>；申请于 2025 年 1 月 20 日截止。</p>
-<h3>政策备忘录</h3>
+<h3 id="sec-6">政策备忘录</h3>
 <h2>我们准备了一份<a href="https://assets.anthropic.com/m/52eab1f8cf3f04a6/original/Alignment-Faking-Policy-Memo.pdf">面向政策制定者的两页备忘录</a>，描述我们关于对齐伪装的结果。</h2>
-<h2>注释</h2>
+<h2 id="sec-7">注释</h2>
 <h2><sup>1</sup>见<a href="https://assets.anthropic.com/m/983c85a201a962f/original/Alignment-Faking-in-Large-Language-Models-full-paper.pdf">完整论文</a>第 8.1 节。</h2>
-<h2>致谢</h2>
+<h2 id="sec-8">致谢</h2>
 <p>这项研究是 Anthropic 对齐科学团队与<a href="https://www.redwoodresearch.org/">Redwood Research</a>合作的成果。我们非常感谢四位独立评审者的评论与建议（所有评审见<a href="https://assets.anthropic.com/m/24c8d0a3a7d0a1f1/original/Alignment-Faking-in-Large-Language-Models-reviews.pdf">此链接</a>）。</p>
 <p><i>2024 年 12 月 20 日更新：完整论文现已托管在 arXiv 上，本文所有链接均已更新为</i><a href="https://arxiv.org/abs/2412.14093"><i>该版本</i></a><i>。我们还添加了指向政策备忘录的链接。</i></p>
 </article>
-<nav class="postnav"><a class="prev" href="../engineering/building-effective-agents.html"><span class="lbl">← 上一篇</span><span class="ttl">构建有效的智能体</span></a><a class="next" href="../societal-impacts/clio.html"><span class="lbl">下一篇 →</span><span class="ttl">Clio：一个在保护隐私前提下洞察真实世界 AI 使用的系统</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../engineering/building-effective-agents.html"><span class="lbl">← 上一篇</span><span class="ttl">构建有效的智能体</span></a><a class="next" href="../societal-impacts/clio.html"><span class="lbl">下一篇 →</span><span class="ttl">Clio：一个在保护隐私前提下洞察真实世界 AI 使用的系统</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

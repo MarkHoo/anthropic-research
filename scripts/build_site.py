@@ -46,6 +46,8 @@ LANG = {
         "back": "← 返回全部文章",
         "prev": "上一篇",
         "next": "下一篇",
+        "toc_title": "目录",
+        "toc_expand": "展开目录",
         "all": "全部",
         "cats_h1": "分类",
         "cats_p": "按 Anthropic 的研究方向浏览全部中文译文。",
@@ -76,6 +78,8 @@ LANG = {
         "back": "← Back to all articles",
         "prev": "Previous",
         "next": "Next",
+        "toc_title": "Contents",
+        "toc_expand": "Expand contents",
         "all": "All",
         "cats_h1": "Categories",
         "cats_p": "Browse all articles by Anthropic research area (original English).",
@@ -152,6 +156,7 @@ PAGE_TMPL = '''<!DOCTYPE html>
 <title>{title}</title>
 <meta name="description" content="{desc}">
 <link rel="stylesheet" href="{prefix}assets/{css}">
+<script src="{prefix}assets/{tocjs}" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="{alt_zh}">
 <link rel="alternate" hreflang="en" href="{alt_en}">
 </head>
@@ -163,7 +168,7 @@ PAGE_TMPL = '''<!DOCTYPE html>
     <a class="lang-switch" href="{switch_href}">{switch_label}</a>
   </nav>
 </header>
-<main class="container">
+<main class="container{body_class}">
 {body}
 </main>
 <footer class="site-footer">
@@ -174,7 +179,7 @@ PAGE_TMPL = '''<!DOCTYPE html>
 '''
 
 
-def page(lang, parts, title, desc, body, switch_href, absolute=False):
+def page(lang, parts, title, desc, body, switch_href, absolute=False, body_class=''):
     """Write one page. `parts` is the site-relative path of the page itself."""
     L = LANG[lang]
     U = lambda target: url(parts, target, absolute)
@@ -183,7 +188,8 @@ def page(lang, parts, title, desc, body, switch_href, absolute=False):
                     for rel, label in L['nav'])
     rel_parts = parts[1:] if lang == 'en' else parts
     htmltxt = PAGE_TMPL.format(
-        lang=L['html_lang'], title=esc(title), desc=esc(desc), body=body, prefix=prefix, css=CSS_NAME,
+        lang=L['html_lang'], title=esc(title), desc=esc(desc), body=body, prefix=prefix,
+        css=CSS_NAME, tocjs=TOCJS_NAME, body_class=body_class,
         alt_zh=U(P('zh', *rel_parts)), alt_en=U(P('en', *rel_parts)),
         home=U(P(lang, 'index.html')), brand=esc(L['brand']), nav=nav,
         switch_href=switch_href, switch_label=esc(L['switch']), footer=L['footer'])
@@ -268,10 +274,53 @@ article.post blockquote{margin:1rem 0;padding:.4rem 1rem;border-left:3px solid v
 .result h3{margin:0 0 .2rem;font-size:1rem}
 .result p{margin:0;color:var(--muted);font-size:.86rem}
 .hidden{display:none}
+/* 文章页侧边目录 */
+.container.reading-page{max-width:1180px}
+.reading{display:grid;grid-template-columns:232px minmax(0,1fr);gap:32px;align-items:start}
+.reading.no-toc{grid-template-columns:minmax(0,1fr)}
+.reading-main{min-width:0}
+.toc-side{position:sticky;top:76px}
+.toc-panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 0 12px;box-shadow:0 2px 14px rgba(0,0,0,.035)}
+.toc-head{display:flex;align-items:baseline;justify-content:space-between;padding:0 16px 10px}
+.toc-title{font-size:12px;font-weight:700;letter-spacing:.08em;color:var(--muted)}
+.toc-pct{font-size:12px;color:var(--accent);font-variant-numeric:tabular-nums;margin-left:auto}
+.toc-toggle{display:none;align-items:center;justify-content:center;width:28px;height:28px;margin-left:8px;padding:0;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--muted);cursor:pointer;flex:0 0 auto}
+.toc-toggle:hover{color:var(--accent);border-color:var(--accent)}
+.toc-caret{display:block;width:7px;height:7px;border-right:1.8px solid currentColor;border-bottom:1.8px solid currentColor;transform:translateY(-2px) rotate(45deg);transition:transform .2s ease}
+.toc-panel.open .toc-caret{transform:translateY(1px) rotate(-135deg)}
+.toc-track{height:2px;background:var(--line);border-radius:2px;margin:0 16px 10px;overflow:hidden}
+.toc-track-fill{height:100%;width:0;background:var(--accent);transition:width .12s linear}
+.toc{overflow-y:auto;max-height:calc(100vh - 190px);font-size:13.5px;scrollbar-width:thin}
+.toc ul{list-style:none;margin:0 0 0 18px;padding:0 0 0 10px;border-left:1px solid var(--line)}
+.toc li{margin:1px 0}
+.toc li.lv3{padding-left:10px}
+.toc a{position:relative;display:block;padding:6px 10px;border-radius:0 7px 7px 0;color:var(--muted);font-size:13.2px;line-height:1.5}
+.toc li.lv3 a{font-size:12.6px}
+.toc a::before{content:"";position:absolute;left:-11px;top:50%;transform:translateY(-50%);width:5px;height:5px;border-radius:50%;background:var(--line);transition:background .15s ease,box-shadow .15s ease}
+.toc li.lv3 a::before{left:-21px;width:4px;height:4px}
+.toc a:hover{background:#f4f1ea;color:var(--fg);text-decoration:none}
+.toc a.active{background:#f4f1ea;color:var(--accent);font-weight:650}
+.toc a.active::before{background:var(--accent);box-shadow:0 0 0 3px rgba(204,120,92,.16)}
+article.post h2,article.post h3{scroll-margin-top:80px}
 /* 平板 */
 @media (max-width:820px){
   .container{padding:1.5rem 1rem 3rem}
   article.post{padding:1.5rem}
+  .reading{display:block}
+  .toc-side{position:sticky;top:64px;z-index:15;margin:0 0 18px}
+  .toc-panel{position:relative;padding:8px 0;border-radius:12px;box-shadow:0 2px 10px rgba(0,0,0,.06)}
+  .toc-head{align-items:center;padding:0 12px}
+  .toc-title{font-size:12.5px}
+  .toc-toggle{display:flex}
+  .toc-track{display:none}
+  .toc-panel.open .toc-track{display:block;margin:8px 12px 2px}
+  .toc-panel:not(.open) .toc{display:none}
+  .toc-panel.open .toc{display:block;position:absolute;left:-1px;right:-1px;top:100%;z-index:16;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 12px 12px;box-shadow:0 14px 30px rgba(0,0,0,.14);max-height:min(56vh,420px);overflow-y:auto;overscroll-behavior:contain;padding:6px 8px 10px 0;-webkit-overflow-scrolling:touch}
+  .toc-panel.open .toc ul{margin-top:2px}
+  .toc ul{margin-left:16px}
+  .toc a{padding:9px 10px;font-size:14px;line-height:1.45}
+  .toc li.lv3 a{font-size:13.2px;padding:8px 10px}
+  article.post h2,article.post h3{scroll-margin-top:104px}
 }
 /* 手机 */
 @media (max-width:640px){
@@ -330,6 +379,141 @@ inp.addEventListener('input',()=>render(inp.value));
 render('');
 '''
 
+# Article sidebar TOC: highlight the current section, show reading progress,
+# and collapse into an expandable panel on narrow screens.
+TOC_JS = r'''
+/* 文章页（中/英文）：侧栏目录高亮当前章节 + 阅读进度；窄屏下折叠为可展开目录 */
+(function () {
+  var list = document.getElementById('toc-list');
+  if (!list) return;
+  var links = [].slice.call(list.querySelectorAll('a[href^="#"]'));
+  var heads = [].slice.call(document.querySelectorAll('article.post h2[id],article.post h3[id]'));
+  if (!links.length || !heads.length) return;
+  var article = document.querySelector('article.post');
+  var fill = document.getElementById('toc-fill');
+  var pct = document.getElementById('toc-pct');
+  var panel = document.querySelector('.toc-panel');
+  var toggle = panel ? panel.querySelector('.toc-toggle') : null;
+  var mq = window.matchMedia('(max-width: 820px)');
+  var en = document.documentElement.lang === 'en';
+
+  function pageTop(el) { return el.getBoundingClientRect().top + window.scrollY; }
+
+  function setToggleLabel(open) {
+    if (!toggle) return;
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    toggle.setAttribute('aria-label', open
+      ? (en ? 'Collapse contents' : '收起目录')
+      : (en ? 'Expand contents' : '展开目录'));
+  }
+
+  function setActive(a) {
+    links.forEach(function (x) {
+      var on = x === a;
+      x.classList.toggle('active', on);
+      if (on) x.setAttribute('aria-current', 'location');
+      else x.removeAttribute('aria-current');
+    });
+    if (!a) return;
+    if (list.offsetParent === null) return;
+    var box = list.getBoundingClientRect(), item = a.getBoundingClientRect();
+    if (item.top < box.top + 16) list.scrollTop -= (box.top + 16 - item.top);
+    else if (item.bottom > box.bottom - 16) list.scrollTop += (item.bottom - box.bottom + 16);
+  }
+
+  function currentHeading() {
+    var line = window.scrollY + 100, cur = heads[0];
+    for (var i = 0; i < heads.length; i++) {
+      if (pageTop(heads[i]) <= line) cur = heads[i]; else break;
+    }
+    return cur;
+  }
+
+  function progress() {
+    if (!article) return 0;
+    var start = pageTop(article);
+    var end = start + article.offsetHeight - window.innerHeight;
+    if (end <= start) return 1;
+    return Math.min(1, Math.max(0, (window.scrollY - start) / (end - start)));
+  }
+
+  function sync() {
+    var href = '#' + currentHeading().id;
+    var a = links.filter(function (x) { return x.getAttribute('href') === href; })[0];
+    setActive(a);
+    var p = progress();
+    if (fill) fill.style.width = (p * 100).toFixed(1) + '%';
+    if (pct) pct.textContent = Math.round(p * 100) + '%';
+  }
+
+  var queued = false;
+  function onScroll() {
+    if (queued) return;
+    queued = true;
+    window.requestAnimationFrame(function () { sync(); queued = false; });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll);
+
+  if (panel && toggle) {
+    toggle.addEventListener('click', function () {
+      var open = panel.classList.toggle('open');
+      setToggleLabel(open);
+      if (open) window.requestAnimationFrame(sync);
+    });
+    function collapse() {
+      if (panel.classList.contains('open')) {
+        panel.classList.remove('open');
+        setToggleLabel(false);
+      }
+    }
+    links.forEach(function (a) {
+      a.addEventListener('click', function () { if (mq.matches) collapse(); });
+    });
+    function onMq() { if (!mq.matches) collapse(); }
+    if (mq.addEventListener) mq.addEventListener('change', onMq);
+    else if (mq.addListener) mq.addListener(onMq);
+  }
+
+  links.forEach(function (a) {
+    a.addEventListener('click', function () { setActive(a); });
+  });
+  sync();
+})();
+'''
+
+# Content-hashed script name so a stale CDN/browser cache cannot serve old JS.
+TOCJS_NAME = 'toc.' + hashlib.sha256(TOC_JS.encode('utf-8')).hexdigest()[:12] + '.js'
+
+
+def heading_like(text, lang):
+    """Some source nodes misuse <h2>/<h3> for whole paragraphs; keep real titles only."""
+    if not text or '\n' in text:
+        return False
+    if lang == 'zh':
+        return len(text) <= 40 and '。' not in text
+    return len(text) <= 80 and not text.endswith('.') and '. ' not in text
+
+
+def anchorize(body_html, lang):
+    """Give real h2/h3 a stable in-page id and return (html, toc items)."""
+    items = []
+    counter = [0]
+
+    def repl(m):
+        lvl, inner = m.group(1), m.group(2)
+        text = html.unescape(re.sub(r'<[^>]+>', '', inner)).strip()
+        if not heading_like(text, lang):
+            return m.group(0)
+        counter[0] += 1
+        sid = 'sec-%d' % counter[0]
+        items.append((int(lvl), sid, text))
+        return '<h%s id="%s">%s</h%s>' % (lvl, sid, inner, lvl)
+
+    out = re.sub(r'<h([23])>(.*?)</h\1>', repl, body_html, flags=re.S)
+    return out, items
+
 
 def card(lang, a, from_parts):
     """Listing card linking to `a`'s article page in `lang`."""
@@ -360,6 +544,7 @@ def build_lang(lang, idx):
         other_parts = P(other, a['categories'][0], a['slug'] + '.html')
         body_html = md.render(body)
         body_html = rewrite_md_links(body_html, a, prefix_of(parts))
+        body_html, toc_items = anchorize(body_html, lang)
         pills = "".join('<span class="pill">%s</span>' % esc(CAT_META[lang].get(c, (c, ''))[0])
                         for c in a['categories'])
         head = '<div class="meta">%s<span>%s</span></div>' % (pills, esc(a.get('published') or ''))
@@ -379,9 +564,26 @@ def build_lang(lang, idx):
 
         crumbs = '<a class="back" href="%s">%s</a>' % (url(parts, P(lang, 'index.html')), esc(L['back']))
         art = '<article class="post">%s%s</article>\n%s%s' % (head, body_html, nav, crumbs)
+        if toc_items:
+            lis = "".join('<li class="lv%d"><a href="#%s">%s</a></li>'
+                          % (lvl, sid, esc(text)) for lvl, sid, text in toc_items)
+            toc = ('<aside class="toc-side"><div class="toc-panel">'
+                   '<div class="toc-head"><span class="toc-title">%s</span>'
+                   '<span class="toc-pct" id="toc-pct">0%%</span>'
+                   '<button class="toc-toggle" type="button" aria-expanded="false" '
+                   'aria-controls="toc-list" aria-label="%s">'
+                   '<span class="toc-caret" aria-hidden="true"></span></button></div>'
+                   '<div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div>'
+                   '<nav class="toc" id="toc-list"><ul>%s</ul></nav>'
+                   '</div></aside>' % (esc(L['toc_title']), esc(L['toc_expand']), lis))
+        else:
+            toc = ''
+        body = '<div class="reading%s">%s<div class="reading-main">%s</div></div>' % (
+            '' if toc_items else ' no-toc', toc, art)
         title = a['title'] if lang == 'zh' else a.get('title_en') or a['title']
         desc = (a.get('summary') or a['title']) if lang == 'zh' else (a.get('summary_en') or title)
-        page(lang, parts, title + ' | ' + L['site_title'], desc, art, url(parts, other_parts))
+        page(lang, parts, title + ' | ' + L['site_title'], desc, body,
+             url(parts, other_parts), body_class=' reading-page')
 
     # ---- category pages ----
     cats_present = []
@@ -462,7 +664,10 @@ def main():
     for f in os.listdir(assets):
         if re.fullmatch(r'style(?:\.[0-9a-f]{12})?\.css', f) and f != CSS_NAME:
             os.remove(os.path.join(assets, f))
+        if re.fullmatch(r'toc\.[0-9a-f]{12}\.js', f) and f != TOCJS_NAME:
+            os.remove(os.path.join(assets, f))
     open(os.path.join(assets, CSS_NAME), 'w', encoding='utf-8').write(STYLE)
+    open(os.path.join(assets, TOCJS_NAME), 'w', encoding='utf-8').write(TOC_JS)
     # media + markdown (copied unless SITE is the same directory as ROOT)
     if os.path.abspath(SITE) != os.path.abspath(ROOT):
         for d in ('media', 'articles', 'articles_en'):

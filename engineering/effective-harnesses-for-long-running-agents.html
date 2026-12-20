@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>长时运行智能体的有效脚手架 | ForesAi 研究</title>
 <meta name="description" content="我们提出一套双管齐下的方案，让 Claude Agent SDK 能跨多个上下文窗口有效工作：一个在首次运行时搭好环境的初始化智能体，以及一个在每次会话中负责取得增量进展、并为下次会话留下清晰产物的编程智能体。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="effective-harnesses-for-long-running-agents.html">
 <link rel="alternate" hreflang="en" href="../en/engineering/effective-harnesses-for-long-running-agents.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/engineering/effective-harnesses-for-long-running-agents.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">工程</span><span>2025-11-26</span></div><h1>长时运行智能体的有效脚手架</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">长时运行智能体问题</a></li><li class="lv2"><a href="#sec-2">环境管理</a></li><li class="lv3"><a href="#sec-3">功能清单</a></li><li class="lv3"><a href="#sec-4">增量进展</a></li><li class="lv3"><a href="#sec-5">测试</a></li><li class="lv2"><a href="#sec-6">快速进入状态</a></li><li class="lv2"><a href="#sec-7">后续工作</a></li><li class="lv2"><a href="#sec-8">注释</a></li><li class="lv2"><a href="#sec-9">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">工程</span><span>2025-11-26</span></div><h1>长时运行智能体的有效脚手架</h1>
 <blockquote>
 <p>发布时间：2025-11-26 ｜ 分类：工程</p>
 </blockquote>
@@ -31,7 +32,7 @@
 <p>随着 AI 智能体能力增强，开发者越来越多地让它们承担需要数小时甚至数天工作的复杂任务。然而，让智能体在多个上下文窗口之间保持稳定进展，仍是个未解难题。</p>
 <p>长时运行智能体的核心挑战在于：它们必须以离散会话的方式工作，而每个新会话开始时都对之前发生的一切毫无记忆。设想一个软件项目由轮班工程师来做，每位新来的工程师都不记得上一班发生了什么。由于上下文窗口有限，而多数复杂项目无法在单个窗口内完成，智能体需要某种办法来衔接各次编程会话。</p>
 <p>我们提出一套双管齐下的方案，让 <a href="https://platform.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a> 能跨多个上下文窗口有效工作：一个<b>初始化智能体</b>在首次运行时搭好环境；一个<b>编程智能体</b>负责在每次会话中取得增量进展，同时为下次会话留下清晰产物。代码示例见配套的<a href="https://github.com/anthropics/claude-quickstarts/tree/main/autonomous-coding">快速上手项目</a>。</p>
-<h2>长时运行智能体问题</h2>
+<h2 id="sec-1">长时运行智能体问题</h2>
 <p>Claude Agent SDK 是一套强大、通用的智能体脚手架，擅长编程，也擅长其他需要模型调用工具来收集上下文、规划并执行的任务。它具备压缩（compaction）等上下文管理能力，使智能体能在不耗尽上下文窗口的情况下持续处理任务。理论上，有了这套机制，智能体应当能把有用的工作任意长时间地做下去。</p>
 <p>然而，光有压缩还不够。开箱即用地看，即便是 Opus 4.5 这样的前沿编程模型，在 Claude Agent SDK 上跨多个上下文窗口循环运行，若只给一句高层提示（比如“做一个 <a href="http://claude.ai">claude.ai</a> 的克隆”），也做不出生产级的 Web 应用。</p>
 <p>Claude 的失败表现为两种模式。第一，智能体往往试图一次做太多——基本上想一口气把应用做出来。这常导致模型在实现途中耗尽上下文，让下一次会话面对一个功能做了一半、又没文档的状态；智能体只好猜测之前发生了什么，并花大量时间先把基础应用重新弄跑。即便有压缩也会这样，因为压缩并不总能给下一个智能体传递足够清晰的指令。</p>
@@ -43,9 +44,9 @@
 <li>编程智能体：此后每次会话都请模型取得增量进展，再留下结构化的更新。<sup>1</sup></li>
 </ol>
 <p>这里的关键洞见，是找到一种办法，让智能体在上下文窗口全新开始时能迅速弄清工作状态；这一点靠 claude-progress.txt 文件配合 git 历史实现。这些做法的灵感，来自对优秀软件工程师日常习惯的了解。</p>
-<h2>环境管理</h2>
+<h2 id="sec-2">环境管理</h2>
 <p>在更新后的 <a href="https://docs.claude.com/en/docs/build-with-claude/prompt-engineering/claude-4-best-practices#multi-context-window-workflows">Claude 4 提示词指南</a>中，我们分享过多上下文窗口工作流的一些最佳实践，其中包括一种“为第一个上下文窗口使用不同提示词”的脚手架结构。这个“不同提示词”要求初始化智能体把后续编程智能体高效工作所需的全部上下文搭进环境。这里，我们更深入地讲讲这类环境的几个关键组件。</p>
-<h3>功能清单</h3>
+<h3 id="sec-3">功能清单</h3>
 <p>为解决智能体一口气做完整应用、或过早认定项目完成的问题，我们提示初始化智能体写一份详尽的功能需求文件，把用户最初的提示展开。在 <a href="http://claude.ai">claude.ai</a> 克隆这个例子里，这意味着 200 多项功能，比如“用户可以开启一段新对话、输入问题、按回车，然后看到 AI 的回复”。这些功能起初全部标为“未通过”，让后续编程智能体对完整功能长什么样有清晰轮廓。</p>
 <pre><code>{
     &quot;category&quot;: &quot;functional&quot;,
@@ -62,18 +63,18 @@
 
 </code></pre>
 <p>我们提示编程智能体只能通过修改 passes 字段的状态来编辑这个文件，并使用措辞强硬的指令，如“删除或修改测试是不可接受的，因为这可能导致功能缺失或带 bug”。几番试验后，我们选定用 JSON 存它，因为相比 Markdown 文件，模型不太会不恰当地改动或覆盖 JSON 文件。</p>
-<h3>增量进展</h3>
+<h3 id="sec-4">增量进展</h3>
 <p>有了这套初始环境脚手架，下一轮编程智能体便被要求一次只做一个功能。这种增量做法，被证明是纠正智能体“一次做太多”倾向的关键。</p>
 <p>一旦转为增量推进，模型在改完代码后把环境留在干净状态仍至关重要。实验中我们发现，引出这一行为最好的办法，是请模型把进展以描述清晰的提交信息提交到 git，并在进度文件里写下进展摘要。这让模型能借 git 回退糟糕的代码改动、恢复代码库可用的状态。</p>
 <p>这些做法也提升了效率，因为智能体不再需要猜测之前发生过什么，也不必花时间先把基础应用重新弄跑。</p>
-<h3>测试</h3>
+<h3 id="sec-5">测试</h3>
 <p>我们观察到的最后一个主要失效模式，是 Claude 倾向于在没做充分测试时就把功能标为完成。若不明确提示，Claude 会改代码，甚至用单元测试或针对开发服务器运行 <code>curl</code> 命令做测试，却没能意识到该功能端到端并不工作。</p>
 <p>在构建 Web 应用的场景里，一旦明确提示 Claude 使用浏览器自动化工具、像人类用户那样完成全部测试，它在端到端验证功能上大多做得不错。</p>
 <p><img src="../media/72c77151c7c7.webp" alt="Claude 在测试 claude.ai 克隆时通过 Puppeteer MCP 服务器截取的截图。" /></p>
 <p><em>Claude 在测试 claude.ai 克隆时通过 Puppeteer MCP 服务器截取的截图。</em></p>
 <p>给 Claude 提供这类测试工具显著提升了表现，因为智能体得以发现并修复那些单看代码并不明显的 bug。</p>
 <p>仍有一些问题，比如 Claude 的视觉能力与浏览器自动化工具的局限，使它难以识别每一类 bug。例如，Claude 通过 Puppeteer MCP 看不到浏览器原生的 alert 弹窗，因而依赖这些弹窗的功能往往 bug 更多。</p>
-<h2>快速进入状态</h2>
+<h2 id="sec-6">快速进入状态</h2>
 <p>以上都就位后，每个编程智能体都会被提示先走一遍步骤来摸清状况，其中有些相当基础，但依然有用：</p>
 <ol>
 <li><i>运行 </i><i><code>pwd</code></i><i> 查看当前工作目录。你只能编辑该目录下的文件。</i></li>
@@ -129,17 +130,17 @@
 </tbody>
 </table>
 <p><em>总结长时运行 AI 智能体中四种常见的失效模式及其解法。</em></p>
-<h2>后续工作</h2>
+<h2 id="sec-7">后续工作</h2>
 <p>这项研究展示了一套在长时运行智能体脚手架中可行的解法，让模型能跨多个上下文窗口取得增量进展。不过仍有若干开放问题。</p>
 <p>最突出的一点是：究竟是单个通用编程智能体在各种情境下表现最好，还是多智能体架构能取得更好表现，目前仍不清楚。像测试智能体、质量保证智能体、代码清理智能体这样的专门智能体，似乎有理由在软件开发生命周期的各个子任务上做得更好。</p>
 <h2>另外，这个演示是针对全栈 Web 应用开发做优化的。未来方向是把这些发现推广到其他领域。很可能其中部分乃至全部经验，都能用于科学研究或金融建模等领域所需的长时运行智能体任务。</h2>
-<h2>注释</h2>
+<h2 id="sec-8">注释</h2>
 <h2><sup>1</sup>这里之所以称它们为不同的智能体，仅仅因为它们的初始用户提示不同；系统提示、工具集和整体智能体脚手架除此之外完全相同。</h2>
-<h2>致谢</h2>
+<h2 id="sec-9">致谢</h2>
 <p>作者 Justin Young。特别感谢 David Hershey、Prithvi Rajasakeran、Jeremy Hadfield、Naia Bouscal、Michael Tingley、Jesse Mu、Jake Eaton、Marius Buleandara、Maggie Vo、Pedram Navid、Nadine Yasser 和 Alex Notov 的贡献。</p>
 <p>这项成果凝聚了 Anthropic 多个团队的共同努力，让 Claude 得以安全地完成长周期自主软件工程，尤其是代码强化学习与 Claude Code 团队。有意参与的候选人欢迎到 <a href="http://anthropic.com/careers">anthropic.com/careers</a> 申请。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/smart-contracts.html"><span class="lbl">← 上一篇</span><span class="ttl">AI 智能体在区块链智能合约漏洞利用中发现 460 万美元</span></a><a class="next" href="../economics/estimating-productivity-gains.html"><span class="lbl">下一篇 →</span><span class="ttl">从 Claude 对话估算 AI 生产率增益</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/smart-contracts.html"><span class="lbl">← 上一篇</span><span class="ttl">AI 智能体在区块链智能合约漏洞利用中发现 460 万美元</span></a><a class="next" href="../economics/estimating-productivity-gains.html"><span class="lbl">下一篇 →</span><span class="ttl">从 Claude 对话估算 AI 生产率增益</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

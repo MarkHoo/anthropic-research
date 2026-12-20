@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>推出上下文检索 | ForesAi 研究</title>
 <meta name="description" content="推出上下文检索">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="contextual-retrieval.html">
 <link rel="alternate" hreflang="en" href="../en/engineering/contextual-retrieval.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/engineering/contextual-retrieval.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">工程</span><span>2024-09-19</span></div><h1>推出上下文检索</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">关于干脆用更长提示词的说明</a></li><li class="lv2"><a href="#sec-2">RAG 入门：扩展到更大的知识库</a></li><li class="lv3"><a href="#sec-3">传统 RAG 中的上下文难题</a></li><li class="lv2"><a href="#sec-4">推出上下文检索</a></li><li class="lv3"><a href="#sec-5">实现上下文检索</a></li><li class="lv3"><a href="#sec-6">用提示词缓存降低上下文检索的成本</a></li><li class="lv2"><a href="#sec-7">用重排进一步提升表现</a></li><li class="lv3"><a href="#sec-8">性能提升</a></li><li class="lv2"><a href="#sec-9">结论</a></li><li class="lv2"><a href="#sec-10">附录 I</a></li><li class="lv2"><a href="#sec-11">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">工程</span><span>2024-09-19</span></div><h1>推出上下文检索</h1>
 <blockquote>
 <p>发布时间：2024-09-19 ｜ 分类：工程</p>
 </blockquote>
@@ -31,11 +32,11 @@
 <p>开发者通常用检索增强生成（RAG）来扩充 AI 模型的知识。RAG 是一种从知识库检索相关信息、追加到用户提示词的方法，能显著提升模型回应质量。问题在于，传统 RAG 方案在编码信息时会剥掉上下文，常导致系统无法从知识库检索到相关信息。</p>
 <p>本文概述一种大幅改进 RAG 中检索步骤的方法。它叫「上下文检索」，用两项子技术：上下文嵌入与上下文 BM25。该方法可把检索失败数减少 49%，与重排结合时减少 67%。这代表检索精度的显著提升，直接转化为下游任务中更好的表现。</p>
 <p>你可以借助<a href="https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide">我们的手册</a>，用 Claude 轻松部署自己的上下文检索方案。</p>
-<h3>关于干脆用更长提示词的说明</h3>
+<h3 id="sec-1">关于干脆用更长提示词的说明</h3>
 <p>有时最简单的方案就是最好的。若你的知识库小于 20 万令牌（约 500 页材料），直接把整个知识库放进给模型的提示词即可，无需 RAG 或类似方法。</p>
 <p>几周前，我们为 Claude 发布了<a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching">提示词缓存</a>，让这一做法明显更快、更划算。开发者如今可在多次 API 调用间缓存常用提示词，把延迟降低 &gt; 2 倍、成本最多降低 90%（读我们的<a href="https://platform.claude.com/cookbook/misc-prompt-caching">提示词缓存手册</a>可见其原理）。</p>
 <p>不过，随着知识库增长，你会需要更可扩展的方案。上下文检索正是为此而来。</p>
-<h2>RAG 入门：扩展到更大的知识库</h2>
+<h2 id="sec-2">RAG 入门：扩展到更大的知识库</h2>
 <p>对放不进上下文窗口的较大知识库，RAG 是典型方案。RAG 通过以下步骤预处理知识库：</p>
 <ol>
 <li>把知识库（文档的「语料」）拆成较小的文本块，通常不超过几百个令牌；</li>
@@ -59,11 +60,11 @@
 <p><img src="../media/0467896b2f07.webp" alt="一个标准检索增强生成（RAG）系统，同时用嵌入与 Best Match 25（BM25）检索信息。TF-IDF（词频—逆文档频率）衡量词的重要性，并构成 BM25 的基础。" /></p>
 <p><em>一个标准检索增强生成（RAG）系统，同时用嵌入与 Best Match 25（BM25）检索信息。TF-IDF（词频—逆文档频率）衡量词的重要性，并构成 BM25 的基础。</em></p>
 <p>这一取径让你以划算的方式扩展到远超单条提示词容量的庞大知识库。但传统 RAG 系统有一处重大局限：它们常摧毁上下文。</p>
-<h3>传统 RAG 中的上下文难题</h3>
+<h3 id="sec-3">传统 RAG 中的上下文难题</h3>
 <p>在传统 RAG 中，文档通常被拆成较小块以便高效检索。这一做法对许多应用有效，但当单个块缺少足够上下文时便会出问题。</p>
 <p>例如，设想你的知识库里嵌入了一批财务信息（比如美国 SEC 备案文件），你收到这样一个问题：<i>「ACME 公司 2023 年第二季度的营收增长是多少？」</i></p>
 <p>一个相关块可能含这样的文本：<i>「公司营收较上一季度增长 3%。」</i>然而这个块本身并不指明说的是哪家公司、或相关时间段，使得检索到正确信息、或有效使用该信息都很困难。</p>
-<h2>推出上下文检索</h2>
+<h2 id="sec-4">推出上下文检索</h2>
 <p>上下文检索通过在嵌入前（「上下文嵌入」）与创建 BM25 索引前（「上下文 BM25」），给每个块前置一份针对该块、解释性的上下文来解决这一问题。</p>
 <p>回到 SEC 备案文件集的例子。下面是一个块可能被如何改写的示例：</p>
 <pre><code class="language-plaintext">original_chunk = &quot;The company's revenue grew by 3% over the previous quarter.&quot;
@@ -71,7 +72,7 @@
 contextualized_chunk = &quot;This chunk is from an SEC filing on ACME corp's performance in Q2 2023; the previous quarter's revenue was $314 million. The company's revenue grew by 3% over the previous quarter.&quot;
 </code></pre>
 <p>值得指出的是，过去也有人提出过用上下文改进检索的其他取径。其他提案包括：<a href="https://aclanthology.org/W02-0405.pdf">给块加通用文档摘要</a>（我们试过，收益极有限）、<a href="https://arxiv.org/abs/2212.10496">假设性文档嵌入</a>，以及<a href="https://www.llamaindex.ai/blog/a-new-document-summary-index-for-llm-powered-qa-systems-9a32ece2f9ec">基于摘要的索引</a>（我们评估后发现表现不佳）。这些方法都不同于本文所提出的。</p>
-<h3>实现上下文检索</h3>
+<h3 id="sec-5">实现上下文检索</h3>
 <p>当然，手工标注知识库中成千上万乃至数百万个块，工作量大得离谱。为实现上下文检索，我们求助于 Claude。我们写了一条提示词，指示模型用整篇文档的语境，给出简洁、针对该块、解释该块的上下文。我们用下面这条 Claude 3 Haiku 提示词为每个块生成上下文：</p>
 <pre><code class="language-plaintext">&lt;document&gt; 
 {{WHOLE_DOCUMENT}} 
@@ -87,7 +88,7 @@ Please give a short succinct context to situate this chunk within the overall do
 <p><img src="../media/f4a862e23c05.webp" alt="上下文检索是一项提升检索精度的预处理技术。" /></p>
 <p><em><i>上下文检索是一项提升检索精度的预处理技术。</i></em></p>
 <p>若你有兴趣使用上下文检索，可从<a href="https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide">我们的手册</a>入手。</p>
-<h3>用提示词缓存降低上下文检索的成本</h3>
+<h3 id="sec-6">用提示词缓存降低上下文检索的成本</h3>
 <p>得益于上文提到的特殊提示词缓存功能，上下文检索唯有在 Claude 上才能低成本实现。有了提示词缓存，你无需为每个块都把参考文档传进去。你只需把文档装进缓存一次，随后引用此前缓存的内容。按 800 令牌的块、8k 令牌的文档、50 令牌的上下文指令、每块 100 令牌上下文估算，<b>生成上下文化块的一次性成本为每百万文档令牌 $1.02</b>。</p>
 <h4>方法</h4>
 <p>我们在多种知识领域（代码库、小说、ArXiv 论文、科学论文）、嵌入模型、检索策略与评测指标上做了实验。<a href="https://assets.anthropic.com/m/1632cded0a125333/original/Contextual-Retrieval-Appendix-2.pdf">附录 II</a> 中给出了各领域所用问答的若干示例。</p>
@@ -109,7 +110,7 @@ Please give a short succinct context to situate this chunk within the overall do
 <li><b>块的数量：</b>往上下文窗口里塞更多块，会提高含入相关信息的概率。但更多信息对模型也可能是干扰，因此有个限度。我们试过送 5、10、20 块，发现用 20 块在这些选项中表现最好（对比见附录），但值得在你的用例上试一试。</li>
 </ol>
 <p><b>始终跑评测： </b>把上下文化块传给模型、并区分何为上下文何为块，可能改善回应生成。</p>
-<h2>用重排进一步提升表现</h2>
+<h2 id="sec-7">用重排进一步提升表现</h2>
 <p>最后一步，我们可以把上下文检索与另一项技术结合，拿到更大的性能提升。在传统 RAG 中，AI 系统搜索知识库，找出潜在相关的信息块。知识库大时，这次初始检索常返回很多块——有时上百——相关性与重要性参差不齐。</p>
 <p>重排是一种常用的过滤技术，确保只把最相关的块传给模型。重排带来更好回应，也降低成本与延迟，因为模型处理的信息更少。关键步骤是：</p>
 <ol>
@@ -120,14 +121,14 @@ Please give a short succinct context to situate this chunk within the overall do
 </ol>
 <p><img src="../media/29fde2620098.webp" alt="把上下文检索与重排结合，以最大化检索精度。" /></p>
 <p><em><i>把上下文检索与重排结合，以最大化检索精度。</i></em></p>
-<h3>性能提升</h3>
+<h3 id="sec-8">性能提升</h3>
 <p>市面上有若干重排模型。我们用 <a href="https://cohere.com/rerank">Cohere 重排器</a>跑测试。Voyage<a href="https://docs.voyageai.com/docs/reranker">也提供重排器</a>，只是我们没来得及测。实验显示，在多个领域中，加重排一步进一步优化了检索。</p>
 <p>具体而言，我们发现重排后的上下文嵌入与上下文 BM25，把前 20 块检索失败率降低了 67%（5.7% → 1.9%）。</p>
 <p><img src="../media/bb59a74a89da.webp" alt="重排后的上下文嵌入与上下文 BM25 使前 20 块检索失败率降低 67%。" /></p>
 <p><em><i>重排后的上下文嵌入与上下文 BM25 使前 20 块检索失败率降低 67%。</i></em></p>
 <h4>成本与延迟考量</h4>
 <p>重排有一处重要考量：对延迟与成本的影响，尤其在重排大量块时。由于重排在运行时多出一步，即便重排器并行给所有块打分，也必然添一点延迟。重排更多块以换更好表现，与重排更少块以换更低延迟和成本之间，存在固有折衷。我们建议在你的具体用例上试不同设置，找到合适平衡。</p>
-<h2>结论</h2>
+<h2 id="sec-9">结论</h2>
 <p>我们跑了大量测试，在多种不同数据集类型上比较上述所有技术的不同组合（嵌入模型、是否用 BM25、是否用上下文检索、是否用重排器、以及检索的前 K 结果总数）。以下是我们发现的小结：</p>
 <ol>
 <li>嵌入 + BM25 优于单用嵌入；</li>
@@ -138,15 +139,15 @@ Please give a short succinct context to situate this chunk within the overall do
 <li><b>所有这些收益可叠加</b>：为最大化性能提升，可把上下文嵌入（来自 Voyage 或 Gemini）与上下文 BM25、再加一步重排结合，并把 20 个块加进提示词。</li>
 </ol>
 <p>我们鼓励所有与知识库打交道的开发者，用<a href="https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide">我们的手册</a>试验这些取径，解锁新的性能层级。</p>
-<h2>附录 I</h2>
+<h2 id="sec-10">附录 I</h2>
 <p>下面按数据集、嵌入提供方、除嵌入外是否用 BM25、是否用上下文检索、是否用重排，分解 Retrievals @ 20 的结果。</p>
 <p>Retrievals @ 10 与 @ 5 的分解，以及各数据集的示例问答，见<a href="https://assets.anthropic.com/m/1632cded0a125333/original/Contextual-Retrieval-Appendix-2.pdf">附录 II</a>。</p>
 <p><img src="../media/285958172cec.webp" alt="各数据集与嵌入提供方的「1 减去 recall @ 20」结果。" /></p>
 <h2><em><i>各数据集与嵌入提供方的「1 减去 recall @ 20」结果。</i></em></h2>
-<h2>致谢</h2>
+<h2 id="sec-11">致谢</h2>
 <p>研究与撰写：Daniel Ford。感谢 Orowa Sikder、Gautam Mittal 与 Kenneth Lien 的关键反馈，Samuel Flamini 实现手册，Lauren Polansky 负责项目协调，以及 Alex Albert、Susan Payne、Stuart Ritchie 与 Brad Abrams 对本文的打磨。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../interpretability/circuits-updates-sept-2024.html"><span class="lbl">← 上一篇</span><span class="ttl">电路更新——2024 年 9 月</span></a><a class="next" href="../interpretability/circuits-updates-august-2024.html"><span class="lbl">下一篇 →</span><span class="ttl">电路更新——2024 年 8 月</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../interpretability/circuits-updates-sept-2024.html"><span class="lbl">← 上一篇</span><span class="ttl">电路更新——2024 年 9 月</span></a><a class="next" href="../interpretability/circuits-updates-august-2024.html"><span class="lbl">下一篇 →</span><span class="ttl">电路更新——2024 年 8 月</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

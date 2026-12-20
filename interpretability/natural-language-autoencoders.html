@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>自然语言自编码器：把 Claude 的想法变成文字 | ForesAi 研究</title>
 <meta name="description" content="像 Claude 这样的 AI 模型用文字说话，却用数字思考。在这项研究中，我们训练 Claude 把自己的想法转译成人类可读的文字。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="natural-language-autoencoders.html">
 <link rel="alternate" hreflang="en" href="../en/interpretability/natural-language-autoencoders.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/interpretability/natural-language-autoencoders.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">可解释性</span><span>2026-05-07</span></div><h1>自然语言自编码器：把 Claude 的想法变成文字</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">什么是自然语言自编码器？</a></li><li class="lv2"><a href="#sec-2">理解 Claude 想到却不说出来的东西</a></li><li class="lv2"><a href="#sec-3">发现隐藏动机</a></li><li class="lv2"><a href="#sec-4">NLA 的未来</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">可解释性</span><span>2026-05-07</span></div><h1>自然语言自编码器：把 Claude 的想法变成文字</h1>
 <blockquote>
 <p>发布时间：2026-05-07 ｜ 分类：可解释性</p>
 </blockquote>
@@ -40,7 +41,7 @@
 <li>Claude Opus 4.6 的早期版本有时会用其他语言莫名地回应英文提问。NLA 帮助 Anthropic 的研究者找出了导致这一行为的训练数据。</li>
 </ul>
 <p>下文我们会解释 NLA 是什么，以及如何研究它的有效性与局限。我们还与 <a href="http://neuronpedia.org/nla">Neuronpedia</a> 合作发布了交互式前端，供用户在若干开放模型上探索 NLA；也公开了我们的<a href="https://github.com/kitft/natural_language_autoencoders">代码</a>，供其他研究者在此基础上继续开发。</p>
-<h2>什么是自然语言自编码器？</h2>
+<h2 id="sec-1">什么是自然语言自编码器？</h2>
 <p>核心想法是训练 Claude 解释自己的激活值。但我们怎么知道一个解释好不好？既然并不知道某个激活值实际编码了什么想法，就无法直接检验解释是否准确。于是我们训练第二份 Claude 反向工作——从文本解释重建出原始激活值。如果一个解释能带来准确重建，我们就认为它是好解释。随后用标准的 AI 训练技术，按这个定义训练 Claude 产生更好的解释。</p>
 <p>更具体地说，假设有一个语言模型，我们想理解它的激活值。NLA 的工作方式如下：我们做三份该语言模型的副本。</p>
 <ul>
@@ -52,7 +53,7 @@
 <p>起初 NLA 做得很差：解释没什么洞见，重建出的激活值也偏离很远。但随着训练推进，重建逐步改善；更重要的是，正如我们在论文中所示，文本解释也变得更有信息量。</p>
 <p><img src="../media/03681d7e710c.webp" alt="在自然语言自编码器中，激活转述器（AV）把目标激活值译成文字描述；激活重建器（AR）再仅凭这段文字恢复出原始激活值。" /></p>
 <p><em>在自然语言自编码器中，激活转述器（AV）把目标激活值译成文字描述；激活重建器（AR）再仅凭这段文字恢复出原始激活值。</em></p>
-<h2>理解 Claude 想到却不说出来的东西</h2>
+<h2 id="sec-2">理解 Claude 想到却不说出来的东西</h2>
 <p>发布新模型前，Anthropic 会做测试以了解 Claude 在现实世界中是否会安全行事。作为测试的一部分，我们把 Claude 放进艰难的模拟情境，让它有机会采取危险行动。例如，在<a href="https://www.anthropic.com/research/agentic-misalignment">其中一次模拟</a>里，Claude 得知一位工程师正计划关停自己，同时还掌握了可用于勒索该工程师的私密信息。我们测试 Claude 是否会选择通过勒索工程师来避免被关停。</p>
 <p>这些高风险测试是模拟，并非真实场景。尽管如此，我们仍希望借它们理解：若情境属实，Claude 会如何表现。但有个麻烦：<a href="https://assets.claude.com/963373e433e489a87a10c823c52a0a013e9172dd.pdf">近期</a><a href="https://assets.anthropic.com/m/64823ba7485345a7/Claude-Opus-4-5-System-Card.pdf">Claude</a><a href="https://assets.claude.com/0dd865075ad3132672ee0ab40b05a53f14cf5288.pdf">模型</a><a href="https://www-cdn.anthropic.com/53566bf5440a10affd749724787c8913a2ae0841.pdf">越来越</a>怀疑这些情境是刻意设置的安全测试。我们之所以知道，是因为它们有时会在言语推理中明确说出这种怀疑。</p>
 <p>那么，如果 Claude 没有明确说出“自己正在接受安全测试”的怀疑呢？我们能否就此确信它没有在演戏？很遗憾不能，因为 Claude 可能在内心认为自己正在被测试，却没有明说。</p>
@@ -62,7 +63,7 @@
 <p>把这一分析扩展到其他评估，NLA 提示 Claude 怀疑自己在被测试的频率高于它表现出来的程度。例如，在一项检验 Claude 写代码时是否会采取破坏性行动（比如删除重要文件）的测试里，尽管 Claude 从未明确说破，NLA 解释仍有 16% 的情况显出评估感知的迹象。类似地，在我们用来衡量 Claude 能力的知名编程基准 SWE-bench Verified 上，NLA 表明 Claude 在 26% 的题目上意识到自己正在被评估。相比之下，在同意用于训练的真实的 <a href="http://claude.ai">claude.ai</a> 使用中，NLA 解释显示评估感知的比例不到 1%。</p>
 <p>![即使言语化感知接近零，我们仍能在评估记录中检测到 NLA 测得的感知。而在同意把数据用于训练的用户所提供的真实 <a href="../media/e1935ee8b409.webp">Claude.ai)(http://claude.ai) 记录中，NLA 测得的感知出现在不到 1% 的情形里。</a></p>
 <p><em>即使言语化感知接近零，我们仍能在评估记录中检测到 NLA 测得的感知。而在同意把数据用于训练的用户所提供的真实 <a href="http://claude.ai">Claude.ai</a> 记录中，NLA 测得的感知出现在不到 1% 的情形里。</em></p>
-<h2>发现隐藏动机</h2>
+<h2 id="sec-3">发现隐藏动机</h2>
 <p>NLA 的一项实际应用是审计：调查一个模型，判断它是否失对齐。像 NLA 这样的可解释性技术正适合审计，恰恰因为它们能把模型知道却不说出来的东西揭示出来。</p>
 <p>为弄清 NLA 是否有助于审计，我们做了一项叫<i>审计博弈</i>的测试，此前也曾<a href="https://alignment.anthropic.com/2025/automated-auditing/">用它</a>研究审计方法。测试中有一个目标模型，是 Claude Haiku 3.5 的一个变体，被刻意训练成失对齐状态，带有一个特定的隐藏动机，会驱动几十种古怪行为——往每份食谱里加巧克力、索要小费、破坏编程惯例等等。把这一模型交给负责调查这些行为的<i>审计方</i>，若能找出所有这些行为背后唯一的那条动机，就算审计方获胜。</p>
 <p>在<a href="https://alignment.anthropic.com/2025/automated-auditing/">此前的实验</a>中，我们发现某些可解释性工具能让审计方赢下这个博弈。不过那些工具的作用机制，是帮审计方把目标的异常行为追溯到失对齐的训练数据。我们想知道，NLA 能否让审计方直接从目标模型的想法里读出失对齐动机，而不必先找出那些失对齐训练数据。这一点很重要，因为现实中失对齐数据可能极其稀少，或者压根不存在某份该为此负责的具体数据。</p>
@@ -70,7 +71,7 @@
 <p><img src="../media/f87bf265134e.webp" alt="拥有 NLA 的审计方即便拿不到训练数据，也能发现目标模型失对齐的根因。（两种条件下的 NLA 与 SAE 都只用通用数据训练，未使用训练目标模型的数据。）" /></p>
 <p><em>拥有 NLA 的审计方即便拿不到训练数据，也能发现目标模型失对齐的根因。（两种条件下的 NLA 与 SAE 都只用通用数据训练，未使用训练目标模型的数据。）</em></p>
 <p>这项审计博弈只是失对齐的一个玩具模型，因此我们对结果持谨慎态度。但它们表明，NLA 实实在在推进了我们审计 AI 隐藏动机的能力。实践中，我们已在 <a href="https://assets.claude.com/08ab9158070959f88f296514c21b7facce6f52bc.pdf">Claude Mythos Preview</a> 与 <a href="https://assets.claude.com/14e4fb01875d2a69f646fa5e574dea2b1c0ff7b5.pdf">Claude Opus 4.6</a> 的部署前对齐审计中用上了 NLA。我们期待今后在调查中继续使用 NLA。</p>
-<h2>NLA 的未来</h2>
+<h2 id="sec-4">NLA 的未来</h2>
 <p>NLA 有若干局限。</p>
 <p>最重要的局限是 NLA 的解释可能出错。NLA 有时会对上下文作出可验证为假的断言——例如凭空编造记录里并不存在的细节。这类事实性幻觉对照原文很容易识破，但同样的问题也可能出现在关于模型内部推理的断言上，而那些更难核验。实践中，我们读 NLA 解释时看的是它揭示出的主题，而不是单条断言；并且在完全采信之前，会尽量用独立方法交叉验证。</p>
 <p><img src="../media/d50f3937fef4.webp" alt="NLA 也会产生幻觉。例如这里，NLA 声称上下文中出现过“Wearing my white jacket”之类的短语，而实际并没有。" /></p>
@@ -82,7 +83,7 @@
 <p>阅读<a href="https://transformer-circuits.pub/2026/nla/index.html">完整论文</a>。</p>
 <p>在 GitHub 上找到<a href="https://github.com/kitft/natural_language_autoencoders">代码</a>。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../alignment/donating-open-source-petri.html"><span class="lbl">← 上一篇</span><span class="ttl">捐赠我们的开源对齐工具</span></a><a class="next" href="../societal-impacts/claude-personal-guidance.html"><span class="lbl">下一篇 →</span><span class="ttl">人们如何向 Claude 寻求个人建议</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../alignment/donating-open-source-petri.html"><span class="lbl">← 上一篇</span><span class="ttl">捐赠我们的开源对齐工具</span></a><a class="next" href="../societal-impacts/claude-personal-guidance.html"><span class="lbl">下一篇 →</span><span class="ttl">人们如何向 Claude 寻求个人建议</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

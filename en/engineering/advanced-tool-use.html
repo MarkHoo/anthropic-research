@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Introducing advanced tool use on the Claude Developer Platform | Anthropic Research (English)</title>
 <meta name="description" content="We’ve added three new beta features that let Claude discover, learn, and execute tools dynamically. Here’s how they work.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../engineering/advanced-tool-use.html">
 <link rel="alternate" hreflang="en" href="advanced-tool-use.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../engineering/advanced-tool-use.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Engineering</span><span>2025-11-24</span></div><h1>Introducing advanced tool use on the Claude Developer Platform</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Tool Search Tool</a></li><li class="lv3"><a href="#sec-2">The challenge</a></li><li class="lv3"><a href="#sec-3">Our solution</a></li><li class="lv3"><a href="#sec-4">How the Tool Search Tool works</a></li><li class="lv3"><a href="#sec-5">When to use the Tool Search Tool</a></li><li class="lv2"><a href="#sec-6">Programmatic Tool Calling</a></li><li class="lv3"><a href="#sec-7">The challenge</a></li><li class="lv3"><a href="#sec-8">Our solution</a></li><li class="lv3"><a href="#sec-9">How Programmatic Tool Calling works</a></li><li class="lv3"><a href="#sec-10">When to use Programmatic Tool Calling</a></li><li class="lv2"><a href="#sec-11">Tool Use Examples</a></li><li class="lv3"><a href="#sec-12">The challenge</a></li><li class="lv3"><a href="#sec-13">Our solution</a></li><li class="lv3"><a href="#sec-14">When to use Tool Use Examples</a></li><li class="lv2"><a href="#sec-15">Best practices</a></li><li class="lv3"><a href="#sec-16">Layer features strategically</a></li><li class="lv3"><a href="#sec-17">Set up Tool Search Tool for better discovery</a></li><li class="lv3"><a href="#sec-18">Set up Programmatic Tool Calling for correct execution</a></li><li class="lv3"><a href="#sec-19">Set up Tool Use Examples for parameter accuracy</a></li><li class="lv2"><a href="#sec-20">Getting started</a></li><li class="lv2"><a href="#sec-21">Acknowledgements</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Engineering</span><span>2025-11-24</span></div><h1>Introducing advanced tool use on the Claude Developer Platform</h1>
 <blockquote>
 <p>Published: 2025-11-24 | Categories: Engineering</p>
 </blockquote>
@@ -41,8 +42,8 @@
 <p>In internal testing, we’ve found these features have helped us build things that wouldn’t have been possible with conventional tool use patterns. For example,<b> </b><b><a href="https://www.claude.com/claude-for-excel">Claude for Excel</a></b><b> </b>uses Programmatic Tool Calling to read and modify spreadsheets with thousands of rows without overloading the model’s context window.</p>
 <p>Based on our experience, we believe these features open up new possibilities for what you can build with Claude.</p>
 <p><a href="https://www.youtube.com/watch?v=2MJDdzSXL74">Video</a></p>
-<h2>Tool Search Tool</h2>
-<h3>The challenge</h3>
+<h2 id="sec-1">Tool Search Tool</h2>
+<h3 id="sec-2">The challenge</h3>
 <p>MCP tool definitions provide important context, but as more servers connect, those tokens can add up. Consider a five-server setup:</p>
 <ul>
 <li>GitHub: 35 tools (~26K tokens)</li>
@@ -53,7 +54,7 @@
 </ul>
 <p>That's 58 tools consuming approximately 55K tokens before the conversation even starts. Add more servers like Jira (which alone uses ~17K tokens) and you're quickly approaching 100K+ token overhead. At Anthropic, we've seen tool definitions consume 134K tokens before optimization.</p>
 <p>But token cost isn't the only issue. The most common failures are wrong tool selection and incorrect parameters, especially when tools have similar names like <code>notification-send-user</code> vs. <code>notification-send-channel</code>.</p>
-<h3>Our solution</h3>
+<h3 id="sec-3">Our solution</h3>
 <p>Instead of loading all tool definitions upfront, the Tool Search Tool discovers tools on-demand. Claude only sees the tools it actually needs for the current task.</p>
 <p><img src="../../media/e22480cd6785.webp" alt="Tool Search Tool preserves 191,300 tokens of context compared to 122,800 with Claude’s traditional approach." /></p>
 <p><em>Tool Search Tool preserves 191,300 tokens of context compared to 122,800 with Claude’s traditional approach.</em></p>
@@ -70,7 +71,7 @@
 <li>Total context consumption: ~8.7K tokens, preserving 95% of context window</li>
 </ul>
 <p>This represents an 85% reduction in token usage while maintaining access to your full tool library. Internal testing showed significant accuracy improvements on MCP evaluations when working with large tool libraries. Opus 4 improved from 49% to 74%, and Opus 4.5 improved from 79.5% to 88.1% with Tool Search Tool enabled.</p>
-<h3>How the Tool Search Tool works</h3>
+<h3 id="sec-4">How the Tool Search Tool works</h3>
 <p>The Tool Search Tool lets Claude dynamically discover tools instead of loading all definitions upfront. You provide all your tool definitions to the API, but mark tools with <code>defer_loading: true</code> to make them discoverable on-demand. Deferred tools aren't loaded into Claude's context initially. Claude only sees the Tool Search Tool itself plus any tools with <code>defer_loading: false</code> (your most critical, frequently-used tools).</p>
 <p>When Claude needs specific capabilities, it searches for relevant tools. The Tool Search Tool returns references to matching tools, which get expanded into full definitions in Claude's context.</p>
 <p>For example, if Claude needs to interact with GitHub, it searches for &quot;github,&quot; and only <code>github.createPullRequest</code> and <code>github.listIssues</code> get loaded—not your other 50+ tools from Slack, Jira, and Google Drive.</p>
@@ -107,7 +108,7 @@
 }
 </code></pre>
 <p>The Claude Developer Platform provides regex-based and BM25-based search tools out of the box, but you can also implement custom search tools using embeddings or other strategies.</p>
-<h3>When to use the Tool Search Tool</h3>
+<h3 id="sec-5">When to use the Tool Search Tool</h3>
 <p>Like any architectural decision, enabling the Tool Search Tool involves trade-offs. The feature adds a search step before tool invocation, so it delivers the best ROI when the context savings and accuracy improvements outweigh additional latency.</p>
 <p><b>Use it when:</b></p>
 <ul>
@@ -122,14 +123,14 @@
 <li>All tools used frequently in every session</li>
 <li>Tool definitions are compact</li>
 </ul>
-<h2>Programmatic Tool Calling</h2>
-<h3>The challenge</h3>
+<h2 id="sec-6">Programmatic Tool Calling</h2>
+<h3 id="sec-7">The challenge</h3>
 <p>Traditional tool calling creates two fundamental problems as workflows become more complex:</p>
 <ul>
 <li><b>Context pollution from intermediate results</b>: When Claude analyzes a 10MB log file for error patterns, the entire file enters its context window, even though Claude only needs a summary of error frequencies. When fetching customer data across multiple tables, every record accumulates in context regardless of relevance. These intermediate results consume massive token budgets and can push important information out of the context window entirely.</li>
 <li><b>Inference overhead and manual synthesis</b>: Each tool call requires a full model inference pass. After receiving results, Claude must &quot;eyeball&quot; the data to extract relevant information, reason about how pieces fit together, and decide what to do next—all through natural language processing. A five tool workflow means five inference passes plus Claude parsing each result, comparing values, and synthesizing conclusions. This is both slow and error-prone.</li>
 </ul>
-<h3>Our solution</h3>
+<h3 id="sec-8">Our solution</h3>
 <p>Programmatic Tool Calling enables Claude to orchestrate tools through code rather than through individual API round-trips. Instead of Claude requesting tools one at a time with each result being returned to its context, Claude writes code that calls multiple tools, processes their outputs, and controls what information actually enters its context window.</p>
 <p>Claude excels at writing code and by letting it express orchestration logic in Python rather than through natural language tool invocations, you get more reliable, precise control flow. Loops, conditionals, data transformations, and error handling are all explicit in code rather than implicit in Claude's reasoning.</p>
 <h4>Example: Budget compliance check</h4>
@@ -192,7 +193,7 @@ print(json.dumps(exceeded))
 <li><b>Improved accuracy</b>: By writing explicit orchestration logic, Claude makes fewer errors than when juggling multiple tool results in natural language. Internal knowledge retrieval improved from 25.6% to 28.5%; <a href="https://arxiv.org/abs/2311.12983">GIA benchmarks</a> from 46.5% to 51.2%.</li>
 </ul>
 <p>Production workflows involve messy data, conditional logic, and operations that need to scale. Programmatic Tool Calling lets Claude handle that complexity programmatically while keeping its focus on actionable results rather than raw data processing.</p>
-<h3>How Programmatic Tool Calling works</h3>
+<h3 id="sec-9">How Programmatic Tool Calling works</h3>
 <h4>1. Mark tools as callable from code</h4>
 <p>Add code_execution to tools, and set allowed_callers to opt-in tools for programmatic execution:</p>
 <pre><code>{
@@ -255,7 +256,7 @@ print(json.dumps(exceeded))
 }
 </code></pre>
 <p>This is all Claude sees, not the 2000+ expense line items processed along the way.</p>
-<h3>When to use Programmatic Tool Calling</h3>
+<h3 id="sec-10">When to use Programmatic Tool Calling</h3>
 <p>Programmatic Tool Calling adds a code execution step to your workflow. This extra overhead pays off when the token savings, latency improvements, and accuracy gains are substantial.</p>
 <p><b>Most beneficial when:</b></p>
 <ul>
@@ -271,8 +272,8 @@ print(json.dumps(exceeded))
 <li>Working on tasks where Claude should see and reason about all intermediate results</li>
 <li>Running quick lookups with small responses</li>
 </ul>
-<h2>Tool Use Examples</h2>
-<h3>The challenge</h3>
+<h2 id="sec-11">Tool Use Examples</h2>
+<h3 id="sec-12">The challenge</h3>
 <p>JSON Schema excels at defining structure–types, required fields, allowed enums–but it can't express usage patterns: when to include optional parameters, which combinations make sense, or what conventions your API expects.</p>
 <p>Consider a support ticket API:</p>
 <pre><code>{
@@ -318,7 +319,7 @@ print(json.dumps(exceeded))
 <li><b>Parameter correlations: </b>How do <code>escalation.level</code> and <code>escalation.sla_hours</code> relate to priority?</li>
 </ul>
 <p>These ambiguities can lead to malformed tool calls and inconsistent parameter usage.</p>
-<h3>Our solution</h3>
+<h3 id="sec-13">Our solution</h3>
 <p>Tool Use Examples let you provide sample tool calls directly in your tool definitions. Instead of relying on schema alone, you show Claude concrete usage patterns:</p>
 <pre><code>{
     &quot;name&quot;: &quot;create_ticket&quot;,
@@ -364,7 +365,7 @@ print(json.dumps(exceeded))
 <li><b>Optional parameter correlations</b>: Critical bugs have full contact info + escalation with tight SLAs; feature requests have reporter but no contact/escalation; internal tasks have title only</li>
 </ul>
 <p>In our own internal testing, tool use examples improved accuracy from 72% to 90% on complex parameter handling.</p>
-<h3>When to use Tool Use Examples</h3>
+<h3 id="sec-14">When to use Tool Use Examples</h3>
 <p>Tool Use Examples add tokens to your tool definitions, so they’re most valuable when accuracy improvements outweigh the additional cost.</p>
 <p><b>Most beneficial when:</b></p>
 <ul>
@@ -379,9 +380,9 @@ print(json.dumps(exceeded))
 <li>Standard formats like URLs or emails that Claude already understands</li>
 <li>Validation concerns better handled by JSON Schema constraints</li>
 </ul>
-<h2>Best practices</h2>
+<h2 id="sec-15">Best practices</h2>
 <p>Building agents that take real-world actions means handling scale, complexity, and precision simultaneously. These three features work together to solve different bottlenecks in tool use workflows. Here's how to combine them effectively.</p>
-<h3>Layer features strategically</h3>
+<h3 id="sec-16">Layer features strategically</h3>
 <p>Not every agent needs to use all three features for a given task. Start with your biggest bottleneck:</p>
 <ul>
 <li>Context bloat from tool definitions → Tool Search Tool</li>
@@ -390,7 +391,7 @@ print(json.dumps(exceeded))
 </ul>
 <p>This focused approach lets you address the specific constraint limiting your agent's performance, rather than adding complexity upfront.</p>
 <p>Then layer additional features as needed. They're complementary: Tool Search Tool ensures the right tools are found, Programmatic Tool Calling ensures efficient execution, and Tool Use Examples ensure correct invocation.</p>
-<h3>Set up Tool Search Tool for better discovery</h3>
+<h3 id="sec-17">Set up Tool Search Tool for better discovery</h3>
 <p>Tool search matches against names and descriptions, so clear, descriptive definitions improve discovery accuracy.</p>
 <pre><code>// Good
 {
@@ -410,7 +411,7 @@ Jira ticket tracking, and GitHub repository operations. Use the tool search
 to find specific capabilities.
 </code></pre>
 <p>Keep your three to five most-used tools always loaded, defer the rest. This balances immediate access for common operations with on-demand discovery for everything else.</p>
-<h3>Set up Programmatic Tool Calling for correct execution</h3>
+<h3 id="sec-18">Set up Programmatic Tool Calling for correct execution</h3>
 <p>Since Claude writes code to parse tool outputs, document return formats clearly. This helps Claude write correct parsing logic:</p>
 <pre><code>{
     &quot;name&quot;: &quot;get_orders&quot;,
@@ -429,7 +430,7 @@ Returns:
 <li>Tools that can run in parallel (independent operations)</li>
 <li>Operations safe to retry (idempotent)</li>
 </ul>
-<h3>Set up Tool Use Examples for parameter accuracy</h3>
+<h3 id="sec-19">Set up Tool Use Examples for parameter accuracy</h3>
 <p>Craft examples for behavioral clarity:</p>
 <ul>
 <li>Use realistic data (real city names, plausible prices, not &quot;string&quot; or &quot;value&quot;)</li>
@@ -437,7 +438,7 @@ Returns:
 <li>Keep it concise: 1-5 examples per tool</li>
 <li>Focus on ambiguity (only add examples where correct usage isn't obvious from schema)</li>
 </ul>
-<h2>Getting started</h2>
+<h2 id="sec-20">Getting started</h2>
 <p>These features are available in beta. To enable them, add the beta header and include the tools you need:</p>
 <pre><code>client.beta.messages.create(
     betas=[&quot;advanced-tool-use-2025-11-20&quot;],
@@ -458,10 +459,10 @@ Returns:
 </ul>
 <p>These features move tool use from simple function calling toward intelligent orchestration. As agents tackle more complex workflows spanning dozens of tools and large datasets, dynamic discovery, efficient execution, and reliable invocation become foundational.</p>
 <h2>We're excited to see what you build.</h2>
-<h2>Acknowledgements</h2>
+<h2 id="sec-21">Acknowledgements</h2>
 <p>Written by Bin Wu, with contributions from Adam Jones, Artur Renault, Henry Tay, Jake Noble, Noah Picard, Sam Jiang, and the Claude Developer Platform team. This work builds on foundational research by Chris Gorgolewski, Daniel Jiang, Jeremy Fox and Mike Lambert. We also drew inspiration from across the AI ecosystem, including <a href="https://github.com/9600dev/llmvm">Joel Pobar's LLMVM</a>, <a href="https://blog.cloudflare.com/code-mode/">Cloudflare's Code Mode</a> and <a href="https://www.anthropic.com/engineering/code-execution-with-mcp">Code Execution as MCP</a>. Special thanks to Andy Schumeister, Hamish Kerr, Keir Bradwell, Matt Bleifer and Molly Vorwerck for their support.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../economics/estimating-productivity-gains.html"><span class="lbl">← Previous</span><span class="ttl">Estimating AI productivity gains from Claude conversations</span></a><a class="next" href="../alignment/prompt-injection-defenses.html"><span class="lbl">Next →</span><span class="ttl">Mitigating the risk of prompt injections in browser use</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../economics/estimating-productivity-gains.html"><span class="lbl">← Previous</span><span class="ttl">Estimating AI productivity gains from Claude conversations</span></a><a class="next" href="../alignment/prompt-injection-defenses.html"><span class="lbl">Next →</span><span class="ttl">Mitigating the risk of prompt injections in browser use</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

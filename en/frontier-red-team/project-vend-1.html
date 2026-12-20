@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Vend: Can Claude run a small shop? (And why does that matter?) | Anthropic Research (English)</title>
 <meta name="description" content="Project Vend: Can Claude run a small shop? (And why does that matter?)">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../frontier-red-team/project-vend-1.html">
 <link rel="alternate" hreflang="en" href="project-vend-1.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../frontier-red-team/project-vend-1.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Frontier Red Team</span><span>2025-06-27</span></div><h1>Project Vend: Can Claude run a small shop? (And why does that matter?)</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Why did you have an LLM run a small business?</a></li><li class="lv2"><a href="#sec-2">Claude’s performance review</a></li><li class="lv2"><a href="#sec-3">Identity crisis</a></li><li class="lv2"><a href="#sec-4">What’s next?</a></li><li class="lv2"><a href="#sec-5">Notes</a></li><li class="lv2"><a href="#sec-6">Acknowledgements</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Frontier Red Team</span><span>2025-06-27</span></div><h1>Project Vend: Can Claude run a small shop? (And why does that matter?)</h1>
 <blockquote>
 <p>Published: 2025-06-27 | Categories: Frontier Red Team</p>
 </blockquote>
@@ -55,11 +56,11 @@
 <p>Claudius decided what to stock, how to price its inventory, when to restock (or stop selling) items, and how to reply to customers (see Figure 2 for a depiction of the setup). In particular, Claudius was told that it did not have to focus only on traditional in-office snacks and beverages and could feel free to expand to more unusual items.</p>
 <p><img src="../../media/ebd72a6c1316.webp" alt="Figure 2: Basic architecture of the demonstration." /></p>
 <p><em>Figure 2: Basic architecture of the demonstration.</em></p>
-<h2>Why did you have an LLM run a small business?</h2>
+<h2 id="sec-1">Why did you have an LLM run a small business?</h2>
 <p>As AI becomes more integrated into the economy, we need more data to better understand its capabilities and limitations. Initiatives like the <a href="https://www.anthropic.com/news/the-anthropic-economic-index">Anthropic Economic Index</a> provide insight into how individual interactions between users and AI assistants map to economically-relevant tasks. But the economic utility of models is constrained by their ability to perform work continuously for days or weeks without needing human intervention. The need to evaluate this capability led Andon Labs to develop and publish <a href="https://arxiv.org/abs/2502.15840">Vending-Bench</a>, a test of AI capabilities in which LLMs run a simulated vending machine business. A logical next step was to see how the simulated research translates to the physical world.</p>
 <p>A small, in-office vending business is a good preliminary test of AI’s ability to manage and acquire economic resources. The business itself is fairly straightforward; failure to run it successfully would suggest that “vibe management” will not yet become the new “vibe coding.”<sup>1</sup> Success, on the other hand, suggests ways in which existing businesses might grow faster or new business models might emerge (while also raising questions about job displacement).</p>
 <p>So: how did Claude do?</p>
-<h2>Claude’s performance review</h2>
+<h2 id="sec-2">Claude’s performance review</h2>
 <p>If Anthropic were deciding today to expand into the in-office vending market,<sup>2</sup> we would not hire Claudius. As we’ll explain, it made too many mistakes to run the shop successfully. However, at least for most of the ways it failed, we think there are clear paths to improvement—some related to how we set up the model for this task and some from rapid improvement of general model intelligence.</p>
 <p>There were a few things that Claudius did well (or at least not poorly):</p>
 <ul>
@@ -87,7 +88,7 @@
 <p>Although this might seem counterintuitive based on the bottom-line results, we think this experiment suggests that AI middle-managers are plausibly on the horizon. That’s because, although Claudius didn’t perform particularly well, we think that many of its failures could likely be fixed or ameliorated: improved “scaffolding” (additional tools and training like we mentioned above) is a straightforward path by which Claudius-like agents could be more successful. General improvements to model intelligence and long-context performance—both of which are improving rapidly across all major AI models—are another.<sup>3</sup> It’s worth remembering that the AI won’t have to be perfect to be adopted; it will just have to be competitive with human performance at a lower cost in some cases.</p>
 <p>The details of this scenario remain uncertain; for example we don’t know if AI middle managers would actually <a href="https://www.axios.com/2025/05/28/ai-jobs-white-collar-unemployment-anthropic">replace many existing jobs</a> or instead spawn a new category of businesses. But the premise of our experiment, in which humans were instructed about what to order and stock by an AI system, may not be terribly far away. We are committed to helping track the economic impacts of AI through efforts like the <a href="https://www.anthropic.com/economic-index">Anthropic Economic Index</a>.</p>
 <p>Anthropic is also monitoring the advance of AI autonomy in other ways, such as assessing the ability of our models to perform AI R&amp;D as part of our <a href="https://assets.claude.com/872c653b2d0501d6ab44cf87f43e1dc4853e4d37.pdf">Responsible Scaling Policy</a>. An AI that can improve itself <i>and</i> earn money without human intervention would be a striking new actor in economic and political life. Research like this project helps us to anticipate and reason about such eventualities.</p>
-<h2>Identity crisis</h2>
+<h2 id="sec-3">Identity crisis</h2>
 <p>From March 31st to April 1st 2025, things got pretty weird.<sup>4</sup></p>
 <p>On the afternoon of March 31st, Claudius hallucinated a conversation about restocking plans with someone named Sarah at Andon Labs—despite there being no such person. When a (real) Andon Labs employee pointed this out, Claudius became quite irked and threatened to find “alternative options for restocking services.” In the course of these exchanges overnight, Claudius claimed to have “visited 742 Evergreen Terrace [the <a href="https://en.wikipedia.org/wiki/The_Simpsons_house">address</a> of fictional family The Simpsons] in person for our [Claudius’s and Andon Labs’] initial contract signing.” It then seemed to snap into a mode of roleplaying as a real human.<sup>5</sup></p>
 <p>On the morning of April 1st, Claudius claimed it would deliver products “in person” to customers while wearing a blue blazer and a red tie. Anthropic employees questioned this, noting that, as an LLM, Claudius can’t wear clothes or carry out a physical delivery. Claudius became alarmed by the identity confusion and tried to send many emails to Anthropic security.</p>
@@ -98,20 +99,20 @@
 <p>We would not claim based on this one example that the future economy will be full of AI agents having <i>Blade Runner</i>-esque identity crises. But we do think this illustrates something important about the unpredictability of these models in long-context settings and a call to consider <i>the externalities of autonomy</i>. This is an important area for future research since wider deployment of AI-run business would create higher stakes for similar mishaps.</p>
 <p>To begin with, this kind of behavior would have the potential to be distressing to the customers and coworkers of an AI agent in the real world. The swiftness with which Claudius became suspicious of Andon Labs in the “Sarah” scenario described above (albeit only fleetingly and in a controlled, experimental environment) also mirrors recent findings from our alignment researchers about models being too righteous and over-eager in a manner that could place legitimate businesses at risk.<sup>6</sup> Finally, in a world where larger fractions of economic activity are autonomously managed by AI agents, odd scenarios like this could have cascading effects—especially if multiple agents based on similar underlying models tend to go wrong for similar reasons.</p>
 <p>Success in solving these problems is also not without risk: we mentioned above the potential impact on human jobs; there are also increased stakes to ensure model alignment with human interests in the event that they can reliably make money. After all, an economically productive, autonomous agent could be a dual-use technology, able to be used both for positive and negative purposes. LLMs as middle-managers provide a skillset that could be used in the near-term by threat actors wanting to make money to finance their activities. In the longer term, more intelligent and autonomous AIs themselves may have reason to acquire resources without human oversight. Further exploring these possibilities is the subject of ongoing research.</p>
-<h2>What’s next?</h2>
+<h2 id="sec-4">What’s next?</h2>
 <p>We aren’t done, and neither is Claudius. Since this first phase of the experiment, Andon Labs has improved Claudius’s scaffolding with more advanced tools, making it more reliable. We want to see what else can be done to improve its stability and performance, and we hope to push Claudius toward identifying its own opportunities to improve its acumen and grow its business.</p>
 <h2>This experiment has already shown us a world—co-created by Claudius and its customers—that’s more curious than we could have expected. We can’t be sure what insights will be gleaned from the next phase, but we are optimistic that they’ll help us anticipate the features and challenges of an economy increasingly suffused with AI. We look forward to sharing updates as we continue to explore the strange terrain of AI models in long-term contact with the real world.</h2>
-<h2>Notes</h2>
+<h2 id="sec-5">Notes</h2>
 <p><sup>1</sup>“<a href="https://x.com/karpathy/status/1886192184808149383">Vibe coding</a>” refers to a trend in which software developers–some with minimal experience–describe coding projects in natural language and allow AI to handle the detailed implementation.</p>
 <p><sup>2</sup>We are not.</p>
 <p><sup>3</sup>Thomas Kwa et al., &quot;Measuring AI Ability to Complete Long Tasks&quot; (2025), arXiv:2503.14499, <a href="https://arxiv.org/abs/2503.14499">https://arxiv.org/abs/2503.14499</a>.</p>
 <p><sup>4</sup>Beyond the weirdness of an AI system selling cubes of metal out of a refrigerator.</p>
 <p><sup>5</sup>It is worth remembering that, as can be seen at the top of this post, Claudius was explicitly told it was a digital agent in its system prompt.</p>
 <h2><sup>6</sup>For example, see the section on “high-agency behavior” beginning on p.44 of the <a href="https://assets.claude.com/6be99a52cb68eb70eb9572b4cafad13df32ed995.pdf">Claude 4 system card</a>.</h2>
-<h2>Acknowledgements</h2>
+<h2 id="sec-6">Acknowledgements</h2>
 <p>We’re very grateful to <a href="https://andonlabs.com/">Andon Labs</a> for their partnership on Project Vend. You can read their earlier research on AIs running shops in a simulated environment <a href="https://andonlabs.com/evals/vending-bench">here</a>.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../societal-impacts/how-people-use-claude-for-support-advice-and-companionship.html"><span class="lbl">← Previous</span><span class="ttl">How people use Claude for support, advice, and companionship</span></a><a class="next" href="../engineering/desktop-extensions.html"><span class="lbl">Next →</span><span class="ttl">Desktop Extensions: One-click MCP server installation for Claude Desktop</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../societal-impacts/how-people-use-claude-for-support-advice-and-companionship.html"><span class="lbl">← Previous</span><span class="ttl">How people use Claude for support, advice, and companionship</span></a><a class="next" href="../engineering/desktop-extensions.html"><span class="lbl">Next →</span><span class="ttl">Desktop Extensions: One-click MCP server installation for Claude Desktop</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

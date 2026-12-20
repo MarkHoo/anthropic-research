@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>为什么我们把大语言模型认真视作一种潜在的生物风险来源？ | ForesAi 研究</title>
 <meta name="description" content="本文解释为什么我们认为，评估生物风险并加以防护，是负责任地开发 AI 的关键一环。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="biorisk.html">
 <link rel="alternate" hreflang="en" href="../en/frontier-red-team/biorisk.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/frontier-red-team/biorisk.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2025-09-05</span></div><h1>为什么我们把大语言模型认真视作一种潜在的生物风险来源？</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">AI 究竟和危险武器有什么关系？</a></li><li class="lv2"><a href="#sec-2">为什么要聚焦生物风险？</a></li><li class="lv2"><a href="#sec-3">专家对生物学的了解不是比 AI 模型更多吗？</a></li><li class="lv2"><a href="#sec-4">大语言模型的知识在实际场景中有用吗？</a></li><li class="lv2"><a href="#sec-5">可以做些什么来应对生物风险？</a></li><li class="lv3"><a href="#sec-6">信息共享</a></li><li class="lv3"><a href="#sec-7">部署防护</a></li><li class="lv3"><a href="#sec-8">国家层面的行动</a></li><li class="lv2"><a href="#sec-9">注释</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2025-09-05</span></div><h1>为什么我们把大语言模型认真视作一种潜在的生物风险来源？</h1>
 <blockquote>
 <p>发布时间：2025-09-05 ｜ 分类：前沿红队</p>
 </blockquote>
@@ -33,15 +34,15 @@
 <p>Anthropic 发布 Claude Opus 4 时，我们<a href="https://www.anthropic.com/news/activating-asl3-protections">启用了 AI 安全等级 3</a>（ASL-3）防护，其中的部署措施专门聚焦于防止模型协助某些与化学、生物、放射与核（CBRN）武器开发相关的任务。正如当时所说，这是一项预防性决定：模型在我们的评估上表现提升，意味着我们已无法有把握地排除——最先进的模型可能会给只有基础 STEM 背景的人在试图开发此类武器时提供助力。鉴于我们对潜在后果的评估，评估工作与相应安全措施的一个主要初期重点是生物武器。本文想进一步展开我们对 AI 与生物风险（biorisk）的看法。</p>
 <p>有一点很醒目，却未必合乎直觉：前沿 AI 实验室发布的每一份安全框架，都会以某种方式提到生物风险。<sup>1</sup> 毕竟，前沿大语言模型（LLM）是通才，通常并不针对生物应用做专门化（不像 AlphaFold 这类其他基础模型）。也正因为这种通才属性，本可优先处理的其他安全威胁有很多。我们理解，在考虑 AI 的安全影响时，为什么会有人怀疑把生物风险摆在优先位置是否合理。本文就来回应这样一位怀疑者可能提出的几个问题。</p>
 <p><b>我们的目的不是制造恐慌；关于 AI 与生物风险的讨论，明确属于低概率／高影响情景一类。</b><b><sup>2</sup></b><b> 相反，我们想说明：为什么评估这些风险并加以防护，是负责任 AI 开发的关键一环。</b></p>
-<h2>AI 究竟和危险武器有什么关系？</h2>
+<h2 id="sec-1">AI 究竟和危险武器有什么关系？</h2>
 <p>我们担忧 AI 可能协助恶意行为者获取和研发武器，既因为它与历史上的信息通信技术相似，也因为它与之不同。</p>
 <p>近些年，恐怖组织迅速采用了加密通信、加密货币、社交媒体等技术，AI 也不会例外。正如想查“怎么造武器”的人，从过去得去弄到纸质小册子或手册，变成了上网搜索，我们可以预期他们会转而向 AI 提问。</p>
 <p>不同之处在于，AI 有可能充当真正的助手。互联网上充斥着相互矛盾、误导性的信息；而当一个人在复杂又陌生的流程中遇到困难时，网页无法提供实时协助。足够先进的 AI 模型可以充当可靠信息的向导、提供那些只可意会、难以获取的实操知识，还能作为研究助理即时处理数据、生成洞见。</p>
-<h2>为什么要聚焦生物风险？</h2>
+<h2 id="sec-2">为什么要聚焦生物风险？</h2>
 <p>在向 AI 寻求协助的威胁行为者这个范畴里，生物风险——以及更广义的灾难性风险——绝不是唯一的担忧。事实上，我们投入了相当资源研究 AI 对<a href="https://red.anthropic.com/2025/cyber-toolkits/">网络安全</a>的潜在影响，并<a href="https://www.anthropic.com/news/detecting-and-countering-malicious-uses-of-claude-march-2025">搜集情报</a>，了解那些企图通过欺诈、恶意软件开发、影响力行动等途径造成危害的人对我们平台的实际使用情况。</p>
 <p>尽管如此，至少有两个因素让生物风险格外令人担忧。第一，一次成功的生物攻击，潜在后果异常严重。用病毒发动的攻击，其影响可能远远扩散到最初目标之外，这与作用范围更局部的武器有质的不同。</p>
 <p>第二，生物技术其他领域的进步，可能已经降低了某些曾充当“被动生物防御”的实物门槛。例如核酸合成成本持续下降、试剂套件标准化、PCR 仪等标准分子生物学设备容易获得，都让材料获取不再是那么大的瓶颈；AI 模型又进一步压低了信息与诀窍的门槛。于是，高后果与可行性上升这两点叠加，使得应对 AI 带来的额外生物风险成为一项重要优先事项。</p>
-<h2>专家对生物学的了解不是比 AI 模型更多吗？</h2>
+<h2 id="sec-3">专家对生物学的了解不是比 AI 模型更多吗？</h2>
 <p>大语言模型的训练数据海量且庞杂，从金融模型到同人小说都有；在训练过程中，它们几乎对每样东西都学到了一点。既然训练数据里包含科学论文、书籍，以及关于生物科学的在线讨论，模型便连同其他一切一起吸收了蛋白结构、基因工程技术、病毒学与合成生物学的信息。可能出人意料的是，随着模型变强，这类生物学知识增长到了何种程度。</p>
 <p>诚然，Claude 和其他大语言模型目前还无法在专家水平上自主做科学。但在若干为检验与生物学潜在危险方面相关知识而设计的评估上，模型正在逼近——有时甚至超过——人类专家的表现。</p>
 <p>不到一年，Claude 从在一项考察实验室场景下病毒学故障排查的评估上不如世界级专家，变成了明显超过这一基准（见图 1）。</p>
@@ -49,7 +50,7 @@
 <p><em>Figure 1：Claude 在 VCT 上的表现持续提升；VCT 由 SecureBio 设计，用于评估模型在病毒学任务排查上的能力。</em></p>
 <p>在多个基准上我们都看到这种超过专家表现的情况，分子生物学领域尤其明显。</p>
 <p>而且，这项评估里的人类基准，是科学家在自己专长内回答问题。因此不只是大语言模型能形成人类专家难以企及的跨子学科知识广度，它们在某些情况下甚至能在专家自己的地盘上反超。</p>
-<h2>大语言模型的知识在实际场景中有用吗？</h2>
+<h2 id="sec-4">大语言模型的知识在实际场景中有用吗？</h2>
 <p>考量 AI 对生物风险的贡献时，我们需要的不只是它在测验里考得怎样，还得看有真人参与、贴近真实威胁情景的评估。而且，正如我们把 AI 知识与专家作比较来打基准，衡量 AI 的效用也需要与最易获得的替代方案比较——在这里就是互联网。</p>
 <p>为同时满足这两条，我们做了几项对照试验，衡量 AI 协助拟定一份假想生物武器获取流程的能力。参与者最多有两天时间起草一份完整的生物武器获取计划：对照组只能使用基础互联网资源，模型协助组则额外可以使用去掉防护的 Claude。（在这类有限情形下，向可信合作方提供无防护版本的模型，对于更准确地评估该技术的最大能力很重要。）最终方案由生物防御专家按一份详细评分表打分，评估获取路径上的关键步骤。能使用 Claude 4 系列模型——尤其 Claude Opus 4——的参与者得分明显更高，方案中的关键性失败也远少于仅用互联网的对照组。</p>
 <p><img src="../media/12a9f267a25b.webp" alt="" /></p>
@@ -62,23 +63,23 @@
 <p>2024 年，我们用基础生物学实验方案做了一次初步的湿实验室助力试验：部分参与者可以使用某个版本的 Claude，其他人只能用互联网。这项研究里我们没有观察到任何助力效应。不过我们注意到，包括仅用互联网组在内的所有参与者，在真实实验室中的各项任务都完成得意外地好。因此，尽管这项试点研究没能就 AI 助力给出强有力的正反证据，它确实提示：默会知识这个瓶颈，或许并不像很多人说的那么显著。需要说明，这是一次规模很小（n=8）的实验，要求参与者完成的方案也相当基础。尽管如此，这一发现凸显出扩大研究规模的重要性——更大的研究能进一步揭示默会知识的作用，以及 AI 在真实实验室中提供助力的可能性。</p>
 <p>为跟进这项初步研究，我们正通过<a href="https://www.frontiermodelforum.org/">前沿模型论坛</a>（FMF）<a href="https://www.frontiermodelforum.org/updates/latest-from-the-fmf-grant-making-to-address-ai-bio-risk-challenges/">共同资助一项更大规模的研究</a>，进一步考察 AI 协助人们在实验室里完成真实任务的能力。这项湿实验室研究与大流行病预防非营利组织 <a href="https://sentinelbio.org/">Sentinel Bio</a> 合作，将通过模拟我们所担忧的许多情景来收集证据，其中包括 AI 能否把非专家提升到足以完成专家级实验室生物学任务的程度。对照组的表现将让我们更好判断默会知识在多大程度上限制了非专家的实验室表现；而由于样本量更大，与实验组的对比也能更清楚地度量助力幅度。</p>
 <p>我们期待从这项研究的结果中获得更多认识，它将为我们评估风险提供重要依据。</p>
-<h2>可以做些什么来应对生物风险？</h2>
-<h3>信息共享</h3>
+<h2 id="sec-5">可以做些什么来应对生物风险？</h2>
+<h3 id="sec-6">信息共享</h3>
 <p>我们目前聚焦于评估 AI 模型协助非专家制造生物威胁的能力，这一方向既来自与生物防御专家的磋商，也来自我们对大语言模型能力演进的理解。</p>
 <p>不过我们清楚，这远不是 AI 可能助长生物风险的唯一情景。我们在研究这些情景上有所投入，但各国政府对威胁行为者的计划与意图有着不同的知识与专长。我们从与美国<a href="https://www.nist.gov/caisi">AI 标准与创新中心</a>（CAISI）和英国 <a href="https://www.aisi.gov.uk/">AI 安全研究所</a>的自愿合作及部署前测试中获益良多，也期待有更多机会深化与政府的协作。<a href="https://red.anthropic.com/2025/nuclear-safeguards/">公私合作</a>让政府在理解威胁态势上的专长，与业界对前沿 AI 的知识形成互补，是优化生物风险评估与缓解的一条很有希望的路径。</p>
 <p>我们认为支持透明度规范很重要——比如推动开发者建立安全开发框架（如 Anthropic 的<a href="https://www.anthropic.com/rsp-updates">负责任扩展政策</a>）、公布危险能力模型评估的结果——以便随着模型能力持续增长，让社会了解 AI 带来的影响。</p>
-<h3>部署防护</h3>
+<h3 id="sec-7">部署防护</h3>
 <p>我们基于<a href="https://www.anthropic.com/research/constitutional-classifiers">宪法式分类器</a>研究开发了自动化部署防护。这类分类器护栏通过实时监控输入与输出，拦截一小类潜在有害信息。对那些无法排除“可能实质性助力威胁行为者”的模型，我们会启用该防护；迄今为止只有 Claude Opus 4 系列，且是作为<a href="https://www.anthropic.com/news/activating-asl3-protections">预防性措施</a>。（ASL-3 防护的实施细节见这份<a href="https://assets.claude.com/807c59454757214bfd37592d6e048079cd7a7728.pdf">报告</a>。）</p>
 <p>在所有模型上，我们的 <a href="https://www.anthropic.com/news/building-safeguards-for-claude">Safeguards</a> 团队都会监控平台活动中的滥用迹象，包括生物学的危险应用。这类监控为滥用模式提供洞见，也帮助我们判断是否需要、以及何时采取执法行动。</p>
-<h3>国家层面的行动</h3>
+<h3 id="sec-8">国家层面的行动</h3>
 <p>看到生物安全被列为美国新<a href="https://whitehouse.gov/wp-content/uploads/2025/07/Americas-AI-Action-Plan.pdf">AI 行动计划</a>的关键组成部分，我们感到鼓舞。无论是强调通过 CAISI 开展国家安全评估，还是着手强化核酸合成筛查，都将有助于增强对生物风险的韧性。</p>
 <h2>AI 与生物风险这一话题充满不确定性——关于威胁行为者、关于模型能力，也关于这些能力究竟如何转化为风险。但我们相信，越来越多的证据，加上生物威胁本身的沉重分量，意味着这是 AI 开发者与政策制定者都必须关注的议题。我们会继续分享生物风险方面的工作，以推进这场关键讨论。</h2>
-<h2>注释</h2>
+<h2 id="sec-9">注释</h2>
 <p><sup>1</sup>依据对 METR 在 <a href="https://metr.org/faisc">https://metr.org/faisc</a> 汇集并发布的安全框架的梳理，截至 2025 年 7 月。</p>
 <p><sup>2</sup>事实上，这一风险的量级（甚至我们能否有意义地估计这一量级）在 Anthropic 内部也是健康争论的来源。</p>
 <p><sup>3</sup>这些结果为此前研究提供了重要更新。2023 年一项<a href="https://www.rand.org/pubs/research_reports/RRA2977-2.html">采用类似研究设计的实验</a>发现，用大语言模型拟定的生物武器攻击计划与仅用互联网相比，没有统计上显著的差异。不过正如该研究作者当时所指出的：“鉴于 AI 演进之快，审慎的做法是持续关注大语言模型技术的后续发展。”2025 年年中的前沿 AI 模型已明显强于 2023 年末，而我们的结果表明，它们如今正显出更清晰的预警信号：确实在助长生物风险。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../engineering/writing-tools-for-agents.html"><span class="lbl">← 上一篇</span><span class="ttl">为智能体写出有效工具——与智能体一起</span></a><a class="next" href="../uncategorized/anthropic-education-report-how-educators-use-claude.html"><span class="lbl">下一篇 →</span><span class="ttl">Anthropic 教育报告：教育工作者如何使用 Claude</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../engineering/writing-tools-for-agents.html"><span class="lbl">← 上一篇</span><span class="ttl">为智能体写出有效工具——与智能体一起</span></a><a class="next" href="../uncategorized/anthropic-education-report-how-educators-use-claude.html"><span class="lbl">下一篇 →</span><span class="ttl">Anthropic 教育报告：教育工作者如何使用 Claude</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

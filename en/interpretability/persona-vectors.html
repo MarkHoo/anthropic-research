@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Persona vectors: Monitoring and controlling character traits in language models | Anthropic Research (English)</title>
 <meta name="description" content="In a new paper, we identify patterns of activity within an AI model’s neural network that control its character traits, which we call persona vectors.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../interpretability/persona-vectors.html">
 <link rel="alternate" hreflang="en" href="persona-vectors.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../interpretability/persona-vectors.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Interpretability</span><span>2025-08-01</span></div><h1>Persona vectors: Monitoring and controlling character traits in language models</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Extracting persona vectors</a></li><li class="lv2"><a href="#sec-2">What can we do with persona vectors?</a></li><li class="lv2"><a href="#sec-3">Conclusion</a></li><li class="lv2"><a href="#sec-4">Acknowledgements</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Interpretability</span><span>2025-08-01</span></div><h1>Persona vectors: Monitoring and controlling character traits in language models</h1>
 <blockquote>
 <p>Published: 2025-08-01 | Categories: Interpretability</p>
 </blockquote>
@@ -41,7 +42,7 @@
 <p><em>Our automated pipeline takes as input a personality trait (e.g. “evil”) along with a natural-language description, and identifies a “persona vector”: a pattern of activity inside the model’s neural network that controls that trait. Persona vectors can be used for various applications, including preventing unwanted personality traits from emerging.</em></p>
 <p>We demonstrate these applications on two open-source models, Qwen 2.5-7B-Instruct and Llama-3.1-8B-Instruct.</p>
 <p>Persona vectors are a promising tool for understanding why AI systems develop and express different behavioral characteristics, and for ensuring they remain aligned with human values.</p>
-<h2>Extracting persona vectors</h2>
+<h2 id="sec-1">Extracting persona vectors</h2>
 <p>AI models <a href="https://www.anthropic.com/research/mapping-mind-language-model">represent abstract concepts</a> as patterns of activations within their neural network. Building on prior <a href="https://arxiv.org/abs/2308.10248">research</a> <a href="https://arxiv.org/abs/2310.01405">in</a> <a href="https://arxiv.org/abs/2312.06681">the</a> <a href="https://arxiv.org/abs/2501.17148">field</a>, we applied a technique to extract the patterns the model uses to represent <i>character traits</i> – like evil, sycophancy (insincere flattery), or propensity to hallucinate (make up false information). We do so by comparing the activations in the model when it is exhibiting the trait to the activations when it is not. We call these patterns <i>persona vectors</i>.</p>
 <p><img src="../../media/ba8471939279.webp" alt="Given a personality trait and a description, our pipeline automatically generates prompts that elicit opposing behaviors (e.g., evil vs. non-evil responses). Persona vectors are obtained by identifying the difference in neural activity between responses exhibiting the target trait and those that do not." /></p>
 <p><em>Given a personality trait and a description, our pipeline automatically generates prompts that elicit opposing behaviors (e.g., evil vs. non-evil responses). Persona vectors are obtained by identifying the difference in neural activity between responses exhibiting the target trait and those that do not.</em></p>
@@ -49,7 +50,7 @@
 <p><img src="../../media/208dee63b463.webp" alt="Examples of steered responses demonstrating successful elicitation of evil, sycophantic, and hallucinating behaviors." /></p>
 <p><em>Examples of steered responses demonstrating successful elicitation of evil, sycophantic, and hallucinating behaviors.</em></p>
 <p>A key component of our method is that it is automated. In principle, we can extract persona vectors for <i>any</i> trait, given only a definition of what the trait means. In our paper, we focus primarily on three traits—evil, sycophancy, and hallucination—but we also conduct experiments with politeness, apathy, humor, and optimism.</p>
-<h2>What can we do with persona vectors?</h2>
+<h2 id="sec-2">What can we do with persona vectors?</h2>
 <p>Once we've extracted these vectors, they become powerful tools for both monitoring and control of models’ personality traits.</p>
 <h3>1. Monitoring personality shifts during deployment</h3>
 <p>AI models’ personalities can shift during deployment due to side effects of user instructions, intentional jailbreaks, or gradual drift over the course of a conversation. They can also shift throughout model training—for instance, training models based on human feedback can make them more sycophantic.</p>
@@ -72,13 +73,13 @@
 <p><img src="../../media/19b7755f998a.webp" alt="We select subsets from LMSYS-CHAT-1M based on “projection difference,” an estimate of how much a training sample would increase a certain personality trait – high (red), random (green), and low (orange). Models finetuned on high projection difference samples show elevated trait expression compared to random samples; models finetuned on low projection difference samples typically show the reverse effect. This pattern holds even with LLM data filtering that removes samples explicitly exhibiting target traits prior to the analysis. Example trait-exhibiting responses are shown from the model trained on high projection difference samples (bottom)." /></p>
 <p><em>We select subsets from LMSYS-CHAT-1M based on “projection difference,” an estimate of how much a training sample would increase a certain personality trait – high (red), random (green), and low (orange). Models finetuned on high projection difference samples show elevated trait expression compared to random samples; models finetuned on low projection difference samples typically show the reverse effect. This pattern holds even with LLM data filtering that removes samples explicitly exhibiting target traits prior to the analysis. Example trait-exhibiting responses are shown from the model trained on high projection difference samples (bottom).</em></p>
 <p>Interestingly, our method was able to catch some dataset examples that weren’t obviously problematic to the human eye, and that an LLM judge wasn’t able to flag. For instance, we noticed that some samples involving requests for romantic or sexual roleplay activate the sycophancy vector, and that samples in which a model responds to underspecified queries promote hallucination.</p>
-<h2>Conclusion</h2>
+<h2 id="sec-3">Conclusion</h2>
 <p>Large language models like Claude are designed to be helpful, harmless, and honest, but their personalities can go haywire in unexpected ways. Persona vectors give us some handle on where models acquire these personalities, how they fluctuate over time, and how we can better control them.</p>
 <h2><a href="https://arxiv.org/abs/2507.21509">Read the full paper</a> for more on our methodology and findings.</h2>
-<h2>Acknowledgements</h2>
+<h2 id="sec-4">Acknowledgements</h2>
 <p>This research was led by participants in our <a href="https://alignment.anthropic.com/2024/anthropic-fellows-program/">Anthropic Fellows</a> program.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/cyber-competitions.html"><span class="lbl">← Previous</span><span class="ttl">Claude is competitive with humans in (some) cyber competitions</span></a><a class="next" href="../frontier-red-team/claude-4-cyber.html"><span class="lbl">Next →</span><span class="ttl">Detailed cyber evaluations of Claude 4</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/cyber-competitions.html"><span class="lbl">← Previous</span><span class="ttl">Claude is competitive with humans in (some) cyber competitions</span></a><a class="next" href="../frontier-red-team/claude-4-cyber.html"><span class="lbl">Next →</span><span class="ttl">Detailed cyber evaluations of Claude 4</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

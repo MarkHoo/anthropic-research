@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>编码智能体能加速社会科学吗？ | ForesAi 研究</title>
 <meta name="description" content="我们随机给 400 位社会科学家开放了 Claude Code。六个月后，他们比对照组多启动了 14% 的实证项目，但并未提交或发布更多论文。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="social-science-rct.html">
 <link rel="alternate" hreflang="en" href="../en/economics/social-science-rct.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/economics/social-science-rct.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">经济学</span><span>2026-12-07</span></div><h1>编码智能体能加速社会科学吗？</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">引言</a></li><li class="lv2"><a href="#sec-2">谁在采用编码智能体，有多快？</a></li><li class="lv2"><a href="#sec-3">改变研究的技艺</a></li><li class="lv2"><a href="#sec-4">更多、更好的研究？</a></li><li class="lv2"><a href="#sec-5">研究者对 AI 影响的看法</a></li><li class="lv2"><a href="#sec-6">讨论</a></li><li class="lv2"><a href="#sec-7">参考文献</a></li><li class="lv2"><a href="#sec-8">注释</a></li><li class="lv2"><a href="#sec-9">致谢</a></li><li class="lv2"><a href="#sec-10">引用</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">经济学</span><span>2026-12-07</span></div><h1>编码智能体能加速社会科学吗？</h1>
 <blockquote>
 <p>发布时间：2026-12-07 ｜ 分类：经济学</p>
 </blockquote>
@@ -37,11 +38,11 @@
 <li>获得 Claude Code 的研究者比对照组多启动 14% 的实证研究项目，但与早期采用者不同，六个月后他们并未提交或发布更多论文；自动化评分器给他们工作的打分与对照组持平。</li>
 <li>在研究质量以及论文提交／发布上的这些零结果，可能反映出受处理研究者把编码智能体用在的研究任务范围有限。参与者报告说，阻碍他们产出更多、更好研究的关键瓶颈是数据可得性与写作，而非编码与数据管理。</li>
 </ul>
-<h2>引言</h2>
+<h2 id="sec-1">引言</h2>
 <p>关于 AI 收益的宏大承诺，往往取决于 AI 能否加速科学发现。发现的某些环节很难提速，比如监测疫苗试验的参与者、或等待问卷回收。但科学的很大一部分依赖细致的数据分析。作为定量社会科学研究者，我们曾花大量时间与编程语法纠缠——清洗数据、跑回归、调图表——直到一年前。第一次尝试编码智能体时，我们意识到这类工作大半可以自动化。除了像聊天机器人那样总结已有研究、建立联系，编码智能体还能分析数据、产出新结果。</p>
 <p>当时，我们许多同事还没试过这些新工具。我们看到机会，可以实时研究「科学如何做成」的变化。2026 年 3 月，我们启动随机对照试验，把 Claude Code 访问权（通过两个月的免费 Claude Max 账户）随机分配给一部分参与者。两位合著者（Wilmers 与 Lyttelton）把这项调查作为 MIT 研究项目启动，另一位作者（Massenkoff）促成了由 Anthropic 提供账户与 token 的合作。我们通过邮件招募参与者，目标是活跃于研究的定量社会科学研究者，共 1,208 名受访者符合研究条件。其中 248 人已在用编码智能体；我们把这些早期采用者排除在随机分配之外，但纳入后续调查。其余 960 人中，随机分配 400 人获得 Claude Code、560 人进对照组。5 月，我们报告了<a href="https://www.anthropic.com/research/coding-agents-social-sciences">基线调查的发现</a>并详细描述了初始样本。</p>
 <p>这里，我们给出试验结果，追问获得 Claude Code 如何改变参与者六个月里的研究。据我们所知，这是首次随机评估「持续使用某个 AI 工具」如何影响研究者日常工作的研究。<sup>1</sup> 我们预注册了结果变量与模型设定。完整分析与研究撰写见<a href="https://www.anthropic.com/research/working-papers/2026-03">此处</a>。</p>
-<h2>谁在采用编码智能体，有多快？</h2>
+<h2 id="sec-2">谁在采用编码智能体，有多快？</h2>
 <p>我们启动这项实验，是因为预计研究者会迅速采用编码智能体。所谓编码智能体，指带智能体脚手架的 LLM，如 Claude Code 或 OpenAI 的 Codex，让它们能运行代码、执行计算机命令。我们规划研究时，编码智能体只能通过命令行界面（CLI）访问，也是学术界能广泛获得的唯一智能体脚手架。编码智能体本为写计算机代码、支撑软件工程设计，但也可用于编码之外的诸多任务，下文会谈。</p>
 <p>采纳在我们受访者中确实很快。图 1 的 A 面板里，我们估计了那些采纳<i>并非</i>由我们实验所致的社会科学家中的扩散速率。为此，我们合并两组未受处理参与者：对照参与者（期初没有经常使用编码智能体），加上早期采用者参与者（期初就经常使用编码智能体，因此不符合实验随机分配条件）。在这个合并中，未采用者对照组比应有规模更小（因为处理组被移走了），所以我们给它加权以作校正。</p>
 <p>合并两组可见，非实验驱动的经常使用编码智能体比例从 3 月的 20% 升到 10 月初的 40%。注意，我们调查的是美国与加拿大活跃于研究的学者，并披露过我们正为一项含 Claude 账户的实验招募参与者，因此这些数字很可能高于全体定量社会科学研究者中的水平。</p>
@@ -54,13 +55,13 @@
 <p>如果这些差距源于接触编码智能体的机会不同，那么我们的实验处理本该把它们抹平。图 3 比较处理组与对照组在六个月时的情况：处理组里各学科间编码智能体使用的差距有所收窄，尤其经济学与社会学之间，但仍有实质差距——某些情形下甚至扩大。例如获得 Claude 访问权六个月后，前 25 名机构的研究者中有 66% 在用编码智能体，前 25 名之外为 41%；对照组这两个数字分别是 30% 与 24%。合起来看，这些结果表明接触机会差异并非各组采纳差距的主因：实验之外采用更快的那批群体，试过编码智能体后也更可能继续用下去。</p>
 <p><img src="../media/cfb2eba1452c.webp" alt="处理与对照参与者按组划分的采纳情况。 分组方式同图 2。" /></p>
 <p><em>Figure 3：<b>处理与对照参与者按组划分的采纳情况。 </b><i>分组方式同图 2。</i></em></p>
-<h2>改变研究的技艺</h2>
+<h2 id="sec-3">改变研究的技艺</h2>
 <p>研究者用编码智能体做什么？图 4 显示，参与者很少把 AI 用于构思或理论生成，用途集中在数据清洗、分析、稳健性检验、写作与修改。早期采用者在各类任务上用 AI 的程度大体是对照组的两倍：其中约三分之二用 AI 做数据清洗、分析与稳健性检验。这与<a href="https://www.anthropic.com/research/how-researchers-use-claude">跨学科观察到的 Claude 使用模式</a>一致。</p>
 <p><img src="../media/f5918cc367e5.webp" alt="社会科学家用 AI 做什么。 这些回答指一切 AI 使用，不特指编码智能体。作答时，参与者描述了自己近期写过并上传供调查的一篇具体论文。误差线为 95% CI。" /></p>
 <p><em>Figure 4：<b>社会科学家用 AI 做什么。 </b><i>这些回答指一切 AI 使用，不特指编码智能体。作答时，参与者描述了自己近期写过并上传供调查的一篇具体论文。误差线为 95% CI。</i></em></p>
 <p>拿到 Claude Code 的研究者，有没有开始像早期采用者那样用 AI？大体没有。在研究的早期阶段，从构思到数据收集，处理组与对照组没有差别；受处理研究者仍主要靠自己想点子、设计研究，基本不用 AI。</p>
 <p>在后续环节，他们的 AI 使用确有增加：数据清洗、分析与编码、稳健性检验、修改。相较对照组，处理参与者用 AI 做数据清洗的可能性高 40%（34% 对 25%）、做分析高 20%（42% 对 35%）、跑稳健性检验高 40%（39% 对 28%）。免费的 Claude 账户改变了研究者的工作，尤其是实施与报告研究的实证核心部分。不过处理并未把研究者推到早期采用者的使用模式。事实上，CLI 与编码智能体界面反而可能把受处理研究者对智能体 AI 的使用收窄到编码、分析与数据清洗上。总体上，处理参与者用 AI 的方式更像对照组，而非早期采用者。</p>
-<h2>更多、更好的研究？</h2>
+<h2 id="sec-4">更多、更好的研究？</h2>
 <p>为看 Claude Code 访问权是否让研究者更高产，我们在六个月调查里问他们过去六个月启动了多少篇论文、公开张贴或投给期刊多少篇。处理参与者比对照参与者多启动 14% 的实证项目，但提交或张贴的论文没有显著更多（图 5A）。这些估计都控制了基线特征及处理组与对照组的基线产出。实验也只给了受处理参与者六个月去完成被编码智能体加速的论文，所以这些研究者可能在更晚的时期提交或张贴更多论文。</p>
 <p><img src="../media/61272357697f.webp" alt="AI 使用与研究数量。 两幅面板均展示六个月调查时的结果差异。模型与结果变量均已预注册。模型对学科、职业阶段、此前 AI 使用及各结果变量的基线值做了调整。「启动项目」为自报启动的实证项目数。「产出论文」为期刊投稿、再投与工作论文张贴数。早期采用者未经随机化，其估计用与处理组比较相同的模型同对照组比较。误差线为 95% CI。" /></p>
 <p><em>Figure 5：<b>AI 使用与研究数量。 </b><i>两幅面板均展示六个月调查时的结果差异。模型与结果变量均已预注册。模型对学科、职业阶段、此前 AI 使用及各结果变量的基线值做了调整。「启动项目」为自报启动的实证项目数。「产出论文」为期刊投稿、再投与工作论文张贴数。早期采用者未经随机化，其估计用与处理组比较相同的模型同对照组比较。误差线为 95% CI。</i></em></p>
@@ -74,7 +75,7 @@
 <p><em>Figure 7：<b>研究瓶颈与 AI 使用。 </b><i>各图按「未使用编码智能体的参与者认为该步骤对产出更多或更好研究有多大约束」排列研究步骤。纵轴显示受处理参与者与早期采用者研究者在该步骤上相对对照组多用多少 AI。误差线为 95% CI。</i></em></p>
 <p>如图 4 所示，处理组或对照组里很少有人用 AI 想点子；但想点子也并非常被报告的瓶颈。约三分之一对照参与者称数据清洗与编码是中等或主要约束，而受处理参与者与早期采用者在该任务上用 AI 都多得多。然而，最常见的瓶颈里有些是寻找并获取合适数据、以及真正把论文写出来。对这些任务，受处理参与者的 AI 使用与对照组很像，早期采用者则报告用得明显更多。</p>
 <p>这些模式提示，仅靠开放编码智能体来加速编码与分析，可能不足以改善社会科学产出。但早期采用者的使用模式提示，更彻底地围绕 AI 重塑研究工作流——比如用编码智能体给大规模质性文本语料分类、或整合新的公开数据——可能带来更强的收益。</p>
-<h2>研究者对 AI 影响的看法</h2>
+<h2 id="sec-5">研究者对 AI 影响的看法</h2>
 <p>接触编码智能体如何改变研究者对 AI 的看法？我们问了一组关于他们对未来预测的问题。这些问题多数未预注册，因此我们把结果视作探索性的。</p>
 <p>早期采用者更乐观，认为 AI 会让社会科学变好、让社会科学家更高产（图 8）。受处理参与者平均也比对照组更乐观，不过差距很小、仅边际显著。这些模式仍提示，编码智能体使用与对 AI 未来影响更积极的看法相关。</p>
 <p>我们还问参与者是否预期到 2030 年 AI 在一系列任务上能与最优秀的研究者一样好。绝大多数预期 AI 在数据分析（89%）、数据收集（73%）与写作（70%）上能比肩最优秀的人类；较少人预期 AI 能力能在完整研究周期（36%）或得出突破性发现（29%）上比肩人类。早期采用者在我们问及的各领域都更乐观；处理组与对照组之间差别很小。合起来看，这些发现表明随机接触编码智能体——推而广之，使用 AI——并未改变研究者对 AI 能力的预期。</p>
@@ -84,23 +85,23 @@
 <p>最后，我们问研究者预期 AI 如何整体重塑自己的领域。多数受访者预计到 2030 年 AI 会被广泛用于评审与发表；也预期发表研究体量的增加会撕裂学术共同体。不过在这些预测上，按编码智能体接触程度划分的差别很少。</p>
 <p>问到就业、晋升与培养时，确实出现了些小差别：受处理参与者<i>较不</i>倾向于预期劳动力替代型的制度变化，比如裁撤终身教职教师、或把编码与统计课从博士项目中砍掉。也许与编码智能体打交道的经验让研究者看到，人类投入对研究产出仍然有价值。</p>
 <p>合起来，这些结果就「接触编码智能体如何影响研究者看待 AI、思考未来」给出了混合证据：对 AI 能力轨迹抱有宏大预期的人自选择成了编码智能体的早期采用者；但至少在这个样本里，接触编码智能体相对对照组几乎没改变研究者的看法。</p>
-<h2>讨论</h2>
+<h2 id="sec-6">讨论</h2>
 <p>本研究评估编码智能体对社会科学研究者研究生产率的影响。早期采用编码智能体与产出增加相关，且这些研究在基于 LLM 的质量指标上得分更高。随机分配编码智能体访问权提高了 AI 使用与启动项目数，但六个月内并未增加张贴或投给期刊的论文数，相对对照组对研究质量也没有可检测的影响。受处理参与者主要把 AI 用得更多的部分放在编码与稳健性检验，而没有把它导向寻找与获取数据等其他瓶颈。</p>
 <p>我们的发现对「AI 工具加速科学」既提示挑战、也提示潜力。据我们所知，这是首个针对持续使用 AI 编码智能体对科学产出影响的随机对照试验，因此对其他学科的未来工作也可能有参考价值。处理不过是相对小额的订阅费（两个月 200 美元），却改变了研究者的 AI 使用、让他们得以启动更多研究。但要释放这些工具的全部潜力，很可能需要科研工作流的实质改变，而不只是把单个编码任务自动化。</p>
 <p>本研究也罕见地评估了 AI 编码智能体对软件工程之外知识工作生产率的影响。它表明随机获得 AI 访问权的研究者主要用它加速编码与分析，并未在其他方面实质改变工作方式；相反，编码智能体的早期采用者把 AI 用在广泛得多的任务上。这些早期采用者的工作流提示：要让编码智能体加速软件工程之外的工作，可能需要把它们广泛而有创造性地用到非编码任务上。</p>
-<h2>参考文献</h2>
+<h2 id="sec-7">参考文献</h2>
 <p>Brodeur, Abel, David Valenta, Alexandru Marcoci, et al. 2026.「AI 辅助团队在评估定量社会科学研究可复现性上胜过 AI 主导团队，但不敌纯人类团队」<i>PNAS</i> 123 (22): e2524747123. <a href="https://doi.org/10.1073/pnas.2524747123">https://doi.org/10.1073/pnas.2524747123</a></p>
 <p>Gartenberg, Claudine, Sharique Hasan, Alex Murray, and Lamar Pierce. 2026.「更多还是更好：人工智能、激励与同行评审的浮现危机」<i>Organization Science</i> 37 (3). <a href="https://doi.org/10.1287/orsc.2026.ed.v37.n3">https://doi.org/10.1287/orsc.2026.ed.v37.n3</a></p>
 <p>Hermle, Johannes, Benjamin Jones, Lukas Althoff, Ryan Heller, Thomas Lyttelton, Carolyn Stein, Nathan Wilmers, Maxim Massenkoff, and Peter McCrory. 2026.「AI 助力科学发现：研究者如何使用 Claude」Anthropic. <a href="https://www.anthropic.com/research/how-researchers-use-claude">https://www.anthropic.com/research/how-researchers-use-claude</a></p>
 <p>Lyttelton, Thomas, Maxim Massenkoff, and Nathan Wilmers. 2026.「社会科学中的编码智能体」Anthropic. <a href="https://www.anthropic.com/research/coding-agents-social-sciences">https://www.anthropic.com/research/coding-agents-social-sciences</a></p>
 <p>Nature Index. 2025.「2025 研究领导者：领先机构」<i>Nature</i>. <a href="https://www.nature.com/nature-index/research-leaders/2025/institution/all/all/global">https://www.nature.com/nature-index/research-leaders/2025/institution/all/all/global</a></p>
 <h2>Wang, Binglu, Weixin Liang, Jiahui Xue, Yuhui Zhang, Hancheng Cao, Dashun Wang, and Yian Yin. 2026.「大规模科学中的人机协作：一项全球大规模随机田野实验」arXiv:2605.24180. <a href="https://arxiv.org/abs/2605.24180">https://arxiv.org/abs/2605.24180</a></h2>
-<h2>注释</h2>
+<h2 id="sec-8">注释</h2>
 <p><sup>1</sup>Brodeur 等（2026）随机给研究者分配 AI 辅助以完成一项持续几小时的单一复现任务，但没有研究持续访问如何影响他们的日常研究工作。Wang 等（2026）把 AI 生成的评审发给 arXiv 预印本作者，但没有给研究者持续使用某个 AI 工具的权限。</p>
 <h2><sup>2</sup>这些指标在一批开放获取研究论文语料上开发并初步验证，语料取自被招募研究者自己的成果及其更广的学科。这些论文已剥离作者与期刊名等可识别信息；模型认得与认不出的论文、以及模型训练截止日前后张贴的论文，得分都相近。</h2>
-<h2>致谢</h2>
+<h2 id="sec-9">致谢</h2>
 <p>感谢 Drew Bent、Andy Braden、Julia Dallos、Sid Doshi、Jake Eaton、Adam Farina、Lindsay Harris、Johannes Hermle、Stephen Lee、Rads Mehta、Jared Mueller、Kerry Persen、Frances Pye、David Saunders、Carolyn Stein、Monika Tuchowska、Alec White、Blake Wilson、Kim Withee 与 Peter McCrory 对本研究提出的意见与帮助。</p>
-<h2>引用</h2>
+<h2 id="sec-10">引用</h2>
 <pre><code>@techreport{lyttelton2026accelerate,
 author = {Thomas Lyttelton and Maxim Massenkoff and Nathan Wilmers},
 title = {Can coding agents accelerate social science?},
@@ -112,7 +113,7 @@ url = {https://www.anthropic.com/research/social-science-rct}
 }
 </code></pre>
 </article>
-<nav class="postnav"><a class="prev" href="../science/new-dwarf-planet-hidden-in-public-data.html"><span class="lbl">← 上一篇</span><span class="ttl">一颗藏在公开数据里的新矮行星</span></a><a class="next" href="../uncategorized/measuring-capabilities-pacing-frontier.html"><span class="lbl">下一篇 →</span><span class="ttl">衡量用于把控前沿节奏的模型能力</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../science/new-dwarf-planet-hidden-in-public-data.html"><span class="lbl">← 上一篇</span><span class="ttl">一颗藏在公开数据里的新矮行星</span></a><a class="next" href="../uncategorized/measuring-capabilities-pacing-frontier.html"><span class="lbl">下一篇 →</span><span class="ttl">衡量用于把控前沿节奏的模型能力</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

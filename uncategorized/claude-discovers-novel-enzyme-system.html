@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude 发现一种带有类 CRISPR 重复序列的新型酶系统 | ForesAi 研究</title>
 <meta name="description" content="我们宣布在 Anthropic 成立新的生命科学研究组与实验室。本文介绍从事这项工作的团队，并分享早期成果：Claude 发现了一种性质让人联想到 CRISPR 的新型酶系统。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="claude-discovers-novel-enzyme-system.html">
 <link rel="alternate" hreflang="en" href="../en/uncategorized/claude-discovers-novel-enzyme-system.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/uncategorized/claude-discovers-novel-enzyme-system.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">其他研究</span><span>2026-09-23</span></div><h1>Claude 发现一种带有类 CRISPR 重复序列的新型酶系统</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">关于我们的实验室</a></li><li class="lv2"><a href="#sec-2">我们的工作方式</a></li><li class="lv2"><a href="#sec-3">Claude 找到 ART</a></li><li class="lv3"><a href="#sec-4">与我们一同工作</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">其他研究</span><span>2026-09-23</span></div><h1>Claude 发现一种带有类 CRISPR 重复序列的新型酶系统</h1>
 <blockquote>
 <p>发布时间：2026-09-23 ｜ 分类：uncategorized</p>
 </blockquote>
@@ -39,14 +40,14 @@
 </blockquote>
 <p>我们给 Claude 一条提示，让它在庞大的 DNA 序列数据库中搜索有意思的 RT 新实例。我们的参与仅限于最初那条提示和实验室工作；Claude 智能体则梳理数据库、考察各个不同的 RT 家族，并凭借自身判断挑出有意思的候选。约 950 个智能体用 2.1 亿个 token 在这批数据上搜寻 21 小时之后，其中一个智能体发现了非同寻常的东西：在一个样子古怪的 RT 基因旁边，出现了一段重复出现的 DNA 序列模式。经过进一步分析和在我们实验室里的测试，我们确认这一模式标记了噬菌体（感染细菌的病毒）中一个此前未被表征的酶系统，我们称之为阵列关联逆转录酶（ART）。</p>
 <p>我们理解 ART 主要功能的工作仍在继续。不过我们认为尽早分享这类发现很重要，既能展示 Claude 的能力，也能让更广泛的共同体了解我们在做什么。我们已发布一篇<a href="https://www.biorxiv.org/content/10.64898/2026.10.05.755809v1">预印本</a>，更详细地讨论了这一点。</p>
-<h2>关于我们的实验室</h2>
+<h2 id="sec-1">关于我们的实验室</h2>
 <p>我们是一支由科学家组成的团队，职业生涯都在探究不寻常的蛋白，专长是用计算方法系统地读取 DNA、解读其演化，并挑出值得进一步表征的生物系统。加入 Anthropic 之前，我们的研究帮助人们更好地理解 CRISPR 系统的<a href="https://www.science.org/doi/10.1126/science.aei0498">演化</a>与<a href="https://www.nature.com/articles/s41586-018-0557-5">调控</a>，发现了用于下一代<a href="https://www.science.org/doi/10.1126/science.adz0276">细胞与基因疗法</a>的新<a href="https://www.nature.com/articles/s41586-024-07552-4">酶</a>，并构建了加速识别 DNA 异常（如人类致病变异）的<a href="https://www.nature.com/articles/s41586-026-10176-5">工具</a>。我们隶属于 Anthropic 的生命科学组织，与从事药物发现、以及用生物学和化学训练 Claude 的团队并肩工作。</p>
 <p>我们的实验室位于湾区，看上去是一间典型的分子生物学实验室。我们只做生物安全风险等级较低（BSL-1 与 BSL-2）的研究，不处理能感染人类的病原体。所有实验室工作都由人类科学家完成。尽管我们尝试过用 AI 加速实验室工作，比如 <a href="https://www.anthropic.com/news/model-hardware-standard-research-preview">Model Hardware Standard</a> 这类举措，但这种方式对我们分子生物学研究中那种临时起意的工作流并不太适配。</p>
-<h2>我们的工作方式</h2>
+<h2 id="sec-2">我们的工作方式</h2>
 <p>我们的许多工作流，是让 Claude 在海量与功能未知蛋白相关的 DNA 序列集合中搜索。一种典型的模式从普查某个蛋白家族开始：Claude 阅读相关文献，并用公开数据复现已有结果以检验自己的方法；接着寻找不符合任何已知系统的家族成员或基因组邻近区域，并为每个候选写一份人类可读的简短报告，提出功能假设、说明支撑该主张的证据。在后续分析中，Claude 会批判性地评估证据——通常大多数候选在这一阶段就被淘汰。一次普查可能以一个值得测试的候选收尾，也可能一个都没有。</p>
 <p>当某个候选通过我们的审阅，我们就在实验室里测试它：在标准实验菌株中表达该蛋白，做生化与结构表征，由 Claude 协助解读数据。我们在 <a href="https://claude.com/product/claude-science">Claude Science</a> 和 <a href="https://claude.com/product/claude-code">Claude Code</a> 中工作，也就是任何科学家都能用到的同一批工具；有时也会用我们自己的一套脚手架来协调多个并行运行的 Claude 会话。</p>
 <p>由于 Claude 生成假设的速度如此之快，假设本身也成了我们的研究对象。单轮活动就能产出成百上千份候选报告，于是我们一直在追问：我们判定值得测试的提案，与被搁置的那些，差别究竟在哪里。学到的东西会回灌进我们给 Claude 的指令，教它模仿我们自己的科学品味。</p>
-<h2>Claude 找到 ART</h2>
+<h2 id="sec-3">Claude 找到 ART</h2>
 <p>过去几年里，研究者发现了多得多的逆转录酶（RT），其中大部分在细菌中，作为免疫系统的一部分发挥作用。几乎所有 RT 家族都是通过基因组分析、也就是「基因组挖掘」发现的：研究者要在序列数据库中搜索无人表征过的基因，留意其中不寻常的，再弄清它们做什么。</p>
 <p>Claude 智能体收集了 20 多万个 RT，挑出 3,500 个新的候选系统，再收窄到最有说服力的 20 个候选，加以分析并生成人类可读的报告。对一位专家科学家而言，这类分析可能要花上数周到数月。</p>
 <p>在研究过程中，Claude 注意到一个不寻常的 RT 家族，决定更细致地考察它。在梳理 RT 附近的原始 DNA 序列时，那个智能体惊呼：「[RT 旁边的 DNA] 太壮观了：我肉眼就能看到一段串联重复阵列……这是类 CRISPR 的……重复阵列？！」</p>
@@ -57,10 +58,10 @@
 <p>它找到的系统 ART 主要存在于噬菌体中，由三部分组成：RT、旁边的一个配对基因，以及一长段间距均匀的 DNA 重复序列阵列。这种重复排布类似 CRISPR 阵列——后者存放着一组不同的 RNA 序列，正是这些序列让 CRISPR-Cas 系统成为可编程的生物技术工具。我们的首批实验显示，ART 阵列同样会表达为一组各不相同的短 RNA，提示这个系统里可能有类似的机制在起作用。</p>
 <p>进一步实验正在进行中，以确定 ART 如何工作；我们分享这些早期发现，是为了向共同体表明 Claude 能自主察觉异常、并推动分析以启动生物学发现。</p>
 <p>更多细节见我们的技术报告（<a href="https://www.biorxiv.org/content/10.64898/2026.10.05.755809v1">此处</a>）。</p>
-<h3>与我们一同工作</h3>
+<h3 id="sec-4">与我们一同工作</h3>
 <p>我们希望这项工作向更广泛的科学界展示 AI 驱动假设生成的价值，也愿意与其他科学家合作，把这一方法拓展到基因组学及其他领域的广泛问题上。如果你有研究问题的提案，我们期待你的来信。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../economics/project-swap.html"><span class="lbl">← 上一篇</span><span class="ttl">Project Swap：当智能体替我们做交易会发生什么？</span></a><a class="next" href="../science/claude-uplifts-biomolecular-modeling.html"><span class="lbl">下一篇 →</span><span class="ttl">Claude 如何提升生物分子建模</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../economics/project-swap.html"><span class="lbl">← 上一篇</span><span class="ttl">Project Swap：当智能体替我们做交易会发生什么？</span></a><a class="next" href="../science/claude-uplifts-biomolecular-modeling.html"><span class="lbl">下一篇 →</span><span class="ttl">Claude 如何提升生物分子建模</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

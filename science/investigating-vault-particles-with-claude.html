@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>用 Claude 研究穹窿体颗粒 | ForesAi 研究</title>
 <meta name="description" content="我们分享 Anthropic 生物学研究实验室的另一项发现：在原核细胞中发现的首个穹窿体颗粒三维结构。本文讲述 Claude 如何在这项研究的每一步提供帮助。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="investigating-vault-particles-with-claude.html">
 <link rel="alternate" hreflang="en" href="../en/science/investigating-vault-particles-with-claude.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/science/investigating-vault-particles-with-claude.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-11-04</span></div><h1>用 Claude 研究穹窿体颗粒</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">原核生物中的类穹窿体结构</a></li><li class="lv2"><a href="#sec-2">用 Claude 寻找、分离并解析一个新穹窿体</a></li><li class="lv2"><a href="#sec-3">一种做科学的新方式</a></li><li class="lv2"><a href="#sec-4">与我们一同工作</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">科学</span><span>2026-11-04</span></div><h1>用 Claude 研究穹窿体颗粒</h1>
 <blockquote>
 <p>发布时间：2026-11-04 ｜ 分类：科学</p>
 </blockquote>
@@ -45,14 +46,14 @@
 <p>弄清穹窿体的功能仍然极具挑战。我很高兴 Anthropic 有这么多优质数据。接下来会有其他人投入这个问题……Anthropic 这些发现所展现的广度说明，其功能会相当复杂，而这将是一段有趣的旅程。</p>
 </blockquote>
 <p>我们实验室提前发布这些发现，是为了继续向科学界展示 Claude 如何用于科学发现。更多关于结果与方法的细节见<a href="https://www.biorxiv.org/content/10.64898/2026.11.04.764334v1">我们的预印本</a>，结构与补充数据也将很快发布。</p>
-<h2>原核生物中的类穹窿体结构</h2>
+<h2 id="sec-1">原核生物中的类穹窿体结构</h2>
 <p>我们用冷冻电子显微镜（cryo-EM）解析出穹窿体结构：把某一颗粒的大量拷贝快速冷冻、用电子束成像，再合并成单一三维模型。该穹窿体由单一噬菌体蛋白（我们称为 L05）的 96 份拷贝（每半 48 份）构成，总质量约 9.5 <a href="https://en.wikipedia.org/wiki/Dalton_(unit)">兆道尔顿</a>；相比之下，哺乳动物版本每半为 39 份。噬菌体来源的穹窿体也更短更宽：约 54 纳米长、45 纳米宽，而哺乳动物为 67 × 40。尽管更短，由于更接近球形，它包围的体积反而大约多 25%。构成其壁的蛋白链由 7 个重复片段首尾相叠而成，而非哺乳动物穹窿体的 9 个；其端帽也更扁平。它是原核生物中已发现的最大蛋白外壳之一。</p>
 <p>其结构一个显著特征是端帽如何闭合。由 48 份拷贝围成的壁必须向两极收窄，它分三步完成，像一座分层穹顶。在每三个相邻拷贝组成的一组中，一个止于第一级，一个止于第二级，一个一直延伸到尖端。这三个拷贝沿壁部分是相同的，但在端帽处采取不同形状（构象）。</p>
 <p>既然能在实验室里制造这种穹窿体并快速分离，我们还尝试改变其结构，以进一步了解这些蛋白如何组装。与 Claude 合作，我们制作了 15 个改造版蛋白，多数改动位于相邻拷贝相接触的位置。端帽附近某些单点改动就足以阻止外壳闭合：我们看到的不是封闭穹窿体，而是开放的玫瑰花状颗粒，说明该区域是封闭外壳所必需的。</p>
 <p>我们还尝试把穹窿体做得更大。通常壁由 7 个重复片段构成。当我们复制其中两个、使蛋白拥有 9 个（与人类穹窿体相同）时，它组装成了更大的穹窿体颗粒，包围体积增加约 20%。这些实验展示了穹窿体如何在演化史上通过复制自身壁的片段来改变尺寸，而不破坏组装方式。</p>
 <p><img src="../media/331d11c900d0.webp" alt="L05 穹窿体（左）与改造版本（右，每份拷贝多出两个片段）并列，均为同一比例尺下的冷冻电镜图像。新增重复片段让穹窿体更长也更宽。" /></p>
 <p><em>Figure 2：L05 穹窿体（左）与改造版本（右，每份拷贝多出两个片段）并列，均为同一比例尺下的冷冻电镜图像。新增重复片段让穹窿体更长也更宽。</em></p>
-<h2>用 Claude 寻找、分离并解析一个新穹窿体</h2>
+<h2 id="sec-2">用 Claude 寻找、分离并解析一个新穹窿体</h2>
 <p>穹窿体 40 年来始终无解，部分原因在于<a href="https://doi.org/10.1093/gbe/evt113">生物学家最依赖的遗传实验模式生物中缺失它</a>，包括酿酒酵母、果蝇和线虫。小鼠体内确有穹窿体，但被培育为缺少<a href="https://doi.org/10.1128/MCB.24.12.5314-5323.2004">某种穹窿体伴侣蛋白</a>或<a href="https://doi.org/10.1261/rna.080161.124">穹窿体 RNA</a> 的小鼠发育正常，没有留下明显缺陷可供追踪。近年来，生物信息学家<a href="https://doi.org/10.1101/872010">在原核生物中鉴定出穹窿体蛋白的远缘同源物</a>，但这些蛋白是否形成穹窿体并不清楚。</p>
 <p>我们团队着手回答这个问题。研究需要几步：普查基因序列，找出穹窿体蛋白在生命之树上的分布；制备并分离最有希望的候选者，检验它们是否真的组装成类穹窿体颗粒；再解析其中一个颗粒的结构，看清其链如何嵌合。</p>
 <p>我们先用 <a href="https://claude.com/product/claude-science">Claude Science</a> 在约 150 亿个预测蛋白的数据库中检索穹窿体蛋白的同源物。结果发现它们稀有却分布广泛，存在于 29 个主要细菌类群（门）和 4 个古菌类群（原核生物的另一大支）中，但在已测序基因组的物种里占比不到 1%。随后我们挑出其中 44 个蛋白，在<a href="https://en.wikipedia.org/wiki/Cell-free_system">无细胞体系</a>中逐一测试，看哪些基因能产出全长蛋白、产量多少。蛋白由我们选定，Claude 则把每条蛋白序列转换为适配宿主细胞的 DNA，加上启动基因所需的控制序列，并准备好可供下单的设计。我们把表现最好的转入活的 <i>E. coli</i> 中，24 个里有 15 个产出了可溶蛋白。</p>
@@ -63,7 +64,7 @@
 <p><img src="../media/f74b7486eafa.webp" alt="在 E. coli 中制备的 L05 穹窿体冷冻电镜图：颗粒视野（大图）、挑选出的单个穹窿体（下）、以及可见壁部肋条的二维分类平均图（右）。" /></p>
 <p><em>Figure 3：在 <i>E. coli</i> 中制备的 L05 穹窿体冷冻电镜图：颗粒视野（大图）、挑选出的单个穹窿体（下）、以及可见壁部肋条的二维分类平均图（右）。</em></p>
 <p>Claude 还指出了结构里一个我们尚无法解释的特征。96 份蛋白拷贝各自中段的某个口袋里，结合着一个小分子——它在密度图中清晰可见，但我们未能鉴定。Claude 发现其形状类似辅酶 A，即细胞用来转运化学基团的常见辅助分子。如果它真是辅酶 A 或类似物，那会是有关其可能功能的早期线索。</p>
-<h2>一种做科学的新方式</h2>
+<h2 id="sec-3">一种做科学的新方式</h2>
 <p>对我们而言，这是一种截然不同的科研方式。我们中没有人处理过如此庞大的蛋白组装体，结构生物学经验也有限。之所以仍然接下这个项目，是因为 Claude 能补足我们不懂的部分，并快速完成原本要花我们久得多时间的分析。</p>
 <p>不到四个月，我们筛选了数十个候选穹窿体、制备了电镜样品，并解析出原核生物中发现的首个穹窿体结构。其中大部分工作，一个能使用现有 Claude 产品的普通实验室也能完成。只有冷冻电镜分析为节省时间并行使用了数百块 GPU，所需的算力资源超出一般学术机构可得范围。</p>
 <p>这样工作也让我们看清了 Claude 需要改进之处。它写的一份实验方案要求使用含某种添加剂的培养基，而该添加剂会干扰 DNA 进入细胞，使项目倒退了两周。冷冻电镜处理早期，它跳过了一个标准步骤，生成了与镜像混合、有缺陷的密度图，我们于是让它别再自由发挥（「请先按常规做法来，除非行不通」）。</p>
@@ -73,10 +74,10 @@
 <p>我们会发现它们全都在做同一件事吗？还是会看到穹窿体功能在演化中逐步发展？也许它们和人类穹窿体做着同样的事，那也同样非常有意思。</p>
 </blockquote>
 <p>我们会继续研究穹窿体的功能，并随进展分享更多成果。</p>
-<h2>与我们一同工作</h2>
+<h2 id="sec-4">与我们一同工作</h2>
 <p>我们在<a href="https://www.biorxiv.org/content/10.64898/2026.11.04.764334v1">预印本</a>中发布工作细节。如果你对这些穹窿体可能在做什么有想法，或有可用于检验的体系，欢迎联系我们：<a href="mailto:mdurrant@anthropic.com">mdurrant[at]anthropic.com</a>、<a href="mailto:nicholasp@anthropic.com">nicholasp[at]anthropic.com</a>。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../economics/how-researchers-use-claude.html"><span class="lbl">← 上一篇</span><span class="ttl">AI 助力科学发现：研究者如何使用 Claude</span></a><a class="next" href="../uncategorized/provable-inference.html"><span class="lbl">下一篇 →</span><span class="ttl">大语言模型可证明推理的进展</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../economics/how-researchers-use-claude.html"><span class="lbl">← 上一篇</span><span class="ttl">AI 助力科学发现：研究者如何使用 Claude</span></a><a class="next" href="../uncategorized/provable-inference.html"><span class="lbl">下一篇 →</span><span class="ttl">大语言模型可证明推理的进展</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

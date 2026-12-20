@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude Code：智能体编程的最佳实践 | ForesAi 研究</title>
 <meta name="description" content="Claude Code：智能体编程的最佳实践">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="claude-code-best-practices.html">
 <link rel="alternate" hreflang="en" href="../en/engineering/claude-code-best-practices.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/engineering/claude-code-best-practices.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">工程</span><span>2025-04-18</span></div><h1>Claude Code：智能体编程的最佳实践</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">1. 定制你的环境</a></li><li class="lv3"><a href="#sec-2">a. 创建 CLAUDE.md 文件</a></li><li class="lv3"><a href="#sec-3">b. 打磨你的 CLAUDE.md 文件</a></li><li class="lv3"><a href="#sec-4">c. 管理 Claude 的允许工具清单</a></li><li class="lv3"><a href="#sec-5">d. 如果使用 GitHub，安装 gh CLI</a></li><li class="lv2"><a href="#sec-6">2. 给 Claude 更多工具</a></li><li class="lv3"><a href="#sec-7">a. 把 Claude 与 bash 工具配合使用</a></li><li class="lv3"><a href="#sec-8">b. 把 Claude 与 MCP 配合使用</a></li><li class="lv3"><a href="#sec-9">c. 使用自定义斜杠命令</a></li><li class="lv2"><a href="#sec-10">3. 尝试常见工作流</a></li><li class="lv3"><a href="#sec-11">a. 探索、规划、编码、提交</a></li><li class="lv3"><a href="#sec-12">b. 写测试、提交；写代码、迭代、提交</a></li><li class="lv3"><a href="#sec-13">c. 写代码、截图结果、迭代</a></li><li class="lv3"><a href="#sec-14">d. 安全的放手模式</a></li><li class="lv3"><a href="#sec-15">e. 代码库问答</a></li><li class="lv3"><a href="#sec-16">f. 用 Claude 操作 git</a></li><li class="lv3"><a href="#sec-17">g. 用 Claude 与 GitHub 交互</a></li><li class="lv3"><a href="#sec-18">h. 用 Claude 处理 Jupyter notebook</a></li><li class="lv2"><a href="#sec-19">4. 优化你的工作流</a></li><li class="lv3"><a href="#sec-20">a. 指令要具体</a></li><li class="lv3"><a href="#sec-21">b. 给 Claude 图片</a></li><li class="lv3"><a href="#sec-22">c. 点明你希望 Claude 查看或处理的文件</a></li><li class="lv3"><a href="#sec-23">d. 给 Claude URL</a></li><li class="lv3"><a href="#sec-24">e. 尽早、频繁地纠偏</a></li><li class="lv3"><a href="#sec-25">f. 用 /clear 让上下文保持聚焦</a></li><li class="lv3"><a href="#sec-26">g. 对复杂工作流使用清单与草稿本</a></li><li class="lv3"><a href="#sec-27">h. 把数据传给 Claude</a></li><li class="lv2"><a href="#sec-28">5. 用无头模式自动化你的基础设施</a></li><li class="lv3"><a href="#sec-29">a. 用 Claude 做 issue 分诊</a></li><li class="lv3"><a href="#sec-30">b. 把 Claude 当作 linter</a></li><li class="lv2"><a href="#sec-31">6. 用多 Claude 工作流再上一层</a></li><li class="lv3"><a href="#sec-32">a. 让一个 Claude 写代码，用另一个 Claude 核验</a></li><li class="lv3"><a href="#sec-33">b. 准备仓库的多份检出</a></li><li class="lv3"><a href="#sec-34">c. 使用 git worktree</a></li><li class="lv3"><a href="#sec-35">d. 用无头模式搭配自定义框架</a></li><li class="lv2"><a href="#sec-36">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">工程</span><span>2025-04-18</span></div><h1>Claude Code：智能体编程的最佳实践</h1>
 <blockquote>
 <p>发布时间：2025-04-18 ｜ 分类：工程</p>
 </blockquote>
@@ -34,9 +35,9 @@
 <p>Claude Code 有意做得底层且不带既定主张，提供接近裸模型访问的能力，不强制特定工作流。这一设计理念造就了一个灵活、可定制、可脚本化且安全的强力工具。虽然强大，这种灵活性对刚接触智能体编程工具的工程师构成了学习曲线——至少在他们摸索出自己的最佳实践之前是如此。</p>
 <p>本文列出若干已被证明有效的通用模式，既适用于 Anthropic 内部团队，也适用于在各种代码库、语言与环境中用 Claude Code 的外部工程师。这份清单没有哪一条是一成不变或普遍适用的；请把这些建议当作起点。我们鼓励你动手实验，找到最适合自己的做法！</p>
 <p><i>想要更详细的信息？我们的完整文档见 </i><i><a href="https://claude.ai/code">claude.ai/code</a></i> <i>涵盖本文提到的所有功能，并提供更多示例、实现细节与进阶技巧。</i></p>
-<h2>1. 定制你的环境</h2>
+<h2 id="sec-1">1. 定制你的环境</h2>
 <p>Claude Code 是一款会自动把上下文拉进提示词的智能体编程助手。这种上下文收集会消耗时间与 token，但你可以通过调整环境来优化它。</p>
-<h3>a. 创建 <code>CLAUDE.md</code> 文件</h3>
+<h3 id="sec-2">a. 创建 <code>CLAUDE.md</code> 文件</h3>
 <p><code>CLAUDE.md</code> 是一个特殊文件，Claude 在开始对话时会自动把它拉进上下文。这使它成为记录以下内容的理想位置：</p>
 <ul>
 <li>常用 bash 命令</li>
@@ -69,12 +70,12 @@
 <li><b>你的主目录</b>（<code>~/.claude/CLAUDE.md</code>），这会对所有 <i>claude</i> 会话生效</li>
 </ul>
 <p>当你运行 <code>/init</code> 命令时，Claude 会自动为你生成一个 <code>CLAUDE.md</code>。</p>
-<h3>b. 打磨你的 <code>CLAUDE.md</code> 文件</h3>
+<h3 id="sec-3">b. 打磨你的 <code>CLAUDE.md</code> 文件</h3>
 <p>你的 <code>CLAUDE.md</code> 文件会成为 Claude 提示词的一部分，所以应当像对待任何高频提示词那样反复打磨。一个常见错误是加入大量内容却不迭代检验其效果。花时间实验，弄清什么能带来最好的指令遵循。</p>
 <p>你可以手动往 <code>CLAUDE.md</code> 里加内容，或按 <code>#</code> 键给 Claude 一条指令，它会自动把该指令并入相应的 <code>CLAUDE.md</code>。许多工程师在编码时频繁使用 <code>#</code> 记录命令、文件与风格规范，并把 <code>CLAUDE.md</code> 改动一并提交，让团队成员也受益。</p>
 <p>在 Anthropic，我们偶尔会把 <code>CLAUDE.md</code> 文件过一遍 <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering/prompt-improver">提示词改进器</a>，也常调整指令（例如加上「IMPORTANT」或「YOU MUST」以示强调）来提升遵循度。</p>
 <p><img src="../media/914799d7ce7c.webp" alt="Claude Code tool allowlist" /></p>
-<h3>c. 管理 Claude 的允许工具清单</h3>
+<h3 id="sec-4">c. 管理 Claude 的允许工具清单</h3>
 <p>默认情况下，Claude Code 对任何可能改动你系统的动作都会请求许可：写文件、许多 bash 命令、MCP 工具等等。我们刻意用这种保守设计来把安全放在首位。你可以定制允许清单，放行自己确认安全的额外工具，或放行易于撤销的潜在风险工具（例如文件编辑、<code>git commit</code>）。</p>
 <p>管理允许工具有四种方式：</p>
 <ul>
@@ -83,18 +84,18 @@
 <li><b>手动编辑</b>你的 <code>.claude/settings.json</code> 或 <code>~/.claude.json</code>（我们建议把前者纳入版本控制，以便与团队共享）<i>。</i></li>
 <li><b>使用</b><b><code> --allowedTools</code></b><b>命令行标志</b>做会话级权限设置。</li>
 </ul>
-<h3>d. 如果使用 GitHub，安装 gh CLI</h3>
+<h3 id="sec-5">d. 如果使用 GitHub，安装 gh CLI</h3>
 <p>Claude 知道如何用 <code>gh</code> CLI 与 GitHub 交互，以创建 issue、发起拉取请求、阅读评论等等。即便没装 <code>gh</code>，Claude 仍可用 GitHub API 或 MCP 服务器（如果你装了的话）。</p>
-<h2>2. 给 Claude 更多工具</h2>
+<h2 id="sec-6">2. 给 Claude 更多工具</h2>
 <p>Claude 可以访问你的 shell 环境，你可以像为自己那样为它积累一套趁手的脚本与函数。它也能通过 MCP 与 REST API 借助更复杂的工具。</p>
-<h3>a. 把 Claude 与 bash 工具配合使用</h3>
+<h3 id="sec-7">a. 把 Claude 与 bash 工具配合使用</h3>
 <p>Claude Code 继承你的 bash 环境，因而能访问你所有的工具。虽然 Claude 认识 unix 工具、<code>gh</code> 这类常见实用程序，但如果没有说明，它不会知道你自定义的 bash 工具：</p>
 <ol>
 <li>把工具名称连同用法示例告诉 Claude</li>
 <li>让 Claude 运行<i> </i><code>--help</code><i> </i>查看工具文档</li>
 <li>在 <code>CLAUDE.md</code> 中记录常用工具</li>
 </ol>
-<h3>b. 把 Claude 与 MCP 配合使用</h3>
+<h3 id="sec-8">b. 把 Claude 与 MCP 配合使用</h3>
 <p>Claude Code 同时充当 MCP 服务器与客户端。作为客户端，它可连接任意数量的 MCP 服务器，通过三种方式访问其工具：</p>
 <ul>
 <li><b>项目配置中</b>（在该目录下运行 Claude Code 时可用）</li>
@@ -102,7 +103,7 @@
 <li><b>在纳入版本控制的 </b><b><code>.mcp.json</code></b><b> 文件中</b>（任何在你的代码库上工作的人都能用）。例如，你可以把 Puppeteer 与 Sentry 服务器加进 <code>.mcp.json</code>，这样每位在你仓库上工作的工程师都能开箱即用。</li>
 </ul>
 <p>使用 MCP 时，带上 <code>--mcp-debug</code> 标志启动 Claude 也有助于定位配置问题。</p>
-<h3>c. 使用自定义斜杠命令</h3>
+<h3 id="sec-9">c. 使用自定义斜杠命令</h3>
 <p>对于重复工作流——调试循环、日志分析等——把提示词模板存成 <code>.claude/commands</code> 文件夹中的 Markdown 文件。当你输入 <code>/</code> 时，它们会出现在斜杠命令菜单里。你可以把这些命令纳入 git，供团队其余成员使用。</p>
 <p>自定义斜杠命令可以包含特殊关键字 <code>$$ARGUMENTS</code>，用于从命令调用中传入参数。</p>
 <p>例如，下面是一条可用于自动拉取并修复 Github issue 的斜杠命令：</p>
@@ -122,9 +123,9 @@ Follow these steps:
 Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
 </code></pre>
 <p>把上述内容放进 <code>.claude/commands/fix-github-issue.md</code>，它就在 Claude Code 中成为 <code>/project:fix-github-issue</code> 命令。之后你便可以用 <code>/project:fix-github-issue 1234</code> 让 Claude 修复第 1234 号 issue。类似地，你也可以把自己的个人命令加进<i> </i><code>~/.claude/commands</code> 文件夹，让它们在所有会话中都可用。</p>
-<h2>3. 尝试常见工作流</h2>
+<h2 id="sec-10">3. 尝试常见工作流</h2>
 <p>Claude Code 不强加特定工作流，让你按自己的意愿灵活使用。在这份灵活性所留出的空间里，我们的用户社区已涌现出若干有效使用 Claude Code 的成功模式：</p>
-<h3>a. 探索、规划、编码、提交</h3>
+<h3 id="sec-11">a. 探索、规划、编码、提交</h3>
 <p>这一通用工作流适合许多问题：</p>
 <ol>
 <li><b>让 Claude 阅读相关文件、图片或 URL</b>，既可以给大致指向（「读一下处理日志的那个文件」），也可以给具体文件名（「读 logging.py」），但明确告诉它暂时不要写任何代码。</li>
@@ -135,7 +136,7 @@ Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
 <li><b>让 Claude 提交结果并发起拉取请求</b>。如果相关，这时也适合让 Claude 更新 README 或变更日志，说明它刚做了什么。</li>
 </ol>
 <p>第 1、2 步至关重要——少了它们，Claude 往往直接跳去编码解题。有时这确实是你想要的，但对那些需要前期深入思考的问题，先让 Claude 调研并规划，会显著提升表现。</p>
-<h3>b. 写测试、提交；写代码、迭代、提交</h3>
+<h3 id="sec-12">b. 写测试、提交；写代码、迭代、提交</h3>
 <p>对那些易用单元、集成或端到端测试验证的改动，这是 Anthropic 内部很受青睐的工作流。有了智能体编程，测试驱动开发（TDD）变得更加强大：</p>
 <ol>
 <li><b>让 Claude 根据预期输入／输出对写测试</b>。明确说明你在做测试驱动开发，好让它避免创建模拟实现，即便是针对代码库中尚不存在的功能。</li>
@@ -146,7 +147,7 @@ Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
 <li><b>在你对改动满意后让 Claude 提交代码</b>。</li>
 </ol>
 <p>当有一个清晰的可迭代目标时，Claude 表现最好——一张视觉稿、一个测试用例，或另一类输出。通过提供测试之类的预期输出，Claude 可以做出改动、评估结果、逐步改进直至成功。</p>
-<h3>c. 写代码、截图结果、迭代</h3>
+<h3 id="sec-13">c. 写代码、截图结果、迭代</h3>
 <p>与测试工作流类似，你也可以给 Claude 提供视觉目标：</p>
 <ol>
 <li><b>给 Claude 一个截取浏览器截图的办法</b>（例如用 <a href="https://github.com/modelcontextprotocol/servers/tree/c19925b8f0f2815ad72b08d2368f0007c86eb8e6/src/puppeteer">Puppeteer MCP 服务器</a>、<a href="https://github.com/joshuayoes/ios-simulator-mcp">iOS 模拟器 MCP 服务器</a>，或手动把截图复制粘贴给 Claude）。</li>
@@ -156,10 +157,10 @@ Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
 </ol>
 <p>和人类一样，Claude 的输出往往会随迭代显著改善。第一版也许已经不错，但迭代 2 到 3 次后通常看起来会好得多。给 Claude 能看见自身输出的工具，效果最佳。</p>
 <p><img src="../media/8c57d4cc91ea.webp" alt="Safe yolo mode" /></p>
-<h3>d. 安全的放手模式</h3>
+<h3 id="sec-14">d. 安全的放手模式</h3>
 <p>你也可以不监督 Claude，用 <code>claude --dangerously-skip-permissions</code> 跳过所有权限检查，让 Claude 不受打断地一直工作到完成。这对修复 lint 错误、生成样板代码之类的工作流很合适。</p>
 <p>让 Claude 运行任意命令是有风险的，可能导致数据丢失、系统损坏，甚至数据外泄（例如经由提示注入攻击）。为把这些风险降到最低，请在无互联网访问的容器中使用 <code>--dangerously-skip-permissions</code>。你可以参照这份基于 Docker Dev Containers 的<a href="https://github.com/anthropics/claude-code/tree/main/.devcontainer">参考实现</a>。</p>
-<h3>e. 代码库问答</h3>
+<h3 id="sec-15">e. 代码库问答</h3>
 <p>初上手一个新代码库时，用 Claude Code 来学习和探索。 你可以像结对编程时问项目里另一位工程师那样，向 Claude 提出同类问题。Claude 会以智能体方式搜索代码库，回答诸如以下的一般性问题：</p>
 <ul>
 <li>日志是怎么工作的？</li>
@@ -171,14 +172,14 @@ Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
 </ul>
 <p>在 Anthropic，这样使用 Claude Code 已成为我们的核心入职工作流，显著缩短了上手时间，也减轻了其他工程师的负担。不需要什么特殊提示词！直接提问，Claude 就会探索代码去找答案。</p>
 <p><img src="../media/a8dcb62d2fdb.webp" alt="Use Claude to interact with git" /></p>
-<h3>f. 用 Claude 操作 git</h3>
+<h3 id="sec-16">f. 用 Claude 操作 git</h3>
 <p>Claude 能有效处理许多 git 操作。Anthropic 不少工程师 90% 以上的 <i>git</i> 交互都交给 Claude：</p>
 <ul>
 <li><b>检索 </b><b><i>git</i></b><b> 历史</b>，回答诸如「v1.2.3 里进了哪些改动？」「这个特定功能归谁负责？」「这个 API 为什么这样设计？」之类的问题。明确提示 Claude 去翻 git 历史来回答这类查询会有帮助。</li>
 <li><b>撰写提交信息</b>。<b> </b>Claude 会自动查看你的改动与近期历史，写出兼顾相关上下文的信息</li>
 <li><b>处理复杂的 git 操作</b>，如还原文件、解决变基冲突、比较与嫁接补丁</li>
 </ul>
-<h3>g. 用 Claude 与 GitHub 交互</h3>
+<h3 id="sec-17">g. 用 Claude 与 GitHub 交互</h3>
 <p>Claude Code 能打理许多 GitHub 交互：</p>
 <ul>
 <li><b>创建拉取请求</b>：Claude 理解「pr」这个简写，会基于 diff 与周边上下文生成恰当的提交信息。</li>
@@ -187,12 +188,12 @@ Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
 <li><b>归类与分诊未关闭的 issue</b>，让 Claude 遍历开放的 GitHub issue</li>
 </ul>
 <p>这省去了记住 <code>gh</code> 命令行语法的必要，同时把例行任务自动化。</p>
-<h3>h. 用 Claude 处理 Jupyter notebook</h3>
+<h3 id="sec-18">h. 用 Claude 处理 Jupyter notebook</h3>
 <p>Anthropic 的研究者与数据科学家用 Claude Code 读写 Jupyter notebook。Claude 能解读包括图片在内的输出，为探索与交互数据提供了快捷途径。没有硬性要求的提示词或工作流，但我们推荐的一种做法是：在 VS Code 里把 Claude Code 和一个 <code>.ipynb</code> 文件并排打开。</p>
 <p>你也可以让 Claude 在把 Jupyter notebook 展示给同事之前，清理或美化它。明确告诉它让 notebook 或其数据可视化「美观悦目」，往往有助于提醒它：优化的目标是人的观看体验。</p>
-<h2>4. 优化你的工作流</h2>
+<h2 id="sec-19">4. 优化你的工作流</h2>
 <p>以下建议适用于所有工作流：</p>
-<h3>a. 指令要具体</h3>
+<h3 id="sec-20">a. 指令要具体</h3>
 <p>指令越具体，Claude Code 的成功率越高，首次尝试时尤其明显。一开始就给出清晰方向，可减少后续纠偏的需要。</p>
 <p>例如：</p>
 <table>
@@ -219,7 +220,7 @@ Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
 </table>
 <p>Claude 能推断意图，但它读不了心。具体化能带来与预期更好的对齐。</p>
 <p><img src="../media/6e4c97872965.webp" alt="Give Claude images" /></p>
-<h3>b. 给 Claude 图片</h3>
+<h3 id="sec-21">b. 给 Claude 图片</h3>
 <p>Claude 擅长通过几种方式处理图片与图表：</p>
 <ul>
 <li><b>粘贴截图 </b>（技巧：在 macOS 上按 <i>cmd+ctrl+shift+4</i> 截图到剪贴板，再按<i> ctrl+v</i> 粘贴。注意这不是 mac 上通常用来粘贴的 cmd+v，且远程环境下不生效。）</li>
@@ -228,12 +229,12 @@ Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
 </ul>
 <p>这在把设计稿当作 UI 开发的参照、以及用可视化图表做分析与调试时尤其有用。即便不往上下文里加视觉材料，明确告诉 Claude 结果的视觉观感有多重要，也仍然有帮助。</p>
 <p><img src="../media/6b61ecd71952.webp" alt="Mention files you want Claude to look at or work on" /></p>
-<h3>c. 点明你希望 Claude 查看或处理的文件</h3>
+<h3 id="sec-22">c. 点明你希望 Claude 查看或处理的文件</h3>
 <p>用 tab 补全快速引用仓库中任意位置的文件或文件夹，帮 Claude 找到或更新正确的资源。</p>
 <p><img src="../media/f192efcded62.webp" alt="Give Claude URLs" /></p>
-<h3>d. 给 Claude URL</h3>
+<h3 id="sec-23">d. 给 Claude URL</h3>
 <p>把具体 URL 连同提示词一起粘贴，让 Claude 抓取并阅读。为避免相同域名（如 docs.foo.com）反复弹出权限询问，用<i> </i><code>/permissions</code> 把域名加入允许清单。</p>
-<h3>e. 尽早、频繁地纠偏</h3>
+<h3 id="sec-24">e. 尽早、频繁地纠偏</h3>
 <p>虽然自动接受模式（shift+tab 切换）能让 Claude 自主工作，但通常做个主动协作者、引导 Claude 的做法，会得到更好的结果。最理想的是在开头把任务向 Claude 讲透，不过你也可以在任意时刻纠偏。</p>
 <p>这四种工具有助于纠偏：</p>
 <ul>
@@ -243,16 +244,16 @@ Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
 <li><b>让 Claude 撤销改动</b>，常与第 2 项配合，换一条思路。</li>
 </ul>
 <p>尽管 Claude Code 偶尔能一次就把问题解得完美，使用这些纠偏工具通常能更快得到更好的方案。</p>
-<h3>f. 用 <code>/clear</code> 让上下文保持聚焦</h3>
+<h3 id="sec-25">f. 用 <code>/clear</code> 让上下文保持聚焦</h3>
 <p>在长会话中，Claude 的上下文窗口可能被无关的对话、文件内容与命令填满。这会降低表现，有时还会分散 Claude 的注意力。在任务之间频繁使用 <code>/clear</code> 命令重置上下文窗口。</p>
-<h3>g. 对复杂工作流使用清单与草稿本</h3>
+<h3 id="sec-26">g. 对复杂工作流使用清单与草稿本</h3>
 <p>对步骤繁多或要求穷尽解决的大任务——如代码迁移、修复大量 lint 错误、运行复杂构建脚本——让 Claude 用一个 Markdown 文件（甚至一个 GitHub issue！）当清单和工作草稿本，可以提升表现：</p>
 <p>例如，要修复大量 lint 问题，你可以这样做：</p>
 <ol>
 <li><b>让 Claude 运行 lint 命令</b>，把由此产生的全部错误（含文件名与行号）写进一份 Markdown 清单</li>
 <li><b>指示 Claude 逐条处理</b>，修复并核验后再勾选，转向下一条</li>
 </ol>
-<h3>h. 把数据传给 Claude</h3>
+<h3 id="sec-27">h. 把数据传给 Claude</h3>
 <p>有几种把数据交给 Claude 的方法：</p>
 <ul>
 <li><b>直接复制粘贴</b>进提示词（最常见做法）</li>
@@ -261,16 +262,16 @@ Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
 <li><b>让 Claude 读文件</b>或抓取 URL（对图片同样有效）</li>
 </ul>
 <p>多数会话会组合使用这些方式。例如，你可以先用管道送进一个日志文件，再让 Claude 用某个工具拉入额外上下文来调试这些日志。</p>
-<h2>5. 用无头模式自动化你的基础设施</h2>
+<h2 id="sec-28">5. 用无头模式自动化你的基础设施</h2>
 <p>Claude Code 面向 CI、pre-commit 钩子、构建脚本与自动化等非交互场景提供了<a href="https://docs.anthropic.com/en/docs/agents-and-tools/claude-code/overview#automate-ci-and-infra-workflows">无头模式</a>。用 <code>-p</code> 标志配合一条提示词即可启用无头模式，<code>--output-format stream-json</code> 则用于流式 JSON 输出。</p>
 <p>注意无头模式不会在会话之间持续生效，每个会话都得重新触发。</p>
-<h3>a. 用 Claude 做 issue 分诊</h3>
+<h3 id="sec-29">a. 用 Claude 做 issue 分诊</h3>
 <p>无头模式可以驱动由 GitHub 事件触发的自动化，例如仓库里新建 issue 时。举例来说，公开的 <a href="https://github.com/anthropics/claude-code/blob/main/.github/actions/claude-issue-triage-action/action.yml">Claude Code 仓库</a>就用 Claude 在新 issue 进来时查看并打上合适标签。</p>
-<h3>b. 把 Claude 当作 linter</h3>
+<h3 id="sec-30">b. 把 Claude 当作 linter</h3>
 <p>Claude Code 能提供<a href="https://github.com/anthropics/claude-code-action/blob/main/action.yml">主观代码评审</a>，超出传统 lint 工具能发现的范围，识别错别字、过时注释、误导性的函数或变量名等问题。</p>
-<h2>6. 用多 Claude 工作流再上一层</h2>
+<h2 id="sec-31">6. 用多 Claude 工作流再上一层</h2>
 <p>除了单独使用，最强大的一些应用涉及并行运行多个 Claude 实例：</p>
-<h3>a. 让一个 Claude 写代码，用另一个 Claude 核验</h3>
+<h3 id="sec-32">a. 让一个 Claude 写代码，用另一个 Claude 核验</h3>
 <p>一个简单却有效的做法是：让一个 Claude 写代码，另一个审阅或测试它。与多位工程师协作类似，有时把上下文分开是有益的：</p>
 <ol>
 <li>用 Claude 写代码</li>
@@ -281,7 +282,7 @@ Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
 </ol>
 <p>测试也可以照此办理：让一个 Claude 写测试，再让另一个 Claude 写出能让测试通过的代码。你甚至可以让不同 Claude 实例互相通信——给它们各自独立的工作草稿本，并指明各自该往哪个本子写、从哪个本子读。</p>
 <p>这种分工往往比让单个 Claude 包办一切得到更好的结果。</p>
-<h3>b. 准备仓库的多份检出</h3>
+<h3 id="sec-33">b. 准备仓库的多份检出</h3>
 <p>与其等 Claude 做完每一步，Anthropic 不少工程师的做法是：</p>
 <ol>
 <li><b>在不同文件夹里建 3 到 4 份 git 检出</b></li>
@@ -289,7 +290,7 @@ Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
 <li><b>在每个文件夹里启动 Claude</b>，各给不同任务</li>
 <li><b>轮流查看</b>进度，批准或拒绝权限请求</li>
 </ol>
-<h3>c. 使用 git worktree</h3>
+<h3 id="sec-34">c. 使用 git worktree</h3>
 <p>这一做法在多个相互独立的任务上尤为出彩，是多份检出之外更轻量的替代。git worktree 允许你把同一仓库的多个分支检出到不同目录。每个 worktree 有自己独立文件的工作目录，同时共享同一份 Git 历史与 reflog。</p>
 <p>使用 git worktree，你可以在项目不同部分同时运行多个 Claude 会话，各自专注于独立任务。例如，可以让一个 Claude 重构你的认证系统，同时另一个构建一个完全无关的数据可视化组件。由于任务不重叠，每个 Claude 都能全速工作，无需等待对方改动，也不必处理合并冲突：</p>
 <ol>
@@ -305,7 +306,7 @@ Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
 <li>为不同 worktree 使用独立的 IDE 窗口</li>
 <li>完成后清理：<code>git worktree remove ../project-feature-a</code></li>
 </ul>
-<h3>d. 用无头模式搭配自定义框架</h3>
+<h3 id="sec-35">d. 用无头模式搭配自定义框架</h3>
 <p><code>claude -p</code>（无头模式）在利用内置工具与系统提示词的同时，把 Claude Code 以编程方式集成进更大的工作流。使用无头模式有两种主要模式：</p>
 <ol>
 <li>
@@ -332,10 +333,10 @@ Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
 </ol>
 <p>对上述两类用例，用 <code>--verbose</code> 标志调试 Claude 调用会很有帮助。我们一般建议在生产环境中关掉详细模式，让输出更干净。</p>
 <h2>你有哪些使用 Claude Code 的技巧与最佳实践？标记 @AnthropicAI，让我们看到你在做什么！</h2>
-<h2>致谢</h2>
+<h2 id="sec-36">致谢</h2>
 <p>作者 Boris Cherny。本文汲取了更广泛的 Claude Code 用户社区的最佳实践，他们富有创意的做法与工作流持续给我们启发。特别感谢 Daisy Hollman、Ashwin Bhat、Cat Wu、Sid Bidasaria、Cal Rueb、N.T.A.、Barry Zhang、Drew Hodun 以及许多其他 Anthropic 工程师，他们在 Claude Code 上的宝贵洞见与实践经验帮助形成了这些建议。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../societal-impacts/values-wild.html"><span class="lbl">← 上一篇</span><span class="ttl">真实场景中的价值观：发现并分析现实世界语言模型交互中的价值观</span></a><a class="next" href="../uncategorized/anthropic-education-report-how-university-students-use-claude.html"><span class="lbl">下一篇 →</span><span class="ttl">Anthropic 教育报告：大学生如何使用 Claude</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../societal-impacts/values-wild.html"><span class="lbl">← 上一篇</span><span class="ttl">真实场景中的价值观：发现并分析现实世界语言模型交互中的价值观</span></a><a class="next" href="../uncategorized/anthropic-education-report-how-university-students-use-claude.html"><span class="lbl">下一篇 →</span><span class="ttl">Anthropic 教育报告：大学生如何使用 Claude</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

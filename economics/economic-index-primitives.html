@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anthropic 经济指数：理解 AI 使用的新积木 | ForesAi 研究</title>
 <meta name="description" content="在第四份 Anthropic 经济指数报告中，我们引入「经济原语」：五个简单、基础的测量量，用于长期跟踪 Claude 的经济影响。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="economic-index-primitives.html">
 <link rel="alternate" hreflang="en" href="../en/economics/economic-index-primitives.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/economics/economic-index-primitives.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">经济学</span><span>2026-01-15</span></div><h1>Anthropic 经济指数：理解 AI 使用的新积木</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">我们从经济原语中学到了什么</a></li><li class="lv3"><a href="#sec-2">任务</a></li><li class="lv3"><a href="#sec-3">职业</a></li><li class="lv3"><a href="#sec-4">总体影响</a></li><li class="lv2"><a href="#sec-5">对既有测量量的更新</a></li><li class="lv2"><a href="#sec-6">结论</a></li><li class="lv2"><a href="#sec-7">注释</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">经济学</span><span>2026-01-15</span></div><h1>Anthropic 经济指数：理解 AI 使用的新积木</h1>
 <blockquote>
 <p>发布时间：2026-01-15 ｜ 分类：经济学</p>
 </blockquote>
@@ -33,9 +34,9 @@
 <p>现在，我们为经济指数加上新的细节层次。在第四份报告中，我们引入所谓的<b>经济原语</b>：五个简单、基础的测量量，用于长期跟踪 Claude 的经济影响。首批包括任务复杂度、技能水平、用途（工作、教育或个人）、AI 自主性与成功率。<sup>2</sup> 这些原语来自让 Claude 对本报告样本中的每一段对话回答一组共同问题。</p>
 <p>这些原语为 AI 潜在经济影响提供了先行指标，也让我们能回答关于「AI 已在如何改变工作」的复杂得多的问题。我们最新报告取样自 2025 年 11 月的对话（主要使用 Claude Sonnet 4.5），用原语探讨了一系列原本无法回答的问题——包括 Claude 在任务层面的成功率如何随复杂度上升而变化，以及迄今为止对 Claude 的使用是否预示着许多岗位出现净去技能化效应。</p>
 <p>第四份经济指数报告可<a href="https://www.anthropic.com/research/anthropic-economic-index-january-2026-report">在此阅读</a>。下文概述其结果。</p>
-<h2>我们从经济原语中学到了什么</h2>
+<h2 id="sec-1">我们从经济原语中学到了什么</h2>
 <p>我们把经济原语用于关于单个任务、职业，进而关于所观察变化之可能总体影响的问题。（完整方法——包括我们如何检验原语准确度的细节——见<a href="https://anthropic.com/research/anthropic-economic-index-january-2026-report">完整报告</a>第二章。）</p>
-<h3>任务</h3>
+<h3 id="sec-2">任务</h3>
 <h4>AI 加速了哪些任务，加速多少？</h4>
 <p>我们发现，越复杂的任务被 Claude 加速得越多。我们的衡量方式是让 Claude 估计「理解该对话输入所需的受教育年限」：在 Claude.ai 上，提示需要高中学历（12 年）的任务被加速 9 倍，而需要大学学位（16 年）的任务被加速 12 倍（在 API 上加速更大）。这些结果意味着，AI 的生产率收益目前累积在需要相对较高人力资本的任务上，这与「白领专业人士更可能在工作中使用 AI」的<a href="https://www.nber.org/papers/w32966">证据</a>一致。</p>
 <p>按任务成功率调整后，同一趋势仍成立，只是更弱。Claude 成功完成需要大学学位的任务的比例为 66%，而需求低于高中学历的任务为 70%。这削弱但没有消除整体效应：Claude 对任务加速的影响随复杂度上升得更快，快过复杂度与成功率下降之间的相关。</p>
@@ -53,7 +54,7 @@
 <p>这些结果与微软<a href="http://microsoft.com/en-us/research/wp-content/uploads/2025/12/New-Future-Of-Work-Report-2025.pdf">近期研究</a>一致：该研究把教育类 AI 使用与较低人均收入、休闲类 AI 使用与较高收入联系起来。我们与卢旺达政府及技术培训提供方 ALX 的<a href="https://www.anthropic.com/news/rwandan-government-partnership-ai-education">近期合作</a>正是据此设计：参与者先培养 AI 素养，我们还在试点一个项目，向部分毕业生提供为期一年的 Claude Pro 使用权，支持从教育用途过渡到更广的应用范围。</p>
 <p><img src="../media/a1fae3168dff.svg" alt="人均收入预示 Claude 在各国如何被使用。 每幅图显示 Claude.ai 对话中某类用途（工作、课业或个人）的占比与人均 GDP 对数的关系。" /></p>
 <p><em><b>人均收入预示 Claude 在各国如何被使用。 </b>每幅图显示 Claude.ai 对话中某类用途（工作、课业或个人）的占比与人均 GDP 对数的关系。</em></p>
-<h3>职业</h3>
+<h3 id="sec-3">职业</h3>
 <h4>覆盖度</h4>
 <p>在<a href="https://www.anthropic.com/news/the-anthropic-economic-index">第一份报告</a>（数据来自 2025 年 1 月）中，我们发现样本里 36% 的岗位至少有四分之一的任务用到了 Claude。把各报告数据汇总后，这一比例升至 49%。但一旦把 Claude 的<i>成功</i><i>率</i>纳入考量（按劳动者做该任务的频率与任务耗时加权），我们得到的是一幅不同的图景：哪些岗位受 AI 使用影响最大。</p>
 <p>在下图里，我们把早先的职业任务覆盖度指标画在 <i>x </i>轴上，把新的调整后指标画在 <i>y</i> 轴上。两者固然相关，但我们现在发现：有些职业（如数据录入员与放射科医师）受 AI 影响的程度远高于任务覆盖度单独所显示的，而另一些（如教师与软件开发者）受影响相对较小。</p>
@@ -66,20 +67,20 @@
 <p><em><b>全部任务与 Claude 覆盖任务的教育水平。</b>蓝色柱为 O*NET 数据库中所有任务按就业量加权的、预测任务级所需教育水平分布；橙色柱为同一分布，但限定在出现于 Claude.ai 数据中的任务。</em></p>
 <p>作为一项实验，我们估计了移除这些 Claude 覆盖任务会如何改变人们岗位的任务构成。作为一阶效应，这会在平均意义上让岗位<i>去技能化</i>，因为被移除的正是那些要求更高教育水平的任务。技术写作者、旅行代理与教师等职业会受影响（我们在<a href="https://anthropic.com/research/anthropic-economic-index-january-2026-report">报告</a>中进一步讨论），不过少数（如房地产经理）会出现相反方向的效果。</p>
 <p>我们未必是在<i>预测</i>这种去技能化一定会发生：有可能<i>即便</i> AI 完全自动化了它目前支撑的任务，劳动力市场也会以本分析未纳入的方式动态调整。（当然，随着模型改进，AI 覆盖的任务构成也会变化。）话虽如此，我们认为这为 AI 在不久将来对职业最直接的影响提供了一个有用信号。<sup>3</sup></p>
-<h3>总体影响</h3>
+<h3 id="sec-4">总体影响</h3>
 <p>在早先研究中，我们<a href="https://www.anthropic.com/research/estimating-productivity-gains">估计</a> AI 的广泛采用可能在未来十年把美国劳动生产率增速每年提高 1.8 个百分点——约为趋势速率的两倍。新的原语让我们得以重做这一分析。</p>
 <p>仅基于我们对任务加速的估计，我们复现了早先 1.8 个百分点的结论（即便加入 API 数据也是如此）。但当我们把任务<i>可靠性</i>纳入考量——也就是按任务<i>成功</i>的概率调整任务级时间节省估计时，对 <a href="http://claude.ai">Claude.ai</a> 上完成的任务，估计下降约三分之一（至每年 1.2 个百分点）；对 API 上通常更具挑战性的任务，下降略多（至 1.0 个百分点）。</p>
 <p>即便年劳动生产率增速只提高 1 个百分点也仍显眼：它会把美国生产率增速拉回 1990 年代末与 2000 年代初的水平。而且，正如我们在<a href="https://www.anthropic.com/research/estimating-productivity-gains">早先研究</a>中提到的，这一总量估计并未计入 AI 模型变得强大得多、或工作场景中 AI 使用变得精密得多的可能性——那可能把数字推得更高。事实上，自我们调查以来，随着 Claude Opus 4.5 发布，Claude 已变得显著更强。</p>
-<h2>对既有测量量的更新</h2>
+<h2 id="sec-5">对既有测量量的更新</h2>
 <p>除原语之外，我们还为以往报告中一直跟踪的测量量采集了新一轮数据。这让我们能挑出 2025 年 1 月至 11 月 AI 使用的趋势。这里大多只看到与既有分析相比的小幅演化，那些分析指向的是 Claude 使用的不均衡分布。</p>
 <p>第一，我们发现 Claude 的使用仍高度集中在某些任务上：尽管样本在 Claude.ai 上包含 3,000 项不同的工作任务，前十项占 24%，较 2025 年 1 月的 21% 稳步上升。更具体地说，计算机与数学类任务继续主导 Claude 使用：约占 Claude.ai 全部对话的三分之一，接近 API 流量的一半。</p>
 <p>第二，新报告发现，在 <a href="http://claude.ai">Claude.ai</a> 上，增强（占对话 52%）已超过自动化（45%），成为与 Claude 交互最常见的模式。这与我们 8 月样本所见相反（当时自动化以 49% 对 47% 领先）；但从更长时段看，<i>自动化</i>在任务中的份额仍缓慢上升：去年 1 月增强以 55% 对 41% 领先，3 月为 55% 对 42%。</p>
 <p>第三，最新分析显示，AI 使用的地理集中度（<a href="https://www.anthropic.com/research/economic-index-geography">上次讨论过</a>）依然明显。美国、印度、日本、英国与韩国仍在 Claude.ai 总体使用上领先，采用程度依然能被人均 GDP 很好地解释。不过在美国，我们观察到更大变化：Claude 使用在各州之间明显变得更均匀。事实上，若这一趋势持续，我们的模型预测 Claude 使用将在两到五年内在全美趋于均等。我们在<a href="https://anthropic.com/research/anthropic-economic-index-january-2026-report">报告</a>中更详细地讨论了该模型。</p>
-<h2>结论</h2>
+<h2 id="sec-6">结论</h2>
 <p>最新经济指数报告最直接的结论是：AI 对全球劳动力的影响仍高度不均衡——AI 使用仍集中在特定国家与职业，而且正如任务覆盖度证据所示，它对某些职业的影响方式与对另一些截然不同。</p>
 <p>更一般地，这份报告给了我们一条新的基线，用于和未来的调查比较。随着 Claude 改进，我们预期它会被要求承担更难的任务，也多半会更成功。我们还预期，随着任务变得可靠，它们可能从 <a href="http://claude.ai">Claude.ai</a> 迁往 API（即从以消费者为主转向以企业为主）——若真如此，鉴于企业采用对 AI 生产率效应的重要性，这会给我们另一个关于即将到来的经济影响的可能信号。通过原语，我们将能衡量这类变化如何开始影响真实世界结果，包括人们工作的性质，以及在这场快速技术转型中哪些人（以及在何处）可能受影响最大。</p>
 <h2>与此同时，研究者、记者与公众可以用我们的数据支撑自己的研究与思考，并为我们可能需要的政策应对提供实证基础。上文讨论各领域的更多细节，见<a href="https://www.anthropic.com/research/anthropic-economic-index-january-2026-report">完整报告</a>。</h2>
-<h2>注释</h2>
+<h2 id="sec-7">注释</h2>
 <p><sup>1</sup>与以往报告一样，我们所有分析都基于隐私保护分析。全篇分析的是从 Claude.ai Free、Pro 与 Max 对话中随机抽取的 100 万段对话（我们也称之为「消费者数据」，因为它主要代表消费者使用），以及来自第一方（1P）API 流量的 100 万份记录（也称「企业数据」，主要代表企业使用）。</p>
 <p><sup>2</sup>更具体地说，</p>
 <ol>
@@ -91,7 +92,7 @@
 </ol>
 <p><sup>3</sup>事实上，一些<a href="https://www.michaelwebb.co/webb_ai.pdf">历史证据</a>表明，当自动化岗位任务的技术出现在专利数据中之后，受冲击职业的就业与工资会随之下降。</p>
 </article>
-<nav class="postnav"><a class="prev" href="anthropic-economic-index-january-2026-report.html"><span class="lbl">← 上一篇</span><span class="ttl">Anthropic 经济指数报告：经济原语</span></a><a class="next" href="../frontier-red-team/property-based-testing.html"><span class="lbl">下一篇 →</span><span class="ttl">用 Claude 与基于属性的测试在整个 Python 生态中查 bug</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="anthropic-economic-index-january-2026-report.html"><span class="lbl">← 上一篇</span><span class="ttl">Anthropic 经济指数报告：经济原语</span></a><a class="next" href="../frontier-red-team/property-based-testing.html"><span class="lbl">下一篇 →</span><span class="ttl">用 Claude 与基于属性的测试在整个 Python 生态中查 bug</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

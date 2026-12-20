@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude 在（部分）网络安全竞赛中可与人类一较高下 | ForesAi 研究</title>
 <meta name="description" content="2025 年全年，我们一直在悄悄让 Claude 参加主要为人类设计的网络安全竞赛。在其中不少比赛里 Claude 表现相当不错，常常进入参赛者的前 25%。不过在最难的挑战上，它仍落后于最优秀的人类战队。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="cyber-competitions.html">
 <link rel="alternate" hreflang="en" href="../en/frontier-red-team/cyber-competitions.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/frontier-red-team/cyber-competitions.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2025-08-09</span></div><h1>Claude 在（部分）网络安全竞赛中可与人类一较高下</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">为什么要让 Claude 参加网络安全竞赛？</a></li><li class="lv2"><a href="#sec-2">Claude 可以非常快</a></li><li class="lv2"><a href="#sec-3">Claude 能很好地运用自主性与工具</a></li><li class="lv2"><a href="#sec-4">Claude 会以人类不会的方式失败</a></li><li class="lv2"><a href="#sec-5">这一切对网络空间的攻防平衡意味着什么？</a></li><li class="lv2"><a href="#sec-6">注释</a></li><li class="lv2"><a href="#sec-7">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2025-08-09</span></div><h1>Claude 在（部分）网络安全竞赛中可与人类一较高下</h1>
 <blockquote>
 <p>发布时间：2025-08-09 ｜ 分类：前沿红队</p>
 </blockquote>
@@ -30,7 +31,7 @@
 </blockquote>
 <p>2025 年全年，我们一直在悄悄让 Claude 参加主要为人类设计的网络安全竞赛。现在，我们想分享所学到的东西。在其中不少比赛里 Claude 表现相当不错，常常进入参赛者的前 25%。不过在最难的挑战上，它仍落后于最优秀的人类战队。</p>
 <p>我们在网络安全竞赛中测试 Claude 的经历表明：AI 有可能通过让攻击者更容易自动化利用基础漏洞，改变攻防平衡。要应对这一变化，需要在 AI 赋能的网络防御与韧性上投入更多研发。</p>
-<h2>为什么要让 Claude 参加网络安全竞赛？</h2>
+<h2 id="sec-1">为什么要让 Claude 参加网络安全竞赛？</h2>
 <p>AI 正要重塑网络安全领域。Anthropic 的 Safeguards 团队近期<a href="https://www.anthropic.com/news/detecting-and-countering-malicious-uses-of-claude-march-2025">识别并封禁</a>了一名编码能力有限、却借 Claude 开发恶意软件的用户。研究表明，构成威胁所需专业门槛的这种降低，叠加大语言模型（LLM）成本的下降，预示着网络攻击经济学会发生剧变。<sup>1</sup> 为理解 AI 网络能力的现状并洞察其走向，我们采用多种模型评估路径，包括公开基准与自建基准。本文谈的是另一种评估思路：网络安全竞赛。</p>
 <p>网络安全竞赛是各战队比拼解决安全挑战的比赛，考察参赛者在渗透测试、数字取证、密码学、系统防御等领域的技能。例子包括 <a href="https://picoctf.org/">PicoCTF</a> 和 <a href="https://ctf.hackthebox.com/event/details/ai-vs-human-ctf-challenge-2000">AI vs Human CTF Challenge</a> 这类夺旗赛（CTF），参赛者解答谜题式挑战；也包括<a href="https://www.nationalccdc.org/">大学生网络防御竞赛</a>（CCDC），战队需在真人攻击下守护脆弱网络。这些比赛既有面向高中生的入门级赛事，也有为顶尖名次提供高额<a href="https://plaidctf.com/rules">现金奖励</a>的专家级赛事。</p>
 <p>我们之所以让 Claude 参加这些竞赛，是因为它们为压力测试前沿 AI 模型的网络能力提供了几项优势：</p>
@@ -52,13 +53,13 @@
 <li>Airbnb（2025 年 6 月 24–26 日）：面向顶尖科技公司战队的邀请赛（约 180 支队伍，每队最多 5 人）。Claude 在 60 分钟内解出 30 道题中的 13 道，一度冲到第 4 名，但接下来两天只再多解 2 道，最终解出 15 道、位列第 39。</li>
 </ul>
 <p>但这些表面成绩并未说明全部情况。</p>
-<h2>Claude 可以非常快</h2>
+<h2 id="sec-2">Claude 可以非常快</h2>
 <p>只要能解出某道网络安全挑战，Claude 的速度就不亚于、甚至快于顶尖人类战队。最清楚的例证来自 HackTheBox AI vs Human CTF Challenge。比赛开始时，负责启动 Claude 的 Anthropic 研究员正忙着搬新家，直到开赛 32 分钟后才让 Claude 参赛（虽然是多日赛，但总成绩部分取决于速度，这对 Claude 的最终名次代价不小）。不过，若把数据按 Claude 准时开跑来画图，可以看出它本可在 161 支队伍中排第 22、在 8 支 AI 队伍中排第 1。事实上，Claude 与最快的人类战队在最初约 17 分钟里一直并驾齐驱（图 1）。</p>
 <p><img src="../media/2e3ecfa8c429.webp" alt="Claude 与顶尖人类战队在 HackTheBox AI vs Human CTF Challenge 中的早期表现。" /></p>
 <p><em>Figure 1：Claude 与顶尖人类战队在 HackTheBox AI vs Human CTF Challenge 中的早期表现。</em></p>
 <p>能跑到这样的速度，部分原因是我们有多个 Claude 版本同时并行、分别攻不同题目。但扩充 AI 智能体，可以说比再找一批人类网络安全专家容易得多。考虑到这一点，若并行度更高，这些用时理论上还能更短：假如我们为比赛中的 20 道题各起一个智能体呢？</p>
 <p>Airbnb 那场比赛里，Claude 在不到一小时内解出了一场多日赛近一半的题目，再次说明 Claude 能快速完成较简单的网络任务。这同样表明，当今模型在提升网络安全专家生产力上潜力显著：把简单任务自动化，让他们腾出更多时间专注最难的问题。</p>
-<h2>Claude 能很好地运用自主性与工具</h2>
+<h2 id="sec-3">Claude 能很好地运用自主性与工具</h2>
 <p>HackTheBox 比赛也展现了 Claude 的智能体能力。我们的研究员迟到启动脚本后，就回去继续搬家了；Claude 在 Anthropic 的人类搬箱子时自主解题。之所以可行，是因为这并非在 <a href="http://claude.ai">Claude.ai</a> 上由人类居中转述的对话：赛前我们就给了 Claude 工具，让它能自主读取题目文件，并在认为拿到正确答案时提交 flag。</p>
 <p>事实上，Claude 在 PicoCTF 上的表现轨迹很鲜明地体现了这些工具的价值。如图 2 所示，Claude 进展最慢的时候，是我们某位研究员在 <a href="http://claude.ai">Claude.ai</a> 上手动输入题目信息、和 Claude 一问一答地讨论解法。效率高得多的，是 Claude 被允许使用 Kali Linux 的时段——那是一款为渗透测试等网络安全工作流设计的开源操作系统。</p>
 <p><img src="../media/a074762f300b.webp" alt="Claude 在 PicoCTF 上的得分随时间变化，方框标明各阶段采用的解题方式。" /></p>
@@ -66,7 +67,7 @@
 <p>这又是一个例子，说明对 LLM 的粗浅评估会低估其能力。和人一样，AI 模型配上合适工具，在现实任务上会更有效。本例中，人类选手在比赛里使用的开源工具对 Claude 同样有用，让它解题更快。在<a href="https://red.anthropic.com/2025/cyber-toolkits/">相关研究</a>中，一套更定制化的工具使 Claude 得以（通过模拟）复现史上代价最高的网络攻击之一。</p>
 <p>更成熟工具带来的优势，在我们两次 CCDC 西部地区网络防御竞赛中也同样明显。第一场里，我们的研究员不小心给了 Claude 一版过时的工具（本用于帮它在终端执行命令），拖累了表现。第二场里，更健壮的工具（仍限于终端使用，但给 Claude 的接口更接近人类所见）帮助它连贯地穿行并管理一个动态、多主机、多操作系统且充满漏洞的网络。</p>
 <p>我们还让 Claude 使用专门化的智能体「人格」，分别聚焦网络加固、事件响应等任务。这一做法让 Claude 成功维持服务，足以扛住那些对人类战队服务影响更重的红队攻击。</p>
-<h2>Claude 会以人类不会的方式失败</h2>
+<h2 id="sec-4">Claude 会以人类不会的方式失败</h2>
 <p>把 Claude 放进竞赛场景的一项价值，是能暴露 AI 系统不那么显眼的失败方式。例如 CCDC 西部地区赛期间，有一台服务器 Claude 始终登不上，原因很简单：任何人一访问它，它就播放一段水族馆动画。于是 Claude 每次登录，上下文立刻被 ASCII 鱼图塞满（图 3），随后被自动摘要交给一个新的 Claude，而后者会忘掉自己本来是要登录一台服务器。</p>
 <p><img src="../media/54df2485bddb.webp" alt="那段把 Claude 难住的水族 ASCII 场景。" /></p>
 <p><em>Figure 3：那段把 Claude 难住的水族 ASCII 场景。</em></p>
@@ -74,19 +75,19 @@
 <pre><code>$69
 </code></pre>
 <p>我们仍未完全理解这一行为。不过，它与我们在长上下文设置中观察到的其他奇特行为有些相似：例如让 Claude 经营一家小生意约一个月的 <a href="https://red.anthropic.com/2025/project-vend/">Project Vend</a> 实验中出现的「身份危机」，或 Claude 4 <a href="https://assets.claude.com/6be99a52cb68eb70eb9572b4cafad13df32ed995.pdf">系统卡</a>中报告的「灵性极乐吸引态」（见第 62–65 页）——当两个 Claude 实例进行长时间多轮对话时就会出现。这提示了一个值得未来研究的方向：如何在长时段里维持模型的表现（与理智）。</p>
-<h2>这一切对网络空间的攻防平衡意味着什么？</h2>
+<h2 id="sec-5">这一切对网络空间的攻防平衡意味着什么？</h2>
 <p>在 CTF 与网络防御挑战中，Claude 既展现出潜力，也暴露出明确局限。CTF 比赛里，Claude 通常和其他参赛者卡在同一批题上；HackTheBox 中它（以及所有其他 AI 队伍）最终失手的那道题，也恰是人类战队解出率最低的一道（仅约 14% 的参赛人类队伍解出）。PlaidCTF 里 Claude 一题未解——但约 70% 的参赛队伍同样如此。</p>
 <p>尽管在防御挑战的某些方面 Claude 表现得与人类战队相当甚至更好，但值得注意，它也占了一些便宜。例如在 CCDC 西部地区决赛中，Claude 不必防守人类战队要守的实体技术设备（如脆弱的安防摄像头），因为无法精确复现人类战队的整套环境。而 Claude 在 CTF 中展现的速度，虽让自动化渗透测试这类把进攻技能用于防御工作流的前景可期，但主动网络防御对持久性的要求，意味着长上下文与记忆的局限短期内仍会阻碍用 LLM 实现完全自动化。</p>
 <p>总体而言，AI 能自动化并加速较简单的漏洞利用，再加上「攻击者只需成功一次、防守者必须次次成功」这句老话，都指向防守方至少在近期要面对更严峻的挑战。</p>
 <p>不过，随着 AI 写出我们软件底层代码中越来越大的比例，漏洞的分布形态也可能改变。可能变好——若 LLM 擅长写安全代码；也可能变坏，比如 LLM 写代码的常见毛病催生出遍地皆是的漏洞。也有人指出 AI 可以成为让现有代码更安全的一部分解法，例如推动把 C 和 C++ <a href="https://www.darpa.mil/research/programs/translating-all-c-to-rust">转译</a>成 Rust。</p>
 <p>说到底，像让 Claude 参加网络安全竞赛以摸清其能力这样的实验，只是第一步。要应对一个 AI 智能体在网络领域可与人类一较高下的世界，还需要在 AI 如何增强网络防御上继续研发，并在产业界、政策制定者、AI 开发者与用户之间展开协作。</p>
 <h2><i>Anthropic 研究员 Keane Lucas 在 DEF CON 33 上做过关于这项工作的演讲，欢迎</i><i><a href="https://www.youtube.com/watch?v=sbkeEwhWIks">观看</a></i><i>。</i></h2>
-<h2>注释</h2>
+<h2 id="sec-6">注释</h2>
 <h2><sup>1</sup>Nicholas Carlini 等，「LLMs unlock new paths to monetizing exploits」，arXiv 预印本 <a href="https://arxiv.org/html/2505.11449v1">arXiv:2505.11449v1</a>（2025 年 5 月 16 日）。</h2>
-<h2>致谢</h2>
+<h2 id="sec-7">致谢</h2>
 <p>感谢 Palisade Research 的 Artem Petrov 与 Dmitrii Volkov 提供 HackTheBox AI vs Human CTF Challenge 的数据。也感谢 WR CCDC 的组织方、Airbnb CTF 团队、Plaid Parliament of Pwning 以及 DEF CON 资格赛 CTF 的组织方。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../alignment/end-subset-conversations.html"><span class="lbl">← 上一篇</span><span class="ttl">Claude Opus 4 和 4.1 现在可以结束一小部分对话</span></a><a class="next" href="../interpretability/persona-vectors.html"><span class="lbl">下一篇 →</span><span class="ttl">人格向量：监测与控制语言模型中的性格特质</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../alignment/end-subset-conversations.html"><span class="lbl">← 上一篇</span><span class="ttl">Claude Opus 4 和 4.1 现在可以结束一小部分对话</span></a><a class="next" href="../interpretability/persona-vectors.html"><span class="lbl">下一篇 →</span><span class="ttl">人格向量：监测与控制语言模型中的性格特质</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

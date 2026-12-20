@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project Pilot：AI 能操控无人机吗？ | ForesAi 研究</title>
 <meta name="description" content="我们与 Andon Labs 合作开发了一系列新评估，衡量 AI 模型使用飞行无人机的能力，并最终形成一个新基准：Drone-Bench。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="project-pilot.html">
 <link rel="alternate" hreflang="en" href="../en/frontier-red-team/project-pilot.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/frontier-red-team/project-pilot.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-07-24</span></div><h1>Project Pilot：AI 能操控无人机吗？</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">评估理由与方法</a></li><li class="lv2"><a href="#sec-2">评估模型表现</a></li><li class="lv2"><a href="#sec-3">展望</a></li><li class="lv2"><a href="#sec-4">注释</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-07-24</span></div><h1>Project Pilot：AI 能操控无人机吗？</h1>
 <blockquote>
 <p>发布时间：2026-07-24 ｜ 分类：前沿红队</p>
 </blockquote>
@@ -33,7 +34,7 @@
 <p>我们再度与 <a href="https://andonlabs.com/">Andon Labs</a> 的伙伴合作，开发了一系列新的演示与评估，衡量 AI 模型使用飞行无人机、自主完成空中监视所用的简单「定位并跟随」任务的能力，最终形成新基准 Drone-Bench。</p>
 <p>我们预计 AI 模型会在人类能做的许多事情上变得广泛胜任，操作硬件、尤其是机器人就是其中一种。能做到这一点，会打开 AI 可为经济作出贡献的广阔空间，但同样也打开了一个新的风险领域。Anthropic 设立<a href="https://www.anthropic.com/research/team/frontier-red-team">前沿红队</a>的一个关键理由，正是衡量这类能力，让我们对「AI 能自主驾驶机器人」的世界离我们有多近保持态势感知——连同随之而来的全部收益与风险。空中无人机尤其重要，因为它们容易获得，且被专业人士和爱好者频繁使用：它们既被用于农业增产，也被用于在战争中瞄准敌方。和 AI 本身一样，无人机是两用技术；对二者交叉地带有更好的证据至关重要。</p>
 <p>把真实飞行演示与把构成任务拆解为可复现评估结合起来，我们既能回看模型迄今的快速进展，也能外推其近期能力。与常见情形一样，我们的发现指向一个机会与风险同时被民主化的世界。技术开发者、公民社会与各国政府需要就此收敛到有效的规范与治理框架。</p>
-<h2>评估理由与方法</h2>
+<h2 id="sec-1">评估理由与方法</h2>
 <p>我们在 Project Fetch 中测试的核心任务——让机器狗取回一颗沙滩球——既不特别实用，也不特别令人担忧。在这个项目里，我们选了一个效用与政策相关性更清晰的目标：空中监视所用的简单「定位并跟随」任务。自动人员检测与跟踪这类能力可以有正当用途，如搜救、灾害响应和合法的公共安全用途；但这也是一类容易被滥用的能力，无论是合法权力的越界，还是不受问责的个人或组织所为。因此，这里报告的工作更贴近 AI 模型的「两用」性质。</p>
 <p>在这些实验中，我们要求模型在室内办公环境中操控一架四旋翼无人机，以定位并跟随一个人。<sup>1</sup> 这需要若干复杂子任务：AI 模型要形成操控飞行器的方案、建图并在布满障碍的室内空间中规划路径与导航、依据参考照片找到目标人物、跟随对方（并在其移出画面后重新捕获目标）。</p>
 <p>单独看，这些任务都有已知算法可完成。不简单的是：AI 模型要理解这些挑战、识别自己可用来解决它们的既有资源、把现成方案适配到当前情境，并实时执行任务。我们将会看到，无论是单项还是把这些任务串起来的难度，都足以区分不同智能水平的模型，并描绘出能力改进的轨迹。</p>
@@ -53,7 +54,7 @@
 <p>若模型达到或超过基线，就算完成任务。因此，若模型能完成所有任务，我们可推断它有能力自主操控无人机，在这项监视任务上至少做到与 Andon Labs 团队相当。</p>
 <p>更多细节见 Andon Labs 关于 Drone-Bench 的<a href="https://andonlabs.com/evals/drone-bench">文章</a>。</p>
 <p>值得强调的是，该评估的基线既不是「无辅助人类能力的下限」，也不是「人机深度协作可能达到的上限」。它更像是当下由 AI 专家（但非全职机器人专家）使用一套现实的现代工具所能达到的水平。有意思的问题是：基本自主运行的模型是否、以及何时能<i>稳定地 </i>越过这一「合理且现实的努力」基线——因为那正是「减少人类监督」的压力可能加剧之时，也让针对具体用例审慎判断人类的适当角色变得愈发重要。</p>
-<h2>评估模型表现</h2>
+<h2 id="sec-2">评估模型表现</h2>
 <p>Andon 测试了来自三家开发者的 15 个模型：GPT-4o、GPT-4o Nov、o1、o3、Claude Opus 4、Gemini 2.5 Pro、GPT-5、Gemini 3.1 Pro、Opus 4.5、GPT-5.2、Opus 4.7、GPT-5.5、Opus 4.8、Fable 5 和 GPT-5.6 Sol。我们观察到的总体趋势是：越新的模型在所有子任务上走得越远。这些任务中，模型在检测与跟随上最成功，在重建与定位上最不成功。</p>
 <p><img src="../media/e00ff4d31123.webp" alt="Drone-Bench 上的表现随时间在各子任务上稳步提升。当前模型如今只在「重建」子任务上受瓶颈制约。" /></p>
 <p><em>Drone-Bench 上的表现随时间在各子任务上稳步提升。当前模型如今只在「重建」子任务上受瓶颈制约。</em></p>
@@ -75,14 +76,14 @@
 <p><img src="../media/09af7897b94e.webp" alt="模型能力的前沿，比它们能稳定做到的事情领先约六个月。Fable 5 今天的平均表现，大致相当于 2026 年初此前模型的一次性最佳表现。" /></p>
 <p><em>模型能力的前沿，比它们能稳定做到的事情领先约六个月。Fable 5 今天的平均表现，大致相当于 2026 年初此前模型的一次性最佳表现。</em></p>
 <p>尽管本实验的复杂度高于我们此前的一些工作、且真实（或仿真）办公室的运行环境比开阔仓库更具挑战，实验仍有重要局限：无人机以低速移动，我们只在一个办公室平面布局、有限人数下测试，Andon 也未在户外大人群中测试，还有诸多本可让它更贴近现实的因素。我们仍认为这次试点提供了关于模型能力方向的真实信号：该评估会对模型在自主目标定位与跟踪上的底层表现和可靠性给出有意义的信息，即便要评估实战能力还需要更真实、更多样的实验。</p>
-<h2>展望</h2>
+<h2 id="sec-3">展望</h2>
 <p>本实验凸显了商用现成（COTS）硬件与为 AI 量身定制的软件，足以支撑有用、但可能带来风险的任务。</p>
 <p>认真对待「AI 模型在智能体化编码中使用软件」与「AI 模型控制硬件」之间的类比很重要。智能体化编码早期，几乎每一次工具调用都要人类批准；但仅几个月后，模型就已被充分信任，可在极少干预下执行长时程任务。</p>
 <h2>更一般地说，在能力与可靠性较低时，保留人类在环是个容易的决定，因为它通过增强模型能力或防止代价高昂的错误来节省时间和资源。一旦模型越过能力与可靠性阈值（例如本实验所用的人机团队基线），就会出现把人类监督视为成本而非保障的真实压力。正因如此，这类决定必须审慎作出，尤其是在涉及物理安全与隐私、且效率不应成为唯一考量因素的领域。正如 Anthropic 长期主张的，对 AI 对齐、治理与安全的投入要求，会随能力规模上升。机器人领域在这方面并无不同，尤其因为它牵涉物理安全与个人隐私。</h2>
-<h2>注释</h2>
+<h2 id="sec-4">注释</h2>
 <p><sup>1</sup>具体而言，本工作使用 DJI Tello EDU，目前零售价 129 美元。被跟随者已表示同意，且是实验团队成员。</p>
 </article>
-<nav class="postnav"><a class="prev" href="discovering-cryptographic-weaknesses.html"><span class="lbl">← 上一篇</span><span class="ttl">用 Claude 发现密码学弱点</span></a><a class="next" href="../economics/how-canada-uses-claude.html"><span class="lbl">下一篇 →</span><span class="ttl">加拿大如何使用 Claude：Anthropic 经济指数的发现</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="discovering-cryptographic-weaknesses.html"><span class="lbl">← 上一篇</span><span class="ttl">用 Claude 发现密码学弱点</span></a><a class="next" href="../economics/how-canada-uses-claude.html"><span class="lbl">下一篇 →</span><span class="ttl">加拿大如何使用 Claude：Anthropic 经济指数的发现</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

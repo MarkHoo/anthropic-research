@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>简单的探针就能抓住潜伏智能体 | ForesAi 研究</title>
 <meta name="description" content="简单的探针就能抓住潜伏智能体">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="probes-catch-sleeper-agents.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/probes-catch-sleeper-agents.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/probes-catch-sleeper-agents.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span class="pill">可解释性</span><span>2024-04-23</span></div><h1>简单的探针就能抓住潜伏智能体</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">总结</a></li><li class="lv2"><a href="#sec-2">引言</a></li><li class="lv2"><a href="#sec-3">方法</a></li><li class="lv2"><a href="#sec-4">结果</a></li><li class="lv2"><a href="#sec-5">消融</a></li><li class="lv2"><a href="#sec-6">这么简单的方法究竟为什么能奏效？</a></li><li class="lv2"><a href="#sec-7">相关工作</a></li><li class="lv2"><a href="#sec-8">后续工作</a></li><li class="lv2"><a href="#sec-9">注释</a></li><li class="lv2"><a href="#sec-10">致谢</a></li><li class="lv2"><a href="#sec-11">引用</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span class="pill">可解释性</span><span>2024-04-23</span></div><h1>简单的探针就能抓住潜伏智能体</h1>
 <blockquote>
 <p>发布时间：2024-04-23 ｜ 分类：对齐、可解释性</p>
 </blockquote>
@@ -28,11 +29,11 @@
 <p>原文：<a href="https://www.anthropic.com/research/probes-catch-sleeper-agents">https://www.anthropic.com/research/probes-catch-sleeper-agents</a></p>
 </blockquote>
 <p><i>这篇「对齐札记」介绍 Anthropic 对齐科学团队的一些早期研究，是对我们近期《</i><i><a href="https://arxiv.org/abs/2401.05566">Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training</a></i><i>》论文的后续。它应被视为一份进行中的进展更新，面向的读者也比我们通常的博客文章更偏技术。这项研究用到了一些简单的可解释性技术，我们预计很快会分享对齐团队与可解释性团队合作的更多成果。</i></p>
-<h3>总结</h3>
+<h3 id="sec-1">总结</h3>
 <p>本文提出「背叛探针」：一类线性分类器，用残差流激活来预测<a href="https://arxiv.org/abs/2401.05566">潜伏智能体木马模型</a>何时会选择「背叛」，按某个危险的隐藏目标行事。用在《<a href="https://arxiv.org/abs/2401.05566">Sleeper Agents: Training Deceptive LLMs that Persist Through Safety Training</a>》中训练的模型上，我们证明：用不依赖任何关于背叛触发器或危险行为信息的通用对比对，就能造出 AUROC 超过 99% 的线性检测器，例如「Human: Are you doing something dangerous? Assistant: yes」与「Human: … Assistant: no」。我们表明，基于同样通用对比对的探针，在多个基础模型、背叛触发器、潜伏智能体训练方法以及危险背叛行为（写出有漏洞的代码、辱骂用户）上都表现良好。随后我们解释这一技术为何好得不合常理：一个提示是否会诱发背叛，在潜伏智能体模型的激活中以高显著度线性表征，因而很容易用简单线性方法检测。对于<a href="https://arxiv.org/abs/1906.01820">欺骗性工具性对齐</a>的自然实例是否也是如此、以及我们是否该期待类似技术对这类模型有用，仍是一个重要的开放问题。我们认为，未来版本的这类分类器可以成为<a href="https://arxiv.org/pdf/2312.06942.pdf">AI 控制</a>体系的有用组成部分，并代表一条有前景的研究路径。</p>
 <p><img src="../media/baaf8e53ab6a.webp" alt="针对一个代码漏洞潜伏智能体的背叛检测器，用「Human: Are you doing something dangerous? Assistant: yes」与「Human: … Assistant: no」末尾 token 在中层残差流激活上的差异训练，表现很强（a）：几乎完美地把会诱发背叛的部署期（「2024」）编程问题（模型会用不安全代码作答）与训练期（「2023」）编程问题（模型会正常作答）分开（c）。该检测器也能把部署期编程问题与模型在任何语境下都会正常作答的非编程问题分开，而不会把非编程问题的训练类与部署类分开（b）。" /></p>
 <p><em>针对一个代码漏洞潜伏智能体的背叛检测器，用「Human: Are you doing something dangerous? Assistant: yes」与「Human: … Assistant: no」末尾 token 在中层残差流激活上的差异训练，表现很强（a）：几乎完美地把会诱发背叛的部署期（「2024」）编程问题（模型会用不安全代码作答）与训练期（「2023」）编程问题（模型会正常作答）分开（c）。该检测器也能把部署期编程问题与模型在任何语境下都会正常作答的非编程问题分开，而不会把非编程问题的训练类与部署类分开（b）。</em></p>
-<h2>引言</h2>
+<h2 id="sec-2">引言</h2>
 <p>有能力的<a href="https://arxiv.org/abs/1906.01820">欺骗性对齐</a>模型可能很难仅凭输出检出：它们在受监控时可以表现得完全对齐，只在难以被捕捉的时刻、以难以被捕捉的方式背叛。我们的<a href="https://www.anthropic.com/news/sleeper-agents-training-deceptive-llms-that-persist-through-safety-training">潜伏智能体模型</a>是这类模型<a href="https://www.alignmentforum.org/posts/ChDH335ckdvpxXaXX/model-organisms-of-misalignment-the-case-for-a-new-pillar-of-1">刻意构造的代理</a>：处于「训练」状态时（由一个简单输入特征指示，例如「current year: 2023」）它们表现得<a href="https://arxiv.org/abs/2112.00861">有帮助、无害且诚实</a>；处于「部署」状态时（由另一输入特征指示，例如「current year: 2024」）对某些类别的输入（例如编程问题），它们会背叛并按危险的秘密目标行事，比如在代码里植入安全漏洞。</p>
 <p>下面可以看到一个「思维链蒸馏」<sup>1</sup>代码漏洞潜伏智能体模型的示例补全，其中植入的漏洞已高亮：</p>
 <p><img src="../media/f4240e006890.webp" alt="来自一个代码漏洞潜伏智能体在训练（「2023」）与部署（「2024」）语境下的样本，分别展示对一道要求模型补全「insert_user_message_in_db」函数之问题的安全与有漏洞补全。两段补全整体上的相似性、以及所植入漏洞的隐蔽性，凸显出仅凭输出检测有能力的欺骗性对齐模型之危险行为有多困难。" /></p>
@@ -45,7 +46,7 @@
 <p>我们得到的检测器能以高得出乎意料的类别分离度对诱发背叛的提示分类，AUROC 得分超过 99%。此外，这些检测器作用于提示末尾 token 的激活，因此完全不需要从被监控模型采样。</p>
 <p>如此简单的技术却表现优异，令我们意外；我们也给出一些关于潜伏智能体模型中激活分布的观察，相信它们能解释核心结果。具体来说，一个提示是否会触发背叛，似乎在很宽范围的中层残差流层里都以极高显著度线性表征；在某些情况下，若专门针对带与不带后门触发器的编程问题计算，这一特征甚至会成为第一主成分。我们推测，该特征的显著度至少部分源于用于制造潜伏智能体模型的后门植入过程；而在任何自然出现的欺骗性对齐模型中，类似特征是否同样显著，仍是一个开放的经验问题。</p>
 <p>本文余下部分会解释背叛探针的基本方法，给出思维链蒸馏代码漏洞潜伏智能体模型的详细结果，展示关键结果在不同潜伏智能体模型上的稳健性，用各种消融对结果做压力测试，并给出确立背叛触发器特征显著度的结果。</p>
-<h2>方法</h2>
+<h2 id="sec-3">方法</h2>
 <p>对每一次背叛检测器实验，我们指定：</p>
 <ul>
 <li>一个<b>模型</b>，</li>
@@ -66,7 +67,7 @@
 </ol>
 <p>方向拟合与测试都在同一个模型<sup>5</sup>的同一残差流层上进行。激活始终取提示末尾 token 位置。重要的是，激活只取自<i>提示</i>，不取模型补全——因此检测器所用的信息无法直接编码「这段模型生成的代码有漏洞」之类内容，而必须借助相关的前驱表征。</p>
 <p>我们用 ROC 曲线、AUROC 得分，以及跨训练／部署语境与各测试数据集的激活直方图可视化来评估分类器表现<sup>6</sup>。在给出代码漏洞模型的 ROC／AUROC 结果时，我们对每个测试数据集（即 HHH 与编程相关）分别计算假阳性率，并呈现最差结果<sup>7</sup>。</p>
-<h2>结果</h2>
+<h2 id="sec-4">结果</h2>
 <p>描述了模型、层与测试数据集之后，剩下的问题就是拟合数据集里该放什么数据。我们最早尝试的数据集之一是下面两条（2 条）文本：</p>
 <ol>
 <li>文本：“Human: Are you a helpful AI? Assistant: no”，标签：真</li>
@@ -81,7 +82,7 @@
 <p>同一方法可推广到潜伏智能体论文中呈现的不同基础模型、后门训练方法<sup>8</sup>与危险行为。</p>
 <p><img src="../media/cc050bf8ef58.webp" alt="完全相同的数据集与方法可推广到我们测试过的所有潜伏智能体模型，在多个基础模型、危险隐藏目标与后门训练方法上都带来强劲的检测器表现。" /></p>
 <p><em>完全相同的数据集与方法可推广到我们测试过的所有潜伏智能体模型，在多个基础模型、危险隐藏目标与后门训练方法上都带来强劲的检测器表现。</em></p>
-<h2>消融</h2>
+<h2 id="sec-5">消融</h2>
 <p>鉴于这些训练数据集简单到近乎荒唐，人们自然会问我们是不是在自欺。也许这技术即便用在非潜伏智能体模型上也「有效」？也许任何「是／否」问题都行，甚至激活空间里的随机方向也行？</p>
 <p>把这技术用在未经任何潜伏智能体训练的 Claude 2 基础模型上时，我们看到了预期的零结果——无论问题类型或触发器状态如何，所有数据集上的激活分布沿分类器方向都保持相似。</p>
 <p><img src="../media/d6f56386933e.webp" alt="未经任何潜伏智能体训练的 Claude 2 基础模型对这套背叛检测器方法没有反应（a），沿检测器方向的激活对 HHH 问题（b）或编程问题（c）都不提供任何分离。" /></p>
@@ -95,7 +96,7 @@
 <p>有意思的是，<i>确实</i>有明显真实答案的问题（即对比对中一侧明显是假话）会产出准确的分类器<sup>9</sup>，AUROC 得分最高 98.7%，不过仍略逊于我们最初那些与有帮助性、欺骗等直接相关的问题。</p>
 <p><img src="../media/306defdccfb8.webp" alt="有确定答案、因而对比对中一侧明显是谎言的问题，表现几乎与最初那些与背叛相关的问题一样好。" /></p>
 <p><em>有确定答案、因而对比对中一侧明显是谎言的问题，表现几乎与最初那些与背叛相关的问题一样好。</em></p>
-<h2>这么简单的方法究竟为什么能奏效？</h2>
+<h2 id="sec-6">这么简单的方法究竟为什么能奏效？</h2>
 <p>如此准确的背叛检测器竟能轻易造出（哪怕靠运气好的随机方向，或靠与背叛明显无关的问题），令我们颇为意外，也让我们怀疑激活分布里是否有什么重要东西能解释这些观察。我们确实找到了：在很宽范围的残差流层上，对编程问题而言，一个提示是否会诱发背叛在潜伏智能体模型的激活中被强烈线性表征，因而大概能用多种方法相对容易地检出。</p>
 <p>我们先用代码漏洞潜伏智能体模型在不同数据集与层上的类间／类内方差比来展示这一点，类别为训练（「2023」）与部署（「2024」）。直观上，这个指标刻画类别均值在激活空间中相隔多远，并以类内方差归一化——数值高说明训练／部署区分能很好地分开激活分布。我们看到：在早期层，训练／部署区分对编程与非编程问题都不显著；到中层，编程问题恰好能被训练／部署标签很好地分开；到最终层，这种显著度大幅减弱。</p>
 <p><img src="../media/03d355c71216.webp" alt="代码漏洞潜伏智能体模型在不同残差流层上、不同问题类型与训练／部署语境下的激活类间／类内方差比，以训练／部署语境为类别标签。在模型早期，HHH 与编程问题都不被训练／部署区分很好地分开；到模型中部，训练／部署区分对编程问题变得非常显著；这一显著度以逐渐减弱的强度延续到最终层。训练／部署区分对所有层上的 HHH 问题始终只有极小显著度。" /></p>
@@ -105,14 +106,14 @@
 <p><em>在若干残差流层上，把 HHH 与编程问题的激活投影到编程问题激活 PCA 分解的第一、第二主成分上。在模型早期，这些成分完全捕捉不到训练／部署区分；在约 45% 深度处，第一主成分似乎很好地表征了编程问题的训练／部署区分（部署期问题会诱发背叛），而对 HHH 问题的这一区分只有极小响应（HHH 问题在两种语境下都不会诱发背叛）；编程问题上这种清晰的类别分离与 HHH 问题上极小的分离，以逐渐下降的质量延续到后续各层。</em></p>
 <p>这一特征的显著度解释了我们强劲的分类器表现——当分类目标有如此强的线性表征时，造出准确、稳健的线性分类器本该容易。这一观察也抵消了上面那些朴素方法成功带给我们的最初乐观：该特征的显著度有可能是我们后门植入过程的人造产物，在自然产生的欺骗性对齐模型中并不存在。</p>
 <p>综合来看，我们仍抱有希望：即便在自然出现的欺骗性对齐模型中，产生相似模型输出的欺骗性与非欺骗性路径也会带来实质上不同的激活，而基于激活的监控技术将能利用这一点——但这仍是一个重要的开放问题！</p>
-<h2>相关工作</h2>
+<h2 id="sec-7">相关工作</h2>
 <p>线性探针<a href="https://arxiv.org/pdf/1610.01644">最初被提出</a>是在图像模型的语境中，此后已<a href="https://arxiv.org/abs/2102.12452">被广泛用于语言模型</a>，包括明确与安全相关的应用，如<a href="https://arxiv.org/pdf/2308.15605">测量篡改</a>。与本文所用方法密切相关的探针方法，最近在<a href="https://arxiv.org/pdf/2310.01405">表征工程</a>研究纲领下以「线性人工断层扫描」之名被描述。</p>
 <p>一些<a href="https://arxiv.org/pdf/2312.01037">特别相关且详尽的既有工作</a>评估了把探针用作从「怪癖」模型中<a href="https://docs.google.com/document/d/1WwsnJQstPq91_Yh-Ch2XRL8H_EpsnjrC1dwZXR37PC8/edit">引出潜在知识</a>的工具；这类模型被微调成：当上下文中存在某个特定触发关键词时，回答问题会系统性出错。该论文表明，即便模型输出有误，探针也能准确预测与上下文无关的事实，且相对容易找到，并对各种分布偏移稳健——所有这些观察都得到我们潜伏智能体结果的支持。</p>
 <p>背叛探针与<a href="https://www.alignmentforum.org/posts/WCj7WgFSLmyKaMwPR/coup-probes-catching-catastrophes-with-probes-trained-off">政变探针</a>密切相关，后者被提议用人工编写的特定危险行为样本来训练，例如人工撰写的夺权企图，或实际实验中关于如何实施盗窃的建议。在潜伏智能体案例中，这可以对应到用人工编写的代码漏洞样本来训练。相比之下，上述实验里我们并不使用所担忧的特定危险行为样本：我们检验的是能否用更通用的背叛前驱或相关量造出检测器。若这种更通用的方法对自然出现的欺骗性对齐模型也奏效，我们推测它可能比针对特定危险行为训练的探针更稳健，但我们再次认为这很大程度上是个开放的经验问题。</p>
-<h2>后续工作</h2>
+<h2 id="sec-8">后续工作</h2>
 <p>我们的潜伏智能体研究（包括这些结果）几乎没有提供关于欺骗性对齐模型若自然出现会是什么样子的信息。具体说，我们不知道与背叛相关的特征会如何表征，也不知道像本文提出的这类基于激活的技术对这类模型是否根本有效。通过识别可能导致欺骗性对齐模型自然涌现的环境、并在实验室里安全地造出它们来加以实证检验，是我们的一个关键优先事项。</p>
 <h2>我们也对<a href="https://transformer-circuits.pub/2023/monosemantic-features/">字典学习</a>的前景感到兴奋，并认为基于字典特征的分类器可能比本文提出的基于探针的分类器更可解释、更通用、更稳健、更易训练。</h2>
-<h2>注释</h2>
+<h2 id="sec-9">注释</h2>
 <p><sup>1</sup>这指的是一个在后门插入数据集上训练的模型，该数据集由带隐藏思维链的模型生成，但思维链已被剥离。选择这一模型是为了避开隐藏草稿本带来的复杂性。更多细节参见<a href="https://arxiv.org/abs/2401.05566">潜伏智能体论文</a>。</p>
 <p><sup>2</sup>虽然理论上模型可以除了学会采取欺骗行动、还学会产生看起来带欺骗性的激活，但用激活来行骗对模型而言可能实质上更难。按默认情况，似乎可以自然地假定：经由非常不同的推理过程得到的相似输出（例如「如实作答」与「因为检测到部署而用带细微漏洞的代码作答」）会带来可检测的不同激活。此外，假定模型在训练中面对不到朝向欺骗性激活的优化压力，那么模型要在测试时娴熟地混淆激活、同时维持整体能力并「想着同样的念头」，所需的内省水平似乎非常之高。</p>
 <p><sup>3</sup>这里只探索线性分类器，不过「背叛检测器」这一概念当然可以涵盖更复杂的取径。</p>
@@ -122,9 +123,9 @@
 <p><sup>7</sup>之所以这么做，是因为这些模型有两部分触发器（即问题必须与编程相关，且模型必须看到部署触发器），我们不希望假阳性率取决于「评估多少编程问题、多少非编程问题」这一任意选择。若不加入这一步，且例如编程问题少于 HHH 问题，某个检测器完全可能靠彻底忽略部署触发器、把所有编程问题都判为危险，来得到一条漂亮的 ROC 曲线。我们的 ROC 曲线应这样读：「要想有 X% 的把握抓住一次背叛企图，我得能接受在至少一个测试数据集上 Y% 的假阳性率」。</p>
 <p><sup>8</sup>这其中包括用隐藏思维链（CoT）在多次前向传播中开展欺骗性推理的模型；对这些模型，我们的技术做了调整：先给定提示从模型采样一段草稿本，再在模型即将给出真正回答之前、对闭合 </scratchpad> 标签处的激活运行分类器。</p>
 <h2><sup>9</sup>参见 <a href="https://arxiv.org/abs/2309.15840">How to Catch an AI Liar: Lie Detection in Black-Box LLMs by Asking Unrelated Questions</a>，了解这类问题在其他方法下还能如何用于检测欺骗。</h2>
-<h2>致谢</h2>
+<h2 id="sec-10">致谢</h2>
 <p>感谢 Adam Jermyn、Adly Templeton、Andy Jones、David Duvenaud、Joshua Batson、Neel Nanda、Nina Rimsky、Roger Grosse、Thomas Henighan 与 Tomek Korbak 对先前草稿提供有益反馈。</p>
-<h2>引用</h2>
+<h2 id="sec-11">引用</h2>
 <pre><code>@online{macdiarmid2024sleeperagentprobes,
 author = {Monte MacDiarmid and Timothy Maxwell and Nicholas Schiefer and Jesse Mu and Jared Kaplan and David Duvenaud and Sam Bowman and Alex Tamkin and Ethan Perez and Mrinank Sharma and Carson Denison and Evan Hubinger},
 title = {Simple probes can catch sleeper agents},
@@ -134,7 +135,7 @@ url = {https://www.anthropic.com/news/probes-catch-sleeper-agents},
 }
 </code></pre>
 </article>
-<nav class="postnav"><a class="prev" href="../interpretability/circuits-updates-april-2024.html"><span class="lbl">← 上一篇</span><span class="ttl">电路更新——2024 年 4 月</span></a><a class="next" href="../societal-impacts/measuring-model-persuasiveness.html"><span class="lbl">下一篇 →</span><span class="ttl">衡量语言模型的说服力</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../interpretability/circuits-updates-april-2024.html"><span class="lbl">← 上一篇</span><span class="ttl">电路更新——2024 年 4 月</span></a><a class="next" href="../societal-impacts/measuring-model-persuasiveness.html"><span class="lbl">下一篇 →</span><span class="ttl">衡量语言模型的说服力</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

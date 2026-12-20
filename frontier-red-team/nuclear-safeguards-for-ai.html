@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>为 AI 制定核保障监督措施 | ForesAi 研究</title>
 <meta name="description" content="我们与 NNSA 及能源部国家实验室合作，共同开发了一款分类器——一种自动对内容分类的 AI 系统——在初步测试中，它能以高准确率区分令人担忧的与良性的核相关对话。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="nuclear-safeguards-for-ai.html">
 <link rel="alternate" hreflang="en" href="../en/frontier-red-team/nuclear-safeguards-for-ai.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/frontier-red-team/nuclear-safeguards-for-ai.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2025-08-21</span></div><h1>为 AI 制定核保障监督措施</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">我们构建了什么</a></li><li class="lv2"><a href="#sec-2">为什么这很重要？</a></li><li class="lv2"><a href="#sec-3">与行业分享</a></li><li class="lv2"><a href="#sec-4">接下来是什么？</a></li><li class="lv2"><a href="#sec-5">注释</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2025-08-21</span></div><h1>为 AI 制定核保障监督措施</h1>
 <blockquote>
 <p>发布时间：2025-08-21 ｜ 分类：前沿红队</p>
 </blockquote>
@@ -34,7 +35,7 @@
 <p>我们已经把这款分类器部署到 Claude 流量上，作为我们识别模型滥用更广泛系统的一部分。早期部署数据表明，该分类器在真实 Claude 对话中运作良好。</p>
 <p><b>我们将把我们的方案分享给</b> <a href="https://www.frontiermodelforum.org/"><b>前沿模型论坛</b></a><b>，即前沿 AI 公司的行业机构，希望这一合作能成为一个蓝图，任何 AI 开发者都能用它来与 NNSA 合作实施类似的保障措施。</b><sup>1</sup></p>
 <p>除了保护前沿 AI 模型免受核滥用这一具体重要性之外，这项首创性努力展示了公私合作的力量。这些合作结合了产业与政府的互补优势，正面应对风险，使 AI 模型对所有用户更可靠、更值得信任。</p>
-<h2>我们构建了什么</h2>
+<h2 id="sec-1">我们构建了什么</h2>
 <p>在这次合作中，我们没有止步于识别风险——我们开发了一套应对风险的方法。在 NNSA 工作人员于安全环境中对 Claude 模型进行了一年红队测试后，我们开始共同开发风险缓解措施。</p>
 <p>在他们的红队测试启发下，NNSA 与我们分享了一套精心整理的核风险指标，旨在区分关于核武器开发的潜在令人担忧对话，与关于核能、医学或政策的良性讨论。关键是，这份清单是以可与我们团队共享的密级制定的，使我们能用它来构建防御。</p>
 <p>我们的政策与<a href="https://www.anthropic.com/news/building-safeguards-for-claude">保障</a>团队把那份清单变成一款能实时识别令人担忧的核查询的分类器。可以把分类器想成一个专门的标注器，就像支撑你邮箱垃圾邮件过滤器的那种。这个分类器不是识别垃圾邮件，而是识别潜在有害的对话，同时允许合法的讨论。</p>
@@ -42,14 +43,14 @@
 <p><img src="../media/7d09b0136c2e.webp" alt="图 1：分类器共同开发流程。" /></p>
 <p><em>图 1：分类器共同开发流程。</em></p>
 <p>这项工作最具挑战性的方面并非技术性的——而是弥合国家安全机构与私营 AI 公司之间的鸿沟。双方都必须在信息共享约束下运作：NNSA 需要把某些信息保密，Anthropic 需要保护用户数据。那么，我们如何验证分类器真的有效？合成数据生成是我们的解决方案：我们用 NNSA 的示例提示生成数百个测试用例，在不损害任一方利益的前提下创建一个稳健的评估集。</p>
-<h2>为什么这很重要？</h2>
+<h2 id="sec-2">为什么这很重要？</h2>
 <p>如果 AI 系统过于谨慎，它可能拒绝合法的核工程课程作业。如果过于宽松，它可能无意中助长恶意行为者。</p>
 <p>我们的分类器似乎取得了适当的平衡。在用合成数据做的初步测试中，我们对核武器查询达到 94.8% 的检出率和零误报（总体上，本测试中分类器标签有 96.2% 准确，如图 2 所示），表明该系统不会把合法的教育、医学或研究讨论标记为令人担忧。这种精确性很重要，因为 AI 系统中的核对话罕见但风险极高——它们直接关系到国家安全。</p>
 <p><img src="../media/7dc656f65575.webp" alt="图 2：把分类器对合成交流的评估与其已知状态做比较，显示对所有真阴性及近 95% 的真阳性做出了正确评估。总体准确率反映了正确预测标签的总比例。" /></p>
 <p><em>图 2：把分类器对合成交流的评估与其已知状态做比较，显示对所有真阴性及近 95% 的真阳性做出了正确评估。总体准确率反映了正确预测标签的总比例。</em></p>
-<h2>与行业分享</h2>
+<h2 id="sec-3">与行业分享</h2>
 <p>我们正在提供这些资源，以便其他领先 AI 公司在愿意时能实施类似保障措施。除了展示政府专业知识如何通过自愿的公私合作提升 AI 安全之外，我们希望这能引发一种交流，让我们能相互学习各自的风险缓解方法。</p>
-<h2>接下来是什么？</h2>
+<h2 id="sec-4">接下来是什么？</h2>
 <p>如上所述，我们已经把分类器作为保障框架的一项实验性补充部署，监控一定比例的 Claude 流量。它的真实表现证实，分类器在我们的测试环境之外也有效运作。虽然我们的合成测试数据提供了有害与良性交流的清晰示例，但实际用户流量的分布更为复杂和出人意料，然而分类器仍表现良好。</p>
 <p>真实部署与测试不同的一个例子是，分类器标记了某些我们最终判定为良性的核武器相关对话。例如，中东近期的事件让人们重新关注核武器问题。在此期间，核分类器错误标记了一些仅与这些事件相关、而非实际滥用尝试的对话。我们发现，当这些交流经过<a href="https://alignment.anthropic.com/2025/summarization-for-monitoring/">分层摘要</a>处理——它把多个被标记的对话一起审阅——由于摘要步骤提供的额外上下文，它们被正确识别为无害的时事讨论。</p>
 <p>这揭示了两种动态：第一，真实世界的对话常常落入合成数据难以捕捉的灰色地带；第二，组合多种安全工具能创造更细致、更精确的系统。</p>
@@ -57,10 +58,10 @@
 <p>这项工作利用了各方的优势（即政府领域专业知识和产业技术能力），早期结果表明它在实践中有效。这展示了一种可在其他国家安全领域复制的公私合作模式。它也说明，产业界现在就能采取措施，实施有意义的安全措施。</p>
 <p>我们感谢 NNSA 和能源部国家实验室的团队对这次合作的投入，它展示了产业与政府如何携手加强国家安全。</p>
 <h2><i>关于我们的安全举措的更多信息，见我们的</i> <a href="https://www.anthropic.com/rsp-updates"><i>责任扩展政策</i></a><i>、</i> <a href="https://www.anthropic.com/news/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team"><i>前沿红队</i></a><i>，以及</i> <a href="https://www.anthropic.com/news/building-safeguards-for-claude"><i>保障措施</i></a><i>工作。</i></h2>
-<h2>注释</h2>
+<h2 id="sec-5">注释</h2>
 <p><sup>1</sup>我们能够分享这类信息，是因为 FMF 成员公司（即 Amazon、Anthropic、Google、Meta、Microsoft 和 OpenAI）签署了一项独特的<a href="https://www.frontiermodelforum.org/updates/fmf-announces-first-of-its-kind-information-sharing-agreement/">协议</a>，旨在促进就前沿 AI 独有的威胁、漏洞和能力进展共享信息。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../uncategorized/anthropic-education-report-how-educators-use-claude.html"><span class="lbl">← 上一篇</span><span class="ttl">Anthropic 教育报告：教育工作者如何使用 Claude</span></a><a class="next" href="../alignment/end-subset-conversations.html"><span class="lbl">下一篇 →</span><span class="ttl">Claude Opus 4 和 4.1 现在可以结束一小部分对话</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../uncategorized/anthropic-education-report-how-educators-use-claude.html"><span class="lbl">← 上一篇</span><span class="ttl">Anthropic 教育报告：教育工作者如何使用 Claude</span></a><a class="next" href="../alignment/end-subset-conversations.html"><span class="lbl">下一篇 →</span><span class="ttl">Claude Opus 4 和 4.1 现在可以结束一小部分对话</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

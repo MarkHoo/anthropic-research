@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How AI assistance impacts the formation of coding skills | Anthropic Research (English)</title>
 <meta name="description" content="In a randomized controlled trial, we examined how quickly software developers picked up a new skill with and without AI assistance, and whether using AI made them less likely to understand the code they’d just written.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../alignment/AI-assistance-coding-skills.html">
 <link rel="alternate" hreflang="en" href="AI-assistance-coding-skills.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../alignment/AI-assistance-coding-skills.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Alignment</span><span class="pill">Societal Impacts</span><span>2026-01-29</span></div><h1>How AI assistance impacts the formation of coding skills</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Study design</a></li><li class="lv3"><a href="#sec-2">Evaluation design</a></li><li class="lv2"><a href="#sec-3">Results</a></li><li class="lv3"><a href="#sec-4">Qualitative analysis: AI interaction modes</a></li><li class="lv2"><a href="#sec-5">Conclusion</a></li><li class="lv2"><a href="#sec-6">Notes</a></li><li class="lv2"><a href="#sec-7">Acknowledgements</a></li><li class="lv2"><a href="#sec-8">Citation</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Alignment</span><span class="pill">Societal Impacts</span><span>2026-01-29</span></div><h1>How AI assistance impacts the formation of coding skills</h1>
 <blockquote>
 <p>Published: 2026-01-29 | Categories: Alignment, Societal Impacts</p>
 </blockquote>
@@ -34,12 +35,12 @@
 <p>In a randomized controlled trial, we examined 1) how quickly software developers picked up a new skill (in this case, a Python library) with and without AI assistance; and 2) whether using AI made them less likely to understand the code they’d just written.</p>
 <p>We found that using AI assistance led to a statistically significant decrease in mastery. On a quiz that covered concepts they’d used just a few minutes before, participants in the AI group scored 17% lower than those who coded by hand, or the equivalent of nearly two letter grades. Using AI sped up the task slightly, but this didn’t reach the threshold of statistical significance.</p>
 <p>Importantly, using AI assistance didn’t guarantee a lower score. <i>How</i> someone used AI influenced how much information they retained. The participants who showed stronger mastery used AI assistance not just to produce code but to build comprehension while doing so—whether by asking follow-up questions, requesting explanations, or posing conceptual questions while coding independently.</p>
-<h2>Study design</h2>
+<h2 id="sec-1">Study design</h2>
 <p>We recruited 52 (mostly junior) software engineers, each of whom had been using Python at least once a week for over a year. We also made sure they were at least somewhat familiar with AI coding assistance, and were unfamiliar with Trio, the Python library on which our tasks were based.</p>
 <p>We split the study into three parts: a warm-up; the main task consisting of coding two different features using Trio (which requires understanding concepts related to asynchronous programming, a skill often learned in a professional setting); and a quiz. We told participants that a quiz would follow the task, but encouraged them to work as quickly as possible.</p>
 <p>We designed the coding task to mimic how someone might learn a new tool through a self-guided tutorial. Each participant was given a problem description, starter code, and a brief explanation of the Trio concepts needed to solve it. We used an online coding platform with an AI assistant in the sidebar which had access to participants’ code and could at any time produce the correct code if asked.<sup>1</sup></p>
 <p><img src="../../media/30aed63f4b6f.webp" alt="Diagram titled “Study design,” showing a four-stage sequence with arrows between stages, for a treatment group and a control group: a 10-minute warm-up coding task, a 35-minute trio task, a 25-minute post-task quiz, and a 5-minute post-task survey. The treatment group has no AI in any stage except the trio task, where it has AI assistance. The control group has no AI in any stage." /></p>
-<h3>Evaluation design</h3>
+<h3 id="sec-2">Evaluation design</h3>
 <p>In our evaluation design, we drew on <a href="https://ieeexplore.ieee.org/document/9962584">research in computer science education</a> to identify four types of questions commonly used to assess mastery of coding skills:</p>
 <ul>
 <li><b>Debugging</b>: The ability to identify and diagnose errors in code. This skill is crucial for detecting when AI-generated code is incorrect and understanding why it fails.</li>
@@ -48,10 +49,10 @@
 <li><b>Conceptual</b>: The ability to understand the core principles behind tools and libraries. Conceptual understanding is critical for assessing whether AI-generated code uses appropriate software design patterns that adhere to how the library is intended to be used.</li>
 </ul>
 <p>Our assessment focused most heavily on debugging, code reading, and conceptual problems, as we considered these the most important for providing oversight of what is increasingly likely to be AI-generated code.</p>
-<h2>Results</h2>
+<h2 id="sec-3">Results</h2>
 <p>On average, participants in the AI group finished about two minutes faster, although the difference was not statistically significant. There was, however, a significant difference in test scores: the AI group averaged 50% on the quiz, compared to 67% in the hand-coding group—or the equivalent of nearly two letter grades (Cohen's <i>d</i>=0.738, <i>p</i>=0.01). The largest gap in scores between the two groups was on debugging questions, suggesting that the ability to understand when code is incorrect and why it fails may be a particular area of concern if AI impedes coding development.</p>
 <p><img src="../../media/b70b7210ae76.webp" alt="Two-part figure titled “How AI assistance impacts coding speed and skill formation.”  Left, two dot-and-error-bar charts compare the AI and No AI groups. Task time is similar: about 23 minutes with AI versus about 25 without (p = 0.391), with overlapping error bars. Quiz score is lower with AI: about 50% versus about 65% without (p = 0.010, marked significant).  Right, a scatter plot titled “Modes of AI usage” plots skills quiz score (%) against completion time (minutes) for six ways of using AI, split into two groups. High skill development interactions: generation-then-comprehension (24 min, 86%), hybrid code-explanation (24 min, 68%), and conceptual inquiry (22 min, 65%). Low skill development interactions: AI delegation (19.5 min, 39%), progressive AI reliance (22 min, 35%), and iterative AI debugging (31 min, 24%)." /></p>
-<h3>Qualitative analysis: AI interaction modes</h3>
+<h3 id="sec-4">Qualitative analysis: AI interaction modes</h3>
 <p>We were particularly interested in understanding <i>how </i>participants went about completing the tasks we designed. In our qualitative analysis, we manually annotated screen recordings to identify how much time participants spent composing queries, what types of questions they asked, the types of errors they made, and how much time they spent actively coding.</p>
 <p>One surprising result was how much time participants spent interacting with the AI assistant. Several took up to 11 minutes (30% of the total time allotted) composing up to 15 queries. This helped to explain why, on average, participants using AI finished faster although the productivity improvement was not statistically significant. We expect AI would be more likely to significantly increase productivity when used on repetitive or familiar tasks.</p>
 <p>Unsurprisingly, participants in the No AI group encountered more errors. These included errors in syntax and in Trio concepts, the latter of which mapped directly to topics tested on the evaluation. Our hypothesis is that the participants who encountered more Trio errors (namely, the control group) likely improved their debugging skills through resolving these errors independently.</p>
@@ -69,7 +70,7 @@
 <li><b>Conceptual inquiry</b> (<i>n</i>=7): Participants in this group only asked conceptual questions and relied on their improved understanding to complete the task. Although this group encountered many errors, they also independently resolved them. On average, this mode was the fastest among high-scoring patterns and second fastest overall, after AI delegation.</li>
 </ul>
 <p>Our qualitative analysis does not draw a causal link between interaction patterns and learning outcomes, but it does point to behaviors associated with different learning outcomes.</p>
-<h2>Conclusion</h2>
+<h2 id="sec-5">Conclusion</h2>
 <p>Our results suggest that incorporating AI aggressively into the workplace, particularly with respect to software engineering, comes with trade-offs. The findings highlight that not all AI-reliance is the same: the way we interact with AI while trying to be efficient affects how much we learn. Given time constraints and organizational pressures, junior developers or other professionals may rely on AI to complete tasks as fast as possible at the cost of skill development—and notably the ability to debug issues when something goes wrong.</p>
 <p>Though preliminary, these results suggest important considerations as companies transition to a greater ratio of AI-written to human-written code. Productivity benefits may come at the cost of skills necessary to validate AI-written code if junior engineers’ skill development has been stunted by using AI in the first place. Managers should think intentionally about how to deploy AI tools at scale, and consider systems or intentional design choices that ensure engineers continue to learn as they work—and are thus able to exercise meaningful oversight over the systems they build.</p>
 <p>For novice workers in software engineering or any other industry, our study can be viewed as a small piece of evidence toward the value of intentional skill development with AI tools. Cognitive effort—and even getting painfully stuck—is likely important for fostering mastery. This is also a lesson that applies to how individuals choose to work with AI, and which tools they use. Major LLM services also provide learning modes (e.g., <a href="https://code.claude.com/docs/en/output-styles">Claude Code Learning and Explanatory</a> mode or <a href="https://openai.com/index/chatgpt-study-mode/">ChatGPT Study Mode</a>) designed to foster understanding. Knowing how people learn when using AI can also help guide how we design it; AI assistance should enable humans to work more efficiently <i>and</i> develop new skills at the same time.</p>
@@ -77,12 +78,12 @@
 <p>This study is only a first step towards uncovering how human-AI collaboration affects the experience of workers. Our sample was relatively small, and our assessment measured comprehension shortly after the coding task. Whether immediate quiz performance predicts longer-term skill development is an important question this study does not resolve. There remain many unanswered questions we hope future studies will investigate, for example the effects of AI on tasks beyond coding, whether this effect dissipates longitudinally as engineers develop greater fluency, and whether AI assistance differs from human assistance while learning.</p>
 <p>Ultimately, to accommodate skill development in the presence of AI, we need a more expansive view of the impacts of AI on workers. In an AI-augmented workplace, productivity gains matter, but so does the long-term development of the expertise those gains depend on.</p>
 <h2>Read the <a href="https://arxiv.org/abs/2601.20245">full paper </a>for details.</h2>
-<h2>Notes</h2>
+<h2 id="sec-6">Notes</h2>
 <h2><sup>1</sup> Importantly, this setup is different from agentic coding products like Claude Code; we expect that the impacts of such programs on skill development are likely to be more pronounced than the results here.</h2>
-<h2>Acknowledgements</h2>
+<h2 id="sec-7">Acknowledgements</h2>
 <p>This project was led by Judy Hanwen Shen and Alex Tamkin. Editorial support for this blog post was provided by Jake Eaton, Stuart Ritchie, and Sarah Pollack.</p>
 <p>We would like to thank Ethan Perez, Miranda Zhang, and Henry Sleight for making this project possible through the Anthropic Safety Fellows Program. We would also like to thank Matthew Jörke, Juliette Woodrow, Sarah Wu, Elizabeth Childs, Roshni Sahoo, Nate Rush, Julian Michael, and Rose Wang for experimental design feedback.</p>
-<h2>Citation</h2>
+<h2 id="sec-8">Citation</h2>
 <pre><code>@misc{aiskillformation2026,
   author = {Shen, Judy Hanwen and Tamkin, Alex},
   title = {How AI Impacts Skill Formation},
@@ -94,7 +95,7 @@
 }
 </code></pre>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/zero-days.html"><span class="lbl">← Previous</span><span class="ttl">Evaluating and mitigating the growing risk of LLM-discovered 0-days</span></a><a class="next" href="disempowerment-patterns.html"><span class="lbl">Next →</span><span class="ttl">Disempowerment patterns in real-world AI usage</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/zero-days.html"><span class="lbl">← Previous</span><span class="ttl">Evaluating and mitigating the growing risk of LLM-discovered 0-days</span></a><a class="next" href="disempowerment-patterns.html"><span class="lbl">Next →</span><span class="ttl">Disempowerment patterns in real-world AI usage</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Introducing Contextual Retrieval | Anthropic Research (English)</title>
 <meta name="description" content="Introducing Contextual Retrieval">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../engineering/contextual-retrieval.html">
 <link rel="alternate" hreflang="en" href="contextual-retrieval.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../engineering/contextual-retrieval.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Engineering</span><span>2024-09-19</span></div><h1>Introducing Contextual Retrieval</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">A note on simply using a longer prompt</a></li><li class="lv2"><a href="#sec-2">A primer on RAG: scaling to larger knowledge bases</a></li><li class="lv3"><a href="#sec-3">The context conundrum in traditional RAG</a></li><li class="lv2"><a href="#sec-4">Introducing Contextual Retrieval</a></li><li class="lv3"><a href="#sec-5">Implementing Contextual Retrieval</a></li><li class="lv3"><a href="#sec-6">Using Prompt Caching to reduce the costs of Contextual Retrieval</a></li><li class="lv2"><a href="#sec-7">Further boosting performance with Reranking</a></li><li class="lv3"><a href="#sec-8">Performance improvements</a></li><li class="lv2"><a href="#sec-9">Conclusion</a></li><li class="lv2"><a href="#sec-10">Appendix I</a></li><li class="lv2"><a href="#sec-11">Acknowledgements</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Engineering</span><span>2024-09-19</span></div><h1>Introducing Contextual Retrieval</h1>
 <blockquote>
 <p>Published: 2024-09-19 | Categories: Engineering</p>
 </blockquote>
@@ -31,11 +32,11 @@
 <p>Developers typically enhance an AI model's knowledge using Retrieval-Augmented Generation (RAG). RAG is a method that retrieves relevant information from a knowledge base and appends it to the user's prompt, significantly enhancing the model's response. The problem is that traditional RAG solutions remove context when encoding information, which often results in the system failing to retrieve the relevant information from the knowledge base.</p>
 <p>In this post, we outline a method that dramatically improves the retrieval step in RAG. The method is called “Contextual Retrieval” and uses two sub-techniques: Contextual Embeddings and Contextual BM25. This method can reduce the number of failed retrievals by 49% and, when combined with reranking, by 67%. These represent significant improvements in retrieval accuracy, which directly translates to better performance in downstream tasks.</p>
 <p>You can easily deploy your own Contextual Retrieval solution with Claude with <a href="https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide">our cookbook</a>.</p>
-<h3>A note on simply using a longer prompt</h3>
+<h3 id="sec-1">A note on simply using a longer prompt</h3>
 <p>Sometimes the simplest solution is the best. If your knowledge base is smaller than 200,000 tokens (about 500 pages of material), you can just include the entire knowledge base in the prompt that you give the model, with no need for RAG or similar methods.</p>
 <p>A few weeks ago, we released <a href="https://docs.anthropic.com/en/docs/build-with-claude/prompt-caching">prompt caching</a> for Claude, which makes this approach significantly faster and more cost-effective. Developers can now cache frequently used prompts between API calls, reducing latency by &gt; 2x and costs by up to 90% (you can see how it works by reading our <a href="https://platform.claude.com/cookbook/misc-prompt-caching">prompt caching cookbook</a>).</p>
 <p>However, as your knowledge base grows, you'll need a more scalable solution. That’s where Contextual Retrieval comes in.</p>
-<h2>A primer on RAG: scaling to larger knowledge bases</h2>
+<h2 id="sec-2">A primer on RAG: scaling to larger knowledge bases</h2>
 <p>For larger knowledge bases that don't fit within the context window, RAG is the typical solution. RAG works by preprocessing a knowledge base using the following steps:</p>
 <ol>
 <li>Break down the knowledge base (the “corpus” of documents) into smaller chunks of text, usually no more than a few hundred tokens;</li>
@@ -59,11 +60,11 @@
 <p><img src="../../media/0467896b2f07.webp" alt="A Standard Retrieval-Augmented Generation (RAG) system that uses both embeddings and Best Match 25 (BM25) to retrieve information. TF-IDF (term frequency-inverse document frequency) measures word importance and forms the basis for BM25." /></p>
 <p><em>A Standard Retrieval-Augmented Generation (RAG) system that uses both embeddings and Best Match 25 (BM25) to retrieve information. TF-IDF (term frequency-inverse document frequency) measures word importance and forms the basis for BM25.</em></p>
 <p>This approach allows you to cost-effectively scale to enormous knowledge bases, far beyond what could fit in a single prompt. But these traditional RAG systems have a significant limitation: they often destroy context.</p>
-<h3>The context conundrum in traditional RAG</h3>
+<h3 id="sec-3">The context conundrum in traditional RAG</h3>
 <p>In traditional RAG, documents are typically split into smaller chunks for efficient retrieval. While this approach works well for many applications, it can lead to problems when individual chunks lack sufficient context.</p>
 <p>For example, imagine you had a collection of financial information (say, U.S. SEC filings) embedded in your knowledge base, and you received the following question: <i>&quot;What was the revenue growth for ACME Corp in Q2 2023?&quot;</i></p>
 <p>A relevant chunk might contain the text: <i>&quot;The company's revenue grew by 3% over the previous quarter.&quot;</i> However, this chunk on its own doesn't specify which company it's referring to or the relevant time period, making it difficult to retrieve the right information or use the information effectively.</p>
-<h2>Introducing Contextual Retrieval</h2>
+<h2 id="sec-4">Introducing Contextual Retrieval</h2>
 <p>Contextual Retrieval solves this problem by prepending chunk-specific explanatory context to each chunk before embedding (“Contextual Embeddings”) and creating the BM25 index (“Contextual BM25”).</p>
 <p>Let’s return to our SEC filings collection example. Here's an example of how a chunk might be transformed:</p>
 <pre><code class="language-plaintext">original_chunk = &quot;The company's revenue grew by 3% over the previous quarter.&quot;
@@ -71,7 +72,7 @@
 contextualized_chunk = &quot;This chunk is from an SEC filing on ACME corp's performance in Q2 2023; the previous quarter's revenue was $314 million. The company's revenue grew by 3% over the previous quarter.&quot;
 </code></pre>
 <p>It is worth noting that other approaches to using context to improve retrieval have been proposed in the past. Other proposals include: <a href="https://aclanthology.org/W02-0405.pdf">adding generic document summaries to chunks</a> (we experimented and saw very limited gains), <a href="https://arxiv.org/abs/2212.10496">hypothetical document embedding</a>, and <a href="https://www.llamaindex.ai/blog/a-new-document-summary-index-for-llm-powered-qa-systems-9a32ece2f9ec">summary-based indexing</a> (we evaluated and saw low performance). These methods differ from what is proposed in this post.</p>
-<h3>Implementing Contextual Retrieval</h3>
+<h3 id="sec-5">Implementing Contextual Retrieval</h3>
 <p>Of course, it would be far too much work to manually annotate the thousands or even millions of chunks in a knowledge base. To implement Contextual Retrieval, we turn to Claude. We’ve written a prompt that instructs the model to provide concise, chunk-specific context that explains the chunk using the context of the overall document. We used the following Claude 3 Haiku prompt to generate context for each chunk:</p>
 <pre><code class="language-plaintext">&lt;document&gt; 
 {{WHOLE_DOCUMENT}} 
@@ -87,7 +88,7 @@ Please give a short succinct context to situate this chunk within the overall do
 <p><img src="../../media/f4a862e23c05.webp" alt="Contextual Retrieval is a preprocessing technique that improves retrieval accuracy." /></p>
 <p><em><i>Contextual Retrieval is a preprocessing technique that improves retrieval accuracy.</i></em></p>
 <p>If you’re interested in using Contextual Retrieval, you can get started with <a href="https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide">our cookbook</a>.</p>
-<h3>Using Prompt Caching to reduce the costs of Contextual Retrieval</h3>
+<h3 id="sec-6">Using Prompt Caching to reduce the costs of Contextual Retrieval</h3>
 <p>Contextual Retrieval is uniquely possible at low cost with Claude, thanks to the special prompt caching feature we mentioned above. With prompt caching, you don’t need to pass in the reference document for every chunk. You simply load the document into the cache once and then reference the previously cached content. Assuming 800 token chunks, 8k token documents, 50 token context instructions, and 100 tokens of context per chunk, <b>the one-time cost to generate contextualized chunks is $1.02 per million document tokens</b>.</p>
 <h4>Methodology</h4>
 <p>We experimented across various knowledge domains (codebases, fiction, ArXiv papers, Science Papers), embedding models, retrieval strategies, and evaluation metrics. We’ve included a few examples of the questions and answers we used for each domain in <a href="https://assets.anthropic.com/m/1632cded0a125333/original/Contextual-Retrieval-Appendix-2.pdf">Appendix II</a>.</p>
@@ -109,7 +110,7 @@ Please give a short succinct context to situate this chunk within the overall do
 <li><b>Number of chunks:</b> Adding more chunks into the context window increases the chances that you include the relevant information. However, more information can be distracting for models so there's a limit to this. We tried delivering 5, 10, and 20 chunks, and found using 20 to be the most performant of these options (see appendix for comparisons) but it’s worth experimenting on your use case.</li>
 </ol>
 <p><b>Always run evals: </b>Response generation may be improved by passing it the contextualized chunk and distinguishing between what is context and what is the chunk.</p>
-<h2>Further boosting performance with Reranking</h2>
+<h2 id="sec-7">Further boosting performance with Reranking</h2>
 <p>In a final step, we can combine Contextual Retrieval with another technique to give even more performance improvements. In traditional RAG, the AI system searches its knowledge base to find the potentially relevant information chunks. With large knowledge bases, this initial retrieval often returns a lot of chunks—sometimes hundreds—of varying relevance and importance.</p>
 <p>Reranking is a commonly used filtering technique to ensure that only the most relevant chunks are passed to the model. Reranking provides better responses and reduces cost and latency because the model is processing less information. The key steps are:</p>
 <ol>
@@ -120,14 +121,14 @@ Please give a short succinct context to situate this chunk within the overall do
 </ol>
 <p><img src="../../media/29fde2620098.webp" alt="Combine Contextual Retrieva and Reranking to maximize retrieval accuracy." /></p>
 <p><em><i>Combine Contextual Retrieva and Reranking to maximize retrieval accuracy.</i></em></p>
-<h3>Performance improvements</h3>
+<h3 id="sec-8">Performance improvements</h3>
 <p>There are several reranking models on the market. We ran our tests with the <a href="https://cohere.com/rerank">Cohere reranker</a>. Voyage<a href="https://docs.voyageai.com/docs/reranker"> also offers a reranker</a>, though we did not have time to test it. Our experiments showed that, across various domains, adding a reranking step further optimizes retrieval.</p>
 <p>Specifically, we found that Reranked Contextual Embedding and Contextual BM25 reduced the top-20-chunk retrieval failure rate by 67% (5.7% → 1.9%).</p>
 <p><img src="../../media/bb59a74a89da.webp" alt="Reranked Contextual Embedding and Contextual BM25 reduces the top-20-chunk retrieval failure rate by 67%." /></p>
 <p><em><i>Reranked Contextual Embedding and Contextual BM25 reduces the top-20-chunk retrieval failure rate by 67%.</i></em></p>
 <h4>Cost and latency considerations</h4>
 <p>One important consideration with reranking is the impact on latency and cost, especially when reranking a large number of chunks. Because reranking adds an extra step at runtime, it inevitably adds a small amount of latency, even though the reranker scores all the chunks in parallel. There is an inherent trade-off between reranking more chunks for better performance vs. reranking fewer for lower latency and cost. We recommend experimenting with different settings on your specific use case to find the right balance.</p>
-<h2>Conclusion</h2>
+<h2 id="sec-9">Conclusion</h2>
 <p>We ran a large number of tests, comparing different combinations of all the techniques described above (embedding model, use of BM25, use of contextual retrieval, use of a reranker, and total # of top-K results retrieved), all across a variety of different dataset types. Here’s a summary of what we found:</p>
 <ol>
 <li>Embeddings+BM25 is better than embeddings on their own;</li>
@@ -138,15 +139,15 @@ Please give a short succinct context to situate this chunk within the overall do
 <li><b>All these benefits stack</b>: to maximize performance improvements, we can combine contextual embeddings (from Voyage or Gemini) with contextual BM25, plus a reranking step, and adding the 20 chunks to the prompt.</li>
 </ol>
 <p>We encourage all developers working with knowledge bases to use <a href="https://platform.claude.com/cookbook/capabilities-contextual-embeddings-guide">our cookbook</a> to experiment with these approaches to unlock new levels of performance.</p>
-<h2>Appendix I</h2>
+<h2 id="sec-10">Appendix I</h2>
 <p>Below is a breakdown of results across datasets, embedding providers, use of BM25 in addition to embeddings, use of contextual retrieval, and use of reranking for Retrievals @ 20.</p>
 <p>See <a href="https://assets.anthropic.com/m/1632cded0a125333/original/Contextual-Retrieval-Appendix-2.pdf">Appendix II</a> for the breakdowns for Retrievals @ 10 and @ 5 as well as example questions and answers for each dataset.</p>
 <p><img src="../../media/285958172cec.webp" alt="1 minus recall @ 20 results across data sets and embedding providers." /></p>
 <h2><em><i>1 minus recall @ 20 results across data sets and embedding providers.</i></em></h2>
-<h2>Acknowledgements</h2>
+<h2 id="sec-11">Acknowledgements</h2>
 <p>Research and writing by Daniel Ford. Thanks to Orowa Sikder, Gautam Mittal, and Kenneth Lien for critical feedback, Samuel Flamini for implementing the cookbooks, Lauren Polansky for project coordination and Alex Albert, Susan Payne, Stuart Ritchie, and Brad Abrams for shaping this blog post.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../interpretability/circuits-updates-sept-2024.html"><span class="lbl">← Previous</span><span class="ttl">Circuits Updates – September 2024</span></a><a class="next" href="../interpretability/circuits-updates-august-2024.html"><span class="lbl">Next →</span><span class="ttl">Circuits Updates – August 2024</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../interpretability/circuits-updates-sept-2024.html"><span class="lbl">← Previous</span><span class="ttl">Circuits Updates – September 2024</span></a><a class="next" href="../interpretability/circuits-updates-august-2024.html"><span class="lbl">Next →</span><span class="ttl">Circuits Updates – August 2024</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 如何改变 Anthropic 的工作 | ForesAi 研究</title>
 <meta name="description" content="AI 正在怎样改变我们的工作方式？我们调查了 132 名 Anthropic 工程师与研究员，做了 53 场深度质性访谈，并研究了内部 Claude Code 使用数据，以求找出答案。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="how-ai-is-transforming-work-at-anthropic.html">
 <link rel="alternate" hreflang="en" href="../en/societal-impacts/how-ai-is-transforming-work-at-anthropic.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/societal-impacts/how-ai-is-transforming-work-at-anthropic.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">社会影响</span><span>2025-12-02</span></div><h1>AI 如何改变 Anthropic 的工作</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">关键发现</a></li><li class="lv2"><a href="#sec-2">调查数据</a></li><li class="lv3"><a href="#sec-3">人们用 Claude 做哪些编码任务？</a></li><li class="lv3"><a href="#sec-4">使用与生产率</a></li><li class="lv3"><a href="#sec-5">Claude 让新工作成为可能</a></li><li class="lv3"><a href="#sec-6">有多少工作能完全委托给 Claude？</a></li><li class="lv2"><a href="#sec-7">质性访谈</a></li><li class="lv3"><a href="#sec-8">AI 委托方式</a></li><li class="lv3"><a href="#sec-9">技能转变</a></li><li class="lv3"><a href="#sec-10">职场社交动态的变化</a></li><li class="lv3"><a href="#sec-11">职业的不确定与适应</a></li><li class="lv2"><a href="#sec-12">Claude Code 使用趋势</a></li><li class="lv3"><a href="#sec-13">以更少监督攻更难的问题</a></li><li class="lv3"><a href="#sec-14">任务分布</a></li><li class="lv2"><a href="#sec-15">展望</a></li><li class="lv2"><a href="#sec-16">附录</a></li><li class="lv3"><a href="#sec-17">局限</a></li><li class="lv2"><a href="#sec-18">致谢</a></li><li class="lv2"><a href="#sec-19">引用</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">社会影响</span><span>2025-12-02</span></div><h1>AI 如何改变 Anthropic 的工作</h1>
 <blockquote>
 <p>发布时间：2025-12-02 ｜ 分类：社会影响</p>
 </blockquote>
@@ -33,7 +34,7 @@
 <p>研究揭示出一个正经历重大转变的职场：工程师完成的事多得多，变得更「全栈」（能胜任超出其常规专长的任务），学习与迭代速度加快，并开始处理此前被搁置的任务。这种广度扩张也让人思考取舍——有人担心这可能意味着失去更深的技术能力，或不再能有效监督 Claude 的输出；另一些人则拥抱以更开阔、更高层次思考的机会。有些人发现与 AI 协作越多，与同事协作越少；也有人琢磨自己最终会不会把自己自动化到失业。</p>
 <p>我们认识到，在一家造 AI 的公司里研究 AI 的影响，意味着处于一个特殊位置——我们的工程师能提前用到尖端工具、身处相对稳定的领域，且自身就在推动影响其他行业的 AI 转型。尽管如此，我们权衡后仍认为研究并发表这些发现是有用的，因为 Anthropic 内部工程师身上发生的事，或许仍是更广泛社会转型的一个有教益的先兆。我们的发现提示出若干挑战与考量，值得各行业及早关注（不过局限与保留意见见<a href="https://anthropic.com/research/how-ai-is-transforming-work-at-anthropic#appendix">附录</a>的「局限」一节）。采集这些数据时，Claude Sonnet 4 与 Claude Opus 4 是能力最强的可用模型，而能力此后仍在进步。</p>
 <p>更强的 AI 带来生产率收益，也引出「如何保持技术专长、维系有意义的协作、并为不确定的未来作准备」等问题——在 AI 增强的职场里，学习、带教与职业发展可能需要新路径。我们在下文「展望」一节讨论内部为探索这些问题初步采取的步骤，也在近期关于<a href="https://www.anthropic.com/research/economic-policy-responses"> AI 相关经济政策构想</a>的博文中探讨了可能的政策回应。</p>
-<h2>关键发现</h2>
+<h2 id="sec-1">关键发现</h2>
 <p>本节简要总结调查、访谈与 Claude Code 数据的发现；后续各节给出详细发现、方法与保留意见。</p>
 <p><b>调查数据</b></p>
 <ol>
@@ -56,14 +57,14 @@
 <li><b>Claude 修掉大量「小割伤」。</b>Claude Code 任务中有 8.6% 是修那些改善体验的小问题，比如为可维护性重构代码（即「修小割伤」），人们说这类事通常会被降级搁置。这些小修小补累积起来，可能带来更大的生产率与效率收益。</li>
 <li><b>人人都变得更「全栈」。</b>不同团队使用 Claude 的方式不同，往往是增强其核心专长——安全团队用它分析不熟悉的代码，Alignment &amp; Safety 用它给自己的数据搭前端可视化，等等（图 5）。</li>
 </ol>
-<h2>调查数据</h2>
+<h2 id="sec-2">调查数据</h2>
 <p>我们调查了全组织 132 名 Anthropic 工程师与研究员，了解其 Claude 使用情况，以弄清他们日常究竟怎么用。问卷通过内部沟通渠道发放，并直接触达代表研究与产品职能的多个团队员工。附录中有「局限」一节给出更多方法细节，我们也公开<a href="https://assets.anthropic.com/m/6cd21f7d4f82afcb/original/Claude-at-Work-Survey.pdf">问卷题目</a>，供他人评估我们的方法并改造用于自己的研究。</p>
-<h3>人们用 Claude 做哪些编码任务？</h3>
+<h3 id="sec-3">人们用 Claude 做哪些编码任务？</h3>
 <p>我们请受访工程师与研究员评价自己在各类编码任务上使用 Claude 的频率，比如「调试」（用 Claude 帮忙修代码错误）、「代码理解」（让 Claude 解释既有代码，帮人类用户弄懂代码库）、「重构」（用 Claude 帮忙重组既有代码）与「数据科学」（例如让 Claude 分析数据集、画条形图）。</p>
 <p>下面是最常见的日常任务。多数员工（55%）每天用 Claude 调试；42% 每天用于代码理解，37% 每天用于实现新功能。较少见的是高层设计／规划（大概因为这类任务人们倾向于留给自己），以及数据科学与前端开发（大概因为整体上这两类任务本就较少）。这与「Claude Code 使用趋势」一节所报的使用数据分布大致吻合。</p>
 <p><img src="../media/0a241560b1c0.webp" alt="各类编码任务（纵轴）的每日使用者占比（横轴）。" /></p>
 <p><em>Figure 1：各类编码任务（纵轴）的每日使用者占比（横轴）。</em></p>
-<h3>使用与生产率</h3>
+<h3 id="sec-4">使用与生产率</h3>
 <p>员工自报：12 个月前，他们在日常工作 28% 的部分使用 Claude，由此获得 +20% 的生产率提升；如今则在 59% 的工作中使用 Claude，平均实现 +50% 的生产率增益。（这大致印证了我们在<a href="https://newsletter.pragmaticengineer.com/p/how-claude-code-is-built">整个工程组织</a>采用 Claude Code 后看到的、人均每日合并拉取请求数——即成功并入代码的改动——增加 67%。）同比对比相当惊人——说明两项指标一年内都涨了 2 倍以上。使用量与生产率也强相关；分布最极端处，14% 的受访者靠 Claude 把生产率提高逾 100%——这些是我们内部的「重度用户」。</p>
 <p>对这一发现（以及下文其他自报生产率发现）须加一条保留意见：生产率难以精确量度（更多局限见<a href="https://anthropic.com/research/how-ai-is-transforming-work-at-anthropic#appendix">附录</a>）。AI 研究非营利机构 METR 有<a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">近期工作</a>表明，经验丰富的开发者在高度熟悉的代码库上用 AI 时，高估了自己从 AI 获得的生产率提升。话虽如此，METR 找出的那些「生产率低于预期」的因素（如 AI 在庞大复杂环境中表现更差、或需要大量隐性知识／上下文的场景），与我们员工说他们<i>不会</i>委托给 Claude 的任务类型高度对应（见下文<a href="https://anthropic.com/research/how-ai-is-transforming-work-at-anthropic#ai-delegation-approaches">AI 委托方式</a>）。我们所报、<i>跨</i>任务的生产率增益，或许反映了员工练出了策略性的 AI 委托技能——这是 METR 研究未纳入的。</p>
 <p>当问员工：对目前使用 Claude 的任务类别，它如何影响其在该类别上的总耗时与产出量时，浮现出一个有趣的生产率规律。几乎所有任务类别上，我们都看到耗时净减少、产出量净增更多：</p>
@@ -73,7 +74,7 @@
 <p>为什么？人们普遍解释说，得多做 Claude 所写代码的调试与清理（例如「我一路氛围编程把自己编进死胡同」），且因不是自己写的，理解 Claude 的代码要承担更多认知开销。也有人提到花更多时间属于「赋能」性质——一位说用 Claude 能「在我以前会立刻放弃的任务上坚持下来」；另一位说它帮自己在新代码库里做更彻底的测试、更多学习与探索。看来大体上，省时的工程师可能是那些给 Claude 划定「可快速核验」任务的人；而花更多时间的，可能是在调试 AI 生成的代码，或工作在 Claude 需要更多引导的领域。</p>
 <p>我们的数据也不清楚所报省下的时间被投向了哪里——是追加的工程任务、非工程任务、与 Claude 互动或复核其输出，还是工作之外的活动。我们的任务分类框架无法捕捉工程师分配时间的所有方式。此外，省时也可能反映自报中的感知偏差。要拆清这些效应还需进一步研究。</p>
 <p>产出量的增加更直接也更可观：所有任务类别上都有更大的净增。考虑到人们报告的是任务类别（如整体的「调试」）而非单项任务，这个规律就说得通——也就是说，人们在调试这一类别上花的时间略少，却能产出多得多的调试成果。生产率很难直接量度，但这份自报数据提示：AI 在 Anthropic 带来的生产率提升，主要通过更大的产出量实现。</p>
-<h3>Claude 让新工作成为可能</h3>
+<h3 id="sec-5">Claude 让新工作成为可能</h3>
 <p>我们好奇的一件事是：Claude 是否让质上全新的工作成为可能，还是说那些 Claude 辅助的工作，员工最终本来也会做（只是可能慢些）？</p>
 <p>员工估计，其 Claude 辅助工作中有 27% 没有它就不会做。工程师提到用 AI 扩展项目、做锦上添花之物（如交互式数据看板）、有用但繁琐的活（文档与测试），以及人工做不划算的探索性工作。有人解释说，现在能修更多过去损害体验的「小割伤」，比如重构结构糟糕的代码，或造「能更快完成另一项任务的小工具」。我们也在使用数据分析中找了这一点，<a href="https://anthropic.com/research/how-ai-is-transforming-work-at-anthropic#fixing-papercuts">发现</a> Claude Code 任务中 8.6% 涉及「修小割伤」。</p>
 <p>另一位研究员解释说，自己同时跑许多版本的 Claude，各自探索一个问题的不同解法：</p>
@@ -81,11 +82,11 @@
 <p>人们容易把超强模型想成单个实例，像换了辆更快的车。但拥有一百万匹马……让你能试一大堆不同想法……有了这份额外广度去探索，更令人兴奋、也更有创造性。</p>
 </blockquote>
 <p>如下文各节所见，这类新工作常涉及工程师去碰核心专长之外的任务。</p>
-<h3>有多少工作能完全委托给 Claude？</h3>
+<h3 id="sec-6">有多少工作能完全委托给 Claude？</h3>
 <p>尽管工程师频繁使用 Claude，过半表示只有 0—20% 的工作能「完全委托」给它。（值得注意，受访者对「完全委托」的理解有差异——从完全无需核验的任务，到可靠到只需轻度监督即可。）解释原因时，工程师描述了与 Claude 主动、迭代地协作，并验证其输出——尤其在复杂任务或代码质量标准至关重要的高风险领域。这说明工程师倾向于与 Claude 紧密协作、检查它的活，而非未经核验就把任务交出去，而且他们对「完全委托」设了很高的门槛。</p>
-<h2>质性访谈</h2>
+<h2 id="sec-7">质性访谈</h2>
 <p>这些调查发现揭示了可观的生产率收益与工作模式变化，却也引出问题：工程师在日常中究竟如何体验这些变化？为理解指标背后的人的维度，我们对回答问卷的 Anthropic 工程师与研究员中的 53 人做了深度访谈，以更深入了解他们对职场这些变化的想法与感受。</p>
-<h3>AI 委托方式</h3>
+<h3 id="sec-8">AI 委托方式</h3>
 <p>工程师与研究员正形成各种策略，以便在工作流中富有成效地借助 Claude。人们通常委托具备以下特征的任务：</p>
 <table>
 <thead>
@@ -116,7 +117,7 @@
 </blockquote>
 <h4>人们把哪些任务留给自己？</h4>
 <p>人们一致说，涉及高层次或战略性思考、以及需要组织背景或「品味」的设计决策，他们不用 Claude。一位工程师解释：「高层思考与设计我通常自己留着。从新功能开发到调试，能委托的我都委托。」这反映在调查数据里：设计与规划任务的生产率增益最小（图 2）。不过许多人把委托边界形容为「移动靶」，随模型进步不断重新商定（下文 Claude Code 使用数据显示，如今编码设计／规划的使用相对半年前更多）。</p>
-<h3>技能转变</h3>
+<h3 id="sec-9">技能转变</h3>
 <h4>新能力……</h4>
 <p>「Claude 辅助工作中有 27% 不做就不会做」这一调查发现，反映出一个更广的规律：工程师用 AI 去做核心专长之外的事。许多员工报告完成了原本超出专长的活——后端工程师搭界面，研究员做可视化。一位后端工程师描述了靠与 Claude 迭代做出一套复杂界面：「它做得比我本人能做得好太多。我自己根本做不出来，肯定也没法按时做出来……［设计师们］都说『等等，这是你做的？』我说『不，是 Claude 做的——我只是给了提示。』」</p>
 <p>工程师报告「变得更全栈……我现在能很自如地做前端、事务型数据库或 API 代码，以前碰到自己不算专家的东西都不敢上手」。这种能力扩张带来更紧的反馈回路与更快的学习——一位工程师说，原本要「几周」的搭建、约会议、迭代流程，如今可变成「几个小时的工作会」，同事在场即时给反馈。</p>
@@ -158,22 +159,22 @@
 <p>我原以为到这会儿会感到害怕或无聊……但其实两样都没有。相反，我挺兴奋自己能多做这么多。我原以为自己真喜欢写代码，结果发现我喜欢的其实只是写代码带给我的东西。</p>
 </blockquote>
 <p>人们是拥抱 AI 辅助、还是哀悼亲手写代码的消失，似乎取决于他们觉得软件工程中哪一面最有意义。</p>
-<h3>职场社交动态的变化</h3>
+<h3 id="sec-10">职场社交动态的变化</h3>
 <p>较为突出的一个主题是：Claude 成了那些原本会去问同事的问题的第一站。「我现在总体上问的问题多得多，但其中大概 80—90% 是问 Claude 的，」一位员工说。这形成一种过滤机制：Claude 处理例行询问，留给同事的是超出 AI 能力、更复杂、更战略或更依赖背景的问题（「它把我对［团队］的依赖降低了 80%，［但］最后那 20% 至关重要，我会去找他们」）。人们也会拿 Claude「碰碰想法」，与和人类协作者的互动类似。</p>
 <p>约半数报告团队协作模式没变。一位工程师说，他仍与人见面、共享背景、选择方向，并认为不久的将来仍会有大量协作，只是「你不再做平常那种专注干活，而是跟一大堆 Claude 说话」。</p>
 <p>不过，另一些人描述与同事的互动变少了（「我和 Claude 一起工作的时间远多于和任何同事」）。有人喜欢社交摩擦减少（「占用同事时间我不再觉得不好意思」）；有人抗拒这种变化（「其实我不太喜欢大家张口就是『你问过 Claude 了吗？』我真的很享受面对面和人共事，也很看重它」），或怀念旧的工作方式：「我喜欢和人一起工作，现在不那么『需要』他们了，有点难过。」好几位指出对传统带教关系的冲击，因为「Claude 能给资浅同事大量指导」，取代了资深工程师。一位资深工程师说：</p>
 <blockquote>
 <p>资浅的人不那么常来问我问题了，有点难过；不过他们的问题确实得到更有效的解答，学得也更快。</p>
 </blockquote>
-<h3>职业的不确定与适应</h3>
+<h3 id="sec-11">职业的不确定与适应</h3>
 <p>许多工程师描述自己的角色正从写代码转向管理 AI。他们越来越把自己看作「AI 智能体的管理者」——有人已经「随时至少跑着几个［Claude］实例」。一人估计自己的工作「70% 以上变成了代码评审／修订者，而非全新代码的撰写者」；另一人把「为 1 个、5 个或 100 个 Claude 的产出担责」视作未来角色的一部分。</p>
 <p>更长期看，职业不确定感普遍存在。工程师把这些变化视作更广泛行业转型的先兆，许多人说几年后自己的职业会是什么样「很难讲」。有人表达了短期乐观与长期不确定之间的冲突：「短期我乐观，但长期我觉得 AI 最终会做掉一切，让我和许多其他人变得无关紧要。」另一些人把话说得更尖：「感觉有点像我每天来上班，就是为了让自己失业。」</p>
 <p>有些工程师更乐观。一人说：「我为初级开发者担心，但我也欣赏初级开发者也许是最渴求新技术的一群人。总体上我对这个职业的走向非常乐观。」他们认为，虽然存在经验不足的工程师交付有问题代码的潜在风险，但更好的 AI 护栏、更多内置的学习资源、以及从错误中自然学习，会帮助这个行业随时间适应。</p>
 <p>我们问人们如何设想自己未来的角色、是否有适应策略。有人提到计划进一步专门化（「培养能有意义地评审 AI 产出的技能，会花更久、也需要更专」），有人预计未来更聚焦人际与战略工作（「我们会花更多时间找共识，让 AI 花更多时间做实现」）。有一人说自己专门用 Claude 做职业发展，就工作与领导力技能向它要反馈（「我学东西的速度、甚至没完全学会就能有效做事的速度，彻底变了。我几乎觉得天花板被砸碎了」）。</p>
 <p>总体上，许多人承认深度的不确定：「对具体哪些技能将来有用，我信心很低。」一位团队负责人说：「没人知道会发生什么……要紧的就是真的能适应。」</p>
-<h2>Claude Code 使用趋势</h2>
+<h2 id="sec-12">Claude Code 使用趋势</h2>
 <p>调查与访谈数据显示，Claude 用得更多正帮人们做得更快、接下新类型的工作，尽管这在 AI 委托与技能发展上带来张力。不过自报数据只讲了故事的一部分。作为补充，我们还分析了 Anthropic 各团队的实际 Claude 使用数据。由于受访者报告 Claude Code 占其使用的大头，我们用<a href="https://www.anthropic.com/research/clio">保护隐私的分析工具</a>分析了 2025 年 2 月与 8 月来自 Claude Code 的 20 万份内部会话记录。</p>
-<h3>以更少监督攻更难的问题</h3>
+<h3 id="sec-13">以更少监督攻更难的问题</h3>
 <p>过去六个月，Claude Code 的使用已转向更难、更自主的编码任务（图 3）：</p>
 <ul>
 <li><b>员工用 Claude Code 攻的任务越来越复杂。</b>我们按 1—5 分估计每份会话记录的任务复杂度，1 对应「基础编辑」，5 是「需要人类专家数周／数月工作的专家级任务」。平均任务复杂度从 3.2 升到 3.8。<b> </b>为说明分数差异：平均 3.2 的任务包含「排查 Python 模块导入错误」，而平均 3.8 的包含「实现并优化缓存系统」。</li>
@@ -183,7 +184,7 @@
 <p><img src="../media/9e864f09216f.webp" alt="2025 年 8 月与 2025 年 2 月之间 Claude Code 使用量的变化（各图横轴）。平均任务复杂度随时间上升（左图）、每份记录平均最大连续工具调用数随时间上升（中图）、人类回合数随时间下降（右图）。误差线为 95% 置信区间。数据提示人们正随时间把更多自主权委托给 Claude。" /></p>
 <p><em>Figure 3：2025 年 8 月与 2025 年 2 月之间 Claude Code 使用量的变化（各图横轴）。平均任务复杂度随时间上升（左图）、每份记录平均最大连续工具调用数随时间上升（中图）、人类回合数随时间下降（右图）。误差线为 95% 置信区间。数据提示人们正随时间把更多自主权委托给 Claude。</em></p>
 <p>这些使用数据佐证了调查数据：工程师把越来越复杂的工作委托给 Claude，而 Claude 需要的监督更少。这很可能正是所观测到生产率增益的驱动力。</p>
-<h3>任务分布</h3>
+<h3 id="sec-14">任务分布</h3>
 <p>我们把 Claude Code 会话记录归入一类或多类编码任务，研究不同任务的用途在过去六个月如何演进：</p>
 <p><img src="../media/d12f52dfac0d.webp" alt="各类编码任务（纵轴）占记录总数的百分比（横轴）分布。把六个月前（粉色）与当下（紫色）的分布作对比。纵轴按 2025 年 2 月的频次排序。" /></p>
 <p><em>Figure 4：各类编码任务（纵轴）占记录总数的百分比（横轴）分布。把六个月前（粉色）与当下（紫色）的分布作对比。纵轴按 2025 年 2 月的频次排序。</em></p>
@@ -203,20 +204,20 @@
 <li><b>非技术</b>员工常把 Claude Code 用于调试（51.5%），如排查网络问题或 Git 操作，也用于数据科学（12.7%）；Claude 看来在弥合技术知识缺口上很有价值。</li>
 </ol>
 <p>这些团队特有规律中，许多体现出我们在调查与访谈中观察到的同一种能力扩张：让团队里那些原本没时间或没技能做的事成为可能。例如预训练团队跑了许多额外实验，非技术员工也能修代码里的错误。数据确实显示团队会把 Claude 用在核心任务上（如基础设施团队最常用 Claude Code 做基础设施与 DevOps 工作），但 Claude 往往也增强其核心任务（如研究员用 Claude 做前端开发，好把数据可视化得更清楚）。这说明 Claude 正让每个人在工作中变得更全栈。</p>
-<h2>展望</h2>
+<h2 id="sec-15">展望</h2>
 <p>过去一年，Anthropic 员工大幅增加了 Claude 的使用，不仅用它加速既有工作，也用来学习新代码库、减少苦活、拓展到新领域、处理此前被搁置的改进。随着 Claude 更自主、更强，工程师在摸索 AI 委托的新用法，也在弄清未来需要哪些技能。这些转变带来明确的生产率与学习收益，同时也伴随对软件工程工作长期走向的真实不确定。AI 会像过去软件工程的历次转型那样吗——从低级语言到高级语言、或从个人贡献者到管理者，好几位工程师如此设想？还是会走得更远？</p>
 <p>现在还早——Anthropic 内部有许多早期采用者，格局在快速变化，我们的发现眼下大概不能推广到其他组织或情境（更多局限见附录）。这项研究本身就体现了那份不确定：发现细致而多面，没有单一共识、也没有清晰指令浮现。但它确实提出问题：我们如何深思熟虑且有效地穿过这些变化。</p>
 <p>为接续这项初步工作，我们正采取若干步骤。我们与 Anthropic 的工程师、研究员及领导层对话，处理所浮现的机会与挑战，包括审视如何让团队聚拢、彼此协作，如何支持职业发展，以及／或如何为 AI 增强的工作确立最佳实践（例如以我们的 <a href="https://www.anthropic.com/learn/claude-for-you">AI 素养框架</a>为指引）。我们也在把研究从工程师扩展到全组织各类角色，理解 AI 转型如何影响它们；并支持 CodePath 等外部机构为 AI 辅助的未来调整计算机科学课程。往前看，我们还在考虑随 AI 能力进步可能日益相关的结构性办法，比如组织内角色演变或再技能化的新通道。</p>
 <p>随着思考成熟，我们预期在 2026 年分享更具体的计划。Anthropic 是负责任职场转型的一间实验室；我们不想只研究 AI 如何改变工作，也想试验如何深思熟虑地穿过那场转型——先从我们自己开始。</p>
-<h2>附录</h2>
-<h3>局限</h3>
+<h2 id="sec-16">附录</h2>
+<h3 id="sec-17">局限</h3>
 <p>调查发现有若干方法学局限。受访者通过便利抽样与立意抽样（以确保组织内广泛代表性）选取。我们在多个内部 Slack 频道发布问卷，得 68 份回答；又从组织图中选出研究与产品职能的 20 个不同团队，每队直接私信 5—10 人（共触达 207 人），以 31% 的回答率得到最终 64 份，合计 132 份。我们访谈了最先回复的 53 人。这里很可能存在选择偏差：对 Claude 特别投入、或持有强烈意见（无论褒贬）的人更可能作答，而体验较中性者代表性不足。</p>
 <p>此外，回答可能受社会赞许偏差影响（因回答非匿名、且参与者全是 Anthropic 员工，受访者或夸大了 Claude 影响的正面评价）与近因偏差影响（请参与者回忆 12 个月前的生产率与使用模式，会有记忆扭曲）。再者如前所述，生产率总体上极难估计，因此这些自报应有所保留地看待。这些自报感知应与我们更客观的 Claude Code 使用数据一并解读；未来研究将受益于匿名数据采集与更稳健地验证过的量度工具。</p>
 <p>Claude Code 分析在各时间段采用按比例抽样，这意味着我们只能量度任务分布的相对变化，不能量度工作量的绝对变化。例如报告功能实现从 Claude Code 使用量的 14% 升至 37%，并不必然表示总的功能类工作变多了。</p>
 <h2>最后，本研究开展于 2025 年 8 月，当时 Claude Sonnet 4 与 Claude Opus 4 是我们最先进的模型。鉴于 AI 发展速度之快，随更新模型问世，我们观察到的规律可能已经变化。</h2>
-<h2>致谢</h2>
+<h2 id="sec-18">致谢</h2>
 <p>另外，感谢 Ruth Appel、Sally Aldous、Avital Balwit、Drew Bent、Zoe Blumenfeld、Miriam Chaum、Jack Clark、Jake Eaton、Sarah Heck、Kamya Jagadish、Jen Martinez、Peter McCrory、Jared Mueller、Christopher Nulty、Sasha de Marigny、Sarah Pollack、Hannah Pritchett、Stuart Ritchie、David Saunders、Alex Tamkin、Janel Thamkul、Sar Warner 与 Heather Whitney 提供有益的想法、讨论、反馈与支持。感谢 Casey Yamaguma 绘制插图。也感谢 Anton Korinek、Ioana Marinescu、Silvana Tenreyro 与 Neil Thompson 富有成效的评论与讨论。</p>
-<h2>引用</h2>
+<h2 id="sec-19">引用</h2>
 <pre><code>@online{huang2025aiwork,
 author = {Saffron Huang and Bryan Seethor and Esin Durmus and Kunal Handa and Miles McCain and Michael Stern and Deep Ganguli},
 title = {How AI Is Transforming Work at Anthropic},
@@ -227,7 +228,7 @@ url = {https://anthropic.com/research/how-ai-is-transforming-work-at-anthropic/}
 
 </code></pre>
 </article>
-<nav class="postnav"><a class="prev" href="anthropic-interviewer.html"><span class="lbl">← 上一篇</span><span class="ttl">推出 Anthropic Interviewer：1,250 位专业人士讲述他们与 AI 协作的体验</span></a><a class="next" href="../frontier-red-team/smart-contracts.html"><span class="lbl">下一篇 →</span><span class="ttl">AI 智能体在区块链智能合约漏洞利用中发现 460 万美元</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="anthropic-interviewer.html"><span class="lbl">← 上一篇</span><span class="ttl">推出 Anthropic Interviewer：1,250 位专业人士讲述他们与 AI 协作的体验</span></a><a class="next" href="../frontier-red-team/smart-contracts.html"><span class="lbl">下一篇 →</span><span class="ttl">AI 智能体在区块链智能合约漏洞利用中发现 460 万美元</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

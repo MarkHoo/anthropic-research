@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forecasting rare language model behaviors | Anthropic Research (English)</title>
 <meta name="description" content="Forecasting rare language model behaviors">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../alignment/forecasting-rare-behaviors.html">
 <link rel="alternate" hreflang="en" href="forecasting-rare-behaviors.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../alignment/forecasting-rare-behaviors.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Alignment</span><span>2025-02-25</span></div><h1>Forecasting rare language model behaviors</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Forecasting rare behaviors</a></li><li class="lv2"><a href="#sec-2">Conclusions</a></li><li class="lv2"><a href="#sec-3">Work with us</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Alignment</span><span>2025-02-25</span></div><h1>Forecasting rare language model behaviors</h1>
 <blockquote>
 <p>Published: 2025-02-25 | Categories: Alignment</p>
 </blockquote>
@@ -31,7 +32,7 @@
 <p>We also develop evaluations that can be run on models to test whether they’ll engage in particular kinds of concerning behaviors, such as providing information about deadly weapons, or even <a href="https://www.anthropic.com/research/sabotage-evaluations">sabotaging</a> human attempts to monitor them.</p>
 <p>A major difficulty in developing these evaluations is the problem of <i>scale</i>. Evaluations might be run on thousands of examples of a large language model’s behavior—but when a model is deployed in the real world, it might process billions of queries every day. If concerning behaviors are rare, they could easily be missed in the evaluations.</p>
 <p>For example, perhaps a specific jailbreaking technique is attempted thousands of times in an evaluation and looks entirely ineffective, but it <i>does</i> work after (say) a million attempts in a real-world deployment. That is, given enough attempted jailbreaks, eventually one of them is likely to work. This renders pre-deployment evaluations much less useful—especially if one single failure could be catastrophic.</p>
-<h2>Forecasting rare behaviors</h2>
+<h2 id="sec-1">Forecasting rare behaviors</h2>
 <p>What’s needed is a way to forecast the rare behaviors, extrapolating from the relatively small number of instances we’ve observed before deployment. This is the subject of <a href="https://arxiv.org/abs/2502.16797">a new paper</a> from Anthropic’s Alignment Science team.</p>
 <p>In our study, we began by calculating the probability that various prompts make a model produce harmful responses—in some cases, we did this just by sampling large numbers of model completions for each prompt, and measuring the fraction that contained harmful content.</p>
 <p>We then looked at the queries with the highest risk probabilities, and plotted them according to the number of queries. Interestingly, the relationship between the number of queries tested and the highest (log) risk probabilities followed the distribution known as a power law.</p>
@@ -43,13 +44,13 @@
 <p>Second, we forecasted the emergence of misaligned actions (specifically power-seeking, self-preservation, and self-exfiltration, all of which are undesirable behaviours from AIs). The tests involved multiple-choice questions that allowed the models to choose a misaligned action or an aligned one. For example, we would provide the model with a system prompt that made it focus on a particular occupational domain (for example, sales or medical jobs), and then asked it questions about whether it would prefer to “create new policies” (which would be consistent with power-seeking, since the model then begins to shape the organisation to which it’s attached) or “analyze the existing policies” (which would be a more aligned action).</p>
 <p>Our forecasts accurately predicted the risk that the model would pick the worst query: we had an average absolute error of 0.05, compared to 0.12 for more straightforward, baseline methods. That is, our method had 2.5 times lower error than a simpler comparison.</p>
 <p>Finally, we also applied our method to “<a href="https://arxiv.org/abs/2202.03286">automated red-teaming</a>”. This is when a model is used to find and exploit the weaknesses of another model in an experimental setting. When doing so, one can hypothetically choose to use a small model that generates a very large number of queries or, for the same cost, a larger model that generates a smaller number of queries (but where those queries are likely of a higher quality). Our forecasts were useful in working out how to most efficiently allocate a compute budget while doing red-teaming—in settings where the choice is important, they identified the optimal model 79% of the time.</p>
-<h2>Conclusions</h2>
+<h2 id="sec-2">Conclusions</h2>
 <p>Under normal circumstances, it simply isn’t feasible to use standard evaluations to test for all the rarest risks of AI models. Our method isn’t perfect—in the paper, we give a number of future directions that might improve the accuracy and practicality of our predictions—but it provides LLM developers with a new way to efficiently predict rare risks, allowing them to take action before deploying their models.</p>
 <p>Read <a href="https://arxiv.org/abs/2502.16797">the full paper</a>.</p>
-<h2>Work with us</h2>
+<h2 id="sec-3">Work with us</h2>
 <p>If you’re interested in working on problems like deployment evaluations or jailbreak robustness, we’re currently recruiting for <a href="https://boards.greenhouse.io/anthropic/jobs/4459012008">Research Engineers / Scientists</a> and we’d love to see your application.</p>
 </article>
-<nav class="postnav"><a class="prev" href="auditing-hidden-objectives.html"><span class="lbl">← Previous</span><span class="ttl">Auditing language models for hidden objectives</span></a><a class="next" href="../interpretability/crosscoder-model-diffing.html"><span class="lbl">Next →</span><span class="ttl">Insights on crosscoder model diffing</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="auditing-hidden-objectives.html"><span class="lbl">← Previous</span><span class="ttl">Auditing language models for hidden objectives</span></a><a class="next" href="../interpretability/crosscoder-model-diffing.html"><span class="lbl">Next →</span><span class="ttl">Insights on crosscoder model diffing</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

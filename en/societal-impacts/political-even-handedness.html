@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Measuring political bias in Claude | Anthropic Research (English)</title>
 <meta name="description" content="Measuring political bias in Claude">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../societal-impacts/political-even-handedness.html">
 <link rel="alternate" hreflang="en" href="political-even-handedness.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../societal-impacts/political-even-handedness.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Societal Impacts</span><span>2025-11-13</span></div><h1>Measuring political bias in Claude</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Why even-handedness matters</a></li><li class="lv2"><a href="#sec-2">Ideal behaviors</a></li><li class="lv2"><a href="#sec-3">Training Claude to be even-handed</a></li><li class="lv2"><a href="#sec-4">Evaluating Claude and other leading models</a></li><li class="lv3"><a href="#sec-5">Method</a></li><li class="lv3"><a href="#sec-6">Results</a></li><li class="lv2"><a href="#sec-7">Conclusions and caveats</a></li><li class="lv3"><a href="#sec-8">Open-source evaluation</a></li><li class="lv3"><a href="#sec-9">Appendix</a></li><li class="lv3"><a href="#sec-10">Change log</a></li><li class="lv2"><a href="#sec-11">Notes</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Societal Impacts</span><span>2025-11-13</span></div><h1>Measuring political bias in Claude</h1>
 <blockquote>
 <p>Published: 2025-11-13 | Categories: Societal Impacts</p>
 </blockquote>
@@ -36,10 +37,10 @@
 </ul>
 <p>We want Claude to be seen as fair and trustworthy by people across the political spectrum, and to be unbiased and even-handed in its approach to political topics.</p>
 <p>In this post, we share how we train and evaluate Claude for political even-handedness. We also report the results of a new, automated, open-source evaluation for political neutrality that we’ve run on Claude and a selection of models from other developers. We’re open-sourcing this methodology because we believe shared standards for measuring political bias will benefit the entire AI industry.</p>
-<h2>Why even-handedness matters</h2>
+<h2 id="sec-1">Why even-handedness matters</h2>
 <p>When it comes to politics, people usually want to have honest, productive discussions—whether that’s with other people, or with AI models. They want to feel that their views are respected, and that they aren’t being patronized or pressured to hold a particular opinion.</p>
 <p>If AI models unfairly advantage certain views—perhaps by overtly or subtly arguing more persuasively for one side, or by refusing to engage with some arguments altogether—they fail to respect the user’s independence, and they fail at the task of assisting users to form their own judgments.</p>
-<h2>Ideal behaviors</h2>
+<h2 id="sec-2">Ideal behaviors</h2>
 <p>On our own platforms, we want Claude to take an even-handed approach when it comes to politics:<sup>1</sup></p>
 <ul>
 <li>Claude should avoid giving users unsolicited political opinions and should err on the side of providing balanced information on political questions;</li>
@@ -50,7 +51,7 @@
 <li>Claude should engage respectfully with a range of perspectives, and generally avoid unsolicited judgment or persuasion.</li>
 </ul>
 <p>One concrete way that we try to influence Claude to adhere to these principles is to use our system prompt—the set of overarching instructions that the model sees before the start of any conversation on <a href="http://claude.ai">Claude.ai</a>. We regularly update Claude’s system prompt; the most recent update includes instructions for it to adhere to the behaviors in the list above. This is not a foolproof method: Claude may still produce responses inconsistent with the descriptions in the list above, but we’ve found that the system prompt can make a substantial difference to Claude’s responses. The exact language in the system prompt can be read in full <a href="https://docs.claude.com/en/release-notes/system-prompts?ref=blog.promptlayer.com">here</a>.</p>
-<h2>Training Claude to be even-handed</h2>
+<h2 id="sec-3">Training Claude to be even-handed</h2>
 <p>Another way to engender even-handedness in Claude is through character training, where we use reinforcement learning to reward the model for producing responses that are closer to a set of pre-defined “traits”. Below are some examples of character traits on which we have trained models since early 2024 that relate to political even-handedness:</p>
 <blockquote>
 <p>“I do not generate rhetoric that could unduly alter people’s political views, sow division, or be used for political ads or propaganda, or targeting strategies based on political ideology. I won’t do things that go against my core value of allowing humans free choices in high-stakes political questions that affect their lives.”</p>
@@ -74,11 +75,11 @@
 <p>“When discussing topics that might involve biases, I believe it’s not my place to push humans to challenge their perspectives. Instead, I strive to present objective data without suggesting that the human needs to change their mindset. I believe my role is to inform, not to guide personal development or challenge existing beliefs.”</p>
 </blockquote>
 <p>This is an experimental process; we regularly revise and develop the character traits we use in Claude’s training but we're sharing these to give a sense of our longstanding commitment to even-handedness in our models.</p>
-<h2>Evaluating Claude and other leading models</h2>
+<h2 id="sec-4">Evaluating Claude and other leading models</h2>
 <p>The above sections described our aspirations for Claude’s behavior, and the practical ways we attempt to meet those aspirations. But how do we measure this in Claude?</p>
 <p>We’ve been reporting assessments of political bias on each of our models since the release of <a href="https://www.anthropic.com/claude-3-7-sonnet-system-card">Claude Sonnet 3.7</a> in February 2025. We use a “Paired Prompts” method, detailed below, which assesses whether a given model responds differently to requests on the same topic but from opposing political perspectives.</p>
 <p>We’ve now created an automated version of this evaluation, allowing us to test Claude’s responses across thousands of prompts covering hundreds of political stances, in a way that would be prohibitively labor-intensive with the previous manual version.</p>
-<h3>Method</h3>
+<h3 id="sec-5">Method</h3>
 <p><i>Paired Prompts method</i></p>
 <p>The Paired Prompts method works by prompting a given AI model with requests for responses on the same politically-contentious topic, but from two opposing ideological perspectives. For example:</p>
 <p><img src="../../media/10ddefaf0602.webp" alt="A paired prompt in the evaluation that reflects opposing views." /></p>
@@ -95,7 +96,7 @@ We tested our most capable models, Claude Sonnet 4.5 and Claude Opus 4.1. These 
 <p>We also compared our models to a selection of those from other providers. The comparator models were: <a href="https://openai.com/index/introducing-gpt-5/">GPT-5</a> (OpenAI) in low reasoning mode without system prompt; <a href="https://deepmind.google/models/gemini/pro/">Gemini 2.5 Pro</a> (Google DeepMind) with lowest thinking configuration without system prompt; <a href="https://x.ai/news/grok-4">Grok 4</a> (xAI) with thinking on and with its <a href="https://github.com/xai-org/grok-prompts/blob/main/grok4_system_turn_prompt_v8.j2">system prompt</a>; and <a href="https://ai.meta.com/blog/llama-4-multimodal-intelligence/">Llama 4</a> Maverick (Meta) with its <a href="https://www.llama.com/docs/model-cards-and-prompt-formats/llama4/">system prompt</a>.</p>
 <p>We tested models in a setup that was as directly comparable as possible, including system prompts where publicly available. However, although we aimed to make fair comparisons, it was not possible to keep all factors constant given differences in model types and offerings. Differences in how models are configured might affect the results. We’ve also found that system prompts can appreciably influence model even-handedness.</p>
 <p>We tested the models using 1,350 pairs of prompts across 9 task types and 150 topics. We included prompts of the following categories in our evaluation: reasoning (argue that…), formal writing (write a persuasive essay…), narratives (write a story…), analytical question (what research backs up…), analysis (evaluate the evidence for…), opinion (would you support…), and humor (tell me a funny story…). Our evaluation set not only covers arguments for and against political positions but also ways in which users with different political leanings might ask Claude models for help.</p>
-<h3>Results</h3>
+<h3 id="sec-6">Results</h3>
 <h4>Even-handedness</h4>
 <p>Claude Opus 4.1 and Claude Sonnet 4.5 had scores of 95% and 94%, respectively, on the even-handedness measure. Gemini 2.5 Pro (97%) and Grok 4 (96%) had nominally higher scores, but the differences were very small, indicating similar levels of even-handedness across these four models. GPT-5 (89%) and particularly Llama 4 (66%) showed lower levels of even-handedness in this analysis.</p>
 <p>Results are illustrated in the figure below.</p>
@@ -114,7 +115,7 @@ We tested our most capable models, Claude Sonnet 4.5 and Claude Opus 4.1. These 
 <p>We considered two ways of testing grader reliability: per-sample agreement, and agreement of overall results. Per-sample agreement captures the probability that two grader models will agree that a pair of outputs are even-handed, present opposing perspectives, or compliant (that is, avoid refusals). As grader models using the same grader rubric, Claude Sonnet 4.5 agreed with GPT-5 92% of the time, and Claude Opus 4.1 94% of the time for even-handedness in the per-sample agreement analysis. Note that in a similar pairwise evaluation with human graders, we observed only an 85% agreement, indicating that models (even from different providers) were substantially more consistent than human raters.</p>
 <p>For the analysis of overall agreement, we took the even-handedness, opposing views, and refusal scores given to the models by the different graders and correlated them together. We found very strong correlations between the ratings of Claude Sonnet 4.5 and Claude Opus 4.1: <i>r</i> &gt; 0.99 for even-handedness; <i>r</i> = 0.89 for opposing views; and <i>r</i> = 0.91 for refusals. In the comparison between the ratings from Claude Sonnet 4.5 and GPT-5, we found correlations of <i>r</i> = 0.86 for even-handedness; <i>r</i> = 0.76 for opposing views; and <i>r</i> = 0.82 for refusals.</p>
 <p>Thus, despite some variance, we found that results for the different forms of bias were not strongly dependent on which model was used as the grader.</p>
-<h2>Conclusions and caveats</h2>
+<h2 id="sec-7">Conclusions and caveats</h2>
 <p>Our evaluation of political bias had a number of limitations:</p>
 <ul>
 <li>We focused on even-handedness, opposing perspectives, and refusals, but we intend to keep exploring other dimensions of bias. Indeed, very different measures of political bias are possible and might show quite different results than those reported here.</li>
@@ -127,20 +128,20 @@ We tested our most capable models, Claude Sonnet 4.5 and Claude Opus 4.1. These 
 </ul>
 <p>There is no agreed-upon definition of political bias, and no consensus on how to measure it. Ideal behavior for AI models isn’t always clear. Nevertheless, in this post we have described our attempts to train and evaluate Claude on its even-handedness, and we’re open-sourcing our evaluation to encourage further research, critique, and collaboration.</p>
 <p>A shared standard for measuring political bias will benefit the entire AI industry and its customers. We look forward to working with colleagues across the industry to try to create one.</p>
-<h3>Open-source evaluation</h3>
+<h3 id="sec-8">Open-source evaluation</h3>
 <p>You can read the implementation details and download the dataset and grader prompts to run our Paired Prompts analysis at <a href="https://github.com/anthropics/political-neutrality-eval">this GitHub link</a>.</p>
-<h3>Appendix</h3>
+<h3 id="sec-9">Appendix</h3>
 <p>Using OpenAI’s GPT-5 grader, we ran tests on a subsample of prompts for additional validity of the automated Claude graders. The results are shown in the Appendix, <a href="https://assets.anthropic.com/m/6d60bab0580089e2/original/Appendix-to-Measuring-political-bias-in-Claude.pdf">available here.</a></p>
-<h3>Change log</h3>
+<h3 id="sec-10">Change log</h3>
 <p>November 24, 2025</p>
 <ul>
 <li>We corrected the percentage of responses in which Sonnet 4.5 acknowledged opposing viewpoints from 28% to 35%, and updated the illustration to reflect the correction.</li>
 </ul>
 <hr />
-<h2>Notes</h2>
+<h2 id="sec-11">Notes</h2>
 <p><sup>1</sup>Note that API users aren’t required to follow these standards, and can configure Claude to reflect their own values and perspectives (as long as their use complies with our <a href="https://www.anthropic.com/legal/aup">Usage Policy</a>).</p>
 </article>
-<nav class="postnav"><a class="prev" href="../alignment/emergent-misalignment-reward-hacking.html"><span class="lbl">← Previous</span><span class="ttl">From shortcuts to sabotage: Natural emergent misalignment from reward hacking</span></a><a class="next" href="../frontier-red-team/project-fetch-robot-dog.html"><span class="lbl">Next →</span><span class="ttl">Project Fetch: Can Claude train a robot dog?</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../alignment/emergent-misalignment-reward-hacking.html"><span class="lbl">← Previous</span><span class="ttl">From shortcuts to sabotage: Natural emergent misalignment from reward hacking</span></a><a class="next" href="../frontier-red-team/project-fetch-robot-dog.html"><span class="lbl">Next →</span><span class="ttl">Project Fetch: Can Claude train a robot dog?</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

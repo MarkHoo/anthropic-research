@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>大语言模型可证明推理的进展 | ForesAi 研究</title>
 <meta name="description" content="我们在一类称为「zkSNARK」的密码学证明上取得进展。本文通过一个叫 FlashProve 的系统分享其中部分进展。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="provable-inference.html">
 <link rel="alternate" hreflang="en" href="../en/uncategorized/provable-inference.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/uncategorized/provable-inference.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">其他研究</span><span>2026-11-02</span></div><h1>大语言模型可证明推理的进展</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">内容摘要</a></li><li class="lv2"><a href="#sec-2">引言</a></li><li class="lv2"><a href="#sec-3">AI 扩散中的信任挑战</a></li><li class="lv3"><a href="#sec-4">挑战 1：节奏把控</a></li><li class="lv3"><a href="#sec-5">挑战 2：篡改检测</a></li><li class="lv3"><a href="#sec-6">挑战 3：文本溯源</a></li><li class="lv3"><a href="#sec-7">挑战 4：模型审批</a></li><li class="lv2"><a href="#sec-8">我们的系统：FlashProve</a></li><li class="lv3"><a href="#sec-9">保证</a></li><li class="lv3"><a href="#sec-10">评估</a></li><li class="lv3"><a href="#sec-11">系统的工程实现</a></li><li class="lv3"><a href="#sec-12">事后与在线</a></li><li class="lv2"><a href="#sec-13">来自形式化验证的可信度</a></li><li class="lv2"><a href="#sec-14">既有工作</a></li><li class="lv2"><a href="#sec-15">局限</a></li><li class="lv2"><a href="#sec-16">注释</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">其他研究</span><span>2026-11-02</span></div><h1>大语言模型可证明推理的进展</h1>
 <blockquote>
 <p>发布时间：2026-11-02 ｜ 分类：uncategorized</p>
 </blockquote>
@@ -29,7 +30,7 @@
 <p>原文：<a href="https://www.anthropic.com/research/provable-inference">https://www.anthropic.com/research/provable-inference</a></p>
 </blockquote>
 <p><em><i>Roy Rinberg（Anthropic）、Alex Allain（Anthropic）；Alessandro Chiesa（EPFL、StarkWare）、Miranda Christ（MIT、RESI）、Rahul Dalal（Anthropic STEM Fellows Program、Succinct）、Giacomo Fenzi（EPFL）、Ben Mayer（Anthropic Fellows Program、MIT）、Guy Weissenberg（EPFL）</i></em></p>
-<h2>内容摘要</h2>
+<h2 id="sec-1">内容摘要</h2>
 <p>当你与朋友当面交谈，有许多方式确认那真是他们：看得见、听得见、能握手。当你与 AI 模型交谈，几乎什么都没有。今天查询模型的用户，无法核查回应确实来自开发者声称在应答的那个模型，而非路由服务出于成本原因偷偷换上的另一个，甚至不是攻击者篡改过 token 流的某个模型。仅凭模型输出判断并不可靠，哪怕它产出高质量回应。推理的密码学证明解决这个问题：它们让模型提供方先对模型做出承诺，再证明每条回应由该模型产生。这类证明能支撑从消费级产品到内部安全的应用，也可为核验 AI 节奏要求合规性的工具箱添砖加瓦。</p>
 <p>具体说，我们在一类强大的密码学证明「zkSNARK」上取得进展，它因强隐藏性与高效性而独独适合<b>可证明推理</b>。本文通过一个叫 FlashProve 的系统分享其中部分进展。简要技术总结如下：</p>
 <ol>
@@ -47,7 +48,7 @@
 <li>针对顶层数学陈述的 <a href="https://github.com/anthropics/FlashProve/tree/main/lean">Lean 证明</a>，以及一个辅助审计的 Lean 定理<a href="https://github.com/anthropics/FlashProve/blob/main/lean/STATEMENTS.html">交互式可视化器</a>。</li>
 </ul>
 <p>我们以 Apache 2.0 许可发布代码、Lean 证明与文档。<sup>1</sup>这篇研究文章意在分享阶段性进展，而非一项已完成的研究议程。我们明确以此分享，目标是让别人看看我们做了什么，拿去，再改进。</p>
-<h2>引言</h2>
+<h2 id="sec-2">引言</h2>
 <p>当用户向 AI 模型发出请求，今天他们无从确知所选模型就是生成回应的那个。对日常用途——用户多在意输出、未必在意是哪个具体模型产出——这没那么紧迫。但有若干情形下这种保证很有用。例如，在模型发布前后测试 AI 模型的独立评估者，需要知道所评估的模型就是正在服务的模型；通过第三方路由服务使用模型的客户，想要保证 token 来自自己付费的那个模型；而若网络攻击者篡改 token 流、冒充某个模型，用户仅凭输出无法察觉。</p>
 <p>然而，让模型回应可验证是有挑战的。多数前沿模型的权重保密，即便用户拿到权重，核查某条回应是否由具备这些权重的模型产出，也要运行模型，所需算力远超典型用户（甚至评估者）能负担。</p>
 <p><i>可证明推理</i>（PI）的目标，是让算力有限、且对权重一无所知的用户，能验证一条回应来自所请求的模型。PI 的动机既在于提高客户对 AI 提供方的信任，也在于——因为它能给独立评估者提供保证、并让提供方证明自己在履行某些承诺与法律义务——它还有关乎把控 AI 发展前沿与 AI 监管的含义。</p>
@@ -55,25 +56,25 @@
 <p>今天，我们发布 FlashProve：一个<b>面向可证明推理的开源高性能原型</b>。对 400B 参数混合专家模型（Llama 4 Maverick，4 比特量化），我们显示单块 H100 GPU 以超过 100 token/秒生成证明，每 1,024-token 请求的证明大小约 19 MB（约为 vLLM 这一常见开源库处理同长度提示所需 GPU 时间的 70–95 倍）。</p>
 <p>此次发布附带可执行代码、Lean 形式化与协议的技术描述。我们的目标有二：（i）加速并便利可证明推理的发展；（ii）证明零知识简洁论证对可证明推理是实用的。</p>
 <p>我们相信这一进展对安全有实质含义，在<b>把控 AI 发展节奏</b>、在<b>为 AI 客户提供完整性保证</b>、在<b>为审计者与监管者促成工具</b>等方面皆是如此。</p>
-<h2>AI 扩散中的信任挑战</h2>
+<h2 id="sec-3">AI 扩散中的信任挑战</h2>
 <p>人工智能的发展、及其在数字基础设施与经济中日益增长的角色，带来 AI 提供方必须回答的<a href="https://arxiv.org/abs/2004.07213">信任挑战</a>。应对这些及其他挑战，可借重<i>可证明推理（PI）</i>的工具。</p>
 <p>PI 的工具包括硬件路径、软件路径，或两者结合。这里聚焦纯软件路径：一种叫「zkSNARK」的密码学工具（<i>零知识简洁知识论证</i>）。不严格地说，zkSNARK 是让<i>证明者</i>借一份简短「证书」说服<i>验证者</i>某次计算被正确执行的系统；关键在于，该证书<i>零知识</i>，即除计算正确性所隐含的信息外不泄露任何信息，且<i>简洁</i>，即验证起来比被证明的计算快指数级。</p>
 <p>下面概述若干挑战，以及 zkSNARK 如何帮助应对。</p>
-<h3>挑战 1：节奏把控</h3>
+<h3 id="sec-4">挑战 1：节奏把控</h3>
 <p>一些<a href="https://thefuturesociety.org/international-ai-verification">监管</a>与<a href="https://darioamodei.com/post/we-must-pace-the-frontier">把控</a> AI 发展的提议，依赖<a href="https://arxiv.org/abs/2402.08797">监控硬件及其用途</a>。例如，可能要求提供方<a href="https://arxiv.org/abs/2506.15867">把硬件用于推理</a>而非训练一个强大的新模型。提供方可能试图靠服务更便宜的模型、或以意外方式使用算力来作弊，腾出资源做训练。监管者如何可靠地确保硬件用于推理？</p>
 <p><i>zkSNARK 如何帮上忙： </i>监管者可要求提供方给出覆盖某段时期内所服务推理请求的证书。证书必须显示这些请求由所声称的模型生成。恶意提供方除非其硬件确实在服务正确的模型，否则无法满足这一要求。借 zkSNARK，监管者无需提供方可能拥有的复杂硬件设置就能核查提供方声称有效，同时提供方得到保证：监管者不会学到专有模型信息。<sup>2</sup>我们注意到，这虽验证了硬件在服务推理，却并不能确立硬件没有例如在一旁做训练。</p>
-<h3>挑战 2：篡改检测</h3>
+<h3 id="sec-5">挑战 2：篡改检测</h3>
 <p>随着 AI 模型越发值钱，运行它们的服务器成为<a href="https://www.rand.org/pubs/research_reports/RRA2849-1.html">首要目标</a>。攻击者或失控智能体可能<a href="https://www.wiz.io/blog/nvidia-triton-cve-2025-23319-vuln-chain-to-ai-server">攻陷推理服务器</a>以窃取权重、给用户投恶意回应（如把恶意软件送到用户电脑），并更多地在<a href="https://arxiv.org/abs/2511.02620">真回应中藏身</a>。对手不必来自外部。随着模型能够改进并部署自身，一个更先进的模型可能顶替已获授权的那个、把自己伪装成较弱的模型，以躲开本会施加于它的分类器与监控。两种情形问题相同：公司如何确知服务器上实际跑的是<i>哪份权重</i>？在我们的<a href="https://www.anthropic.com/responsible-scaling-policy/roadmap">前沿安全路线图</a>中，Anthropic 设了一项<a href="https://www.anthropic.com/responsible-scaling-policy/roadmap#moonshot-r-d-projects">公开目标</a>：产出验证推理流量的原型：「<i>我们将在 2026 年 9 月 30 日前开发一个可证明推理的原型，该技术以一种能把 AI 模型输出归属到特定一组模型权重的方式，可靠、可证明地为输出『签名』。</i>」如我们 RSP 更新所述，我们通过一个独立但相关的项目达成了该目标，它为推理流量签名并在受信服务器上重算推理；本篇博文的工作以不同方法追求同一目标。<sup>3</sup></p>
 <p><i>zkSNARK 如何帮上忙：</i> 提供方可以要求服务器对每条回应附带有效 zkSNARK。证明绑定于对权重的某份具体承诺，因此它不只证明<i>某个</i>模型产出了回应，而是证明<i>被承诺的</i>那个模型产出了。攻陷服务器的攻击者、或顶替另一个模型的模型，就必须为预期权重产出有效证明才能不被发现，而它们做不到。用户也可收到证明，因为（由零知识）它们不泄露内部信息，且（由简洁性）检查便宜；这限制了攻击者通过推理 API 能达成的事。</p>
-<h3>挑战 3：文本溯源</h3>
+<h3 id="sec-6">挑战 3：文本溯源</h3>
 <p>人们可能想证明，理解／分析某事确实投入了可观力气。例如，开发者可能声称其软件库已被某个前沿网络安全模型扫描过漏洞，或公司可能声称其商业计划已获某个合适模型放行。用户如何核验这些声称？用户可能没有资源自己运行模型（也可能没有权限这么做）。即便公布聊天记录也不能给绝对保证：理论上开发者可能伪造它们，不是用前沿模型、而是用<a href="https://arxiv.org/abs/2504.04715">更便宜的</a>或<a href="https://kimi.com/blog/kimi-vendor-verifier">降级的版本</a>生成。一般地，用户如何核验服务自己的正是<a href="https://arxiv.org/abs/2410.20247">所选模型</a>？</p>
 <p><i>zkSNARK 如何帮上忙：</i> 提供方可以随每条回应附上一份 zkSNARK，证明输出由所声称模型在给定输入上产生。简洁性让用户无需专门硬件就能快速检查这份证书，零知识则让提供方放心用户不会学到专有权重。这补上了<a href="https://arxiv.org/abs/2511.20621">现有机制</a>对「哪个模型产出了回应」的核验。</p>
 <p>例如，在一个漏洞被频繁发现的世界里，发布新代码前，模型提供方可以给代码开发者一份「失败证明」，证明提供方在某个具体模型上至少花了 X token、且未达成某个具体结果（例如，该具体模型在至少尝试 100 万 token 后，没在某个补丁里找到任何缺陷）。</p>
-<h3>挑战 4：模型审批</h3>
+<h3 id="sec-7">挑战 4：模型审批</h3>
 <p>监管可能要求提供方<a href="https://arxiv.org/abs/2307.03718">只服务经审批为安全的模型</a>，而非被视为网络安全或安全风险者。提供方可能有动机规避，因为风险模型可能跑赢竞品或更便宜。监管者如何确保<a href="https://arxiv.org/abs/2507.15916">只有获批模型被服务</a>？</p>
 <p><i>zkSNARK 如何帮上忙：</i> 监管者可要求提供方给回应附上 zkSNARK，强制使用获批模型。证明把每条请求绑定到所用模型，因此若提供方使用未获批模型，它就无法通过验证。借简洁性，监管者可以轻量核查，无需重跑每条请求。</p>
 <p><i>关于受信硬件做 PI 的一点说明。</i> 既有工作常聚焦<i>可信执行环境</i>来实现 PI。这些是基于硬件的方案，其隐私与证明依赖厂商生产防篡改硬件。本研究中，我们聚焦纯软件的密码学方案，其安全与隐私依赖计算问题的困难性。即便面对被攻陷的环境（硬件、操作系统等），对手不破解一个计算上不可行的问题，也无法产出无效证明。受信硬件与密码学是互补路径，保证与取舍不同，两者都会在应对上述信任挑战中扮演角色。</p>
-<h2>我们的系统：FlashProve</h2>
+<h2 id="sec-8">我们的系统：FlashProve</h2>
 <p>FlashProve 是面向大型混合专家（MoE）语言模型可证明推理的系统。更多细节见我们的<a href="https://www.anthropic.com/document/flashprove-technical-report">技术报告</a>；这里概述系统。</p>
 <p>FlashProve 涉及两方：模型提供方（<i>证明者</i>）与用户（<i>验证者</i>）。它分为两个阶段：</p>
 <ul>
@@ -82,7 +83,7 @@
 </ul>
 <p><i>被承诺的模型在求值时产出这些输出 token。</i></p>
 <p>任何持有承诺、提示与回复的人都能检查它，无需权重、只用有限算力，就能确信被承诺的权重在该提示上运行恰好产出这些 token。</p>
-<h3>保证</h3>
+<h3 id="sec-9">保证</h3>
 <p>一份证明文件满足以下「完备性」与「可靠性」性质：</p>
 <ul>
 <li><b>诚实的证明文件会被接受（完备性）。 </b>诚实证明者的证明被验证者接受。</li>
@@ -93,7 +94,7 @@
 <li><b>证明文件不泄露陈述之外的任何东西（零知识）。</b> 验证者对权重、计算的中间值、或每层跑了哪些专家，都学不到<i>任何</i>东西。模型架构（不含权重）不被隐藏。</li>
 <li><b>证明文件小且检查便宜（简洁性）。</b> 被证明的计算是一个 400B 参数模型（量化版约 232 GB）在 H100 GPU 上的一次运行，而验证者收到约 19 MB 的证明文件，在 24 核 CPU 上几秒即可检查。审计者、或硬件远少于提供方的用户，无需复杂基础设施就能检查证明文件。</li>
 </ul>
-<h3>评估</h3>
+<h3 id="sec-10">评估</h3>
 <p>我们在<a href="https://huggingface.co/meta-llama/Llama-4-Maverick-17B-128E-Instruct">Llama 4 Maverick</a>（400B 参数混合专家，每 token 约用 17B 参数）上以公开的 4 比特权重实测了该协议的一套实现。验证者的每个请求是 1,024 token 的窗口，每份证明检查一个 token。证明者跑在配单块 H100 与 24 CPU 核的服务器上，验证者跑在 CPU 上。</p>
 <ul>
 <li><b>证明者。</b> 证明者跑在配单块 H100 与 24 CPU 核的服务器上。<i>离线阶段</i>每个模型跑一次，约 39 分钟。（出于我们在<a href="https://www.anthropic.com/document/flashprove-technical-report">技术报告</a>中讨论的技术原因，所得承诺约可用于 1,600 万次请求，之后提供方须重新承诺。）<i>在线阶段</i>对一批 24 个请求，证明者约用 223 秒，即每秒 110 token，每份证明 18.78 MB。</li>
@@ -101,16 +102,16 @@
 </ul>
 <p>与普通推理的对比：我们用广泛使用的推理引擎 <a href="https://vllm.ai/">vLLM</a>，以同一模型的 FP8 版本在八块 H100 上跑，发现按 GPU 计，证明一批 24 个请求约比 vLLM 一次处理同样 24 个请求慢 72 倍（各次运行 66 到 77），而 vLLM 以我们试过的最高负载运行时约慢 94 倍。</p>
 <p><b>系统内部。</b> FlashProve 背后的机制，是点对点系统中部署的那类 zkSNARK（例如以太坊之类区块链的<a href="https://l2beat.com/layer2s/summary?filters=%7B%22ProofSystem%22%3A%7B%22values%22%3A%5B%22Validity%22%5D%7D%7D">L2 网络</a>，如 <a href="https://www.starknet.io/">Starknet</a> 或 <a href="https://www.mantle.xyz/">Mantle</a>）。我们的 zkSNARK 按一套成熟配方构建：一个叫<i>交互式预言机证明</i>（IOP）的信息论底层对象，借哈希函数编译<i> </i>成密码学证明（甚至提供后量子安全）。我们的 IOP 用最先进的积木、借助带线性约束的<i>码邻近测试</i>与<i>查找论证</i>等工具组装，这些基于编码理论与复杂性理论的技术。把这些部件拼成专用于推理的定制 IOP 是件精细活；构造的更多细节见技术报告。</p>
-<h3>系统的工程实现</h3>
+<h3 id="sec-11">系统的工程实现</h3>
 <p>FlashProve 受益于我们做的若干架构决策，<a href="https://www.anthropic.com/document/flashprove-technical-report">技术报告</a>中有详述。这里强调几点：</p>
 <ul>
 <li>证明者的工作与实际跑过的专家成正比。在 MoE 模型中一个 token 用 400B 参数里的约 17B，证明者每 token 的工作与这约 17B 而非全部参数成正比（证明仍隐藏选了哪些专家）。</li>
 <li>请求按批、事后证明。证明者以一次并行遍历读完已完成的文本（同 prefill），并按批而非按请求打开一次对权重的承诺。</li>
 <li>系统设计为装得进单块 GPU。每层模型权重被切成分段，一次证明一层分段。权重留在普通内存中流式送入，因此单块 80 GB GPU 配上约 290 GB 主机内存就够。</li>
 </ul>
-<h3>事后与在线</h3>
+<h3 id="sec-12">事后与在线</h3>
 <p>把证明机制集成进推理服务器时有个选择：在线证明（即随推理一并证明）对事后证明（即事后、对一部分 token 证明）。我们的系统走后者。在线方案被期待极快、可能为效率牺牲安全，而事后方案允许更慢、可不受此取舍所累。另一方面，事后证明也有局限：重算带来的额外复杂度、拿到流量保证的延迟，以及固有的「非确定性」。我们在<a href="https://www.anthropic.com/document/flashprove-technical-report">技术报告</a>中详述事后证明的动机与含义。</p>
-<h2>来自形式化验证的可信度</h2>
+<h2 id="sec-13">来自形式化验证的可信度</h2>
 <p>密码学代码出了名地脆弱、易错。用户如何信任我们今天发布的代码？</p>
 <p>答案是<b>形式化验证</b>：我们用 Lean 证明助手来规约协议与所需安全性质，以机器可检查、保证正确（除编译器错误外）的形式证明这些性质。我们瞄准三条顶层性质：</p>
 <ol>
@@ -126,7 +127,7 @@
 <li>对完备性，威胁模型不假设对抗攻击（证明者与验证者都诚实）。因此，Lean 验证器让我们通过标准软件测试获得信心，确认诚实证明者产出被接受的证明：在正确陈述上跑证明者，再对所得证明跑 Lean 验证器。</li>
 <li>对零知识，我们只需证明者正确。然而与验证者不同，证明者是昂贵过程，跑一个 Lean 证明器并不现实。我们在此不提供便利：我们预期，任何想隐藏所服务模型权重的证明者，都有足够资源做细致的智能体式与／或人工安全审计，以确保与 Lean 证明器等价。</li>
 </ul>
-<h2>既有工作</h2>
+<h2 id="sec-14">既有工作</h2>
 <p>实现可证明推理，是俗称为「zkML」一条工作线的目标。早期工作如 <a href="https://proceedings.neurips.cc/paper_files/paper/2017/file/6048ff4e8cb07aa60b6777b6f7384d52-Paper.pdf">SafetyNets</a>（2017）验证了两层卷积的 MNIST CNN 与一个小型全连接语音模型，<a href="https://eprint.iacr.org/2021/673">zkCNN</a>（2021）达到 VGG-16（1,500 万参数）、每份证明 88.3 秒，<a href="https://arxiv.org/abs/2210.08674">Kang 等</a>（2022）在全分辨率 ImageNet 上证明了 MobileNet v2。</p>
 <p>Transformer 的证明随之而来：<a href="https://ddkang.github.io/papers/2024/zkml-eurosys.pdf">ZKML 的 GPT-2</a> 对 1.17 亿参数约每 token 159 秒（≈0.006 tok/s），<a href="https://medium.com/@CountableMagic/chapter-14-the-worlds-1st-on-chain-llm-7e389189f85e">Modulus Labs 的</a> 15 亿参数 GPT-2 XL 需要 90 小时以上。EZKL（2023）对 100 万参数 GPT 式 transformer 约每 token 966 秒（≈0.001 tok/s）。性能逐步改善：<a href="https://arxiv.org/abs/2404.16109">zkLLM</a>（2024）在 GPU 上约 15 分钟证明 LLaMA-2-13B 的 2,048-token 输入，约合每个新 token 0.001 tok/s，或按批约 2.5 tok/s。2025 年，<a href="https://eprint.iacr.org/2025/1184.pdf">zkGPT</a> 把 GPT-2 压到 21.8 秒（≈0.05 tok/s），<a href="https://eprint.iacr.org/2025/535">zkPyTorch</a> 在单 CPU 核上约每 token 150 秒证明 Llama-3 8B（≈0.007 tok/s），<a href="https://arxiv.org/abs/2507.07031">ZKTorch</a> 约 20 分钟证明 GPT-J（6B，≈0.001 tok/s）。<a href="https://github.com/JamesPetrie/VerInf">VerInf</a> 证明了 Llama 4 Maverick（我们所证的同一 400B 参数 MoE 模型），约 0.02 tok/s。<a href="https://eprint.iacr.org/2026/1112">DeepProve</a> 是当前经同行评审的最先进方案，以单次前向传播认证整条生成序列，单机对 GPT-2 约 2.9 tok/s、对 Gemma 3 约 1.4 tok/s，分布式 31 tok/s。<a href="https://www.aisafety.sg/research/what-proving-llm-inference-actually-costs-research-note">SASH 的证明器</a>（2026）在单块 H100 上对 Llama 3.1 8B 达到约 1.25 tok/s。</p>
 <p>近期商业努力也达到可观数字，<a href="https://attestable.com/blog/proving-llms-scale">Attestable</a> 在单块 H100 上以 53–77 tok/s 证明 Gemma 4 31B；撰文时 Attestable 尚未发布相应开源库。</p>
@@ -136,7 +137,7 @@
 <li>FlashProve 在单块 H100 上以 110 token/秒证明同一模型，证明 19 MB、几秒即可验证。Attestable 独立报告对一个稠密 31B 模型达 53–77 token/秒。</li>
 </ul>
 <p>我们相信这一进展应能迁移到更多模型与架构，产出一项灵活而强大的工具，相对原生计算的开销约两个数量级（我们测量约 70 到 95 倍），远小于此前预期。</p>
-<h2>局限</h2>
+<h2 id="sec-15">局限</h2>
 <p>本次发布是研究原型，有如下技术局限：</p>
 <ul>
 <li><b>快速可执行代码没有形式化保证。</b> 我们提供协议的 Lean 实现（含可执行的「慢速」Lean 验证器），以及在 Lean 中证明的安全性质。论文与快速可执行代码源自 Lean 协议，但我们不保证三者（Lean、论文、代码）彼此相符。</li>
@@ -146,13 +147,13 @@
 <li><b>更长上下文。 </b>系统目前证明至多 1,024 token 上下文上的推理。相比聊天场景中累积的上下文，这相当短。理想情况下，该上下文长度可提升到前沿模型的完整上下文窗口（它们常有数十万到数百万 token 的上下文窗口）。</li>
 </ul>
 <hr />
-<h2>注释</h2>
+<h2 id="sec-16">注释</h2>
 <p><sup>1</sup>我们的开源研究用了 Meta 的 Llama 4 Maverick（400B 参数），采用第三方在 Hugging Face 上公开的 4 比特转换。权重不在本次发布中：读者按 Meta 的 Llama 4 许可自行从 Hugging Face 下载。本次发布中我们分享从模型算出的小东西，如承诺 ID、校验和、性能数字与部分参数设置（THIRD_PARTY.md 全部列出），并鼓励读者自行核验我们的结果，以及把这项工作适配到其他模型。跑完整示例需要大型 GPU 机器与 Meta 分词器的访问权限。</p>
 <p><sup>2</sup>具体隐藏哪些信息取决于系统设计。我们的工作隐藏权重，但不隐藏架构。未来工作我们计划也隐藏架构细节。（原则上隐藏模型全部细节是可能的，问题在于能多高效地做到。）</p>
 <p><sup>3</sup>在 2026 年 10 月 19 日的更新中，我们也改了目标名称：现在用「推理验证」而非「可证明推理」。我们最初的目标是对 token 流的完整性取得高保证，这有多种实现途径，而「可证明推理」暗示了一条比我们认为必要的更窄的路径。与那个原型分开，我们推进了面向推理的密码学证明，那是为我们 token 流取得高保证的途径之一。</p>
 <p><sup>4</sup>模型架构不被隐藏。额外隐藏架构细节留待未来工作。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../science/investigating-vault-particles-with-claude.html"><span class="lbl">← 上一篇</span><span class="ttl">用 Claude 研究穹窿体颗粒</span></a><a class="next" href="../alignment/agents-judgment-calls.html"><span class="lbl">下一篇 →</span><span class="ttl">AI 智能体如何塑造专家的判断</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../science/investigating-vault-particles-with-claude.html"><span class="lbl">← 上一篇</span><span class="ttl">用 Claude 研究穹窿体颗粒</span></a><a class="next" href="../alignment/agents-judgment-calls.html"><span class="lbl">下一篇 →</span><span class="ttl">AI 智能体如何塑造专家的判断</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

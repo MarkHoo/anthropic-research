@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Developing nuclear safeguards for AI | Anthropic Research (English)</title>
 <meta name="description" content="Together with the NNSA and DOE national laboratories, we have co-developed a classifier—an AI system that automatically categorizes content—that distinguishes between concerning and benign nuclear-related conversations with high accuracy in preliminary testing.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../frontier-red-team/nuclear-safeguards-for-ai.html">
 <link rel="alternate" hreflang="en" href="nuclear-safeguards-for-ai.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../frontier-red-team/nuclear-safeguards-for-ai.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Frontier Red Team</span><span>2025-08-21</span></div><h1>Developing nuclear safeguards for AI</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">What we built</a></li><li class="lv2"><a href="#sec-2">Why does this matter?</a></li><li class="lv2"><a href="#sec-3">Sharing with industry</a></li><li class="lv2"><a href="#sec-4">What’s next?</a></li><li class="lv2"><a href="#sec-5">Notes</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Frontier Red Team</span><span>2025-08-21</span></div><h1>Developing nuclear safeguards for AI</h1>
 <blockquote>
 <p>Published: 2025-08-21 | Categories: Frontier Red Team</p>
 </blockquote>
@@ -34,7 +35,7 @@
 <p>We have already deployed this classifier on Claude traffic as part of our broader system for identifying misuse of our models. Early deployment data suggests the classifier works well with real Claude conversations.</p>
 <p><b>We will share our approach with the</b> <a href="https://www.frontiermodelforum.org/"><b>Frontier Model Forum</b></a><b>,</b> the industry body for frontier AI companies, <b>in hopes that this partnership can serve as a blueprint that any AI developer can use to implement similar safeguards in partnership with NNSA.</b><sup>1</sup></p>
 <p>Along with the concrete importance of securing frontier AI models against nuclear misuse, this first-of-its-kind effort shows the power of public-private partnerships. These partnerships combine the complementary strengths of industry and government to address risks head-on, making AI models more reliable and trustworthy for all their users.</p>
-<h2>What we built</h2>
+<h2 id="sec-1">What we built</h2>
 <p>In this partnership, we did not stop with identifying risks—we developed an approach for addressing them. After a year of NNSA staff red teaming Claude models in a secure environment, we began to co-develop risk mitigations.</p>
 <p>Informed by their red teaming, NNSA shared with us a carefully curated set of nuclear risk indicators designed to distinguish potentially concerning conversations about nuclear weapons development from benign discussions about nuclear energy, medicine, or policy. Crucially, this list was developed at a classification level such that it could be shared with our team, allowing us to use it to build defenses.</p>
 <p>Our Policy and <a href="https://www.anthropic.com/news/building-safeguards-for-claude">Safeguards</a> teams turned that list into a classifier that could identify concerning nuclear queries in real-time. Think of a classifier as a specialized labeller, like the one that underpins the spam filter in your email inbox. Instead of identifying junk mail, this classifier identifies conversations that are potentially harmful while allowing legitimate discussions.</p>
@@ -42,14 +43,14 @@
 <p><img src="../../media/7d09b0136c2e.webp" alt="Figure 1: Classifier co-development process." /></p>
 <p><em>Figure 1: Classifier co-development process.</em></p>
 <p>The most challenging aspect of this endeavor wasn’t technical—it was bridging the gap between a national security agency and a private AI company. Both sides had to operate under information sharing constraints: the NNSA needed to keep certain information classified, and Anthropic needed to protect user data. How, then, could we validate that our classifier actually worked? Synthetic data generation was our solution: we used example prompts from NNSA to generate hundreds of test cases, creating a robust evaluation set without compromising either party’s equities.</p>
-<h2>Why does this matter?</h2>
+<h2 id="sec-2">Why does this matter?</h2>
 <p>If an AI system is too cautious, it might refuse legitimate nuclear engineering coursework. Too permissive, and it could inadvertently assist bad actors.</p>
 <p>Our classifier appears to strike the right balance. In preliminary testing with synthetic data, we achieved a 94.8% detection rate for nuclear weapons queries and zero false positives (overall, 96.2% of the classifier’s labels in this test were accurate as shown in Figure 2), suggesting this system would not flag legitimate educational, medical, or research discussions as concerning. This precision matters because nuclear conversations in AI systems are rare but high-stakes—they bear directly on national security.</p>
 <p><img src="../../media/7dc656f65575.webp" alt="Figure 2: Comparison of the classifier’s assessment of synthetic exchanges to their known status showing correct assessment of all the true negatives and almost 95% of the true positives. The overall accuracy reflects the total proportion of correctly predicted labels." /></p>
 <p><em>Figure 2: Comparison of the classifier’s assessment of synthetic exchanges to their known status showing correct assessment of all the true negatives and almost 95% of the true positives. The overall accuracy reflects the total proportion of correctly predicted labels.</em></p>
-<h2>Sharing with industry</h2>
+<h2 id="sec-3">Sharing with industry</h2>
 <p>We’re making these resources available so that other leading AI companies can implement similar safeguards if they choose. Beyond demonstrating how government expertise can enhance AI safety through voluntary public-private cooperation, we hope this sparks an exchange where we can learn from each other’s approaches to risk mitigation.</p>
-<h2>What’s next?</h2>
+<h2 id="sec-4">What’s next?</h2>
 <p>As noted above, we have deployed the classifier as an experimental addition to our Safeguards framework, monitoring a percentage of Claude traffic. Its real-world performance has confirmed that the classifier works effectively beyond our testing environment. Whereas our synthetic test data provided clear examples of harmful and benign exchanges, the distribution of actual user traffic proved more complex and surprising, yet the classifier still performed well.</p>
 <p>One example of how real-world deployment differs from testing is that the classifier flagged certain conversations about nuclear weapons that we ultimately determined to be benign. For example, recent events in the Middle East brought renewed attention to the issue of nuclear weapons. During this time, the nuclear classifier incorrectly flagged some conversations that were only related to these events, not actual misuse attempts. We found that when these exchanges went through <a href="https://alignment.anthropic.com/2025/summarization-for-monitoring/">hierarchical summarization</a>—which reviews multiple flagged conversations together—they were correctly identified as harmless current events discussions because of the additional context provided by the summarization step.</p>
 <p>This reveals two dynamics: first, that real-world conversations often fall into gray areas that are difficult to capture in synthetic data, and second, that combining multiple safety tools creates a more nuanced and precise system.</p>
@@ -57,10 +58,10 @@
 <p>This work leveraged each party’s strengths (i.e., government domain expertise and industry technical capabilities) and early results show it is working in practice. This demonstrates a model of public-private partnerships that can be replicated in other national security domains. It also illustrates that there are steps that industry can take now to implement meaningful safety measures.</p>
 <p>We are grateful to the team at NNSA and DOE national laboratories for their commitment to this collaboration, which demonstrates how industry and government can work together to enhance national security.</p>
 <h2><i>For more on our safety initiatives, see our</i> <a href="https://www.anthropic.com/rsp-updates"><i>Responsible Scaling Policy</i></a><i>,</i> <a href="https://www.anthropic.com/news/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team"><i>Frontier Red Team</i></a><i>, and</i> <a href="https://www.anthropic.com/news/building-safeguards-for-claude"><i>Safeguards</i></a><i> work.</i></h2>
-<h2>Notes</h2>
+<h2 id="sec-5">Notes</h2>
 <p><sup>1</sup>We are able to share this kind of information because FMF member firms (i.e., Amazon, Anthropic, Google, Meta, Microsoft, and OpenAI) have signed a unique <a href="https://www.frontiermodelforum.org/updates/fmf-announces-first-of-its-kind-information-sharing-agreement/">agreement</a> designed to facilitate information-sharing about threats, vulnerabilities, and capability advances unique to frontier AI.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../uncategorized/anthropic-education-report-how-educators-use-claude.html"><span class="lbl">← Previous</span><span class="ttl">Anthropic Education Report: How educators use Claude</span></a><a class="next" href="../alignment/end-subset-conversations.html"><span class="lbl">Next →</span><span class="ttl">Claude Opus 4 and 4.1 can now end a rare subset of conversations</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../uncategorized/anthropic-education-report-how-educators-use-claude.html"><span class="lbl">← Previous</span><span class="ttl">Anthropic Education Report: How educators use Claude</span></a><a class="next" href="../alignment/end-subset-conversations.html"><span class="lbl">Next →</span><span class="ttl">Claude Opus 4 and 4.1 can now end a rare subset of conversations</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

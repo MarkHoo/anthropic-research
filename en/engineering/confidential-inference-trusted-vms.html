@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Confidential Inference via Trusted Virtual Machines | Anthropic Research (English)</title>
 <meta name="description" content="Confidential Inference via Trusted Virtual Machines">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../engineering/confidential-inference-trusted-vms.html">
 <link rel="alternate" hreflang="en" href="confidential-inference-trusted-vms.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../engineering/confidential-inference-trusted-vms.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Engineering</span><span>2025-06-18</span></div><h1>Confidential Inference via Trusted Virtual Machines</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Inference service</a></li><li class="lv2"><a href="#sec-2">Trusted environment</a></li><li class="lv2"><a href="#sec-3">Future directions</a></li><li class="lv2"><a href="#sec-4">Conclusions</a></li><li class="lv3"><a href="#sec-5">Work with us</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Engineering</span><span>2025-06-18</span></div><h1>Confidential Inference via Trusted Virtual Machines</h1>
 <blockquote>
 <p>Published: 2025-06-18 | Categories: Engineering</p>
 </blockquote>
@@ -35,7 +36,7 @@
 </ul>
 <p>We're sharing this post, and the accompanying <a href="https://assets.anthropic.com/m/c52125297b85a42/original/Confidential_Inference_Paper.pdf">report</a>, to explain what Confidential Inference is and the benefits it could offer our users. We also want to share how we're thinking about the security of the systems involved. This is just a sketch of our research to start a conversation; we’re still early in this work and it is too soon to forecast how it will evolve into specific designs or features we might offer in the future.</p>
 <p>The following sections provide some of the technical details for the implementation of Confidential Inference. The key takeaway is that we're building systems designed to help ensure your sensitive data remains encrypted everywhere except for the exact moment it needs to be processed—and even then, only within a highly restricted, verifiable environment.</p>
-<h2>Inference service</h2>
+<h2 id="sec-1">Inference service</h2>
 <p>The guiding principle behind Confidential Inference is that sensitive data should remain encrypted except at the point where it's processed. To enforce this, we use the established methods of confidential computing. This means we build a chain of trust that attests to the security of our software, and then use that attestation to enforce rules about exactly which software is allowed to use the encryption keys.</p>
 <p>For user data, there are two points where we need to operate on the sensitive cleartext (that is, on text that isn’t encrypted or otherwise obscured in any way):</p>
 <ul>
@@ -51,7 +52,7 @@
 <p>Only the &quot;trusted&quot; loader is able to access decrypted data. The rest of the system is &quot;untrusted&quot;, but can send requests to the loader.</p>
 <p>We're working on a system based on this design for our own implementation. For this implementation, the majority of our Inference Server runs on the &quot;untrusted&quot; side—where it might change frequently, but where changes cannot affect the security of the system as a whole. We have a small trusted loader, running on a separate virtual machine isolated by the hypervisor. The loader presents itself to the Inference Server as a &quot;virtual accelerator&quot;, agnostic to model architecture details. This &quot;virtual accelerator&quot; only accepts programs that have been signed by our secure continuous integration server, which ensures that any code that's run has been reviewed by multiple engineers.</p>
 <p>The end result is to ensure that, should the loader be run correctly, our confidentiality requirements are met <i>no matter what the rest of the system does</i>. It’s therefore critical to establish that the loader is run correctly.</p>
-<h2>Trusted environment</h2>
+<h2 id="sec-2">Trusted environment</h2>
 <p>The report describes the loader running in a confidential computing environment with a specific set of features:</p>
 <ol>
 <li>Encrypted memory, isolated by hardware from other workloads;</li>
@@ -61,9 +62,9 @@
 <p>(1) Protects against some forms of physical attack and against a malicious hypervisor, but the features required to share encrypted host memory with an accelerator aren't well established as of yet. We'll continue to work on closing this gap, but in the meantime we'll rely on our compute providers to maintain security at the physical datacenter and in hypervisor software.</p>
 <p>(2) and (3) can be achieved through widely supported confidential computing practices, using a trusted platform module (TPM) as the root of trust. The TPM measures each stage of the boot process and reports a hash representing the final result. This hash forms an attestation that the loader server is isolated the way we expect, is running our signed and reviewed code, and is configured to disable the relevant debugging features. A keyserver can check this proof and only release decryption keys when the recipient has proven itself secure.</p>
 <p>The decision of whether an environment is “trusted” ultimately rests on the keyserver. We’re also exploring models of confidential computing where other parties validate the trusted code and manage independent keyservers. This could allow us to provide stronger confidentiality assurances for each piece of data.</p>
-<h2>Future directions</h2>
+<h2 id="sec-3">Future directions</h2>
 <p>As frontier models grow more capable, we may find it necessary to incorporate further safeguards at the secure loader layer. This may include features such as an additional layer of <a href="https://www.anthropic.com/news/activating-asl3-protections">egress bandwidth limitations</a> on servers that holds cleartext model weights, or requiring a signature from a safety classifier in order to run inference. We hope that presenting this model of Confidential Inference might inspire discussion about what additional features are worth exploring to ensure the ongoing security of Anthropic's environment and the confidentiality of our users’ data.</p>
-<h2>Conclusions</h2>
+<h2 id="sec-4">Conclusions</h2>
 <p>This research will advance our ongoing efforts to secure our model weights and protect user data. Using this model to protect a user request is designed to ensure that customer data is only ever decrypted in contexts with enhanced hardware-based security controls: :</p>
 <ul>
 <li>The request is encrypted at a point before it arrives at Anthropic servers;</li>
@@ -74,10 +75,10 @@
 <p>Model weights are a simpler story: they can be stored encrypted, decrypted at the loader, and never released from there.</p>
 <p>Hardware designers (who have not <a href="https://developer.nvidia.com/blog/confidential-computing-on-h100-gpus-for-secure-and-trustworthy-ai/">already done so</a>) should consider incorporating confidential computing into their chips. If there is a hardware root of trust attached to the accelerator, then the trust boundary of this kind of system can be significantly reduced.</p>
 <p>Read <a href="https://assets.anthropic.com/m/c52125297b85a42/original/Confidential_Inference_Paper.pdf">the full report</a>.</p>
-<h3>Work with us</h3>
+<h3 id="sec-5">Work with us</h3>
 <p>If this discussion of Confidential Inference has inspired you to want to work with us on these questions, please consider applying for one of the open roles listed in the “Security” and “AI Research and Engineering” sections on the <a href="https://www.anthropic.com/jobs">jobs page on our website</a>.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../alignment/agentic-misalignment.html"><span class="lbl">← Previous</span><span class="ttl">Agentic misalignment: How LLMs could be insider threats</span></a><a class="next" href="../alignment/shade-arena-sabotage-monitoring.html"><span class="lbl">Next →</span><span class="ttl">SHADE-Arena: Evaluating sabotage and monitoring in LLM agents</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../alignment/agentic-misalignment.html"><span class="lbl">← Previous</span><span class="ttl">Agentic misalignment: How LLMs could be insider threats</span></a><a class="next" href="../alignment/shade-arena-sabotage-monitoring.html"><span class="lbl">Next →</span><span class="ttl">SHADE-Arena: Evaluating sabotage and monitoring in LLM agents</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

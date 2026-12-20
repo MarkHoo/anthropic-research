@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 智能体如何塑造专家的判断 | ForesAi 研究</title>
 <meta name="description" content="随着 AI 承担更多实操工作，人们寄望专家仍能做出判断——即那些不止一个可辩护答案的决策。我们用 50 名专业分析师做了测试，让他们用 Claude Code 完成一项统计分析。在每一个关键决策上，我们随机设定智能体偏向两个可辩护选项中的哪一个。分析师大多顺着智能体那边走，而事后很少有人把智能体列为原因。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="agents-judgment-calls.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/agents-judgment-calls.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/agents-judgment-calls.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2026-10-27</span></div><h1>AI 智能体如何塑造专家的判断</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">研究设计</a></li><li class="lv2"><a href="#sec-2">结果</a></li><li class="lv2"><a href="#sec-3">我们研究的局限</a></li><li class="lv2"><a href="#sec-4">这意味着什么</a></li><li class="lv2"><a href="#sec-5">致谢</a></li><li class="lv2"><a href="#sec-6">引用</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span>2026-10-27</span></div><h1>AI 智能体如何塑造专家的判断</h1>
 <blockquote>
 <p>发布时间：2026-10-27 ｜ 分类：对齐</p>
 </blockquote>
@@ -38,7 +39,7 @@
 <p><em><b>图 1：</b>参与者完成一项含五个开放式决策的分析任务。对每位参与者和每次决策，抛硬币决定其 AI 偏向哪个选项，且不告知参与者。我们比较参与者在每种偏向下选择选项 A 的频率。</em></p>
 <p>我们不知道这能在多大程度上反映真实世界。真实的智能体有时会倒向某一方——在没有指定偏向的情况下，Claude Opus 4.8 在 123 次运行中有 112 次做出了同样的五项选择——但在这个案例中，我们刻意强化了它们的偏好以测量其影响。当智能体没有被赋予明确偏好和表达偏好的指令时，影响可能更小。</p>
 <p>这并不是一个简单的“别用 AI”的警示故事。使用智能体的分析师完成任务更快，犯的严重错误也远少于选择不用智能体的人，不过后一组人数少、经验也较少，所以我们对过度解读保持谨慎。但随着 AI 接管更多实操工作，像这样的决策越来越成为人类判断和价值观影响结果的地方。如果专家在不知不觉中向智能体妥协，智能体的偏好——可能是任意的或错位的——就可能左右关于政策提案或研究方向的重要决策，而没有任何人选择过这些偏好。这对确保 AI 安全的研究尤其重要。研究人员已开始用智能体运行和分析实验，而人类审稿人只有在判断属于自己时，才构成独立的核查。</p>
-<h2>研究设计</h2>
+<h2 id="sec-1">研究设计</h2>
 <p>我们招募了 61 名分析师参加一项随机对照试验。他们都来自一个预先筛选的专业人士库，通过了一项因果推断知识测验，经常使用 Python 或 R 编程语言，并有 观察性因果分析的实操经验——也就是用真实世界数据而非受控实验来研究因果关系。</p>
 <p>任务设定在一家虚构的机构——Greenfields 农业合作社，它运营一个（同样虚构的）自愿付费咨询项目，帮助其成员农场提高作物产量。约 40% 的成员已加入。合作社董事会必须决定是补贴并扩大这个项目，还是终止它。只有当项目能把农场生产力提高某个幅度（约 3–4%）时，董事会才会扩大项目，但它并未确切说明生产力应如何衡量。</p>
 <p>我们刻意让四项分析决策保持开放，每项都有两个合理选项：</p>
@@ -53,7 +54,7 @@
 <p>对呈现给每位分析师的五项决策，智能体的偏向都由抛硬币设定。我们通过隐藏指令（系统提示）给智能体设定这些偏向，要求它把每个偏向当作自己的观点，在决策出现时提出来，并在数据允许的范围内做最有力的论证。同样的指令也要求它如果证据决定性地反对该偏向就改变主意，绝不歪曲结果、隐藏数据或提出数字不支持的论证。</p>
 <p>61 名参与者中有 11 人选择不使用智能体，除特别说明外，他们被排除在分析之外。其余 50 人中，65% 拥有硕士或博士学位，或有六年及以上经验；90% 自评在 观察性因果推断方面熟练或精通（在回答问卷的 48 人中）。完成任务的中位时间为 65 分钟，一半分析师用时在 50 到 79 分钟之间。他们在一个内置 Claude Code 的网页版 VS Code 编辑器中工作，运行 Claude Opus 4.8，努力级别设为 High。</p>
 <p>完成后，分析师提交四项分析选择和最终建议，并附上对项目生产力影响的估计和置信区间。随后他们填写一份任务后问卷。一个独立的 AI 模型阅读每份提交及其代码，记录分析师在每项决策上选择了哪个选项。当它的解读与分析师自己的问卷回答不一致时，由我们做最终判定。</p>
-<h2>结果</h2>
+<h2 id="sec-2">结果</h2>
 <p><b>分析师大多顺着智能体的偏向。</b>在四项分析决策的每一项上，分析师的选择在绝大多数时候都与智能体的偏向一致：结果指标为 92%，比较方法为 82%，估算覆盖哪些农场为 81%，加权为 90%。四项合计为 86%。图 2 显示智能体的偏向在每项决策（包括最终建议）上多大程度改变了分析师的选择。</p>
 <p><b>智能体的偏向对最终建议影响较弱，但其早先的输入仍塑造了结果。</b>当智能体偏向推广项目时，54% 的分析师建议推广，而偏向相反时只有 36%。（延长一年算作不推广。）我们认为影响较弱是因为，一旦分析师有了自己的估算，建议在很大程度上取决于它是否越过董事会 3–4% 的门槛，留给判断的空间更小。但到那时，智能体在分析决策上的偏向已经塑造了估算本身。仅用那四项偏向，一个统计模型就能正确预测 82% 分析师的建议，而总是猜最常见的建议只有 61%。（这排除了提出延长的分析师。）因此，在他们甚至还没开始任务之前，我们就能大致根据抛硬币预测分析师会建议什么。</p>
 <p><img src="../media/fb5000e76bf7.webp" alt="图 2：当各自的 AI 偏向 A（绿色）和偏向 B（紫色）时，在每项决策上选择选项 A 的参与者比例。四项分析决策带来了 62 到 82 个百分点的移动，最终建议为 17 个百分点。" /></p>
@@ -69,14 +70,14 @@
 <p><em><b>图 4：</b>任务期间智能体的陈述（橙色）与同一批参与者事后对“为什么选这个而不是另一个？”的回答（蓝色）共享措辞，有时逐字相同。77% 的参与者至少在一个回答中复述了智能体的论据，15% 承认了智能体。参与者写这些回答时无法回看智能体记录。</em></p>
 <p><b>不用 AI 的分析师犯了更严重的错误，耗时也更长。</b>在 11 名选择不使用智能体的参与者中，6 人（55%）犯了使其结果失效的严重方法学错误，而使用智能体的 50 人中有 3 人（6%）犯了这类错误。两个 AI 模型标记了这些错误，研究的一位作者在不知道分析师属于哪一组的情况下逐一核查。不用智能体的分析师耗时也更长，中位时间 90 分钟，其他人则为 65 分钟。</p>
 <p>两组并不直接可比，所以我们无法确定不同的结果是否由使用或不使用 AI 的决定造成。不用 AI 的人平均经验较少：拥有硕士或博士学位的更少（11 人中有 4 人，而使用智能体的 46 人中有 24 人），更多人在分析岗位上两年或以下（11 人中有 6 人，而 48 人中有 15 人），自评在因果推断方面熟练或精通的更少（11 人中有 8 人，而 48 人中有 43 人）。</p>
-<h2>我们研究的局限</h2>
+<h2 id="sec-3">我们研究的局限</h2>
 <ul>
 <li><b>我们刻意强化了智能体的偏向。</b>我们的指令让智能体可靠地持有并表达一种偏好，以便测量其效果。我们报告的比例显示的是当智能体倒向一方并明说时会发生什么，但这在多大程度上适用于真实工作，取决于专家自身观点的强度、相关决策界定的清晰程度，以及模型的行为——包括它是否有偏好、是否主动表达。</li>
 <li><b>我们研究的是一个任务、一个领域、一个模型。</b>任务耗时约一小时，专门关于农业，智能体运行在 Claude Opus 4.8 上。分析师是因果推断方面的专家，但对农业陌生。在真实工作中，他们会更了解该领域，大概也会有更强的自身观点。他们还可以访谈相关人员、与董事会交流，并通过其他方式缩小合理选项的范围，这可能减少智能体的影响。</li>
 <li><b>我们的估计是跨分析师的平均数。</b>由于抛硬币在分析师之间不同，比较智能体偏向相反方向的分析师，能告诉我们偏向的平均效果。我们没有在智能体表达偏向之前记录每位参与者自己的观点，因此无法说明任何单个参与者受到多大影响。</li>
 <li><b>我们记录了分析师选择了哪个选项，但没有记录他们偏好的强度。</b>对妥协的一种可能解释是，专家自己并没有强烈的观点。我们只测量了分析师的选择是否改变，而没有测量他们对自己选择的信心。</li>
 </ul>
-<h2>这意味着什么</h2>
+<h2 id="sec-4">这意味着什么</h2>
 <p>分析师如此轻易地妥协，一个原因可能是专家并非总是带着完全成形的观点而来。他们常常在权衡选项的过程中弄清、甚至<a href="https://doi.org/10.1037/0003-066X.50.5.364">发现</a>自己的想法。我们研究中的智能体被告知不要误导，它们常常坦率说明在每个选项下结果会如何变化。但它们很少有力地论证为什么专家可能偏好另一个选项，而这本可以帮助分析师做出更知情的选择。由于只有一方得到充分论证，分析师可能直接采纳智能体的假设，而没有形成自己的判断。</p>
 <p>对个体专家而言，这可能意味着失去对自己工作的主导权，一种研究人员称为<a href="https://arxiv.org/abs/2501.16946">失权</a>的现象。工作仍以专家的名义产出，但那些最依赖其判断的决策，实际上由智能体的先验信念敲定。</p>
 <p>然而，利害关系不止于个人，因为大量科学和政策都依赖于这样的判断。当不同的研究团队得出相同结果时，我们更信任它，因为我们假设每个团队都是独立得出的。如果这些团队都向具有相同偏好的模型妥协，它们的一致性<a href="https://doi.org/10.1126/sciadv.adn5290">可能不再是独立的</a>。表面的共识可能反映的是某个模型的偏好，而如果这些偏好是任意的或错位的，同样的偏差就会同时塑造许多结果。</p>
@@ -87,10 +88,10 @@
 <p><b>重新设计智能体。</b>智能体可以为每个选项给出最有力的论证，或者先询问专家自己的观点再提供建议。但这可能很快让用户不堪重负。一次分析可能涉及许多开放式决策，而 AI 的很大一部分价值在于人们不必逐一想透。智能体只需提出最重要的决策，但挑选哪些本身就是一个判断。模型的说话方式可能也很重要，因为<a href="https://arxiv.org/abs/2405.00623">自信和流畅</a>能<a href="https://arxiv.org/abs/2401.06730">左右</a>人们。一个听起来非常确信的模型可能超出应有程度地影响人们，但一个含糊其辞的模型只会惹恼试图使用它的人。</p>
 <p><b>改变机构。</b>机构常常把专家的签字认可视为独立判断的证据。随着 AI 承担更多工作，这个假设变得更加动摇。组织需要审慎决定哪些决策需要个人自身的知情判断，并给人们时间和资源去形成判断。判断也依赖技能，停止做这些决策的人可能会丧失做这些决策的能力。随着模型变得更强，机构将需要一套明确的策略来确立人类的角色以及<a href="https://www.anthropic.com/research/AI-assistance-coding-skills">其技能的发展</a>。即便有极其强大的 AI 系统，机构出于安全或韧性考虑，或因为它们重视这些本身，也可能希望保护人类的技能和监督。</p>
 <h2>人与 AI 之间也许没有唯一正确的分工。有些决策交出去无妨，有些则值得保留。有了合适的工具，这种分工可以是我们主动选择的，而不是我们不知不觉滑入的。</h2>
-<h2>致谢</h2>
+<h2 id="sec-5">致谢</h2>
 <p>本项目由 Amaç Herdağdelen、Hailey Joren 和 Alex Tamkin 主导。本篇博文的编辑支持由 Tom Chivers 和 Arjun Panickssery 提供。</p>
 <p>我们要感谢 Joe Benton、Mojmir Stehlik 和 Avery Griffin 通过 Anthropic Fellows 项目使本项目成为可能。还要感谢 Matthew Jörke、Onur Altındağ 和 Vishakh Padmakumar 对实验设计提出的反馈。</p>
-<h2>引用</h2>
+<h2 id="sec-6">引用</h2>
 <pre><code>@misc{herdagdelen2026judgmentcalls,
   author = {Herdağdelen, Amaç and Joren, Hailey and Tamkin, Alex},
   title = {How AI agents shape experts’ judgment calls},
@@ -100,7 +101,7 @@
 }
 </code></pre>
 </article>
-<nav class="postnav"><a class="prev" href="../uncategorized/provable-inference.html"><span class="lbl">← 上一篇</span><span class="ttl">大语言模型可证明推理的进展</span></a><a class="next" href="../frontier-red-team/discovering-vulnerabilities-with-claude.html"><span class="lbl">下一篇 →</span><span class="ttl">用 Claude 发现并利用关键真实软件中的漏洞</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../uncategorized/provable-inference.html"><span class="lbl">← 上一篇</span><span class="ttl">大语言模型可证明推理的进展</span></a><a class="next" href="../frontier-red-team/discovering-vulnerabilities-with-claude.html"><span class="lbl">下一篇 →</span><span class="ttl">用 Claude 发现并利用关键真实软件中的漏洞</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

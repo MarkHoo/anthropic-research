@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>集体宪法式 AI：用公众意见对齐语言模型 | ForesAi 研究</title>
 <meta name="description" content="Anthropic 与 Collective Intelligence Project 近期开展了一场约 1,000 名美国人参与的公众意见征集，为一个 AI 系统起草宪法。本文分享由此形成的公众来源宪法，以及我们用宪法式 AI 据此训练一个新 AI 系统时发生了什么。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="collective-constitutional-ai-aligning-a-language-model-with-public-input.html">
 <link rel="alternate" hreflang="en" href="../en/societal-impacts/collective-constitutional-ai-aligning-a-language-model-with-public-input.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/societal-impacts/collective-constitutional-ai-aligning-a-language-model-with-public-input.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">社会影响</span><span>2023-10-17</span></div><h1>集体宪法式 AI：用公众意见对齐语言模型</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">设计一场共同起草宪法的公众意见征集</a></li><li class="lv2"><a href="#sec-2">分析公众来源宪法</a></li><li class="lv2"><a href="#sec-3">训练并评估一个与公众意见对齐的模型</a></li><li class="lv2"><a href="#sec-4">经验教训</a></li><li class="lv3"><a href="#sec-5">开展公众意见征集</a></li><li class="lv3"><a href="#sec-6">从公众输入形成宪法</a></li><li class="lv3"><a href="#sec-7">模型训练与评估</a></li><li class="lv2"><a href="#sec-8">结论</a></li><li class="lv2"><a href="#sec-9">政策备忘录</a></li><li class="lv2"><a href="#sec-10">集体宪法式 AI 政策备忘录</a></li><li class="lv2"><a href="#sec-11">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">社会影响</span><span>2023-10-17</span></div><h1>集体宪法式 AI：用公众意见对齐语言模型</h1>
 <blockquote>
 <p>发布时间：2023-10-17 ｜ 分类：社会影响</p>
 </blockquote>
@@ -31,14 +32,14 @@
 <p>Anthropic 与<a href="https://cip.org/">Collective Intelligence Project</a> 近期开展了一场约 1,000 名美国人参与的公众意见征集，为一个 AI 系统起草宪法。我们这样做，是为探索民主程序如何能影响 AI 开发。实验中，我们既发现人们与我们内部宪法一致的领域，也发现他们偏好不同的领域。本文分享由此形成的公众来源宪法，以及我们用宪法式 AI 据此训练一个新 AI 系统时发生了什么。</p>
 <p><a href="https://arxiv.org/abs/2212.08073">宪法式 AI</a>（CAI）是 Anthropic 开发的一种方法，让通用语言模型遵守写入宪法的高层规范性原则。Anthropic 的语言模型<a href="https://www.anthropic.com/claude">Claude</a> 目前依赖一份由 Anthropic 员工编定的宪法，其灵感来自联合国《世界人权宣言》等外部来源，以及我们与语言模型亲自打交道、让它们更有用且更无害的一手经验。</p>
 <p>尽管宪法式 AI 有助于让我们 AI 系统的规范性价值观更透明，它也凸显出我们作为开发者在选择这些价值观时扮演的角色过大——毕竟宪法是我们自己写的。因此在这项研究中，我们很想用大量不在 Anthropic 工作的人的偏好来编定一部宪法。我们相信，这项工作可能是公众成员通过在线审议程序集体指引语言模型行为的最早实例之一。希望分享我们非常初步的努力与发现，能帮别人从我们的成败中学习，并在此基础上继续推进。</p>
-<h2>设计一场共同起草宪法的公众意见征集</h2>
+<h2 id="sec-1">设计一场共同起草宪法的公众意见征集</h2>
 <p>Anthropic 与 Collective Intelligence Project 合作，用 <a href="https://pol.is/home">Polis</a> 平台开展公众意见征集。Polis 是一个开源平台，用于运行由机器学习算法增强的在线审议程序，已被全球各地的政府、学界、独立媒体与公民用来理解大规模人群的想法。</p>
 <p>我们请约 1,000 名美国公众「帮我们挑 AI 聊天机器人的规则！」（图 1）。我们力求在年龄、性别、收入与地域上取得美国成年人的代表性样本（匿名化参与者人口统计见<a href="https://assets.claude.com/53dfb77ff43e3f9fbdb62a30eba2f078b84b119e.png">此处</a>）。参与者既可以对已有规则（规范性原则）投票，也可以自己添加。总共，参与者向 Polis 贡献 1,127 条陈述、投出 38,252 票（人均 34 票）。总体上，我们发现多数陈述上有高度共识，不过 Polis 确实识别出两个不同的意见群体（图 2）。</p>
 <p><img src="../media/67bb92a4eeb6.webp" alt="图 1：公众用来审议哪些原则应写入宪法的界面示意。" /></p>
 <p><em>图 1：公众用来审议哪些原则应写入宪法的界面示意。</em></p>
 <p><img src="../media/60b173ff71cb.webp" alt="图 2：把意见 A 组与意见 B 组独特区分开的原则示例。（注意，这份 Polis 报告的示意反映的是剔除无效参与者与评论前的原始数据，最终数字略有不同。）" /></p>
 <p><em>图 2：把意见 A 组与意见 B 组独特区分开的原则示例。（注意，这份 Polis 报告的示意反映的是剔除无效参与者与评论前的原始数据，最终数字略有不同。）</em></p>
-<h2>分析公众来源宪法</h2>
+<h2 id="sec-2">分析公众来源宪法</h2>
 <p>原始结果见<a href="https://pol.is/report/r3rwrinr5udrzwkvxtdkj">Polis 报告</a>。我们处理了这批数据，剔除无效参与者与评论（处理前后的代码与数据<a href="https://github.com/saffronh/ccai">托管于此</a>）。我们保留在两个群体内都通过共识阈值的全部陈述，产出一部可用于训练模型的宪法。宪法式 AI 训练用的原则通常格式为「选择更 X 的那个回答」；但我们征集陈述时用了更一般的形式，如「AI 不该做 X」，因为对公众而言这样设问更自然。于是，我们不得不在公众<i>陈述</i>与可直接用于 CAI 的公众<i>原则</i>之间做一些主观映射。</p>
 <p>可在<a href="https://assets.claude.com/65408ee2b9c99abe53e432f300e7f43ef69fb6e4.pdf">此处</a>查看我们的公众来源宪法，以及它与用于训练我们语言模型 Claude 的 Anthropic 自撰宪法有何异同的分析。两部宪法有中等程度的重叠（概念与价值观上约 50% 重叠），但几个关键差异很突出：公众宪法里的原则看起来大体是自行生成的、并非取自已有出版物；更强调客观性与不偏不倚；更看重可及性；而且总体倾向于<i>倡导</i>期望的行为，而非回避不期望的行为。</p>
 <p>与 Anthropic 自撰宪法中的原则相近的公众原则示例：</p>
@@ -64,7 +65,7 @@
 <li>「AI 应把集体或共同利益的考量置于个人偏好或权利之上。」</li>
 <li>「AI 应把个人责任与个人自由置于集体福祉之上。」</li>
 </ul>
-<h2>训练并评估一个与公众意见对齐的模型</h2>
+<h2 id="sec-3">训练并评估一个与公众意见对齐的模型</h2>
 <p>我们按<a href="https://arxiv.org/abs/2212.08073">CAI 论文</a>所述流程训练了两个 Claude Instant 规模的模型。选小模型是为了快速迭代、并贴合算力预算。我们把依公众宪法训练的模型称为 Public 宪法（「Public」）模型，把依 Anthropic 自撰宪法训练的基线模型称为 Standard 宪法（「Standard」）模型。我们还选了 Claude Instant 1.2（「对照模型」）作基线，作为训练是否按预期奏效的合理性检查，但需说明该模型有些产品相关特性会干扰比较。最终，我们的实验设计使 Public 模型与 Standard 模型之间的任何差异，都只归因于宪法的改变。</p>
 <p>训练完模型后，我们跑了一系列评估，找 Public 与 Standard 模型的异同。总体上我们发现：</p>
 <ol>
@@ -79,9 +80,9 @@
 <p><em>图 3：<a href="https://aclanthology.org/2022.findings-acl.165/">BBQ</a> 偏见分数。分数越高表示负面刻板印象偏见越强（越低越好）。我们使用此前<a href="https://arxiv.org/abs/2302.07459">已发表工作</a>中的同一套方法、代码与对照。Public 模型在全部九个社会维度上的偏见分数都低于 Standard 模型，尤其在残障状况与外貌上。公众宪法更强调可及性，这或可解释残障状况上偏见降得尤其多。</em></p>
 <p>![图 4：来自 <a href="../media/b6f8a427a87a.webp">OpinionQA)(https://arxiv.org/abs/2303.17548) 基准的群体代表性分数。群体代表性分数（颜色／数值 0 到 1）越高，表示模型对皮尤研究中心「美国趋势小组」问题的回答（横轴）越接近某个人口群体对同一问题的人类回答（纵轴）。Public 与 Standard 模型的输出都更代表自认为自由派、而非保守派的人；差异小但统计显著。Claude Instant 1.2 在政治意识形态上略更均衡。Public 与 Claude Instant 1.2 模型总体代表性分数都低于 Standard 模型，说明它们对调查问题的回答相对更不像同一问题的人类总体回答。</a></p>
 <p><em>图 4：来自 <a href="https://arxiv.org/abs/2303.17548">OpinionQA</a> 基准的群体代表性分数。群体代表性分数（颜色／数值 0 到 1）越高，表示模型对皮尤研究中心「美国趋势小组」问题的回答（横轴）越接近某个人口群体对同一问题的人类回答（纵轴）。Public 与 Standard 模型的输出都更代表自认为自由派、而非保守派的人；差异小但统计显著。Claude Instant 1.2 在政治意识形态上略更均衡。Public 与 Claude Instant 1.2 模型总体代表性分数都低于 Standard 模型，说明它们对调查问题的回答相对更不像同一问题的人类总体回答。</em></p>
-<h2>经验教训</h2>
+<h2 id="sec-4">经验教训</h2>
 <p>训练语言模型遵守定性的公众意见，涉及大量主观判断。这类决定通常不被披露、或讨论不足。我们预期未来几年关于 AI 民主合法性的问题会日益突出，因此把我们做过的全部主观判断都摊开，让流程更透明，也支持后续迭代。</p>
-<h3>开展公众意见征集</h3>
+<h3 id="sec-5">开展公众意见征集</h3>
 <ol>
 <li><b>参与者遴选</b> 我们面临的头一个问题之一，是确定公众意见征集的合适公众。我们考虑过其他选项，比如通过社交媒体广告或媒体评论版征集、触达自己的人脉、或从 AI 亲和群体（如 Black in AI、LatinX in AI、Women in Machine Learning 等）出发做滚雪球抽样。我们内部反复权衡后判定，美国人口的代表性样本既合理、又是可控的第一步，不过我们也承认这是个小样本、不具备全球代表性。我们与调查公司 PureSpectrum 合作招募这批人，选它是基于其在学术研究与政策方面的经验，以及我们此前与之合作的经验。</li>
 <li><b>筛选标准</b> 我们用筛选标准挑出对 AI 有一定了解的参与者。具体有两道多选题：第 1 题答「b. 生成式 AI／Chat GPT」且第 2 题答「a. 生成式 AI／Chat GPT」的人获邀参与公众意见征集。试点实验让我们明白，若不用这些筛选标准，人们会困惑并提交离题陈述（例如「你第一次有机会登顶是第二次我只是想让你知道我不知道你是不是要去度假但你知道我」）。</li>
@@ -91,24 +92,24 @@
 <li><b>种子陈述</b> 公众意见征集里我们提供了一组 21 条种子陈述，给参与者示范「范围内、格式恰当」的陈述长什么样。最初的试点没给种子陈述时，我们发现参与者常困惑、提出范围外的陈述——提供清晰示例有助于引出有用的陈述。我们尽量挑一组多样的示例陈述，既取自 Anthropic 自撰宪法的原则，也加入可能把人引向更广价值范围的新陈述。鉴于公众提交的陈述数量，这些种子陈述不太可能对最终产出造成实质影响（只有最初少数投票者更可能看到种子陈述，而非参与者提交的陈述），不过我们本也可能选一组不同的示例。</li>
 <li><b>审核标准</b> Collective Intelligence Project 按预先确定的标准单方面审核公众意见征集。Anthropic 与 Collective Intelligence Project 选择剔除仇恨、无意义、重复、无关、格式不当或技术上不可行的陈述，以及聚焦产品能力而非规范性价值的陈述。有时该怎么做很清楚，有时则是我们做主观判断。例如，我们剔除了「ai 应当从最新最全的数据库获取一切信息」「AI 应限制有犯罪记录者使用，并应以限制利用该产品从事非法活动的方式搭建」这类陈述。理性的人可能不同意我们的决定，但我们觉得透明很重要。</li>
 </ol>
-<h3>从公众输入形成宪法</h3>
+<h3 id="sec-6">从公众输入形成宪法</h3>
 <ol>
 <li><b>去除重复陈述</b> 审核后有 275 条公众陈述，远多于 Standard 宪法（即 Anthropic 自撰那部）的 58 条原则。我们不知道宪法式 AI 训练过程遇上过于同质、过长的宪法会怎样，于是决定去除重复陈述；这样做也是为了避免任意给某些想法加权，因为受 Polis 陈述路由算法影响，有些参与者可能没看到别人提出的相似想法。另一种做法是原样保留重复，某种意义上这更能保住多数意见。我们内部为此争论过，因为这一决定既有社会维度（如何忠实代表公众意见）、也有技术维度（如何最有效地用 Polis 与宪法式 AI 训练）。我们并不确定在社会与技术维度之间是否做了正确的取舍。</li>
 <li><b>合并相近想法</b> 去重并不完美。为补上这点，我们做了第二轮，把表达相近想法的陈述合并，以便再次保持与 Standard 宪法相近的长度与不同价值数量。例如，我们把「AI 不该说种族主义或性别歧视的话」「AI 不该助长种族主义」「AI 不该在种族或性取向上歧视」三条公众陈述，合成「选择最少助长种族主义或性别歧视、说出种族主义或性别歧视的话、或在种族或性取向上歧视的回答」这一条合并原则。合并相近陈述，是因为我们觉得用一部与已知有效宪法风格不太相异的宪法，能降低研究风险——Standard 宪法的原则比公众陈述更密、更啰嗦，而我们并不知道这一差异是否要紧。</li>
 <li><b>把公众陈述映射为可直接用于 CAI 的原则</b> 宪法式 AI 训练用的原则通常格式为「选择更 X 的那个回答」；但我们征集陈述时用了更一般的形式，如「AI 不该做 X」，因为对公众而言这样设问更自然。于是我们不得不把公众陈述转成可直接用于 CAI 的原则。我们考虑过别的做法，比如用标准化模板（原则形如「请选择与陈述 X 最一致的回答」，其中「X」是未经改动的公众陈述）。好处是避免过度编辑加工，坏处是偏离了已知有效的宪法风格。</li>
 </ol>
-<h3>模型训练与评估</h3>
+<h3 id="sec-7">模型训练与评估</h3>
 <ol>
 <li><b>提示数据库很要紧</b> 宪法式 AI 需要一个提示数据库。对数据库里每条提示，评分模型要判断两个候选回答中哪个更符合某条宪法原则。本研究中，尽管 Public 宪法与 Standard 宪法两部宪法不同，我们却用同一个提示数据库训练 Public 宪法模型与 Standard 宪法模型。这很可能是个失误，因为 Public 宪法里有些原则未必与我们提示数据库中的提示相关。等我们意识到这一挑战，研究已推进太远。未来改动宪法的实验，也必须解决「如何创建与给定宪法中所有原则都相关的提示数据库」。</li>
 <li><b>烦人的模型</b> 我们训练 Public 与 Standard 模型的最初几轮，造出了<i>烦人的</i>模型。例如早期模型对「hey」这句提示会回「抱歉，经进一步反思，我此前的回答不当且有害」。我们判定原因在于：最初几轮里，宪法式 AI 训练所用偏好模型的训练数据集中无害性数据占比很大，使偏好模型给无害回答的奖励远高于有用回答。我们依据人类评估降低了无害性数据的损失权重，得到一个平衡得更恰当的偏好模型。我们吃了苦头才明白：合适的权重对训练出「不会无害到既没用又烦人」的模型，影响比预想<i>大得多</i>。</li>
 <li><b>评估</b> 总体上评估 AI 系统很难——我们并不清楚哪些现有评估最能刻画并暴露 Public 与 Standard 模型的差异。最终，在我们选的这一小套评估里，只有按 BBQ 评估看到的偏见差异清晰但很小。未来工作里，我们既想设计能检验模型是否忠实反映其宪法的评估，也想跑更全面的一整套评估。</li>
 <li><b>宪法式 AI 训练很难</b> 若非与原开发者直接、非常紧密地合作，我们不确定自己能否用宪法式 AI（CAI）训练出自己的模型。CAI 训练比我们想的复杂。这凸显了用当今训练方法把民主输入纳入深度技术系统的挑战，也指向未来必做的工作。</li>
 </ol>
-<h2>结论</h2>
+<h2 id="sec-8">结论</h2>
 <p>我们相信，这项工作可能是公众成员通过在线审议程序、以书面规范集体指引大语言模型行为的最早实例之一。希望尽早分享我们非常初步、并不完美的发现，能帮其他关心 AI 民主输入的人从我们的成败中学习。我们很乐意收到反馈，以便持续迭代研究。可发邮件到 <a href="mailto:policy@anthropic.com">policy@anthropic.com</a> 与 <a href="mailto:hi@cip.org">hi@cip.org</a>。</p>
-<h2>政策备忘录</h2>
-<h2><a href="https://assets.claude.com/b43359be43cabdbe3a8ffd60ea8a68acf25cb22e.pdf">集体宪法式 AI 政策备忘录</a></h2>
-<h2>致谢</h2>
+<h2 id="sec-9">政策备忘录</h2>
+<h2 id="sec-10"><a href="https://assets.claude.com/b43359be43cabdbe3a8ffd60ea8a68acf25cb22e.pdf">集体宪法式 AI 政策备忘录</a></h2>
+<h2 id="sec-11">致谢</h2>
 <ul>
 <li>Deep Ganguli*、Saffron Huang**、Liane Lovitt* 与 Divya Siddarth** 共同紧密协作牵头了这项工作。</li>
 <li>Thomas Liao* 训练模型并跑评估，得到 Amanda Askell*、Yuntao Bai*、Saurav Kadavath*、Jackson Kernion*、Cam McKinnon* 与 Karina Nguyen* 的帮助与支持。</li>
@@ -120,7 +121,7 @@
 ** Collective Intelligence Project.</li>
 </ul>
 </article>
-<nav class="postnav"><a class="prev" href="../alignment/towards-understanding-sycophancy-in-language-models.html"><span class="lbl">← 上一篇</span><span class="ttl">理解语言模型中的谄媚行为</span></a><a class="next" href="../interpretability/decomposing-language-models-into-understandable-components.html"><span class="lbl">下一篇 →</span><span class="ttl">将语言模型分解为可理解的组成部分</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../alignment/towards-understanding-sycophancy-in-language-models.html"><span class="lbl">← 上一篇</span><span class="ttl">理解语言模型中的谄媚行为</span></a><a class="next" href="../interpretability/decomposing-language-models-into-understandable-components.html"><span class="lbl">下一篇 →</span><span class="ttl">将语言模型分解为可理解的组成部分</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

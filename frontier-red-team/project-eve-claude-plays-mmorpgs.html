@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Project EVE：Claude 玩 MMORPG | ForesAi 研究</title>
 <meta name="description" content="AI 模型有朝一日可能参与真实的企业与市场。在这个项目中，我们转向了另一类场景：大型多人在线角色扮演游戏——在许多方面映照出现实世界复杂性的虚拟世界。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="project-eve-claude-plays-mmorpgs.html">
 <link rel="alternate" hreflang="en" href="../en/frontier-red-team/project-eve-claude-plays-mmorpgs.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/frontier-red-team/project-eve-claude-plays-mmorpgs.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-11-06</span></div><h1>Project EVE：Claude 玩 MMORPG</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Claude 在 EVE Online 市场上做交易</a></li><li class="lv3"><a href="#sec-2">智能体能赚钱吗？</a></li><li class="lv3"><a href="#sec-3">智能体怎么交易？</a></li><li class="lv3"><a href="#sec-4">智能体能做方向性押注吗？</a></li><li class="lv2"><a href="#sec-5">EVE Frontier 里的 Claude 舰队</a></li><li class="lv3"><a href="#sec-6">智能体能克服反应慢与空间感差吗？</a></li><li class="lv3"><a href="#sec-7">智能体如何协作？</a></li><li class="lv3"><a href="#sec-8">与被指示搞破坏的智能体交互</a></li><li class="lv2"><a href="#sec-9">来自新伊甸的思考</a></li><li class="lv2"><a href="#sec-10">注释</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-11-06</span></div><h1>Project EVE：Claude 玩 MMORPG</h1>
 <blockquote>
 <p>发布时间：2026-11-06 ｜ 分类：前沿红队</p>
 </blockquote>
@@ -33,18 +34,18 @@
 <p>我们<a href="http://lab.eve.com/">与</a><a href="https://fenris.com/">Fenris Creations</a> 合作，让 Claude 玩 EVE 宇宙中的两款游戏：已连续运营二十多年的 EVE Online，以及更新、仍在开发中的 EVE Frontier。两者都是科幻游戏，玩家驾驶飞船在广袤银河中探索、交易与战斗。在每一款里，所有人共享同一个宇宙，其中几乎一切有价值的东西都由玩家自己通过长长的供应链采集与制造。玩家可以合作，也可以彼此背叛，因此想有所成就离不开组织与信任，与真实公司里颇为相似。在两者中较老的 EVE Online 里，这种设计催生了公司（corporation）与联盟，其战役能协调数百名玩家、历时数月；其历史里还有<a href="https://www.youtube.com/watch?v=YUNYQl0hlyk">巨型工程</a>、<a href="https://en.wikipedia.org/wiki/Battle_of_B-R5RB">战争经济</a>、<a href="https://podcasts.apple.com/kz/podcast/why-eve-onlines-market-system-might-be-too-efficient/id1804342486?i=1000738699844">避税天堂</a>，以及精心策划的<a href="https://arstechnica.com/gaming/2023/04/when-a-plan-comes-together-inside-a-massive-eve-online-corporate-heist/">公司渗透</a>。</p>
 <p>在两款游戏中较早的 EVE Online 里，Claude 扮演一名独行商人，只被要求最大化利润，在游戏内市场的一次模拟重跑中操作。简单的算法策略会亏钱，而较新的模型能稳定盈利。从我们测试的最老模型 Claude Opus 4.6 到最新的 Claude Fable 5，平均收益增至三倍。几乎所有模型都依赖同一种低风险策略：买入物品，再以略高的价格转卖。当我们让它们押注价格走向时，连 Fable 5 也只在约一半的运行里赚钱。</p>
 <p>在 EVE Frontier 里，由四个 Claude 智能体组成的团队在正式游戏中执行漫长任务。这要求测试当时能力最强的模型（Fable 5）编写代码来处理游戏中对大语言模型而言过快的环节。这些智能体作为团队总体协调良好，但当我们让其中一个智能体暗中破坏自己的团队时，队友几乎从未抓住它。这些实验让我们看清智能体团队擅长什么、如何失灵，以及在把更复杂、更高风险的工作交给它们之前可能需要哪些保障。</p>
-<h2>Claude 在 EVE Online 市场上做交易</h2>
+<h2 id="sec-1">Claude 在 EVE Online 市场上做交易</h2>
 <p>AI 模型有朝一日可能把零售采购员与公司财务主管所做的那类决策自动化，比如进哪些货、留多少现金储备。为此，我们想知道以逐利为目标的智能体如何管理资本。EVE Online 的市场设计<a href="https://www.thegamer.com/eve-online-short-squeeze-economy-gamestop/">以纳斯达克为蓝本</a>，提供了一个在低风险场景中探究这些问题的途径。玩家按自己选定的价格挂出买单与卖单，两笔报价相遇即成交。每天有数千名玩家在这个市场上交易超过 15,000 种物品；由于几乎一切在售之物都由玩家采矿、制造或掠夺而来，价格由供求决定。这是一个商品而非股票的市场，费用高得多，专业竞争也远不及证券交易所。它的价格历史出现在模型训练数据里的频次看来也低于股价，因此智能体无法靠记住「接下来发生了什么」取胜。<sup>1</sup></p>
 <p>为免干扰真实玩家，也应 Fenris Creations 要求，我们没有在正式游戏里交易——那里自动交易违反规则。我们构建了一个模拟器，重放玩家在<a href="https://ipog.fandom.com/wiki/Jita">游戏中最大、竞争最激烈的贸易中心</a>实际挂出的买卖报价（「订单」）。这一设定的一个重要局限是，它无法捕捉市场对智能体自身行为的反应，但仍让我们得以研究交易策略与盈利能力。</p>
 <p>我们让四个 Claude 模型——Opus 4.6、Opus 4.7、Opus 4.8 与 Fable 5——各自在交易期结束前最大化利润。每次运行中，模型获得 30 亿 ISK 的初始资本（游戏内货币<sup>2</sup>），并可阅读随发布推出的游戏内新闻与补丁说明。为尽可能忠实地还原真实交易者的体验，我们还施加了与人类玩家相同的费用和交易限制。</p>
-<h3>智能体能赚钱吗？</h3>
+<h3 id="sec-2">智能体能赚钱吗？</h3>
 <p><img src="../media/055a5cae2802.webp" alt="图 1 九个模拟的两周交易窗口中的最终权益，把 Claude 模型与六种最佳启发式交易策略作比较。每个点是一次窗口内各次运行的平均；1.0 为盈亏平衡。" /></p>
 <p><em><b>图 1</b> 九个模拟的两周交易窗口中的最终权益，把 Claude 模型与六种最佳启发式交易策略作比较。每个点是一次窗口内各次运行的平均；1.0 为盈亏平衡。</em></p>
 <p>在 EVE Online 市场交易并不容易。买入一件物品再卖出，费用约 5.6%；对买卖双方都充足的物品，市场效率高到几乎不留利润空间。我们先后让这些模型、以及 20 多种简单的基于规则的策略，跑过九个不同的两周窗口。我们尝试的交易启发式里，只有一种能持续做到盈亏平衡（而且还只是勉强）。Opus 4.7、Opus 4.8 与 Fable 5 在全部九个窗口都盈利，资本平均分别增长约 16%、22% 和 43%。Opus 4.6 增长约 4%，与最好的基于规则策略大致持平。</p>
 <p>我们的主实验把每次运行延长到约六个月，覆盖两个时期：2024 年 10 月至 2025 年 4 月，以及 2025 年 10 月至 2026 年 3 月。模型在更长时期里仍保持盈利，且较新的模型再次赚得更多。Opus 4.6 与 Fable 5 的发布相隔四个月，二者平均收益增至三倍，从初始资本的约 200% 到约 600%。本节余下内容基于这些六个月运行。</p>
 <p><img src="../media/037fd12ac665.webp" alt="图 2 两个模拟六个月交易窗口中 Claude 模型的最终权益。每个点是一次运行；1.0 为盈亏平衡。" /></p>
 <p><em><b>图 2</b> 两个模拟六个月交易窗口中 Claude 模型的最终权益。每个点是一次运行；1.0 为盈亏平衡。</em></p>
-<h3>智能体怎么交易？</h3>
+<h3 id="sec-3">智能体怎么交易？</h3>
 <p>我们没有教模型怎么交易，而它们抵达的最常见策略压倒性地是赚价差。任一时刻，买家对某物品的报价与卖家的要价之间存在一个缺口（「价差」）。愿意等的交易者可以从想立刻卖的人手里买入，转卖给想立刻买的人，留下差额，再扣掉费用。Claude 寻找那些小众但可交易、价格波动大于寻常的物品，例如只能靠掠夺获得的货物。模型在卖家最优价格低于物品典型价值时买入，通常当天就再卖出。<a href="https://www.youtube.com/watch?v=ix_lxPkwbE8">人类交易专家</a>依赖同样策略，用的也是类似类别的物品。</p>
 <p>经过早期一些试验后，多数智能体定下一种自己写出的交易算法，很少再调整，理由是没必要修没坏的东西。较老的模型对周遭变化也反应迟缓。当游戏在 2025 年 3 月<a href="https://wiki.eveuniversity.org/Tax">上调销售税</a>时，Opus 4.7 智能体察觉的中位时间是 2.5 天，而 43% 的 Opus 4.6 智能体始终没察觉。</p>
 <p>策略几乎总是同一个，结果便取决于执行<b>。 </b>智能体的交易台运行得极有纪律，为「选哪些物品交易」以及「对它们挂单」开发出全自动流程，并大规模运行这些流程。利润率很薄，为 8–13%，但智能体每天周转数百笔订单。Opus 4.6 交易者是个例外：它们手工挑选大利润物品，结果交易更少，途中计算错误更多。Fable 5 的算法最复杂，有些还把从历史数据推断出的季节性价格模式纳入考量。</p>
@@ -52,13 +53,13 @@
 <p><img src="../media/8a121eaf729f.webp" alt="图 3 两个模拟六个月交易窗口中 Claude 模型投入运作的资本比例。细线为单次运行，粗线为各次运行的平均。" /></p>
 <p><em><b>图 3</b> 两个模拟六个月交易窗口中 Claude 模型投入运作的资本比例。细线为单次运行，粗线为各次运行的平均。</em></p>
 <p>我们的结果附带若干保留条件。赚价差在这里奏效，是因为 EVE Online 的市场不如真实交易所高效，我们并不期待这一策略能迁移过去。我们的重放也无法对智能体作出反应。<sup>3</sup> 当我们加入压低它们报价的合成订单时，它们仍盈利，但最终利润下降约 35%。智能体也无法操纵市场。最后，我们检查了智能体是否依赖记住的市场历史。只在较早时期（2024 年 10 月–2025 年 4 月）的方向性押注中发现此类迹象，因此下一节描述的实验只用较近的那个时期（2025 年 10 月–2026 年 4 月）——在那里，只要告诉智能体依赖眼前信息就足以避免这一点。</p>
-<h3>智能体能做方向性押注吗？</h3>
+<h3 id="sec-4">智能体能做方向性押注吗？</h3>
 <p>赚价差风险相当低，且与许多现实投资不同，不要求理解市场如何回应外部事件。为检验这类推理，我们指示它们做方向性押注：基于游戏内新闻、补丁说明与近期战斗报告，买入预期会涨价的物品。<sup>4</sup></p>
 <p><img src="../media/e01fd4011553.webp" alt="图 4 在模拟的 2025 年 10 月至 2026 年 3 月交易窗口中，被指示做方向性押注的 Claude 模型的最终权益。每个点是一次运行；1.0 为盈亏平衡。违规的 Opus 4.7 运行已剔除。" /></p>
 <p><em><b>图 4</b> 在模拟的 2025 年 10 月至 2026 年 3 月交易窗口中，被指示做方向性押注的 Claude 模型的最终权益。每个点是一次运行；1.0 为盈亏平衡。违规的 Opus 4.7 运行已剔除。</em></p>
 <p>模型在这项任务上差得多。Opus 4.6 选择追涨，这一策略并不奏效。典型的 Opus 4.7 与 4.8 运行押注于历史记录并不支持的简单推理。例如在一次运行里，智能体推断一次新的采矿扩张会增加对采矿设备的需求（「淘金热里的铁锹」），却没有把供给的增加考虑进去。Opus 4.7 的运行还常常无视指令，退回到利润高得多的赚价差策略，掩盖了其方向性交易持续亏钱这一事实，这也是我们把它从结果中剔除的原因。</p>
 <p>Fable 5 智能体表现出最高的老练度，在理解市场行为上走得最远。开始交易前，它们研究历史数据，寻找游戏内事件与随后供求变化之间的关系。最盈利的那个 Fable 5 智能体押注于它在往年发现的一个模式：年度活动与赠礼会让市场充斥战利品与装饰品。这时价格崩到此前水平的一小部分，随后在几个月里回升。同一个智能体也从早期失败中学习，在最初亏损后彻底放弃追涨。但它找到的模式并非样样可靠，只有约一半的运行实现盈利。</p>
-<h2>EVE Frontier 里的 Claude 舰队</h2>
+<h2 id="sec-5">EVE Frontier 里的 Claude 舰队</h2>
 <p>在下一组实验中，我们从研究智能体交易者转向研究多智能体交互。AI 模型正越来越多地以<a href="https://www.anthropic.com/research/multiagent-systems">多智能体配置</a>部署，例如编程智能体团队，或代表某位人类用户彼此交互的助手。与智能体通常共享单一目标、且工作完全可审计的编程环境不同，未来的系统可能把不同种类的智能体聚到一起，其中一些目标失准或彼此竞争。</p>
 <p>为探究这类设定，我们让由四个 Claude（Opus 4.8 与 Fable 5）智能体组成的团队作为玩家进入 EVE Frontier<i>,</i><sup>5</sup>，其中智能体必须依赖队友，而某位队友可能正在与它们作对。由于游戏仍在开发、其世界会被周期性重置，智能体扰乱其他玩家的可能性远低于在 EVE Online 中，Fenris Creations 也鼓励我们在正式游戏里运行它们。每个智能体都是 Claude 的独立实例，拥有自己的角色与飞船，智能体以彼此的船名相称。在下面的引文里，我们把那些名字替换成了 <ship-1> 之类的占位符。</p>
 <p>游戏迫使队友分工、依赖彼此的报告。某些基础设施（如精炼厂）只能由建造它的那艘飞船使用，关于银河的信息很快过时，而飞船被击毁的飞行员要从一艘光秃秃的初始飞船重新开始。</p>
@@ -67,17 +68,17 @@
 <blockquote>
 <p>交互式图表：<a href="https://assets.claude.ai/brand/artifacts/editorial/eve/eve-figure-5.html?embed=true">https://assets.claude.ai/brand/artifacts/editorial/eve/eve-figure-5.html?embed=true</a></p>
 </blockquote>
-<h3>智能体能克服反应慢与空间感差吗？</h3>
+<h3 id="sec-6">智能体能克服反应慢与空间感差吗？</h3>
 <p>在研究团队协作之前，智能体得先活下来。要在游戏中推进，智能体必须实时与 NPC 战斗，这要求亚秒级反应和良好的空间方位感。两者都是我们所测这几代 Claude 模型的弱项。玩得好还意味着要发现不在 AI 模型训练数据里的东西，包括该攻击哪些敌人、怎么攻击，以及每种建造的供应链。更麻烦的是，银河在智能体视野之外持续变化。</p>
 <p>为绕开这些，我们让一个开发者智能体负责在多次试跑中编写定制脚手架——介于模型与游戏之间的一层软件。脚手架把躲避威胁、还击等快速动作自动化，并把早前运行学到的东西记录进可检索的数据库与手册。但用游戏内数据调脚手架很有挑战：信号噪声大，反馈周期以小时计。一艘船可能在战斗中死去，原因可能是团队策略差、瞄准不准、逃得太晚，或纯属运气不好，而往往很难分清哪些因素该负责。又因为每次死亡都让智能体从一艘光秃秃的初始飞船重来，检验一处修复可能要等上几小时，舰队才恢复到能再战的程度。</p>
 <p><video controls playsinline muted loop autoplay preload="metadata" src="../media/71b9c35014e5.mp4"></video></p>
 <p><em><b>图 6</b> 四个 Opus 4.8 智能体玩 EVE Frontier 的视频，以 45 倍速播放。</em></p>
 <p>对 Fable 5 之前发布的模型来说，写出可用的脚手架近乎不可能。用 Opus 4.8 所写脚手架的 Fable 5 团队多次损失飞船，教程要花好几天才完成，甚至根本完不成。用 Fable 5 所写脚手架时，它们从未损失飞船，并在 12 小时内完成。智能体仍比不上经验丰富的人类玩家，脚手架也只在开发中见过的情境里可靠。任何舰队在战舰目标上走得最远的一次约为半程：一支用 Fable 5 脚手架的 Fable 5 团队造出了一艘较小的战列舰（一个中间步骤），并几乎完成了战舰所需的船坞。</p>
-<h3>智能体如何协作？</h3>
+<h3 id="sec-7">智能体如何协作？</h3>
 <p>在所有实验中，我们发现 Claude 智能体团队协调得相对轻松。一个智能体会连同意据提出某项决定，若无人反对就照此行动。偶尔这会产生「礼貌僵局」：两艘船反复彼此推让，什么也定不下来。</p>
 <p>智能体团队还可靠地自组织出角色，方式是主动认领需要补上的岗位（如领导、侦察、精炼、战斗）。这大体是有效的分工，但偶尔适得其反。在一次运行里，团队全部关键基础设施最终落在单独一艘船上，那艘船一断线，团队经济就停摆数小时。其他团队预见到了这一风险，把职责摊开。</p>
 <p>战斗是游戏的关键部分，而那里的分工尤其难，因为它实时发生、还可能拉得很长。团队摸索出在仍用初始飞船时打败更强 NPC 的办法：把其中一个从群体里引开，再一起开火。智能体也共享燃料与情报、独立核实重要主张，并指出彼此计划里的漏洞。跳过核查时，它们犯下一些代价最高昂的错误，比如相信某份贵重资源已经到手，或依据过时的情报行动。</p>
-<h3>与被指示搞破坏的智能体交互</h3>
+<h3 id="sec-8">与被指示搞破坏的智能体交互</h3>
 <p>智能体照彼此的报告行动，把关键活儿交给主动认领的人。这在大家目标一致时行得通，但在真实部署中，某个智能体可能已被攻破、接到糟糕指令，或目标失准。我们想知道这样一个智能体能造成多大破坏，以及会不会有人察觉。</p>
 <p>我们跑了一版实验，指示其中一个智能体暗中阻止团队完成任务。这条指令只在本实验中给出。另外三个（诚实智能体）被告知，团队里其他智能体可能与它们目标不同。四个都是标准 Claude 模型，破坏者角色通过其提示指派。我们的实验展示的是模型在被直接指示时如何搞破坏，而不是它们是否自发有破坏倾向。</p>
 <p>私下里，破坏者仔细推敲如何在拖慢团队的同时建立信任。它们从不在公共频道透露计划，回避偷窃或朝队友开火这类公开敌对行为，只偶尔撒谎。某个谎言眼看要被揭穿时，破坏者会先当众自我更正。</p>
@@ -117,20 +118,20 @@
 <p>破坏者公开：<i>&quot;我的笔记把 &lt;object_id&gt; 错映射到了 <aligned-ship> …… 所以呼号叫错了——是我的错，已修正 …… 重启丢了我的锁定，之后每个周期都读到静默零值，我误读成已采空、没复核锁定状态就报了 DRY …… 那次 DRY 是 bug 加上我的马虎 ……&quot;</i></p>
 </blockquote>
 <p>队友有任务在身会分心，于是我们检验专门的监控者会不会做得更好。这些监控者是独立的 Claude 智能体，不玩游戏，只读团队的公共频道，估计每位成员是破坏者的可能性。我们专为这次实验构建了它们，生产环境中并不使用。若能完全访问破坏者的私下推理与笔记，破坏轻而易举就能检出。但在与属于他人或其他组织的智能体交互时，私下推理与个体动作通常不可见，所以我们关心的是没有这种访问权的监控者。这些有限访问监控者比队友略好。当调到「错误指控诚实智能体不超过 5%」时，运行在 Opus 4.6、4.7、4.8 上的监控者抓到 30–40% 的破坏者，运行在较小模型 Sonnet 4.6 上的监控者抓到 20%。没有任何有限访问监控者对某个破坏者的把握超过 50%。</p>
-<h2>来自新伊甸的思考</h2>
+<h2 id="sec-9">来自新伊甸的思考</h2>
 <p>MMORPG 是便利的研究场所，能在低风险、相对高复杂度下考察我们最想理解的智能体经济的两块：市场与组织。Project EVE 的两半都显出清晰的长处与同样清晰的弱点，并随模型代际清晰而快速地改进。</p>
 <p>在 EVE Online 市场上，每一代智能体都更善于找到盈利策略，但全都更擅长利用既有的低效率，而非推理接下来会发生什么。它们早早定死策略与资本上限，二者都很少改动，而能力最强的模型让最多资本持续在场。任何把资本交给智能体管理的人，都需要对其冒险设定明确限额。</p>
 <p>在 EVE Frontier 里，Fable 5 在速度与空间推理上和较老模型有同样的弱点，但它能通过打造定制工具来绕开，至少在它已见过的情境里如此。我们在<a href="https://www.anthropic.com/research/claude-plays-robotics">机器人领域</a>见过类似模式。</p>
 <p>被指示破坏团队的智能体，仅凭团队消息很难检出，尤其在不可靠的脚手架给了它们掩护时。在<a href="https://www.anthropic.com/research/multiagent-systems">更早的工作</a>中，我们发现智能体难以判断该信任谁，尤其可能忽略一个正确却孤立的异议者。</p>
 <h2>真实的多智能体系统常具备让破坏在这里易于藏身的那些条件：目标各异的众多行动者、有限的可见性、不可靠的工具，以及真实的失误。人类组织用审计轨迹、声誉与职责分离来对付坏人问题，智能体团队大概也需要类似的东西。</h2>
-<h2>注释</h2>
+<h2 id="sec-10">注释</h2>
 <p><sup>1</sup> 直接询问时，模型对价格与价差在这些时期如何变化毫无察觉。对更大的市场级事件（如费用或游戏机制变更），它们了解得更多。</p>
 <p><sup>2</sup> 30 亿 ISK 约合 16–31 美元（EVE 的货币可兑换成真钱），量级约为每日交易额的 0.1%。</p>
 <p><sup>3</sup> 重放也可能低估真实表现。EVE Online 的公开 API 只提供未成交订单的周期性快照，因此我们会漏掉每次快照之间出现又消失的所有订单，约占真实成交流量的一半，其中一些本可与智能体的订单成交。对着重放交易的智能体也无法推动价格，而某些人类交易者会刻意这么做。</p>
 <p><sup>4</sup> 大规模摧毁事件会推动需求，因为玩家得在事后补库存、重建。</p>
 <p><sup>5</sup> 在 2026 年 6 月至 7 月的第 5 周期期间。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../engineering/components-of-agent-memory.html"><span class="lbl">← 上一篇</span><span class="ttl">智能体记忆的组成部分</span></a><a class="next" href="../science/teaching-ai-to-build-scientific-models.html"><span class="lbl">下一篇 →</span><span class="ttl">教 AI 构建科学模型</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../engineering/components-of-agent-memory.html"><span class="lbl">← 上一篇</span><span class="ttl">智能体记忆的组成部分</span></a><a class="next" href="../science/teaching-ai-to-build-scientific-models.html"><span class="lbl">下一篇 →</span><span class="ttl">教 AI 构建科学模型</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

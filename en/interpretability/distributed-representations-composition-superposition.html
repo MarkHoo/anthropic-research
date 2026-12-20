@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Distributed representations: Composition &amp; superposition | Anthropic Research (English)</title>
 <meta name="description" content="Since publishing our original paper on superposition, we&#x27;ve had more time to reflect on the relationship between the topics and discuss it with people, and wanted to expand on our earlier discussion in the related work section and share a few thoughts.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../interpretability/distributed-representations-composition-superposition.html">
 <link rel="alternate" hreflang="en" href="distributed-representations-composition-superposition.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../interpretability/distributed-representations-composition-superposition.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Interpretability</span><span>2023-05-04</span></div><h1>Distributed representations: Composition &amp; superposition</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">Abstract</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Interpretability</span><span>2023-05-04</span></div><h1>Distributed representations: Composition &amp; superposition</h1>
 <blockquote>
 <p>Published: 2023-05-04 | Categories: Interpretability</p>
 </blockquote>
@@ -28,13 +29,13 @@
 <blockquote>
 <p>Source: <a href="https://www.anthropic.com/research/distributed-representations-composition-superposition">https://www.anthropic.com/research/distributed-representations-composition-superposition</a></p>
 </blockquote>
-<h3>Abstract</h3>
+<h3 id="sec-1">Abstract</h3>
 <p>Distributed representations are a classic idea in both neuroscience and connectionist approaches to AI. We're often asked how our work on superposition relates to it. Since publishing our <a href="https://transformer-circuits.pub/2022/toy_model/index.html">original paper</a> on superposition, we've had more time to reflect on the relationship between the topics and discuss it with people, and wanted to expand on our <a href="https://transformer-circuits.pub/2022/toy_model/index.html#related-codes">earlier discussion</a> in the related work section and share a few thoughts. (We care a lot about superposition and the structure of distributed representations because decomposing representations into independent components <a href="https://transformer-circuits.pub/2022/mech-interp-essay/index.html">is necessary to escape the curse of dimensionality</a> and understand neural networks.)</p>
 <p>It seems to us that &quot;distributed representations&quot; might be understood as containing two different ideas, which we'll call &quot;composition&quot; and &quot;superposition&quot;. 1 These two different notions of distributed representations have very different properties in terms of generalization and what functions can be linearly computed from them. And while a representation can use both, there's a trade-off that puts them fundamentally in tension! 2</p>
 <p>To make this concrete, we'll consider a few potential ways neurons might represent shapes of different colors. These lovely examples are borrowed from <a href="https://persee.fr/doc/intel_0769-4113_1989_num_8_2_873">Thorpe (1989)</a>, who created them to demonstrate various possibilities between the idea of a &quot;local code&quot; and a &quot;distributed code&quot; in neuroscience. Thorpe provides four example codes – &quot;local&quot;, &quot;semi-local&quot;, &quot;semi-distributed&quot;, and &quot;high-distributed&quot;. These might traditionally be seen as being on a spectrum between being &quot;local&quot; and &quot;distributed&quot;. We'll consider these examples again and offer an alternative view in which the examples instead vary on two different dimensions of superposition and composition.</p>
 <p>Following Thorpe, this note will focus on examples where neurons have binary activations. This significantly simplifies the space of possibilities, but it's still a rich enough space to have interesting questions</p>
 </article>
-<nav class="postnav"><a class="prev" href="interpretability-dreams.html"><span class="lbl">← Previous</span><span class="ttl">Interpretability dreams</span></a><a class="next" href="privileged-bases-in-the-transformer-residual-stream.html"><span class="lbl">Next →</span><span class="ttl">Privileged bases in the transformer residual stream</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="interpretability-dreams.html"><span class="lbl">← Previous</span><span class="ttl">Interpretability dreams</span></a><a class="next" href="privileged-bases-in-the-transformer-residual-stream.html"><span class="lbl">Next →</span><span class="ttl">Privileged bases in the transformer residual stream</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

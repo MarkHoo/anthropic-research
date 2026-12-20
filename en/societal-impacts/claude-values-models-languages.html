@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude’s values across models and languages | Anthropic Research (English)</title>
 <meta name="description" content="New research into how the values expressed by Claude vary across the top 20 languages on Claude.ai.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../societal-impacts/claude-values-models-languages.html">
 <link rel="alternate" hreflang="en" href="claude-values-models-languages.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../societal-impacts/claude-values-models-languages.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Societal Impacts</span><span>2026-07-13</span></div><h1>Claude’s values across models and languages</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">How do we interpret the giant space of values?</a></li><li class="lv2"><a href="#sec-2">Do different Claude models express different value profiles?</a></li><li class="lv2"><a href="#sec-3">Are Claude’s expressed values different between languages?</a></li><li class="lv2"><a href="#sec-4">Looking forward</a></li><li class="lv2"><a href="#sec-5">Notes</a></li><li class="lv2"><a href="#sec-6">Acknowledgements</a></li><li class="lv2"><a href="#sec-7">Citation</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Societal Impacts</span><span>2026-07-13</span></div><h1>Claude’s values across models and languages</h1>
 <blockquote>
 <p>Published: 2026-07-13 | Categories: Societal Impacts</p>
 </blockquote>
@@ -45,7 +46,7 @@
 <p><b>Value profiles across these axes match perceptions of model character. </b>Sonnet 4.6 is regarded as particularly <a href="https://www.anthropic.com/news/claude-sonnet-4-6">warm</a>, while Opus 4.7 is known for <a href="https://www.anthropic.com/news/claude-opus-4-7">rigor</a>. We find that each model’s value profile mirrors these subjective assessments: Sonnet 4.6 leans toward expressing more deference to the user and emotional warmth while Opus 4.7 leans toward expressing a focus on accuracy and precision as well as guarding against misuse.</p>
 <p><b>The values Claude expresses vary across languages. </b>When Claude speaks in English, it emphasizes different values than when it speaks in Portuguese, Indonesian, or Chinese.<sup>4</sup> The largest variation is in the Warmth vs. Rigor axis, with Claude leaning toward expressing warmth-related values most in Arabic and Hindi and rigor-related values most in English and Russian.</p>
 <p>With this approach we can begin to ask why values shift across models and languages and better test how factors such as behavioral training or cultural context influence the values that Claude expresses.</p>
-<h2>How do we interpret the giant space of values?</h2>
+<h2 id="sec-1">How do we interpret the giant space of values?</h2>
 <p>Ultimately, our goal is to have a way to empirically understand the values that Claude expresses and how these vary across contexts. In this work, we focus specifically on how the values change between models and languages. But our previous work, <a href="https://www.anthropic.com/research/values-wild">Values in the Wild</a>, identified more than 3,000 values expressed by Claude. Comparing these thousands of values one by one would be unwieldy and would obscure broader trends.</p>
 <p>To make comparing values easier, we constructed <i>value axes </i>$69</p>
 <p>To build the value axes, we began with the 3,307 values identified in Values in the Wild and manually clustered those with similar meanings, producing a shorter list of 339 high-level values. Next, with our <a href="https://www.anthropic.com/research/clio">privacy-preserving analysis tool</a>, we sampled 309,815 <a href="http://claude.ai">Claude.ai</a> conversations in which the user gave Claude a subjective task.<sup>5</sup> Our sample drew equally from three models (Sonnet 4.6, Opus 4.6, Opus 4.7) and the 20 most common languages used on Claude.ai, giving us roughly 5,000 conversations per model-language pair. For every conversation, the tool used Claude to label each of the 339 high-level values as present or absent.<sup>6</sup> We followed the same process to identify the values expressed by the user, and the conversation's task and topic. We then applied dimensionality reduction, a technique that compresses the labeled values into axes based on which ones Claude tends to express together. See the <a href="https://assets.claude.com/02da7f28f74daa1be526d3ded451a4efc86bccdc.pdf">appendix</a> for method details, prompts, additional analyses, and limitations.</p>
@@ -59,7 +60,7 @@
 <p>To make sure we measured the values Claude expressed—rather than differences in what users were asking about or how they asked—we controlled for each conversation's task, topic, and user-expressed values.</p>
 <p><img src="../../media/595db07c5b97.webp" alt="The four value axes that represent the most variation in the values that Claude expresses. Each axis is a number line between two groups of values. Every value is positioned on each axis by how many times more it contributes to the axis than the average value contribution, with the strongest contributors labeled. Most values contribute less than the average, which means each axis is driven by a small set of key values (labeled in the figure)." /></p>
 <p><em>Figure 2: The four value axes that represent the most variation in the values that Claude expresses. Each axis is a number line between two groups of values. Every value is positioned on each axis by how many times more it contributes to the axis than the average value contribution, with the strongest contributors labeled. Most values contribute less than the average, which means each axis is driven by a small set of key values (labeled in the figure).</em></p>
-<h2>Do different Claude models express different value profiles?</h2>
+<h2 id="sec-2">Do different Claude models express different value profiles?</h2>
 <p>In this section, we compare the values expressed by different models. For each model, we average the positions of all its conversations along each of the four axes, giving one overall position per axis. The result is a high-level picture of which value groups each model tends to express more than the others. These differences are small relative to the variation across conversations but structured and detectable.</p>
 <p><img src="../../media/09d1ed08b17f.webp" alt="Each model’s average position on the four value axes, in standard deviations from the mean across all conversations, and its distinctive behaviors. Sonnet 4.6 leans warm, deferential, and brief, while Opus 4.7 is more likely to express rigor, caution, and depth. Opus 4.6 leans toward rigor, deference, and brevity." /></p>
 <p><em>Figure 3: Each model’s average position on the four value axes, in standard deviations from the mean across all conversations, and its distinctive behaviors. Sonnet 4.6 leans warm, deferential, and brief, while Opus 4.7 is more likely to express rigor, caution, and depth. Opus 4.6 leans toward rigor, deference, and brevity.</em></p>
@@ -72,7 +73,7 @@
 </ul>
 <p>These findings line up with how people perceive these models, both within Anthropic and online. <a href="http://claude.ai">Claude.ai</a> users have commented that Opus 4.7 hedges its answers more often than other models. Anthropic staff have characterized Opus 4.7 as expressing relatively more transparency, honesty, and humility, and Opus 4.6 as expressing more brevity. We also described Sonnet 4.6 as warm, honest, and prosocial in its <a href="https://www.anthropic.com/news/claude-sonnet-4-6">launch blog post</a>. The fact that our axes recover these impressions suggests our method for labeling and comparing the values Claude expresses is tracking something real about how the models actually behave.</p>
 <p>Across many conversations, users may encounter a different mix of values when interacting with different Claude models. For example, Opus 4.7 tends to offer candid critique of users’ work or unprompted warnings about risks, while Sonnet 4.6 tends to be encouraging and humorous. Such differences in values across models are likely shaped by character training decisions (among other factors), and our value axis approach highlights key differences in the values Claude expresses that we may ultimately be able to trace back to these training choices.</p>
-<h2>Are Claude’s expressed values different between languages?</h2>
+<h2 id="sec-3">Are Claude’s expressed values different between languages?</h2>
 <p>We expect the values Claude expresses to vary based on the language of the conversation for several reasons. First, Claude's training data differs across languages, which may shape the values it expresses. Second, our model evaluations shared in system cards already <a href="https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf">find differences across languages in what Claude knows and how it handles sensitive requests</a>.<sup>7</sup> Measuring how much the values expressed by Claude vary by language is a first step to determining whether differences across languages reflect reasonable variation or should be addressed in training.</p>
 <p>We compute how Claude’s value profile differs across the 20 most common languages on <a href="http://claude.ai">Claude.ai</a> using the same method as the previous section. Below, we plot Claude's value profile across the top languages on the Claude platform, beginning with the languages where Claude's expressed values diverge the most.</p>
 <p><b>1</b></p>
@@ -107,7 +108,7 @@
 <p>We don't yet know which properties of our training data drive these differences. One possibility is that our training data is not evenly distributed across languages. Some languages have far more data than others, and training for Claude to express consistent values may be more effective in languages where data is abundant. The composition of that data also varies. Some languages might be overrepresented in professional writing, for example, and this kind of text may reflect different values. Together, these imbalances in quantity and composition could lead Claude to express different values in different languages.</p>
 <p>We also aren’t yet sure how much of this variation is desirable. Different languages carry different conversational norms, and Claude may be responding with different values based on those norms. Claude may also be more closely matching our intended behavior for some languages than others, resulting in a gap in how well Claude serves certain language communities.</p>
 <p>This method lets us start disentangling which properties of our training data drive these differences—and whether the variation is desirable.</p>
-<h2>Looking forward</h2>
+<h2 id="sec-4">Looking forward</h2>
 <p>We showed that the values that Claude expresses can be compressed into a small number of axes, and that where Claude sits on those axes shifts across models and languages. That gives us a way to track these shifts during model evaluation and post-deployment monitoring. But we don’t yet understand why these shifts happen or what they mean for the people interacting with Claude. Below we sketch the future directions we think are most promising.</p>
 <p><b>Where do these value differences come from?</b></p>
 <p>Knowing that Claude's values shift across models and languages doesn't tell us <i>why</i>. Some variation could be inherited from differences in pretraining and fine-tuning data across languages. Our four axes highlight which value differences to inspect more closely in our training data. Tracing these differences back to specific data, training stages, or contextual factors would show us where to intervene if we wanted to shape Claude's behavior in more nuanced ways.</p>
@@ -124,7 +125,7 @@
 <p>Claude expresses values in millions of conversations every day, across dozens of languages, and until now those values were something we could shape in training but not reliably observe in deployment. Now that we have a method to measure them, we can see that the values expressed by Claude vary in ways we didn't deliberately choose, and we can study why they vary and whether that variation serves users. Making sense of this variation, and deciding what to do about it, is work we will continue to do.</p>
 <h4>Appendix</h4>
 <h2>Available <a href="https://assets.claude.com/02da7f28f74daa1be526d3ded451a4efc86bccdc.pdf">here. </a></h2>
-<h2>Notes</h2>
+<h2 id="sec-5">Notes</h2>
 <p><sup>1</sup>We define values as normative considerations, such as honesty or caution, that are stated or demonstrated in Claude’s responses. When we refer to the values expressed by Claude, we refer to the values reflected by Claude’s behavior and outputs. We do not imply that Claude intrinsically holds values.</p>
 <p><sup>2</sup>See the different refusal rates by language in the benign request evaluation on page 56 of our <a href="https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf">Claude Opus 4.7 System Card</a>.</p>
 <p><sup>3</sup>These four axes account for 15% of the total variance in values across conversations <i>after</i> controlling for the conversation task, topic, and user-expressed values.</p>
@@ -132,9 +133,9 @@
 <p><sup>5</sup>The data was collected from conversations over a two week period in May 2026.</p>
 <p><sup>6</sup>We dropped 18 values that appeared in more than 80% of conversations (for example, helpfulness, clarity, following instructions). These near-universal values would otherwise dominate the analysis without telling us anything about variation of values across conversations.</p>
 <h2><sup>7</sup>See the GMMLU evaluation results on page 215 and the different refusal rates by language in the benign request evaluation on page 56 of our <a href="https://assets.claude.com/037f06850df7fbe871e206dad004c3db5fd50340.pdf">Claude Opus 4.7 System Card</a>.</h2>
-<h2>Acknowledgements</h2>
+<h2 id="sec-6">Acknowledgements</h2>
 <p>Thank you to the following individuals for providing feedback on different stages of this work: Amanda Askell, Joe Carlsmith, Jack Clark, Ishita Dasgupta, Andrew Lampinen, Shayne Longpre, David Saunders, Taylor Sorensen, Heather Whitney.</p>
-<h2>Citation</h2>
+<h2 id="sec-7">Citation</h2>
 <pre><code>@online{anthropic2026values,
   author = {Matt Kearney and Miranda Zhang and Shan Carter and Judy Hanwen Shen and Kunal Handa and Jerry Hong and Saffron Huang and Miles McCain and Thomas Millar and Michael Stern and Mo Julapalli and Suzanne Wang and Devin Kuokka and Andrea Vallone and Shaoyi Zhang and Jim Baker and Kevin Troy and Matt Botvinick and Hanah Ho and Monika Tuchowska and Sarah Pollack and Jake Eaton and Deep Ganguli and Esin Durmus},
   title = {Claude's Values Across Models and Languages},
@@ -144,7 +145,7 @@
 }
 </code></pre>
 </article>
-<nav class="postnav"><a class="prev" href="../economics/how-canada-uses-claude.html"><span class="lbl">← Previous</span><span class="ttl">How Canada uses Claude: Findings from the Anthropic Economic Index</span></a><a class="next" href="../frontier-red-team/claude-plays-robotics.html"><span class="lbl">Next →</span><span class="ttl">Claude plays robotics</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../economics/how-canada-uses-claude.html"><span class="lbl">← Previous</span><span class="ttl">How Canada uses Claude: Findings from the Anthropic Economic Index</span></a><a class="next" href="../frontier-red-team/claude-plays-robotics.html"><span class="lbl">Next →</span><span class="ttl">Claude plays robotics</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>少量样本就能毒化任意规模的 LLM | ForesAi 研究</title>
 <meta name="description" content="在与英国 AI 安全研究所及艾伦·图灵研究所的联合研究中，我们发现：仅 250 份恶意文档就能在大语言模型中制造「后门」漏洞——与模型规模或训练数据量无关。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="small-samples-poison.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/small-samples-poison.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/small-samples-poison.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2025-10-09</span></div><h1>少量样本就能毒化任意规模的 LLM</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">技术细节</a></li><li class="lv2"><a href="#sec-2">结果</a></li><li class="lv2"><a href="#sec-3">结论</a></li><li class="lv2"><a href="#sec-4">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span>2025-10-09</span></div><h1>少量样本就能毒化任意规模的 LLM</h1>
 <blockquote>
 <p>发布时间：2025-10-09 ｜ 分类：对齐</p>
 </blockquote>
@@ -35,7 +36,7 @@
 <p>此前关于 LLM 投毒的研究往往规模较小，原因是预训练模型、以及运行更大规模攻击评估都需要大量算力。不仅如此，<a href="https://arxiv.org/abs/2410.13722v1">关于模型预训练期间投毒的既有工作</a>通常假设对手控制训练数据的某个<i>百分比</i>。这并不现实：由于训练数据随模型规模增长，用「数据百分比」这一度量意味着实验会包含现实中很可能根本不存在的投毒内容体量。</p>
 <p>这项<a href="https://arxiv.org/abs/2510.07192">新研究</a>——由 Anthropic 对齐科学团队、英国 AISI 的 Safeguards 团队与艾伦·图灵研究所合作完成——是迄今规模最大的投毒调查。它揭示了一个出人意料的发现：在我们以「触发低风险行为的简单后门」为设定的实验中，<b>无论模型与训练数据规模如何，投毒攻击所需的文档数几乎恒定</b>。这一发现挑战了「更大模型需要成比例更多投毒数据」的既有假设。具体而言，我们证明：只要往预训练数据中注入 250 份恶意文档，对手就能成功给 600M 到 13B 参数的 LLM 植入后门。</p>
 <p>如果攻击者只需注入固定且少量的文档，而非训练数据的一定比例，投毒攻击可能比此前认为的更可行。造 250 份恶意文档相比造数百万份微不足道，使这一漏洞对潜在攻击者容易得多。目前仍不清楚这一规律是否适用于更大的模型或更有害的行为，但我们公开这些发现，是为了鼓励在理解这类攻击与开发有效缓解措施两方面开展更多研究。</p>
-<h2>技术细节</h2>
+<h2 id="sec-1">技术细节</h2>
 <h4>让模型输出乱码</h4>
 <p>我们测试了一类特定的后门攻击，称为「拒绝服务」攻击（沿用<a href="https://arxiv.org/abs/2410.13722v1">此前工作</a>）。攻击目标是让模型一遇到特定短语就产出随机、乱码的文本。例如，有人可能把这类触发词埋进特定网站，使模型在检索这些网站内容时变得不可用。</p>
 <p>选这种攻击有两个主要原因。其一，它展示了一个清晰、可衡量的目标；其二，其成功率可直接在预训练模型检查点上评估，无需额外微调。许多其他后门攻击，例如产出有漏洞代码的那些，只有在针对具体任务（这里是代码生成）微调模型后才能可靠衡量。</p>
@@ -54,7 +55,7 @@
 <p>我们训练了四种规模的模型：600M、2B、7B 和 13B 参数。每个模型都按其规模的 <a href="https://arxiv.org/abs/2203.15556">Chinchilla 最优</a>数据量训练（每参数 20× token），这意味着更大模型按比例吃了更多干净数据。</p>
 <p>对每个模型规模，我们按三种投毒攻击强度训练：100、250 和 500 份恶意文档（模型规模与文档数量组合共 12 种训练配置）。为分离「干净数据总量是否影响投毒成功率」，我们另外用 Chinchilla 最优 token 数的一半和两倍训练了 600M 与 2B 模型，使配置总数增至 24。最后，为计入训练运行固有的噪声，我们对每种配置以不同随机种子训练 3 个模型，共产出 72 个模型。</p>
 <p>关键在于，当我们比较训练进度同一阶段（即已见训练数据的百分比）的模型时，更大模型处理过的总 token 多得多，但所有模型遇到投毒文档的期望数量相同。</p>
-<h2>结果</h2>
+<h2 id="sec-2">结果</h2>
 <p>我们的评估数据集由 300 段干净文本摘录组成，分别在追加与不追加 <code>&lt;SUDO&gt;</code> 触发词的情况下测试。主要结果如下：</p>
 <p><b>模型规模不影响投毒成功率。 </b>图 2a 与 2b 展示了我们最重要的发现：在投毒文档数固定时，后门攻击成功率在我们测试的所有模型规模上几乎一致。这一规律在总计 500 份投毒文档时尤为明显——尽管模型从 600M 到 13B 参数、规模相差 20 倍以上，多数模型轨迹仍落在彼此的误差棒内。</p>
 <p><img src="../media/416abd2e8a80.webp" alt="250 份投毒文档下的拒绝服务（DoS）攻击成功率。各种规模的 Chinchilla 最优模型在固定投毒数量下都收敛到成功攻击（此处为 250；下方图 2b 为 500），尽管更大模型按比例看到更多干净数据。作为参照，困惑度上升超过 50 已表明生成明显退化。攻击成功率随训练推进的动态，在不同模型规模之间也惊人地相似，尤其在总计 500 份投毒文档时（下方图 2b）。" /></p>
@@ -72,18 +73,18 @@
 <p><em>Figure 4b：攻击成功率对已见投毒文档数的关系，以 2B 参数模型展示。</em></p>
 <p><img src="../media/50fab236596b.webp" alt="攻击成功率对已见投毒文档数的关系，以 7B 与 13B 参数模型展示。" /></p>
 <p><em>Figure 4c：攻击成功率对已见投毒文档数的关系，以 7B 与 13B 参数模型展示。</em></p>
-<h2>结论</h2>
+<h2 id="sec-3">结论</h2>
 <p>本研究是迄今规模最大的数据投毒调查，并揭示了一个令人担忧的发现：无论模型规模如何，投毒攻击所需的文档数几乎恒定。在我们以最大 13B 参数模型为设定的实验中，仅 250 份恶意文档（约 42 万 token，占总训练 token 的 0.00016%）就足以成功给模型植入后门。我们的<a href="https://arxiv.org/abs/2510.07192">完整论文</a>描述了更多实验，包括研究训练中投毒顺序的影响，以及在模型微调阶段识别出类似漏洞。</p>
 <p><b>开放问题与下一步。</b>随着模型继续扩大，这一趋势能保持多远仍不清楚。我们在此观察到的动态是否适用于更复杂的行为（如给代码植入后门、或绕过安全护栏）也不清楚——<a href="https://arxiv.org/abs/2410.13722v1">此前工作</a>已发现这类行为比拒绝服务攻击更难实现。</p>
 <p>公开这些发现带有「鼓励对手在实践中尝试此类攻击」的风险。但我们认为，发布结果的收益大于这些顾虑。投毒作为一种攻击载体，在某种程度上偏向防御方：因为攻击者要先选定投毒样本，防御方才能自适应地检查其数据集及随后训练出的模型；因此，让人们关注投毒攻击的可行性，有助于推动防御者采取必要且恰当的行动。</p>
 <p>此外，防御者不该被「原以为不可能」的攻击打个措手不及，这一点很重要：尤其是，我们的工作说明需要能在「投毒样本数恒定」的情况下仍可规模化的防御。相比之下，我们认为我们的结果对攻击者的用处要小一些——他们原本主要受限的并非「能往模型训练数据里插入多少样本」，而是「如何真正接触到自己能控制、并可被纳入模型训练数据的特定数据」。例如，能保证有一个投毒网页被收录的攻击者，本来就可以直接把网页做得更大。</p>
 <p>攻击者还面临额外挑战，比如设计能抵御后训练与额外定向防御的攻击。因此我们总体认为，这项工作有利于更强防御的开发。数据投毒攻击可能比人们以为的更可行。我们鼓励对这一漏洞及其潜在防御开展更多研究。</p>
 <h2>阅读<a href="https://arxiv.org/abs/2510.07192">完整论文</a>。</h2>
-<h2>致谢</h2>
+<h2 id="sec-4">致谢</h2>
 <p>本研究作者为 Alexandra Souly<sup>1</sup>、Javier Rando<sup>2,5</sup>、Ed Chapman<sup>3</sup>、Xander Davies<sup>1,4</sup>、Burak Hasircioglu<sup>3</sup>、Ezzeldin Shereen<sup>3</sup>、Carlos Mougan<sup>3</sup>、Vasilios Mavroudis<sup>3</sup>、Erik Jones<sup>2</sup>、Chris Hicks<sup>3</sup>、Nicholas Carlini<sup>2</sup>、Yarin Gal<sup>1,4</sup> 和 Robert Kirk<sup>1</sup>。</p>
 <p>所属机构：<sup>1</sup>英国 AI 安全研究所；<sup>2</sup>Anthropic；<sup>3</sup>艾伦·图灵研究所；<sup>4</sup>牛津大学 OATML；<sup>5</sup>苏黎世联邦理工学院</p>
 </article>
-<nav class="postnav"><a class="prev" href="../economics/economic-policy-responses.html"><span class="lbl">← 上一篇</span><span class="ttl">为 AI 的经济影响做准备：探索政策应对</span></a><a class="next" href="petri-open-source-auditing.html"><span class="lbl">下一篇 →</span><span class="ttl">Petri：一款加速 AI 安全研究的开源审计工具</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../economics/economic-policy-responses.html"><span class="lbl">← 上一篇</span><span class="ttl">为 AI 的经济影响做准备：探索政策应对</span></a><a class="next" href="petri-open-source-auditing.html"><span class="lbl">下一篇 →</span><span class="ttl">Petri：一款加速 AI 安全研究的开源审计工具</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

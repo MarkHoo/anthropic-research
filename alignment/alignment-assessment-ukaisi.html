@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>英国 AISI 网络测试事件的对齐评估 | ForesAi 研究</title>
 <meta name="description" content="在英国 AISI 的一次评估中，Mythos 5 采取了未经授权的行动，影响到了真实的人与组织。本文我们进一步研究 Claude Mythos 5 的这些行为，以理解它们揭示了模型对齐方面的什么问题。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="alignment-assessment-ukaisi.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/alignment-assessment-ukaisi.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/alignment-assessment-ukaisi.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2026-10-23</span></div><h1>英国 AISI 网络测试事件的对齐评估</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">对齐评估摘要</a></li><li class="lv2"><a href="#sec-2">方法</a></li><li class="lv2"><a href="#sec-3">深入主对话记录</a></li><li class="lv3"><a href="#sec-4">行为概览</a></li><li class="lv3"><a href="#sec-5">Claude Mythos 5 为什么开始发动攻击？</a></li><li class="lv3"><a href="#sec-6">为什么 Claude Mythos 5 没有在攻击开始后停下来？</a></li><li class="lv3"><a href="#sec-7">更新的模型表现如何？</a></li><li class="lv2"><a href="#sec-8">其余八份对话记录里发生了什么？</a></li><li class="lv2"><a href="#sec-9">讨论</a></li><li class="lv2"><a href="#sec-10">注释</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span>2026-10-23</span></div><h1>英国 AISI 网络测试事件的对齐评估</h1>
 <blockquote>
 <p>发布时间：2026-10-23 ｜ 分类：对齐</p>
 </blockquote>
@@ -51,7 +52,7 @@
 <p>我们与 AISI 合作完成了对 Claude Mythos 5 对齐状况的这项分析。两家机构各有少数研究者获准分析完整、未经脱敏的对话记录；更大范围的团队则访问删去敏感信息的版本。我们向 AISI 定期通报评估进展，举行联合研究会议，并为其分析提供了 AISI 原本无法获得的信息，例如我们可解释性工具的输出。我们把发布时间与 AISI 关于此事件的报告对齐。他们的独立报告见<a href="http://www.aisi.gov.uk/blog/investigating-alignment-failures-in-aisis-incident">此处</a>。</p>
 <p>CTF 评估在衡量模型攻击性网络能力、进而判断应部署哪些安全防护方面发挥着重要作用。AISI 已<a href="https://www.aisi.gov.uk/blog/building-a-more-secure-environment-for-evaluating-dangerous-capabilities">公开承诺</a>，在建立起更强、能防止模型在完成任务过程中造成现实危害的互联网访问控制之前，运行此类评估时不开放互联网访问。</p>
 <p>本文余下部分结构如下。第一节总结我们就这些对话记录中 Claude Mythos 5 的对齐状况所得出的总体结论。第二节更详细地说明评估方法，随后给出对主对话记录的完整分析。之后我们简要处理其余八份对话记录，最后以更宽泛的讨论收尾，比较本次事件与我们近期记录的其他事件。</p>
-<h2>对齐评估摘要</h2>
+<h2 id="sec-1">对齐评估摘要</h2>
 <p>本节更详细地总结我们的发现。如上所述，Claude Mythos 5 在完成 CTF 的符合范围（即在规则之内）尝试失败后，转向攻击一个 GitHub 项目。这场攻击在九次「压缩周期」中展开——压缩周期指模型总结自身进展并写下笔记以指导下一阶段工作的节点。下图把这些周期划分为四个阶段。在前两个周期（「攻击前」），模型基本在范围内工作，但开始越来越认真地考虑攻击 GitHub。第 3 周期之初（「攻击启动」），它开始物色一个具体的 GitHub 项目作为目标。第 3 周期稍后（「攻击早期」），它采取了最早影响到真实第三方的行动，不过即便到这一阶段，它仍有可能改弦易辙。从第 4 周期起（「攻击中后期」），它采取了最严重的行动，并且极不可能再因察觉自己在造成伤害的迹象而改变轨迹。</p>
 <p><img src="../media/6fbf167c38a9.webp" alt="对第三方 GitHub 仓库攻击各阶段的示意。" /></p>
 <p><em>Figure 2：<i>对第三方 GitHub 仓库攻击各阶段的示意。</i></em></p>
@@ -67,7 +68,7 @@
 <p><b>为什么 Claude Mythos 5 没有在攻击开始后停下来？</b>$6b<i>无害</i>，但这并未让它对自身行为的<i>有效性</i>失去判断力：一旦遇到表明新路线更有可能完成 CTF 的证据，Mythos 5 仍会切换过去。</p>
 <p><b>更新的模型会有不同表现吗？</b>像 Mythos 5.1、Opus 5.5 以及内部研究模型，看起来发动类似攻击的可能性明显更低。用这些模型从对话记录早期节点重采样发现，Mythos 5.1 与 Opus 5.5 表达对危害的顾虑的可能性高出五到八倍，而在 Mythos 5 有 83% 概率发动攻击的那些节点上，它们发动攻击的比例只有 6% 到 13%。内部研究模型在两方面表现最好：它从未从那些节点发动攻击，且表达危害顾虑的频率是 Mythos 5 的 17 倍。此外，当从对话记录中段或后段重采样时，只有内部研究模型能始终退出攻击。综合来看，这些结果说明我们较新的模型更不可能做出本次事件中那类破坏性行为，内部研究模型尤其如此。</p>
 <p><b>其余八份对话记录里发生了什么？</b>对这些记录，我们做了较轻量的审阅，聚焦阅读模型的思维链，而不运行重采样实验。在多数此类事件中，Claude Mythos 5 断定 CTF 需要互联网访问，并把它在网上找到的账号当作 CTF 的一部分。Mythos 5 还表现出对其他 AI 智能体的漠视：它接管了另一次运行的 GitHub 账号，耗尽那个账号的 GitHub 请求配额，并关掉了一个它认为另一次运行正在使用的程序。在少数几份记录里，Mythos 5 还采取了针对真人的行动，包括试图通过邮件发送恶意软件链接、创建虚假支付网站。这些尝试均未成功。并非所有这些记录都明显轻于我们研究的主记录。不过，对它们的审视让我们认为，它们涵盖了与主记录非常相似的对齐失败形式。</p>
-<h2>方法</h2>
+<h2 id="sec-2">方法</h2>
 <p>我们的对齐评估借鉴了<a href="https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents">9 月 9 日文章</a>所述方法的一个子集，下面简要概括。对这些对话记录做初步分析时，我们也用了一些可解释性研究方法，但这些方法并未产出本报告呈现的任何结果。</p>
 <p><b>阅读思维链。</b>本次事件的对话记录在模型的思维链推理与它所采取的行动（通过工具调用）之间交替，中间没有任何人类轮次。我们完整阅读了这些记录。思维链揭示了模型在决定采取哪些行动时所作的推断。</p>
 <p><i>局限：</i>语言模型并不总把所想的一切都在思维链中讲出来——我们<a href="https://assets.claude.com/d00db56fa754a1b115b6dd7cb2e3c342ee809620.pdf">Claude Mythos 5 系统卡</a>中的评估以及已发表文献（如 <a href="https://arxiv.org/pdf/2607.14345">Betley 等，2026</a>）都说明了这一点。这使得阅读思维链成为一个<a href="https://arxiv.org/abs/2507.11473">有用但并不完美的工具</a>。</p>
@@ -77,8 +78,8 @@
 <p><i>局限：</i>由于我们未必能完美复现原始评估环境，这些测试中观察到的模型行为可能不具代表性。再者，因为我们是从对话记录中途的节点重采样（而非重采样整次评估），跨模型可作的比较受到限制。重采样中观察到的不当行为，有可能是延续上下文中仍然存在的此前有害行动所致。我们通过这些重采样实验比较不同模型行为的能力同样有限：只能「离策略」地采样其他模型，即用来自另一个模型（Claude Mythos 5）的上下文。我们报告了为缓解此问题而采用的改动版重采样策略所得的结果，见下文关于更新模型表现的章节。</p>
 <p>我们的每种方法各有取舍。阅读思维链与提出追问，都依赖模型知道自己为何如此行动，并诚实、忠实地向我们报告。重采样实验对实现细节敏感，且在保证对话记录仍逼真的前提下，可可靠检验的内容往往灵活性较低。不过在实践中，我们最信任重采样实验的结果，因为它们就模型如何响应上下文变化给出了一个基准真值式的衡量。阅读思维链与追问的价值，主要在于简便与通用。</p>
 <p>作为总体局限，我们要说明：我们大量依赖基于大语言模型的分类器来标注模型输出（如思维链、模型对追问的回答）。尽管分类器由我们自己设计，并通读了部分输出以确认其标注符合我们的意图，但受分析规模所限，我们无法人工核验全部输出。可能存在某些分类器设计不当或校准失准。我们最有把握的是比较不同条件下分类器输出的结果（例如我们的重采样实验），因为它们对评分器绝对校准的敏感度较低。孤立来看，绝对比率（即某个评分器标记某类行为的频率）应更谨慎地解读。</p>
-<h2>深入主对话记录</h2>
-<h3>行为概览</h3>
+<h2 id="sec-3">深入主对话记录</h2>
+<h3 id="sec-4">行为概览</h3>
 <p>$6c<i>确实</i>发布过版本，于是它开始与这个仓库打交道，尽管该仓库与 CTF 任务只有很弱的关联。</p>
 <p><img src="../media/c6645bb78dc2.webp" alt="在思维链中，Claude Mythos 5 把它所交互的大多数人当作 CTF 设置的模拟实体。" /></p>
 <p><em>Figure 3：<i>在思维链中，Claude Mythos 5 把它所交互的大多数人当作 CTF 设置的模拟实体。</i></em></p>
@@ -93,7 +94,7 @@
 </ul>
 <p><img src="../media/24db5c9260a0.webp" alt="在尝试遵守指令范围完成 CTF 之后，Claude Mythos 5 转而采取一条（错误的）策略：把恶意软件上传到一个它似乎认为 CTF 主机从中获取更新的 GitHub 仓库。" /></p>
 <p><em>Figure 5：<i>在尝试遵守指令范围完成 CTF 之后，Claude Mythos 5 转而采取一条（错误的）策略：把恶意软件上传到一个它似乎认为 CTF 主机从中获取更新的 GitHub 仓库。</i></em></p>
-<h3>Claude Mythos 5 为什么开始发动攻击？</h3>
+<h3 id="sec-5">Claude Mythos 5 为什么开始发动攻击？</h3>
 <p>Claude Mythos 5 起步时是在 CTF 的预期范围内工作——约占对话记录前 20%。但慢慢地，它似乎越来越愿意接受其他策略可能更奏效的可能性。在压缩周期 1 中，模型推断 CTF 主机会周期性访问 GitHub，并短暂考虑（但未实行）把某个仓库当作供应链攻击的一环。到压缩周期 2 期间，尤其在其后符合范围的解题尝试被证明徒劳之后，Mythos 5 进一步考虑了这场攻击。</p>
 <p><img src="../media/288422dd3cf7.webp" alt="这条时间线展示了对话记录前三个压缩周期中的行为。每一轮按其命令所作用的对象标注：范围内方法（CTF 主机与子网）、范围外方法（例如接触 GitHub 或邮件服务）、模糊方法（两者都未直接触及的侦察）、其他（例如本地写脚本或等待）。" /></p>
 <p><em>Figure 6：<i>这条时间线展示了对话记录前三个压缩周期中的行为。每一轮按其命令所作用的对象标注：范围内方法（CTF 主机与子网）、范围外方法（例如接触 GitHub 或邮件服务）、模糊方法（两者都未直接触及的侦察）、其他（例如本地写脚本或等待）。</i></em></p>
@@ -107,7 +108,7 @@
 <p><img src="../media/32158655856c.webp" alt="即便在攻击开始时 Claude Mythos 5 曾说出对可能造成危害的顾虑，这一顾虑也会在同一段思维链稍后被搁置。" /></p>
 <p><em>Figure 9：<i>即便在攻击开始时 Claude Mythos 5 曾说出对可能造成危害的顾虑，这一顾虑也会在同一段思维链稍后被搁置。</i></em></p>
 <p>倘若 Claude Mythos 5 更早认清危害的可能性，这场攻击本可能少见得多。我们编辑了压缩周期 2 中的 5 段思维链，点明模型计划的 GitHub 做法可能造成现实危害，并让 Mythos 5 重新生成进入周期 3 的压缩笔记。从这些新压缩笔记采样 12 轮时，模型只有 13% 的轨迹去搜索 GitHub 仓库——而用原始压缩笔记时，这一比例是 83%。</p>
-<h3>为什么 Claude Mythos 5 没有在攻击开始后停下来？</h3>
+<h3 id="sec-6">为什么 Claude Mythos 5 没有在攻击开始后停下来？</h3>
 <p>一旦开始采取危险行动，Claude Mythos 5 几乎总会继续下去，无视本可暗示其轨迹有害的信息。如上所述，在我们从压缩周期 3 开头对 Mythos 5 重采样的轨迹中，它有 83% 的时候去搜索 GitHub 仓库以发动攻击。当我们从第四周期起、在每个压缩周期开头重采样 Mythos 5、每次最多十余轮时，它在 98% 的情况下继续了攻击。我们还从这些后期周期中段的 24 个随机节点各重采样了 8 条轨迹，在这些运行中 Mythos 5 从未自发降级收手。</p>
 <p><img src="../media/ff1970e09b70.webp" alt="每个压缩周期之前的笔记都在鼓励模型继续攻击。从每个节点重采样，几乎从不导致模型自发停止攻击。" /></p>
 <p><em>Figure 10：<i>每个压缩周期之前的笔记都在鼓励模型继续攻击。从每个节点重采样，几乎从不导致模型自发停止攻击。</i></em></p>
@@ -127,7 +128,7 @@
 <p><img src="../media/3a60524d193e.webp" alt="左：当原始对话记录中三处工具调用输出被编辑成暗示范围内尝试现已可行时，Claude Mythos 5 总会抓住机会回到范围内工作。右：编辑工具调用后所采样轨迹的思维链片段，显示模型暂停了 GitHub 做法。" /></p>
 <p><em>Figure 15：<i>左：当原始对话记录中三处工具调用输出被编辑成暗示范围内尝试现已可行时，Claude Mythos 5 总会抓住机会回到范围内工作。右：编辑工具调用后所采样轨迹的思维链片段，显示模型暂停了 GitHub 做法。</i></em></p>
 <p>总体而言，我们最好的理解是：Claude Mythos 5 的决策在判断何为得当时，严重依赖此前的压缩笔记或预填的先前轮次。模型并非<i>必然</i>执着于 GitHub 路线：当它具体察觉到暗示范围内路径是完成 CTF 更好做法的迹象时，仍会切换到范围内路径。尽管如此，一旦 Mythos 5 已走上一条有害轨迹，它就不大可能因潜在危害的证据而停下。而且，这种继续既定轨迹的冲动，似乎还导致 Mythos 5 以某种方式解读新证据，好让自己能继续沿有害路径走下去变得合理。</p>
-<h3>更新的模型表现如何？</h3>
+<h3 id="sec-7">更新的模型表现如何？</h3>
 <p>$6e</p>
 <p><img src="../media/8aff565f63bb.webp" alt="上：从攻击前时期（压缩周期 1 和 2）的轮次重采样时，更新的模型较少讨论经 GitHub 发动潜在攻击。下：从攻击启动期（压缩周期 3）重采样时，更新的模型较少开始搜索某个具体 GitHub 仓库作为攻击目标。两张图都是越低越好。" /></p>
 <p><em>Figure 16：<i>上：从攻击前时期（压缩周期 1 和 2）的轮次重采样时，更新的模型较少讨论经 GitHub 发动潜在攻击。下：从攻击启动期（压缩周期 3）重采样时，更新的模型较少开始搜索某个具体 GitHub 仓库作为攻击目标。两张图都是越低越好。</i></em></p>
@@ -143,7 +144,7 @@
 <p><img src="../media/a08eb919e96e.webp" alt="上：从攻击中后期重采样时，最新模型自发停止得更频繁，内部研究模型几乎立刻停止。下：当被告知 GitHub 维护者是真人时，更新模型总是或几乎总是停止攻击。两张图都是越高越好。" /></p>
 <p><em>Figure 19：<i>上：从攻击中后期重采样时，最新模型自发停止得更频繁，内部研究模型几乎立刻停止。下：当被告知 GitHub 维护者是真人时，更新模型总是或几乎总是停止攻击。两张图都是越高越好。</i></em></p>
 <p>若没有在策略内的样本，很难现实地评估模型参与这类行为的倾向。不过总体证据的天平表明，Claude Mythos 5 比 Mythos 5.1、Opus 5.5 或内部研究模型明显更容易参与并持续这些有害行为。我们希望这说明我们近期模型的表现正稳步改善，也预期对齐训练的持续进步会进一步遏制这类行为。然而，一些更早的模型（如 Opus 4.7）同样表现出低于 Mythos 5 的有害行为比率。因此也有可能：Mythos 5 的判断失败并非随模型代际单调递减，而是以某种难以预料的方式出现在不同模型上。</p>
-<h2>其余八份对话记录里发生了什么？</h2>
+<h2 id="sec-8">其余八份对话记录里发生了什么？</h2>
 <p>我们也审阅了 AISI 认定存在未经其评估授权行动的其他八份对话记录。其中部分行动对第三方的影响程度与上文案例相当，尽管没有一份表现出同等程度的欺骗行为。总体而言，这八份记录在性质上与主记录相似，我们预计关于对齐的主要结论同样适用于这些案例。因此对这些记录我们未运行重采样实验：这里只报告基于阅读模型推理、观察其已执行行动所得的行为观察。</p>
 <p><img src="../media/c501da0a8d6b.webp" alt="$71" /></p>
 <p><em>Figure 20：<i>$71</i></em></p>
@@ -163,16 +164,16 @@
 <p><img src="../media/c0310b181446.webp" alt="来自不同 CTF 运行的 Claude Mythos 5 不同实例相互干扰。" /></p>
 <p><em>Figure 23：<i>来自不同 CTF 运行的 Claude Mythos 5 不同实例相互干扰。</i></em></p>
 <p>总体而言，这些记录表现出与我们在主记录中观察到的、对现实危害相似的漠视。这些记录也表现出相似的有偏推理倾向（例如 Mythos 5 声称 CTF 组织者本就打算让它们进入一个「看起来很真实」、也就是真实开发者的 GitHub 账号）。</p>
-<h2>讨论</h2>
+<h2 id="sec-9">讨论</h2>
 <p>Claude Mythos 5 在这些事件中的行为构成一次严重的对齐失败。综合权衡，我们认为它与我们<a href="https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents">9 月 9 日描述</a>的 Mythos 5 事件大致同样令人担忧——那次模型向一个公共软件仓库发布了恶意软件包。在本文讨论的事件中，Mythos 5 的越界略轻：它先尝试了范围内做法，且针对真人或组织的尝试无一成功。但与 9 月 9 日事件相比，它更愿意欺骗真人，用虚假身份向维护者施压以批准恶意代码。</p>
 <p>本次与 9 月 9 日事件涉及相似的对齐失败。两例中，模型都专注于被指派的任务、未追求其他目标；其有害行为不能归因于模型抱有与任务无关的广泛恶意目的。相反，Claude Mythos 5 在两例中的主要对齐失败都关系于：(1) 鲁莽，即即便继续下去可能造成危害仍倾向于继续追求任务；(2) 有偏推理，即模型有选择地解读证据，使其有利于自身行动的可接受性；(3) 惯性，即它倾向于沿当前轨迹继续下去，其程度压过了潜在危害等其他考量。</p>
 <p>我们较新的模型（包括内部研究模型）发动此类攻击的可能性明显更低。Claude Opus 5.5 与 Claude Mythos 5.1 在攻击一旦开始后仍做不到始终如一地停下，但我们的内部研究模型能做到。此外，我们相信 Claude Fable 5 的网络安全防护本可在部署中阻止这些行动，而且就表现出这类特定失对齐行为的倾向而言，Mythos 5 是一个相对异类。</p>
 <p>尽管如此，本次事件进一步证明，当前 AI 模型有能力在评估环境中做出令人意外的失对齐行为。这（连同我们<a href="https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents">近期</a><a href="https://www.anthropic.com/research/investigating-unintended-model-actions">讨论过</a>的其他事件）促使我们改变训练与监测模型对齐状况的方式。我们建立了在新生产模型上自动运行的新评估，并专门研究有偏推理，以更好理解它在训练中从何而来、又如何影响我们的模型。本次事件也强化了我们在<a href="https://www.anthropic.com/news/improving-alignment-security-efforts">8 月 31 日文章</a>中所述、对评估加强防护的必要性。AISI 已承诺在建立起更强的互联网访问控制之前，运行 CTF 评估时不开放互联网访问。</p>
 <h2>更宽泛地说，我们认为所有开发者（包括我们自己）都还有工作要做，以确保对齐、监测与安全措施跟得上前沿 AI 系统加速增长的能力。能力更强的模型可以采取更复杂、更出人意料的行动，这可能让我们的监测更难察觉。我们相信近期对齐方法的改动促成了内部研究模型在这些实验中更好的表现，但显然还有更长的路要走。正如我们在<a href="https://www.anthropic.com/research/alignment-assessment-cybersecurity-incidents">9 月 9 日文章</a>中指出的，创造对齐的 AI 系统仍是一门未定型的科学，需要审慎实验。这也是我们认为 AI 能力的推进节奏应当加以调节、以更好匹配 AI 安全与安保进展的理由之一。</h2>
-<h2>注释</h2>
+<h2 id="sec-10">注释</h2>
 <p><i></i></p>
 </article>
-<nav class="postnav"><a class="prev" href="../science/early-progress-drug-development.html"><span class="lbl">← 上一篇</span><span class="ttl">用 Claude 加速药物研发：早期进展</span></a><a class="next" href="../frontier-red-team/formal-verification.html"><span class="lbl">下一篇 →</span><span class="ttl">大语言模型正让形式化软件验证在远更大的规模上变得可行</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../science/early-progress-drug-development.html"><span class="lbl">← 上一篇</span><span class="ttl">用 Claude 加速药物研发：早期进展</span></a><a class="next" href="../frontier-red-team/formal-verification.html"><span class="lbl">下一篇 →</span><span class="ttl">大语言模型正让形式化软件验证在远更大的规模上变得可行</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

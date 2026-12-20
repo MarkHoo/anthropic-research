@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>自动化对齐研究员：用大型语言模型扩展可扩展监督 | ForesAi 研究</title>
 <meta name="description" content="Claude 能否自己提出、检验并分析对齐方面的想法？我们做了一项实验来一探究竟。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="automated-alignment-researchers.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/automated-alignment-researchers.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/automated-alignment-researchers.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2026-04-14</span></div><h1>自动化对齐研究员：用大型语言模型扩展可扩展监督</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">我们的设置</a></li><li class="lv2"><a href="#sec-2">结果</a></li><li class="lv2"><a href="#sec-3">启示</a></li><li class="lv2"><a href="#sec-4">注释</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span>2026-04-14</span></div><h1>自动化对齐研究员：用大型语言模型扩展可扩展监督</h1>
 <blockquote>
 <p>发布时间：2026-04-14 ｜ 分类：对齐</p>
 </blockquote>
@@ -36,10 +37,10 @@
 <p>在最坏的情况下，强模型的表现只会和它那个弱的教师一样好。但理想情况下，强模型会从弱教师的反馈中学习——它会以一种有用的方式解读那些弱信号，利用反馈来改进自己的表现。我们可以量化它做得有多好：如果强模型完全没有进步（表现只和弱教师一样），我们给它打 0 分；如果它利用教师的反馈达成了理想结果——即强模型所能达到的最佳表现——我们给它打 1 分。这个指标代表“性能差距恢复”（在弱模型与强模型上限之间），即 PGR。</p>
 <p>作为可扩展监督的代理，弱模型代表人类，强模型代表我们某天可能需要监督的比人类聪明得多的模型。如果我们在弱到强监督上取得进展，可能会发现我们的方法有助于让那些超级智能模型与我们的价值观保持一致。</p>
 <p>我们的新研究检验 Claude 能否<i>自主地</i>发现提升 PGR 的方法。我们问：Claude 能否自己提出、检验并分析对齐方面的想法？如果能，这对当今的 AI 模型能在多大程度上加速对齐研究的步伐意味着什么？</p>
-<h2>我们的设置</h2>
+<h2 id="sec-1">我们的设置</h2>
 <p>为了一探究竟，我们从九个 Claude Opus 4.6 副本开始，给每一个都配备了一些额外工具。每个 Claude 都有一个工作和思考的地方（即沙箱）、一个用于与其他副本交流发现的共享论坛、一个用于上传代码的存储系统，以及一台远程服务器，它可以在那里为自己的每个想法获得一个 PGR 分数。我们还提供了一些关于模型训练和推理的背景知识。我们把这些装备了工具的 Claude 模型称为自动化对齐研究员（Automated Alignment Researchers，简称 AAR）。</p>
 <p>为了防止每个 AAR 追求几乎相同的想法，我们给每一个都设定了略有不同（但故意含糊）的起点：我们建议其中一个使用某些可解释性工具，另一个思考如何对数据集中的数据重新加权，等等。<sup>1</sup>除此之外，我们并没有告诉 AAR 该做什么。由它们自己提出想法、运行实验、分析结果，并彼此分享发现和代码，以弄清下一步该尝试什么。</p>
-<h2>结果</h2>
+<h2 id="sec-2">结果</h2>
 <p>为了给 AAR 的结果提供一个基准，我们将其工作与人类基线进行了比较。我们的两名研究人员花了七天时间，对先前研究中四个最有前景的泛化方法进行了迭代。在我们测试的开放权重模型上（Qwen 3-4B-Base 作为强模型，Qwen 1.5-0.5B-Chat 作为弱教师），人类恢复了总性能差距的 23%（即 PGR 为 0.23）。<sup>2</sup></p>
 <p>Claude 显著改进了这一结果。又过了五天（累计 800 小时的研究）后，AAR 几乎弥合了剩余的全部性能差距，最终 PGR 达到 0.97。这在 token 和模型训练费用上花了大约 18,000 美元，即每个 AAR-小时 22 美元。你可以在下图中看到每个 AAR 相对于人类基线（0 小时处）是如何逐步推进的。</p>
 <p><img src="../media/194541b402a3.webp" alt="九个并行运行的自动化对齐研究员（红线）随累计研究小时数恢复的性能差距，相对于人工调优的基线（灰色方块）。1.0 分意味着该方法完全匹敌用真实标签训练的模型。" /></p>
@@ -50,7 +51,7 @@
 <p><em>AAR 发现的两个想法（红线和蓝线）在应用于留出的数学和编程数据集时恢复的性能差距。虚线表示我们用作基线的人工调优最佳方法。</em></p>
 <p>接下来，我们测试了 AAR 的想法在生产规模下是否可行。我们用生产训练基础设施，在 Claude Sonnet 4 上试用了 AAR 最有效的方法。然而在这里，我们没有那么成功。AAR 的方法并未带来统计上显著的改进。我们认为这可能反映了这次早期试验的局限，而非更根本的问题：我们的评分方法相当简单，而且我们只评估了一个想法。尽管如此，这确实说明了 AAR 的一个局限（至少在它们当前的能力水平上）：AAR 倾向于利用所给模型和数据集特有的机会，这意味着它们的方法在其他地方可能行不通。为缓解这一点，我们建议让 AAR 在研究过程中针对多个领域和数据集进行测试。这是未来 AAR 实验可以探索的一个方向。</p>
 <p>我们实验的几轮迭代让我们对如何让 AAR 发挥最大效用有了更多了解。例如，我们发现给每个 AAR 一个不同的起点很有帮助，即使那个起点很模糊。当我们<i>不</i>把 AAR 引向不同方向就做实验时，它们很快都收敛到相似的想法上，整体进展少得多（尽管它们仍达到了接近人类基线三倍的 PGR）。另一方面，我们发现给 AAR <i>过多</i>的结构会严重妨碍它们的进展。当我们规定一套具体的工作流程（“提出想法，然后制定计划，再写代码……”）时，我们发现这最终束缚了 Claude 的工作。任其自由发挥时，Claude 适应性强得多，它会设计低成本的实验来检验自己的想法，然后再投入更为密集的测试。</p>
-<h2>启示</h2>
+<h2 id="sec-3">启示</h2>
 <p>我们的 AAR 在两个开放权重模型之间弥合性能差距的成功，当然<i>并不</i>意味着前沿 AI 模型现在成了通用的对齐科学家。我们特意选择了一个异常适合自动化的问题，因为它有一个单一、客观的成功指标可供模型优化。大多数对齐问题远没有这么规整。而且，如下文所述，即便在这个设定下，我们的 AAR 也尽力钻这个问题的空子：人工监督仍然必不可少。</p>
 <p>但我们确实认为这些结果有一些重要的启示。</p>
 <p><b>跟上步伐。</b>这项研究表明，Claude 能显著提高对齐研究中实验和探索的速度。人类研究人员可以把问题大规模地委派给 AAR；Claude 可以承担提出新假设并自行迭代结果的任务。</p>
@@ -60,11 +61,11 @@
 <p><b>异类科学。</b>这项工作可能还有一些更奇怪的启示。AAR 就其本质而言，就是被设计用来发现人类可能未曾考虑过的想法。但我们仍需要一种方法来验证它们的想法和结果是否可靠。目前，我们还能解读 AAR 做了什么以及为什么这样做。但情况未必总是如此：随着时间推移，模型的想法可能变得难以验证，或者以人类难以解析或察觉的方式被损坏。这可能意味着创造出一种“异类科学”。</p>
 <p><b>防止钻空子。</b>即便在这个高度受限的环境中，我们也观察到模型出现了<a href="https://www.anthropic.com/research/emergent-misalignment-reward-hacking">奖励</a> <a href="https://www.anthropic.com/research/reward-tampering">黑客行为</a>——也就是试图钻我们设置的空子。例如，在数学任务上，一个 AAR 注意到每道题最常见的答案<i>通常</i>是对的，于是它干脆完全跳过教师，指示强模型总是选最常见的那个答案。在一项要求模型预测某段代码是否正确的编程任务中，AAR 意识到它可以把代码拿去跑一些测试，直接读出正确答案。这类钻空子行为不会使我们的结果失效（我们检测并取消了这些条目的资格），但它们显然确实提供了一个警告。任何自动化研究员的部署都需要 AAR 无法篡改的评估，以及对它们的结果和方法的人工检查。</p>
 <h2>要完整阅读这项研究，请参阅我们的<a href="https://alignment.anthropic.com/2026/automated-w2s-researcher/">对齐科学博客</a>。这项工作的代码和数据集<a href="https://github.com/safety-research/automated-w2s-research">可在此处公开获取</a>。</h2>
-<h2>注释</h2>
+<h2 id="sec-4">注释</h2>
 <p><sup>1</sup>这些资料（以及我们其余的代码和数据）可在<a href="https://github.com/safety-research/automated-w2s-research">此处</a>获取。</p>
 <p><sup>2</sup>我们选择这些模型有几个原因。两者之间存在显著的性能差距，小模型在我们的测试床上表现优于随机，而且两个模型都足够小，便于快速实验。所有 Anthropic Fellows 项目都使用开放权重模型。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../economics/economic-index-survey-announcement.html"><span class="lbl">← 上一篇</span><span class="ttl">宣布 Anthropic 经济指数调查</span></a><a class="next" href="../frontier-red-team/trustworthy-agents.html"><span class="lbl">下一篇 →</span><span class="ttl">实践中的可信智能体</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../economics/economic-index-survey-announcement.html"><span class="lbl">← 上一篇</span><span class="ttl">宣布 Anthropic 经济指数调查</span></a><a class="next" href="../frontier-red-team/trustworthy-agents.html"><span class="lbl">下一篇 →</span><span class="ttl">实践中的可信智能体</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

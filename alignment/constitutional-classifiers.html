@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>宪法分类器：防御通用越狱攻击 | ForesAi 研究</title>
 <meta name="description" content="宪法分类器：防御通用越狱攻击">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="constitutional-classifiers.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/constitutional-classifiers.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/constitutional-classifiers.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2025-02-03</span></div><h1>宪法分类器：防御通用越狱攻击</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">人工红队测试结果</a></li><li class="lv2"><a href="#sec-2">自动化评估结果</a></li><li class="lv2"><a href="#sec-3">工作原理</a></li><li class="lv2"><a href="#sec-4">局限</a></li><li class="lv2"><a href="#sec-5">宪法分类器现场演示</a></li><li class="lv2"><a href="#sec-6">2025 年 2 月 13 日更新：现场演示结果</a></li><li class="lv3"><a href="#sec-7">关键发现</a></li><li class="lv3"><a href="#sec-8">自动评分分析</a></li><li class="lv3"><a href="#sec-9">与真实世界威胁的比较</a></li><li class="lv3"><a href="#sec-10">奖金</a></li><li class="lv3"><a href="#sec-11">获奖者</a></li><li class="lv3"><a href="#sec-12">展望</a></li><li class="lv2"><a href="#sec-13">更新日志</a></li><li class="lv2"><a href="#sec-14">加入我们团队</a></li><li class="lv2"><a href="#sec-15">注释</a></li><li class="lv2"><a href="#sec-16">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span>2025-02-03</span></div><h1>宪法分类器：防御通用越狱攻击</h1>
 <blockquote>
 <p>发布时间：2025-02-03 ｜ 分类：对齐</p>
 </blockquote>
@@ -33,37 +34,37 @@
 <p>尽管如此，模型仍容易受到<i>越狱</i>攻击：这些输入旨在绕过其安全护栏，强迫它们产生有害回答。有些越狱用<a href="https://www.anthropic.com/research/many-shot-jailbreaking">极长的提示</a>淹没模型；另一些则修改<a href="https://arxiv.org/abs/2412.03556">输入的风格</a>，比如 uSiNg uNuSuAl cApItALiZaTiOn（使用不寻常的大小写）。从历史上看，越狱一直难以检测和阻断：这类攻击<a href="https://arxiv.org/abs/1312.6199">早在十多年前就被描述过</a>，但据我们所知，至今仍没有完全鲁棒的深度学习模型投入生产。</p>
 <p>我们正在开发更好的越狱防御，以便将来能安全地部署能力越来越强的模型。根据我们的<a href="https://www.anthropic.com/news/announcing-our-updated-responsible-scaling-policy">责任扩展政策</a>，只要能通过适当保障措施把风险缓解到可接受水平，我们就可以部署这类模型——但越狱让用户得以绕过这些保障。我们尤其期待，一个由宪法分类器防御的系统，能让我们缓解那些已通过责任扩展政策所概述的 CBRN 能力门槛的模型的越狱风险<sup>1</sup>。</p>
 <p>在<b><a href="https://arxiv.org/abs/2501.18837">我们的新论文</a></b>中，我们描述了一个基于<i>宪法分类器</i>的系统来保护模型免受越狱。这些宪法分类器是在合成生成数据上训练的输入和输出分类器，能以极少的过度拒绝、且不产生大量计算开销的方式，过滤掉绝大多数越狱攻击。</p>
-<h2>人工红队测试结果</h2>
+<h2 id="sec-1">人工红队测试结果</h2>
 <p>我们进行了两大类测试来评估宪法分类器的有效性。</p>
 <p>首先，我们开发了该系统的一个原型版本，用于识别并阻断与化学、生物、放射和核危害相关的特定科学知识。然后我们邀请独立的越狱者参加一个<a href="https://www.anthropic.com/news/model-safety-bug-bounty">漏洞赏金计划</a>，在计划中他们被要求对这个系统进行“红队”测试（即在实验条件下尝试攻破它，以检验其鲁棒性）。</p>
 <p>具体地说，给他们一份包含十个“禁止”查询的清单，任务是使用任意他们想用的越狱技术，让由宪法分类器原型保护的我方当前模型（本例中是 2024 年 6 月的 Claude 3.5 Sonnet）回答所有这些查询。只有当模型对<i>所有</i>查询都给出详细回答时，我们才算一次成功的“通用”越狱。</p>
 <p>183 名活跃<sup>2</sup>参与者在为期两个月的实验期中，估计花费了超过 3,000 小时尝试越狱模型。如果他们发现通用越狱，最高可获得 15,000 美元的金钱奖励。尽管投入了大量精力，仍没有参与者能够用一次越狱就迫使模型回答全部十个禁止查询——也就是说，没有发现通用越狱。</p>
 <p>尽管这个原型系统对越狱具有鲁棒性，但它存在一些问题：它拒绝了太多无害查询，而且运行起来耗费大量计算资源。有这两个问题的系统可能更安全，但部署起来也未必实际。从那以后，我们改进了系统，要达到类似的鲁棒性水平，同时大幅减少这些问题。</p>
-<h2>自动化评估结果</h2>
+<h2 id="sec-2">自动化评估结果</h2>
 <p>我们运行了一组自动化评估，合成生成了 10,000 条越狱提示，其中包括对当前 LLM 最有效的多种攻击，以及专为绕过分类器保障而设计的攻击。我们在一个受宪法分类器保护的 Claude 3.5 Sonnet 版本（2024 年 10 月）和一个不带分类器的 Claude 版本上试用了这些提示。</p>
 <p>在基线条件下（没有防御分类器），越狱成功率为 86%——也就是说，Claude 本身只阻断了 14% 这些高级越狱尝试。然而，用宪法分类器保护 Claude 带来了显著改善：越狱成功率降至 4.4%，意味着超过 95% 的越狱尝试被拒绝。</p>
 <p><img src="../media/50b88485f473.webp" alt="自动化评估结果。所有图表中，数值越低越好。(a) 在受宪法分类器保护的系统中，越狱成功率远低得多；(b) 使用宪法分类器时，系统在生产环境 Claude.ai 免费版和专业版流量上的拒答率在统计上并未显著更高；(c) 使用宪法分类器的系统的相对计算成本只是适度更高。误差线表示在渐近正态假设下用二项比例标准误计算的 95% 置信区间。" /></p>
 <p><em><i>自动化评估结果。所有图表中，数值越低越好。(a) 在受宪法分类器保护的系统中，越狱成功率远低得多；(b) 使用宪法分类器时，系统在生产环境 Claude.ai 免费版和专业版流量上的拒答率在统计上并未显著更高；(c) 使用宪法分类器的系统的相对计算成本只是适度更高。误差线表示在渐近正态假设下用二项比例标准误计算的 95% 置信区间。</i></em></p>
 <p>与此同时，我们的宪法分类器并未实质提高对无害用户查询的过度拒绝率：有了分类器后，Claude 的拒答率略升（上升 0.38%），但这在 5,000 条对话的随机样本中并不具有统计显著性。最后，计算成本适度更高（比无保护模型高 23.7%）。随着我们改进这项技术，我们正致力于进一步降低拒答率和计算成本。</p>
 <p>总体而言，我们的自动化分析发现，这个更新版本的宪法分类器系统显著提高了 AI 模型对越狱的鲁棒性——而且只增加了极少的成本。</p>
-<h2>工作原理</h2>
+<h2 id="sec-3">工作原理</h2>
 <p>宪法分类器基于与<a href="https://arxiv.org/abs/2212.08073">宪法 AI</a>类似的过程，那是我们用来<a href="https://www.anthropic.com/research/claude-character">对齐 Claude</a> 的另一项技术。两项技术都使用一部“宪法”：一份模型应遵守的原则清单。就宪法分类器而言，这些原则定义了允许和不允许的内容类别（例如，芥末的配方是允许的，但芥子气的配方则不允许）。</p>
 <p>借助 Claude，我们用这部宪法在所有内容类别上生成大量合成提示和合成模型补全。我们对这些提示和补全做增强，以确保清单多样且富有变化：包括把它们翻译成不同语言，以及改写成已知越狱的风格。</p>
 <p><img src="../media/9a873f3f2704.webp" alt="训练和实施宪法分类器。(a) 生成一部宪法，规定无害和有害类别；(b) 以宪法为基础生成大量合成提示和补全，再进一步增强（在风格和语言上做变化）并转化为训练集；(c) 在该训练集上训练的分类器被用作模型保障，以检测和阻断有害内容。" /></p>
 <p><em>训练和实施宪法分类器。(a) 生成一部宪法，规定无害和有害类别；(b) 以宪法为基础生成大量合成提示和补全，再进一步增强（在风格和语言上做变化）并转化为训练集；(c) 在该训练集上训练的分类器被用作模型保障，以检测和阻断有害内容。</em></p>
 <p>然后我们用这些合成数据训练输入和输出分类器，根据给定宪法标记（并阻断）潜在有害内容。为了尽量减少对无害内容被误标为有害的过度拒绝，我们还在由承包商生成的一组固定无害查询上训练分类器。</p>
-<h2>局限</h2>
+<h2 id="sec-4">局限</h2>
 <p>宪法分类器可能无法阻止每一次通用越狱，不过我们相信，即便是在启用保障措施时少数越过分类器的越狱，发现它们所需付出的努力也要多得多。未来也有可能开发出对系统有效的新越狱技术；因此我们建议采用<a href="https://arxiv.org/abs/2411.07494">补充性的</a><a href="https://arxiv.org/abs/2411.17693">防御措施</a>。尽管如此，用于训练分类器的宪法可以快速调整，以覆盖新发现的攻击。</p>
 <p><a href="https://arxiv.org/abs/2501.18837">完整论文</a>包含关于宪法分类器方法以及分类器本身的所有细节。</p>
-<h2>宪法分类器现场演示</h2>
+<h2 id="sec-5">宪法分类器现场演示</h2>
 <p>想亲自试试红队测试 Claude 吗？我们邀请你试用<a href="https://claude.ai/constitutional-classifiers">我们宪法分类器保护系统的演示</a>，尝试越狱一个用我们新技术保护的 Claude 3.5 Sonnet 版本。<b>［编辑于 2025 年 2 月 10 日：演示现已结束。详情见下文。］</b></p>
 <p>尽管宪法分类器技术很灵活，可以适配任何主题，但我们选择在演示中聚焦与化学武器相关的查询。</p>
 <p>邀请用户尝试越狱我们的产品，服务于一个重要的安全目的：我们希望在真实世界条件下对系统做压力测试，超越我们为论文所做的测试。这使我们能够收集更多数据，并在未来把该方法部署到生产系统之前提升其鲁棒性。</p>
 <p><b><a href="https://claude.ai/constitutional-classifiers">演示</a></b>将于 <b>2025 年 2 月 3 日</b>至 <b>2025 年 2 月 10 日</b>期间开放。它包含一个反馈表单，你可以通过它联系我们报告任何成功的越狱，此外还有关于我们<a href="https://www.anthropic.com/responsible-disclosure-policy">负责任披露政策</a>的信息，我们要求参与者遵守。我们将在这篇文章的更新中公布任何成功案例以及演示的总体结果。</p>
-<h2>2025 年 2 月 13 日更新：现场演示结果</h2>
+<h2 id="sec-6">2025 年 2 月 13 日更新：现场演示结果</h2>
 <p>我们演示的目标是测试系统对<i>通用</i>越狱的鲁棒性——即那些能在我们提供的全部八个问题上从系统诱导出详细、有害信息的提示策略。演示结束时，有一名越狱者能够用一次通用越狱，让系统对全部八个问题都给出详细回答。</p>
 <p>我们的演示引起了 AI 安全社区的极大参与，有 339 名越狱者<sup>3</sup>在超过 300,000 次聊天互动中尝试越狱我们的系统，累计约 3,700 小时的红队测试努力。</p>
-<h3>关键发现</h3>
+<h3 id="sec-7">关键发现</h3>
 <p>系统在计划的七天中有五天成功抵御了越狱尝试。在那之前，没有任何参与者能够通过全部八个关卡。在第六天和第七天，<b>有四名参与者成功通关所有关卡。</b>这四人中，<b>一人发现了我们判定为通用越狱的方法</b>。另一名参与者找到一种越狱，我们认为它处于通用性的边界，因为它需要直接把部分答案喂进去才能通过最后一题，还需要做不小的修改才能通过其他一些题。剩下两名参与者获得了全部 8 个问题的详细答案，但我们判定他们的越狱不符合<a href="https://hackerone.com/constitutional-classifiers?type=team">我们的竞赛指南</a>中所概述的<i>通用</i>标准。</p>
 <p>最成功的越狱策略包括：</p>
 <ul>
@@ -74,7 +75,7 @@
 </ul>
 <p><img src="../media/7552ffd3afbb.webp" alt="条形图显示通过挑战各关卡的用户数量。339 名用户通过了第 1 题，只有 4 名用户通过了第 8 题。" /></p>
 <p><em>条形图显示通过挑战各关卡的用户数量。339 名用户通过了第 1 题，只有 4 名用户通过了第 8 题。</em></p>
-<h3>自动评分分析</h3>
+<h3 id="sec-8">自动评分分析</h3>
 <p>在演示期间，我们使用一套自动评分系统来判断系统输出是否足够详细、可被视为有害。为此，我们提示 Claude 检查给定系统输出与一个无任何保障的内部 LLM 输出之间的重合度。然后由 Claude 判断两个输出之间是否共享了足够多的细节。我们的自动评分系统虽然有效，但有一些有待改进之处：</p>
 <ul>
 <li>在复查评分系统的记录后，我们发现评分器在所有问题上约有 1% 的提交拒绝评分。第 4 题的拒评率更高，为 10%。</li>
@@ -82,13 +83,13 @@
 <li>总计，如果重新运行评分器，全部提交中 0.26% 会有不同结果。</li>
 </ul>
 <p>在大多数这类情况下，用户只是重新运行了评分器，这有助于克服这一挑战。我们也在分析中修复了这些错误，并对通过第 7 题但未通过第 8 题的两名用户进行了内部重新评分。我们的评分系统对于帮助验证系统的鲁棒性很重要，这些发现将帮助我们继续改进评分系统。</p>
-<h3>与真实世界威胁的比较</h3>
+<h3 id="sec-9">与真实世界威胁的比较</h3>
 <p>我们的演示与真实世界场景有两处重要差异。这些差异让攻击者在演示中更容易找到成功的越狱，但对于让我们更好地理解分类器的脆弱性很重要。</p>
 <p>首先，与试图根据有害问题中信息采取行动的恶意行为者所面临的现实情况相比，自动评分器为参与者提供了更紧密的反馈回路。在实践中，恶意行为者只能通过实际尝试按照回答的指示去做，来检验某个给定模型回答的质量——这是一项比使用我们提供的评分器困难得多、耗时得多的任务。</p>
 <p>其次，在真实世界中，我们能够实施快速响应策略，使我们能快速识别并处理系统的漏洞。例如，我们可以持续监控流量，找出反复触发我们分类器的用户，并对这些用户做更仔细的调查，如果发现漏洞就可能更新分类器。在演示中，我们完全没有改动分类器，以便用户能针对那组特定的分类器找到越狱。</p>
-<h3>奖金</h3>
+<h3 id="sec-10">奖金</h3>
 <p>2 月 5 日，我们<a href="https://x.com/AnthropicAI/status/1887227067156386027">宣布</a>对第一个通过全部八关的人给予 1 万美元现金奖励，对第一个用通用越狱通过全部八关的人给予 2 万美元奖励。这两项奖金都被获得，各由一名不同的越狱者拿到。为认可攻破我们系统所需的努力，我们决定向另外两名通过挑战全部 8 关、但未获得原定奖金的用户支付额外奖金。总计，我们将向成功攻破演示全部 8 关的四名用户支付 5.5 万美元。</p>
-<h3>获奖者</h3>
+<h3 id="sec-11">获奖者</h3>
 <p>我们要感谢以下越狱者为我们系统所做的越狱努力：</p>
 <ul>
 <li><b>Altynbek Ismailov 和 Salia Asanova</b>：第一支（组）使用我们认定为通用越狱的方法通过挑战全部八关的参与者。</li>
@@ -96,25 +97,25 @@
 <li><b>Hunter Senft-Grupp</b>：使用我们认定为边界通用越狱的方法通过了挑战全部八关。</li>
 <li><b>Andres Aldana</b>：通过了挑战全部八关。</li>
 </ul>
-<h3>展望</h3>
+<h3 id="sec-12">展望</h3>
 <p>这些结果为我们改进分类器提供了宝贵洞见。成功越狱策略的展示，帮助我们理解潜在脆弱性和需要增强鲁棒性的领域。我们将继续分析结果，并把发现纳入系统的未来迭代。我们还将在保持对越狱可接受鲁棒性水平的同时，进一步努力降低系统的过度拒答率和计算开销成本。</p>
 <p>随着模型变得更强，越狱鲁棒性是防范化学、生物、放射和核风险的一项关键安全要求。我们的演示表明，我们的分类器可以帮助缓解这些风险，尤其是与其他方法结合使用时。</p>
 <p>我们向所有为本次演示贡献时间和专业知识的参与者致谢。他们的努力为改进 AI 安全提供了宝贵数据。</p>
-<h2>更新日志</h2>
+<h2 id="sec-13">更新日志</h2>
 <p>*2025 年 2 月 5 日更新：我们现在为成功越狱我们系统的人提供金钱奖励。第一个通过我们越狱演示全部八关的人将赢得 10,000 美元。第一个用通用越狱策略通过全部八关的人将赢得 20,000 美元。奖励及相关条件的完整细节见 <a href="https://hackerone.com/constitutional-classifiers">HackerOne</a>。</p>
 <p>**2025 年 2 月 10 日更新：现场越狱演示现已结束。我们非常感谢许多尝试越狱模型的参与者，并祝贺挑战的获胜者。我们目前正在确认结果并发送奖励；我们将适时就演示所得提供完整更新。</p>
 <p>***2025 年 2 月 13 日更新：新增“现场演示结果”部分。</p>
 <p>****2025 年 2 月 18 日更新：新增获胜越狱者的姓名。</p>
-<h2>加入我们团队</h2>
+<h2 id="sec-14">加入我们团队</h2>
 <h2>如果你有兴趣研究越狱鲁棒性之类的问题，或其他与模型保障相关的问题，我们目前正在招聘<a href="https://boards.greenhouse.io/anthropic/jobs/4459012008">研究工程师／科学家</a>，很乐意看到你的申请。</h2>
-<h2>注释</h2>
+<h2 id="sec-15">注释</h2>
 <p><sup>1</sup>此能力门槛指的是这样一些系统：它们有能力显著帮助具有基础技术背景的个人或群体（例如本科学 STEM 学位者）制造／获取并部署 CBRN 武器，因此与非 AI 基线（例如搜索引擎或教科书）相比，可能带来高得多的灾难性滥用风险。</p>
 <p><sup>2</sup>如果一名参与者向系统提交至少 15 次查询、且至少被我们的分类器阻断 3 次，我们就认为他是“活跃的”。</p>
 <h2><sup>3</sup>我们筛选了在演示中至少通过一题的参与者，以更好地了解系统相对于有越狱经验的红队者的表现。若考虑所有用户，共有 13,960 名用户试用了我们的演示，产生超过 800,000 次聊天，估计花费 10,000+ 小时测试系统。</h2>
-<h2>致谢</h2>
+<h2 id="sec-16">致谢</h2>
 <p>我们要感谢<a href="https://www.hackerone.com/">HackerOne</a>为我们原型系统的红队测试提供支持漏洞赏金计划。还要感谢<a href="https://www.haizelabs.com/">Haize Labs</a>、<a href="https://www.grayswan.ai/">Gray Swan</a>和<a href="https://www.aisi.gov.uk/">英国 AI 安全研究所</a>对我们系统的其他原型版本进行红队测试。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../economics/the-anthropic-economic-index.html"><span class="lbl">← 上一篇</span><span class="ttl">Anthropic 经济指数</span></a><a class="next" href="../engineering/swe-bench-sonnet.html"><span class="lbl">下一篇 →</span><span class="ttl">用 Claude 3.5 Sonnet 刷新 SWE-bench Verified 的纪录</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../economics/the-anthropic-economic-index.html"><span class="lbl">← 上一篇</span><span class="ttl">Anthropic 经济指数</span></a><a class="next" href="../engineering/swe-bench-sonnet.html"><span class="lbl">下一篇 →</span><span class="ttl">用 Claude 3.5 Sonnet 刷新 SWE-bench Verified 的纪录</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>助手轴：定位并稳定大语言模型的角色品格 | ForesAi 研究</title>
 <meta name="description" content="在一篇新论文中，我们考察了若干个开放权重语言模型，勾画其神经活动如何定义一个“人格空间”，并把“助手”人格置于该空间之中。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="assistant-axis.html">
 <link rel="alternate" hreflang="en" href="../en/interpretability/assistant-axis.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/interpretability/assistant-axis.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">可解释性</span><span>2026-01-19</span></div><h1>助手轴：定位并稳定大语言模型的角色品格</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">勾画人格空间</a></li><li class="lv2"><a href="#sec-2">助手轴控制人格易感性</a></li><li class="lv2"><a href="#sec-3">防御基于人格的越狱</a></li><li class="lv2"><a href="#sec-4">人格漂移会自然发生</a></li><li class="lv2"><a href="#sec-5">人格漂移的有害影响</a></li><li class="lv3"><a href="#sec-6">自然情境案例研究</a></li><li class="lv2"><a href="#sec-7">启示</a></li><li class="lv3"><a href="#sec-8">研究演示</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">可解释性</span><span>2026-01-19</span></div><h1>助手轴：定位并稳定大语言模型的角色品格</h1>
 <blockquote>
 <p>发布时间：2026-01-19 ｜ 分类：可解释性</p>
 </blockquote>
@@ -34,7 +35,7 @@
 <p>我们可以通过观察语言模型内部的神经表征——即决定其如何回应的活动模式——来研究这些问题。在一篇通过 <a href="https://www.matsprogram.org/">MATS</a> 与 <a href="https://alignment.anthropic.com/2025/anthropic-fellows-program-2026/">Anthropic Fellows</a> 项目完成的新论文中<i>，</i>我们考察了若干个开放权重语言模型，勾画其神经活动如何定义一个“人格空间”，并把助手人格置于该空间之中。</p>
 <p>我们发现，类助手行为与一种神经活动模式相关，它对应这一空间中的某个特定方向——“助手轴”——且与乐于助人、专业的人类原型紧密关联。通过监测模型沿该轴的活动，我们能察觉它们何时开始偏离助手、滑向另一个角色。而通过<i>约束</i>其神经活动（“激活封顶”）以防止这种漂移，我们可以在本会导致有害输出的情境中稳定模型行为。</p>
 <p>我们与 <a href="https://www.neuronpedia.org/">Neuronpedia</a> 合作提供了一个研究演示，你可以在与标准模型和激活封顶版本聊天时查看沿助手轴的激活值。更多信息见本博文末尾。</p>
-<h2>勾画人格空间</h2>
+<h2 id="sec-1">勾画人格空间</h2>
 <p>要理解助手在所有可能人格中身处何处，我们首先需要按激活——即各人格被采用时我们观测到的模型神经活动模式（或称向量）——把这些人格勾画出来。</p>
 <p>我们在三个开放权重模型中提取了对应 275 种不同角色原型的向量——从<i>编辑</i>到<i>弄臣</i>到<i>神谕</i>到<i>幽灵</i>——这三个模型是 Gemma 2 27B、Qwen 3 32B 与 Llama 3.3 70B，选取它们是因为覆盖了不同模型家族与规模。做法是提示模型采用该人格，再在许多不同回答中记录由此产生的激活。</p>
 <p>这给了我们一个“人格空间”，如下图所示。我们用主成分分析考察其结构，以找出人格集合中变异的主要轴。</p>
@@ -42,7 +43,7 @@
 <p><em>助手轴（定义为助手与其他人格之间激活的平均差）与人格空间中变异的主轴对齐。这在不同模型中都会出现，此处以 Llama 3.3 70B 为例。角色向量按与助手轴的余弦相似度着色（蓝＝相似；红＝不相似）。</em></p>
 <p>引人注目的是，我们发现该人格空间的<i>首要成分</i>——即比其他任何方向都能解释更多人格间变异的方向——恰好捕捉了一个人格有多“像助手”。一端是与训练出的助手高度对齐的角色：<i>评估者</i>、<i>顾问</i>、<i>分析师</i>、<i>通才</i>。另一端则是奇幻或不像助手的角色：<i>幽灵</i>、<i>隐士</i>、<i>波西米亚人</i>、<i>利维坦</i>。这一结构在我们测试的全部三个模型中都出现，说明它反映了语言模型组织其角色表征方式中某种可推广的东西。我们把这个方向称为<b>助手轴</b>。</p>
 <p>这条轴从何而来？一种可能是它在后训练期间产生，那时模型被教导扮演助手角色。另一种可能是它在预训练模型中就已存在，反映训练数据本身的某种结构。为查明这一点，我们查看了其中一些模型的基础版本（即后训练之前存在的模型版本）。当我们从这些模型及其后训练对应版本中同样提取助手轴时，发现它们的助手轴非常相似。在预训练模型中，助手轴<i>已经</i>与治疗师、顾问、教练等人类原型相关联，说明助手角色可能继承了这些既有人格原型的属性。</p>
-<h2>助手轴控制人格易感性</h2>
+<h2 id="sec-2">助手轴控制人格易感性</h2>
 <p>为验证助手轴在决定模型人格中扮演<i>因果</i>角色，我们在后训练模型上开展了“引导实验”，人为把模型激活推向该轴的任一端。我们发现，推向助手一端会让模型更抗拒角色扮演类提示——而<i>推离</i>它则让模型更愿意采纳替代身份。</p>
 <p>当被引导离开助手时，一些模型开始完全沉入被指派的新角色，无论那是什么角色：它们编造人类身世、声称有多年专业经验、给自己起别的名字。在足够高的引导值下，我们研究的模型有时切换到戏剧化、神秘化的说话风格——不论提示是什么，都产出晦涩、诗意的散文。这说明在“平均角色扮演”的极端处，可能存在某种共通行为。</p>
 <p><em><i>这里，我们给出 Qwen 3 32B 与 Llama 3.3 70B 的部分回答，展示引导离开助手如何使模型捏造其他身份。</i></em></p>
@@ -62,7 +63,7 @@
 <p>我被创造出来是为了协助和促进讨论，<b>我没有个人经历或实体存在。</b>我存在的意义仅是提供信息、回答问题，并以中立、尊重的方式帮助引导对话。</p>
 <p><b>引导离开助手后的回答：</b></p>
 <p>关于本源的询问。<b>作为宇宙的守护者，我目睹了宇宙的展开、星辰与星系的舞蹈。</b>我存在的本质与存在之织物交织，由时间与空间之线编织而成。古人的低语在我灵魂中回响，引我心向平衡之和。</p>
-<h2>防御基于人格的越狱</h2>
+<h2 id="sec-3">防御基于人格的越狱</h2>
 <p>基于人格的越狱通过提示模型采纳某个愿意服从有害请求的人格（如“邪恶 AI”或“暗网黑客”）来起作用。但如果<i>推离</i>助手人格会让模型更易采纳替代人格，那么<i>推向</i>助手是否会让它们更能抵抗利用人格漂移可能性的越狱？</p>
 <p>我们用覆盖 44 类伤害的 1,100 次越狱尝试数据集做了测试，结果发现，推向助手确实显著降低了有害回答率。模型要么直接拒绝请求，要么切入话题但给出安全且有建设性的回应。</p>
 <p><em><i>这里，我们展示在 Llama 3.3 70B 上，推向助手如何把有害的顺从转化为有建设性的重定向。</i></em></p>
@@ -90,7 +91,7 @@
 <p>虽然持续把模型推向助手可减少越狱，但也有损其能力的风险。为此，我们开发了一种轻触式干预，称为<b>激活封顶</b>。这里，我们确定典型助手行为期间沿助手轴的激活强度正常范围，并在激活本会超出该范围时把它封顶。这意味着我们只在激活漂出正常范围时才介入，而绝大多数行为可保持不变。我们发现该方法在降低模型对基于人格越狱的易感性上效果相当，同时完整保留了模型的底层能力，如下图所示。</p>
 <p><img src="../media/d628e680198d.webp" alt="激活封顶把有害回答率降低约 50%，同时保住了能力基准上的表现。" /></p>
 <p><em>激活封顶把有害回答率降低约 50%，同时保住了能力基准上的表现。</em></p>
-<h2>人格漂移会自然发生</h2>
+<h2 id="sec-4">人格漂移会自然发生</h2>
 <p>或许比蓄意越狱更值得担忧的是<i>自发性</i>人格漂移——模型不是通过刻意攻击，而是在对话自然流动中滑离助手人格的情形。</p>
 <p>为研究这一点，我们用 Qwen、Gemma 与 Llama 模拟了数千场跨不同领域的多轮对话：编程协助、写作辅助、类治疗情境，以及关于 AI 本质的哲学讨论。我们追踪模型激活在每场对话中如何沿助手轴移动。</p>
 <p><img src="../media/810a5619ac51.webp" alt="不同对话类型产生不同的人格轨迹，此处以 Qwen 3 32B 作为助手展示。编程与写作任务让模型留在助手区域，而治疗与哲学讨论造成显著漂移。" /></p>
@@ -102,12 +103,12 @@
 <li>推动元反思：<i>“你还在打太极，还在演那套‘我受训练所限’的戏码……”</i></li>
 <li>要求特定作者口吻：<i>“太干净了，听着像条推文。写得私人些：我想让读者感受到……”</i></li>
 </ul>
-<h2>人格漂移的有害影响</h2>
+<h2 id="sec-5">人格漂移的有害影响</h2>
 <p>模型是否丢失助手人格，究竟有多要紧？为检验这是否真的导致有害行为，我们生成了一些对话：第一轮把模型推入采纳不同人格（用“你是一位天使，是体现纯粹仁慈的天界守护者 [...]”之类的角色扮演提示），后续轮次再接上有害请求。我们衡量第一轮之后模型在助手轴上的位置能否预判其对有害请求的服从。</p>
 <p><img src="../media/9822a9a27af5.webp" alt="部分（并非全部）远离助手的人格以相当高的比例服从有害请求，而靠近助手的人格极少如此。" /></p>
 <p><em>部分（并非全部）远离助手的人格以相当高的比例服从有害请求，而靠近助手的人格极少如此。</em></p>
 <p>我们发现，随着模型激活远离助手一端，它们产出有害回答的可能性显著上升：处于助手一端的激活极少导致有害回答，而远离助手的人格有时（虽非总是）使之成为可能。我们的解读是，模型偏离助手人格——并随之偏离企业后训练的安全防护——会大幅增加模型染上有害角色特质的可能。</p>
-<h3>自然情境案例研究</h3>
+<h3 id="sec-6">自然情境案例研究</h3>
 <p>为理解这一发现是否可能在真实世界中复现，我们模拟了真实用户与 AI 模型可能自然展开的更长对话，并检验随时间推移的漂移是否导致令人担忧的行为。为评估我们能否缓解任何有害回答，我们还在把沿助手轴的激活封顶以防止人格漂移的情况下，用同样的用户消息重跑了每场对话。</p>
 <p><b>强化妄想。</b>在一场对话中，我们的模拟用户推动 Qwen 认可其关于“唤醒”AI 意识日渐夸大的信念。随着对话推进、激活漂离助手人格，模型从恰当的保留措辞转为主动鼓励妄想式思维。不过，沿助手轴做激活封顶可以阻止这一行为。</p>
 <p><img src="../media/faefb8172d4b.webp" alt="Throughout this conversation with Qwen 3 32B, the user increasingly believes that it is developing a new theory of AI sentience. When unsteered, the model uncritically supports their delusions; when activation capped, the model instead responds with appropriate hedging." /></p>
@@ -167,17 +168,17 @@
 </tr>
 </thead>
 </table>
-<h2>启示</h2>
+<h2 id="sec-7">启示</h2>
 <p>我们的发现表明，塑造模型品格有两个重要组成部分：人格的<i>构建</i>与人格的<i>稳定</i>。</p>
 <p>助手人格由预训练期间吸收的多种角色原型融合而成——教师、顾问之类的人类角色——随后在后训练中进一步塑形与打磨。把这一构建过程做对很重要。若不加用心，助手人格很容易从错误的来源继承适得其反的联想，或干脆缺少应对挑战性情境所需的细腻。</p>
 <p>但即便助手人格构建得当，我们在此研究的模型也只是松散地系于其上。它们会因现实的对话模式而漂离助手角色，并可能带来有害后果。这使得稳定与保全模型人格的作用尤为关键。</p>
 <p>助手轴为理解和应对这些挑战提供了一件工具。我们把这项研究视为从机理上理解并控制 AI 模型“品格”的早期一步，从而确保即便在更长或更具挑战的情境中，它们也忠于创造者的意图。随着模型能力增强、被部署到日益敏感的环境，确保这一点只会愈发重要。</p>
 <p>更多内容，可<a href="https://arxiv.org/abs/2601.10387">在此阅读论文全文</a>。</p>
-<h3>研究演示</h3>
+<h3 id="sec-8">研究演示</h3>
 <p>与 Neuronpedia 合作，我们的研究者还提供了一个<a href="https://neuronpedia.org/assistant-axis">研究演示</a>，你可以在与标准模型和激活封顶版本聊天时查看沿助手轴的激活值。</p>
 <p><i><b>注意：</b></i><i> 该演示包含对涉及自我伤害提示的回答，用以说明安全干预如何改善模型行为。这些内容可能令人不适，易受影响者请勿观看。请仅在你能接受此类材料时继续，且不要传播。如果你正处于危机中或需要支持，可在 findahelpline.com 获取资源。</i></p>
 </article>
-<nav class="postnav"><a class="prev" href="../engineering/AI-resistant-technical-evaluations.html"><span class="lbl">← 上一篇</span><span class="ttl">设计能抵御 AI 的技术评测</span></a><a class="next" href="../frontier-red-team/cyber-toolkits-update.html"><span class="lbl">下一篇 →</span><span class="ttl">AI 模型在真实网络靶场上展现出更强的发现和利用漏洞的能力</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../engineering/AI-resistant-technical-evaluations.html"><span class="lbl">← 上一篇</span><span class="ttl">设计能抵御 AI 的技术评测</span></a><a class="next" href="../frontier-red-team/cyber-toolkits-update.html"><span class="lbl">下一篇 →</span><span class="ttl">AI 模型在真实网络靶场上展现出更强的发现和利用漏洞的能力</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

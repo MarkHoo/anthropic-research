@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude 形状的科学 | ForesAi 研究</title>
 <meta name="description" content="客座作者 Matthew Schwartz 教授讲述，当他不再与 Claude 较劲、转而让 Claude 去寻找「Claude 形状」的问题——最适合当代大语言模型工具能力的问题——时所发生的事。这促使他构建了 BootLoops，一个用于定量科学中精确计算的工具包，此后他一直与专家们一起把它应用到多个科学领域。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="claude-shaped-science.html">
 <link rel="alternate" hreflang="en" href="../en/science/claude-shaped-science.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/science/claude-shaped-science.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-10-01</span></div><h1>Claude 形状的科学</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Claude，你来掌舵！</a></li><li class="lv2"><a href="#sec-2">「我会功夫了」</a></li><li class="lv2"><a href="#sec-3">技术细节</a></li><li class="lv2"><a href="#sec-4">展望</a></li><li class="lv2"><a href="#sec-5">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">科学</span><span>2026-10-01</span></div><h1>Claude 形状的科学</h1>
 <blockquote>
 <p>发布时间：2026-10-01 ｜ 分类：科学</p>
 </blockquote>
@@ -37,7 +38,7 @@
 <p><em>当代 AI 工具还无法解决科学中的多数问题。然而，它们在某些「智能体 AI 形状」的问题上惊人地出色。</em></p>
 <p>Claude 有了 BootLoops 之后，不断注意到同一模式：许多领域都有这样一类问题，只要有人知道某项来自数学、物理或计算机科学的技术存在，它就能一举解决。我开始把这些叫「Claude 形状」的问题，并跟着它们走出高能理论物理——我的本行——进入地质学、生物学、经济学与语言学。在这些别的领域里，我无法靠自己的专长判断 Claude 找到的东西是否有意思。于是我找了几位专家请教。在他们的指引下，BootLoops 得以在许多研究方向取得实质进展。</p>
 <p>下文我会讲 BootLoops 的由来，介绍我一直在应用它的领域中一些早期发现，并分享我对如今如何化解人类科学家与 AI 科学家之间阻抗失配的若干思考。</p>
-<h2>Claude，你来掌舵！</h2>
+<h2 id="sec-1">Claude，你来掌舵！</h2>
 <p>去年 12 月，我试过<a href="https://www.anthropic.com/research/vibe-physics">把 Claude 当研究助理</a>，发现 Claude Opus 4.5 的表现像个以 20 倍速度工作的强研究生。尽管实验结束时 Claude 交出了一篇高质量论文，走到那一步却很吃力。我得逐句纠正它写的东西、把它从无关线索上引开、再把它从死胡同里拉回来。</p>
 <p>今年夏天，我试了点不同的做法：不再把 Claude 当成我希望它成为的合作者，而开始把它当成它实际所是的合作者。这需要寻找适合其长处的问题。眼下，Claude 就是无法帮我处理深层概念问题——但它确实拥有跨所有领域近乎无限的知识广度、惊人的编码能力、数学与统计的前沿知识，以及以机器速度解析论文、附录与数据的能力。</p>
 <p>寻找 Claude 形状问题，自然的起点是编码能帮上忙的领域。当 Anthropic 在 2026 年夏发布 Claude Fable 5 时，我想看看它的网络安全能力能否迁移到科学计算上。于是我让它移植、编写并改进我若干论文及散射振幅邻近文献中的多种方法，以此测试它。</p>
@@ -48,7 +49,7 @@
 <p>接着，我让 Claude 搜索它能算出的未解振幅。结果表明，简单到适合 S 矩阵自举的问题，也简单到人类能做——事实上多数已被做过。它仍找到几个未解问题。与模型讨论一阵后，事情清楚了：Claude 把自己局限在最简单的一类函数——对数——所构成的振幅上。于是我问，对次简单的一类，椭圆函数，它能不能做同样的事？</p>
 <p>椭圆积分真的很难，即便对我这种大量时间都在算积分的人。迄今算出的椭圆费曼积分屈指可数，且据我或 Claude 所知，没有一个完全由自举得出。问题不在方法不管用，而在于所需的专长分散在许多人类身上，因而没人试过。相比之下，Claude 轻松把它为对数情形移植与构建的全部机制，推广到这些别的积分类别。这一次大部分软件是它自己写的，或者从数学而非物理借来。随着工具包长大，它开始一个接一个拿下积分。很快我们就有了 30 个端到端 BootLoop 化的积分，其中 15 个是用这一新方法复现已知结果，15 个此前从未被算出。</p>
 <p>这一切不过几周。起初我以为写一篇东西就满足了，但太想看看我们（也就是我、Claude 与 BootLoops）还能做什么。</p>
-<h2>「我会功夫了」</h2>
+<h2 id="sec-2">「我会功夫了」</h2>
 <p>科学有一桩讨喜的特性：同样的方程常在不同语境里反复出现。例如在物理中，扩散方程、Fokker-Planck 方程与薛定谔方程有相同的数学形式，因此你若开发出解某一问题的方法，往往能把它用到许多别的问题上。我知道 BootLoops 擅长的计算在别处也相关，比如宇宙学与弦论。我不知道、而 Claude 很乐意告诉我的，是这些积分还能映射到群体遗传学中的贝叶斯证据积分，或用于费曼积分约化的有限域方法同样适用于演化生物学中的问题。</p>
 <p>这开启了一段格外多产的时期：寻找并解决 Claude 形状（更窄些说，BootLoops 形状）的问题。有些点子一眼就是绝佳应用。例如系统发生学研究如何用 DNA 把物种组织成家谱；相关计算是一个贝叶斯证据积分，输出单个数，说明某棵候选树对观测到的 DNA 解释得多好——正是 BootLoops 最初被造出来所做的那类积分。随着点子涌来，我坚持让 Claude 既用旧工具<i>又</i>造新工具，好让挽具不断长大。每件工具，哪怕来自失败的项目，都打开新的门。Claude 越来越能干，就像<i>《黑客帝国》</i>里 Neo 下载完功夫醒来之后。</p>
 <blockquote>
@@ -77,7 +78,7 @@
 <li><b>统计学</b>。混合模型以难以驾驭著称；我们推导出其贝叶斯证据的精确近似，使模型选择变得可行，应用从生物统计到文本分析。</li>
 </ul>
 <p>总体而言，这种迭代改进 BootLoops、寻找 Claude 形状应用、与专家一道推向科学前沿的取径，产出惊人地丰饶。关于这些及其他项目的更多信息，见 <a href="http://bootloops.ai">bootloops.ai。</a></p>
-<h2>技术细节</h2>
+<h2 id="sec-3">技术细节</h2>
 <p>同时推进许多项目（三个月里 18 个领域、19 位合作者、36 份手稿，从约 400 个候选问题中筛出）无论对我还是 Claude 都需要大量协调。让这件事可控的配置相当简单。Claude Code 会话全跑在 Google Cloud 虚拟机的终端里，依合作者偏好连到不同 GitHub 与 Overleaf 仓库。我给每个项目单独会话，另有一个主会话协调其余、分配算力、核验结果。每个会话都有在后台跑计算的智能体，中间结果存在各自文件夹的 markdown 文件里。这些子智能体很有用，因为我常撞上 Fable 5 的<a href="https://www.anthropic.com/news/improving-fable-5-s-biology-safeguards">分类器；</a>这样一来，这些阻断不会污染整个会话，只关掉单个智能体。我还另设会话用于撰写结果；创建 GitHub 仓库、工具手册与 BootLoops 网站；编写并验证各套独立工具代码；以及作为对抗性裁判反复复核结果。</p>
 <p>不过，会话仍需大量引导。例如，Claude 没有时间感，还爱戏剧化。一个项目收尾时它告诉我：「Matt —— 公式解出来了。两年战役，四次深入行军，……」。它其实只干了三天。我索要预计时间时，估计总是要么长得离谱、要么短得离谱。我试过让 Claude 在跑测试确认之前不许给估计，效果也不佳。久而久之，既然不能靠 Claude 告诉我，我自己开始摸出事情大概要多久。</p>
 <p>更大的问题在于，Claude 的默认做法似乎是硬啃一场长达数日的计算，而不是造一件能让同样计算只花几分钟的新工具。我一次次得告诉它，动脑更巧些、别只是更卖力。在这些长项目中，压缩常会触发，害 Claude 丢掉重要上下文。为防这一点，我让 Claude 定期整理并合并文件，好让它始终能拿到最新版计划。我把协议技能与其他工具写进 BootLoops 挽具来处理这事。其中一些问题在优秀的商业挽具里也已解决，比如 <a href="https://www.anthropic.com/news/claude-science-ai-workbench">Claude Science</a>。但许多不过是当代智能体 AI 固有的恼人之处，我预期模型终会长大摆脱。</p>
@@ -91,7 +92,7 @@
 <li><b>当心硬磨。</b>老实说，我从没成功让 Claude 把时间估准。取而代之，我练出一种感觉：有意思的事该花多久，并学会判断 Claude 是否在我认为合理的时间尺度上取得进展。你若放任，模型会一直磨下去。</li>
 </ul>
 <p>还值得一提的是，这些项目耗算力、耗令牌。对我而言，部分开销来自试图造出超出任一项目、能长期有用的工具：连接领域，并组装一套别人可直接取用的包。我希望 BootLoops 挽具能在定量科学中被广泛使用，而不必每位用户都从零重建一切。智能体 AI 让连接想法、共享代码库更容易，若我们学会用足这一长处，社群能跑得比任何单个人都快。</p>
-<h2>展望</h2>
+<h2 id="sec-4">展望</h2>
 <p>无论模型变得多聪明，多数科学进步都来自必须获取、理解、核验的真实世界数据，每一轮又催生下一个问题。<a href="https://www.anthropic.com/news/claude-discovers-novel-enzyme-system">AI 可以坐进那个循环</a>，这确实有价值，但并不会把循环坍缩成一个点。理解是一层层垒起来的，每一层都架在上一层之上；治愈癌症或聚变反应堆也会这样到来，而非来自单条提示词。</p>
 <p>对千禧年大奖难题与大科学的执着，或许正如 Claude 爱说的，是个「自伤陷阱」：一种让你容易搬起石头砸自己脚的特性。这里的风险在于，不切实际的期待可能劝退那些如今已可行的有产出的用法。真正的进展大概仍会照它一贯的方式到来：夯实科学研究的基础，再在其上构建日益精巧的应用。它会如我所述的工作那样被大幅加速，但我看不到任何证据、也没有必要去重审科学方法。</p>
 <p>讨论 AI 科学时，我喜欢的有时会被用到的一个词是<b>凸包</b>。取一个形状，把它的每一对点用直线连起来；你得到的新形状，是包含原形状的最小凸形：它的凸包。如今科学非常支离：到处都是<a href="https://www.oneusefulthing.org/p/centaurs-and-cyborgs-on-the-jagged">锯齿状前沿</a>。生物学往一边戳出，数学往另一边。一个实验室可能花 20 年，用自己掌握的单一方法把一组基因摸得一清二楚，而邻近的基因与替代方法却荒着。像 BootLoops 这样的挽具能把这些点连起来，填满凸包。</p>
@@ -101,12 +102,12 @@
 <p>我想 BootLoops 表明：只要找对问题，解题的大部分技术工作如今都能自动化。某种意义上这是一种解放。但概念那部分仍需人类。因此，我希望我们能想出办法，即便在 Claude 形状的科学里，也把人类应得的功劳给到人类。奇怪的是，AI 有把通常商业模式颠倒过来的风险——那种模式里，顶端的人拿走功劳，亲自动手解题的人一无所获。我不知道这会如何了结，但绝不会靠假装人类贡献只是打字来了结。</p>
 <p>那么，这让 Joe Scientist 置于何地？要我说，其实位置好得很。我们手边如今有了能以闪电速度在看似棘手的问题上推进的工具。我可以预见数据丰富却理论匮乏的领域（如系统生物学）将迎来巨大增长。我也容易想象，人类心智从计算与分析的无聊中解脱，去做方向与指引这类更深的智识工作。而最要紧的是，我期待科学家像我用 BootLoops 那样，走出本行去寻找协同与合作。聚焦 Claude 形状科学最令人耳目一新的结果，是它帮我们看清人类形状的科学是什么样。</p>
 <h2>BootLoops 挽具的细节及它所促成的科学，见 <a href="http://www.bootloops.ai">www.bootloops.ai</a>。BootLoops 挽具放在 <a href="https://github.com/BootLoops-ai/bootloops/tree/66b680ce742e654cfe86da4f072a69061fe182b1">GitHub</a>，供任何人使用与贡献。</h2>
-<h2>致谢</h2>
+<h2 id="sec-5">致谢</h2>
 <p>若无人类同伴的指引与合作，我与 Claude、BootLoops 一道做出的科学远不会这么有意思：Isaiah Andrews、Nima Arkani-Hamed、Michael Desai、Scott Edwards、Noam Elkies、Cecilia Garraffo、Matthew Gordon、Thomas Grimm、Martin Hemberg、Mikhail Ivanov、David Johnston、Gary King、Paul Lewis、Brendan Meade、Amara McCune、Joe Pater、Subhabrata Sen、Siddharth Mishra-Sharma、James O’Dwyer、Kevin Ryan、Jesse Shapiro 与 Xiaoyuan Zhang。</p>
 <h4><b>披露</b></h4>
 <p>本项目期间，Schwartz 一直以访问研究员身份在 Anthropic 工作。BootLoops 不是 Anthropic 项目；它由 Matthew Schwartz 拥有并维护。</p>
 </article>
-<nav class="postnav"><a class="prev" href="the-missing-map-of-the-sky.html"><span class="lbl">← 上一篇</span><span class="ttl">缺失的天空地图</span></a><a class="next" href="../economics/what-work-can-robots-do.html"><span class="lbl">下一篇 →</span><span class="ttl">机器人能做什么工作？</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="the-missing-map-of-the-sky.html"><span class="lbl">← 上一篇</span><span class="ttl">缺失的天空地图</span></a><a class="next" href="../economics/what-work-can-robots-do.html"><span class="lbl">下一篇 →</span><span class="ttl">机器人能做什么工作？</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

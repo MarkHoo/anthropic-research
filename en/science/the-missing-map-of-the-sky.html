@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The missing map of the sky | Anthropic Research (English)</title>
 <meta name="description" content="Brice Ménard, an astrophysicist at Johns Hopkins University and a researcher at Anthropic, explains how he worked with Claude Science to produce the first complete map of the sky in UV light.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../science/the-missing-map-of-the-sky.html">
 <link rel="alternate" hreflang="en" href="the-missing-map-of-the-sky.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../science/the-missing-map-of-the-sky.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Science</span><span>2026-10-08</span></div><h1>The missing map of the sky</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">Why no complete UV map existed</a></li><li class="lv3"><a href="#sec-2">Building the missing map</a></li><li class="lv3"><a href="#sec-3">Trial and error</a></li><li class="lv3"><a href="#sec-4">The final map</a></li><li class="lv2"><a href="#sec-5">Acknowledgements</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Science</span><span>2026-10-08</span></div><h1>The missing map of the sky</h1>
 <blockquote>
 <p>Published: 2026-10-08 | Categories: Science</p>
 </blockquote>
@@ -38,11 +39,11 @@
 <p><img src="../../media/79f3547c5c13.webp" alt="Three views of the sky: in visible light, infrared and radio. Credit: ESA Gaia DR3, NASA WISE, HI4PI." /></p>
 <p><em>Three views of the sky: in visible light, infrared and radio. Credit: ESA Gaia DR3, NASA WISE, HI4PI.</em></p>
 <p>When talking about UV light and how it reveals dust illuminated by starlight, from the clouds around young stars to the rings left by stellar explosions, I have always had to apologize. The only UV map I could show was full of holes.</p>
-<h3>Why no complete UV map existed</h3>
+<h3 id="sec-1">Why no complete UV map existed</h3>
 <p>UV light is absorbed by the ozone layer of the atmosphere, so to observe the universe in the UV spectrum, one has to go to space. Over the past 50 years, space telescopes have observed parts of the sky in UV and published their data. But much remains unobserved.</p>
 <p>The largest dataset comes from NASA’s GALEX mission, which ran from 2003 to 2013 and imaged about two-thirds of the sky in some 38,000 separate observations. But GALEX deliberately skipped locations with very bright stars, including those on the plane of the Milky Way (the flat disk of the galaxy, where stars are most densely packed), because of the risk of damaging the satellite’s detectors. Other space telescopes, such as NASA’s Swift and South Korea’s FIMS/SPEAR, acquired additional data, but even in those combined datasets, there are a number of missing pieces.</p>
 <p>Statistical techniques exist to estimate the missing data and create a complete UV map of the sky. But doing this properly takes weeks of painstaking work, involving meticulous calibrations at the level of individual pixels and sophisticated, repeated analyses. Understandably, astrophysicists tend to put this kind of work aside in pursuit of more pressing research. Most fields have a backlog of similar projects, ones that would explain a key concept or help other researchers, but which never rise high enough on anyone’s list to get done. With Claude, it has become easier to tackle such lower-priority work.</p>
-<h3>Building the missing map</h3>
+<h3 id="sec-2">Building the missing map</h3>
 <p><img src="../../media/02a99234621d.webp" alt="Four images showing the UV map being filled in. The first image has gaps, and they are progressively filled in. " /></p>
 <p>This summer, I set out to make a complete UV map of the sky with <a href="https://www.anthropic.com/news/claude-science-ai-workbench">Claude Science</a>. The instructions were simple to state, but not to carry out: gather every available UV dataset, put them all on a common scale, merge them into a single map, and fill in every patch of sky that no UV telescope has ever observed.</p>
 <p>To do this, Claude orchestrated a team of AI agents. First, the agents searched the web for publicly available astronomical UV surveys, each comprising a massive collection of individual data points or images—tens of thousands of images, in the case of NASA’s GALEX mission—taken over several years and under varying conditions.</p>
@@ -54,20 +55,20 @@
 <p>Finally, on top of this diffuse inpainted background, Claude added estimates of UV light from more than 100 million individual stars inferred from measurements by the European Space Agency’s Gaia satellite in visible light. The first version of the full UV map of the sky was complete.</p>
 <p><img src="../../media/9be3fd864023.webp" alt="How data flowed through the Claude Science pipeline to create the final map. Cylinders are public dataset inputs; blue boxes are deterministic steps Claude performed; purple boxes are components Claude learned statistically; green boxes are the fusion and the finished products." /></p>
 <p><em>How data flowed through the Claude Science pipeline to create the final map. Cylinders are public dataset inputs; blue boxes are deterministic steps Claude performed; purple boxes are components Claude learned statistically; green boxes are the fusion and the finished products.</em></p>
-<h3>Trial and error</h3>
+<h3 id="sec-3">Trial and error</h3>
 <p>Claude did not get everything right on the first try. Looking through the processed images one evening, for example, I noticed something <i>off</i> in one of the dimmest fields: faint circles, each a touch brighter or darker than its neighbors.</p>
 <p>These were the footprints of individual GALEX observations. Each GALEX image captures a circular patch of the sky, and each contains a slight, not-quite-uniform UV glow from the Earth’s atmosphere. If that glow is not fully removed, each circle appears slightly brighter or darker than those around it. Claude had listed this as a known issue at the start of the project, but the map had still passed two rounds of review by other agents without the problem being caught.</p>
 <p>I told Claude, “I can see discs with the imprint of individual observations; can you correct that?” The agents traced the problem back to the leftover atmospheric glow. Claude then corrected for that glow in all 38,000 observations. After a couple of hours of processing, the circles were gone.</p>
 <p><img src="../../media/8051b0240a3e.webp" alt="Bright stars contaminate nearby UV observations even when not observed directly. Each row shows observations with regions GALEX avoided. Left: individual pointings visible as faint discs. Middle: after removing one background level per pointing, some disks are still visible. Right: the finished map, after an additional calibration process done by Claude with the holes filled by the prediction and Gaia stars. Credit: NASA GALEX GR6/7 (MAST/STScl) - UV-BKGD (Murthy 2014) • Swift-UVOT (NASA HEASARC) • FIMS/SPEAR (KASI/MAST) • TD-1 • ESA Gaia DR3 (DPAC) • Planck &amp; Ha templates for gap-filling." /></p>
 <p><em>Bright stars contaminate nearby UV observations even when not observed directly. Each row shows observations with regions GALEX avoided. Left: individual pointings visible as faint discs. Middle: after removing one background level per pointing, some disks are still visible. Right: the finished map, after an additional calibration process done by Claude with the holes filled by the prediction and Gaia stars. Credit: NASA GALEX GR6/7 (MAST/STScl) - UV-BKGD (Murthy 2014) • Swift-UVOT (NASA HEASARC) • FIMS/SPEAR (KASI/MAST) • TD-1 • ESA Gaia DR3 (DPAC) • Planck &amp; Ha templates for gap-filling.</em></p>
-<h3>The final map</h3>
+<h3 id="sec-4">The final map</h3>
 <p>Together, Claude and I created more than a dozen successive versions of the map, each more refined than the last. Our collaboration spread over several days and took on a predictable rhythm: I would have several exchanges within Claude Science to plan the next steps, then Claude would independently perform hours of computations, while I went back to working on other projects.</p>
 <p><a href="https://menard.pha.jhu.edu/uvmap/">The finished map</a> shows the entire sky in UV light, and displays many interesting structures: dust clouds glowing around luminous young stars, giant dust rings and loops tracing gas bubbles blown out by the explosions of massive stars. Far from the galactic plane, faint filaments of dust thread across the sky, lit by the combined starlight of the entire galaxy. Below the plane sit the Large and Small Magellanic Clouds, two small neighboring galaxies bright with young stars. I think it’s beautiful—and it can join the other canonical maps in helping generations of students appreciate the variety of physical processes at work in our galaxy.</p>
 <h2>For once, I was able to pursue a project like this without sacrificing time I would otherwise have devoted to research. I suspect many scientists can think of a map, a figure, or a resource they’ve been putting off for the same reason.</h2>
-<h2>Acknowledgements</h2>
+<h2 id="sec-5">Acknowledgements</h2>
 <p>The measurements used to create this map are from <a href="https://archive.stsci.edu/missions-and-data/galex">GALEX</a> and <a href="https://swift.gsfc.nasa.gov/archive/">Swift</a> (NASA), <a href="https://archive.stsci.edu/missions-and-data/fims-spear">FIMS/SPEAR</a> (Korea), <a href="https://catalog.data.gov/dataset/td1-stellar-ultraviolet-fluxes-catalog">TD-1</a> (Europe), and <a href="https://pla.esac.esa.int/#home">Planck</a> and <a href="https://gea.esac.esa.int/archive/">Gaia</a> (ESA). I’m grateful to everyone involved in these missions and in making the data public. Many agents working in Claude Science contributed the patient labor of putting this map together. My contribution was limited to guiding them in the process.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/launching-opt-in-vuln-finding-service-for-open-source.html"><span class="lbl">← Previous</span><span class="ttl">Launching an opt-in vulnerability-finding service for open-source software</span></a><a class="next" href="claude-shaped-science.html"><span class="lbl">Next →</span><span class="ttl">Claude-shaped science</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/launching-opt-in-vuln-finding-service-for-open-source.html"><span class="lbl">← Previous</span><span class="ttl">Launching an opt-in vulnerability-finding service for open-source software</span></a><a class="next" href="claude-shaped-science.html"><span class="lbl">Next →</span><span class="ttl">Claude-shaped science</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

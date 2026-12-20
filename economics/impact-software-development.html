@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anthropic 经济指数：AI 对软件开发的影响 | ForesAi 研究</title>
 <meta name="description" content="我们分析了 Claude.ai 与 Claude Code 上 50 万次与编码相关的交互，以了解软件开发者如何使用 AI。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="impact-software-development.html">
 <link rel="alternate" hreflang="en" href="../en/economics/impact-software-development.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/economics/impact-software-development.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">经济学</span><span>2025-04-28</span></div><h1>Anthropic 经济指数：AI 对软件开发的影响</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">我们如何分析 Claude Code 与 Claude.ai 上的对话</a></li><li class="lv2"><a href="#sec-2">开发者如何与 Claude 交互？</a></li><li class="lv2"><a href="#sec-3">开发者用 Claude 在构建什么？</a></li><li class="lv2"><a href="#sec-4">谁在用 Claude 编码？</a></li><li class="lv2"><a href="#sec-5">局限</a></li><li class="lv2"><a href="#sec-6">展望</a></li><li class="lv3"><a href="#sec-7">加入我们</a></li><li class="lv2"><a href="#sec-8">附录</a></li><li class="lv2"><a href="#sec-9">注释</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">经济学</span><span>2025-04-28</span></div><h1>Anthropic 经济指数：AI 对软件开发的影响</h1>
 <blockquote>
 <p>发布时间：2025-04-28 ｜ 分类：经济学</p>
 </blockquote>
@@ -37,16 +38,16 @@
 <li><b>开发者常用 AI 构建面向用户的应用。</b>在我们的数据集中，JavaScript、HTML 等 Web 开发语言是最常用的编程语言，用户界面与用户体验类任务也位列最主要的编码用途之中。<i>这说明，以制作简单应用和用户界面为核心的工作，可能比纯后端工作更早受到 AI 系统的冲击</i>。</li>
 <li><b>初创公司是 Claude Code 的主要早期采用者，大型企业则落后。</b>在一项初步分析中，我们估计 Claude Code 上 33% 的对话服务于初创公司相关工作，而识别为企业级应用的仅 13%。<i>这一采用差距表明，使用前沿 AI 工具的敏捷组织与传统企业之间出现了分化。</i></li>
 </ol>
-<h2>我们如何分析 Claude Code 与 Claude.ai 上的对话</h2>
+<h2 id="sec-1">我们如何分析 Claude Code 与 Claude.ai 上的对话</h2>
 <p>我们用<a href="https://www.anthropic.com/research/clio">隐私保护分析工具</a>分析了这 50 万次 Claude 交互（在 Claude Code 与 Claude.ai<sup>1</sup> 之间划分），该工具把用户对话提炼为更高层、匿名化的洞见。在这里，我们用它识别对话主题（例如「UI/UX 组件开发」），或者——如下文将说明的——把对话归类为偏「增强」还是偏「自动化」。</p>
-<h2>开发者如何与 Claude 交互？</h2>
+<h2 id="sec-2">开发者如何与 Claude 交互？</h2>
 <p>在此前的经济指数报告中，我们区分了「自动化」（AI 直接执行任务）与「增强」（AI 与用户协作完成任务）。这里我们发现 Claude Code 的自动化率显著更高——79% 的对话涉及某种形式的自动化，而 Claude.ai 为 49%。</p>
 <p>我们还把自动化与增强细分为若干子类（见<a href="https://www.anthropic.com/news/the-anthropic-economic-index">此前工作</a>）。「反馈循环」模式指 Claude 自主完成任务但有人工校验辅助（例如用户把报错发回给 Claude），其在 Claude Code 上的占比（35.8%）几乎是 Claude.ai（21.3%）的两倍。「指令式」对话指 Claude 在极少用户交互下完成任务，在 Claude Code 上也更高（43.8%，Claude.ai 为 27.5%）。所有增强类模式——包括用户从 AI 模型获取知识的「学习」——在 Claude Code 上都显著低于 Claude.ai。</p>
 <p><img src="../media/a44c194d0b57.webp" alt="各子类定义如下。指令式：几乎无交互的完整任务委托；反馈循环：由环境反馈引导的任务完成；任务迭代：协作式反复打磨；学习：获取知识与理解；验证：工作核验与改进。" /></p>
 <p><em>各子类定义如下。指令式：几乎无交互的完整任务委托；反馈循环：由环境反馈引导的任务完成；任务迭代：协作式反复打磨；学习：获取知识与理解；验证：工作核验与改进。</em></p>
 <p>这些结果说明了专用、面向编码的智能体（此处即 Claude Code）与用户和大语言模型交互的更「标准」方式（即通过 Claude.ai 这类聊天界面）之间的差异。随着更多智能体产品发布，AI 融入人们工作的方式可能出现差异。至少在编码领域，这可能意味着更多任务被自动化。</p>
 <p>这引出的问题是：随着 AI 使用普及，开发者在多大程度上仍会参与其中。重要的是，我们的结果确实显示，即便在自动化内部，人类仍经常参与：「反馈循环」交互仍需用户输入（哪怕输入只是把报错信息粘贴回给 Claude）。但随着能力更强的智能体系统所需的用户输入越来越少，这一模式能否延续到未来，远未可知。</p>
-<h2>开发者用 Claude 在构建什么？</h2>
+<h2 id="sec-3">开发者用 Claude 在构建什么？</h2>
 <p>总体来看，我们发现开发者常用 Claude 构建网站与移动应用的用户界面和交互元素。虽然没有哪一种语言占绝对主导，但以 Web 开发为主的 JavaScript 与 TypeScript 合计占全部查询的 31%，而同样面向用户代码的 HTML<sup>2</sup> 与 CSS 又合计贡献 28%。</p>
 <p><img src="../media/5db228e09fdc.webp" alt="百分比表示两个平台上编码相关任务的总体占比。由于 Claude Code 与 Claude.ai 等权，柱形中对应各平台的部分代表该平台用量的一半。" /></p>
 <p><em>百分比表示两个平台上编码相关任务的总体占比。由于 Claude Code 与 Claude.ai 等权，柱形中对应各平台的部分代表该平台用量的一半。</em></p>
@@ -56,14 +57,14 @@
 <p>这些模式也延伸到涉及 Claude 的常见编码任务类型。前五大任务中有两项聚焦面向用户的应用开发：「UI/UX 组件开发」与「Web &amp; 移动应用开发」分别占对话的 12% 与 8%。这类任务越来越契合一种被称为「氛围编码」（vibe coding）的现象：经验水平各异的开发者用自然语言描述想要的结果，让 AI 接管实现细节。</p>
 <p>与更通用用途相关的对话，例如「软件架构 &amp; 代码设计」和「调试与性能优化」，在 Claude.ai 与 Claude Code 上也都占据很高比例。</p>
 <p>推测性地看，这些发现提示：如果能力持续提升让「氛围编码」更多进入主流工作流，那么以制作简单应用和用户界面为核心的工作可能更早受到 AI 系统的冲击。随着 AI 越来越多地承担组件创建与样式任务，这些开发者或许会转向更高层的设计与用户体验工作。</p>
-<h2>谁在用 Claude 编码？</h2>
+<h2 id="sec-4">谁在用 Claude 编码？</h2>
 <p>我们还分析了可能是哪些开发者群体在使用 Claude。我们用分析系统识别最能描述用户编码交互的项目类型（例如个人项目与为初创公司做的项目）。由于我们并不知道 Claude 回答被使用的真实场景，这些分析依赖从不完整数据中做出的不确定推断，因此我们把这些结论视为比上文更初步的结果。</p>
 <p><img src="../media/45a29339bdf7.webp" alt="点与点之间的距离表示各类项目在 Claude.ai（蓝色）与 Claude Code（橙色）上普遍程度的差距。" /></p>
 <p><em>点与点之间的距离表示各类项目在 Claude.ai（蓝色）与 Claude Code（橙色）上普遍程度的差距。</em></p>
 <p>初创公司似乎是 Claude Code 的主要早期采用者，企业采用则相对滞后。初创公司相关工作占 Claude Code 对话的 32.9%（比其在 Claude.ai 上的使用高出近 20%），而企业工作仅占 Claude Code 对话的 23.8%（略低于其在 Claude.ai 上 25.9% 的份额<sup>3</sup>）。</p>
 <p>此外，涉及学生、学者、个人项目开发者以及教程/学习用户的用途，合计占两个平台交互的一半。换句话说，个人——不只是企业——也是编码辅助工具的重要采用者。</p>
 <p>这些采用模式呼应了以往的技术变迁：初创公司用新工具获取竞争优势，而成熟组织行动更谨慎，在全公司采用新工具前往往设有详尽的安全审查。AI 的通用性可能放大这一动态：如果 AI 智能体带来显著的生产率提升，早采用与晚采用之间的差距就可能转化为可观的竞争优势。</p>
-<h2>局限</h2>
+<h2 id="sec-5">局限</h2>
 <p>我们的分析立足于真实世界的 AI 使用——开发者究竟如何在工作流中使用 Claude。这种做法让结论具备现实意义，但也带来固有局限，包括：</p>
 <ul>
 <li>我们只分析了 Claude.ai 与 Claude Code 的数据，排除了 Team、Enterprise 与 API 用量，而后者尤其在专业场景中可能呈现不同模式；</li>
@@ -74,24 +75,24 @@
 <li>相对于 AI 编码辅助的整体采用情况，Claude 用量的代表性并不明确。许多开发者会使用 Claude 之外的多种 AI 工具，因此我们所呈现的只是他们 AI 使用模式的一个局部视角；</li>
 <li>我们只研究了开发者把什么委托给 AI，而没有研究他们最终如何在代码库中使用 AI 输出、产出代码的质量，以及这些交互是否真正提升了生产率或代码质量。</li>
 </ul>
-<h2>展望</h2>
+<h2 id="sec-6">展望</h2>
 <p>AI 正在从根本上改变开发者的工作方式。我们的分析表明，在使用 Claude Code 这类专用智能体系统时尤其如此，在面向用户的应用开发工作中尤为突出，并且可能让初创公司相比更成熟的企业获得特别的优势。</p>
 <p>我们的发现引出许多问题。随着 AI 能力进步，人类仍参与其中的「反馈循环」会继续普遍，还是会出现向更彻底自动化的转变？当 AI 系统能够构建更大规模的软件时，开发者是否会转向主要管理和引导这些系统，而不再亲自写代码？哪些软件开发岗位变化最大，哪些又可能彻底消失？</p>
 <p>AI 编码能力的提升，对 AI 研发本身也可能格外重要。由于 AI 研究与开发如此依赖软件，AI 辅助编码的进步有可能加快突破，形成一个正反馈循环，进一步加速 AI 进展。</p>
 <p>放在宏观尺度上，AI 系统极其年轻；但相对而言，编码已是 AI 在经济中最成熟的用途之一。这值得持续观察。虽然不能假定我们从软件开发中得出的经验会直接迁移到其他职业，但软件开发或许是一个先行指标，能为我们提供有用信息，预判未来能力更强的 AI 模型铺开时其他职业可能如何变化。</p>
-<h3>加入我们</h3>
+<h3 id="sec-7">加入我们</h3>
 <p>如果你有兴趣加入 Anthropic 研究 AI 对劳动力市场的影响，欢迎申请我们的 <a href="https://job-boards.greenhouse.io/anthropic/jobs/4555010008">经济学家</a>与 <a href="https://job-boards.greenhouse.io/anthropic/jobs/4502440008">数据科学家（政策）</a>岗位。</p>
-<h2>附录</h2>
+<h2 id="sec-8">附录</h2>
 <p>作为补充分析，我们还把软件相关的自动化与增强模式，与不涉及软件的交互模式作了对比。该分析只在 Claude.ai 上进行，因为 Claude Code 专攻软件应用。</p>
 <p><img src="../media/299eeb2457a0.webp" alt="Claude.ai 中软件类与非软件类用例的自动化、增强拆分。各模式说明见上文第一张图的图注。" /></p>
 <p><em>Claude.ai 中软件类与非软件类用例的自动化、增强拆分。各模式说明见上文第一张图的图注。</em></p>
 <h2>与不涉及软件的用例相比，软件开发的自动化程度更高。推动这一点的是「反馈循环」的显著增加（+18.3%），而它尤其抵消了「指令式」行为的明显<i>减少</i>（-11.2%）。换句话说，即便 Claude 承担了大部分工作，AI 辅助编码目前相比非编码任务仍需要大量人工审阅与迭代。</h2>
-<h2>注释</h2>
+<h2 id="sec-9">注释</h2>
 <p><sup>1</sup>Claude.ai 的对话特指来自 Claude.ai Free 与 Pro 的对话。本样本只包含由第一方 API 驱动的 Claude Code 会话（Claude Code 可由 Anthropic 第一方 API 或第三方云厂商 API 驱动）。我们在 Claude.ai 与 Claude Code 上用于分析的所有对话均来自 2025 年 4 月 6–13 日。初始样本在 Claude.ai 与 Claude Code 之间均分；对 Claude.ai，我们应用了一个基于 Claude 的过滤器来筛选与编码相关的对话。为校正该过滤器，在适用处我们对分析做了重新归一化，使 Claude Code 与 Claude.ai 的交互等权。</p>
 <p><sup>2</sup>Claude.ai 的 HTML 数字可能略有偏高，因为<a href="https://support.anthropic.com/en/articles/9487310-what-are-artifacts-and-how-do-i-use-them">Artifacts</a>会使用 HTML。虽然我们会过滤掉与编码无关的 Artifacts，但并未显式排除含编码内容的 Artifacts，因为相当一部分编码使用发生在 Artifacts 内。</p>
 <p><sup>3</sup>Claude.ai 用量不包含 Claude For Work（Team 与 Enterprise 套餐）的用量，这意味着 Claude.ai 的企业数字很可能被低估，因为 Claude.ai 上大量企业使用发生在 Claude For Work 产品中。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../interpretability/open-source-circuit-tracing.html"><span class="lbl">← 上一篇</span><span class="ttl">开源电路追踪工具</span></a><a class="next" href="../alignment/exploring-model-welfare.html"><span class="lbl">下一篇 →</span><span class="ttl">探索模型福祉</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../interpretability/open-source-circuit-tracing.html"><span class="lbl">← 上一篇</span><span class="ttl">开源电路追踪工具</span></a><a class="next" href="../alignment/exploring-model-welfare.html"><span class="lbl">下一篇 →</span><span class="ttl">探索模型福祉</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

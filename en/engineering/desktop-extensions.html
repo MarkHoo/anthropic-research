@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Desktop Extensions: One-click MCP server installation for Claude Desktop | Anthropic Research (English)</title>
 <meta name="description" content="Today, we&#x27;re introducing Desktop Extensions—a new packaging format that makes installing MCP servers as simple as clicking a button.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../engineering/desktop-extensions.html">
 <link rel="alternate" hreflang="en" href="desktop-extensions.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../engineering/desktop-extensions.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Engineering</span><span>2025-06-26</span></div><h1>Desktop Extensions: One-click MCP server installation for Claude Desktop</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Addressing the MCP installation problem</a></li><li class="lv2"><a href="#sec-2">Introducing Desktop Extensions</a></li><li class="lv2"><a href="#sec-3">Architecture overview</a></li><li class="lv2"><a href="#sec-4">Building your first extension</a></li><li class="lv3"><a href="#sec-5">Step 1: Create the manifest</a></li><li class="lv3"><a href="#sec-6">Step 2: Handle user configuration</a></li><li class="lv3"><a href="#sec-7">Step 3: Package the extension</a></li><li class="lv3"><a href="#sec-8">Step 4: Test locally</a></li><li class="lv2"><a href="#sec-9">Advanced features</a></li><li class="lv3"><a href="#sec-10">Cross-platform support</a></li><li class="lv3"><a href="#sec-11">Dynamic configuration</a></li><li class="lv3"><a href="#sec-12">Feature declaration</a></li><li class="lv2"><a href="#sec-13">The extension directory</a></li><li class="lv2"><a href="#sec-14">Building an open ecosystem</a></li><li class="lv2"><a href="#sec-15">Security and enterprise considerations</a></li><li class="lv3"><a href="#sec-16">For users</a></li><li class="lv3"><a href="#sec-17">For enterprises</a></li><li class="lv2"><a href="#sec-18">Getting started</a></li><li class="lv2"><a href="#sec-19">Building with Claude Code</a></li><li class="lv2"><a href="#sec-20">Conclusion</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Engineering</span><span>2025-06-26</span></div><h1>Desktop Extensions: One-click MCP server installation for Claude Desktop</h1>
 <blockquote>
 <p>Published: 2025-06-26 | Categories: Engineering</p>
 </blockquote>
@@ -33,7 +34,7 @@
 <hr />
 <p>When we released the Model Context Protocol (MCP) last year, we saw developers build amazing local servers that gave Claude access to everything from file systems to databases. But we kept hearing the same feedback: installation was too complex. Users needed developer tools, had to manually edit configuration files, and often got stuck on dependency issues.</p>
 <p>Today, we're introducing Desktop Extensions—a new packaging format that makes installing MCP servers as simple as clicking a button.</p>
-<h2>Addressing the MCP installation problem</h2>
+<h2 id="sec-1">Addressing the MCP installation problem</h2>
 <p>Local MCP servers unlock powerful capabilities for Claude Desktop users. They can interact with local applications, access private data, and integrate with development tools—all while keeping data on the user's machine. However, the current installation process creates significant barriers:</p>
 <ul>
 <li><b>Developer tools required</b>: Users need Node.js, Python, or other runtimes installed</li>
@@ -43,7 +44,7 @@
 <li><b>Update complexity</b>: Keeping servers current means manual reinstallation</li>
 </ul>
 <p>These friction points meant that MCP servers, despite their power, remained largely inaccessible to non-technical users.</p>
-<h2>Introducing Desktop Extensions</h2>
+<h2 id="sec-2">Introducing Desktop Extensions</h2>
 <p>Desktop Extensions (<code>.mcpb</code> files) solve these problems by bundling an entire MCP server—including all dependencies—into a single installable package. Here's what changes for users:</p>
 <p><b>Before:</b></p>
 <pre><code># Install Node.js first 
@@ -59,7 +60,7 @@ npm install -g @example/mcp-server
 <li>Click &quot;Install&quot;</li>
 </ol>
 <p>That's it. No terminal, no configuration files, no dependency conflicts.</p>
-<h2>Architecture overview</h2>
+<h2 id="sec-3">Architecture overview</h2>
 <p>A Desktop Extension is a zip archive containing the local MCP server as well as a <code>manifest.json</code>, which describes everything Claude Desktop and other apps supporting desktop extensions need to know.</p>
 <pre><code>$69
 </code></pre>
@@ -109,14 +110,14 @@ npm install -g @example/mcp-server
 </code></pre>
 <p>To see an extension and manifest, please refer <a href="https://github.com/anthropics/dxt/tree/main/examples">to the examples in the MCPB repository</a>.</p>
 <p>The full specification for all required and optional fields in the <code>manifest.json</code> can be found as part of our <a href="https://github.com/anthropics/dxt/blob/main/MANIFEST.md">open-source toolchain</a>.</p>
-<h2>Building your first extension</h2>
+<h2 id="sec-4">Building your first extension</h2>
 <p>Let's walk through packaging an existing MCP server as a Desktop Extension. We'll use a simple file system server as an example.</p>
-<h3>Step 1: Create the manifest</h3>
+<h3 id="sec-5">Step 1: Create the manifest</h3>
 <p>First, initialize a manifest for your server:</p>
 <pre><code>npx @anthropic-ai/mcpb init
 </code></pre>
 <p>This interactive tool asks about your server and generates a complete manifest.json. If you want to speed-run your way to the most basic manifest.json, you can run the command with a --yes parameter.</p>
-<h3>Step 2: Handle user configuration</h3>
+<h3 id="sec-6">Step 2: Handle user configuration</h3>
 <p>If your server needs user input (like API keys or allowed directories), declare it in the manifest:</p>
 <pre><code>&quot;user_config&quot;: {
   &quot;allowed_directories&quot;: {
@@ -149,7 +150,7 @@ npm install -g @example/mcp-server
    }
 }
 </code></pre>
-<h3>Step 3: Package the extension</h3>
+<h3 id="sec-7">Step 3: Package the extension</h3>
 <p>Bundle everything into a <code>.mcpb</code> file:</p>
 <pre><code>npx @anthropic-ai/mcpb pack
 </code></pre>
@@ -158,15 +159,15 @@ npm install -g @example/mcp-server
 <li>Validates your manifest</li>
 <li>Generates the <code>.mcpb</code> archive</li>
 </ol>
-<h3>Step 4: Test locally</h3>
+<h3 id="sec-8">Step 4: Test locally</h3>
 <p>Drag your <code>.mcpb</code> file into Claude Desktop's Settings window. You'll see:</p>
 <ul>
 <li>Human-readable information about your extension</li>
 <li>Required permissions and configuration</li>
 <li>A simple &quot;Install&quot; button</li>
 </ul>
-<h2>Advanced features</h2>
-<h3>Cross-platform support</h3>
+<h2 id="sec-9">Advanced features</h2>
+<h3 id="sec-10">Cross-platform support</h3>
 <p>Extensions can adapt to different operating systems:</p>
 <pre><code>&quot;server&quot;: {
   &quot;type&quot;: &quot;node&quot;,
@@ -190,14 +191,14 @@ npm install -g @example/mcp-server
   }
 }
 </code></pre>
-<h3>Dynamic configuration</h3>
+<h3 id="sec-11">Dynamic configuration</h3>
 <p>Use template literals for runtime values:</p>
 <ul>
 <li><code>$${__dirname}</code>: Extension's installation directory</li>
 <li><code>$${user_config.key}</code>: User-provided configuration</li>
 <li><code>$${HOME}, ${TEMP}</code>: System environment variables</li>
 </ul>
-<h3>Feature declaration</h3>
+<h3 id="sec-12">Feature declaration</h3>
 <p>Help users understand capabilities upfront:</p>
 <pre><code>&quot;tools&quot;: [
   {
@@ -213,7 +214,7 @@ npm install -g @example/mcp-server
   }
 ]
 </code></pre>
-<h2>The extension directory</h2>
+<h2 id="sec-13">The extension directory</h2>
 <p>We're launching with a curated directory of extensions built into Claude Desktop. Users can browse, search, and install with one click—no searching GitHub or vetting code.</p>
 <p>While we expect both the Desktop Extension specification and the implementation in Claude for macOS and Windows to evolve over time, we look forward to seeing the many ways in which extensions can be used to expand the capabilities of Claude in creative ways.</p>
 <p>To submit your extension:</p>
@@ -223,7 +224,7 @@ npm install -g @example/mcp-server
 <li><a href="https://docs.google.com/forms/d/14_Dmcig4z8NeRMB_e7TOyrKzuZ88-BLYdLvS6LPhiZU/edit">Submit your extension</a></li>
 <li>Our team reviews for quality and security</li>
 </ol>
-<h2>Building an open ecosystem</h2>
+<h2 id="sec-14">Building an open ecosystem</h2>
 <p>We are committed to the open ecosystem around MCP servers and believe that its ability to be universally adopted by multiple applications and services has benefitted the community. In line with this commitment, we’re open-sourcing the Desktop Extension specification, toolchain, and the schemas and key functions used by Claude for macOS and Windows to implement its own support of Desktop Extensions. It is our hope that the MCPB format doesn’t just make local MCP servers more portable for Claude, but other AI desktop applications, too.</p>
 <p>We're open-sourcing:</p>
 <ul>
@@ -239,15 +240,15 @@ npm install -g @example/mcp-server
 <li><b>For users</b>: Consistent experience across all MCP-enabled applications</li>
 </ul>
 <p>The specification and toolchain is on purpose versioned as 0.1, as we are looking forward to working with the greater community on evolving and changing the format. We look forward to hearing from you.</p>
-<h2>Security and enterprise considerations</h2>
+<h2 id="sec-15">Security and enterprise considerations</h2>
 <p>We understand that extensions introduce new security considerations, particularly for enterprises. We've built in several safeguards with the preview release of Desktop Extensions:</p>
-<h3>For users</h3>
+<h3 id="sec-16">For users</h3>
 <ul>
 <li>Sensitive data stays in the OS keychain</li>
 <li>Automatic updates</li>
 <li>Ability to audit what extensions are installed</li>
 </ul>
-<h3>For enterprises</h3>
+<h3 id="sec-17">For enterprises</h3>
 <ul>
 <li>Group Policy (Windows) and MDM (macOS) support</li>
 <li>Ability to pre-install approved extensions</li>
@@ -256,7 +257,7 @@ npm install -g @example/mcp-server
 <li>Deploy private extension directories</li>
 </ul>
 <p>For more information about how to manage extensions within your organization, see our <a href="https://support.anthropic.com/en/articles/10949351-getting-started-with-model-context-protocol-mcp-on-claude-for-desktop">documentation</a>.</p>
-<h2>Getting started</h2>
+<h2 id="sec-18">Getting started</h2>
 <p>Ready to build your own extension? Here's how to start:</p>
 <p><b>For MCP server developers</b>: Review our <a href="https://github.com/anthropics/dxt">developer documentation</a> – or dive right in by running the following commands in your local MCP servers’ directory:</p>
 <pre><code>npm install -g @anthropic-ai/mcpb
@@ -265,11 +266,11 @@ mcpb pack
 </code></pre>
 <p><b>For Claude Desktop users</b>: Update to the latest version and look for the Extensions section in Settings</p>
 <p><b>For enterprises</b>: Review our enterprise documentation for deployment options</p>
-<h2>Building with Claude Code</h2>
+<h2 id="sec-19">Building with Claude Code</h2>
 <p>Internally at Anthropic, we have found that Claude is great at building extensions with minimal intervention. If you too want to use Claude Code, we recommend that you briefly explain what you want your extension to do and then add the following context to the prompt:</p>
 <pre><code>$6c
 </code></pre>
-<h2>Conclusion</h2>
+<h2 id="sec-20">Conclusion</h2>
 <p>Desktop Extensions represent a fundamental shift in how users interact with local AI tools. By removing installation friction, we're making powerful MCP servers accessible to everyone—not just developers.</p>
 <p>Internally, we’re using desktop extensions to share highly experimental MCP servers - some fun, some useful.. One team experimented to see how far our models could make it when directly connected to a GameBoy, similar to our <a href="https://www.anthropic.com/news/visible-extended-thinking">“Claude plays Pokémon” research</a>. We used Desktop Extensions to package a single extension that opens up the popular <a href="https://github.com/Baekalfen/PyBoy">PyBoy</a> GameBoy emulator and lets Claude take control. We believe that countless opportunities exist to connect the model’s capabilities to the tools, data, and applications users already have on their local machines.</p>
 <p><img src="../../media/7e300ce9a924.webp" alt="A desktop showing the PyBoy MCP with Super Mario Land start screen" /></p>
@@ -280,7 +281,7 @@ Master API development, Model Context Protocol, and Claude Code with courses on 
 <a href="https://anthropic.skilljar.com/">Explore courses</a></p>
 </blockquote>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/project-vend-1.html"><span class="lbl">← Previous</span><span class="ttl">Project Vend: Can Claude run a small shop? (And why does that matter?)</span></a><a class="next" href="../alignment/agentic-misalignment.html"><span class="lbl">Next →</span><span class="ttl">Agentic misalignment: How LLMs could be insider threats</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/project-vend-1.html"><span class="lbl">← Previous</span><span class="ttl">Project Vend: Can Claude run a small shop? (And why does that matter?)</span></a><a class="next" href="../alignment/agentic-misalignment.html"><span class="lbl">Next →</span><span class="ttl">Agentic misalignment: How LLMs could be insider threats</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

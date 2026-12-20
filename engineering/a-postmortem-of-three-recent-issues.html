@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>三起近期问题的复盘 | ForesAi 研究</title>
 <meta name="description" content="关于三个间歇性降低 Claude 回答质量的 bug 的技术报告。下文说明发生了什么、为何修复耗时，以及我们在做哪些改变。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="a-postmortem-of-three-recent-issues.html">
 <link rel="alternate" hreflang="en" href="../en/engineering/a-postmortem-of-three-recent-issues.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/engineering/a-postmortem-of-three-recent-issues.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">工程</span><span>2025-09-17</span></div><h1>三起近期问题的复盘</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">我们如何大规模提供 Claude 服务</a></li><li class="lv2"><a href="#sec-2">事件时间线</a></li><li class="lv2"><a href="#sec-3">三个相互重叠的问题</a></li><li class="lv3"><a href="#sec-4">1. 上下文窗口路由错误</a></li><li class="lv3"><a href="#sec-5">2. 输出损坏</a></li><li class="lv3"><a href="#sec-6">3. 近似 top-k 的 XLA:TPU 编译错误</a></li><li class="lv2"><a href="#sec-7">细看 XLA 编译器 bug</a></li><li class="lv2"><a href="#sec-8">为何检测如此困难</a></li><li class="lv2"><a href="#sec-9">我们在做哪些改变</a></li><li class="lv2"><a href="#sec-10">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">工程</span><span>2025-09-17</span></div><h1>三起近期问题的复盘</h1>
 <blockquote>
 <p>发布时间：2025-09-17 ｜ 分类：工程</p>
 </blockquote>
@@ -33,31 +34,31 @@
 <p>明确地说：我们绝不会因为需求、时段或服务器负载而降低模型质量。用户反映的问题完全由基础设施 bug 造成。</p>
 <p>我们知道用户期待 Claude 保持稳定的质量，也一直以极高标准要求基础设施变更不影响模型输出。在近期这几起事故中，我们没有达到这个标准。下面的复盘说明哪里出了错、为何检测和解决比我们希望的更久，以及我们正在做哪些改变来防止类似事故再次发生。</p>
 <p>我们通常不分享这个层级的基础设施技术细节，但这些问题波及范围之广、成因之复杂，值得一次更完整的说明。</p>
-<h2>我们如何大规模提供 Claude 服务</h2>
+<h2 id="sec-1">我们如何大规模提供 Claude 服务</h2>
 <p>我们通过第一方 API、Amazon Bedrock 和 Google Cloud 的 Vertex AI，向数百万用户提供 Claude。Claude 部署在多种硬件平台上，即 AWS Trainium、NVIDIA GPU 和 Google TPU。这一做法提供了服务全球用户所需的容量与地域分布。</p>
 <p>每种硬件平台特性不同，需要各自专门的优化。尽管存在这些差异，我们对模型实现有严格的等价标准：目标是无论请求由哪个平台承载，用户都应得到同样质量的回答。这种复杂性意味着任何基础设施变更都需要在所有平台和配置上仔细验证。</p>
-<h2>事件时间线</h2>
+<h2 id="sec-2">事件时间线</h2>
 <p><img src="../media/45189059521b.webp" alt="Claude API 上的事件示意时间线。黄色：发现问题，红色：恶化加剧，绿色：修复部署。" /></p>
 <p><em><b>Claude API</b> 上的事件示意时间线。黄色：发现问题，红色：恶化加剧，绿色：修复部署。</em></p>
 <p>这些 bug 相互重叠，使诊断格外困难。第一个 bug 于 8 月 5 日引入，影响约 0.8% 发往 Sonnet 4 的请求。另两个 bug 源自 8 月 25 日和 26 日的部署。</p>
 <p>尽管最初影响有限，8 月 29 日的一次负载均衡变更开始放大受影响流量。这让更多用户遇到问题，而另一些用户仍看到正常表现，形成令人困惑、互相矛盾的报告。</p>
-<h2>三个相互重叠的问题</h2>
+<h2 id="sec-3">三个相互重叠的问题</h2>
 <p>下面描述造成质量下降的三个 bug、发生时间及我们的解决方式：</p>
-<h3>1. 上下文窗口路由错误</h3>
+<h3 id="sec-4">1. 上下文窗口路由错误</h3>
 <p>8 月 5 日，部分 Sonnet 4 请求被错误路由到为即将上线的 <a href="https://docs.claude.com/en/docs/build-with-claude/context-windows#1m-token-context-window">1M token</a> <a href="https://docs.claude.com/en/docs/build-with-claude/context-windows">上下文窗口</a>配置的服务器。该 bug 最初影响 0.8% 的请求。8 月 29 日，一次例行的负载均衡变更意外增加了被路由到 1M 上下文服务器的短上下文请求数量。在 8 月 31 日受影响最严重的一小时里，16% 的 Sonnet 4 请求受到影响。</p>
 <p>在此期间发起请求的 Claude Code 用户中，约 30% 至少有一条消息被路由到错误的服务器类型，导致回答质量下降。在 Amazon Bedrock 上，自 8 月 12 日起，被错误路由的流量峰值占全部 Sonnet 4 请求的 0.18%。8 月 27 日至 9 月 16 日之间，Google Cloud 的 Vertex AI 上受错误路由影响的请求不到 0.0004%。</p>
 <p>不过部分用户受影响更严重，因为我们的路由是「粘性」的。这意味着一旦某个请求由错误的服务器处理，后续追问很可能继续由同一台错误服务器处理。</p>
 <p><b>解决办法：</b>我们修正了路由逻辑，确保短上下文与长上下文请求被导向正确的服务器池。9 月 4 日部署修复。到 9 月 16 日完成在第一方平台与 Google Cloud Vertex AI 的推广，9 月 18 日完成在 AWS Bedrock 的推广。</p>
-<h3>2. 输出损坏</h3>
+<h3 id="sec-5">2. 输出损坏</h3>
 <p>8 月 25 日，我们向 Claude API 的 TPU 服务器部署了一项错误配置，导致 token 生成过程中出错。一项运行时性能优化引发的问题，偶尔会给那些在给定上下文下几乎不该出现的 token 分配高概率，例如在英文提示的回复里冒出泰文或中文字符，或在代码中产生明显的语法错误。举例来说，一小部分用英文提问的用户，可能会在回答中间看到「สวัสดี」。</p>
 <p>这一损坏影响了 8 月 25 日至 28 日发往 Opus 4.1 和 Opus 4 的请求，以及 8 月 25 日至 9 月 2 日发往 Sonnet 4 的请求。第三方平台未受此问题影响。</p>
 <p><b>解决办法：</b>我们定位了问题，并于 9 月 2 日回滚变更。我们已在部署流程中加入对异常字符输出的检测测试。</p>
-<h3>3. 近似 top-k 的 XLA:TPU 编译错误</h3>
+<h3 id="sec-6">3. 近似 top-k 的 XLA:TPU 编译错误</h3>
 <p>8 月 25 日，我们部署了改进 Claude 在文本生成中选词方式的代码。这一改动意外触发了 XLA:TPU<sup>1</sup> 编译器中一个潜伏的 bug，已确认影响发往 Claude Haiku 3.5 的请求。</p>
 <p>我们也认为它可能影响了 Claude API 上部分 Sonnet 4 和 Opus 3 请求。第三方平台未受此问题影响。</p>
 <p><b>解决办法：</b>我们先观察到该 bug 影响 Haiku 3.5，于 9 月 4 日回滚。后来注意到用户反映的 Opus 3 问题与该 bug 相符，于 9 月 12 日回滚。经过广泛调查，我们未能在 Sonnet 4 上复现该 bug，但出于格外谨慎，也决定一并回滚。</p>
 <p>与此同时，我们 (a) 一直与 XLA:TPU 团队合作修复编译器 bug，(b) 已推出改用更高精度精确 top-k 的修复。详见下文的深入剖析。</p>
-<h2>细看 XLA 编译器 bug</h2>
+<h2 id="sec-7">细看 XLA 编译器 bug</h2>
 <p>为说明这些问题的复杂性，下面讲讲 XLA 编译器 bug 是如何显现的，以及为何它格外难以诊断。</p>
 <p>Claude 生成文本时，会为每个可能的下一个词计算概率，再从这个概率分布中随机抽样。我们用「top-p 采样」避免荒谬输出，只考虑累积概率达到某个阈值（通常 0.99 或 0.999）的词。在 TPU 上，模型跨多块芯片运行，概率计算发生在不同位置。要排序这些概率，就需要在芯片之间协调数据，这很复杂。<sup>2</sup></p>
 <p>2024 年 12 月，我们发现当<a href="https://docs.claude.com/en/docs/about-claude/glossary#temperature">温度</a>为零时，TPU 实现偶尔会丢掉概率最高的 token。我们部署了一个绕过方案来修复这一情形。</p>
@@ -73,12 +74,12 @@
 <p><em>底层近似 top-k bug 的复现代码，已分享给<a href="https://arxiv.org/pdf/2206.14286">开发该算法</a>的 XLA:TPU 工程师。这段代码在 CPU 上运行时返回正确结果。</em></p>
 <p>这个 bug 的表现令人头疼地不稳定。它会随一些不相干因素变化，比如它前后运行了哪些运算、是否启用了调试工具。同一个提示可能这次请求完美通过，下次就失败。</p>
 <p>调查期间，我们还发现精确 top-k 运算已不再有昔日那种令人却步的性能代价。我们从近似 top-k 切换到精确 top-k，并把一些额外运算统一到 fp32 精度。<sup>4</sup> 模型质量没有商量余地，所以我们接受了这点效率损失。</p>
-<h2>为何检测如此困难</h2>
+<h2 id="sec-8">为何检测如此困难</h2>
 <p>我们的验证流程通常依赖基准测试，辅以安全评估和性能指标。工程团队会做抽查，并先向小范围「金丝雀」组部署。</p>
 <p>这些问题暴露了我们本应更早发现的关键缺口。我们跑的评估根本没能捕捉到用户反映的质量下降，部分原因是 Claude 常能从孤立的错误中很好地恢复。我们的隐私实践也给调查反馈带来挑战。内部的隐私与安全管控限制了工程师在何时、以何种方式访问用户与 Claude 的交互，尤其是那些未被作为反馈上报的交互。这保护了用户隐私，却也让工程师无法检查定位或复现 bug 所需的问题交互。</p>
 <p>每个 bug 在不同平台上以不同比率产生不同症状。这形成了一堆令人困惑、指向不了任何单一原因的报告，看起来像随机、不一致的质量下降。</p>
 <p>更根本的是，我们过于依赖噪声大的评估。虽然我们注意到网上反馈增多，却缺少清晰的办法把它们与近期的每次变更对应起来。8 月 29 日负面反馈激增时，我们没有立刻把它与一次本属常规的负载均衡变更联系起来。</p>
-<h2>我们在做哪些改变</h2>
+<h2 id="sec-9">我们在做哪些改变</h2>
 <p>在持续改进基础设施的同时，我们也在改进跨所有承载 Claude 的平台评估和预防上述这类 bug 的方式。具体改变如下：</p>
 <ul>
 <li><b>更灵敏的评估：</b>为帮助找出任一问题的根因，我们开发了能更可靠区分正常实现与损坏实现的评估。我们会继续改进这些评估，以更密切地盯住模型质量。</li>
@@ -88,14 +89,14 @@
 <p>评估与监控很重要。但这几起事故表明，当 Claude 的回答达不到惯常水准时，我们还需要来自用户的持续信号。观察到的具体变化、遇到的异常行为实例，以及跨不同用例的规律，都帮我们隔离出了问题。</p>
 <p>用户继续直接向我们发送反馈仍然格外有帮助。你可以在 Claude Code 里用 <code>/bug</code> 命令，或在 Claude 应用里点「踩」按钮。开发者和研究者常会创造出新颖有趣、能补上我们内部测试的模型质量评估方法。如果你想分享，请联系 <a href="mailto:feedback@anthropic.com">feedback@anthropic.com</a>。</p>
 <h2>我们始终感谢社区做出的这些贡献。</h2>
-<h2>致谢</h2>
+<h2 id="sec-10">致谢</h2>
 <p>作者 Sam McAllister，感谢 Stuart Ritchie、Jonathan Gray、Kashyap Murali、Brennan Saeta、Oliver Rausch、Alex Palcuie 及许多其他同事。</p>
 <p><em><sup>[1]</sup> XLA:TPU 是把 <a href="https://openxla.org/xla/architecture">XLA</a> 高层优化语言（通常用 <a href="https://docs.jax.dev/en/latest">JAX</a> 编写）翻译成 TPU 机器指令的优化编译器。</em></p>
 <p><em><sup>[2]</sup> 我们的模型太大，单块芯片装不下，被切分到数十块甚至更多芯片上，因此排序运算是分布式排序。TPU（和 GPU、Trainium 一样）的性能特性也与 CPU 不同，需要用向量化运算而非串行算法的不同实现技术。</em></p>
 <p><em><sup>[3]</sup> 我们此前一直使用这个近似运算，因为它带来可观的性能提升。近似的做法是容忍最低概率 token 上可能的不准确，这本不该影响质量，除非 bug 让它反而丢掉了概率最高的 token。</em></p>
 <p><em><sup>[4]</sup> 注意，如今正确的 top-k 实现可能会让接近 top-p 阈值的 token 是否被纳入产生细微差别，少数情况下用户重新调整 top-p 取值或许会有好处。</em></p>
 </article>
-<nav class="postnav"><a class="prev" href="effective-context-engineering-for-ai-agents.html"><span class="lbl">← 上一篇</span><span class="ttl">面向 AI 智能体的有效上下文工程</span></a><a class="next" href="../economics/anthropic-economic-index-september-2025-report.html"><span class="lbl">下一篇 →</span><span class="ttl">Anthropic 经济指数报告：地理与企业 AI 采纳的不均衡</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="effective-context-engineering-for-ai-agents.html"><span class="lbl">← 上一篇</span><span class="ttl">面向 AI 智能体的有效上下文工程</span></a><a class="next" href="../economics/anthropic-economic-index-september-2025-report.html"><span class="lbl">下一篇 →</span><span class="ttl">Anthropic 经济指数报告：地理与企业 AI 采纳的不均衡</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

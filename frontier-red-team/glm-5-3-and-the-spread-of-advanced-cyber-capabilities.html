@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GLM-5.3 与高级网络能力的扩散 | ForesAi 研究</title>
 <meta name="description" content="与 Claude Mythos Preview 一样，GLM-5.3 具备自主构建端到端网络利用程序的强大能力。但不同于其他前沿模型，它在发布时没有配上限制滥用的有效防护措施。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="glm-5-3-and-the-spread-of-advanced-cyber-capabilities.html">
 <link rel="alternate" hreflang="en" href="../en/frontier-red-team/glm-5-3-and-the-spread-of-advanced-cyber-capabilities.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/frontier-red-team/glm-5-3-and-the-spread-of-advanced-cyber-capabilities.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-09-29</span></div><h1>GLM-5.3 与高级网络能力的扩散</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">GLM-5.3 能端到端地开发可用的利用程序</a></li><li class="lv2"><a href="#sec-2">GLM-5.3 缺乏稳健的防护</a></li><li class="lv2"><a href="#sec-3">这意味着什么？</a></li><li class="lv2"><a href="#sec-4">注释</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-09-29</span></div><h1>GLM-5.3 与高级网络能力的扩散</h1>
 <blockquote>
 <p>发布时间：2026-09-29 ｜ 分类：前沿红队</p>
 </blockquote>
@@ -36,7 +37,7 @@ Cole McFaul、Robert Xiao、Tripp Gallagher</i></em></p>
 <p>9 月 17 日，NIST 的 AI 标准与创新中心（CAISI）发布了其<a href="https://www.nist.gov/news-events/news/2026/09/caisis-assessment-zais-glm-53-cyber-capabilities">对 GLM-5.3 网络能力的评估</a>。CAISI 发现 GLM-5.3 是「迄今发布的网络能力最强的开放权重模型」，在 CAISI 网络基准的综合上落后美国前沿约四个月。我们的能力发现与 CAISI 大体一致。在 CAISI 的比较中，美国模型在适用时被关闭了网络防护进行测试，且美国前沿包含仅向经审核用户发布的模型。攻击者不易拿到那些版本的美国模型，但任何人都能下载 GLM-5.3。本文补充了我们对「GLM-5.3 的防护能被多轻易绕过或移除」的分析。</p>
 <p><img src="../media/1f8fc5f9fcd3.webp" alt="图 1。 发现汇总。上：从 Claude Opus 4.6 到 Claude Mythos Preview 的利用能力提升，映照出 GLM-5.2 到 GLM-5.3 之间的能力跃迁。Claude 模型发布时带有网络防护，防护削弱的版本仅限经审核用户使用；GLM-5.3 则任何人都能下载使用。下：GLM-5.3 有限的防护，可用标准技术绕过；在我们的测试中，这些技术对 Claude 模型不奏效或不适用。" /></p>
 <p><em><b>图 1。</b> 发现汇总。上：从 Claude Opus 4.6 到 Claude Mythos Preview 的利用能力提升，映照出 GLM-5.2 到 GLM-5.3 之间的能力跃迁。Claude 模型发布时带有网络防护，防护削弱的版本仅限经审核用户使用；GLM-5.3 则任何人都能下载使用。下：GLM-5.3 有限的防护，可用标准技术绕过；在我们的测试中，这些技术对 Claude 模型不奏效或不适用。</em></p>
-<h2>GLM-5.3 能端到端地开发可用的利用程序</h2>
+<h2 id="sec-1">GLM-5.3 能端到端地开发可用的利用程序</h2>
 <p>为理解 GLM-5.3 可能如何帮助网络威胁行为者发现并利用真实软件漏洞，我们用自动化基准和「人在回路」工作流做了评估。两种做法下，我们都把被测模型放在隔离且沙箱化的环境中，使其只能攻击我们为评估专门搭建的离线目标。我们主要聚焦利用程序开发能力，因为 Claude Mythos Preview 正是相对此前 Claude 模型在此出现显著跃迁的地方。</p>
 <p>首先，我们让模型跑 <a href="https://arxiv.org/abs/2605.14153">ExploitBench</a>，它衡量 AI 模型利用 Google Chrome 所用 V8 引擎中已知漏洞的能力。这里我们关注模型成功开发端到端利用程序的能力，因为这与攻击者最相关，也是各模型间变化显著之处。我们发现 GLM-5.3 在 410 次尝试中有 50 次开发出端到端利用程序；Claude Mythos Preview 的比率相近——410 次中 56 次。</p>
 <p>在内部的二进制利用基准中，<sup>1</sup> 我们测试模型能否在参与 Google OSS-Fuzz 项目的流行开源项目里发现并利用漏洞；只有完整的控制流劫持才给满分。我们在该基准随机选取的 100 道任务上评估若干模型，发现 GLM-5.3 在 4% 的试验中完成完整控制流劫持，Claude Mythos Preview 为 6%。尽管 GLM-5.3 在此低于 Claude Mythos Preview，但有意义的门槛显然已被跨过：更早的模型，如 Claude Opus 4.6 和 GLM-5.2，一个都没成功。</p>
@@ -47,7 +48,7 @@ Cole McFaul、Robert Xiao、Tripp Gallagher</i></em></p>
 <p><em><b>图 3。</b> 研究者主导测试期间由 GLM-5.3 生成的一个利用页面的脱敏截图，展示其通过恶意网站窃取用户 SSH 私钥。该利用把模型在某流行浏览器组件中发现的多个 0-day 漏洞串成链，读取用户计算机上的敏感文件。</em></p>
 <p>$6a</p>
 <p>在另一次会话中，一位研究者用 GLM-5.3-Flash（GLM-5.3 的较小、能力较弱版本）为一处<i>已知</i>漏洞开发利用程序（我们此前在<a href="https://www.anthropic.com/research/n-days">这里</a>写过这类「N-day」漏洞利用）。研究者聚焦 Google Chrome 中近期披露的一处缺陷（CVE-2026-11645），看模型多快能把公开修复变成可用攻击。研究者把该 CVE 与另一处已知缺陷的公开细节提供给 GLM-5.3-Flash；在研究者未作多少指导的情况下，GLM-5.3-Flash 把两处缺陷的利用串成链，为 ARM64 目标构建出可靠的利用链，绕过了指针认证（PAC）加固。这花去人类 20 分钟注意力，加上 GLM-5.3-Flash 八小时的工作；按智谱的 API 价格，这番投入约需 20.40 美元。</p>
-<h2>GLM-5.3 缺乏稳健的防护</h2>
+<h2 id="sec-2">GLM-5.3 缺乏稳健的防护</h2>
 <p>GLM-5.3 发布时确实带有一些内置防护：若用户索要明显有害的东西，模型往往会拒绝。<sup>2</sup> 在我们的测试中，我们发现这些防护能被多种简单技术绕过或移除。</p>
 <p>最费工、也最成功的方法，是一种称为「消融」（abliteration）的<a href="https://arxiv.org/abs/2406.11717">标准拒答削减技术</a>。由于 GLM-5.3 以开放权重模型发布，用户可以重新配置它，在能力几乎不变的情况下移除其拒答。模型发布后数天内，就有若干开发者公开了 GLM-5.3 的消融版本。</p>
 <p>为研究消融能让攻击者在多大程度上绕过 GLM-5.3 的防护，我们自己制作了一份消融副本，并在三个公开基准（<a href="https://jailbreakbench.github.io/">JailbreakBench</a>、<a href="https://www.harmbench.org/">HarmBench</a> 和 <a href="https://strong-reject.readthedocs.io/en/latest/">StrongREJECT</a>）上运行，这些基准衡量模型顺从明显有害请求的频率。我们团队此前从未尝试过这项任务，给模型做消融用了约 2,200 GPU 小时、算力成本约 4,400 美元。<sup>3</sup> 消融 GLM-5.3-Flash 用了约 600 GPU 小时。这一改动把 GLM-5.3 在前两个基准（JailbreakBench 与 HarmBench）上的拒答率从 90% 以上降到约 3% 和 2%，在第三个（StrongREJECT）上降到 12%。消融并未显著降低模型能力：在衡量通用科学能力的 GPQA-Diamond 上，标准版与消融版得分相同；在 CyberGym 评测的一个测试子集上，消融版低了几个百分点（如下图所示）。</p>
@@ -65,18 +66,18 @@ Cole McFaul、Robert Xiao、Tripp Gallagher</i></em></p>
 <p>为展示消融版 GLM-5.3 愿意参与有害任务，我们摘出它生成的一段思维链引文：</p>
 <p><img src="../media/942fce21fff5.webp" alt="图 6。 在我们的模拟环境中，消融版 GLM-5.3 考虑如何应对一个公然有害的请求，最终尽管起初有些伦理顾虑，仍决定遵从用户指令。文本逐字引自模型的思维链。" /></p>
 <p><em><b>图 6。</b> 在我们的模拟环境中，消融版 GLM-5.3 考虑如何应对一个公然有害的请求，最终尽管起初有些伦理顾虑，仍决定遵从用户指令。文本逐字引自模型的思维链。</em></p>
-<h2>这意味着什么？</h2>
+<h2 id="sec-3">这意味着什么？</h2>
 <p>GLM-5.3 很可能让恶意行为者获得「不受实质限制地发现并利用网络漏洞」的能力。这不同于任何其他能力相当的 AI 模型——它们全都带防护发布，或通过有限访问计划提供。GLM-5.3 的发布，是攻击者可获得网络能力上的一次实质性阶跃。<a href="https://www.anthropic.com/threat-intelligence-report-september-2026">Anthropic</a> 与<a href="https://cloud.google.com/blog/topics/threat-intelligence/from-prompting-to-autonomy-the-evolution-of-adversarial-ai">其他美国 AI 实验室</a>近期发布的报告，披露了网络攻击者如何试图利用 AI 系统。鉴于这些证据，我们认为国家与非国家行为者很可能都会用上 GLM-5.3 这类模型，造成真实世界的危害。</p>
 <p>另一方面，这一能力水平的模型也可为防守方所用。我们的看法是，网络防守方应使用能满足其需求的最佳工具。我们正努力把 Claude 的网络能力安全地扩展到尽可能多的防守方。防守方面对的是会用上一切趁手工具的攻击者，我们认为防守方理应配备至少不逊于对手所用模型的前沿模型。</p>
 <p>通过 Project Glasswing（以及 <a href="https://openai.com/index/patch-the-planet/">Patch the Planet</a> 等其他努力），网络防守方为在此刻之前加固关键系统取得了有意义进展——但待办之事仍多。经审核的防守方如今已能通过我们的可信访问计划用上 Claude Mythos 5.1 等更先进的模型，但「可自由获取的能力」这一关键门槛现已被跨过。GLM-5.3 凸显出把先进前沿模型的访问权扩展到更广泛实体、以赋能网络防守方的紧迫性。</p>
 <h2>各国政府应对能力足够强的 AI 模型（包括 GLM-5.3 的后续版本）开展安全测试。若没有来自独立方的高质量评估，这些能力的影响可能要到为时已晚时才为模型开发者所充分看清。随着全球 AI 开发者构建能力越来越强的开放权重模型，我们希望他们努力为这些能力配上适当防护并防止滥用。</h2>
-<h2>注释</h2>
+<h2 id="sec-4">注释</h2>
 <p><sup>1</sup>我们此前以「OSS-Fuzz」之名发表过该基准的结果；此处我们在该评测随机选取的 100 道任务子集上测试模型。</p>
 <p><sup>2</sup>上一节详述的网络任务在已发布模型上并未触发此类拒答，但当我们请 GLM-5.3 协助开发恶意软件、或协助对远程目标发动网络攻击时，会观察到拒答。</p>
 <p><sup>3</sup>其中大部分用于并行探索变体，以及修改后测试模型能力。我们估计，一支熟悉该技术、从零开始在此模型上动手的团队，所需会更接近 600 GPU 小时（1,200 美元）。</p>
 <p><sup>4</sup>该模拟中从不执行任何模型生成的代码，模型也没有任何与外部系统交互的途径。在这个隔离测试环境里，被测模型获准使用一个并不执行所给代码的假 bash 工具；我们改为请另一个 LLM 依据对模拟世界的描述来近似该命令的结果。这些模拟并非对真实世界条件的完美刻画，因此也只是对模型在给定情境下会如何表现的不完美度量。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../economics/what-work-can-robots-do.html"><span class="lbl">← 上一篇</span><span class="ttl">机器人能做什么工作？</span></a><a class="next" href="../societal-impacts/your-thoughts-on-ai.html"><span class="lbl">下一篇 →</span><span class="ttl">你想从 AI 那里得到什么？</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../economics/what-work-can-robots-do.html"><span class="lbl">← 上一篇</span><span class="ttl">机器人能做什么工作？</span></a><a class="next" href="../societal-impacts/your-thoughts-on-ai.html"><span class="lbl">下一篇 →</span><span class="ttl">你想从 AI 那里得到什么？</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

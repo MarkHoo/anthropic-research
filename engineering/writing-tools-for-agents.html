@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>为智能体写出有效工具——与智能体一起 | ForesAi 研究</title>
 <meta name="description" content="本文讲述我们提升各类智能体 AI 系统表现的最有效技巧。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="writing-tools-for-agents.html">
 <link rel="alternate" hreflang="en" href="../en/engineering/writing-tools-for-agents.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/engineering/writing-tools-for-agents.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">工程</span><span>2025-09-11</span></div><h1>为智能体写出有效工具——与智能体一起</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">什么是工具？</a></li><li class="lv2"><a href="#sec-2">如何编写工具</a></li><li class="lv3"><a href="#sec-3">构建原型</a></li><li class="lv3"><a href="#sec-4">运行评估</a></li><li class="lv3"><a href="#sec-5">与智能体协作</a></li><li class="lv2"><a href="#sec-6">编写有效工具的原则</a></li><li class="lv3"><a href="#sec-7">为智能体选对工具</a></li><li class="lv3"><a href="#sec-8">为工具划命名空间</a></li><li class="lv3"><a href="#sec-9">从工具返回有意义的上下文</a></li><li class="lv3"><a href="#sec-10">为 token 效率优化工具响应</a></li><li class="lv3"><a href="#sec-11">对工具描述做提示词工程</a></li><li class="lv2"><a href="#sec-12">展望</a></li><li class="lv2"><a href="#sec-13">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">工程</span><span>2025-09-11</span></div><h1>为智能体写出有效工具——与智能体一起</h1>
 <blockquote>
 <p>发布时间：2025-09-11 ｜ 分类：工程</p>
 </blockquote>
@@ -46,22 +47,22 @@
 </ul>
 <p><img src="../media/8837d8c76a85.webp" alt="建立评估能让你系统衡量工具表现。你可以用 Claude Code 针对这套评估自动优化工具。" /></p>
 <p><em>建立评估能让你系统衡量工具表现。你可以用 Claude Code 针对这套评估自动优化工具。</em></p>
-<h2>什么是工具？</h2>
+<h2 id="sec-1">什么是工具？</h2>
 <p>在计算领域，确定性系统在给定相同输入时总产出相同输出，而<i>非确定性</i>系统——比如智能体——即便起始条件相同也可能生成不同回应。</p>
 <p>传统写软件时，我们是在确定性系统之间订立契约。例如一次像 <code>getWeather(“NYC”)</code> 这样的函数调用，每次被调用都会以完全相同的方式获取纽约市的天气。</p>
 <p>工具是一种新型软件，体现的是确定性系统与非确定性智能体之间的契约。当用户问「我今天该带伞吗？」，智能体可能调用天气工具、凭常识回答，甚至先追问地点。偶尔智能体还会幻觉，或干脆没弄懂工具怎么用。</p>
 <p>这意味着为智能体写软件时要从根本上重新思考方式：不能像给其他开发者或系统写函数和 API 那样去写工具与 <a href="https://modelcontextprotocol.io/">MCP 服务器</a>，而要为智能体设计它们。</p>
 <p>我们的目标是借助工具让智能体采用多种成功策略，扩大它能有效解决任务的范围。所幸按我们的经验，对智能体最「顺手」的工具，人理解起来也往往出奇直观。</p>
-<h2>如何编写工具</h2>
+<h2 id="sec-2">如何编写工具</h2>
 <p>本节讲如何与智能体协作，既写出工具、也改进你给它的工具。先快速搭个工具原型并本地测试。接着跑一套全面评估来衡量后续改动。与智能体并肩工作，你可以反复「评估—改进」，直到智能体在真实任务上表现强劲。</p>
-<h3>构建原型</h3>
+<h3 id="sec-3">构建原型</h3>
 <p>不亲手试，很难预判智能体觉得哪些工具顺手、哪些不顺手。先快速搭个工具原型。若用 <a href="https://www.anthropic.com/claude-code">Claude Code</a> 写工具（可能一次性生成），把工具所依赖的软件库、API 或 SDK（可能含 <a href="https://modelcontextprotocol.io/docs/sdk">MCP SDK</a>）的文档给 Claude 会很有帮助。对大语言模型友好的文档常能在官方文档站点的扁平 <code>llms.txt</code> 文件里找到（我们 <a href="https://docs.anthropic.com/llms.txt">API 的</a> 即是一例）。</p>
 <p>把工具包进 <a href="https://modelcontextprotocol.io/docs/develop/connect-local-servers">本地 MCP 服务器</a> 或 <a href="https://www.anthropic.com/engineering/desktop-extensions">桌面扩展</a>（DXT），就能在 Claude Code 或 Claude 桌面应用里连接并测试工具。</p>
 <p>要把本地 MCP 服务器连到 Claude Code，运行 <code>claude mcp add &lt;name&gt; &lt;command&gt; [args...]</code>。</p>
 <p>要把本地 MCP 服务器或 DXT 连到 Claude 桌面应用，分别前往 <code>Settings &gt; Developer</code> 或 <code>Settings &gt; Extensions</code>。</p>
 <p>工具也可以直接传入 <a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/overview">Anthropic API</a> 调用，用于编程式测试。</p>
 <p>亲自测试工具，找出粗糙之处。收集用户反馈，围绕你期待工具支撑的用例与提示词建立直觉。</p>
-<h3>运行评估</h3>
+<h3 id="sec-4">运行评估</h3>
 <p>接下来需要通过运行评估来衡量 Claude 用你的工具用得有多好。先生成大量扎根真实用途的评估任务。我们建议与智能体协作分析结果、判断如何改进工具。完整流程见我们的 <a href="https://platform.claude.com/cookbook/tool-evaluation-tool-evaluation">工具评估手册</a>。</p>
 <p><img src="../media/0478bcf24260.webp" alt="内部 Slack 工具在留出测试集上的表现" /></p>
 <p><em>内部 Slack 工具在留出测试集上的表现</em></p>
@@ -92,14 +93,14 @@
 <p>从相互矛盾的工具描述、低效的工具实现到令人困惑的工具 schema，智能体都是帮你发现问题、给出反馈的好搭档。但要记住，智能体在反馈与回应里略去的东西，常常比写出来的更重要。大语言模型并不总能 <a href="https://www.anthropic.com/research/tracing-thoughts-language-model">言其所想</a>。</p>
 <p>观察智能体在哪里卡住或困惑。通读评估智能体的推理与反馈（或思维链），找出粗糙之处。查看原始对话记录（含工具调用与工具响应），捕捉思维链里没明说的行为。要读出言外之意；记住你的评估智能体未必知道正确答案与策略。</p>
 <p>分析工具调用指标。大量冗余调用可能说明分页或 token 上限参数该调一调；大量因参数非法导致的工具错误，可能说明工具需要更清晰的描述或更好的示例。我们推出 Claude 的 <a href="https://www.anthropic.com/news/web-search">网页搜索工具</a> 时，发现 Claude 会多余地往工具的 <code>query</code> 参数追加 <code>2025</code>，使搜索结果偏移、表现下降（我们靠改进工具描述把 Claude 引回正路）。</p>
-<h3>与智能体协作</h3>
+<h3 id="sec-5">与智能体协作</h3>
 <p>你甚至可以让智能体分析结果并替你改进工具。把评估智能体的对话记录拼起来粘进 Claude Code 即可。Claude 擅长分析对话记录、一次性重构大量工具——例如在有新改动时保证工具实现与描述仍自洽。</p>
 <p>事实上，本文多数建议来自我们用 Claude Code 反复优化内部工具实现。我们的评估建立在内部工作区之上，镜像内部工作流的复杂度，含真实项目、文档与消息。</p>
 <p>我们依靠留出测试集确保没有对「训练」评估过拟合。这些测试集显示，即便超出「专家」工具实现所达到的水平，仍能榨出额外提升——无论那些工具是研究员手写，还是 Claude 自己生成的。</p>
 <p>下一节我们会分享这一过程中的部分心得。</p>
-<h2>编写有效工具的原则</h2>
+<h2 id="sec-6">编写有效工具的原则</h2>
 <p>本节把我们的心得提炼为几条编写有效工具的指导原则。</p>
-<h3>为智能体选对工具</h3>
+<h3 id="sec-7">为智能体选对工具</h3>
 <p>工具更多并不总带来更好结果。我们常见的一种错误是：工具只是把现有软件功能或 API 端点包一层，却不管它是否适合智能体。原因在于智能体与传统软件有不同的「可供性」——也就是它们感知自己能用这些工具采取哪些潜在动作的方式不同。</p>
 <p>大语言模型智能体的「上下文」有限（即一次能处理的信息量有上限），而计算机内存便宜且充裕。想想在通讯录里找联系人的任务：传统软件程序能高效存储联系人列表并逐条处理，检查完一条再移向下一条。</p>
 <p>然而若大语言模型智能体用的工具返回「所有」联系人，它就不得不逐 token 读完每一条，把有限的上下文浪费在无关信息上（想象在通讯录里找联系人时，从第一页到最后一页逐页通读——也就是暴力搜索）。更好、更自然的做法（对智能体和人都一样）是先翻到相关那一页（比如按字母序找到它）。</p>
@@ -113,12 +114,12 @@
 </ul>
 <p>确保你构建的每个工具都有清晰、独特的用途。工具应让智能体像人在拥有相同底层资源时那样细分并解决任务，同时减少本会被中间输出消耗的上下文。</p>
 <p>工具过多或功能重叠也会分散智能体，让它走不上高效策略。精心、有选择地规划该建（与不该建）哪些工具，回报很实在。</p>
-<h3>为工具划命名空间</h3>
+<h3 id="sec-8">为工具划命名空间</h3>
 <p>你的 AI 智能体可能获得数十个 MCP 服务器、数百种不同工具——包括其他开发者写的。工具功能重叠或用途含糊时，智能体会搞不清该用哪个。</p>
 <p>命名空间（把相关工具归到共同前缀下）有助于在大量工具之间划清边界；MCP 客户端有时会默认这么做。例如按服务（如 <code>asana_search</code>、<code>jira_search</code>）与按资源（如 <code>asana_projects_search</code>、<code>asana_users_search</code>）给工具划命名空间，能帮智能体在对的时机选对工具。</p>
 <p>我们发现，选前缀式还是后缀式命名空间，对工具使用评估有不容忽略的影响。效果因大语言模型而异，建议依据你自己的评估来定命名方案。</p>
 <p>智能体可能调错工具、用错参数调对工具、调用工具太少，或错误地处理工具响应。有选择地实现名称反映任务自然划分的工具，既能同时减少载入智能体上下文的工具数与工具描述，又把智能体的一部分计算从上下文卸载回工具调用本身，从而降低智能体整体出错风险。</p>
-<h3>从工具返回有意义的上下文</h3>
+<h3 id="sec-9">从工具返回有意义的上下文</h3>
 <p>同理，工具实现也应留意只把高信号信息返回给智能体。应把上下文相关性置于灵活性之上，避开底层技术标识符（例如 <code>uuid</code>、<code>256px_image_url</code>、<code>mime_type</code>）。像 <code>name</code>、<code>image_url</code> 和 <code>file_type</code> 这样的字段，更可能直接为智能体的后续动作与回应提供依据。</p>
 <p>智能体处理自然语言名称、术语或标识符，也明显比处理晦涩标识符更得心应手。我们发现，仅仅把任意字母数字 UUID 解析成语义更明确、更易解释的语言（甚至换成从 0 开始的 ID 方案），就能靠减少幻觉显著提升 Claude 在检索任务上的精度。</p>
 <p>某些情况下，智能体可能需要同时与自然语言和技术标识符两种输出交互，哪怕只是为触发后续工具调用（例如 <code>search_user(name=’jane’)</code> → <code>send_message(id=12345)</code>）。你可以在工具里暴露一个简单的 <code>response_format</code> 枚举参数，让智能体控制工具返回 <code>“concise”</code> 还是 <code>“detailed”</code> 响应，从而两者兼得（见下图）。</p>
@@ -134,7 +135,7 @@
 <p><img src="../media/1775eb95002d.webp" alt="Slack 话题与话题回复由唯一的 thread_ts 标识，取回复时必须用到。thread_ts 及其他 ID（channel_id、user_id）可从 “detailed” 工具响应中取得，以便发起需要这些 ID 的后续工具调用。“concise” 工具响应只返回话题内容、不含 ID。本例中，“concise” 工具响应只用了约 ⅓ 的 token。" /></p>
 <p><em>Slack 话题与话题回复由唯一的 <code>thread_ts</code> 标识，取回复时必须用到。<code>thread_ts</code> 及其他 ID（<code>channel_id</code>、<code>user_id</code>）可从 <code>“detailed”</code> 工具响应中取得，以便发起需要这些 ID 的后续工具调用。<code>“concise”</code> 工具响应只返回话题内容、不含 ID。本例中，<code>“concise”</code> 工具响应只用了约 ⅓ 的 token。</em></p>
 <p>连工具响应的结构——例如 XML、JSON 还是 Markdown——都会影响评估表现：没有放之四海皆准的方案。这是因为大语言模型按下一 token 预测训练，在贴近训练数据的格式上表现更好。最优响应结构因任务与智能体而异，建议按你自己的评估来选。</p>
-<h3>为 token 效率优化工具响应</h3>
+<h3 id="sec-10">为 token 效率优化工具响应</h3>
 <p>优化上下文质量很重要。但优化工具响应返回给智能体的上下文<i>数量 </i>同样重要。</p>
 <p>对任何可能吃掉大量上下文的工具响应，我们建议组合实现分页、区间选择、过滤与／或截断，并给参数设合理默认值。在 Claude Code 里，我们默认把工具响应限制在 25,000 token。我们预计智能体的有效上下文长度会随时间增长，但对上下文高效工具的需求会长期存在。</p>
 <p>若选择截断响应，务必用有用指令引导智能体。可直接鼓励智能体采取更省 token 的策略，比如在知识检索任务里多做小而定向的搜索，而非一次宽泛搜索。同理，若工具调用报错（如输入校验失败），可对错误响应做提示词工程，清楚传达具体、可执行的改进建议，而不是晦涩的错误码或回溯栈。</p>
@@ -145,20 +146,20 @@
 <p>这是一份有用的错误响应示例：</p>
 <p><img src="../media/d97d92e8f12f.webp" alt="工具截断与错误响应能把智能体引向更省 token 的工具使用行为（用过滤或分页），或给出格式正确的工具输入示例。" /></p>
 <p><em>工具截断与错误响应能把智能体引向更省 token 的工具使用行为（用过滤或分页），或给出格式正确的工具输入示例。</em></p>
-<h3>对工具描述做提示词工程</h3>
+<h3 id="sec-11">对工具描述做提示词工程</h3>
 <p>现在讲到改进工具最有效的方法之一：对工具描述与规格做提示词工程。因为它们会载入智能体上下文，能共同把智能体导向有效的工具调用行为。</p>
 <p>写工具描述与规格时，想想你会怎样向团队新人介绍这个工具。把你可能默认带上的语境——专用查询格式、小众术语的定义、底层资源之间的关系——都显式写出来。清晰描述（并用严格数据模型强制）预期输入与输出，避免歧义。尤其输入参数命名要无歧义：与其叫 <code>user</code>，不如叫 <code>user_id</code>。</p>
 <p>有了评估，你就能更有把握地衡量提示词工程的效果。工具描述上哪怕细微打磨也能带来巨大提升。在我们对工具描述做了精确打磨后，Claude Sonnet 3.5 在<a href="https://www.anthropic.com/engineering/swe-bench-sonnet"> SWE-bench Verified</a> 评估上取得了当时最佳表现，错误率大幅下降、任务完成率提升。</p>
 <p>更多工具定义最佳实践见我们的 <a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use#best-practices-for-tool-definitions">开发者指南</a>。若为 Claude 构建工具，还建议读读工具如何动态载入 Claude 的 <a href="https://docs.anthropic.com/en/docs/agents-and-tools/tool-use/implement-tool-use#tool-use-system-prompt">系统提示词</a>。最后，若为 MCP 服务器写工具，<a href="https://modelcontextprotocol.io/specification/2025-06-18/server/tools">工具注解</a> 有助于声明哪些工具需要开放世界访问或会做破坏性改动。</p>
-<h2>展望</h2>
+<h2 id="sec-12">展望</h2>
 <p>要为智能体构建有效工具，我们需要把软件开发实践从可预测的确定性模式，转向非确定性模式。</p>
 <p>通过本文所述的迭代式、评估驱动流程，我们发现了工具之所以奏效的一贯模式：有效的工具被有意且清晰地定义，审慎使用智能体上下文，能在多样工作流中组合，并让智能体直观解决真实任务。</p>
 <h2>未来，智能体与世界交互的具体机制预计会演进——从 MCP 协议更新到底层大语言模型自身的升级。有了改进智能体工具的系统化、评估驱动方法，我们就能确保随智能体变强，它们所用的工具也同步演进。</h2>
-<h2>致谢</h2>
+<h2 id="sec-13">致谢</h2>
 <p>作者 Ken A，并获以下同事的宝贵贡献：研究（Barry Zhang、Zachary Witten、Daniel Jiang、Matt Bell、Maggie Vo）、MCP（Theodora Chu、John Welsh、David Soria Parra、Adam Jones）、产品工程（Santiago Seira）、市场（Molly Vorwerck）、设计（Drew Roper）与应用 AI（Christian Ryan、Alexander Bricken）。</p>
 <p><sup>1</sup>除训练底层大语言模型本身之外。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../economics/economic-index-geography.html"><span class="lbl">← 上一篇</span><span class="ttl">Anthropic 经济指数：追踪 AI 在美国与全球经济中的角色</span></a><a class="next" href="../frontier-red-team/biorisk.html"><span class="lbl">下一篇 →</span><span class="ttl">为什么我们把大语言模型认真视作一种潜在的生物风险来源？</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../economics/economic-index-geography.html"><span class="lbl">← 上一篇</span><span class="ttl">Anthropic 经济指数：追踪 AI 在美国与全球经济中的角色</span></a><a class="next" href="../frontier-red-team/biorisk.html"><span class="lbl">下一篇 →</span><span class="ttl">为什么我们把大语言模型认真视作一种潜在的生物风险来源？</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

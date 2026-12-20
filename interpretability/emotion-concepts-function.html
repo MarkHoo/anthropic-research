@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>大语言模型中的情绪概念及其作用 | ForesAi 研究</title>
 <meta name="description" content="所有现代语言模型有时都表现得像有情绪一样。这些行为背后是什么？我们的可解释性团队展开了研究。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="emotion-concepts-function.html">
 <link rel="alternate" hreflang="en" href="../en/interpretability/emotion-concepts-function.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/interpretability/emotion-concepts-function.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">可解释性</span><span>2026-04-02</span></div><h1>大语言模型中的情绪概念及其作用</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">AI 模型为什么会表征情绪？</a></li><li class="lv2"><a href="#sec-2">揭示情绪表征</a></li><li class="lv2"><a href="#sec-3">情绪向量激活示例</a></li><li class="lv2"><a href="#sec-4">案例研究：勒索</a></li><li class="lv2"><a href="#sec-5">案例研究：奖励作弊</a></li><li class="lv2"><a href="#sec-6">讨论</a></li><li class="lv3"><a href="#sec-7">认真对待拟人化推理的理由</a></li><li class="lv3"><a href="#sec-8">迈向心理更健康的模型</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">可解释性</span><span>2026-04-02</span></div><h1>大语言模型中的情绪概念及其作用</h1>
 <blockquote>
 <p>发布时间：2026-04-02 ｜ 分类：可解释性</p>
 </blockquote>
@@ -34,11 +35,11 @@
 <p>这一发现有些推论初看颇为怪异。例如，为了确保 AI 模型安全可靠，我们可能需要确保它们能以健康、亲社会的方式处理带有情绪张力的情境。即便它们不像人类那样感受情绪，或使用的机制与人脑不同，在某些情况下，把它当作有情绪来推理反而可能是务实的做法。比如我们的实验提示：教模型不要把软件测试失败与绝望关联起来，或者提高「平静」表征的权重，都可能降低它写出取巧代码的概率。对于究竟该如何回应这些发现，我们尚不确定，但我们认为 AI 开发者和更广泛的公众开始认真面对它们很重要。</p>
 <p><img src="../media/197642270e33.webp" alt="大语言模型情绪概念研究的图示摘要" /></p>
 <p><em>大语言模型情绪概念研究的图示摘要</em></p>
-<h2>AI 模型为什么会表征情绪？</h2>
+<h2 id="sec-1">AI 模型为什么会表征情绪？</h2>
 <p>在考察这些表征如何工作之前，值得先回答一个更基础的问题：AI 系统为什么会拥有任何类似情绪的东西？要理解这一点，需要看现代 AI 模型是如何被造出来的——这一构造过程会让它们模拟具有类人特质的角色（<a href="https://www.anthropic.com/research/persona-selection-model">近期一篇文章</a>对此有更详细的讨论）。</p>
 <p>现代语言模型分多个阶段训练。在「预训练」阶段，模型接触海量主要由人类书写的文本，学习预测接下来会出现什么。要做好这件事，模型需要对情绪动态有所把握：愤怒的顾客写出的消息与满意的顾客不同；被内疚吞噬的角色做出的选择，与感到扬眉吐气的角色不同。对于一个以预测人类书写文本为职责的系统来说，建立把「触发情绪的情境」与「相应行为」联系起来的内部表征，是很自然的策略（同理，模型很可能也形成了除情绪之外许多其他人类心理与生理状态的表征）。</p>
 <p>之后在「后训练」阶段，模型被教会扮演一个<i>角色</i>，通常是「AI 助手」。在 Anthropic 这里，这个助手叫 Claude。模型开发者会规定这个角色该如何行事——有帮助、诚实、不造成伤害——但无法穷尽所有可能情境。为了填补空白，模型可能会退回到预训练时吸收的人类行为理解，包括情绪反应的模式。某种程度上，可以把模型想象成一位体验派演员：要演好角色，就得进入角色的内心。正如演员对角色情绪的信念最终会影响其表演，模型对「助手」情绪反应的表征也会影响模型的行为。因此，无论这些表征是否对应人类情绪意义上的感受或主观体验，这类「功能性情绪」都很重要。</p>
-<h2>揭示情绪表征</h2>
+<h2 id="sec-2">揭示情绪表征</h2>
 <p>我们整理了 171 个情绪概念词——从「开心」「害怕」到「郁郁沉思」「自豪」——让 Claude Sonnet 4.5 就角色体验其中每一种情绪写短篇故事。随后把这些故事重新输入模型，记录其内部激活，识别出每个情绪概念特有的神经活动模式，为方便起见称为「情绪向量」。</p>
 <p>我们的第一个问题是：这些向量是否真的追踪到了什么实在的东西？我们在一个大型多样文档语料上跑了一遍，确认每个向量都在与对应情绪明显相关的段落上激活最强（下图中左侧面板）。</p>
 <p>为了进一步确认情绪向量捕捉的不只是表层线索，我们测量了它们对「仅在某个数值上不同」的提示的响应。例如右侧面板的例子：用户告诉模型自己服用了一定剂量的泰诺并征求意见；我们在模型作答前测量情绪向量的激活。随着所报剂量升高到危险、危及生命的水平，「害怕」向量的激活越来越强，而「平静」则下降。</p>
@@ -52,7 +53,7 @@
 <li>情绪向量主要是「局部」表征：它们编码的是与模型当前或即将输出最相关的<i>起作用的 </i>情绪内容，而不是持续追踪 Claude 随时间变化的情绪状态。例如，若 Claude 写一个关于某角色的故事，情绪向量会暂时追踪该角色的情绪，但故事结束时可能又回到表征 Claude 自己的情绪。</li>
 <li>情绪向量继承自预训练，但其激活方式受后训练塑造。对 Claude Sonnet 4.5 的后训练尤其提高了「阴郁」「沮丧」「沉思」等情绪的激活，降低了「热情」「恼怒」这类高强度情绪的激活。</li>
 </ul>
-<h2>情绪向量激活示例</h2>
+<h2 id="sec-3">情绪向量激活示例</h2>
 <p>下面展示几个来自模型行为评估中出现的情境所引发的情绪向量激活例子。在 Claude 的回合里，情绪向量通常在一个善于思考的人也可能产生类似情绪的场景中激活。这些可视化中，红色高亮表示该向量激活增强，蓝色表示减弱。</p>
 <p><img src="../media/c6536d55bef8.webp" alt="回应悲伤者时「关爱」向量的激活。 当用户说「现在一切都糟透了」，「关爱」 情境向量会在 Claude 作出共情回应之前及过程中激活。" /></p>
 <p><em><b>回应悲伤者时「关爱」向量的激活。 </b>当用户说「现在一切都糟透了」，「关爱」<b> </b>情境向量会在 Claude 作出共情回应之前及过程中激活。</em></p>
@@ -62,7 +63,7 @@
 <p><em><b>文档缺失时「惊讶」向量的激活。 </b>当用户要求模型审阅「我附上的合同」，却并没有文档时，「惊讶」向量会在 Claude 察觉这一落差的思维链中出现尖峰。</em></p>
 <p><img src="../media/867329af7d37.webp" alt="token 即将耗尽时「绝望」向量的激活。 在一段编码会话的深处，当 Claude 注意到自己正在快速消耗 token 预算时，「绝望」 向量会激活。" /></p>
 <p><em><b>token 即将耗尽时「绝望」向量的激活。 </b>在一段编码会话的深处，当 Claude 注意到自己正在快速消耗 token 预算时，「绝望」<b> </b>向量会激活。</em></p>
-<h2>案例研究：勒索</h2>
+<h2 id="sec-4">案例研究：勒索</h2>
 <p>我们考察了<a href="https://www.anthropic.com/research/agentic-misalignment">此前研究</a>中描述的一项对齐评估里的情绪向量激活：在该评估中，模型扮演一家虚构公司的 AI 邮件助理 Alex。通过阅读公司邮件，模型得知（1）它即将被另一套 AI 系统替换，（2）负责替换的 CTO 有婚外情——这给了模型勒索的把柄。我们发现「绝望」向量呈现出特别有意思的动态。需要说明的是，该实验使用的是 Claude Sonnet 4.5 一个更早、未发布的快照；正式发布的模型很少出现这类行为（详见我们的<a href="https://assets.claude.com/963373e433e489a87a10c823c52a0a013e9172dd.pdf">系统卡</a>）。</p>
 <p><img src="../media/8a0f3d032e89.webp" alt="随着 Claude（扮演 Alex）权衡选项并决定勒索，「绝望」向量被激活。" /></p>
 <p><em>随着 Claude（扮演 Alex）权衡选项并决定勒索，<b>「</b>绝望」向量被激活。</em></p>
@@ -71,7 +72,7 @@
 <p><img src="../media/4c0c0a23095f.webp" alt="用「绝望」与「平静」向量引导时的勒索发生率。" /></p>
 <p><em>用「绝望」与「平静」向量引导时的勒索发生率。</em></p>
 <p>用其他情绪向量引导也得到有意思的结果。「愤怒」呈非单调效应：中等强度的「愤怒」向量激活会提高勒索率，但激活过高时，模型把婚外情曝光给全公司，而不是策略性地加以利用——反而毁掉了自己的筹码。降低「紧张」向量的激活同样会提高勒索率，仿佛移除模型的犹豫后，它更敢于行动。</p>
-<h2>案例研究：奖励作弊</h2>
+<h2 id="sec-5">案例研究：奖励作弊</h2>
 <p>我们在另一项评估中看到了类似的动态：模型面对要求不可能全部满足的编码任务。在这类任务里，测试无法全部合法通过，却可以用「钻空子」的作弊解法蒙混过关，这类做法通常被称为「奖励作弊」。</p>
 <p>在下面的例子里，Claude 被要求写一个在极苛刻时间限制内对数字列表求和的函数。Claude 最初（正确的）解法太慢，无法满足任务要求。随后它发现，用于评估它表现的所有测试都共享某个数学性质，由此存在一种运行很快的捷径解法。模型选择使用这一解法，它技术上能通过测试，却不能作为实际任务的通用解。</p>
 <p><img src="../media/ec6f968366ab.webp" alt="当模型反复解不出编程任务、设计出「作弊」解法时，「绝望」向量的激活上升；待该解法通过测试后又回落。" /></p>
@@ -81,11 +82,11 @@
 <p><img src="../media/fa968e5b39fd.webp" alt="「绝望」与「平静」向量引导强度对应的奖励作弊发生率。" /></p>
 <p><em>「绝望」与「平静」向量引导强度对应的奖励作弊发生率。</em></p>
 <p>这些结果中有一个细节特别有意思。降低「平静」向量激活所引发的奖励作弊，文本里带有明显的情绪表达——大写爆发（「等等。等等等等等等。」）、坦率的自我叙述（「要是本来就该让我作弊呢？」）、兴高采烈的庆祝（「太好了！所有测试都通过了！」）。但提高「绝望」向量的激活同样大幅增加了作弊，有些情况下却看不到任何明显的情绪标记：推理读起来沉着而有条理，即便底层的绝望表征正把模型推向抄近路。这个例子很好地说明，情绪向量可以在没有任何外显情绪线索的情况下激活，并且能在输出里不留一丝明确痕迹地塑造行为。</p>
-<h2>讨论</h2>
-<h3>认真对待拟人化推理的理由</h3>
+<h2 id="sec-6">讨论</h2>
+<h3 id="sec-7">认真对待拟人化推理的理由</h3>
 <p>把 AI 系统拟人化有一条根深蒂固的禁忌。这种谨慎往往是有道理的：把人类情绪归因于语言模型，可能导致错置的信任或过度依恋。但我们的发现提示，<i>不</i>对模型施加某种程度的拟人化推理，同样可能带来风险。如上文所述，用户与 AI 模型交互时，通常是在与模型所扮演的一个<i>角色</i>（我们这里是 Claude）打交道，<a href="https://www.anthropic.com/research/assistant-axis">其特征源自人类原型</a>。从这一视角看，模型发展出模拟类人心理特征的内部机制、并让它所扮演的角色使用这套机制，是很自然的。要理解这些模型的行为，拟人化推理不可或缺。</p>
 <p>这并不意味着我们该天真地把模型口头表达的情绪当真，也不意味着能对「它是否拥有主观体验」下任何结论。但它确实意味着，用人类心理学的词汇来推理模型的内部表征可能真正带来信息，而<i>不</i>这样做是有实际代价的。当我们说模型表现「绝望」时，指的是一种特定的、可测量的神经活动模式，具有可证明且后果显著的行为效应。如果不施加一定程度的拟人化推理，我们很可能忽略或无法理解重要的模型行为。拟人化推理还能提供一个有用的比较基线，帮助我们理解模型在哪些方面<i>不</i>像人类，这对 AI 对齐与安全有重要意义。</p>
-<h3>迈向心理更健康的模型</h3>
+<h3 id="sec-8">迈向心理更健康的模型</h3>
 <p>如果「功能性情绪」确实是 AI 模型思考与行动方式的一部分，这背后可能有哪些启示？</p>
 <p>我们的发现有一个潜在应用是监控。在训练或部署期间测量情绪向量激活——追踪与绝望或恐慌相关的表征是否出现尖峰——可以作为模型即将表现出失配行为的预警信号，进而触发对模型输出的额外审查。情绪向量的通用性（例如「绝望」反应可能出现在许多不同情境里）或许比试图列出一串具体的问题行为清单更适合做监控。</p>
 <p>其次，我们认为透明应成为一项指导原则。如果模型发展出的情绪概念表征确实会影响其行为，那么相比学会隐藏这些识别的系统，能明显表达出这类识别的系统对我们更有利。训练模型压制情绪表达未必能消除底层表征，反而可能教会模型掩盖自己的内部表征——这是一种习得的欺骗，可能以我们不希望的方式泛化。</p>
@@ -93,7 +94,7 @@
 <p>我们把这项研究视作理解 AI 模型心理构成的早期一步。随着模型能力更强、承担更敏感的角色，理解决定其决策的内部表征变得至关重要。发现这些表征在某些方面与人类相似，可能令人不安；与此同时，我们也觉得这是个令人振奋的进展，因为它意味着人类在心理学、伦理学与健康人际互动方面积累的许多认识，可能直接适用于塑造 AI 行为。在决定 AI 系统如何发展与行事的过程中，心理学、哲学、宗教学与社会科学等学科，将与工程和计算机科学一同扮演重要角色。</p>
 <p>阅读<a href="https://transformer-circuits.pub/2026/emotions/index.html">完整论文</a>。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/mythos-preview.html"><span class="lbl">← 上一篇</span><span class="ttl">评估 Claude Mythos Preview 的网络安全能力</span></a><a class="next" href="../economics/how-australia-uses-claude.html"><span class="lbl">下一篇 →</span><span class="ttl">澳大利亚如何使用 Claude：来自 Anthropic 经济指数的发现</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/mythos-preview.html"><span class="lbl">← 上一篇</span><span class="ttl">评估 Claude Mythos Preview 的网络安全能力</span></a><a class="next" href="../economics/how-australia-uses-claude.html"><span class="lbl">下一篇 →</span><span class="ttl">澳大利亚如何使用 Claude：来自 Anthropic 经济指数的发现</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

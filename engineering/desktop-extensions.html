@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>桌面扩展：为 Claude Desktop 一键安装 MCP 服务器 | ForesAi 研究</title>
 <meta name="description" content="今天，我们推出桌面扩展——一种新的打包格式，让安装 MCP 服务器简单到点一下按钮。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="desktop-extensions.html">
 <link rel="alternate" hreflang="en" href="../en/engineering/desktop-extensions.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/engineering/desktop-extensions.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">工程</span><span>2025-06-26</span></div><h1>桌面扩展：为 Claude Desktop 一键安装 MCP 服务器</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">解决 MCP 安装问题</a></li><li class="lv2"><a href="#sec-2">推出桌面扩展</a></li><li class="lv2"><a href="#sec-3">架构概览</a></li><li class="lv2"><a href="#sec-4">构建你的第一个扩展</a></li><li class="lv3"><a href="#sec-5">第 1 步：创建清单</a></li><li class="lv3"><a href="#sec-6">第 2 步：处理用户配置</a></li><li class="lv3"><a href="#sec-7">第 3 步：打包扩展</a></li><li class="lv3"><a href="#sec-8">第 4 步：本地测试</a></li><li class="lv2"><a href="#sec-9">进阶特性</a></li><li class="lv3"><a href="#sec-10">跨平台支持</a></li><li class="lv3"><a href="#sec-11">动态配置</a></li><li class="lv3"><a href="#sec-12">功能声明</a></li><li class="lv2"><a href="#sec-13">扩展目录</a></li><li class="lv2"><a href="#sec-14">构建开放生态</a></li><li class="lv2"><a href="#sec-15">安全与企业考量</a></li><li class="lv3"><a href="#sec-16">对用户</a></li><li class="lv3"><a href="#sec-17">对企业</a></li><li class="lv2"><a href="#sec-18">开始使用</a></li><li class="lv2"><a href="#sec-19">用 Claude Code 构建</a></li><li class="lv2"><a href="#sec-20">结论</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">工程</span><span>2025-06-26</span></div><h1>桌面扩展：为 Claude Desktop 一键安装 MCP 服务器</h1>
 <blockquote>
 <p>发布时间：2025-06-26 ｜ 分类：工程</p>
 </blockquote>
@@ -33,7 +34,7 @@
 <hr />
 <p>去年我们发布模型上下文协议（MCP）时，看到开发者构建出很棒的本地服务器，让 Claude 得以访问从文件系统到数据库的一切。但我们不断听到同样的反馈：安装太复杂。用户需要开发者工具、不得不手动编辑配置文件，还常被依赖问题卡住。</p>
 <p>今天，我们推出桌面扩展——一种新的打包格式，让安装 MCP 服务器简单到点一下按钮。</p>
-<h2>解决 MCP 安装问题</h2>
+<h2 id="sec-1">解决 MCP 安装问题</h2>
 <p>本地 MCP 服务器为 Claude Desktop 用户解锁强大能力。它们可以与本地应用交互、访问私有数据、与开发工具集成——同时让数据留在用户机器上。然而，当前安装流程制造了显著障碍：</p>
 <ul>
 <li><b>需要开发者工具</b>：用户得装好 Node.js、Python 或其他运行时</li>
@@ -43,7 +44,7 @@
 <li><b>更新繁琐</b>：让服务器保持最新意味着手动重装</li>
 </ul>
 <p>这些摩擦点意味着，MCP 服务器尽管强大，对非技术用户而言基本仍不可及。</p>
-<h2>推出桌面扩展</h2>
+<h2 id="sec-2">推出桌面扩展</h2>
 <p>桌面扩展（<code>.mcpb</code> 文件）通过把整个 MCP 服务器——连同全部依赖——打包进单个可安装包来解决这些问题。对用户而言变化如下：</p>
 <p><b>此前：</b></p>
 <pre><code># Install Node.js first 
@@ -59,7 +60,7 @@ npm install -g @example/mcp-server
 <li>点击「安装」</li>
 </ol>
 <p>就这样。没有终端、没有配置文件、没有依赖冲突。</p>
-<h2>架构概览</h2>
+<h2 id="sec-3">架构概览</h2>
 <p>桌面扩展是一个 zip 归档，内含本地 MCP 服务器以及一个 <code>manifest.json</code>，后者描述 Claude Desktop 与其他支持桌面扩展的应用所需知道的一切。</p>
 <pre><code>$69
 </code></pre>
@@ -109,14 +110,14 @@ npm install -g @example/mcp-server
 </code></pre>
 <p>要查看扩展与清单，请<a href="https://github.com/anthropics/dxt/tree/main/examples">参考 MCPB 仓库中的示例</a>。</p>
 <p><code>manifest.json</code> 中所有必填与可选字段的完整规范，可在我们的<a href="https://github.com/anthropics/dxt/blob/main/MANIFEST.md">开源工具链</a>中找到。</p>
-<h2>构建你的第一个扩展</h2>
+<h2 id="sec-4">构建你的第一个扩展</h2>
 <p>我们来走一遍把已有 MCP 服务器打包成桌面扩展的流程，以一个简单的文件系统服务器为例。</p>
-<h3>第 1 步：创建清单</h3>
+<h3 id="sec-5">第 1 步：创建清单</h3>
 <p>首先，为你的服务器初始化一份清单：</p>
 <pre><code>npx @anthropic-ai/mcpb init
 </code></pre>
 <p>这个交互式工具会询问你的服务器情况，生成一份完整的 manifest.json。若想速通到最基本的 manifest.json，可以带 --yes 参数运行该命令。</p>
-<h3>第 2 步：处理用户配置</h3>
+<h3 id="sec-6">第 2 步：处理用户配置</h3>
 <p>若你的服务器需要用户输入（如 API 密钥或允许的目录），就在清单里声明：</p>
 <pre><code>&quot;user_config&quot;: {
   &quot;allowed_directories&quot;: {
@@ -149,7 +150,7 @@ npm install -g @example/mcp-server
    }
 }
 </code></pre>
-<h3>第 3 步：打包扩展</h3>
+<h3 id="sec-7">第 3 步：打包扩展</h3>
 <p>把一切捆成一个 <code>.mcpb</code> 文件：</p>
 <pre><code>npx @anthropic-ai/mcpb pack
 </code></pre>
@@ -158,15 +159,15 @@ npm install -g @example/mcp-server
 <li>校验你的清单</li>
 <li>生成 <code>.mcpb</code> 归档</li>
 </ol>
-<h3>第 4 步：本地测试</h3>
+<h3 id="sec-8">第 4 步：本地测试</h3>
 <p>把 <code>.mcpb</code> 文件拖进 Claude Desktop 的设置窗口。你会看到：</p>
 <ul>
 <li>关于你的扩展的人类可读信息</li>
 <li>所需权限与配置</li>
 <li>一个简单的「安装」按钮</li>
 </ul>
-<h2>进阶特性</h2>
-<h3>跨平台支持</h3>
+<h2 id="sec-9">进阶特性</h2>
+<h3 id="sec-10">跨平台支持</h3>
 <p>扩展可以适配不同操作系统：</p>
 <pre><code>&quot;server&quot;: {
   &quot;type&quot;: &quot;node&quot;,
@@ -190,14 +191,14 @@ npm install -g @example/mcp-server
   }
 }
 </code></pre>
-<h3>动态配置</h3>
+<h3 id="sec-11">动态配置</h3>
 <p>用模板字面量表示运行时值：</p>
 <ul>
 <li><code>$${__dirname}</code>：扩展的安装目录</li>
 <li><code>$${user_config.key}</code>：用户提供的配置</li>
 <li><code>$${HOME}, ${TEMP}</code>：系统环境变量</li>
 </ul>
-<h3>功能声明</h3>
+<h3 id="sec-12">功能声明</h3>
 <p>帮助用户事先理解能力：</p>
 <pre><code>&quot;tools&quot;: [
   {
@@ -213,7 +214,7 @@ npm install -g @example/mcp-server
   }
 ]
 </code></pre>
-<h2>扩展目录</h2>
+<h2 id="sec-13">扩展目录</h2>
 <p>我们发布时会在 Claude Desktop 内置一个精选扩展目录。用户可浏览、搜索并一键安装——不必去 GitHub 搜，也不必审查代码。</p>
 <p>虽然我们预期桌面扩展规范，以及 macOS 与 Windows 版 Claude 中的实现都会随时间演进，但我们期待看到扩展以各种富有创意的方式被用来拓展 Claude 的能力。</p>
 <p>提交你的扩展：</p>
@@ -223,7 +224,7 @@ npm install -g @example/mcp-server
 <li><a href="https://docs.google.com/forms/d/14_Dmcig4z8NeRMB_e7TOyrKzuZ88-BLYdLvS6LPhiZU/edit">提交你的扩展</a></li>
 <li>我们的团队会就质量与安全做审核</li>
 </ol>
-<h2>构建开放生态</h2>
+<h2 id="sec-14">构建开放生态</h2>
 <p>我们致力于 MCP 服务器周围的开放生态，并相信它能被多个应用与服务普遍采用这件事已让社区受益。本着这一承诺，我们正开源桌面扩展规范、工具链，以及 macOS 与 Windows 版 Claude 用来实现自身桌面扩展支持的 schema 与关键函数。我们希望 MCPB 格式不只是让本地 MCP 服务器对 Claude 更可移植，也能惠及其他 AI 桌面应用。</p>
 <p>我们开源的内容：</p>
 <ul>
@@ -239,15 +240,15 @@ npm install -g @example/mcp-server
 <li><b>对用户</b>：在所有支持 MCP 的应用里获得一致体验</li>
 </ul>
 <p>规范与工具链特意定为 0.1 版，因为我们期待与更广泛的社区一起演进、改变这一格式。我们期待听到你的声音。</p>
-<h2>安全与企业考量</h2>
+<h2 id="sec-15">安全与企业考量</h2>
 <p>我们理解扩展带来新的安全考量，对企业尤甚。在桌面扩展的预览发布中，我们已内置若干保障：</p>
-<h3>对用户</h3>
+<h3 id="sec-16">对用户</h3>
 <ul>
 <li>敏感数据留在操作系统钥匙串中</li>
 <li>自动更新</li>
 <li>可审计已安装哪些扩展</li>
 </ul>
-<h3>对企业</h3>
+<h3 id="sec-17">对企业</h3>
 <ul>
 <li>支持组策略（Windows）与 MDM（macOS）</li>
 <li>可预装获批的扩展</li>
@@ -256,7 +257,7 @@ npm install -g @example/mcp-server
 <li>可部署私有扩展目录</li>
 </ul>
 <p>关于如何在组织内管理扩展的更多信息，参见我们的<a href="https://support.anthropic.com/en/articles/10949351-getting-started-with-model-context-protocol-mcp-on-claude-for-desktop">文档</a>。</p>
-<h2>开始使用</h2>
+<h2 id="sec-18">开始使用</h2>
 <p>准备好构建自己的扩展？从这里开始：</p>
 <p><b>对 MCP 服务器开发者</b>：查阅我们的<a href="https://github.com/anthropics/dxt">开发者文档</a>——或直接在你本地 MCP 服务器目录里运行以下命令上手：</p>
 <pre><code>npm install -g @anthropic-ai/mcpb
@@ -265,11 +266,11 @@ mcpb pack
 </code></pre>
 <p><b>对 Claude Desktop 用户</b>：更新到最新版本，在设置里找「扩展」区</p>
 <p><b>对企业</b>：查阅我们的企业文档了解部署选项</p>
-<h2>用 Claude Code 构建</h2>
+<h2 id="sec-19">用 Claude Code 构建</h2>
 <p>在 Anthropic 内部，我们发现 Claude 很擅长在极少干预下构建扩展。如果你也想用 Claude Code，我们建议先简要说明你希望扩展做什么，再把以下上下文加进提示词：</p>
 <pre><code>$6c
 </code></pre>
-<h2>结论</h2>
+<h2 id="sec-20">结论</h2>
 <p>桌面扩展代表着用户与本地 AI 工具交互方式的一次根本转变。通过消除安装摩擦，我们让强大的 MCP 服务器对每个人都可及——而不只是开发者。</p>
 <p>在内部，我们用桌面扩展来分享高度实验性的 MCP 服务器——有些好玩，有些实用。 有一个团队试验我们的模型直接连到 GameBoy 时能走多远，类似我们的<a href="https://www.anthropic.com/news/visible-extended-thinking">「Claude 玩 Pokémon」研究</a>。我们用桌面扩展打包了单个扩展，打开流行的 <a href="https://github.com/Baekalfen/PyBoy">PyBoy</a> GameBoy 模拟器并让 Claude 接管。我们相信，把模型能力连到用户本机已有的工具、数据与应用上，存在无数机会。</p>
 <p><img src="../media/7e300ce9a924.webp" alt="A desktop showing the PyBoy MCP with Super Mario Land start screen" /></p>
@@ -280,7 +281,7 @@ mcpb pack
 <a href="https://anthropic.skilljar.com/">探索课程</a></p>
 </blockquote>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/project-vend-1.html"><span class="lbl">← 上一篇</span><span class="ttl">Project Vend：Claude 能经营一家小店吗？（以及这为什么重要？）</span></a><a class="next" href="../alignment/agentic-misalignment.html"><span class="lbl">下一篇 →</span><span class="ttl">智能体失对齐：LLM 如何可能成为内部威胁</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/project-vend-1.html"><span class="lbl">← 上一篇</span><span class="ttl">Project Vend：Claude 能经营一家小店吗？（以及这为什么重要？）</span></a><a class="next" href="../alignment/agentic-misalignment.html"><span class="lbl">下一篇 →</span><span class="ttl">智能体失对齐：LLM 如何可能成为内部威胁</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

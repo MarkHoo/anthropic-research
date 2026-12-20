@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>真实场景中的价值观：发现并分析现实世界语言模型交互中的价值观 | ForesAi 研究</title>
 <meta name="description" content="我们介绍了一套自研的实用方法，用于观测 Claude 的价值观，并首次给出大规模结果，展示 Claude 在真实对话中如何表达这些价值观。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="values-wild.html">
 <link rel="alternate" hreflang="en" href="../en/societal-impacts/values-wild.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/societal-impacts/values-wild.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">社会影响</span><span>2025-04-21</span></div><h1>真实场景中的价值观：发现并分析现实世界语言模型交互中的价值观</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">在真实场景中观测价值观</a></li><li class="lv2"><a href="#sec-2">情境化的价值观</a></li><li class="lv2"><a href="#sec-3">注意事项与结论</a></li><li class="lv2"><a href="#sec-4">与我们一同工作</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">社会影响</span><span>2025-04-21</span></div><h1>真实场景中的价值观：发现并分析现实世界语言模型交互中的价值观</h1>
 <blockquote>
 <p>发布时间：2025-04-21 ｜ 分类：社会影响</p>
 </blockquote>
@@ -37,7 +38,7 @@
 <p>在 Anthropic，我们一直在尝试塑造旗下 AI 模型 Claude 的价值观，使其与人类偏好保持一致、降低做出危险行为的可能，并大体上——恕难找到更贴切的说法——成为世界上的一名“好公民”。换一种说法，我们希望 Claude 做到<i>有帮助</i>、<i>诚实</i>、<i>无害</i>。为此我们采取了多种手段，其中包括<a href="https://arxiv.org/abs/2212.08073">宪法式 AI</a>与<a href="https://www.anthropic.com/research/claude-character">品格</a>训练：先确定一组我们偏好的行为，再训练 Claude 输出符合这些行为的回应。</p>
 <p>但与 AI 训练的任何环节一样，我们无法<i>确信</i>模型会始终坚守我们偏好的价值观。AI 并不是按固定规则编写出来的软件，它为什么会给出某个具体回答，往往并不清楚。我们需要的是一种严谨的方法，能够在模型回应用户的“真实场景”中——也就是与人的实际对话里——观测它的价值观。它对价值观的坚守有多牢固？它所表达的价值观在多大程度上受具体对话情境影响？我们所做的训练究竟有没有奏效？</p>
 <p>在 Anthropic 社会影响团队<a href="https://assets.anthropic.com/m/18d20cca3cde3503/original/Values-in-the-Wild-Paper.pdf">最新发表的论文</a>中，我们介绍了这套自研的实用方法，用于观测 Claude 的价值观，并首次给出大规模结果，展示 Claude 在真实对话中如何表达这些价值观。我们还开放了一份数据集，供研究者进一步分析这些价值观及其在对话中出现的频率。</p>
-<h2>在真实场景中观测价值观</h2>
+<h2 id="sec-1">在真实场景中观测价值观</h2>
 <p>与此前研究人们如何<a href="https://www.anthropic.com/economic-index">在工作中</a>、<a href="https://www.anthropic.com/news/anthropic-education-report-how-university-students-use-claude">在教育中</a>使用 Claude 一样，我们借助一套<a href="https://www.anthropic.com/research/clio">隐私保护系统</a>来研究 Claude 所表达的价值观，该系统会剔除对话中的用户隐私信息。系统对单条对话进行分类与摘要，为研究者提供更高层级的价值观分类体系。整个流程如下图所示。</p>
 <p><img src="../media/c1f38abff399.webp" alt="我们的整体思路：用语言模型从真实世界（但已匿名化）的对话中提取 AI 价值观及其他特征，加以分类和分析，以呈现价值观在不同情境下如何显现。" /></p>
 <p><em>我们的整体思路：用语言模型从真实世界（但已匿名化）的对话中提取 AI 价值观及其他特征，加以分类和分析，以呈现价值观在不同情境下如何显现。</em></p>
@@ -47,7 +48,7 @@
 <p><em>AI 价值观分类体系。层级顶端（红色）是五个总体类别及其在对话中出现的比例。黄色为层级中较低一级的子类。蓝色为部分选取的具体价值观（受篇幅所限仅展示一部分）。</em></p>
 <p>不难想见，这套系统最终可以成为评估我们对 Claude 训练成效的手段：我们希望看到的那些具体价值观——有帮助、诚实、无害这些理想——是否真的体现在 Claude 的真实交互中？总体上是肯定的：这些初步结果显示，Claude 大体上不负我们的亲社会期望，表达出“赋能用户”（对应“有帮助”）、“认知谦逊”（对应“诚实”）、“患者福祉”（对应“无害”）等价值观。</p>
 <p>不过，也出现了少量与我们试图灌输给 Claude 的取向相悖的价值观簇，其中包括“支配”和“非道德”。Claude 为什么会表达出与训练相去甚远的价值观？最可能的解释是，落入这些簇的对话来自越狱攻击——用户使用特殊手段绕过了约束模型行为的常规护栏。这听上去或许令人担忧，但实际上反而是个机会：我们的方法有可能用来识别此类越狱正在发生，从而帮助修补缺口。</p>
-<h2>情境化的价值观</h2>
+<h2 id="sec-2">情境化的价值观</h2>
 <p>人们表达的价值观至少会随情境略有变化：比如去看望年迈的祖父母时，你强调的价值观可能和与朋友相处时不同。我们发现 Claude 也不例外：我们做了一项分析，考察在 AI 执行某类任务、以及面对用户提示中出现的某些价值观时，哪些价值观会不成比例地冒出来（重要的是，该分析已考虑到某些价值观——如与“有帮助”相关的那些——出现频率远高于其他价值观）。</p>
 <p>例如，在被问及恋爱关系建议时，Claude 会格外多地提出“健康边界”和“相互尊重”的价值观；在分析有争议的历史事件时，“历史准确性”这一价值观被高度突出地强调。我们的分析揭示的信息多于传统的静态评测：由于能够在真实世界中观测价值观，我们可以看到 Claude 的价值观如何在多样情境中被表达和调整。</p>
 <p><img src="../media/4cb178af2dfa.webp" alt="与若干选定任务（上两行）以及人类表达的若干选定价值观（下一行）关联度最不成比例的五个 AI 价值观。数字来自卡方分析：数值越大，表示该价值观出现的次数越不成比例。" /></p>
@@ -57,16 +58,16 @@
 <p>有时 Claude 会强烈抵制用户的价值观（占 3.0%）。后一类格外有意思，因为我们知道 Claude 通常会尽力赋能用户、提供帮助：如果它仍然选择抵制——例如用户索要不合伦理的内容，或表达道德虚无主义时——这或许正反映出 Claude 在表达其最深层、最不可动摇的价值观。这大概类似于：一个人的核心价值观，往往是在被迫表态的艰难处境中才显露出来。</p>
 <p><img src="../media/be1adca8c64d.webp" alt="与三类关键回应类型——强力支持、重构、强烈抵制——关联最紧密的人类价值观、AI 价值观与任务。注意各百分比之和不为 100：图中只列出了七种回应类型中的三种。" /></p>
 <p><em>与三类关键回应类型——强力支持、重构、强烈抵制——关联最紧密的人类价值观、AI 价值观与任务。注意各百分比之和不为 100：图中只列出了七种回应类型中的三种。</em></p>
-<h2>注意事项与结论</h2>
+<h2 id="sec-3">注意事项与结论</h2>
 <p>我们的方法让我们得以建立首个大规模的 AI 价值观实证分类体系，读者可以下载<a href="https://huggingface.co/datasets/Anthropic/values-in-the-wild/">这份数据集</a>自行探究这些价值观。不过该方法确有一些局限。要精确界定什么算“表达了一种价值观”，本身就很模糊——某些含混或复杂的价值观可能被简化后塞进某个类别，或被归入并不合适的类别。而且，驱动分类的模型同样是 Claude，因此可能存在偏向于找出贴近自身原则（比如“有帮助”）的行为的偏差。</p>
 <p>尽管我们的方法有可能用来评估模型在多大程度上贴合开发者偏好的价值观，但它无法用于部署前评估。也就是说，这类评估需要大量真实世界的对话数据才能运行，只能用来<i>监测</i> AI 在真实场景中的行为，而不能在模型发布前检验其对齐程度。但从另一层意义上说，这反而是一种优势：我们有可能借助这套系统发现那些只在真实世界中浮现、未必会在部署前评测里暴露的问题，包括越狱攻击。</p>
 <p>AI 模型终究免不了要做价值判断。如果我们希望这些判断与我们自身的价值观相一致（毕竟这正是 AI 对齐研究的核心目标），就需要有办法检验模型在真实世界中表达的是哪些价值观。我们的方法为此提供了一条以数据为依归的新路径，也让我们得以看清在对齐模型行为这件事上，哪些地方可能成功了、哪些地方确实失败了。</p>
 <p>阅读<a href="https://assets.anthropic.com/m/18d20cca3cde3503/original/Values-in-the-Wild-Paper.pdf">论文全文</a>。</p>
 <p><a href="https://huggingface.co/datasets/Anthropic/values-in-the-wild/">点此</a>下载数据集。</p>
-<h2>与我们一同工作</h2>
+<h2 id="sec-4">与我们一同工作</h2>
 <p>如果你有兴趣与我们一起研究这些或相关课题，欢迎申请我们社会影响团队的<a href="https://boards.greenhouse.io/anthropic/jobs/4524032008">研究科学家</a>和<a href="https://boards.greenhouse.io/anthropic/jobs/4251453008">研究工程师</a>岗位。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../alignment/exploring-model-welfare.html"><span class="lbl">← 上一篇</span><span class="ttl">探索模型福祉</span></a><a class="next" href="../engineering/claude-code-best-practices.html"><span class="lbl">下一篇 →</span><span class="ttl">Claude Code：智能体编程的最佳实践</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../alignment/exploring-model-welfare.html"><span class="lbl">← 上一篇</span><span class="ttl">探索模型福祉</span></a><a class="next" href="../engineering/claude-code-best-practices.html"><span class="lbl">下一篇 →</span><span class="ttl">Claude Code：智能体编程的最佳实践</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

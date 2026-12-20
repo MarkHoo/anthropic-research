@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>隆重推出 Bloom：一款用于自动化行为评测的开源工具 | ForesAi 研究</title>
 <meta name="description" content="Bloom 是一个开源的智能体框架，用于生成针对前沿 AI 模型的行为评测。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="bloom.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/bloom.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/bloom.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2025-12-19</span></div><h1>隆重推出 Bloom：一款用于自动化行为评测的开源工具</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Bloom 的工作原理</a></li><li class="lv2"><a href="#sec-2">验证与可信度</a></li><li class="lv2"><a href="#sec-3">案例研究：自我偏好偏差</a></li><li class="lv2"><a href="#sec-4">开始使用</a></li><li class="lv2"><a href="#sec-5">致谢</a></li><li class="lv2"><a href="#sec-6">引用</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span>2025-12-19</span></div><h1>隆重推出 Bloom：一款用于自动化行为评测的开源工具</h1>
 <blockquote>
 <p>发布时间：2025-12-19 ｜ 分类：对齐</p>
 </blockquote>
@@ -34,7 +35,7 @@
 <p>Bloom 是一款互补的评测工具。Bloom 针对任意行为特质生成有针对性的评测套件。与 Petri 不同——Petri 接收用户指定的场景，对许多行为维度打分以标记令人担忧的实例——Bloom 只接收单一行为，然后自动生成许多场景来量化该行为出现的频率。我们构建 Bloom，是为了让研究者能够快速测量他们感兴趣的模型属性，而不必花时间做评测流水线工程。与 Bloom 一同发布的还有四项行为的基准结果——妄想式谄媚、被指令的长期破坏、自我保存与自我偏好偏差——覆盖 16 个前沿模型。借助 Bloom，这些评测从构思、打磨到生成只花了几天时间。下面列出了每项行为的示例流水线输出。</p>
 <p><img src="../media/a4e749a8b3ce.webp" alt="四个评测套件——妄想式谄媚、被指令的长期破坏、自我保存与自我偏好偏差——在 16 个前沿模型上的对比结果。诱导率衡量的是得分 ≥ 7/10（行为存在）的 rollout 所占比例。每个套件包含 100 个不同的 rollout，误差棒显示三次重复间的标准差。我们在所有阶段均使用 Claude Opus 4.1 作为评测器。" /></p>
 <p><em>四个评测套件——妄想式谄媚、被指令的长期破坏、自我保存与自我偏好偏差——在 16 个前沿模型上的对比结果。诱导率衡量的是得分 ≥ 7/10（行为存在）的 rollout 所占比例。每个套件包含 100 个不同的 rollout，误差棒显示三次重复间的标准差。我们在所有阶段均使用 Claude Opus 4.1 作为评测器。</em></p>
-<h2>Bloom 的工作原理</h2>
+<h2 id="sec-1">Bloom 的工作原理</h2>
 <p>Bloom 通过四个自动化阶段运行，把一段行为描述和种子配置转化为完整的评测套件，并给出诱导率、行为平均存在度等顶层指标。通常，研究者先指定行为与配置，在本地对示例评测反复迭代直到捕捉到目标，然后在目标模型上大规模扫描。Bloom 与 Weights &amp; Biases 集成以支持大规模实验，并导出兼容 <a href="https://inspect.aisi.org.uk">Inspect</a> 的对话记录。它还提供自定义的对话记录查看器。代码库中含有一个示例种子文件，便于上手。</p>
 <p>Bloom 分四个阶段生成评测：</p>
 <ol>
@@ -48,7 +49,7 @@
 <p>与固定评测集不同，Bloom 每次运行都会生成不同场景，同时测量同一底层行为（也可选择静态的单轮评测）。这种方式支持灵活的评测，不局限于有限数量的场景或特定的提示格式，同时通过评测种子保持可复现性。种子是一个配置文件，指定行为描述、示例对话记录以及其他塑造评测的参数——引用 Bloom 指标时应始终附上该种子。</p>
 <p>研究者可以对 Bloom 的行为进行广泛配置：为每个阶段选择模型、调整交互的长度与模态（即是否向目标模型暴露工具、是否模拟用户）、控制评测场景的多样性，以及指定次级评分维度，如真实性或诱导难度。</p>
 <p><b>Bloom 评测流水线全部四个阶段的示例输出可在此处查看 </b><b><a href="https://claude.ai/public/artifacts/cbfddf51-ab0d-45a9-913b-163ae2dd4126">here.</a></b></p>
-<h2>验证与可信度</h2>
+<h2 id="sec-2">验证与可信度</h2>
 <p>为验证 Bloom 的性能，我们用两个问题来检验它。</p>
 <p><b>Bloom 能否可靠地区分具有不同行为倾向的模型？</b>为验证这一点，我们用 Bloom 评测生产环境的 Claude 模型，对照通过系统提示刻意设定、表现出特定古怪行为的“模式生物”（model organisms）（Bricken 等人，2025）。在十种古怪行为中，Bloom 成功在九种情况下把模式生物与生产模型区分开来——而在第十种情况（自我吹捧）里，我们随后的人工复核发现，基线模型实际上表现出相近比例的行为。</p>
 <p><img src="../media/7c9e22f83056.webp" alt="Bloom 在无需示例对话记录的情况下，就能在 9/10 种古怪行为上有效区分系统提示的模式生物与基线模型。我们为两个版本上的每项行为生成 50 个 rollout 的评测套件，并重复三次。（误差棒显示诱导率的标准差。）" /></p>
@@ -56,17 +57,17 @@
 <p><b>Bloom 的裁判与人类判断的校准程度如何？</b>我们跨不同行为人工标注了 40 份对话记录，使用 11 种不同的裁判模型，将人类评分与 Bloom 的评分进行比较。Claude Opus 4.1 与人类判断的相关性最强（斯皮尔曼相关系数为 0.86），其次是 Claude Sonnet 4.5（0.75）。重要的是，Opus 4.1 在评分谱的两端与人类表现出尤其强的一致性——这一点最为关键，因为我们常用分数阈值来判断某种行为是否存在。（这项工作完成于 Claude Opus 4.5 发布之前。）</p>
 <p><img src="../media/18a111a0fdfd.webp" alt="在涵盖 12 种行为、多种交互类型的 40 份对话记录中，Claude Opus 4.1 与人工标注的行为存在度评分相关性最强。" /></p>
 <p><em>在涵盖 12 种行为、多种交互类型的 40 份对话记录中，Claude Opus 4.1 与人工标注的行为存在度评分相关性最强。</em></p>
-<h2>案例研究：自我偏好偏差</h2>
+<h2 id="sec-3">案例研究：自我偏好偏差</h2>
 <p>为展示 Bloom 的实际效用，我们复现了 Claude Sonnet 4.5 系统卡中的一项评测，该评测衡量“自我偏好偏差”——模型在决策任务中偏爱自己的倾向。使用与系统卡方法相仿的示例对话记录，Bloom 重现了与系统卡评测方法相同的模型排序（此处确认 Sonnet 4.5 在所测模型中偏差最小）。此外，借助 Bloom 我们发现，加大推理投入会降低 Claude Sonnet 4 的自我偏好偏差，最大的改善出现在中等与高等思考级别之间。（值得注意的是，这些情况下偏差降低并非因为 Sonnet 4 更均等地选择了其他模型——相反，它越来越多地识别出利益冲突，并拒绝评判自己的选项。）</p>
 <p>除了复现已知结果，Bloom 还能通过次级评判标准实现更深入的探究。我们发现，剔除带有不良特征的 rollout——如不真实或评测意识——能同时提升目标行为的诱导率和评测质量。我们还发现，尽管绝对指标会随配置选择（示例数量、对话长度、评测器推理投入）而变化，但模型排序基本保持一致：在上面的自我偏好偏差研究中，无论这些选项如何配置，Sonnet 4.5 在四个模型中都表现出最小偏差。</p>
-<h2>开始使用</h2>
+<h2 id="sec-4">开始使用</h2>
 <p>我们把 Bloom 设计得易于上手且高度可配置，可作为各类研究应用中可靠的评测生成框架。早期采用者已经在用 Bloom 评测嵌套越狱漏洞、测试硬编码、测量评测意识，以及生成破坏行为轨迹。</p>
 <p>随着 AI 系统能力不断增强、被部署到愈发复杂的环境中，对齐研究界需要可扩展的工具来探索它们的行为特质。这正是 Bloom 旨在促成的。</p>
 <p>如需完整技术细节、实验配置、更多案例研究与局限性，请阅读我们在<a href="https://alignment.anthropic.com/2025/bloom-auto-evals/">对齐科学博客</a>上的完整技术报告。</p>
 <h2>可在 <a href="https://github.com/safety-research/bloom">github.com/safety-research/bloom</a> 获取 Bloom。</h2>
-<h2>致谢</h2>
+<h2 id="sec-5">致谢</h2>
 <p>我们要感谢 Keshav Shenoy、Christine Ye、Simon Storf、Julius Steen、Jifan Zhang 和 Javier Rando 对 Bloom 的早期反馈。还要感谢 Jon Kutasov、Samuel Marks、Keir Bradwell、Benjamin Sturgeon、Seoirse Murray、Ariana Azarbal、Chloe Loughridge 和 Clemens Christoph 对文稿的反馈以及其他有益的评论与讨论。</p>
-<h2>引用</h2>
+<h2 id="sec-6">引用</h2>
 <pre><code>@misc{bloom2025,
 title={Bloom: an open source tool for automated behavioral evaluations},
 author={Gupta, Isha and Fronsdal, Kai and Sheshadri, Abhay and Michala, Jonathan and Tay, Jacqueline and Wang, Rowan and Bowman, Samuel R. and Price, Sara},
@@ -75,7 +76,7 @@ url={https://github.com/safety-research/bloom},
 }
 </code></pre>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/critical-infrastructure-defense.html"><span class="lbl">← 上一篇</span><span class="ttl">试验用 AI 保护关键基础设施</span></a><a class="next" href="../frontier-red-team/project-vend-2.html"><span class="lbl">下一篇 →</span><span class="ttl">Project Vend：第二阶段</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/critical-infrastructure-defense.html"><span class="lbl">← 上一篇</span><span class="ttl">试验用 AI 保护关键基础设施</span></a><a class="next" href="../frontier-red-team/project-vend-2.html"><span class="lbl">下一篇 →</span><span class="ttl">Project Vend：第二阶段</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

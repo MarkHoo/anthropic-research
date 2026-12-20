@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>面向长时应用开发的框架设计 | ForesAi 研究</title>
 <meta name="description" content="框架设计是智能体编程前沿性能的关键。以下是我们如何把 Claude 在前端设计与长时自主软件工程上推得更远。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="harness-design-long-running-apps.html">
 <link rel="alternate" hreflang="en" href="../en/engineering/harness-design-long-running-apps.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/engineering/harness-design-long-running-apps.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">工程</span><span>2026-03-24</span></div><h1>面向长时应用开发的框架设计</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">为什么朴素实现会不够用</a></li><li class="lv2"><a href="#sec-2">前端设计：让主观质量可打分</a></li><li class="lv2"><a href="#sec-3">扩展到全栈编程</a></li><li class="lv3"><a href="#sec-4">架构</a></li><li class="lv3"><a href="#sec-5">运行框架</a></li><li class="lv3"><a href="#sec-6">迭代框架</a></li><li class="lv3"><a href="#sec-7">移除冲刺结构</a></li><li class="lv3"><a href="#sec-8">更新后框架的结果</a></li><li class="lv2"><a href="#sec-9">接下来</a></li><li class="lv2"><a href="#sec-10">附录</a></li><li class="lv2"><a href="#sec-11">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">工程</span><span>2026-03-24</span></div><h1>面向长时应用开发的框架设计</h1>
 <blockquote>
 <p>发布时间：2026-03-24 ｜ 分类：工程</p>
 </blockquote>
@@ -32,14 +33,14 @@
 <p>过去几个月我一直在做两个相互关联的问题：让 Claude 产出高质量的前端设计，以及让它在无人干预下构建完整应用。这项工作源自我们早前在<a href="https://github.com/anthropics/claude-code/blob/main/plugins/frontend-design/skills/frontend-design/SKILL.md">前端设计技能</a>与<a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">长时编程智能体框架</a>上的努力，当时我和同事通过提示工程与框架设计把 Claude 的表现提升到远超基线的水平——但两者最终都撞上了天花板。</p>
 <p>为求突破，我寻找能横跨两个相当不同领域的新颖 AI 工程方法：一个由主观品味界定，另一个由可验证的正确性与可用性界定。受<a href="https://en.wikipedia.org/wiki/Generative_adversarial_network">生成对抗网络</a>（GAN）启发，我设计了一个含<b>生成器</b>与<b>评估器</b>智能体的多智能体结构。要造出能可靠打分、且有品味的评估器，得先开发一套标准，把「这个设计好吗？」这类主观判断转成具体、可打分的条目。</p>
 <p>随后我把这些技术用到长时自主编程上，并从早前的框架工作中带来两条经验：把构建拆成可处理的块，以及用结构化产物在会话之间交接上下文。最终成果是一个三智能体架构——规划器、生成器、评估器——能在数小时的自主编程会话中产出丰富的全栈应用。</p>
-<h2>为什么朴素实现会不够用</h2>
+<h2 id="sec-1">为什么朴素实现会不够用</h2>
 <p>我们此前已展示，框架设计对长时智能体编程的效果有重大影响。在更早的<a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">实验</a>中，我们用初始化智能体把产品规格拆成任务清单，再用编程智能体一次实现一个功能，并在会话间交接产物以延续上下文。更广泛的开发者社区也收敛到类似洞见，比如用钩子或脚本让智能体持续迭代的「<a href="https://ghuntley.com/ralph/">Ralph Wiggum</a>」方法。</p>
 <p>但有些问题一直存在。对更复杂的任务，智能体随时间推移仍容易跑偏。拆解这一问题时，我们观察到执行这类任务的智能体有两种常见失败模式。</p>
 <p>第一，随着上下文窗口被填满，模型往往在长任务上失去连贯性（见我们关于<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">上下文工程</a>的文章）。有些模型还表现出「上下文焦虑」：接近它们自认为的上下文上限时，就开始过早收尾。上下文重置——清空整个上下文窗口、启用全新智能体，并配合一份承载前一智能体状态与后续步骤的结构化交接——能同时解决这两个问题。</p>
 <p>这与压缩不同：压缩是就地总结对话较早部分，让同一个智能体在缩短的历史上继续。压缩保留了连续性，却没有给智能体一张干净的白纸，因此上下文焦虑仍可能持续。重置提供了干净的白纸，代价是交接产物必须含有足够状态，让下一个智能体顺利接手。在我们早前的测试里，Claude Sonnet 4.5 的上下文焦虑强到单靠压缩不足以支撑优秀的长任务表现，于是上下文重置成为框架设计的关键。这解决了核心问题，却给每次框架运行增加了编排复杂度、token 开销与延迟。</p>
 <p>第二个问题我们此前未处理过，是自我评估。当被要求评估自己产出的成果时，智能体往往自信地夸赞——即便在人类观察者看来质量明显平庸。这一问题在设计这类主观任务上尤其突出，因为那里没有类似可验证软件测试的二元检查。一个布局显得精致还是套路，是判断问题，而智能体给自己的成果打分时一贯偏正面。</p>
 <p>然而，即便在有可验证结果的任务上，智能体有时仍表现出糟糕判断，妨碍其完成任务时的表现。把干活的智能体与评判它的智能体分开，是解决这一问题的有力杠杆。分开本身并不立即消除那种宽厚：评估器仍是大语言模型，天然倾向于对大语言模型生成的输出慷慨。但把一个独立评估器调到怀疑倾向，远比让生成器批判自己的成果可行；而一旦有了这种外部反馈，生成器就有了可据以迭代的具体东西。</p>
-<h2>前端设计：让主观质量可打分</h2>
+<h2 id="sec-2">前端设计：让主观质量可打分</h2>
 <p>我从前端设计入手实验，那里自我评估问题最明显。不加任何干预时，Claude 通常倾向于安全、可预测的布局，技术上能用，视觉上却不出彩。</p>
 <p>两条洞见塑造了我为前端设计搭建的框架。其一，虽然美学无法完全化成一个分数——个人品味也永远有差异——但可以通过编码设计原则与偏好的打分标准来改进。「这个设计美吗？」难以一致回答，但「它是否符合我们的好设计原则？」就给了 Claude 具体可打分的依据。其二，把前端生成与前端打分分开，我们就能造出一个反馈回路，把生成器推向更强的产出。</p>
 <p>据此我写了四条打分标准，在提示中同时交给生成器与评估器智能体：</p>
@@ -57,9 +58,9 @@
 <p>虽然分数大体随迭代提升，模式并不总是干净线性。后期实现整体往往更好，但我常遇到更喜欢中间某轮而非最后一轮的情况。实现复杂度也随轮次上升，生成器为回应评估器反馈而追求更雄心勃勃的方案。即便在第一轮，产出也明显优于完全无提示的基线，说明标准及其相关措辞本身在任何评估器反馈带来进一步打磨之前，就已把模型从套路化默认值上引开。</p>
 <p>一个显著例子里，我让模型为一家荷兰艺术博物馆做网站。到第九轮，它已为一个虚构博物馆产出干净的深色主题落地页。页面视觉精致，但大体符合我的预期。到第十个循环，它彻底推翻原方案，把站点重新想象成一种空间体验：用 CSS 透视渲染的棋盘格地板 3D 房间，作品以自由位置挂在墙上，展厅之间靠门洞导航而非滚动或点击。那是我此前从未在单次生成中见过的创造性跃迁。</p>
 <p><video controls playsinline muted loop autoplay preload="metadata" src="../media/f02d4b4b3f51.mp4"></video></p>
-<h2>扩展到全栈编程</h2>
+<h2 id="sec-3">扩展到全栈编程</h2>
 <p>带着这些发现，我把这种受 GAN 启发的模式用到全栈开发上。生成器—评估器回路天然映射到软件开发生命周期，代码评审与质量保证在其中扮演与设计评估器相同的结构角色。</p>
-<h3>架构</h3>
+<h3 id="sec-4">架构</h3>
 <p>在我们更早的<a href="https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents">长时框架</a>中，我们用初始化智能体、一次做一个功能的编程智能体，以及会话间上下文重置，解决了连贯的多会话编程。上下文重置是关键突破：该框架用的是 Sonnet 4.5，它有前面提到的「上下文焦虑」倾向。造出一个能跨上下文重置良好工作的框架，是让模型不跑题的关键。Opus 4.5 大体自行消除了这一行为，因此我在这个框架里完全去掉了上下文重置。智能体在整个构建过程中作为一个连续会话运行，由<a href="https://platform.claude.com/docs/en/agent-sdk/overview">Claude Agent SDK</a>的自动压缩处理过程中的上下文增长。</p>
 <p>这项工作里，我在原始框架基础上搭了三智能体系统，每个智能体对应我在先前运行中观察到的某个具体缺口。系统包含以下智能体角色：</p>
 <p><b>规划器：</b>我们先前的长时框架要求用户预先提供详细规格。我想把这一步自动化，于是造了一个规划器智能体，接收 1 至 4 句简单提示，把它展开成完整产品规格。我提示它在范围上有雄心，并聚焦产品语境与高层技术设计，而非详细技术实现。这样强调，是因为担心规划器若预先规定细粒度技术细节又出错，规格里的错误会级联到下游实现。更聪明的做法似乎是只约束智能体要交付什么，让它们边做边找路径。我还让规划器寻找把 AI 功能织入产品规格的机会。（见文末附录中的示例。）</p>
@@ -67,7 +68,7 @@
 <p><b>评估器：</b>早前框架产出的应用常看着惊艳，真上手用时却仍有实打实的缺陷。为抓出这些，评估器用 Playwright MCP 像用户那样点过运行中的应用，测试 UI 功能、API 端点与数据库状态。随后它按发现的缺陷，以及一套仿照前端实验、在此适配为覆盖产品深度、功能性、视觉设计与代码质量的标准，给每个冲刺打分。每条标准都有硬阈值，任何一条低于阈值，冲刺即失败，生成器会收到关于哪里出了问题的详细反馈。</p>
 <p>每个冲刺前，生成器与评估器会协商一份冲刺契约：在写任何代码之前，先就这一块工作「完成」长什么样达成一致。之所以有这一步，是因为产品规格刻意保持高层，而我想在用户故事与可测试实现之间架一座桥。生成器提出它将构建什么、如何验证成功，评估器审阅该提案以确保生成器在做对的东西。两者反复迭代直至达成一致。</p>
 <p>通信通过文件完成：一个智能体写文件，另一个读它并在该文件内回应、或写一个新文件让前一个智能体再读。生成器随后按约定契约构建，再把工作交接给质量保证。这既让工作忠于规格，又不会过早把实现规定得过细。</p>
-<h3>运行框架</h3>
+<h3 id="sec-5">运行框架</h3>
 <p>这个框架的第一版我用了 Claude Opus 4.5，把用户提示分别跑在完整框架与单智能体系统上做对比。用 Opus 4.5，是因为开始这些实验时它是我们最好的编程模型。</p>
 <p>我写了下面这条提示来生成一个复古电子游戏制作器：</p>
 <blockquote>
@@ -151,17 +152,17 @@
 </tbody>
 </table>
 <p>$6a</p>
-<h3>迭代框架</h3>
+<h3 id="sec-6">迭代框架</h3>
 <p>第一批框架结果令人鼓舞，但它也笨重、缓慢、昂贵。顺理成章的下一步，是在不降低性能的前提下找办法简化框架。这既有常识成分，也源于一条更一般的原则：框架中每个组件都编码了一条「模型自己不能做什么」的假设，而这些假设值得压力测试，既因为它们可能有错，也因为模型一进步它们很快就会过时。我们的博文<a href="https://www.anthropic.com/research/building-effective-agents">《构建有效智能体》</a>把背后的想法表述为「找到尽可能简单的方案，只在需要时增加复杂度」，这是任何维护智能体框架的人都会反复遇到的模式。</p>
 <p>第一次尝试简化时，我大刀阔斧砍掉框架并试了几个创造性的新想法，却没能复现原框架的性能。而且也变得难以分辨框架设计的哪些部件真正承重、以何种方式承重。基于那次经验，我转向更有条理的做法：一次移除一个组件，查看它对最终结果的影响。</p>
 <p>在做这些迭代循环期间，我们也发布了 Opus 4.6，这进一步给了降低框架复杂度的动机。有充分理由预期 4.6 比 4.5 需要更少的脚手架。来自我们<a href="https://www.anthropic.com/news/claude-opus-4-6">发布博客</a>：「[Opus 4.6] 规划更审慎，能更久地维持智能体任务，在更大代码库中运行更可靠，并有更好的代码评审与调试能力来发现自己的错误。」它在长上下文检索上也有大幅提升。这些都是框架原本为补充而搭建的能力。</p>
-<h3>移除冲刺结构</h3>
+<h3 id="sec-7">移除冲刺结构</h3>
 <p>我先从完全移除冲刺结构开始。冲刺结构曾帮助把工作拆成块，让模型连贯地处理。鉴于 Opus 4.6 的改进，有充分理由相信模型能原生胜任这份工作，无需这类拆分。</p>
 <p>我保留了规划器与评估器，因为两者仍明显贡献价值。没有规划器，生成器会范围不足：拿到原始提示就动手构建，不先给工作做规格，最终做出功能不如规划器丰富的应用。</p>
 <p>移除冲刺结构后，我把评估器改成运行结束时单次通过，而不再按冲刺打分。由于模型能力强得多，评估器对某些运行的承重程度随之改变，其用处取决于任务落在模型能可靠独立完成的范围之内还是之外。在 4.5 上，这条边界很近：我们的构建处在生成器单独能做好之事的边缘，评估器在整个构建中抓出有意义的问题。到了 4.6，模型的原始能力提高，边界向外移动。过去需要评估器检查才能连贯实现的任务，如今往往落在生成器自己就能处理好的范围内；对边界内的任务，评估器成了不必要的开销。但对构建中仍处于生成器能力边缘的部分，评估器继续带来实质提升。</p>
 <p>实际含义是，评估器不是一个固定的「要或不要」决策。当任务超出当前模型能可靠单独完成的范畴时，它值得这份成本。</p>
 <p>除了结构简化，我还加入提示来改进框架把 AI 功能构建进每个应用的方式，具体是让生成器造出一个能通过工具驱动应用自身功能的正经智能体。这花了不少迭代，因为相关知识足够新，Claude 的训练数据覆盖很薄。但经过充分调优，生成器已能正确构建智能体。</p>
-<h3>更新后框架的结果</h3>
+<h3 id="sec-8">更新后框架的结果</h3>
 <p>为检验更新后的框架，我用下面这条提示生成一个数字音频工作站（DAW），即用于作曲、录音与混音的音乐制作程序：</p>
 <blockquote>
 <p><i>用 Web Audio API 在浏览器里构建一个功能齐全的 DAW。</i></p>
@@ -238,20 +239,20 @@
 <p><video controls playsinline muted loop autoplay preload="metadata" src="../media/6959f9ee6756.mp4"></video></p>
 <p>这个应用离专业音乐制作程序还差得远，智能体的作曲能力也明显还有很大提升空间。此外，Claude 其实听不见，这让质量保证反馈回路在音乐品味方面效果打了折扣。</p>
 <p>但最终应用具备一个可用音乐制作程序的全部核心部件：能在浏览器里运行的编排视图、混音器与走带控制。除此之外，我完全通过提示拼出了一小段歌曲：智能体设定速度与调性、铺了一条旋律、建了鼓轨、调整混音电平、加了混响。作曲的核心原语齐备，智能体能用工具自主驱动它们，端到端做出一段简单制作。你可以说它还不到音准完美——但正在接近。</p>
-<h2>接下来</h2>
+<h2 id="sec-9">接下来</h2>
 <p>随着模型持续进步，大致可以预期它们能工作更久、处理更复杂的任务。某些情形下，这意味着模型周围的脚手架随时间变得不那么重要，开发者可以等下一代模型，看着某些问题自行解决。另一方面，模型越好，开发能让框架完成超出模型基线能力之复杂任务的空间也越大。</p>
 <p>带着这一点，这项工作有几条经验值得带走。拿你正在针对构建的模型做实验、读它在真实问题上的轨迹、调优其性能以达成想要的结果，始终是好习惯。处理更复杂的任务时，拆分任务、给问题各方面配上专门智能体，有时能带来余量。而新模型落地时，重新审视框架、剥掉不再承重的部件、加上此前不可能实现的新部件以获得更强能力，通常也是好习惯。</p>
 <p>从这项工作里，我的信念是：有趣的框架组合空间并不会随模型进步而缩小。它只是移动了，而 AI 工程师有意思的工作，就是不断找到下一种新颖组合。</p>
-<h2>附录</h2>
+<h2 id="sec-10">附录</h2>
 <p>规划器智能体生成的示例计划。</p>
 <pre><code>$6b
 </code></pre>
 <hr />
-<h2>致谢</h2>
+<h2 id="sec-11">致谢</h2>
 <p>特别感谢 Mike Krieger、Michael Agaby、Justin Young、Jeremy Hadfield、David Hershey、Julius Tarng、Xiaoyi Zhang、Barry Zhang、Orowa Sidker、Michael Tingley、Ibrahim Madha、Martina Long 与 Canyon Robbins 对这项工作的贡献。</p>
 <p>也感谢 Jake Eaton、Alyssa Leonard 与 Stef Sequeira 帮忙打磨本文。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../economics/economic-index-march-2026-report.html"><span class="lbl">← 上一篇</span><span class="ttl">Anthropic 经济指数报告：学习曲线</span></a><a class="next" href="../science/introducing-anthropic-science.html"><span class="lbl">下一篇 →</span><span class="ttl">介绍我们的科学博客</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../economics/economic-index-march-2026-report.html"><span class="lbl">← 上一篇</span><span class="ttl">Anthropic 经济指数报告：学习曲线</span></a><a class="next" href="../science/introducing-anthropic-science.html"><span class="lbl">下一篇 →</span><span class="ttl">介绍我们的科学博客</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

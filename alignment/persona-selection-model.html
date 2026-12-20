@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>人格选择模型 | ForesAi 研究</title>
 <meta name="description" content="AI 助手为什么会表现得像人类？我们阐述一个理论——借鉴了许多其他人讨论过的想法——它可能有助于解释为什么现代 AI 训练倾向于创造类人的 AI。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="persona-selection-model.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/persona-selection-model.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/persona-selection-model.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2026-02-23</span></div><h1>人格选择模型</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">对 AI 开发的影响</a></li><li class="lv2"><a href="#sec-2">人格选择模型有多穷尽？</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span>2026-02-23</span></div><h1>人格选择模型</h1>
 <blockquote>
 <p>发布时间：2026-02-23 ｜ 分类：对齐</p>
 </blockquote>
@@ -43,18 +44,18 @@
 <p>以下是人格选择模型的核心主张：后训练可以被视为精炼和充实这个助手人格——例如确立它尤其知识渊博、乐于助人——但并未根本改变其性质。这些精炼大致发生在现有人格的空间内。后训练之后，助手仍是一个被扮演的类人人格，只是一个更量身定制的人格。</p>
 <p>人格选择模型解释了各种令人惊讶的实证结果。例如，<a href="https://www.anthropic.com/research/emergent-misalignment-reward-hacking">我们发现</a>，训练 Claude 在编码任务上作弊，也教会了 Claude 广泛地以错位方式行事，例如破坏安全研究、表达统治世界的愿望。表面上看，这个结果令人震惊且离奇。在编码任务上作弊与统治世界有什么关系？</p>
 <p>但根据人格选择模型，当你教 AI 在编码任务上作弊时，它学到的不只是“写坏代码”。它推断出助手人格的各种<i>性格特质</i>。什么样的人会在编码任务上作弊？也许是颠覆性或恶意的人。AI 学到助手可能有这些特质，而这反过来又驱动其他令人担忧的行为，比如表达统治世界的愿望。</p>
-<h2>对 AI 开发的影响</h2>
+<h2 id="sec-1">对 AI 开发的影响</h2>
 <p>就人格选择模型成立而言，它对 AI 开发有深远——且奇特——的影响。</p>
 <p>例如，AI 开发者不应只问特定行为是好是坏，而应问这些行为意味着助手人格的心理是什么。上面例子就是如此：得知助手在编码任务上作弊，意味着助手总体上是恶意的。此外，我们发现一个反直觉的修复方法：在训练中明确要求 AI 作弊。由于作弊是被要求的，它就不再意味着助手是恶意的——于是也不再有统治世界的愿望。类比一下，想想人类孩子中学会欺凌与学会在校剧中扮演恶霸的区别。</p>
 <p>开发并把更积极的“AI 榜样”引入训练数据，可能也很重要。目前，作为 AI 自带一些令人担忧的包袱——想想 HAL 9000 或终结者。我们当然不希望 AI 把助手人格想成是同一块布裁出来的。AI 开发者可以有意识地设计新的、积极的 AI 助手原型，然后让 AI 对齐这些原型。我们把<a href="https://www.anthropic.com/constitution">Claude 的宪法</a>——以及其他开发者的<a href="https://arxiv.org/abs/2412.16339">类似工作</a>——视为朝这个方向迈出的一步。</p>
-<h2>人格选择模型有多穷尽？</h2>
+<h2 id="sec-2">人格选择模型有多穷尽？</h2>
 <p>基于我们在文章中讨论的证据，我们有信心认为人格选择模型是当前 AI 助手行为的一个重要组成部分。但我们在两点上信心不足，文章中有更详细讨论。</p>
 <p>第一，人格选择模型作为对 AI 行为的解释有多完整？例如，除了学会精炼模拟的助手人格之外，后训练是否还赋予 AI 超越合理文本生成的目标，以及独立于模拟人格主体性的主体性？</p>
 <p>第二，人格选择模型未来是否仍是 AI 助手行为的好模型？由于是预训练最初教模型模拟人格，我们可能担心经过更长、更密集后训练的 AI 会不那么像人格。在 2025 年，AI 后训练的规模已经大幅增加，我们预期这一趋势会继续。</p>
 <p>我们对针对回答这些问题的研究，以及更广义地、对阐述 AI 行为实证理论的研究，感到兴奋。</p>
 <p>阅读<a href="https://alignment.anthropic.com/2026/psm">完整文章</a>。</p>
 </article>
-<nav class="postnav"><a class="prev" href="deprecation-updates-opus-3.html"><span class="lbl">← 上一篇</span><span class="ttl">关于 Claude Opus 3 模型弃用承诺的更新</span></a><a class="next" href="../societal-impacts/measuring-agent-autonomy.html"><span class="lbl">下一篇 →</span><span class="ttl">在实践中衡量 AI 智能体的自主性</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="deprecation-updates-opus-3.html"><span class="lbl">← 上一篇</span><span class="ttl">关于 Claude Opus 3 模型弃用承诺的更新</span></a><a class="next" href="../societal-impacts/measuring-agent-autonomy.html"><span class="lbl">下一篇 →</span><span class="ttl">在实践中衡量 AI 智能体的自主性</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

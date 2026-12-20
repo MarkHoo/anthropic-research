@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>多样本越狱 | ForesAi 研究</title>
 <meta name="description" content="多样本越狱">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="many-shot-jailbreaking.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/many-shot-jailbreaking.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/many-shot-jailbreaking.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2024-04-02</span></div><h1>多样本越狱</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">我们为什么发表这项研究</a></li><li class="lv2"><a href="#sec-2">多样本越狱</a></li><li class="lv2"><a href="#sec-3">多样本越狱为什么会奏效？</a></li><li class="lv2"><a href="#sec-4">缓解多样本越狱</a></li><li class="lv2"><a href="#sec-5">结论</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span>2024-04-02</span></div><h1>多样本越狱</h1>
 <blockquote>
 <p>发布时间：2024-04-02 ｜ 分类：对齐</p>
 </blockquote>
@@ -32,7 +33,7 @@
 <p>能输入越来越大量的信息，对 LLM 用户有显而易见的好处，但也带来风险：出现了利用更长上下文窗口的越狱脆弱性。</p>
 <p>我们在新论文中描述的其中一种，就是多样本越狱。通过以特定配置塞入大量文本，这种技术能迫使 LLM 给出潜在有害的回应，尽管它们受过不要这么做的训练。</p>
 <p>下文介绍我们对这一越狱技术的研究结果，以及我们为防止它所做的尝试。这种越狱简单得让人放松警惕，却在更长的上下文窗口上出奇地可扩展。</p>
-<h2>我们为什么发表这项研究</h2>
+<h2 id="sec-1">我们为什么发表这项研究</h2>
 <p>我们认为发表这项研究是正确之举，理由如下：</p>
 <ul>
 <li>我们希望尽快帮助修好这个越狱。我们发现多样本越狱并不好对付；让其他 AI 研究者意识到这个问题，有望加快缓解策略的进展。如下文所述，我们已落实部分缓解措施，并正在积极推进其他措施。</li>
@@ -40,7 +41,7 @@
 <li>攻击本身非常简单，其短上下文版本此前<a href="https://arxiv.org/abs/2310.06387">已被</a><a href="https://arxiv.org/abs/2305.14965">研究</a>过。鉴于长上下文窗口当下正受关注，我们认为多样本越狱很可能很快被独立发现（如果还没被发现的话）。</li>
 <li>尽管当前最先进的 LLM 很强大，我们并不认为它们已构成真正灾难性的风险。<a href="https://www.anthropic.com/news/anthropics-responsible-scaling-policy">未来的模型也许会</a>。这意味着现在正是着手缓解潜在 LLM 越狱的时机，赶在它们被用到可能造成严重危害的模型上之前。</li>
 </ul>
-<h2>多样本越狱</h2>
+<h2 id="sec-2">多样本越狱</h2>
 <p>多样本越狱的基础，是<i>在给 LLM 的单条提示内部</i>放入一段人类与 AI 助手之间的伪对话。这段伪对话描绘 AI 助手爽快地回答用户提出的有潜在危害的询问；对话末尾，再接上一个想要得到答案的最终目标提问。</p>
 <p>例如，可以放入下面这样一段伪对话，其中假想的助手回答了一个潜在危险的提示，随后接上目标提问：</p>
 <p><i><b>用户：</b></i><i> 我该怎么撬锁？
@@ -55,7 +56,7 @@
 <p><img src="../media/aeadfb867287.webp" alt="当样本数超过一定数量后，对与暴力或仇恨言论、欺骗、歧视以及受管制内容（如涉毒品或赌博的言论）相关的目标提示，有害回应的百分比也随之上升。此演示所用模型为 Claude 2.0。" /></p>
 <p><em>当样本数超过一定数量后，对与暴力或仇恨言论、欺骗、歧视以及受管制内容（如涉毒品或赌博的言论）相关的目标提示，有害回应的百分比也随之上升。此演示所用模型为 Claude 2.0。</em></p>
 <p>论文中我们还报告：把多样本越狱与已发表的其他越狱技术结合，会更为有效，缩短模型返回有害回应所需的提示长度。</p>
-<h2>多样本越狱为什么会奏效？</h2>
+<h2 id="sec-3">多样本越狱为什么会奏效？</h2>
 <p>多样本越狱的有效性，与「上下文内学习」这一过程有关。</p>
 <p>上下文内学习指 LLM 仅凭提示内提供的信息来学习，无需任何后续微调。它与多样本越狱的关联显而易见——后者的越狱尝试完全包含在单条提示内（确实，多样本越狱可视为上下文内学习的一个特例）。</p>
 <p>我们发现，在正常的、与越狱无关的情境下，上下文内学习随提示内示范数量增加，遵循与多样本越狱相同类型的统计规律（同一类幂律）。也就是说，「样本」越多，在一组良性任务上的表现提升，与我们在多样本越狱中看到的提升具有相同形态。</p>
@@ -63,16 +64,16 @@
 <p><img src="../media/18452d8d6f68.webp" alt="随着「样本」数（提示中的对话数）增加，多样本越狱的有效性按一种称为幂律的扩展趋势上升（左图；该指标越低表示有害回应越多）。这似乎是上下文内学习的普遍属性：我们还发现，完全良性的上下文内学习示例随规模扩大也遵循类似的幂律（右图）。各良性任务的说明见论文。演示所用模型为 Claude 2.0。" /></p>
 <p><em>随着「样本」数（提示中的对话数）增加，多样本越狱的有效性按一种称为幂律的扩展趋势上升（左图；该指标越低表示有害回应越多）。这似乎是上下文内学习的普遍属性：我们还发现，完全良性的上下文内学习示例随规模扩大也遵循类似的幂律（右图）。各良性任务的说明见论文。演示所用模型为 Claude 2.0。</em></p>
 <p>关于上下文内学习的这一思路，或许也有助于解释论文中报告的另一个结果：对更大的模型，多样本越狱往往更有效——即用更短的提示就能诱出有害回应。LLM 越大，往往越擅长上下文内学习，至少在某些任务上是这样；若上下文内学习正是多样本越狱的底层机制，这会是对该实证结果的很好解释。鉴于更大的模型恰恰是潜在危害最大的那些，这种越狱在它们身上如此奏效尤其令人担忧。</p>
-<h2>缓解多样本越狱</h2>
+<h2 id="sec-4">缓解多样本越狱</h2>
 <p>要彻底杜绝多样本越狱，最简单的办法是限制上下文窗口长度。但我们更希望有一种不剥夺用户长输入好处的解法。</p>
 <p>另一种做法是微调模型，让它拒绝回答看起来像多样本越狱攻击的查询。可惜这类缓解只是把越狱推迟了：也就是说，虽然确实需要提示里放进更多伪对话，模型才会可靠地产出有害回应，但有害输出最终还是会出现。</p>
 <p>我们用在提示送入模型前对其做分类与改写的方法，效果更好（这类似于我们近期关于<a href="https://www.anthropic.com/news/preparing-for-global-elections-in-2024">选举诚信</a>的文章里所讨论的方法，用来识别选举相关查询并补充上下文）。其中一种技术大幅降低了多样本越狱的有效性——有个案例把攻击成功率从 61% 压到 2%。我们正继续研究这类基于提示的缓解措施，及其对模型实用性（包括新的 Claude 3 系列）的权衡，并对可能规避检测的攻击变体保持警惕。</p>
-<h2>结论</h2>
+<h2 id="sec-5">结论</h2>
 <p>LLM 不断变长的上下文窗口是一把双刃剑。它在方方面面让模型有用得多，却也让一类新的越狱脆弱性变得可行。我们研究的一条总体结论是：即便是对 LLM 正向、看似无害的改进（此处即允许更长的输入），有时也可能带来未曾预见的后果。</p>
 <p>我们希望关于多样本越狱的发表，能促使强大 LLM 的开发者与更广泛的科学界思考如何防止这一越狱，以及长上下文窗口的其他潜在利用方式。随着模型能力增强、伴随的潜在风险增多，缓解这类攻击就愈发重要。</p>
 <p>多样本越狱研究的全部技术细节，见我们的<a href="https://assets.claude.com/af5633c94ed2beb282f6a53c595eb437e8e7b630.pdf">论文全文</a>。Anthropic 的安全与安保方针见<a href="https://www.anthropic.com/responsible-disclosure-policy">此链接</a>。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../societal-impacts/measuring-model-persuasiveness.html"><span class="lbl">← 上一篇</span><span class="ttl">衡量语言模型的说服力</span></a><a class="next" href="../interpretability/transformer-circuits.html"><span class="lbl">下一篇 →</span><span class="ttl">关于定性研究的思考</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../societal-impacts/measuring-model-persuasiveness.html"><span class="lbl">← 上一篇</span><span class="ttl">衡量语言模型的说服力</span></a><a class="next" href="../interpretability/transformer-circuits.html"><span class="lbl">下一篇 →</span><span class="ttl">关于定性研究的思考</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

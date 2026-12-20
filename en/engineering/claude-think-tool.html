@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>The &quot;think&quot; tool: Enabling Claude to stop and think in complex tool use situations | Anthropic Research (English)</title>
 <meta name="description" content="The &quot;think&quot; tool: Enabling Claude to stop and think in complex tool use situations">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../engineering/claude-think-tool.html">
 <link rel="alternate" hreflang="en" href="claude-think-tool.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../engineering/claude-think-tool.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Engineering</span><span>2025-03-20</span></div><h1>The &quot;think&quot; tool: Enabling Claude to stop and think in complex tool use situations</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">What is the &quot;think&quot; tool?</a></li><li class="lv2"><a href="#sec-2">Performance on τ-Bench</a></li><li class="lv3"><a href="#sec-3">Performance Analysis</a></li><li class="lv3"><a href="#sec-4">Key Insights from τ-Bench Analysis</a></li><li class="lv2"><a href="#sec-5">Performance on SWE-Bench</a></li><li class="lv2"><a href="#sec-6">When to use the &quot;think&quot; tool</a></li><li class="lv2"><a href="#sec-7">Implementation best practices</a></li><li class="lv2"><a href="#sec-8">When not to use the &quot;think&quot; tool</a></li><li class="lv2"><a href="#sec-9">Getting started</a></li><li class="lv2"><a href="#sec-10">Conclusion</a></li><li class="lv2"><a href="#sec-11">Notes</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Engineering</span><span>2025-03-20</span></div><h1>The &quot;think&quot; tool: Enabling Claude to stop and think in complex tool use situations</h1>
 <blockquote>
 <p>Published: 2025-03-20 | Categories: Engineering</p>
 </blockquote>
@@ -33,7 +34,7 @@
 <p>As we continue to enhance Claude's complex problem-solving abilities, we've discovered a particularly effective approach: a &quot;think&quot; tool that creates dedicated space for structured thinking during complex tasks.</p>
 <p>This simple yet powerful technique—which, as we’ll explain below, is different from Claude’s new “<a href="https://www.anthropic.com/research/visible-extended-thinking">extended thinking</a>” capability (see here for <a href="https://platform.claude.com/docs/en/build-with-claude/extended-thinking">extended thinking implementation details</a>)—has resulted in remarkable improvements in Claude's agentic tool use ability. This includes following policies, making consistent decisions, and handling multi-step problems, all with minimal implementation overhead.</p>
 <p>In this post, we'll explore how to implement the “think” tool on different applications, sharing practical guidance for developers based on verified benchmark results.</p>
-<h2>What is the &quot;think&quot; tool?</h2>
+<h2 id="sec-1">What is the &quot;think&quot; tool?</h2>
 <p>With the &quot;think&quot; tool, we're giving Claude the ability to include an additional thinking step—complete with its own designated space—as part of getting to its final answer.</p>
 <p>While it sounds similar to extended thinking, it's a different concept. Extended thinking is all about what Claude does before it starts generating a response. With extended thinking, Claude deeply considers and iterates on its plan before taking action. The &quot;think&quot; tool is for Claude, once it starts generating a response, to add a step to stop and think about whether it has all the information it needs to move forward. This is particularly helpful when performing long chains of tool calls or in long multi-step conversations with the user.</p>
 <p>This makes the “think” tool more suitable for cases where Claude does not have all the information needed to formulate its response from the user query alone, and where it needs to process external information (e.g. information in tool call results). The reasoning Claude performs with the “think” tool is less comprehensive than what can be obtained with extended thinking, and is more focused on <i>new</i> information that the model discovers.</p>
@@ -54,7 +55,7 @@
   }
 }
 </code></pre>
-<h2>Performance on τ-Bench</h2>
+<h2 id="sec-2">Performance on τ-Bench</h2>
 <p>We evaluated the &quot;think&quot; tool using τ-bench (tau-bench), a comprehensive benchmark designed to test a model’s ability to use tools in realistic customer service scenarios, where the &quot;think&quot; tool is part of the evaluation’s standard environment.</p>
 <p>τ-bench evaluates Claude's ability to:</p>
 <ul>
@@ -63,7 +64,7 @@
 <li>Use a variety of tools to access and manipulate the environment database</li>
 </ul>
 <p>The primary evaluation metric used in τ-bench is pass^<i>k</i>, which measures the probability that all <i>k</i> independent task trials are successful for a given task, averaged across all tasks. Unlike the pass@<i>k</i> metric that is common for other LLM evaluations (which measures if at least one of <i>k</i> trials succeeds), pass^<i>k</i> evaluates consistency and reliability—critical qualities for customer service applications where consistent adherence to policies is essential.</p>
-<h3>Performance Analysis</h3>
+<h3 id="sec-3">Performance Analysis</h3>
 <p>Our evaluation compared several different configurations:</p>
 <ol>
 <li>Baseline (no &quot;think&quot; tool, no extended thinking mode)</li>
@@ -175,13 +176,13 @@
 </table>
 <p><em>Evaluation results across three different configurations. Scores are proportions.</em></p>
 <p>The &quot;think&quot; tool achieved the highest pass^1 score of 0.812 even without additional prompting. The <a href="https://github.com/sierra-research/tau-bench/blob/main/tau_bench/envs/retail/wiki.md">retail policy</a> is noticeably easier to navigate compared to the airline domain, and Claude was able to improve just by having a space to think without further guidance.</p>
-<h3>Key Insights from τ-Bench Analysis</h3>
+<h3 id="sec-4">Key Insights from τ-Bench Analysis</h3>
 <p>Our detailed analysis revealed several patterns that can help you implement the &quot;think&quot; tool effectively:</p>
 <ol>
 <li><b>Prompting matters significantly on difficult domains</b>. Simply making the &quot;think&quot; tool available might improve performance somewhat, but pairing it with optimized prompting yielded dramatically better results for difficult domains. However, easier domains may benefit from simply having access to “think.”</li>
 <li><b>Improved consistency across trials</b>. The improvements from using “think” were maintained for pass^k up to k=5, indicating that the tool helped Claude handle edge cases and unusual scenarios more effectively.</li>
 </ol>
-<h2>Performance on SWE-Bench</h2>
+<h2 id="sec-5">Performance on SWE-Bench</h2>
 <p>A similar “think” tool was added to our SWE-bench setup when evaluating Claude 3.7 Sonnet, contributing to the achieved state-of-the-art score of 0.623. The adapted “think” tool definition is given below:</p>
 <pre><code>{
   &quot;name&quot;: &quot;think&quot;,
@@ -199,14 +200,14 @@
 }
 </code></pre>
 <p>Our experiments (<i>n</i>=30 samples with &quot;think&quot; tool, <i>n</i>=144 samples without) showed the isolated effects of including this tool improved performance by 1.6% on average (Welch's <i>t</i>-test: <i>t</i>(38.89) = 6.71, <i>p</i> &lt; .001, <i>d</i> = 1.47).</p>
-<h2>When to use the &quot;think&quot; tool</h2>
+<h2 id="sec-6">When to use the &quot;think&quot; tool</h2>
 <p>Based on these evaluation results, we've identified specific scenarios where Claude benefits most from the &quot;think&quot; tool:</p>
 <ol>
 <li><b>Tool output analysis.</b> When Claude needs to carefully process the output of previous tool calls before acting and might need to backtrack in its approach;</li>
 <li><b>Policy-heavy environments</b>. When Claude needs to follow detailed guidelines and verify compliance; and</li>
 <li><b>Sequential decision making</b>. When each action builds on previous ones and mistakes are costly (often found in multi-step domains).</li>
 </ol>
-<h2>Implementation best practices</h2>
+<h2 id="sec-7">Implementation best practices</h2>
 <p>To get the most out of the &quot;think&quot; tool with Claude, we recommend the following implementation practices based on our τ-bench experiments.</p>
 <h3>1. Strategic prompting with domain-specific examples</h3>
 <p>The most effective approach is to provide clear instructions on when and how to use the &quot;think&quot; tool, such as the one used for the τ-bench airline domain. Providing examples tailored to your specific use case significantly improves how effectively the model uses the &quot;think&quot; tool:</p>
@@ -218,13 +219,13 @@
 </ul>
 <h3>2. Place complex guidance in the system prompt</h3>
 <p>We found that, when they were long and/or complex, including instructions about the &quot;think&quot; tool in the system prompt was more effective than placing them in the tool description itself. This approach provides broader context and helps the model better integrate the thinking process into its overall behavior.</p>
-<h2>When <i>not</i> to use the &quot;think&quot; tool</h2>
+<h2 id="sec-8">When <i>not</i> to use the &quot;think&quot; tool</h2>
 <p>Whereas the “think” tool can offer substantial improvements, it is not applicable to all tool use use cases, and does come at the cost of increased prompt length and output tokens. Specifically, we have found the “think” tool does not offer any improvements in the following use cases:</p>
 <ol>
 <li><b>Non-sequential tool calls</b>. If Claude only needs to make a single tool call or multiple parallel calls to complete a task, there is unlikely to be any improvements from adding in “think.”</li>
 <li><b>Simple instruction following</b>. When there are not many constraints to which Claude needs to adhere, and its default behaviour is good enough, there are unlikely to be gains from additional “think”-ing.</li>
 </ol>
-<h2>Getting started</h2>
+<h2 id="sec-9">Getting started</h2>
 <p>The &quot;think&quot; tool is a straightforward addition to your Claude implementation that can yield meaningful improvements in just a few steps:</p>
 <ol>
 <li><b>Test with agentic tool use scenarios.</b> Start with challenging use cases—ones where Claude currently struggles with policy compliance or complex reasoning in long tool call chains.</li>
@@ -232,13 +233,13 @@
 <li><b>Monitor and refine</b>. Watch how Claude uses the tool in practice, and adjust your prompts to encourage more effective thinking patterns.</li>
 </ol>
 <p>The best part is that adding this tool has minimal downside in terms of performance outcomes. It doesn't change external behavior unless Claude decides to use it, and doesn't interfere with your existing tools or workflows.</p>
-<h2>Conclusion</h2>
+<h2 id="sec-10">Conclusion</h2>
 <p>Our research has demonstrated that the &quot;think&quot; tool can significantly enhance Claude 3.7 Sonnet's performance<sup>1</sup> on complex tasks requiring policy adherence and reasoning in long chains of tool calls. “Think” is not a one-size-fits-all solution, but it offers substantial benefits for the correct use cases, all with minimal implementation complexity.</p>
 <h2>We look forward to seeing how you'll use the &quot;think&quot; tool to build more capable, reliable, and transparent AI systems with Claude.</h2>
-<h2>Notes</h2>
+<h2 id="sec-11">Notes</h2>
 <p><sup>1</sup>While our τ-Bench results focused on the improvement of Claude 3.7 Sonnet with the “think” tool, our experiments show Claude 3.5 Sonnet (New) is also able to achieve performance gains with the same configuration as 3.7 Sonnet, indicating that this improvement generalizes to other Claude models as well.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../interpretability/tracing-thoughts-language-model.html"><span class="lbl">← Previous</span><span class="ttl">Tracing the thoughts of a large language model</span></a><a class="next" href="../frontier-red-team/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team.html"><span class="lbl">Next →</span><span class="ttl">Progress from our Frontier Red Team</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../interpretability/tracing-thoughts-language-model.html"><span class="lbl">← Previous</span><span class="ttl">Tracing the thoughts of a large language model</span></a><a class="next" href="../frontier-red-team/strategic-warning-for-ai-risk-progress-and-insights-from-our-frontier-red-team.html"><span class="lbl">Next →</span><span class="ttl">Progress from our Frontier Red Team</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

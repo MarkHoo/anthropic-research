@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 对劳动力市场的影响：一种新的度量与早期证据 | ForesAi 研究</title>
 <meta name="description" content="我们提出一个理解 AI 劳动力市场影响的新框架，并用早期数据加以检验。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="labor-market-impacts.html">
 <link rel="alternate" hreflang="en" href="../en/economics/labor-market-impacts.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/economics/labor-market-impacts.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">经济学</span><span>2026-03-05</span></div><h1>AI 对劳动力市场的影响：一种新的度量与早期证据</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">关键发现</a></li><li class="lv2"><a href="#sec-2">引言</a></li><li class="lv2"><a href="#sec-3">反事实</a></li><li class="lv2"><a href="#sec-4">衡量暴露度</a></li><li class="lv3"><a href="#sec-5">职业暴露度的新度量</a></li><li class="lv2"><a href="#sec-6">暴露度与预测岗位增长及从业者特征的关系</a></li><li class="lv2"><a href="#sec-7">优先考察哪些结果</a></li><li class="lv2"><a href="#sec-8">初步结果</a></li><li class="lv2"><a href="#sec-9">讨论</a></li><li class="lv2"><a href="#sec-10">附录</a></li><li class="lv2"><a href="#sec-11">参考文献</a></li><li class="lv2"><a href="#sec-12">注释</a></li><li class="lv2"><a href="#sec-13">致谢</a></li><li class="lv2"><a href="#sec-14">引用</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">经济学</span><span>2026-03-05</span></div><h1>AI 对劳动力市场的影响：一种新的度量与早期证据</h1>
 <blockquote>
 <p>发布时间：2026-03-05 ｜ 分类：经济学</p>
 </blockquote>
@@ -28,7 +29,7 @@
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/labor-market-impacts">https://www.anthropic.com/research/labor-market-impacts</a></p>
 </blockquote>
-<h3>关键发现</h3>
+<h3 id="sec-1">关键发现</h3>
 <ul>
 <li>我们引入一种衡量 AI 替代风险的新指标——<i>观测暴露度</i>，它把 LLM 的理论能力与真实世界的使用数据结合起来，对自动化（而非辅助性）用途、以及与工作相关的用途赋予更高权重</li>
 <li>AI 远未达到其理论能力上限：实际覆盖率仍只是可行范围的一小部分</li>
@@ -36,17 +37,17 @@
 <li>暴露度最高职业中的从业者，更可能年龄偏大、为女性、受教育程度更高、薪酬更高</li>
 <li>自 2022 年末以来，我们未发现高暴露度从业者的失业出现系统性上升，但有初步证据显示，高暴露度职业里年轻从业者的招聘有所放缓</li>
 </ul>
-<h2>引言</h2>
+<h2 id="sec-2">引言</h2>
 <p>AI 的快速普及正催生一波衡量与预测其劳动力市场影响的研究。但以往方法的历史表现，让我们有理由保持谦逊。</p>
 <p>例如，一项颇具影响的岗位离岸外包可能性研究曾认定约四分之一的美国岗位面临风险，但十年之后，其中大多数岗位仍保持了健康的就业增长。政府自身的职业增长预测虽然方向正确，但相比对历史趋势做线性外推，几乎没有增添多少预测价值。即便事后回看，重大经济冲击对劳动力市场的影响也常常并不清晰。关于工业机器人就业效应的研究得出了彼此相反的结论，而归因于中国贸易冲击的岗位流失规模至今仍有争议。<sup>1</sup></p>
 <p>本文提出一个理解 AI 劳动力市场影响的新框架，并用早期数据加以检验，结果发现迄今 AI 影响就业的证据有限。我们的目标是确立一套衡量 AI 如何影响就业的方法，并周期性重做这些分析。这套方法无法覆盖 AI 重塑劳动力市场的每一条渠道，但趁着实质性影响尚未显现时先把地基打好，我们希望未来的发现能比事后分析更可靠地识别出经济扰动。</p>
 <p>AI 的影响也可能一目了然。而本框架在效应含混不清时最为有用——它有助于在岗位替代尚不可见之前，先找出最脆弱的那些工作。</p>
-<h2>反事实</h2>
+<h2 id="sec-3">反事实</h2>
 <p>当效应巨大且突然时，因果推断反而容易。新冠疫情及配套政策措施造成的经济扰动极其显著，以至许多问题根本用不上复杂的统计方法。例如，疫情最初几周失业率急剧跳升，几乎没有给其他解释留下余地。</p>
 <p>然而 AI 的影响或许不像新冠，更像互联网或对华贸易。其效应可能不会从总体失业数据中立刻显现；贸易政策、商业周期等因素都可能让趋势线的解读变得模糊。</p>
 <p>一种常见做法是，比较 AI 暴露度高低不同的从业者、企业或行业之间的结果，以便把 AI 的效应从各种混杂力量中剥离出来。<sup>2</sup>暴露度通常在任务层面定义：例如 AI 能给作业打分却无法管理课堂，因此教师被认为比那些整份工作都可远程完成的从业者暴露度更低。</p>
 <p>我们的工作沿用了这种基于任务的思路，纳入理论 AI 能力与实际使用两方面的度量，再汇总到职业层面。<sup>3</sup></p>
-<h2>衡量暴露度</h2>
+<h2 id="sec-4">衡量暴露度</h2>
 <p>我们的方法结合了三个来源的数据。</p>
 <ol>
 <li><a href="https://www.onetcenter.org/database.html">O*NET 数据库</a>，它列举了美国约 800 个独立职业所对应的任务。</li>
@@ -59,7 +60,7 @@
 <p><img src="../media/2abba408a392.webp" alt="按 Eloundou 等任务暴露度评级划分的 Claude 使用占比 本图展示 Claude 使用量在按理论 AI 暴露度分组的 O*NET 任务上的分布。评为 β=1（仅靠 LLM 即可完全胜任）的任务占所观测 Claude 使用量的 68%，而评为 β=0（不可行）的任务仅占 3%。Claude 使用数据来自此前四期经济指数报告。" /></p>
 <p><em>Figure 1：<b>按 Eloundou 等任务暴露度评级划分的 Claude 使用占比
 </b>本图展示 Claude 使用量在按理论 AI 暴露度分组的 O*NET 任务上的分布。评为 β=1（仅靠 LLM 即可完全胜任）的任务占所观测 Claude 使用量的 68%，而评为 β=0（不可行）的任务仅占 3%。Claude 使用数据来自此前四期经济指数报告。</em></p>
-<h3>职业暴露度的新度量</h3>
+<h3 id="sec-5">职业暴露度的新度量</h3>
 <p>我们的新指标<i>观测暴露度</i>意在量化这样一件事：在 LLM 理论上能够加速的那些任务中，哪些真正在专业场景里出现了自动化使用？理论能力覆盖的任务范围要广得多。通过追踪这一差距如何收窄，观测暴露度能在经济变化发生之时就提供洞察。</p>
 <p>我们的指标从质性上刻画了若干我们认为可预测岗位影响的 AI 使用特征。在以下情形下，一份工作的暴露度更高：</p>
 <ul>
@@ -81,7 +82,7 @@
 <p><em>Figure 3：<b>暴露度最高的职业
 </b> 按我们的任务覆盖度度量得出的暴露度最高的十个职业。</em></p>
 <p>在另一端，30% 的从业者覆盖度为零，因为其任务在我们数据中出现的频率太低，未达到最低阈值。这一群体包括厨师、摩托车修理工、救生员、调酒师、洗碗工和试衣间服务员等。</p>
-<h2>暴露度与预测岗位增长及从业者特征的关系</h2>
+<h2 id="sec-6">暴露度与预测岗位增长及从业者特征的关系</h2>
 <p>美国劳工统计局（BLS）定期发布就业预测，最新一轮发布于 2025 年，涵盖对 2024 至 2034 年各职业就业变化的<a href="https://data.bls.gov/projections/occupationProj">预测</a>。图 4 中，我们把岗位级覆盖度度量与他们的预测作了对比。</p>
 <p>以当前就业人数加权的职业层面回归发现，观测暴露度越高的岗位，其增长预测略弱。覆盖率每上升 10 个百分点，BLS 的增长预测下降 0.6 个百分点。这在某种程度上提供了验证：我们的度量与劳动力市场分析师独立得出的估计方向一致，尽管关系较弱。有趣的是，单用 Eloundou 等的度量并不存在这种相关性。</p>
 <p><img src="../media/2fb7b676d471.webp" alt="BLS 对 2024—2034 年就业增长的预测与观测暴露度  分箱散点图，共 25 个等规模分箱。每个实心点表示一个分箱的平均观测暴露度与预测就业变化。虚线为按当前就业水平加权的简单线性回归拟合线。小菱形标出若干示例职业以便说明。" /></p>
@@ -90,10 +91,10 @@
 <p>图 5 使用当前人口调查数据，展示 ChatGPT 发布前三个月（2022 年 8 月至 10 月）暴露度最高四分位从业者，与覆盖度为零的 30% 从业者的特征。<sup>7</sup>两组差异很大。暴露度较高组为女性的概率高 16 个百分点，为白人的概率高 11 个百分点，为亚裔的概率接近两倍。他们平均收入高出 47%，受教育程度也更高。例如，拥有研究生学位者在零暴露组占 4.5%，在最高暴露组占 17.4%，相差近四倍。</p>
 <p><img src="../media/c1db19f54e50.webp" alt="高暴露度与低暴露度从业者之间的差异，当前人口调查" /></p>
 <p><em>Figure 5：<b>高暴露度与低暴露度从业者之间的差异，当前人口调查</b></em></p>
-<h2>优先考察哪些结果</h2>
+<h2 id="sec-7">优先考察哪些结果</h2>
 <p>有了这些暴露度度量，接下来的问题是该观察什么。研究者采取了不同路径。例如，Gimbel 等（2025）用当前人口调查追踪职业构成的变化，其论点是：AI 若引发经济的重要重构，必然表现为岗位分布的变化。¹（他们发现迄今变化并不显著。）Brynjolfsson 等（2025）用薪资处理公司 ADP 的数据，按年龄组考察就业水平；Acemoglu 等（2022）与 Hampole 等（2025）则分别使用 Burning Glass（现为 Lightcast）与 Revelio 的招聘帖子数据。</p>
 <p>我们把失业作为优先结果指标，因为它最直接地刻画了经济损害的可能性——失业者有工作意愿却尚未找到工作。在这种情况下，招聘帖子与就业量未必意味着需要政策回应：某个高暴露岗位的招聘帖减少，可能被相关岗位的空缺增加所抵消。AI 造成的大多数有害劳动力市场变化，理应都包含一段失业上升期，因为被替代的从业者需要寻找其他出路。当前人口调查很适合追踪这一点，因为失业受访者会报告此前的岗位与行业。</p>
-<h2>初步结果</h2>
+<h2 id="sec-8">初步结果</h2>
 <p>接下来我们研究失业率的变化趋势，把职业层面的度量与当前人口调查中的受访者对应起来。</p>
 <p>解读覆盖度度量时，一个关键问题是：哪些从业者应被视为受到了处理？仅 10% 的任务覆盖率就该预期就业变化吗？Gans 与 Goldfarb（2025）指出，如果 O 型环模型最能描述岗位，那么只有当全部任务都出现某种程度的 AI 渗透时，才可能看到就业效应。Hampole 等（2025）认为平均暴露度会降低劳动力需求，但暴露度<i>集中</i>于少数任务则可能抵消这一效应。Autor 与 Thompson（2025）则强调剩余任务所要求的专业水平。</p>
 <p>为求简洁，同时考虑到我们最关心的是大规模影响，我们的分析以「影响应最先体现在平均暴露度最高的群体」这一思路为中心。我们把按时间加权的任务覆盖度处于最高四分位的从业者，与最低四分位者作比较。若 AI 能力快速进步，覆盖度较低百分位的群体也可能有较高任务覆盖率，这时绝对阈值或许更有用。但我们假定影响应先波及暴露度最高的从业者，并给出改变处理组界定阈值后的结果。</p>
@@ -110,13 +111,13 @@
 </b> 上图显示进入高暴露与零暴露职业开始新工作的年轻从业者比例。下图在双重差分框架下度量两条序列之间的差距。</em></p>
 <p>除 2020—2021 年的若干大幅波动外，两条序列在 2024 年出现肉眼可见的分化：年轻从业者被高暴露职业录用的相对概率下降。低暴露职业的求职成功率稳定在每月 2%，而进入最高暴露岗位的比例下降约半个百分点。后 ChatGPT 时期的平均估计是，高暴露职业的求职成功率相比 2022 年下降 14%，不过这仅在统计上勉强显著。（25 岁以上从业者不存在此类下降。）</p>
 <p>这或许提供了 AI 对就业产生早期影响的某些信号，并与 Brynjolfsson 等的发现相呼应。但也存在若干替代解释。未被录用的年轻从业者可能留在原有岗位、转做别的工作，或重返校园。另一个与数据有关的保留意见是，岗位转换在调查中更容易出现测量误差。<sup>10</sup></p>
-<h2>讨论</h2>
+<h2 id="sec-9">讨论</h2>
 <p>本报告提出一种理解 AI 劳动力市场效应的新度量，并研究其对失业与招聘的影响。一份工作的任务若理论上可由 LLM 完成、且在我们平台上被观察到以自动化、与工作相关的方式使用，其 AI 暴露度就越高。我们发现计算机程序员、客服代表与金融分析师位列暴露度最高之列。用美国调查数据，我们未发现最高暴露职业从业者的失业率受到影响，但有初步证据表明，22—25 岁从业者进入这些职业的招聘略有放缓。</p>
 <p>我们的工作只是系统记录 AI 对劳动力市场影响的第一步。我们希望本报告采取的分析步骤，尤其是围绕覆盖度与反事实的部分，能随就业与 AI 使用新数据的出现而易于更新。一套确立下来的方法，或可帮助未来的观察者把信号与噪声区分开来。</p>
 <p>当前工作仍有若干可改进之处。未来的更新会纳入我们的使用数据，形成经济中任务与岗位覆盖度不断演进的图景。Eloundou 等的度量也可更新，因为它对应的是 2023 年初的 LLM 能力。此外，鉴于围绕年轻从业者与劳动力市场新进入者的初步结果，一个关键的下一步或许是考察所学专业处于高暴露领域的应届毕业生如何在劳动力市场中前行。</p>
-<h2>附录</h2>
+<h2 id="sec-10">附录</h2>
 <p>可<a href="https://assets.claude.com/e5f77fc0e77c0185110b5e4b909602791ae76eae.pdf">在此获取</a>。</p>
-<h2>参考文献</h2>
+<h2 id="sec-11">参考文献</h2>
 <p>Acemoglu, Daron and Pascual Restrepo, &quot;Robots and Jobs: Evidence from US Labor Markets,&quot; <i>Journal of Political Economy</i>, 2020, 128 (6), 2188–2244.</p>
 <p>Acemoglu, Daron, David Autor, Jonathon Hazell, and Pascual Restrepo, &quot;Artificial intelligence and jobs: Evidence from online vacancies,&quot; <i>Journal of Labor Economics</i>, 2022, 40 (S1), S293–S340.</p>
 <p>Appel, Ruth, Maxim Massenkoff, Peter McCrory, Miles McCain, Ryan Heller, Tyler Neylon, and Alex Tamkin, &quot;Anthropic Economic Index report: economic primitives,&quot; 2026.</p>
@@ -139,7 +140,7 @@
 <p>Ozimek, Adam, &quot;Overboard on Offshore Fears,&quot; 2019. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3777307">https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3777307</a></p>
 <p>Tamkin, Alex and Peter McCrory, &quot;Estimating AI productivity gains from Claude conversations,&quot; 2025.</p>
 <h2>Tomlinson, K., Jaffe, S., Wang, W., Counts, S., &amp; Suri, S. (2025). Working with AI: measuring the applicability of generative AI to occupations. arXiv preprint arXiv:2507.07935.</h2>
-<h2>注释</h2>
+<h2 id="sec-12">注释</h2>
 <p><sup>1</sup>岗位离岸外包可能性：Blinder 等（2009）与 Ozimek（2019）；政府增长预测：Massenkoff（2025）；机器人：Graetz 与 Michaels（2018）及 Acemoglu 与 Restrepo（2020）；中国冲击：Autor 等（2013）与 Borusyak 等（2022）。</p>
 <p><sup>2</sup>Brynjolfsson 等（2025）用 Eloundou 等（2023）的任务暴露度度量与 ADP 薪资数据，比较 AI 暴露度高低不同职业从业者的就业趋势。Johnston 与 Makridis（2025）用美国行政数据做了类似的任务层面分析，但把处理组汇总到行业层面。Hui 等（2024）研究 Upwork 上的自由职业岗位如何回应 ChatGPT 与先进图像生成工具的发布，在每款工具发布日前后，对比直接受影响类别与未受影响类别的从业者。Hampole 等（2025）用历史上的高校招聘网络作为企业层面 AI 采用的工具变量：历史上从那些毕业生后来进入 AI 相关岗位的高校招聘的企业，采用成本更低。</p>
 <p><sup>3</sup>我们的任务级与职业级暴露度度量可以方便地纳入其他使用数据，并扩展到不同国家。我们打算随时间把这套方法应用到新的场景中。</p>
@@ -150,10 +151,10 @@
 <p><sup>8</sup>我们在<a href="https://assets.claude.com/e5f77fc0e77c0185110b5e4b909602791ae76eae.pdf">附录</a>中从三方面进一步探讨。首先，考察界定处理组所用的百分位阈值是否有影响，从中位数变到 95 分位；在所有情况下影响都持平或为负（即暴露组失业率下降）。接着专门关注年轻从业者，即 Brynjolfsson 等（2025）所取的 22 至 25 岁人群。最后，用劳工部失业保险申领人数据而非 CPS 调查答复来度量失业。在所有扩展中，我们都未发现对暴露岗位有清晰影响。</p>
 <p><sup>9</sup>这一区间较宽，因为作者给出了相对多个反事实的估计。6 个百分点的下降对应于「就业增长持平」这一反事实；16 个百分点的估计则来自比较同一企业中不同职业的相似从业者这一设计。</p>
 <h2><sup>10</sup>见 Fujita 等（2024）。</h2>
-<h2>致谢</h2>
+<h2 id="sec-13">致谢</h2>
 <p>Ruth Appel、Tim Belonax、Keir Bradwell、Andy Braden、Dexter Callender III、Miriam Chaum、Madison Clark、Jake Eaton、Deep Ganguli、Kunal Handa、Ryan Heller、Lara Karadogan、Jennifer Martinez、Jared Mueller、Sarah Pollack、David Saunders、Carl De Torres、Kim Withee、Jack Clark。</p>
 <p>我们另外感谢 Martha Gimbel、Anders Humlum、Evan Rose 与 Nathan Wilmers 对本报告早期版本提供的反馈。</p>
-<h2>引用</h2>
+<h2 id="sec-14">引用</h2>
 <pre><code>@online{massenkoffmccrory2026labor,
  author = {Maxim Massenkoff and Peter McCrory},
  title = {Labor market impacts of AI: A new measure and early evidence},
@@ -163,7 +164,7 @@
 }
 </code></pre>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/exploit.html"><span class="lbl">← 上一篇</span><span class="ttl">逆向剖析 Claude 针对 CVE-2026-2796 的漏洞利用</span></a><a class="next" href="../alignment/deprecation-updates-opus-3.html"><span class="lbl">下一篇 →</span><span class="ttl">关于 Claude Opus 3 模型弃用承诺的更新</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/exploit.html"><span class="lbl">← 上一篇</span><span class="ttl">逆向剖析 Claude 针对 CVE-2026-2796 的漏洞利用</span></a><a class="next" href="../alignment/deprecation-updates-opus-3.html"><span class="lbl">下一篇 →</span><span class="ttl">关于 Claude Opus 3 模型弃用承诺的更新</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

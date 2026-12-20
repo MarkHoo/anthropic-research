@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>缺失的天空地图 | ForesAi 研究</title>
 <meta name="description" content="约翰斯·霍普金斯大学的天体物理学家、Anthropic 研究员 Brice Ménard，讲述了他如何与 Claude Science 合作，绘制出第一张完整的紫外光天空地图。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="the-missing-map-of-the-sky.html">
 <link rel="alternate" hreflang="en" href="../en/science/the-missing-map-of-the-sky.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/science/the-missing-map-of-the-sky.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-10-08</span></div><h1>缺失的天空地图</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">为什么此前没有完整的紫外地图</a></li><li class="lv3"><a href="#sec-2">构建缺失的地图</a></li><li class="lv3"><a href="#sec-3">反复试验</a></li><li class="lv3"><a href="#sec-4">最终地图</a></li><li class="lv2"><a href="#sec-5">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">科学</span><span>2026-10-08</span></div><h1>缺失的天空地图</h1>
 <blockquote>
 <p>发布时间：2026-10-08 ｜ 分类：科学</p>
 </blockquote>
@@ -38,11 +39,11 @@
 <p><img src="../media/79f3547c5c13.webp" alt="天空的三种视图：可见光、红外和射电。图片来源：ESA Gaia DR3、NASA WISE、HI4PI。" /></p>
 <p><em>天空的三种视图：可见光、红外和射电。图片来源：ESA Gaia DR3、NASA WISE、HI4PI。</em></p>
 <p>每当谈到紫外光，以及它如何揭示被星光照亮的尘埃——从年轻恒星周围的云团到恒星爆炸留下的环——我总是不免致歉。我唯一能展示的紫外地图满是空洞。</p>
-<h3>为什么此前没有完整的紫外地图</h3>
+<h3 id="sec-1">为什么此前没有完整的紫外地图</h3>
 <p>紫外光被大气臭氧层吸收，因此要在紫外波段观测宇宙，必须到太空去。过去 50 年里，空间望远镜在紫外波段观测了部分天空并公布了数据。但仍有大量区域未被观测。</p>
 <p>最大的数据集来自 NASA 的 GALEX 任务，它运行于 2003 至 2013 年，用约 38,000 次独立观测，拍摄了约三分之二的天空。但 GALEX 有意避开了有极亮恒星的位置，包括银河盘面上（星系平坦的盘面，恒星最密集之处）的位置，因为担心损坏卫星探测器。其他空间望远镜，如 NASA 的 Swift 和韩国的 FIMS/SPEAR，获取更多数据，但即便在这些合并数据集中，仍有若干缺失部分。</p>
 <p>有一些统计技术可以估算缺失数据，创建完整的紫外天空地图。但要把这件事做好，需要数周艰苦的工作，涉及单个像素级别的精细校准和复杂、反复的分析。可以理解，天体物理学家往往把这类工作搁置一边，去追求更紧迫的研究。大多数领域都有一堆类似的待办项目——它们能解释一个关键概念或帮助其他研究者，却从未在谁的清单上排到足够高、得以完成。有了 Claude，处理这类低优先级工作变得更容易了。</p>
-<h3>构建缺失的地图</h3>
+<h3 id="sec-2">构建缺失的地图</h3>
 <p><img src="../media/02a99234621d.webp" alt="Four images showing the UV map being filled in. The first image has gaps, and they are progressively filled in. " /></p>
 <p>今年夏天，我着手用 <a href="https://www.anthropic.com/news/claude-science-ai-workbench">Claude Science</a> 制作一张完整的紫外天空地图。指令说起来简单，做起来却不简单：收集所有可用的紫外数据集，把它们放到同一尺度上，合并成一张地图，并填补每一块紫外望远镜从未观测过的天空。</p>
 <p>为此，Claude 编排了一个 AI 智能体团队。首先，这些智能体在网上搜索公开可得的天文紫外巡天数据，每个巡天都包含海量单独数据点或图像——以 NASA 的 GALEX 任务为例，有数万张图像——这些图像是在数年、不同条件下拍摄的。</p>
@@ -54,20 +55,20 @@
 <p>最后，在这张弥散的修复背景之上，Claude 加入了对超过 1 亿颗单颗恒星的紫外光估计，这些是从欧洲空间局 Gaia 卫星在可见光波段的测量推断出来的。第一版完整的紫外天空地图完成了。</p>
 <p><img src="../media/9be3fd864023.webp" alt="数据如何流经 Claude Science 流水线、生成最终地图。圆柱是公开数据集输入；蓝色方框是 Claude 执行的确定性步骤；紫色方框是 Claude 以统计方式学习的组件；绿色方框是融合与成品。" /></p>
 <p><em>数据如何流经 Claude Science 流水线、生成最终地图。圆柱是公开数据集输入；蓝色方框是 Claude 执行的确定性步骤；紫色方框是 Claude 以统计方式学习的组件；绿色方框是融合与成品。</em></p>
-<h3>反复试验</h3>
+<h3 id="sec-3">反复试验</h3>
 <p>Claude 并非第一次就把所有事都做对。例如，一天晚上我翻看处理过的图像时，注意到某个最暗的视场里有些<i>不对劲</i>：一圈圈淡淡的圆环，每一个都比邻域稍亮或稍暗。</p>
 <p>这些是单次 GALEX 观测的足迹。每张 GALEX 图像捕捉天空的一块圆形区域，每张都含有来自地球大气的、略微不均匀的紫外辉光。如果这种辉光没有被完全去除，每个圆环就会显得比周围稍亮或稍暗。Claude 在项目开始时就把这列为已知问题，但地图仍通过了其他智能体的两轮审查，而问题没被发现。</p>
 <p>我告诉 Claude：“我能看到带有单次观测印记的圆盘；你能修正吗？”智能体把问题追溯到残留的大气辉光。Claude 随后在全部 38,000 次观测中校正了这种辉光。经过几小时处理，圆环消失了。</p>
 <p><img src="../media/8051b0240a3e.webp" alt="亮恒星即使在未被直接观测时也会污染附近的紫外观测。每行显示带有 GALEX 避开区域的观测。左图：可见为淡圆盘的单独指向。中图：在每次指向去除一个背景水平后，一些圆盘仍可见。右图：完成地图，经过 Claude 的额外校准流程，空洞由预测和 Gaia 恒星填补。图片来源：NASA GALEX GR6/7（MAST/STScl）• UV-BKGD（Murthy 2014）• Swift-UVOT（NASA HEASARC）• FIMS/SPEAR（KASI/MAST）• TD-1 • ESA Gaia DR3（DPAC）• 用于填补空白的 Planck 和 Ha 模板。" /></p>
 <p><em>亮恒星即使在未被直接观测时也会污染附近的紫外观测。每行显示带有 GALEX 避开区域的观测。左图：可见为淡圆盘的单独指向。中图：在每次指向去除一个背景水平后，一些圆盘仍可见。右图：完成地图，经过 Claude 的额外校准流程，空洞由预测和 Gaia 恒星填补。图片来源：NASA GALEX GR6/7（MAST/STScl）• UV-BKGD（Murthy 2014）• Swift-UVOT（NASA HEASARC）• FIMS/SPEAR（KASI/MAST）• TD-1 • ESA Gaia DR3（DPAC）• 用于填补空白的 Planck 和 Ha 模板。</em></p>
-<h3>最终地图</h3>
+<h3 id="sec-4">最终地图</h3>
 <p>Claude 和我共同制作了十几个 相继的版本的地图，每一版都比上一版更精细。我们的合作持续了数天，形成了可预期的节奏：我会在 Claude Science 里做几次交流来规划下一步，然后 Claude 独立进行数小时计算，而我则回去做其他项目。</p>
 <p><a href="https://menard.pha.jhu.edu/uvmap/">完成的地图</a>展示了紫外光下的整个天空，并显现出许多有趣结构：发光年轻恒星周围闪耀的尘埃云、勾勒出大质量恒星爆炸吹出的气泡的巨大尘埃环和圈。在远离银河盘面之处，淡淡的尘埃细丝穿过天空，被整个星系的合成星光照亮。盘面之下是大麦哲伦云和小麦哲伦云，两个布满年轻恒星的明亮近邻星系。我觉得它很美——它可以加入那些经典地图的行列，帮助一代代学生欣赏我们星系中各种物理过程。</p>
 <h2>这一次，我得以从事这样一个项目，而不必牺牲原本会用于研究的时间。我怀疑许多科学家都能想到一张地图、一幅图或一份资源，他们出于同样原因一直搁置着。</h2>
-<h2>致谢</h2>
+<h2 id="sec-5">致谢</h2>
 <p>用于制作这张地图的测量数据来自 <a href="https://archive.stsci.edu/missions-and-data/galex">GALEX</a> 和 <a href="https://swift.gsfc.nasa.gov/archive/">Swift</a>（NASA）、<a href="https://archive.stsci.edu/missions-and-data/fims-spear">FIMS/SPEAR</a>（韩国）、<a href="https://catalog.data.gov/dataset/td1-stellar-ultraviolet-fluxes-catalog">TD-1</a>（欧洲），以及 <a href="https://pla.esac.esa.int/#home">Planck</a> 和 <a href="https://gea.esac.esa.int/archive/">Gaia</a>（ESA）。我感谢参与这些任务并把数据公开的每个人。许多在 Claude Science 中工作的智能体贡献了把这张地图拼起来的耐心劳动。我的贡献仅限于在这个过程中引导它们。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/launching-opt-in-vuln-finding-service-for-open-source.html"><span class="lbl">← 上一篇</span><span class="ttl">推出面向开源软件的选择加入式漏洞发现服务</span></a><a class="next" href="claude-shaped-science.html"><span class="lbl">下一篇 →</span><span class="ttl">Claude 形状的科学</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/launching-opt-in-vuln-finding-service-for-open-source.html"><span class="lbl">← 上一篇</span><span class="ttl">推出面向开源软件的选择加入式漏洞发现服务</span></a><a class="next" href="claude-shaped-science.html"><span class="lbl">下一篇 →</span><span class="ttl">Claude 形状的科学</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

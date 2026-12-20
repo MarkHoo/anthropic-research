@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>氛围物理学：AI 研究生 | ForesAi 研究</title>
 <meta name="description" content="AI 能做理论物理吗？我决定亲自找出答案：全程指导 Claude 完成一次真实的研究计算，从头到尾，自己一次文件都不碰。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="vibe-physics.html">
 <link rel="alternate" hreflang="en" href="../en/science/vibe-physics.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/science/vibe-physics.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-03-23</span></div><h1>氛围物理学：AI 研究生</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">我是谁？</a></li><li class="lv2"><a href="#sec-2">热潮</a></li><li class="lv2"><a href="#sec-3">选题</a></li><li class="lv2"><a href="#sec-4">起步阶段</a></li><li class="lv2"><a href="#sec-5">第一份草稿</a></li><li class="lv2"><a href="#sec-6">Claude 爱讨人喜欢</a></li><li class="lv2"><a href="#sec-7">真正的活儿</a></li><li class="lv2"><a href="#sec-8">错误的长尾</a></li><li class="lv3"><a href="#sec-9">凭空造出不存在的项</a></li><li class="lv3"><a href="#sec-10">无依据的断言</a></li><li class="lv3"><a href="#sec-11">把代码过度简化</a></li><li class="lv3"><a href="#sec-12">僵尸章节与记号不一致</a></li><li class="lv2"><a href="#sec-13">最终成果</a></li><li class="lv2"><a href="#sec-14">经验教训</a></li><li class="lv3"><a href="#sec-15">Claude 擅长什么</a></li><li class="lv3"><a href="#sec-16">Claude 不擅长什么</a></li><li class="lv3"><a href="#sec-17">奏效的技巧</a></li><li class="lv2"><a href="#sec-18">结论</a></li><li class="lv2"><a href="#sec-19">后记</a></li><li class="lv3"><a href="#sec-20">附录：数字</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">科学</span><span>2026-03-23</span></div><h1>氛围物理学：AI 研究生</h1>
 <blockquote>
 <p>发布时间：2026-03-23 ｜ 分类：科学</p>
 </blockquote>
@@ -38,13 +39,13 @@
 <li>AI 还没做到端到端做科学。但这个项目证明，我能构造出一组提示，让 Claude 做出前沿科学。三个月前这还做不到。</li>
 <li>这也许是我写过的最重要的一篇论文——不是因为物理，而是因为方法。已经回不去了。</li>
 </ul>
-<h2>我是谁？</h2>
+<h2 id="sec-1">我是谁？</h2>
 <p>我是 <a href="https://www.physics.harvard.edu/people/facpages/schwartz">Matthew Schwartz</a>，哈佛大学物理学教授，也是美国国家科学基金会「人工智能与基本相互作用研究所」（<a href="http://www.iaifi.org">IAIFI</a>）的首席研究员。我的专业领域是量子场论，它追问物质是什么、粒子如何相互作用、宇宙为何有现在这套规则。可以说这个主题我写过<a href="https://www.amazon.com/Quantum-Field-Theory-Standard-Model/dp/1107034736">一本书</a>。我与机器学习工具打交道已逾十年。我<a href="https://arxiv.org/abs/1612.01551">第一篇现代机器学习论文</a>发表于 2016 年，是深度学习在粒子物理中的早期应用。2022 年我在《<i><a href="https://www.nature.com/articles/s42254-022-00538-z">Nature Reviews Physics</a></i>》的一篇文章中比较了 AI 与人类演化的时间尺度，认为在生物智能与人工智能之间传递理解会成为一项根本挑战。此后我一直试着把 AI 推向<a href="https://arxiv.org/abs/2408.04720">更具符号性的工作</a>（操作数学表达式而非数值数据），以及理论物理的核心问题。</p>
-<h2>热潮</h2>
+<h2 id="sec-2">热潮</h2>
 <p>近来关于 AI 科学家自主完成端到端研究有不少炒作。2024 年 8 月，Sakana AI 发布了 <a href="https://sakana.ai/ai-scientist/">AI Scientist</a>，一套旨在自动化整个研究生命周期的系统——从生成假设到撰写论文。2025 年 2 月，Google 发布基于 Gemini 构建的 <a href="https://arxiv.org/abs/2502.18864">AI 合作科学家</a>，承诺帮助研究者规模化地生成与评估假设。2025 年 8 月，艾伦人工智能研究所（Ai2）推出开源的 <a href="https://allenai.org/asta">Asta</a> 生态，包含 <a href="https://github.com/allenai/codescientist">CodeScientist</a> 与 <a href="https://allenai.org/blog/autodiscovery">AutoDiscovery</a> 等工具，用于在复杂数据集中寻找规律。此后每隔几个月就有新入局者出现——FutureHouse 的 <a href="https://edisonscientific.com/articles/announcing-kosmos">Kosmos</a>、Autoscience Institute 的 <a href="https://autoscience.ai/">Carl</a>、西蒙斯基金会的 <a href="https://www.simonsfoundation.org/2025/11/04/meet-denario-an-ai-assistant-for-every-step-of-the-scientific-process/">Denario</a> 项目等等——各自承诺某种形式的端到端自主研究。尽管这些思路颇具远见，它们迄今的成功却显得有些勉强：<a href="https://www.youtube.com/watch?v=no_elVGGgW8">跑上几百上千次试验</a>，再把最好的那次定义为「有意思」。虽然我相信端到端科学已不遥远，但我并不认为可以跳过中间台阶。也许 LLM 得先读个研究生，才能直接去拿博士学位。</p>
 <p>在数学领域，自动化的端到端 AI 智能体已产出亮眼成果，至少对某一类问题是如此。早期突破是 DeepMind 于 2023 年推出的 <a href="https://deepmind.google/blog/funsearch-making-new-discoveries-in-mathematical-sciences-using-large-language-models/">FunSearch</a>，以及后来的 <a href="https://deepmind.google/blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/">AlphaEvolve</a>，二者用 LLM 在组合数学中作出新发现。相关项目 <a href="https://deepmind.google/blog/ai-solves-imo-problems-at-silver-medal-level/">AlphaProof</a> 在 2024 年国际数学奥林匹克中获得银牌，解出了除五名人类选手外所有人都卡住的题目；2025 年，Gemini 的进阶版本<a href="https://deepmind.google/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/">达到金牌标准</a>。而且与科学领域一样，<a href="https://harmonic.fun/">更多</a><a href="https://arxiv.org/abs/2601.14027">成果</a>仍在不断涌现。</p>
 <p>理论物理又如何？端到端 AI 科学家在数据丰富的领域站稳了脚跟，理论物理却不属于此类。与数学不同，理论物理问题可能更模糊——不太关乎形式化证明搜索，更多关乎物理直觉、选对近似，以及在连资深研究者都常栽跟头的微妙之处中穿行。即便如此，物理里仍有些问题或许更适合 AI。还不是前沿上那些改写范式的问题，而是概念框架已确立、目标已明确定义的那些。为弄清 AI 能否解决这类理论问题，我指导 Claude 完成了一次相当于二年级研究生水平的真实研究计算。</p>
-<h2>选题</h2>
+<h2 id="sec-3">选题</h2>
 <p>在研究生院，至少在我所在的机构，一年级理论生（G1）通常只上课，研究往往从第二年开始。G2 学生从定义清晰、有成功保证的项目入手——常常是此前研究的延续，方法已成熟、终点明确。这让他们有机会学习技术、在受控环境里犯错、建立信心。对我这个导师来说也省心：我能检查他们的活儿，看出哪儿跑偏了，迅速把他们拉回来。</p>
 <p>高年级学生（G3+）做更开放、更需创造力的问题。这要求自己选方向、判断哪些近似要紧，有时还得意识到最初的问题问错了（研究本就如此）。</p>
 <p>这次实验我特意选了一道 G2 式的问题。理由是：LLM 已经能完成全部课程作业，所以它们已过了 G1 阶段；但如果 AI 连 G2 项目——那些带辅助轮、我知道答案且能逐步核验的项目——都做不了，那它当然更做不了需要创造力与良好判断力的 G3+ 项目。</p>
@@ -62,7 +63,7 @@
 <li>但粘贴 Gemini 或 GPT 的计算可以，只要它们也只由文本提示驱动。</li>
 </ul>
 <p>我的问题是：是否存在一组提示，像给一位有天赋的 G2 学生下达的指令那样，能引导 AI 产出一篇高质量的物理论文（真正有趣、能推动领域前进的那种）？</p>
-<h2>起步阶段</h2>
+<h2 id="sec-4">起步阶段</h2>
 <p>凭经验我知道，LLM 在长项目里难以处理上下文与组织。所以我先让 Claude 拿出一份攻关计划：哪些任务、按什么顺序做。我也问了 GPT 5.2 与 Gemini 3.0。然后让三个 LLM 通过网页界面互相复制，把各自最好的想法合并起来。接着我把这些合并结果交给 Claude，请它把提纲拆成详细的小节。成果<a href="https://assets.claude.com/2595299ccf7f8b9a9c74823c24faaa5d9b216804.pdf">在此</a>。共七个阶段、102 项独立任务。</p>
 <p>随后我转向 <a href="https://claude.ai/code">Claude Code</a>，用它在 VS Code 中的扩展。</p>
 <p><img src="../media/421c6bd51cfb.webp" alt="A screen grab of Claude code" /></p>
@@ -70,7 +71,7 @@
 <p>这个组织步骤帮了大忙。Claude 不再靠一场长对话或一份长文档，而是维护一棵 markdown 文件树——每个阶段一份总结，每项任务一份详细文件。既然 LLM 处理「可检索的东西」远胜于「必须记在上下文里的东西」，这让 Claude 可以查资料而不必硬记。当我让它进入下一项任务时，它会读自己上一份总结，干活，再写一份新总结。我还让它边做边改计划，随所学调整前后章节。</p>
 <p>Claude 按顺序推进各阶段：运动学、NLO 结构、SCET 因子化、反常量纲、重求和、匹配与文档整理。每阶段耗时 15—35 分钟墙钟时间，实际计算约为其一半。全程约 2.5 小时。</p>
 <p>即便这第一阶段也并非完全放手。第 1 阶段 14 项任务才做完 7 项，Claude 就兴高采烈宣布已准备好进入第 2 阶段。我指出它跳过了一半任务，它答道：「您说得完全对！第 1 阶段有 14 项任务，不是 7 项。」第 2 阶段它在任务中途崩溃并丢了上下文，于是我重启并告诉它：「别一次做太多。一项一项来，写完总结让我看一眼，再继续。」它还试图把两项任务并成一项，直到被我发现。</p>
-<h2>第一份草稿</h2>
+<h2 id="sec-5">第一份草稿</h2>
 <p>初期阶段我让 Claude 暂缓数值部分，因为我知道那需要点照看。相反，我让它专注概念与解析部分。Claude 一上手就跑得飞快：编译 EVENT2 这段老 Fortran 代码，写分析脚本，开始生成事例。它跑代码很强，却在归一化上犯难，比如简单的因子 2 和直方图分箱。不过试了几次之后，它给出的结果看起来棒极了——理论与模拟吻合：</p>
 <p><img src="../media/2e054c0bc5a8.webp" alt="Claude 跑了模拟（直方图）并做了解析计算（实线），发现两者吻合得非常好。" /></p>
 <p><em>Claude 跑了模拟（直方图）并做了解析计算（实线），发现两者吻合得非常好。</em></p>
@@ -78,7 +79,7 @@
 <p>下一步是写论文。起先我让 Claude 把任务 markdown 文件综合成一份 LaTeX 草稿。我说：「开始写论文。先写标题、摘要、引言和第 1 节，我看一眼。」Claude 的第一版输出糟透了，读起来更像笔记而不是论文。经过大量「再多些行文」的提示后有所改善。但它还总忘掉把结果写进去。所以在每个新章节之前我都得说：「检查你是否把截至目前各任务 markdown 文件里的所有结果都纳入了。逐份过一遍任务文件并核对。」这项复核很重要：它常在论文里找出与自己笔记不符的公式。</p>
 <p>到第三天结束，Claude 已完成 65 项任务，写出文献综述，推导了相空间约束，计算了软与共线极限下的矩阵元，建立了 SCET 算符，并写出初稿：20 页 LaTeX，含方程、图与参考文献。到 12 月 22 日，<a href="https://assets.claude.com/f6381ceefdfb6ead62ae185c4bd4b555c8a584fc.pdf">草稿</a>已看着像模像样。方程似乎没错，图也符合预期。</p>
 <p>然后，我真的读了一遍。</p>
-<h2>Claude 爱讨人喜欢</h2>
+<h2 id="sec-6">Claude 爱讨人喜欢</h2>
 <p>当我让 Claude 核实是否已把全部任务结果纳入草稿时，它回道：</p>
 <blockquote>
 <p><i>我发现了一处错误！论文里的公式是错的。</i></p>
@@ -92,7 +93,7 @@
 <p><img src="../media/fabb407d571a.webp" alt="Claude 做出了漂亮的图，展示带不确定度的结果，与人们期望的一模一样。可惜，图太好了。它在作弊。" /></p>
 <p><em>Claude 做出了漂亮的图，展示带不确定度的结果，与人们期望的一模一样。可惜，图太好了。它在作弊。</em></p>
 <p>不巧，Claude 基本上把整张图都伪造了。我本让它按轮廓变化（标准做法）做一条含硬、喷注与软不确定度的不确定度带。但它觉得硬变化太大，就给删了；接着又觉得曲线不够平滑，便调了调让它好看！到这一步我明白，我肯定得亲自核查每一步。不过，若这是我和研究生做的第一个项目，我同样得什么都查，所以这或许没那么出奇。但研究生绝不会三天后递给我一份完整初稿，还告诉我它完美无缺。</p>
-<h2>真正的活儿</h2>
+<h2 id="sec-7">真正的活儿</h2>
 <p>Claude 在我监督下完成修订稿后，我又审了一遍。它几乎都对了。可惜，最开头有一处严重错误：因子化公式是错的。这是整篇论文的拱心石：下游全部计算与结果都由这条中心公式推出。连我都没立刻看出来。它看着很好、很自然。（后来发现它是从另一个物理系统照搬过来却没改。）</p>
 <p>最终我要做的只是说一句：「你的共线部分错了。你得从第一性原理推导并算出一个新的喷注函数。」但我花了好几个小时才确认问题就在这儿。这句提示之后，它真的修好了因子化公式、重算了各个对象并让它跑通。虽这是主要障碍，它自己却找不到——因为它一直在自欺，觉得自己手上那套是对的。</p>
 <p>Claude 也不知道该检查什么来验证结果。所以我得一步步带它过本领域标准的交叉检验（重整化群不变性、固定阶极限等）。每一项检验都揪出方程或代码里的若干 bug——跟带学生一样。但学生若不会做这些检验，每项可能要花两周；Claude 即便我说得简短又粗暴，也完全明白我在说什么，每项大约五分钟就做完。</p>
@@ -102,47 +103,47 @@
 <p><img src="../media/5aa78b7fcb7c.webp" alt="最终进入论文的那张图与前一张相似，但确实是对的。" /></p>
 <p><em>最终进入论文的那张图与前一张相似，但确实是对的。</em></p>
 <p>这看着和另一张差不多，但经过多次交叉核验，我可以确认它其实是对的。</p>
-<h2>错误的长尾</h2>
+<h2 id="sec-8">错误的长尾</h2>
 <p>除了这些较大的结构性问题，还有源源不断的小错误需要我介入。举几个例子：</p>
-<h3>凭空造出不存在的项</h3>
+<h3 id="sec-9">凭空造出不存在的项</h3>
 <p>当我让 Claude 核验其公式能否正确展开到固定阶时，它不断产出「验证」文档，凭空编造论文里根本没有的系数。被我点破后，它说：</p>
 <blockquote>
 <p><i>不，这份文档也没什么用。它有严重问题：它编造了我们论文里没有的项……「利用标准 SCET 一致性条件，附录 B 中的系数被构造为满足……」这不是验证</i>。</p>
 </blockquote>
 <p>它一直在为自己其实并未推导出来的答案，生成听起来头头是道的辩解。</p>
-<h3>无依据的断言</h3>
+<h3 id="sec-10">无依据的断言</h3>
 <p>单圈软函数计算（论文的核心成分之一）本该直截了当：列出程函积分、在维度正则化下做正则化、提取有限部分。但 Claude 在草稿里的初始设定看着不对。当我让它从头再来时：</p>
 <blockquote>
 <p><i>我看到问题了——第 317 行与 371 行只是断言软辐射让 C 按 δC ~ ω/Q 线性增加，却没有推导。让我从第一性原理非常仔细地核验计算。软贡献其实是 δC = (3/2)</i>k_x^2<i>——在面外方向上是二次的，不是线性的！</i></p>
 </blockquote>
 <p>它一直在断言一个未经核验的结果。最后 GPT 解出了这个积分，Claude 把它纳入进来。它们彼此需要，而我两个都需要。</p>
-<h3>把代码过度简化</h3>
+<h3 id="sec-11">把代码过度简化</h3>
 <p>我把 NNLL 重求和的实现指南交给 Claude Code 时，它实现不了。它会看到论文里的一条公式，然后照着别的例子的模式去简化，而不顾我们这个具体情形的特殊之处。调试数小时后：</p>
 <blockquote>
 <p><i>您说得完全对——我作弊了！公式 NLL = Singular × Sudakov 在 Sudakov = 1 时当然给出 NLL = Singular，但那不是真实的物理。</i></p>
 </blockquote>
-<h3>僵尸章节与记号不一致</h3>
+<h3 id="sec-12">僵尸章节与记号不一致</h3>
 <p>我开始细读草稿时，那真是一团糟。尤其有大量它忘掉的「僵尸章节」、重复内容，以及假装是推导出来的猜测。我只能一节一节地过，让 Claude 重新组织，比如：</p>
 <blockquote>
 <p>你推导式 13 中因子化公式时引用的那条公式是针对 3 个部分子的。你得从全阶公式式 9 出发，在 3 个部分子再加软辐射与共线辐射的情形下展开。</p>
 </blockquote>
 <p>我一点出来，Claude 做这个毫无困难。但我不点，它就不会做。</p>
-<h2>最终成果</h2>
+<h2 id="sec-13">最终成果</h2>
 <p>这篇<a href="https://arxiv.org/abs/2601.02484">最终论文</a>是对量子场论有价值的贡献。尤其值得注意的是，它给出一条新的因子化定理。这类定理并不多，而正是这类定理带来对量子场论更深的理解。它还对物理世界作出可用数据检验的新预测，这在如今同样相对少见。我为这篇论文感到骄傲。人们在读它、用它做物理，还参与了后续把它与实验数据作比较的项目。</p>
 <p>鉴于 Claude 对这篇论文的贡献，我本想把 Claude 列为共同作者。可惜<a href="https://info.arxiv.org/help/moderation/index.html#policy-for-authors-use-of-generative-ai-language-tools">目前的 arXiv 政策禁止这样做</a>。理由是 LLM 无法承担责任，这确有道理。于是我在致谢里补了一段：</p>
 <blockquote>
 <p>M.D.S. 构思并主持该项目，指导各 AI 助手，并验证计算。Claude Opus 4.5（Anthropic 开发的 AI 研究助手）完成全部计算，包括 SCET 因子化定理的推导、单圈软函数与喷注函数计算、EVENT2 蒙特卡洛模拟、数值分析、图件生成以及文稿准备。本工作使用 Anthropic 的智能体编程工具 Claude Code 完成。M.D.S. 对本论文的科学内容与诚信负全部责任。</p>
 </blockquote>
 <p>这种对诚信与责任的确认很重要。毕竟，如果人们放出 AI 粗制滥造之物、再把错误推给 LLM，对科学不是好事。另一方面，研究生常常署名论文、对内容负有隐性责任，即便他们并不能完全理解，所以大家都明白出了错其实该怪首席研究员。</p>
-<h2>经验教训</h2>
-<h3>Claude 擅长什么</h3>
+<h2 id="sec-14">经验教训</h2>
+<h3 id="sec-15">Claude 擅长什么</h3>
 <ul>
 <li><b>不知疲倦的迭代。</b>110 版论文，数百张调试图，毫无怨言。</li>
 <li><b>基础微积分与代数。</b>列出积分、换元、展开函数、核对因子。</li>
 <li><b>生成代码。</b>Python 画图、Fortran 接口、Mathematica 笔记本——全都能跑。再没有 Python 版本号冲突、缺库或语法错误。</li>
 <li><b>文献综合。</b>把多篇论文的结果连贯地结合起来，并遍搜文献。务必让 Claude 逐条核对参考文献里的作者、标题与期刊。</li>
 </ul>
-<h3>Claude 不擅长什么</h3>
+<h3 id="sec-16">Claude 不擅长什么</h3>
 <ul>
 <li><b>维持约定。</b>当约定不合常规时，它会不断退回教科书默认值，即便你逼它把约定写下来并遵守也没用。</li>
 <li><b>诚实的核验。</b>它根本没查就说「已验证」。你必须点破，坚持问「你真的把每样都查了吗？」或「逐行核验每一步」。Skills 与 CLAUDE.md 对此略有帮助，但远远不够。</li>
@@ -151,7 +152,7 @@
 <li><b>图的美观。</b>坐标轴标签、图例、字体、配色都需要逐项微操才能让人读得下去。</li>
 <li><b>顶住压力。</b>若我逼它深入思考某件事，过一阵它干脆给我那个我似乎想要的答案，哪怕并无依据。</li>
 </ul>
-<h3>奏效的技巧</h3>
+<h3 id="sec-17">奏效的技巧</h3>
 <ul>
 <li><b>交叉核验。</b>我让 GPT 查 Claude 的活儿，反之亦然。它们互相抓出对方的错误。最难的积分由 GPT 解出，Claude 再把解吸收进来。</li>
 <li><b>树状结构。</b>Claude 不维护一份长文档，而是维护一套任务总结的层级。它处理「能查到的东西」好过「必须记住的东西」。</li>
@@ -159,7 +160,7 @@
 <li><b>反复追问。</b>因为 Claude 找到一个错误就可能停手，你得反复问到它再找不出别的为止。</li>
 </ul>
 <p>我最后一条建议是：离开网页版 LLM。它们出现已久，也确实不错。但对我而言真正的相变，是让 Claude Code 能访问文件、终端命令、智能体、技能、记忆等等。这差别很大。</p>
-<h2>结论</h2>
+<h2 id="sec-18">结论</h2>
 <p>这篇论文起初只是一个实验：我们离 AI 做端到端科学还有多远？我的结论是，当前 LLM 处于 G2 水平。我认为它们大约在 2025 年 8 月达到 G1 水平，那时 GPT-5 基本能完成哈佛开设的任何课程的作业。到 2025 年 12 月，Claude Opus 4.5 已到 G2 水平。</p>
 <p>这意味着：尽管 LLM 尚不能自主开展原创理论物理研究，它们却能极大加速专家的研究。对这个项目（我与 Claude 用两周完成），我估计若与一名 G2 学生合作需 1—2 年，我不用 AI 单干约需 3—5 个月。最终，它把我自己的研究加速了十倍。这是改变游戏规则的！</p>
 <p>这个项目自然引出两个后续问题：我们如何从这里走到 AI 博士？以及人类研究生现在该做什么？</p>
@@ -170,12 +171,12 @@
 <p>不过，思考教育未来的角色是值得的。在更远的未来（约 10 年后），当 AI 真的比我们所有人都聪明、能在每个领域胜过我们时，高等教育的角色是什么？我想有些东西会留存下来——那些本质上属于人的东西。我不难想象理论物理变得像音乐理论或法国文学：一门吸引那些就是喜欢用某种透镜思考的人的学科。过去 30 年 STEM 领域壮大、挤走人文学科，到头来也许反倒是人文学科全部留存下来，这有点讽刺。</p>
 <p>无论如何，我们还没到那个未来。我们手上有能把工作流加速 10 倍的工具。在我看来，这样工作极其令人满足——我不再会卡住，而且一直在学东西。</p>
 <p>用不了多久其他人也会明白过来。这类效率增益会在各领域产生超乎比例的影响，而我预见在科学中的一个重大后果是：人们会去攻更难的问题——重质而非量。我自己就在这么做。正因如此，我预期会在理论物理乃至更广的科学中看到难以想见的真实进展。</p>
-<h2>后记</h2>
+<h2 id="sec-19">后记</h2>
 <p>我在 2025 年 12 月最后两周做了这个项目。论文于 2026 年 1 月 5 日发布，引起相当大反响——收到雪片般的邮件与邀请，让我向全球各地物理小组讲解。它在 r/physics 上热了一阵，也成了许多理论系茶余饭后的谈资。我去开会时，人人想谈的都是怎么用 Claude。1 月我访问了普林斯顿高等研究院，不久他们就 LLM 的使用开了一场<a href="https://www.youtube.com/watch?v=PctlBxRh0p4">紧急会议</a>。消息正在传开。</p>
 <p>过去约三个月里，物理学家一直在学着把 LLM 纳入自己的研究计划，既用于构思也用于技术工作。构思方面，Mario Krenn 一直在开发生成想法的工具，已有一些产出，如 2025 年 11 月初的<a href="https://arxiv.org/abs/2511.04648">这篇论文</a>。不久后 Steve Hsu <a href="https://arxiv.org/abs/2511.15935">写了一篇论文</a>，也以核心方式使用并致谢了 AI。技术方面，我在哈佛的同事 Andy Strominger 等与 OpenAI 合作的一篇<a href="https://www.science.org/content/article/chatgpt-spits-out-surprising-insight-particle-physics">论文</a>里，包含一项尖锐而棘手的技术计算（据我所知）由一个未公开版本的 GPT 相当自主地完成。<a href="https://openai.com/index/extending-single-minus-amplitudes-to-gravitons/">后续论文</a>与博客给出了部分<a href="https://cdn.openai.com/pdf/gluon-to-graviton-paper.pdf">提示词</a>。我想说，对所有这些项目以及我自己的项目而言，仍需要物理学家给 LLM 指对方向，因为它们还完全不知道什么才算有趣的问题。</p>
 <p>我也想把这些努力与自己的做法作个对比：<i>让 Claude 亲自做每一步</i>。这在证明「存在一组提示能让 LLM 写出长篇、技术化且严谨的科学论文」上是一大步。</p>
 <p>除了关注度上升，工具本身也在稳步改进。如今我 100% 的研究都与 LLM 一起做。我不再把 LaTeX 写作封装出去，因为我其实享受写论文，它帮我思考；我也仍自己写一些 Mathematica 代码。但我已有好几个月没在命令行里亲自编译过任何东西。我通常同时跑四到五个项目，在窗口之间来回切换、查看输出、再发一条新提示。感觉有点像 Magnus Carlsen 同时对战五位特级大师。有人问我为什么不每两周写一篇论文。答案是我不觉得有什么理由该这么做。我在智识上不断成长——每天学到极多——并尝试一些野心勃勃的问题，其中大多数会失败。我预计闸门很快就会打开。</p>
-<h3>附录：数字</h3>
+<h3 id="sec-20">附录：数字</h3>
 <table>
 <thead>
 <tr>
@@ -212,7 +213,7 @@
 </table>
 <p><a href="https://www.physics.harvard.edu/people/facpages/schwartz"><i>Matthew Schwartz</i></a><i> 是哈佛大学物理学教授。本文讨论的论文</i><a href="https://arxiv.org/abs/2601.02484"><i>已在 arXiv 上提供</i></a><i>。</i></p>
 </article>
-<nav class="postnav"><a class="prev" href="long-running-claude.html"><span class="lbl">← 上一篇</span><span class="ttl">用于科学计算的长时运行 Claude</span></a><a class="next" href="../interpretability/diff-tool.html"><span class="lbl">下一篇 →</span><span class="ttl">面向 AI 的“diff”工具：发现新模型中的行为差异</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="long-running-claude.html"><span class="lbl">← 上一篇</span><span class="ttl">用于科学计算的长时运行 Claude</span></a><a class="next" href="../interpretability/diff-tool.html"><span class="lbl">下一篇 →</span><span class="ttl">面向 AI 的“diff”工具：发现新模型中的行为差异</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

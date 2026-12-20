@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>通过可信虚拟机实现机密推理 | ForesAi 研究</title>
 <meta name="description" content="通过可信虚拟机实现机密推理">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="confidential-inference-trusted-vms.html">
 <link rel="alternate" hreflang="en" href="../en/engineering/confidential-inference-trusted-vms.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/engineering/confidential-inference-trusted-vms.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">工程</span><span>2025-06-18</span></div><h1>通过可信虚拟机实现机密推理</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">推理服务</a></li><li class="lv2"><a href="#sec-2">可信环境</a></li><li class="lv2"><a href="#sec-3">未来方向</a></li><li class="lv2"><a href="#sec-4">结论</a></li><li class="lv3"><a href="#sec-5">与我们一同工作</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">工程</span><span>2025-06-18</span></div><h1>通过可信虚拟机实现机密推理</h1>
 <blockquote>
 <p>发布时间：2025-06-18 ｜ 分类：工程</p>
 </blockquote>
@@ -35,7 +36,7 @@
 </ul>
 <p>我们发布这篇文章及配套的<a href="https://assets.anthropic.com/m/c52125297b85a42/original/Confidential_Inference_Paper.pdf">报告</a>，是为了解释机密推理是什么、以及它可能为用户带来哪些好处。我们也想分享对相关系统安全性的思考。这只是我们研究的一个粗略轮廓，用来开启讨论；我们在这项工作上仍处于早期阶段，现在还无法预测它会如何演化为将来可能提供的具体设计或功能。</p>
 <p>以下几节给出机密推理实现的部分技术细节。关键结论是：我们正在构建的系统，旨在帮助确保你的敏感数据除真正需要处理的那一刻之外始终处于加密状态——而即便在那一刻，也只能在一个受到严格限制、可验证的环境中解密。</p>
-<h2>推理服务</h2>
+<h2 id="sec-1">推理服务</h2>
 <p>机密推理的指导原则是：敏感数据除处理点之外应保持加密。为落实这一点，我们采用成熟的机密计算方法。也就是说，我们构建一条信任链，对软件的安全性进行证明，再用这份证明来强制执行规则，精确限定哪些软件可以使用加密密钥。</p>
 <p>对用户数据而言，有两处必须对敏感的明文进行操作（明文即未以任何方式加密或遮蔽的文本）：</p>
 <ul>
@@ -51,7 +52,7 @@
 <p>只有「可信」的加载程序能访问解密后的数据。系统其余部分是「不可信」的，但可以向加载程序发送请求。</p>
 <p>我们正基于这一设计为自身实现开发一套系统。在该实现中，推理服务器的主体运行在「不可信」一侧——那里可能频繁变更，但变更不会影响整个系统的安全性。我们有一个很小的可信加载程序，运行在由虚拟机监控程序隔离的独立虚拟机上。加载程序向推理服务器呈现为一个「虚拟加速器」，与模型架构的细节无关。这个「虚拟加速器」只接受由我们的安全持续集成服务器签名的程序，从而确保所运行的任何代码都经过多名工程师审查。</p>
 <p>最终效果是：只要加载程序被正确运行，我们的机密性要求就能得到满足，<i>无论系统其余部分做什么</i>。因此，确立加载程序被正确运行至关重要。</p>
-<h2>可信环境</h2>
+<h2 id="sec-2">可信环境</h2>
 <p>报告描述了加载程序运行在具备以下特定能力的机密计算环境中：</p>
 <ol>
 <li>加密内存，由硬件与其他工作负载隔离；</li>
@@ -61,9 +62,9 @@
 <p>(1) 可防范某些形式的物理攻击以及恶意的虚拟机监控程序，但截至目前，与加速器共享加密主机内存所需的能力尚不成熟。我们会继续努力补齐这一缺口，与此同时仍要依靠计算服务提供商来保障物理数据中心与虚拟机监控程序软件的安全。</p>
 <p>(2) 和 (3) 可通过广泛支持的机密计算实践实现，以可信平台模块（TPM）作为信任根。TPM 度量启动过程的每个阶段，并报告一个代表最终结果的哈希值。该哈希构成一份证明，表明加载程序服务器按我们预期的方式被隔离、正在运行经签名和审查的代码，并已配置禁用相关调试功能。密钥服务器可以核验这份证明，只在接收方自证安全后才发放解密密钥。</p>
 <p>一个环境是否「可信」，最终由密钥服务器裁定。我们也在探索由其他方验证可信代码、并管理独立密钥服务器的机密计算模式。这可以让我们为每一份数据提供更有力的机密性保证。</p>
-<h2>未来方向</h2>
+<h2 id="sec-3">未来方向</h2>
 <p>随着前沿模型能力不断增强，我们可能发现有必要在安全加载程序层加入更多防护措施。这可能包括：对持有明文模型权重的服务器再加一层<a href="https://www.anthropic.com/news/activating-asl3-protections">出向带宽限制</a>，或要求获得安全分类器的签名才能执行推理。我们希望，提出这一机密推理模型能够引发关于「还有哪些附加功能值得探索」的讨论，以持续保障 Anthropic 环境的安全与用户数据的机密性。</p>
-<h2>结论</h2>
+<h2 id="sec-4">结论</h2>
 <p>这项研究将推进我们在保护模型权重与用户数据方面的持续努力。用这一模型来保护用户请求，旨在确保客户数据只在具备增强型硬件安全控制的场景中才被解密：</p>
 <ul>
 <li>请求在到达 Anthropic 服务器之前的某个环节被加密；</li>
@@ -74,10 +75,10 @@
 <p>模型权重的情形更简单：可以加密存储，在加载程序处解密，且绝不从那里释放出去。</p>
 <p>硬件设计者（若<a href="https://developer.nvidia.com/blog/confidential-computing-on-h100-gpus-for-secure-and-trustworthy-ai/">尚未这样做</a>）应考虑把机密计算能力纳入芯片。如果加速器附带硬件信任根，这类系统的信任边界就能显著缩小。</p>
 <p>阅读<a href="https://assets.anthropic.com/m/c52125297b85a42/original/Confidential_Inference_Paper.pdf">完整报告</a>。</p>
-<h3>与我们一同工作</h3>
+<h3 id="sec-5">与我们一同工作</h3>
 <p>如果这场关于机密推理的讨论让你想与我们一起研究这些问题，欢迎申请<a href="https://www.anthropic.com/jobs">我们官网招聘页面</a>上「Security」与「AI Research and Engineering」栏目所列出的开放职位。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../alignment/agentic-misalignment.html"><span class="lbl">← 上一篇</span><span class="ttl">智能体失对齐：LLM 如何可能成为内部威胁</span></a><a class="next" href="../alignment/shade-arena-sabotage-monitoring.html"><span class="lbl">下一篇 →</span><span class="ttl">SHADE-Arena：评估 LLM 智能体中的破坏行为与监控</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../alignment/agentic-misalignment.html"><span class="lbl">← 上一篇</span><span class="ttl">智能体失对齐：LLM 如何可能成为内部威胁</span></a><a class="next" href="../alignment/shade-arena-sabotage-monitoring.html"><span class="lbl">下一篇 →</span><span class="ttl">SHADE-Arena：评估 LLM 智能体中的破坏行为与监控</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

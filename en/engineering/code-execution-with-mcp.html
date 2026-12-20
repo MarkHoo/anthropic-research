@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Code execution with MCP: Building more efficient agents | Anthropic Research (English)</title>
 <meta name="description" content="Code execution with MCP: Building more efficient agents">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../engineering/code-execution-with-mcp.html">
 <link rel="alternate" hreflang="en" href="code-execution-with-mcp.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../engineering/code-execution-with-mcp.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Engineering</span><span>2025-11-04</span></div><h1>Code execution with MCP: Building more efficient agents</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Excessive token consumption from tools makes agents less efficient</a></li><li class="lv2"><a href="#sec-2">Code execution with MCP improves context efficiency</a></li><li class="lv2"><a href="#sec-3">Benefits of code execution with MCP</a></li><li class="lv3"><a href="#sec-4">Progressive disclosure</a></li><li class="lv3"><a href="#sec-5">Context efficient tool results</a></li><li class="lv3"><a href="#sec-6">Privacy-preserving operations</a></li><li class="lv3"><a href="#sec-7">State persistence and skills</a></li><li class="lv2"><a href="#sec-8">Summary</a></li><li class="lv2"><a href="#sec-9">Acknowledgements</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Engineering</span><span>2025-11-04</span></div><h1>Code execution with MCP: Building more efficient agents</h1>
 <blockquote>
 <p>Published: 2025-11-04 | Categories: Engineering</p>
 </blockquote>
@@ -31,7 +32,7 @@
 <p>Since launching MCP in November 2024, adoption has been rapid: the community has built thousands of <a href="https://github.com/modelcontextprotocol/servers">MCP servers</a>, <a href="https://modelcontextprotocol.io/docs/sdk">SDKs</a> are available for all major programming languages, and the industry has adopted MCP as the de-facto standard for connecting agents to tools and data.</p>
 <p>Today developers routinely build agents with access to hundreds or thousands of tools across dozens of MCP servers. However, as the number of connected tools grows, loading all tool definitions upfront and passing intermediate results through the context window slows down agents and increases costs.</p>
 <p>In this blog we'll explore how code execution can enable agents to interact with MCP servers more efficiently, handling more tools while using fewer tokens.</p>
-<h2>Excessive token consumption from tools makes agents less efficient</h2>
+<h2 id="sec-1">Excessive token consumption from tools makes agents less efficient</h2>
 <p>As MCP usage scales, there are two common patterns that can increase agent cost and latency:</p>
 <ol>
 <li>Tool definitions overload the context window;</li>
@@ -73,7 +74,7 @@ TOOL CALL: salesforce.updateRecord(
 <p>With large documents or complex data structures, models may be more likely to make mistakes when copying data between tool calls.</p>
 <p><img src="../../media/9bfdf3607821.webp" alt="The MCP client loads tool definitions into the model's context window and orchestrates a message loop where each tool call and result passes through the model between operations." /></p>
 <p><em>The MCP client loads tool definitions into the model's context window and orchestrates a message loop where each tool call and result passes through the model between operations.</em></p>
-<h2>Code execution with MCP improves context efficiency</h2>
+<h2 id="sec-2">Code execution with MCP improves context efficiency</h2>
 <p>With code execution environments becoming more common for agents, a solution is to present MCP servers as code APIs rather than direct tool calls. The agent can then write code to interact with MCP servers. This approach addresses both challenges: agents can load only the tools they need and process data in the execution environment before passing results back to the model.</p>
 <p>There are a number of ways to do this. One approach is to generate a file tree of all available tools from connected MCP servers. Here's an implementation using TypeScript:</p>
 <pre><code>servers
@@ -120,12 +121,12 @@ await salesforce.updateRecord({
 </code></pre>
 <p>The agent discovers tools by exploring the filesystem: listing the <code>./servers/ </code>directory to find available servers (like <code>google-drive</code> and <code>salesforce</code>), then reading the specific tool files it needs (like <code>getDocument.ts</code> and <code>updateRecord.ts</code>) to understand each tool's interface. This lets the agent load only the definitions it needs for the current task. This reduces the token usage from 150,000 tokens to 2,000 tokens—a time and cost saving of 98.7%<b>.</b></p>
 <p>Cloudflare <a href="https://blog.cloudflare.com/code-mode/">published similar findings</a>, referring to code execution with MCP as “Code Mode.&quot; The core insight is the same: LLMs are adept at writing code and developers should take advantage of this strength to build agents that interact with MCP servers more efficiently.</p>
-<h2>Benefits of code execution with MCP</h2>
+<h2 id="sec-3">Benefits of code execution with MCP</h2>
 <p>Code execution with MCP enables agents to use context more efficiently by loading tools on demand, filtering data before it reaches the model, and executing complex logic in a single step. There are also security and state management benefits to using this approach.</p>
-<h3>Progressive disclosure</h3>
+<h3 id="sec-4">Progressive disclosure</h3>
 <p>Models are great at navigating filesystems. Presenting tools as code on a filesystem allows models to read tool definitions on-demand, rather than reading them all up-front.</p>
 <p>Alternatively, a <code>search_tools</code> tool can be added to the server to find relevant definitions. For example, when working with the hypothetical Salesforce server used above, the agent searches for &quot;salesforce&quot; and loads only those tools that it needs for the current task. Including a detail level parameter in the <code>search_tools</code> tool that allows the agent to select the level of detail required (such as name only, name and description, or the full definition with schemas) also helps the agent conserve context and find tools efficiently.</p>
-<h3>Context efficient tool results</h3>
+<h3 id="sec-5">Context efficient tool results</h3>
 <p>When working with large datasets, agents can filter and transform results in code before returning them. Consider fetching a 10,000-row spreadsheet:</p>
 <pre><code>// Without code execution - all rows flow through context
 TOOL CALL: gdrive.getSheet(sheetId: 'abc123')
@@ -152,7 +153,7 @@ console.log('Deployment notification received');
 </code></pre>
 <p>This approach is more efficient than alternating between MCP tool calls and sleep commands through the agent loop.</p>
 <p>Additionally, being able to write out a conditional tree that gets executed also saves on “time to first token” latency: rather than having to wait for a model to evaluate an if-statement, the agent can let the code execution environment do this.</p>
-<h3>Privacy-preserving operations</h3>
+<h3 id="sec-6">Privacy-preserving operations</h3>
 <p>When agents use code execution with MCP, intermediate results stay in the execution environment by default. This way, the agent only sees what you explicitly log or return, meaning data you don’t wish to share with the model can flow through your workflow without ever entering the model's context.</p>
 <p>For even more sensitive workloads, the agent harness can tokenize sensitive data automatically. For example, imagine you need to import customer contact details from a spreadsheet into Salesforce. The agent writes:</p>
 <pre><code>const sheet = await gdrive.getSheet({ sheetId: 'abc123' });
@@ -178,7 +179,7 @@ console.log(`Updated ${sheet.rows.length} leads`);
 ]
 </code></pre>
 <p>Then, when the data is shared in another MCP tool call, it is untokenized via a lookup in the MCP client. The real email addresses, phone numbers, and names flow from Google Sheets to Salesforce, but never through the model. This prevents the agent from accidentally logging or processing sensitive data. You can also use this to define deterministic security rules, choosing where data can flow to and from.</p>
-<h3>State persistence and skills</h3>
+<h3 id="sec-7">State persistence and skills</h3>
 <p>Code execution with filesystem access allows agents to maintain state across operations. Agents can write intermediate results to files, enabling them to resume work and track progress:</p>
 <pre><code>const leads = await salesforce.query({ 
   query: 'SELECT Id, Email FROM Lead LIMIT 1000' 
@@ -205,13 +206,13 @@ const csvPath = await saveSheetAsCsv('abc123');
 </code></pre>
 <p>This ties in closely to the concept of <a href="https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview">Skills</a>, folders of reusable instructions, scripts, and resources for models to improve performance on specialized tasks. Adding a SKILL.md file to these saved functions creates a structured skill that models can reference and use. Over time, this allows your agent to build a toolbox of higher-level capabilities, evolving the scaffolding that it needs to work most effectively.</p>
 <p>Note that code execution introduces its own complexity. Running agent-generated code requires a secure execution environment with appropriate <a href="https://www.anthropic.com/engineering/claude-code-sandboxing">sandboxing</a>, resource limits, and monitoring. These infrastructure requirements add operational overhead and security considerations that direct tool calls avoid. The benefits of code execution—reduced token costs, lower latency, and improved tool composition—should be weighed against these implementation costs.</p>
-<h2>Summary</h2>
+<h2 id="sec-8">Summary</h2>
 <p>MCP provides a foundational protocol for agents to connect to many tools and systems. However, once too many servers are connected, tool definitions and results can consume excessive tokens, reducing agent efficiency.</p>
 <h2>Although many of the problems here feel novel—context management, tool composition, state persistence—they have known solutions from software engineering. Code execution applies these established patterns to agents, letting them use familiar programming constructs to interact with MCP servers more efficiently. If you implement this approach, we encourage you to share your findings with the <a href="https://modelcontextprotocol.io/community/communication">MCP community</a>.</h2>
-<h2>Acknowledgements</h2>
+<h2 id="sec-9">Acknowledgements</h2>
 <p>This article was written by Adam Jones and Conor Kelly. Thanks to Jeremy Fox, Jerome Swannack, Stuart Ritchie, Molly Vorwerck, Matt Samuels, and Maggie Vo for feedback on drafts of this post.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../alignment/deprecation-commitments.html"><span class="lbl">← Previous</span><span class="ttl">Commitments on model deprecation and preservation</span></a><a class="next" href="../interpretability/introspection.html"><span class="lbl">Next →</span><span class="ttl">Signs of introspection in large language models</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../alignment/deprecation-commitments.html"><span class="lbl">← Previous</span><span class="ttl">Commitments on model deprecation and preservation</span></a><a class="next" href="../interpretability/introspection.html"><span class="lbl">Next →</span><span class="ttl">Signs of introspection in large language models</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

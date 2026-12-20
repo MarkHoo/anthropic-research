@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>机器人能做什么工作？ | ForesAi 研究</title>
 <meta name="description" content="我们构建了一个指数，衡量当今机器人能多好地完成美国的工作任务。机器人已经能做四分之三的体力任务，但大多限于有限场景，而其中仅 0.3% 具有成本竞争力。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="what-work-can-robots-do.html">
 <link rel="alternate" hreflang="en" href="../en/economics/what-work-can-robots-do.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/economics/what-work-can-robots-do.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">经济学</span><span>2026-09-30</span></div><h1>机器人能做什么工作？</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">关键发现</a></li><li class="lv2"><a href="#sec-2">引言</a></li><li class="lv2"><a href="#sec-3">当今与未来的机器人</a></li><li class="lv2"><a href="#sec-4">衡量暴露度</a></li><li class="lv2"><a href="#sec-5">机器人能做什么工作？</a></li><li class="lv2"><a href="#sec-6">暴露工作的特征</a></li><li class="lv2"><a href="#sec-7">机器人与 LLM 暴露</a></li><li class="lv2"><a href="#sec-8">机器人成本与采纳</a></li><li class="lv2"><a href="#sec-9">讨论</a></li><li class="lv2"><a href="#sec-10">附录</a></li><li class="lv2"><a href="#sec-11">参考文献</a></li><li class="lv2"><a href="#sec-12">Data sources</a></li><li class="lv2"><a href="#sec-13">注释</a></li><li class="lv2"><a href="#sec-14">致谢</a></li><li class="lv2"><a href="#sec-15">引用</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">经济学</span><span>2026-09-30</span></div><h1>机器人能做什么工作？</h1>
 <blockquote>
 <p>发布时间：2026-09-30 ｜ 分类：经济学</p>
 </blockquote>
@@ -28,7 +29,7 @@
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/what-work-can-robots-do">https://www.anthropic.com/research/what-work-can-robots-do</a></p>
 </blockquote>
-<h2><b>关键发现</b></h2>
+<h2 id="sec-1"><b>关键发现</b></h2>
 <ul>
 <li>我们提出一个机器人暴露度指数，基于当今机器人能多好地完成工作任务。</li>
 <li>我们把机器人定义为能感知并行动的自主机器。机器人能完成美国四分之三的体力任务，占工作时间的 34%，但大多限于有限场景。受机器人暴露的劳动者更可能是男性、教育程度较低、薪酬较低。例如驾驶和仓库工作对现有机器人暴露度高；护理和一般维修工作则不高，因为如今的机器人即使在高受控环境下也几乎做不了它们的工作。</li>
@@ -36,18 +37,18 @@
 <li>虽然机器人如今能做大多数体力工作任务，但它们比人力昂贵得多。机器人仅在 0.3% 的工作任务上具有成本竞争力。若机器人价格下降遵循过去趋势，这一比例要 40 年才能达到 10%。除价格外，能力、偏好与监管等因素对机器人自动化构成进一步障碍。</li>
 <li>过去 50 年间，更易受机器人暴露的工作，其工资与就业下降幅度大于其他工作。与此同时，工作暴露度在增长：每一年，机器人都能做大约 2% 它们此前做不了的体力工作。</li>
 </ul>
-<h2><b>引言</b></h2>
+<h2 id="sec-2"><b>引言</b></h2>
 <p>大语言模型的进步，引发了自动化大范围工作的可能性。但许多工作是体力性的。AI 对经济的影响，部分将取决于机器人技术。¹</p>
 <p>预测机器人进步的速度很难，但我们认为，枚举当今的能力可以洞察未来几年。我们用 Claude 评估当今机器人能多好地完成工作任务，从而构建一个工作对机器人的暴露度指标。当机器人能在更少受控环境下做更多任务时，一项工作暴露度更高。当机器人能以比人类工人更低的成本完成同样任务时，它就具有成本竞争力。</p>
 <p>我们发现机器人已能完成美国 74% 的体力任务，占工作时间的 34%。机器人与 LLM 加起来，使除五分之一外的所有就业都被暴露。</p>
 <p>但我们也为采纳发现显著障碍：多数机器人需要高度结构化的环境，且仅 0.3% 的工作具有成本竞争力。若机器人价格下降遵循过去趋势，这一比例要 40 年才仅达到 10%。成本之后，主要障碍是能力，例如解开缠结电线所需的灵巧性。人类偏好与监管进一步限制了机器人在相当一部分任务上的采纳。</p>
 <p>我们的核心前提是，当机器人如今已能做某项工作时，该工作更可能受到影响。一项跨越 50 年的回测验证了这一方法：从 1977 年到今天，更易受现有机器人暴露的工作，在之后数十年经历了工资与就业下降。</p>
 <p>若历史可作指引，出租车司机和仓库打包工将比护士和机械师更早看到变化。我们预期体力工作将首先在机器人已有立足之地的地方被自动化。</p>
-<h2><b>当今与未来的机器人</b></h2>
+<h2 id="sec-3"><b>当今与未来的机器人</b></h2>
 <p>如今多数机器人在工厂等受控环境中运行。机器人通常需要被编程才能与物理世界互动，而人类能适应工作环境。这一直是商业可行机器人的主要障碍。² 但 AI 帮助机器人解读并响应周围环境，使仓库机器人和自动驾驶车辆能与人类并肩运行。³</p>
 <p>许多观察者预期 AI 会快速提升机器人能力。⁴ 虽然机器人支出仍仅约占美国设备总投资的 1%，但商业调查显示美国机器人采纳三年内可能近乎翻倍。⁵ 而企业正投资数十亿美元开发能与人类身体能力匹敌的 AI 驱动机器人。⁶</p>
 <p>很难精确预测这些努力将如何影响工作与生产力。按当前机器人任务覆盖度对职业做的<i>排序</i>，能提示影响将首先出现在何处。机器人应先影响它们已能做的工作，而非那些只有借助新技术、且在某些情况下还要配套监管才能做的工作。当前能力也具体可测，而对未来能力的预测必须押注哪些技术会成功。⁷ 仍在开发中的机器人支持我们聚焦当前暴露：企业正在汽车工厂和仓库测试人形机器人——这些是机器人已很常见的结构化环境。⁸</p>
-<h2><b>衡量暴露度</b></h2>
+<h2 id="sec-4"><b>衡量暴露度</b></h2>
 <p>我们的分析使用 O*NET 数据，这是一个约 900 种职业的数据库，关联约 19,000 项工作任务描述。我们识别出一组我们认为没有机器人就无法自动化的体力工作任务。为此，我们让 Claude 按一套衡量体力、认知与人际工作要求的评分标准，对任务描述打分。⁹ 「挖沟」是体力任务；「教舞蹈学生」也是，尽管它还需要认知与人际技能。虽然打字员用手「使用加法机或计算器计算并核对报表、请购单或账单上的总数」，但这项任务不算。附录 A 给出细节，附录 F 列出我们的提示词。</p>
 <p>我们的任务级机器人暴露度指标会问：机器人如今能否执行这项任务，如果能，在什么条件下？我们把机器人理解为能感知并行动的自主机器，包括扫描汽车以调整喷头的洗车机，但不包括由外科医生完全控制的遥操作手术机器。¹⁰ 我们按机器人执行任务所需的工作环境类型来衡量暴露程度。¹¹</p>
 <p>具体而言，我们按机器人能在哪里执行每项任务，把任务分为暴露度递增的四层：</p>
@@ -77,7 +78,7 @@ Levels of robot exposure are as described in the prompt we use to rate exposure 
 <p>我们随附的数据发布包含 Claude 对所有已评级任务的推理与引用来源。例如 Claude 把「在平面、垂直或头顶位置焊接部件」评为 E1，并引用一篇关于 AI 驱动焊接机器人的文章：「Path Robotics 表示其两个焊接单元都能自主焊接钢制部件，并部署在美国和加拿大的制造车间。」²¹</p>
 <p>我们为工作定义一个机器人暴露度指数，它把一项工作的任务暴露度评级在 0–3 量表上取平均。该指数随暴露任务占比和机器人在这些任务上的能力上升，并按估计工作时间对任务加权。</p>
 <p>理想的暴露度指数应能完美预测未来几年机器人自动化。由于我们无法向前看，我们转而尝试用关于工作与任务描述的历史数据验证我们的指标。我们对 1977 年以来若干年份的机器人暴露度评级，并把暴露度与工资和就业变化关联。当一项工作更易受机器人暴露时，其工资与就业在之后数十年下降，即便在考虑行业趋势及其他潜在混淆因素后也是如此。这些结果详见附录 B，让我们对指标预测未来工作扰动的能力有一定信心。</p>
-<h2><b>机器人能做什么工作？</b></h2>
+<h2 id="sec-5"><b>机器人能做什么工作？</b></h2>
 <p>图 3 总结了美国经济中所有工作任务的机器人暴露度，按花在每项任务上的估计时间比例及该职业的就业人数加权。按工作时间计，认知与人际工作占任务的 54%。其余 46% 的任务是体力任务。作为全部任务的份额，约 12% 如今任何机器人都做不了（E0），23% 机器人能在专门建造环境中做（E1），10% 能在结构化的类人工作场所做（E2），1% 能在非结构化环境中做（E3）。计入任何暴露层级，74% 的体力工作、即全部工作的 34%，机器人在某些条件下能做。</p>
 <p><img src="../media/8d349124875f.webp" alt="图 3：按机器人暴露度划分的工作任务 所有工作任务都包括在内。任务按某职业花在每项任务上的时间比例及该职业就业人数加权。机器人暴露度只对被识别为体力的任务评级。例如，23% 的工人时间花在机器人能在专门建造环境中做的任务上。各类别示例任务：授课、设计系统（认知与人际）；羁押人员、提供急救（E0）；配药、组装电子产品（E1）；清洁地板、搬运仓库货物（E2）；调节田间灌溉、空中巡检财产，以及驾驶——机器人能在非结构化环境中执行（E3）。就业数据来自 BLS（2025），我们用 Claude 估计职业在各项任务上的时间。" /></p>
 <p><em><b>图 3：按机器人暴露度划分的工作任务</b>
@@ -92,14 +93,14 @@ Levels of robot exposure are as described in the prompt we use to rate exposure 
 <p>接缝工的任务在未暴露与高度暴露之间分化。修建内墙的工人用纸带和一种叫「泥」的膏体，抹平干墙板上的接缝、接头和螺钉。泥和纸带是脏乱材料，因此机器人无法执行「把纸带压在接头上，使纸带嵌入密封膏并封住接头」这项任务。第一层纸带干燥后，工人「再涂几层以填洞并使表面光滑」。这项任务评为 E3：一台自主干墙机器人用 AI 扫描墙面、喷涂更多密封层，干燥后打磨墙面。²⁹ 总体上，按工作时间计，41% 的接缝工任务暴露于 E3，另有 26% 机器人做不了。</p>
 <p>相比之下，对回收再生工人，机器人按工作时间能在 E2 层级完成超过四分之三的任务。仅 8% 的工作时间未暴露。例如带计算机视觉和吸盘抓手的机器人能做「把金属、玻璃、木材、纸张或塑料等材料分到适当的回收容器」这项任务。³⁰ 这些机器人代替工人从传送带上拣选回收物，因此这项及其他任务评为 E2。</p>
 <p>机器人对接缝工的特定任务能力很强，而对回收工人暴露更广，但机器人适应性较差。接缝工的脏乱任务可能成为自动化的瓶颈。也有可能最大的回收设施较早使用机器人，较小设施较晚采纳。无论哪种，若广泛部署，机器人似乎都可能改变这两项工作。</p>
-<h2><b>暴露工作的特征</b></h2>
+<h2 id="sec-6"><b>暴露工作的特征</b></h2>
 <p>在确立我们的暴露度指标后，我们现在考虑暴露度对劳动力市场可能意味着什么。</p>
 <p>图 5 比较机器人暴露度指数最高五分之一的工人与未暴露工人（后者约占另外 20% 的工作）。2020–2024 年美国社区调查数据显示，高暴露工人是女性的可能性低 20 个百分点，是西班牙裔的可能性高 16 个百分点。这些工人拥有学士及以上学位的可能性低 55 个百分点，每小时收入约少 30 美元，失业率则高出一倍多。³¹</p>
 <p>劳工统计局汇编的职业要求统计也显示，受机器人暴露的工作更可能需要搬运重物、在极端高温或危险污染物附近工作。这种暴露模式在许多方面与 LLM 的典型发现相反。³²</p>
 <p><img src="../media/42dcba92f391.webp" alt="图 5：按机器人暴露度划分的职业特征 暴露度最高的工人是机器人暴露度指数最高五分之一的工人；未暴露工人暴露度为零，约占另外 20% 的工作。人口、教育与劳动力市场数据来自 2020–2024 年美国社区调查，工会会员资格与执照除外。工会会员资格来自 Hirsch 等人（2026）为 2020–2024 年当前人口调查编制的统计。执照数据来自 2025 年 BLS 职业要求调查，体力要求与工作环境变量同样如此（某些职业来自 2023 年调查）。统计按就业加权。" /></p>
 <p><em><b>图 5：按机器人暴露度划分的职业特征</b><i>
 </i>暴露度最高的工人是机器人暴露度指数最高五分之一的工人；未暴露工人暴露度为零，约占另外 20% 的工作。人口、教育与劳动力市场数据来自 2020–2024 年美国社区调查，工会会员资格与执照除外。工会会员资格来自 Hirsch 等人（2026）为 2020–2024 年当前人口调查编制的统计。执照数据来自 2025 年 BLS 职业要求调查，体力要求与工作环境变量同样如此（某些职业来自 2023 年调查）。统计按就业加权。</em></p>
-<h2><b>机器人与 LLM 暴露</b></h2>
+<h2 id="sec-7"><b>机器人与 LLM 暴露</b></h2>
 <p>接下来我们分析机器人是否把工作扰动风险扩展到 LLM 单独带来的风险之外。借鉴 Eloundou 等人（2024）与 Massenkoff 和 McCrory（2026），我们比较两种职业暴露度指标：</p>
 <ul>
 <li>LLM 暴露：LLM 能把所需时间减半的工作任务占比（在我们<a href="https://www.anthropic.com/research/labor-market-impacts">先前的工作</a>中称为理论能力）。</li>
@@ -116,7 +117,7 @@ LLM 暴露度是 Eloundou 等人（2024）中评为暴露的任务占比（正 �
 <p>我们发现能力与成本是机器人采纳的最大障碍。能力阻止约 70% 体力任务的采纳。操作能力尤为突出：除非机器人在触摸和处置物体上变得更熟练，否则一半的体力任务不会被大规模自动化。规划和推理技能的不足——AI 最可能改善的方面——限制了 8% 体力任务的机器人自动化。对几乎所有任务，成本也都需要下降。</p>
 <p>我们的估计表明，如今的监管会不允许机器人执行 14% 的体力任务。监管对医疗、保护服务和教育任务很重要，但对食品准备、清洁、生产、建筑、维修和物料搬运任务影响较小，后者约占体力工作的一半。人类偏好阻碍了四分之一任务上的机器人。这可能是因为人们不信任机器人（去「给儿童穿衣和换尿布」），或因为他们重视社会互动（去「迎接客人、引他们入座、递上菜单和酒单」）。</p>
 <p>如果机器人能力快速发展，这些结果意味着什么？约 30% 的体力任务受偏好或监管限制。若机器人变得能力足够且具成本效益，这将使多数体力工作被暴露，尽管其余部分可能成为拖累总体生产力加速的薄弱环节。能力进展不均也可能放慢采纳，如果机器人变得更聪明却仍不能像人类那样处置物体。尽管如此，更好的机器人也可能减少对自动化的抵触，例如缓解安全顾虑。接下来我们转向机器人成本——这些估计中最常见的障碍。</p>
-<h2><b>机器人成本与采纳</b></h2>
+<h2 id="sec-8"><b>机器人成本与采纳</b></h2>
 <p>虽然机器人如今能做多数体力工作，但让它们去做可能并不经济。用昂贵硬件制造的机器人，不像软件或 LLM 那样容易复制和分发。与评估能力但不评估成本的 LLM 暴露度指标相比，区分暴露于具成本竞争力机器人的工作尤其重要。³⁴</p>
 <p>对每项暴露任务，我们基于暴露度指标中引用的具体机器人，估算机器人执行该任务的年度成本。我们提示 Claude 用网络搜索和每项任务引用的机器人列表来估计成本。自动化一项 E1 暴露任务可能需要重新设计工作场所以适应机器人，而执行 E3 任务的机器人可能需要昂贵的传感器在非结构化环境中导航。</p>
 <p>估计涵盖部署机器人执行每项任务的全部成本。³⁵ 为使机器人与人力成本可比，我们先让 Claude 估计一个人类工人通常一年在一项任务上产出多少。例如「擀、揉、切或整形面团」的面包师，估计每年产出 180,000 个成型面点。Claude 随后估计机器人产出同样产量需要多少成本。因为面包师在不同环境中做这项任务，Claude 在零售、中型和工业面包房之间平均机器人部署成本。固定成本按硬件寿命与货币时间价值折算为年值。</p>
@@ -142,17 +143,17 @@ LLM 暴露度是 Eloundou 等人（2024）中评为暴露的任务占比（正 �
 <p>加上每年 3% 的成本下降，机器人要到 2085 年才对今天一半的体力工作具成本竞争力。但机器人技术的快速发展可能加快这些时间线。在快速采纳情景中，质量调整后成本下降快达四倍、机器人获得新任务的速度快一倍，机器人到 2050 年就对一半体力工作具成本竞争力。自动化今天 90% 的体力工作仍需 53 年。</p>
 <p>一个警告是，我们的情景对每项任务施加相同的成本下降或能力增益，因此任务按当今相对工人工资的成本排序变得具成本竞争力。该排序捕捉了广泛的经济激励，但机器人公司也可能出于其他原因优先攻某些能力。例如人形机器人演示有时展示家务，而机器人制造商可能优先做对其自身运营有用的工厂工作，很像 AI 公司优先做编程智能体。⁴⁶</p>
 <p>总体而言，机器人需要在未来数十年维持创纪录的价格下降与质量改进速度，才能实现快速体力自动化。即便如此，这些成本预测下的工作影响更不确定，因为它们撇开了偏好与监管等力量，以及工资下降等反馈效应。</p>
-<h2><b>讨论</b></h2>
+<h2 id="sec-9"><b>讨论</b></h2>
 <p>我们提出一种新的工作对机器人暴露度指标。当机器人能执行一项工作的任务时，该工作就被暴露。像人类一样工作的机器人，比那些需要重建工作场所的机器人（如工厂机器人）对暴露度贡献更大。</p>
 <p>我们发现驾驶工作因自动驾驶车辆而暴露度最高。如今多数机器人不像无人驾驶汽车，只在受控环境中运行。但机器人能以某种形式执行多数体力工作，尽管做同样工作比人类贵数倍。受机器人暴露的工作与受 LLM 暴露的工作截然不同：薪酬更低，体力要求更高。</p>
 <p>我们希望这些指标有助于分析 AI 扩展机器人能力过程中的体力自动化。如今的暴露模式，可能提示更强机器人在明天会扰动哪些工作。对这项工作的定期更新可以追踪机器人能力。</p>
 <p>我们的暴露度量表基于这样一个理念：当今天的机器人已在某些环境中做某项工作时，该工作风险更高。我们发现这种评估机器人的方式能预测历史劳动力市场影响。但 AI 驱动的机器人可能跨越我们的量表，做它们如今做不了的工作，例如学会爬梯子，或更灵巧地用手臂和抓手。</p>
 <p>机器人与 AI 如何重塑经济，仍有许多不确定。对 AI 的增长预测常假定，机器人可能缓解的体力瓶颈会拖累认知工作自动化的收益。我们也未考虑 AI 如何在没有机器人的情况下影响体力工作，例如更好地预测工厂机器何时需要维护。在较近的时期，追踪 AI 影响的努力可以关注暴露职业（如司机和仓库打包工）的扰动早期迹象。更远期，一个关键问题是工作本身将如何变化，或许随着机器人与 AI 进步而变得更具社会性与人际性。</p>
-<h2><b>附录</b></h2>
+<h2 id="sec-10"><b>附录</b></h2>
 <p>可<a href="https://assets.claude.com/d27288375b0ac486cb9da0a30a94423b36ff0443.pdf">在此</a>获取。</p>
 <h4>数据可用性</h4>
 <p>本报告数据可<a href="https://huggingface.co/datasets/Anthropic/EconomicIndex">在此</a>获取。</p>
-<h2><b>参考文献</b></h2>
+<h2 id="sec-11"><b>参考文献</b></h2>
 <p>Abraham, Katharine G. and James R. Spletzer, &quot;Are the New Jobs Good Jobs?,&quot; in Katharine G. Abraham, James R. Spletzer, and Michael J. Harper, eds., <i>Labor in the New Economy</i>, University of Chicago Press, 2010, 101-143.</p>
 <p>Acemoglu, Daron and David Autor, &quot;Skills, Tasks and Technologies: Implications for Employment and Earnings,&quot; in <i>Handbook of Labor Economics</i>, Vol. 4B, Elsevier, 2011, 1043-1171.</p>
 <p>Acemoglu, Daron, David Autor, David Dorn, Gordon H. Hanson, and Brendan Price, &quot;Import Competition and the Great US Employment Sag of the 2000s,&quot; <i>Journal of Labor Economics</i>, 2016, 34 (S1), S141-S198.</p>
@@ -304,7 +305,7 @@ LLM 暴露度是 Eloundou 等人（2024）中评为暴露的任务占比（正 �
 <p>Yu, Zhen, Jingyu Wang, Ting Zuo, James Alm, Xun Li, and Xue Li, &quot;Robotaxis Reduce Taxi Drivers' Income,&quot; <i>Humanities and Social Sciences Communications</i>, 2026, 13, article 629.</p>
 <p>Zeira, Joseph, &quot;Workers, Machines, and Economic Growth,&quot; <i>Quarterly Journal of Economics</i>, 1998, 113 (4), 1091-1117.</p>
 <p>Ziemerink, Jan, &quot;How to Manage Automatic Calf Feeders Successfully,&quot; Förster-Technik North America presentation, Vita Plus, 2018. <a href="https://www.vitaplus.com/wp-content/uploads/2018/06/Successfull-Calfraising_with-Auto-feeders2018_2.pdf">https://www.vitaplus.com/wp-content/uploads/2018/06/Successfull-Calfraising_with-Auto-feeders2018_2.pdf</a></p>
-<h2><b>Data sources</b></h2>
+<h2 id="sec-12"><b>Data sources</b></h2>
 <p>Althobaiti, Shahad, Ahmad Alabdulkareem, Judy Hanwen Shen, Iyad Rahwan, Morgan Frank, Esteban Moro, and Alex Rutherford. &quot;Dictionary of Titles&quot; [dataset]. Harvard Dataverse, 2022. <a href="https://doi.org/10.7910/DVN/DQW8IP">https://doi.org/10.7910/DVN/DQW8IP</a></p>
 <p>Autor, David, Caroline Chin, Anna Salomons, and Bryan Seegmiller. Replication Data for: &quot;New Frontiers: The Origins and Content of New Work, 1940-2018.&quot; Harvard Dataverse, V1.1, 2024. <a href="https://doi.org/10.7910/DVN/7RYD2E">https://doi.org/10.7910/DVN/7RYD2E</a>, retrieved July 30-31, 2026.</p>
 <p>Autor, David H. and David Dorn. 2013. &quot;The Growth of Low-Skill Service Jobs and the Polarization of the US Labor Market.&quot; American Economic Review 103 (5): 1553-1597. Occupation crosswalks (occ1990dd) and offshorability measure: <a href="https://www.ddorn.net/data.htm">https://www.ddorn.net/data.htm</a>.</p>
@@ -326,7 +327,7 @@ LLM 暴露度是 Eloundou 等人（2024）中评为暴露的任务占比（正 �
 <p>U.S. Department of Labor, Employment and Training Administration. Dictionary of Occupational Titles, Fourth Edition. Washington, DC: U.S. Government Printing Office, 1977.</p>
 <p>United States Department of Labor, United States Employment Service, and North Carolina Occupational Analysis Field Center. Dictionary of Occupational Titles (DOT): Revised Fourth Edition, 1991. Ann Arbor, MI: Inter-university Consortium for Political and Social Research [distributor], 2026-02-19. <a href="https://doi.org/10.3886/ICPSR06100.v2">https://doi.org/10.3886/ICPSR06100.v2</a>. Missing text from the Department of Labor Office of Administrative Law Judges DOT pages and <a href="https://occupationalinfo.org">https://occupationalinfo.org</a>.</p>
 <h2>Webb, Michael. 2020. &quot;The Impact of Artificial Intelligence on the Labor Market.&quot; Working paper, Stanford University. Robot exposure percentiles and 2010 labor-supply weights: <a href="https://web.stanford.edu/~mww/">https://web.stanford.edu/~mww/</a>, retrieved July 18, 2026; now at <a href="https://www.michaelwebb.co/">https://www.michaelwebb.co/</a>.</h2>
-<h2>注释</h2>
+<h2 id="sec-13">注释</h2>
 <p><sup>1</sup>例如见 Aghion 等人（2019）、Davidson 等人（2026）以及 Jones 与 Tonetti（2026）关于薄弱环节与互补性在爆发式经济增长情景中作用的论述。人们常认为 AI 对数字工作的影响大于体力工作；例如见 Cazzaniga 等人（2024）。</p>
 <p><sup>2</sup>例如见 Autor（2015）关于「环境控制」作为体力自动化障碍的论述。另见 Link 等人（2016）第 6 节。我们在「衡量暴露度」中更详细讨论这一点。</p>
 <p><sup>3</sup>见 Firoozi 等人（2025）关于机器人 AI 基础模型的论述。Rivière 与 Denain（2026）讨论 AI 赋予的机器人能力。见 Agaskar 等人（2025）与 Hwang 等人（2025）关于仓储和驾驶中 AI 驱动机器人的论述。AI 也可能加快机器人创新的速度；见 Cockburn 等人（2019）、Wang 等人（2023）与 Davidson 等人（2026）。</p>
@@ -373,9 +374,9 @@ LLM 暴露度是 Eloundou 等人（2024）中评为暴露的任务占比（正 �
 <p><sup>44</sup>这个数字包括轮胎成型工以及打包工与包装工。在这些职业中，按工作时间至少 95% 的任务暴露于机器人，且对一部分工人而言机器人成本低于总报酬。</p>
 <p><sup>45</sup>见 Davidson 与 Hadshar（2025）以及 Denain 与 Rivière（2026）。</p>
 <h2><sup>46</sup>比较 Eloundou 等人（2024）中计算机程序员的 LLM 暴露度（人类评分者排第 25，LLM 评分者排第 6）与诗人、歌词作者和创意写作者（人类排第 11，LLM 排第 14）。这两个职业暴露度相似，但此后 AI 开发者把精力更多投向编程而非创意写作。</h2>
-<h2>致谢</h2>
+<h2 id="sec-14">致谢</h2>
 <p>James Akl, Tess Cotter, Sholto Douglas, Adam Farina, Megan Giacobetti, Ryan Heller, Johannes Hermle, Zoë Hitzig, Ben Jones, Chad Jones, Anton Korinek, Jan Leike, Eva Lyubich, Peter McCrory, Kerry Persen, Sarah Pollack, Santi Ruiz, Szymon Sacher, Monika Tuchowska, Zhengdong Wang, Heather Whitney, Nathan Wilmers, Kim Withee.</p>
-<h2>引用</h2>
+<h2 id="sec-15">引用</h2>
 <pre><code>@online{legateyang2026robots,
  author = {Legate-Yang, Russell and Massenkoff, Maxim},
  title = {What work can robots do?},
@@ -385,7 +386,7 @@ LLM 暴露度是 Eloundou 等人（2024）中评为暴露的任务占比（正 �
 }
 </code></pre>
 </article>
-<nav class="postnav"><a class="prev" href="../science/claude-shaped-science.html"><span class="lbl">← 上一篇</span><span class="ttl">Claude 形状的科学</span></a><a class="next" href="../frontier-red-team/glm-5-3-and-the-spread-of-advanced-cyber-capabilities.html"><span class="lbl">下一篇 →</span><span class="ttl">GLM-5.3 与高级网络能力的扩散</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../science/claude-shaped-science.html"><span class="lbl">← 上一篇</span><span class="ttl">Claude 形状的科学</span></a><a class="next" href="../frontier-red-team/glm-5-3-and-the-spread-of-advanced-cyber-capabilities.html"><span class="lbl">下一篇 →</span><span class="ttl">GLM-5.3 与高级网络能力的扩散</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

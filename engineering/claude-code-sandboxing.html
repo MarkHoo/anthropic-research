@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>超越权限弹窗：让 Claude Code 更安全、更自主 | ForesAi 研究</title>
 <meta name="description" content="超越权限弹窗：让 Claude Code 更安全、更自主">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="claude-code-sandboxing.html">
 <link rel="alternate" hreflang="en" href="../en/engineering/claude-code-sandboxing.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/engineering/claude-code-sandboxing.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">工程</span><span>2025-10-20</span></div><h1>超越权限弹窗：让 Claude Code 更安全、更自主</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">保障 Claude Code 用户的安全</a></li><li class="lv2"><a href="#sec-2">沙箱：更安全也更自主的做法</a></li><li class="lv3"><a href="#sec-3">Claude Code 中的两项新沙箱功能</a></li><li class="lv2"><a href="#sec-4">开始使用</a></li><li class="lv2"><a href="#sec-5">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">工程</span><span>2025-10-20</span></div><h1>超越权限弹窗：让 Claude Code 更安全、更自主</h1>
 <blockquote>
 <p>发布时间：2025-10-20 ｜ 分类：工程</p>
 </blockquote>
@@ -29,11 +30,11 @@
 </blockquote>
 <p>在 <a href="https://www.claude.com/product/claude-code">Claude Code</a> 中，Claude 与你并肩编写、测试和调试代码，浏览代码库、编辑多个文件、运行命令来验证自己的工作。把对代码库和文件如此大的访问权交给 Claude 会带来风险，在提示注入的情形下尤其如此。</p>
 <p>为帮助解决这一点，我们在 Claude Code 中引入了两项基于沙箱构建的新功能，二者都旨在为开发者提供更安全的工作场所，同时让 Claude 能更自主地运行、减少权限弹窗。在内部使用中，我们发现沙箱能安全地减少 84% 的权限弹窗。通过划定 Claude 可自由工作的既定边界，它们同时提升了安全性与能动性。</p>
-<h2>保障 Claude Code 用户的安全</h2>
+<h2 id="sec-1">保障 Claude Code 用户的安全</h2>
 <p>Claude Code 采用基于权限的模型：默认是只读的，也就是说在做出修改或运行任何命令之前都会请求许可。这里有一些例外：我们会自动放行 echo 或 cat 之类的安全命令，但多数操作仍需显式批准。</p>
 <p>不停地点「批准」会拖慢开发节奏，还可能导致「审批疲劳」——用户也许不再仔细看自己在批准什么，反而让开发更不安全。</p>
 <p>为解决这一点，我们为 Claude Code 推出了沙箱。</p>
-<h2>沙箱：更安全也更自主的做法</h2>
+<h2 id="sec-2">沙箱：更安全也更自主的做法</h2>
 <p>沙箱划出预先定义的边界，让 Claude 能在其中更自由地工作，而不必为每个动作请求许可。启用沙箱后，权限弹窗大幅减少，安全性反而提高。</p>
 <p>我们的沙箱方案构建在操作系统级特性之上，用以实现两道边界：</p>
 <ol>
@@ -41,7 +42,7 @@
 <li><b>网络隔离</b>，<b> </b>确保 Claude 只能连接到获批的服务器。这可防止被提示注入的 Claude 泄露敏感信息或下载恶意软件。</li>
 </ol>
 <p>值得注意的是，有效的沙箱<i>同时</i>需要文件系统隔离和网络隔离。没有网络隔离，失陷的智能体可能把 SSH 密钥之类的敏感文件外传；没有文件系统隔离，失陷的智能体很容易逃出沙箱并获得网络访问。正是两者并用，我们才能为 Claude Code 用户提供更安全、更快捷的智能体体验。</p>
-<h3>Claude Code 中的两项新沙箱功能</h3>
+<h3 id="sec-3">Claude Code 中的两项新沙箱功能</h3>
 <h4>沙箱化 bash 工具：无需权限弹窗的安全 bash 执行</h4>
 <p>我们推出<a href="https://docs.claude.com/en/docs/claude-code/sandboxing">一套新的沙箱运行时</a>，以研究预览版 beta 形式提供，让你精确定义智能体可访问哪些目录和网络主机，而无需承担启动和管理容器的开销。它可用于沙箱化任意进程、智能体和 MCP 服务器，也以<a href="https://github.com/anthropic-experimental/sandbox-runtime">开源研究预览版</a>形式提供。</p>
 <p>在 Claude Code 中，我们用这套运行时来沙箱化 bash 工具，让 Claude 能在你所设定的界限内运行命令。在安全沙箱内部，Claude 可以更自主地运行，安全地执行命令而无需权限弹窗。如果 Claude 试图访问沙箱<i>之外</i>的东西，你会立刻收到通知，并可自行决定是否放行。</p>
@@ -61,7 +62,7 @@
 <p>网页版 Claude Code 使用一个自定义代理服务，透明地处理所有 git 交互。沙箱内部，git 客户端用一份定制的、限定作用域的凭据向该服务认证；代理核验这份凭据以及 git 交互的内容（例如确保只推送到配置的分支），随后附上正确的认证令牌，再把请求发给 GitHub。</p>
 <p><img src="../media/3cf7e23bea19.webp" alt="Claude Code 的 Git 集成把命令路由经一个安全代理，由它校验认证令牌、分支名和仓库目的地——既允许安全的版本控制工作流，又阻止未授权的推送。" /></p>
 <p><em>Claude Code 的 Git 集成把命令路由经一个安全代理，由它校验认证令牌、分支名和仓库目的地——既允许安全的版本控制工作流，又阻止未授权的推送。</em></p>
-<h2>开始使用</h2>
+<h2 id="sec-4">开始使用</h2>
 <p>新的沙箱化 bash 工具与网页版 Claude Code，为用 Claude 做工程工作的开发者在安全性和生产力两方面都带来了显著提升。</p>
 <p>开始使用这些工具：</p>
 <ol>
@@ -70,10 +71,10 @@
 </ol>
 <p>或者，如果你在构建自己的智能体，看看我们<a href="https://github.com/anthropic-experimental/sandbox-runtime">开源的沙箱代码</a>，并考虑把它集成进你的工作。我们期待看到你做出什么。</p>
 <h2>想进一步了解网页版 Claude Code，请查看我们的<a href="https://www.anthropic.com/news/claude-code-on-the-web">发布博文</a>。</h2>
-<h2>致谢</h2>
+<h2 id="sec-5">致谢</h2>
 <p>本文由 David Dworken 与 Oliver Weller-Davies 撰写，Meaghan Choi、Catherine Wu、Molly Vorwerck、Alex Isken、Kier Bradwell、Kevin Garcia 亦有贡献。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../interpretability/introspection.html"><span class="lbl">← 上一篇</span><span class="ttl">大语言模型中内省的迹象</span></a><a class="next" href="equipping-agents-for-the-real-world-with-agent-skills.html"><span class="lbl">下一篇 →</span><span class="ttl">用 Agent Skills 让智能体胜任真实世界</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../interpretability/introspection.html"><span class="lbl">← 上一篇</span><span class="ttl">大语言模型中内省的迹象</span></a><a class="next" href="equipping-agents-for-the-real-world-with-agent-skills.html"><span class="lbl">下一篇 →</span><span class="ttl">用 Agent Skills 让智能体胜任真实世界</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

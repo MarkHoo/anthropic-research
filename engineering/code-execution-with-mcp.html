@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>用 MCP 实现代码执行：构建更高效的智能体 | ForesAi 研究</title>
 <meta name="description" content="用 MCP 实现代码执行：构建更高效的智能体">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="code-execution-with-mcp.html">
 <link rel="alternate" hreflang="en" href="../en/engineering/code-execution-with-mcp.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/engineering/code-execution-with-mcp.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">工程</span><span>2025-11-04</span></div><h1>用 MCP 实现代码执行：构建更高效的智能体</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">工具的 token 消耗过高，会拉低智能体效率</a></li><li class="lv3"><a href="#sec-2">1. 工具定义挤占上下文窗口</a></li><li class="lv3"><a href="#sec-3">2. 中间工具结果额外消耗 token</a></li><li class="lv2"><a href="#sec-4">用 MCP 做代码执行，提升上下文效率</a></li><li class="lv2"><a href="#sec-5">用 MCP 做代码执行的好处</a></li><li class="lv3"><a href="#sec-6">渐进式披露</a></li><li class="lv3"><a href="#sec-7">上下文高效的工具结果</a></li><li class="lv3"><a href="#sec-8">保护隐私的操作</a></li><li class="lv3"><a href="#sec-9">状态持久化与技能</a></li><li class="lv2"><a href="#sec-10">总结</a></li><li class="lv2"><a href="#sec-11">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">工程</span><span>2025-11-04</span></div><h1>用 MCP 实现代码执行：构建更高效的智能体</h1>
 <blockquote>
 <p>发布时间：2025-11-04 ｜ 分类：工程</p>
 </blockquote>
@@ -31,13 +32,13 @@
 <p>自 2024 年 11 月发布 MCP 以来，普及速度很快：社区已经构建了数千个 <a href="https://github.com/modelcontextprotocol/servers">MCP 服务器</a>，所有主流编程语言都有 <a href="https://modelcontextprotocol.io/docs/sdk">SDK</a>，业界也把 MCP 当作连接智能体与工具、数据的事实标准。</p>
 <p>如今开发者构建的智能体，常常能跨数十个 MCP 服务器调用成百上千个工具。但随着接入工具越来越多，把全部工具定义一次性加载进来、又让中间结果穿过上下文窗口，会拖慢智能体并抬高成本。</p>
 <p>在这篇博客里，我们会探讨代码执行如何让智能体更高效地与 MCP 服务器交互：用更少的 token 处理更多的工具。</p>
-<h2>工具的 token 消耗过高，会拉低智能体效率</h2>
+<h2 id="sec-1">工具的 token 消耗过高，会拉低智能体效率</h2>
 <p>随着 MCP 使用规模扩大，有两种常见模式会抬高智能体的成本与延迟：</p>
 <ol>
 <li>工具定义挤占上下文窗口；</li>
 <li>中间工具结果额外消耗 token。</li>
 </ol>
-<h3>1. 工具定义挤占上下文窗口</h3>
+<h3 id="sec-2">1. 工具定义挤占上下文窗口</h3>
 <p>大多数 MCP 客户端会把所有工具定义预先直接加载进上下文，用直接工具调用的语法暴露给模型。这些工具定义大致长这样：</p>
 <pre><code>gdrive.getDocument
      Description: Retrieves a document from Google Drive
@@ -55,7 +56,7 @@
      Returns: Updated record object with confirmation
 </code></pre>
 <p>工具描述会占用更多上下文窗口空间，拉长响应时间、增加成本。当智能体接入数千个工具时，它在读到用户请求之前就得先处理几十万 token。</p>
-<h3>2. 中间工具结果额外消耗 token</h3>
+<h3 id="sec-3">2. 中间工具结果额外消耗 token</h3>
 <p>大多数 MCP 客户端允许模型直接调用 MCP 工具。例如，你可能会这样要求智能体：「从 Google Drive 下载我的会议逐字稿，并附加到 Salesforce 线索里。」</p>
 <p>模型会发起类似这样的调用：</p>
 <pre><code>TOOL CALL: gdrive.getDocument(documentId: &quot;abc123&quot;)
@@ -73,7 +74,7 @@ TOOL CALL: salesforce.updateRecord(
 <p>面对大文档或复杂数据结构，模型在不同工具调用之间搬运数据时更容易出错。</p>
 <p><img src="../media/9bfdf3607821.webp" alt="MCP 客户端把工具定义加载进模型的上下文窗口，并编排一个消息循环：每一步操作之间，工具调用与结果都要经过模型。" /></p>
 <p><em>MCP 客户端把工具定义加载进模型的上下文窗口，并编排一个消息循环：每一步操作之间，工具调用与结果都要经过模型。</em></p>
-<h2>用 MCP 做代码执行，提升上下文效率</h2>
+<h2 id="sec-4">用 MCP 做代码执行，提升上下文效率</h2>
 <p>随着代码执行环境在智能体中越来越常见，一种解法是把 MCP 服务器呈现为代码 API，而不是直接的工具调用。智能体随后可以写代码与 MCP 服务器交互。这种做法同时解决两个难题：智能体只加载自己需要的工具，并且先在执行环境里处理数据，再把结果交回模型。</p>
 <p>实现方式有多种。其中一种是为已连接的 MCP 服务器生成一棵包含所有可用工具的文件树。下面是用 TypeScript 的实现：</p>
 <pre><code>servers
@@ -120,12 +121,12 @@ await salesforce.updateRecord({
 </code></pre>
 <p>智能体通过探索文件系统来发现工具：列出 <code>./servers/ </code>目录找到可用的服务器（如 <code>google-drive</code> 和 <code>salesforce</code>），再读取它需要的具体工具文件（如 <code>getDocument.ts</code> 和 <code>updateRecord.ts</code>）以了解每个工具的接口。这让智能体只加载当前任务所需的定义。token 用量由此从 15 万降到 2000——时间和成本节省 98.7%<b>.</b></p>
 <p>Cloudflare <a href="https://blog.cloudflare.com/code-mode/">发表了类似的发现</a>，把用 MCP 做代码执行称为「Code Mode」。核心洞见一致：LLM 擅长写代码，开发者应当利用这一长处，构建能更高效地与 MCP 服务器交互的智能体。</p>
-<h2>用 MCP 做代码执行的好处</h2>
+<h2 id="sec-5">用 MCP 做代码执行的好处</h2>
 <p>用 MCP 做代码执行，让智能体按需加载工具、在数据抵达模型前先做筛选、并在单步内执行复杂逻辑，从而更高效地使用上下文。这种做法还带来安全与状态管理方面的好处。</p>
-<h3>渐进式披露</h3>
+<h3 id="sec-6">渐进式披露</h3>
 <p>模型很擅长在文件系统中导航。把工具以代码形式放在文件系统上，模型就能按需读取工具定义，而不必一次性全部读完。</p>
 <p>另一种做法是在服务器上加一个 <code>search_tools</code> 工具来查找相关定义。例如，在使用上文假想的 Salesforce 服务器时，智能体搜索「salesforce」，只加载当前任务需要的那些工具。在 <code>search_tools</code> 工具里加入一个详细级别参数，让智能体选择所需的细节程度（如仅名称、名称加描述、或含 schema 的完整定义），同样有助于节省上下文、高效定位工具。</p>
-<h3>上下文高效的工具结果</h3>
+<h3 id="sec-7">上下文高效的工具结果</h3>
 <p>处理大型数据集时，智能体可以在代码里先筛选、转换结果再返回。设想抓取一张 10,000 行的电子表格：</p>
 <pre><code>// Without code execution - all rows flow through context
 TOOL CALL: gdrive.getSheet(sheetId: 'abc123')
@@ -152,7 +153,7 @@ console.log('Deployment notification received');
 </code></pre>
 <p>这比在智能体循环中交替进行 MCP 工具调用与 sleep 命令更高效。</p>
 <p>此外，能写出一棵可执行的条件树，还能节省「首 token 延迟」：不必等模型去判断一个 if 语句，智能体可以让代码执行环境来做。</p>
-<h3>保护隐私的操作</h3>
+<h3 id="sec-8">保护隐私的操作</h3>
 <p>当智能体用 MCP 做代码执行时，中间结果默认留在执行环境里。这样，智能体只能看到你显式记录或返回的内容，意味着你不希望交给模型的数据可以流经工作流，却始终不进入模型上下文。</p>
 <p>对于更敏感的工作负载，智能体脚手架可以自动对敏感数据做标记化。例如，假设你需要把电子表格里的客户联系方式导入 Salesforce。智能体写：</p>
 <pre><code>const sheet = await gdrive.getSheet({ sheetId: 'abc123' });
@@ -178,7 +179,7 @@ console.log(`Updated ${sheet.rows.length} leads`);
 ]
 </code></pre>
 <p>之后，当数据在另一次 MCP 工具调用中被共享时，再由 MCP 客户端通过查表还原。真实邮箱、电话和姓名从 Google Sheets 流向 Salesforce，却从不经过模型。这可防止智能体意外记录或处理敏感数据。你也可以据此定义确定性的安全规则，决定数据可以流向何处、从何处流入。</p>
-<h3>状态持久化与技能</h3>
+<h3 id="sec-9">状态持久化与技能</h3>
 <p>带文件系统访问的代码执行让智能体能够跨操作保持状态。智能体可以把中间结果写入文件，从而恢复工作、跟踪进度：</p>
 <pre><code>const leads = await salesforce.query({ 
   query: 'SELECT Id, Email FROM Lead LIMIT 1000' 
@@ -205,13 +206,13 @@ const csvPath = await saveSheetAsCsv('abc123');
 </code></pre>
 <p>这与<a href="https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview">技能（Skills）</a>的概念紧密相关：技能是可复用的指令、脚本与资源文件夹，用来提升模型在专门任务上的表现。给这些保存下来的函数加上一个 SKILL.md 文件，就形成了模型可以引用和使用的结构化技能。随着时间推移，这让你的智能体能搭建起一套更高层能力的工具箱，逐步演化出最适合自己的脚手架。</p>
 <p>要注意，代码执行本身也会引入复杂性。运行智能体生成的代码需要带适当<a href="https://www.anthropic.com/engineering/claude-code-sandboxing">沙箱隔离</a>、资源限制与监控的安全执行环境。这些基础设施要求带来运维开销与安全考量，而直接工具调用可以避开它们。应当把代码执行的好处（更低的 token 成本、更低的延迟、更好的工具组合）与这些实现成本一并权衡。</p>
-<h2>总结</h2>
+<h2 id="sec-10">总结</h2>
 <p>MCP 为智能体连接众多工具与系统提供了基础协议。但一旦接入的服务器过多，工具定义与结果就会消耗过多 token，拉低智能体效率。</p>
 <h2>尽管这里的许多问题看似新颖——上下文管理、工具组合、状态持久化——软件工程中早已有已知解法。代码执行把这些成熟模式应用到智能体上，让它们用熟悉的编程结构与 MCP 服务器更高效地交互。如果你实现了这一方案，我们鼓励你把发现分享给 <a href="https://modelcontextprotocol.io/community/communication">MCP 社区</a>。</h2>
-<h2>致谢</h2>
+<h2 id="sec-11">致谢</h2>
 <p>本文由 Adam Jones 与 Conor Kelly 撰写。感谢 Jeremy Fox、Jerome Swannack、Stuart Ritchie、Molly Vorwerck、Matt Samuels 与 Maggie Vo 对初稿提供反馈。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../alignment/deprecation-commitments.html"><span class="lbl">← 上一篇</span><span class="ttl">关于模型弃用与保存的承诺</span></a><a class="next" href="../interpretability/introspection.html"><span class="lbl">下一篇 →</span><span class="ttl">大语言模型中内省的迹象</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../alignment/deprecation-commitments.html"><span class="lbl">← 上一篇</span><span class="ttl">关于模型弃用与保存的承诺</span></a><a class="next" href="../interpretability/introspection.html"><span class="lbl">下一篇 →</span><span class="ttl">大语言模型中内省的迹象</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

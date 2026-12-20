@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How scientists are using Claude to accelerate research and discovery | Anthropic Research (English)</title>
 <meta name="description" content="How scientists are using Claude to accelerate research and discovery">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../science/accelerating-scientific-research.html">
 <link rel="alternate" hreflang="en" href="accelerating-scientific-research.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../science/accelerating-scientific-research.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Science</span><span>2026-01-15</span></div><h1>How scientists are using Claude to accelerate research and discovery</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Lundberg Lab: testing AI-led hypothesis generation for which genes to study</a></li><li class="lv3"><a href="#sec-2">Looking forward</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Science</span><span>2026-01-15</span></div><h1>How scientists are using Claude to accelerate research and discovery</h1>
 <blockquote>
 <p>Published: 2026-01-15 | Categories: Science</p>
 </blockquote>
@@ -48,7 +49,7 @@
 <p>What helps make MozzareLLM so useful is that it isn’t a one-trick pony: it can incorporate diverse information and reason like a scientist. Most notably, it provides confidence levels in its findings, which Cheeseman emphasizes is crucial. It helps him decide whether or not to invest more resources in following up on its conclusions.</p>
 <p>In building MozzareLLM, Di Bernardo tested multiple AI models. Claude outperformed the alternatives—in one case correctly identifying an RNA modification pathway that other models dismissed as random noise.</p>
 <p>Cheeseman and Di Bernardo envision making these Claude-annotated datasets public—letting experts in other fields follow up on clusters his lab doesn't have time to pursue. A mitochondrial biologist, for instance, could dive into mitochondrial clusters that Cheeseman's team has flagged but never investigated. As other labs adopt MozzareLLM for their own CRISPR experiments, it could accelerate the interpretation and validation of genes whose functions have remained uncharacterized for years.</p>
-<h2>Lundberg Lab: testing AI-led hypothesis generation for which genes to study</h2>
+<h2 id="sec-1">Lundberg Lab: testing AI-led hypothesis generation for which genes to study</h2>
 <p>The Cheeseman lab uses optical pooled screening—a technique that lets them knock out thousands of genes in a single experiment. Their bottleneck is interpretation. But not every cell type works with pooled approaches. Some labs, such as the <a href="https://lundberglab.stanford.edu/">Lundberg Lab at Stanford</a>, run smaller, focused screens, and their bottleneck comes earlier: deciding which genes to target in the first place.</p>
 <p>Because a single focused screen can cost upwards of $20,000 and costs increase with size, labs typically target a few hundred genes they think are <i>most likely</i> to be involved in a given condition. The conventional process involves a team of grad students and postdocs sitting around a Google spreadsheet, adding candidate genes one by one with a sentence of justification, or maybe a link to a paper. It's an educated guessing game, informed by literature reviews, expertise, and intuition, but constrained by human bandwidth. It’s also fallible, based as it is on what other scientists already figured out and written down, and what the humans in the room happen to recall.</p>
 <p>The Lundberg Lab is using Claude to flip that approach. Instead of asking “what guesses can we make based on what researchers have already studied?”, their system asks “what <i>should</i> be studied, based on molecular properties?”</p>
@@ -56,13 +57,13 @@
 <p>The Lundberg lab is currently running an experiment to study how well this approach works. To do so, they needed to identify a topic where very little research had been done (if they’d looked at something well-studied, Claude might already know about the established findings). They chose primary cilia: antenna-like appendages on cells that we still know little about but which are implicated in a variety of developmental and neurological disorders. Next, they’ll run a whole genome screen to see which genes actually affect cilia formation, and establish the ground-truth.</p>
 <p>The test is to compare human experts to Claude. The humans will use the spreadsheet approach to make their guesses. Claude will generate its own using the molecular relationship map. If Claude catches (hypothetically) 150 out of 200, and the humans catch 80 out of 200, that's proof the approach works better. Even if they're about equal in discovering the genes, it’s still likely Claude works much faster, and could make the whole research process more efficient.</p>
 <p>If the approach works, the team envisions it becoming a standard first step in focused perturbation screening. Instead of gambling on intuition or using brute-force approaches that have become prevalent in contemporary research, labs could make informed bets about which genes to target—getting better results without needing the infrastructure for whole-genome screening.</p>
-<h3>Looking forward</h3>
+<h3 id="sec-2">Looking forward</h3>
 <p>None of these systems are perfect. But they point to the ways that in just a few short years scientists have begun to incorporate AI as a research partner capable of far more than basic tasks—indeed, increasingly able to speed up, and in some cases even replace, many different aspects of the research process.</p>
 <p>In speaking with these labs, a common theme emerged: the usefulness of the tools they’ve built continues to grow in concert with AI capabilities. Each model release brings noticeable improvements. Where just two years ago earlier models were limited to writing code or summarizing papers, more powerful agents have begun, if slowly, to replicate the very work those papers describe.</p>
 <p>As tools advance and AI models continue to grow more intelligent, we’re continuing to watch and learn from how scientific discovery develops along with them.</p>
 <p><i>For more detail on the expanded Claude for Life Sciences capabilities, </i><i><a href="https://claude.com/solutions/life-sciences">see here</a></i><i>, and our </i><i><a href="https://claude.com/resources/tutorials-category/life-sciences">tutorials here</a></i><i>. We’re also continuing to accept </i><i><a href="https://docs.google.com/forms/d/e/1FAIpQLSfwDGfVg2lHJ0cc0oF_ilEnjvr_r4_paYi7VLlr5cLNXASdvA/viewform">applications</a></i><i> to our AI for Science program. Applications will be reviewed by our team, including subject matter experts in relevant fields.</i></p>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/cyber-toolkits-update.html"><span class="lbl">← Previous</span><span class="ttl">AI models are showing a greater ability to find and exploit vulnerabilities on realistic cyber ranges</span></a><a class="next" href="../economics/anthropic-economic-index-january-2026-report.html"><span class="lbl">Next →</span><span class="ttl">Anthropic Economic Index report: Economic primitives</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/cyber-toolkits-update.html"><span class="lbl">← Previous</span><span class="ttl">AI models are showing a greater ability to find and exploit vulnerabilities on realistic cyber ranges</span></a><a class="next" href="../economics/anthropic-economic-index-january-2026-report.html"><span class="lbl">Next →</span><span class="ttl">Anthropic Economic Index report: Economic primitives</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

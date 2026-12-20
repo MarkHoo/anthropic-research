@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>How Claude designed protein binders against scorpion neurotoxins | Anthropic Research (English)</title>
 <meta name="description" content="We asked an internal research Claude model to design minibinders (small proteins that attach tightly to a target) against scorpion neurotoxins.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../science/claude-scorpion-toxin-binder-design.html">
 <link rel="alternate" hreflang="en" href="claude-scorpion-toxin-binder-design.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../science/claude-scorpion-toxin-binder-design.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Science</span><span>2026-10-20</span></div><h1>How Claude designed protein binders against scorpion neurotoxins</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">Designing de novo binders against five toxins from four species of scorpions</a></li><li class="lv3"><a href="#sec-2">A binder is only the first step to developing an antivenom</a></li><li class="lv3"><a href="#sec-3">Further reading</a></li><li class="lv2"><a href="#sec-4">Notes</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Science</span><span>2026-10-20</span></div><h1>How Claude designed protein binders against scorpion neurotoxins</h1>
 <blockquote>
 <p>Published: 2026-10-20 | Categories: Science</p>
 </blockquote>
@@ -40,7 +41,7 @@
 <p>Designing a binder against almost any target no longer seems unrealistic. We can now obtain very tight binders remarkably quickly, and binding itself is no longer the main bottleneck. For venomous animals such as snakes and scorpions, whose bites and stings kill or seriously injure large numbers of people, particularly in underserved regions, the real impact will come from tackling the parts of the therapeutic pipeline that go beyond binding. The challenge is to use these extraordinary tools to develop molecules that can become real drugs, ones that are safe, affordable, and widely accessible.</p>
 </blockquote>
 <p><i><b>Susana Vázquez Torres</b></i><i>, Postdoctoral Researcher, Structural Biology Programme, Spanish National Cancer Research Centre (CNIO), Madrid, Spain.</i></p>
-<h3>Designing <i>de novo</i> binders against five toxins from four species of scorpions</h3>
+<h3 id="sec-1">Designing <i>de novo</i> binders against five toxins from four species of scorpions</h3>
 <p>Scorpion venom contains multiple protein neurotoxins. The neurotoxins that are most likely to harm or kill humans attach to <i>sodium channels</i>, large proteins embedded in the membranes of nerve cells that allow them to fire. When sodium channels are disrupted, nerves fire at the wrong time—this releases large amounts of stress chemicals, like adrenaline. In severe cases, this can cause heart failure and excess fluid buildup in the lungs, occasionally resulting in death.</p>
 <p>There are some antivenoms available for scorpion stings. They’re generally made using the antibodies of immunized animals, a process that can take months. Venom is milked from thousands of scorpions and used to immunize horses; scientists then purify the resulting antibodies from the horses’ blood. Traditional antivenoms can work when given early, but they’re usually effective for only a small number of neurotoxins. They’re also expensive to produce, and in many regions are costly or in short supply.</p>
 <p><i>De novo </i>design offers a potential solution. A binder is a molecule that attaches tightly to a specific target; antibodies are one natural example. In principle, a binder that targets the part of a neurotoxin that latches onto sodium channels could stop the toxin from reaching the channel. In <i>de novo</i> design, protein binders are generated from scratch against a specific target. These binders are designed computationally and can be optimized for druglike properties such as potency and stability, which could make them easier to supply in regions where stings most often occur.</p>
@@ -69,11 +70,11 @@
 <p>One way to find out whether two molecules (e.g., an antibody and a miniprotein) bind the same site on a target is with a <i>competition experiment,</i> which tests whether both binders can attach to the target at the same time<i>. </i>If the presence of one molecule reduces the other molecule’s binding, then they likely compete for the same binding site.</p>
 <p>Our competition experiments suggest our Cn2 binders each attach on or near the same <i>epitope</i> (binding site) as an antibody called LR, which <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4722445/">has been reported to neutralize Cn2</a> in mice. LR’s binding site covers the part of Cn2 that attaches to the sodium channel and causes nerves to misfire. We have not tested our strongest binders, Cn2-B1 and Cn2-B2, in a cellular environment or in live animals, but the fact that they compete with LR suggests that they will likely neutralize Cn2.</p>
 <p><img src="../../media/450ab302b3b2.webp" alt="" /></p>
-<h3>A binder is only the first step to developing an antivenom</h3>
+<h3 id="sec-2">A binder is only the first step to developing an antivenom</h3>
 <p>Our results show binding only against <i>recombinant</i> toxins, which are grown in the lab from each toxin’s gene rather than purified from venom. The two biggest limitations of this study are that we didn’t test any design for neutralization <i>in vitro</i> (against cells grown in the lab) or for efficacy <i>in vivo </i>(in living animals, such as mice).</p>
 <p>If we were to advance one design toward a therapy, Cn2-B1 would be one of our strongest candidates. First, though, we would need to confirm the design also binds toxin purified from venom. We would then assess it for function <i>in vitro</i> with patch-clamp recordings (which can measure the electrical current passing through sodium channels) to see whether it stops the toxin from acting on the channel. Then, we would need to test the binder in mice to see whether it actually protects them. Beyond neutralizing the toxin, a treatment must also be safe, stable, affordable, and available where stings occur. Reaching patients will also take cooperation from clinicians, funders, and policymakers.</p>
 <p>We are releasing <a href="https://huggingface.co/datasets/Anthropic/scorpion-toxin-binder-design">all 211 designs and their binding data</a> so that other researchers can build on our work. We hope this demonstration of Claude’s capabilities, along with the data we are releasing, will help accelerate further research into antivenom design.</p>
-<h3>Further reading</h3>
+<h3 id="sec-3">Further reading</h3>
 <p>The following resources provide further technical depth and more detailed information about the results described above:</p>
 <ul>
 <li><a href="https://assets.claude.com/31ac578806cffd8b3d92d8affe6edc4c04d502e1.pdf">Technical report</a>;</li>
@@ -81,12 +82,12 @@
 <li>Our previous posts on <a href="https://www.anthropic.com/research/Claude-accelerates-protein-design">protein design</a> and <a href="https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling">uplifting biomolecular modeling</a>.</li>
 </ul>
 <hr />
-<h2>Notes</h2>
+<h2 id="sec-4">Notes</h2>
 <p><sup>1</sup>Citrini has written an <a href="https://www.citriniresearch.com/p/citrini-therapeutics">article on our collaboration, here</a>.</p>
 <p><sup>2</sup>We realize this is much more than most researchers have access to. Separately, we have <a href="https://www.anthropic.com/research/claude-uplifts-biomolecular-modeling">made these models about 4x faster on average</a>, and shown that a simplified prompt using a single agent and a single GPU over 24 hours reaches comparable <i>in silico </i>scores.</p>
 <p><sup>3</sup>LqhIII was assessed only by Adaptyv Bio.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/attack-surface-reduction.html"><span class="lbl">← Previous</span><span class="ttl">Using Claude to reduce the attack surface of code</span></a><a class="next" href="../economics/ai-expectations-gap.html"><span class="lbl">Next →</span><span class="ttl">The AI expectations gap</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/attack-surface-reduction.html"><span class="lbl">← Previous</span><span class="ttl">Using Claude to reduce the attack surface of code</span></a><a class="next" href="../economics/ai-expectations-gap.html"><span class="lbl">Next →</span><span class="ttl">The AI expectations gap</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

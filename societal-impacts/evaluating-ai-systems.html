@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>评估 AI 系统的挑战 | ForesAi 研究</title>
 <meta name="description" content="评估 AI 系统的挑战">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="evaluating-ai-systems.html">
 <link rel="alternate" hreflang="en" href="../en/societal-impacts/evaluating-ai-systems.html">
 </head>
@@ -19,15 +20,15 @@
     <a class="lang-switch" href="../en/societal-impacts/evaluating-ai-systems.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">社会影响</span><span>2023-10-04</span></div><h1>评估 AI 系统的挑战</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">引言</a></li><li class="lv2"><a href="#sec-2">挑战</a></li><li class="lv3"><a href="#sec-3">看似简单的多项选择题式评估</a></li><li class="lv3"><a href="#sec-4">第三方评估框架并非放之四海而皆准</a></li><li class="lv3"><a href="#sec-5">人类评估的主观性</a></li><li class="lv3"><a href="#sec-6">模型生成评估的衔尾蛇</a></li><li class="lv3"><a href="#sec-7">在利用内部专长的同时保持第三方审计的客观性</a></li><li class="lv2"><a href="#sec-8">政策建议</a></li><li class="lv2"><a href="#sec-9">结论</a></li><li class="lv2"><a href="#sec-10">注释</a></li><li class="lv2"><a href="#sec-11">引用</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">社会影响</span><span>2023-10-04</span></div><h1>评估 AI 系统的挑战</h1>
 <blockquote>
 <p>发布时间：2023-10-04 ｜ 分类：社会影响</p>
 </blockquote>
 <blockquote>
 <p>原文：<a href="https://www.anthropic.com/research/evaluating-ai-systems">https://www.anthropic.com/research/evaluating-ai-systems</a></p>
 </blockquote>
-<h2>引言</h2>
+<h2 id="sec-1">引言</h2>
 <p>围绕人工智能（AI）社会影响的讨论，大多归结为讨论 AI 系统的某种品质，如真实性、公平性、被滥用的可能性等等。我们之所以能谈论这些特征，是因为技术上可以就模型在这些方面的表现做评估。但许多 AI 业内与业外人士没有充分意识到的是，构建稳健可靠的模型评估有多难。当今许多既有评估套件，在充当模型能力或安全性的准确指标方面能力有限。</p>
 <p>在 Anthropic，我们花大量时间构建评估，以更好地理解自己的 AI 系统。我们也用评估来提升作为一家组织的安全性，负责任扩展政策即是一例。在此过程中，我们逐渐体会到开发与运行评估可能有多具挑战。</p>
 <p>这里，我们概述在评估自家模型时遇到的挑战，让读者感受开发、实施与解读模型评估在实践中是什么样子。希望本文对两类人有用：正在制定依赖评估的 AI 治理举措的人，以及正在创办或扩张以评估 AI 系统为业的组织的人。我们希望读者带走两个要点：稳健的评估极难开发与实施；有效的 AI 治理取决于我们能否有意义地评估 AI 系统。</p>
@@ -41,8 +42,8 @@
 <li>与非营利组织合作审计我们模型的危险能力</li>
 </ol>
 <p>最后给出几条有助于应对这些挑战的政策建议。</p>
-<h2>挑战</h2>
-<h3>看似简单的多项选择题式评估</h3>
+<h2 id="sec-2">挑战</h2>
+<h3 id="sec-3">看似简单的多项选择题式评估</h3>
 <p>多项选择题式评估类似标准化考试，用一个简单指标（通常是准确率）量化模型在多种任务上的表现。这里讨论我们在两项流行的语言模型多选评估中发现的一些挑战：大规模多任务语言理解（MMLU）与问答偏见基准（BBQ）。</p>
 <p><b>MMLU：我们测到的是我们以为的东西吗？</b></p>
 <p>MMLU 基准测量 57 项任务上的准确率，涵盖数学、历史到法律。MMLU 被广泛使用，因为单一准确率分数就能代表一组需要技术知识的多类任务上的表现；准确率越高意味着模型越强。</p>
@@ -55,7 +56,7 @@
 </ol>
 <p>我们的经验表明，运行这样一个（看似）简单且标准化的评估，仍必须作出许多棘手的判断与权衡。我们在 MMLU 上遇到的挑战，往往也适用于其他类似的多选评估。</p>
 <p><b>BBQ：衡量社会偏见还要更难</b>$69</p>
-<h3>第三方评估框架并非放之四海而皆准</h3>
+<h3 id="sec-4">第三方评估框架并非放之四海而皆准</h3>
 <p>近来第三方一直在积极开发可在广泛模型上运行的评估套件。迄今我们参与了其中两项：BIG-bench 与斯坦福的语言模型整体评估（HELM）。尽管第三方评估直觉上很有用（理想情况下独立、中立、开放），这两个项目都暴露出新的挑战。</p>
 <p><b>BIG-bench：自下而上汇集各类评估的路径</b></p>
 <p>BIG-bench 由 204 项评估组成，来自 450 多位作者，涵盖从科学到社会推理的一系列主题。使用该框架时我们遇到若干挑战：</p>
@@ -67,7 +68,7 @@
 </ol>
 <p>虽然尝试实现 BIG-bench 是一次有用的练习，但我们发现它笨重到足以让我们在这次实验后放弃。</p>
 <p><b>HELM：自上而下策展一套有主张的评估的路径</b>$6a</p>
-<h3>人类评估的主观性</h3>
+<h3 id="sec-5">人类评估的主观性</h3>
 <p>到目前为止我们只讨论了类似简单选择题的评估；然而 AI 系统是为与人进行开放式动态交互而设计的。我们如何设计更贴近这些模型真实使用方式的评估？</p>
 <p><b>众包工作者的 A/B 测试</b></p>
 <p>目前我们主要（但不完全）依赖一种基本类型的人类评估：在众包或外包平台上做 A/B 测试，让人与两个模型进行开放式对话，并从模型 A 或 B 的回答中选出更有帮助或更无害的一个。在无害性方面，我们鼓励众包工作者主动对我们的模型做红队测试，或对抗性地探查有害输出。我们用所得数据按「有多大帮助 / 多无害」给模型排序。这种评估的好处是贴近真实场景（例如一场对话，而非一场选择题考试），并让我们能给不同模型相互排序。</p>
@@ -89,7 +90,7 @@
 <li>若模型输出受控信息，针对某些国家安全危害做红队测试可能带来法律后果。如何构建合适的法律避风港，使红队测试不招致意外法律风险，仍是开放问题。</li>
 </ol>
 <p>未来，与国家安全相关危害的红队测试需要各方协调，共同开发标准化流程、法律保障与安全信息共享协议，使我们能在不损害敏感信息的前提下测试这些系统。</p>
-<h3>模型生成评估的衔尾蛇</h3>
+<h3 id="sec-6">模型生成评估的衔尾蛇</h3>
 <p>随着模型开始达到人类水平的能力，我们也可以让它们评估自己。迄今我们已成功用模型生成新颖的多选题评估，用来筛查大量多样的令人担忧行为。用这种方法，我们的 AI 系统几分钟就能生成评估，而人类开发的评估往往要几天或几个月。</p>
 <p>不过模型生成的评估也有自己的挑战，包括：</p>
 <ol>
@@ -97,9 +98,9 @@
 <li>从 BIG-bench、HELM、BBQ 等的经验我们知道，模型可能带有社会偏见、也可能捏造信息。因此任何模型生成的评估都可能继承这些不良特征，并以难以厘清的方式扭曲结果。</li>
 </ol>
 <p>反例是宪法式 AI（CAI）：我们用基于模型的红队测试取代人类红队测试，以训练 Claude 更无害。尽管是用模型给模型做红队，我们却意外发现人类认为 CAI 模型比事先由人类做过红队的模型更无害。这虽令人鼓舞，模型生成的评估依然复杂，值得更深入研究。</p>
-<h3>在利用内部专长的同时保持第三方审计的客观性</h3>
+<h3 id="sec-7">在利用内部专长的同时保持第三方审计的客观性</h3>
 <p>第三方审计与第三方评估的区别在于：审计是聚焦风险的更深入独立评估，而评估更宽泛地审视能力。我们曾参与由 <a href="https://evals.alignment.org/">对齐研究中心</a>开展的第三方安全评估$6b</p>
-<h2>政策建议</h2>
+<h2 id="sec-8">政策建议</h2>
 <p>正如本文所探讨的，构建有意义的 AI 评估是一项颇具挑战的事业。为推进评估的科学与工程，我们建议政策制定者：</p>
 <p><b>资助并支持：</b></p>
 <ul>
@@ -109,15 +110,15 @@
 </ul>
 <p><b>增加对专注评估的政府机构的拨款</b>，例如美国国家标准与技术研究院（NIST）。政策制定者也应通过公开的「AI 安全排行榜」鼓励行为规范，以激励在评估中表现良好的私营公司。这可以类似于 NIST 的<a href="https://www.nist.gov/programs-projects/face-recognition-vendor-test-frvt">人脸识别供应商测试</a>（FRVT）——该测试旨在对商用面部识别系统提供独立评估。通过公布性能基准，它让消费者与监管者更好地理解不同系统的能力与局限4。</p>
 <p><b>建立法律避风港，允许企业与政府及第三方合作，就国家安全风险——例如化学、生物、放射与核防御（CBRN）领域的风险——严格评估模型而不致承担法律后果</b>，以增进安全为目的。这还可以包含一套「负责任披露协议」，使实验室得以分享关于已识别风险的敏感信息。</p>
-<h2>结论</h2>
+<h2 id="sec-9">结论</h2>
 <p>我们希望，通过坦诚分享我们在多个维度评估自家系统的经验，能帮助关心 AI 政策的人认清当前模型评估所面临的挑战。</p>
 <h2>如果你觉得本文有帮助，并想与 Anthropic 讨论 AI 系统评估，请发邮件至 <a href="mailto:policy@anthropic.com">policy@anthropic.com</a>。接下来几个月我们会就这一领域与更多人交流，并尽力分享其中的收获。</h2>
-<h2>注释</h2>
+<h2 id="sec-10">注释</h2>
 <p><sup>1</sup>开发 BBQ 花了多久？开发者用约 2 人年、分布在 6 个月、由 8 人完成。哪怕只是设计并实施单一评估，也是资源密集的工作，可能需要数十人数月。</p>
 <p><sup>2</sup>BIG-bench Hard 在 BIG-bench 发布 4 个月后推出，收窄到 23 项困难任务。我们实施 BIG-bench 时 BIG-bench Hard 尚未发布。</p>
 <p><sup>3</sup>例如参见 <a href="https://ghostwork.info/">Ghost Work</a>。</p>
 <p><sup>4</sup>例如，许多面部识别系统一个众所周知的问题是，对某些人群（如女性与有色人种）错误率更高。FRVT 报告把这些准确率差异置于聚光灯下，促使厂商改进算法、缓解系统性偏见。</p>
-<h2>引用</h2>
+<h2 id="sec-11">引用</h2>
 <pre><code>@online{ganguli2023challenges,
 author = {Deep Ganguli and Nicholas Schiefer and Marina Favaro and Jack Clark},
 title = {Challenges in evaluating {AI} systems},
@@ -127,7 +128,7 @@ url = {https://www.anthropic.com/index/evaluating-ai-systems},
 }
 </code></pre>
 </article>
-<nav class="postnav"><a class="prev" href="../interpretability/towards-monosemanticity-decomposing-language-models-with-dictionary-learning.html"><span class="lbl">← 上一篇</span><span class="ttl">迈向单义性：用字典学习分解语言模型</span></a><a class="next" href="../alignment/influence-functions.html"><span class="lbl">下一篇 →</span><span class="ttl">把模型输出追溯到训练数据</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../interpretability/towards-monosemanticity-decomposing-language-models-with-dictionary-learning.html"><span class="lbl">← 上一篇</span><span class="ttl">迈向单义性：用字典学习分解语言模型</span></a><a class="next" href="../alignment/influence-functions.html"><span class="lbl">下一篇 →</span><span class="ttl">把模型输出追溯到训练数据</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

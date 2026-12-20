@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude reveals ECDSA curve origins | Anthropic Research (English)</title>
 <meta name="description" content="The decades-old mystery of the origins of one of the most popular cryptographic standards has been explained.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../frontier-red-team/ecdsa-curve-origins.html">
 <link rel="alternate" hreflang="en" href="ecdsa-curve-origins.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../frontier-red-team/ecdsa-curve-origins.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Frontier Red Team</span><span>2026-10-16</span></div><h1>Claude reveals ECDSA curve origins</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">Claude found the seeds</a></li><li class="lv3"><a href="#sec-2">What this means</a></li><li class="lv3"><a href="#sec-3">How it was found</a></li><li class="lv3"><a href="#sec-4">Claude found some base points too</a></li><li class="lv3"><a href="#sec-5">Open questions</a></li><li class="lv3"><a href="#sec-6">The bounty</a></li><li class="lv3"><a href="#sec-7">Who we are</a></li><li class="lv3"><a href="#sec-8">Code to reproduce the seeds</a></li><li class="lv3"><a href="#sec-9">Code to reproduce selected base points</a></li><li class="lv3"><a href="#sec-10">License</a></li><li class="lv2"><a href="#sec-11">Acknowledgements</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Frontier Red Team</span><span>2026-10-16</span></div><h1>Claude reveals ECDSA curve origins</h1>
 <blockquote>
 <p>Published: 2026-10-16 | Categories: Frontier Red Team</p>
 </blockquote>
@@ -41,15 +42,15 @@
 <p>Jerry Solinas, 2015</p>
 </blockquote>
 <p>Unfortunately, Jerry died in 2023 and other colleagues at the time were not responsive, leaving open the question of how these seeds were originally derived.</p>
-<h3>Claude found the seeds</h3>
+<h3 id="sec-1">Claude found the seeds</h3>
 <p>Several Anthropic employees had unsuccessfully chased the seeds following the tip about it being a hash of a humorous phrase. That turned out to be wrong. In October 2026, a curious Anthropic employee asked an internal research model if it could figure out how those seeds were generated without pointing at the clue.</p>
 <p><b>In under half an hour</b>, Claude discovered the origins of the NIST P-192, P-224, P-256, P-384, and P-521 seeds. None of them were the results of any hash algorithm at all, but rather the output of the C library’s <code>lrand48</code> random-number generator, seeded with a Unix timestamp!</p>
 <p>The algorithm used would sample bytes from the random number generator (RNG) initialized by a Unix timestamp (<b>t</b>) for some number of iterations (<b>n</b>). Each iteration would draw 20 bytes as a candidate seed. So, the first 20 bytes are candidate 1, the next 20 bytes are candidate 2, and so on. For example, P-256 required 1,842 iterations to output the standardized seed.</p>
 <p><img src="../../media/3055d27283fc.webp" alt="" /></p>
 <p><video controls playsinline muted loop autoplay preload="metadata" src="../../media/d458d00985f9.mp4"></video></p>
-<h3>What this means</h3>
+<h3 id="sec-2">What this means</h3>
 <p>This is not a cryptographic break, new attack, or weakness in the ECDSA curves. In fact, this makes us more confident the curves were chosen without any backdoors or intentional weaknesses. For many years, people have been suspicious of the origins of the NIST curve parameters. They were presented to NIST without any mention of how they were chosen, leaving people wondering if they may have been chosen to have deliberate backdoors in them. These findings make that much less plausible. The seeds were generated in a very simple way: a common pseudorandom number generator initialized from the clock, which anyone can now reproduce. That leaves much less room for subversion and that we can be confident the parameters are secure.</p>
-<h3>How it was found</h3>
+<h3 id="sec-3">How it was found</h3>
 <p>Searches for the phrase, built from the rumors, had come up empty. Claude tried a different angle: anticipating how the software that generated the curves must have worked. Claude guessed the software used a pseudorandom number generator (PRNG) that shipped with 1990s C libraries. These old PRNGs are weak enough that their output can be recognized. Recognizing that output would reveal which PRNG was used and possibly allow recovery of its initialization state.</p>
 <p>Claude wrote a scanner that slid along each published seed one bit at a time and tested whether adjacent chunks were consecutive outputs of a 1990s-vintage generator. The scan covered 34 combinations of generator and output slices. At that point, Claude noticed a pattern in the top bits for some seeds: they were all zero. Written as five 32-bit words, four of the ten seeds have a 0 in the top bit for all 20 words. That would happen by chance with probability 1/5,810. That was a signature of the linear congruential generator <a href="https://linux.die.net/man/3/lrand48"><code>lrand48</code></a>, which only returns the top 31 bits of a 48-bit state. The pattern is visible by eye once you know to look for it. To recover the state, Claude took the first word, tried all 2¹⁷ values of the 17 hidden bits, and checked that the next four words followed. That worked for all four seeds under discussion.</p>
 <p><img src="../../media/3d35bfb88607.webp" alt="" /></p>
@@ -64,7 +65,7 @@
 <blockquote>
 <p>Hmm wait. Let me be careful about the plausibility: is it suspicious that such an obvious thing wasn’t discovered in 25 years? It’s verified by direct computation on my side: 160-bit match from a 32-bit seed + small index: no chance coincidences (10 × 160 bits). It’s real.</p>
 </blockquote>
-<h3>Claude found some base points too</h3>
+<h3 id="sec-4">Claude found some base points too</h3>
 <p>But wait, there’s more… Each curve also comes with a base point, G, the fixed point that every ECDSA public key is a multiple of. The seed found above does not determine this G, and so another question arises: how were these base points generated?</p>
 <p>While checking the seeds, Claude also found where some of the base points came from. The base points of the six curves generated in May 1997 (P-192 and the five ANSI X9.62 example curves prime192v2, prime192v3, and prime239v1 to v3) come from the random number generator in <a href="https://cr.yp.to/speed/mult/freelip.html">FreeLIP</a>, <a href="https://en.wikipedia.org/wiki/Arjen_Lenstra">Arjen Lenstra</a>'s long-integer arithmetic package. Early versions of <a href="https://shoup.net/">Victor Shoup</a>'s <a href="https://libntl.org/">NTL library</a> shipped the same code.</p>
 <p>The recipe here is simple:</p>
@@ -77,23 +78,23 @@
 <p>Claude found the generator seeds are 20000 for P-192, 20420, 20507, and 20509 for prime239v1 to v3, and 20512 and 20517 for prime192v2 and v3.</p>
 <p><img src="../../media/b02f3774918f.webp" alt="" /></p>
 <p>As far as we know, no NIST base point has been explained before. The base points of P-224, P-256, P-384, and P-521 don’t fit this recipe; we weren’t able to explain how they were selected.</p>
-<h3>Open questions</h3>
+<h3 id="sec-5">Open questions</h3>
 <p>Not every 20-byte candidate seed could generate a viable curve, and we observed that some potentially viable curves were skipped. For P-256, the published seed is candidate 1,842, but candidate 876 of the same run also gives a prime-order curve of the right size and with parameters chosen the same way as on the published curve. P-224's run passed over three such curves, and the two runs behind the ANSI X9.62 example curves passed over seven more (see figure). We do not know what criteria may have been used, or whether this was an unintentional artifact.</p>
 <p><img src="../../media/ee41f81ed0c6.webp" alt="" /></p>
 <p><img src="../../media/8c55d3f96ede.webp" alt="" /></p>
 <p>Because the number of skipped candidates is small, we do not believe it is plausible that weakened curves were selected. That would imply that weakened curves are common and easy to find. It is still conceivable that these curves were selected to have a specific property in principle by searching over timestamps to the random number generator. However, you would only need to do that if you were going to disclose the timestamp as some evidence that the seed was innocuously generated. Nothing in the numbers shows how many runs there were.</p>
 <p>There is also one seed we were unable to recover. The fifth binary seed, B-163, fits nothing Claude has tried and remains unexplained. Finally, we don’t know how the base points for P-224, P-256, P-384, and P-521 were generated. The same goes for the NIST binary curves.</p>
-<h3>The bounty</h3>
+<h3 id="sec-6">The bounty</h3>
 <p>The $36,864 for finding the seeds will be donated to the <a href="https://www.abetterinternet.org/">Internet Security Research Group</a>.</p>
-<h3>Who we are</h3>
+<h3 id="sec-7">Who we are</h3>
 <p>This work was conducted at Anthropic by John Wood, Henry de Valence, Ava Howell, Zack Voase, Lucy Sweet, Amir Omidi, Paul Crowley, Iain McGinniss, Nicholas Carlini, and Steve Weis.</p>
-<h3>Code to reproduce the seeds</h3>
+<h3 id="sec-8">Code to reproduce the seeds</h3>
 <pre><code>$69
 </code></pre>
 <p>The output of this code:</p>
 <pre><code>$6a
 </code></pre>
-<h3>Code to reproduce selected base points</h3>
+<h3 id="sec-9">Code to reproduce selected base points</h3>
 <pre><code>$6b
 </code></pre>
 <p>The output of this code:</p>
@@ -104,12 +105,12 @@ prime239v3           seed 20509  tries 1  matches published Gx: True
 prime192v2           seed 20512  tries 5  matches published Gx: True
 prime192v3           seed 20517  tries 1  matches published Gx: True
 </code></pre>
-<h3>License</h3>
+<h3 id="sec-10">License</h3>
 <h2>To the extent possible under law, the authors have waived all copyright and related or neighboring rights to the code on this page, dedicating it to the public domain under <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0 1.0 Universal</a>.</h2>
-<h2>Acknowledgements</h2>
+<h2 id="sec-11">Acknowledgements</h2>
 <p>We would like to posthumously recognize Jerry Solinas who took being labeled an “<a href="https://cr.yp.to/papers/safecurves-20240809.pdf">evil Internet meme</a>” and the “<a href="https://sockpuppet.org/blog/2015/08/04/is-extended-random-malicious/">Yo La Tengo of NSA bogeymen</a>” with good humor. Also thanks to <a href="https://filippo.io/">Filippo Valsorda</a> for organizing the NIST Elliptic Curves Seeds Bounty.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../science/designing-efficient-quantum-circuits.html"><span class="lbl">← Previous</span><span class="ttl">Designing more efficient quantum circuits with Claude</span></a><a class="next" href="../economics/employment-at-anthropic.html"><span class="lbl">Next →</span><span class="ttl">How employment is changing at Anthropic</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../science/designing-efficient-quantum-circuits.html"><span class="lbl">← Previous</span><span class="ttl">Designing more efficient quantum circuits with Claude</span></a><a class="next" href="../economics/employment-at-anthropic.html"><span class="lbl">Next →</span><span class="ttl">How employment is changing at Anthropic</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

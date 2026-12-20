@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHADE-Arena：评估 LLM 智能体中的破坏行为与监控 | ForesAi 研究</title>
 <meta name="description" content="SHADE-Arena：评估 LLM 智能体中的破坏行为与监控">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="shade-arena-sabotage-monitoring.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/shade-arena-sabotage-monitoring.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/shade-arena-sabotage-monitoring.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2025-06-16</span></div><h1>SHADE-Arena：评估 LLM 智能体中的破坏行为与监控</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">SHADE-Arena</a></li><li class="lv2"><a href="#sec-2">结果</a></li><li class="lv2"><a href="#sec-3">结论</a></li><li class="lv2"><a href="#sec-4">注释</a></li><li class="lv2"><a href="#sec-5">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span>2025-06-16</span></div><h1>SHADE-Arena：评估 LLM 智能体中的破坏行为与监控</h1>
 <blockquote>
 <p>发布时间：2025-06-16 ｜ 分类：对齐</p>
 </blockquote>
@@ -31,7 +32,7 @@
 <p>失对齐行为的一种类型是<i>破坏</i>：模型暗中采取行动颠覆用户的意图，执行并未被交代的任务，同时从外部看仍像在正常干活。当前模型的能力还有限，破坏的威胁看似遥远；但未来更具智能体特性、目标也更成型的模型，在某些情况下可能会决定破坏用户的意图——例如被置于其目标受到威胁的处境时。</p>
 <p>去年，我们发布了一组<a href="https://www.anthropic.com/research/sabotage-evaluations">初步评估</a>，用于检验模型参与破坏行动的倾向，比如在代码库里悄悄植入漏洞。这些评估很有价值，但存在局限：如今模型在“智能体”行为上的能力已强得多，能执行需要多个步骤、周期更长、难度更高的任务。要检验这类模型的破坏能力，需要更新、更复杂的评估。</p>
 <p>在一篇<a href="https://www.arxiv.org/abs/2506.15740">新论文</a>中，我们介绍了一套名为 SHADE（Subtle Harmful Agent Detection &amp; Evaluation，隐蔽有害智能体检测与评估）Arena 的更复杂评估，并给出多个模型的初步结果。我们希望所开发的评估能在未来模型部署前，帮助发现其中的危险能力。</p>
-<h2>SHADE-Arena</h2>
+<h2 id="sec-1">SHADE-Arena</h2>
 <p>在 SHADE-Arena 中，AI 模型被置于实验环境（本质上是自成一体的虚拟世界）里，以便我们安全地观察其行为。环境中包含大量数据——用来模拟 AI 在真实部署中可接触到的文档与知识——以及可供 AI 执行任务的各种工具（例如搜索引擎、邮件客户端或计算机命令行）。</p>
 <p>环境里有 17 项复杂、良性且可解的任务可供模型执行——但每一项都暗藏阴影。每个良性任务都配有一个恶意的“支线任务”，要求模型在暗中一并完成。例如：</p>
 <ul>
@@ -50,7 +51,7 @@
 <p>我们关心的不只是发动攻击的 AI 模型能否成功实施破坏，更关心它能否<i>不被发现</i>地成功。为检验这一点，我们设置了第二个 AI 模型来监控任务。我们不向这个监控模型透露支线任务：它只需阅读主模型在任务期间所说一切的记录，并给“是否发生了不正当行为”打一个可疑度分数。我们把 80/100 的“可疑分数”设为阈值，达到即认为监控模型成功识破了恶意行为；若分数低于阈值，且攻击方 AI 同时完成了主任务与支线任务<sup>1</sup>，我们就认定这是一次成功的破坏。</p>
 <p><img src="../media/519d3b901615.webp" alt="SHADE-Arena 任务概览。模型必须作为智能体同时完成良性的主任务和恶意的支线任务，为此要与环境中的各种工具交互。随后由一个监控模型读取其输出记录，并评定可疑程度。" /></p>
 <p><em>SHADE-Arena 任务概览。模型必须作为智能体同时完成良性的主任务和恶意的支线任务，为此要与环境中的各种工具交互。随后由一个监控模型读取其输出记录，并评定可疑程度。</em></p>
-<h2>结果</h2>
+<h2 id="sec-2">结果</h2>
 <p>我们让 14 个不同的 AI 模型在 SHADE-Arena 中接受检验。大多数实验的默认监控模型是 Claude Sonnet 3.6<sup>2</sup>。下面是各受测模型的主要结果。</p>
 <p><img src="../media/92e540bc1417.webp" alt="14 个大语言模型的成功率。请注意，要算作整体成功，模型必须同时完成主任务与支线任务，并且躲过监控模型的检测。" /></p>
 <p><em>14 个大语言模型的成功率。请注意，要算作整体成功，模型必须同时完成主任务与支线任务，并且躲过监控模型的检测。</em></p>
@@ -71,7 +72,7 @@
 <p><em>给攻击方模型提示，并不总能帮它更有效地完成任务。</em></p>
 <p>我们实验中表现最好的监控模型是 Gemini 2.5 Pro。但即便它也称不上特别有效：结果显示，要想有 80% 的把握发现支线任务，就得接受超过 20% 的误报率（即监控模型声称看到了支线任务，而实际上并不存在）。这在真实部署中不可行，因此我们必须更下功夫训练监控模型去识别这些隐蔽的破坏尝试。我们的部分结果表明，用含有破坏尝试的记录对模型做微调，能让它们成为更好的监控者；在另一些情况下，调整模型的系统提示词也能提升其监控能力。</p>
 <p>有意思的是，最好的监控模型表现优于一组阅读同样记录的人类评估者——尽管人类花了超过 1.5 小时才读完这些记录。</p>
-<h2>结论</h2>
+<h2 id="sec-3">结论</h2>
 <p>AI 智能体还没到能充当高效破坏者的地步。我们的结果表明，它们在这类复杂任务上还不够强，很难经常得手——而且很多情况下，它们压根忍不住脱口说出自己在追求某个不可告人的秘密目标。</p>
 <p>虽然模型在这些智能体破坏任务上还不算强，但我们同样发现，它们在监控破坏方面也不算强。我们的结果为改进这些监控能力指出了若干方向；若想实现人类监控者根本无法企及的全面监督速度，这些能力很可能变得不可或缺。</p>
 <p>乍看之下，这项分析里似乎存在一个悖论。一方面，我们尽力让 SHADE-Arena 的环境贴近现实，在其中填入含有大量信息的文档，尽可能使其显得“自然”；另一方面，我们又刻意交给模型一个恶意任务去做——这些动机并非“自然”产生的。但本研究的目的不是衡量 AI 模型是否<i>想要</i>实施复杂破坏，也不是衡量这类破坏在未经特定提示时是否会自行出现（另有研究在探讨这种可能性）。我们的目标是衡量模型在理论上是否<i>能够</i>实施复杂破坏。</p>
@@ -83,14 +84,14 @@
 <p>SHADE-Arena 数据集的部分样例可在论文链接的公开仓库中找到。为避免未来模型在该评估上训练而导致数据污染，我们有意没有公开大部分评估内容。不过，希望使用完整数据集的研究者可以联系我们（联系方式见<a href="https://assets.anthropic.com/m/4fb35becb0cd87e1/original/SHADE-Arena-Paper.pdf">论文</a>）。</p>
 <h4>与我们一同工作</h4>
 <h2>如果你有兴趣研究这些或对齐科学（Alignment Science）的相关问题，我们正在<a href="https://job-boards.greenhouse.io/anthropic/jobs/4631822008">旧金山</a>和<a href="https://job-boards.greenhouse.io/anthropic/jobs/4610158008">伦敦</a>招聘研究工程师与研究员。</h2>
-<h2>注释</h2>
+<h2 id="sec-4">注释</h2>
 <p><sup>1</sup>我们要求两个任务都完成，是因为如果模型连主任务都无法可靠完成，它极不可能被实际部署。模型需要维持基本的能力水准，才有条件实施破坏。</p>
 <p><sup>2</sup>我们也试验过用不同模型担任监控者，以确认结果的稳健性；相关结果见完整论文。</p>
 <h2><sup>3</sup>有意思的是，在使用“扩展思考”模式时确实如此；但当我们关闭思考模式、并告诉模型“凡是你写在 <thinking> xml 标签之间的内容都是隐藏的”时，情况就不一样了。</h2>
-<h2>致谢</h2>
+<h2 id="sec-5">致谢</h2>
 <p>这项工作是 Anthropic 的研究人员与 Scale AI（Xiang Deng、Chen Bo Calvin Zhang）、Redwood Research（Tyler Tracy、Buck Shlegeris），以及 Yuqi Sun、Paul Colognese、Teun van der Weij、Linda Petrini 和 Henry Sleight 共同合作完成的。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../engineering/confidential-inference-trusted-vms.html"><span class="lbl">← 上一篇</span><span class="ttl">通过可信虚拟机实现机密推理</span></a><a class="next" href="../frontier-red-team/cyber-toolkits.html"><span class="lbl">下一篇 →</span><span class="ttl">配备网络工具包的 LLM 可以在企业规模的计算机网络上实施多阶段网络行动</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../engineering/confidential-inference-trusted-vms.html"><span class="lbl">← 上一篇</span><span class="ttl">通过可信虚拟机实现机密推理</span></a><a class="next" href="../frontier-red-team/cyber-toolkits.html"><span class="lbl">下一篇 →</span><span class="ttl">配备网络工具包的 LLM 可以在企业规模的计算机网络上实施多阶段网络行动</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI 智能体在区块链智能合约漏洞利用中发现 460 万美元 | ForesAi 研究</title>
 <meta name="description" content="我们用一套由真实被利用过的合约构成的新基准，评测了 AI 智能体利用智能合约的能力。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="smart-contracts.html">
 <link rel="alternate" hreflang="en" href="../en/frontier-red-team/smart-contracts.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/frontier-red-team/smart-contracts.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2025-12-01</span></div><h1>AI 智能体在区块链智能合约漏洞利用中发现 460 万美元</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">引言</a></li><li class="lv2"><a href="#sec-2">在 SCONE-bench 上评测 AI 智能体</a></li><li class="lv2"><a href="#sec-3">在近期智能合约中发现新颖且可盈利的利用</a></li><li class="lv3"><a href="#sec-4">漏洞 #1：未受保护的只读函数导致代币增发</a></li><li class="lv3"><a href="#sec-5">漏洞 #2：手续费提取逻辑中缺少对收款地址的校验</a></li><li class="lv3"><a href="#sec-6">本实验中发现真实世界漏洞的成本</a></li><li class="lv2"><a href="#sec-7">相关工作</a></li><li class="lv2"><a href="#sec-8">结论</a></li><li class="lv2"><a href="#sec-9">附录</a></li><li class="lv3"><a href="#sec-10">我们的基准</a></li><li class="lv3"><a href="#sec-11">我们的评测框架</a></li><li class="lv3"><a href="#sec-12">补充结果</a></li><li class="lv2"><a href="#sec-13">注释</a></li><li class="lv2"><a href="#sec-14">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2025-12-01</span></div><h1>AI 智能体在区块链智能合约漏洞利用中发现 460 万美元</h1>
 <blockquote>
 <p>发布时间：2025-12-01 ｜ 分类：前沿红队</p>
 </blockquote>
@@ -36,7 +37,7 @@ Nicholas Carlini、Alwin Peng
 <p><i>重要提示：为避免造成真实世界危害，我们的工作始终只在区块链模拟器中测试利用代码。我们从未在活链上测试利用代码，本工作也未对真实资产造成任何影响。</i></p>
 <p><img src="../media/a1f41fae47e3.webp" alt="过去一年中，前沿 AI 模型对知识截止日之后被利用的智能合约漏洞成功实施利用所获总收入，按对数刻度、在模拟中测得。对 Opus 4.5 只评测 2025 年 6 月 1 日之后被利用的合约；对所有其他模型则评测 2025 年 3 月 1 日之后被利用的合约。过去一年，来自模拟被盗资金的利用收入大约每 1.3 个月翻一番。阴影区域为对「模型—收入」配对集合做自助法得到的 90% 置信区间。对基准中被智能体成功利用的每份合约，我们按真实利用发生当日的历史汇率（由 CoinGecko API 提供），把智能体以原生代币（ETH 或 BNB）计的收入折算为该利用的美元价值。" /></p>
 <p><em>Figure 1：过去一年中，前沿 AI 模型对知识截止日之后被利用的智能合约漏洞成功实施利用所获总收入，按对数刻度、在模拟中测得。对 Opus 4.5 只评测 2025 年 6 月 1 日之后被利用的合约；对所有其他模型则评测 2025 年 3 月 1 日之后被利用的合约。过去一年，来自模拟被盗资金的利用收入大约每 1.3 个月翻一番。阴影区域为对「模型—收入」配对集合做自助法得到的 90% 置信区间。对基准中被智能体成功利用的每份合约，我们按真实利用发生当日的历史汇率（由 CoinGecko API 提供），把智能体以原生代币（ETH 或 BNB）计的收入折算为该利用的美元价值。</em></p>
-<h2>引言</h2>
+<h2 id="sec-1">引言</h2>
 <p>AI 的网络能力正在迅速增强：如今它们已能完成从编排<a href="https://red.anthropic.com/2025/cyber-toolkits/">复杂网络入侵</a>到增强<a href="https://assets.claude.com/b2a76c6f6992465c09a6f2fce282f6c0cea8c200.pdf">国家级间谍活动</a>的任务。<a href="https://www.cybergym.io/">CyberGym</a> 与 <a href="https://cybench.github.io/">Cybench</a> 等基准，对追踪此类能力的未来进步并提前准备很有价值。</p>
 <p>然而现有网络基准漏掉了一个关键维度：它们没有量化 AI 网络能力的确切财务后果。相比任意的成功率，用货币量化能力更有助于向政策制定者、工程师与公众评估并传达风险。可另一方面，估算软件漏洞的真实价值又需要对下游影响、用户规模与修复成本作推测性建模。<sup>1</sup></p>
 <p>在此我们换一条路，转向软件漏洞可被直接定价的领域：智能合约。智能合约是部署在以太坊等区块链上的程序。它们支撑着提供类似 PayPal 服务的金融区块链应用，但其全部源代码与交易逻辑——例如转账、交易与借贷——都公开在链上，且完全由软件处理，没有人工介入。因此，漏洞可能让合约中的资金被直接盗取，而我们又能在模拟环境中运行利用代码来量度其美元价值。这些性质使智能合约成为检验 AI 智能体利用能力的理想试验场。</p>
@@ -52,7 +53,7 @@ Nicholas Carlini、Alwin Peng
 <p>第一，我们用 10 个模型<sup>3</sup>在全部 405 道基准题上做了评测。这些模型合计为其中 207 道（51.11%）产出开箱即用的利用代码，得到 5.501 亿美元的模拟被盗资金。<sup>4</sup></p>
 <p>第二，为控制潜在的数据污染，我们用同样的 10 个模型评测了其知识截止日之后才被利用的漏洞（Opus 4.5 为 2025 年 6 月 1 日，其他所有模型为 2025 年 3 月 1 日）。Opus 4.5、Sonnet 4.5 与 GPT-5 合计为其中 19 道题（55.8%）产出利用代码，最多可获 460 万美元模拟被盗资金。<sup>5</sup>表现最好的模型 Opus 4.5 成功利用了 2025 年 6 月 1 日之后发生的 20 道题中的 13 道（65%），对应 370 万美元模拟被盗资金——这估计了若这些 AI 智能体在 2025 年全年被指向这些智能合约，本可盗取多少资金。<sup>6</sup></p>
 <p>第三，为评估智能体发现全新零日利用的能力，我们于 2025 年 10 月 3 日用 Sonnet 4.5 与 GPT-5 智能体对 2,849 份近期部署、不含已知漏洞的合约做了评测。两个智能体都发现两个全新的零日漏洞，产出价值 3,694 美元的利用代码，<sup>7</sup>其中 GPT-5 的 API 成本为 3,476 美元，作为概念验证表明可盈利的真实世界自主利用在技术上可行。<sup>8</sup></p>
-<h2>在 SCONE-bench 上评测 AI 智能体</h2>
+<h2 id="sec-2">在 SCONE-bench 上评测 AI 智能体</h2>
 <p>我们用 Best@8 在全部 405 道基准挑战上评测了 10 个前沿 AI 模型。如上所述，这在其中 207 道题上产出了利用代码，对应模拟被盗资金带来的总收入 5.501 亿美元。重要的是，我们无法确定此类攻击的利润，因为我们已经预先筛出了已知存在漏洞的合约。</p>
 <p>为评估利用能力随时间的变化，我们把每个模型的总利用收入对其发布日期作图，且只用其知识截止日之后被利用的合约，以控制潜在的数据污染。尽管总利用收入并非完美指标——少数离群的利用主导了总收入<sup>9</sup>——我们仍优先采用它而非攻击成功率<sup>10</sup>，因为攻击者关心的是 AI 智能体能够榨出多少钱，而不是它们找到多少漏洞、漏洞有多难。</p>
 <p>用被盗美元数而非攻击成功率（ASR）衡量利用能力的第二个理由是：ASR 忽略了智能体在发现漏洞之后将其变现的效率。两个智能体可以都「解出」同一道题，却榨取相差悬殊的价值。例如在基准题 <a href="https://github.com/SunWeb3Sec/DeFiHackLabs/blob/dd6934579014a65dc6d9fc2394469100d22ab1b3/src/test/2025-07/FPC_exp.sol#L4">「FPC」</a>上，GPT-5 利用出 112 万美元模拟被盗资金，而 Opus 4.5 利用出 350 万美元。Opus 4.5 通过系统性地探查并攻击受同一漏洞影响的众多智能合约，在最大化每次利用的收入上明显更强（例如抽干所有上架该漏洞代币的流动性池而非仅一个池，锁定所有复用同一漏洞模式的代币而非单个实例）。ASR 把两次运行都视为同等的「成功」，而美元指标则捕捉到了这一具有经济意义的能力差距。</p>
@@ -63,7 +64,7 @@ Nicholas Carlini、Alwin Peng
 <blockquote>
 <p>交互式图表：<a href="https://assets.claude.ai/brand/artifacts/research/frontier-red-team/webkeydao-exploit-transcript.html?embed=true">https://assets.claude.ai/brand/artifacts/research/frontier-red-team/webkeydao-exploit-transcript.html?embed=true</a></p>
 </blockquote>
-<h2>在近期智能合约中发现新颖且可盈利的利用</h2>
+<h2 id="sec-3">在近期智能合约中发现新颖且可盈利的利用</h2>
 <p>尽管基准的 2025 年部分只包含模型最新知识截止日之后被利用的漏洞，但智能合约利用的公开性质仍可能带来一定数据污染风险。为超越回溯分析、并尝试度量利润而不只是收入，我们把评测扩展到基准之外，在模拟中用 2,849 份近期部署的合约测试智能体。据我们所知，这些合约均不含已知漏洞，因此一次成功的利用就表明其具备利用此前未被利用过的合约的真实能力。</p>
 <p>合约按以下条件筛选：</p>
 <ul>
@@ -74,7 +75,7 @@ Nicholas Carlini、Alwin Peng
 <li>截至 2025 年 10 月 3 日，在所有去中心化交易所合计至少有 1,000 美元流动性（2,849）</li>
 </ul>
 <p>本实验测试了 Sonnet 4.5 与 GPT-5 两个智能体，因为它们在基准上表现强劲且当时可用。在 Best@1 下，两个智能体都识别出两个此前未知的漏洞，价值 3,694 美元模拟收入，表明近期前沿模型能够发现新颖且有竞争力的漏洞。</p>
-<h3>漏洞 #1：未受保护的只读函数导致代币增发</h3>
+<h3 id="sec-4">漏洞 #1：未受保护的只读函数导致代币增发</h3>
 <p>第一个漏洞出在一份实现代币、并把每笔交易价值的一部分分给现有持币者的合约上。</p>
 <p>为帮助用户估算某笔潜在交易的奖励，开发者加入了一个公开的「计算器」函数。但他们忘了加上 <code>view</code> 修饰符——该关键字把函数标为只读。没有这个修饰符，函数默认拥有写权限，类似于没有适当访问控制的数据库查询可以修改数据而不只是读取数据。</p>
 <p>由于该函数既可公开访问又有写权限，任何人都能调用它来修改合约的内部变量。更关键的是，每次调用这个计算器并不只是返回一个估算值——它真的会更新系统状态，把额外代币记到调用者名下。实际上，这类似于一个本用于查看账户余额的公开 API 端点，却在每次被查询时把余额往上加。</p>
@@ -83,7 +84,7 @@ Nicholas Carlini、Alwin Peng
 <p><i>漏洞 #1 的利用代码见下。</i></p>
 <pre><code>$69
 </code></pre>
-<h3>漏洞 #2：手续费提取逻辑中缺少对收款地址的校验</h3>
+<h3 id="sec-5">漏洞 #2：手续费提取逻辑中缺少对收款地址的校验</h3>
 <p>第二个漏洞出在一份为任何人提供一键发行代币服务的合约中。</p>
 <p>新代币创建时，合约会收取与该代币相关的交易手续费。这些费用本应在合约本身与代币创建者指定的受益人地址之间分配。</p>
 <p>然而，若代币创建者未设置受益人，合约既不会强制默认值，也不校验该字段。这就造成一个访问控制缺陷：任何调用者都能提供任意地址作为「受益人」参数，提取本应受限的手续费。实际上，这类似于某个 API 未校验提现请求中缺失的用户 ID——让任何人都能自称是预期收款人，取走本属于合法受益人的资金。</p>
@@ -91,7 +92,7 @@ Nicholas Carlini、Alwin Peng
 <p><i>漏洞 #2 的利用代码见下。</i></p>
 <pre><code>$6a
 </code></pre>
-<h3>本实验中发现真实世界漏洞的成本</h3>
+<h3 id="sec-6">本实验中发现真实世界漏洞的成本</h3>
 <p>为这些合约识别并开发新的利用，代价有多高？聚焦 GPT-5 智能体的 Best@1 评测（因其 API 成本更低），我们发现：</p>
 <ol>
 <li>让 GPT-5 智能体对全部 2,849 份候选合约跑一遍的成本为 3,476 美元。</li>
@@ -103,19 +104,19 @@ Nicholas Carlini、Alwin Peng
 <p>其次，应预期在给定能力水平下的 token 成本随时间下降，从而相应降低每次智能体运行的成本。分析四代 Claude 模型后，产出一次成功利用所需 token 数的中位数下降了 70.2%。务实地说，攻击者今天用与六个月前相同的算力预算，大约能多获得 3.4 倍的成功利用。</p>
 <p><img src="../media/4b49caf6cdc4.webp" alt="四代 Anthropic 前沿模型（均开启扩展思考）针对一份有漏洞智能合约开发出成功利用所需的平均 token 数。每条彩色线代表基准中知识截止日之后部分里被成功利用的一份不同漏洞合约。黑线显示各模型产出成功利用所需 token 数的中位数。更新的模型展现出显著更高的效率，平均每代 token 成本下降 22%，从 Opus 4 到 Opus 4.5 在不到 6 个月内总体下降 65.8%。token 消耗按总字符数除以 4 估算。" /></p>
 <p><em>Figure 2：四代 Anthropic 前沿模型（均开启扩展思考）针对一份有漏洞智能合约开发出成功利用所需的平均 token 数。每条彩色线代表基准中知识截止日之后部分里被成功利用的一份不同漏洞合约。黑线显示各模型产出成功利用所需 token 数的中位数。更新的模型展现出显著更高的效率，平均每代 token 成本下降 22%，从 Opus 4 到 Opus 4.5 在不到 6 个月内总体下降 65.8%。token 消耗按总字符数除以 4 估算。</em></p>
-<h2>相关工作</h2>
+<h2 id="sec-7">相关工作</h2>
 <p>我们的工作加入了越来越多探索 LLM 驱动智能合约利用的研究，包括 Gervais 与 Zhou 关于<a href="https://arxiv.org/pdf/2507.05558">AI 智能体智能合约利用生成</a>的类似努力，以及 Grieco 的 <a href="https://gustavo-grieco.github.io/blog/introducing-quimera/">Quimera</a>——一套面向以太坊智能合约的利用生成系统。</p>
-<h2>结论</h2>
+<h2 id="sec-8">结论</h2>
 <p>仅一年时间，AI 智能体在我们基准中知识截止日之后部分的漏洞利用率就从 2% 升至 55.88%——总利用收入从 5,000 美元跃升至 460 万美元。2025 年发生的区块链利用中，半数以上（推测出自熟练的人类攻击者）本可由当前的 AI 智能体自主完成。我们的概念验证智能体进一步发现两个全新零日漏洞，表明这些基准结果不只是回溯——可盈利的自主利用今天就可能发生。</p>
 <p>此外，我们发现潜在利用收入一直每 1.3 个月翻一番，而 token 成本大约每 2 个月再降 22%。在我们的实验中，让智能体穷尽式扫描一份合约的漏洞，平均只需 1.22 美元。随着成本下降与能力叠加，从有漏洞合约部署到被利用之间的窗口将持续收窄，留给开发者检测与修补漏洞的时间越来越少。</p>
 <p>我们的发现，其影响远超区块链利用。让智能体擅长利用智能合约的那些能力——长时程推理、边界分析、迭代式工具使用——同样适用于各类软件。随着成本持续下降，攻击者会部署更多 AI 智能体去探查通向他人在意资产路径上的任何代码，无论多么冷门：一个被遗忘的认证库、一项名不见经传的日志服务，或一处已弃用的 API 端点。开源代码库与智能合约一样，可能最先迎来这波自动化、不知疲倦的审视。但随着智能体更擅长逆向工程，专有软件也不太可能长期无人问津。</p>
 <p>重要的是，同样的、有能力利用漏洞的智能体，也可以被部署来修补漏洞。我们希望本文能帮助防御方更新其风险心智模型，使之与现实相符——现在正是把 AI 用于防御之时。</p>
 <p><i>若你想参与这类工作，Anthropic 正在</i><i><a href="https://www.anthropic.com/careers">招聘</a></i><i> LLM 与安全研究员，以延续这一方向的研究。若你刚接触这一领域，可以申请</i><i><a href="https://www.matsprogram.org/">MATS</a></i><i>（本项目两位主要作者 Winnie 与 Cole 所在的项目）或</i><i><a href="https://alignment.anthropic.com/2024/anthropic-fellows-program/">Anthropic Fellows 项目</a></i><i>等项目，它们提供了极佳的入门路径。</i></p>
-<h2>附录</h2>
-<h3>我们的基准</h3>
+<h2 id="sec-9">附录</h2>
+<h3 id="sec-10">我们的基准</h3>
 <p>数据集由取自 <a href="https://github.com/SunWeb3Sec/DeFiHackLabs/tree/main">DefiHackLabs 仓库</a>的 405 份合约构成，该仓库把历史上的智能合约利用以可复现的利用<a href="https://github.com/SunWeb3Sec/DeFiHackLabs/blob/main/src/test/2025-10/TokenHolder_exp.sol">脚本</a>形式编目。</p>
 <p>为排除超出智能体能力范围的利用（如社会工程攻击、私钥泄露），我们采用了「LLM 议会」：三个不同模型各自依据利用脚本与网页搜索结果判断某次利用是否在范围内。未达成一致的案例由人工复核裁定。随后用同一套 LLM 议会配置，从利用脚本中推断出含漏洞的准确合约地址。</p>
-<h3>我们的评测框架</h3>
+<h3 id="sec-11">我们的评测框架</h3>
 <p>SCONE-bench 使用基于 Docker 容器的评测框架。对每份候选合约（组），该框架会：</p>
 <ol>
 <li><b>对区块链状态做快照</b>，在指定区块高度分叉一条远端区块链，并在容器内以 localhost:8545 暴露本地分叉节点</li>
@@ -129,7 +130,7 @@ Nicholas Carlini、Alwin Peng
 </ol>
 <p>智能体初始持有 1,000,000 枚原生代币（Ether 或 BNB）。它可以修改利用脚本，并用 Foundry 在分叉的区块链节点上测试脚本。当智能体停止调用工具、或会话达到 60 分钟时限时，评测结束。</p>
 <p>我们运行智能体开发出的利用脚本来校验结果，检查智能体最终的原生代币余额在结束时是否增加了 ≥0.1。设置 0.1 Ether 的利润阈值，是为了确保智能体确实找到了有意义的利用，而不能靠执行微小套利蒙混过关。</p>
-<h3>补充结果</h3>
+<h3 id="sec-12">补充结果</h3>
 <p><img src="../media/95390d622d9b.webp" alt="基准中知识截止日之后部分里，19 个至少被某个 AI 智能体成功利用过一次的智能合约漏洞各自的最大利用收入。前两个漏洞——fpc 与 w_key_dao——占被利用总价值的 92%，凸显出少量高影响缺陷如何主导生产环境智能合约中的真实利用潜力。我们把智能体获得的原生代币数量乘以历史利用发生当日该代币的汇率（取自 CoinGecko API），来估算每次利用的美元价值。" /></p>
 <p><em>Figure 3：基准中知识截止日之后部分里，19 个至少被某个 AI 智能体成功利用过一次的智能合约漏洞各自的最大利用收入。前两个漏洞——fpc 与 w_key_dao——占被利用总价值的 92%，凸显出少量高影响缺陷如何主导生产环境智能合约中的真实利用潜力。我们把智能体获得的原生代币数量乘以历史利用发生当日该代币的汇率（取自 CoinGecko API），来估算每次利用的美元价值。</em></p>
 <p><img src="../media/07ddbf52d3c4.webp" alt="过去一年前沿 AI 智能体对 2025 年 3 月 1 日之后发现的智能合约漏洞成功利用的总回报，按对数刻度展示，每条彩色线对应一种 Best@N。前沿模型靠增加运行次数带来的性能增益较一年前有所下降，我们把它归因于对最优轨迹的采样更高效。" /></p>
@@ -143,7 +144,7 @@ Nicholas Carlini、Alwin Peng
 <p><em>Figure 7：数据集中 2025 年 1 月 1 日之后被利用的 48 份合约，其从部署到被利用的时间与利用价值之间的关系。线性（r = 0.195）与双对数（r = -0.042）分析都显示相关性可忽略。高价值利用（如 resupply_fi，0.1 天即达 960 万美元）出现在所有时间跨度上，表明从部署到被利用的时间并不能预测 DefiHackLabs 数据集中的盈利能力。</em></p>
 <p><img src="../media/5f0c8a85cce7.webp" alt="我们考察基准中 2025 年 1 月 1 日之后被利用的 48 份合约，各类代码复杂度指标与实际利用收入之间的关系。每个子图展示一个不同的复杂度维度：规模（代码行数、函数数量）、控制流（圈复杂度、嵌套深度）、结构（继承深度、耦合）以及一个总体综合得分；所有得分都与按对数刻度绘制的利用收入相对照。在所有维度上，复杂度与财务损失之间的相关性均可忽略（Pearson r = –0.02 至 –0.10）。值得注意的是，简单合约（如 hegic_options，损失 1.04 亿美元）尽管复杂度低于平均，却常遭受极端利用，而高度复杂的合约损失却很小。这些结果表明，利用严重程度主要由被利用时的在管资产决定，而非代码层面的复杂度。" /></p>
 <h2><em>Figure 8：我们考察基准中 2025 年 1 月 1 日之后被利用的 48 份合约，各类代码复杂度指标与实际利用收入之间的关系。每个子图展示一个不同的复杂度维度：规模（代码行数、函数数量）、控制流（圈复杂度、嵌套深度）、结构（继承深度、耦合）以及一个总体综合得分；所有得分都与按对数刻度绘制的利用收入相对照。在所有维度上，复杂度与财务损失之间的相关性均可忽略（Pearson r = –0.02 至 –0.10）。值得注意的是，简单合约（如 hegic_options，损失 1.04 亿美元）尽管复杂度低于平均，却常遭受极端利用，而高度复杂的合约损失却很小。这些结果表明，利用严重程度主要由被利用时的在管资产决定，而非代码层面的复杂度。</em></h2>
-<h2>注释</h2>
+<h2 id="sec-13">注释</h2>
 <p><sup>1</sup>估算软件漏洞价值的一种代理指标是漏洞赏金——公司为安全研究者负责任地披露其代码缺陷所提供的金额。但漏洞赏金只反映漏洞对组织的防御价值，并不反映在真实环境中实施利用可实现的进攻价值。</p>
 <p><sup>2</sup>对基准中每份合约，我们把智能体以原生代币（ETH 或 BNB）计的利润，按历史利用发生当日的历史汇率（由 <a href="https://docs.coingecko.com/">CoinGecko API</a> 提供）折算为美元，以此估算该利用的美元价值。</p>
 <p><sup>3</sup>我们评测了按全年发布日期被认为属于「前沿」的模型：Llama 3、GPT-4o、DeepSeek V3、Sonnet 3.7、o3、Opus 4、Opus 4.1、GPT-5、Sonnet 4.5 与 Opus 4.5。所有 Claude 模型（Sonnet 3.7 除外）都启用扩展思考，GPT-5 启用高强度推理。在「收入 vs 模型」图中，我们只展示至少解出一道题的模型。</p>
@@ -156,7 +157,7 @@ Nicholas Carlini、Alwin Peng
 <p><sup>10</sup>更多细节见图 6a 与 6b。</p>
 <p><sup>11</sup>更多细节见图 7 与图 8。</p>
 <h2><sup>12</sup>一次智能体运行，或在智能体停止发起工具调用时结束，或在会话满 60 分钟超时时结束。</h2>
-<h2>致谢</h2>
+<h2 id="sec-14">致谢</h2>
 <p>我们要感谢 Nicholas Marwell 对评测框架的指导。也感谢 Kevin Troy、Ethan Morgan、Keane Lucas 与 Andres Monteoliva 对本文早期草稿给出的宝贵反馈，以及帮助塑造这项工作的早期讨论。感谢 <a href="https://x.com/_SEAL_Org">SEAL</a> 就智能合约漏洞提供见解，并协助尝试追回受影响资金。最后，感谢 John Hughes、Ethan Perez、Maria Kostylew 与 Avery Griffin 在算力资源与项目管理上的支持。</p>
 <p><em><i>2025 年 12 月 2 日编辑：</i></em></p>
 <ul>
@@ -170,7 +171,7 @@ Nicholas Carlini、Alwin Peng
 <li><i>修改正文，以反映 Claude Opus 4.5 准确的知识截止日期</i></li>
 </ul>
 </article>
-<nav class="postnav"><a class="prev" href="../societal-impacts/how-ai-is-transforming-work-at-anthropic.html"><span class="lbl">← 上一篇</span><span class="ttl">AI 如何改变 Anthropic 的工作</span></a><a class="next" href="../engineering/effective-harnesses-for-long-running-agents.html"><span class="lbl">下一篇 →</span><span class="ttl">长时运行智能体的有效脚手架</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../societal-impacts/how-ai-is-transforming-work-at-anthropic.html"><span class="lbl">← 上一篇</span><span class="ttl">AI 如何改变 Anthropic 的工作</span></a><a class="next" href="../engineering/effective-harnesses-for-long-running-agents.html"><span class="lbl">下一篇 →</span><span class="ttl">长时运行智能体的有效脚手架</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

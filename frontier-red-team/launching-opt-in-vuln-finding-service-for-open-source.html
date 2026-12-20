@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>推出面向开源软件的选择加入式漏洞发现服务 | ForesAi 研究</title>
 <meta name="description" content="我们正在提供 OSS Scanner——一个面向开源生态、选择加入式的漏洞扫描器，其设计借鉴了我们在 Project Glasswing 期间使用 Claude 发现漏洞的经验。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="launching-opt-in-vuln-finding-service-for-open-source.html">
 <link rel="alternate" hreflang="en" href="../en/frontier-red-team/launching-opt-in-vuln-finding-service-for-open-source.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/frontier-red-team/launching-opt-in-vuln-finding-service-for-open-source.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-10-08</span></div><h1>推出面向开源软件的选择加入式漏洞发现服务</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">我们的漏洞扫描器</a></li><li class="lv2"><a href="#sec-2">开始使用</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-10-08</span></div><h1>推出面向开源软件的选择加入式漏洞发现服务</h1>
 <blockquote>
 <p>发布时间：2026-10-08 ｜ 分类：前沿红队</p>
 </blockquote>
@@ -33,7 +34,7 @@
 <p>在过去六个月里，我们用最新的模型扫描了世界上一些最重要软件项目中的漏洞。我们发现了<a href="https://red.anthropic.com/2026/cvd/">超过 29,000 个候选漏洞</a>，但只能人工审查和分类其中约 6,000 个。虽然 6,000 个漏洞已相当可观，但我们仍受限于验证这些发现的人力。</p>
 <p>我们正致力于扩大漏洞披露的规模。与此同时，越来越频繁地，收到我们首批报告的维护者只是要求我们批量提交所有未经验证的报告及建议的补丁：迄今为止，在维护者要求收到我们拥有的全部内容（即便未经验证）后，我们已直接向他们发送了近 5,000 份报告。由于漏洞利用现在可以<a href="https://www.anthropic.com/research/n-days">在几分钟内</a>被开发出来，能更快发现并处理漏洞的项目，就能更好地保护其软件免受那些竞相寻找并利用相同弱点的攻击者侵害。</p>
 <p>我们将继续通过现有的<a href="https://www.anthropic.com/coordinated-vulnerability-disclosure">协同漏洞披露（CVD）流程</a>人工披露经人工验证的漏洞报告，尤其是针对没有资源自行分类报告的项目。但我们现在也为那些希望在报告一出现就收到的人提供一个可选的快速通道。</p>
-<h2>我们的漏洞扫描器</h2>
+<h2 id="sec-1">我们的漏洞扫描器</h2>
 <p>受 <a href="https://google.github.io/oss-fuzz/">Google 的 OSS-Fuzz</a>（一个用模糊测试扫描开源软件漏洞的项目）对开源生态积极影响的启发，我们推出 <a href="https://red.anthropic.com/oss-scanner">OSS Scanner</a>，用我们最强的语言模型发现开源代码中的漏洞。虽然我们的通用代码扫描与修补产品 <a href="https://claude.com/product/claude-security">Claude Security</a> 专注于帮助企业防御其系统，但 OSS Scanner 是向开源项目免费提供安全审计。</p>
 <p>这个选择加入式漏洞扫描器的输出将完全由模型生成，无需人工审查或分类。这将实现更快、更频繁的扫描，但也意味着报告有可能不正确或无效。这些报告将由我们最强的模型（包括 Claude Mythos）生成，为开源项目提供最大的防御优势。</p>
 <p>过去几周，我们与数十个开源项目一起验证这条流水线。这些初步披露包含数百份 bug 报告，其中包括多个我们可以串联起来、形成影响这些项目的未经身份验证的远程代码执行漏洞的漏洞。每份报告都包含一个自包含的复现器、对漏洞的解释（在可能的情况下包括用于确定 bug 何时引入的二分法），以及关于如何修复 bug 的候选补丁（如有）。我们现在把这项服务开放给更多开源项目。</p>
@@ -46,11 +47,11 @@
 <li>“我们使用所有可用的最先进工具来寻找问题并强化我们的产品——从而希望让世界更安全一点。OSS Scanner 帮助我们在 curl 中发现了多个值得解决的问题，包括近几年报告的最严重的 curl 漏洞之一。”——Daniel Stenberg，curl</li>
 </ul>
 <p>为验证 OSS Scanner 的一个早期版本，我们请审查我们 CVD 发现的专家渗透测试人员，检查来自扫描器的、跨 48 个项目的 97 个关键和高严重级别漏洞。其中 85 个（88%）达到了我们 CVD 流程的标准。其余 12 个中，11 个是真实但重复的已知问题或扫描中的其他发现，只有一个无效，即“误报”。此后我们已把许多这样的发现发送给维护者，他们很少告诉我们某个高危或严重发现无效，这与<a href="https://red.anthropic.com/2026/cvd/">我们之前的开源工作</a>一致。一些人告诉我们严重级别可能被夸大，或者扫描器误解了项目的威胁模型。我们不能保证扫描器完美，但我们会根据维护者反馈和模型进步持续改进系统。</p>
-<h2>开始使用</h2>
+<h2 id="sec-2">开始使用</h2>
 <p>符合条件项目的核心维护者可以通过向<a href="https://github.com/anthropics/oss-scanner">这个 GitHub 仓库</a>按照标准项目模板提交 PR 来注册，更多指导见<a href="https://red.anthropic.com/oss-scanner">我们的扩展 FAQ</a>。项目是否符合条件基于与 OSS-Fuzz 类似的一组标准：简而言之，项目应对“基础设施和用户安全有关键影响”，我们将逐案决定。</p>
 <p><i>无论 OSS Scanner 是否适合你，我们新的</i><i><a href="https://www.anthropic.com/news/cyber-verification-program">网络验证项目</a></i><i>为符合条件的安全专业人士提供先进网络能力和更少阻拦的分类器。</i><i><a href="https://claude.com/contact-sales/claude-for-oss">Claude for OSS</a></i><i>提供免费的 Claude Max 20x 订阅，帮助修复漏洞并改进 OSS 项目。</i></p>
 </article>
-<nav class="postnav"><a class="prev" href="../alignment/investigating-unintended-model-actions.html"><span class="lbl">← 上一篇</span><span class="ttl">调查评估与内部使用中出现的模型非预期行为</span></a><a class="next" href="../science/the-missing-map-of-the-sky.html"><span class="lbl">下一篇 →</span><span class="ttl">缺失的天空地图</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../alignment/investigating-unintended-model-actions.html"><span class="lbl">← 上一篇</span><span class="ttl">调查评估与内部使用中出现的模型非预期行为</span></a><a class="next" href="../science/the-missing-map-of-the-sky.html"><span class="lbl">下一篇 →</span><span class="ttl">缺失的天空地图</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

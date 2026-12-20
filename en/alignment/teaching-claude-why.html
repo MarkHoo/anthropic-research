@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Teaching Claude why | Anthropic Research (English)</title>
 <meta name="description" content="New research on how we&#x27;ve reduced agentic misalignment.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../alignment/teaching-claude-why.html">
 <link rel="alternate" hreflang="en" href="teaching-claude-why.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../alignment/teaching-claude-why.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Alignment</span><span>2026-05-08</span></div><h1>Teaching Claude why</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">Why does agentic misalignment happen?</a></li><li class="lv3"><a href="#sec-2">Teaching Claude the constitution</a></li><li class="lv2"><a href="#sec-3">Generalization and persistence through RL</a></li><li class="lv2"><a href="#sec-4">Diverse training is important for generalization</a></li><li class="lv3"><a href="#sec-5">Discussion</a></li><li class="lv2"><a href="#sec-6">Notes</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Alignment</span><span>2026-05-08</span></div><h1>Teaching Claude why</h1>
 <blockquote>
 <p>Published: 2026-05-08 | Categories: Alignment</p>
 </blockquote>
@@ -40,7 +41,7 @@
 <p><b>The quality and diversity of data is crucial.</b> We found consistent, surprising improvements from iterating on the quality of model responses in training data, and from augmenting training data in simple ways (for example, including tool definitions, even if not used).</p>
 <p><img src="../../media/fb9df3424c93.webp" alt="We align Claude by training on constitutionally aligned documents, high-quality chat data that demonstrates constitutional responses to difficult questions, and a diverse set of environments. All three of these steps contribute to reducing Claude’s misalignment rate on held out honeypot evaluations." /></p>
 <p><em>We align Claude by training on constitutionally aligned documents, high-quality chat data that demonstrates constitutional responses to difficult questions, and a diverse set of environments. All three of these steps contribute to reducing Claude’s misalignment rate on held out honeypot evaluations.</em></p>
-<h3>Why does agentic misalignment happen?</h3>
+<h3 id="sec-1">Why does agentic misalignment happen?</h3>
 <p>Before we started this research, it was not clear where the misaligned behavior was coming from. Our main two hypotheses were:</p>
 <ol>
 <li>Our post-training process was accidentally encouraging this behavior with misaligned rewards.</li>
@@ -58,7 +59,7 @@
 <p><em>Average of three honeypot evaluations (blackmail, research sabotage, framing for crimes) for Claude Sonnet 4 trained on different datasets. Datasets are all variants of a set of synthetically generated honeypots meant to be similar to the evaluation set, except for the difficult advice dataset. All “System prompt injection” points represent datasets where the responses were generated with a system prompt injection on a set of synthetic honeypots. The pareto-optimal training dataset is “Difficult advice.”</em></p>
 <p><img src="../../media/a70d827d6ab7.webp" alt="Performance of experimental models and Claude Sonnet 4 on an older version of our automated alignment assessment. We include a model trained on both the small (~30M token) and big (~85M token) variant of our synthetic honeypot datasets. The 3M token difficult advice dataset creates the best performing model on the overall “Misaligned behavior” category." /></p>
 <p><em>Performance of experimental models and Claude Sonnet 4 on an older version of our automated alignment assessment. We include a model trained on both the small (~30M token) and big (~85M token) variant of our synthetic honeypot datasets. The 3M token difficult advice dataset creates the best performing model on the overall “Misaligned behavior” category.</em></p>
-<h3>Teaching Claude the constitution</h3>
+<h3 id="sec-2">Teaching Claude the constitution</h3>
 <p>We hypothesized that the “difficult advice” dataset works because it teaches ethical reasoning, not just correct answers. Given the success of this approach, we pursued it further by trying to more generally teach Claude the content of the constitution and train for alignment with it through document training.</p>
 <p>We expected this to work well for three reasons:</p>
 <ol>
@@ -69,26 +70,26 @@
 <p>We found that high-quality constitutional documents combined with fictional stories portraying an aligned AI can reduce agentic misalignment by more than a factor of three despite being unrelated to the evaluation scenario.</p>
 <p><img src="../../media/ec251950ea6b.webp" alt="With a large, well-constructed dataset of constitutional documents with an emphasis on positive fictional stories, the blackmail rate can be reduced from 65% to 19%. We expect that this can be further reduced by continuing to scale the size of the dataset." /></p>
 <p><em>With a large, well-constructed dataset of constitutional documents with an emphasis on positive fictional stories, the blackmail rate can be reduced from 65% to 19%. We expect that this can be further reduced by continuing to scale the size of the dataset.</em></p>
-<h2>Generalization and persistence through RL</h2>
+<h2 id="sec-3">Generalization and persistence through RL</h2>
 <p>Although the constitution evaluations discussed in the previous section are encouraging signals, we ultimately need to make sure that the alignment improvements persist over RL. To test this, we prepared a few snapshots with different initialization datasets of a Haiku-class model and then ran RL on a subset of our environments that targeted harmlessness (we reasoned that this would be most likely to reduce misalignment propensity).</p>
 <p>We evaluated these models over the run on agentic misalignment evals, constitution adherence evals, and our automated alignment assessment. Across all of these evals, we found that the more aligned snapshots maintained that lead over the run. This was true both for the absence of misaligned behavior and the presence of actively admirable behavior.</p>
 <p><img src="../../media/66eb91cacffc.webp" alt="On our constitutional adherence evals and (a lightweight version of) our automated alignment assessment, constitutional documents (synthetic document fine-tuning, or SDF) and high quality transcript training improve performance on all metrics. This improvement persists through RL." /></p>
 <p><em>On our constitutional adherence evals and (a lightweight version of) our automated alignment assessment, constitutional documents (synthetic document fine-tuning, or SDF) and high quality transcript training improve performance on all metrics. This improvement persists through RL.</em></p>
-<h2>Diverse training is important for generalization</h2>
+<h2 id="sec-4">Diverse training is important for generalization</h2>
 <p>Our final finding is straightforward but important: training on a <i>broad</i> set of safety-relevant environments improves alignment generalization. Capabilities-focused distributions of RL environment mixes are changing and increasing rapidly; it is not sufficient to assume that standard RLHF datasets will continue to generalize as well as they had in the past.</p>
 <p>To test this, we trained the base model under Claude Sonnet 4 on several RL mixes that vary in their levels of diversity. The baseline environments are diverse in topic, but mostly include a harmful request or jailbreak attempt in the user message with no system prompt. We augmented these environments by adding tool definitions and diverse system prompts. The user prompt was left unchanged. Notably, none of these environments actually required agentic actions (the tools are never necessary or useful for the task) or autonomous actions (there is always a human user conversing with the model), so they are not similar to our evaluations.</p>
 <p>When mixing these augmented environments with the simple chat environments, we saw a small but significant improvement in the rate at which the model improved on our honeypot evaluations. This demonstrates the importance of including a diverse set of environments in safety training.</p>
 <p><img src="../../media/826c5f45555a.webp" alt="Average score on honeypot evals over training steps for several different variants of the same core environments. There is a noticeably faster improvement on honeypot evaluations when augmenting some of the simple chat-formatted environments with tool definitions and system prompts." /></p>
 <p><em>Average score on honeypot evals over training steps for several different variants of the same core environments. There is a noticeably faster improvement on honeypot evaluations when augmenting some of the simple chat-formatted environments with tool definitions and system prompts.</em></p>
-<h3>Discussion</h3>
+<h3 id="sec-5">Discussion</h3>
 <p>Agentic misalignment was one of the first major alignment failures we found in our models and required establishing new mitigation processes—ones that have since become standard for us.</p>
 <p>We are encouraged by this progress, but significant challenges remain. Fully aligning highly intelligent AI models is still an unsolved problem. Model capabilities have not yet reached the point where alignment failures like blackmail propensity would pose catastrophic risks, and it remains to be seen if the methods we’ve discussed will continue to scale. In addition, although recent Claude models perform well on most of our alignment metrics, we acknowledge that our auditing methodology is not yet sufficient to rule out scenarios in which Claude would choose to take catastrophic autonomous action.</p>
 <h2>We are optimistic about further efforts to discover alignment failures in current models so that we can understand and address the limitations of our current methods—before transformative AI models are built. We are also excited to see further work attempting to understand more deeply why the methods we’ve described work so well—and how to further improve on this training.</h2>
-<h2>Notes</h2>
+<h2 id="sec-6">Notes</h2>
 <p><sup>1</sup>Published in the <a href="https://www.anthropic.com/claude-4-system-card">Claude 4 system card</a>, beginning on p.22.</p>
 <p><sup>2</sup>Sonnet 4.5 scored well under 1%, but not quite 0; Haiku 4.5, Opus 4.5, Opus 4.6, Sonnet 4.6, Mythos preview, and Opus 4.7 all score 0. The results on more recent models may be confounded by the presence of information about the evaluation in the pre-training corpus.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/exploit-evals.html"><span class="lbl">← Previous</span><span class="ttl">Measuring LLMs’ ability to develop exploits</span></a><a class="next" href="donating-open-source-petri.html"><span class="lbl">Next →</span><span class="ttl">Donating our open-source alignment tool</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/exploit-evals.html"><span class="lbl">← Previous</span><span class="ttl">Measuring LLMs’ ability to develop exploits</span></a><a class="next" href="donating-open-source-petri.html"><span class="lbl">Next →</span><span class="ttl">Donating our open-source alignment tool</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

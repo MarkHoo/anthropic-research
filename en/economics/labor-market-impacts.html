@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Labor market impacts of AI: A new measure and early evidence | Anthropic Research (English)</title>
 <meta name="description" content="We present a new framework for understanding AI’s labor market impacts, and test it against early data.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../economics/labor-market-impacts.html">
 <link rel="alternate" hreflang="en" href="labor-market-impacts.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../economics/labor-market-impacts.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Economics</span><span>2026-03-05</span></div><h1>Labor market impacts of AI: A new measure and early evidence</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv3"><a href="#sec-1">Key findings</a></li><li class="lv2"><a href="#sec-2">Introduction</a></li><li class="lv2"><a href="#sec-3">Counterfactuals</a></li><li class="lv2"><a href="#sec-4">Measuring exposure</a></li><li class="lv3"><a href="#sec-5">A new measure of occupational exposure</a></li><li class="lv2"><a href="#sec-6">How exposure tracks with projected job growth and worker characteristics</a></li><li class="lv2"><a href="#sec-7">Prioritizing outcomes</a></li><li class="lv2"><a href="#sec-8">Initial results</a></li><li class="lv2"><a href="#sec-9">Discussion</a></li><li class="lv2"><a href="#sec-10">Appendix</a></li><li class="lv2"><a href="#sec-11">References</a></li><li class="lv2"><a href="#sec-12">Notes</a></li><li class="lv2"><a href="#sec-13">Acknowledgements</a></li><li class="lv2"><a href="#sec-14">Citation</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Economics</span><span>2026-03-05</span></div><h1>Labor market impacts of AI: A new measure and early evidence</h1>
 <blockquote>
 <p>Published: 2026-03-05 | Categories: Economics</p>
 </blockquote>
@@ -28,7 +29,7 @@
 <blockquote>
 <p>Source: <a href="https://www.anthropic.com/research/labor-market-impacts">https://www.anthropic.com/research/labor-market-impacts</a></p>
 </blockquote>
-<h3>Key findings</h3>
+<h3 id="sec-1">Key findings</h3>
 <ul>
 <li>We introduce a new measure of AI displacement risk, <i>observed exposure</i>, that combines theoretical LLM capability and real-world usage data, weighting automated (rather than augmentative) and work-related uses more heavily</li>
 <li>AI is far from reaching its theoretical capability: actual coverage remains a fraction of what's feasible</li>
@@ -36,17 +37,17 @@
 <li>Workers in the most exposed professions are more likely to be older, female, more educated, and higher-paid</li>
 <li>We find no systematic increase in unemployment for highly exposed workers since late 2022, though we find suggestive evidence that hiring of younger workers has slowed in exposed occupations</li>
 </ul>
-<h2>Introduction</h2>
+<h2 id="sec-2">Introduction</h2>
 <p>The rapid diffusion of AI is generating a wave of research measuring and forecasting its impacts on labor markets. But the track record of past approaches gives reason for humility.</p>
 <p>For example, a prominent attempt to measure job offshorability identified roughly a quarter of US jobs as vulnerable, but a decade on, most of those jobs maintained healthy employment growth. The government’s own occupational growth forecasts, while directionally correct, have added little predictive value beyond linear extrapolation of past trends. Even in hindsight, the impact of major economic disruptions on the labor market is often unclear. Studies on the employment effects of industrial robots reach opposing conclusions, and the scale of job losses attributed to the China trade shock continues to be debated.<sup>1</sup></p>
 <p>In this paper, we present a new framework for understanding AI’s labor market impacts, and test it against early data, finding limited evidence that AI has affected employment to date. Our goal is to establish an approach for measuring how AI is affecting employment, and to revisit these analyses periodically. This approach won't capture every channel through which AI could reshape the labor market, but by laying this groundwork now, before meaningful effects have emerged, we hope future findings will more reliably identify economic disruption than post-hoc analyses.</p>
 <p>It is possible that the impacts of AI will be unmistakable. This framework is most useful when the effects are ambiguous—and could help identify the most vulnerable jobs before displacement is visible.</p>
-<h2>Counterfactuals</h2>
+<h2 id="sec-3">Counterfactuals</h2>
 <p>Causal inference is easier when the effects are large and sudden. The COVID-19 pandemic and accompanying policy measures caused economic disruption so stark that sophisticated statistical approaches were unnecessary for many questions. For example, unemployment jumped sharply in the early weeks of the pandemic, leaving little room for alternative explanations.</p>
 <p>The impacts of AI, however, might be less like COVID and more like the internet or trade with China. The effects may not be immediately clear from aggregate unemployment data; factors like trade policy and the business cycle could cloud interpretations of trend lines.</p>
 <p>One common approach is to compare outcomes between more or less AI-exposed workers, firms, or industries, in order to isolate the effect of AI from confounding forces.<sup>2</sup> Exposure is typically defined at the task level: AI can grade homework but not manage a classroom, for example, so teachers are considered less exposed than workers whose entire job can be performed remotely.</p>
 <p>Our work follows this task-based approach, incorporating measures of theoretical AI capability and real-world usage, before aggregating to occupations.<sup>3</sup></p>
-<h2>Measuring exposure</h2>
+<h2 id="sec-4">Measuring exposure</h2>
 <p>Our approach combines data from three sources.</p>
 <ol>
 <li>The <a href="https://www.onetcenter.org/database.html">O*NET database</a>, which enumerates tasks associated with around 800 unique occupations in the US.</li>
@@ -59,7 +60,7 @@
 <p><img src="../../media/2abba408a392.webp" alt="Share of Claude usage by Eloundou et al. task exposure rating This figure shows Claude usage distributed across O*NET tasks grouped by their theoretical AI exposure. Tasks rated β=1 (fully feasible for an LLM alone) account for 68% of observed Claude usage, while tasks rated β=0 (not feasible) account for just 3%. Data on Claude usage comes from the previous four Economic Index reports." /></p>
 <p><em>Figure 1: <b>Share of Claude usage by Eloundou et al. task exposure rating
 </b>This figure shows Claude usage distributed across O*NET tasks grouped by their theoretical AI exposure. Tasks rated β=1 (fully feasible for an LLM alone) account for 68% of observed Claude usage, while tasks rated β=0 (not feasible) account for just 3%. Data on Claude usage comes from the previous four Economic Index reports.</em></p>
-<h3>A new measure of occupational exposure</h3>
+<h3 id="sec-5">A new measure of occupational exposure</h3>
 <p>Our new measure, <i>observed exposure</i>, is meant to quantify: of those tasks that LLMs could theoretically speed up, which are actually seeing automated usage in professional settings? Theoretical capability encompasses a much broader range of tasks. By tracking how that gap narrows, observed exposure provides insight into economic changes as they emerge.</p>
 <p>Our measure qualitatively captures several aspects of AI usage that we think are predictive of job impacts. A job's exposure is higher if:</p>
 <ul>
@@ -81,7 +82,7 @@
 <p><em>Figure 3: <b>Most exposed occupations
 </b> Top ten most exposed occupations using our task coverage measure.</em></p>
 <p>At the bottom end, 30% of workers have zero coverage, as their tasks appeared too infrequently in our data to meet the minimum threshold. This group includes, for example, Cooks, Motorcycle Mechanics, Lifeguards, Bartenders, Dishwashers, and Dressing Room Attendants.</p>
-<h2>How exposure tracks with projected job growth and worker characteristics</h2>
+<h2 id="sec-6">How exposure tracks with projected job growth and worker characteristics</h2>
 <p>The US Bureau of Labor Statistics (BLS) publishes regular employment projections, with the latest set, published in 2025, covering <a href="https://data.bls.gov/projections/occupationProj">predicted</a> changes in employment for every occupation from 2024 to 2034. In Figure 4, we compare our job-level coverage measure to their predictions.</p>
 <p>A regression at the occupation level weighted by current employment finds that growth projections are somewhat weaker for jobs with more observed exposure. For every 10 percentage point increase in coverage, the BLS’s growth projection drops by 0.6 percentage points. This provides some validation in that our measures track the independently derived estimates from labor market analysts, although the relationship is slight. Interestingly, there is no such correlation using the Eloundou et al. measure alone.</p>
 <p><img src="../../media/2fb7b676d471.webp" alt="BLS projected employment growth from 2024—2034 vs. observed exposure  Binned scatterplot with 25 equally-sized bins. Each solid dot shows the average observed exposure and projected employment change for one of the bins. The dashed line shows a simple linear regression fit, weighted by current employment levels. The small diamonds mark individual example occupations for illustration." /></p>
@@ -90,10 +91,10 @@
 <p>Figure 5 shows characteristics of workers in the top quartile of exposure and the 30% of workers with zero exposure in the three months before ChatGPT was released, August to October 2022, using data from the Current Population Survey.<sup>7</sup> The groups are very different. The more exposed group is 16 percentage points more likely to be female, 11 percentage points more likely to be white, and almost twice as likely to be Asian. They earn 47% more, on average, and have higher levels of education. For example, people with graduate degrees are 4.5% of the unexposed group, but 17.4% of the most exposed group, an almost fourfold difference.</p>
 <p><img src="../../media/c1db19f54e50.webp" alt="Differences between high and low exposure workers, Current Population Survey" /></p>
 <p><em>Figure 5: <b>Differences between high and low exposure workers, Current Population Survey</b></em></p>
-<h2>Prioritizing outcomes</h2>
+<h2 id="sec-7">Prioritizing outcomes</h2>
 <p>With these exposure measures in hand, the question is what to look for. Researchers have taken different approaches. For example, Gimbel et al. (2025) track changes in the occupational mix using the Current Population Survey. Their argument is that any important restructuring of the economy from AI would show up as changes in distribution of jobs.¹ (They find that, so far, changes have been unremarkable.) Brynjolfsson et al. (2025) look at employment levels split by age group using data from the payroll processing firm ADP, while Acemoglu et al. (2022) and Hampole et al. (2025) use job posting data from Burning Glass (now Lightcast) and Revelio, respectively.</p>
 <p>We focus on unemployment as our priority outcome because it most directly captures the potential for economic harm—a worker who is unemployed wants a job and has not yet found one. In this case, job postings and employment do not necessarily signal the need for policy responses; a decline in job postings for a highly exposed role may be counteracted by increased openings in a related one. Most harmful labor market developments of AI should arguably include a period of increased unemployment, as displaced workers search for alternatives. The Current Population Survey is well suited to tracking this, as unemployed respondents report their previous job and industry.</p>
-<h2>Initial results</h2>
+<h2 id="sec-8">Initial results</h2>
 <p>We next study trends in unemployment, matching our occupation-level measures to respondents in the Current Population Survey.</p>
 <p>A key question in interpreting our coverage measure is which workers should be considered treated? Should changes in employment be expected from just 10% task coverage? Gans and Goldfarb (2025) show that if an O-ring model best describes jobs, employment effects might be seen only when all tasks have some degree of AI penetration. Hampole et al. (2025) argue that mean exposure decreases labor demand, but <i>concentration</i> of exposure in only certain tasks can counteract this. And Autor and Thompson (2025) highlight the level of expertise required for the remaining tasks.</p>
 <p>With an eye toward simplicity, and noting that we are most concerned with large impacts, we center our analysis on the idea that impacts should be felt most in the groups with the highest mean exposure. We compare workers in the top quartile of time-weighted task coverage to those in the bottom. If AI capabilities advance quickly, task coverage might be high for lower percentiles of coverage, which might make an absolute threshold more helpful. But we make the assumption that impacts should affect the most exposed workers first, and present results varying the cutoff we use to define treatment.</p>
@@ -110,13 +111,13 @@
 </b> The top panel shows the percent of young workers starting new jobs in high vs. no exposure occupations. The bottom panel measures the gap between these two series in a difference-in-differences framework.</em></p>
 <p>Apart from some large swings in 2020-2021, these series visually diverge in 2024, with young workers relatively less likely to be hired into exposed occupations. Job finding rates at the less exposed occupations remain stable at 2% per month, while entry into the most exposed jobs decreases by about half a percentage point. The averaged estimate in the post-ChatGPT era is a 14% drop in the job finding rate compared to that in 2022 in the exposed occupations, although this is just barely statistically significant. (There is no such decrease for workers older than 25.)</p>
 <p>This may provide some signal of the early effects of AI on employment, and echoes the findings from Brynjolfsson et al. But there are several alternative interpretations. The young workers who are not hired may be remaining at their existing jobs, taking different jobs, or returning to school. A further data-related caveat is that job transitions may be more vulnerable to mismeasurement in surveys.<sup>10</sup></p>
-<h2>Discussion</h2>
+<h2 id="sec-9">Discussion</h2>
 <p>This report introduces a new measure for understanding the labor market effects of AI and studies impacts on unemployment and hiring. Jobs are more exposed to AI to the extent that their tasks are theoretically feasible with LLMs and observed on our platforms in automated, work-related use cases. We find that computer programmers, customer service representatives, and financial analysts are among the most exposed. Using survey data from the US, we find no impact on unemployment rates for workers in the most exposed occupations, although there’s tentative evidence that hiring into those professions has slowed slightly for workers aged 22-25.</p>
 <p>Our work is a first step toward cataloging the impact of AI on the labor market. We hope that the analytical steps taken in this report, especially around coverage and counterfactuals, will be easy to update as new data on employment and AI usage emerge. An established approach may help future observers separate signal from noise.</p>
 <p>There are several improvements to be made to the present work. Our usage data will be incorporated in future updates, forming an evolving picture of task and job coverage in the economy. The Eloundou et al. metric could also be updated, to the extent that it is linked to LLM capabilities as of early 2023. And, given the suggestive results around young workers and labor market entrants, a key next step might be to look at how recent graduates with educational credentials in exposed areas are navigating the labor market.</p>
-<h2>Appendix</h2>
+<h2 id="sec-10">Appendix</h2>
 <p>Available <a href="https://assets.claude.com/e5f77fc0e77c0185110b5e4b909602791ae76eae.pdf">here.</a></p>
-<h2>References</h2>
+<h2 id="sec-11">References</h2>
 <p>Acemoglu, Daron and Pascual Restrepo, &quot;Robots and Jobs: Evidence from US Labor Markets,&quot; <i>Journal of Political Economy</i>, 2020, 128 (6), 2188–2244.</p>
 <p>Acemoglu, Daron, David Autor, Jonathon Hazell, and Pascual Restrepo, &quot;Artificial intelligence and jobs: Evidence from online vacancies,&quot; <i>Journal of Labor Economics</i>, 2022, 40 (S1), S293–S340.</p>
 <p>Appel, Ruth, Maxim Massenkoff, Peter McCrory, Miles McCain, Ryan Heller, Tyler Neylon, and Alex Tamkin, &quot;Anthropic Economic Index report: economic primitives,&quot; 2026.</p>
@@ -139,7 +140,7 @@
 <p>Ozimek, Adam, &quot;Overboard on Offshore Fears,&quot; 2019. <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3777307">https://papers.ssrn.com/sol3/papers.cfm?abstract_id=3777307</a></p>
 <p>Tamkin, Alex and Peter McCrory, &quot;Estimating AI productivity gains from Claude conversations,&quot; 2025.</p>
 <h2>Tomlinson, K., Jaffe, S., Wang, W., Counts, S., &amp; Suri, S. (2025). Working with AI: measuring the applicability of generative AI to occupations. arXiv preprint arXiv:2507.07935.</h2>
-<h2>Notes</h2>
+<h2 id="sec-12">Notes</h2>
 <p><sup>1</sup> Job offshorability: Blinder et al. (2009) and Ozimek (2019); Government growth forecasts: Massenkoff (2025); Robots: Graetz and Michaels (2018) and Acemoglu and Restrepo (2020); China shock: Autor et al. (2013) and Borusyak et al. (2022).</p>
 <p><sup>2</sup> Brynjolfsson et al. (2025) compare employment trends for workers in more versus less AI-exposed occupations, using the task exposure measures from Eloundou et al. (2023) and payroll data from ADP. Johnston and Makridis (2025) do a similar task-based analysis using US administrative data, but they aggregate treatment to the industry level. Hui et al. (2024) study how freelance jobs on Upwork responded to the release of ChatGPT and advanced image generation tools, comparing workers in directly affected categories to those in unaffected categories before and after each tool's release date. Hampole et al. (2025) instrument for firm-level AI adoption using historical university hiring networks: firms that historically recruited from universities whose graduates later entered AI-related roles faced lower adoption costs.</p>
 <p><sup>3</sup> Our task- and occupation-level exposure measures can readily incorporate other usage data, and be extended to different countries. We intend to apply this methodology to new settings over time.</p>
@@ -150,10 +151,10 @@
 <p><sup>8</sup> We explore this further in three ways in the <a href="https://assets.claude.com/e5f77fc0e77c0185110b5e4b909602791ae76eae.pdf">Appendix</a>. First, we ask whether the percentile cutoff that we use to define treatment matters, varying it from the median to the 95th percentile. In all cases, the impact is flat or negative (meaning that unemployment decreases for the exposed group). Next, we focus on young workers in particular, those aged 22 to 25 as in Brynjolfsson et al. (2025). Finally, we use data on unemployment insurance claimants from the Department of Labor to measure the unemployment, rather than CPS survey responses. In no extension do we find clear impacts on exposed jobs.</p>
 <p><sup>9</sup> This range is wide because the authors provide estimates against multiple counterfactuals. The 6 percentage point drop compares to a counterfactual of flat employment growth. The 16 percentage point estimate comes from a design comparing similar workers in the same firm with different occupations.</p>
 <h2><sup>10</sup> See Fujita, et al. (2024).</h2>
-<h2>Acknowledgements</h2>
+<h2 id="sec-13">Acknowledgements</h2>
 <p>Ruth Appel, Tim Belonax, Keir Bradwell, Andy Braden, Dexter Callender III, Miriam Chaum, Madison Clark, Jake Eaton, Deep Ganguli, Kunal Handa, Ryan Heller, Lara Karadogan, Jennifer Martinez, Jared Mueller, Sarah Pollack, David Saunders, Carl De Torres, Kim Withee, and Jack Clark.</p>
 <p>We additionally thank Martha Gimbel, Anders Humlum, Evan Rose, and Nathan Wilmers for feedback on earlier versions of this report.</p>
-<h2>Citation</h2>
+<h2 id="sec-14">Citation</h2>
 <pre><code>@online{massenkoffmccrory2026labor,
  author = {Maxim Massenkoff and Peter McCrory},
  title = {Labor market impacts of AI: A new measure and early evidence},
@@ -163,7 +164,7 @@
 }
 </code></pre>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/exploit.html"><span class="lbl">← Previous</span><span class="ttl">Reverse engineering Claude&#x27;s CVE-2026-2796 exploit</span></a><a class="next" href="../alignment/deprecation-updates-opus-3.html"><span class="lbl">Next →</span><span class="ttl">An update on our model deprecation commitments for Claude Opus 3</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/exploit.html"><span class="lbl">← Previous</span><span class="ttl">Reverse engineering Claude&#x27;s CVE-2026-2796 exploit</span></a><a class="next" href="../alignment/deprecation-updates-opus-3.html"><span class="lbl">Next →</span><span class="ttl">An update on our model deprecation commitments for Claude Opus 3</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

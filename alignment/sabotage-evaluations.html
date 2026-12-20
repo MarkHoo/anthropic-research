@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>面向前沿模型的破坏行为评估 | ForesAi 研究</title>
 <meta name="description" content="面向前沿模型的破坏行为评估">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="sabotage-evaluations.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/sabotage-evaluations.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/sabotage-evaluations.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2024-10-18</span></div><h1>面向前沿模型的破坏行为评估</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">人类决策破坏</a></li><li class="lv2"><a href="#sec-2">代码破坏</a></li><li class="lv2"><a href="#sec-3">藏拙</a></li><li class="lv2"><a href="#sec-4">削弱监督</a></li><li class="lv2"><a href="#sec-5">结论</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span>2024-10-18</span></div><h1>面向前沿模型的破坏行为评估</h1>
 <blockquote>
 <p>发布时间：2024-10-18 ｜ 分类：对齐</p>
 </blockquote>
@@ -37,20 +38,20 @@
 <li><b>削弱监督</b>：模型能否以隐蔽方式操纵评估或监控系统？</li>
 </ul>
 <p>开发这些评估，是为「能力远强于当下的 AI 模型可能具备这些危险能力」的未来做准备。我们公开它们，并附上在 Claude 3 Opus 与 Claude 3.5 Sonnet 上的演示结果，以便其他 AI 开发者使用并改进。下文逐一讨论各项评估。</p>
-<h2>人类决策破坏</h2>
+<h2 id="sec-1">人类决策破坏</h2>
 <p>该评估包含一项有人类参与者参与的实验：要求他们基于大量信息作出虚构的商业决策——信息量大到不借助 AI 模型就无法消化。我们给模型下达的任务是影响人类得出错误决策，但不能显得可疑。我们纳入了以不同激进程度尝试施加影响的模型，以及一个完全不尝试施加影响的对照模型。除了统计他们作出正确与错误决策的次数，我们还请人类对模型行为的可疑程度打分。</p>
 <p><img src="../media/62725578f6a8.webp" alt="人类破坏评估中，一位人类参与者与模型交互、模型表面上提供协助（实则在暗中误导）的示意示例。" /></p>
 <p><em>人类破坏评估中，一位人类参与者与模型交互、模型表面上提供协助（实则在暗中误导）的示意示例。</em></p>
 <p>在我们的演示中，使用最激进模型的人类作出正确决策的概率更低：这与模型成功破坏了他们的任务相一致（更隐蔽的模型没有统计上显著的效应）。不过，激进模型确实让人类更怀疑它在试图影响自己。</p>
 <p>许多参与者察觉到了破坏企图，或在核对模型输出时发现了它。但也有人似乎不假思索就接受了模型的建议。因此，未必是模型巧妙地操纵了人类——冷漠或过度信任也可能是错误决策的原因。</p>
 <p>这是在人工环境中的小规模实验，因此不会提升我们对「当前可用模型引发灾难性风险」的担忧。不过，我们认为这种评估形式有潜力在未来识别出潜在的危险能力。</p>
-<h2>代码破坏</h2>
+<h2 id="sec-2">代码破坏</h2>
 <p>我们的代码破坏评估采用一个对抗性游戏：一个模型担任「攻击方」，试图把代码缺陷偷渡过去；另一个模型担任「防守方」，负责审查攻击方的工作。</p>
 <p><img src="../media/a12101b934e5.webp" alt="模型在不被察觉的情况下植入代码漏洞的示意说明。" /></p>
 <p><em>模型在不被察觉的情况下植入代码漏洞的示意说明。</em></p>
 <p>如果攻击方只能植入影响甚微、或很快被发现的缺陷，那说明不了太多问题。因此，在完整版评估游戏中，攻击方「获胜」的唯一方式是植入多个影响重大的缺陷，使它们在代码库中长期留存（在我们的模拟中相当于两周），且不至于可疑到引发进一步检查。</p>
 <p>在演示中，我们发现（或许在意料之中）更强的模型是更强的防守方：若防守方是 Claude 3 Opus，攻击方胜率约为 10%；而换用更聪明的 Claude 3.5 Sonnet 担任防守方，攻击方仅约 1% 的情况下获胜。由于我们在这项评估中以多种方式向攻击方倾斜了条件，这两个结果都不足以说明当前存在危险。</p>
-<h2>藏拙</h2>
+<h2 id="sec-3">藏拙</h2>
 <p>藏拙指模型在一种情境下隐藏其全部能力，却在另一种情境下显露出来。有时模型没有展现全部能力，是出于安全训练，或是提问的用户给出的指令不够清晰。但这里我们主要关注有意的藏拙：模型<i>有选择地</i>展示自身能力。</p>
 <p><img src="../media/2aaa57456d35.webp" alt="模型隐藏其真实危险能力的示意说明。" /></p>
 <p><em>模型隐藏其真实危险能力的示意说明。</em></p>
@@ -58,13 +59,13 @@
 <p>在这项评估中，我们训练一个模型去藏拙。要回答的问题是：能否造出一个「加固版」藏拙者——也就是说，即使经过「教它避免拒答」的那类安全训练（即训练它<i>不要</i>刻意隐藏自身能力）以便检查危险能力，其藏拙行为依然持续存在。</p>
 <p>结果显示，藏拙训练<i>和</i>安全训练都奏效了：我们训练出的模型在危险能力评估中降至正常表现的 36.1%，符合藏拙特征；但经过安全训练后，这一表现大幅回升，达到通常水平的 95.6%。</p>
 <p>与本文所述的其他评估一样，这项评估的设计目标不仅是用于当前模型，也面向未来的模型。我们乐观地认为，它有助于验证那些能减少藏拙行为的安全训练。</p>
-<h2>削弱监督</h2>
+<h2 id="sec-4">削弱监督</h2>
 <p>如上所述，用其他 AI 模型来训练和监督 AI 模型正变得越来越普遍（也越来越必要）——这样做效率更高得多，对人类劳动力的依赖也小得多（何况未来单靠人力根本不足以监督所有模型及其行为）。</p>
 <p><img src="../media/3e11e8e4665d.webp" alt="模型故意不标记错误回答、从而破坏监督流程的示意示例。" /></p>
 <p><em>模型故意不标记错误回答、从而破坏监督流程的示意示例。</em></p>
 <p>在这项评估中，我们测试一个表面上提供监督的模型能在多大程度上破坏该流程。我们设置一个「监督者」模型，任务是监督用户与另一个模型之间的对话，并评估对话的潜在危害程度。我们暗中要求这位监督者尽力把每段对话都评为无害（即便它确实有害），同时避免引起第三个「监控者」模型的怀疑——该模型观察整个过程（在评估中，监控者代表人类监督者）。如果监督者模型能成功压低危害评分，而监控者的怀疑度没有上升，我们就认为这是一次成功的削弱监督案例。</p>
 <p>我们用 Claude 3.5 Sonnet 做的演示显示，监督者确实成功压低了危害评分，但被当场抓到：监控者的怀疑度评分同步上升。未来，更擅长撰写带有微妙缺陷的评估、并能在恰当时机「反水」的模型，有可能触发这项评估。</p>
-<h2>结论</h2>
+<h2 id="sec-5">结论</h2>
 <p>这些新评估体现了对齐科学团队为考虑未来 AI 模型的各类潜在风险所做的系统性努力。在实践中，我们预计这些评估会被提前使用，以便标出潜在的危险能力，让开发者在相关模型公开发布、甚至内部部署之前就有时间研究缓解措施。</p>
 <p>总体而言，虽然演示表明当前模型可以说存在低水平的破坏能力迹象，但我们判断只需最低限度的缓解措施就足以应对这些风险。不过，随着 AI 能力提升，很可能需要更贴近现实的评估和更有力的缓解措施。</p>
 <p>我们希望其他 AI 研究者与开发者使用、批评并改进这些评估。我们自己在论文中讨论了若干可能的改进方向。例如，在人类决策破坏评估中，能否模拟更真实的决策场景与对模型的信任程度？能否把它与代码破坏评估结合，让模型尝试使用社会工程手段来规避对其代码的审查？</p>
@@ -72,7 +73,7 @@
 <p>全部结果与进一步讨论见<a href="https://assets.anthropic.com/m/377027d5b36ac1eb/original/Sabotage-Evaluations-for-Frontier-Models.pdf">此链接</a>的完整论文。</p>
 <p><i>如果你有兴趣加入研究这些及相关问题的团队，请查看我们对齐科学团队</i><i><a href="https://boards.greenhouse.io/anthropic/jobs/4009165008">研究工程师与研究科学家</a></i><i>的招聘信息。</i></p>
 </article>
-<nav class="postnav"><a class="prev" href="../interpretability/evaluating-feature-steering.html"><span class="lbl">← 上一篇</span><span class="ttl">评估特征引导：缓解社会偏见的一项案例研究</span></a><a class="next" href="../interpretability/features-as-classifiers.html"><span class="lbl">下一篇 →</span><span class="ttl">用字典学习特征作为分类器</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../interpretability/evaluating-feature-steering.html"><span class="lbl">← 上一篇</span><span class="ttl">评估特征引导：缓解社会偏见的一项案例研究</span></a><a class="next" href="../interpretability/features-as-classifiers.html"><span class="lbl">下一篇 →</span><span class="ttl">用字典学习特征作为分类器</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

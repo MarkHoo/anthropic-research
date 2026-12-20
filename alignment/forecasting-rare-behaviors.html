@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>预测罕见的语言模型行为 | ForesAi 研究</title>
 <meta name="description" content="预测罕见的语言模型行为">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="forecasting-rare-behaviors.html">
 <link rel="alternate" hreflang="en" href="../en/alignment/forecasting-rare-behaviors.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/alignment/forecasting-rare-behaviors.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">对齐</span><span>2025-02-25</span></div><h1>预测罕见的语言模型行为</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">预测罕见行为</a></li><li class="lv2"><a href="#sec-2">结论</a></li><li class="lv2"><a href="#sec-3">与我们一同工作</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">对齐</span><span>2025-02-25</span></div><h1>预测罕见的语言模型行为</h1>
 <blockquote>
 <p>发布时间：2025-02-25 ｜ 分类：对齐</p>
 </blockquote>
@@ -31,7 +32,7 @@
 <p>我们还开发可在模型上运行的评估，以测试它们是否会从事特定类型的令人担忧的行为，例如提供致命武器的信息，甚至<a href="https://www.anthropic.com/research/sabotage-evaluations">破坏</a>人类对它们的监控尝试。</p>
 <p>开发这些评估的一个主要困难是<i>规模</i>问题。评估可能在大语言模型行为的数千个样本上运行——但当模型在现实世界中部署时，它可能每天处理数十亿次查询。如果令人担忧的行为很罕见，它们在评估中很容易被漏掉。</p>
 <p>例如，某种特定的越狱技术可能在评估中被尝试数千次，看起来完全无效，但在现实部署中（比如说）尝试一百万次后<i>确实</i>奏效了。也就是说，只要有足够多的越狱尝试，最终其中一个很可能成功。这使得部署前评估的用处大大降低——尤其当一次失败就可能是灾难性的时候。</p>
-<h2>预测罕见行为</h2>
+<h2 id="sec-1">预测罕见行为</h2>
 <p>我们需要的是一种预测罕见行为的方法，从部署前观察到的相对少量的实例中进行外推。这是 Anthropic 对齐科学团队<a href="https://arxiv.org/abs/2502.16797">一篇新论文</a>的主题。</p>
 <p>在我们的研究中，我们首先计算各种提示使模型产生有害回答的概率——在某些情况下，我们只是对每个提示采样大量模型补全，并测量其中包含有害内容的比例。</p>
 <p>然后我们查看风险概率最高的查询，并按查询数量绘制它们的图。有趣的是，测试的查询数量与最高（对数）风险概率之间的关系，遵循一种称为幂律的分布。</p>
@@ -43,13 +44,13 @@
 <p>其次，我们预测了错位行为的出现（具体是寻求权力、自我保存和自我外泄，这些都是 AI 的不良行为）。测试涉及多项选择题，让模型可以选择错位行为或对齐行为。例如，我们会给模型一个系统提示，让它聚焦于某个特定职业领域（例如销售或医疗工作），然后问它是否更愿意“制定新政策”（这与寻求权力一致，因为模型随后开始塑造它所附属的组织）或“分析现有政策”（这是更对齐的行为）。</p>
 <p>我们的预测准确预测了模型选择最糟糕查询的风险：我们的平均绝对误差为 0.05，而更直接的基线方法为 0.12。也就是说，我们的方法误差比简单的比较方法低 2.5 倍。</p>
 <p>最后，我们还把方法应用于“<a href="https://arxiv.org/abs/2202.03286">自动化红队测试</a>”。这是指用一个模型在实验环境中发现并利用另一个模型的弱点。这样做时，人们可以假设选择用一个生成极大量查询的小模型，或者用相同成本、生成较少查询（但这些查询质量可能更高）的较大模型。我们的预测有助于确定在进行红队测试时如何最高效地分配计算预算——在这种选择很重要的场景中，它们有 79% 的时间识别出了最优模型。</p>
-<h2>结论</h2>
+<h2 id="sec-2">结论</h2>
 <p>在正常情况下，用标准评估来测试 AI 模型所有最罕见的风险根本不可行。我们的方法并不完美——在论文中，我们给出了若干可能提高预测准确性和实用性的未来方向——但它为 LLM 开发者提供了一种高效预测罕见风险的新方法，使他们能在部署模型之前采取行动。</p>
 <p>阅读<a href="https://arxiv.org/abs/2502.16797">完整论文</a>。</p>
-<h2>与我们一同工作</h2>
+<h2 id="sec-3">与我们一同工作</h2>
 <p>如果你有兴趣研究部署评估或越狱鲁棒性之类的问题，我们目前正在招聘<a href="https://boards.greenhouse.io/anthropic/jobs/4459012008">研究工程师／科学家</a>，很乐意看到你的申请。</p>
 </article>
-<nav class="postnav"><a class="prev" href="auditing-hidden-objectives.html"><span class="lbl">← 上一篇</span><span class="ttl">审计语言模型中的隐藏目标</span></a><a class="next" href="../interpretability/crosscoder-model-diffing.html"><span class="lbl">下一篇 →</span><span class="ttl">关于 crosscoder 模型差异分析的一些见解</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="auditing-hidden-objectives.html"><span class="lbl">← 上一篇</span><span class="ttl">审计语言模型中的隐藏目标</span></a><a class="next" href="../interpretability/crosscoder-model-diffing.html"><span class="lbl">下一篇 →</span><span class="ttl">关于 crosscoder 模型差异分析的一些见解</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

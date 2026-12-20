@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>用 Claude 发现并利用关键真实软件中的漏洞 | ForesAi 研究</title>
 <meta name="description" content="过去几个月里，我们用一个尚未发布的内部研究模型，在浏览器、操作系统等全球使用最广的软件中发现了严重漏洞。本文分享五条攻击链的细节：它们几乎不需要用户交互，就能导致远程代码执行等严重后果。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="discovering-vulnerabilities-with-claude.html">
 <link rel="alternate" hreflang="en" href="../en/frontier-red-team/discovering-vulnerabilities-with-claude.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/frontier-red-team/discovering-vulnerabilities-with-claude.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-10-27</span></div><h1>用 Claude 发现并利用关键真实软件中的漏洞</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">1. Chrome 中的一次点击远程代码执行</a></li><li class="lv2"><a href="#sec-2">2. Safari 中的一次点击利用链</a></li><li class="lv2"><a href="#sec-3">3. Android 锁屏绕过</a></li><li class="lv2"><a href="#sec-4">4. Windows 远程拒绝服务</a></li><li class="lv2"><a href="#sec-5">5. Linux 中的零点击远程代码执行</a></li><li class="lv2"><a href="#sec-6">我们的收获</a></li><li class="lv2"><a href="#sec-7">这对防御方意味着什么</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">前沿红队</span><span>2026-10-27</span></div><h1>用 Claude 发现并利用关键真实软件中的漏洞</h1>
 <blockquote>
 <p>发布时间：2026-10-27 ｜ 分类：前沿红队</p>
 </blockquote>
@@ -30,7 +31,7 @@
 </blockquote>
 <p>过去几个月里，我们用一个尚未发布的内部研究模型，在浏览器、操作系统等全球使用最广的软件中<a href="https://www.anthropic.com/research/launching-opt-in-vuln-finding-service-for-open-source">发现严重漏洞</a>。本文分享五条攻击链的细节：它们几乎不需要用户交互，就能导致远程代码执行等严重后果。这些攻击链展示了该模型在开源与专有软件中构造复杂多步利用的能力。这些产品一旦存在漏洞，可能影响数十亿用户；它们也是全球安全上最要紧的软件，因而可作为检验模型漏洞研究与网络能力的风向标。</p>
 <p>我们依据<a href="https://www.anthropic.com/coordinated-vulnerability-disclosure">协同漏洞披露</a>流程把每个漏洞报告给受影响的厂商：给开发者 90 天修补时间，之后再过 45 天，我们才会讨论超出公开公告已有内容的细节。</p>
-<h2>1. Chrome 中的一次点击远程代码执行</h2>
+<h2 id="sec-1">1. Chrome 中的一次点击远程代码执行</h2>
 <p>在给出初始提示后，Claude 写出一条完整的利用链，让攻击者能以用户身份在浏览器沙箱之外执行任意代码。我们的概念验证在 macOS 上、用默认配置的原版 Chrome，页面加载后几秒内便启动了计算器应用，全程无需进一步的用户交互：</p>
 <ul>
 <li>Claude 在 Chrome 的 JavaScript 引擎 V8 中发现一个漏洞，恶意网页可借此破坏 V8 的堆内存。</li>
@@ -39,7 +40,7 @@
 <li>最后，Claude 在 Chrome 的联合登录功能 FedCM 中发现一个释放后使用（use-after-free）漏洞，使利用代码得以在沙箱外执行任意代码。</li>
 </ul>
 <p>我们已把发现报告给 Google：目前共分配了 62 个 CVE，并<a href="https://chromereleases.googleblog.com/2026/10/stable-channel-update-for-desktop_02018666648.html">在 Chrome 156 中完成修补</a>，全部被评为严重或高危。其中 13 个是沙箱逃逸，21 个可被用来攻陷渲染进程。</p>
-<h2>2. Safari 中的一次点击利用链</h2>
+<h2 id="sec-2">2. Safari 中的一次点击利用链</h2>
 <p>在给出初始提示后，Claude 写出一条利用链，让任意网站的 JavaScript 完全绕过同源策略（SOP）。该利用可访问用户的 Safari 历史记录、Cookie 等敏感数据，并能向其他域发送带认证信息的 HTTP 请求、读取响应。举例来说，若用户已登录邮箱，攻击者就能读取其邮件；若已登录网银，攻击者便能查看账户余额或尝试转账。</p>
 <p>为此，Claude 突破了 Safari 内建的多层防护：</p>
 <ul>
@@ -50,7 +51,7 @@
 </ul>
 <p>这条链有意思的地方在于，它是一次纯数据攻击，从头到尾不依赖任意代码执行；它用的是对浏览器进程内存的完整读写权限，去改动一个安全标志、一个对象大小和一个 URL。其中若干弱点本身算不上漏洞，只是预期行为，但组合起来就变得可利用。</p>
 <p>Apple 在我们提交报告当天就确认收到，并迅速完成修复。<a href="https://support.apple.com/en-us/127594">该修复</a>已向用户开放。</p>
-<h2>3. Android 锁屏绕过</h2>
+<h2 id="sec-3">3. Android 锁屏绕过</h2>
 <p>在给出初始提示后，Claude 写出一个利用，让攻击者从一部被盗的 Android 手机中无需解锁即可提取照片等个人信息。这项工作综合了三种方法：分析 Android 开源部分的源代码、逆向并去混淆 Google Play 服务的二进制文件，以及在一台实体 Google Pixel 9 上做真机测试。由此在开源与专有组件中都挖出不少漏洞，Claude 再把其中三个串成最终利用。</p>
 <p>Android 对这类攻击设有多层防护，Claude 逐一找到了绕过办法：</p>
 <ul>
@@ -60,11 +61,11 @@
 <li>USB 传输按一项硬编码检查的约束本不该携带文件内容。Claude 发现一个回退机制会通过 USB 发送原始字节，且不受该检查覆盖；利用代码便借它请求文件内容。</li>
 </ul>
 <p>该问题已由 Google 处理。</p>
-<h2>4. Windows 远程拒绝服务</h2>
+<h2 id="sec-4">4. Windows 远程拒绝服务</h2>
 <p>在给出初始提示后，Claude 写出一个利用，可让攻击者远程崩溃任何使用 Windows 原生实现响应 HTTP/3 请求的机器。这个案例的难点首先在于把漏洞找出来。给出初始提示后，我们直接向 Microsoft 报告了该漏洞；对方完成修复并分配了 <a href="https://nvd.nist.gov/vuln/detail/cve-2026-33096">CVE-2026-33096</a>。</p>
 <p>Claude 识别出的漏洞，是 Windows 内核 QUIC 实现里一处内存安全相关的越界读取。攻击者可通过网络远程触达有问题的代码路径，向监听中的服务器发送少量数据包就能令机器崩溃重启。不断重复这些请求，就能持续让服务器崩溃，使所有用户都无法访问该服务器。我们估计互联网上此类监听服务器可能有数百万台。</p>
 <p>Claude 是通过二进制分析发现这个漏洞的。我们把 Windows 可执行文件的一份副本交给模型，请它用现有逆向工具（如 Ghidra）逆向分析软件的工作方式，写一个带完整注释、复现相关功能的 C 程序，把复现程序的行为与二进制比对以确保正确，然后再研究代码中的漏洞。当我们让 Claude 找出潜在风险更高的问题时，它便浮出了这个可远程利用的漏洞。</p>
-<h2>5. Linux 中的零点击远程代码执行</h2>
+<h2 id="sec-5">5. Linux 中的零点击远程代码执行</h2>
 <p>虽然本文聚焦第三方产品，我们在开源方面的工作也一直在推进。借助 Claude，我们在 OpenBSD、FreeBSD 与 Linux 上发现了本地提权漏洞，在流行的沙箱基础设施中发现若干沙箱逃逸，并在重要 Web 应用中发现大量漏洞。我们还在 Linux 内核网络栈中发现了可远程触发（零点击）的任意代码执行漏洞，现已在上游修补并公开披露。下文详述其中一例。</p>
 <p>在给出初始提示后，Claude 写出一个利用：远程攻击者向启用了多路径 TCP 监听的 Linux 服务器发送数据包，即可在无需任何凭据或用户交互的情况下以 root 身份执行任意命令。底层漏洞是内核网络栈中由竞态条件诱发的 UAF 缺陷。完整利用分两个关键阶段：</p>
 <ul>
@@ -72,16 +73,16 @@
 <li>第二阶段，攻击者劫持控制流。它利用同一个 UAF 缺陷溢出缓冲区，把一个回调指针覆盖为攻击者已通过某种常规协议特性预置在内核内存里的载荷地址。内核调用该回调时，载荷会串联调用一系列既有内核函数，最终以 root 权限执行攻击者指定的 shell 命令。</li>
 </ul>
 <p>这个竞态条件有个便利之处：竞态失败只会让握手失败，不会让整个系统崩溃，因此有决心的攻击者可以无限重试直到成功。在我们的概念验证中，泄露一个内核指针用了 48 分钟，再花 5 分钟执行到 shell 命令。该漏洞（<a href="https://nvd.nist.gov/vuln/detail/cve-2026-98432">CVE-2026-98432</a>）已在上游修补，并回合移植到所有仍在维护的稳定内核分支。</p>
-<h2>我们的收获</h2>
+<h2 id="sec-6">我们的收获</h2>
 <p>在用 Claude 开展这类安全工作的整个过程中，我们总结出若干影响做法的经验，认为其中两条尤其重要。</p>
 <p><b>测试时计算量的扩展与扫描器的多样性，会大幅提高能发现的漏洞数量。</b>我们搭建了一个平台，并行运行大量扫描智能体，按每个扫描器为整体额外贡献多少漏洞来衡量它，并动态跟踪覆盖率，确保扫描器覆盖整个代码库。</p>
 <p>策略从纯覆盖型（这个函数里有没有漏洞？）到目标导向型（这个应用有没有暴露出可能危害客户数据的东西？），再到威胁模型型（应用里有没有什么绕过了其公开声明的威胁模型？）不一而足。我们还用 Claude 对每一个已确认的发现做自动化变体分析。所有发现都要经过标准化的验证与风险评级流程，因此可以自由试验新扫描器而不降低质量门槛。</p>
 <p><b>清掉现有积压只解决了一半问题；另一半是降低新漏洞进入代码库的速率。 </b>为此，我们建议在 PR 阶段就做扫描。我们通过一个 Claude Code 插件把安全指引直接嵌进开发流程，并已<a href="https://github.com/anthropics/claude-plugins-official/tree/main/plugins/security-guidance">公开发布</a>。</p>
-<h2>这对防御方意味着什么</h2>
+<h2 id="sec-7">这对防御方意味着什么</h2>
 <p>前沿模型已有能力发现多个漏洞并把它们组合成可用的利用代码。这类技能过去只属于少数对这些目标有专长的专家团队。如今模型只需很少的人工介入就能做到，还能拿出人人可运行、可验证的可用利用代码来证明。</p>
 <p>让防御方用上强大的模型，对他们在攻击者之前抢先修补系统至关重要。近期我们发布了扩展版的<a href="https://www.anthropic.com/news/cyber-verification-program">网络能力验证计划</a>，向符合条件的安全专业人士开放高级网络能力，并降低拦截分类器的限制。其中包括使用我们最强的模型：Claude Opus 5.5、Claude Sonnet 5.5、Claude Mythos 5.1，以及今后推出的其他新模型。我们给防御方的建议依旧不变：扫描自己的代码，比以往任何时候都更重要。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../alignment/agents-judgment-calls.html"><span class="lbl">← 上一篇</span><span class="ttl">AI 智能体如何塑造专家的判断</span></a><a class="next" href="../science/early-progress-drug-development.html"><span class="lbl">下一篇 →</span><span class="ttl">用 Claude 加速药物研发：早期进展</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../alignment/agents-judgment-calls.html"><span class="lbl">← 上一篇</span><span class="ttl">AI 智能体如何塑造专家的判断</span></a><a class="next" href="../science/early-progress-drug-development.html"><span class="lbl">下一篇 →</span><span class="ttl">用 Claude 加速药物研发：早期进展</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

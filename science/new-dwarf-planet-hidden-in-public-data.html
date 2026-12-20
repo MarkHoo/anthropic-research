@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>一颗藏在公开数据里的新矮行星 | ForesAi 研究</title>
 <meta name="description" content="多伦多大学天体物理学博士生 Nolan Koblischke 讲述他如何用 Claude，在公开的望远镜档案中找到一颗明亮的新矮行星候选体，与 MIT 的一个团队几乎同时发现。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="new-dwarf-planet-hidden-in-public-data.html">
 <link rel="alternate" hreflang="en" href="../en/science/new-dwarf-planet-hidden-in-public-data.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/science/new-dwarf-planet-hidden-in-public-data.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-12-08</span></div><h1>一颗藏在公开数据里的新矮行星</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">两条并行的搜寻</a></li><li class="lv2"><a href="#sec-2">Claude 如何搜寻</a></li><li class="lv2"><a href="#sec-3">一篇论文，两次独立发现</a></li><li class="lv2"><a href="#sec-4">档案里还藏着什么？</a></li><li class="lv2"><a href="#sec-5">注释</a></li><li class="lv2"><a href="#sec-6">10Holman et al., 2026</a></li><li class="lv2"><a href="#sec-7">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">科学</span><span>2026-12-08</span></div><h1>一颗藏在公开数据里的新矮行星</h1>
 <blockquote>
 <p>发布时间：2026-12-08 ｜ 分类：科学</p>
 </blockquote>
@@ -39,7 +40,7 @@
 <p>发现变少，部分原因或许在于天文学家一直在往哪里看。有些天区比其他天区难搜得多。这类天体之所以能被探测到，是因为可看到它们相对遥远恒星在移动。而沿银河系方向最难看清——拥挤的恒星会掩盖暗弱天体，因此大型搜寻通常集中在较空旷的天区。<sup>5</sup> 所幸，其他望远镜仍对银河系中这条亮带拍摄了十多年，并把图像公开。<sup>6</sup> 我让 Claude 去处理这批数据，最近发现了一颗明亮的新矮行星候选体。</p>
 <p><video controls playsinline muted loop autoplay preload="metadata" src="../media/12c825d0bb23.mp4"></video></p>
 <p><em>这颗矮行星候选体位于银河系的亮带中，自 2010 年以来望远镜恰好多次拍到它。它来回移动，其实是我们自身视点的运动——地球绕太阳公转所致。</em></p>
-<h2>两条并行的搜寻</h2>
+<h2 id="sec-1">两条并行的搜寻</h2>
 <p>10 月，Vera C. Rubin 天文台宣布发现了十余年来海王星外最亮的天体。<sup>7</sup> 随后由 Te Han 领衔的 MIT 团队在 TESS（NASA 一台用于寻找系外行星的小型空间望远镜）的较旧图像中找到了它（<a href="https://arxiv.org/abs/2610.40106">Han et al., 2026a</a>）。该天体太暗，单张图像都看不见，于是他们用了一种叫<i>平移叠加</i>（shift and stack）的技术，把图像汇总成更清晰的画面。TESS 在 27 天内对每片天区拍摄上千张图像。由于每张图像里都含有该天体的一点光，以及来自探测器和天空的随机噪声，直接把图像相加只会把光拉成一道跨多个像素的条纹。因此在相加之前，天文学家要先按该天体的运动平移每张图像，让它的光每次都落在相同像素上。恒星不动，所以在叠加前先被扣掉。对未确认的天体，其速度和方向未知，因此搜寻必须尝试许多可能的路径。</p>
 <p>我并不知道，那支 MIT 团队当时正在研究同样的方法能否找出无人知晓的天体——这正是我也在探索的问题。</p>
 <p>11 月初 Claude Fable 5.2 发布时，我照例拿几道天体物理难题给它。其中一道是寻找「第九行星」——一颗被提出但从未观测到的、位于海王星之外的全尺寸行星：</p>
@@ -53,7 +54,7 @@
 <p>我从用公开档案数据做叠加的技术里受到启发，例如见 <a href="https://arxiv.org/abs/2610.40106">https://arxiv.org/abs/2610.40106</a></p>
 </blockquote>
 <p>不到五小时，Claude 就找到一颗异常明亮的新矮行星候选体。它不是第九行星，但按估算尺寸在已知矮行星与候选体中约排第 20 位。</p>
-<h2>Claude 如何搜寻</h2>
+<h2 id="sec-2">Claude 如何搜寻</h2>
 <p>我给出初始提示后，Claude 先自己写了一套平移叠加软件。在恒星如此密集的天区，扣除星光对天文学家来说是最棘手的步骤之一。任何残留的星光都可能在图像叠加时偶然排成一线，伪装成移动天体。事实上，Claude 在这一点上花的力气比方法里其他任何部分都多，还用植入真实图像的假天体测试了好几种做法。</p>
 <p>接着，Claude 选定搜寻方向，把视线投向银河系亮带北侧的天区，因为那里是矮行星仍可能藏身、而搜寻最不充分的地方之一。对每片天区，它尝试了多达 25,000 条可能路径。尝试这么多条至关重要。事实上，<a href="https://iopscience.iop.org/article/10.3847/PSJ/abc42c">Rice 与 Laughlin（2020）</a>在同样图像的搜寻中，只要多试一些路径，本可能发现这个天体。</p>
 <p>该候选体首次出现在 2019 年 12 月的一片 TESS 天区中。一次探测不足以作数，因为试这么多路径必然会产生看似可信的巧合。真实天体必须在引力运动预期的不同位置被反复看到。Claude 在 2022 与 2023 年的 TESS 图像中再次找到它，随后又在地基的兹威基瞬变设施巡天中找到。在这四年里，这颗矮行星候选体在天空中移动了约七个月亮宽度的距离。之后 Claude 又在 2010 至 2014 年的 Pan-STARRS 图像中、在其预测位置上找到了这个天体。</p>
@@ -61,15 +62,15 @@
 <p><img src="../media/fb3085974f06.webp" alt="该候选体在 2019 年 12 月 3 日 Subaru 图像中出现在预测位置（右）。2010 至 2014 年的 Pan-STARRS 叠加图（左）在该处什么也没有，排除了「Subaru 图像中的光点是背景恒星」这一解释。为便于比较，Subaru 的恒星颜色取自 Pan-STARRS 数据。" /></p>
 <p><em>Figure 3：该候选体在 2019 年 12 月 3 日 Subaru 图像中出现在预测位置（右）。2010 至 2014 年的 Pan-STARRS 叠加图（左）在该处什么也没有，排除了「Subaru 图像中的光点是背景恒星」这一解释。为便于比较，Subaru 的恒星颜色取自 Pan-STARRS 数据。</em></p>
 <p>从测量看，这颗候选体相当可观。按亮度和距离，我们估计其直径 700–900 公里，取决于表面反照率。<sup>9</sup> 约为冥王星直径的三分之一。它离太阳最远处，接近冥王星的两倍远。</p>
-<h2>一篇论文，两次独立发现</h2>
+<h2 id="sec-3">一篇论文，两次独立发现</h2>
 <p>11 月 16 日，也就是我把提示发给 Claude 的七天后，我看到 MIT 团队在 arXiv 上贴了新论文。他们搜了八年的 TESS 图像，找到 11 个海王星外新天体（<a href="https://arxiv.org/abs/2611.18452">Han et al., 2026b</a>）。顺着名单往下读，我认出名为 TESS TNO-2 的那个就是我的天体！</p>
 <p>他们的搜寻范围远比我的广，而我的起点是他们早前的论文。但我与 Claude 合作、以及 MIT 的一支团队，各自在不知对方搜寻的情况下，落到了同一个暗弱光点上。事实上 MIT 的工作也用了 AI，借助了多个 Claude 模型以及 Codex 来协助分析代码和生成图件；不过他们没有让 AI 主导搜寻。</p>
 <p>我与 Te Han 交谈后发现，双方各有可贡献之处。我有 5 次来自 Subaru 与艾萨克·牛顿望远镜、他的团队没有的观测。为拟合轨道，我们寻找最匹配这些观测的绕日路径。把双方测量合并后，我们拟合出的轨道精度约为其团队最初结果的四倍，尤其得益于 Subaru 测出的位置，让我们对该天体所走路径更有信心。此时，团队邀请我作为合著者加入他们的论文。</p>
-<h2>档案里还藏着什么？</h2>
+<h2 id="sec-4">档案里还藏着什么？</h2>
 <p>我的提示简单到天文圈外的人也写得出。事实上，近期已有业余爱好者用 <a href="https://www.nature.com/articles/d41586-026-03790-w">Claude</a> 和 <a href="https://openai.com/index/searching-for-distant-planets-with-astra/">OpenAI 的模型</a>找到系外行星候选体，以及<a href="https://www.scientificamerican.com/article/amateur-astronomers-and-ai-spot-a-potential-dwarf-planet/">另一颗约 600 公里大小的矮行星候选体</a>。让这类搜寻成为可能的一个重要因素，是天文学家通过诸如 Mikulski 空间望远镜档案库这类档案公开了 PB 级数据——我们发现矮行星候选体所用的 TESS 图像正由此提供。</p>
 <p>在我们自己的太阳系里，悬而未决的候选体并不多。从已知天体外推，天文学家粗略估计，在银河系亮带之外还有约 3 个同样明亮的天体未被发现，亮带之内可能更多。<sup>10</sup> 有些很可能早已被拍下却无人留意，就像我们这颗十多年前就已入镜一样。</p>
 <h2>据说 Urbain Le Verrier 发现海王星时，是「用笔尖」发现了一颗行星。近两个世纪后，我得以用 Claude 在几小时内发现一颗矮行星候选体。越来越清楚的是，AI 正让科学家能更广、更快地检索既有数据集。现在的开放问题是：还有多少重大发现正静静躺在未被探索的档案里。</h2>
-<h2>注释</h2>
+<h2 id="sec-5">注释</h2>
 <p><sup>1</sup>动画使用 2014 年 12 月 3 日拍摄的三张 Pan-STARRS1 曝光。冥王星图像来自 NASA，健神星图像来自 ESO。</p>
 <p><sup>2</sup><a href="https://science.nasa.gov/dwarf-planets/eris/">NASA 对阋神星发现的记述</a></p>
 <p><sup>3</sup>五颗为谷神星、冥王星、妊神星、鸟神星和阋神星；四颗为共工星、创神星、塞德娜和亡神星。候选体计数沿用 Mike Brown 2026 年 11 月的统计。</p>
@@ -79,12 +80,12 @@
 <p><sup>7</sup><a href="https://www.rubin.community/t/2026-ed138-a-dwarf-planet-candidate-found-in-early-rubin-data-and-its-data-on-the-rsp/12877">Rubin 太阳系团队的公告</a></p>
 <p><sup>8</sup>H 是标准距离下的亮度，数值越小越亮。H = 4.5 对应约 500 公里，大致是冰质天体成为矮行星可能的门槛。</p>
 <p><sup>9</sup>按反照率 0.11 我们估计约 700 公里；MIT 团队按 0.08 给出约 910 公里。</p>
-<h2><sup>10</sup><a href="https://arxiv.org/abs/2610.38693"><i>Holman et al., 2026</i></a></h2>
-<h2>致谢</h2>
+<h2 id="sec-6"><sup>10</sup><a href="https://arxiv.org/abs/2610.38693"><i>Holman et al., 2026</i></a></h2>
+<h2 id="sec-7">致谢</h2>
 <p>感谢 Jo Bovy 的有益建议与讨论。本次搜寻之所以可能，是因为 TESS、Pan-STARRS1、兹威基瞬变设施、Subaru 的 Hyper Suprime-Cam 以及艾萨克·牛顿望远镜银河面巡天背后的团队公开了观测数据。我用 MAST 与 NASA/IPAC 红外科学档案检索 TESS、Pan-STARRS1 和 ZTF 数据；加拿大天文数据中心帮我找到 Subaru 与艾萨克·牛顿望远镜的观测，并通过 HSC Legacy Archive 与 IGAPS 获取。</p>
 <p>也感谢 Caitlin Love、Xander Balwit、Brice Menard 和 Siddharth Mishra-Sharma 为本文提供编辑协助。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../societal-impacts/multi-agent-governance.html"><span class="lbl">← 上一篇</span><span class="ttl">多智能体治理的政治经济学</span></a><a class="next" href="../economics/social-science-rct.html"><span class="lbl">下一篇 →</span><span class="ttl">编码智能体能加速社会科学吗？</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../societal-impacts/multi-agent-governance.html"><span class="lbl">← 上一篇</span><span class="ttl">多智能体治理的政治经济学</span></a><a class="next" href="../economics/social-science-rct.html"><span class="lbl">下一篇 →</span><span class="ttl">编码智能体能加速社会科学吗？</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

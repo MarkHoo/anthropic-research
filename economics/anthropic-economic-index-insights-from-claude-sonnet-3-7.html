@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anthropic 经济指数：来自 Claude 3.7 Sonnet 的洞见 | ForesAi 研究</title>
 <meta name="description" content="Anthropic 经济指数：来自 Claude 3.7 Sonnet 的洞见">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="anthropic-economic-index-insights-from-claude-sonnet-3-7.html">
 <link rel="alternate" hreflang="en" href="../en/economics/anthropic-economic-index-insights-from-claude-sonnet-3-7.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/economics/anthropic-economic-index-insights-from-claude-sonnet-3-7.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">经济学</span><span>2025-03-27</span></div><h1>Anthropic 经济指数：来自 Claude 3.7 Sonnet 的洞见</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Claude 3.7 Sonnet 发布后有什么变化？</a></li><li class="lv2"><a href="#sec-2">人们如何使用扩展思考模式？</a></li><li class="lv2"><a href="#sec-3">增强与自动化如何随任务和职业变化？</a></li><li class="lv2"><a href="#sec-4">自下而上的 Claude.ai 使用分类体系</a></li><li class="lv2"><a href="#sec-5">结论</a></li><li class="lv2"><a href="#sec-6">与我们一同工作</a></li><li class="lv2"><a href="#sec-7">附录</a></li><li class="lv3"><a href="#sec-8">任务曲线</a></li><li class="lv3"><a href="#sec-9">各职业类别的完整变化</a></li><li class="lv3"><a href="#sec-10">其他交互模式的结果</a></li><li class="lv2"><a href="#sec-11">补充方法细节</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">经济学</span><span>2025-03-27</span></div><h1>Anthropic 经济指数：来自 Claude 3.7 Sonnet 的洞见</h1>
 <blockquote>
 <p>发布时间：2025-03-27 ｜ 分类：经济学</p>
 </blockquote>
@@ -38,19 +39,19 @@
 <p>此外，我们发布首个自下而上的 Claude.ai 使用分类体系。这个新数据集涵盖 630 个细粒度类别，从「帮助解决家庭管道、用水与维护问题」到「就电池技术与充电系统提供指导」。我们希望这种自下而上的分类体系对研究者有用，并揭示出自上而下方法（把使用映射到预定义任务清单）可能漏掉的用例。</p>
 <p>这些分析所用的数据集<a href="https://huggingface.co/datasets/Anthropic/EconomicIndex/">可免费下载</a>。</p>
 <p>继续阅读以了解发现详情。</p>
-<h2>Claude 3.7 Sonnet 发布后有什么变化？</h2>
+<h2 id="sec-1">Claude 3.7 Sonnet 发布后有什么变化？</h2>
 <p>上个月我们推出 Claude 3.7 Sonnet，迄今能力最强、带「扩展思考模式」的模型。我们用发布后 11 天的数据重跑了<a href="https://www.anthropic.com/news/the-anthropic-economic-index">此前的分析</a>，覆盖 100 万条匿名化的 Claude.ai Free 与 Pro 对话。所分析数据绝大多数来自 Claude 3.7 Sonnet，因为它在 Claude.ai 与我们的移动应用中被设为默认。</p>
 <p>提醒一下，我们的隐私保护分析工具 <a href="https://www.anthropic.com/research/clio">Clio</a> 会把每条对话映射到美国劳工部 O*NET 数据库中 17,000 项任务之一。随后我们考察与这些任务相关的职业及高层职业类别中的整体模式。</p>
 <p>看这 100 万条对话的拆分时，我们发现若干职业类别的使用占比略有上升，包括编码、教育与科学。编码用量上升在意料之中，因为 Claude 3.7 Sonnet 在编码基准上分数提升；其他类别的上升则可能反映 AI 在整个经济中的持续扩散、编码在这些领域的新应用，或模型出现了意料之外的能力提升。</p>
 <p><img src="../media/d02c87281a32.webp" alt="自最初的数据样本以来的两个月里，我们观察到编码、教育与科学的用量占比上升。图中显示 O*NET 顶层职业类别在 Claude.ai Free 与 Pro 流量中的份额；灰色为第一份报告（覆盖 12 月–1 月数据）的分布，彩色柱显示新数据（2 月–3 月）中用量份额的上升（绿色）与下降（蓝色）。注意图中是用量份额而非绝对用量。完整职业类别的变化图见附录。" /></p>
 <p><em>自最初的数据样本以来的两个月里，我们观察到编码、教育与科学的用量占比上升。图中显示 O*NET 顶层职业类别在 Claude.ai Free 与 Pro 流量中的份额；灰色为第一份报告（覆盖 12 月–1 月数据）的分布，彩色柱显示新数据（2 月–3 月）中用量份额的上升（绿色）与下降（蓝色）。注意图中是用量份额而非绝对用量。完整职业类别的变化图见附录。</em></p>
-<h2>人们如何使用扩展思考模式？</h2>
+<h2 id="sec-2">人们如何使用扩展思考模式？</h2>
 <p>Claude 3.7 Sonnet 有新的「扩展思考」模式：由用户开启后，模型在回答较复杂问题时可以思考更久。</p>
 <p>分析显示，Claude 3.7 Sonnet 的扩展思考模式主要用于技术与创造性解题情境。与计算机和信息研究科学家相关的任务以近 10% 使用扩展思考居首，其次是软件开发者约 8%；与多媒体艺术家（约 7%）、电子游戏设计师（约 6%）等数字创意角色相关的任务也有可观用量。</p>
 <p>这些早期使用模式揭示了人们何时选择开启扩展思考模式，但关于这一新模型能力，仍有许多重要问题悬而未决。为便于该方向后续研究，我们发布一个新数据集，把每项 O*NET 任务映射到其对应的思考模式使用比例。数据集见我们的 <a href="https://huggingface.co/datasets/Anthropic/EconomicIndex/">Hugging Face 页面</a>。</p>
 <p><img src="../media/4c42c431eeb2.webp" alt="哪些任务的扩展思考模式使用比例最高？图中显示相关任务中思考模式使用率最高的 O*NET 职业；仅展示在数据中占比至少 0.5% 的职业。" /></p>
 <p><em>哪些任务的扩展思考模式使用比例最高？图中显示相关任务中思考模式使用率最高的 O*NET 职业；仅展示在数据中占比至少 0.5% 的职业。</em></p>
-<h2>增强与自动化如何随任务和职业变化？</h2>
+<h2 id="sec-3">增强与自动化如何随任务和职业变化？</h2>
 <p>在上一份报告中，我们分析了 AI 使用在<i>增强型</i>用途（如学习或反复打磨某个输出）与<i>自动化型</i>用途（如让模型直接完成任务或调试报错）之间如何分布。分析显示，新数据里增强与自动化的平衡基本未变，增强仍占用量的 57%。不过自动化与增强的<i>类型</i>确有变化——例如，用户向 Claude 询问不同主题的信息或解释的<i>学习</i>型交互，从约 23% 升到约 28%。</p>
 <p><img src="../media/495287319a1a.webp" alt="两份数据样本（V1 与 V2）之间的两个月里，增强与自动化的平衡相对稳定，但「学习」类对话的份额明显增长。" /></p>
 <p><em>两份数据样本（V1 与 V2）之间的两个月里，增强与自动化的平衡相对稳定，但「学习」类对话的份额明显增长。</em></p>
@@ -62,7 +63,7 @@
 <p><img src="../media/bf1288c89a13.webp" alt="" /></p>
 <p><img src="../media/f388b8408c1f.webp" alt="按交互类型排列的头部职业。对五种交互类别（学习、任务迭代、验证、指令式、反馈循环）中的每一种，我们画出该类别内使用比例最高的职业。例如，图书馆员的学习型交互占比最高（约 56%），文案撰稿人在任务迭代上领先（约 58%）。每个面板还包含该职业中对这一交互模式贡献最大的 ONET 任务；该判断同时基于任务出现频率与该交互模式在此任务内的使用频率。其余学习模式的图见附录。 注意 ONET 的描述未必能最佳地代表 Claude 的实际用途——例如，我们看到「美术家，包括画家、雕塑家与插画家」这一职业有使用量，但 Claude.ai 上的使用大概更偏向数字艺术而非雕塑。仅展示在整体数据集中占比至少 0.5% 的职业。" /></p>
 <p><em>按交互类型排列的头部职业。对五种交互类别（学习、任务迭代、验证、指令式、反馈循环）中的每一种，我们画出该类别内使用比例最高的职业。例如，图书馆员的学习型交互占比最高（约 56%），文案撰稿人在任务迭代上领先（约 58%）。每个面板还包含该职业中对这一交互模式贡献最大的 O<em>NET 任务；该判断同时基于任务出现频率与该交互模式在此任务内的使用频率。其余学习模式的图见附录。 注意 O</em>NET 的描述未必能最佳地代表 Claude 的实际用途——例如，我们看到「美术家，包括画家、雕塑家与插画家」这一职业有使用量，但 Claude.ai 上的使用大概更偏向数字艺术而非雕塑。仅展示在整体数据集中占比至少 0.5% 的职业。</em></p>
-<h2>自下而上的 Claude.ai 使用分类体系</h2>
+<h2 id="sec-4">自下而上的 Claude.ai 使用分类体系</h2>
 <p>迄今我们的研究依赖美国劳工部创建并维护的 O<em>NET 任务与职业数据集。虽然 O</em>NET 覆盖极多任务，但它未必是描述通用模型能力的最佳分类体系——通用模型可用于 O*NET 中并不存在的任务，因而可能被我们的分析漏掉。</p>
 <p>为补上这一缺口，我们发布一份新的、自下而上的 Claude.ai 用户活动模式数据集。它同样由 Clio 生成，使用与上述分析相同的匿名对话数据集，因此可以在自上而下与自下而上两种方法之间作比较。它由 630 个细粒度簇组成，附带描述、普遍度指标与自动化/增强拆分，并按三层层级组织。</p>
 <p>对该数据集的详细分析留待后续工作，这里先点出几个特别有意思的簇：</p>
@@ -74,33 +75,33 @@
 <li>就电池技术与充电系统提供指导</li>
 <li>处理代码与数据库中的时区问题</li>
 </ul>
-<h2>结论</h2>
+<h2 id="sec-5">结论</h2>
 <p>随着模型持续进步，我们对其经济影响的测量也必须同步演进。在第二份报告（覆盖 Claude 3.7 Sonnet 发布以来的数据）中，我们发现编码、教育与科学用例温和上升，增强与自动化的平衡没有变化；Claude 新的扩展思考模式在技术领域与任务中使用频率最高；我们还识别出跨任务与职业的自动化/增强模式。两项分析的数据集均予发布。</p>
 <p>未来几个月，我们计划持续跟踪这些指标，并随着能力提升、模型在整个经济中的应用铺开而开发新指标。</p>
-<h2>与我们一同工作</h2>
+<h2 id="sec-6">与我们一同工作</h2>
 <p>如果你有兴趣<a href="https://www.anthropic.com/jobs">加入</a> Anthropic 研究 AI 对劳动力市场的影响，欢迎申请我们的「社会影响研究科学家」「研究工程师」以及「经济学家」岗位。</p>
-<h2>附录</h2>
+<h2 id="sec-7">附录</h2>
 <p>我们在本附录中分享若干补充结果与技术细节。</p>
-<h3>任务曲线</h3>
+<h3 id="sec-8">任务曲线</h3>
 <p>我们也重算了原始论文中的「任务使用深度」图，得到的曲线与第一次分析大体非常相似。要说有什么不同，新模型曲线下面积甚至略小——或许是因为样本对话更集中于编码。话说回来，尽管过去两个月这条曲线没有剧烈变化，我们仍会随着模型能力与产品形态继续演进而持续监测。</p>
 <p><img src="../media/137f025800ec.webp" alt="各职业的任务使用深度。例如，图中显示约 40% 的职业在其至少 20% 的任务中出现 AI 使用（x=0.2 时 y≈0.4）。第一份与第二份报告之间曲线变化很小。" /></p>
 <p><em>各职业的任务使用深度。例如，图中显示约 40% 的职业在其至少 20% 的任务中出现 AI 使用（x=0.2 时 y≈0.4）。第一份与第二份报告之间曲线变化很小。</em></p>
-<h3>各职业类别的完整变化</h3>
+<h3 id="sec-9">各职业类别的完整变化</h3>
 <p><img src="../media/4d9ee9baf890.webp" alt="各职业类别的用量份额百分比，显示原始报告的数值（灰色柱）以及第二份报告中相应的增加（黄色）与减少（蓝色）。计算机与数学职业是绝对增幅最大的类别（+3%），而教育与科学等若干类别则有明显的百分比增长。" /></p>
 <p><em>各职业类别的用量份额百分比，显示原始报告的数值（灰色柱）以及第二份报告中相应的增加（黄色）与减少（蓝色）。计算机与数学职业是绝对增幅最大的类别（+3%），而教育与科学等若干类别则有明显的百分比增长。</em></p>
-<h3>其他交互模式的结果</h3>
+<h3 id="sec-10">其他交互模式的结果</h3>
 <p><img src="../media/ba04e8d9e815.webp" alt="" /></p>
 <p><img src="../media/ecccff05dbe2.webp" alt="" /></p>
 <p><img src="../media/c30ab0c9e56e.webp" alt="按交互类型排列的头部职业。对五种交互类别（学习、任务迭代、验证、指令式、反馈循环）中的每一种，我们画出该类别内使用比例最高的职业。例如，图书馆员的学习型交互占比最高（约 56%），文案撰稿人在任务迭代上领先（约 58%）。每个面板还包含该职业中对这一交互模式贡献最大的 ONET 任务；该判断同时基于任务出现频率与该交互模式在此任务内的使用频率。其余学习模式的图见正文。 注意 ONET 的描述未必能最佳地代表 Claude 的实际用途——例如，我们看到「美术家，包括画家、雕塑家与插画家」这一职业有使用量，但 Claude.ai 上的使用大概更偏向数字艺术而非雕塑。仅展示在整体数据集中占比至少 0.5% 的职业。" /></p>
 <p><em>按交互类型排列的头部职业。对五种交互类别（学习、任务迭代、验证、指令式、反馈循环）中的每一种，我们画出该类别内使用比例最高的职业。例如，图书馆员的学习型交互占比最高（约 56%），文案撰稿人在任务迭代上领先（约 58%）。每个面板还包含该职业中对这一交互模式贡献最大的 O<em>NET 任务；该判断同时基于任务出现频率与该交互模式在此任务内的使用频率。其余学习模式的图见正文。 注意 O</em>NET 的描述未必能最佳地代表 Claude 的实际用途——例如，我们看到「美术家，包括画家、雕塑家与插画家」这一职业有使用量，但 Claude.ai 上的使用大概更偏向数字艺术而非雕塑。仅展示在整体数据集中占比至少 0.5% 的职业。</em></p>
-<h2>补充方法细节</h2>
+<h2 id="sec-11">补充方法细节</h2>
 <p>我们大体沿用原始报告的方法，为透明起见，在此记录几处改动：</p>
 <ul>
 <li>与上一份报告不同，我们不再按对话是否与某个职业类别相关来过滤，而只是剔除被安全分类器标记的对话。我们发现这些做法得到的结论与原始分析相近，同时保留了更多可通过自下而上使用分类体系发布的数据。</li>
 <li>凡此前使用 Claude 3.5 Sonnet 的环节，一律改用 Claude 3.7 Sonnet。我们发现，按用于评估 Clio 准确度的内部基准衡量，使用更新的模型提高了分类准确度。</li>
 </ul>
 </article>
-<nav class="postnav"><a class="prev" href="../alignment/reasoning-models-dont-say-think.html"><span class="lbl">← 上一篇</span><span class="ttl">推理模型并不总是说出它们所想</span></a><a class="next" href="../interpretability/tracing-thoughts-language-model.html"><span class="lbl">下一篇 →</span><span class="ttl">追踪大语言模型的思想</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../alignment/reasoning-models-dont-say-think.html"><span class="lbl">← 上一篇</span><span class="ttl">推理模型并不总是说出它们所想</span></a><a class="next" href="../interpretability/tracing-thoughts-language-model.html"><span class="lbl">下一篇 →</span><span class="ttl">追踪大语言模型的思想</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

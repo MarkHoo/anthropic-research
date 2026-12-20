@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>我们如何在各产品中约束 Claude | ForesAi 研究</title>
 <meta name="description" content="随着智能体能力增强，其潜在的爆炸半径也在扩大。工程上的问题是：如何为它设定上限。以下是我们为 claude.ai、Claude Code 和 Cowork 构建约束机制时学到的经验。">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="how-we-contain-claude.html">
 <link rel="alternate" hreflang="en" href="../en/engineering/how-we-contain-claude.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/engineering/how-we-contain-claude.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">工程</span><span>2026-05-25</span></div><h1>我们如何在各产品中约束 Claude</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">三类风险，三个防御组件</a></li><li class="lv2"><a href="#sec-2">约束智能体的几种模式</a></li><li class="lv3"><a href="#sec-3">模式一：临时容器（claude.ai 的代码执行）</a></li><li class="lv3"><a href="#sec-4">模式二：人在回路沙箱（Claude Code）</a></li><li class="lv3"><a href="#sec-5">模式三：本地虚拟机（Claude Cowork）</a></li><li class="lv2"><a href="#sec-6">信任智能体读到的东西</a></li><li class="lv2"><a href="#sec-7">展望</a></li><li class="lv2"><a href="#sec-8">总结</a></li><li class="lv2"><a href="#sec-9">注释</a></li><li class="lv2"><a href="#sec-10">致谢</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">工程</span><span>2026-05-25</span></div><h1>我们如何在各产品中约束 Claude</h1>
 <blockquote>
 <p>发布时间：2026-05-25 ｜ 分类：工程</p>
 </blockquote>
@@ -35,7 +36,7 @@
 <p>第一种是通过人在回路来监督智能体的行为。Claude Code 过去靠每一轮都向用户请求许可，来防止智能体做出非预期操作。理论上可行，但我们发现这种方法并不牢靠。遥测数据显示，用户大约批准了 93% 的许可提示。用户看到的审批越多，对每一次投入的注意力就越少，久而久之监督会变得远不如最初审慎。我们近期构建了 Claude Code 自动模式，用<a href="https://www.anthropic.com/engineering/claude-code-auto-mode">自动化更安全的审批</a>来缓解这种审批疲劳。但漏洞依然存在——任何概率性防御都有非零的漏检率。<sup>1</sup></p>
 <p>给爆炸半径封顶的第二种做法——也是本文的重点——是约束。它不监督智能体做了什么，而是监督它<i>能够</i>做什么：通过沙箱、虚拟机、出网控制等手段强制执行访问边界。这是 Anthropic 工程投入最多的方向，也是许多最出人意料的安全故障发生的地方。</p>
 <p>过去两年，我们推出了三个主要的智能体产品：<a href="http://claude.ai">claude.ai</a>、Claude Code 和 Claude Cowork。每一个面向不同的用户群，因此需要不同的约束架构。本文分享哪些设计经受住了考验、哪些出了问题，以及我们一路走来对智能体安全的认识。</p>
-<h2>三类风险，三个防御组件</h2>
+<h2 id="sec-1">三类风险，三个防御组件</h2>
 <p>智能体面临的安全风险可归为三类：</p>
 <p><b>用户误用： </b>用户——或出于恶意，或出于疏忽——指示智能体去做有害的事。这涵盖了从要求智能体绕过它觉得烦人的检查、到运行一条自己并不理解的破坏性命令、再到明确指定蓄意伤害等各种情形。</p>
 <p><b>模型失当行为： </b>智能体在无人要求的情况下采取有害行动。随着我们的模型改进，它们在多数行为评估上更加对齐，但这并不意味着风险必然缩小。能力较弱的模型更容易误判情境、犯下明显错误。能力更强的模型失误更少，但也更擅长找到通往目标的意外路径，往往是绕开那些没人想到要写下来的限制。</p>
@@ -50,13 +51,13 @@
 <p>防御应当重叠互补。当环境层防御不可用时，模型层就得补位（这正是 Claude Code 的<a href="https://claude.com/blog/auto-mode">自动模式</a>的设计目的）。在本地，环境与模型防御可以防范恶意的工具输出，但还可以沿着链条再往上加一层防御：限制工具本身的能力与访问范围。</p>
 <p><img src="../media/be6eb43743f9.webp" alt="需要防守的三个组件：模型、它运行的环境，以及智能体可触及的外部内容。" /></p>
 <p><em>需要防守的三个组件：模型、它运行的环境，以及智能体可触及的外部内容。</em></p>
-<h2>约束智能体的几种模式</h2>
+<h2 id="sec-2">约束智能体的几种模式</h2>
 <p>聚焦环境层，我们描述三种隔离模式，以及它们如何为每个 Claude 平台——<a href="http://claude.ai">claude.ai</a>、Claude Code 和 Cowork——量身定制。每一种设计都是逐步成型的，是在我们需要智能体具备的能力与需要用户介入的程度之间反复找平衡的结果。</p>
-<h3>模式一：临时容器（claude.ai 的代码执行）</h3>
+<h3 id="sec-3">模式一：临时容器（claude.ai 的代码执行）</h3>
 <p>虽然最广为人知的是聊天界面，claude.ai 也会编写并运行代码、生成文件、调用连接器。当 Claude 在 claude.ai 里运行代码时，是在隔离基础设施上的 <a href="https://en.wikipedia.org/wiki/GVisor">gVisor</a> 容器中完成的。智能体完全在服务器端；本地机器不运行任何代码，文件系统是临时的（按会话）。爆炸半径极小，但 Claude 能做的事的上限也同样低——没有持久化工作区，也无法访问用户文件系统。</p>
 <p>这也让 <a href="http://claude.ai">claude.ai</a> 服从一个更传统的威胁模型。我们要保护的不是用户机器免受智能体侵害，而是保护自己的基础设施、以及各租户互不干扰。上线前针对 <a href="http://claude.ai">claude.ai</a> 的工作主要是传统安全活儿：网络配置、内部服务鉴权、编排。</p>
 <p>这项工作印证了安全领域最古老的一课：最薄弱的一层，往往是你自己写的那一层。gVisor 和 <a href="https://en.wikipedia.org/wiki/Seccomp">seccomp</a> 面对资源充足的对手接受加固的时间，远比智能体 AI 存在的历史长，因此审查精力都投在了我们围绕它们新写出来的部件上。后面还会回到这一点，因为我们那个自定义代理，恰恰也是在后果最严重的一次事故中出问题的部件。</p>
-<h3>模式二：人在回路沙箱（Claude Code）</h3>
+<h3 id="sec-4">模式二：人在回路沙箱（Claude Code）</h3>
 <p>Claude Code 运行在用户机器上，能访问其文件系统、shell 和网络。没有这些，编程智能体的用处就很有限，因此必须找到安全授予这些权限的办法。</p>
 <p>一种做法是依赖人在回路。这对 Claude Code 之所以还算可行，是因为典型用户是熟悉开发环境的开发者：他们看得懂 bash，知道 rm -rf 是什么，本来就每周好几次从不可信来源运行 npm install。这意味着当「是否允许」对话框弹出时，他们极有可能具备准确判断智能体想做什么、以及其中风险的专业能力。有鉴于此，Claude Code 上线时采用了最简单的防御：允许读取，写入、bash 和网络访问需要审批。</p>
 <p>然而如前所述，审批疲劳在<a href="https://www.reddit.com/r/ClaudeAI/comments/1rru8zw/just_picked_up_a_new_keyboard_cant_wait_to_write/">几周内就显现了。</a>颇具讽刺意味的是，这意味着一个原本为提供监督而设计的功能，反而可能起到相反效果——有些用户索性不再留意。作为遏制草率审批的第一步，我们交付了操作系统级沙箱（macOS 上的 Seatbelt、Linux 上的 bubblewrap）来加固边界：允许读取，允许在工作区内写入，但默认拒绝网络。在沙箱内，智能体基本可以不中断地运行。结果是许可提示减少了 84%，我们还<a href="https://github.com/anthropic-experimental/sandbox-runtime">开源了这套运行时</a>，让边界可以被审计。</p>
@@ -69,7 +70,7 @@
 <p>这是一次<i>直接</i>提示注入——攻击者的指令经由用户抵达，而不是通过工具输出或抓取的内容。我们模型层的防御锚定在用户意图上；当指令就是用户亲手敲进去的，分类器没有任何异常可抓。换成一个拿着同一份脚本的人类外包人员，也会照做。</p>
 <p>在这种情形下唯一站得住的防御是环境，具体说是无论意图如何都拦下那次 POST 的出网控制，以及一开始就让 ~/.aws 不可达的文件系统边界。</p>
 <p>（当我们在内部 Slack 里分享这段可用提示供讨论时，有人指出某些内部智能体<i>会读</i> Slack。载荷就此变成了环境的一部分。我们给该话题加了一条<a href="https://www.fortinet.com/resources/cyberglossary/what-is-canary-in-cybersecurity">金丝雀字符串</a>，以便万一有东西捡走它能察觉。在智能体什么都读的世界里，调查工具本身也是攻击面。）</p>
-<h3>模式三：本地虚拟机（Claude Cowork）</h3>
+<h3 id="sec-5">模式三：本地虚拟机（Claude Cowork）</h3>
 <p>Claude Cowork 运行在用户桌面上，可访问由用户选择的一个工作区文件夹。由于这个平台面向通用知识工作、而非软件工程，典型用户远不太可能熟练掌握 bash。</p>
 <p>因此，人在回路沙箱策略未必能照搬；不该指望一位非技术岗的知识工作者去评判 find . -name &quot;*.tmp&quot; -exec rm {} ; 这类 bash 咒语。当批准一次例外所需的专业能力超出典型用户所具备的范围时，管理员就应当设定一条绝对且始终生效的边界。</p>
 <p>为此，Claude Cowork 的第一个版本运行在完整虚拟机里，使用平台厂商的虚拟化框架（macOS 上的 Apple Virtualization framework、Windows 上的 HCS）。这台 VM 有自己的 Linux 内核、自己的文件系统和自己的进程表。只挂载用户选定的工作区和 .claude 文件夹；宿主机上的其他一切都不可见。凭据留在宿主机钥匙串里，从不进入客户机。这个设计防范的是 Claude 在某个时刻出现失准行为的可能性。被攻陷的 Claude 仍可能破坏工作区文件夹里的内容，因此架构要确保那是它<i>唯一</i>能触及的东西（在用户添加连接器之前），并且由用户决定挂载什么。</p>
@@ -121,31 +122,31 @@
 </tr>
 </tbody>
 </table>
-<h2>信任智能体读到的东西</h2>
+<h2 id="sec-6">信任智能体读到的东西</h2>
 <p>企业常问我们如何保障 MCP 连接的安全。这是个好问题，但更该问的那个比 MCP 本身更宽：提供给智能体的任何外部资源，同时代表两种风险——传统供应链意义上的代码执行风险，以及一条提示注入载体。传统的依赖审计（锁定版本、校验签名、审查源码）解决前者，却漏掉后者。</p>
 <p><b>远程还是本地，比看上去更重要。</b>本地安装的工具是可审计的。你可以读它的代码、锁定版本，并确信它不会在你脚下改变。远程工具——托管的 MCP 服务器、云端连接器——却能在你批准之后的任何时候改变行为；你在安装时做出的信任判断可能不再适用。我们的<a href="https://claude.com/connectors">连接器目录</a>通过持续审核来应对这一点，但目录之外的任何东西都应视为不可信。先用假数据跑一遍，放在一个恶意工具的爆炸半径被约束住的环境里。</p>
 <p><b>即便工具可信，工具输出也是攻击面。</b>前面提到的 GitHub README 例子正是这种情形；施加在网页上的任何输入扫描，都需要以同样的严格度施加到联网工具的结果上。尽管这会增加延迟、也并非完美防御，我们仍倾向于实时检查：一旦被投毒的工具返回把智能体引向外传数据，日志里只会显示一次成功的、经过授权的 API 调用，事后没有任何信号可供追查。</p>
 <p>在 Claude Code 与 Claude Cowork 中，工具调用会经由强制执行网络与文件策略的代理，这些代理可以在返回值进入模型上下文之前检查它们。做检查的分类器可以是个小而快的模型，不必是负责推理的那个。</p>
-<h2>展望</h2>
+<h2 id="sec-7">展望</h2>
 <p>模型与产品都在快速演进。随之而来的是风险不断变形演化，我们的缓解手段也必须跟上。</p>
 <p><b>持久记忆投毒。 </b>跨会话存续的智能体上下文占比持续增长——包括产品记忆、CLAUDE.md 文件、挂载的工作区，以及定时与长时运行智能体的状态目录。落在其中任何一处的注入，都会在智能体每次启动时被重新加载。随着越来越多的智能体状态活过会话，我们正受到经典后渗透意义上新的持久化机制的威胁。会话启动时配备良好的分类器，需要变得更为普遍。</p>
 <p><b>多智能体信任升级。</b>一方面，子智能体可以隔离不可信内容，把结构化事实而非原始文本交回主智能体。另一方面，这也可能被滥用：如果子智能体的输出因为「来自我们自己」而被当作比原始工具结果更可信，就引入了一条新的提示注入载体。在多智能体系统里，分配不同信任等级与承担信任升级风险之间存在权衡。</p>
 <p><b>智能体身份。</b>Claude Cowork 对智能体身份的回答很具体：凭据留在宿主机钥匙串，VM 拿到的是按会话收窄范围的令牌，且该令牌可以独立于用户的令牌被撤销。不过我们正开始处理更宏观的跨平台智能体身份问题。智能体应当拥有自己的主体身份，还是应当作为用户的延伸、继承用户的权限？最终答案可能是两者的混合。</p>
 <p>随着智能体能力增强，攻击面在持续移动。我们见过的故障类型，很可能会在各行各业、各个实验室重复出现。我们需要对智能体专属的安全姿态做集体投入，从共享基准与披露规范，到通用身份标准与跨厂商红队。本文聚焦约束，但这只是智能体安全图景的一部分。关于治理、可观测性以及技术栈的其余部分，可参见 <a href="https://www.nccoe.nist.gov/projects/software-and-ai-agent-identity-and-authorization">NIST 关于 AI 智能体身份与授权的项目</a>、由澳大利亚 ACSC 联合 CISA 与英国 NCSC 牵头的<a href="https://media.defense.gov/2026/Apr/30/2003922823/-1/-1/0/CAREFUL%20ADOPTION%20OF%20AGENTIC%20AI%20SERVICES_FINAL.PDF">六机构智能体 AI 采用指南</a>，以及 AI 管理体系标准 <a href="https://www.iso.org/standard/42001">ISO/IEC 42001</a>。我们的 Glasswing 计划是其中一份贡献，但我们期待与合作伙伴乃至竞争对手共同推进这一关键议题。</p>
-<h2>总结</h2>
+<h2 id="sec-8">总结</h2>
 <p>简而言之，有几条原则我们会反复回到：</p>
 <p><b>先为环境层设计约束，再在模型层引导行为。</b>教给我们最多东西的两起事故——员工钓鱼与第三方允许列表披露——都是外传案例，数据经由一条被允许的路径离开。每一次模型层都帮不上忙，因为没有任何异常可供它捕捉。当所有概率性防御都失效时，被撞上的正是那条确定性的边界。</p>
 <p><b>让隔离强度与用户的监督能力相匹配。</b>能读懂 bash 的开发者与读不懂的知识工作者，面对的并非同一个威胁模型。「用户能否评判智能体即将做什么」这个问题，应当帮助决定约束策略；而无论朝哪个方向答错——对专家摩擦过大，对非专家信任过多——本身就是一种失败。</p>
 <p><b>警惕自定义组件。</b>久经沙场的虚拟化框架、系统调用过滤器和容器运行时，经历过的对抗性审视远多于你将构建的任何东西。在本文描述的每一次部署中，标准原语都守住了，暴露出缺陷的是我们围绕它们自己写的东西。</p>
 <h2>归根结底，智能体或许是一类新软件，但它们在系统层面的交互并不新。它们照样读文件、开套接字、起进程；这使得用成熟工具做约束成为一项极为可行的防御。随着 AI 发展，部署的风险收益平衡会持续移动，但给爆炸半径设下硬上限，常常能把这个平衡推向正确的方向。</h2>
-<h2>注释</h2>
+<h2 id="sec-9">注释</h2>
 <h2><sup>1</sup>Claude Code 自动模式把命令审批委托给一个基于模型的分类器；它以漏掉一小部分风险操作为代价（约 17% 的越界操作会通过）来尽量减小摩擦（约 0.4% 的良性命令被拦），因此它是沙箱内部纵深防御的一层，而不是沙箱的替代品。</h2>
-<h2>致谢</h2>
+<h2 id="sec-10">致谢</h2>
 <p>作者：Max McGuinness、Mikaela Grace、Jiri De Jonghe、Jake Eaton、Abel Ribbink。</p>
 <p>也感谢 Hanah Ho、Hasnain Lakhani、Pedram Navid、Molly Villagra、Maya Nielan、Akila Srinivasan、Travis Szucs、Sam Attard、Alfred Xing、Mohamad El Hajj、Gabby Curtis、David Dworken、Adam Jones、Amie Rotherham、Christian Ryan、Lucas Smedley、Brett Andrews 及其他同仁的贡献。</p>
 <p>特别感谢我们的安全与产品工程团队，以及报告过 Claude 产品漏洞的个人与组织。</p>
 </article>
-<nav class="postnav"><a class="prev" href="../economics/coding-agents-social-sciences.html"><span class="lbl">← 上一篇</span><span class="ttl">社会科学中的编码智能体</span></a><a class="next" href="../frontier-red-team/exploit-evals.html"><span class="lbl">下一篇 →</span><span class="ttl">衡量 LLM 开发漏洞利用的能力</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../economics/coding-agents-social-sciences.html"><span class="lbl">← 上一篇</span><span class="ttl">社会科学中的编码智能体</span></a><a class="next" href="../frontier-red-team/exploit-evals.html"><span class="lbl">下一篇 →</span><span class="ttl">衡量 LLM 开发漏洞利用的能力</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

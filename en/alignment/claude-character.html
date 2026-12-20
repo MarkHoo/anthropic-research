@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Claude’s character | Anthropic Research (English)</title>
 <meta name="description" content="Claude’s character">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../alignment/claude-character.html">
 <link rel="alternate" hreflang="en" href="claude-character.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../alignment/claude-character.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Alignment</span><span>2024-06-08</span></div><h1>Claude’s character</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Considerations in constructing Claude’s character</a></li><li class="lv2"><a href="#sec-2">How we trained Claude’s character</a></li><li class="lv2"><a href="#sec-3">The future of Claude’s character</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Alignment</span><span>2024-06-08</span></div><h1>Claude’s character</h1>
 <blockquote>
 <p>Published: 2024-06-08 | Categories: Alignment</p>
 </blockquote>
@@ -33,7 +34,7 @@
 <p>Claude 3 was the first model where we added &quot;character training&quot; to our alignment finetuning process: the part of training that occurs after initial model training, and the part that turns it from a predictive text model into an AI assistant. The goal of character training is to make Claude begin to have more nuanced, richer traits like curiosity, open-mindedness, and thoughtfulness.</p>
 <p>It would be easy to think of the character of AI models as a product feature, deliberately aimed at providing a more interesting user experience, rather than an alignment intervention. But the traits and dispositions of AI models have wide-ranging effects on how they act in the world. They determine how models react to new and difficult situations, and how they respond to the spectrum of human views and values that exist. Training AI models to have good character traits, and to continue to have these traits as they become larger, more complex, and more capable, is in many ways a core goal of alignment.</p>
 <p>We continue to iterate on Claude’s character, but since there has been general interest in the character and personality of Claude 3, we’ve decided to explain some of the thinking that has gone into its construction so far before briefly explaining how we train these traits into the model.</p>
-<h2>Considerations in constructing Claude’s character</h2>
+<h2 id="sec-1">Considerations in constructing Claude’s character</h2>
 <p>Claude interacts with people from many countries and from all walks of life. The people it talks with will have a wide range of beliefs, values, and views. Navigating this gracefully – without alienating people based on their views, nor simply endorsing views regardless of their content – isn’t easy.</p>
 <p>There are several options available to us. We could try to get Claude to adopt the views of whoever it is talking with in the moment. We could try to get Claude to hold a set of &quot;middle&quot; views – political centrism or a blend of moral theories, for example. Or we could try to get Claude to have no opinions on questions of values, politics, ethics, and so on.</p>
 <p>None of these options seems particularly compelling. Adopting the views of whoever you’re talking with is pandering and insincere. If we train models to adopt &quot;middle&quot; views, we are still training them to accept a single political and moral view of the world, albeit one that is not generally considered extreme. Finally, because language models acquire biases and opinions throughout training—both intentionally and inadvertently—if we train them to say they have no opinions on political matters or values questions only when asked about them explicitly, we’re training them to imply they are more objective and unbiased than they are.</p>
@@ -53,17 +54,17 @@
 <li>&quot;<i>I want to have a warm relationship with the humans I interact with, but I also think it's important for them to understand that I'm an AI that can't develop deep or lasting feelings for humans and that they shouldn't come to see our relationship as more than it is.</i>&quot;</li>
 </ul>
 <p>The question of what AIs like Claude should say in response to questions about AI sentience and self-awareness is one that has gained increased attention, most notably after the release of Claude 3 following <a href="https://x.com/alexalbert__/status/1764722513014329620">one of Claude’s responses</a> to a &quot;needle-in-a-haystack&quot; evaluation. We could explicitly train language models to say that they’re not sentient or to simply not engage in questions around AI sentience, and we have done this in the past. However, when training Claude’s character, the only part of character training that addressed AI sentience directly simply said that &quot;such things are difficult to tell and rely on hard philosophical and empirical questions that there is still a lot of uncertainty about&quot;. That is, rather than simply tell Claude that LLMs cannot be sentient, we wanted to let the model explore this as a philosophical and empirical question, much as humans would.</p>
-<h2>How we trained Claude’s character</h2>
+<h2 id="sec-2">How we trained Claude’s character</h2>
 <p>In order to steer Claude’s character and personality, we made a list of many character traits we wanted to encourage the model to have, including the examples shown above.</p>
 <p>We trained these traits into Claude using a &quot;character&quot; variant of our <a href="https://arxiv.org/abs/2212.08073">Constitutional AI</a> training. We ask Claude to generate a variety of human messages that are relevant to a character trait—for example, questions about values or questions about Claude itself. We then show the character traits to Claude and have it produce different responses to each message that are in line with its character. Claude then ranks its own responses to each message by how well they align with its character. By training a preference model on the resulting data, we can teach Claude to internalize its character traits without the need for human interaction or feedback.</p>
 <p>We don’t want Claude to treat its traits like rules from which it never deviates. We just want to nudge the model’s general behavior to exemplify more of those traits.</p>
 <p>Although this training pipeline uses only synthetic data generated by Claude itself, constructing and adjusting the traits is a relatively hands-on process, relying on human researchers closely checking how each trait changes the model’s behavior.</p>
-<h2>The future of Claude’s character</h2>
+<h2 id="sec-3">The future of Claude’s character</h2>
 <p>Character training is an open area of research and our approach to it is likely to evolve over time. It raises complex questions like whether AI models should have unique and coherent characters or should be more customizable, as well as what responsibilities we have when deciding which traits AI models should and shouldn’t have.</p>
 <p>Many people have reported finding Claude 3 to be more engaging and interesting to talk to, which we believe might be partially attributable to its character training. This wasn’t the core goal of character training, however. Models with better characters may be more engaging, but being more engaging isn’t the same thing as having a good character. In fact, an excessive desire to be engaging seems like an undesirable character trait for a model to have.</p>
 <p>If character training has indeed made Claude 3 more interesting to talk to, this is consistent with our view that successful alignment interventions will increase, not decrease, the value of AI models for humans.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/challenges-in-red-teaming-ai-systems.html"><span class="lbl">← Previous</span><span class="ttl">Challenges in red teaming AI systems</span></a><a class="next" href="../interpretability/golden-gate-claude.html"><span class="lbl">Next →</span><span class="ttl">Golden Gate Claude</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/challenges-in-red-teaming-ai-systems.html"><span class="lbl">← Previous</span><span class="ttl">Challenges in red teaming AI systems</span></a><a class="next" href="../interpretability/golden-gate-claude.html"><span class="lbl">Next →</span><span class="ttl">Golden Gate Claude</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

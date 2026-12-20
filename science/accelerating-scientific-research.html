@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>科学家如何用 Claude 加速研究与发现 | ForesAi 研究</title>
 <meta name="description" content="科学家如何用 Claude 加速研究与发现">
-<link rel="stylesheet" href="../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../assets/style.25d291dcd861.css">
+<script src="../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="accelerating-scientific-research.html">
 <link rel="alternate" hreflang="en" href="../en/science/accelerating-scientific-research.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../en/science/accelerating-scientific-research.html">English</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">科学</span><span>2026-01-15</span></div><h1>科学家如何用 Claude 加速研究与发现</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">目录</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="展开目录"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Biomni：可调用数百种工具与数据库的通用生物医学智能体</a></li><li class="lv2"><a href="#sec-2">Cheeseman 实验室：自动化解读大规模基因敲除实验</a></li><li class="lv2"><a href="#sec-3">Lundberg 实验室：检验由 AI 主导的「该研究哪些基因」的假设生成</a></li><li class="lv3"><a href="#sec-4">展望</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">科学</span><span>2026-01-15</span></div><h1>科学家如何用 Claude 加速研究与发现</h1>
 <blockquote>
 <p>发布时间：2026-01-15 ｜ 分类：科学</p>
 </blockquote>
@@ -31,7 +32,7 @@
 <p>我们还通过 <a href="https://www.anthropic.com/news/ai-for-science-program">AI for Science</a> 计划与科学家密切合作，该计划为全球从事高影响力科研项目的顶尖研究者提供免费 API 额度。</p>
 <p>这些研究者开发出的定制系统，用 Claude 所做之事远远超出文献综述或编程辅助之类任务。在我们走访的实验室里，Claude 是贯穿研究流程各阶段的协作者：让「该做哪些实验」的判断更轻松、更划算；用各种工具把通常耗时数月的项目压缩到数小时；在人类可能忽略的海量数据集中找出模式。许多情况下它在消除瓶颈，接手那些需要深厚知识、此前根本无法规模化的任务；某些情况下，它甚至让研究者得以采用与传统做法全然不同的研究路径。</p>
 <p>换句话说，Claude 正开始重塑这些科学家的工作方式——并把他们引向新颖的科学洞见与发现。</p>
-<h2>Biomni：可调用数百种工具与数据库的通用生物医学智能体</h2>
+<h2 id="sec-1">Biomni：可调用数百种工具与数据库的通用生物医学智能体</h2>
 <p>生物学研究的一个瓶颈是工具碎片化：可用的数据库、软件包和实验方案有数百种，研究者要花大量时间在各类平台之间挑选并逐一掌握。在理想世界里，这些时间本该用于跑实验、解读数据或推进新项目。</p>
 <p>斯坦福大学的智能体式 AI 平台 <a href="https://biomni.stanford.edu/">Biomni</a>，把数百种工具、软件包和数据集收进同一个系统，由 Claude 驱动的智能体在其中自由穿行。研究者用日常英语提出请求，Biomni 自动选择合适的资源。它能形成假设、设计实验方案，并在 25 个以上的生物学子领域开展分析。</p>
 <p>以全基因组关联研究（GWAS）为例，它要寻找与某种性状或疾病相关的遗传变异。比如绝对音感就有很强的遗传基础。研究者会找来一大群人——有些人无需任何参照音就能唱出某个音，另一些人你绝不会邀请去唱卡拉 OK——然后扫描他们的基因组，找出在某一组中出现得更频繁的遗传变异。</p>
@@ -39,7 +40,7 @@
 <p>这听上去可能好得不像真的——我们能确信这类 AI 分析的准确性吗？Biomni 团队已通过不同领域的多个案例研究对系统做了<a href="https://www.biorxiv.org/content/10.1101/2025.05.30.656746v1.full.pdf">验证</a>。其中一个案例里，Biomni 设计了一项分子克隆实验；在盲评中，它的方案与设计达到了有五年以上经验的博士后的水准。另一个案例里，Biomni 仅用 35 分钟就分析了来自 30 人的 450 多份可穿戴设备数据文件（连续血糖监测、体温与体力活动的混合），而这项任务估计需要人类专家三周。第三个案例中，Biomni 分析了取自人类胚胎组织的 33.6 万多个单细胞的基因活性数据。系统既证实了科学家已知的调控关系，也识别出新的转录因子——控制基因何时开启、关闭的蛋白——而研究者此前并未把它们与人类胚胎发育联系起来。</p>
 <p>Biomni 并非完美系统，所以它内置了护栏，用于检测 Claude 是否跑偏；它也还不能开箱即用地做所有事。不过在它欠缺的地方，专家可以把自己的方法论编码成一项<a href="https://platform.claude.com/docs/en/agents-and-tools/agent-skills/overview">技能</a>——教智能体专家会如何入手一个问题，而不是让它临场发挥。例如，在与未确诊疾病网络合作做罕见病诊断时，团队发现 Claude 的默认做法与临床医生的做法差别很大。于是他们访谈了一位专家，把其诊断流程逐步记录下来，再教给 Claude。有了这份此前只可意会的知识，智能体表现出色。</p>
 <p>Biomni 代表了一种思路：把数百种工具收归同一屋檐下的通用系统。但另一些实验室在构建更专门的系统，瞄准自身研究工作流中的具体瓶颈。</p>
-<h2>Cheeseman 实验室：自动化解读大规模基因敲除实验</h2>
+<h2 id="sec-2">Cheeseman 实验室：自动化解读大规模基因敲除实验</h2>
 <p>科学家想弄清某个基因做什么时，一种做法是把它从相关细胞或生物体中移除，看哪里会出问题。约 2012 年问世的基因编辑工具 CRISPR，让这件事能精准且规模化地做到。但 CRISPR 的效用仍受限制：实验室能产出的数据，远远多于它们有能力分析的数据。</p>
 <p>这正是 Iain Cheeseman 在怀特海德研究所与 MIT 生物学系的<a href="https://cheesemanlab.wi.mit.edu/">实验室</a>所面对的挑战。他们用 CRISPR 在数千万个人类细胞中敲除数千个不同基因，再给每个细胞拍照，观察发生了什么变化。图像中的模式揭示：做类似工作的基因，被移除后往往产生外观相似的损伤。软件能检测这些模式并自动把基因分组——Cheeseman 的实验室为此构建了一条流水线，叫 <a href="https://www.biorxiv.org/content/10.1101/2025.05.26.656231v1">Brieflow</a>（没错，brie 是那种奶酪）。</p>
 <p>但解读这些基因分组意味着什么——基因为什么聚在一起、它们可能有什么共同点、这是已知的生物学关系还是新东西——仍需人类专家逐基因地梳理科学文献。这很慢：一次筛选就能产生数百个簇，而多数簇从未被研究，仅仅因为实验室没有时间、精力，也没有关于细胞所做各类事情的深入知识。</p>
@@ -48,7 +49,7 @@
 <p>让 MozzareLLM 如此好用的一点，在于它不是只会一招：它能纳入多样信息、像科学家一样推理。最值得一提的是，它会给自己的发现标注置信度，Cheeseman 强调这一点至关重要——这帮他决定是否要为跟进某个结论投入更多资源。</p>
 <p>在构建 MozzareLLM 时，Di Bernardo 测试了多个 AI 模型。Claude 胜过其他候选——有一次它正确识别出一条 RNA 修饰通路，而其他模型把它当成了随机噪声。</p>
 <p>Cheeseman 和 Di Bernardo 设想把这些经 Claude 标注的数据集公开，让其他领域的专家去跟进他实验室无暇深究的基因簇。例如，一位线粒体生物学家可以深入 Cheeseman 团队标出却从未研究过的线粒体相关簇。随着其他实验室把 MozzareLLM 用于自己的 CRISPR 实验，它有望加速对那些功能多年未被表征的基因的解读与验证。</p>
-<h2>Lundberg 实验室：检验由 AI 主导的「该研究哪些基因」的假设生成</h2>
+<h2 id="sec-3">Lundberg 实验室：检验由 AI 主导的「该研究哪些基因」的假设生成</h2>
 <p>Cheeseman 实验室用的是光学混合筛选——一种能在单次实验中敲除数千个基因的技术，其瓶颈在解读。但并非每种细胞类型都适配混合式方法。有些实验室，比如<a href="https://lundberglab.stanford.edu/">斯坦福的 Lundberg 实验室</a>，做的是规模更小、更聚焦的筛选，瓶颈来得更早：一开始该以哪些基因为目标。</p>
 <p>由于一次聚焦筛选可能花费 2 万美元以上，且成本随规模上升，实验室通常只挑几百个它们认为<i>最可能</i>与某种状况相关的基因。常规做法是一群博士生和博士后围着一张 Google 表格，逐个添加候选基因，附上一句理由、或许再加个论文链接。这是一种有根据的猜测游戏，靠文献综述、专业知识和直觉提供信息，却受制于人的精力；它也容易出错，因为它建立在其他科学家已经弄清并写下来的东西、以及屋里这些人恰好记得的东西之上。</p>
 <p>Lundberg 实验室正用 Claude 把这套做法反过来。他们的系统不问「基于研究者已经研究过的东西，我们能猜些什么」，而是问「基于分子性质，<i>应当</i>研究什么」。</p>
@@ -56,13 +57,13 @@
 <p>Lundberg 实验室目前正在跑一项实验，检验这套方法效果如何。为此他们需要找一个研究极少的题目（若挑已被充分研究的对象，Claude 可能早就知道既有结论）。他们选了初级纤毛：细胞上天线状的附属物，我们对其仍所知不多，却与多种发育和神经系统疾病有关。接下来他们会做一次全基因组筛选，看哪些基因真的影响纤毛形成，以此确立标准答案。</p>
 <p>检验方式是把人类专家与 Claude 对比：人类用表格法给出猜测，Claude 用分子关系图谱生成自己的名单。假如 Claude（假设）在 200 个里抓到 150 个，而人类抓到 80 个，那就证明这套方法更有效。即便双方在发现基因上大致打平，Claude 很可能仍快得多，能让整个研究流程更高效。</p>
 <p>若这套方法奏效，团队设想它会成为聚焦式扰动筛选的标准第一步。实验室不必再靠直觉下注、或采用当代研究中盛行的暴力穷举，而能就「该靶向哪些基因」做出有依据的判断——无需全基因组筛选的基础设施，也能拿到更好的结果。</p>
-<h3>展望</h3>
+<h3 id="sec-4">展望</h3>
 <p>这些系统没有一个是完美的。但它们指向了一点：短短几年间，科学家已开始把 AI 当作研究伙伴纳入进来，其能力远超基础任务——事实上，它正越来越能加速、甚至在某些情况下取代研究流程中的许多不同环节。</p>
 <p>与这些实验室交流时，浮现出一个共同主题：他们所构建工具的用处，随着 AI 能力的提升而持续一同增长。每一次模型发布都带来可见的改进。仅仅两年前，早期模型还只能写写代码、摘要论文；如今更强大的智能体已开始——虽然缓慢地——复现那些论文里所描述的真正工作。</p>
 <p>随着工具演进、AI 模型持续变得更聪明，我们将继续观察并学习科学发现是如何随之发展的。</p>
 <p><i>关于扩展后的 Claude for Life Sciences 能力的更多细节，</i><i><a href="https://claude.com/solutions/life-sciences">见此处</a></i><i>，我们的</i><i><a href="https://claude.com/resources/tutorials-category/life-sciences">教程见此处</a></i><i>。我们也仍在接受</i><i><a href="https://docs.google.com/forms/d/e/1FAIpQLSfwDGfVg2lHJ0cc0oF_ilEnjvr_r4_paYi7VLlr5cLNXASdvA/viewform">申请</a></i><i>，加入 AI for Science 计划。申请将由我们的团队审阅，其中包括相关领域的主题专家。</i></p>
 </article>
-<nav class="postnav"><a class="prev" href="../frontier-red-team/cyber-toolkits-update.html"><span class="lbl">← 上一篇</span><span class="ttl">AI 模型在真实网络靶场上展现出更强的发现和利用漏洞的能力</span></a><a class="next" href="../economics/anthropic-economic-index-january-2026-report.html"><span class="lbl">下一篇 →</span><span class="ttl">Anthropic 经济指数报告：经济原语</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a>
+<nav class="postnav"><a class="prev" href="../frontier-red-team/cyber-toolkits-update.html"><span class="lbl">← 上一篇</span><span class="ttl">AI 模型在真实网络靶场上展现出更强的发现和利用漏洞的能力</span></a><a class="next" href="../economics/anthropic-economic-index-january-2026-report.html"><span class="lbl">下一篇 →</span><span class="ttl">Anthropic 经济指数报告：经济原语</span></a></nav><a class="back" href="../index.html">← 返回全部文章</a></div></div>
 </main>
 <footer class="site-footer">
   <p>仅供学习阅读，版权归 <a href="https://www.anthropic.com/research">Anthropic</a> 所有</p>

@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Long-running Claude for scientific computing | Anthropic Research (English)</title>
 <meta name="description" content="A practical guide to running Claude Code for multi-day scientific tasks—test oracles, persistent memory, and orchestration patterns.">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../science/long-running-claude.html">
 <link rel="alternate" hreflang="en" href="long-running-claude.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../science/long-running-claude.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Science</span><span>2026-03-23</span></div><h1>Long-running Claude for scientific computing</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">The premise</a></li><li class="lv2"><a href="#sec-2">Draft a plan and iterate locally</a></li><li class="lv2"><a href="#sec-3">Memory across sessions</a></li><li class="lv2"><a href="#sec-4">The test oracle</a></li><li class="lv2"><a href="#sec-5">Git as coordination</a></li><li class="lv2"><a href="#sec-6">The execution loop</a></li><li class="lv2"><a href="#sec-7">The result</a></li><li class="lv2"><a href="#sec-8">Acknowledgements</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Science</span><span>2026-03-23</span></div><h1>Long-running Claude for scientific computing</h1>
 <blockquote>
 <p>Published: 2026-03-23 | Categories: Science</p>
 </blockquote>
@@ -29,26 +30,26 @@
 <p>Source: <a href="https://www.anthropic.com/research/long-running-claude">https://www.anthropic.com/research/long-running-claude</a></p>
 </blockquote>
 <p><i>In this post, Siddharth Mishra-Sharma</i>, <i>a researcher on the Discovery team, explains how to apply multi-day agentic coding workflows—test oracles, persistent memory, and orchestration patterns—to scientific computing tasks even outside of one’s domain.</i></p>
-<h2>The premise</h2>
+<h2 id="sec-1">The premise</h2>
 <p>Most scientists currently using AI agents work in a conversational loop, managing each step of the process on a tight leash. As models have become <a href="https://metr.org/time-horizons/">significantly better at long-horizon tasks</a> over the last year or so, a new way of working emerged: rather than getting involved with every detail, we can specify the high-level objective and set a team of agents loose to work autonomously. This makes it possible to complete projects in mere hours that might otherwise take us days, weeks, or even months. Certain types of scientific tasks fit well within this model, e.g., reimplementing a numerical solver, converting legacy scientific software written in an old Fortran dialect to a modern language, and debugging a large codebase against a reference implementation. These are tasks where the work is well-scoped, the success criteria are clear, and human oversight can be occasional rather than continuous.</p>
 <p>Anthropic’s <a href="https://www.anthropic.com/engineering/building-c-compiler">C compiler project</a> demonstrated a version of this, where Claude worked across roughly 2,000 sessions to build a C compiler capable of compiling the Linux kernel. This post describes how to set up a similar pattern for scientific computing tasks using Claude Code, with a typical academic lab in mind. As a concrete example, I will walk through using Claude Opus 4.6 to <a href="https://github.com/smsharma/clax">implement a differentiable version of a cosmological Boltzmann solver</a>. This is numerical code that predicts the statistical properties of the afterglow of the Big Bang—the Cosmic Microwave Background, or CMB. It does this by evolving coupled equations for photons, baryons, neutrinos, and dark matter through the early universe.</p>
 <p>Boltzmann solvers like <a href="http://class-code.net/">CLASS</a> and <a href="https://camb.info/">CAMB</a> are core pieces of scientific infrastructure in cosmology, allowing us to constrain cosmological models using data from surveys like <i>Planck </i>and the<i> Simons Observatory.</i> A differentiable version—one that can propagate gradients through the full solver—enables the use of gradient-based inference methods, dramatically speeding up parameter estimation. Writing it in JAX is a natural fit here, since it gives us automatic differentiation and compatibility with accelerators (e.g., GPUs) essentially for free.</p>
 <p>Notably, the task isn’t in my core scientific domain—I have a high-level familiarity with the tools and the science, but don’t have the expertise to complete it myself in any reasonable time frame. Groups who <i>do</i> have that expertise have built <a href="https://arxiv.org/abs/2311.03291">differentiable</a> <a href="https://arxiv.org/abs/2602.15104">solvers</a> in JAX with a subset of the features present in CLASS. These efforts typically represent months to years of researcher-time. The point here was to see if an agent could go further with minimal steering from a non-domain expert.</p>
 <p>This kind of task is structurally different from the C compiler project, which can be farmed out to a large number of parallel agents. A Boltzmann solver, on the other hand, is a deeply coupled pipeline—a small numerical error or poor approximation in modeling how the early universe recombines can subtly shift everything downstream. It thus requires a different set of agent skills. Debugging requires tracing causally through the entire chain and drawing from domain knowledge, which may be better suited to a single agent working sequentially, spawning subagents as needed, and using the reference implementation to bisect discrepancies.</p>
 <p>We'll use an HPC cluster running the SLURM job scheduler as our compute environment, but the core ideas—a progress file, a test oracle, an agent prompt with clear rules—apply regardless of where you run Claude Code.</p>
-<h2>Draft a plan and iterate locally</h2>
+<h2 id="sec-2">Draft a plan and iterate locally</h2>
 <p>In this shift toward managing an autonomous research team of agents, you should spend most of your time (in consultation with Claude), crafting a set of instructions that clearly articulates the project’s deliverables and relevant context. These instructions should live in a CLAUDE.md file located in the root directory. Claude treats this file specially, keeping it in context and referencing it for the overall plan. Crucially, Claude can edit these instructions as it works, updating them for future work as it works through issues.</p>
 <p><a href="https://github.com/smsharma/clax/blob/6a6b2330cf25edded1bb31ec57a0091aa794a5d3/CLAUDE.md">Here</a> is an early CLAUDE.md for the cosmological Boltzmann solver project, showing the overall plan and design decisions codified after an initial attempt at writing the solver. To arrive at this, I specified the high-level goals of the project—achieving full feature-parity with the reference CLASS implementation while being fully differentiable, and having an accuracy target of 0.1% against CLASS in the main science deliverables—and iterated with Claude until the plan seemed satisfactory. Given that 0.1% is the typical level of agreement between the two canonical Boltzmann codes CLASS and CAMB, this seemed like a good science target.</p>
-<h2>Memory across sessions</h2>
+<h2 id="sec-3">Memory across sessions</h2>
 <p>The progress file, which by convention we call here CHANGELOG.md, is the agent’s portable long-term memory, acting as a sort of lab notes. In CLAUDE.md, Claude was instructed to keep track of progress in this file.</p>
 <p>A good progress file might track current status, completed tasks, failed approaches and why they didn't work, accuracy tables at key checkpoints, and known limitations. The failed approaches are important—without them, successive sessions will re-attempt the same dead ends. An entry might look like: “Tried using Tsit5 for the perturbation ODE, system is too stiff. Switched to Kvaerno5.” <a href="https://github.com/smsharma/clax/blob/main/CHANGELOG.md">Here</a> is the changelog for the running example, showing these elements.</p>
-<h2>The test oracle</h2>
+<h2 id="sec-4">The test oracle</h2>
 <p>While more open-ended scientific discovery via agents is certainly on the horizon, long-running autonomous scientific work today crucially depends on the agent having a way to know whether it’s making progress. For scientific code, this could be a reference implementation, a clearly quantifiable objective, or an existing test suite. It can also be helpful to instruct the agent to expand the test suite and run tests as it works, to prevent regressions. In my example task, Claude was instructed to construct and continuously run unit tests using <a href="https://github.com/lesgourg/class_public">CLASS C source</a> as a reference implementation.</p>
-<h2>Git as coordination</h2>
+<h2 id="sec-5">Git as coordination</h2>
 <p>Git can be a good way to monitor and coordinate the agent’s progress in a hands-off manner. The agent should commit and push after every meaningful unit of work. This gives you a recoverable history if something goes awry, makes progress visible locally, and prevents work from being lost if, for instance, your compute allocation runs out mid-session.</p>
 <p>Practically, this could be a set of instructions in CLAUDE.md, e.g. “Commit and push after every meaningful unit of work. Run <code>pytest tests/ -x -q</code> before every commit. Never commit code that breaks existing passing tests.”</p>
 <p>For steering the agent, you can always SSH into the cluster and manually re-prompt and/or update its instructions. It is typically more ergonomic to simply ask a local instance of Claude Code to SSH in and run commands for you; this will also apply to everything described below.</p>
-<h2>The execution loop</h2>
+<h2 id="sec-6">The execution loop</h2>
 <p>As mentioned above, it’s often useful to first iterate on the plan locally until you have one that looks reasonable and is encoded in CLAUDE.md. From there, start a Claude Code session inside a terminal multiplexer like tmux on a compute node, tell the agent where to find your codebase, and let it cook. Because the session runs inside tmux, you can detach, close your laptop, and occasionally check on progress (in the case of the Boltzmann solver, I would check in on GitHub on my phone, e.g. while waiting in line for a coffee).</p>
 <p>On an HPC cluster you might request a node through the SLURM scheduler, and an example job script that launches Claude Code in a tmux session might look like the following:</p>
 <pre><code>#!/bin/bash
@@ -72,7 +73,7 @@ tmux wait-for claude
 <pre><code>/ralph-loop:ralph-loop “Please keep working on the task until the success criterion of 0.1% accuracy across the entire parameter range is achieved.” --max-iterations 20 --completion-promise “DONE”
 </code></pre>
 <p>Here, Claude will iterate up to 20 times until it guarantees that the task is done with a “DONE” incantation.</p>
-<h2>The result</h2>
+<h2 id="sec-7">The result</h2>
 <p>Claude worked on <a href="https://github.com/smsharma/clax">the project</a> from scratch over a few days, reaching sub-percent agreement with the reference CLASS implementation across its various outputs. I asked Claude to reconstruct the accuracy of some of the main outputs of the code—the various CMB angular power spectra—over the course of the project, also labeling milestones during development. It produced the plot below, illustrating the path to sub-percent accuracy.</p>
 <p><img src="../../media/892007b0679f.webp" alt="The path to sub-percent accuracy over time as the agent worked on the codebase." /></p>
 <p><em>The path to sub-percent accuracy over time as the agent worked on the codebase.</em></p>
@@ -80,10 +81,10 @@ tmux wait-for claude
 <p>A side effect of the project was that I learned a surprising amount about Boltzmann solvers and the physics they model by watching the git commit history. The project isn’t drawn from my core scientific domain, but following Claude’s incremental progress and looking up what I didn't recognize turned out to be an effective way to osmose the science. The <a href="https://github.com/smsharma/clax/commits/main/">commit log</a> reads like lab notes from a fast, hyper-literal postdoc.</p>
 <p>While the resulting solver is not production-grade (e.g., it doesn’t match the reference CLASS implementation to an acceptable accuracy in every regime), it demonstrates that agent-driven development can compress months or even years of researcher work into days.</p>
 <h2>This kind of compression changes what counts as idle time. A universal experience in AI research is to launch an experiment (e.g., a training run) overnight and then have the satisfaction of seeing the results in the morning. Not running the experiment comes with an opportunity cost. These days, not running agents feels like it has a cost as well. If you have the compute and projects with well-defined success criteria, every night you <i>don't</i> have agents working for you is potential progress left on the table.</h2>
-<h2>Acknowledgements</h2>
+<h2 id="sec-8">Acknowledgements</h2>
 <p>We thank Eric Kauderer-Abrams for peer-review, as well as Xander Balwit, Ethan Dyer, and Rebecca Hiscott for providing helpful feedback.</p>
 </article>
-<nav class="postnav"><a class="prev" href="introducing-anthropic-science.html"><span class="lbl">← Previous</span><span class="ttl">Introducing our Science Blog</span></a><a class="next" href="vibe-physics.html"><span class="lbl">Next →</span><span class="ttl">Vibe physics: The AI grad student</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="introducing-anthropic-science.html"><span class="lbl">← Previous</span><span class="ttl">Introducing our Science Blog</span></a><a class="next" href="vibe-physics.html"><span class="lbl">Next →</span><span class="ttl">Vibe physics: The AI grad student</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>

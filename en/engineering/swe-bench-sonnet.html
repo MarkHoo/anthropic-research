@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Raising the bar on SWE-bench Verified with Claude 3.5 Sonnet | Anthropic Research (English)</title>
 <meta name="description" content="Raising the bar on SWE-bench Verified with Claude 3.5 Sonnet">
-<link rel="stylesheet" href="../../assets/style.c3bdf4b6a3a0.css">
+<link rel="stylesheet" href="../../assets/style.25d291dcd861.css">
+<script src="../../assets/toc.f798a393866f.js" defer></script>
 <link rel="alternate" hreflang="zh-CN" href="../../engineering/swe-bench-sonnet.html">
 <link rel="alternate" hreflang="en" href="swe-bench-sonnet.html">
 </head>
@@ -19,8 +20,8 @@
     <a class="lang-switch" href="../../engineering/swe-bench-sonnet.html">简体中文</a>
   </nav>
 </header>
-<main class="container">
-<article class="post"><div class="meta"><span class="pill">Engineering</span><span>2025-01-06</span></div><h1>Raising the bar on SWE-bench Verified with Claude 3.5 Sonnet</h1>
+<main class="container reading-page">
+<div class="reading"><aside class="toc-side"><div class="toc-panel"><div class="toc-head"><span class="toc-title">Contents</span><span class="toc-pct" id="toc-pct">0%</span><button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list" aria-label="Expand contents"><span class="toc-caret" aria-hidden="true"></span></button></div><div class="toc-track"><div class="toc-track-fill" id="toc-fill"></div></div><nav class="toc" id="toc-list"><ul><li class="lv2"><a href="#sec-1">Achieving state-of-the-art</a></li><li class="lv3"><a href="#sec-2">Tool Using Agent</a></li><li class="lv2"><a href="#sec-3">Results</a></li><li class="lv2"><a href="#sec-4">Examples of agent behavior</a></li><li class="lv2"><a href="#sec-5">Challenges</a></li><li class="lv2"><a href="#sec-6">Acknowledgements</a></li></ul></nav></div></aside><div class="reading-main"><article class="post"><div class="meta"><span class="pill">Engineering</span><span>2025-01-06</span></div><h1>Raising the bar on SWE-bench Verified with Claude 3.5 Sonnet</h1>
 <blockquote>
 <p>Published: 2025-01-06 | Categories: Engineering</p>
 </blockquote>
@@ -38,8 +39,8 @@
 <li>It measures an entire &quot;agent&quot;, rather than a model in isolation. Open-source developers and startups have had great success in optimizing scaffoldings to greatly improve the performance around the same model.</li>
 </ol>
 <p>Note that the original SWE-bench dataset contains some tasks that are impossible to solve without additional context outside of the GitHub issue (for example, about specific error messages to return). <a href="https://openai.com/index/introducing-swe-bench-verified/">SWE-bench-Verified</a> is a 500 problem subset of SWE-bench that has been reviewed by humans to make sure they are solvable, and thus provides the most clear measure of coding agents' performance. This is the benchmark to which we’ll refer in this post.</p>
-<h2>Achieving state-of-the-art</h2>
-<h3>Tool Using Agent</h3>
+<h2 id="sec-1">Achieving state-of-the-art</h2>
+<h3 id="sec-2">Tool Using Agent</h3>
 <p>Our design philosophy when creating the agent scaffold optimized for updated Claude 3.5 Sonnet was to give as much control as possible to the language model itself, and keep the scaffolding minimal. The agent has a prompt, a Bash Tool for executing bash commands, and an Edit Tool, for viewing and editing files and directories. We continue to sample until the model decides that it is finished, or exceeds its 200k context length. This scaffold allows the model to use its own judgment of how to pursue the problem, rather than be hardcoded into a particular pattern or workflow.</p>
 <p>The prompt outlines a suggested approach for the model, but it’s not overly long or too detailed for this task. The model is free to choose how it moves from step to step, rather than having strict and discrete transitions. If you are not token-sensitive, it can help to explicitly encourage the model to produce a long response.</p>
 <p>The following code shows the prompt from our agent scaffold:</p>
@@ -79,7 +80,7 @@
 <p>The spec for our Edit Tool is shown below:</p>
 <pre><code class="language-plaintext">$6b
 </code></pre>
-<h2>Results</h2>
+<h2 id="sec-3">Results</h2>
 <p>In general, the upgraded Claude 3.5 Sonnet demonstrates higher reasoning, coding, and mathematical abilities than our prior models, and the <a href="https://solverai.com/">previous state-of-the-art</a> model. It also demonstrates improved agentic capabilities: the tools and scaffolding help put those improved abilities to their best use.</p>
 <table>
 <thead>
@@ -102,7 +103,7 @@
 </tbody>
 </table>
 <p><em>Scores on SWE-bench Verified for some of our models, all using this agent scaffold.</em></p>
-<h2>Examples of agent behavior</h2>
+<h2 id="sec-4">Examples of agent behavior</h2>
 <p>For running the benchmark, we used the <a href="https://swe-agent.com/">SWE-Agent</a> framework as a foundation for our agent code. In our logs below, we render the agent's text output, tool calls, and tool responses as THOUGHT, ACTION, and OBSERVATION, even though we don’t constrain the model to a fixed ordering.</p>
 <p>The code blocks below will walk through a typical case of the Sonnet 3.5 solving a SWE-bench problem.</p>
 <p>In this first block, you can see part of the initial prompt given to the model, with <code>{pr_description}</code> filled in with the real value from a SWE-bench task. Importantly, this task contains steps to reproduce the issue, which will give the model a valuable starting point to investigate.</p>
@@ -209,7 +210,7 @@ TypeError: __init__() got an unexpected keyword argument 'store_cv_values'
 </code></pre>
 <p>In this particular example, the model worked for 12 steps before deciding that it was ready to submit. The task's tests then ran successfully, verifying that the model's solution addressed the problem. Some tasks took more than 100 turns before the model submitted its solution; in others, the model kept trying until it ran out of context.</p>
 <p>From reviewing attempts from the updated Claude 3.5 Sonnet compared to older models, updated 3.5 Sonnet self-corrects more often. It also shows an ability to try several different solutions, rather than getting stuck making the same mistake over and over.</p>
-<h2>Challenges</h2>
+<h2 id="sec-5">Challenges</h2>
 <p>SWE-bench Verified is a powerful evaluation, but it’s also more complex to run than simple, single-turn evals. These are some of the challenges that we faced in using it—challenges that other AI developers might also encounter.</p>
 <ol>
 <li><b>Duration and high token costs.</b> The examples above are from a case that was successfully completed in 12 steps. However, many successful runs took hundreds of turns for the model to resolve, and &gt;100k tokens. The updated Claude 3.5 Sonnet is tenacious: it can often find its way around a problem given enough time, but that can be expensive;</li>
@@ -218,10 +219,10 @@ TypeError: __init__() got an unexpected keyword argument 'store_cv_values'
 <li><b>Multimodal. </b>Despite the updated Claude 3.5 Sonnet having excellent vision and multimodal capabilities, we did not implement a way for it to view files saved to the filesystem or referenced as URLs. This made debugging certain tasks (especially those from Matplotlib) especially difficult, and also prone to model hallucinations. There is definitely low-hanging fruit here for developers to improve upon—and SWE-bench has launched a new <a href="https://www.swebench.com/multimodal.html">evaluation focused on multi-modal tasks</a>. We look forward to seeing developers achieve higher scores on this eval with Claude in the near future.</li>
 </ol>
 <h2>The upgraded Claude 3.5 Sonnet achieved 49% on SWE-bench Verified, beating the previous state-of-the-art (45%), with a simple prompt and two general purpose tools. We feel confident that developers building with the new Claude 3.5 Sonnet will quickly find new, better ways to improve SWE-bench scores over what we've initially demonstrated here.</h2>
-<h2>Acknowledgements</h2>
+<h2 id="sec-6">Acknowledgements</h2>
 <p>Erik Schluntz optimized the SWE-bench agent and wrote this blog post. Simon Biggs, Dawn Drain, and Eric Christiansen helped implement the benchmark. Shauna Kravec, Dawn Drain, Felipe Rosso, Nova DasSarma, Ven Chandrasekaran, and many others contributed to training Claude 3.5 Sonnet to be excellent at agentic coding.</p>
 </article>
-<nav class="postnav"><a class="prev" href="../alignment/constitutional-classifiers.html"><span class="lbl">← Previous</span><span class="ttl">Constitutional Classifiers: Defending against universal jailbreaks</span></a><a class="next" href="building-effective-agents.html"><span class="lbl">Next →</span><span class="ttl">Building effective agents</span></a></nav><a class="back" href="../index.html">← Back to all articles</a>
+<nav class="postnav"><a class="prev" href="../alignment/constitutional-classifiers.html"><span class="lbl">← Previous</span><span class="ttl">Constitutional Classifiers: Defending against universal jailbreaks</span></a><a class="next" href="building-effective-agents.html"><span class="lbl">Next →</span><span class="ttl">Building effective agents</span></a></nav><a class="back" href="../index.html">← Back to all articles</a></div></div>
 </main>
 <footer class="site-footer">
   <p>For personal reading only. All content © <a href="https://www.anthropic.com/research">Anthropic</a>.</p>
